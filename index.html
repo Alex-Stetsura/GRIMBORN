@@ -1184,7 +1184,7 @@ c.fillStyle=g;
 c.fillRect(x-80,y-80,160,160);
 }
 
-if(stick){
+if(stick && window.gameSettings?.joystick!==false){
 let x=stick.x*W/innerWidth;
 let y=stick.y*H/innerHeight;
 
