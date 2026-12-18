@@ -633,3 +633,566 @@ function forestBoss(frame){
 
  r(2,1,2,5,P.boneLight);
  r(28,1,2,5,P.boneLight);
+ r(9,4,2,6,P.bone);
+ r(21,4,2,6,P.bone);
+
+ r(8,2,2,4,P.boneLight);
+ r(22,2,2,4,P.boneLight);
+
+ // Череп босса
+ r(10,7,12,10,P.outline);
+ r(11,7,10,8,P.bone);
+ r(13,6,6,3,P.boneLight);
+
+ r(13,13,6,6,P.boneDark);
+ r(14,14,4,5,P.bone);
+
+ r(11,10,4,4,"#321628");
+ r(17,10,4,4,"#321628");
+
+ r(12,11,2,2,"#ff2844");
+ r(18,11,2,2,"#ff2844");
+
+ // Пульсирующее сердце
+ r(12,19,8,7,"#41101f");
+ r(13,20,6,5,"#c62e3c");
+
+ r(14,20,4,4,
+ frame%2?"#ff9443":"#ff4138");
+
+ r(15,21,2,2,"#fff6a4");
+
+ // Когти
+ r(3,17,3,9,P.boneDark);
+ r(26,17,3,9,P.boneDark);
+
+ r(2,24,2,5,P.bone);
+ r(5,25,2,4,P.bone);
+ r(25,25,2,4,P.bone);
+ r(28,24,2,5,P.bone);
+
+ });
+}
+
+// ==========================================
+// ДИНАМИЧЕСКИЕ ТЕНИ
+// ==========================================
+
+function drawShadow(x,y,size){
+
+ c.save();
+
+ c.fillStyle="#03050b99";
+
+ c.beginPath();
+
+ c.ellipse(
+  x+2+Math.sin(anim*.7),
+  y+1,
+  size*9,
+  size*3.5,
+  -.12,
+  0,
+  Math.PI*2
+ );
+
+ c.fill();
+ c.restore();
+}
+
+// ==========================================
+// НОВАЯ ОТРИСОВКА ПЕРСОНАЖЕЙ
+// ==========================================
+
+actor=function(x,y,type,color,scale=1){
+
+ let frame=Math.floor(anim*7)%4;
+ let attack=anim<attackTimer;
+
+ let sprite;
+ let bob=0;
+ let direction=1;
+
+ if(type===-1){
+
+  if(!moving)frame=0;
+
+  direction=facing;
+
+  if(hero===0){
+   sprite=knight(frame,attack);
+  }
+
+  if(hero===1){
+
+   sprite=necromancer(frame,attack);
+
+   glow(
+    x+direction*10,
+    y-23,
+    18,
+    "#aa65ff"
+   );
+  }
+
+  if(hero===2){
+   sprite=hunter(frame,attack);
+  }
+
+ }else{
+
+  direction=x<W/2?1:-1;
+
+  switch(type){
+
+   case 0:
+    sprite=skeleton(frame);
+    break;
+
+   case 1:
+    sprite=ghost(frame);
+    bob=Math.round(
+     Math.sin(anim*3+x*.03)*3
+    )-3;
+    break;
+
+   case 2:
+    sprite=demon(frame);
+    glow(x,y-12,12,"#d53935");
+    break;
+
+   case 3:
+    sprite=fallen(frame);
+    break;
+
+   case 4:
+    sprite=forestBoss(frame);
+    break;
+
+   default:
+    sprite=skeleton(frame);
+  }
+ }
+
+ drawShadow(x,y,scale);
+
+ c.save();
+
+ c.translate(
+  Math.round(x),
+  Math.round(y+bob)
+ );
+
+ c.scale(direction*scale,scale);
+
+ c.imageSmoothingEnabled=false;
+
+ c.drawImage(sprite,-16,-29);
+
+ // Полупрозрачный след меча
+ if(type===-1&&attack&&hero===0){
+
+  c.strokeStyle="#d1edff88";
+  c.lineWidth=2;
+
+  c.beginPath();
+
+  c.arc(
+   0,-11,19,
+   -1.1,.55
+  );
+
+  c.stroke();
+ }
+
+ c.restore();
+};
+
+// ==========================================
+// СВЕТЯЩИЕСЯ ГРИБЫ
+// ==========================================
+
+function drawMushroom(x,y){
+
+ rect(x,y-4,2,5,"#8b8f8a");
+ rect(x-2,y-6,6,3,"#69418e");
+ rect(x-1,y-7,4,2,"#a760d2");
+
+ rect(x,y-7,1,1,"#e9c1ff");
+
+ rect(x+5,y-2,1,3,"#77877e");
+ rect(x+3,y-4,5,2,"#914ac5");
+
+ glow(
+  x,y-4,
+  15+Math.sin(anim*2),
+  "#ae6bff"
+ );
+}
+
+// ==========================================
+// ЧЕРЕПА И КОСТИ
+// ==========================================
+
+function drawSkull(x,y){
+
+ rect(x,y-5,6,5,"#918975");
+ rect(x+1,y-6,4,2,"#c6b999");
+
+ rect(x+1,y-4,1,2,"#312b31");
+ rect(x+4,y-4,1,2,"#312b31");
+
+ rect(x+2,y,3,2,"#a59b85");
+
+ rect(x+8,y-2,6,1,"#a59981");
+ rect(x+8,y-3,1,3,"#a59981");
+ rect(x+13,y-3,1,3,"#a59981");
+}
+
+// ==========================================
+// КУСТАРНИКИ
+// ==========================================
+
+function drawBush(x,y){
+
+ rect(x-5,y-3,12,4,"#1d322c");
+ rect(x-3,y-6,8,5,"#2c4d39");
+
+ rect(x-4,y-4,5,2,"#456348");
+ rect(x+2,y-6,3,2,"#55754d");
+
+ rect(x-1,y-8,2,4,"#39573e");
+ rect(x+5,y-4,3,3,"#355037");
+
+ rect(x+1,y-5,1,1,"#9c3842");
+ rect(x-3,y-3,1,1,"#a94345");
+}
+
+// ==========================================
+// МЁРТВЫЕ ДЕРЕВЬЯ
+// ==========================================
+
+function drawDeadTree(x,y){
+
+ rect(x-5,y-5,12,6,"#28232a");
+
+ rect(x-3,y-26,7,25,"#30242b");
+ rect(x-2,y-23,4,21,"#513737");
+ rect(x-1,y-20,1,15,"#69483d");
+
+ rect(x-1,y-35,3,12,"#463039");
+
+ rect(x-12,y-19,11,3,"#473036");
+ rect(x-13,y-27,3,10,"#50363a");
+ rect(x-16,y-29,5,3,"#67433d");
+
+ rect(x+2,y-24,11,3,"#453039");
+ rect(x+11,y-31,3,9,"#573a39");
+
+ rect(x+13,y-33,5,3,"#664339");
+
+ rect(x-7,y-34,7,2,"#493138");
+ rect(x-8,y-39,2,7,"#563839");
+
+ rect(x+1,y-13,8,3,"#553738");
+ rect(x+8,y-17,2,6,"#4e3339");
+
+ rect(x-8,y-2,7,3,"#473136");
+ rect(x+3,y-3,8,3,"#392a30");
+
+ // Мох на дереве
+ rect(x-3,y-8,2,7,"#354833");
+ rect(x-5,y-4,3,2,"#44563c");
+}
+
+// ==========================================
+// СЛЕДЫ И АНИМАЦИИ СМЕРТИ
+// ==========================================
+
+function drawDeaths(){
+
+ stains=stains.filter(
+  s=>anim-s.born<20
+ );
+
+ for(let s of stains){
+
+  let age=anim-s.born;
+
+  let x=X(s.x);
+  let y=Y(s.y);
+
+  if(x<-25||x>W+25||
+     y<-25||y>H+25)continue;
+
+  c.save();
+
+  c.globalAlpha=.65*
+   Math.min(1,(20-age)/5);
+
+  rect(x-4,y-2,9,4,s.color);
+  rect(x-2,y-4,5,7,s.color);
+  rect(x+5,y,3,2,s.color);
+  rect(x-7,y+2,2,2,s.color);
+
+  c.restore();
+ }
+
+ corpses=corpses.filter(
+  s=>anim-s.born<.65
+ );
+
+ for(let s of corpses){
+
+  let age=anim-s.born;
+
+  c.save();
+
+  c.globalAlpha=Math.max(
+   0,1-age/.65
+  );
+
+  c.translate(X(s.x),Y(s.y));
+
+  c.rotate(age*2.4);
+
+  let sprite;
+
+  if(s.type===0)sprite=skeleton(0);
+  if(s.type===1)sprite=ghost(0);
+  if(s.type===2)sprite=demon(0);
+  if(s.type===3)sprite=fallen(0);
+  if(s.type===4)sprite=forestBoss(0);
+
+  if(sprite){
+
+   let size=s.type===4?54:27;
+
+   c.drawImage(
+    sprite,
+    -size/2,
+    -size,
+    size,
+    size
+   );
+  }
+
+  c.restore();
+ }
+}
+
+// ==========================================
+// ОБНОВЛЕНИЕ ОКРУЖЕНИЯ
+// ==========================================
+
+world=function(){
+
+ oldWorld();
+
+ let dx=p.x-lastPlayerX;
+ let dy=p.y-lastPlayerY;
+
+ moving=Math.abs(dx)+Math.abs(dy)>.015;
+
+ if(dx>.015)facing=1;
+ if(dx<-.015)facing=-1;
+
+ lastPlayerX=p.x;
+ lastPlayerY=p.y;
+
+ // Процедурные декорации
+
+ for(let i=Math.floor((p.x-W/2)/55)-1;
+ i<(p.x+W/2)/55+1;i++){
+
+  for(let j=Math.floor((p.y-H)/55)-1;
+  j<(p.y+H)/55+1;j++){
+
+   let x=X(i*55+hash(i,j+4)*36);
+   let y=Y(j*55+hash(i+5,j)*36);
+
+   if(x<-30||x>W+30||
+      y<-30||y>H+50)continue;
+
+   let v=hash(i+31,j-27);
+
+   if(v<.11){
+
+    drawMushroom(x,y);
+
+   }else if(v<.23){
+
+    drawSkull(x,y);
+
+   }else if(v<.44){
+
+    drawBush(x,y);
+
+   }else if(v<.57){
+
+    c.save();
+
+    if(Math.abs(x-W/2)<17&&
+       y>H/2&&y-H/2<42){
+
+     c.globalAlpha=.35;
+    }
+
+    drawDeadTree(x,y);
+
+    c.restore();
+   }
+  }
+ }
+
+ drawDeaths();
+
+ // Парящий пепел
+
+ if(window.gameSettings?.particles!==false){
+
+  let quality=window.gameSettings?.graphics;
+
+  let count=quality==="low"?5:
+  quality==="medium"?12:22;
+
+  for(let i=0;i<count;i++){
+
+   let x=(hash(i,19)*W+
+    Math.sin(anim*.6+i)*12+W)%W;
+
+   let y=((hash(i,51)*H-
+    anim*(3+i%6))%H+H)%H;
+
+   c.save();
+
+   c.globalAlpha=.25+
+    Math.abs(Math.sin(anim*1.4+i))*.45;
+
+   rect(
+    x,y,1,1,
+    i%3===0?"#ffad54":"#d8c795"
+   );
+
+   c.restore();
+  }
+ }
+};
+
+// ==========================================
+// АНИМАЦИЯ АТАКИ
+// ==========================================
+
+shoot=function(target,fire=false){
+
+ oldShoot(target,fire);
+
+ attackTimer=anim+.16;
+
+ if(target){
+  facing=target.x>=p.x?1:-1;
+ }
+};
+
+// ==========================================
+// УНИЧТОЖЕНИЕ ПРОТИВНИКА
+// ==========================================
+
+hit=function(enemy,damage){
+
+ let wasAlive=!enemy.dead;
+
+ oldHit(enemy,damage);
+
+ if(wasAlive&&enemy.dead){
+
+  corpses.push({
+   x:enemy.x,
+   y:enemy.y,
+   type:enemy.type,
+   born:anim
+  });
+
+  if(enemy.type!==1){
+
+   stains.push({
+    x:enemy.x,
+    y:enemy.y,
+    color:enemy.type===0?
+     "#665949":"#681f2c",
+    born:anim
+   });
+  }
+
+  if(corpses.length>24){
+   corpses.shift();
+  }
+
+  if(stains.length>80){
+   stains.shift();
+  }
+
+  if(enemy.big&&
+   window.gameSettings?.shake!==false&&
+   typeof screenShake!=="undefined"){
+
+   screenShake=7;
+  }
+ }
+};
+
+// ==========================================
+// ОЧИСТКА ПРИ НОВОМ ЗАБЕГЕ
+// ==========================================
+
+start=function(){
+
+ corpses=[];
+ stains=[];
+
+ attackTimer=0;
+
+ facing=1;
+
+ lastPlayerX=0;
+ lastPlayerY=0;
+
+ oldStart();
+};
+
+// ==========================================
+// ПРОВЕРКА ЗАГРУЗКИ ГРАФИКИ
+// ==========================================
+
+window.graphicsLoaded=true;
+
+console.log(
+ "CHAOSBOUND 0.3.2 — DARK PIXEL LOADED"
+);
+
+const graphicsStatus=document.createElement("div");
+
+graphicsStatus.textContent="DARK PIXEL 0.3.2 ✓";
+
+graphicsStatus.style.cssText=`
+ position:fixed;
+ top:30%;
+ left:50%;
+ transform:translateX(-50%);
+ background:#101820ee;
+ color:#83ff96;
+ border:2px solid #4e8757;
+ padding:12px;
+ font:bold 14px monospace;
+ z-index:999;
+ pointer-events:none;
+ white-space:nowrap;
+`;
+
+document.body.appendChild(graphicsStatus);
+
+setTimeout(()=>{
+ graphicsStatus.remove();
+},4000);
+
+})();
