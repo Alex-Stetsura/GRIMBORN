@@ -1169,6 +1169,8 @@ rect(x,y,2,2,f.color);
 c.globalAlpha=1;
 
 // Туман.
+// Туман.
+if(window.gameSettings?.fog!==false)
 for(let i=0;i<5;i++){
 let x=(i*87+anim*5)%(W+160)-80;
 let y=(i*71+Math.cos(anim*.25+i)*14)%H;
