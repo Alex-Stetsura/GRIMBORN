@@ -11,6 +11,8 @@ const gameSettings = {
  fps: false
 };
 
+window.gameSettings = gameSettings;
+
 try {
  Object.assign(
   gameSettings,
