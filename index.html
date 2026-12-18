@@ -2,835 +2,619 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,
-initial-scale=1,maximum-scale=1,user-scalable=no,
-viewport-fit=cover">
-<title>CHAOSBOUND</title>
-
+<meta name="viewport"
+content="width=device-width,initial-scale=1,
+maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>CHAOSBOUND — Dark Forest</title>
 <style>
 *{
- box-sizing:border-box;
  margin:0;
  padding:0;
+ box-sizing:border-box;
+ user-select:none;
  -webkit-tap-highlight-color:transparent;
 }
 body{
- background:#10151a;
- color:#fff;
- font-family:Arial,sans-serif;
+ background:#090b13;
  overflow:hidden;
  touch-action:none;
- user-select:none;
+ font-family:monospace;
+ color:#ead8b0;
 }
 canvas{
+ display:block;
  position:fixed;
  inset:0;
  width:100%;
  height:100%;
+ image-rendering:pixelated;
+}
+#hud{
+ position:fixed;
+ top:max(14px,env(safe-area-inset-top));
+ left:15px;
+ right:15px;
+ pointer-events:none;
+ text-shadow:2px 2px #000;
+ font-weight:bold;
+ font-size:14px;
+}
+.bar{
+ width:min(55vw,270px);
+ height:14px;
+ background:#111522;
+ border:2px solid #504a48;
+ margin:5px 0;
+}
+#health{
+ height:100%;
+ background:#b83242;
+}
+#experience{
+ height:100%;
+ background:#62d9ed;
+}
+#time{
+ position:absolute;
+ right:0;
+ top:0;
+ font-size:19px;
+ color:#eac16d;
+}
+#menu{
+ position:fixed;
+ inset:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#060911a8;
+ padding:20px;
+}
+#panel{
+ width:min(390px,100%);
+ max-height:94dvh;
+ overflow:auto;
+ background:#111522f5;
+ border:3px solid #796443;
+ outline:2px solid #292334;
+ text-align:center;
+ padding:24px;
+ box-shadow:0 0 50px #000b;
+ touch-action:pan-y;
+}
+h1{
+ font-size:clamp(26px,8vw,42px);
+ color:#eac16d;
+ text-shadow:3px 3px #6f352c;
+ letter-spacing:-2px;
+}
+h2{
+ color:#eac16d;
+ margin-bottom:18px;
+}
+p{
+ line-height:1.7;
+ margin:15px 0;
+ color:#a6a4b4;
 }
 button{
- font:inherit;
- font-weight:bold;
- color:#fff;
- border:2px solid #8d7951;
- border-radius:13px;
- padding:13px;
- background:linear-gradient(#485467,#263040);
- box-shadow:0 4px 0 #111923;
+ display:block;
+ width:100%;
+ background:#292536;
+ border:2px solid #796443;
+ color:#ead8b0;
+ padding:15px;
+ margin:10px 0;
+ font:bold 16px monospace;
  cursor:pointer;
  touch-action:manipulation;
 }
 button:active{
- transform:translateY(3px);
+ background:#574033;
 }
-button:disabled{
- opacity:.4;
+button small{
+ display:block;
+ margin-top:6px;
+ color:#a9c2c7;
+ font-size:12px;
+}
+#dash{
+ position:fixed;
+ bottom:max(30px,env(safe-area-inset-bottom));
+ right:25px;
+ width:78px;
+ height:78px;
+ border-radius:50%;
+ background:#182838b8;
+ border-color:#72949d;
+ font-size:13px;
+}
+#pause{
+ position:fixed;
+ right:15px;
+ top:65px;
+ width:45px;
+ height:42px;
+ padding:0;
+ background:#111522aa;
 }
 .hidden{
  display:none!important;
 }
-.screen{
- position:fixed;
- inset:0;
- z-index:10;
- background:#0a1017bc;
- backdrop-filter:blur(5px);
- display:flex;
- align-items:center;
- justify-content:center;
- padding:15px;
-}
-.panel{
- width:min(440px,100%);
- max-height:94dvh;
- overflow:auto;
- touch-action:pan-y;
- padding:20px;
- border:2px solid #8e7649;
- border-radius:24px;
- text-align:center;
- background:linear-gradient(150deg,#273344,#141c28);
- box-shadow:0 20px 80px #0009;
-}
-h1{
- font-size:clamp(27px,7vw,44px);
- color:#ffcf67;
- letter-spacing:-1px;
- text-shadow:0 4px #773d20;
-}
-h2{
- color:#ffda86;
- margin:10px 0;
-}
-.sub{
- color:#9caec2;
- font-size:12px;
- letter-spacing:3px;
- margin:8px 0 18px;
-}
-.row{
- display:flex;
- gap:8px;
- margin:12px 0;
-}
-.row button{
- flex:1;
- min-width:0;
- padding:12px 4px;
- font-size:13px;
-}
-.hero{
- font-size:35px;
- display:block;
- margin-bottom:7px;
-}
-.selected{
- border-color:#ffce60;
- background:linear-gradient(#a56a31,#613b23);
-}
-.green{
- background:linear-gradient(#55ae65,#287243);
- border-color:#90dc78;
- font-size:20px;
-}
-.full{
- width:100%;
- margin:6px 0;
-}
-.gold{
- color:#ffdb72;
- font-weight:bold;
- margin:10px;
-}
-.info{
- color:#b9c9dc;
- font-size:14px;
- line-height:1.6;
- margin:8px 0;
-}
-#hud{
- position:fixed;
- inset:0;
- pointer-events:none;
- padding:max(14px,env(safe-area-inset-top)) 14px;
-}
-#bars{
- width:min(55vw,310px);
-}
-.track{
- height:17px;
- background:#111820dd;
- border-radius:8px;
- overflow:hidden;
- border:2px solid #19232a;
- margin:5px 0;
-}
-#hp{
- height:100%;
- background:linear-gradient(90deg,#ae2536,#ff6161);
-}
-#xp{
- height:100%;
- background:linear-gradient(90deg,#4386ff,#55f6ed);
-}
-#stats{
- font-size:13px;
- text-shadow:1px 2px 2px #000;
- font-weight:bold;
-}
-#timer{
- position:absolute;
- top:max(18px,env(safe-area-inset-top));
- right:70px;
- font-size:19px;
- font-weight:900;
- text-shadow:2px 2px #000;
-}
-#pause{
- pointer-events:auto;
- position:absolute;
- right:12px;
- top:max(12px,env(safe-area-inset-top));
- width:47px;
- height:47px;
- padding:0;
-}
-#dash{
- position:absolute;
- pointer-events:auto;
- bottom:max(35px,env(safe-area-inset-bottom));
- right:25px;
- border-radius:50%;
- height:82px;
- width:82px;
- font-size:27px;
- padding:0;
- background:#325a7cdd;
- border-color:#8bdfff;
-}
-#dash small{
- display:block;
- font-size:11px;
-}
-#weapons{
- position:absolute;
- bottom:12px;
- width:100%;
- left:0;
- text-align:center;
- font-size:16px;
- text-shadow:1px 2px #000;
-}
-.card{
- text-align:left;
- display:block;
- width:100%;
- margin:11px 0;
- padding:16px;
- border-color:#7bb2db;
-}
-.card small{
- display:block;
- color:#c2d8e9;
- font-weight:normal;
- margin-top:6px;
-}
-#notice{
- position:fixed;
- top:24%;
- left:50%;
- transform:translateX(-50%);
- z-index:20;
- padding:12px 20px;
- border-radius:14px;
- color:#ffdf82;
- background:#11202cee;
- text-align:center;
- pointer-events:none;
- max-width:90%;
- font-weight:bold;
-}
-#bossbar{
- margin-top:10px;
- color:#ffaeae;
-}
 </style>
 </head>
-
 <body>
 
-<canvas id="game"></canvas>
+<canvas id="world"></canvas>
 
-<div id="hud" class="hidden">
- <div id="bars">
-  <div id="stats"></div>
-  <div class="track"><div id="hp"></div></div>
-  <div class="track"><div id="xp"></div></div>
-  <div id="bossbar"></div>
- </div>
-
- <div id="timer">00:00</div>
- <button id="pause">Ⅱ</button>
-
- <button id="dash">
-  💨
-  <small id="dashText">РЫВОК</small>
- </button>
-
- <div id="weapons"></div>
+<div id="hud">
+ <div id="stats"></div>
+ <div class="bar"><div id="health"></div></div>
+ <div class="bar"><div id="experience"></div></div>
+ <div id="time"></div>
 </div>
 
-<div id="menu" class="screen">
- <div class="panel" id="content"></div>
-</div>
+<button id="dash">РЫВОК</button>
+<button id="pause">Ⅱ</button>
 
-<div id="notice" class="hidden"></div>
+<div id="menu">
+ <div id="panel"></div>
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
-const canvas=$("game");
-const ctx=canvas.getContext("2d");
+const canvas=$("world");
+const c=canvas.getContext("2d");
 
-let W,H,D;
+const dark=document.createElement("canvas");
+const dc=dark.getContext("2d");
+
+let W,H;
 
 function resize(){
- W=innerWidth;
- H=innerHeight;
- D=Math.min(devicePixelRatio||1,2);
- canvas.width=W*D;
- canvas.height=H*D;
- ctx.setTransform(D,0,0,D,0,0);
+ let scale=innerWidth<600?2:3;
+
+ W=Math.ceil(innerWidth/scale);
+ H=Math.ceil(innerHeight/scale);
+
+ canvas.width=dark.width=W;
+ canvas.height=dark.height=H;
+
+ c.imageSmoothingEnabled=false;
 }
 
 resize();
 addEventListener("resize",resize);
 
-const rand=(a,b)=>a+Math.random()*(b-a);
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const random=(a,b)=>a+Math.random()*(b-a);
 
-let save={
- gold:0,
- damage:0,
- health:0,
- speed:0,
- kills:0,
- best:0,
- achievements:[],
- maps:[0]
-};
-
-try{
- Object.assign(save,
-  JSON.parse(localStorage.getItem("chaos01")||"{}")
- );
-}catch(e){}
-
-function store(){
- try{
-  localStorage.setItem("chaos01",JSON.stringify(save));
- }catch(e){}
+function hash(x,y){
+ let n=Math.sin(x*127.1+y*311.7)*43758.54;
+ return n-Math.floor(n);
 }
 
-let noticeTimer;
+const sprites={};
 
-function notify(text){
- $("notice").textContent=text;
- $("notice").classList.remove("hidden");
- clearTimeout(noticeTimer);
- noticeTimer=setTimeout(()=>{
-  $("notice").classList.add("hidden");
- },2500);
-}
+function sprite(name,draw){
+ let s=document.createElement("canvas");
 
-const heroes=[
- {
-  name:"Гром",
-  icon:"🪓",
-  hp:180,
-  damage:28,
-  speed:150,
-  color:"#c35c38",
-  weapon:"Тяжёлый топор"
- },
- {
-  name:"Векс",
-  icon:"🔮",
-  hp:100,
-  damage:35,
-  speed:165,
-  color:"#9261d3",
-  weapon:"Магическая сфера"
- },
- {
-  name:"Рика",
-  icon:"🏹",
-  hp:125,
-  damage:19,
-  speed:195,
-  color:"#4ca267",
-  weapon:"Быстрые стрелы"
+ s.width=s.height=32;
+
+ let g=s.getContext("2d");
+
+ function r(x,y,w,h,color){
+  g.fillStyle=color;
+  g.fillRect(x,y,w,h);
  }
-];
 
-const difficulties=[
- {name:"Новичок",hp:.75,dmg:.7,gold:.8},
- {name:"Воин",hp:1,dmg:1,gold:1},
- {name:"Кошмар",hp:1.65,dmg:1.45,gold:1.6}
-];
-
-const allAchievements={
- first:"Первый враг",
- hunter:"100 убийств",
- thousand:"1000 убийств",
- level:"Достичь 10 уровня",
- secret:"Тайна алтаря",
- rich:"Накопить 1000 золота",
- clear0:"Покоритель — Новичок",
- clear1:"Покоритель — Воин",
- clear2:"Покоритель — Кошмар"
-};
-
-let heroIndex=0;
-let difficulty=0;
-let mapIndex=0;
-let state="menu";
-let p;
-let enemies=[],shots=[],gems=[],effects=[];
-let kills=0,gold=0,time=0;
-let spawnTimer=0;
-let nextBoss=300;
-let boss=null;
-let altar=null;
-let keys={};
-let joystick=null;
-let moveX=0,moveY=0;
-let pausedByLevel=false;
-
-function achievement(id){
- if(!save.achievements.includes(id)){
-  save.achievements.push(id);
-  save.gold+=25;
-  store();
-  notify("🏆 "+allAchievements[id]+" · +25 золота");
- }
+ draw(r);
+ sprites[name]=s;
 }
 
-function panel(html){
- $("content").innerHTML=html;
- $("menu").classList.remove("hidden");
- $("content").scrollTop=0;
-}
+// Рыцарь 32×32.
+for(let frame=0;frame<2;frame++){
+ sprite("hero"+frame,r=>{
+  r(8,11,16,17,"#301b27");
+  r(7,14,18,13,"#641f31");
+  r(8,12,15,12,"#a43039");
+  r(8,22,4,5,"#842634");
+  r(20,22,4,4,"#842634");
 
-function mainMenu(){
- state="menu";
- $("hud").classList.add("hidden");
+  r(10,23+frame,5,6,"#171925");
+  r(17,24-frame,5,6,"#171925");
+  r(10,24+frame,4,3,"#586475");
+  r(17,25-frame,4,3,"#586475");
 
- const hero=heroes[heroIndex];
+  r(9,13,14,12,"#121622");
+  r(10,14,12,9,"#607083");
+  r(11,14,9,6,"#91a2ac");
+  r(12,14,5,2,"#d2d8c9");
 
- panel(`
- <h1>CHAOSBOUND</h1>
- <div class="sub">ALPHA 0.1</div>
+  r(9,21,14,3,"#51362d");
+  r(14,21,4,3,"#eac16d");
 
- <div class="gold">
-  🪙 ${save.gold} &nbsp; 🏆 ${save.achievements.length}/9
- </div>
+  r(5,12,7,7,"#171b28");
+  r(6,12,5,5,"#8291a5");
+  r(6,12,4,2,"#c4ccbf");
 
- <h3>Выбери героя</h3>
+  r(20,12,7,7,"#171b28");
+  r(21,12,5,5,"#8291a5");
+  r(21,12,4,2,"#c4ccbf");
 
- <div class="row">
- ${heroes.map((h,i)=>`
-  <button class="${i===heroIndex?"selected":""}"
-   onclick="heroIndex=${i};mainMenu()">
-   <span class="hero">${h.icon}</span>
-   ${h.name}
-  </button>
- `).join("")}
- </div>
+  r(9,4,14,11,"#151827");
+  r(11,2,10,3,"#151827");
+  r(10,5,12,8,"#697b8c");
+  r(12,3,8,3,"#9cabb3");
+  r(11,5,10,2,"#bdc6c6");
 
- <div class="info">
- ${hero.weapon}<br>
- ❤️ ${hero.hp} &nbsp; ⚔️ ${hero.damage}
- &nbsp; 💨 ${hero.speed}
- </div>
+  r(9,8,14,4,"#141827");
+  r(11,9,4,1,"#ff9c43");
+  r(17,9,4,1,"#ff9c43");
 
- <h3>Сложность</h3>
- <div class="row">
- ${difficulties.map((d,i)=>`
-  <button class="${i===difficulty?"selected":""}"
-   onclick="difficulty=${i};mainMenu()">
-   ${d.name}
-  </button>
- `).join("")}
- </div>
+  r(15,4,2,10,"#a6b3bc");
+  r(12,12,8,2,"#4d5b6b");
 
- <div class="row">
- <button class="${mapIndex===0?"selected":""}"
-  onclick="mapIndex=0;mainMenu()">
- 🌲 Долина
- </button>
+  r(15,0,3,4,"#aa3444");
+  r(17,0,5,2,"#772334");
 
- <button ${save.maps.includes(1)?"":"disabled"}
- class="${mapIndex===1?"selected":""}"
- onclick="mapIndex=1;mainMenu()">
- ${save.maps.includes(1)?"🌙":"🔒"} Тёмный лес
- </button>
- </div>
-
- <button class="full green" onclick="start()">
- ⚔️ В БОЙ
- </button>
-
- <div class="row">
-  <button onclick="shop()">📈 Прокачка</button>
-  <button onclick="achievements()">🏆 Награды</button>
- </div>
-
- <div class="info">
- Рекорд: ${clock(save.best)}<br>
- Всего уничтожено: ${save.kills}
- </div>
-
- <div class="info">
- Управление касанием или WASD.<br>
- Первый босс появится через 5 минут.
- </div>
- `);
-}
-
-function shop(){
- const items=[
-  ["damage","⚔️ Урон","+5%"],
-  ["health","❤️ Здоровье","+10 HP"],
-  ["speed","💨 Скорость","+3%"]
- ];
-
- panel(`
- <h2>Постоянная прокачка</h2>
- <div class="gold">🪙 ${save.gold}</div>
-
- ${items.map(([id,name,bonus])=>{
-  let level=save[id];
-  let price=50+level*40;
-  return `
-  <button class="card"
-   ${level>=10||save.gold<price?"disabled":""}
-   onclick="buy('${id}')">
-   ${name} — ${level}/10
-   <small>
-   ${bonus} за уровень ·
-   ${level>=10?"Максимум":price+" золота"}
-   </small>
-  </button>`;
- }).join("")}
-
- <button class="full" onclick="mainMenu()">
- Назад
- </button>
- `);
-}
-
-function buy(id){
- let price=50+save[id]*40;
- if(save.gold>=price&&save[id]<10){
-  save.gold-=price;
-  save[id]++;
-  store();
-  shop();
- }
-}
-
-function achievements(){
- panel(`
- <h2>🏆 Достижения</h2>
- ${Object.entries(allAchievements).map(([id,name])=>`
- <div style="padding:12px;text-align:left;
- border-bottom:1px solid #ffffff20">
- ${save.achievements.includes(id)?"✅":"🔒"} ${name}
- </div>
- `).join("")}
- <div class="info">
- За каждое достижение: 25 золота
- </div>
- <button class="full" onclick="mainMenu()">Назад</button>
- `);
-}
-
-function start(){
- let hero=heroes[heroIndex];
- let hp=hero.hp+save.health*10;
-
- p={
-  x:0,y:0,
-  hp,maxHp:hp,
-  damage:hero.damage*(1+save.damage*.05),
-  speed:hero.speed*(1+save.speed*.03),
-  level:1,xp:0,need:8,
-  cooldown:0,
-  rate:heroIndex===2?.32:.55,
-  inv:0,dash:0,dashTime:0,
-  dirX:1,dirY:0,
-  fire:0,fireTimer:0,
-  lightning:0,boltTimer:0,
-  blades:0,
-  magnet:100,
-  regen:0,
-  armor:0,
-  crit:.08,
-  multi:1
- };
-
- enemies=[];
- shots=[];
- gems=[];
- effects=[];
- keys={};
- joystick=null;
- moveX=moveY=0;
-
- time=0;
- kills=0;
- gold=0;
- spawnTimer=0;
- nextBoss=300;
- boss=null;
- altar={x:520,y:-420,used:false};
-
- state="playing";
- $("menu").classList.add("hidden");
- $("hud").classList.remove("hidden");
-
- notify("⚔️ Выживи и победи босса!");
- updateHUD();
-}
-
-function clock(t){
- return String(Math.floor(t/60)).padStart(2,"0")
- +":"+String(Math.floor(t%60)).padStart(2,"0");
-}
-
-function spawn(isBoss=false){
- let angle=rand(0,Math.PI*2);
- let radius=Math.hypot(W,H)*.65+100;
- let type=Math.floor(rand(0,Math.min(4,2+time/45)));
-
- const data=[
-  [26,48,9,"#79bc52",13],
-  [18,76,6,"#a674bf",11],
-  [72,35,15,"#d67b44",18],
-  [40,90,12,"#bd4554",14]
- ];
-
- if(isBoss)type=4;
-
- let [hp,speed,dmg,color,r]=isBoss?
- [1400+time*3,50,25,"#bd303a",34]:data[type];
-
- let d=difficulties[difficulty];
-
- hp*=d.hp*(1+time/300);
- dmg*=d.dmg*(1+time/700);
-
- let e={
-  x:p.x+Math.cos(angle)*radius,
-  y:p.y+Math.sin(angle)*radius,
-  hp,maxHp:hp,
-  speed:speed*(1+Math.min(.8,time/1000)),
-  dmg,color,r,type,
-  hit:0,bladeHit:0,
-  dead:false,
-  boss:isBoss
- };
-
- enemies.push(e);
-
- if(isBoss){
-  boss=e;
-  notify("👹 КОРОЛЬ ГОБЛИНОВ");
- }
-}
-
-function nearest(x=p.x,y=p.y,exclude=[]){
- let target=null;
- let best=600;
-
- for(let e of enemies){
-  if(e.dead||exclude.includes(e))continue;
-  let d=Math.hypot(e.x-x,e.y-y);
-  if(d<best){
-   best=d;
-   target=e;
-  }
- }
- return target;
-}
-
-function effect(x,y,color,size=12){
- effects.push({
-  x,y,color,size,life:.3,type:"circle"
+  r(25,12,3,15,"#322b30");
+  r(25,6,3,13,"#a8bdc7");
+  r(26,7,1,11,"#f1f7e4");
+  r(26,4,1,3,"#dbe4dc");
+  r(23,18,7,2,"#eac16d");
  });
 }
 
-function hit(e,damage){
- if(e.dead)return;
+// Скелет.
+sprite("skeleton",r=>{
+ r(10,22,3,7,"#8e8a79");
+ r(18,23,3,6,"#aaa58d");
 
- let critical=Math.random()<p.crit;
- damage*=critical?2:1;
+ r(11,14,10,10,"#28242d");
+ r(15,13,2,12,"#b7b39c");
 
- e.hp-=damage;
- e.hit=.09;
+ for(let i=0;i<3;i++)
+  r(11,15+i*3,10,1,"#c6c0a4");
 
- if(effects.length<160){
-  effects.push({
-   x:e.x,y:e.y-18,
-   life:.4,
-   color:critical?"#ffdc49":"#fff",
-   type:"text",
-   text:Math.round(damage)
-  });
- }
+ r(7,14,3,9,"#aca98e");
+ r(22,14,3,9,"#aaa28b");
 
- if(e.hp<=0){
-  e.dead=true;
-  kills++;
-  save.kills++;
+ r(9,5,14,10,"#24212a");
+ r(11,3,10,3,"#24212a");
 
-  let value=e.boss?100:e.type===2?5:2;
-  gold+=value*difficulties[difficulty].gold;
+ r(10,6,12,7,"#bab49d");
+ r(12,4,8,3,"#d5d0b3");
 
-  gems.push({
-   x:e.x,y:e.y,
-   value:e.boss?30:e.type===2?4:1
-  });
+ r(11,8,4,4,"#302735");
+ r(17,8,4,4,"#302735");
 
-  effect(e.x,e.y,e.color,e.r*2);
+ r(12,9,2,2,"#ef384a");
+ r(18,9,2,2,"#ef384a");
 
-  if(save.kills===1)achievement("first");
-  if(save.kills===100)achievement("hunter");
-  if(save.kills===1000)achievement("thousand");
+ r(13,13,6,3,"#938d78");
+ r(14,14,1,2,"#3a3434");
+ r(17,14,1,2,"#3a3434");
+});
 
-  if(e.boss){
-   boss=null;
-   achievement("clear"+difficulty);
-   if(!save.maps.includes(1))save.maps.push(1);
-   store();
-   victory();
+// Призрак.
+sprite("ghost",r=>{
+ r(10,6,12,19,"#62979c");
+ r(12,3,8,5,"#95c6c4");
+ r(8,10,16,12,"#86b9b9");
+ r(10,8,12,12,"#b4ded5");
+
+ r(8,20,4,7,"#689da6");
+ r(14,20,4,9,"#79adb2");
+ r(20,20,4,6,"#689da6");
+
+ r(11,11,4,5,"#173341");
+ r(17,11,4,5,"#173341");
+
+ r(12,12,2,2,"#72fafa");
+ r(18,12,2,2,"#72fafa");
+});
+
+// Мёртвое дерево.
+sprite("tree",r=>{
+ r(12,12,8,19,"#211d25");
+ r(13,8,5,20,"#483336");
+ r(14,5,2,20,"#65463a");
+ r(11,26,10,4,"#35282c");
+
+ r(7,13,7,3,"#443035");
+ r(5,8,3,8,"#503739");
+ r(3,7,5,2,"#664438");
+
+ r(17,9,8,3,"#382a30");
+ r(23,4,3,8,"#503739");
+ r(25,3,4,2,"#664438");
+
+ r(10,5,5,3,"#503739");
+ r(9,1,2,6,"#664438");
+ r(15,1,3,7,"#51363a");
+
+ r(17,19,7,3,"#3c2b2d");
+ r(22,16,3,6,"#563c38");
+
+ r(9,28,5,3,"#4c3b35");
+ r(18,28,6,3,"#3a3031");
+});
+
+// Надгробие.
+sprite("grave",r=>{
+ r(8,27,16,3,"#31343d");
+ r(10,13,12,15,"#32323e");
+ r(12,10,8,4,"#41434d");
+ r(11,14,10,12,"#5a6064");
+ r(12,11,8,4,"#686c6e");
+
+ r(15,15,2,9,"#343943");
+ r(13,17,6,2,"#343943");
+
+ r(11,24,4,3,"#465643");
+ r(18,25,4,2,"#3f513e");
+});
+
+// Факел.
+sprite("torch",r=>{
+ r(14,16,4,15,"#29212a");
+ r(15,17,2,13,"#80533c");
+ r(12,15,8,3,"#64606a");
+ r(13,10,6,6,"#c84527");
+ r(14,7,3,8,"#ff853d");
+ r(17,9,2,5,"#ff9f38");
+ r(15,11,2,5,"#ffe798");
+});
+
+let player={
+ x:0,y:0,hp:100,max:100,
+ xp:0,need:7,level:1,
+ speed:82,damage:18,
+ rate:.5,cool:0,
+ multi:1,magnet:45,
+ inv:0,dash:0,dashTime:0,
+ dx:1,dy:0
+};
+
+let enemies=[];
+let bullets=[];
+let gems=[];
+let particles=[];
+let lights=[];
+
+let score=0;
+let time=0;
+let animation=0;
+let spawnTimer=0;
+let state="menu";
+
+let best=0;
+
+try{
+ best=Number(localStorage.getItem("cb_dark_best"))||0;
+}catch(e){}
+
+let stick=null;
+let mx=0,my=0;
+let keys={};
+
+const X=x=>Math.round(W/2+x-player.x);
+const Y=y=>Math.round(H/2+(y-player.y)*.75);
+
+function rect(x,y,w,h,col){
+ c.fillStyle=col;
+ c.fillRect(Math.round(x),Math.round(y),w,h);
+}
+
+function shadow(x,y,r=8){
+ c.fillStyle="#04060b99";
+ c.beginPath();
+ c.ellipse(x,y,r,r*.4,0,0,Math.PI*2);
+ c.fill();
+}
+
+function light(x,y,r,color,power=1){
+ lights.push({x,y,r,color,power});
+}
+
+function drawSprite(name,x,y,alpha=1){
+ c.globalAlpha=alpha;
+ c.drawImage(sprites[name],
+  Math.round(x)-16,Math.round(y)-29
+ );
+ c.globalAlpha=1;
+}
+
+function drawGround(){
+ rect(0,0,W,H,"#263830");
+
+ let px=player.x;
+ let py=player.y;
+
+ for(let i=Math.floor((px-W)/32);
+ i<(px+W)/32+1;i++){
+
+  for(let j=Math.floor((py-H)/32);
+  j<(py+H)/32+1;j++){
+
+   let x=X(i*32),y=Y(j*32);
+
+   if(x<-35||y<-28||x>W||y>H)continue;
+
+   let v=hash(i,j);
+
+   rect(x,y,32,24,
+    v>.65?"#2c3c33":
+    v>.32?"#28392f":"#28372f"
+   );
+
+   for(let k=0;k<7;k++){
+    let gx=x+hash(i+k,j+1)*30;
+    let gy=y+hash(i,j+k+3)*22;
+
+    rect(gx,gy,2,1,"#3b4b38");
+
+    if(hash(i+k,j-k)>.5){
+     rect(gx+1,gy-2,1,2,"#42533b");
+    }
+   }
+
+   if(v<.25){
+    rect(x+5,y+8,6,3,"#303437");
+    rect(x+6,y+7,4,2,"#4a5150");
+   }
   }
  }
 }
 
-function shoot(target,fire=false){
- let angle=Math.atan2(target.y-p.y,target.x-p.x);
- let count=fire?p.fire:p.multi;
+function scenery(){
+ let objects=[];
 
- for(let i=0;i<count;i++){
-  let a=angle+(i-(count-1)/2)*.16;
-  let speed=fire?330:460;
+ for(let i=Math.floor((player.x-W)/65);
+ i<(player.x+W)/65+1;i++){
 
-  shots.push({
-   x:p.x,y:p.y,
-   vx:Math.cos(a)*speed,
-   vy:Math.sin(a)*speed,
-   damage:p.damage*(fire?1.3:1),
-   life:1.7,
-   fire,
-   color:fire?"#ff8f32":heroes[heroIndex].color
+  for(let j=Math.floor((player.y-H)/65);
+  j<(player.y+H)/65+1;j++){
+
+   let x=X(i*65+hash(i,j)*45);
+   let y=Y(j*65+hash(j,i+7)*45);
+
+   if(x<-40||x>W+40||y<-40||y>H+40)continue;
+
+   let v=hash(i+9,j-3);
+
+   let name=v<.38?"tree":
+    v<.56?"grave":
+    v<.68?"torch":null;
+
+   if(!name)continue;
+
+   objects.push({x,y,name});
+
+   if(name==="torch"){
+    light(x,y-18,
+     42+Math.sin(animation*9+i)*3,
+     "#ff853d",.95
+    );
+
+    if(Math.random()<.08){
+     particles.push({
+      x:player.x+x-W/2,
+      y:player.y+(y-H/2-18)/.75,
+      vx:random(-4,4),
+      vy:-15,
+      life:.55,
+      color:"#ffad54"
+     });
+    }
+   }
+  }
+ }
+
+ return objects;
+}
+
+function lighting(){
+ dc.globalCompositeOperation="source-over";
+
+ dc.clearRect(0,0,W,H);
+
+ dc.fillStyle="rgba(5,7,17,0.76)";
+ dc.fillRect(0,0,W,H);
+
+ dc.globalCompositeOperation="destination-out";
+
+ for(let l of lights){
+  let g=dc.createRadialGradient(
+   l.x,l.y,0,l.x,l.y,l.r
+  );
+
+  g.addColorStop(0,
+   "rgba(0,0,0,"+l.power+")"
+  );
+
+  g.addColorStop(1,"rgba(0,0,0,0)");
+
+  dc.fillStyle=g;
+  dc.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
+ }
+
+ c.drawImage(dark,0,0);
+
+ c.globalCompositeOperation="lighter";
+
+ for(let l of lights){
+  let g=c.createRadialGradient(
+   l.x,l.y,0,l.x,l.y,l.r
+  );
+
+  g.addColorStop(0,l.color+"33");
+  g.addColorStop(1,l.color+"00");
+
+  c.fillStyle=g;
+  c.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
+ }
+
+ c.globalCompositeOperation="source-over";
+}
+
+function burst(x,y,color,n=7){
+ for(let i=0;i<n;i++){
+  particles.push({
+   x,y,
+   vx:random(-32,32),
+   vy:random(-40,15),
+   life:random(.15,.55),
+   color
   });
  }
 }
 
-function lightning(){
- let source=p;
- let used=[];
+function spawnEnemy(){
+ let a=random(0,Math.PI*2);
+ let radius=Math.hypot(W,H)*.75+30;
+ let ghost=Math.random()<.28;
 
- for(let i=0;i<2+p.lightning;i++){
-  let e=nearest(source.x,source.y,used);
-  if(!e)break;
-
-  if(distance(source,e)>350&&used.length)break;
-
-  effects.push({
-   x:source.x,y:source.y,
-   x2:e.x,y2:e.y,
-   type:"bolt",life:.18,color:"#86e6ff"
-  });
-
-  hit(e,p.damage*.9);
-  used.push(e);
-  source=e;
- }
+ enemies.push({
+  x:player.x+Math.cos(a)*radius,
+  y:player.y+Math.sin(a)*radius,
+  ghost,
+  hp:(ghost?19:30)*(1+time/180),
+  speed:(ghost?32:21)+Math.min(25,time/20),
+  hit:0,
+  dead:false
+ });
 }
 
-function dash(){
- if(state!=="playing"||p.dash>0)return;
- p.dash=3;
- p.dashTime=.18;
- p.inv=.32;
- effect(p.x,p.y,"#80deff",50);
-}
-
-function levelUp(){
- state="level";
- release();
-
- const options=[
-  ["⚔️ Мощь","+18% урона",()=>p.damage*=1.18],
-  ["❤️ Живучесть","+25 здоровья",()=>{
-   p.maxHp+=25;p.hp+=25;
-  }],
-  ["💨 Ловкость","+10% скорости",()=>p.speed*=1.1],
-  ["🧲 Магнит","+40 радиуса сбора",()=>p.magnet+=40],
-  ["💚 Регенерация","+0.6 HP в секунду",()=>p.regen+=.6],
-  ["🔥 Огненные сферы","+1 огненный снаряд",()=>p.fire++],
-  ["⚡ Цепная молния","+1 уровень молнии",()=>p.lightning++],
-  ["🌀 Клинки","+1 вращающийся клинок",()=>p.blades++],
-  ["🏹 Мультивыстрел","+1 снаряд",()=>p.multi++],
-  ["🎯 Точность","+8% критического шанса",()=>p.crit+=.08],
-  ["🛡️ Броня","−8% входящего урона",()=>p.armor+=.08],
-  ["⏩ Скорострельность","Быстрее на 12%",()=>p.rate*=.88]
- ];
-
- const available=options.filter((o,i)=>
-  !(i===5&&p.fire>=6)&&
-  !(i===6&&p.lightning>=6)&&
-  !(i===7&&p.blades>=8)&&
-  !(i===8&&p.multi>=6)&&
-  !(i===9&&p.crit>=.8)&&
-  !(i===10&&p.armor>=.56)&&
-  !(i===11&&p.rate<=.12)&&
-  !(i===2&&p.speed>=330)
- );
-
- let choices=[];
-
- while(choices.length<3){
-  let i=Math.floor(Math.random()*available.length);
-  choices.push(available.splice(i,1)[0]);
- }
-
- window.chooseUpgrade=i=>{
-  if(state!=="level")return;
-  choices[i][2]();
-  p.crit=Math.min(.8,p.crit);
-  p.armor=Math.min(.6,p.armor);
-  state="playing";
-  $("menu").classList.add("hidden");
- };
-
- panel(`
- <h2>✨ Новый уровень!</h2>
- <div class="gold">Уровень ${p.level}</div>
- <div class="info">Выбери одно улучшение</div>
-
- ${choices.map((o,i)=>`
- <button class="card" onclick="chooseUpgrade(${i})">
- ${o[0]}
- <small>${o[1]}</small>
- </button>
- `).join("")}
- `);
+function dist(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
 }
 
 function update(dt){
- if(state!=="playing")return;
+ if(state!=="play")return;
+
+ let p=player;
 
  time+=dt;
 
- let dx=moveX+(keys.KeyD||keys.ArrowRight?1:0)
- -(keys.KeyA||keys.ArrowLeft?1:0);
+ let dx=mx+
+  (keys.KeyD||keys.ArrowRight?1:0)-
+  (keys.KeyA||keys.ArrowLeft?1:0);
 
- let dy=moveY+(keys.KeyS||keys.ArrowDown?1:0)
- -(keys.KeyW||keys.ArrowUp?1:0);
+ let dy=my+
+  (keys.KeyS||keys.ArrowDown?1:0)-
+  (keys.KeyW||keys.ArrowUp?1:0);
 
  let length=Math.hypot(dx,dy);
 
  if(length>.05){
-  p.dirX=dx/length;
-  p.dirY=dy/length;
+  p.dx=dx/length;
+  p.dy=dy/length;
  }
 
  if(length>1){
-  dx/=length;dy/=length;
+  dx/=length;
+  dy/=length;
  }
 
  p.inv-=dt;
@@ -838,647 +622,488 @@ function update(dt){
  p.dashTime-=dt;
 
  if(p.dashTime>0){
-  dx=p.dirX*4;
-  dy=p.dirY*4;
+  dx=p.dx*4;
+  dy=p.dy*4;
+
+  burst(p.x,p.y,"#88cada",1);
  }
 
  p.x+=dx*p.speed*dt;
  p.y+=dy*p.speed*dt;
 
- p.hp=Math.min(p.maxHp,p.hp+p.regen*dt);
-
  spawnTimer-=dt;
 
- if(spawnTimer<=0&&enemies.length<180){
-  spawn();
-  spawnTimer=Math.max(.12,.65-time*.0016);
+ if(spawnTimer<=0&&enemies.length<100){
+  spawnEnemy();
+  spawnTimer=Math.max(.2,.9-time*.003);
  }
 
- if(time>=nextBoss&&!boss){
-  spawn(true);
-  nextBoss+=300;
- }
-
- p.cooldown-=dt;
- p.fireTimer-=dt;
- p.boltTimer-=dt;
-
- let target=nearest();
-
- if(target&&p.cooldown<=0){
-  shoot(target);
-  p.cooldown=p.rate;
- }
-
- if(target&&p.fire&&p.fireTimer<=0){
-  shoot(target,true);
-  p.fireTimer=1.7;
- }
-
- if(target&&p.lightning&&p.boltTimer<=0){
-  lightning();
-  p.boltTimer=2.3;
- }
-
- if(state!=="playing")return;
+ let target=null;
+ let closest=230;
 
  for(let e of enemies){
-  if(e.dead)continue;
-
-  let x=p.x-e.x;
-  let y=p.y-e.y;
-  let d=Math.hypot(x,y)||1;
+  let d=dist(e,p)||.01;
 
   e.hit-=dt;
-  e.bladeHit-=dt;
 
-  if(d>e.r+10){
-   e.x+=x/d*e.speed*dt;
-   e.y+=y/d*e.speed*dt;
+  if(d<closest){
+   closest=d;
+   target=e;
   }
 
-  if(d<e.r+16&&p.inv<=0){
-   p.hp-=e.dmg*(1-p.armor);
-   p.inv=.55;
-   effect(p.x,p.y,"#ff5656",25);
+  if(d>11){
+   e.x+=(p.x-e.x)/d*e.speed*dt;
+   e.y+=(p.y-e.y)/d*e.speed*dt;
   }
 
-  if(p.blades&&e.bladeHit<=0){
-   for(let i=0;i<p.blades;i++){
-    let a=time*3+i*Math.PI*2/p.blades;
-    let bx=p.x+Math.cos(a)*78;
-    let by=p.y+Math.sin(a)*78;
+  if(d<13&&p.inv<=0){
+   p.hp-=9+Math.floor(time/120);
+   p.inv=.7;
 
-    if(Math.hypot(e.x-bx,e.y-by)<e.r+12){
-     hit(e,p.damage*1.3);
-     e.bladeHit=.28;
-     break;
-    }
-   }
+   burst(p.x,p.y,"#b83242",10);
   }
 
-  if(d>Math.hypot(W,H)*1.4+400&&!e.boss){
-   e.dead=true;
-  }
+  if(d>Math.hypot(W,H)*2+200)e.dead=true;
  }
 
- if(state!=="playing")return;
+ p.cool-=dt;
 
- for(let s of shots){
-  s.x+=s.vx*dt;
-  s.y+=s.vy*dt;
-  s.life-=dt;
+ if(target&&p.cool<=0){
+  let angle=Math.atan2(
+   target.y-p.y,target.x-p.x
+  );
+
+  for(let i=0;i<p.multi;i++){
+   let a=angle+(i-(p.multi-1)/2)*.15;
+
+   bullets.push({
+    x:p.x,y:p.y,
+    vx:Math.cos(a)*210,
+    vy:Math.sin(a)*210,
+    life:1.4
+   });
+  }
+
+  p.cool=p.rate;
+ }
+
+ for(let b of bullets){
+  b.x+=b.vx*dt;
+  b.y+=b.vy*dt;
+  b.life-=dt;
 
   for(let e of enemies){
    if(e.dead)continue;
 
-   if(distance(s,e)<e.r+7){
-    hit(e,s.damage);
-    s.life=0;
+   if(dist(b,e)<11){
+    e.hp-=p.damage;
+    e.hit=.1;
+    b.life=0;
 
-    if(s.fire){
-     effect(s.x,s.y,"#ff8f32",50);
+    burst(e.x,e.y,"#ffac58",4);
 
-     for(let other of enemies){
-      if(other!==e&&distance(s,other)<55){
-       hit(other,s.damage*.5);
-      }
-     }
+    if(e.hp<=0){
+     e.dead=true;
+     score++;
+
+     gems.push({x:e.x,y:e.y});
+
+     burst(e.x,e.y,
+      e.ghost?"#62d9ed":"#b8ad98",10
+     );
     }
+
     break;
    }
   }
  }
 
- if(state!=="playing")return;
-
  for(let g of gems){
-  let d=distance(p,g);
+  let d=dist(p,g);
 
   if(d<p.magnet){
-   let f=Math.min(1,dt*10);
+   let f=Math.min(1,dt*9);
    g.x+=(p.x-g.x)*f;
    g.y+=(p.y-g.y)*f;
   }
 
-  if(d<20){
-   p.xp+=g.value;
+  if(d<10){
    g.used=true;
+   p.xp++;
+
+   burst(g.x,g.y,"#62d9ed",3);
   }
  }
 
- gems=gems.filter(g=>!g.used&&distance(g,p)<2000);
-
- if(gems.length>600)gems.splice(0,gems.length-600);
-
+ bullets=bullets.filter(b=>b.life>0);
  enemies=enemies.filter(e=>!e.dead);
- shots=shots.filter(s=>s.life>0);
+ gems=gems.filter(g=>!g.used&&dist(g,p)<700);
 
- effects.forEach(f=>f.life-=dt);
- effects=effects.filter(f=>f.life>0);
-
- if(!altar.used&&distance(p,altar)<55){
-  altar.used=true;
-  gold+=100;
-  p.hp=p.maxHp;
-  p.damage*=1.15;
-  achievement("secret");
-  effect(altar.x,altar.y,"#f4cbff",90);
- }
+ if(gems.length>200)gems.shift();
 
  if(p.hp<=0){
-  finish(false);
+  gameOver();
   return;
  }
 
  if(p.xp>=p.need){
   p.xp-=p.need;
-  p.need=Math.floor(p.need*1.12)+3;
   p.level++;
-
-  if(p.level>=10)achievement("level");
-
+  p.need+=3;
   levelUp();
  }
 
- updateHUD();
-}
+ $("health").style.width=
+  Math.max(0,p.hp/p.max*100)+"%";
 
-function updateHUD(){
- $("hp").style.width=
- clamp(p.hp/p.maxHp*100,0,100)+"%";
-
- $("xp").style.width=
- clamp(p.xp/p.need*100,0,100)+"%";
+ $("experience").style.width=
+  Math.min(100,p.xp/p.need*100)+"%";
 
  $("stats").textContent=
- "LV "+p.level+
- "  ❤️ "+Math.max(0,Math.ceil(p.hp))+
- "  💀 "+kills+
- "  🪙 "+Math.floor(gold);
+  "Ур."+p.level+
+  "  HP "+Math.ceil(p.hp)+
+  "  ☠ "+score;
 
- $("timer").textContent=clock(time);
+ $("time").textContent=
+  String(Math.floor(time/60)).padStart(2,"0")+
+  ":"+
+  String(Math.floor(time%60)).padStart(2,"0");
 
- $("dashText").textContent=
- p.dash>0?p.dash.toFixed(1):"РЫВОК";
+ $("dash").textContent=
+  p.dash>0?p.dash.toFixed(1):"РЫВОК";
 
  $("dash").style.opacity=p.dash>0?.45:1;
-
- $("weapons").textContent=
- heroes[heroIndex].icon+" ×"+p.multi+
- "   🔥 "+p.fire+
- "   ⚡ "+p.lightning+
- "   🌀 "+p.blades;
-
- $("bossbar").textContent=
- boss&&!boss.dead?
- "👹 БОСС "+Math.ceil(boss.hp/boss.maxHp*100)+"%":"";
 }
 
-function victory(){
- state="victory";
- release();
+function render(){
+ lights=[];
 
- panel(`
- <h2>🏆 ПОБЕДА!</h2>
- <div class="gold">Босс повержен</div>
- <div class="info">
- Сложность: ${difficulties[difficulty].name}<br>
- Время: ${clock(time)}<br>
- Убийств: ${kills}<br>
- 🪙 ${Math.floor(gold)} золота<br><br>
- 🌙 Тёмный лес доступен!
- </div>
+ drawGround();
 
- <button class="full green" onclick="resume()">
- ♾️ Продолжить
- </button>
+ let objects=scenery();
 
- <button class="full" onclick="finish(true)">
- Забрать всю добычу
- </button>
+ light(W/2,H/2-10,90,"#ffe8bd",.95);
+
+ for(let g of gems){
+  let x=X(g.x),y=Y(g.y);
+
+  rect(x-2,y-4,4,5,"#277e9e");
+  rect(x-1,y-5,2,4,"#83ffff");
+
+  if(lights.length<35){
+   light(x,y-3,12,"#62d9ed",.6);
+  }
+ }
+
+ for(let e of enemies){
+  let x=X(e.x),y=Y(e.y);
+
+  if(x<-20||x>W+20||y<-20||y>H+40)continue;
+
+  objects.push({
+   x,y,
+   name:e.ghost?"ghost":"skeleton",
+   enemy:e
+  });
+ }
+
+ objects.push({
+  x:W/2,y:H/2,
+  name:"hero"+Math.floor(animation*6)%2,
+  hero:true
+ });
+
+ objects.sort((a,b)=>a.y-b.y);
+
+ for(let o of objects){
+  let alpha=1;
+
+  if(o.enemy){
+   if(o.enemy.ghost){
+    alpha=.57+.1*Math.sin(animation*4);
+
+    light(o.x,o.y-14,16,"#62d9ed",.35);
+   }
+
+   if(o.enemy.hit>0)alpha=.35;
+  }
+
+  if(o.name==="tree"&&
+   Math.abs(o.x-W/2)<15&&
+   o.y>H/2&&o.y-H/2<30){
+   alpha=.38;
+  }
+
+  if(o.hero&&player.inv>0){
+   alpha=.6+.2*Math.sin(animation*35);
+  }
+
+  shadow(o.x,o.y,o.name==="tree"?11:8);
+
+  drawSprite(o.name,o.x,o.y,alpha);
+ }
+
+ for(let b of bullets){
+  let x=X(b.x),y=Y(b.y)-13;
+
+  rect(x-2,y-2,5,5,"#ff7138");
+  rect(x-1,y-1,3,3,"#ffe39a");
+
+  light(x,y,25,"#ff853d",.9);
+ }
+
+ for(let f of particles){
+  c.globalAlpha=Math.min(1,f.life*3);
+
+  rect(X(f.x),Y(f.y),2,2,f.color);
+ }
+
+ c.globalAlpha=1;
+
+ lighting();
+
+ // Полупрозрачный движущийся туман.
+ for(let i=0;i<6;i++){
+  let x=(i*97+animation*4)% (W+160)-80;
+  let y=(i*57+Math.sin(animation*.2+i)*15)%H;
+
+  let g=c.createRadialGradient(x,y,0,x,y,75);
+  g.addColorStop(0,"#a9c3cd12");
+  g.addColorStop(1,"#a9c3cd00");
+
+  c.fillStyle=g;
+  c.fillRect(x-75,y-75,150,150);
+ }
+
+ if(stick){
+  let x=stick.x*W/innerWidth;
+  let y=stick.y*H/innerHeight;
+
+  c.fillStyle="#ffffff22";
+  c.beginPath();
+  c.arc(x,y,25,0,Math.PI*2);
+  c.fill();
+
+  c.fillStyle="#cedee688";
+  c.beginPath();
+  c.arc(x+mx*19,y+my*19,10,0,Math.PI*2);
+  c.fill();
+ }
+}
+
+function show(html){
+ $("panel").innerHTML=html;
+ $("menu").classList.remove("hidden");
+}
+
+function release(){
+ stick=null;
+ mx=my=0;
+ keys={};
+}
+
+function menu(){
+ state="menu";
+
+ show(`
+ <h1>CHAOSBOUND</h1>
+ <p>ЛЕС ПРОКЛЯТЫХ</p>
+
+ <p>
+ Dark Fantasy Edition<br>
+ ALPHA 0.2
+ </p>
+
+ <button onclick="start()">⚔ НАЧАТЬ ЗАБЕГ</button>
+
+ <p>
+ Рекорд убийств: ${best}<br><br>
+ Перемещение — пальцем по экрану.<br>
+ Атаки автоматические.<br>
+ Собирай голубые души.
+ </p>
  `);
 }
 
-function finish(win){
- if(state==="over")return;
+function start(){
+ player={
+  x:0,y:0,hp:100,max:100,
+  xp:0,need:7,level:1,
+  speed:82,damage:18,
+  rate:.5,cool:0,
+  multi:1,magnet:45,
+  inv:0,dash:0,dashTime:0,
+  dx:1,dy:0
+ };
 
+ enemies=[];
+ bullets=[];
+ gems=[];
+ particles=[];
+ score=0;
+ time=0;
+ spawnTimer=0;
+
+ release();
+ state="play";
+ $("menu").classList.add("hidden");
+}
+
+function levelUp(){
+ state="level";
+ release();
+
+ let p=player;
+
+ const options=[
+  ["КРОВАВАЯ СИЛА","+25% урона",
+   ()=>p.damage*=1.25],
+
+  ["СЕРДЦЕ ВОИНА","+25 здоровья",
+   ()=>{p.max+=25;p.hp+=25;}],
+
+  ["ТЕНЕВОЙ ШАГ","+12% скорости",
+   ()=>p.speed*=1.12],
+
+  ["ПОЖИРАТЕЛЬ ДУШ","+25 радиуса сбора",
+   ()=>p.magnet+=25],
+
+  ["ОГНЕННЫЙ ЗАЛП","+1 снаряд",
+   ()=>p.multi++],
+
+  ["ЯРОСТЬ","Атака быстрее на 15%",
+   ()=>p.rate*=.85],
+
+  ["ИСЦЕЛЕНИЕ","Восстановить 50 HP",
+   ()=>p.hp=Math.min(p.max,p.hp+50)]
+ ];
+
+ let available=options.filter((o,i)=>
+  !(i===4&&p.multi>=7)&&
+  !(i===5&&p.rate<=.1)&&
+  !(i===2&&p.speed>=160)&&
+  !(i===6&&p.hp>=p.max)
+ );
+
+ let choices=[];
+
+ for(let i=0;i<3;i++){
+  let index=Math.floor(Math.random()*available.length);
+  choices.push(available.splice(index,1)[0]);
+ }
+
+ window.choose=i=>{
+  if(state!=="level")return;
+
+  choices[i][2]();
+
+  state="play";
+  $("menu").classList.add("hidden");
+ };
+
+ show(`
+ <h2>УРОВЕНЬ ${p.level}</h2>
+ <p>Выбери благословение</p>
+
+ ${choices.map((o,i)=>`
+ <button onclick="choose(${i})">
+ ${o[0]}
+ <small>${o[1]}</small>
+ </button>
+ `).join("")}
+ `);
+}
+
+function gameOver(){
  state="over";
+
  release();
 
- let earned=Math.floor(gold*(win?1:.7));
+ best=Math.max(best,score);
 
- save.gold+=earned;
- save.best=Math.max(save.best,Math.floor(time));
+ try{
+  localStorage.setItem("cb_dark_best",best);
+ }catch(e){}
 
- if(save.gold>=1000)achievement("rich");
+ show(`
+ <h2>ТЫ ПАЛ</h2>
+ <p>
+ Убито: ${score}<br>
+ Уровень: ${player.level}<br>
+ Время: ${Math.floor(time)} сек.<br>
+ Рекорд: ${best}
+ </p>
 
- store();
-
- panel(`
- <h2>${win?"🏆 Победа":"💀 Герой пал"}</h2>
- <div class="info">
- ⏱ ${clock(time)}<br>
- 💀 Уничтожено: ${kills}<br>
- ⭐ Уровень: ${p.level}
- </div>
-
- <div class="gold">+${earned} золота</div>
-
- ${win?"":`
- <div style="color:#ff8888;margin:12px">
- Потеряно: ${Math.floor(gold)-earned} золота
- </div>`}
-
- <button class="full green" onclick="start()">
- ЕЩЁ РАЗ
- </button>
-
- <button class="full" onclick="mainMenu()">
- В поселение
- </button>
+ <button onclick="start()">ВОЗРОДИТЬСЯ</button>
+ <button onclick="menu()">В МЕНЮ</button>
  `);
 }
 
-function pauseGame(){
- if(state!=="playing")return;
+function pause(){
+ if(state!=="play")return;
 
  state="pause";
  release();
 
- panel(`
- <h2>Ⅱ Пауза</h2>
- <div class="info">
- ${clock(time)} · Уровень ${p.level}
- </div>
-
- <button class="full green" onclick="resume()">
- Продолжить
- </button>
-
- <button class="full" onclick="finish(false)">
- Завершить забег (−30%)
- </button>
+ show(`
+ <h2>ПАУЗА</h2>
+ <button onclick="resume()">ПРОДОЛЖИТЬ</button>
+ <button onclick="menu()">В МЕНЮ</button>
  `);
 }
 
 function resume(){
- state="playing";
+ state="play";
  $("menu").classList.add("hidden");
 }
 
-function circle(x,y,r,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.arc(x,y,r,0,Math.PI*2);
- ctx.fill();
-}
+function dash(){
+ if(state!=="play"||player.dash>0)return;
 
-function ellipse(x,y,a,b,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.ellipse(x,y,a,b,0,0,Math.PI*2);
- ctx.fill();
-}
+ player.dash=3;
+ player.inv=.35;
+ player.dashTime=.16;
 
-function line(x,y,x2,y2,color,w=2){
- ctx.strokeStyle=color;
- ctx.lineWidth=w;
- ctx.lineCap="round";
- ctx.beginPath();
- ctx.moveTo(x,y);
- ctx.lineTo(x2,y2);
- ctx.stroke();
-}
-
-function sx(x){
- return W/2+x-(p?p.x:0);
-}
-
-function sy(y){
- return H/2+(y-(p?p.y:0))*.72;
-}
-
-function hash(x,y){
- let n=Math.sin(x*127.1+y*311.7)*43758.5453;
- return n-Math.floor(n);
-}
-
-function ground(){
- ctx.fillStyle=mapIndex?"#263f42":"#456b40";
- ctx.fillRect(0,0,W,H);
-
- let px=p?p.x:0;
- let py=p?p.y:0;
-
- for(let i=Math.floor((px-W/2)/90)-2;
- i<(px+W/2)/90+2;i++){
-
-  for(let j=Math.floor((py-H/.72/2)/90)-2;
-  j<(py+H/.72/2)/90+2;j++){
-
-   let x=sx(i*90);
-   let y=sy(j*90);
-   let v=hash(i,j);
-
-   ctx.fillStyle=v>.5?"#ffffff05":"#00000006";
-   ctx.fillRect(x,y,90,65);
-
-   let gx=x+hash(i+4,j)*75;
-   let gy=y+hash(i,j+5)*55;
-
-   if(v>.84){
-    ellipse(gx,gy,12,6,"#253c3188");
-    ellipse(gx,gy-4,10,7,"#7b8980");
-    ellipse(gx-2,gy-7,7,4,"#a0ab92");
-   }else{
-    for(let k=-1;k<=1;k++){
-     line(gx,gy,gx+k*5,gy-6-v*5,
-     mapIndex?"#3f6963":"#70944c",2);
-    }
-   }
-
-   if(v<.08){
-    circle(gx+15,gy,3,"#f4d68a");
-    circle(gx+17,gy-2,2,"#fff3ca");
-   }
-  }
- }
-}
-
-function trees(){
- let px=p?p.x:0;
- let py=p?p.y:0;
-
- for(let i=Math.floor((px-W/2)/220)-1;
- i<(px+W/2)/220+1;i++){
-
-  for(let j=Math.floor((py-H)/220)-1;
-  j<(py+H)/220+1;j++){
-
-   if(hash(i,j)<.42)continue;
-
-   let x=sx(i*220+hash(j,i)*110);
-   let y=sy(j*220+hash(i+1,j)*100);
-
-   if(y<-80||y>H+100)continue;
-
-   ellipse(x,y,30,12,"#10291e66");
-
-   ctx.fillStyle="#583d2a";
-   ctx.fillRect(x-7,y-43,14,43);
-
-   const color=mapIndex?"#244d45":"#2b673c";
-
-   circle(x,y-49,29,"#193d2b");
-   circle(x-17,y-42,21,color);
-   circle(x+15,y-46,23,color);
-   circle(x,y-63,25,color);
-   circle(x-6,y-68,16,mapIndex?"#386558":"#44864a");
-  }
- }
-}
-
-function drawHero(){
- let x=W/2,y=H/2;
- let color=heroes[heroIndex].color;
- let bob=Math.sin(time*8)*2;
-
- ctx.save();
- ctx.translate(x,y+bob);
-
- ellipse(0,15,22,8,"#10221988");
-
- if(p&&p.inv>0)ctx.globalAlpha=.65;
-
- line(-7,3,-9,14,"#382b29",8);
- line(7,3,9,14,"#382b29",8);
-
- circle(0,-4,17,"#25212b");
- circle(0,-5,14,color);
-
- circle(-14,-7,8,"#393441");
- circle(14,-7,8,"#393441");
- circle(-14,-9,6,"#c5aa74");
- circle(14,-9,6,"#c5aa74");
-
- circle(0,-20,15,"#32212b");
- circle(0,-20,12,"#edaa72");
-
- if(heroIndex===0){
-  ellipse(0,-27,16,10,"#738395");
-  line(-12,-29,-18,-39,"#f6dcaa",5);
-  line(12,-29,18,-39,"#f6dcaa",5);
-  ellipse(0,-12,11,8,"#843f29");
-
-  line(15,5,25,-25,"#784e30",5);
-  ellipse(26,-26,10,8,"#d5e0e0");
-
- }else if(heroIndex===1){
-  ctx.fillStyle="#6542a0";
-  ctx.beginPath();
-  ctx.moveTo(-18,-24);
-  ctx.lineTo(3,-48);
-  ctx.lineTo(17,-24);
-  ctx.fill();
-
-  ellipse(0,-24,21,5,"#9261d3");
-  line(20,8,20,-27,"#9b6845",4);
-  circle(20,-29,7,"#88edff");
-
- }else{
-  ellipse(0,-27,15,9,"#347548");
-  line(20,-24,24,-6,"#d5ad62",4);
-  line(24,-6,20,9,"#d5ad62",4);
-  line(20,-24,20,9,"#fff1c1",1);
- }
-
- circle(-5,-20,2.5,"#211d2a");
- circle(5,-20,2.5,"#211d2a");
-
- ctx.restore();
-}
-
-function drawEnemy(e){
- let x=sx(e.x),y=sy(e.y);
- let r=e.r;
-
- if(x<-70||x>W+70||y<-80||y>H+80)return;
-
- let bob=Math.sin(time*6+e.x)*2;
-
- ellipse(x,y+6,r,r*.4,"#11211688");
-
- y-=r*.55+bob;
-
- circle(x,y,r+2,"#25312b");
- circle(x,y,r,e.hit>0?"#ffffff":e.color);
-
- if(e.type===1){
-  ellipse(x-r,y-5,r*.8,5,"#654179");
-  ellipse(x+r,y-5,r*.8,5,"#654179");
- }
-
- if(e.type>=2){
-  line(x-r*.6,y-r*.7,x-r,y-r*1.3,"#ebcf94",4);
-  line(x+r*.6,y-r*.7,x+r,y-r*1.3,"#ebcf94",4);
- }
-
- circle(x-r*.35,y-2,r*.2,"#fff");
- circle(x+r*.35,y-2,r*.2,"#fff");
-
- circle(x-r*.35,y-2,r*.1,"#26202c");
- circle(x+r*.35,y-2,r*.1,"#26202c");
-
- line(x-4,y+r*.4,x+4,y+r*.4,"#4c2530",2);
-
- if(e.boss){
-  ctx.font="32px Arial";
-  ctx.textAlign="center";
-  ctx.fillText("👑",x,y-r+4);
- }
-
- if(e.hp<e.maxHp){
-  ctx.fillStyle="#321c21";
-  ctx.fillRect(x-r,y-r-10,r*2,4);
-  ctx.fillStyle="#ff6868";
-  ctx.fillRect(x-r,y-r-10,r*2*e.hp/e.maxHp,4);
- }
-}
-
-function render(){
- ground();
- trees();
-
- if(!p||state==="menu"){
-  drawHero();
-  return;
- }
-
- if(altar&&!altar.used){
-  let x=sx(altar.x),y=sy(altar.y);
-
-  ellipse(x,y,40,22,"#b98aff44");
-
-  for(let i=0;i<6;i++){
-   let a=i*Math.PI/3;
-   ellipse(x+Math.cos(a)*32,
-   y+Math.sin(a)*17,7,13,"#9793b7");
-  }
-
-  circle(x,y-20,10+Math.sin(time*3)*2,"#db92ff");
- }
-
- for(let g of gems){
-  let x=sx(g.x),y=sy(g.y);
-
-  circle(x,y,6,"#1f6391");
-  circle(x,y-2,4,"#51dcff");
-  circle(x-1,y-3,1.5,"#fff");
- }
-
- for(let e of enemies){
-  if(!e.dead)drawEnemy(e);
- }
-
- for(let s of shots){
-  let x=sx(s.x),y=sy(s.y)-10;
-
-  circle(x,y,s.fire?8:5,s.color);
-  circle(x,y,3,"#fff5c9");
- }
-
- for(let i=0;i<p.blades;i++){
-  let a=time*3+i*Math.PI*2/p.blades;
-  let x=W/2+Math.cos(a)*78;
-  let y=H/2+Math.sin(a)*56;
-
-  line(x-8,y+8,x+8,y-8,"#dcefff",6);
-  line(x-8,y+2,x-2,y+8,"#e4b661",4);
- }
-
- drawHero();
-
- for(let f of effects){
-  ctx.globalAlpha=Math.min(1,f.life*4);
-
-  let x=sx(f.x);
-  let y=sy(f.y);
-
-  if(f.type==="circle"){
-   ctx.strokeStyle=f.color;
-   ctx.lineWidth=3;
-   ctx.beginPath();
-   ctx.arc(x,y,f.size*(1-f.life/.4),0,Math.PI*2);
-   ctx.stroke();
-  }
-
-  if(f.type==="text"){
-   ctx.fillStyle=f.color;
-   ctx.font="bold 14px Arial";
-   ctx.textAlign="center";
-   ctx.fillText(f.text,x,y-30+f.life*50);
-  }
-
-  if(f.type==="bolt"){
-   line(x,y,sx(f.x2),sy(f.y2),f.color,4);
-  }
-
-  ctx.globalAlpha=1;
- }
-
- if(joystick){
-  circle(joystick.x,joystick.y,56,"#ffffff25");
-
-  circle(joystick.x+moveX*44,
-  joystick.y+moveY*44,24,"#d3ebff88");
- }
-}
-
-function release(){
- joystick=null;
- moveX=0;
- moveY=0;
- keys={};
+ burst(player.x,player.y,"#8eb9d5",15);
 }
 
 canvas.addEventListener("pointerdown",e=>{
- if(state!=="playing"||joystick)return;
+ if(state!=="play"||stick)return;
 
- joystick={
-  x:e.clientX,y:e.clientY,id:e.pointerId
+ stick={
+  x:e.clientX,
+  y:e.clientY,
+  id:e.pointerId
  };
 
  canvas.setPointerCapture(e.pointerId);
 });
 
 canvas.addEventListener("pointermove",e=>{
- if(!joystick||joystick.id!==e.pointerId)return;
+ if(!stick||stick.id!==e.pointerId)return;
 
- let x=e.clientX-joystick.x;
- let y=e.clientY-joystick.y;
- let d=Math.max(45,Math.hypot(x,y));
+ let x=e.clientX-stick.x;
+ let y=e.clientY-stick.y;
+ let d=Math.max(38,Math.hypot(x,y));
 
- moveX=x/d;
- moveY=y/d;
+ mx=x/d;
+ my=y/d;
 });
 
-function pointerEnd(e){
- if(joystick&&joystick.id===e.pointerId){
-  release();
- }
+function endPointer(e){
+ if(stick&&stick.id===e.pointerId)release();
 }
 
-canvas.addEventListener("pointerup",pointerEnd);
-canvas.addEventListener("pointercancel",pointerEnd);
-canvas.addEventListener("lostpointercapture",pointerEnd);
+canvas.addEventListener("pointerup",endPointer);
+canvas.addEventListener("pointercancel",endPointer);
+canvas.addEventListener("lostpointercapture",endPointer);
 
 $("dash").addEventListener("pointerdown",e=>{
  e.preventDefault();
  dash();
 });
 
-$("pause").onclick=pauseGame;
+$("pause").onclick=pause;
 
 addEventListener("keydown",e=>{
  keys[e.code]=true;
@@ -1490,7 +1115,7 @@ addEventListener("keydown",e=>{
 
  if(e.code==="Escape"&&!e.repeat){
   if(state==="pause")resume();
-  else pauseGame();
+  else pause();
  }
 });
 
@@ -1499,13 +1124,8 @@ addEventListener("keyup",e=>{
 });
 
 document.addEventListener("visibilitychange",()=>{
- if(document.hidden){
-  pauseGame();
-  store();
- }
+ if(document.hidden)pause();
 });
-
-addEventListener("blur",pauseGame);
 
 let last=performance.now();
 
@@ -1513,13 +1133,30 @@ function loop(now){
  let dt=Math.min(.04,(now-last)/1000);
  last=now;
 
+ if(state==="play"||state==="menu"){
+  animation+=dt;
+ }
+
  update(dt);
+
+ for(let f of particles){
+  f.x+=f.vx*dt;
+  f.y+=f.vy*dt;
+  f.life-=dt;
+ }
+
+ particles=particles.filter(f=>f.life>0);
+
+ if(particles.length>250){
+  particles.splice(0,particles.length-250);
+ }
+
  render();
 
  requestAnimationFrame(loop);
 }
 
-mainMenu();
+menu();
 requestAnimationFrame(loop);
 </script>
 </body>
