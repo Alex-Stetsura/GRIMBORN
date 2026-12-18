@@ -903,7 +903,27 @@ const X=x=>Math.round(W/2+x-p.x);
 const Y=y=>Math.round(H/2+(y-p.y)*.72);
 
 function glow(x,y,r,color){
-if(lights.length<55)lights.push({x,y,r,color});
+
+ if(window.gameSettings?.lighting===false)return;
+
+ let quality=window.gameSettings?.graphics||"high";
+
+ let maxLights=55;
+
+ if(quality==="low"){
+  maxLights=12;
+ }
+
+ if(quality==="medium"){
+  maxLights=28;
+ }
+
+ if(x+r<0||x-r>W||y+r<0||y-r>H)return;
+
+ if(lights.length<maxLights){
+  lights.push({x,y,r,color});
+ }
+
 }
 
 function actor(x,y,type,color,scale=1){
