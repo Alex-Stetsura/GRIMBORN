@@ -1387,7 +1387,30 @@ fx=fx.filter(f=>f.life>0);
 if(fx.length>250)fx.splice(0,fx.length-250);
 }
 
+c.save();
+
+if(screenShake>0.1&&
+state==="play"&&
+window.gameSettings?.shake!==false){
+
+ c.fillStyle="#080b12";
+ c.fillRect(0,0,W,H);
+
+ c.translate(
+  Math.round((Math.random()-.5)*screenShake*2),
+  Math.round((Math.random()-.5)*screenShake*2)
+ );
+
+ screenShake*=Math.exp(-14*dt);
+
+}else{
+ screenShake=0;
+}
+
 render();
+
+c.restore();
+
 requestAnimationFrame(loop);
 }
 
