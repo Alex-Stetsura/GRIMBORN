@@ -1,0 +1,133 @@
+// CHAOSBOUND — SETTINGS 0.3.1
+
+const gameSettings = {
+ graphics: "high",
+ damageNumbers: true,
+ fog: true,
+ lighting: true,
+ particles: true,
+ shake: true,
+ joystick: true,
+ fps: false
+};
+
+try {
+ Object.assign(
+  gameSettings,
+  JSON.parse(
+   localStorage.getItem("cb_settings") || "{}"
+  )
+ );
+} catch(e) {}
+
+function saveGameSettings() {
+ try {
+  localStorage.setItem(
+   "cb_settings",
+   JSON.stringify(gameSettings)
+  );
+ } catch(e) {}
+}
+
+function toggleSetting(key) {
+ gameSettings[key] = !gameSettings[key];
+ saveGameSettings();
+ openSettings();
+}
+
+function changeGraphics(value) {
+ gameSettings.graphics = value;
+ saveGameSettings();
+ openSettings();
+}
+
+function openSettings() {
+ panel(`
+ <h2>НАСТРОЙКИ</h2>
+
+ <p>Качество графики</p>
+
+ <div class="row">
+
+ <button
+ class="${gameSettings.graphics==="low"?"selected":""}"
+ onclick="changeGraphics('low')">
+ Низкое
+ </button>
+
+ <button
+ class="${gameSettings.graphics==="medium"?"selected":""}"
+ onclick="changeGraphics('medium')">
+ Среднее
+ </button>
+
+ <button
+ class="${gameSettings.graphics==="high"?"selected":""}"
+ onclick="changeGraphics('high')">
+ Высокое
+ </button>
+
+ </div>
+
+ ${settingButton("damageNumbers","Цифры урона")}
+ ${settingButton("fog","Туман")}
+ ${settingButton("lighting","Освещение")}
+ ${settingButton("particles","Частицы")}
+ ${settingButton("shake","Тряска экрана")}
+ ${settingButton("joystick","Показывать джойстик")}
+ ${settingButton("fps","Счётчик FPS")}
+
+ <button class="full start" onclick="main()">
+ НАЗАД
+ </button>
+ `);
+}
+
+function settingButton(key,name) {
+ return `
+ <button class="full"
+ onclick="toggleSetting('${key}')">
+ ${name}:
+ ${gameSettings[key] ?
+ '<span style="color:#8dd77a">ВКЛ</span>' :
+ '<span style="color:#db6262">ВЫКЛ</span>'}
+ </button>`;
+}
+
+const fpsCounter=document.createElement("div");
+
+fpsCounter.style.cssText=`
+ position:fixed;
+ right:15px;
+ bottom:125px;
+ color:#a2ff85;
+ background:#080b12aa;
+ padding:5px;
+ font:bold 13px monospace;
+ pointer-events:none;
+ z-index:4;
+`;
+
+document.body.appendChild(fpsCounter);
+
+let fpsFrames=0;
+let fpsLast=performance.now();
+
+function countFPS(now) {
+ fpsFrames++;
+
+ if(now-fpsLast>=1000){
+  fpsCounter.textContent=
+   Math.round(fpsFrames*1000/(now-fpsLast))+" FPS";
+
+  fpsFrames=0;
+  fpsLast=now;
+ }
+
+ fpsCounter.style.display=
+ gameSettings.fps?"block":"none";
+
+ requestAnimationFrame(countFPS);
+}
+
+requestAnimationFrame(countFPS);
