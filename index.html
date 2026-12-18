@@ -1158,6 +1158,7 @@ c.globalAlpha=Math.min(1,f.life*5);
 if(f.bolt){
 line(x,y-10,X(f.x2),Y(f.y2)-10,"#85edff",2);
 }else if(f.text){
+ if(window.gameSettings?.damageNumbers===false)continue;
 c.fillStyle=f.color;
 c.font="bold 8px monospace";
 c.fillText(f.text,x,y);
