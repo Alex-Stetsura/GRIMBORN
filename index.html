@@ -1006,11 +1006,13 @@ c.restore();
 }
 
 function world(){
-let base=map?"#342d38":"#273a30";
-rect(0,0,W,H,base);
+ let base=map?"#342d38":"#273a30";
+ rect(0,0,W,H,base);
 
-for(let i=Math.floor((p.x-W/2)/32)-1;
-i<(p.x+W/2)/32+1;i++){
+ window.drawTerrain?.();
+
+ for(let i=Math.floor((p.x-W/2)/32)-1;
+ i<(p.x+W/2)/32+1;i++){
 
 for(let j=Math.floor((p.y-H)/32);
 j<(p.y+H)/32+1;j++){
