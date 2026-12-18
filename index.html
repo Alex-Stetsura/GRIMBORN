@@ -355,6 +355,7 @@ ${save.forest?"":"🔒"} Руины
 <div class="row">
 <button onclick="shop()">Прокачка</button>
 <button onclick="book()">Достижения</button>
+<button onclick="openSettings()">Настройки</button>
 </div>
 <p>Рекорд: ${clock(save.best)}<br>
 Убийств: ${save.kills}</p>
@@ -1146,7 +1147,9 @@ actor(W/2,H/2+Math.round(Math.sin(anim*7)),
 
 c.globalAlpha=1;
 
-lighting();
+if(window.gameSettings?.lighting!==false){
+ lighting();
+}
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);
