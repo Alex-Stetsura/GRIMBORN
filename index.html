@@ -596,6 +596,11 @@ origin=e;
 
 function takeDamage(n){
 if(p.inv>0)return;
+
+ if(window.gameSettings?.shake!==false){
+ screenShake=Math.min(5,1+n*.08);
+}
+ 
 p.hp-=n*(1-p.armor);
 p.inv=.65;
 particle(p.x,p.y,"#bc304b",12);
