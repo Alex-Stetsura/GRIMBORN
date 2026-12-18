@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,
+initial-scale=1,maximum-scale=1,user-scalable=no,
+viewport-fit=cover">
+<title>CHAOSBOUND</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+body{
+ background:#10151a;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+ touch-action:none;
+ user-select:none;
+}
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+}
+button{
+ font:inherit;
+ font-weight:bold;
+ color:#fff;
+ border:2px solid #8d7951;
+ border-radius:13px;
+ padding:13px;
+ background:linear-gradient(#485467,#263040);
+ box-shadow:0 4px 0 #111923;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+button:active{
+ transform:translateY(3px);
+}
+button:disabled{
+ opacity:.4;
+}
+.hidden{
+ display:none!important;
+}
+.screen{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#0a1017bc;
+ backdrop-filter:blur(5px);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.panel{
+ width:min(440px,100%);
+ max-height:94dvh;
+ overflow:auto;
+ touch-action:pan-y;
+ padding:20px;
+ border:2px solid #8e7649;
+ border-radius:24px;
+ text-align:center;
+ background:linear-gradient(150deg,#273344,#141c28);
+ box-shadow:0 20px 80px #0009;
+}
+h1{
+ font-size:clamp(27px,7vw,44px);
+ color:#ffcf67;
+ letter-spacing:-1px;
+ text-shadow:0 4px #773d20;
+}
+h2{
+ color:#ffda86;
+ margin:10px 0;
+}
+.sub{
+ color:#9caec2;
+ font-size:12px;
+ letter-spacing:3px;
+ margin:8px 0 18px;
+}
+.row{
+ display:flex;
+ gap:8px;
+ margin:12px 0;
+}
+.row button{
+ flex:1;
+ min-width:0;
+ padding:12px 4px;
+ font-size:13px;
+}
+.hero{
+ font-size:35px;
+ display:block;
+ margin-bottom:7px;
+}
+.selected{
+ border-color:#ffce60;
+ background:linear-gradient(#a56a31,#613b23);
+}
+.green{
+ background:linear-gradient(#55ae65,#287243);
+ border-color:#90dc78;
+ font-size:20px;
+}
+.full{
+ width:100%;
+ margin:6px 0;
+}
+.gold{
+ color:#ffdb72;
+ font-weight:bold;
+ margin:10px;
+}
+.info{
+ color:#b9c9dc;
+ font-size:14px;
+ line-height:1.6;
+ margin:8px 0;
+}
+#hud{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ padding:max(14px,env(safe-area-inset-top)) 14px;
+}
+#bars{
+ width:min(55vw,310px);
+}
+.track{
+ height:17px;
+ background:#111820dd;
+ border-radius:8px;
+ overflow:hidden;
+ border:2px solid #19232a;
+ margin:5px 0;
+}
+#hp{
+ height:100%;
+ background:linear-gradient(90deg,#ae2536,#ff6161);
+}
+#xp{
+ height:100%;
+ background:linear-gradient(90deg,#4386ff,#55f6ed);
+}
+#stats{
+ font-size:13px;
+ text-shadow:1px 2px 2px #000;
+ font-weight:bold;
+}
+#timer{
+ position:absolute;
+ top:max(18px,env(safe-area-inset-top));
+ right:70px;
+ font-size:19px;
+ font-weight:900;
+ text-shadow:2px 2px #000;
+}
+#pause{
+ pointer-events:auto;
+ position:absolute;
+ right:12px;
+ top:max(12px,env(safe-area-inset-top));
+ width:47px;
+ height:47px;
+ padding:0;
+}
+#dash{
+ position:absolute;
+ pointer-events:auto;
+ bottom:max(35px,env(safe-area-inset-bottom));
+ right:25px;
+ border-radius:50%;
+ height:82px;
+ width:82px;
+ font-size:27px;
+ padding:0;
+ background:#325a7cdd;
+ border-color:#8bdfff;
+}
+#dash small{
+ display:block;
+ font-size:11px;
+}
+#weapons{
+ position:absolute;
+ bottom:12px;
+ width:100%;
+ left:0;
+ text-align:center;
+ font-size:16px;
+ text-shadow:1px 2px #000;
+}
+.card{
+ text-align:left;
+ display:block;
+ width:100%;
+ margin:11px 0;
+ padding:16px;
+ border-color:#7bb2db;
+}
+.card small{
+ display:block;
+ color:#c2d8e9;
+ font-weight:normal;
+ margin-top:6px;
+}
+#notice{
+ position:fixed;
+ top:24%;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:20;
+ padding:12px 20px;
+ border-radius:14px;
+ color:#ffdf82;
+ background:#11202cee;
+ text-align:center;
+ pointer-events:none;
+ max-width:90%;
+ font-weight:bold;
+}
+#bossbar{
+ margin-top:10px;
+ color:#ffaeae;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+ <div id="bars">
+  <div id="stats"></div>
+  <div class="track"><div id="hp"></div></div>
+  <div class="track"><div id="xp"></div></div>
+  <div id="bossbar"></div>
+ </div>
+
+ <div id="timer">00:00</div>
+ <button id="pause">Ⅱ</button>
+
+ <button id="dash">
+  💨
+  <small id="dashText">РЫВОК</small>
+ </button>
+
+ <div id="weapons"></div>
+</div>
+
+<div id="menu" class="screen">
+ <div class="panel" id="content"></div>
+</div>
+
+<div id="notice" class="hidden"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$("game");
+const ctx=canvas.getContext("2d");
+
+let W,H,D;
+
+function resize(){
+ W=innerWidth;
+ H=innerHeight;
+ D=Math.min(devicePixelRatio||1,2);
+ canvas.width=W*D;
+ canvas.height=H*D;
+ ctx.setTransform(D,0,0,D,0,0);
+}
+
+resize();
+addEventListener("resize",resize);
+
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+
+let save={
+ gold:0,
+ damage:0,
+ health:0,
+ speed:0,
+ kills:0,
+ best:0,
+ achievements:[],
+ maps:[0]
+};
+
+try{
+ Object.assign(save,
+  JSON.parse(localStorage.getItem("chaos01")||"{}")
+ );
+}catch(e){}
+
+function store(){
+ try{
+  localStorage.setItem("chaos01",JSON.stringify(save));
+ }catch(e){}
+}
+
+let noticeTimer;
+
+function notify(text){
+ $("notice").textContent=text;
+ $("notice").classList.remove("hidden");
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>{
+  $("notice").classList.add("hidden");
+ },2500);
+}
+
+const heroes=[
+ {
+  name:"Гром",
+  icon:"🪓",
+  hp:180,
+  damage:28,
+  speed:150,
+  color:"#c35c38",
+  weapon:"Тяжёлый топор"
+ },
+ {
+  name:"Векс",
+  icon:"🔮",
+  hp:100,
+  damage:35,
+  speed:165,
+  color:"#9261d3",
+  weapon:"Магическая сфера"
+ },
+ {
+  name:"Рика",
+  icon:"🏹",
+  hp:125,
+  damage:19,
+  speed:195,
+  color:"#4ca267",
+  weapon:"Быстрые стрелы"
+ }
+];
+
+const difficulties=[
+ {name:"Новичок",hp:.75,dmg:.7,gold:.8},
+ {name:"Воин",hp:1,dmg:1,gold:1},
+ {name:"Кошмар",hp:1.65,dmg:1.45,gold:1.6}
+];
+
+const allAchievements={
+ first:"Первый враг",
+ hunter:"100 убийств",
+ thousand:"1000 убийств",
+ level:"Достичь 10 уровня",
+ secret:"Тайна алтаря",
+ rich:"Накопить 1000 золота",
+ clear0:"Покоритель — Новичок",
+ clear1:"Покоритель — Воин",
+ clear2:"Покоритель — Кошмар"
+};
+
+let heroIndex=0;
+let difficulty=0;
+let mapIndex=0;
+let state="menu";
+let p;
+let enemies=[],shots=[],gems=[],effects=[];
+let kills=0,gold=0,time=0;
+let spawnTimer=0;
+let nextBoss=300;
+let boss=null;
+let altar=null;
+let keys={};
+let joystick=null;
+let moveX=0,moveY=0;
+let pausedByLevel=false;
+
+function achievement(id){
+ if(!save.achievements.includes(id)){
+  save.achievements.push(id);
+  save.gold+=25;
+  store();
+  notify("🏆 "+allAchievements[id]+" · +25 золота");
+ }
+}
+
+function panel(html){
+ $("content").innerHTML=html;
+ $("menu").classList.remove("hidden");
+ $("content").scrollTop=0;
+}
+
+function mainMenu(){
+ state="menu";
+ $("hud").classList.add("hidden");
+
+ const hero=heroes[heroIndex];
+
+ panel(`
+ <h1>CHAOSBOUND</h1>
+ <div class="sub">ALPHA 0.1</div>
+
+ <div class="gold">
+  🪙 ${save.gold} &nbsp; 🏆 ${save.achievements.length}/9
+ </div>
+
+ <h3>Выбери героя</h3>
+
+ <div class="row">
+ ${heroes.map((h,i)=>`
+  <button class="${i===heroIndex?"selected":""}"
+   onclick="heroIndex=${i};mainMenu()">
+   <span class="hero">${h.icon}</span>
+   ${h.name}
+  </button>
+ `).join("")}
+ </div>
+
+ <div class="info">
+ ${hero.weapon}<br>
+ ❤️ ${hero.hp} &nbsp; ⚔️ ${hero.damage}
+ &nbsp; 💨 ${hero.speed}
+ </div>
+
+ <h3>Сложность</h3>
+ <div class="row">
+ ${difficulties.map((d,i)=>`
+  <button class="${i===difficulty?"selected":""}"
+   onclick="difficulty=${i};mainMenu()">
+   ${d.name}
+  </button>
+ `).join("")}
+ </div>
+
+ <div class="row">
+ <button class="${mapIndex===0?"selected":""}"
+  onclick="mapIndex=0;mainMenu()">
+ 🌲 Долина
+ </button>
+
+ <button ${save.maps.includes(1)?"":"disabled"}
+ class="${mapIndex===1?"selected":""}"
+ onclick="mapIndex=1;mainMenu()">
+ ${save.maps.includes(1)?"🌙":"🔒"} Тёмный лес
+ </button>
+ </div>
+
+ <button class="full green" onclick="start()">
+ ⚔️ В БОЙ
+ </button>
+
+ <div class="row">
+  <button onclick="shop()">📈 Прокачка</button>
+  <button onclick="achievements()">🏆 Награды</button>
+ </div>
+
+ <div class="info">
+ Рекорд: ${clock(save.best)}<br>
+ Всего уничтожено: ${save.kills}
+ </div>
+
+ <div class="info">
+ Управление касанием или WASD.<br>
+ Первый босс появится через 5 минут.
+ </div>
+ `);
+}
+
+function shop(){
+ const items=[
+  ["damage","⚔️ Урон","+5%"],
+  ["health","❤️ Здоровье","+10 HP"],
+  ["speed","💨 Скорость","+3%"]
+ ];
+
+ panel(`
+ <h2>Постоянная прокачка</h2>
+ <div class="gold">🪙 ${save.gold}</div>
+
+ ${items.map(([id,name,bonus])=>{
+  let level=save[id];
+  let price=50+level*40;
+  return `
+  <button class="card"
+   ${level>=10||save.gold<price?"disabled":""}
+   onclick="buy('${id}')">
+   ${name} — ${level}/10
+   <small>
+   ${bonus} за уровень ·
+   ${level>=10?"Максимум":price+" золота"}
+   </small>
+  </button>`;
+ }).join("")}
+
+ <button class="full" onclick="mainMenu()">
+ Назад
+ </button>
+ `);
+}
+
+function buy(id){
+ let price=50+save[id]*40;
+ if(save.gold>=price&&save[id]<10){
+  save.gold-=price;
+  save[id]++;
+  store();
+  shop();
+ }
+}
+
+function achievements(){
+ panel(`
+ <h2>🏆 Достижения</h2>
+ ${Object.entries(allAchievements).map(([id,name])=>`
+ <div style="padding:12px;text-align:left;
+ border-bottom:1px solid #ffffff20">
+ ${save.achievements.includes(id)?"✅":"🔒"} ${name}
+ </div>
+ `).join("")}
+ <div class="info">
+ За каждое достижение: 25 золота
+ </div>
+ <button class="full" onclick="mainMenu()">Назад</button>
+ `);
+}
+
+function start(){
+ let hero=heroes[heroIndex];
+ let hp=hero.hp+save.health*10;
+
+ p={
+  x:0,y:0,
+  hp,maxHp:hp,
+  damage:hero.damage*(1+save.damage*.05),
+  speed:hero.speed*(1+save.speed*.03),
+  level:1,xp:0,need:8,
+  cooldown:0,
+  rate:heroIndex===2?.32:.55,
+  inv:0,dash:0,dashTime:0,
+  dirX:1,dirY:0,
+  fire:0,fireTimer:0,
+  lightning:0,boltTimer:0,
+  blades:0,
+  magnet:100,
+  regen:0,
+  armor:0,
+  crit:.08,
+  multi:1
+ };
+
+ enemies=[];
+ shots=[];
+ gems=[];
+ effects=[];
+ keys={};
+ joystick=null;
+ moveX=moveY=0;
+
+ time=0;
+ kills=0;
+ gold=0;
+ spawnTimer=0;
+ nextBoss=300;
+ boss=null;
+ altar={x:520,y:-420,used:false};
+
+ state="playing";
+ $("menu").classList.add("hidden");
+ $("hud").classList.remove("hidden");
+
+ notify("⚔️ Выживи и победи босса!");
+ updateHUD();
+}
+
+function clock(t){
+ return String(Math.floor(t/60)).padStart(2,"0")
+ +":"+String(Math.floor(t%60)).padStart(2,"0");
+}
+
+function spawn(isBoss=false){
+ let angle=rand(0,Math.PI*2);
+ let radius=Math.hypot(W,H)*.65+100;
+ let type=Math.floor(rand(0,Math.min(4,2+time/45)));
+
+ const data=[
+  [26,48,9,"#79bc52",13],
+  [18,76,6,"#a674bf",11],
+  [72,35,15,"#d67b44",18],
+  [40,90,12,"#bd4554",14]
+ ];
+
+ if(isBoss)type=4;
+
+ let [hp,speed,dmg,color,r]=isBoss?
+ [1400+time*3,50,25,"#bd303a",34]:data[type];
+
+ let d=difficulties[difficulty];
+
+ hp*=d.hp*(1+time/300);
+ dmg*=d.dmg*(1+time/700);
+
+ let e={
+  x:p.x+Math.cos(angle)*radius,
+  y:p.y+Math.sin(angle)*radius,
+  hp,maxHp:hp,
+  speed:speed*(1+Math.min(.8,time/1000)),
+  dmg,color,r,type,
+  hit:0,bladeHit:0,
+  dead:false,
+  boss:isBoss
+ };
+
+ enemies.push(e);
+
+ if(isBoss){
+  boss=e;
+  notify("👹 КОРОЛЬ ГОБЛИНОВ");
+ }
+}
+
+function nearest(x=p.x,y=p.y,exclude=[]){
+ let target=null;
+ let best=600;
+
+ for(let e of enemies){
+  if(e.dead||exclude.includes(e))continue;
+  let d=Math.hypot(e.x-x,e.y-y);
+  if(d<best){
+   best=d;
+   target=e;
+  }
+ }
+ return target;
+}
+
+function effect(x,y,color,size=12){
+ effects.push({
+  x,y,color,size,life:.3,type:"circle"
+ });
+}
+
+function hit(e,damage){
+ if(e.dead)return;
+
+ let critical=Math.random()<p.crit;
+ damage*=critical?2:1;
+
+ e.hp-=damage;
+ e.hit=.09;
+
+ if(effects.length<160){
+  effects.push({
+   x:e.x,y:e.y-18,
+   life:.4,
+   color:critical?"#ffdc49":"#fff",
+   type:"text",
+   text:Math.round(damage)
+  });
+ }
+
+ if(e.hp<=0){
+  e.dead=true;
+  kills++;
+  save.kills++;
+
+  let value=e.boss?100:e.type===2?5:2;
+  gold+=value*difficulties[difficulty].gold;
+
+  gems.push({
+   x:e.x,y:e.y,
+   value:e.boss?30:e.type===2?4:1
+  });
+
+  effect(e.x,e.y,e.color,e.r*2);
+
+  if(save.kills===1)achievement("first");
+  if(save.kills===100)achievement("hunter");
+  if(save.kills===1000)achievement("thousand");
+
+  if(e.boss){
+   boss=null;
+   achievement("clear"+difficulty);
+   if(!save.maps.includes(1))save.maps.push(1);
+   store();
+   victory();
+  }
+ }
+}
+
+function shoot(target,fire=false){
+ let angle=Math.atan2(target.y-p.y,target.x-p.x);
+ let count=fire?p.fire:p.multi;
+
+ for(let i=0;i<count;i++){
+  let a=angle+(i-(count-1)/2)*.16;
+  let speed=fire?330:460;
+
+  shots.push({
+   x:p.x,y:p.y,
+   vx:Math.cos(a)*speed,
+   vy:Math.sin(a)*speed,
+   damage:p.damage*(fire?1.3:1),
+   life:1.7,
+   fire,
+   color:fire?"#ff8f32":heroes[heroIndex].color
+  });
+ }
+}
+
+function lightning(){
+ let source=p;
+ let used=[];
+
+ for(let i=0;i<2+p.lightning;i++){
+  let e=nearest(source.x,source.y,used);
+  if(!e)break;
+
+  if(distance(source,e)>350&&used.length)break;
+
+  effects.push({
+   x:source.x,y:source.y,
+   x2:e.x,y2:e.y,
+   type:"bolt",life:.18,color:"#86e6ff"
+  });
+
+  hit(e,p.damage*.9);
+  used.push(e);
+  source=e;
+ }
+}
+
+function dash(){
+ if(state!=="playing"||p.dash>0)return;
+ p.dash=3;
+ p.dashTime=.18;
+ p.inv=.32;
+ effect(p.x,p.y,"#80deff",50);
+}
+
+function levelUp(){
+ state="level";
+ release();
+
+ const options=[
+  ["⚔️ Мощь","+18% урона",()=>p.damage*=1.18],
+  ["❤️ Живучесть","+25 здоровья",()=>{
+   p.maxHp+=25;p.hp+=25;
+  }],
+  ["💨 Ловкость","+10% скорости",()=>p.speed*=1.1],
+  ["🧲 Магнит","+40 радиуса сбора",()=>p.magnet+=40],
+  ["💚 Регенерация","+0.6 HP в секунду",()=>p.regen+=.6],
+  ["🔥 Огненные сферы","+1 огненный снаряд",()=>p.fire++],
+  ["⚡ Цепная молния","+1 уровень молнии",()=>p.lightning++],
+  ["🌀 Клинки","+1 вращающийся клинок",()=>p.blades++],
+  ["🏹 Мультивыстрел","+1 снаряд",()=>p.multi++],
+  ["🎯 Точность","+8% критического шанса",()=>p.crit+=.08],
+  ["🛡️ Броня","−8% входящего урона",()=>p.armor+=.08],
+  ["⏩ Скорострельность","Быстрее на 12%",()=>p.rate*=.88]
+ ];
+
+ const available=options.filter((o,i)=>
+  !(i===5&&p.fire>=6)&&
+  !(i===6&&p.lightning>=6)&&
+  !(i===7&&p.blades>=8)&&
+  !(i===8&&p.multi>=6)&&
+  !(i===9&&p.crit>=.8)&&
+  !(i===10&&p.armor>=.56)&&
+  !(i===11&&p.rate<=.12)&&
+  !(i===2&&p.speed>=330)
+ );
+
+ let choices=[];
+
+ while(choices.length<3){
+  let i=Math.floor(Math.random()*available.length);
+  choices.push(available.splice(i,1)[0]);
+ }
+
+ window.chooseUpgrade=i=>{
+  if(state!=="level")return;
+  choices[i][2]();
+  p.crit=Math.min(.8,p.crit);
+  p.armor=Math.min(.6,p.armor);
+  state="playing";
+  $("menu").classList.add("hidden");
+ };
+
+ panel(`
+ <h2>✨ Новый уровень!</h2>
+ <div class="gold">Уровень ${p.level}</div>
+ <div class="info">Выбери одно улучшение</div>
+
+ ${choices.map((o,i)=>`
+ <button class="card" onclick="chooseUpgrade(${i})">
+ ${o[0]}
+ <small>${o[1]}</small>
+ </button>
+ `).join("")}
+ `);
+}
+
+function update(dt){
+ if(state!=="playing")return;
+
+ time+=dt;
+
+ let dx=moveX+(keys.KeyD||keys.ArrowRight?1:0)
+ -(keys.KeyA||keys.ArrowLeft?1:0);
+
+ let dy=moveY+(keys.KeyS||keys.ArrowDown?1:0)
+ -(keys.KeyW||keys.ArrowUp?1:0);
+
+ let length=Math.hypot(dx,dy);
+
+ if(length>.05){
+  p.dirX=dx/length;
+  p.dirY=dy/length;
+ }
+
+ if(length>1){
+  dx/=length;dy/=length;
+ }
+
+ p.inv-=dt;
+ p.dash=Math.max(0,p.dash-dt);
+ p.dashTime-=dt;
+
+ if(p.dashTime>0){
+  dx=p.dirX*4;
+  dy=p.dirY*4;
+ }
+
+ p.x+=dx*p.speed*dt;
+ p.y+=dy*p.speed*dt;
+
+ p.hp=Math.min(p.maxHp,p.hp+p.regen*dt);
+
+ spawnTimer-=dt;
+
+ if(spawnTimer<=0&&enemies.length<180){
+  spawn();
+  spawnTimer=Math.max(.12,.65-time*.0016);
+ }
+
+ if(time>=nextBoss&&!boss){
+  spawn(true);
+  nextBoss+=300;
+ }
+
+ p.cooldown-=dt;
+ p.fireTimer-=dt;
+ p.boltTimer-=dt;
+
+ let target=nearest();
+
+ if(target&&p.cooldown<=0){
+  shoot(target);
+  p.cooldown=p.rate;
+ }
+
+ if(target&&p.fire&&p.fireTimer<=0){
+  shoot(target,true);
+  p.fireTimer=1.7;
+ }
+
+ if(target&&p.lightning&&p.boltTimer<=0){
+  lightning();
+  p.boltTimer=2.3;
+ }
+
+ if(state!=="playing")return;
+
+ for(let e of enemies){
+  if(e.dead)continue;
+
+  let x=p.x-e.x;
+  let y=p.y-e.y;
+  let d=Math.hypot(x,y)||1;
+
+  e.hit-=dt;
+  e.bladeHit-=dt;
+
+  if(d>e.r+10){
+   e.x+=x/d*e.speed*dt;
+   e.y+=y/d*e.speed*dt;
+  }
+
+  if(d<e.r+16&&p.inv<=0){
+   p.hp-=e.dmg*(1-p.armor);
+   p.inv=.55;
+   effect(p.x,p.y,"#ff5656",25);
+  }
+
+  if(p.blades&&e.bladeHit<=0){
+   for(let i=0;i<p.blades;i++){
+    let a=time*3+i*Math.PI*2/p.blades;
+    let bx=p.x+Math.cos(a)*78;
+    let by=p.y+Math.sin(a)*78;
+
+    if(Math.hypot(e.x-bx,e.y-by)<e.r+12){
+     hit(e,p.damage*1.3);
+     e.bladeHit=.28;
+     break;
+    }
+   }
+  }
+
+  if(d>Math.hypot(W,H)*1.4+400&&!e.boss){
+   e.dead=true;
+  }
+ }
+
+ if(state!=="playing")return;
+
+ for(let s of shots){
+  s.x+=s.vx*dt;
+  s.y+=s.vy*dt;
+  s.life-=dt;
+
+  for(let e of enemies){
+   if(e.dead)continue;
+
+   if(distance(s,e)<e.r+7){
+    hit(e,s.damage);
+    s.life=0;
+
+    if(s.fire){
+     effect(s.x,s.y,"#ff8f32",50);
+
+     for(let other of enemies){
+      if(other!==e&&distance(s,other)<55){
+       hit(other,s.damage*.5);
+      }
+     }
+    }
+    break;
+   }
+  }
+ }
+
+ if(state!=="playing")return;
+
+ for(let g of gems){
+  let d=distance(p,g);
+
+  if(d<p.magnet){
+   let f=Math.min(1,dt*10);
+   g.x+=(p.x-g.x)*f;
+   g.y+=(p.y-g.y)*f;
+  }
+
+  if(d<20){
+   p.xp+=g.value;
+   g.used=true;
+  }
+ }
+
+ gems=gems.filter(g=>!g.used&&distance(g,p)<2000);
+
+ if(gems.length>600)gems.splice(0,gems.length-600);
+
+ enemies=enemies.filter(e=>!e.dead);
+ shots=shots.filter(s=>s.life>0);
+
+ effects.forEach(f=>f.life-=dt);
+ effects=effects.filter(f=>f.life>0);
+
+ if(!altar.used&&distance(p,altar)<55){
+  altar.used=true;
+  gold+=100;
+  p.hp=p.maxHp;
+  p.damage*=1.15;
+  achievement("secret");
+  effect(altar.x,altar.y,"#f4cbff",90);
+ }
+
+ if(p.hp<=0){
+  finish(false);
+  return;
+ }
+
+ if(p.xp>=p.need){
+  p.xp-=p.need;
+  p.need=Math.floor(p.need*1.12)+3;
+  p.level++;
+
+  if(p.level>=10)achievement("level");
+
+  levelUp();
+ }
+
+ updateHUD();
+}
+
+function updateHUD(){
+ $("hp").style.width=
+ clamp(p.hp/p.maxHp*100,0,100)+"%";
+
+ $("xp").style.width=
+ clamp(p.xp/p.need*100,0,100)+"%";
+
+ $("stats").textContent=
+ "LV "+p.level+
+ "  ❤️ "+Math.max(0,Math.ceil(p.hp))+
+ "  💀 "+kills+
+ "  🪙 "+Math.floor(gold);
+
+ $("timer").textContent=clock(time);
+
+ $("dashText").textContent=
+ p.dash>0?p.dash.toFixed(1):"РЫВОК";
+
+ $("dash").style.opacity=p.dash>0?.45:1;
+
+ $("weapons").textContent=
+ heroes[heroIndex].icon+" ×"+p.multi+
+ "   🔥 "+p.fire+
+ "   ⚡ "+p.lightning+
+ "   🌀 "+p.blades;
+
+ $("bossbar").textContent=
+ boss&&!boss.dead?
+ "👹 БОСС "+Math.ceil(boss.hp/boss.maxHp*100)+"%":"";
+}
+
+function victory(){
+ state="victory";
+ release();
+
+ panel(`
+ <h2>🏆 ПОБЕДА!</h2>
+ <div class="gold">Босс повержен</div>
+ <div class="info">
+ Сложность: ${difficulties[difficulty].name}<br>
+ Время: ${clock(time)}<br>
+ Убийств: ${kills}<br>
+ 🪙 ${Math.floor(gold)} золота<br><br>
+ 🌙 Тёмный лес доступен!
+ </div>
+
+ <button class="full green" onclick="resume()">
+ ♾️ Продолжить
+ </button>
+
+ <button class="full" onclick="finish(true)">
+ Забрать всю добычу
+ </button>
+ `);
+}
+
+function finish(win){
+ if(state==="over")return;
+
+ state="over";
+ release();
+
+ let earned=Math.floor(gold*(win?1:.7));
+
+ save.gold+=earned;
+ save.best=Math.max(save.best,Math.floor(time));
+
+ if(save.gold>=1000)achievement("rich");
+
+ store();
+
+ panel(`
+ <h2>${win?"🏆 Победа":"💀 Герой пал"}</h2>
+ <div class="info">
+ ⏱ ${clock(time)}<br>
+ 💀 Уничтожено: ${kills}<br>
+ ⭐ Уровень: ${p.level}
+ </div>
+
+ <div class="gold">+${earned} золота</div>
+
+ ${win?"":`
+ <div style="color:#ff8888;margin:12px">
+ Потеряно: ${Math.floor(gold)-earned} золота
+ </div>`}
+
+ <button class="full green" onclick="start()">
+ ЕЩЁ РАЗ
+ </button>
+
+ <button class="full" onclick="mainMenu()">
+ В поселение
+ </button>
+ `);
+}
+
+function pauseGame(){
+ if(state!=="playing")return;
+
+ state="pause";
+ release();
+
+ panel(`
+ <h2>Ⅱ Пауза</h2>
+ <div class="info">
+ ${clock(time)} · Уровень ${p.level}
+ </div>
+
+ <button class="full green" onclick="resume()">
+ Продолжить
+ </button>
+
+ <button class="full" onclick="finish(false)">
+ Завершить забег (−30%)
+ </button>
+ `);
+}
+
+function resume(){
+ state="playing";
+ $("menu").classList.add("hidden");
+}
+
+function circle(x,y,r,color){
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fill();
+}
+
+function ellipse(x,y,a,b,color){
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.ellipse(x,y,a,b,0,0,Math.PI*2);
+ ctx.fill();
+}
+
+function line(x,y,x2,y2,color,w=2){
+ ctx.strokeStyle=color;
+ ctx.lineWidth=w;
+ ctx.lineCap="round";
+ ctx.beginPath();
+ ctx.moveTo(x,y);
+ ctx.lineTo(x2,y2);
+ ctx.stroke();
+}
+
+function sx(x){
+ return W/2+x-(p?p.x:0);
+}
+
+function sy(y){
+ return H/2+(y-(p?p.y:0))*.72;
+}
+
+function hash(x,y){
+ let n=Math.sin(x*127.1+y*311.7)*43758.5453;
+ return n-Math.floor(n);
+}
+
+function ground(){
+ ctx.fillStyle=mapIndex?"#263f42":"#456b40";
+ ctx.fillRect(0,0,W,H);
+
+ let px=p?p.x:0;
+ let py=p?p.y:0;
+
+ for(let i=Math.floor((px-W/2)/90)-2;
+ i<(px+W/2)/90+2;i++){
+
+  for(let j=Math.floor((py-H/.72/2)/90)-2;
+  j<(py+H/.72/2)/90+2;j++){
+
+   let x=sx(i*90);
+   let y=sy(j*90);
+   let v=hash(i,j);
+
+   ctx.fillStyle=v>.5?"#ffffff05":"#00000006";
+   ctx.fillRect(x,y,90,65);
+
+   let gx=x+hash(i+4,j)*75;
+   let gy=y+hash(i,j+5)*55;
+
+   if(v>.84){
+    ellipse(gx,gy,12,6,"#253c3188");
+    ellipse(gx,gy-4,10,7,"#7b8980");
+    ellipse(gx-2,gy-7,7,4,"#a0ab92");
+   }else{
+    for(let k=-1;k<=1;k++){
+     line(gx,gy,gx+k*5,gy-6-v*5,
+     mapIndex?"#3f6963":"#70944c",2);
+    }
+   }
+
+   if(v<.08){
+    circle(gx+15,gy,3,"#f4d68a");
+    circle(gx+17,gy-2,2,"#fff3ca");
+   }
+  }
+ }
+}
+
+function trees(){
+ let px=p?p.x:0;
+ let py=p?p.y:0;
+
+ for(let i=Math.floor((px-W/2)/220)-1;
+ i<(px+W/2)/220+1;i++){
+
+  for(let j=Math.floor((py-H)/220)-1;
+  j<(py+H)/220+1;j++){
+
+   if(hash(i,j)<.42)continue;
+
+   let x=sx(i*220+hash(j,i)*110);
+   let y=sy(j*220+hash(i+1,j)*100);
+
+   if(y<-80||y>H+100)continue;
+
+   ellipse(x,y,30,12,"#10291e66");
+
+   ctx.fillStyle="#583d2a";
+   ctx.fillRect(x-7,y-43,14,43);
+
+   const color=mapIndex?"#244d45":"#2b673c";
+
+   circle(x,y-49,29,"#193d2b");
+   circle(x-17,y-42,21,color);
+   circle(x+15,y-46,23,color);
+   circle(x,y-63,25,color);
+   circle(x-6,y-68,16,mapIndex?"#386558":"#44864a");
+  }
+ }
+}
+
+function drawHero(){
+ let x=W/2,y=H/2;
+ let color=heroes[heroIndex].color;
+ let bob=Math.sin(time*8)*2;
+
+ ctx.save();
+ ctx.translate(x,y+bob);
+
+ ellipse(0,15,22,8,"#10221988");
+
+ if(p&&p.inv>0)ctx.globalAlpha=.65;
+
+ line(-7,3,-9,14,"#382b29",8);
+ line(7,3,9,14,"#382b29",8);
+
+ circle(0,-4,17,"#25212b");
+ circle(0,-5,14,color);
+
+ circle(-14,-7,8,"#393441");
+ circle(14,-7,8,"#393441");
+ circle(-14,-9,6,"#c5aa74");
+ circle(14,-9,6,"#c5aa74");
+
+ circle(0,-20,15,"#32212b");
+ circle(0,-20,12,"#edaa72");
+
+ if(heroIndex===0){
+  ellipse(0,-27,16,10,"#738395");
+  line(-12,-29,-18,-39,"#f6dcaa",5);
+  line(12,-29,18,-39,"#f6dcaa",5);
+  ellipse(0,-12,11,8,"#843f29");
+
+  line(15,5,25,-25,"#784e30",5);
+  ellipse(26,-26,10,8,"#d5e0e0");
+
+ }else if(heroIndex===1){
+  ctx.fillStyle="#6542a0";
+  ctx.beginPath();
+  ctx.moveTo(-18,-24);
+  ctx.lineTo(3,-48);
+  ctx.lineTo(17,-24);
+  ctx.fill();
+
+  ellipse(0,-24,21,5,"#9261d3");
+  line(20,8,20,-27,"#9b6845",4);
+  circle(20,-29,7,"#88edff");
+
+ }else{
+  ellipse(0,-27,15,9,"#347548");
+  line(20,-24,24,-6,"#d5ad62",4);
+  line(24,-6,20,9,"#d5ad62",4);
+  line(20,-24,20,9,"#fff1c1",1);
+ }
+
+ circle(-5,-20,2.5,"#211d2a");
+ circle(5,-20,2.5,"#211d2a");
+
+ ctx.restore();
+}
+
+function drawEnemy(e){
+ let x=sx(e.x),y=sy(e.y);
+ let r=e.r;
+
+ if(x<-70||x>W+70||y<-80||y>H+80)return;
+
+ let bob=Math.sin(time*6+e.x)*2;
+
+ ellipse(x,y+6,r,r*.4,"#11211688");
+
+ y-=r*.55+bob;
+
+ circle(x,y,r+2,"#25312b");
+ circle(x,y,r,e.hit>0?"#ffffff":e.color);
+
+ if(e.type===1){
+  ellipse(x-r,y-5,r*.8,5,"#654179");
+  ellipse(x+r,y-5,r*.8,5,"#654179");
+ }
+
+ if(e.type>=2){
+  line(x-r*.6,y-r*.7,x-r,y-r*1.3,"#ebcf94",4);
+  line(x+r*.6,y-r*.7,x+r,y-r*1.3,"#ebcf94",4);
+ }
+
+ circle(x-r*.35,y-2,r*.2,"#fff");
+ circle(x+r*.35,y-2,r*.2,"#fff");
+
+ circle(x-r*.35,y-2,r*.1,"#26202c");
+ circle(x+r*.35,y-2,r*.1,"#26202c");
+
+ line(x-4,y+r*.4,x+4,y+r*.4,"#4c2530",2);
+
+ if(e.boss){
+  ctx.font="32px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("👑",x,y-r+4);
+ }
+
+ if(e.hp<e.maxHp){
+  ctx.fillStyle="#321c21";
+  ctx.fillRect(x-r,y-r-10,r*2,4);
+  ctx.fillStyle="#ff6868";
+  ctx.fillRect(x-r,y-r-10,r*2*e.hp/e.maxHp,4);
+ }
+}
+
+function render(){
+ ground();
+ trees();
+
+ if(!p||state==="menu"){
+  drawHero();
+  return;
+ }
+
+ if(altar&&!altar.used){
+  let x=sx(altar.x),y=sy(altar.y);
+
+  ellipse(x,y,40,22,"#b98aff44");
+
+  for(let i=0;i<6;i++){
+   let a=i*Math.PI/3;
+   ellipse(x+Math.cos(a)*32,
+   y+Math.sin(a)*17,7,13,"#9793b7");
+  }
+
+  circle(x,y-20,10+Math.sin(time*3)*2,"#db92ff");
+ }
+
+ for(let g of gems){
+  let x=sx(g.x),y=sy(g.y);
+
+  circle(x,y,6,"#1f6391");
+  circle(x,y-2,4,"#51dcff");
+  circle(x-1,y-3,1.5,"#fff");
+ }
+
+ for(let e of enemies){
+  if(!e.dead)drawEnemy(e);
+ }
+
+ for(let s of shots){
+  let x=sx(s.x),y=sy(s.y)-10;
+
+  circle(x,y,s.fire?8:5,s.color);
+  circle(x,y,3,"#fff5c9");
+ }
+
+ for(let i=0;i<p.blades;i++){
+  let a=time*3+i*Math.PI*2/p.blades;
+  let x=W/2+Math.cos(a)*78;
+  let y=H/2+Math.sin(a)*56;
+
+  line(x-8,y+8,x+8,y-8,"#dcefff",6);
+  line(x-8,y+2,x-2,y+8,"#e4b661",4);
+ }
+
+ drawHero();
+
+ for(let f of effects){
+  ctx.globalAlpha=Math.min(1,f.life*4);
+
+  let x=sx(f.x);
+  let y=sy(f.y);
+
+  if(f.type==="circle"){
+   ctx.strokeStyle=f.color;
+   ctx.lineWidth=3;
+   ctx.beginPath();
+   ctx.arc(x,y,f.size*(1-f.life/.4),0,Math.PI*2);
+   ctx.stroke();
+  }
+
+  if(f.type==="text"){
+   ctx.fillStyle=f.color;
+   ctx.font="bold 14px Arial";
+   ctx.textAlign="center";
+   ctx.fillText(f.text,x,y-30+f.life*50);
+  }
+
+  if(f.type==="bolt"){
+   line(x,y,sx(f.x2),sy(f.y2),f.color,4);
+  }
+
+  ctx.globalAlpha=1;
+ }
+
+ if(joystick){
+  circle(joystick.x,joystick.y,56,"#ffffff25");
+
+  circle(joystick.x+moveX*44,
+  joystick.y+moveY*44,24,"#d3ebff88");
+ }
+}
+
+function release(){
+ joystick=null;
+ moveX=0;
+ moveY=0;
+ keys={};
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ if(state!=="playing"||joystick)return;
+
+ joystick={
+  x:e.clientX,y:e.clientY,id:e.pointerId
+ };
+
+ canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove",e=>{
+ if(!joystick||joystick.id!==e.pointerId)return;
+
+ let x=e.clientX-joystick.x;
+ let y=e.clientY-joystick.y;
+ let d=Math.max(45,Math.hypot(x,y));
+
+ moveX=x/d;
+ moveY=y/d;
+});
+
+function pointerEnd(e){
+ if(joystick&&joystick.id===e.pointerId){
+  release();
+ }
+}
+
+canvas.addEventListener("pointerup",pointerEnd);
+canvas.addEventListener("pointercancel",pointerEnd);
+canvas.addEventListener("lostpointercapture",pointerEnd);
+
+$("dash").addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ dash();
+});
+
+$("pause").onclick=pauseGame;
+
+addEventListener("keydown",e=>{
+ keys[e.code]=true;
+
+ if(e.code==="Space"){
+  e.preventDefault();
+  dash();
+ }
+
+ if(e.code==="Escape"&&!e.repeat){
+  if(state==="pause")resume();
+  else pauseGame();
+ }
+});
+
+addEventListener("keyup",e=>{
+ keys[e.code]=false;
+});
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  pauseGame();
+  store();
+ }
+});
+
+addEventListener("blur",pauseGame);
+
+let last=performance.now();
+
+function loop(now){
+ let dt=Math.min(.04,(now-last)/1000);
+ last=now;
+
+ update(dt);
+ render();
+
+ requestAnimationFrame(loop);
+}
+
+mainMenu();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
