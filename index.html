@@ -613,6 +613,7 @@ $("ultimate").classList.toggle("hidden",!save.morbius);
 function enterPortal(){
 if(state!=="play"||!portal||dist(p,portal)>=62)return;
 portalMode=true;portal=null;
+for(const enemy of enemies){if(enemy.dead)continue;enemy.hp*=1.65;enemy.max*=1.65;enemy.damage*=1.4;enemy.speed*=1.12;}
 $("portalEnter").classList.add("hidden");
 toast("ТЫ ВСТУПИЛ В ПРЕИСПОДНЮЮ · ВРАГИ СИЛЬНЕЕ · ЗОЛОТО ×2");
 }
@@ -1593,11 +1594,11 @@ if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;
 if(altar&&!altar.used){
 let x=X(altar.x),y=Y(altar.y);
 
-rect(x-10,y-5,20,6,"#68527e");
-rect(x-7,y-12,14,8,"#9a79ab");
-rect(x-4,y-22,8,9,"#bf6dff");
-
-glow(x,y-15,48,"#bd6eff");
+rect(x-10,y-5,20,6,"#75603a");
+rect(x-7,y-12,14,8,"#b58a43");
+rect(x-4,y-22,8,9,"#f2c66d");
+rect(x-2,y-19,4,4,"#fff0b0");
+glow(x,y-15,48,"#e8b94f");
 }
 
 for(let g of gems){
