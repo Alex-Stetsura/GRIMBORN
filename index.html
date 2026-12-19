@@ -205,7 +205,7 @@ const awards=[
 let hero=0,level=0,map=0;
 let state="menu";
 let p={x:0,y:0,inv:0};
-let enemies=[],shots=[],gems=[],fx=[],lights=[];
+let enemies=[],shots=[],gems=[],fx=[],lights=[],poisonPools=[];
 let keys={},stick=null,mx=0,my=0;
 let time=0,anim=0,gold=0,kills=0;
 let spawnCD=0,nextBoss=180,boss=null,altar;
@@ -433,10 +433,12 @@ boltCD:0,fire:0,fireCD:0,
 regen:0,armor:0,crit:.08,
 magnet:48,leech:0,
 xpBonus:0,projectileSpeed:195,range:hero===0?125:240,critPower:2,
-evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false
+evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
+spear:0,poison:0,ice:0,gust:0,dragon:0,
+spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 };
 
-enemies=[];shots=[];gems=[];fx=[];
+enemies=[];shots=[];gems=[];fx=[];poisonPools=[];
 time=0;gold=0;kills=0;
 spawnCD=0;nextBoss=180;boss=null;
 altar={x:240,y:-190,used:false};
@@ -662,6 +664,11 @@ let options=[
 ["Ускоренные снаряды","+15% скорости снарядов",()=>p.projectileSpeed*=1.15,p.projectileSpeed<500],
 ["Охотничий инстинкт","+25 к дальности автоатаки",()=>p.range+=25,p.range<390],
 ["Смертельный удар","+0.25× критического урона",()=>p.critPower+=.25,p.critPower<4],
+["Метательное копьё","+1 копьё, пробивающее до 4 врагов",()=>p.spear++,p.spear<5],
+["Выплеск яда","+1 уровень ядовитого выброса",()=>p.poison++,p.poison<5],
+["Ледяная глыба","+1 уровень замораживающей атаки",()=>p.ice++,p.ice<5],
+["Порыв воздуха","+1 уровень отталкивающей волны",()=>p.gust++,p.gust<5],
+["Маленький дракон","+1 уровень серого драконьего плевка",()=>p.dragon++,p.dragon<5],
 ["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
 ["Лёгкая поступь","+8% скорости движения",()=>p.speed*=1.08,p.speed<150],
 ["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
@@ -764,6 +771,11 @@ nextBoss+=180;
 p.cool-=dt;
 p.fireCD-=dt;
 p.boltCD-=dt;
+p.spearCD=Math.max(0,p.spearCD-dt);
+p.poisonCD=Math.max(0,p.poisonCD-dt);
+p.iceCD=Math.max(0,p.iceCD-dt);
+p.gustCD=Math.max(0,p.gustCD-dt);
+p.dragonCD=Math.max(0,p.dragonCD-dt);
 
 let target=nearest();
 
@@ -781,6 +793,11 @@ if(target&&p.bolt&&p.boltCD<=0){
 lightning();
 p.boltCD=2;
 }
+if(target&&p.spear&&p.spearCD<=0){const a=Math.atan2(target.y-p.y,target.x-p.x);shots.push({x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*1.35,vy:Math.sin(a)*p.projectileSpeed*1.35,life:1.9,damage:p.damage*(1+p.spear*.16),pierce:Math.min(7,2+p.spear),hitTargets:[],kind:"spear"});p.spearCD=Math.max(.65,2.4-p.spear*.18);}
+if(target&&p.poison&&p.poisonCD<=0){const a=Math.atan2(target.y-p.y,target.x-p.x);shots.push({x:p.x,y:p.y,vx:Math.cos(a)*175,vy:Math.sin(a)*175,life:1.15,damage:p.damage*.48*(1+p.poison*.12),pierce:1,hitTargets:[],kind:"poison"});p.poisonCD=Math.max(1.7,4.2-p.poison*.3);}
+if(target&&p.ice&&p.iceCD<=0){const a=Math.atan2(target.y-p.y,target.x-p.x);shots.push({x:p.x,y:p.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:1.35,damage:p.damage*.72*(1+p.ice*.12),pierce:1,hitTargets:[],kind:"ice"});p.iceCD=Math.max(1.4,3.8-p.ice*.28);}
+if(target&&p.gust&&p.gustCD<=0){const radius=72+p.gust*9;for(const e of enemies){if(e.dead)continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1));e.x+=vx/n*(52+p.gust*8);e.y+=vy/n*(52+p.gust*8);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);}
+if(p.dragon&&p.dragonCD<=0){const dragonTarget=nearest();if(dragonTarget){const a=Math.atan2(dragonTarget.y-p.y,dragonTarget.x-p.x),orbit=time*1.8;shots.push({x:p.x+Math.cos(orbit)*35,y:p.y+Math.sin(orbit)*25,vx:Math.cos(a)*210,vy:Math.sin(a)*210,life:1.5,damage:p.damage*.65*(1+p.dragon*.18),pierce:1,hitTargets:[],kind:"dragon"});p.dragonCD=Math.max(.8,2.8-p.dragon*.22);}}
 
 if(state!=="play")return;
 
@@ -793,7 +810,8 @@ let size=e.big?24:10;
 e.hit-=dt;
 e.bladeCD-=dt;
 
-if(n>size){
+if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
+if(n>size&&!(e.frozen>0)){
 e.x+=(p.x-e.x)/n*e.speed*dt;
 e.y+=(p.y-e.y)/n*e.speed*dt;
 }
@@ -855,7 +873,10 @@ if(e.dead)continue;
 
 if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage);
-particle(b.x,b.y,b.fire?"#ff8b41":"#96caff");
+particle(b.x,b.y,b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
+if(b.kind==="ice")e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
+if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:34+p.poison*5,life:3.2+p.poison*.45,damage:b.damage*.28,acc:0});
+if(b.kind==="spear"){b.hitTargets.push(e);b.pierce--;if(b.pierce<=0)b.life=0;continue;}
 
 if(b.fire){
 for(let o of enemies){
@@ -871,6 +892,8 @@ break;
 }
 }
 }
+for(const pool of poisonPools){pool.life-=dt;pool.acc+=dt;if(pool.acc>=.45){pool.acc=0;for(const e of enemies){if(!e.dead&&dist(pool,e)<pool.radius)hit(e,pool.damage);}}}
+poisonPools=poisonPools.filter(v=>v.life>0);
 
 if(state!=="play")return;
 
@@ -1155,6 +1178,59 @@ c.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
 c.globalCompositeOperation="source-over";
 }
 
+let dragonSpriteCanvas=null,dragonSpriteCtx=null;
+function drawDragonSprite(x,y,t){
+ if(!dragonSpriteCanvas){
+  dragonSpriteCanvas=document.createElement("canvas");
+  dragonSpriteCanvas.width=192;dragonSpriteCanvas.height=144;
+  dragonSpriteCtx=dragonSpriteCanvas.getContext("2d");
+ }
+ const q=dragonSpriteCtx;
+ q.clearRect(0,0,192,144);
+ q.save();q.scale(4,4);
+ const flap=Math.sin(t*8)*3.2;
+ // Tail: tapered, segmented and tipped with a small blade.
+ q.beginPath();q.moveTo(20,19);q.bezierCurveTo(13,17,9,23,4,20);q.bezierCurveTo(10,27,17,24,24,23);q.closePath();
+ let tail=q.createLinearGradient(4,19,24,24);tail.addColorStop(0,"#343b47");tail.addColorStop(.55,"#77818d");tail.addColorStop(1,"#c0c3c4");q.fillStyle=tail;q.fill();
+ q.strokeStyle="#202630";q.lineWidth=.8;q.stroke();
+ q.beginPath();q.moveTo(5,20);q.lineTo(1,16);q.lineTo(3,22);q.lineTo(0,25);q.lineTo(7,23);q.closePath();q.fillStyle="#aeb6bb";q.fill();
+ // Rear wing, with leathery membrane and visible bone struts.
+ q.save();q.translate(19,15);q.rotate(-.08+flap*.055);
+ q.beginPath();q.moveTo(0,1);q.bezierCurveTo(-3,-8,-10,-13,-18,-12);q.lineTo(-14,-5);q.lineTo(-22,-7);q.lineTo(-15,1);q.lineTo(-19,5);q.lineTo(-7,7);q.closePath();
+ let wing=q.createLinearGradient(-18,-12,-4,8);wing.addColorStop(0,"#a4a9ad");wing.addColorStop(.45,"#59636e");wing.addColorStop(1,"#252d39");q.fillStyle=wing;q.fill();
+ q.strokeStyle="#1d2631";q.lineWidth=1;q.stroke();
+ q.strokeStyle="#b5bdc0";q.lineWidth=.55;q.beginPath();q.moveTo(0,1);q.lineTo(-18,-12);q.moveTo(-2,2);q.lineTo(-14,-5);q.moveTo(-3,4);q.lineTo(-19,5);q.stroke();q.restore();
+ // Near wing.
+ q.save();q.translate(22,16);q.rotate(.1-flap*.06);
+ q.beginPath();q.moveTo(0,2);q.bezierCurveTo(2,-8,10,-15,19,-13);q.lineTo(15,-6);q.lineTo(23,-7);q.lineTo(17,1);q.lineTo(20,6);q.lineTo(7,8);q.closePath();
+ let wing2=q.createLinearGradient(4,-13,17,8);wing2.addColorStop(0,"#c0c4c4");wing2.addColorStop(.4,"#737e88");wing2.addColorStop(1,"#303946");q.fillStyle=wing2;q.fill();
+ q.strokeStyle="#222a35";q.lineWidth=1;q.stroke();
+ q.strokeStyle="#d0d2cf";q.lineWidth=.55;q.beginPath();q.moveTo(0,2);q.lineTo(19,-13);q.moveTo(2,3);q.lineTo(15,-6);q.moveTo(3,5);q.lineTo(20,6);q.stroke();q.restore();
+ // Body and plated belly.
+ q.beginPath();q.ellipse(23,21,10,6,-.12,0,Math.PI*2);
+ let body=q.createLinearGradient(14,15,30,27);body.addColorStop(0,"#c1c5c6");body.addColorStop(.32,"#77818b");body.addColorStop(.75,"#46515d");body.addColorStop(1,"#202a36");q.fillStyle=body;q.fill();
+ q.strokeStyle="#1e2732";q.lineWidth=1;q.stroke();
+ q.beginPath();q.ellipse(24,23,6,3,.08,0,Math.PI);q.fillStyle="#c1b9a5";q.fill();
+ q.strokeStyle="#e0d7c1";q.lineWidth=.45;for(let i=0;i<4;i++){q.beginPath();q.moveTo(20+i*2,22);q.lineTo(20+i*2,25);q.stroke();}
+ // Neck, head and muzzle.
+ q.beginPath();q.moveTo(27,19);q.quadraticCurveTo(28,11,34,11);q.lineTo(35,16);q.lineTo(30,22);q.closePath();q.fillStyle="#89939b";q.fill();q.strokeStyle="#26303b";q.lineWidth=1;q.stroke();
+ q.beginPath();q.ellipse(35,11,5.3,4.2,-.18,0,Math.PI*2);let head=q.createLinearGradient(31,7,39,15);head.addColorStop(0,"#d1d1cb");head.addColorStop(.5,"#7f8992");head.addColorStop(1,"#414b57");q.fillStyle=head;q.fill();q.stroke();
+ q.beginPath();q.moveTo(38,10);q.lineTo(43,12);q.lineTo(39,15);q.lineTo(34,14);q.closePath();q.fillStyle="#b7b9b5";q.fill();q.stroke();
+ // Horns and brow ridges.
+ q.beginPath();q.moveTo(32,8);q.lineTo(30,3);q.lineTo(35,7);q.moveTo(36,8);q.lineTo(39,3);q.lineTo(39,9);q.strokeStyle="#d1c5a9";q.lineWidth=1.2;q.lineCap="round";q.stroke();
+ q.beginPath();q.moveTo(32,9);q.lineTo(36,8);q.strokeStyle="#303641";q.lineWidth=1.2;q.stroke();
+ // Eye, nostril and tiny teeth.
+ q.beginPath();q.ellipse(36,10,1.35,1,0,0,Math.PI*2);q.fillStyle="#f1c65e";q.fill();q.beginPath();q.arc(36.4,10,0.55,0,Math.PI*2);q.fillStyle="#171b22";q.fill();
+ q.fillStyle="#202630";q.fillRect(41,12,1,1);
+ q.strokeStyle="#eee1c8";q.lineWidth=.5;q.beginPath();q.moveTo(39,14);q.lineTo(40,15);q.stroke();
+ // Four small clawed feet.
+ q.strokeStyle="#313b46";q.lineWidth=1.35;q.lineCap="round";q.beginPath();q.moveTo(17,24);q.lineTo(15,28);q.lineTo(12,28);q.moveTo(20,25);q.lineTo(19,29);q.lineTo(17,29);q.moveTo(27,24);q.lineTo(29,28);q.lineTo(31,28);q.stroke();
+ q.strokeStyle="#ddd4c1";q.lineWidth=.55;q.beginPath();q.moveTo(12,28);q.lineTo(11,27);q.moveTo(17,29);q.lineTo(16,28);q.moveTo(31,28);q.lineTo(32,27);q.stroke();
+ // Scale highlights along shoulder and spine.
+ q.fillStyle="#d4d7d4";for(let i=0;i<4;i++){q.beginPath();q.moveTo(17+i*3,16);q.lineTo(19+i*3,14);q.lineTo(20+i*3,17);q.closePath();q.fill();}
+ q.restore();
+ c.save();c.globalAlpha=.96;c.drawImage(dragonSpriteCanvas,Math.round(x-16),Math.round(y-12),32,24);c.restore();
+}
 function render(){
 lights=[];
 
@@ -1215,15 +1291,9 @@ rect(x-10,y-(e.big?65:34),
 }
 }
 
-for(let b of shots){
-let x=X(b.x),y=Y(b.y)-12;
-
-rect(x-2,y-2,5,5,b.fire?"#fa6724":"#72b8de");
-rect(x-1,y-1,3,3,"#fff4ce");
-
-glow(x,y,b.fire?30:16,
-b.fire?"#ff8036":"#72c7ff");
-}
+for(const pool of poisonPools){const x=X(pool.x),y=Y(pool.y);c.globalAlpha=Math.min(.55,pool.life*.22);circle(x,y,pool.radius,"#6a9c42");c.globalAlpha=1;glow(x,y,pool.radius,"#80b64b");}
+for(let b of shots){let x=X(b.x),y=Y(b.y)-12;const colors={spear:"#d8d1c0",poison:"#8ab94f",ice:"#8ceaff",dragon:"#89898d"};const color=colors[b.kind]||(b.fire?"#fa6724":"#72b8de");if(b.kind==="spear"){line(x-11,y+4,x+11,y-4,color,3);circle(x+11,y-4,3,"#f1e7d3");}else if(b.kind==="ice"){circle(x,y,9,"#8ceaff");circle(x,y,5,"#e2fbff");}else if(b.kind==="dragon"){circle(x,y,6,"#85858a");circle(x-2,y-2,2,"#c6c6c6");}else{circle(x,y,b.kind==="poison"?6:4,color);circle(x,y,2,"#f2eddb");}glow(x,y,b.kind==="spear"?22:b.kind==="ice"?28:b.kind==="poison"?24:b.kind==="dragon"?18:(b.fire?30:16),color);}
+if(p.dragon){const a=time*1.8,dx=W/2+Math.cos(a)*48,dy=H/2+Math.sin(a)*34-34;drawDragonSprite(dx,dy,time);}
 
 for(let i=0;i<(p.blades||0);i++){
 let a=time*3+i*Math.PI*2/p.blades;
@@ -1314,7 +1384,12 @@ const weapons=[
 ["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды"],
 ["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам"],
 ["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя"],
-["Мультивыстрел",p.multi,p.evoMulti,"Количество обычных снарядов"]
+["Мультивыстрел",p.multi,p.evoMulti,"Количество обычных снарядов"],
+["Метательное копьё",p.spear,false,"Пробивает несколько целей"],
+["Выплеск яда",p.poison,false,"Ядовитая область с периодическим уроном"],
+["Ледяная глыба",p.ice,false,"Замораживает поражённых врагов"],
+["Порыв воздуха",p.gust,false,"Отбрасывает врагов от героя"],
+["Маленький дракон",p.dragon,false,"Спутник плюётся серыми сгустками"]
 ];
 const passives=[
 ["Урон",Math.round(p.damage)],["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
