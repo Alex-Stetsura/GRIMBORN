@@ -57,7 +57,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 #dash:after{content:"";position:absolute;inset:5px;border:1px solid #b2d8d344;border-radius:50%}
 #pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}
 #toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}
-#skills{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;padding:7px 9px;border:1px solid #ffffff20;border-radius:8px;background:#0b0d16b8;color:#e4d7ba;font-size:11px;pointer-events:none;backdrop-filter:blur(5px)}
+#skills{display:none!important}.pause-tabs{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin:0 0 15px}.pause-tabs button{padding:11px 5px;font-size:9px;letter-spacing:.07em}.pause-build-section{margin:16px 0 8px;text-align:left;color:#c5b28d;font-size:9px;font-weight:800;letter-spacing:.2em}.pause-build-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pause-build-card{padding:10px;border:1px solid #45404a;background:#0c0e17;text-align:left}.pause-build-card b,.pause-build-card strong,.pause-build-card small{display:block}.pause-build-card b{font:bold 12px Georgia,serif;color:#e4d0a6}.pause-build-card strong{margin-top:5px;color:#f0c77c;font-size:13px}.pause-build-card small{margin-top:4px;color:#9696a1;font-size:9px;line-height:1.4}.pause-passives{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pause-passives div{display:flex;justify-content:space-between;gap:6px;padding:8px;border:1px solid #343440;background:#0c0e17;font-size:10px}.pause-passives span{color:#aaa9b1}.pause-passives b{color:#e6c98e;white-space:nowrap}@media(max-width:390px){.pause-passives div{font-size:9px;padding:7px 5px}.pause-build-card{padding:8px}}
 #panel input[type=range]{accent-color:#d6b16e}
 #panel::-webkit-scrollbar{width:4px}
 #panel::-webkit-scrollbar-thumb{background:#776347;border-radius:4px}
@@ -345,15 +345,17 @@ ${save.awards.includes(i)?"🏆":"🔒"} ${a}
 `);
 }
 
-/* Procedural dark-fantasy soundtrack with several evolving themes. */
+/* Six distinct procedural dark-fantasy compositions with smooth transitions. */
 const soundtrack = (() => {
  let ctx=null, master=null, buses=[], active=0, timer=null, transitionTimer=null, mode="ambient", step=0;
  let enabled=true, volume=.28, playing=false, themeIndex=0;
  const themes=[
-  {name:"Ashen Keep",roots:[55,65.41,73.42,61.74,55,49,58.27,65.41],scale:[1,1.19,1.5,1.34,1.12,1.5,1.78,1.34],pulse:3900,colour:0},
-  {name:"Sunken Cathedral",roots:[49,58.27,65.41,73.42,55,65.41,58.27,49],scale:[1,1.2,1.5,1.26,1.12,1.5,1.68,1.26],pulse:4200,colour:1},
-  {name:"The Hollow March",roots:[65.41,73.42,82.41,73.42,61.74,65.41,55,61.74],scale:[1,1.12,1.34,1.5,1.34,1.12,1.5,1.78],pulse:3300,colour:2},
-  {name:"Forgotten Throne",roots:[55,61.74,73.42,82.41,73.42,65.41,58.27,55],scale:[1,1.26,1.5,1.78,1.5,1.34,1.12,1.26],pulse:4500,colour:3}
+  {name:"Ashen Keep",roots:[55,65.41,73.42,61.74,55,49,58.27,65.41],scale:[1,1.19,1.5,1.34,1.12,1.5,1.78,1.34],pulse:3900,colour:0,bass:"triangle",lead:"sine",motif:[0,2,4,2,5,4,2,1],rhythm:2},
+  {name:"Sunken Cathedral",roots:[49,58.27,65.41,73.42,55,65.41,58.27,49],scale:[1,1.2,1.5,1.26,1.12,1.5,1.68,1.26],pulse:4300,colour:1,bass:"sine",lead:"triangle",motif:[0,3,5,4,2,5,3,1],rhythm:3},
+  {name:"The Hollow March",roots:[65.41,73.42,82.41,73.42,61.74,65.41,55,61.74],scale:[1,1.12,1.34,1.5,1.34,1.12,1.5,1.78],pulse:3400,colour:2,bass:"sawtooth",lead:"sine",motif:[0,1,3,5,3,1,4,2],rhythm:1},
+  {name:"Forgotten Throne",roots:[55,61.74,73.42,82.41,73.42,65.41,58.27,55],scale:[1,1.26,1.5,1.78,1.5,1.34,1.12,1.26],pulse:4700,colour:3,bass:"triangle",lead:"sawtooth",motif:[0,4,2,6,5,3,1,4],rhythm:4},
+  {name:"The Black Reliquary",roots:[46.25,55,61.74,69.3,58.27,51.91,46.25,41.2],scale:[1,1.2,1.42,1.5,1.78,1.5,1.34,1.12],pulse:3600,colour:4,bass:"sawtooth",lead:"triangle",motif:[0,5,2,4,7,4,2,1],rhythm:2},
+  {name:"Crown of Cinders",roots:[58.27,69.3,77.78,87.31,73.42,65.41,58.27,51.91],scale:[1,1.25,1.5,1.68,1.34,1.12,1.5,1.78],pulse:4100,colour:5,bass:"sine",lead:"sawtooth",motif:[0,3,6,4,1,5,2,7],rhythm:1}
  ];
  function init(){
   if(ctx)return;
@@ -371,10 +373,12 @@ const soundtrack = (() => {
  }
  function hit(){
   if(!ctx||!enabled||!playing)return;
-  const theme=themes[themeIndex],root=theme.roots[Math.floor(step/4)%theme.roots.length],t=ctx.currentTime,b=active;
-  note(b,root*.5,8,"triangle",.075,t,320);note(b,root,6.5,"sine",.025,t+.1,620);
-  if(step%2===0)note(b,root*1.5,4.6,"sine",.012,t+.3,880);
-  if(step%4===0)note(b,root*2,3.8,"triangle",.009,t+.65,1050);
+  const theme=themes[themeIndex],bar=Math.floor(step/4),root=theme.roots[bar%theme.roots.length],t=ctx.currentTime,b=active;
+  const degree=theme.motif[step%theme.motif.length],tone=theme.scale[degree%theme.scale.length];
+  note(b,root*.5,theme.pulse/500,""+theme.bass,.065,t,theme.colour===4?210:340);
+  if(step%theme.rhythm===0)note(b,root,theme.pulse/650,theme.lead,.018,t+.12,theme.colour===3?1450:780);
+  if(step%2===0)note(b,root*tone,theme.pulse/850,theme.lead,.014,t+.28,theme.colour===1?1250:980);
+  if(step%4===0)note(b,root*2*theme.scale[(degree+2)%theme.scale.length],2.7,"triangle",.008,t+.55,theme.colour===5?1700:1100);
   if(mode==="boss"){
    const m=theme.scale[(step+(theme.colour*2))%theme.scale.length];
    note(b,root*m,2.8,"sawtooth",.025,t+.15,1050);
@@ -385,8 +389,7 @@ const soundtrack = (() => {
  }
  function schedule(){clearInterval(timer);hit();timer=setInterval(hit,mode==="boss"?1850:themes[themeIndex].pulse);}
  function planTransition(){clearTimeout(transitionTimer);if(!playing||mode==="boss")return;
-  const delay=180000+Math.random()*120000;
-  transitionTimer=setTimeout(()=>{if(!playing||mode==="boss")return;crossfadeTheme();},delay);
+  transitionTimer=setTimeout(()=>{if(!playing||mode==="boss")return;crossfadeTheme();},300000);
  }
  function crossfadeTheme(){
   if(!ctx||!playing||!enabled)return;
@@ -1285,19 +1288,59 @@ circle(x+mx*19,y+my*19,10,"#bed7d982");
 }
 
 function victory(){
-soundtrack.setMode("ambient");
-state="victory";
+soundtrack.sefunction pause(){
+if(state!=="play")return;
+soundtrack.pause();
+state="pause";
 release();
+pauseTab("game");
+}
 
-panel(`
-<h2>БОСС ПОВЕРЖЕН!</h2>
-<p>🏆 ${diff[level][0]}</p>
-<p>Открыта карта «Проклятые руины»</p>
-<p class="gold">Добыча: ${Math.floor(gold)}</p>
-<button class="full start" onclick="resume()">
-∞ ПРОДОЛЖИТЬ
-</button>
-<button class="full" onclick="finish(true)">
+function pauseTab(tab){
+if(state!=="pause")return;
+const tabs=`
+<div class="pause-tabs">
+<button class="${tab==="game"?"selected":""}" onclick="pauseTab('game')">ИГРА</button>
+<button class="${tab==="build"?"selected":""}" onclick="pauseTab('build')">ОРУЖИЕ И ПАССИВКИ</button>
+</div>`;
+let content="";
+if(tab==="build"){
+const weapons=[
+["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды"],
+["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам"],
+["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя"],
+["Мультивыстрел",p.multi,p.evoMulti,"Количество обычных снарядов"]
+];
+const passives=[
+["Урон",Math.round(p.damage)],
+["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
+["Скорость движения",Math.round(p.speed)],
+["Максимальное здоровье",Math.round(p.max)],
+["Регенерация",p.regen.toFixed(1)+" HP/с"],
+["Броня",Math.round(p.armor*100)+"%"],
+["Вампиризм",Math.round(p.leech*100)+"%"],
+["Критический шанс",Math.round(p.crit*100)+"%"],
+["Критический урон",p.critPower.toFixed(2)+"×"],
+["Радиус сбора",Math.round(p.magnet)],
+["Дальность атаки",Math.round(p.range)],
+["Бонус опыта",Math.round(p.xpBonus*100)+"%"]
+];
+content=`
+<h2>ТВОЙ АРСЕНАЛ</h2>
+<div class="pause-build-section">ОРУЖИЕ</div>
+<div class="pause-build-grid">${weapons.map(w=>`
+<div class="pause-build-card"><b>${w[0]}</b><strong>${w[1]} ур.</strong><small>${w[2]?"ЭВОЛЮЦИЯ ОТКРЫТА":w[3]}</small></div>`).join("")}</div>
+<div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
+<div class="pause-passives">${passives.map(v=>`
+<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>`;
+}else{
+content=`<h2>ПАУЗА</h2><p>${clock(time)} · Уровень ${p.lv}</p>
+<button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button>
+<button class="full" onclick="finish(false)">Покинуть забег (−30%)</button>`;
+}
+panel(tabs+content);
+}
+ick="finish(true)">
 Забрать добычу
 </button>
 `);
