@@ -1288,12 +1288,17 @@ circle(x+mx*19,y+my*19,10,"#bed7d982");
 }
 
 function victory(){
-soundtrack.sefunction pause(){
-if(state!=="play")return;
-soundtrack.pause();
-state="pause";
+soundtrack.setMode("ambient");
+state="victory";
 release();
-pauseTab("game");
+panel(`
+<h2>БОСС ПОВЕРЖЕН!</h2>
+<p>🏆 ${diff[level][0]}</p>
+<p>Открыта карта «Проклятые руины»</p>
+<p class="gold">Добыча: ${Math.floor(gold)}</p>
+<button class="full start" onclick="resume()">∞ ПРОДОЛЖИТЬ</button>
+<button class="full" onclick="finish(true)">Забрать добычу</button>
+`);
 }
 
 function pauseTab(tab){
@@ -1312,38 +1317,25 @@ const weapons=[
 ["Мультивыстрел",p.multi,p.evoMulti,"Количество обычных снарядов"]
 ];
 const passives=[
-["Урон",Math.round(p.damage)],
-["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
-["Скорость движения",Math.round(p.speed)],
-["Максимальное здоровье",Math.round(p.max)],
-["Регенерация",p.regen.toFixed(1)+" HP/с"],
-["Броня",Math.round(p.armor*100)+"%"],
-["Вампиризм",Math.round(p.leech*100)+"%"],
-["Критический шанс",Math.round(p.crit*100)+"%"],
-["Критический урон",p.critPower.toFixed(2)+"×"],
-["Радиус сбора",Math.round(p.magnet)],
-["Дальность атаки",Math.round(p.range)],
-["Бонус опыта",Math.round(p.xpBonus*100)+"%"]
+["Урон",Math.round(p.damage)],["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
+["Скорость движения",Math.round(p.speed)],["Максимальное здоровье",Math.round(p.max)],
+["Регенерация",p.regen.toFixed(1)+" HP/с"],["Броня",Math.round(p.armor*100)+"%"],
+["Вампиризм",Math.round(p.leech*100)+"%"],["Критический шанс",Math.round(p.crit*100)+"%"],
+["Критический урон",p.critPower.toFixed(2)+"×"],["Радиус сбора",Math.round(p.magnet)],
+["Дальность атаки",Math.round(p.range)],["Бонус опыта",Math.round(p.xpBonus*100)+"%"]
 ];
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
 <div class="pause-build-section">ОРУЖИЕ</div>
-<div class="pause-build-grid">${weapons.map(w=>`
-<div class="pause-build-card"><b>${w[0]}</b><strong>${w[1]} ур.</strong><small>${w[2]?"ЭВОЛЮЦИЯ ОТКРЫТА":w[3]}</small></div>`).join("")}</div>
+<div class="pause-build-grid">${weapons.map(w=>`<div class="pause-build-card"><b>${w[0]}</b><strong>${w[1]} ур.</strong><small>${w[2]?"ЭВОЛЮЦИЯ ОТКРЫТА":w[3]}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
-<div class="pause-passives">${passives.map(v=>`
-<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>`;
+<div class="pause-passives">${passives.map(v=>`<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>`;
 }else{
 content=`<h2>ПАУЗА</h2><p>${clock(time)} · Уровень ${p.lv}</p>
 <button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button>
 <button class="full" onclick="finish(false)">Покинуть забег (−30%)</button>`;
 }
 panel(tabs+content);
-}
-ick="finish(true)">
-Забрать добычу
-</button>
-`);
 }
 
 function finish(win){
@@ -1382,20 +1374,9 @@ ${win?"":`<p style="color:#e77373">
 function pause(){
 if(state!=="play")return;
 soundtrack.pause();
-
 state="pause";
 release();
-
-panel(`
-<h2>ПАУЗА</h2>
-<p>${clock(time)}</p>
-<button class="full start" onclick="resume()">
-ПРОДОЛЖИТЬ
-</button>
-<button class="full" onclick="finish(false)">
-Покинуть забег (−30%)
-</button>
-`);
+pauseTab("game");
 }
 
 function resume(){
