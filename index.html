@@ -800,7 +800,7 @@ let y=p.y+Math.sin(a)*orbit;
 
 if(Math.hypot(e.x-x,e.y-y)<size+(p.evoBlades?12:6)){
 hit(e,p.damage*(p.evoBlades?1.8:1.2));
-e.bladeCD=p.evoBlades?.22:.35;
+e.bladeCD=p.evoBlades ? .22 : .35;
 break;
 }
 }
@@ -826,7 +826,7 @@ particle(b.x,b.y,b.fire?"#ff8b41":"#96caff");
 if(b.fire){
 for(let o of enemies){
 if(o!==e&&dist(b,o)<(p.evoFire?52:32))
-hit(o,b.damage*(p.evoFire?.75:.5));
+hit(o,b.damage*(p.evoFire ? .75 : .5));
 }
 }
 
