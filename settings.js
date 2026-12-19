@@ -8,7 +8,9 @@ const gameSettings = {
  particles: true,
  shake: true,
  joystick: true,
- fps: false
+ fps: false,
+ music: true,
+ musicVolume: 0.28
 };
 
 window.gameSettings = gameSettings;
@@ -43,9 +45,25 @@ function changeGraphics(value) {
  openSettings();
 }
 
+function toggleMusic() {
+ gameSettings.music = !gameSettings.music;
+ saveGameSettings();
+ window.soundtrack?.setEnabled(gameSettings.music);
+ openSettings();
+}
+
+function changeMusicVolume(value) {
+ gameSettings.musicVolume = Number(value);
+ saveGameSettings();
+ window.soundtrack?.setVolume(gameSettings.musicVolume);
+}
+
 function openSettings() {
  panel(`
  <h2>НАСТРОЙКИ</h2>
+ <button class="full" onclick="toggleMusic()">Музыка: ${gameSettings.music ? '<span style="color:#8dd77a">ВКЛ</span>' : '<span style="color:#db6262">ВЫКЛ</span>'}</button>
+ <p>Громкость музыки: ${Math.round((gameSettings.musicVolume ?? 0.28)*100)}%</p>
+ <input type="range" min="0" max="1" step="0.05" value="${gameSettings.musicVolume ?? 0.28}" oninput="changeMusicVolume(this.value)" style="width:100%;accent-color:#c5a36a">
 
  <p>Качество графики</p>
 
