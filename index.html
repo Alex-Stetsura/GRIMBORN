@@ -570,7 +570,7 @@ vx:Math.cos(a)*p.projectileSpeed,
 vy:Math.sin(a)*p.projectileSpeed,
 life:1.4,fire,
 damage:p.damage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1)),
-pierce:p.evoMulti?2:1
+pierce:p.evoMulti?2:1,hitTargets:[]
 });
 }
 }
@@ -819,7 +819,7 @@ b.life-=dt;
 for(let e of enemies){
 if(e.dead)continue;
 
-if(dist(b,e)<(e.big?23:10)){
+if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage);
 b.life=0;
 particle(b.x,b.y,b.fire?"#ff8b41":"#96caff");
@@ -831,11 +831,10 @@ hit(o,b.damage*(p.evoFire?.75:.5));
 }
 }
 
+b.hitTargets.push(e);
 b.pierce--;
-if(b.pierce<=0){
-b.life=0;
+if(b.pierce<=0)b.life=0;
 break;
-}
 }
 }
 }
