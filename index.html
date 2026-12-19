@@ -55,6 +55,8 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 #boss{color:#ff8581;margin-top:7px;font-size:11px;letter-spacing:.08em}
 #dash{position:fixed;right:19px;bottom:max(27px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#345363,#14242d 70%);border:1px solid #7eaeb3;color:#d8f3ed;font-size:11px;letter-spacing:.08em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}
 #dash:after{content:"";position:absolute;inset:5px;border:1px solid #b2d8d344;border-radius:50%}
+#ultimate{position:fixed;left:19px;bottom:max(27px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#62407d,#24152f 72%);border:1px solid #c18ae8;color:#f0d7ff;font-size:10px;letter-spacing:.04em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}
+#ultimate:after{content:"";position:absolute;inset:5px;border:1px solid #e0b5ff44;border-radius:50%}
 #pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}
 #toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}
 #skills{display:none!important}.pause-tabs{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin:0 0 15px}.pause-tabs button{padding:11px 5px;font-size:9px;letter-spacing:.07em}.pause-build-section{margin:16px 0 8px;text-align:left;color:#c5b28d;font-size:9px;font-weight:800;letter-spacing:.2em}.pause-build-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pause-build-card{padding:10px;border:1px solid #45404a;background:#0c0e17;text-align:left}.pause-build-card b,.pause-build-card strong,.pause-build-card small{display:block}.pause-build-card b{font:bold 12px Georgia,serif;color:#e4d0a6}.pause-build-card strong{margin-top:5px;color:#f0c77c;font-size:13px}.pause-build-card small{margin-top:4px;color:#9696a1;font-size:9px;line-height:1.4}.pause-passives{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pause-passives div{display:flex;justify-content:space-between;gap:6px;padding:8px;border:1px solid #343440;background:#0c0e17;font-size:10px}.pause-passives span{color:#aaa9b1}.pause-passives b{color:#e6c98e;white-space:nowrap}@media(max-width:390px){.pause-passives div{font-size:9px;padding:7px 5px}.pause-build-card{padding:8px}}
@@ -123,6 +125,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 </div>
 
 <button id="dash">РЫВОК</button>
+<button id="ultimate" class="hidden" onclick="ultimate()">МОРБИУС</button>
 <button id="pause">Ⅱ</button>
 <div id="skills"></div>
 <div id="toast" class="hidden"></div>
@@ -174,6 +177,11 @@ damage:0,rate:0,crit:0,revives:0,hp:0,regen:0,speed:0,armor:0,dodge:0,reflect:0
 },save.ranger||{});
 save.ruinsClears=Number(save.ruinsClears)||0;
 save.ashlands=!!save.ashlands;
+save.mapChart=!!save.mapChart;save.bestiary=!!save.bestiary;
+save.purse=Math.max(0,Math.min(3,Number(save.purse)||0));
+save.soulStone=!!save.soulStone;save.midas=!!save.midas;save.clock=!!save.clock;save.morbius=!!save.morbius;
+save.bestiaryKills=Object.assign({},save.bestiaryKills||{});
+save.pendingSoul=save.pendingSoul&&typeof save.pendingSoul==="object"?save.pendingSoul:null;
 
 function store(){
 try{
@@ -216,6 +224,7 @@ let time=0,anim=0,gold=0,kills=0;
 let spawnCD=0,nextBoss=180,boss=null,bossSpawnCount=0,altar;
 let toastTimer;
 let screenShake=0;
+let soulCache=null;
 function toast(text){
 $("toast").textContent=text;
 $("toast").classList.remove("hidden");
@@ -287,15 +296,17 @@ panel(`
   <b>${save.forest?"Забытые руины":"Закрытая область"}</b><small>${save.forest?"Земля древнего зла":"Одержите победу над боссом"}</small>
  </button>
  <button class="title-map ${map===2?"selected":""}" ${save.ashlands?"":"disabled"} onclick="map=2;main()">
-  <b>${save.ashlands?"Пепельные пустоши":"Закрытая область"}</b><small>${save.ashlands?"Новая земля за завесой":"7 побед на Кошмаре в Забытых руинах · 1400 золота"}</small>
+  <b>${save.ashlands?"Пепельные пустоши":"Закрытая область"}</b><small>${save.ashlands?"Новая земля за завесой":"Требуется 1400 золота"}</small>
  </button>
  </div>
- ${!save.ashlands?'<button class="full" onclick="unlockAshlands()" '+(save.ruinsClears>=7&&save.gold>=1400?'':'disabled')+'>ОТКРЫТЬ ПЕПЕЛЬНЫЕ ПУСТОШИ · 1400 ЗОЛОТА ('+save.ruinsClears+'/7 побед)</button>':''}
+ ${!save.ashlands?'<button class="full" onclick="unlockAshlands()" '+(save.gold>=1400?'':'disabled')+'>ОТКРЫТЬ ПЕПЕЛЬНЫЕ ПУСТОШИ · 1400 ЗОЛОТА</button>':''}
  <button class="title-start" onclick="start()">ВОЙТИ ВО ТЬМУ　➤</button>
  <div class="title-secondary">
   <button onclick="characterProgression()">✦ Прокачка персонажей</button>
-  <button onclick="shop()">⚒ Алтарь</button>
-  <button onclick="book()">♜ Летопись</button>
+  <button onclick="shop()">⚒ Магазин</button>
+  <button onclick="worldMap()">🗺 Карта</button>
+  <button onclick="book()">♜ Достижения</button>
+  <button onclick="bestiary()">☠ Бестиарий</button>
   <button onclick="openSettings()">⚙ Настройки</button>
  </div>
  <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.3.2 · ПУТЬ НЕВОЗВРАТЕН</div>
@@ -304,7 +315,7 @@ panel(`
 }
 function unlockAshlands(){
  if(save.ashlands)return;
- if(save.ruinsClears<7||save.gold<1400){toast("Нужно 7 побед на Кошмаре и 1400 золота");return;}
+ if(save.gold<1400){toast("Нужно 1400 золота");return;}
  save.gold-=1400;save.ashlands=true;store();toast("✦ ПЕПЕЛЬНЫЕ ПУСТОШИ ОТКРЫТЫ");main();
 }
 function heroSelect(){
@@ -316,26 +327,50 @@ function heroSelect(){
  panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Три воина готовы вступить в бой. Остальные откроются в будущих испытаниях.</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="hero='+v.index+';heroSelect()"':'disabled')+'><span class="hero-card-symbol">'+v.symbol+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
-let items=[
-["damage","Урон +5%"],
-["health","Здоровье +10"],
-["speed","Скорость +3%"]
-];
-
-panel(`
-<h2>АЛТАРЬ СИЛЫ</h2>
-<p class="gold">🪙 ${save.gold}</p>
-${items.map(([id,name])=>{
-let price=60+save[id]*50;
-return `<button class="full"
-${save.gold<price||save[id]>=10?"disabled":""}
-onclick="buy('${id}')">
-${name} · ${save[id]}/10
-<small>${save[id]>=10?"Максимум":price+" золота"}</small>
-</button>`;
-}).join("")}
-<button class="full" onclick="main()">НАЗАД</button>
-`);
+ const items=[
+  {id:"mapChart",name:"Карта Леса проклятых",desc:"Схема первой локации и отметки для будущих секретов.",price:180,owned:save.mapChart},
+  {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:220,owned:save.bestiary},
+  {id:"purse",name:"Кошель",desc:"Снижает потери золота при смерти. До 3 уровней.",price:150+save.purse*100,owned:save.purse>=3,level:save.purse},
+  {id:"soulStone",name:"Камень души",desc:"Сохраняет потерянное золото: вернись к месту гибели и подбери его.",price:320,owned:save.soulStone||!!save.pendingSoul},
+  {id:"midas",name:"Мидас",desc:"Увеличивает весь заработок золота в 1,4 раза.",price:420,owned:save.midas},
+  {id:"clock",name:"Часы",desc:"Ускоряют игровой процесс и ход игрового времени в 2 раза.",price:520,owned:save.clock},
+  {id:"morbius",name:"Свиток Морбиуса",desc:"Ультимативная способность с зарядом раз в 2 минуты.",price:650,owned:save.morbius}
+ ];
+ panel(`<div class="title-kicker">Торговец у проклятого алтаря</div><h2>МАГАЗИН</h2><p class="gold">🪙 ${save.gold} золота</p>
+ ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Камень уже хранит потерянное золото":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
+ <div class="section-label">Постоянные улучшения</div>
+ ${[["damage","Урон +5%"],["health","Здоровье +10"],["speed","Скорость +3%"]].map(([id,name])=>{const price=60+save[id]*50;return `<button class="full" ${save.gold<price||save[id]>=10?"disabled":""} onclick="buy('${id}')">${name} · ${save[id]}/10 <small>${save[id]>=10?"Максимум":price+" золота"}</small></button>`;}).join("")}
+ <button class="full" onclick="main()">НАЗАД</button>`);
+}
+function purchaseItem(id){
+ const prices={mapChart:180,bestiary:220,purse:150+save.purse*100,soulStone:320,midas:420,clock:520,morbius:650};
+ const price=prices[id];if(!price||save.gold<price)return;
+ if((id==="mapChart"&&save.mapChart)||(id==="bestiary"&&save.bestiary)||(id==="purse"&&save.purse>=3)||(id==="soulStone"&&(save.soulStone||save.pendingSoul))||(["midas","clock","morbius"].includes(id)&&save[id]))return;
+ save.gold-=price;if(id==="purse")save.purse++;else save[id]=true;
+ store();toast("ПРИОБРЕТЕНО: "+id.toUpperCase());shop();
+}
+function worldMap(){
+ if(!save.mapChart){toast("Сначала купи карту в магазине");return;}
+ panel(`<div class="title-kicker">Разведка · Первая локация</div><h2>ЛЕС ПРОКЛЯТЫХ</h2>
+ <p>Карта-разведка. Знаки вопроса зарезервированы под будущие тайники, пасхалки и секреты.</p>
+ <div style="position:relative;height:270px;border:1px solid #766347;background:radial-gradient(ellipse at 50% 48%,#394438,#1b2b29 55%,#111b20);overflow:hidden;margin:12px 0">
+ <div style="position:absolute;inset:12px;border:1px dashed #9c9b6b66"></div>
+ <div style="position:absolute;left:12%;top:18%;color:#d9c38b">✦ Старый тракт</div>
+ <div style="position:absolute;left:43%;top:42%;color:#f0d18a;font-size:22px">⌖</div>
+ <div style="position:absolute;left:48%;top:51%;color:#e5c88c;font-size:10px">Алтарь</div>
+ <div style="position:absolute;left:18%;top:62%;font-size:23px;color:#c5a6d9">?</div>
+ <div style="position:absolute;right:18%;top:25%;font-size:23px;color:#c5a6d9">?</div>
+ <div style="position:absolute;right:24%;bottom:16%;font-size:23px;color:#c5a6d9">?</div>
+ <div style="position:absolute;left:8%;bottom:8%;font-size:9px;color:#a9b4a0">НЕИЗВЕДАННАЯ ЗЕМЛЯ</div></div>
+ <p>Секретные области и точки интереса будут добавляться по мере развития игры.</p><button class="full" onclick="main()">НАЗАД</button>`);
+}
+function bestiary(){
+ if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
+ const names=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега"];
+ const total=names.reduce((n,_,i)=>n+(Number(save.bestiaryKills[i])||0),0);
+ panel(`<div class="title-kicker">Полевые записи охотника</div><h2>БЕСТИАРИЙ</h2><p class="gold">Всего повержено: ${total}</p>
+ ${names.map((name,i)=>`<div style="display:flex;justify-content:space-between;gap:12px;text-align:left;padding:10px;border:1px solid #383542;background:#0d0f18;margin:5px 0"><span>${name}</span><b class="gold">${Number(save.bestiaryKills[i])||0}</b></div>`).join("")}
+ <button class="full" onclick="main()">НАЗАД</button>`);
 }
 
 function buy(id){
@@ -534,12 +569,13 @@ window.soundtrack=soundtrack;
 
 function start(){
 soundtrack.start("ambient");
+if(save.pendingSoul)map=Number(save.pendingSoul.map)||0;
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
 const rg=hero===2?save.ranger:{};
 p={
-x:0,y:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
+x:save.pendingSoul?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul?Number(save.pendingSoul.y)||0:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
 damage:h[2]*(1+save.damage*.05)*Math.pow(1.12,rg.damage||0),
 speed:h[3]*(1+save.speed*.03)*Math.pow(1.08,rg.speed||0),
 rate:h[4]*Math.pow(.9,rg.rate||0),cool:0,
@@ -552,19 +588,22 @@ regen:(rg.regen||0)*.6,armor:Math.min(.55,(rg.armor||0)*.06),crit:Math.min(.65,.
 magnet:48,leech:0,
 xpBonus:0,projectileSpeed:195,range:hero===0?125:240,critPower:2,
 evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
+ultimateCharge:0,ultimateReady:false,
 spear:0,poison:0,ice:0,gust:0,dragon:0,
 spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 };
 
 enemies=[];shots=[];enemyShots=[];gems=[];fx=[];
 time=0;gold=0;kills=0;
+soulCache=save.pendingSoul?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
 spawnCD=0;nextBoss=180;boss=null;bossSpawnCount=0;
 altar={x:240,y:-190,used:false};
 
 release();
 state="play";
 $("menu").classList.add("hidden");
-toast(map?"Проклятые руины":"Лес проклятых");
+toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":map?"Проклятые руины":"Лес проклятых");
+$("ultimate").classList.toggle("hidden",!save.morbius);
 }
 
 function spawn(big=false){
@@ -717,6 +756,7 @@ if(e.type===6){
 }
 kills++;
 save.kills++;
+save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 
 // Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
 
@@ -806,6 +846,11 @@ p.inv=.65;
 particle(p.x,p.y,"#bc304b",12);
 }
 
+function ultimate(){
+ if(state!=="play"||!save.morbius||!p.ultimateReady)return;
+ let count=0;for(const e of enemies){if(e.dead||dist(e,p)>235)continue;hit(e,p.damage*3.2,"morbius");if(!e.dead)e.frozen=Math.max(e.frozen||0,2.4);count++;}
+ p.ultimateReady=false;p.ultimateCharge=0;particle(p.x,p.y,"#d69cff",55);toast("МОРБИУС · ВОЛНА ПОРАЖАЕТ "+count+" ВРАГОВ");
+}
 function dash(){
 if(state!=="play"||p.dash>0)return;
 p.dash=3;
@@ -919,8 +964,9 @@ function update(dt){
 if(state!=="play")return;
 
 time+=dt;
+if(save.morbius&&!p.ultimateReady){p.ultimateCharge=(p.ultimateCharge||0)+dt;if(p.ultimateCharge>=120){p.ultimateCharge=120;p.ultimateReady=true;toast("СВИТОК МОРБИУСА ЗАРЯЖЕН");}}
 const goldPerRun=[100,150,200][level]||100;
-gold+=goldPerRun*dt/1800;
+gold+=goldPerRun*(save.midas?1.4:1)*dt/1800;
 if(time>=600)award(9);
 if(time>=1800){finish(true);return;}
 
@@ -1027,6 +1073,9 @@ if(!(e.frozen>0)){
    e.shootWarn=.55;
    e.shotTX=p.x;e.shotTY=p.y;
   }
+ }else if(e.type===6){
+  if(n<165){e.x-=vx*e.speed*.72*dt;e.y-=vy*e.speed*.72*dt;}
+  else if(n>215){e.x+=vx*e.speed*.38*dt;e.y+=vy*e.speed*.38*dt;}
  }else if(n>size){
   e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;
  }
@@ -1152,11 +1201,15 @@ g.used=true;
 }
 }
 
+if(soulCache&&dist(p,soulCache)<23){
+ const recovered=Math.max(0,Math.floor(soulCache.gold));save.gold+=recovered;
+ save.pendingSoul=null;soulCache=null;store();toast("КАМЕНЬ ДУШИ: ВОЗВРАЩЕНО "+recovered+" ЗОЛОТА");
+}
 if(!altar.used&&dist(p,altar)<25){
 altar.used=true;
 p.hp=p.max;
 p.damage*=1.15;
-gold+=100;
+gold+=100*(save.midas?1.4:1);
 award(4);
 particle(altar.x,altar.y,"#c481ff",30);
 }
@@ -1193,6 +1246,8 @@ $("boss").textContent=boss?
 "☠ МУЧЕНИК "+Math.ceil(boss.hp/boss.max*100)+"%":"";
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
+$("ultimate").classList.toggle("hidden",!save.morbius);
+if(save.morbius)$("ultimate").textContent=p.ultimateReady?"МОРБИУС ✓":"МОРБИУС "+Math.max(0,Math.ceil(120-(p.ultimateCharge||0)))+"с";
 
 $("skills").textContent=
 "🔥 "+p.fire+(p.evoFire?"★":"")+" ⚡ "+p.bolt+(p.evoBolt?"★":"")+" 🌀 "+p.blades+(p.evoBlades?"★":"")+" 🏹 "+p.multi+(p.evoMulti?"★":"");
@@ -1515,6 +1570,7 @@ lights=[];
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 
+if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(altar&&!altar.used){
 let x=X(altar.x),y=Y(altar.y);
 
@@ -1693,7 +1749,10 @@ soundtrack.pause();
 state="over";
 release();
 
-let earned=Math.floor(gold*(win?1:.7));
+const lossRate=Math.max(.05,.30-save.purse*.08);
+let earned=Math.floor(gold*(win?1:1-lossRate));
+const lost=Math.max(0,Math.floor(gold)-earned);
+if(!win&&lost>0&&save.soulStone&&!save.pendingSoul){save.pendingSoul={x:p.x,y:p.y,map,gold:lost};save.soulStone=false;}
 if(win&&map===1&&level===2){save.ruinsClears=(Number(save.ruinsClears)||0)+1;}
 save.gold+=earned;
 save.best=Math.max(save.best,Math.floor(time));
@@ -1711,9 +1770,9 @@ panel(`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
-${win&&map===1&&level===2?`<p>Победы на Кошмаре в Забытых руинах: ${save.ruinsClears}/7</p>`:""}
-${win?"":`<p style="color:#e77373">
-Потеряно ${Math.floor(gold)-earned} золота</p>`}
+${win&&map===1&&level===2?`<p>Победа в Забытых руинах засчитана.</p>`:""}
+${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
+${!win&&save.pendingSoul?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Начни забег, чтобы вернуться к месту гибели и забрать его.</p>`:""}
 <button class="full start" onclick="start()">
 ЕЩЁ РАЗ
 </button>
@@ -1854,9 +1913,9 @@ function loop(now){
 let dt=Math.min(.045,(now-last)/1000);
 last=now;
 
-if(state==="play"||state==="menu")anim+=dt;
-
-update(dt);
+const speedFactor=save.clock?2:1;
+if(state==="play"||state==="menu")anim+=dt*speedFactor;
+update(dt*speedFactor);
 
 if(state==="play"){
 for(let f of fx){
