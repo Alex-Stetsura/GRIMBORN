@@ -683,7 +683,7 @@ vx:0,vy:0,color:"#80e8ff"
 });
 
 used.push(e);
-hit(e,p.damage*(p.evoBolt?1.15:.85));
+hit(e,p.damage*(p.evoBolt?1.15:.85),"lightning");
 origin=e;
 }
 }
@@ -937,7 +937,7 @@ for(let e of enemies){
 if(e.dead)continue;
 
 if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
-hit(e,b.damage);
+hit(e,b.damage,b.fire?"fire":"normal");
 particle(b.x,b.y,b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
 if(b.kind==="ice")e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
 if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:34+p.poison*5,life:3.2+p.poison*.45,damage:b.damage*.28,acc:0});
@@ -946,7 +946,7 @@ if(b.kind==="spear"){b.hitTargets.push(e);b.pierce--;if(b.pierce<=0)b.life=0;con
 if(b.fire){
 for(let o of enemies){
 if(o!==e&&dist(b,o)<(p.evoFire?52:32))
-hit(o,b.damage*(p.evoFire ? .75 : .5));
+hit(o,b.damage*(p.evoFire ? .75 : .5),"fire");
 }
 }
 
