@@ -421,7 +421,8 @@ dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
 regen:0,armor:0,crit:.08,
-magnet:48,leech:0
+magnet:48,leech:0,
+xpBonus:0,projectileSpeed:195,range:240,critPower:2
 };
 
 enemies=[];shots=[];gems=[];fx=[];
@@ -494,7 +495,7 @@ life:rnd(.15,.45)
 }
 
 function nearest(origin=p,used=[]){
-let best=null,range=240;
+let best=null,range=p.range;
 
 for(let e of enemies){
 if(e.dead||used.includes(e))continue;
@@ -512,7 +513,7 @@ function hit(e,damage){
 if(e.dead)return;
 
 let crit=Math.random()<p.crit;
-damage*=crit?2:1;
+damage*=crit?p.critPower:1;
 e.hp-=damage;
 e.hit=.1;
 
@@ -564,8 +565,8 @@ let a=angle+(i-(count-1)/2)*.17;
 
 shots.push({
 x:p.x,y:p.y,
-vx:Math.cos(a)*195,
-vy:Math.sin(a)*195,
+vx:Math.cos(a)*p.projectileSpeed,
+vy:Math.sin(a)*p.projectileSpeed,
 life:1.4,fire,
 damage:p.damage*(fire?1.35:1)
 });
@@ -620,19 +621,25 @@ release();
 
 let options=[
 ["Сила","+20% урона",()=>p.damage*=1.2],
-["Живучесть","+25 HP",()=>{
-p.max+=25;p.hp+=25;
-}],
+["Живучесть","+25 HP",()=>{p.max+=25;p.hp+=25;}],
 ["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5],
 ["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6],
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7],
 ["Мультивыстрел","+1 снаряд",()=>p.multi++,p.multi<6],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
 ["Регенерация","+0.5 HP/сек",()=>p.regen+=.5,p.regen<4],
-["Броня","−7% урона",()=>p.armor+=.07,p.armor<.49],
-["Вампиризм","+1% лечения",()=>p.leech+=.01,p.leech<.05],
+["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
+["Вампиризм","+1% лечения от урона",()=>p.leech+=.01,p.leech<.05],
 ["Точность","+8% критического шанса",()=>p.crit+=.08,p.crit<.72],
-["Ярость","Атака быстрее",()=>p.rate*=.86,p.rate>.12]
+["Ярость","Атака быстрее на 14%",()=>p.rate*=.86,p.rate>.12],
+["Жадность","+20% получаемого опыта",()=>p.xpBonus+=.2,p.xpBonus<1.01],
+["Ускоренные снаряды","+15% скорости снарядов",()=>p.projectileSpeed*=1.15,p.projectileSpeed<500],
+["Охотничий инстинкт","+25 к дальности автоатаки",()=>p.range+=25,p.range<390],
+["Смертельный удар","+0.25× критического урона",()=>p.critPower+=.25,p.critPower<4],
+["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
+["Лёгкая поступь","+8% скорости движения",()=>p.speed*=1.08,p.speed<150],
+["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
+["Притяжение","+35 радиуса сбора опыта",()=>p.magnet+=35,p.magnet<300]
 ].filter(o=>o[3]!==false);
 
 let choices=[];
@@ -828,7 +835,7 @@ g.y+=(p.y-g.y)*f;
 }
 
 if(n<11){
-p.xp+=g.value;
+p.xp+=g.value*(1+p.xpBonus);
 g.used=true;
 }
 }
