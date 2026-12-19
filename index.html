@@ -821,7 +821,6 @@ if(e.dead)continue;
 
 if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage);
-b.life=0;
 particle(b.x,b.y,b.fire?"#ff8b41":"#96caff");
 
 if(b.fire){
