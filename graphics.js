@@ -84,6 +84,27 @@ function createSprite(key,draw){
  return sprite;
 }
 
+function barbarian(frame,attack){
+ return createSprite("barbarian"+frame+"_"+attack,r=>{
+  const P=palette,step=frame===1?1:frame===3?-1:0;
+  r(5,12,22,16,P.outline);r(7,13,18,13,"#563528");r(8,14,16,10,"#805038");
+  r(4,12,7,9,"#a8784c");r(5,13,5,6,"#d0a16a");r(21,12,7,9,"#6d4532");
+  r(9,22+step,5,7,P.outline);r(18,22-step,5,7,P.outline);
+  r(10,23+step,3,5,"#9a6844");r(19,23-step,3,5,"#9a6844");
+  r(9,28+step,6,2,"#34251f");r(18,28-step,6,2,"#34251f");
+  r(9,12,14,13,P.outline);r(10,13,12,10,"#76503a");r(11,14,10,7,"#a36b43");
+  r(12,14,7,2,"#c28b56");r(10,20,13,3,"#382820");r(14,20,5,3,P.gold);
+  r(5,13,7,7,"#33262a");r(6,13,5,4,"#9a704e");r(21,13,7,7,"#33262a");r(22,13,5,4,"#9a704e");
+  r(9,4,14,12,P.outline);r(11,4,10,9,"#b97951");r(12,5,8,7,"#d99a68");
+  r(10,8,4,2,"#4a2d24");r(18,8,4,2,"#4a2d24");r(12,10,2,1,"#f4d18a");r(18,10,2,1,"#f4d18a");
+  r(11,12,10,5,"#4a2922");r(12,13,8,3,"#70402c");r(9,3,4,3,"#493026");r(19,3,4,3,"#493026");
+  r(25,10,3,20,"#3b2923");r(26,11,1,17,"#c08b55");
+  if(attack){r(21,4,10,4,P.outline);r(22,3,9,3,"#b9c3c4");r(24,2,7,2,"#edf0e7");r(20,6,4,5,"#697988");r(28,5,4,5,"#697988");}
+  else{r(25,7,6,3,P.outline);r(27,4,6,7,P.outline);r(28,5,5,5,"#82909a");r(29,5,3,4,"#c2ccd0");r(30,6,2,2,"#e8e9df");r(24,8,4,2,"#697988");}
+  r(24,15,5,2,"#c28b56");
+ });
+}
+
 // ==========================================
 // РЫЦАРЬ
 // ==========================================
@@ -720,7 +741,7 @@ actor=function(x,y,type,color,scale=1){
   direction=facing;
 
   if(hero===0){
-   sprite=knight(frame,attack);
+   sprite=barbarian(frame,attack);
   }
 
   if(hero===1){
@@ -791,18 +812,7 @@ actor=function(x,y,type,color,scale=1){
 
  // Полупрозрачный след меча
  if(type===-1&&attack&&hero===0){
-
-  c.strokeStyle="#d1edff88";
-  c.lineWidth=2;
-
-  c.beginPath();
-
-  c.arc(
-   0,-11,19,
-   -1.1,.55
-  );
-
-  c.stroke();
+  c.strokeStyle="#e2bb70aa";c.lineWidth=4;c.beginPath();c.arc(0,-11,35,-1.15,.85);c.stroke();
  }
 
  c.restore();

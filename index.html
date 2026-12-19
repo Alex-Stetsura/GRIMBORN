@@ -7,190 +7,6 @@ initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
 <title>CHAOSBOUND 0.3.2</title>
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-user-select:none;
--webkit-tap-highlight-color:transparent;
-}
-body{
-background:#080b12;
-color:#e5d4ae;
-font-family:monospace;
-overflow:hidden;
-touch-action:none;
-}
-canvas{
-position:fixed;
-width:100%;
-height:100%;
-inset:0;
-image-rendering:pixelated;
-}
-button{
-background:linear-gradient(#353043,#1b1b29);
-color:#ead7aa;
-border:2px solid #796344;
-padding:13px;
-font:bold 14px monospace;
-cursor:pointer;
-touch-action:manipulation;
-}
-button:active{
-background:#67492d;
-}
-button:disabled{
-opacity:.4;
-}
-button.selected{
-border-color:#ffd16b;
-background:#66432c;
-}
-button small{
-display:block;
-color:#b1bcc9;
-margin-top:5px;
-}
-#menu{
-position:fixed;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#060911a8;
-padding:13px;
-z-index:5;
-}
-#panel{
-background:#121522f5;
-border:3px solid #806c49;
-padding:19px;
-width:min(430px,100%);
-max-height:93dvh;
-overflow:auto;
-text-align:center;
-touch-action:pan-y;
-box-shadow:0 0 55px #000c;
-}
-h1{
-font-size:clamp(26px,8vw,40px);
-letter-spacing:-2px;
-color:#f0c66c;
-text-shadow:3px 3px #6e2d27;
-}
-h2{
-color:#efc270;
-margin:12px 0;
-}
-p{
-line-height:1.6;
-margin:12px 0;
-color:#abb3c4;
-}
-.row{
-display:flex;
-gap:6px;
-margin:10px 0;
-}
-.row button{
-flex:1;
-padding:12px 3px;
-font-size:12px;
-min-width:0;
-}
-.full{
-width:100%;
-margin:5px 0;
-}
-.start{
-background:linear-gradient(#496442,#243d31);
-font-size:19px;
-border-color:#8eae68;
-}
-.gold{
-color:#ffcf6a;
-}
-.hidden{
-display:none!important;
-}
-#hud{
-position:fixed;
-top:max(12px,env(safe-area-inset-top));
-left:14px;
-right:14px;
-pointer-events:none;
-font-weight:bold;
-text-shadow:2px 2px #000;
-font-size:13px;
-}
-.bar{
-width:min(60vw,280px);
-height:14px;
-background:#14131e;
-border:2px solid #56515a;
-margin:4px 0;
-}
-#hp{
-background:#c3394c;
-height:100%;
-}
-#xp{
-background:#50c7d9;
-height:100%;
-}
-#timer{
-position:absolute;
-right:0;
-top:0;
-color:#f2d189;
-font-size:19px;
-}
-#boss{
-color:#ff7b76;
-margin-top:8px;
-}
-#dash{
-position:fixed;
-right:22px;
-bottom:max(32px,env(safe-area-inset-bottom));
-width:78px;
-height:78px;
-border-radius:50%;
-background:#193747c9;
-border-color:#74a5ac;
-}
-#pause{
-position:fixed;
-top:67px;
-right:16px;
-}
-#toast{
-position:fixed;
-top:22%;
-left:50%;
-transform:translateX(-50%);
-text-align:center;
-padding:12px;
-background:#101523ee;
-border:1px solid #bb975a;
-color:#ffd680;
-z-index:10;
-pointer-events:none;
-width:max-content;
-max-width:90vw;
-}
-#skills{
-position:fixed;
-bottom:10px;
-left:10px;
-font-size:13px;
-pointer-events:none;
-}
-
-
-/* Imported polished menu and matching interface styles from Test */
-
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
  --gold:#d8b36b;--gold-bright:#f4d18a;--muted:#9a9cac;
@@ -292,6 +108,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 @media(max-width:390px){.title-emblem{width:62px;height:62px}.title-emblem span{font-size:30px}.title-hero{min-height:103px!important}.title-heroes{gap:5px}.title-hero b{font-size:11px}.title-secondary button{font-size:8px!important}}
 
 
+#panel:has(.hero-select-screen){width:min(760px,100%)}.hero-current{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #554832;background:#0d0e17;border-radius:4px;text-align:left}.hero-current-symbol{font-size:30px;color:#d9b36f}.hero-current div{flex:1;min-width:0}.hero-current b,.hero-current small{display:block}.hero-current b{font: bold 16px Georgia,serif;color:#f0d39a}.hero-current small{font-size:10px;color:#aaa5a2;margin-top:4px}.hero-current button{font-size:9px;padding:9px 10px;border-color:#92764b}.hero-select-screen h2{margin:12px 0 5px}.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0;text-align:center}.hero-card{min-height:112px;padding:10px 6px!important;border-radius:3px!important;background:linear-gradient(155deg,#292631,#12141e)!important;border-color:#49434a!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.hero-card.selected{border-color:#d6b36a!important;box-shadow:inset 0 -3px #d6b36a,0 0 18px #c39a4b20!important}.hero-card-symbol{font-size:23px;color:#e0c58e}.hero-card b{font: bold 13px Georgia,serif}.hero-card small{font-size:9px!important;line-height:1.35;color:#aaa5a2!important}.hero-card em{font-style:normal;font-size:8px;letter-spacing:.13em;color:#d3b77f;margin-top:3px}.hero-card.locked{opacity:.42;filter:grayscale(.8)}.hero-card.locked em{color:#85858e}@media(max-width:390px){.hero-grid{gap:5px}.hero-card{min-height:103px;padding:7px 3px!important}.hero-card b{font-size:11px}.hero-card small{font-size:8px!important}.hero-current{gap:7px;padding:8px}.hero-current button{font-size:8px;padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -360,10 +177,11 @@ localStorage.setItem("cb03",JSON.stringify(save));
 }
 
 const heroes=[
-["Рыцарь",150,22,73,.48,"#a43b47"],
+["Варвар",155,25,68,.62,"#a45b35"],
 ["Некромант",90,30,78,.52,"#884db2"],
 ["Охотница",110,16,93,.31,"#42845e"]
 ];
+const lockedHeroes=["Палач","Берсерк","Проклятый рыцарь","Ведьма","Паладин","Дуэлянт","Шаман","Кровопийца","Стрелок","Монах","Повелительница теней","Изгнанник"];
 
 const diff=[
 ["Странник",.75,.75,.8],
@@ -430,7 +248,7 @@ boss=null;altar=null;
 p={x:0,y:0,inv:0};
 
 const heroInfo=[
- ["Страж рубежа","Крепкая броня · мощный удар","Выдерживает натиск и держит позицию."],
+ ["Владыка секиры","Ближний бой · широкие размашистые удары","Сокрушает группы врагов тяжёлыми взмахами."],
  ["Повелитель праха","Тёмная магия · высокий урон","Хрупок, но карает врагов запретными силами."],
  ["Следопыт","Скорость · ловкость","Быстро меняет позицию и избегает окружения."]
 ];
@@ -445,15 +263,8 @@ panel(`
   <span>◈ ${save.gold} золота</span>
   <span>✦ ${save.awards.length}/10 трофеев</span>
  </div>
- <div class="title-section">Изберите героя</div>
- <div class="title-heroes">
- ${heroes.map((h,i)=>`
- <button class="title-hero ${hero===i?"selected":""}" onclick="hero=${i};main()">
-  <span class="hero-symbol">${["⚔","✧","➶"][i]}</span>
-  <b>${h[0]}</b>
-  <small>${heroInfo[i][1]}</small>
- </button>`).join("")}
- </div>
+ <div class="title-section">Избранный воин</div>
+ <div class="hero-current"><span class="hero-current-symbol">${["⚒","✧","➶"][hero]}</span><div><b>${heroes[hero][0]}</b><small>${heroInfo[hero][1]}</small></div><button onclick="heroSelect()">СМЕНИТЬ ГЕРОЯ</button></div>
  <div class="title-traits"><strong>${heroInfo[hero][0]}:</strong> ${heroInfo[hero][2]} <span style="color:#817b76">·</span> HP ${heroes[hero][1]} <span style="color:#817b76">·</span> Урон ${heroes[hero][2]}</div>
  <div class="title-section">Уровень угрозы</div>
  <div class="title-difficulties">
@@ -481,6 +292,14 @@ panel(`
  <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.3.2 · ПУТЬ НЕВОЗВРАТЕН</div>
 </div>
 `);
+}
+function heroSelect(){
+ state="heroes";
+ const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость"];
+ const symbols=["⚒","✧","➶"];
+ let cards=heroes.map((v,i)=>({name:v[0],desc:descriptions[i],symbol:symbols[i],index:i,open:true}));
+ lockedHeroes.forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",symbol:"🔒",index:i+3,open:false}));
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Три воина готовы вступить в бой. Остальные откроются в будущих испытаниях.</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="hero='+v.index+';heroSelect()"':'disabled')+'><span class="hero-card-symbol">'+v.symbol+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
 let items=[
@@ -609,7 +428,9 @@ dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
 regen:0,armor:0,crit:.08,
-magnet:48,leech:0
+magnet:48,leech:0,
+xpBonus:0,projectileSpeed:195,range:hero===0?125:240,critPower:2,
+evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false
 };
 
 enemies=[];shots=[];gems=[];fx=[];
@@ -683,7 +504,7 @@ life:rnd(.15,.45)
 }
 
 function nearest(origin=p,used=[]){
-let best=null,range=240;
+let best=null,range=p.range;
 
 for(let e of enemies){
 if(e.dead||used.includes(e))continue;
@@ -701,7 +522,7 @@ function hit(e,damage){
 if(e.dead)return;
 
 let crit=Math.random()<p.crit;
-damage*=crit?2:1;
+damage*=crit?p.critPower:1;
 e.hp-=damage;
 e.hit=.1;
 
@@ -746,6 +567,18 @@ victory();
 }
 
 function shoot(e,fire=false){
+if(hero===0&&!fire){
+ const angle=Math.atan2(e.y-p.y,e.x-p.x),radius=112,halfArc=1.18;
+ const targets=enemies.filter(o=>{
+  if(o.dead)return false;
+  const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
+  const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
+  return distance<=radius&&Math.abs(delta)<=halfArc;
+ });
+ attackTimer=anim+.27;
+ for(const target of targets){hit(target,p.damage*(target.big ? 0.78 : 1));particle(target.x,target.y,"#d8a45c",4);}
+ return;
+}
 let angle=Math.atan2(e.y-p.y,e.x-p.x);
 let count=fire?p.fire:p.multi;
 
@@ -754,10 +587,11 @@ let a=angle+(i-(count-1)/2)*.17;
 
 shots.push({
 x:p.x,y:p.y,
-vx:Math.cos(a)*195,
-vy:Math.sin(a)*195,
+vx:Math.cos(a)*p.projectileSpeed,
+vy:Math.sin(a)*p.projectileSpeed,
 life:1.4,fire,
-damage:p.damage*(fire?1.35:1)
+damage:p.damage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1)),
+pierce:p.evoMulti?2:1,hitTargets:[]
 });
 }
 }
@@ -766,10 +600,10 @@ function lightning(){
 let origin=p;
 let used=[];
 
-for(let i=0;i<p.bolt+1;i++){
+for(let i=0;i<p.bolt+1+(p.evoBolt?3:0);i++){
 let e=nearest(origin,used);
 if(!e)break;
-if(i&&dist(e,origin)>110)break;
+if(i&&dist(e,origin)>(p.evoBolt?165:110))break;
 
 fx.push({
 x:origin.x,y:origin.y,
@@ -779,7 +613,7 @@ vx:0,vy:0,color:"#80e8ff"
 });
 
 used.push(e);
-hit(e,p.damage*.85);
+hit(e,p.damage*(p.evoBolt?1.15:.85));
 origin=e;
 }
 }
@@ -810,24 +644,49 @@ release();
 
 let options=[
 ["Сила","+20% урона",()=>p.damage*=1.2],
-["Живучесть","+25 HP",()=>{
-p.max+=25;p.hp+=25;
-}],
+["Живучесть","+25 HP",()=>{p.max+=25;p.hp+=25;}],
 ["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5],
 ["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6],
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7],
 ["Мультивыстрел","+1 снаряд",()=>p.multi++,p.multi<6],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
 ["Регенерация","+0.5 HP/сек",()=>p.regen+=.5,p.regen<4],
-["Броня","−7% урона",()=>p.armor+=.07,p.armor<.49],
-["Вампиризм","+1% лечения",()=>p.leech+=.01,p.leech<.05],
+["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
+["Вампиризм","+1% лечения от урона",()=>p.leech+=.01,p.leech<.05],
 ["Точность","+8% критического шанса",()=>p.crit+=.08,p.crit<.72],
-["Ярость","Атака быстрее",()=>p.rate*=.86,p.rate>.12]
+["Ярость","Атака быстрее на 14%",()=>p.rate*=.86,p.rate>.12],
+["Жадность","+20% получаемого опыта",()=>p.xpBonus+=.2,p.xpBonus<1.01],
+["Ускоренные снаряды","+15% скорости снарядов",()=>p.projectileSpeed*=1.15,p.projectileSpeed<500],
+["Охотничий инстинкт","+25 к дальности автоатаки",()=>p.range+=25,p.range<390],
+["Смертельный удар","+0.25× критического урона",()=>p.critPower+=.25,p.critPower<4],
+["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
+["Лёгкая поступь","+8% скорости движения",()=>p.speed*=1.08,p.speed<150],
+["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
+["Притяжение","+35 радиуса сбора опыта",()=>p.magnet+=35,p.magnet<300]
 ].filter(o=>o[3]!==false);
+
+if(p.fire>=5&&p.critPower>=2.5&&!p.evoFire)
+options.push(["Эволюция: Адское пламя","Огненные сферы взрываются сильнее и наносят больше урона",()=>p.evoFire=true]);
+if(p.bolt>=6&&p.range>=265&&!p.evoBolt)
+options.push(["Эволюция: Грозовой разряд","Молния поражает больше целей и прыгает дальше",()=>p.evoBolt=true]);
+if(p.blades>=7&&p.armor>=.14&&!p.evoBlades)
+options.push(["Эволюция: Клинки жнеца","Клинки расширяют орбиту и наносят больше урона",()=>p.evoBlades=true]);
+if(p.multi>=6&&p.projectileSpeed>=224&&!p.evoMulti)
+options.push(["Эволюция: Тайная очередь","Снаряды наносят больше урона и пробивают дополнительную цель",()=>p.evoMulti=true]);
 
 let choices=[];
 
-for(let i=0;i<3;i++){
+// Если условия эволюции выполнены, одна эволюция гарантированно
+// появляется среди трёх вариантов улучшения.
+let evolutions=options.filter(o=>o[0].startsWith("Эволюция:"));
+
+if(evolutions.length){
+let evolution=evolutions[Math.floor(Math.random()*evolutions.length)];
+choices.push(evolution);
+options=options.filter(o=>o!==evolution);
+}
+
+while(choices.length<3&&options.length){
 let index=Math.floor(Math.random()*options.length);
 choices.push(options.splice(index,1)[0]);
 }
@@ -966,12 +825,13 @@ if(e.bladeCD<=0){
 for(let i=0;i<p.blades;i++){
 let a=time*3+i*Math.PI*2/p.blades;
 
-let x=p.x+Math.cos(a)*43;
-let y=p.y+Math.sin(a)*43;
+let orbit=p.evoBlades?56:43;
+let x=p.x+Math.cos(a)*orbit;
+let y=p.y+Math.sin(a)*orbit;
 
-if(Math.hypot(e.x-x,e.y-y)<size+6){
-hit(e,p.damage*1.2);
-e.bladeCD=.35;
+if(Math.hypot(e.x-x,e.y-y)<size+(p.evoBlades?12:6)){
+hit(e,p.damage*(p.evoBlades?1.8:1.2));
+e.bladeCD=p.evoBlades ? .22 : .35;
 break;
 }
 }
@@ -990,17 +850,20 @@ b.life-=dt;
 for(let e of enemies){
 if(e.dead)continue;
 
-if(dist(b,e)<(e.big?23:10)){
+if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage);
-b.life=0;
 particle(b.x,b.y,b.fire?"#ff8b41":"#96caff");
 
 if(b.fire){
 for(let o of enemies){
-if(o!==e&&dist(b,o)<32)hit(o,b.damage*.5);
+if(o!==e&&dist(b,o)<(p.evoFire?52:32))
+hit(o,b.damage*(p.evoFire ? .75 : .5));
 }
 }
 
+b.hitTargets.push(e);
+b.pierce--;
+if(b.pierce<=0)b.life=0;
 break;
 }
 }
@@ -1018,7 +881,7 @@ g.y+=(p.y-g.y)*f;
 }
 
 if(n<11){
-p.xp+=g.value;
+p.xp+=g.value*(1+p.xpBonus);
 g.used=true;
 }
 }
@@ -1068,7 +931,7 @@ $("boss").textContent=boss?
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
 
 $("skills").textContent=
-"🔥 "+p.fire+" ⚡ "+p.bolt+" 🌀 "+p.blades;
+"🔥 "+p.fire+(p.evoFire?"★":"")+" ⚡ "+p.bolt+(p.evoBolt?"★":"")+" 🌀 "+p.blades+(p.evoBlades?"★":"")+" 🏹 "+p.multi+(p.evoMulti?"★":"");
 }
 
 // ПИКСЕЛЬНАЯ ГРАФИКА
