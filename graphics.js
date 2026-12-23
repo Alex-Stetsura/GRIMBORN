@@ -1131,68 +1131,105 @@ function friendHeroModel(r,poly,l,kind,dir,frame,stage){
   }
  }
  if(kind===8){
-  // Feral man with a white track jacket, crawls on two arms and two legs.
-  // Four visible jointed support limbs, no extra spider legs or hero costume.
-  const jacket="#b9c1bc",white="#e2ded1",dark="#454c54",pants="#343c43";
-  const cx=side?23:24,headX=side?35:24,headY=back?11:side?13:15;
+  // Dark-fantasy arachnid hybrid: human head retained from the photo,
+  // but a connected thorax, bulbous segmented abdomen and exactly four
+  // long jointed chitin limbs replace the human tracksuit and shoes.
+  const shell="#353344",edge="#8a748c",dark="#232430",facet="#51475d",vein="#a493ac",cx=side?24:24,
+   headX=side?35:24,headY=back?10:side?11:13,step=steps[frame],alt=steps[(frame+3)%6];
+  // Front and rear pairs use alternating opposing gaits. Pointed,
+  // triangulated joints instead of human fingers or straight legs.
   const limbs=side?
-   [[18,24,11-k*1.6,32,8-k*2,39,0],[22,25,17+other*1.6,33,16+other*2,42,1],
-    [31,23,36+other*1.5,31,37+other*2,39,2],[33,24,42-k*1.4,32,44-k*1.6,42,3]]:
-   [[17,24,11-k,29,8-k,36,0],[30,24,37+other,29,41+other,36,1],
-    [18,25,13+other,34,10+other,43,2],[29,25,34-k,34,39-k,43,3]];
-  // Rear legs are trousers, forelegs are jacket sleeves and human hands.
+   [[15,25,5-step*1.5,23,2-step,38,0],[20,28,10+alt*1.7,34,5+alt*1.9,45,1],
+    [28,25,38+alt*1.5,23,46+alt*.5,36,2],[31,28,40-step*1.6,34,45-step,44,3]]:
+   [[17,25,6-step,20,2-step,35,0],[30,25,42+alt,20,46+alt,35,1],
+    [18,28,10+alt,34,4+alt,45,2],[29,28,38-step,35,44-step,45,3]];
   for(const [x,y,jx,jy,fx,fy,index] of limbs){
-   const fore=index>=2,shade=index%2?white:"#8c9b9b",attack=release&&fore,footX=fx+(side&&attack?2:0),footY=fy-(attack?(stage===1?4:7):wind&&fore?3:0);
-   L(x,y,jx,jy,ink,7);L(jx,jy,footX,footY,ink,5);
-   L(x,y,jx,jy,fore?shade:pants,5);L(jx,jy,footX,footY,fore?shade:dark,3);
-   R(footX-2,footY-1,5,3,fore?skin:dark);R(footX-1,footY-1,3,1,fore?skinL:"#8a9a96");
-   if(fore)L(jx+1,jy,footX+1,footY,"#6e7775",1);
+   const fore=index>=2,hit=release&&fore,footX=Math.max(2,Math.min(46,fx+(side&&hit?2:0))),footY=fy-(hit?(stage===1?4:8):wind&&fore?3:0),kneeY=jy-(hit?(stage===1?4:7):0),near=index%2===1;
+   L(x,y,jx,kneeY,ink,7);L(jx,kneeY,footX,footY,ink,5);
+   L(x,y,jx,kneeY,near?facet:shell,4);L(jx,kneeY,footX,footY,near?shell:dark,3);
+   L(x+1,y,jx+1,kneeY,near?edge:"#65586f",1);L(jx+1,kneeY,footX+1,footY,near?edge:"#514859",1);
+   diamond(jx,kneeY,2,near?edge:facet);
+   // Hooked feet point out from the body, read as claws even at game scale.
+   const sign=side?(index<2?-1:1):(index%2?-1:1);
+   L(footX,footY,footX+sign*3,footY+2,"#b2a1ad",1);
   }
-  // Torso is horizontal from profile and compact head-on. Zip and jacket
-  // shoulder stripes encode the photo's light athletic clothing.
+  // Large oval abdomen with angled chitin plates, small separate thorax,
+  // narrow waist between them. No human torso/athletic jacket.
   if(side){
-   P([[6,25],[10,17],[24,17],[35,21],[36,28],[26,33],[12,32]],ink);
-   P([[8,25],[12,19],[24,19],[33,22],[34,27],[25,31],[12,30]],jacket);
-   L(12,21,29,23,white,3);L(10,26,29,28,"#626d70",2);R(11,30,16,2,dark);
-   if(!back){R(24,22,6,1,"#dce2d5");R(26,24,5,1,"#818d85");}
+   P([[3,20],[7,13],[15,11],[23,15],[29,21],[25,28],[20,32],[9,30],[3,25]],ink);
+   P([[5,20],[9,15],[15,13],[22,17],[26,22],[23,27],[19,30],[10,28],[5,24]],shell);
+   P([[8,17],[15,14],[22,18],[22,22],[15,24],[7,22]],facet);
+   L(9,17,14,15,edge,2);L(10,15,10,27,dark,2);L(17,15,18,28,dark,2);L(18,16,19,24,"#a18c9f");
+   diamond(13,20,3,"#806f94");diamond(13,20,1,"#d1b7c8");R(7,25,4,1,vein);
+   // Waist and thorax are visibly separate segments.
+   R(23,23,6,6,ink);P([[25,19],[32,19],[36,24],[34,30],[27,33],[23,27]],ink);
+   P([[27,21],[31,21],[34,24],[32,29],[27,31],[25,26]],facet);L(27,22,32,23,vein);L(30,26,29,30,dark,2);
+  }else if(back){
+   // Rear-facing: human hair is ahead of the much larger abdominal shell.
+   P([[11,18],[19,14],[30,14],[37,20],[39,28],[35,36],[25,40],[14,36],[9,28]],ink);
+   P([[13,19],[20,16],[29,16],[35,21],[37,28],[33,34],[25,38],[15,34],[11,28]],shell);
+   P([[15,20],[24,17],[33,21],[35,28],[25,33],[15,28]],facet);L(19,18,18,32,dark,2);L(28,18,29,35,dark,2);L(24,18,24,35,edge);
+   diamond(24,25,5,"#766387");diamond(24,25,2,"#bba8c1");R(15,28,4,2,edge);R(30,28,4,2,edge);
   }else{
-   P([[10,20],[19,16],[29,16],[38,20],[35,32],[29,35],[19,35],[13,32]],ink);
-   P([[12,21],[20,18],[28,18],[36,21],[33,31],[27,33],[20,33],[15,30]],jacket);
-   L(15,21,33,21,white,3);L(14,24,20,29,"#6b7978",2);L(34,24,28,29,"#6b7978",2);
-   if(back){R(18,23,12,6,white);R(24,23,1,7,"#919d96");}else{L(24,20,24,32,"#667373",2);R(24,24,2,3,white);R(17,26,4,1,"#f3e8d8");}
+   // Abdomen rises behind the head; thorax below has four visible hip sockets.
+   P([[10,13],[16,8],[30,8],[38,14],[39,25],[34,32],[24,35],[13,31],[9,24]],ink);
+   P([[12,14],[17,10],[29,10],[36,15],[37,24],[32,30],[24,33],[14,29],[11,23]],shell);
+   L(13,14,17,11,edge,2);L(35,15,30,11,edge,2);L(13,24,17,29,facet,2);L(34,24,30,29,facet,2);
+   P([[17,24],[24,22],[31,24],[34,29],[30,35],[24,37],[17,34],[14,29]],ink);
+   P([[18,25],[24,24],[30,25],[32,29],[29,33],[24,35],[18,33],[16,29]],facet);
+   diamond(24,30,4,"#897195");diamond(24,30,2,"#c2afc7");R(16,26,3,2,edge);R(30,26,3,2,edge);
   }
-  humanHead(headX,headY-(release?(stage===1?1:2):0),false);
-  if(release){ // claw-like gestures, still human bare hands
-   for(const [sign,xx] of [[-1,side?37:11],[1,side?43:37]])for(let j=0;j<3;j++)L(xx-2+j*2,37,xx-3+j*3,40-j%2,skinL);
-  }
+  // Human neck/face and hairstyle remain exactly the recognizable portrait.
+  R(headX-3,headY+11,6,4,skinD);humanHead(headX,headY-(release?(stage===1?1:2):0),false);
+  if(release){for(const xx of [side?43:6,side?38:40]){L(xx-2,34,xx-5,37,vein,1);L(xx+1,35,xx-2,39,"#d7c9c4",1);}}
  }else{
-  const cx=side?25:24,ash=kind===7,blue="#606c80",shirt=ash?"#32333b":"#68768a",shirtD=ash?"#22242b":"#424d60",edge=ash?"#73737a":"#9fa9b4",pants=ash?"#33343a":"#3f4651";
-  // Ordinary human stance: short cropped hair, no armor, no helmet.
+  const cx=side?25:24,ash=kind===7,shirt=ash?"#393449":"#637581",shirtD=ash?"#242332":"#394850",edge=ash?"#9c8baf":"#a6ac9c",pants=ash?"#35323e":"#4d443e",trim=ash?"#b59a6b":"#b99b6f";
+  // A sorcerer's long rune-embroidered mantle or a mounted wandering
+  // bard's travel cloak. Both use open heads, not masks or hoods.
+  const cloak=ash?"#30273e":"#435b65",cloakL=ash?"#675175":"#718b8e";
+  P([[cx-12,16],[cx+11,16],[cx+16,29],[side?cx+7:39,43-other],[cx+3,39],[cx-8,46+k],[side?6:9,40]],ink);
+  P([[cx-11,18],[cx+10,18],[cx+14,29],[side?cx+6:37,41-other],[cx+3,37],[cx-8,44+k],[side?8:11,39]],cloak);
+  L(cx-10,20,side?9:13,40+k,cloakL,2);L(cx+10,20,side?cx+5:36,39-other,cloakL);L(cx-2,24,cx-3,40,"#242632",2);
+  if(back){L(cx-10,19,cx+10,19,trim,2);L(cx,20,cx,41,trim,1);for(let j=0;j<3;j++){diamond(cx,26+j*5,2,ash?"#9788cc":"#bda57c");}}
   const legs=side?[[18-k*2,32+k],[27+other*2,32+other]]:[[17,32+k],[27,32+other]];
   for(const [x,y] of legs){
    P([[x-1,y],[x+5,y],[x+6,y+9],[x+8,y+12],[x-3,y+12],[x-2,y+7]],ink);
-   R(x,y,5,9,pants);R(x+1,y+1,3,5,shirtD);R(x-1,y+9,7,3,"#252932");R(x-1,y+11,8,1,edge);
+   R(x,y,5,9,pants);R(x+1,y+1,3,5,shirtD);R(x-1,y+9,7,3,"#292730");R(x-1,y+10,8,1,trim);R(x+1,y+5,4,1,edge);
   }
   const hw=side?10:14;
   P([[cx-hw,20],[cx-hw+4,16],[cx+hw-3,16],[cx+hw,20],[cx+hw-2,32],[cx-hw+2,32]],ink);
   P([[cx-hw+1,21],[cx-hw+5,18],[cx+hw-4,18],[cx+hw-1,21],[cx+hw-3,31],[cx-hw+3,31]],shirt);
   if(ash){
-   L(cx-8,20,cx-7,29,shirtD,2);L(cx+8,20,cx+7,30,edge,1);
-   if(!back){L(cx-5,18,cx,22,"#8a8584",1);L(cx+5,18,cx,22,"#8a8584",1);R(cx-1,22,2,8,ink);}else{L(cx-5,19,cx+5,19,edge,1);R(cx-3,23,6,1,shirtD);}
-   R(cx-9,30,18,3,shirtD);R(cx-1,30,2,2,"#807674");
+   // Golden geometric embroidery on open-collar violet mage's vest.
+   L(cx-8,19,cx-6,31,trim,2);L(cx+8,19,cx+6,31,trim,2);
+   if(!back){L(cx-5,18,cx,23,edge,2);L(cx+5,18,cx,23,edge,2);diamond(cx+(side?2:0),25,4,"#8d77ba");diamond(cx+(side?2:0),25,2,"#d2c8f2");}
+   else{diamond(cx,24,5,"#766490");diamond(cx,24,2,"#b8a8de");}
+   for(let j=0;j<3;j++){R(cx-6+j*5,28,2,2,trim);}
+   R(cx-9,31,18,3,"#2b2535");R(cx-3,30,6,4,trim);R(cx-1,31,2,2,"#b5b4db");
+   // Split robe panel below belt; sigils remain legible on all views.
+   P([[cx-7,33],[cx+6,33],[cx+4,43-other],[cx,40],[cx-5,44+k]],ash?"#43344f":"#423842");L(cx-5,34,cx-4,41+k,trim);L(cx+5,34,cx+3,41-other,trim);diamond(cx,37,2,"#a9a0d4");
   }else{
-   // Grey-blue pullover hoodie with hood seam, drawstrings and pouch.
-   P([[cx-7,17],[cx-9,20],[cx-5,25],[cx,27],[cx+5,25],[cx+9,20],[cx+7,17]],shirtD);
-   if(back){P([[cx-7,18],[cx+7,18],[cx+5,25],[cx,27],[cx-5,25]],blue);L(cx,19,cx,26,edge,1);}
-   else{L(cx-6,18,cx-3,22,edge,2);L(cx+6,18,cx+3,22,edge,2);L(cx-3,21,cx-3,26,"#d1d0c4");L(cx+3,21,cx+3,26,"#d1d0c4");R(cx-5,27,10,3,shirtD);L(cx-5,27,cx-3,29,edge);L(cx+5,27,cx+3,29,edge);}
-   R(cx-9,31,18,2,shirtD);
+   // Woven blue-green tunic with engraved leather belts, travel satchel,
+   // red scarf and cloak clasp: medieval wanderer / echo bard.
+   P([[cx-10,19],[cx+9,19],[cx+11,25],[cx+6,30],[cx-7,30]],"#6c5347");
+   P([[cx-8,20],[cx+7,20],[cx+8,24],[cx+4,27],[cx-5,27]],"#8b745a");
+   for(let j=0;j<3;j++)L(cx-7,21+j*3,cx+7,21+j*3,"#554843",1);
+   if(back){L(cx-8,18,cx+7,30,"#3d3332",3);L(cx-7,19,cx+8,30,trim,1);}
+   else{L(cx+7,18,cx-7,30,"#3c3131",3);L(cx+6,19,cx-6,30,trim,1);R(cx-4,25,4,4,GOLD);R(cx-3,26,2,2,"#605244");}
+   P([[cx-8,17],[cx+7,17],[cx+5,21],[cx,20],[cx-6,22]],"#795258");L(cx-6,18,cx+6,18,"#b77d75",1);
+   R(cx-9,30,18,3,"#523a32");R(cx-3,30,6,4,trim);R(cx-1,31,2,2,"#55483d");
+   const bag=side?cx-9:cx+7;
+   P([[bag-3,28],[bag+5,28],[bag+5,36],[bag-3,36]],ink);R(bag-2,29,6,6,"#94775b");R(bag-2,29,6,2,"#b29b76");R(bag,31,2,2,"#6b5543");
   }
   // Neck and distinct photo-matched face.
   R(cx-3,15,6,5,skinD);humanHead(side?cx+1:cx,5-(wind?1:0),kind===9&&release);
   for(const sign of [-1,1]){
    const ax=cx+sign*(hw-2),raised=ash?(wind?19:release?(stage===1?24:24+sign*3):recover?27:23+sign*k):(release?(stage===1?21:21+sign*2):wind?18:recover?26:24+sign*k),
     handX=side?(sign===1?35+(release?5:0):16+(release?3:0)):cx+sign*(ash&&release?17:16),handY=raised;
-   L(ax,20,handX,handY,ink,7);L(ax,20,handX,handY,shirtD,5);L(ax,20,handX,handY,shirt,3);R(handX-2,handY-1,5,3,edge);R(handX-1,handY+2,4,4,skin);R(handX,handY+2,2,1,skinL);
+   L(ax,20,handX,handY,ink,7);L(ax,20,handX,handY,shirtD,5);L(ax,20,handX,handY,shirt,3);
+   R(ax-2,19,4,3,ash?cloakL:"#9a8064");
+   R(handX-2,handY-1,5,3,ash?trim:"#745842");R(handX-1,handY,3,1,ash?"#d1c5e0":"#bfa37a");
+   R(handX-1,handY+2,4,4,skin);R(handX,handY+2,2,1,skinL);
    if(ash&&stage>=0){const xx=handX+(side?2:sign*2),yy=handY+4;diamond(xx,yy,release?(stage===1?5:4):wind?3:2,"#4f547f");diamond(xx,yy,release?(stage===1?4:3):2,sign===1?"#a4cbf3":"#b9a2f0");diamond(xx,yy,1,"#eef5ff");}
   }
   // The scream is not a weapon held in the hand; it comes from the mouth.
