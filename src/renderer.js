@@ -789,6 +789,7 @@ lights=[];
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+drawRandomEncounter();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
 if(morbiusFight)drawMorbiusArena();
@@ -841,6 +842,7 @@ c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
+drawEncounterEnemy(e,x,y);
 
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
 if(e.type===5)glow(x,y-14,22,"#ff9b48");

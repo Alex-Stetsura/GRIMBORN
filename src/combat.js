@@ -45,7 +45,7 @@ if(e.immortalBy&&!e.immortalBy.dead){
 
 let crit=Math.random()<p.crit;
 soundtrack.playSfx(effect?.castKind||kind,crit,{evolution:!!effect?.evolution});
-damage*=crit?p.critPower:1;
+damage*=(crit?p.critPower:1)*encounterModifier("damage");
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
 e.hp-=damage;
@@ -85,7 +85,7 @@ save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 // Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
 
 gems.push({x:e.x,y:e.y,
-value:e.big?balanceProfile().bossXP:e.type===3?3:e.type===2?2:1});
+value:(e.big?balanceProfile().bossXP:e.type===3?3:e.type===2?2:1)*(e.encounterXp||1)});
 
 particle(e.x,e.y,"#b89c75",9);
 

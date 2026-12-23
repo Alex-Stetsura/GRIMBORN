@@ -183,7 +183,9 @@ EnemyTypes.get(e.type)?.tick?.(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
- if(definition?.move)definition.move(e,dt,n,vx,vy);
+ const eventGoal=encounterMobGoal(e);
+ if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
+ else if(definition?.move)definition.move(e,dt,n,vx,vy);
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
 }

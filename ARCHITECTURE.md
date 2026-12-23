@@ -221,3 +221,9 @@ The rest of the systems continue to share the same simulation loop. The
 balance driver supports `BALANCE_GIFTS=accept` for optional gift-seeking tests;
 default declines gifts to compare base balance fairly. Huntress progression
 keeps the legacy ranger ranks and formulas while exposing unique branch names.
+
+## 0.4.2 test2 — rare encounters
+
+`random-encounters.js` owns the one-shot per-run probability (3%), the 20-entry immutable registry, event-local NPC and enemy lifecycles, objective progress, choices and validated rewards. It consumes no combat RNG in browsers (Web Crypto, independent from combat RNG) and adds no timers or second game loop. Event buffs are evaluated at damage/XP application, never by multiplying/dividing the same permanent stat on expiry. Event-assigned enemies are identified by encounter ID, and XP/level/cursed-gift menus keep priority. All event state is reset at new-run start. Objective markers are available only in the bought pause map.
+
+`encounter-visuals.js` renders separate pixel props and NPCs, quest markers, motion, arena borders and elite telegraphs. The normal game uses one event roll; the isolated playtest stand can force any of the twenty events. The base balance driver deliberately disables rare encounters, so earlier calibration remains comparable.
