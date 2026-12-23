@@ -75,7 +75,11 @@ function renderDifficultyDebuffs(tier){
  const rows=difficultyDebuffs(tier);
  return rows.length?'<div class="difficulty-debuffs" aria-label="Ограничения '+diff[tier][0]+'"><div class="debuff-caption">ОГРАНИЧЕНИЯ</div>'+rows.map(([label,value])=>'<div class="debuff-line"><span>'+label+'</span><b>'+value+'</b></div>').join("")+'</div>':"";
 }
-function main(){
+function selectDifficulty(tier){
+ if(!Number.isInteger(tier)||!diff[tier]||state!=="menu")return;
+ level=tier;main(true);
+}
+function main(showDifficulty=false){
  state="menu";
  resetRunIntroduction();
  chosenChallenge=null;challengeDiscovery=null;
@@ -91,7 +95,8 @@ function main(){
  <div class="dashboard-label">ЛОКАЦИЯ <small>${maps[map]}</small></div>
  <div class="dashboard-maps">${maps.map((name,i)=>`<button class="dash-map map-${i} ${map===i?"selected":""}" ${accessible[i]?`onclick="map=${i};main()"`:i===2?`onclick="unlockAshlands()" ${save.gold>=1400?"":"disabled"}`:"disabled"}><span>${["♣","◆","⌂"][i]}</span><b>${name}</b><small>${accessible[i]?(map===i?"ВЫБРАНА":"ДОСТУПНА"):i===2?"🔒 1400 ◈":"🔒 Босс леса"}</small></button>`).join("")}</div>
  <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
- <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="level=${i};main()">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button>${renderDifficultyDebuffs(i)}</div>`).join("")}</div>
+ <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button></div>`).join("")}</div>
+ ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startNormalRun()"><span>⚔</span> ОБЫЧНЫЙ ЗАБЕГ <i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
