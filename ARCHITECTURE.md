@@ -272,3 +272,6 @@ Hero IDs 7–9 define independent permanent class trees and always-unlocked hero
 
 ## TEST2 0.4.13 — mobile audio lifecycle
 Web Audio reattempts unlocking synchronously on real touch/pointer release and click, including when a prior autoplay resume is pending. A silent one-frame source unlocks WebKit without altering music/effect settings. AudioContext interruption clears the stale beat scheduler; recovery restarts the current theme with one timer. New runs cancel old bus gain ramps. Music bus gain is increased from 0.62 to 1.15 for clearer phone playback with unchanged user master volume; gameplay clock and all fifteen themes are unchanged.
+
+## TEST2 0.4.14 — organic combat audio
+A single reusable PCM sound bank models fourteen distinct material responses rather than pitched glissandi; bounded voice load, existing per-event cooldowns, no gameplay RNG, no extra network assets. Foley and mystical resonance retain unique cast/hit/evolution signatures; Web Audio activation and the score unchanged.

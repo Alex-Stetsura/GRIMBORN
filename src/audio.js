@@ -341,29 +341,95 @@ const soundtrack = (() => {
   g.setValueAtTime(.0001,at);g.exponentialRampToValueAtTime(Math.max(.0002,level),at+Math.min(.008,dur*.22));
   g.exponentialRampToValueAtTime(.0001,at+dur);
  }
- function sweep(at,a,b,w,level,dur,filter,priority=false){
-  if(level<=0||!reserveVoice(at+dur+.016,priority))return;
-  const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-  // Compress only the top register; deep bass remains audible, while metal,
-  // magical and vocal cues retain different contours and transient timings.
-  const darkPitch=x=>x<180?x:180+Math.pow(x-180,.88)*.82;
-  const from=darkPitch(a),to=darkPitch(b);
-  timbre(o,w==="square"?"reed":w==="sawtooth"?"cello":w==="triangle"?"skin":"choir");
-  o.frequency.setValueAtTime(Math.max(30,from),at);
-  o.frequency.exponentialRampToValueAtTime(Math.max(30,to),at+dur*.83);
-  f.type="lowpass";f.frequency.setValueAtTime(Math.max(260,filter*.58),at);f.Q.value=.8;
-  g.gain.setValueAtTime(.0001,at);
-  g.gain.exponentialRampToValueAtTime(Math.max(.0002,level*.78),at+Math.min(w==="sine"?.027:.012,dur*.20));
-  g.gain.exponentialRampToValueAtTime(Math.max(.0002,level*.27),at+dur*.35);
-  g.gain.exponentialRampToValueAtTime(.0001,at+dur);
-  o.connect(f);f.connect(g);g.connect(effects);o.start(at);o.stop(at+dur+.016);
- }
+ // The combat Foley atlas is synthesized once, not streamed from oscillator
+ // glissandos. Each material uses a different damped inharmonic resonance and
+ // noise envelope. One mono PCM buffer; no allocations/synthesis per hit.
+ const FOLEY_SLOT=.88,FOLEY_BASE=.64;
+ const foleyMaterials=[
+  // name       modal frequencies (Hz)         decay  noise  drive  attack
+  ["mass",      [49,81,138],                    .044, .72, .62,.002],
+  ["stone",     [103,207,371,639],               .061, .85, .44,.002],
+  ["steel",     [243,611,1037,1741],             .110, .59, .66,.001],
+  ["bone",      [187,429,813],                   .040, .89, .48,.001],
+  ["leather",   [70,159,286],                    .050, .82, .42,.005],
+  ["cloth",     [86,191],                        .065, .94, .18,.018],
+  ["wet",       [62,121,247],                    .065, .76, .50,.004],
+  ["glass",     [389,769,1307,2077],             .092, .76, .49,.001],
+  ["fire",      [39,73,137],                     .095, .93, .26,.010],
+  ["thunder",   [38,67,113,193],                 .120, .82, .55,.002],
+  ["wind",      [57,139,223],                    .120, .96, .18,.026],
+  ["arcane",    [62,93,147,213],                 .165, .62, .43,.025],
+  ["growl",     [70,111,179,311],                .100, .70, .52,.015],
+  ["silk",      [125,287,493],                   .044, .91, .30,.007]
+ ];
+ const materialIndex=Object.fromEntries(foleyMaterials.map((m,i)=>[m[0],i]));
+ const weaponFoley={
+  normal:"mass",melee:"steel",magic:"arcane",arrow:"bone",bat:"cloth",fire:"fire",
+  spear:"steel",poison:"wet",ice:"glass",gust:"wind",dragon:"growl",lightning:"thunder",
+  blades:"steel",multishot:"bone",chakram:"steel",runeMine:"stone",hammer:"mass",
+  vortex:"wind",boneShield:"bone",voidBeam:"arcane",dawnWard:"stone",morbius:"wet",hex:"arcane",
+  ashasArc:"arcane",ashasStorm:"thunder",leinadClaw:"bone",leinadPounce:"mass",
+  leinadWeb:"silk",chapaEcho:"mass",chapaRoar:"thunder"
+ };
  function getNoiseBuffer(){
   if(noiseBuffer)return noiseBuffer;
-  const rate=ctx.sampleRate||44100,n=Math.ceil(rate*.62);
+  const rate=Math.min(22050,ctx.sampleRate||44100),n=Math.ceil(rate*(FOLEY_BASE+FOLEY_SLOT*foleyMaterials.length));
   noiseBuffer=ctx.createBuffer(1,n,rate);const data=noiseBuffer.getChannelData(0);
-  let seed=0x9e3779b9;for(let i=0;i<n;i++){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;data[i]=((seed>>>0)/4294967296)*2-1;}
+  let seed=0x9e3779b9;const noise=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return ((seed>>>0)/4294967296)*2-1;};
+  for(let i=0;i<Math.floor(rate*FOLEY_BASE);i++)data[i]=noise();
+  for(let k=0;k<foleyMaterials.length;k++){
+   const [name,modes,decay,noiseMix,drive,attack]=foleyMaterials[k];
+   const start=Math.floor(rate*(FOLEY_BASE+k*FOLEY_SLOT)),end=Math.min(n,start+Math.floor(rate*FOLEY_SLOT));
+   // Damped fixed-frequency resonators (no sliding notes) evaluated recursively.
+   const coefficients=modes.map(f=>2*Math.cos(2*Math.PI*f/rate)*Math.exp(-1/(rate*decay)));
+   const modalWeights=modes.map((f,m)=>Math.sin(2*Math.PI*f/rate)/(m+1));
+   const r2=Math.exp(-2/(rate*decay)),prev=modes.map(()=>1),prior=modes.map(()=>0);
+   let slow=0,fast=0,wet=0,peak=.001;
+   for(let p=start;p<end;p++){
+    const t=(p-start)/rate,w=noise();slow+=.022*(w-slow);fast+=.23*(w-fast);
+    let modal=0;
+    for(let m=0;m<modes.length;m++){
+     const next=coefficients[m]*prev[m]-r2*prior[m];prior[m]=prev[m];prev[m]=next;
+     modal+=next*modalWeights[m];
+    }
+    const a=1-Math.exp(-t/attack),tail=Math.exp(-t/(decay*1.6));
+    let texture=name==="mass"||name==="thunder"||name==="wet"?slow*3.2+fast*.4:
+       name==="cloth"||name==="wind"||name==="arcane"?fast*.65+slow*1.7:
+       name==="fire"?fast*1.8+w*.32:fast*.88+(w-fast)*.64;
+    if(name==="wet"){wet+=.035*(w-wet);texture+=wet*1.9*Math.exp(-t/.09);}
+    if(name==="bone"||name==="stone"||name==="silk")texture*=1+Math.exp(-Math.pow((t-.026)/.010,2))*.75;
+    if(name==="steel"||name==="glass")texture*=.65+.35*Math.exp(-t/.02);
+    const v=(modal*drive+texture*noiseMix*tail)*a*Math.min(1,(end-p)/(rate*.025));
+    data[p]=v;peak=Math.max(peak,Math.abs(v));
+   }
+   for(let p=start;p<end;p++)data[p]=data[p]*.83/peak;
+  }
   return noiseBuffer;
+ }
+ function foley(at,material,level,dur,filter,identity=1,priority=false){
+  if(level<=0)return;const length=Math.min(FOLEY_SLOT-.025,Math.max(.038,dur));
+  if(!reserveVoice(at+length+.016,priority))return;
+  const src=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+  src.buffer=getNoiseBuffer();
+  const id=materialIndex[material]??0,rate=.86+Math.abs(identity%1)*.28;
+  if(src.playbackRate)src.playbackRate.value=rate;
+  f.type="lowpass";f.frequency.value=Math.min(3900,Math.max(260,filter));f.Q.value=.55;
+  // Preserve the recorded-like transient; fade only the end of short crops.
+  g.gain.setValueAtTime(Math.max(.0002,level*.93),at);
+  g.gain.setValueAtTime(Math.max(.0002,level*.75),at+length*.58);
+  g.gain.exponentialRampToValueAtTime(.0001,at+length);
+  src.connect(f);f.connect(g);g.connect(effects);
+  const offset=FOLEY_BASE+FOLEY_SLOT*id+.002;
+  src.start(at,offset,Math.min(length*rate,FOLEY_SLOT-.012));src.stop(at+length+.012);
+ }
+ function sweep(at,a,b,w,level,dur,filter,priority=false){
+  // Compatibility with authored cue timing: these parameters now select Foley
+  // material, stable playback texture and bandwidth, never a laser-like pitch glide.
+  const material=w==="square"?(a>550?"bone":a<190?"stone":"leather"):
+    w==="sawtooth"?(a<160?"growl":a>650?"steel":"fire"):
+    w==="triangle"?(a<185?"mass":a>1000?"steel":"bone"):
+    a>1500?"glass":a<190?"wet":a>450?"arcane":"wind";
+  foley(at,material,level,dur,filter*.64,(a*13+b*7)/997,priority);
  }
  function hiss(at,level,filter,dur,band="bandpass",priority=false){
   if(level<=0||!reserveVoice(at+dur+.016,priority))return;
@@ -409,7 +475,7 @@ const soundtrack = (() => {
  function playSfx(kind="normal",critical=false,options={}){
   const now=beginCue("impact:"+kind,.068,false);if(now===null)return;
   const q=impact[kind]||impact.normal,boost=(critical?1.12:1)*(options?.evolution?1.08:1);
-  sweep(now,q.a,q.b,q.w,q.level*boost,q.dur,q.filter);
+  foley(now,weaponFoley[kind]||"mass",q.level*boost,q.dur,q.filter*.75,(q.a*13+q.b*7)/997);
   hiss(now+.002,q.n*boost,q.nf,Math.min(.15,q.dur*.65));
   // Secondary texture supplies the unmistakable material/elemental accent.
   if(kind==="ashasArc")sweep(now+.046,710,195,"sine",.10*boost,.16,1600);
@@ -594,7 +660,9 @@ const soundtrack = (() => {
   if(source>=13&&source<=18){caveCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
   const kind=payload?.kind,weight=payload?.big?1.12:1;
-  signature(now,inflicted[source],weight,1,2);
+  const q=inflicted[source],material=["bone","wind","growl","steel","stone","bone","glass","wet"][source];
+  foley(now,material,q[3]*weight,q[4],q[5],(q[0]*13+q[1]*7)/997,2);
+  hiss(now+.003,q[6]*weight,q[7],Math.min(.18,q[4]),"bandpass",2);
   if(source===0)sweep(now+.04,590,160,"triangle",.11,.075,2200,2);
   else if(source===1)sweep(now+.05,390,950,"sine",.10,.18,1900,2);
   else if(source===2)hiss(now+.045,.19,570,.17,"lowpass",2);
