@@ -21,7 +21,7 @@ function trial(dir,hero,index,policy){
  r(`save.health=save.damage=save.speed=0;for(const k in save.ranger)save.ranger[k]=0;for(const tree of Object.values(save.classRanks))for(const k in tree)tree[k]=0;save.gold=0;save.morbiusHero=true;save.morbius=false;hero=${hero};level=0;map=0;start();encounterPlan=null;forceRandomEncounter(${index});p.x=randomEncounter.x-2;p.y=randomEncounter.y;updateRandomEncounter(.01);resolveRandomEncounter(randomEncounter.id,'accept');`);
  const start=r("p.max");let min=start,frames=0;
  const choose=()=>{
-  const text=app.get("panel").innerHTML,choices=[...text.matchAll(/onclick="selectSkill\((\d+)\)">\s*([^<\n]+)/g)].map(m=>({i:+m[1],name:m[2].trim()}));
+  const text=app.get("panel").innerHTML,choices=[...text.matchAll(/onclick="selectSkill\((\d+)\)"[^>]*>(?:\s*([^<]+?)\s*<small>|[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>)/g)].map(m=>({i:+m[1],name:(m[2]||m[3]).trim()}));
   const order=["Живучесть","Закалка","Броня","Сила","Пламя","Молния","Клинки","Регенерация","Тяжёлые удары","Ярость","Мультивыстрел","Метательное копьё","Лёгкая поступь"];
   choices.sort((a,b)=>(order.indexOf(a.name)<0?99:order.indexOf(a.name))-(order.indexOf(b.name)<0?99:order.indexOf(b.name)));r("selectSkill("+(choices[0]?.i??0)+")");
  };

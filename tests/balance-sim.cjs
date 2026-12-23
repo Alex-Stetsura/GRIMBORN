@@ -86,7 +86,7 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGift
  GameEvents.on('player:hurt',()=>{damageEvents.count++;});
  function pickUpgrade(){
   const raw=$('panel').innerHTML;
-  const offered=Array.from(raw.matchAll(/onclick="selectSkill\((\d+)\)"[^>]*>\s*([^<]+?)\s*<small>/g),m=>({i:Number(m[1]),name:m[2].trim()}));
+  const offered=Array.from(raw.matchAll(/onclick="selectSkill\((\d+)\)"[^>]*>(?:\s*([^<]+?)\s*<small>|[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>)/g),m=>({i:Number(m[1]),name:(m[2]||m[3]).trim()}));
   if(!offered.length||typeof window.selectSkill!=='function')throw Error('No actual legal upgrade options: '+raw.slice(0,200));
   const hurt=1-p.hp/p.max;
   function score(name){

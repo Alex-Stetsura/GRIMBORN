@@ -95,7 +95,7 @@ run('GrimbornQA.progression(3)');assert(run('state==="progression"'));assert.mat
 for(const key of all){
  run(`GrimbornQA.synergy(2,"${key}")`);assert.equal(run('state'),'upgrade');
  assert(run(`canEvolveWeapon("${key}")`));const title=run(`weaponSynergies.${key}.name`);
- const html=app.get('panel').innerHTML;const options=[...html.matchAll(/onclick="selectSkill\((\d+)\)">\s*([^<]+)/g)];
+ const html=app.get('panel').innerHTML;const options=[...html.matchAll(/onclick="selectSkill\((\d+)\)">[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>/g)];
  const index=options.find(m=>m[2].trim()==='Эволюция: '+title)?.[1];assert.notEqual(index,undefined,title+' appears');
  run(`window.selectSkill(${index})`);assert(run(`state==="play"&&isWeaponEvolved("${key}")`));
 }
