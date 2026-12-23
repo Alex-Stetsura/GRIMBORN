@@ -90,7 +90,7 @@ function insideBossSpecial(e,x,y){
 function finishRecurringSpecial(e){
  e.warn=0;e.attackAnim=.42;e.lunge=.16;e.attack=4.05-(e.phase-1)*.42;
  GameEvents.emit("boss:attack",e);
- if(insideBossSpecial(e,p.x,p.y))takeDamage(e.specialDamage);
+ if(insideBossSpecial(e,p.x,p.y))takeDamage(e.specialDamage,{sourceType:e.type,sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special"});
  // Small bursts illustrate the actual impact shapes; bounded per attack,
  // and particle() itself respects the user's graphics/particles settings.
  const color=e.specialColor;
@@ -151,10 +151,10 @@ function morbiusFinishWarning(e){
  if(e.mPattern===0){
   e.mMove=.28;e.mDashHit=false;particle(e.x,e.y,"#d92e59",24);
  }else if(e.mPattern===1){
-  for(let i=0;i<e.mFanCount;i++){const a=e.mDashAngle+(i-(e.mFanCount-1)/2)*e.mFanSpacing;addEnemyShot({x:e.x,y:e.y,vx:Math.cos(a)*190,vy:Math.sin(a)*190,life:2.5,damage:(e.phase===3?17:12)*diff[level][2]});}
+  for(let i=0;i<e.mFanCount;i++){const a=e.mDashAngle+(i-(e.mFanCount-1)/2)*e.mFanSpacing;addEnemyShot({x:e.x,y:e.y,vx:Math.cos(a)*190,vy:Math.sin(a)*190,life:2.5,damage:(e.phase===3?17:12)*diff[level][2],sourceType:e.type,sourceBig:true,sourceX:e.x,sourceY:e.y,kind:"ranged"});}
  }else{
   const dx=p.x-e.mOriginX,dy=p.y-e.mOriginY,len=Math.hypot(dx,dy);
-  if(len<145){takeDamage((e.phase===3?35:25)*diff[level][2]);if(len>.01){p.x-=dx/len*45;p.y-=dy/len*45;}}
+  if(len<145){takeDamage((e.phase===3?35:25)*diff[level][2],{sourceType:e.type,sourceBig:true,x:e.mOriginX,y:e.mOriginY,kind:"boss-special"});if(len>.01){p.x-=dx/len*45;p.y-=dy/len*45;}}
   for(let i=0;i<8;i++)particle(e.mOriginX+Math.cos(i*Math.PI/4)*112,e.mOriginY+Math.sin(i*Math.PI/4)*112,"#a82a50",4);
  }
  e.mAttackCD=e.phase===1?2.45:e.phase===2?1.85:1.35;
@@ -178,7 +178,7 @@ function updateMorbiusBoss(e,dt,n){
   e.x+=cos*step;e.y+=sin*step;e.mMove=Math.max(0,e.mMove-dt);
   const along=Math.max(0,Math.min(step,(p.x-ox)*cos+(p.y-oy)*sin));
   if(!e.mDashHit&&Math.hypot(p.x-(ox+along*cos),p.y-(oy+along*sin))<e.mDashWidth){
-   e.mDashHit=true;takeDamage((e.phase===3?34:24)*diff[level][2]);
+   e.mDashHit=true;takeDamage((e.phase===3?34:24)*diff[level][2],{sourceType:e.type,sourceBig:true,x:ox,y:oy,kind:"boss-special"});
   }
   return;
  }

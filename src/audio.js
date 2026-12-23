@@ -16,7 +16,13 @@ const soundtrack = (() => {
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   try{ctx=new AC();}catch(e){return;}
   master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);
-  effects=ctx.createGain();effects.gain.value=.85;effects.connect(master);
+  effects=ctx.createGain();effects.gain.value=.85;
+  // One shared compressor keeps simultaneous impacts intelligible without clipping.
+  if(typeof ctx.createDynamicsCompressor==="function"){
+   const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-12;compressor.knee.value=16;
+   compressor.ratio.value=5;compressor.attack.value=.004;compressor.release.value=.13;
+   effects.connect(compressor);compressor.connect(master);
+  }else effects.connect(master);
   buses=[ctx.createGain(),ctx.createGain()];
   buses.forEach((b,i)=>{b.gain.value=i===0?0.62:0;b.connect(master);});
  }
@@ -97,7 +103,8 @@ const soundtrack = (() => {
   gust:{a:420,b:55,w:"sawtooth",level:.16,dur:.25,filter:1050,n:.21,nf:1050},
   dragon:{a:95,b:360,w:"square",level:.19,dur:.25,filter:1450,n:.16,nf:720},
   lightning:{a:2450,b:105,w:"square",level:.24,dur:.2,filter:6200,n:.23,nf:4800},
-  blades:{a:810,b:190,w:"triangle",level:.20,dur:.12,filter:3900,n:.14,nf:2850},
+  blades:{a:1180,b:255,w:"triangle",level:.23,dur:.16,filter:4500,n:.18,nf:3150},
+  multishot:{a:890,b:275,w:"triangle",level:.18,dur:.16,filter:3700,n:.16,nf:2300},
   morbius:{a:170,b:48,w:"sawtooth",level:.25,dur:.36,filter:1050,n:.15,nf:700}
  };
  // A cast is a different sound from a hit; these signatures belong to each weapon.
@@ -113,7 +120,8 @@ const soundtrack = (() => {
   ice:[620,2080,"sine",.12,.18,5800,.12,5000],        // frost chime
   gust:[300,82,"triangle",.10,.24,780,.20,980],        // moving wind
   dragon:[71,205,"sawtooth",.13,.25,820,.13,680],      // low growl
-  blades:[1100,440,"triangle",.12,.09,3100,.10,2400]  // sword orbit
+  blades:[1620,440,"triangle",.16,.14,4100,.15,2850], // ringing sword orbit
+  multishot:[920,345,"triangle",.14,.12,3800,.12,3100] // staggered shots
  };
  // Horn, howl/air, demon growl, armour, chthonic rumble, bone/string, rune/chime, vampire.
  // Layout: [start,end,wave,level,duration,filter,noise level,noise centre].
@@ -136,6 +144,30 @@ const soundtrack = (() => {
   [1350,320,"triangle",.13,.12,3900,.12,3000],
   [740,1568,"sine",.15,.20,4400,.06,3100],
   [660,75,"sawtooth",.15,.25,1650,.13,960]
+ ];
+ // Distinct death cues, not just lower-pitched versions of the ambient monster voices.
+ // Each has a characteristic transient and spectral/rhythmic tail.
+ const death=[
+  [1420,360,"triangle",.23,.09,4300,.20,3100], // skeleton: dry bone fracture, then a rattle
+  [1160,270,"sine",.19,.47,2600,.11,1400],    // ghost: long dissolving, airy wail
+  [142,32,"sawtooth",.27,.38,650,.16,470],    // demon: deep guttural last roar
+  [880,230,"square",.17,.17,3000,.22,2850],  // fallen knight: armour crash
+  [77,28,"triangle",.27,.42,400,.23,610],    // forest martyr: trunk-like collapse
+  [410,86,"triangle",.19,.23,1350,.13,2000], // raider: dry gasp, belt/weapon clatter
+  [1680,620,"sine",.19,.36,6400,.15,5100],   // guardian: breaking crystal and fading rune
+  [460,42,"sawtooth",.23,.46,1250,.13,850]   // Morbius: blood echo and falling screech
+ ];
+ // Actual player damage caused by each enemy species. Separate from attack/warning audio;
+ // an attack can miss, so this signature plays only from a confirmed damage event.
+ const inflicted=[
+  [310,85,"triangle",.21,.13,1750,.19,2200], // skeleton: dry claw/punch
+  [810,180,"sine",.16,.25,1600,.15,1060],    // ghost: chilling spirit drain
+  [116,38,"sawtooth",.25,.25,760,.17,810],   // demon: tearing slash
+  [740,110,"square",.17,.17,2600,.21,3250], // knight: steel-on-armour cleave
+  [67,29,"triangle",.27,.28,450,.24,420],    // martyr: weighty earth shock
+  [2020,255,"triangle",.19,.11,4900,.16,3800], // raider: piercing projectile strike
+  [710,1470,"sine",.20,.24,3700,.15,2800],  // guardian: rune backlash
+  [225,43,"sawtooth",.21,.29,980,.17,720]   // Morbius: dark blood impact
  ];
  const stepHero=[
   [130,48,"triangle",.10,.08,570,.09,770], // barbarian: heavy boots
@@ -163,16 +195,17 @@ const soundtrack = (() => {
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
  function reserveVoice(end,priority=false){
   cleanVoices(ctx.currentTime);
-  // Keep eight slots available for nearby attack telegraphs and player sounds.
-  if(voiceEnds.length>=(priority?24:16))return false;
+  // Reserve four final slots for actual damage/deaths and boss telegraphs; regular
+  // casts/attack cues stop at twenty and low-priority ambience/hits at sixteen.
+  if(voiceEnds.length>=(priority===2?24:priority?20:16))return false;
   voiceEnds.push(end);return true;
  }
  function beginCue(group,cooldown,priority=false){
   if(!allowed())return null;
   const now=ctx.currentTime;
   if(now-cueWindowStart>=1){cueWindowStart=now;cueCount=0;}
-  if(cueCount>=(priority?18:12)||(cueTimes.get(group)??-Infinity)+cooldown>now)return null;
-  cleanVoices(now);if(voiceEnds.length>=(priority?24:16))return null;
+  if(cueCount>=(priority===2?18:priority?15:12)||(cueTimes.get(group)??-Infinity)+cooldown>now)return null;
+  cleanVoices(now);if(voiceEnds.length>=(priority===2?24:priority?20:16))return null;
   cueCount++;cueTimes.set(group,now);return now;
  }
  function envelope(g,at,level,dur){
@@ -207,9 +240,9 @@ const soundtrack = (() => {
   sweep(at,a*pitch,b*pitch,w,level*gain,dur,filter,priority);
   if(n)hiss(at+.003,n*gain,nf,Math.min(.21,dur*.82),"bandpass",priority);
  }
- function playSfx(kind="normal",critical=false){
+ function playSfx(kind="normal",critical=false,options={}){
   const now=beginCue("impact:"+kind,.068,false);if(now===null)return;
-  const q=impact[kind]||impact.normal,boost=critical?1.12:1;
+  const q=impact[kind]||impact.normal,boost=(critical?1.12:1)*(options?.evolution?1.08:1);
   sweep(now,q.a,q.b,q.w,q.level*boost,q.dur,q.filter);
   hiss(now+.002,q.n*boost,q.nf,Math.min(.15,q.dur*.65));
   // Secondary texture supplies the unmistakable material/elemental accent.
@@ -221,54 +254,139 @@ const soundtrack = (() => {
   else if(kind==="fire"){hiss(now+.018,.16*boost,1550,.16);}
   else if(kind==="dragon"){sweep(now+.012,72,34,"sawtooth",.14*boost,.19,540);}
   else if(kind==="morbius"){sweep(now+.04,95,34,"sine",.18*boost,.26,430);}
+  else if(kind==="blades"){sweep(now+.028,2140,650,"sine",.13*boost,.10,5600);}
+  else if(kind==="gust"){hiss(now+.065,.12*boost,620,.17,"lowpass");}
+  else if(kind==="spear"){sweep(now+.022,2540,540,"triangle",.14*boost,.11,5300);}
+  else if(kind==="multishot"){sweep(now+.055,660,175,"triangle",.11*boost,.085,3500);}
+  if(options?.evolution){
+   if(kind==="fire"){sweep(now+.09,112,29,"sawtooth",.16*boost,.27,580);}
+   else if(kind==="lightning"){sweep(now+.08,1320,3100,"square",.12*boost,.10,6400);}
+   else if(kind==="blades"){sweep(now+.10,2900,780,"triangle",.12*boost,.19,5900);}
+   else {sweep(now+.065,1560,410,"triangle",.12*boost,.13,4200);}
+  }
  }
  function playCast(payload={}){
   const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat"}[payload.hero]||"magic");
   const now=beginCue("cast:"+kind,.085,true);if(now===null)return;
-  signature(now,cast[kind]||cast.magic,1,1,true);
+  const evolved=!!payload.evolution;
+  signature(now,cast[kind]||cast.magic,evolved?1.12:1,1,true);
   if(kind==="melee")hiss(now+.035,.09,3800,.06,"highpass",true);
   else if(kind==="magic")sweep(now+.04,330,1320,"sine",.06,.17,2800,true);
   else if(kind==="bat")sweep(now+.075,1440,1840,"sine",.065,.08,4400,true);
   else if(kind==="poison")sweep(now+.035,390,155,"sine",.075,.12,900,true);
   else if(kind==="ice")sweep(now+.04,1180,2360,"sine",.07,.16,6900,true);
   else if(kind==="lightning")hiss(now+.07,.11,4900,.045,"highpass",true);
+  else if(kind==="spear")sweep(now+.030,1770,950,"sine",.10,.10,4100,true);
+  else if(kind==="gust")hiss(now+.045,.10,440,.17,"lowpass",true);
+  else if(kind==="dragon")sweep(now+.06,182,54,"sawtooth",.11,.20,660,true);
+  else if(kind==="fire")hiss(now+.04,.11,2300,.12,"bandpass",true);
+  else if(kind==="blades")sweep(now+.048,2440,740,"sine",.11,.13,5700,true);
+  else if(kind==="multishot"){
+   const heroTones=[620,980,1480,1920],f=heroTones[payload.hero]||980;
+   sweep(now+.044,f,f*.49,payload.hero===3?"sine":"triangle",.13,.09,4400,true);
+   sweep(now+.10,f*.77,f*.4,"triangle",.085,.08,3500,true);
+  }
+  // Evolved weapons retain the original recognizable sound plus their own distinctive finisher.
+  if(evolved){
+   if(kind==="fire"){sweep(now+.11,95,28,"sawtooth",.20,.31,520,true);}
+   else if(kind==="lightning"){sweep(now+.10,840,3100,"square",.14,.11,6400,true);}
+   else if(kind==="blades"){sweep(now+.115,2980,720,"triangle",.13,.24,5600,true);}
+   else if(kind==="multishot"||kind==="arrow"||kind==="magic"||kind==="bat"||kind==="melee"){sweep(now+.18,1380,310,"triangle",.15,.12,3800,true);}
+  }
  }
- function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Math.max(0,1-Math.sqrt(n)/470);}
+ function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Number.isFinite(n)?Math.max(0,1-Math.sqrt(n)/470):.8;}
  function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&n<8?n:4;}
+ function playDeath(e,id,gain,now){
+  // Raise death transients above ambient footsteps, without changing the master volume.
+  const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
+  signature(now,death[id],loudness,e.big?.82:1,2);
+  if(id===0){ // bone snap, two dry ribs falling to stone
+   sweep(now+.075,790,190,"triangle",.12*loudness,.065,3100,2);
+   sweep(now+.147,470,140,"square",.078*loudness,.06,2000,2);
+  }else if(id===1){ // the ghost pulls into silence, then its echo vanishes
+   sweep(now+.075,660,1280,"sine",.12*loudness,.31,2800,2);
+   hiss(now+.17,.075*loudness,760,.23,"lowpass",2);
+  }else if(id===2){ // snarled scream breaks into breath
+   sweep(now+.04,285,58,"square",.17*loudness,.31,820,2);
+   hiss(now+.18,.13*loudness,360,.21,"lowpass",2);
+  }else if(id===3){ // helmet and sword land at different instants
+   sweep(now+.095,2350,710,"triangle",.13*loudness,.23,6100,2);
+   sweep(now+.22,420,108,"square",.08*loudness,.10,1900,2);
+  }else if(id===4){ // wood splits and the heavy body lands
+   hiss(now+.075,.23*loudness,1650,.14,"bandpass",2);
+   sweep(now+.155,110,30,"sine",.23*loudness,.31,350,2);
+  }else if(id===5){ // short gasping fall, bowstring stops vibrating
+   sweep(now+.05,260,70,"sine",.10*loudness,.18,850,2);
+   sweep(now+.18,920,340,"triangle",.09*loudness,.085,3200,2);
+  }else if(id===6){ // fractured rune, a pair of receding bell partials
+   sweep(now+.065,2800,1250,"sine",.15*loudness,.23,6900,2);
+   sweep(now+.17,1460,390,"sine",.12*loudness,.26,5300,2);
+  }else{ // Morbius: shriek fading into a low blood pulse
+   sweep(now+.10,1890,470,"sine",.15*loudness,.23,3600,2);
+   sweep(now+.20,78,28,"sawtooth",.18*loudness,.31,480,2);
+  }
+ }
  function mobCue(e,event){
-  if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08)return;
-  const now=beginCue("mob:"+event+":"+id,event==="attack"?.19:event==="death"?.24:1.75,event==="attack");if(now===null)return;
-  if(event==="attack")signature(now,enemyAttack[id],gain*.8,1,true);
-  else if(event==="death")signature(now,speciesVoice[id],gain*(!e.big?.65:1.1),.68,e.big);
+  if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08&&!e.big)return;
+  const priority=event==="death"?2:event==="attack";
+  const now=beginCue("mob:"+event+":"+id,event==="attack"?.19:event==="death"?.22:1.75,priority);if(now===null)return;
+  if(event==="attack"){
+   signature(now,enemyAttack[id],gain*.90,1,true);
+   // One distinct follow-on material accent for each enemy attack, even if it misses.
+   if(id===0)sweep(now+.065,380,150,"square",.10*gain,.065,1900,true);
+   else if(id===1)hiss(now+.04,.12*gain,900,.16,"lowpass",true);
+   else if(id===2)sweep(now+.05,180,48,"triangle",.15*gain,.18,660,true);
+   else if(id===3)sweep(now+.045,1720,560,"triangle",.11*gain,.14,4800,true);
+   else if(id===4)sweep(now+.115,75,29,"sine",.18*gain,.20,370,true);
+   else if(id===5)sweep(now+.024,790,230,"triangle",.09*gain,.07,2200,true);
+   else if(id===6)sweep(now+.09,1230,2270,"sine",.10*gain,.13,5700,true);
+   else sweep(now+.07,2350,610,"sine",.11*gain,.14,4600,true);
+  }else if(event==="death")playDeath(e,id,Math.max(e.big?.42:0,gain),now);
   else signature(now,speciesVoice[id],gain*.49);
  }
  function bossCue(e,event){
   if(!e)return;const id=species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
-  const now=beginCue("boss:"+event,event==="warn"?.20:.13,true);if(now===null)return;
+  const now=beginCue("boss:"+event,event==="warn"?.20:.13,2);if(now===null)return;
   const gain=Math.max(.35,sceneGain(e));
   if(event==="spawn"||event==="phase"){
-   signature(now,speciesVoice[id],gain*1.1,.75+phase*.10,true);
-   sweep(now+.12,78+phase*13,174+phase*47,"sawtooth",.12*gain,.29,980,true);
-   if(event==="phase")sweep(now+.24,330+phase*50,142+phase*44,"sine",.09*gain,.24,2150,true);
+   signature(now,speciesVoice[id],gain*1.1,.75+phase*.10,2);
+   sweep(now+.12,78+phase*13,174+phase*47,"sawtooth",.12*gain,.29,980,2);
+   if(event==="phase")sweep(now+.24,330+phase*50,142+phase*44,"sine",.09*gain,.24,2150,2);
   }else if(event==="warn"){
    // Rising charge signals the warning geometry before actual damage; pattern alters pitch/rhythm.
    const pitch=.88+phase*.12+(pattern%7)*.065;
-   signature(now,enemyAttack[id],gain*.75,pitch,true);
-   sweep(now+.06,120*pitch,530*pitch,"triangle",.09*gain,.18,2400,true);
+   signature(now,enemyAttack[id],gain*.75,pitch,2);
+   sweep(now+.06,120*pitch,530*pitch,"triangle",.09*gain,.18,2400,2);
   }else{
-   signature(now,enemyAttack[id],gain*(1+phase*.075),.85+(pattern%7)*.12,true);
-   if(pattern===2||pattern===5)hiss(now+.04,.14*gain,2200+phase*320,.17,"highpass",true);
-   else sweep(now+.035,105+pattern*15,35,"sawtooth",.15*gain,.25,770,true);
+   signature(now,enemyAttack[id],gain*(1+phase*.075),.85+(pattern%7)*.12,2);
+   if(pattern===2||pattern===5)hiss(now+.04,.14*gain,2200+phase*320,.17,"highpass",2);
+   else sweep(now+.035,105+pattern*15,35,"sawtooth",.15*gain,.25,770,2);
   }
+ }
+ const heroPain=[[245,66,"triangle",.18,.17,900,.07,920],[380,102,"sine",.16,.23,1200,.04,1400],[520,185,"triangle",.13,.14,1800,.05,1850],[145,44,"sawtooth",.16,.20,620,.05,710]];
+ function confirmedDamage(payload,now,id){
+  const source=Number.isInteger(payload?.sourceType)?payload.sourceType:payload?.enemy?.type;
+  if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
+  const kind=payload?.kind,weight=payload?.big?1.12:1;
+  signature(now,inflicted[source],weight,1,2);
+  if(source===0)sweep(now+.04,590,160,"triangle",.11,.075,2200,2);
+  else if(source===1)sweep(now+.05,390,950,"sine",.10,.18,1900,2);
+  else if(source===2)hiss(now+.045,.19,570,.17,"lowpass",2);
+  else if(source===3)sweep(now+.04,1620,500,"triangle",.13,.16,4600,2);
+  else if(source===4)sweep(now+.10,78,28,"sine",.19,.23,350,2);
+  else if(source===5)sweep(now+.024,1100,190,"triangle",.10,.09,3200,2);
+  else if(source===6)sweep(now+.07,1520,760,"sine",.12,.18,4700,2);
+  else sweep(now+.06,148,34,"square",.13,.23,730,2);
+  // Distant ranged and boss-special impacts have an extra, short material accent.
+  if(kind==="projectile"||kind==="ranged"||kind==="arrow")hiss(now+.012,.075,4200,.065,"highpass",2);
+  else if(kind==="boss-special"||kind==="boss"||kind==="special")sweep(now+.08,95,38,"triangle",.12,.18,510,2);
  }
  function heroCue(payload,event){
   const id=payload?.hero??hero;
-  const now=beginCue("hero:"+event,event==="hurt"?.20:.13,true);if(now===null)return;
+  const now=beginCue("hero:"+event,event==="hurt"?.20:.13,event==="hurt"?2:true);if(now===null)return;
   if(event==="dash")signature(now,cast.gust,.72,1.1+id*.16,true);
-  else if(event==="hurt"){
-   const pain=[[245,66,"triangle",.18,.17,900,.07,920],[380,102,"sine",.16,.23,1200,.04,1400],[520,185,"triangle",.13,.14,1800,.05,1850],[145,44,"sawtooth",.16,.20,620,.05,710]];
-   signature(now,pain[id]||pain[0],1,1,true);
-  }else if(event==="ultimate"){
+  else if(event==="hurt")confirmedDamage(payload,now,id);
+  else if(event==="ultimate"){
    signature(now,[84,220,"sawtooth",.20,.44,1150,.17,930],1,1,true);
    sweep(now+.10,500,1300,"sine",.11,.30,2850,true);
   }

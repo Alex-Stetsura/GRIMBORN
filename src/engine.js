@@ -16,9 +16,9 @@ if(time>=1800){finish(true);return;}
 updatePlayer(dt);
 atlasTravel();
 spawnCD-=dt;
-if(!morbiusFight&&spawnCD<=0&&enemies.length<(level===0?Math.min(115,Math.floor(58+time/30)):130)){
+if(!morbiusFight&&spawnCD<=0&&enemies.length<(level===0?Math.min(130,Math.floor(58+time/25)):130)){
 spawn();
-spawnCD=level===0?Math.max(.22,.83-time*.00068):Math.max(.12,.58-time*.0018);
+spawnCD=level===0?Math.max(.18,.83-time*.00090):Math.max(.12,.58-time*.0018);
 }
 
 if(time>=nextBoss&&!boss){
@@ -77,8 +77,8 @@ if(p.hp<=0){if(hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed+
 
 if(p.xp>=p.need){
 p.xp-=p.need;
-p.need=Math.floor(p.need*(level===0?1.075:1.1))+3;
-if(level===0)p.hp=Math.min(p.max,p.hp+p.max*.04);
+p.need=Math.floor(p.need*(level===0?1.09:1.1))+3;
+if(level===0)p.hp=Math.min(p.max,p.hp+p.max*.03);
 p.lv++;
 
 if(p.lv>=10)award(3);

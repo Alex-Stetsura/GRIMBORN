@@ -26,19 +26,19 @@ let values=definition.stats(time);
 
 const realmScale=portalMode?1.65:1;
 let hp=values[0]*diff[level][1]*
-(1+time/(level===0?390:300))*(map?1.15:1)*realmScale;
+(1+time/(level===0?340:300))*(map?1.15:1)*realmScale;
 if(big)hp=level===0
- ?(760+time*1.1)*diff[level][1]*(1+time/650)*(map?1.15:1)*(1+.12*(bossSpawnCount-1))*realmScale
+ ?(850+time*1.3)*diff[level][1]*(1+time/580)*(map?1.15:1)*(1+.15*(bossSpawnCount-1))*realmScale
  :(1050+time*2)*diff[level][1]*(1+time/300)*(map?1.15:1)*(1+.22*(bossSpawnCount-1))*realmScale;
  // Wanderer: mobs have distinct movement speeds. Do not copy the player's
  // upgraded movement speed into all enemies; speed upgrades must create space.
  const easySpeed=[48,72,57,43,59,48,42][type]??55;
- const lateSpeed=Math.min(1,time/1200);
- const easyLate=[30,28,30,24,24,22,15][type]??24;
+ const lateSpeed=Math.min(1,time/900);
+ const easyLate=[35,34,36,29,30,25,18][type]??28;
  const heroSpeedFactor=1+(heroes[hero][3]-78)*.003;
- const upgradePace=Math.max(0,p.speed-heroes[hero][3])*.32*lateSpeed;
+ const upgradePace=Math.max(0,p.speed-heroes[hero][3])*.47*lateSpeed;
  const easyMobSpeed=(easySpeed+easyLate*lateSpeed)*heroSpeedFactor+upgradePace;
- const easyBossSpeed=(61+Math.min(22,time/75)+ (type===1?6:type===3?-5:0))*heroSpeedFactor+upgradePace;
+ const easyBossSpeed=(61+Math.min(26,time/65)+ (type===1?6:type===3?-5:0))*heroSpeedFactor+upgradePace;
 
 const oldBossSpeed=values[1]+Math.min(18,time/30);
 let e={
@@ -48,7 +48,7 @@ hp,max:hp,type,
 speed:level===0?(big?easyBossSpeed:easyMobSpeed)*(portalMode?1.12:1):big
  ? Math.max(oldBossSpeed,p.speed*1.22+10)*.8
  : Math.max(values[1]+Math.min(18,time/30),p.speed*1.02+4)*(portalMode?1.12:1),
-damage:values[2]*(big?2.15:1)*diff[level][2]*(level===0?.87*(1+Math.max(0,time-300)/1500*.40):1)*(portalMode?1.4:1),
+damage:values[2]*(big?2.15:1)*diff[level][2]*(level===0?.87*(1+Math.max(0,time-300)/1500*.50):1)*(portalMode?1.4:1),
 hit:0,bladeCD:0,
 dead:false,big,
 attack:big?3.5:0,warn:0,
@@ -67,7 +67,7 @@ if(type===6){
   const target=candidates[Math.floor(Math.random()*candidates.length)];
   target.immortalBy=e;
   e.shieldTarget=target;
-  e.attackAnim=.4;GameEvents.emit("enemy:attack",e);
+  e.attackAnim=.4;e.attackKind="shield";e.attackTX=target.x;e.attackTY=target.y;GameEvents.emit("enemy:attack",e);
  }else{
   e.pendingShield=true;
  }
@@ -78,7 +78,7 @@ if(type===6){
   e.immortalBy=guardian;
   guardian.shieldTarget=e;
   guardian.pendingShield=false;
-  guardian.attackAnim=.4;GameEvents.emit("enemy:attack",guardian);
+  guardian.attackAnim=.4;guardian.attackKind="shield";guardian.attackTX=e.x;guardian.attackTY=e.y;GameEvents.emit("enemy:attack",guardian);
  }
 }
 
@@ -110,8 +110,8 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
 }
 
 if(!e.morbiusBoss&&n<size+3&&!(e.big&&e.warn>0)){
- if(p.inv<=0){e.attackAnim=e.big?.36:.28;GameEvents.emit("enemy:attack",e);}
- takeDamage(e.damage);
+ if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
+ takeDamage(e.damage,e);
 }
 
 if(e.big&&!e.dead)BossTypes.update(e,dt,n);

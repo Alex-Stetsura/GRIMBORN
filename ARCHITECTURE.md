@@ -114,3 +114,32 @@ node tests/visuals.cjs
 The browser-only development stand at `tests/playtest.html` loads the real
 entry point into a separate frame with in-memory fixture storage. It includes
 hero, mob, boss/phase and map scenes; it cannot change the standard game save.
+
+## test2 — combat effects release
+All effects only observe gameplay events. Enemy attacks and actual successful
+damage have separate cues. Enemy projectiles carry species/launch metadata through
+their object pool, so hits remain identifiable even after the attacker dies.
+Weapon casts carry the actual origin, angle, kind and evolution; hit events carry
+the confirmed impact coordinates. Distinct creature death choreography, attack
+and hit visuals, separate sound signatures, and a cached 24 px dragon companion
+have been implemented. Weapon sprites and blast arcs now express their real
+mechanics; the effect/voice queues are bounded for mobile. No balance formulas
+or damage decisions were changed. Four previously measured seed-1 full
+30-minute control games (one per hero) matched all original outcome, combat,
+upgrade choice, damage and minute statistics exactly.
+
+`node tests/enemy-effects.cjs`, `node tests/weapon-visuals.cjs` and
+`node tests/audio.cjs` test the visual/sound signatures and queue bounds.
+The isolated playtest stand now also offers individual weapon and death scenes
+without reading/writing a normal save.
+
+## test2 — automatic targeting restored
+The joystick controls only movement; auto-targeting scans the full radius for
+an available enemy, preferring vulnerable targets. The melee radius is checked
+separately, and area attacks only trigger within their effective radius. The
+actual cast direction is sent with `player:shoot`; directional attack art faces
+the target during the attack and movement art returns to the joystick direction.
+The dragon selects targets independently and casts from its actual position.
+All graphical effects remain event-driven. The purchased map is displayed only
+in pause, with its route tracked throughout the run. Save compatibility is
+unchanged. See BALANCE.md for the subsequent auto-target calibration.

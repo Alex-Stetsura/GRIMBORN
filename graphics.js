@@ -1216,8 +1216,8 @@ function drawWorldOverlay(){
 
 GraphicsPacks.register("dark-pixel", {
  actor:drawActor, world:drawWorldOverlay,
- deathSprite(type){
-  return type===7?morbiusPlayer(0,false):animatedEnemySprite(type,0,0);
+ deathSprite(type,big=false,phase=1){
+  return type===7?morbiusPlayer(0,false):big?detailedBossSprite(type,phase,0,0):animatedEnemySprite(type,0,0);
  }
 });
 GraphicsPacks.select("dark-pixel");

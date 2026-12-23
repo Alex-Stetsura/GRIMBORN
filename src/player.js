@@ -42,7 +42,7 @@ toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ Г
 $("ultimate").classList.toggle("hidden",!save.morbius);
 }
 
-function takeDamage(n){
+function takeDamage(n,source=null){
 if(p.inv>0)return;
 if(hero===2&&p.rangerDodge>0&&Math.random()<p.rangerDodge){particle(p.x,p.y,"#a8e8d0",10);toast("УКЛОНЕНИЕ");p.inv=.18;return;}
 if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=nearest();if(target)hit(target,n*.8,"melee");particle(p.x,p.y,"#d8e6c2",12);toast("ОТРАЖЕНИЕ");p.inv=.35;return;}
@@ -52,8 +52,14 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 }
 
 p.hp-=n*(1-p.armor);
-p.inv=level===0?.78:.65;
-GameEvents.emit("player:hurt",{hero});
+p.inv=level===0?.72:.65;
+const enemy=source?.type!==undefined?source:null;
+const sourceType=source?.sourceType??enemy?.type??-1;
+const kind=source?.kind||enemy?.attackKind||(enemy?.big?"boss":"contact");
+const big=!!(source?.sourceBig??enemy?.big);
+const sourceX=source?.sourceX??source?.x??p.x,sourceY=source?.sourceY??source?.y??p.y;
+GameEvents.emit("player:hurt",{hero,sourceType,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:n*(1-p.armor)});
+if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sourceY,tx:p.x,ty:p.y,kind,big});
 particle(p.x,p.y,"#bc304b",12);
 }
 

@@ -333,58 +333,343 @@ c.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
 c.globalCompositeOperation="source-over";
 }
 
-let dragonSpriteCanvas=null,dragonSpriteCtx=null;
-function drawDragonSprite(x,y,t){
- if(!dragonSpriteCanvas){
-  dragonSpriteCanvas=document.createElement("canvas");
-  dragonSpriteCanvas.width=192;dragonSpriteCanvas.height=144;
-  dragonSpriteCtx=dragonSpriteCanvas.getContext("2d");
+// Weapon visuals: pure drawing. Event positions are copied and no visual
+// effect changes gameplay state or consumes the game RNG.
+function weaponPolygon(ctx,color,...points){
+ ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0],points[1]);
+ for(let i=2;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1]);
+ ctx.closePath();ctx.fill();
+}
+function weaponEllipse(x,y,rx,ry,col,width=1,fill=false){
+ c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);
+ if(fill){c.fillStyle=col;c.fill();}else{c.strokeStyle=col;c.lineWidth=width;c.stroke();}
+}
+function weaponVisible(x,y,margin=32){return x>=-margin&&x<=W+margin&&y>=-margin&&y<=H+margin;}
+function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
+const WeaponVisuals=(()=>{
+ const events=[];
+ let dragonBreath=-10,dragonAngle=0;
+ const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon"]);
+ function add(kind,x,y,angle,evo,stage,radius){
+  if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
+  const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&stage!=="cast")return;
+  const life=kind==="gust"?.50:kind==="poison"?.65:kind==="ice"?.48:stage==="cast"?.19:.29;
+  if(events.length>=max)events.splice(0,events.length-max+1);
+  events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
- const q=dragonSpriteCtx;
- q.clearRect(0,0,192,144);
- q.save();q.scale(4,4);
- const flap=Math.sin(t*8)*3.2;
- // Tail: tapered, segmented and tipped with a small blade.
- q.beginPath();q.moveTo(20,19);q.bezierCurveTo(13,17,9,23,4,20);q.bezierCurveTo(10,27,17,24,24,23);q.closePath();
- let tail=q.createLinearGradient(4,19,24,24);tail.addColorStop(0,"#343b47");tail.addColorStop(.55,"#77818d");tail.addColorStop(1,"#c0c3c4");q.fillStyle=tail;q.fill();
- q.strokeStyle="#202630";q.lineWidth=.8;q.stroke();
- q.beginPath();q.moveTo(5,20);q.lineTo(1,16);q.lineTo(3,22);q.lineTo(0,25);q.lineTo(7,23);q.closePath();q.fillStyle="#aeb6bb";q.fill();
- // Rear wing, with leathery membrane and visible bone struts.
- q.save();q.translate(19,15);q.rotate(-.08+flap*.055);
- q.beginPath();q.moveTo(0,1);q.bezierCurveTo(-3,-8,-10,-13,-18,-12);q.lineTo(-14,-5);q.lineTo(-22,-7);q.lineTo(-15,1);q.lineTo(-19,5);q.lineTo(-7,7);q.closePath();
- let wing=q.createLinearGradient(-18,-12,-4,8);wing.addColorStop(0,"#a4a9ad");wing.addColorStop(.45,"#59636e");wing.addColorStop(1,"#252d39");q.fillStyle=wing;q.fill();
- q.strokeStyle="#1d2631";q.lineWidth=1;q.stroke();
- q.strokeStyle="#b5bdc0";q.lineWidth=.55;q.beginPath();q.moveTo(0,1);q.lineTo(-18,-12);q.moveTo(-2,2);q.lineTo(-14,-5);q.moveTo(-3,4);q.lineTo(-19,5);q.stroke();q.restore();
- // Near wing.
- q.save();q.translate(22,16);q.rotate(.1-flap*.06);
- q.beginPath();q.moveTo(0,2);q.bezierCurveTo(2,-8,10,-15,19,-13);q.lineTo(15,-6);q.lineTo(23,-7);q.lineTo(17,1);q.lineTo(20,6);q.lineTo(7,8);q.closePath();
- let wing2=q.createLinearGradient(4,-13,17,8);wing2.addColorStop(0,"#c0c4c4");wing2.addColorStop(.4,"#737e88");wing2.addColorStop(1,"#303946");q.fillStyle=wing2;q.fill();
- q.strokeStyle="#222a35";q.lineWidth=1;q.stroke();
- q.strokeStyle="#d0d2cf";q.lineWidth=.55;q.beginPath();q.moveTo(0,2);q.lineTo(19,-13);q.moveTo(2,3);q.lineTo(15,-6);q.moveTo(3,5);q.lineTo(20,6);q.stroke();q.restore();
- // Body and plated belly.
- q.beginPath();q.ellipse(23,21,10,6,-.12,0,Math.PI*2);
- let body=q.createLinearGradient(14,15,30,27);body.addColorStop(0,"#c1c5c6");body.addColorStop(.32,"#77818b");body.addColorStop(.75,"#46515d");body.addColorStop(1,"#202a36");q.fillStyle=body;q.fill();
- q.strokeStyle="#1e2732";q.lineWidth=1;q.stroke();
- q.beginPath();q.ellipse(24,23,6,3,.08,0,Math.PI);q.fillStyle="#c1b9a5";q.fill();
- q.strokeStyle="#e0d7c1";q.lineWidth=.45;for(let i=0;i<4;i++){q.beginPath();q.moveTo(20+i*2,22);q.lineTo(20+i*2,25);q.stroke();}
- // Neck, head and muzzle.
- q.beginPath();q.moveTo(27,19);q.quadraticCurveTo(28,11,34,11);q.lineTo(35,16);q.lineTo(30,22);q.closePath();q.fillStyle="#89939b";q.fill();q.strokeStyle="#26303b";q.lineWidth=1;q.stroke();
- q.beginPath();q.ellipse(35,11,5.3,4.2,-.18,0,Math.PI*2);let head=q.createLinearGradient(31,7,39,15);head.addColorStop(0,"#d1d1cb");head.addColorStop(.5,"#7f8992");head.addColorStop(1,"#414b57");q.fillStyle=head;q.fill();q.stroke();
- q.beginPath();q.moveTo(38,10);q.lineTo(43,12);q.lineTo(39,15);q.lineTo(34,14);q.closePath();q.fillStyle="#b7b9b5";q.fill();q.stroke();
- // Horns and brow ridges.
- q.beginPath();q.moveTo(32,8);q.lineTo(30,3);q.lineTo(35,7);q.moveTo(36,8);q.lineTo(39,3);q.lineTo(39,9);q.strokeStyle="#d1c5a9";q.lineWidth=1.2;q.lineCap="round";q.stroke();
- q.beginPath();q.moveTo(32,9);q.lineTo(36,8);q.strokeStyle="#303641";q.lineWidth=1.2;q.stroke();
- // Eye, nostril and tiny teeth.
- q.beginPath();q.ellipse(36,10,1.35,1,0,0,Math.PI*2);q.fillStyle="#f1c65e";q.fill();q.beginPath();q.arc(36.4,10,0.55,0,Math.PI*2);q.fillStyle="#171b22";q.fill();
- q.fillStyle="#202630";q.fillRect(41,12,1,1);
- q.strokeStyle="#eee1c8";q.lineWidth=.5;q.beginPath();q.moveTo(39,14);q.lineTo(40,15);q.stroke();
- // Four small clawed feet.
- q.strokeStyle="#313b46";q.lineWidth=1.35;q.lineCap="round";q.beginPath();q.moveTo(17,24);q.lineTo(15,28);q.lineTo(12,28);q.moveTo(20,25);q.lineTo(19,29);q.lineTo(17,29);q.moveTo(27,24);q.lineTo(29,28);q.lineTo(31,28);q.stroke();
- q.strokeStyle="#ddd4c1";q.lineWidth=.55;q.beginPath();q.moveTo(12,28);q.lineTo(11,27);q.moveTo(17,29);q.lineTo(16,28);q.moveTo(31,28);q.lineTo(32,27);q.stroke();
- // Scale highlights along shoulder and spine.
- q.fillStyle="#d4d7d4";for(let i=0;i<4;i++){q.beginPath();q.moveTo(17+i*3,16);q.lineTo(19+i*3,14);q.lineTo(20+i*3,17);q.closePath();q.fill();}
- q.restore();
- c.save();c.globalAlpha=.96;c.drawImage(dragonSpriteCanvas,Math.round(x-16),Math.round(y-12),32,24);c.restore();
+ GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;});
+ GameEvents.on("weapon:cast",v=>{
+  if(!v||!known.has(v.kind))return;
+  const orbit=time*1.8;
+  const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
+  const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
+  const a=v.angle??Math.atan2(p.dy||0,p.dx||0);
+  if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;}
+  // Orbit blades are continually drawn; their contact uses the impact cue.
+  if(v.kind==="blades")return;
+  add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0));
+ });
+ GameEvents.on("weapon:impact",v=>{
+  if(!v)return;
+  const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
+  add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
+ });
+ function draw(){
+  let w=0;
+  for(let i=0;i<events.length;i++){
+   const e=events[i],age=anim-e.born;
+   if(age>e.life||age<0)continue;
+   events[w++]=e;
+   const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
+   if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
+   c.save();c.globalAlpha=fade;
+   if(e.kind==="gust"&&e.stage==="cast"){
+    // The true gust is a circular world-space knockback, expanded into two
+    // wind fronts at the actual radius (elliptical isometric projection).
+    const r=(e.radius||72)*(.32+.68*t);
+    c.strokeStyle="#cce9e9";c.lineWidth=2;
+    weaponEllipse(x,y,r,r*.72,"#cce9e9",2);weaponEllipse(x,y,r*.79,r*.57,"#7da7b7");
+    for(let k=0;k<6;k++){
+     const a=e.angle+k*Math.PI/3+t*.5,rx=r*(.78+k%2*.12);
+     c.beginPath();c.ellipse(x,y,rx,rx*.72,0,a,a+.26);c.strokeStyle=k%2?"#f1ffff":"#9cc8d8";c.lineWidth=k%2?3:1.5;c.stroke();
+    }
+   }else if(e.stage==="cast"){
+    c.translate(x,y-12);c.rotate(screenAngle(e.angle));
+    if(e.kind==="melee"){
+     c.strokeStyle="#ecb65c";c.lineWidth=2;c.beginPath();c.arc(0,0,23+10*t,-1.05,1.05);c.stroke();
+    }else if(e.kind==="lightning"){
+     for(let k=0;k<4;k++){const a=k*Math.PI/2+t*1.7;line(7,0,7+Math.cos(a)*(8+t*4),Math.sin(a)*(8+t*4),"#a7edff",1.3);}
+    }else if(e.kind==="multishot"){
+     for(let i=-1;i<=1;i++)line(6,0,17+t*8,i*(4+7*t),e.evo?"#fff0c1":"#dfc894",i===0?2:1);
+    }else if(e.kind==="dragon"){
+     weaponPolygon(c,"#7852a8",5,-3,13,-4,20,0,13,4,5,3);
+     weaponPolygon(c,"#f7bdf2",7,-1,15,-1,18,0,15,1,7,1);
+    }else{
+     const color=e.kind==="ice"?"#b6efff":e.kind==="poison"?"#bdd872":e.kind==="spear"?"#efe4c8":e.kind==="arrow"?"#eac56c":e.kind==="fire"?"#ff9855":e.kind==="bat"?"#cf6683":"#ba9bff";
+     line(4,0,12+t*9,0,color,1.6);line(7,-3,13+t*6,-5,color);line(7,3,13+t*6,5,color);
+    }
+   }else if(e.kind==="poison"){
+    // Splash followed by a low acid mist; actual persistent area drawn below.
+    for(let i=0;i<5;i++){
+     const a=i*Math.PI*2/5+e.born*.7,r=5+t*11;
+     circle(x+Math.cos(a)*r,y-8+Math.sin(a)*r*.65,2.4+3*t,i%2?"#577d3b":"#a8cd65");
+    }
+   }else if(e.kind==="ice"){
+    for(let i=0;i<6;i++){
+     const a=i*Math.PI/3+e.born*.82,r=4+18*t;
+     const sx=x+Math.cos(a)*r,sy=y-10+Math.sin(a)*r*.72;
+     weaponPolygon(c,i%2?"#97daee":"#e0faff",sx,sy-4,sx+3,sy+2,sx-2,sy+3);
+    }
+    weaponEllipse(x,y-5,5+18*t,3+12*t,"#b5efff",1.2);
+   }else if(e.kind==="multishot"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle));
+    for(let i=-2;i<=2;i++){const rr=6+t*13;line(0,0,rr,i*(2+3*t),e.evo?"#f8eaca":"#d4be95",i===0?1.8:1);}
+   }else if(e.kind==="spear"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle||0));
+    // Narrow puncture star with steel splinters aligned to its path.
+    line(-5,0,15+17*t,0,"#f8eaca",2);
+    for(let i=-1;i<=1;i+=2)line(0,0,8+14*t,i*(3+7*t),"#c3d6d3",1.3);
+    weaponPolygon(c,"#fff5cf",-2,-3,6,0,-2,3,0,0);
+   }else if(e.kind==="arrow"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle||0));
+    line(-5,0,9+t*8,0,e.evo?"#fff0c1":"#d4ad70",1.4);
+    for(let i=-1;i<=1;i+=2){line(1,0,7+t*9,i*(3+5*t),"#e5c27b");rect(3+t*10,i*(4+5*t),1,1,"#e8dbc1");}
+   }else if(e.kind==="blades"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle||0));c.lineWidth=e.evo?2.5:1.6;
+    c.strokeStyle=e.evo?"#f4cbff":"#e1f3ee";c.beginPath();c.arc(-3,0,7+14*t,-1.2,1.3);c.stroke();
+    if(e.evo){c.strokeStyle="#ac6eca";c.beginPath();c.arc(2,0,10+14*t,-1.3,.8);c.stroke();}
+   }else if(e.kind==="melee"){
+    c.translate(x,y-8);c.rotate(screenAngle(e.angle||0));
+    c.lineWidth=3.4;c.strokeStyle="#dfbd79";c.beginPath();c.moveTo(-8,-5);c.quadraticCurveTo(7,-8,15+12*t,5);c.stroke();
+    weaponPolygon(c,"#fff2c5",-2,-4,4,0,0,6,-3,1);
+   }else if(e.kind==="dragon"){
+    // Violet flame collapses into three drifting smoky plumes.
+    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+e.born*.7,r=3+15*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.65-t*8,3+4*t,i===1?"#b779e8":"#59435c");}
+    weaponPolygon(c,"#f6bbec",x-3,y-9,x+1,y-14,x+5,y-9,x+1,y-5);
+   }else if(e.kind==="fire"){
+    const col=e.evo?"#e6bbff":"#ff8b47",r=5+23*t;
+    weaponEllipse(x,y-9,r,r*.72,col,2);
+    for(let i=0;i<6;i++){
+     const a=i*Math.PI/3+e.born*.6;
+     rect(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.72,2,2,i%2?col:"#fff3da");
+    }
+   }else if(e.kind==="lightning"){
+    for(let i=0;i<5;i++){
+     const a=i*Math.PI*2/5+t*.9,r=5+12*t;
+     line(x,y-10,x+Math.cos(a)*r,y-10+Math.sin(a)*r*.65,e.evo?"#c6b5ff":"#b3f5ff",1.5);
+    }
+   }else if(e.kind==="gust"){
+    weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
+   }else if(e.kind==="bat"){
+    // Blood droplets arc down as the spectral bat dissolves.
+    for(let i=0;i<4;i++){const a=i*Math.PI/2+.5,r=4+9*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.8+t*t*8,2,"#b84c72");}
+    weaponPolygon(c,"#f2a6b0",x-1,y-11,x+3,y-8,x-2,y-6);
+   }else{
+    // Arcane rune opens into a luminous diamond.
+    c.strokeStyle=e.evo?"#e3ceff":"#bba0fa";c.lineWidth=1.4;
+    const r=4+11*t;c.beginPath();c.moveTo(x,y-9-r);c.lineTo(x+r,y-9);c.lineTo(x,y-9+r);c.lineTo(x-r,y-9);c.closePath();c.stroke();
+    rect(x-1,y-10,2,2,"#e9d8ff");
+   }
+   c.restore();
+  }
+  events.length=w;
+ }
+ return Object.freeze({draw,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+})();
+
+// Native-resolution cached pixel dragon. 6 wing/tail states × open/closed
+// jaws: no per-frame offscreen gradients, and no oversized blurred sprite.
+const dragonFrames=new Map();
+function dragonFrame(frame,attack){
+ const key=frame+(attack?6:0);
+ if(dragonFrames.has(key))return dragonFrames.get(key);
+ const cv=document.createElement("canvas");cv.width=24;cv.height=24;
+ const q=cv.getContext("2d");q.imageSmoothingEnabled=false;
+ const out="#18212b",edge="#32404b",scale="#75848a",shine="#b7c1bc",belly="#b9a784",membrane="#4b5766",vein="#8a999d";
+ const spread=[10,8,5,4,6,9][frame],tip=12-spread,lower=12+spread;
+ const poly=(color,...pts)=>weaponPolygon(q,color,...pts);
+ const px=(color,x,y,w=1,h=1)=>{q.fillStyle=color;q.fillRect(x,y,w,h);};
+ // Forked tail curves with wingbeat; tapered dark tip and dorsal plates.
+ const tailY=[12,13,14,13,12,11][frame];
+ poly(out,10,11,7,12,4,tailY,1,tailY-1,2,tailY+1,0,tailY+3,5,tailY+3,9,15,12,14);
+ poly(edge,10,12,7,13,4,tailY+1,2,tailY+2,6,tailY+2,10,14);
+ px(shine,6,tailY+1);px(vein,8,13);
+ // Twin leathery wings, scalloped edges and segmented bone struts.
+ for(const side of [-1,1]){
+  const y=12+side*spread,mid=12+side*Math.floor(spread*.58);
+  poly(out,10,12,8,y,15,y-side,17,mid,14,mid+side*2,16,12,12,15);
+  poly(membrane,10,12,9,y-side*2,14,y,15,mid,13,mid+side,13,13);
+  poly(edge,11,12,10,y-side*2,13,mid,14,12);
+  q.strokeStyle=vein;q.lineWidth=1;q.beginPath();q.moveTo(11,12);q.lineTo(9,y-side*2);q.moveTo(12,12);q.lineTo(14,y);q.stroke();
+  px(shine,10,mid);
+ }
+ // Claws and body silhouette.
+ px(out,9,16,2,3);px(out,14,16,2,3);px(belly,9,18,2,1);px(belly,15,18,1,1);
+ poly(out,7,12,9,9,14,8,17,10,19,13,17,17,11,18,8,16);
+ poly(scale,9,11,13,9,16,10,17,13,15,16,10,16,8,14);
+ poly(belly,10,14,16,13,15,16,10,16);
+ px(shine,10,11,2,1);px(shine,12,10,2,1);px(edge,11,13,2,1);px(edge,13,14,2,1);
+ // Neck, horned head, brow, eye and individual teeth.
+ poly(out,15,10,17,7,18,5,20,7,22,6,22,9,24,10,24,15,20,16,17,14);
+ poly(scale,17,9,18,7,20,8,21,8,22,10,23,11,22,13,19,14,17,12);
+ px(shine,18,8);px(belly,18,5);px(belly,21,6);
+ px("#e9bb60",20,10,2,1);px("#1a2227",21,10);px(edge,23,11);
+ if(attack){
+  poly(out,18,12,23,12,23,16,20,16,18,14);
+  px("#b779e8",21,13,2,1);px("#f7bdf2",22,13);
+  px("#e7dcc1",20,13);px("#e7dcc1",22,15);
+ }else{px(out,20,13,3,1);px(belly,20,14,2,1);}
+ // Little back spines remain readable despite the companion size.
+ px(shine,11,8);px(shine,13,7);px(scale,14,8);
+ dragonFrames.set(key,cv);return cv;
+}
+function drawDragonSprite(x,y,t){
+ const attack=WeaponVisuals.dragonAttacking();
+ const a=attack?WeaponVisuals.dragonAngle():Math.atan2(Math.cos(t*1.8)*25,-Math.sin(t*1.8)*35);
+ const frame=Math.floor(t*13)%6,cv=dragonFrame(frame,attack);
+ c.save();c.imageSmoothingEnabled=false;
+ // A tiny moving shadow below the flying companion is separate from the
+ // projectile-aligned mouth position.
+ weaponEllipse(x,y+11,8,3,"#090d166b",1,true);
+ c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*1.3));
+ c.rotate(screenAngle(a));c.drawImage(cv,-12,-12,24,24);
+ if(attack){circle(11,0,2,"#f0aef2");}
+ c.restore();
+ if(attack)glow(x,y,17,"#b779e8");
+}
+
+function drawPoisonPool(pool){
+ const x=X(pool.x),y=Y(pool.y),r=pool.radius;
+ if(!weaponVisible(x,y,r+12))return;
+ c.save();c.globalAlpha=Math.min(.56,pool.life*.22);
+ weaponEllipse(x,y,r,r*.72,"#273b25",1,true);
+ weaponEllipse(x,y,r*.82,r*.58,"#618b43",1,true);
+ weaponEllipse(x,y,r,r*.72,"#8cb65e",1.4);
+ const bubbles=window.gameSettings?.graphics==="low"?3:6;
+ for(let i=0;i<bubbles;i++){
+  const a=i*Math.PI*2/bubbles+anim*.58,rr=r*(.35+.1*(i%3)),b=2+Math.sin(anim*4+i)*1.3;
+  weaponEllipse(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,Math.max(1,b),Math.max(1,b*.76),i%2?"#b4d977":"#779b4f",1);
+ }
+ c.restore();glow(x,y,r,"#80b64b");
+}
+function drawFrozenArmor(e,x,y){
+ const scale=e.big?1.8:1;
+ c.save();c.globalAlpha=Math.min(.84,e.frozen*1.2+.22);
+ weaponEllipse(x,y-1,13*scale,6*scale,"#a4e7f7",1.2);
+ for(let i=0;i<3;i++){
+  const sx=x+(i-1)*7*scale,sy=y-3-(i===1?4:0)*scale;
+  weaponPolygon(c,"#72b9d1",sx-3*scale,sy,sx,sy-7*scale,sx+3*scale,sy,sx+1*scale,sy+3*scale);
+  line(sx,sy-6*scale,sx-1*scale,sy+2*scale,"#d8fbff",1);
+ }
+ c.restore();
+}
+
+function drawWeaponProjectile(b){
+ const x=X(b.x),y=Y(b.y)-12;
+ if(!weaponVisible(x,y))return;
+ const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
+ const multi=b.castKind==="multishot"||b.kind==="multishot";
+ const custom=weaponDefinitions.get(kind)?.drawProjectile;
+ if(custom){custom(b,x,y);return;}
+ const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat")?p.evoMulti:false));
+ let col="#a78be2",light=16;
+ c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
+ if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
+ if(kind==="spear"){
+  col="#e5d6b1";light=19;
+  line(-25,0,-12,0,"#b9b6a45e",1.4);line(-16,0,8,0,"#503f36",3.1);line(-16,0,8,0,"#cfbb8f",1.4);
+  weaponPolygon(c,"#4f5c68",5,-3,16,0,5,3,7,0);
+  weaponPolygon(c,"#edf3ed",7,-1,16,0,7,1);rect(-10,-2,3,4,"#d9b968");
+ }else if(kind==="poison"){
+  col="#91c657";light=23;
+  for(let i=0;i<3;i++){circle(-10-i*5,Math.sin(anim*8+i)*3,1.4+i*.6,"#678b4488");}
+  c.rotate(Math.sin(anim*9)*.35);
+  weaponPolygon(c,"#283e2e",-7,-5,2,-6,5,-3,7,-3,7,3,5,3,2,6,-7,5,-9,0);
+  weaponPolygon(c,"#91c887",-6,-4,2,-4,4,-2,4,2,2,4,-6,4,-7,0);
+  rect(-5,0,8,3,"#567f33");rect(-5,-3,2,1,"#e3f5b5");rect(5,-3,3,6,"#c8ac75");
+  circle(0,1.3,1,"#e7ee92");
+ }else if(kind==="ice"){
+  col="#75d9ef";light=26;
+  for(let i=0;i<3;i++)weaponPolygon(c,"#80cee288",-10-i*5,-2+i,-14-i*5,0,-10-i*5,3+i);
+  weaponPolygon(c,"#407caa",-8,-4,1,-7,9,-3,11,1,3,7,-8,3);
+  weaponPolygon(c,"#8be2f1",-7,-3,1,-6,9,-2,3,1,2,6,-5,3);
+  weaponPolygon(c,"#e0fcff",1,-6,9,-2,3,1,-1,-2);line(3,1,2,6,"#d1f6ff");
+ }else if(kind==="dragon"){
+  col="#b978e5";light=19;
+  for(let i=0;i<4;i++)circle(-6-i*5,Math.sin(anim*13+i)*2,2.1+i*.7,"#61476788");
+  weaponPolygon(c,"#563454",-12,-3,1,-5,7,0,1,5,-10,3,-4,0);
+  weaponPolygon(c,"#b376db",-8,-2,1,-4,6,0,1,4,-8,2,-2,0);
+  weaponPolygon(c,"#f7c7ec",-2,-1,5,0,-2,1,0,0);
+ }else if(kind==="fire"){
+  col=evo?"#d797ff":"#ff8b47";light=evo?36:29;
+  for(let i=0;i<3;i++)circle(-7-i*4,Math.sin(anim*15+i)*3,2+i*.55,evo?"#9955c48a":"#d266328f");
+  circle(0,0,evo?8:6,evo?"#522a7c":"#933529");
+  circle(0,0,evo?6:4.7,col);circle(2,-1,evo?3.5:2.8,evo?"#fff1ff":"#ffe6a3");
+  if(evo){c.strokeStyle="#ecd2ff";c.lineWidth=1.2;c.beginPath();c.arc(0,0,11,anim*9,anim*9+2.7);c.stroke();}
+  else{rect(-5,-4,2,2,"#ffc273");rect(-6,3,2,2,"#f6b15f");}
+ }else if(kind==="arrow"){
+  col=evo?"#ffedab":"#e3b759";light=evo?25:16;
+  if(evo){line(-23,2,4,2,"#ecc68880",1.5);line(-23,-2,4,-2,"#fff3b280",1.5);}
+  line(-12,0,9,0,"#705136",2.5);line(-12,0,9,0,"#e8c779",1.4);
+  weaponPolygon(c,"#914c49",-14,-4,-7,-1,-10,0,-7,1,-14,4,-11,0);
+  weaponPolygon(c,evo?"#fff4c0":"#f5e8ca",14,0,6,-3,7,0,6,3);
+ }else if(kind==="bat"){
+  col=evo?"#e58eae":"#b8587d";light=21;
+  const flap=Math.sin(anim*25)*4;
+  weaponPolygon(c,"#241b2b",-5,0,-10,-6-flap,-14,-8, -11,2,-7,0,-5,5,0,4,5,5,7,0,11,2,14,-8,10,-6-flap,5,0);
+  weaponPolygon(c,"#664052",-10,-5-flap,-12,-7,-9,0,-5,2,0,2);
+  weaponPolygon(c,"#664052",10,-5-flap,12,-7,9,0,5,2,0,2);
+  circle(3,0,3,"#9f3c5b");rect(4,-2,1,1,"#ff9b9d");
+  if(evo)weaponEllipse(0,0,13,9,"#c46e9490");
+ }else{
+  col=evo?"#dbc0ff":"#a488e8";light=evo?24:17;
+  line(-16,0,-5,0,"#9274d580",2);
+  weaponPolygon(c,"#523679",-7,0,-1,-6,8,0,-1,6);
+  weaponPolygon(c,col,-4,0,0,-4,6,0,0,4);circle(1,0,2,"#eee3ff");
+  if(evo){line(-8,-5,8,-2,"#ebe1ff");line(-8,5,8,2,"#ebe1ff");}
+ }
+ c.restore();glow(x,y,light,col);
+}
+
+function drawOrbitingBlades(){
+ const count=p.blades||0;if(!count)return;
+ const evo=!!p.evoBlades,r=evo?56:43,px=W/2,py=H/2;
+ for(let i=0;i<count;i++){
+  const a=time*3+i*Math.PI*2/count,x=px+Math.cos(a)*r,y=py+Math.sin(a)*r*.72;
+  c.save();
+  c.strokeStyle=evo?"#ccabc877":"#e0e9e45c";c.lineWidth=evo?2:1;
+  c.beginPath();c.ellipse(px,py,r,r*.72,0,a-.36,a);c.stroke();
+  c.translate(x,y-7);c.rotate(screenAngle(a+Math.PI/2));
+  if(evo){
+   weaponPolygon(c,"#3d263f",-8,-4,9,-5,13,0,9,3,1,4,4,0,-8,0);
+   weaponPolygon(c,"#cf94d3",-6,-3,9,-4,12,0,8,2,3,2,6,-1,-6,-1);
+   weaponPolygon(c,"#ebd1f3",-7,2,6,4,10,7,6,8,-6,5);
+   rect(-6,-3,3,7,"#c9a96f");
+  }else{
+   weaponPolygon(c,"#4f5b61",-7,-3,8,-3,13,0,9,3,-5,3);
+   weaponPolygon(c,"#d9e8ea",-7,-2,8,-2,12,0,8,2,-5,1);
+   rect(-7,-3,3,6,"#c99e56");rect(-11,-1,5,2,"#5a4130");
+  }
+  c.restore();
+  if(evo)glow(x,y-7,17,"#d19ccf");
+ }
+}
+function drawLightningEffect(f){
+ const x=X(f.x),y=Y(f.y)-10,x2=X(f.x2),y2=Y(f.y2)-10;
+ const dx=x2-x,dy=y2-y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+ const segments=window.gameSettings?.graphics==="low"?4:7;
+ const evo=!!(f.evolution??p.evoBolt);
+ let px=x,py=y;
+ for(let i=1;i<=segments;i++){
+  const t=i/segments,off=i===segments?0:Math.sin(i*17.73+f.x*.06+f.y*.04+Math.floor(anim*35))*Math.min(8,len*.12);
+  const qx=x+dx*t+nx*off,qy=y+dy*t+ny*off;
+  line(px,py,qx,qy,evo?"#9579ed88":"#3f9fcd88",evo?5:3.3);
+  line(px,py,qx,qy,evo?"#e4d8ff":"#bff8ff",evo?2.2:1.5);
+  if(evo&&i===Math.floor(segments/2)){line(qx,qy,qx+nx*11-dx*.09,qy+ny*11-dy*.09,"#b6a3ff",1.4);}
+  px=qx;py=qy;
+ }
+ circle(x2,y2,evo?3:2,"#e5ffff");
 }
 const enemyColors=["#bbb59b","#75b9c4","#ad3942","#74798d","#9e453c","#b08a55","#7869a9"];
 function render(){
@@ -444,7 +729,7 @@ if(e.type===1)glow(x,y-12,17,"#6ce5ff");
 if(e.type===5)glow(x,y-14,22,"#ff9b48");
 if(e.type===6)glow(x,y-15,28,"#8c79e8");
 if(e.big&&!e.morbiusBoss)glow(x,y-30,55,"#ff3535");
-if(e.frozen>0){c.save();c.globalAlpha=.6;c.strokeStyle="#9fddf6";c.lineWidth=1;c.beginPath();c.ellipse(x,y-1,e.big?27:13,e.big?11:6,0,0,Math.PI*2);c.stroke();c.restore();}
+if(e.frozen>0)drawFrozenArmor(e,x,y);
 if(e.big&&!e.morbiusBoss){
  const phase=e.phase||1,col=dangerColor(e);
  if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95);c.restore();}
@@ -458,25 +743,31 @@ rect(x-10,y-(e.big?84:34),
 }
 }
 
-for(const pool of poisonPools){const x=X(pool.x),y=Y(pool.y);c.globalAlpha=Math.min(.55,pool.life*.22);circle(x,y,pool.radius,"#6a9c42");c.globalAlpha=1;glow(x,y,pool.radius,"#80b64b");}
-for(let b of shots){let x=X(b.x),y=Y(b.y)-12;const custom=weaponDefinitions.get(b.kind)?.drawProjectile;if(custom){custom(b,x,y);continue;}const colors={spear:"#d8d1c0",poison:"#8ab94f",ice:"#8ceaff",dragon:"#89898d",arrow:"#e7bd52"};const color=colors[b.kind]||(b.fire?"#fa6724":"#72b8de");if(b.kind==="bat"){c.save();c.translate(x,y);const flap=Math.sin(anim*24)*5;c.fillStyle="#211522";c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-8,-12-flap,-14,-7);c.lineTo(-11,3);c.lineTo(-4,2);c.lineTo(0,5);c.lineTo(4,2);c.lineTo(11,3);c.lineTo(14,-7);c.quadraticCurveTo(8,-12+flap,0,0);c.fill();circle(0,-2,3,"#9f3c5b");circle(-1,-3,1,"#ff6a7c");circle(1,-3,1,"#ff6a7c");c.restore();}else if(b.kind==="arrow"){c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy,b.vx));line(-10,0,9,0,"#e7bd52",2.5);line(-10,0,-15,-4,"#9b4b42",2);line(-10,0,-15,4,"#9b4b42",2);c.fillStyle="#f5e8b3";c.beginPath();c.moveTo(13,0);c.lineTo(7,-3);c.lineTo(7,3);c.closePath();c.fill();c.restore();}else if(b.kind==="spear"){line(x-11,y+4,x+11,y-4,color,3);circle(x+11,y-4,3,"#f1e7d3");}else if(b.kind==="ice"){circle(x,y,9,"#8ceaff");circle(x,y,5,"#e2fbff");}else if(b.kind==="dragon"){circle(x,y,6,"#85858a");circle(x-2,y-2,2,"#c6c6c6");}else{circle(x,y,b.kind==="poison"?6:4,color);circle(x,y,2,"#f2eddb");}glow(x,y,b.kind==="bat"?23:b.kind==="arrow"?19:b.kind==="spear"?22:b.kind==="ice"?28:b.kind==="poison"?24:b.kind==="dragon"?18:(b.fire?30:16),color);}
+AnimationState.drawEnemyAttacks?.();
+for(const pool of poisonPools)drawPoisonPool(pool);
+for(const b of shots)drawWeaponProjectile(b);
 for(const b of enemyShots){
  const x=X(b.x),y=Y(b.y)-10;
- circle(x,y,6,"#e17b43");circle(x,y,3,"#ffe0a0");glow(x,y,19,"#ed8848");
+ if(!weaponVisible(x,y))continue;
+ c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
+ if(b.sourceType===7){
+  weaponPolygon(c,"#461f39",-11,-3,3,-6,8,0,3,6,-11,3,-4,0);
+  weaponPolygon(c,"#cf3e66",-6,-2,2,-4,6,0,2,4,-6,2);circle(3,0,1.5,"#fbd0c4");
+  c.restore();glow(x,y,21,"#dc4269");
+ }else if(b.sourceType===5){
+  const col=b.sourceBig?"#f49b5b":"#d99151";
+  line(-16,0,8,0,"#68402c",2.5);line(-15,0,8,0,col,1.4);
+  weaponPolygon(c,"#874337",-17,-3,-9,0,-17,3,-13,0);weaponPolygon(c,"#f9dfa6",11,0,5,-3,6,0,5,3);
+  c.restore();glow(x,y,12,col);
+ }else{
+  circle(0,0,6,"#e17b43");circle(0,0,3,"#ffe0a0");c.restore();glow(x,y,19,"#ed8848");
+ }
 }
 if(p.dragon){
-const a=time*1.8,dx=W/2+Math.cos(a)*48,dy=H/2+Math.sin(a)*34-34;
-drawDragonSprite(dx,dy,time);
+ const a=time*1.8,wx=p.x+Math.cos(a)*35,wy=p.y+Math.sin(a)*25;
+ drawDragonSprite(X(wx),Y(wy)-12,time);
 }
-
-for(let i=0;i<(p.blades||0);i++){
-let a=time*3+i*Math.PI*2/p.blades;
-let x=W/2+Math.cos(a)*43;
-let y=H/2+Math.sin(a)*31;
-
-line(x-5,y+5,x+5,y-5,"#d9e8ea",3);
-line(x-6,y+1,x-1,y+6,"#e5b04f",2);
-}
+drawOrbitingBlades();
 
 if(p.inv>0)c.globalAlpha=.6;
 
@@ -495,7 +786,7 @@ let x=X(f.x),y=Y(f.y);
 c.globalAlpha=Math.min(1,f.life*5);
 
 if(f.bolt){
-line(x,y-10,X(f.x2),Y(f.y2)-10,"#85edff",2);
+drawLightningEffect(f);
 }else if(f.text){
  if(window.gameSettings?.damageNumbers===false)continue;
 c.fillStyle=f.color;
@@ -507,6 +798,7 @@ rect(x,y,2,2,f.color);
 }
 
 c.globalAlpha=1;
+WeaponVisuals.draw();
 
 // Туман.
 // Туман.

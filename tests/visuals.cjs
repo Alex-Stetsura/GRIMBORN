@@ -25,8 +25,9 @@ for(let t=0;t<7;t++){
  assert.equal(new Set([1,2,3].map(p=>signature(detailedBossSprite(t,p,0,1)))).size,3,"boss phases "+t);
 }
 for(const [dx,dy,d] of [[0,1,0],[1,0,1],[0,-1,2],[-1,0,3]]){
- ctx.p.dx=dx;ctx.p.dy=dy;vm.runInContext("AnimationState.updateMovement()",ctx);
+ ctx.anim+=1;ctx.p.dx=dx;ctx.p.dy=dy;vm.runInContext("AnimationState.updateMovement()",ctx);
  assert.equal(vm.runInContext("AnimationState.direction",ctx),d);
  ctx.GameEvents.events["player:shoot"]();assert.equal(vm.runInContext("AnimationState.attackDX",ctx),dx);assert.equal(vm.runInContext("AnimationState.attackDY",ctx),dy);
 }
+ctx.anim+=1;ctx.p.dx=1;ctx.p.dy=0;vm.runInContext("AnimationState.updateMovement()",ctx);ctx.GameEvents.events["player:shoot"]({angle:Math.PI});assert.equal(vm.runInContext("AnimationState.direction",ctx),3);ctx.anim+=1;assert.equal(vm.runInContext("AnimationState.direction",ctx),1);
 console.log("PASS: 4 heroes × 4 distinct cardinal drawing poses, >=4 frames walking and >=2 attacks/view, 7 distinct creature walk and attack silhouettes, 7×3 boss phase drawing variants, cache identity, direction/event capture. Cached canvases tested:",cache.size);

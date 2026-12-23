@@ -7,12 +7,18 @@
  * proof that all humans can/cannot beat the difficulty.
  * Usage: node tests/balance-sim.cjs [checkout dir] [results.json] [seeds per hero]
  * Set BALANCE_HERO=0..3 to split the four hero groups into parallel processes.
+ * BALANCE_AUTO=1 uses a range/safety movement policy for auto-target attacks;
+ * unset keeps the original directional aiming policy for historical reproduction.
+ * BALANCE_DIFFICULTY=0/1/2 selects difficulty (default Wanderer, 0).
  */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const gameDir=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const output=process.argv[3]||'/tmp/grimborn-balance-results.json';
 const trials=Math.max(1,Math.min(50,Number(process.argv[4])||5));
 const viewport=[390,844];
+const autoPolicy=process.env.BALANCE_AUTO==="1";
+const difficulty=Number(process.env.BALANCE_DIFFICULTY??0);
+if(!Number.isInteger(difficulty)||difficulty<0||difficulty>2)throw Error("Invalid BALANCE_DIFFICULTY");
 const selectedHeroes=process.env.BALANCE_HERO===undefined?[0,1,2,3]:[Number(process.env.BALANCE_HERO)];
 if(selectedHeroes.some(h=>!Number.isInteger(h)||h<0||h>3))throw Error('Invalid BALANCE_HERO');
 function load(hero,seed){
@@ -34,13 +40,14 @@ function load(hero,seed){
  return ctx;
 }
 const driver=String.raw`
-function runBalanceTrial(heroId,trialSeed){
- hero=heroId;level=0;map=0;start();
+function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
+ hero=heroId;level=difficulty;map=0;start();
  // Assert the permanent-upgrade-free starting state before simulated input.
  if(save.damage!==0||save.health!==0||save.speed!==0||save.gold!==0||Object.values(save.ranger).some(v=>v!==0)||p.lv!==1||p.xp!==0)throw Error('Fresh-save violation');
  const init={hp:p.hp,damage:p.damage,speed:p.speed,rate:p.rate,range:p.range};
  const picks=[],bosses=[],minuteStats=[],damageEvents={count:0,sum:0};
  let simFrames=0,commands=0,dashes=0,peakEnemies=0,pendingDash=false,prevDash=false,reactAt=0,nextMinute=60;
+ let minAliveHpRatio=1,minimumHpAt=0,lowHpSeconds=0;
  let rng=(trialSeed^0xd1b54a32)>>>0;
  const botRnd=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
  const dirs=Array.from({length:16},(_,i)=>({x:Math.cos(i*Math.PI/8),y:Math.sin(i*Math.PI/8)}));
@@ -118,7 +125,21 @@ function runBalanceTrial(heroId,trialSeed){
     else if(gap<10)risk+=5*(1-gap/10);
     else if(gap<30)risk+=1.2*(1-gap/30);
     if(end<45)crowded+=Math.max(0,1-end/45);
-    if(v.d<170||v.d<p.range){
+    if(autoPolicy){
+     // Auto-targeting frees movement from the attack angle. Prefer a position
+     // from which a visible enemy is still in useful striking range after
+     // the reaction interval, without steering into contact danger.
+     const reach=hero===0?(level===0?124:112):p.range;
+     const vulnerable=!v.e.immortalBy||v.e.immortalBy.dead;
+     if(vulnerable){
+      const projected=end+v.size;
+      const rangeFit=Math.max(0,1-Math.max(0,projected-reach*.77)/(reach*.58));
+      let val=rangeFit*(hero===0?6:5.5);
+      if(v.e.type===6)val*=1.08;
+      if(v.e.big)val*=1.05;
+      attack=Math.max(attack,val);
+     }
+    }else if(v.d<170||v.d<p.range){
      const align=(v.dx*d.x+v.dy*d.y)/v.d;
      const vulnerable=!v.e.immortalBy||v.e.immortalBy.dead;
      if(vulnerable&&align>.70){
@@ -136,7 +157,8 @@ function runBalanceTrial(heroId,trialSeed){
    score-=crowded*.65;
    // Reward aiming just before the cooldown fires, but not while every
    // direction is occupied. No aiming separate from movement is allowed.
-   if(attack>0&&p.cool<.34)score+=attack*(p.cool<=.06?1:.75);
+   if(autoPolicy){if(attack>0)score+=attack*(p.cool<.34?1:.6);}
+   else if(attack>0&&p.cool<.34)score+=attack*(p.cool<=.06?1:.75);
    for(const q of projectiles){
     const rx=q.vx-mx0,ry=q.vy-my0,t=Math.max(0,Math.min(.42,-(q.dx*rx+q.dy*ry)/(rx*rx+ry*ry||1)));
     const sep=Math.hypot(q.dx+rx*t,q.dy+ry*t);
@@ -181,6 +203,7 @@ function runBalanceTrial(heroId,trialSeed){
   // expiry and RNG consumption for shake; rendering disabled for speed.
   anim+=dt;const previous=p.hp;update(dt);
   if(p.hp<previous)damageEvents.sum+=previous-p.hp;
+  if(p.hp>0){const ratio=p.hp/p.max;if(ratio<minAliveHpRatio){minAliveHpRatio=ratio;minimumHpAt=time;}if(ratio<.30)lowHpSeconds+=dt;}
   if(state==='play'){
    for(let f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.life-=dt;}
    recycleExpired(fx,effectPool);
@@ -194,7 +217,7 @@ function runBalanceTrial(heroId,trialSeed){
  const win=state==='over'&&/ПОБЕДА/.test($('panel').innerHTML);
  if(state!=='over')throw Error('Run timeout without finish');
  if(bosses.length&&bosses.at(-1).end===null){bosses.at(-1).remainingHp=Math.round(boss?.hp||0);}
- return {hero:heroId,name:heroes[heroId][0],seed:trialSeed,init,time:Math.round(time*100)/100,kills,level:p.lv,win,death:!win,hp:Math.round(p.hp*100)/100,maxHp:p.max,gold:Math.floor(gold),earned:save.gold,damageEvents,peakEnemies,bosses,upgradeChoices:picks,minuteStats,dashes,commands,frames:simFrames,finalStats:{damage:p.damage,speed:p.speed,regen:p.regen,armor:p.armor,rate:p.rate,fire:p.fire,bolt:p.bolt,blades:p.blades,multi:p.multi,spear:p.spear,poison:p.poison,ice:p.ice,gust:p.gust,dragon:p.dragon,leech:p.leech}};
+ return {hero:heroId,name:heroes[heroId][0],seed:trialSeed,policy:autoPolicy?"auto-target":"directional",difficulty,minAliveHpRatio:Math.round(minAliveHpRatio*1000)/1000,minimumHpAt:Math.round(minimumHpAt*100)/100,lowHpSeconds:Math.round(lowHpSeconds*100)/100,init,time:Math.round(time*100)/100,kills,level:p.lv,win,death:!win,hp:Math.round(p.hp*100)/100,maxHp:p.max,gold:Math.floor(gold),earned:save.gold,damageEvents,peakEnemies,bosses,upgradeChoices:picks,minuteStats,dashes,commands,frames:simFrames,finalStats:{damage:p.damage,speed:p.speed,regen:p.regen,armor:p.armor,rate:p.rate,fire:p.fire,bolt:p.bolt,blades:p.blades,multi:p.multi,spear:p.spear,poison:p.poison,ice:p.ice,gust:p.gust,dragon:p.dragon,leech:p.leech}};
 }
 `;
 const results=[];
@@ -202,16 +225,16 @@ for(const hero of selectedHeroes){
  for(let trial=0;trial<trials;trial++){
   const seed=(12345678+trial*104729)>>>0;
   const ctx=load(hero,seed);
-  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+')',ctx,{filename:'balance-driver.js',timeout:120000});
+  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+','+autoPolicy+','+difficulty+')',ctx,{filename:'balance-driver.js',timeout:120000});
   results.push(r);
   console.log([r.name,trial+1,r.seed,r.time.toFixed(2),r.kills,r.level,r.win?'WIN':'DEATH','HP '+r.hp+'/'+r.maxHp,'bosses '+r.bosses.filter(b=>b.end!==null).length+'/'+r.bosses.length,'dash '+r.dashes].join(' | '));
-  fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,results},null,2));
+  fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,results},null,2));
  }
 }
 const summary=selectedHeroes.map(i=>{
  const xs=results.filter(r=>r.hero===i);
  const avg=k=>Math.round(xs.reduce((n,r)=>n+r[k],0)/xs.length*100)/100;
- return {hero:i,name:xs[0].name,wins:xs.filter(x=>x.win).length,deaths:xs.filter(x=>x.death).length,minTime:Math.min(...xs.map(x=>x.time)),maxTime:Math.max(...xs.map(x=>x.time)),avgTime:avg('time'),avgKills:avg('kills'),avgLevel:avg('level')};
+ return {hero:i,name:xs[0].name,wins:xs.filter(x=>x.win).length,deaths:xs.filter(x=>x.death).length,minTime:Math.min(...xs.map(x=>x.time)),maxTime:Math.max(...xs.map(x=>x.time)),avgTime:avg('time'),avgKills:avg('kills'),avgLevel:avg('level'),avgMinAliveHpRatio:avg('minAliveHpRatio'),avgLowHpSeconds:avg('lowHpSeconds')};
 });
-fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,results,summary},null,2));
+fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,results,summary},null,2));
 console.log(JSON.stringify(summary,null,2));

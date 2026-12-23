@@ -12,8 +12,10 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
 <div class="controls"><select id="hero" aria-label="Герой" disabled><option value="0">Варвар</option><option value="1">Некромант</option><option value="2">Охотница</option><option value="3">Морбиус</option></select>
 <button id="run" disabled>Обычный забег</button><button id="mobs" disabled>Все мобы</button><button id="boss" disabled>Босс</button><button id="morbius" disabled>Морбиус</button>
 <select id="wave" aria-label="Волна босса" disabled><option value="1">Волна 1</option><option value="2">Волна 2</option><option value="3">Волна 3</option><option value="4">Волна 4</option><option value="5">Волна 5</option><option value="6">Волна 6</option></select>
-<select id="phase" aria-label="Фаза здоровья" disabled><option value="1">Фаза 1</option><option value="2">Фаза 2</option><option value="3">Фаза 3</option></select></div></header>
-<div id="hint">Джойстик / WASD — движение и направление атаки. Купленная карта находится в меню паузы; обычные сохранения не читаются и не записываются.</div>
+<select id="phase" aria-label="Фаза здоровья" disabled><option value="1">Фаза 1</option><option value="2">Фаза 2</option><option value="3">Фаза 3</option></select>
+<select id="weapon" aria-label="Дополнительное оружие" disabled><option value="dragon">Маленький дракон</option><option value="spear">Копьё</option><option value="poison">Яд</option><option value="ice">Лёд</option><option value="gust">Ветер</option><option value="fire">Пламя</option><option value="lightning">Молния</option><option value="blades">Клинки</option><option value="multishot">Мультивыстрел</option><option value="evoFire">Адское пламя</option><option value="evoBolt">Грозовой разряд</option><option value="evoBlades">Клинки жнеца</option><option value="evoMulti">Тайная очередь</option></select>
+<button id="weapons" disabled>Тест оружия</button><button id="deaths" disabled>Гибель мобов</button></div></header>
+<div id="hint">Джойстик / WASD — движение; атака автоматически по ближайшему врагу. Купленная карта находится в меню паузы; обычные сохранения не читаются и не записываются.</div>
 <iframe id="gameFrame" title="GRIMBORN тестовый забег" allow="autoplay"></iframe>
 <script>
 (async()=>{
@@ -28,7 +30,7 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
  const base=new URL("../",location.href).href;
  const init='window.__qaStore=new Map([["cb03",JSON.stringify({gold:5000,mapChart:true,bestiary:true,morbius:true,morbiusHero:true,forest:true,ashlands:true})],["cb_settings",JSON.stringify({music:true,sfx:true,fps:true,musicVolume:.24})]]);Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__qaStore.get(k)??null,setItem:(k,v)=>window.__qaStore.set(k,String(v)),removeItem:k=>window.__qaStore.delete(k),clear:()=>window.__qaStore.clear()}});';
  html=html.replace(/<head>/i,'<head><base href="'+base.replace(/"/g,"&quot;")+'"><script>'+init+'<\/script>');
- html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-2"><\/script></body>');
+ html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-5"><\/script></body>');
  frame.addEventListener("load",()=>{
   if(!frame.contentWindow.GrimbornQA){status.textContent="Не удалось загрузить стенд";return;}
   status.textContent="Готов к проверке";
@@ -37,6 +39,8 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
   $q("run").onclick=()=>api().run(+$q("hero").value);
   $q("hero").onchange=()=>api().run(+$q("hero").value);
   $q("mobs").onclick=()=>api().mobs(+$q("hero").value);
+  $q("weapons").onclick=()=>{if(["multishot","evoMulti"].includes($q("weapon").value)&&$q("hero").value==="0")$q("hero").value="2";api().weapon(+$q("hero").value,$q("weapon").value);};
+  $q("deaths").onclick=()=>api().deaths(+$q("hero").value);
   $q("boss").onclick=()=>api().boss(+$q("hero").value,+$q("wave").value,+$q("phase").value);
   $q("morbius").onclick=()=>api().morbius(+$q("hero").value,+$q("phase").value);
 
