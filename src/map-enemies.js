@@ -1,12 +1,12 @@
 // Themed enemy pool and bounded environmental damage for cave/village.
-const MapEnemyNames=Object.freeze({8:"Пещерный тролль",9:"Кислотный слизень",10:"Кровавый зомби",11:"Голодный мертвец",12:"Оторванная рука",13:"Каменный голем-метатель",14:"Пещерная горгулья",15:"Пещерный паук",16:"Слепой охотник",17:"Кристальный страж",18:"Грибной заразитель",20:"Грибной шаман-целитель"});
+const MapEnemyNames=Object.freeze({8:"Пещерный тролль",9:"Кислотный слизень",10:"Кровавый зомби",11:"Голодный мертвец",12:"Оторванная рука",13:"Каменный голем-метатель",14:"Пещерная горгулья",15:"Пещерный паук",16:"Слепой охотник",17:"Кристальный страж",18:"Грибной заразитель",20:"Грибной шаман-целитель",...Object.fromEntries(Object.entries(NightRules.defs).map(([id,d])=>[id,d.name]))});
 const AcidTrails=[];
 let acidNextHit=0;
 function resetMapEnemyHazards(){AcidTrails.length=0;acidNextHit=0;}
 GameEvents.on("run:beforeStart",resetMapEnemyHazards);
 GameEvents.on("boss:spawn",e=>{if(e.morbiusBoss)resetMapEnemyHazards();});
-function mapMobType(area,roll){return area===1?caveMobType(roll,time):area===2?(roll<.72?10:11):null;}
-function mapBossType(area,wave){return area===1?[8,9][(wave-1)%2]:area===2?[10,11][(wave-1)%2]:null;}
+function mapMobType(area,roll){return area===1?caveMobType(roll,time):area===2?(roll<.72?10:11):area>=3?nightMapType(area,roll):null;}
+function mapBossType(area,wave){return area===1?[8,9][(wave-1)%2]:area===2?[10,11][(wave-1)%2]:area>=3?nightBossType(area,wave):null;}
 function localMove(e,dt,n,vx,vy){
  if(e.big){if(n>24){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}return;}
  moveFlankingMelee(e,dt,n,vx,vy);

@@ -6,6 +6,7 @@ const LocationVisuals=(()=>{
  function stroke(x,y,xx,yy,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=X(o.x+o.w)-x,h=Y(o.y+o.h)-y,k=o.variant;
+  if(o.map>=3){drawNight(o,x,y,w,h,k);return;}
   if(o.kind==="stream"){
    // Steep banks and rippling black water; bridge occupies an open gap.
    box(x,y,w,h,"#171f25");box(x,y,5,h,"#38403e");box(x+w-5,y,5,h,"#333c39");
@@ -124,6 +125,50 @@ const LocationVisuals=(()=>{
    path([[x+5,y+h*.45],[x+w*.35,y+4],[x+w*.7,y+h*.3],[x+w-6,y+h*.6],[x+w*.54,y+h-4]],"#713241");box(x+w*.32,y+h*.35,7,1,"#a04c54");
   }
 
+ }
+ // New biomes use the exact solid footprints from LocationGeometry.
+ function drawNight(o,x,y,w,h,k){
+  const kind=o.kind,xx=x+w/2,yy=y+h,shadow="#15141b";
+  if(kind==="bogPool"||kind==="abyssRift"){
+   const abyss=kind==="abyssRift",dark=abyss?"#120d21":"#15282a",rim=abyss?"#5c4064":"#485642",mid=abyss?"#36273f":"#293f3b";
+   box(x,y,w,h,shadow);box(x+3,y+3,w-6,h-6,dark);
+   for(let j=0;j<Math.ceil(w/14);j++){const a=x+j*14,ww=Math.min(14,x+w-a);box(a,y+(j%3)*2,ww,3,rim);box(a,yy-5-j%3,ww,3,mid);stroke(a+3,y+6,a+ww-2,y+11,mid);}
+   if(abyss){for(let j=0;j<5;j++){const a=x+(j+.5)*w/5;stroke(a,y+3,a-5,y+h*.43,"#704c78");stroke(a-5,y+h*.43,a+4,yy-5,"#402e57");}}
+   else{for(let j=0;j<7;j++){const a=x+(j+.5)*w/7,b=y+5+((anim*6+j*11)%(Math.max(3,h-10)));stroke(a-4,b,a+5,b+1,"#425f55");}}
+  }else if(kind==="bogCrossing"||kind==="abyssBridge"){
+   box(x,y,w,h,kind==="bogCrossing"?"#433c2e":"#302a3d");
+   for(let j=0;j<Math.ceil(w/9);j++)box(x+j*9,y+3,Math.min(7,w-j*9),h-6,kind==="bogCrossing"?"#6a5741":"#55455f");
+   for(const b of [y+2,yy-4])stroke(x,b,x+w,b,"#776450",2);
+  }else if(kind==="deadRoot"){
+   box(x,yy-5,w,5,"#242b27");stroke(xx,yy-5,xx-2,y-46,"#40382b",10);stroke(xx-2,y-46,xx-13,y-70,"#79614b",5);stroke(xx-1,y-31,xx+20,y-52,"#68513c",5);stroke(xx-1,y-17,xx-21,y-33,"#594c37",4);
+   for(let j=0;j<4;j++)stroke(xx,yy-10,x+j*w/3,yy,"#64513c",3);
+  }else if(kind==="bogReeds"){
+   for(let j=0;j<11;j++){const a=x+(j+.5)*w/11,b=y+h*(.2+.65*((j*7)%11)/10);stroke(a,b,a+(j%3-1)*3,b-10-j%4*3,"#637052",2);box(a-1,b-12-j%4*3,3,5,"#85705a");}
+  }else if(["fortWall","cathedralWall","cryptWall"].includes(kind)){
+   const stone=kind==="fortWall"?"#56463d":kind==="cathedralWall"?"#4c4a59":"#534b3e",lite=kind==="fortWall"?"#806955":kind==="cathedralWall"?"#77758a":"#7d7058",top=y-26;
+   box(x,y,w,h,shadow);box(x,top,w,h+26,stone);box(x,top,w,4,lite);for(let b=top+5;b<yy-4;b+=9)for(let a=x+((Math.floor((b-top)/9)%2)*9);a<x+w;a+=18){box(a,b,Math.min(17,x+w-a),1,"#2c2930");box(a,b+1,1,7,lite);}
+   box(x,yy-5,w,5,"#2b2830");for(let j=0;j<Math.ceil(w/29);j++){const a=x+j*29,ww=Math.min(19,x+w-a);if(kind==="fortWall"){box(a,top-12,ww,15,stone);box(a,top-12,ww,2,lite);}else if(kind==="cathedralWall"){path([[a,top],[a+ww*.5,top-17],[a+ww,top]],lite);box(a+ww*.3,top+8,ww*.4,16,"#29233d");}else{box(a+2,top+7,ww-4,9,"#302a29");box(a+ww/2,top+8,1,7,lite);}}
+  }else if(["fortGate","cathedralAisle","cryptPass"].includes(kind)){
+   box(x,y,w,h,"#38353c");for(let j=0;j<Math.ceil(w/19);j++){const a=x+j*19;box(a,y+2,Math.min(18,x+w-a),h-4,"#4d4650");stroke(a,y+2,a,yy-3,"#29282d");}stroke(x,y+3,x+w,y+3,"#706758",2);stroke(x,yy-3,x+w,yy-3,"#615b55",2);
+  }else if(kind==="fortTower"||kind==="cathedralPillar"||kind==="abyssColumn"||kind==="bogMonolith"||kind==="burialObelisk"||kind==="voidObelisk"){
+   const abyss=kind==="abyssColumn"||kind==="voidObelisk",stone=abyss?"#51415e":kind==="bogMonolith"?"#465a4a":kind==="cathedralPillar"?"#5c596b":"#635749",lite=abyss?"#836b96":kind==="bogMonolith"?"#83937a":"#95846e",height=kind==="fortTower"?65:kind==="cathedralPillar"?77:53,top=y-height;
+   box(x,yy-6,w,6,shadow);path([[x,yy-5],[x+4,top+10],[xx,top],[x+w-4,top+10],[x+w,yy-5]],shadow);
+   path([[x+3,yy-7],[x+7,top+12],[xx,top+3],[xx,yy-7]],stone);path([[xx,top+3],[x+w-7,top+12],[x+w-3,yy-7],[xx,yy-7]],"#36323e");
+   stroke(xx,top+6,xx,yy-10,lite,2);box(x+3,yy-9,w-6,4,stone);
+   for(let j=0;j<5;j++){const b=top+16+j*11;stroke(x+9,b,xx-3,b+2,lite);}
+   if(abyss){for(let j=0;j<4;j++){const a=xx-7+j*4,b=top+28+j%2*8;stroke(a,b,a+5,b+8,"#a887bd",2);}}
+   if(kind==="fortTower"){box(x,top-12,w,13,stone);for(let j=0;j<4;j++)box(x+j*w/4,top-20,w/8,9,lite);box(xx-4,top+22,8,17,"#29252c");}
+  }else if(kind==="siegeDebris"||kind==="brokenPew"){
+   box(x,yy-5,w,5,shadow);box(x,y-4,w,h+2,"#4a3831");box(x+3,y-5,w-6,3,"#927456");for(let j=0;j<5;j++)stroke(x+3,y+j*h/5,x+w-5,y+j*h/5,"#392e2a",2);if(kind==="siegeDebris"){for(const a of [x+8,x+w-10]){box(a-7,yy-20,14,18,shadow);box(a-4,yy-16,8,10,"#78644e");stroke(a,yy-19,a,yy-1,"#72604e",2);}}else for(const a of [x+2,x+w-5])box(a,y-15,4,h+12,"#8d7259");
+  }else if(kind==="sarcophagus"){
+   box(x,yy-4,w,4,shadow);path([[x,y+5],[x+w*.15,y-16],[x+w*.85,y-16],[x+w,y+5],[x+w,yy-5],[x,yy-5]],"#4b4239");path([[x+4,y+3],[x+w*.18,y-12],[x+w*.82,y-12],[x+w-4,y+3],[x+w-4,yy-10],[x+4,yy-10]],"#776955");box(x+4,y+4,w-8,3,"#9d876b");box(xx-7,y+6,14,h-22,"#55493d");stroke(xx,y+8,xx,yy-13,"#af9a79",2);stroke(xx-8,y+12,xx+8,y+12,"#af9a79",2);
+  }else if(kind==="fortBanner"){
+   stroke(xx,yy,xx,y-57,"#79624b",3);box(xx-13,y-54,26,3,"#8e7359");path([[xx-11,y-51],[xx+11,y-51],[xx+9,y-22],[xx,y-28],[xx-9,y-22]],"#753739");box(xx-2,y-46,4,17,"#c0a475");box(xx-6,y-41,12,3,"#c0a475");
+  }else if(kind==="cathedralCandle"){
+   for(let j=0;j<3;j++){const a=x+j*w/3,b=yy-j%2*4;box(a,b-12,4,12,"#a8926b");box(a+1,b-16-Math.round(Math.sin(anim*6+j)),2,5,"#f1cb85");}
+  }else if(kind==="graveSeal"||kind==="voidRune"){
+   c.save();c.strokeStyle=kind==="graveSeal"?"#776e53":"#725382";c.lineWidth=2;c.beginPath();c.ellipse(xx,y+h/2,w/2,h/2,0,0,Math.PI*2);c.stroke();c.beginPath();c.ellipse(xx,y+h/2,w*.36,h*.36,0,0,Math.PI*2);c.stroke();c.restore();for(let j=0;j<6;j++){const a=j*Math.PI/3,b=j*Math.PI/3+.55;stroke(xx+Math.cos(a)*w*.36,y+h/2+Math.sin(a)*h*.36,xx+Math.cos(b)*w*.27,y+h/2+Math.sin(b)*h*.27,"#72647b");}
+  }
  }
  // Draw at world-ground pass before actors; hitbox footprint stays readable.
  function world(){const left=p.x-W/2-100,right=p.x+W/2+100,top=p.y-H/.72/2-150,bottom=p.y+H/.72/2+150;

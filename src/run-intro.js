@@ -4,7 +4,12 @@ const FUNERAL_DURATION=3.6;
 const FuneralSites=[
  {title:"ПОГРЕБАЛЬНЫЙ ОГОНЬ",subtitle:"Лес проклятых · заброшенные могилы",color:"#c89b5d",flame:"#ffbd66"},
  {title:"АЛТАРЬ ЗАБЫТЫХ",subtitle:"Пещера · глубинное святилище",color:"#8aa9b5",flame:"#a5c9e6"},
- {title:"КРУГ ПОСЛЕДНЕГО ОГНЯ",subtitle:"Кровавая деревня · погребальный круг",color:"#bf7675",flame:"#f97867"}
+ {title:"КРУГ ПОСЛЕДНЕГО ОГНЯ",subtitle:"Кровавая деревня · погребальный круг",color:"#bf7675",flame:"#f97867"},
+ {title:"УТОНУВШАЯ ЛАМПАДА",subtitle:"Мёртвые топи · камень на дне",color:"#91a46b",flame:"#d2e39b"},
+ {title:"ОСТАТКИ ГАРНИЗОНА",subtitle:"Пепельная крепость · угли бастиона",color:"#bc884d",flame:"#ffac65"},
+ {title:"СВЕЧА БЕЗ ИМЕНИ",subtitle:"Собор Безмолвия · погасший алтарь",color:"#bca8d0",flame:"#e0c3f1"},
+ {title:"ЛАМПАДА КОРОЛЕЙ",subtitle:"Некрополь королей · погребальный склеп",color:"#ad9e7a",flame:"#e2d7a2"},
+ {title:"ПЕРВЫЙ ОГОНЬ",subtitle:"Трон Бездны · последняя печать",color:"#c38c97",flame:"#f094ac"}
 ];
 let funeralCamp=null,runIntroduction=null;
 function resetRunIntroduction(){funeralCamp=null;runIntroduction=null;$("runIntro").classList.add("hidden");document.body.classList.remove("intro-active");}

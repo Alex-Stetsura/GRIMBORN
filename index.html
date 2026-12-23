@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.4.14 · test2</title>
+<title>GRIMBORN 0.5.0 · test2</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -117,6 +117,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 /* Compact expedition navigation and cartographer's atlas. */
 #game{touch-action:none}
 #menu,#panel{touch-action:pan-y}
+#menu{touch-action:pan-x pan-y}
 #dash,#ultimate,#portalEnter{touch-action:none}
 #panel{scroll-padding-bottom:16px}
 #panel.title-mode{max-height:calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 10px));}
@@ -285,6 +286,60 @@ body.intro-active #hud,body.intro-active #dash,body.intro-active #pause,body.int
 .hero-card-symbol{display:flex;align-items:center;justify-content:center}.hero-card-symbol .game-icon{width:54px;height:54px;border-radius:4px}.dashboard-icon{background:transparent;border:0;padding:0;box-shadow:none}.dashboard-icon .game-icon{width:48px;height:48px}
 button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;padding:12px!important;margin:8px 0;min-height:77px}.upgrade-option .game-icon{width:50px;height:50px}.upgrade-copy{display:grid;flex:1;min-width:0;gap:4px;line-height:1.28}.upgrade-copy>b{color:#f3d7a4;font-size:15px}.upgrade-copy small{margin:0!important;line-height:1.45}.upgrade-evolved{border-color:#d6b36a!important;background:linear-gradient(130deg,#39283b,#1a1724)!important}.icon-evolved{border-color:#e4c371;box-shadow:inset 0 0 0 2px #292037,0 0 10px #d9b65c36}.arsenal-icon-title{display:flex!important;align-items:center;gap:6px;min-width:0}.arsenal-icon-title .game-icon{width:28px;height:28px}.arsenal-icon-title span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.hero-card-symbol .game-icon{width:47px;height:47px}.upgrade-option .game-icon{width:42px;height:42px}button.upgrade-option{gap:8px;padding:9px!important}.upgrade-copy>b{font-size:13px}}
+
+/* Campaign dashboard: one featured location, swipeable location rail and
+   large thumb-friendly actions. Decoration is CSS only, no frame loop. */
+#panel.dashboard-mode{padding:clamp(11px,3.8vw,22px);width:min(560px,100%);background:linear-gradient(145deg,#222431,#10111a 55%,#19151c)}
+.dashboard-screen{gap:9px}
+.dashboard-coop,.dashboard-route-link{min-height:44px;text-decoration:none}
+.dashboard-route-link{min-height:34px;padding:5px 8px;background:#1a1b24;border-color:#554832;font-size:9px;white-space:nowrap;color:#e0c58e}
+.dashboard-expedition{overflow:hidden;isolation:isolate;position:relative;display:grid;grid-template-columns:58px 1fr 16px;align-items:center;text-align:left;gap:12px;min-height:98px;border-color:#9c8060;padding:13px!important;border-radius:10px;background:linear-gradient(110deg,var(--map-color),#15151e 78%)!important}
+.dashboard-expedition:before,.campaign-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(128deg,transparent 0 7px,#e8d0a005 8px 9px,transparent 10px 24px);z-index:-1}
+.expedition-emblem{display:grid;place-items:center;width:58px;height:58px;border:1px solid #d6b36a80;border-radius:50%;font:34px Georgia,serif;color:#f0d39a;box-shadow:0 0 24px #d6b36a16,inset 0 0 20px #0006;background:#14141b80}
+.expedition-copy{display:grid;gap:3px;min-width:0}.expedition-copy small{margin:0;color:#d4be9e;font-size:9px;letter-spacing:.13em}.expedition-copy b{font:700 clamp(16px,5vw,23px) Georgia,serif;color:#ffe1a6}.expedition-copy em{font-size:11px;font-style:normal;color:#e6d3bf}.dashboard-expedition i{font-style:normal;font-size:24px;color:#dfc292}
+.expedition-progress{position:absolute;height:3px;bottom:0;left:0;right:0;background:#ffffff0b}.expedition-progress:before{content:"";display:block;width:var(--chapter-progress);height:100%;background:#dfbd7d}
+.dashboard-map-strip{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:2px 2px 7px;touch-action:pan-x;overscroll-behavior-x:contain}.dashboard-map-strip .dash-map{flex:0 0 94px;min-height:68px;scroll-snap-align:start;background:linear-gradient(140deg,var(--map-color),#1a1b23)!important}.dashboard-map-strip .dash-map b{font-size:10px;line-height:1.15}.dashboard-map-strip .dash-map small{font-size:8px;line-height:1.2}.dashboard-map-strip .dash-map.selected{animation:map-selected .3s ease-out}
+.dashboard-actions .dashboard-start{min-height:57px;box-shadow:0 4px 18px #d2a15d24}.dashboard-start b{flex:1;display:grid;gap:2px;text-align:left;font-size:13px}.dashboard-start small{margin:0!important;color:#ffe5b5;font-size:8px;letter-spacing:.12em}.dashboard-actions .dashboard-challenge{min-height:44px}
+.dashboard-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.dashboard-nav button{min-height:53px;padding:8px 3px!important}.dashboard-nav button b{font-size:10px}
+.dashboard-coop{display:grid;grid-template-columns:22px 1fr 16px;gap:2px 8px;align-items:center;border:1px solid #5b5364;border-radius:8px;padding:10px 11px;color:#dac7e9;background:linear-gradient(110deg,#282130,#171922)}.dashboard-coop span{grid-row:span 2;font-size:21px;color:#bfa5d7}.dashboard-coop b{font-size:11px}.dashboard-coop small{grid-column:2;font-size:9px;color:#a49aaa}.dashboard-coop i{grid-column:3;grid-row:1/3;font-size:19px;font-style:normal}
+.campaign-route{text-align:left;display:grid;gap:10px}.campaign-route>h2{text-align:center}.campaign-route>.title-kicker,.campaign-route>p{text-align:center}.campaign-route-group{display:grid;gap:8px}.campaign-route-group>h3{font-size:10px;letter-spacing:.15em;color:#d4bc93;padding:9px 0 3px;border-top:1px solid #6b594a66}.campaign-route-card{display:grid;grid-template-columns:56px 1fr minmax(75px,auto);align-items:center;gap:9px;padding:9px;border:1px solid #54483f;border-radius:8px;background:#151721}.campaign-route-card.route-selected{border-color:#e0be7b;box-shadow:inset 0 0 18px #d9b36b10}.campaign-art{position:relative;isolation:isolate;display:grid;place-items:center;min-height:62px;background:linear-gradient(140deg,var(--map-color),#1d1b25);border:1px solid #c2a27755;border-radius:6px;color:#e6c997}.campaign-art span{font-size:26px}.campaign-art small{font-size:8px;color:#ddc6a9}.campaign-route-card h4{font:700 14px Georgia,serif;color:#efdbb2;line-height:1.15}.campaign-route-card p{font-size:10px;line-height:1.25;margin:3px 0;color:#bba896}.campaign-route-card>div:nth-child(2)>small{font-size:9px;color:#d6b36b}.campaign-route-card>button{padding:9px 6px;font-size:9px;min-height:44px}
+@keyframes map-selected{from{transform:translateY(3px);opacity:.7}to{transform:none;opacity:1}}
+/* Dialogue. No timing pressure; text remains instant and skip/back are
+   always reachable. UI is a single retained panel, no competing render loop. */
+.story-dialog,.story-journal{display:grid;gap:11px;text-align:left;animation:panel-in .2s ease-out}
+.story-dialog h2,.story-journal h2{margin:4px 0;font-size:clamp(20px,5.5vw,28px);line-height:1.25;text-align:left}
+.story-dialog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c9b18a;font-size:9px;letter-spacing:.13em;font-weight:800}.story-skip{min-height:44px;padding:9px;font-size:9px;background:#181920}
+.story-dots{display:flex;gap:4px}.story-dots i{flex:1;height:3px;border-radius:3px;background:#393440}.story-dots .read{background:#d8b36b}
+.story-speaker{display:flex;align-items:center;gap:10px;border:1px solid #5e5145;border-radius:8px;background:linear-gradient(110deg,#27232b,#151620);padding:10px}.story-sigil{display:grid;place-items:center;flex:0 0 47px;height:47px;font:29px Georgia,serif;color:var(--voice-color);border:1px solid var(--voice-color);border-radius:8px;background:#100f18;box-shadow:inset 0 0 15px #ffffff08}.story-speaker b,.story-speaker small{display:block}.story-speaker b{font:700 14px Georgia,serif;color:var(--voice-color)}.story-speaker small{font-size:10px;color:#a99f9e;margin-top:3px}
+.story-line{font:500 clamp(16px,4.7vw,20px)/1.57 Georgia,serif;min-height:112px;padding:10px 2px 14px;color:#ede2d1;overflow-wrap:anywhere;animation:story-reveal .18s ease-out}
+.story-controls{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center}.story-controls button{min-height:46px;padding:10px 8px;font-size:11px}.story-controls span{font-size:10px;color:#bba78f}.story-next{border-color:#b79a61;background:linear-gradient(120deg,#59422e,#342a28);color:#ffe7b5}
+.story-pause-note{color:#aaa4ac;font-size:10px;line-height:1.35;text-align:center}.story-choice{display:grid;gap:8px}.story-caption{font-size:9px;color:#bba78f;letter-spacing:.09em}.story-choice button{display:grid;gap:3px;text-align:left;min-height:55px;padding:10px;border-color:#997b54}.story-choice b{font-size:13px;color:#e6c796}.story-choice small{font-size:11px;color:#c4bcb4;margin:0}
+.story-kicker{font-size:10px;color:#bba17b;letter-spacing:.18em;font-weight:800}.story-journal-head p{font-size:12px;margin:6px 0}.story-progress{display:grid;gap:4px;font-size:12px;color:#d3b374}.story-progress>div{height:5px;background:#39313a;border-radius:5px;overflow:hidden}.story-progress i{height:100%;display:block;background:linear-gradient(90deg,#89663b,#e6c68b)}
+.story-journal-card{padding:11px;border:1px solid #5a4940;border-radius:8px;background:#171822;display:grid;gap:5px}.story-journal-card.story-journal-locked{background:#11131a;border-color:#383744}.story-journal-title{display:flex;justify-content:space-between;align-items:center;gap:5px}.story-journal-title b{font:700 15px Georgia,serif;color:#f0d39a}.story-journal-title span{font-size:9px;color:#bba17b;white-space:nowrap}.story-journal-card h3{font-size:11px;color:#c5b39a}.story-journal-card p{font-size:12px;margin:3px 0}.story-journal-card aside{font-size:12px;color:#dbc299;border-left:2px solid #b29a6f;padding-left:9px}.story-journal-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.story-journal-links button{min-height:44px;font-size:10px;padding:8px 5px}
+@keyframes story-reveal{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(max-width:360px){.dashboard-nav button b{font-size:9px}.dashboard-expedition{min-height:85px;gap:7px;grid-template-columns:44px 1fr 13px}.expedition-emblem{width:44px;height:44px;font-size:28px}.campaign-route-card{grid-template-columns:42px 1fr 76px;gap:6px;padding:7px}.campaign-art{min-height:52px}.campaign-route-card h4{font-size:12px}.campaign-route-card>button{font-size:8px}.story-dialog{gap:8px}.story-line{font-size:16px;min-height:100px}}
+@media(prefers-reduced-motion:reduce){.story-dialog,.story-journal,.story-line,.dashboard-map-strip .dash-map.selected{animation:none}}
+
+#panel.dashboard-mode{touch-action:pan-x pan-y}
+.dashboard-route-link{min-height:44px}
+.dashboard-expedition:after,.campaign-art:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.65;background:linear-gradient(180deg,#ffffff06,#0005);clip-path:polygon(0 90%,7% 66%,10% 70%,13% 41%,16% 75%,20% 58%,23% 82%,30% 54%,32% 61%,37% 35%,41% 68%,45% 59%,51% 80%,57% 40%,61% 66%,65% 58%,69% 81%,74% 44%,78% 69%,81% 61%,85% 77%,90% 51%,95% 77%,100% 65%,100% 100%,0 100%)}
+.art-1:after{background:#a2cad452;clip-path:polygon(0 0,13% 0,18% 55%,23% 6%,30% 0,38% 36%,44% 0,55% 0,57% 75%,62% 9%,70% 0,79% 45%,84% 3%,100% 0,100% 100%,87% 100%,76% 57%,66% 100%,39% 100%,32% 60%,22% 100%,0 100%)}
+.art-2:after{background:#e2a78945;clip-path:polygon(0 100%,0 69%,12% 41%,24% 69%,24% 100%,34% 100%,34% 53%,47% 20%,60% 53%,60% 100%,70% 100%,70% 68%,85% 39%,100% 68%,100% 100%)}
+.art-3:after{background:#9bcc8e45;clip-path:polygon(0 100%,0 63%,5% 72%,9% 9%,13% 69%,18% 49%,23% 81%,31% 62%,37% 80%,45% 58%,51% 81%,62% 64%,69% 83%,75% 17%,78% 64%,83% 40%,89% 75%,95% 48%,100% 72%,100% 100%)}
+.art-4:after{background:#d6a17747;clip-path:polygon(0 100%,0 45%,8% 45%,8% 29%,15% 29%,15% 45%,23% 45%,23% 26%,31% 26%,31% 45%,42% 45%,42% 13%,52% 13%,52% 28%,60% 28%,60% 13%,70% 13%,70% 45%,81% 45%,81% 28%,90% 28%,90% 45%,100% 45%,100% 100%)}
+.art-5:after{background:#d2b2dc50;clip-path:polygon(0 100%,0 57%,13% 57%,13% 35%,19% 35%,19% 57%,34% 57%,34% 32%,42% 32%,42% 13%,48% 13%,48% 0,52% 0,52% 13%,58% 13%,58% 32%,65% 32%,65% 57%,81% 57%,81% 35%,87% 35%,87% 57%,100% 57%,100% 100%)}
+.art-6:after{background:#d4c2b64d;clip-path:polygon(0 100%,0 78%,10% 78%,10% 24%,17% 12%,24% 24%,24% 78%,33% 78%,33% 39%,43% 24%,53% 39%,53% 78%,63% 78%,63% 16%,72% 5%,81% 16%,81% 78%,91% 78%,91% 42%,100% 28%,100% 100%)}
+.art-7:after{background:#d0a6e057;clip-path:polygon(0 100%,0 38%,12% 63%,23% 2%,30% 61%,40% 42%,45% 19%,50% 3%,55% 19%,60% 42%,70% 61%,77% 2%,88% 63%,100% 38%,100% 100%)}
+/* Modern ornamental HUD: compact, readable, no animated filters. */
+#stats{background:linear-gradient(125deg,#201d28ec,#0b0d16e8);border-color:#b89a6266;border-radius:6px;box-shadow:0 3px 14px #0007,inset 0 1px #e4c48722;color:#e9dfcb;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-color:#857057;background:#0b0d13;border-radius:4px;box-shadow:0 2px 6px #0009,inset 0 1px 3px #000c}
+#hp{background:linear-gradient(180deg,#ef8b79 0%,#be5258 42%,#832d42 100%);border-radius:3px;box-shadow:inset 0 1px #ffd6b544}
+#xp{background:linear-gradient(180deg,#c1ebe2 0%,#69aeb9 35%,#32627f 100%);border-radius:3px}
+#timer{font-variant-numeric:tabular-nums;background:#10121bdd;border:1px solid #a68b5555;border-radius:5px;padding:4px 8px;top:0;box-shadow:0 3px 12px #0006}
+#dash{background:radial-gradient(circle at 35% 20%,#47555a,#29383c 39%,#14232d 71%);border-color:#b2bdae;box-shadow:0 7px 22px #000a,inset 0 1px #e3e1c033;touch-action:none}
+#dash:after{inset:4px;border:1px dashed #dccda64d}
+#dash:active,#ultimate:active{scale:.95;transition:scale .10s}
+@media(prefers-reduced-motion:reduce){#dash:active,#ultimate:active{scale:1;transition:none}}
 </style>
 </head>
 <body>
@@ -311,45 +366,53 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 </div>
 
 
-<script src="src/state.js?v=test2-21"></script>
-<script src="src/events.js?v=test2-21"></script>
-<script src="src/run-analytics.js?v=test2-21"></script>
-<script src="src/performance.js?v=test2-21"></script>
-<script src="src/audio.js?v=test2-21"></script>
-<script src="src/location-geometry.js?v=test2-21"></script>
-<script src="src/enemy-config.js?v=test2-21"></script>
-<script src="src/bosses.js?v=test2-21"></script>
-<script src="src/enemies.js?v=test2-21"></script>
-<script src="src/combat.js?v=test2-21"></script>
-<script src="src/weapons.js?v=test2-21"></script>
-<script src="src/cursed-gifts.js?v=test2-21"></script>
-<script src="src/encounter-rules.js?v=test2-21"></script>
-<script src="src/random-encounters.js?v=test2-21"></script>
-<script src="src/guardian-rules.js?v=test2-21"></script>
-<script src="src/guardians.js?v=test2-21"></script>
-<script src="src/hero-ultimates.js?v=test2-21"></script>
-<script src="src/challenges.js?v=test2-21"></script>
-<script src="src/map-enemies.js?v=test2-21"></script>
-<script src="src/cave-enemies.js?v=test2-21"></script>
-<script src="src/weather.js?v=test2-21"></script>
-<script src="src/run-intro.js?v=test2-21"></script>
-<script src="src/player.js?v=test2-21"></script>
-<script src="src/world.js?v=test2-21"></script>
-<script src="src/grimoires.js?v=test2-21"></script>
-<script src="src/menu-icons.js?v=test2-21"></script>
-<script src="src/ui.js?v=test2-21"></script>
-<script src="src/renderer.js?v=test2-21"></script>
-<script src="src/challenge-visuals.js?v=test2-21"></script>
-<script src="src/guardian-visuals.js?v=test2-21"></script>
-<script src="src/map-enemy-visuals.js?v=test2-21"></script>
-<script src="src/location-visuals.js?v=test2-21"></script>
-<script src="src/encounter-visuals.js?v=test2-21"></script>
-<script src="src/ultimate-visuals.js?v=test2-21"></script>
-<script src="src/animation.js?v=test2-21"></script>
-<script src="src/input.js?v=test2-21"></script>
-<script src="settings.js?v=test2-21"></script>
-<script src="graphics.js?v=test2-21"></script>
-<script src="terrain.js?v=test2-21"></script>
-<script src="src/engine.js?v=test2-21"></script>
+<script src="src/state.js?v=test2-22"></script>
+<script src="src/campaign-progress.js?v=test2-22"></script>
+<script src="src/events.js?v=test2-22"></script>
+<script src="src/run-shop.js?v=test2-22"></script>
+<script src="src/run-analytics.js?v=test2-22"></script>
+<script src="src/performance.js?v=test2-22"></script>
+<script src="src/audio.js?v=test2-22"></script>
+<script src="src/location-geometry.js?v=test2-22"></script>
+<script src="src/enemy-config.js?v=test2-22"></script>
+<script src="src/bosses.js?v=test2-22"></script>
+<script src="src/enemies.js?v=test2-22"></script>
+<script src="src/combat.js?v=test2-22"></script>
+<script src="src/weapons.js?v=test2-22"></script>
+<script src="src/cursed-gifts.js?v=test2-22"></script>
+<script src="src/encounter-rules.js?v=test2-22"></script>
+<script src="src/random-encounters.js?v=test2-22"></script>
+<script src="src/night-rules.js?v=test2-22"></script>
+<script src="src/guardian-rules.js?v=test2-22"></script>
+<script src="src/guardians.js?v=test2-22"></script>
+<script src="src/hero-ultimates.js?v=test2-22"></script>
+<script src="src/challenges.js?v=test2-22"></script>
+<script src="src/map-enemies.js?v=test2-22"></script>
+<script src="src/cave-enemies.js?v=test2-22"></script>
+<script src="src/night-enemies.js?v=test2-22"></script>
+<script src="src/weather.js?v=test2-22"></script>
+<script src="src/run-intro.js?v=test2-22"></script>
+<script src="src/player.js?v=test2-22"></script>
+<script src="src/world.js?v=test2-22"></script>
+<script src="src/grimoires.js?v=test2-22"></script>
+<script src="src/menu-icons.js?v=test2-22"></script>
+<script src="src/story.js?v=test2-22"></script>
+<script src="src/story-ui.js?v=test2-22"></script>
+<script src="src/ui.js?v=test2-22"></script>
+<script src="src/visual-polish.js?v=test2-22"></script>
+<script src="src/renderer.js?v=test2-22"></script>
+<script src="src/challenge-visuals.js?v=test2-22"></script>
+<script src="src/guardian-visuals.js?v=test2-22"></script>
+<script src="src/map-enemy-visuals.js?v=test2-22"></script>
+<script src="src/night-visuals.js?v=test2-22"></script>
+<script src="src/location-visuals.js?v=test2-22"></script>
+<script src="src/encounter-visuals.js?v=test2-22"></script>
+<script src="src/ultimate-visuals.js?v=test2-22"></script>
+<script src="src/animation.js?v=test2-22"></script>
+<script src="src/input.js?v=test2-22"></script>
+<script src="settings.js?v=test2-22"></script>
+<script src="graphics.js?v=test2-22"></script>
+<script src="terrain.js?v=test2-22"></script>
+<script src="src/engine.js?v=test2-22"></script>
 </body>
 </html>

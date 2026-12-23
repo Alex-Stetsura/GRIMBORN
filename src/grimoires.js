@@ -24,7 +24,7 @@ function grimoireSynergyPages(){
 }
 function grimoireBossPages(){
  const pages=[];
- for(const [id,d] of Object.entries({...RecurringBossProfiles,...MapRecurringProfiles})){
+ for(const [id,d] of Object.entries({...RecurringBossProfiles,...MapRecurringProfiles,...NightRecurringProfiles})){
   const gift=BossGiftDefinitions[id];pages.push({title:d.title,requirements:"Спецприёмы: "+d.names.join(" · "),description:gift?gift.name+" — "+gift.bonus+"; проклятие: "+gift.curse:""});
  }
  const morbius=BossGiftDefinitions[7];

@@ -33,9 +33,20 @@ function encounterRandom(){
  if(globalThis.crypto?.getRandomValues){globalThis.crypto.getRandomValues(a);return a[0]/4294967296;}
  return Math.random();
 }
-function rollEncounterPlan(rng=encounterRandom){
+// Preserve the original twenty choices on the first three lands; later
+// chapters have thematic pools, still one 3% chance over the entire run.
+const LateEncounterPools=Object.freeze({
+ 3:Object.freeze([0,2,4,7,9,10,12,13,16,17]),
+ 4:Object.freeze([0,1,6,8,9,12,17,18]),
+ 5:Object.freeze([3,5,7,10,12,13,14,15,19]),
+ 6:Object.freeze([5,7,10,12,13,15,16,18,19]),
+ 7:Object.freeze([7,9,12,13,15,16,17,19])
+});
+function rollEncounterPlan(rng=encounterRandom,area=map){
  if(rng()>=RANDOM_ENCOUNTER_CHANCE)return null;
- return {index:Math.min(RandomEncounterDefs.length-1,Math.floor(rng()*RandomEncounterDefs.length)),at:75+Math.floor(rng()*1320)};
+ const pool=LateEncounterPools[area],count=pool?.length||RandomEncounterDefs.length;
+ const pick=Math.min(count-1,Math.floor(rng()*count));
+ return {index:pool?pool[pick]:pick,at:75+Math.floor(rng()*1320)};
 }
 function resetRandomEncounter(){randomEncounter=null;encounterFlight=null;encounterBuffs=[];encounterPlan=rollEncounterPlan();}
 function encounterActive(){return randomEncounter?.phase==="active";}
@@ -149,6 +160,11 @@ function spawnEncounterMob(e,type,elite=false){
 }
 function encounterSpawnType(e){
  const special=e.def.id==="hunt"||e.def.id==="saint"||e.def.id==="eater";
+ if(map>=3&&map<=7){
+  const first=21+(map-3)*4;
+  // No support invulnerability/stacking inside a timed encounter wave.
+  return {type:first+(special&&e.spawned===0?2:(e.spawned+e.index)%3),elite:special&&e.spawned===0};
+ }
  if(special&&e.spawned===0)return {type:e.def.id==="eater"?1:e.def.id==="saint"?3:2,elite:true};
  if(e.def.id==="grave"||e.def.id==="prisoner")return {type:1,elite:false};
  // A mix of fast ghosts, resilient knights and ordinary melee. No ranged

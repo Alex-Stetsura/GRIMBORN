@@ -2005,6 +2005,7 @@ function decorSprite(kind,variant){
  });
 }
 function drawWorldOverlay(){
+ if(map>=3)return;
  AnimationState.updateMovement();
  const b=map===1?1:map===2?2:0,types=biomeDecor[b],quality=window.gameSettings?.graphics||"high",step=quality==="low"?100:quality==="medium"?88:78;
  const density=quality==="low"?.44:quality==="medium"?.60:.72;

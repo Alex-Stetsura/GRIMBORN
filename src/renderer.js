@@ -41,6 +41,7 @@ function bossSpecialShape(e,alpha,impact=false){
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
   if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
+  else if(typeof NightVisuals!=="undefined"&&NightVisuals.guardianBurst(q,e,col,f)){}
   else if(e.guardianProfile&&kind!=="guardianForest"){drawNewGuardianHazard(q,kind,col,f);}
   else if(e.finalGuardian){drawGuardianHazard(q,kind,col,f);}
   else if(kind==="bones"){
@@ -324,7 +325,7 @@ glow(x+11,y-3,
 function lighting(){
 d.globalCompositeOperation="source-over";
 d.clearRect(0,0,W,H);
-const sky=WeatherState.ambient(time,map);
+const sky=VisualPolish.ambient(WeatherState.ambient(time,map));
 d.fillStyle="rgba("+sky.r+","+sky.g+","+sky.b+","+sky.a+")";
 d.fillRect(0,0,W,H);
 
@@ -374,12 +375,12 @@ function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
- const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb"]);
+ const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb","raven","graveChain","funeralLantern"]);
  function add(kind,x,y,angle,evo,stage,radius){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
   if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
-  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
+  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
@@ -421,6 +422,13 @@ const WeaponVisuals=(()=>{
      c.moveTo(x+Math.cos(a)*rr*.44,sy+Math.sin(a)*rr*.44*.72);c.quadraticCurveTo(x+Math.cos((a+b)/2)*rr*.37,sy+Math.sin((a+b)/2)*rr*.37*.72,x+Math.cos(b)*rr*.44,sy+Math.sin(b)*rr*.44*.72);
     }c.stroke();}
     c.globalAlpha=fade*.88;weaponEllipse(x,sy,3+3*t,2+2*t,"#eee3e1",1.3);
+   }else if(e.kind==="graveChain"&&e.stage==="cast"){
+    const r=e.radius||100;for(let i=0;i<Math.max(1,Math.floor(r/9));i++){const d=(i+.5)*9,xx=x+Math.cos(e.angle)*d,yy=y+Math.sin(e.angle)*d*.72-12;c.save();c.translate(xx,yy);c.rotate(screenAngle(e.angle));weaponEllipse(0,0,5,i%2?2:3,e.evo?"#ead2a2":"#a2a19a",1.7);c.restore();}
+   }else if(e.kind==="funeralLantern"){
+    const r=(e.radius||24)*(.25+.75*t);weaponEllipse(x,y,r,r*.72,e.evo?"#efb77d":"#a2a078",2);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.3;circle(x+Math.cos(a)*r,y+Math.sin(a)*r*.72-3,1.5+fade,e.evo?"#e8c688":"#c7a969");}
+   }else if(e.kind==="raven"){
+    for(let j=0;j<4;j++){const a=e.angle+j*Math.PI/2+t,rr=5+16*t;weaponPolygon(c,"#a3a2ad",x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,x+Math.cos(a+.2)*(rr+7),y+Math.sin(a+.2)*(rr+7)*.72,x+Math.cos(a-.3)*(rr+4),y+Math.sin(a-.3)*(rr+4)*.72);}
    }else if(e.kind==="chapaEcho"&&e.stage==="cast"){
     // The shouted echo has an actual full-circle world radius, never a projectile.
     const r=e.radius||108;weaponEllipse(x,y,r,r*.72,"#93b7c8",1.3);
@@ -715,6 +723,11 @@ function drawWeaponProjectile(b){
   weaponPolygon(c,"#563454",-12,-3,1,-5,7,0,1,5,-10,3,-4,0);
   weaponPolygon(c,"#b376db",-8,-2,1,-4,6,0,1,4,-8,2,-2,0);
   weaponPolygon(c,"#f7c7ec",-2,-1,5,0,-2,1,0,0);
+ }else if(kind==="raven"){
+  col=evo?"#c2afc6":"#88828e";light=0;const flap=Math.sin(anim*20+b.x*.07)*5;
+  weaponPolygon(c,"#25242e",9,0,2,-3,-9,-3-flap,-14,-8-flap,-10,0,-12,7+flap,-4,4+flap,2,3);
+  weaponPolygon(c,col,-6,-2-flap,-10,-6-flap,-8,0,-10,5+flap,-4,3);
+  weaponPolygon(c,"#af9c73",8,-1,12,0,8,2);circle(6,-1.5,1.1,evo?"#f5c485":"#be625a");
  }else if(kind==="chakram"){
   col=evo?"#ffe0a2":"#aac5e0";light=evo?24:16;c.rotate(anim*(b.returning?-16:16));
   c.strokeStyle=col;c.lineWidth=3.6;c.beginPath();c.arc(0,0,evo?9:7,0,Math.PI*1.65);c.stroke();
@@ -770,6 +783,10 @@ function drawRunWeaponZones(){
    const col=z.evolution?"#f4ce81":"#82d9b1";c.globalAlpha=z.arm>0?.50:.82+.12*Math.sin(anim*6);
    weaponEllipse(x,y,r,r*.72,col,1.2);weaponEllipse(x,y,13,9,col,1.6);weaponPolygon(c,"#243a35",x,y-8,x+8,y,x,y+8,x-8,y);line(x-5,y,x+5,y,col,1.3);line(x,y-5,x,y+5,col,1.3);
    if(z.evolution)weaponEllipse(x,y,r*.78,r*.56,"#fff1c6",1.5);
+  }else if(z.kind==="funeralLantern"){
+   const col=z.evolution?"#e1ba7f":"#b3a16f";c.globalAlpha=.78;weaponEllipse(x,y,r,r*.72,col,1.4);
+   rect(x-6,y-19,12,15,"#393630");rect(x-4,y-17,8,11,col);rect(x-1,y-17,2,11,"#403328");rect(x-7,y-20,14,2,"#8a8064");
+   circle(x,y-11,2.4+Math.sin(anim*13)*.6,"#fff0af");weaponEllipse(x,y-23,4,3,"#a79b79",1.5);
   }else if(z.kind==="hammer"||z.kind==="hammerShock"){
    const col=z.evolution?"#f8db9b":"#bb8d63",progress=1-Math.min(1,z.arm/.42);c.globalAlpha=.6+.3*progress;
    weaponEllipse(x,y,r,r*.72,col,2.3);line(x-r,y,x+r,y,col,1);line(x,y-r*.72,x,y+r*.72,col,1);
@@ -870,6 +887,7 @@ lights=[];
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+VisualPolish.ground();
 WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
@@ -880,6 +898,7 @@ if(morbiusFight)drawMorbiusArena();
 drawRelicVisuals();
 drawMapHazards();
 drawCaveHazards();
+if(typeof NightVisuals!=="undefined")NightVisuals.hazards();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
@@ -897,8 +916,7 @@ glow(x,y-15,48,"#e8b94f");
 for(let g of gems){
 let x=X(g.x),y=Y(g.y);
 
-rect(x-2,y-3,5,5,"#2484a4");
-rect(x-1,y-5,3,5,"#8afcff");
+VisualPolish.gem(g,x,y);
 }
 
 for(let e of enemies){
@@ -908,6 +926,7 @@ let x=X(e.x),y=Y(e.y);
 drawMapMobWarning(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
+if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
@@ -930,6 +949,7 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
 if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
 else if(e.finalGuardian)drawFinalGuardian(e,x,y);
 else if((e.type>=13&&e.type<=18)||e.type===20)drawCaveCreature(e,x,y);
 else if(e.type>=8&&e.type<=12)drawMapCreature(e,x,y);
@@ -937,6 +957,7 @@ else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
+if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
@@ -945,14 +966,14 @@ if(e.type===6)glow(x,y-15,28,"#8c79e8");
 if(e.big&&!e.morbiusBoss&&!e.finalGuardian)glow(x,y-30,55,"#ff3535");
 if(e.frozen>0)drawFrozenArmor(e,x,y);
 if(e.big&&!e.morbiusBoss){
- const phase=e.phase||1,col=dangerColor(e),labelLift=e.finalGuardian?20:0;
+ const phase=e.phase||1,col=dangerColor(e),labelLift=typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
  if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104-labelLift,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95-labelLift);c.restore();}
  if(e.specialActive>0){const progress=clamp(e.specialElapsed/(e.specialDuration||1),0,1);c.save();c.globalAlpha=Math.min(.7,e.attackAnim*2);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(x,y-12,16+progress*27,6+progress*9,0,0,Math.PI*2);c.stroke();c.restore();}
  for(let j=0;j<3;j++){rect(x-24+j*17,y-89-labelLift,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89-labelLift,15,3,col);}
 }
 if(e.hp<e.max&&!e.morbiusBoss){
-rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20?47:34),20,2,"#361e29");
-rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20?47:34),
+rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),20,2,"#361e29");
+rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),
 20*e.hp/e.max,2,"#e9534e");
 }
 }
@@ -1006,12 +1027,9 @@ c.globalAlpha=Math.min(1,f.life*5);
 if(f.bolt){
 drawLightningEffect(f);
 }else if(f.text){
- if(window.gameSettings?.damageNumbers===false)continue;
-c.fillStyle=f.color;
-c.font="bold 8px monospace";
-c.fillText(f.text,x,y);
+ VisualPolish.damageText(f,x,y);
 }else{
-rect(x,y,2,2,f.color);
+VisualPolish.spark(f,x,y);
 }
 }
 

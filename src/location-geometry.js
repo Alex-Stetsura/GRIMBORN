@@ -32,7 +32,7 @@ const LocationGeometry=(()=>{
    add("stalagmite",260,548+j,45,42);
    add("dripPool",380,530+j,70,44,false);
    add("minersLantern",395,310+j,14,16,false);
-  }else{
+  }else if(mapId===2){
    // Abandoned infected houses leave a generous cobbled village street.
    // All houses are solid footprints, not enterable faux doors.
    add("plagueHouse",170,318+j,130,86);
@@ -43,6 +43,21 @@ const LocationGeometry=(()=>{
    add("villageFence",225,555+j,118,22);
    add("bloodStain",405,504+j,50,36,false);
    add("villageCandle",390,276+j,13,14,false);
+  }else if(mapId===3){
+   add("bogPool",170,210+j,154,70);add("bogPool",476,210+j,154,70);add("bogCrossing",324,210+j,152,70,false);
+   add("deadRoot",218,498+j,42,38);add("bogMonolith",552,480-j,44,48);add("bogReeds",380,462,72,48,false);add("bogPool",468,585,100,45);
+  }else if(mapId===4){
+   add("fortWall",150,300+j,168,38);add("fortGate",318,300+j,164,38,false);add("fortWall",482,300+j,168,38);
+   add("fortTower",206,510+j,68,60);add("siegeDebris",532,520-j,62,38);add("fortBanner",396,266+j,20,20,false);
+  }else if(mapId===5){
+   add("cathedralWall",170,284+j,150,40);add("cathedralAisle",320,284+j,160,40,false);add("cathedralWall",480,284+j,150,40);
+   add("cathedralPillar",235,500+j,48,48);add("cathedralPillar",537,500-j,48,48);add("brokenPew",220,616,96,24);add("cathedralCandle",390,244+j,20,20,false);
+  }else if(mapId===6){
+   add("cryptWall",160,280+j,160,44);add("cryptPass",320,280+j,160,44,false);add("cryptWall",480,280+j,160,44);
+   add("sarcophagus",210,484+j,72,48);add("sarcophagus",520,484-j,72,48);add("burialObelisk",395,620,42,42);add("graveSeal",392,382,60,54,false);
+  }else if(mapId===7){
+   add("abyssRift",165,265+j,155,64);add("abyssBridge",320,265+j,160,64,false);add("abyssRift",480,265+j,155,64);
+   add("abyssColumn",226,490+j,50,48);add("voidObelisk",530,480-j,48,52);add("voidRune",365,480,80,54,false);
   }
   const result=Object.freeze({objects:Object.freeze(objects),blocks:Object.freeze(blocks)});cache.set(key,result);
   if(cache.size>MAX_CELLS)cache.delete(cache.keys().next().value);return result;

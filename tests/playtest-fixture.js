@@ -1,9 +1,12 @@
 // Dev-only fixture. Refuse to run if the separate in-memory store was not injected.
 if(window.__qaStore instanceof Map){
  let sceneSerial=0,sceneArea=0,sceneLevel=0;
+ // QA only; the parent has already substituted in-memory localStorage.
+ save.forest=true;save.ashlands=true;
+ if(save.campaign)save.campaign.unlocked.fill(true);
  window.GrimbornQA=Object.freeze({
   run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
-  scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
+  scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(7,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
   weatherDemo(id,kind){
    this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
@@ -83,6 +86,17 @@ if(window.__qaStore instanceof Map){
    }
    if(map===0){const guardian=enemies[6],ally=enemies[0];guardian.shieldTarget=ally;ally.immortalBy=guardian;}
   },
+  nightDemo(id,area){
+   this.scene(id,Math.max(3,Math.min(7,area|0)),sceneLevel);
+   p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
+   const first=21+(map-3)*4;
+   for(let i=0;i<4;i++){const n=enemies.length;spawn(false,first+i);if(enemies.length===n)continue;const e=enemies.at(-1),a=i*Math.PI/2;Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(a)*92,p.y+Math.sin(a)*92,11));e.nightCD=.1+i*.35;e.hp=e.max=500;}
+   if(enemies.length)enemies[0].hp=70;
+   toast("ЧЕТЫРЕ ВИДА · "+CampaignProgress.maps[map].name+" · HP 2000 ДЛЯ ТЕСТА");
+  },
+  storyDemo(id,area){
+   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;map=sceneArea;main();startStoryRun();
+  },
   caveDemo(id,type){
    this.scene(id,1,sceneLevel);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
    const ids=type===-1?[13,14,15,16,17,18,20]:[type];
@@ -97,7 +111,7 @@ if(window.__qaStore instanceof Map){
    const settings={
     fire:["fire",3],lightning:["bolt",3],blades:["blades",3],multishot:["multi",3],
     spear:["spear",3],poison:["poison",3],ice:["ice",3],gust:["gust",3],dragon:["dragon",3],
-    chakram:["chakram",3],runeMine:["runeMine",3],hammer:["hammer",3],vortex:["vortex",3],boneShield:["boneShield",3],voidBeam:["voidBeam",3],
+    chakram:["chakram",3],runeMine:["runeMine",3],hammer:["hammer",3],vortex:["vortex",3],boneShield:["boneShield",3],voidBeam:["voidBeam",3],raven:["raven",3],graveChain:["graveChain",3],funeralLantern:["funeralLantern",3],
     evoFire:["fire",5,"evoFire"],evoBolt:["bolt",6,"evoBolt"],evoBlades:["blades",7,"evoBlades"],evoMulti:["multi",6,"evoMulti"]
    };
    let cfg=settings[weapon];
@@ -107,7 +121,7 @@ if(window.__qaStore instanceof Map){
    if(cfg[0]==="multi"){p.cool=0;}
    // Move spawn targets into reach so every weapon can be observed quickly.
    for(let i=0;i<enemies.length;i++){const e=enemies[i],a=i*Math.PI*2/enemies.length;
-    const r=cfg[0]==="blades"?43:cfg[0]==="gust"?74:cfg[0]==="runeMine"?35:cfg[0]==="boneShield"?44:96;
+    const r=cfg[0]==="blades"?43:cfg[0]==="gust"?74:cfg[0]==="runeMine"?35:cfg[0]==="boneShield"?44:cfg[0]==="graveChain"?58:96;
     e.x=p.x+Math.cos(a)*r;e.y=p.y+Math.sin(a)*r;
    }
   },

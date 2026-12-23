@@ -111,10 +111,13 @@ const weaponSynergies={
  hammer:{flag:"evoHammer",passive:"giantRank",rank:3,name:"Молот титанов",description:"За сильным ударом проходит отдельная мощная ударная волна"},
  vortex:{flag:"evoVortex",passive:"execution",rank:3,name:"Чёрная дыра",description:"Печать сильнее стягивает врагов и повторно затягивает их второй волной"},
  boneShield:{flag:"evoBoneShield",passive:"wardRank",rank:2,name:"Цитадель костей",description:"Щит дольше защищает, поглощает пять снарядов и отвечает костяными осколками"},
+ raven:{flag:"evoRaven",passive:"farHunt",rank:3,name:"Погребальная стая",description:"Больше воронов; каждый получает ещё одну атаку по новой цели"},
+ graveChain:{flag:"evoGraveChain",passive:"closeOath",rank:3,name:"Цепи заточения",description:"Больше связанных врагов; повторный удар по каждой цели"},
+ funeralLantern:{flag:"evoFuneralLantern",passive:"crowdGuard",rank:3,name:"Вечное бдение",description:"Больше времени горения, широкий круг и пятая волна"},
  voidBeam:{flag:"evoVoidBeam",passive:"shadowStep",rank:3,name:"Разлом бездны",description:"Два пересекающихся широких луча поражают больше целей"}
 };
 // Four original evolutions remain prerequisites based on ordinary stats.
-// All fifteen share one per-player, run-only ledger.
+// All eighteen share one per-player, run-only ledger.
 const MAX_RUN_EVOLUTIONS=5;
 const LegacyWeaponSynergies=Object.freeze({
  fire:{flag:"evoFire",max:5,stat:"critPower",rank:2.5,name:"Адское пламя",description:"Огненные сферы взрываются сильнее и наносят больше урона"},
@@ -151,6 +154,9 @@ const runPassiveDefinitions=[
  {id:"wardRank",name:"Страж рассвета",max:3,description:"Поглощает один удар, восстанавливается; следующий уровень ускоряет восстановление",status:n=>"щит раз в "+(22-2*n)+" с"},
  {id:"shadowStep",name:"Шаг тени",max:4,get description(){return "−"+sustainProfile().dashRank.toFixed(2)+" с перезарядки рывка за уровень"},status:n=>"−"+(n*sustainProfile().dashRank).toFixed(2)+" с"},
  {id:"execution",name:"Кровавая метка",max:4,description:"Добивает обычных врагов с остатком HP ≤2,5% за уровень; боссы не подвержены",status:n=>(n*2.5)+"% HP"},
+ {id:"farHunt",name:"Зоркий ворон",max:4,description:"+5% урона врагам на расстоянии свыше 135 за ранг",status:n=>"+"+(n*5)+"% вдали"},
+ {id:"closeOath",name:"Обет железа",max:4,description:"+5% урона врагам ближе 65 за ранг",status:n=>"+"+(n*5)+"% вблизи"},
+ {id:"crowdGuard",name:"Погребальный воск",max:4,description:"−3% входящего урона за ранг, когда ≥3 живых обычных врага в радиусе 65",status:n=>"−"+(n*3)+"% в толпе"},
  {id:"areaRank",name:"Кристалл эха",max:4,description:"+6% радиуса взрывов, облаков и зон за уровень",status:n=>"+"+(n*6)+"%"}
 ];
 function specialCooldown(seconds){return seconds*(1-(p.ritualRank||0)*.05)*(p.curseCooldown||1);}
@@ -201,6 +207,17 @@ function updateWeaponZones(dt){
    if(z.evolution){z.kind="hammerShock";z.arm=.20;z.life=.32;z.radius*=1.35;z.damage*=.52;}
    else continue;
   }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true);continue;}
+  else if(z.kind==="funeralLantern"&&z.arm<=0&&z.pulses>0){
+   const targets=enemies.filter(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius+(e.big?8:0));
+   targets.sort((a,b)=>Math.hypot(a.x-z.x,a.y-z.y)-Math.hypot(b.x-z.x,b.y-z.y));
+   for(const e of targets.slice(0,z.maxHits))hit(e,z.damage,z.kind,{evolution:z.evolution});
+   castCue(z.kind,null,false,{origin:{x:z.x,y:z.y},radius:z.radius,evolution:z.evolution});
+   z.pulses--;z.arm=.64;if(!z.pulses)continue;
+  }
+  else if(z.kind==="graveChain"&&z.arm<=0){
+   const e=z.target;if(e&&!e.dead&&!ghostPhased(e)&&dist(e,p)<=160){hit(e,z.damage,"graveChain",{evolution:true});castCue("graveChain",e,false,{radius:dist(p,e),evolution:true});}
+   continue;
+  }
   else if(z.kind==="vortexEcho"&&z.arm<=0){vortexPulse(z.x,z.y,z.radius,z.damage,26,true);continue;}
 
   if(z.life>0)weaponZones[write++]=z;
@@ -283,6 +300,40 @@ registerWeapon("voidBeam",{
    castCue("voidBeam",target,offset<=0,{angle,radius:reach,evolution:evo});
   }
   p.voidBeamCD=Math.max(2.15,3.65-r*.23);
+ }
+});
+// Night arsenal: bounded target counts, shared cooldown/event/evolution systems.
+registerWeapon("raven",{
+ maxLevel:5,upgrade:{name:"Чёрные вороны",description:"Стая выбирает разные цели, вороны находят их в полёте; уровень повышает урон и размер стаи"},
+ targetRequired:true,fire(target){const r=p.raven,evo=isWeaponEvolved("raven"),used=[],count=1+Math.floor((r+1)/2)+(evo?1:0);
+  for(let i=0;i<count;i++){const e=autoTarget(p,used,Math.max(240,p.range));if(!e)break;used.push(e);const a=aimAngle(e)+((i%2)*2-1)*.18;
+   addShot({x:p.x,y:p.y,vx:Math.cos(a)*225,vy:Math.sin(a)*225,life:1.55,damage:p.damage*(.64+r*.15),pierce:evo?2:1,hitTargets:[],kind:"raven",ravenTarget:e,evolution:evo});
+  }
+  p.ravenCD=Math.max(2.25,3.8-r*.23);castCue("raven",target,false,{evolution:evo});
+ },updateProjectile(b){
+  if(!b.ravenTarget||b.ravenTarget.dead||ghostPhased(b.ravenTarget)||b.hitTargets.includes(b.ravenTarget))b.ravenTarget=autoTarget(b,b.hitTargets,160);
+  const e=b.ravenTarget;if(e){const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy)||1;b.vx=dx/d*235;b.vy=dy/d*235;}
+ }
+});
+registerWeapon("graveChain",{
+ maxLevel:5,upgrade:{name:"Могильная цепь",description:"Бьёт ближайших врагов на короткой дистанции и ненадолго замедляет обычных врагов. Уровень усиливает цепь"},
+ targetRequired:true,fire(){const r=p.graveChain,evo=isWeaponEvolved("graveChain"),reach=105+r*5,used=[];
+  for(let i=0;i<2+Math.floor(r/2)+(evo?1:0);i++){const e=autoTarget(p,used,reach);if(!e)break;used.push(e);
+   if(LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0))continue;
+   hit(e,p.damage*(.90+r*.18),"graveChain",{evolution:evo});
+   if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead))e.chainSlowUntil=Math.max(e.chainSlowUntil||0,time+1.1);
+   castCue("graveChain",e,false,{radius:dist(p,e),evolution:evo});
+   if(evo&&!e.dead)placeWeaponZone({kind:"graveChain",target:e,x:e.x,y:e.y,radius:12,arm:.42,life:.6,damage:p.damage*.48,evolution:true});
+  }
+  if(used.length)p.graveChainCD=Math.max(2.4,3.8-r*.22);
+ }
+});
+registerWeapon("funeralLantern",{
+ maxLevel:5,upgrade:{name:"Погребальный фонарь",description:"Ставит тлеющий фонарь на земле рядом с врагом: четыре волны ранят ограниченное число целей; уровень усиливает горение"},
+ targetRequired:true,fire(target){const r=p.funeralLantern,evo=isWeaponEvolved("funeralLantern"),radius=weaponRadius((38+r*4)*(evo?1.18:1));
+  placeWeaponZone({kind:"funeralLantern",x:target.x,y:target.y,arm:.30,life:evo?3.4:2.7,pulses:evo?5:4,maxHits:3+r,damage:p.damage*(.25+r*.06),radius,evolution:evo});
+  castCue("funeralLantern",null,false,{origin:{x:target.x,y:target.y},radius,evolution:evo});
+  p.funeralLanternCD=Math.max(3.2,5-r*.24);
  }
 });
 // Leinad's second native attack: one radial burst from the rear abdomen.

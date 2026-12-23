@@ -99,6 +99,9 @@ const soundtrack = (() => {
  // Distinct material effects use a dedicated bus; no music-derived voices overlap combat cues.
  // No sound path uses gameplay Math.random() or allocates a noise PCM buffer per hit.
  const impact={
+  raven:{a:497,b:84,w:"triangle",level:.20,dur:.15,filter:2300,n:.18,nf:1620},
+  graveChain:{a:1370,b:310,w:"triangle",level:.24,dur:.24,filter:2900,n:.20,nf:2170},
+  funeralLantern:{a:96,b:41,w:"sawtooth",level:.21,dur:.30,filter:760,n:.20,nf:580},
   ashasArc:{a:495,b:157,w:"sine",level:.20,dur:.23,filter:2800,n:.11,nf:1240},
   leinadWeb:{a:332,b:66,w:"triangle",level:.18,dur:.19,filter:1150,n:.19,nf:930},
   leinadClaw:{a:860,b:83,w:"triangle",level:.23,dur:.14,filter:3200,n:.24,nf:2450},
@@ -132,6 +135,9 @@ const soundtrack = (() => {
  };
  // A cast is a different sound from a hit; these signatures belong to each weapon.
  const cast={
+  raven:[220,81,"sawtooth",.14,.20,970,.11,950],
+  graveChain:[1570,390,"triangle",.13,.19,3400,.13,2500],
+  funeralLantern:[110,58,"sawtooth",.12,.25,660,.17,700],
   ashasArc:[275,788,"sine",.14,.20,2100,.07,1450],
   leinadWeb:[215,435,"square",.10,.19,920,.15,1140], // tensioning silk and abrupt release
   leinadClaw:[430,102,"square",.13,.16,2200,.15,2780],
@@ -156,6 +162,7 @@ const soundtrack = (() => {
   voidBeam:[175,990,"sawtooth",.17,.23,3100,.15,4300] // rising void laser
  };
  const extraEvolution={
+  raven:[180,45,"sawtooth",.18,.27,970],graveChain:[2090,490,"triangle",.19,.25,3400],funeralLantern:[55,29,"sawtooth",.22,.34,480],
   spear:[2580,920,"triangle",.14,.18,6900],poison:[140,42,"sine",.18,.27,580],ice:[3350,1420,"sine",.16,.24,7200],gust:[250,45,"triangle",.18,.28,780],dragon:[110,310,"sawtooth",.17,.24,1350],
   chakram:[2850,620,"sine",.13,.23,7100],runeMine:[740,196,"square",.15,.24,2300],hammer:[72,28,"sawtooth",.21,.38,440],vortex:[620,38,"triangle",.18,.34,1350],boneShield:[1580,410,"triangle",.16,.22,4600],voidBeam:[320,2450,"square",.16,.22,6200]
  };
@@ -318,7 +325,7 @@ const soundtrack = (() => {
  const voiceEnds=[], cueTimes=new Map();
  let cueWindowStart=-1000,cueCount=0,noiseCursor=0;
  let lastX=null,lastY=null,stepTravel=0,lastStepBeat=null,stepClock=0,ambientTick=0,enemyVoiceCD=0,cueSpecies=0;
- const nearby=new Array(21),nearDistance=new Float64Array(21),nearMoving=new Uint8Array(21);
+ const nearby=new Array(41),nearDistance=new Float64Array(41),nearMoving=new Uint8Array(41);
  let enemyPositions=new WeakMap();
  function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
@@ -364,6 +371,7 @@ const soundtrack = (() => {
  ];
  const materialIndex=Object.fromEntries(foleyMaterials.map((m,i)=>[m[0],i]));
  const weaponFoley={
+  raven:"bone",graveChain:"steel",funeralLantern:"fire",
   normal:"mass",melee:"steel",magic:"arcane",arrow:"bone",bat:"cloth",fire:"fire",
   spear:"steel",poison:"wet",ice:"glass",gust:"wind",dragon:"growl",lightning:"thunder",
   blades:"steel",multishot:"bone",chakram:"steel",runeMine:"stone",hammer:"mass",
@@ -478,7 +486,10 @@ const soundtrack = (() => {
   foley(now,weaponFoley[kind]||"mass",q.level*boost,q.dur,q.filter*.75,(q.a*13+q.b*7)/997);
   hiss(now+.002,q.n*boost,q.nf,Math.min(.15,q.dur*.65));
   // Secondary texture supplies the unmistakable material/elemental accent.
-  if(kind==="ashasArc")sweep(now+.046,710,195,"sine",.10*boost,.16,1600);
+  if(kind==="raven"){foley(now+.035,"cloth",.09*boost,.13,1500,.21);hiss(now+.07,.11*boost,1250,.09,"bandpass");}
+  else if(kind==="graveChain"){foley(now+.055,"steel",.14*boost,.14,2200,.68);foley(now+.115,"steel",.08*boost,.13,1750,.19);}
+  else if(kind==="funeralLantern"){foley(now+.065,"wet",.10*boost,.16,770,.85);hiss(now+.12,.10*boost,420,.15,"lowpass");}
+  else if(kind==="ashasArc")sweep(now+.046,710,195,"sine",.10*boost,.16,1600);
   else if(kind==="leinadClaw")hiss(now+.042,.13*boost,1760,.09,"bandpass");
   else if(kind==="leinadWeb"){hiss(now+.038,.17*boost,620,.13,"lowpass");sweep(now+.066,126,56,"sine",.08*boost,.15,480);}
   else if(kind==="chapaEcho"||kind==="chapaRoar")sweep(now+.05,96,29,"sine",.14*boost,.18,380);
@@ -515,7 +526,10 @@ const soundtrack = (() => {
   const evolved=!!payload.evolution;
   if(kind==="chapaEcho"||kind==="chapaRoar"){echoShout(now,kind==="chapaRoar");return;}
   signature(now,cast[kind]||cast.magic,evolved?1.12:1,kind==="melee"&&payload.hero===4?1.3:kind==="melee"&&payload.hero===5?.72:kind==="hex"?.82:1,true);
-  if(kind==="ashasArc")sweep(now+.075,341,940,"triangle",.10,.19,2200,true);
+  if(kind==="raven"){foley(now+.030,"cloth",.14,.14,1400,.42,true);foley(now+.13,"growl",.10,.14,1300,.75,true);}
+  else if(kind==="graveChain"){foley(now+.05,"steel",.14,.14,2200,.72,true);foley(now+.105,"steel",.09,.12,1950,.31,true);}
+  else if(kind==="funeralLantern"){foley(now+.08,"fire",.14,.22,720,.26,true);hiss(now+.17,.075,440,.17,"lowpass",true);}
+  else if(kind==="ashasArc")sweep(now+.075,341,940,"triangle",.10,.19,2200,true);
   else if(kind==="leinadWeb"){hiss(now+.055,.16,1580,.105,"bandpass",true);sweep(now+.068,412,97,"triangle",.09,.12,1180,true);}
   else if(kind==="leinadClaw"){hiss(now+.035,.12,2200,.10,"highpass",true);sweep(now+.060,166,45,"sawtooth",.08,.12,640,true);}
   if(kind==="hex")sweep(now+.075,880,190,"triangle",.1,.22,2200,true);
@@ -551,7 +565,74 @@ const soundtrack = (() => {
   }
  }
  function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Number.isFinite(n)?Math.max(0,1-Math.sqrt(n)/470):.8;}
- function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||n===20)?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
+ // The five additional biomes each have their own bestiary material palette.
+ // Voice, movement, warning, swing/cast, landed hit, death, optional support.
+ // Each row chooses a primary and secondary material, cadence, and spectral weight.
+ const newMobFoley=[
+  // swamp: drowned, bog stalker, toad, witch
+  [["wet","wet","growl","wet","mass","wet","arcane"],"cloth",.09,780],
+  [["growl","leather","silk","bone","bone","growl","silk"],"wet",.045,1500],
+  [["growl","wet","wet","mass","wet","mass","wet"],"wet",.12,560],
+  [["arcane","cloth","wind","fire","wet","arcane","fire"],"wind",.16,1350],
+  // fortress: legionary, crossbowman, smith, standard bearer
+  [["leather","steel","steel","steel","mass","steel","steel"],"bone",.066,1950],
+  [["cloth","leather","silk","bone","steel","bone","bone"],"steel",.036,2450],
+  [["growl","mass","stone","mass","stone","mass","stone"],"steel",.13,1120],
+  [["leather","steel","cloth","cloth","mass","steel","cloth"],"growl",.105,1320],
+  // cathedral: monk, gargoyle, cantor, censer healer
+  [["arcane","cloth","arcane","leather","mass","cloth","arcane"],"stone",.14,960],
+  [["growl","cloth","stone","steel","stone","stone","stone"],"wind",.085,1780],
+  [["arcane","leather","glass","arcane","arcane","glass","arcane"],"glass",.18,1900],
+  [["wind","cloth","fire","fire","fire","cloth","arcane"],"fire",.17,870],
+  // necropolis: guardian, chariot, scarab, shield priest
+  [["bone","stone","bone","steel","stone","bone","stone"],"steel",.075,1730],
+  [["stone","steel","mass","mass","mass","stone","mass"],"bone",.11,1000],
+  [["silk","bone","silk","bone","bone","silk","silk"],"bone",.027,2850],
+  [["arcane","cloth","stone","arcane","glass","bone","glass"],"stone",.15,1070],
+  // abyss: knight, eye, shadow, herald
+  [["growl","steel","thunder","steel","steel","mass","steel"],"thunder",.10,1420],
+  [["wet","wind","arcane","thunder","arcane","wet","arcane"],"glass",.20,1240],
+  [["wind","cloth","wind","silk","growl","wind","wind"],"cloth",.055,1040],
+  [["growl","mass","arcane","arcane","thunder","growl","thunder"],"fire",.19,820]
+ ];
+ function regionalCue(now,id,part,gain,priority){
+  const n=id-21,q=newMobFoley[n];if(!q)return;
+  const [parts,accent,cadence,filter]=q;
+  const durations=[.27,.09,.31,.18,.17,.34,.29];
+  const levels=[.115,.075,.15,.19,.22,.21,.16];
+  const d=durations[part]+(n%4)*.009;
+  const identity=(n+1)*.139+(part+1)*.083;
+  foley(now,parts[part],levels[part]*gain,d,filter*(part===4?1.18:1),identity,priority);
+  const accentAt=now+cadence*(part===1?.44:part===2?1.32:1);
+  foley(accentAt,accent,levels[part]*gain*(part===1?.45:.60),Math.max(.06,d*.68),filter*.78,identity+.39,priority);
+  // A falling corpse, actual blow and support effect get a short, distinct material tail.
+  if(part===4||part===5||part===6)foley(now+cadence+.06,part===5?"mass":part===6?"arcane":"leather",levels[part]*gain*.54,d*.7,filter*.58,identity+.57,priority);
+ }
+ const regionalGuardians=[
+  ["wet","mass","growl",830,.13], // swamp: submerged giant uprooting from mud
+  ["steel","stone","thunder",1700,.085], // fortress: plated siege weight
+  ["glass","arcane","stone",2200,.19], // cathedral: broken bell and sacred resonance
+  ["bone","stone","mass",1180,.11], // necropolis: ancient stone and bone collapse
+  ["thunder","growl","wind",720,.17] // abyss: deep pressure and void wind
+ ];
+ function regionGuardianCue(now,biome,event,gain,phase=1,pattern=0){
+  const q=regionalGuardians[biome-3];if(!q)return;
+  const [voice,blow,tail,filter,cadence]=q;
+  const part=({spawn:0,phase:1,warn:2,attack:3,death:4,hit:5}[event]??3);
+  const material=[voice,tail,voice,blow,blow,blow][part],id=biome*.17+phase*.13+pattern*.11+part*.19;
+  foley(now,material,.22*gain,.29+part*.016,filter,id,2);
+  foley(now+cadence,part===2?tail:voice,.15*gain,.24,filter*.71,id+.29,2);
+  foley(now+cadence+.12,part===4?"mass":part===2?voice:tail,.14*gain,.26,filter*.62,id+.54,2);
+ }
+ function regionalSupport(payload,event){
+  const source=payload?.source||payload?.enemy,target=payload?.target;
+  if(![24,28,32,36,40].includes(source?.type)||!target)return;
+  if(event==="heal"&&(!Number.isFinite(payload.amount)||payload.amount<=0))return;
+  const gain=sceneGain(target);if(gain<.08)return;
+  const now=beginCue("regional:support:"+source.type,.22,2);
+  if(now!==null)regionalCue(now,source.type,6,gain,2);
+ }
+ function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||(n>=20&&n<=40))?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
  function playDeath(e,id,gain,now){
   // Raise death transients above ambient footsteps, without changing the master volume.
   const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
@@ -584,6 +665,18 @@ const soundtrack = (() => {
  }
  function mobCue(e,event){
   if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08&&!e.big)return;
+  if(e.finalGuardian&&e.guardianMap>=3&&e.guardianMap<=7&&event==="death"){
+   const now=beginCue("regional:guardian:death:"+e.guardianMap,.25,2);if(now!==null)regionGuardianCue(now,e.guardianMap,"death",Math.max(.35,gain),e.phase||1,e.specialType||0);
+   return;
+  }
+  if(id>=21){
+   const warning=event==="attack"&&(/(?:-warn|-warning)$/.test(String(e.attackKind||"")));
+   const part=event==="death"?5:event==="attack"?warning?2:3:0;
+   const priority=part===5||warning?2:part===3;
+   const now=beginCue("regional:"+part+":"+id,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)regionalCue(now,id,part,part===5?Math.min(1,gain+.26):part===0?gain*.62:gain*.94,priority);
+   return;
+  }
   if(id===20){
    const part=event==="death"?5:event==="attack"?e.attackKind==="cave-heal-warn"?2:e.attackKind==="cave-heal"?3:-1:0;
    if(part<0)return;
@@ -634,6 +727,7 @@ const soundtrack = (() => {
   if(e.trialJudge){const warn=event==="warn";sweep(now,144+phase*24,warn?810:65,"triangle",.20*gain,.38,1200,2);sweep(now+.11,560,warn?1120:210,"sine",.14*gain,.32,2500,2);hiss(now+.06,.18*gain,900,.20,"bandpass",2);return;}
   if(e.finalGuardian){
    const biome=e.guardianMap||0,weight=gain*(.88+phase*.06),warn=event==="warn";
+   if(biome>=3&&biome<=7){regionGuardianCue(now,biome,event,weight,phase,pattern);return;}
    if(biome===0){sweep(now,72,178,"triangle",.19*weight,.42,750,2);hiss(now+.08,.28*weight,680,.12,"lowpass",2);sweep(now+.18,warn?133:400,warn?560:110,"sine",.12*weight,.23,1200,2);}
    else if(biome===1){sweep(now,1350,warn?2600:450,"triangle",.13*weight,.30,4200,2);sweep(now+.10,210,65,"sawtooth",.17*weight,.31,900,2);}
    else{sweep(now,64,warn?250:29,"sawtooth",.24*weight,.43,640,2);hiss(now+.03,.35*weight,1100,.22,"lowpass",2);sweep(now+.16,340,warn?850:75,"triangle",.15*weight,.30,1300,2);}
@@ -657,6 +751,13 @@ const soundtrack = (() => {
  const heroPain=[[245,66,"triangle",.18,.17,900,.07,920],[380,102,"sine",.16,.23,1200,.04,1400],[520,185,"triangle",.13,.14,1800,.05,1850],[145,44,"sawtooth",.16,.20,620,.05,710]];
  function confirmedDamage(payload,now,id){
   const source=Number.isInteger(payload?.sourceType)?payload.sourceType:payload?.enemy?.type;
+  // Ranged boss hazards retain their title/source type even without an enemy object.
+  const guardianBiome=payload?.enemy?.finalGuardian?payload.enemy.guardianMap:
+   (payload?.guardianMap??payload?.sourceGuardianMap??({
+    "УТОНУВШИЙ ПАТРИАРХ":3,"ПЕПЕЛЬНЫЙ МАРШАЛ":4,"АРХИЕПИСКОП БЕЗМОЛВИЯ":5,"ЦАРЬ САРКОФАГОВ":6,"ВЛАДЫКА ТРОНА БЕЗДНЫ":7
+   }[payload?.sourceTitle])??(payload?.big&&payload?.kind==="boss-special"?({21:3,25:4,31:5,33:6,38:7})[source]:undefined));
+  if(guardianBiome>=3&&guardianBiome<=7){regionGuardianCue(now,guardianBiome,"hit",1,payload?.enemy?.phase||1,payload?.enemy?.specialType||0);return;}
+  if(source>=21&&source<=40){regionalCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(source>=13&&source<=18){caveCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
   const kind=payload?.kind,weight=payload?.big?1.12:1;
@@ -755,7 +856,7 @@ const soundtrack = (() => {
    const id=(cueSpecies+offset)%nearby.length,e=nearby[id];if(!e)continue;
    cueSpecies=(id+1)%nearby.length;
    const gain=Math.max(.1,1-Math.sqrt(nearDistance[id])/220);
-   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null){if(id===20)healerCue(now,1,gain*.65,false);else if(id>=13)caveCue(now,id,1,gain*.65,false);else signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}}
+   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null){if(id>=21)regionalCue(now,id,1,gain*.65,false);else if(id===20)healerCue(now,1,gain*.65,false);else if(id>=13)caveCue(now,id,1,gain*.65,false);else signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}}
    if(enemyVoiceCD<=0){mobCue(e,"voice");enemyVoiceCD=1.6;}
    break;
   }
@@ -773,7 +874,8 @@ const soundtrack = (() => {
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
- GameEvents.on("enemy:heal",confirmedHeal);
+ GameEvents.on("enemy:heal",v=>{confirmedHeal(v);regionalSupport(v,"heal");});
+ for(const event of ["buff","shield","debuff","support"])GameEvents.on("enemy:"+event,v=>regionalSupport(v,event));
  for(const event of ["spawn","phase","warn","attack"])GameEvents.on("boss:"+event,e=>bossCue(e,event));
  function schedule(){
   clearInterval(timer);timer=null;

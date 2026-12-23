@@ -10,7 +10,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  const coverage=JSON.parse(r('JSON.stringify(getRunUpgradeOptions().map(o=>[o[0],MenuIcons.option(o)]))'));
  for(const [name,markup] of coverage)assert.match(markup,/data-icon="[^"]+"[\s\S]*<svg[\s\S]*<\/svg>/,name);
  assert(!coverage.some(([n,m])=>m.includes('data-icon="unknown"')));
- assert.equal(r("new Set(MenuIcons.weaponIds.map(id=>MenuIcons.arm(id))).size"),15);
+ assert.equal(r("new Set(MenuIcons.weaponIds.map(id=>MenuIcons.arm(id))).size"),18);
  assert(r("MenuIcons.weaponIds.every(id=>MenuIcons.arm(id,true).includes('icon-evolved'))"));
  r("p.fire=5;p.critPower=2.5;upgrade()");
  let html=a.get("panel").innerHTML;
@@ -22,4 +22,4 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  for(const id of JSON.parse(r("JSON.stringify(MenuIcons.weaponIds)")))assert(html.includes('data-icon="'+id+'"'));
  assert.match(html,/weapon-icon icon-evolved/);r("resume()");assert.equal(r("state"),"play");
 }
-console.log("PASS icon coverage, 7 distinct portraits, 15 weapons/evolutions, all current upgrade choices, actual selection and arsenal, mobile and desktop");
+console.log("PASS icon coverage, 7 distinct portraits, 18 weapons/evolutions, all current upgrade choices, actual selection and arsenal, mobile and desktop");

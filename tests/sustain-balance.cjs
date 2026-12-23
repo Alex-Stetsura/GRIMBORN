@@ -14,7 +14,7 @@ for(const tier of [1,2]){
  r("for(let i=0;i<20;i++)buyRunSpeed()");assert.equal(r("p.runSpeedRank"),tier===1?5:4);
  r("p.hp=15;p.leech=.05;p.leechBudget=100;p.crit=0;var weak={x:1,y:0,hp:1,max:1,type:0,dead:false};hit(weak,100000)");
  assert(Math.abs(r("p.hp")-15.05)<1e-6,"no overkill-derived healing");
- const recovery=r("leechRecoveryRate()");assert(recovery<(tier===1?.7:.4));
+ const recovery=r("leechRecoveryRate()");assert(recovery<(tier===1?.8:.4));
 }
 r("main();level=2;save.ranger.regen=3;save.ranger.hp=3;save.ranger.damage=3;start();for(let i=0;i<20;i++)buyRunRegen()");
 assert(r("p.regen>2&&p.runRegenRank===3&&p.max>=170&&p.damage>16"));

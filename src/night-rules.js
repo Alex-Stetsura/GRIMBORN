@@ -1,0 +1,69 @@
+// Pure species and attack geometry for five late campaign locations.
+const NightRules=(()=>{
+ const defs=Object.freeze({
+ 21:{name:"Болотный утопленник",kind:"mudLunge",stats:[35,53,9],range:135,warn:.95,cool:4.2,dash:true,color:"#82a681"},
+ 22:{name:"Трясинный ловчий",kind:"bogSnare",stats:[30,47,7],range:140,warn:.95,cool:5.2,ranged:true,field:"bog",color:"#75ae69"},
+ 23:{name:"Ядовитая жаба",kind:"toadSpit",stats:[31,58,8],range:150,warn:.86,cool:4.7,field:"venom",color:"#b8bd65"},
+ 24:{name:"Болотная ведьма",kind:"bogWard",stats:[39,45,6],range:135,warn:1.15,cool:6.5,support:"ward",color:"#7ed0ba"},
+ 25:{name:"Угольный легионер",kind:"shieldRush",stats:[43,46,11],range:130,warn:1.02,cool:4.4,dash:true,color:"#d19b76"},
+ 26:{name:"Осадный арбалетчик",kind:"siegeBolt",stats:[31,45,9],range:205,warn:1.12,cool:4.8,ranged:true,color:"#d7bb85"},
+ 27:{name:"Кузнец пепла",kind:"emberLine",stats:[44,42,10],range:145,warn:1.12,cool:5.4,field:"ember",color:"#f68a54"},
+ 28:{name:"Пепельный знаменосец",kind:"cinderRally",stats:[37,46,7],range:140,warn:1.12,cool:7,support:"rally",color:"#e5ac67"},
+ 29:{name:"Безгласный монах",kind:"silentProcession",stats:[34,51,9],range:150,warn:1.05,cool:4.5,color:"#aca8d8"},
+ 30:{name:"Горгулья хора",kind:"choirDive",stats:[33,65,8],range:155,warn:.95,cool:4.5,dash:true,fly:true,color:"#a7c7da"},
+ 31:{name:"Стеклянный кантор",kind:"glassFan",stats:[37,43,9],range:190,warn:1.12,cool:5.0,ranged:true,color:"#d5d9ff"},
+ 32:{name:"Кадильщик",kind:"incenseHeal",stats:[38,44,6],range:135,warn:1.2,cool:7,support:"heal",color:"#c8e5bb"},
+ 33:{name:"Саркофажный страж",kind:"tombSlab",stats:[46,43,11],range:120,warn:1.08,cool:4.5,color:"#b9a784"},
+ 34:{name:"Костяная колесница",kind:"chariotCharge",stats:[37,56,10],range:160,warn:1.02,cool:4.6,dash:true,color:"#d5cab3"},
+ 35:{name:"Погребальный скарабей",kind:"scarabSwarm",stats:[23,68,6],range:125,warn:.85,cool:4.8,field:"scarab",color:"#bf9e5e"},
+ 36:{name:"Жрец гробницы",kind:"graveShield",stats:[40,45,7],range:140,warn:1.15,cool:7,support:"shield",color:"#d5be8c"},
+ 37:{name:"Бездонный рыцарь",kind:"voidFissure",stats:[45,48,11],range:150,warn:1.08,cool:4.8,color:"#a995dd"},
+ 38:{name:"Глаз Бездны",kind:"voidGaze",stats:[34,47,9],range:210,warn:1.16,cool:5.4,ranged:true,fly:true,color:"#c4a4ff"},
+ 39:{name:"Тень короны",kind:"shadowLunge",stats:[32,64,9],range:160,warn:.95,cool:4.5,dash:true,color:"#b59bd4"},
+ 40:{name:"Глашатай Бездны",kind:"voidWeakness",stats:[38,45,7],range:140,warn:1.15,cool:7,support:"weak",color:"#cf87ce"}
+ });
+ const guardians=Object.freeze([
+  {id:"swamp",relic:"bogLantern",title:"УТОНУВШИЙ ПАТРИАРХ",type:21,kind:"guardianSwamp",color:"#98c781",hp:21000,speed:53,contact:27,damage:34,names:["Погружение","Мёртвая заводь","Голод трясины"]},
+  {id:"fortress",relic:"cinderStandard",title:"ПЕПЕЛЬНЫЙ МАРШАЛ",type:25,kind:"guardianFortress",color:"#efad71",hp:22500,speed:55,contact:28,damage:35,names:["Линия осады","Огненные ворота","Последний залп"]},
+  {id:"cathedral",relic:"silentBell",title:"АРХИЕПИСКОП БЕЗМОЛВИЯ",type:31,kind:"guardianCathedral",color:"#c6b5ec",hp:24000,speed:56,contact:29,damage:36,names:["Хор без голоса","Разбитый витраж","Последний звон"]},
+  {id:"necropolis",relic:"graveCrown",title:"ЦАРЬ САРКОФАГОВ",type:33,kind:"guardianNecropolis",color:"#d8c29a",hp:25500,speed:57,contact:30,damage:37,names:["Печать гробницы","Костяная армия","Погребальный марш"]},
+  {id:"abyss",relic:"firstEmber",title:"ВЛАДЫКА ТРОНА БЕЗДНЫ",type:38,kind:"guardianAbyss",color:"#ce98ed",hp:27000,speed:59,contact:31,damage:38,names:["Трещина трона","Взгляд Бездны","Последняя тень"]}
+ ]);
+ function typeFor(area,roll,elapsed){
+  const first=21+(area-3)*4;if(first<21||first>37)return null;
+  if(elapsed>=150&&roll<.045)return first+3;
+  const r=elapsed>=150?(roll-.045)/.955:roll;
+  if(elapsed>=55&&r<.28)return first+2;
+  return r<.62?first:first+1;
+ }
+ function attack(kind,phase,o,target,serial=0){
+  const z=[],a=Math.atan2(target.y-o.y,target.x-o.x),x=o.x,y=o.y,tx=target.x,ty=target.y;
+  const disc=(x,y,r,t=0,d=.25)=>z.push({shape:"disc",x,y,r,t,d});
+  const strip=(x,y,a,len,w,t=0,d=.23)=>z.push({shape:"strip",x,y,a,len,w,t,d});
+  const arc=(x,y,a,r,w,span,t=0,d=.22)=>z.push({shape:"sector",x,y,a,r,w,arc:span,t,d});
+  const pt=(d,b=a)=>[x+Math.cos(b)*d,y+Math.sin(b)*d];
+  if(kind==="mudLunge"){strip(x,y,a,112,16);disc(...pt(106),24,.30);}
+  else if(kind==="bogSnare"){disc(tx,ty,29,0,.4);}
+  else if(kind==="toadSpit"){for(let j=0;j<3;j++)disc(tx+Math.cos(a+j*2.094)*26,ty+Math.sin(a+j*2.094)*26,13,j*.13);}
+  else if(kind==="shieldRush"){strip(x,y,a,115,22);arc(...pt(111),a,48,23,.9,.28);}
+  else if(kind==="siegeBolt"){for(let k=0;k<5;k++)strip(...pt(k*39),a,41,9,k*.07);}
+  else if(kind==="emberLine"){for(let k=0;k<5;k++)disc(...pt(k*30+20),17,k*.13);}
+  else if(kind==="silentProcession"){for(let k=0;k<4;k++)disc(tx+Math.cos(a)*(k-1.5)*27,ty+Math.sin(a)*(k-1.5)*27,17,k*.15);}
+  else if(kind==="choirDive"){strip(x,y,a,143,13);arc(...pt(143),a+Math.PI,42,19,1.1,.35);}
+  else if(kind==="glassFan"){for(let j=-1;j<=1;j++)strip(x,y,a+j*.32,180,8,Math.abs(j)*.16);}
+  else if(kind==="tombSlab"){strip(tx-Math.cos(a+Math.PI/2)*45,ty-Math.sin(a+Math.PI/2)*45,a+Math.PI/2,90,25,.15);}
+  else if(kind==="chariotCharge"){for(let k=0;k<4;k++)strip(...pt(k*36),a,39,19,k*.075);}
+  else if(kind==="scarabSwarm"){for(let j=0;j<5;j++)disc(tx+Math.cos(j*2.399)*25,ty+Math.sin(j*2.399)*25,12,j*.09,.3);}
+  else if(kind==="voidFissure"){for(let k=0;k<4;k++){const b=a+(k%2?-.20:.20);strip(...pt(k*32,b),b,36,13,k*.1);}}
+  else if(kind==="voidGaze"){strip(x,y,a,200,11,.05,.35);strip(x,y,a+.21,160,8,.35,.2);}
+  else if(kind==="shadowLunge"){strip(x,y,a,146,11,.05);disc(...pt(146),20,.28);}
+  else if(kind==="voidWeakness"){disc(tx,ty,38,0,.35);}
+  else if(kind==="guardianSwamp"){for(let j=0;j<phase+3;j++){const b=serial*.4+j*Math.PI*2/(phase+3);disc(tx+Math.cos(b)*68,ty+Math.sin(b)*68,23,j*.10,.33);}for(let k=1;k<=phase+2;k++)arc(x,y,a,k*35,24,.82,k*.14);}
+  else if(kind==="guardianFortress"){for(let j=0;j<phase+2;j++){const b=a+(j-(phase+1)/2)*.44;strip(x,y,b,205,15,j*.12,.3);}if(phase>=2)for(let k=0;k<5;k++)disc(tx+Math.cos(a+Math.PI/2)*(k-2)*31,ty+Math.sin(a+Math.PI/2)*(k-2)*31,20,.62+k*.08);}
+  else if(kind==="guardianCathedral"){for(let j=0;j<phase+3;j++){const b=serial*.2+j*Math.PI*2/(phase+3);strip(tx+Math.cos(b)*80,ty+Math.sin(b)*80,b+Math.PI,120,12,j*.11,.25);}if(phase>=2)arc(tx,ty,a+Math.PI,95,20,2.4,.74);}
+  else if(kind==="guardianNecropolis"){for(let j=0;j<phase+2;j++){const b=a+j*Math.PI/2;strip(tx+Math.cos(b)*105,ty+Math.sin(b)*105,b+Math.PI,155,22,j*.16,.30);}if(phase===3)disc(tx,ty,32,.90,.30);}
+  else if(kind==="guardianAbyss"){for(let k=0;k<5+phase;k++){const b=a+k*.41;arc(x,y,b,52+k*20,24,1.05,k*.095,.28);}for(let j=0;j<phase;j++)disc(tx+Math.cos(a+j*2.094)*47,ty+Math.sin(a+j*2.094)*47,22,.80+j*.1);}
+  return z;
+ }
+ return Object.freeze({defs,guardians,typeFor,attack});
+})();

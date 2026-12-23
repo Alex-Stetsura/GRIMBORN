@@ -45,9 +45,11 @@ if(e.immortalBy&&!e.immortalBy.dead){
 
 let crit=Math.random()<p.crit;
 soundtrack.playSfx(effect?.castKind||kind,crit,{evolution:!!effect?.evolution});
-damage*=(crit?p.critPower:1)*encounterModifier("damage");
+damage*=(crit?p.critPower:1)*encounterModifier("damage")*nightPlayerDamageFactor()*nightRelicDamageFactor();
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
+if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.05;else if(d<65)damage*=1+(p.closeOath||0)*.05;}
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
+damage=nightEnemyProtection(e,damage);
 const enemyHpBefore=Math.max(0,e.hp);
 e.hp-=damage;
 GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});

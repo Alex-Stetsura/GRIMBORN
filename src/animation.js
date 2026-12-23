@@ -286,6 +286,7 @@ function drawUniqueDeath(s){
  const t=clamp((anim-s.born)/s.duration,0,1);
  const x=X(s.x),y=Y(s.y);
  if(x<-100||x>W+100||y<-100||y>H+100)return;
+ if(typeof NightVisuals!=="undefined"&&NightVisuals.death(s,t,x,y))return;
  if(((s.type>=13&&s.type<=18)||s.type===20)&&typeof caveCreatureSprite==="function"){drawCaveDeath(s,t,x,y);return;}
  if(s.type>=8&&s.type<=12&&typeof drawMapCreature==="function"){drawMapDeath(s,t,x,y);return;}
  const sprite=GraphicsPacks.deathSprite(s.type,s.big,s.phase);
@@ -474,7 +475,7 @@ function drawEnemyAttacks(){
 GameEvents.on("enemy:death",enemy=>{
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;

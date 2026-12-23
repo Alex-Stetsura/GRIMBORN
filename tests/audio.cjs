@@ -210,3 +210,64 @@ for(let i=0;i<14;i++){
 assert.equal(new Set(segments).size,14,'all materials have different waveforms');
 assert.equal(buffers,1);assert.equal(randCalls,0);
 console.log("Material Foley: 48 cast/impact paths and 14 enemy damage types use zero pitch oscillators; 14 distinct decaying PCM materials, <1.2MB, no clipping/RNG PASS");
+const nightShapes=new Set();
+for(const kind of ['raven','graveChain','funeralLantern']){
+ const n=osc.length;
+ const cast=cueShape(`GameEvents.emit('weapon:cast',{kind:'${kind}'})`),hit=cueShape(`soundtrack.playSfx('${kind}')`);
+ const evolvedCast=cueShape(`GameEvents.emit('weapon:cast',{kind:'${kind}',evolution:true})`),evolvedHit=cueShape(`soundtrack.playSfx('${kind}',false,{evolution:true})`);
+ assert.equal(osc.length,n,'new weapons use natural Foley rather than pitch sweeps');
+ [cast,hit,evolvedCast,evolvedHit].forEach(shape=>nightShapes.add(shape));
+}
+assert.equal(nightShapes.size,12,'three new weapon casts, impacts and evolved forms all distinct');
+clock+=2;const nightFlood=count();run("for(let i=0;i<1000;i++){for(const k of ['raven','graveChain','funeralLantern']){GameEvents.emit('weapon:cast',{kind:k,evolution:true});soundtrack.playSfx(k,false,{evolution:true});}}");
+assert(count()-nightFlood<=24);
+console.log("Raven, grave chain and funeral lantern: 12 distinct base/evolved cast and impact Foley signatures, 24 voice cap PASS");
+
+// Five regional bestiaries/guardians: actual event contract and organic Foley.
+const regionalKinds=['mudLunge','bogSnare','toadSpit','bogWard','shieldRush','siegeBolt','emberLine','cinderRally','silentProcession','choirDive','glassFan','incenseHeal','tombSlab','chariotCharge','scarabSwarm','graveShield','voidFissure','voidGaze','shadowLunge','voidWeakness'];
+const regionalShapes=Array.from({length:6},()=>new Set());
+for(let j=0;j<20;j++){
+ const type=21+j,kind='night-'+regionalKinds[j];
+ const n=osc.length;
+ const event=e=>`GameEvents.emit('enemy:${e}',{type:${type},x:0,y:0,attackKind:'${kind}'})`;
+ const attack=cueShape(event('attack')),warn=cueShape(event('attack').replace(kind,kind+'-warn'));
+ const damage=cueShape(`GameEvents.emit('player:hurt',{hero:0,sourceType:${type},kind:'${kind}',enemy:null})`);
+ const die=cueShape(event('death')),voice=cueShape(event('spawn'));
+ run(`soundtrack.resume();enemies=[{type:${type},x:0,y:0}];soundtrack.updateScene(.53);enemies[0].x=5`);
+ const move=cueShape('soundtrack.updateScene(.53)');
+ const shapes=[attack,warn,damage,die,voice,move];
+ assert.equal(new Set(shapes).size,6);
+ shapes.forEach((v,i)=>{assert(!oldShapes[i].has(v)&&!caveShapes[i].has(v),'no surface/cave audio alias');regionalShapes[i].add(v)});
+ assert.equal(osc.length,n,'new region mob sounds are organic PCM not glissando');
+}
+regionalShapes.forEach(v=>assert.equal(v.size,20));
+const supportShapes=new Set();
+for(const type of [24,28,32,36,40]){
+ const event=type===32?'heal':'support';
+ supportShapes.add(cueShape(`GameEvents.emit('enemy:${event}',{source:{type:${type},x:0,y:0},target:{type:21,x:0,y:0},amount:12})`));
+}
+assert.equal(supportShapes.size,5);
+clock+=2;const noHeal=count();run("GameEvents.emit('enemy:heal',{source:{type:32,x:0,y:0},target:{x:0,y:0},amount:0})");assert.equal(count(),noHeal);
+const regionGuardianShapes=Array.from({length:6},()=>new Set());
+for(let biome=3;biome<=7;biome++){
+ const e=`{type:${[21,25,31,33,38][biome-3]},guardianMap:${biome},finalGuardian:true,x:0,y:0,big:true,phase:2,specialType:1}`;
+ const signals=['spawn','phase','warn','attack'].map(event=>cueShape(`GameEvents.emit('boss:${event}',${e})`));
+ signals.push(cueShape(`GameEvents.emit('enemy:death',${e})`),cueShape(`GameEvents.emit('player:hurt',{hero:0,sourceType:4,kind:'boss-special',enemy:${e}})`));
+ assert.equal(new Set(signals).size,6);signals.forEach((v,i)=>regionGuardianShapes[i].add(v));
+}
+regionGuardianShapes.forEach(v=>assert.equal(v.size,5));
+const rangedGuardianSounds=new Set();
+for(const [i,title] of ["УТОНУВШИЙ ПАТРИАРХ","ПЕПЕЛЬНЫЙ МАРШАЛ","АРХИЕПИСКОП БЕЗМОЛВИЯ","ЦАРЬ САРКОФАГОВ","ВЛАДЫКА ТРОНА БЕЗДНЫ"].entries()){
+ const sourceType=[21,25,31,33,38][i];
+ const sig=cueShape(`GameEvents.emit('player:hurt',{hero:0,sourceType:${sourceType},sourceTitle:'${title}',kind:'boss-special',big:true,enemy:null})`);
+ const generic=cueShape(`GameEvents.emit('player:hurt',{hero:0,sourceType:${sourceType},kind:'night-attack',enemy:null})`);
+ assert.notEqual(sig,generic,'guardian projectile retains guardian identity without entity');
+ rangedGuardianSounds.add(sig);
+}
+assert.equal(rangedGuardianSounds.size,5);
+clock+=2;const regionalFlood=count();run("for(let i=0;i<1000;i++)for(let type=21;type<=40;type++){GameEvents.emit('enemy:attack',{type,x:0,y:0,attackKind:'night-attack-warn'});GameEvents.emit('enemy:death',{type,x:0,y:0});GameEvents.emit('player:hurt',{hero:0,sourceType:type});}");
+assert(count()-regionalFlood<=24);
+clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const regionalMute=count();
+run("GameEvents.emit('enemy:attack',{type:38,x:0,y:0});GameEvents.emit('enemy:heal',{source:{type:32},target:{x:0,y:0},amount:10});GameEvents.emit('boss:warn',{finalGuardian:true,guardianMap:7,type:4,x:0,y:0})");
+assert.equal(count(),regionalMute);assert.equal(buffers,1);assert.equal(randCalls,0);
+console.log("Twenty regional enemies × six mutually unique cues, five support signatures, five guardians × six cues, PCM/no RNG, flood/mute PASS");

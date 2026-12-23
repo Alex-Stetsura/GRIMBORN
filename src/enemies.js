@@ -2,12 +2,12 @@
 // Difficulty changes encounter density, durability, damage and recovery.
 // Enemy movement speeds are fixed by species, never by difficulty or player stats.
 const DifficultyBalance=Object.freeze([
- {front:.60,guardAfter:90,guardChance:.050,archerAfter:55,archerChance:.11,archerMax:6,archerShare:.10,spawnStart:.75,spawnMin:.13,spawnRamp:.00105,capStart:64,capRamp:25,hpClock:280,bossBase:850,bossTime:1.3,bossClock:620,bossWave:.105,damageStart:.86,damageLate:1.14,regen:.16,levelHeal:.022,bossHeal:.070,inv:.72,xpRamp:1.093,xpScale:.75,bossXP:48,leechBase:.50,leechFactor:15,leechMax:.65,arrowGap:3.15,arrowWarn:.8,bossGap:118,bossRetreat:88,guardRetreat:82},
- {front:.70,guardAfter:80,guardChance:.060,archerAfter:50,archerChance:.135,archerMax:8,archerShare:.11,spawnStart:.68,spawnMin:.105,spawnRamp:.00115,capStart:70,capRamp:24,hpClock:247,bossBase:920,bossTime:1.40,bossClock:570,bossWave:.120,damageStart:.90,damageLate:1.00,regen:.11,levelHeal:.014,bossHeal:.045,inv:.64,xpRamp:1.096,xpScale:.69,bossXP:46,leechBase:.46,leechFactor:14,leechMax:.60,arrowGap:3,arrowWarn:.76,bossGap:108,bossRetreat:80,guardRetreat:78},
- {front:.80,guardAfter:70,guardChance:.070,archerAfter:45,archerChance:.16,archerMax:10,archerShare:.12,spawnStart:.61,spawnMin:.085,spawnRamp:.00125,capStart:76,capRamp:23,hpClock:205,bossBase:1000,bossTime:1.55,bossClock:500,bossWave:.145,damageStart:.96,damageLate:1.34,regen:.075,levelHeal:.008,bossHeal:.025,inv:.54,xpRamp:1.102,xpScale:.62,bossXP:44,leechBase:.42,leechFactor:13,leechMax:.55,arrowGap:2.85,arrowWarn:.72,bossGap:106,bossRetreat:78,guardRetreat:76}
+ {front:.60,guardAfter:90,guardChance:.050,archerAfter:55,archerChance:.11,archerMax:6,archerShare:.10,spawnStart:.75,spawnMin:.13,spawnRamp:.00105,capStart:64,capRamp:25,hpClock:280,bossBase:850,bossTime:1.3,bossClock:620,bossWave:.105,damageStart:.86,damageLate:.90,regen:.28,levelHeal:.035,bossHeal:.14,inv:.74,xpRamp:1.093,xpScale:.79,bossXP:48,leechBase:.50,leechFactor:15,leechMax:.65,arrowGap:3.15,arrowWarn:.8,bossGap:118,bossRetreat:88,guardRetreat:82},
+ {front:.70,guardAfter:80,guardChance:.060,archerAfter:50,archerChance:.135,archerMax:8,archerShare:.11,spawnStart:.68,spawnMin:.115,spawnRamp:.00115,capStart:67,capRamp:24,hpClock:285,bossBase:890,bossTime:1.40,bossClock:570,bossWave:.120,damageStart:.77,damageLate:.82,regen:.15,levelHeal:.020,bossHeal:.060,inv:.70,xpRamp:1.096,xpScale:.74,bossXP:46,leechBase:.46,leechFactor:14,leechMax:.60,arrowGap:3,arrowWarn:.76,bossGap:108,bossRetreat:80,guardRetreat:78},
+ {front:.80,guardAfter:70,guardChance:.070,archerAfter:45,archerChance:.16,archerMax:10,archerShare:.12,spawnStart:.61,spawnMin:.085,spawnRamp:.00125,capStart:76,capRamp:23,hpClock:225,bossBase:970,bossTime:1.55,bossClock:500,bossWave:.145,damageStart:.93,damageLate:1.34,regen:.075,levelHeal:.008,bossHeal:.025,inv:.58,xpRamp:1.102,xpScale:.65,bossXP:44,leechBase:.42,leechFactor:13,leechMax:.55,arrowGap:2.85,arrowWarn:.72,bossGap:106,bossRetreat:78,guardRetreat:76}
 ].map(Object.freeze));
 function balanceProfile(){return DifficultyBalance[level];}
-function mapThreat(){return [1,1.12,1.23][map]??1;}
+function mapThreat(){return [1,1.12,1.23,1.28,1.34,1.39,1.44,1.50][map]??1;}
 // Original distinct species pacing. Neither a tier, map, elapsed time, portal
 // nor a hero's speed rank can ever increase the movement speed of the same mob.
 const FixedEnemySpeed=Object.freeze([48,72,57,43,59,48,42]);
@@ -34,7 +34,7 @@ function canSpawnOrdinaryArcher(bp){
 let mobFlankSerial=0;
 function spawn(big=false,forcedType=null){
 if(morbiusFight)return;
-if(forcedType!==null&&(big||map!==1||!CaveEnemyRules[forcedType]||Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20)))return;
+if(forcedType!==null&&(big||!(map===1&&CaveEnemyRules[forcedType]&&!(Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20))||nightForcedAllowed(Number(forcedType)))))return;
 const bp=balanceProfile();
 const forward=Math.atan2(p.dy??0,p.dx??1);
 // Strannik retains its existing stochastic spawn distribution. Higher
@@ -51,7 +51,7 @@ if(big){
 }else if(forcedType!==null){
  type=Number(forcedType);
 }else if(map!==0){
- type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);if(map===1)type=capCaveSpawn(type);
+ type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);if(map===1)type=capCaveSpawn(type);else if(map>=3)type=nightSpawnCap(type);
 }else{
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
  const roll=Math.random();
@@ -88,7 +88,7 @@ immortalBy:null,shieldFlash:0
 for(let extra=0;LocationGeometry.blocked(map,e.x,e.y,big?24:11)&&extra<800;extra+=16){e.x+=Math.cos(a)*16;e.y+=Math.sin(a)*16;}
 if(LocationGeometry.blocked(map,e.x,e.y,big?24:11)){const pos=LocationGeometry.free(map,e.x,e.y,big?24:11);e.x=pos.x;e.y=pos.y;}
 if(type===5&&!big)e.archerCadence=.95+.20*clamp((e.shootCD-1.2)/.9,0,1);
-if(big){if(map===0||!initMapRecurringBoss(e,bossSpawnCount)){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}}
+if(big){if(map===0||!(map>=3?initNightBoss(e,bossSpawnCount):initMapRecurringBoss(e,bossSpawnCount))){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}}
  if(!big){e.flankLane=(mobFlankSerial++)%8;e.flankWorldAngle=a;}else e.flankWorldAngle=a;
  definition.init?.(e,{big,time,level,map});
  enemies.push(e);
@@ -181,7 +181,7 @@ function moveFlankingMelee(e,dt,n,vx,vy){
 }
 // These recurring models visibly float or fly. Ground guardians, hands,
  // cave/village bosses and the trial judge remain bound to solid geometry.
-function enemyFlies(e){return !!((!e.big&&e.type===14)||e.big&&!e.finalGuardian&&!e.miniBoss&&(e.morbiusBoss||e.type===1||e.type===2||e.type===6));}
+function enemyFlies(e){return !!(nightFlies(e)||(!e.big&&e.type===14)||e.big&&!e.finalGuardian&&!e.miniBoss&&(e.morbiusBoss||e.type===1||e.type===2||e.type===6));}
 function separateBossStep(e,dx,dy,dt,n){
  if(!e.big||e.morbiusBoss||e.warn>0||e.specialActive>0||e.mWarn>0||e.mMove>0)return {dx,dy};
  let sx=0,sy=0;
@@ -219,7 +219,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
- const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
+ const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  const eventGoal=encounterMobGoal(e);
@@ -228,13 +228,13 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
  if(!lockedMovement){let stepX=e.x-oldX,stepY=e.y-oldY;e.x=oldX;e.y=oldY;
- if(!e.big&&time<(e.webSlowUntil||0)){stepX*=LEINAD_WEB.slow;stepY*=LEINAD_WEB.slow;}
+ if(!e.big){const slow=Math.min(time<Math.max(e.chainSlowUntil||0,e.webSlowUntil||0)?LEINAD_WEB.slow:1,time<(e.relicSlowUntil||0)?.65:1);stepX*=slow;stepY*=slow;}
  if(e.big){const step=separateBossStep(e,stepX,stepY,dt,n);stepX=step.dx;stepY=step.dy;}
  if(stepX||stepY){if(enemyFlies(e)){e.x+=stepX;e.y+=stepY;}else LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11,level>0?((e.flankLane??e.wave??0)%2?1:-1):0);}}
 }
 
 if(e.type===9)trackAcidTrail(e,dt);
-if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
 }

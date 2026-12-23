@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>GRIMBORN · Лаборатория связи</title>
+<link rel="stylesheet" href="src/coop.css?v=1">
+</head>
+<body>
+<main>
+<header>
+ <a href="index.html" class="back">‹ В GRIMBORN</a>
+ <span class="badge">ТЕХНИЧЕСКИЙ ПРОТОТИП</span>
+ <div class="sigil" aria-hidden="true">✦</div>
+ <h1>Связь через тьму</h1>
+ <p>Проверьте прямое соединение двух игроков.<br>Не полноценный совместный бой.</p>
+</header>
+<section class="panel" aria-labelledby="roomHeading">
+ <h2 id="roomHeading">Комната · 2 игрока</h2>
+ <p class="hint">Откройте эту страницу на двух устройствах в одной сети Wi‑Fi. Создайте комнату на одном, на втором выберите «Присоединиться».</p>
+ <div class="role-grid"><button id="host" type="button" class="gold">Создать комнату</button><button id="join" type="button">Присоединиться</button></div>
+ <div id="step" hidden>
+  <label for="incoming" id="incomingLabel">Входящий код</label>
+  <textarea id="incoming" maxlength="24100" rows="3" placeholder="GB1.…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <button id="accept" type="button" class="gold" disabled>Принять</button>
+ </div>
+ <div id="output" hidden>
+  <label for="outgoing" id="outgoingLabel">Исходящий код</label>
+  <textarea id="outgoing" maxlength="24000" rows="3" readonly spellcheck="false" wrap="off"></textarea>
+  <button id="copy" type="button">Скопировать код</button>
+  <p id="copyInfo" class="hint" role="status"></p>
+ </div>
+ <div class="status-row"><span id="status" role="status" aria-live="polite">Выберите роль.</span><button id="leave" type="button" disabled>Сбросить</button></div>
+ <details><summary>Как это работает и что ещё не готово</summary><p>Обменяйтесь приглашением и ответом вручную. Коды содержат технические сетевые данные — передавайте их только знакомому. Соединение шифруется WebRTC, нет сервера сигнализации, сторонних STUN/TURN или доступа к микрофону и камере. Не каждая сеть или браузер разрешает прямое соединение. Bluetooth не поддерживается. Это отдельный тест связи без героев, боя, наград и доступа к сохранениям.</p></details>
+</section>
+<section class="panel arena" aria-labelledby="arenaHeading" id="arena">
+ <h2 id="arenaHeading">Испытание связи</h2>
+ <p class="hint" id="arenaInfo">Соединитесь, чтобы управлять маяком в общей комнате.</p>
+ <canvas id="field" width="640" height="400" aria-label="Общая площадка с золотым маяком хоста и фиолетовым маяком гостя"></canvas>
+ <div class="legend"><span><i class="gold-dot"></i> Хост</span><span><i class="violet-dot"></i> Гость</span><span id="tick">Ожидание</span></div>
+ <div id="dpad" class="dpad" aria-label="Управление маяком">
+  <button type="button" id="up" data-x="0" data-y="-1" aria-label="Вверх" disabled>▲</button>
+  <button type="button" id="left" data-x="-1" data-y="0" aria-label="Влево" disabled>◀</button>
+  <button type="button" id="down" data-x="0" data-y="1" aria-label="Вниз" disabled>▼</button>
+  <button type="button" id="right" data-x="1" data-y="0" aria-label="Вправо" disabled>▶</button>
+ </div>
+ <p class="hint">Удерживайте стрелку или используйте WASD. Координаты обоих маяков рассчитывает хост.</p>
+</section>
+<footer>Лаборатория протокола GB1 · одиночный GRIMBORN не изменён.</footer>
+</main>
+<script src="src/coop-transport.js?v=1"></script><script src="src/coop-ui.js?v=1"></script>
+</body></html>
