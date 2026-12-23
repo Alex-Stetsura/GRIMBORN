@@ -374,12 +374,12 @@ function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
- const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex"]);
+ const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb"]);
  function add(kind,x,y,angle,evo,stage,radius){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
-  if(window.gameSettings?.particles===false&&kind!=="gust"&&stage!=="cast")return;
-  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
+  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
@@ -409,7 +409,34 @@ const WeaponVisuals=(()=>{
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
-   if(e.kind==="gust"&&e.stage==="cast"){
+   if(e.kind==="leinadWeb"&&e.stage==="cast"){
+    // Spawn silk from the exact rear abdomen coordinates sent by combat.
+    // The mesh expands only as far as the real projectiles have travelled;
+    // light bridging threads are decorative, not a solid damage disk.
+    const r=e.radius||160,rr=Math.min(r,age*210),sy=y-12,col="#dcd3dc";
+    c.globalAlpha=fade*.40;c.strokeStyle=col;c.lineWidth=.9;
+    if(rr>1){c.beginPath();for(let j=0;j<8;j++){
+     const a=e.angle+j*Math.PI/4,b=a+Math.PI/4,px=x+Math.cos(a)*rr,py=sy+Math.sin(a)*rr*.72;
+     c.moveTo(x,sy);c.lineTo(px,py);
+     c.moveTo(x+Math.cos(a)*rr*.44,sy+Math.sin(a)*rr*.44*.72);c.quadraticCurveTo(x+Math.cos((a+b)/2)*rr*.37,sy+Math.sin((a+b)/2)*rr*.37*.72,x+Math.cos(b)*rr*.44,sy+Math.sin(b)*rr*.44*.72);
+    }c.stroke();}
+    c.globalAlpha=fade*.88;weaponEllipse(x,sy,3+3*t,2+2*t,"#eee3e1",1.3);
+   }else if(e.kind==="chapaEcho"&&e.stage==="cast"){
+    // The shouted echo has an actual full-circle world radius, never a projectile.
+    const r=e.radius||108;weaponEllipse(x,y,r,r*.72,"#93b7c8",1.3);
+    for(let i=0;i<3;i++){const rr=r*Math.max(.08,Math.min(1,t*1.35-i*.19));weaponEllipse(x,y,rr,rr*.72,i===0?"#dbedf0":"#8fbac9",i===0?2.3:1.6);}
+    if(window.gameSettings?.particles!==false)for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.3,rr=r*t;line(x+Math.cos(a)*(rr-5),y+Math.sin(a)*(rr-5)*.72,x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,"#bfdbdf",1);}
+   }else if(e.kind==="leinadClaw"&&e.stage==="cast"){
+    // Exact 1.12-radian half cone in world coords, compressed by isometric Y.
+    const r=e.radius||98;c.save();c.translate(x,y);c.scale(1,.72);c.rotate(e.angle);
+    c.strokeStyle="#c1c9bb";c.lineWidth=1.4;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-1.12,1.12);c.closePath();c.stroke();
+    for(let j=0;j<3;j++){const a=(j-1)*.52,rr=r*(.45+.55*t);c.strokeStyle=j%2?"#a8b8b2":"#f2dfbf";c.lineWidth=2;c.beginPath();c.arc(0,0,rr,a-.18,a+.24);c.stroke();}
+    c.restore();
+   }else if(e.kind==="ashasArc"&&e.stage==="cast"){
+    // Actual dual hand origins are +/-8 perpendicular to the shot angle.
+    const a=screenAngle(e.angle),nx=-Math.sin(e.angle)*8,ny=Math.cos(e.angle)*8*.72;
+    for(const sign of [-1,1]){const xx=x+sign*nx,yy=y-12+sign*ny,col=sign<0?"#be9df1":"#93c4fa";weaponEllipse(xx,yy,5+t*4,4+t*3,col,1.5);line(xx,yy,xx+Math.cos(a)*(7+t*14),yy+Math.sin(a)*(7+t*14),col,2);}
+   }else if(e.kind==="gust"&&e.stage==="cast"){
     // The true gust is a circular world-space knockback, expanded into two
     // wind fronts at the actual radius (elliptical isometric projection).
     const r=(e.radius||72)*(.32+.68*t);
@@ -519,6 +546,15 @@ const WeaponVisuals=(()=>{
     }
    }else if(e.kind==="gust"){
     weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
+   }else if(e.kind==="ashasArc"){
+    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ccb2fa":"#b3dcf9",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
+   }else if(e.kind==="leinadWeb"){
+    // Confirmed collision only: a web net expands across the hit creature.
+    drawLeinadWebMesh(x,y-9,5+8*t,fade*.9);
+   }else if(e.kind==="leinadClaw"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle));for(let j=0;j<3;j++)line(-8,-7+j*5,7,1+j*5,"#ecd5b8",2);
+   }else if(e.kind==="chapaEcho"){
+    const rr=5+t*13;weaponEllipse(x,y-9,rr,rr*.72,"#d6eced",1.6);weaponEllipse(x,y-9,rr*.6,rr*.44,"#86b4c7",1.2);
    }else if(e.kind==="hex"){
     const rr=(e.radius||28)*(.35+.65*t);
     weaponEllipse(x,y,rr,rr*.72,"#96c09c",1.8);
@@ -628,14 +664,29 @@ function drawFrozenArmor(e,x,y){
  c.restore();
 }
 
+// Small transparent mesh, shared by actual impact and existing slowdown state.
+function drawLeinadWebMesh(x,y,r,alpha=.72){
+ c.save();c.globalAlpha*=alpha;c.strokeStyle="#e5d9d4";c.lineWidth=1;c.beginPath();
+ for(let j=0;j<6;j++){const a=j*Math.PI/3,b=a+Math.PI/3;const ax=x+Math.cos(a)*r,ay=y+Math.sin(a)*r*.76;
+  c.moveTo(x,y);c.lineTo(ax,ay);
+  for(const z of [.48,1]){c.moveTo(x+Math.cos(a)*r*z,y+Math.sin(a)*r*z*.76);c.quadraticCurveTo(x+Math.cos((a+b)/2)*r*z*.80,y+Math.sin((a+b)/2)*r*z*.62,x+Math.cos(b)*r*z,y+Math.sin(b)*r*z*.76);}
+ }c.stroke();c.restore();
+}
 function drawWeaponProjectile(b){
  const x=X(b.x),y=Y(b.y)-12;
- if(!weaponVisible(x,y))return;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
+ if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
+ if(kind==="leinadWeb"){
+  // A real projectile trails a thin filament from its exact immutable
+  // spinneret origin, while a compact moving knot makes the hit readable.
+  const ox=Number.isFinite(b.originX)?X(b.originX):x,oy=Number.isFinite(b.originY)?Y(b.originY)-12:y;
+  c.save();c.globalAlpha=.55;c.strokeStyle="#e5dbdf";c.lineWidth=1.1;c.beginPath();c.moveTo(ox,oy);c.quadraticCurveTo((ox+x)/2,(oy+y)/2+2*Math.sin(anim*9+(b.webIndex||0)),x,y);c.stroke();c.restore();
+  drawLeinadWebMesh(x,y,4.5,.9);return;
+ }
  const multi=b.castKind==="multishot"||b.kind==="multishot";
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
- const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex")?p.evoMulti:false));
+ const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
  if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
@@ -682,6 +733,13 @@ function drawWeaponProjectile(b){
   line(-12,0,9,0,"#705136",2.5);line(-12,0,9,0,"#e8c779",1.4);
   weaponPolygon(c,"#914c49",-14,-4,-7,-1,-10,0,-7,1,-14,4,-11,0);
   weaponPolygon(c,evo?"#fff4c0":"#f5e8ca",14,0,6,-3,7,0,6,3);
+ }else if(kind==="ashasArc"){
+  // Two cyan / violet hand-cast bolts with unique paired crystal silhouette.
+  const violet=(b.hand??1)<0;col=violet?"#bba1f1":"#91c7fa";light=evo?26:18;
+  line(-16,-2,-6,-2,violet?"#a38adb":"#7fa7da",1.4);line(-16,2,-6,2,violet?"#a38adb":"#7fa7da",1.4);
+  weaponPolygon(c,"#37425f",-7,0,-2,-5,7,-2,11,0,7,2,-2,5);
+  weaponPolygon(c,col,-5,0,-1,-3,6,-1,9,0,6,1,-1,3);
+  weaponPolygon(c,"#eef5ff",-1,-2,6,0,-1,2);if(evo)weaponEllipse(1,0,11,7,col,1.2);
  }else if(kind==="hex"){
   // A green-violet rotating hex seal with a solid faceted moonstone core.
   col=evo?"#d3e6a3":"#9dcb9c";light=evo?27:21;
@@ -879,6 +937,7 @@ else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
+if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
 if(e.type===5)glow(x,y-14,22,"#ff9b48");

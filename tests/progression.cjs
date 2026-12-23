@@ -117,7 +117,7 @@ for(const def of JSON.parse(classes)){
   all.click(`classPermanentMenu('${def.id}')`);
  }
 }
-assert.equal(all.run('save.gold'),97150);
+assert.equal(all.run('save.gold'),95800);
 const getPlayer=(hero,level=0)=>{all.run(`hero=${hero};level=${level};start()`);return all.player();};
 let p=getPlayer(0);
 close(p.damage,25*1.12);close(p.rate,.60*.9);close(p.crit,.13);close(p.critPower,2.15);
@@ -166,4 +166,4 @@ for(let h=0;h<4;h++)for(let level=0;level<3;level++){
  close(player.regen,changed.run("balanceProfile().regen"));close(player.armor,h===0?.10:0);
  if(original){original.run(init);assert.deepEqual(player,original.player());}
 }
-console.log('PASS: all 57 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));
+console.log('PASS: all 84 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));

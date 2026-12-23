@@ -96,6 +96,13 @@ const soundtrack = (() => {
  // Distinct material effects use a dedicated bus; no music-derived voices overlap combat cues.
  // No sound path uses gameplay Math.random() or allocates a noise PCM buffer per hit.
  const impact={
+  ashasArc:{a:495,b:157,w:"sine",level:.20,dur:.23,filter:2800,n:.11,nf:1240},
+  leinadWeb:{a:332,b:66,w:"triangle",level:.18,dur:.19,filter:1150,n:.19,nf:930},
+  leinadClaw:{a:860,b:83,w:"triangle",level:.23,dur:.14,filter:3200,n:.24,nf:2450},
+  chapaEcho:{a:112,b:37,w:"triangle",level:.19,dur:.22,filter:680,n:.17,nf:420},
+  ashasStorm:{a:700,b:86,w:"sawtooth",level:.20,dur:.28,filter:1600,n:.14,nf:900},
+  leinadPounce:{a:385,b:46,w:"square",level:.25,dur:.24,filter:1250,n:.18,nf:1510},
+  chapaRoar:{a:74,b:30,w:"triangle",level:.25,dur:.32,filter:450,n:.2,nf:370},
   hex:{a:940,b:95,w:"sawtooth",level:.12,dur:.22,filter:1800,n:.08,nf:1300},
   normal:{a:520,b:115,w:"triangle",level:.20,dur:.13,filter:2100,n:.11,nf:1900},
   melee:{a:260,b:62,w:"triangle",level:.23,dur:.14,filter:1300,n:.16,nf:2150},
@@ -122,6 +129,9 @@ const soundtrack = (() => {
  };
  // A cast is a different sound from a hit; these signatures belong to each weapon.
  const cast={
+  ashasArc:[275,788,"sine",.14,.20,2100,.07,1450],
+  leinadWeb:[215,435,"square",.10,.19,920,.15,1140], // tensioning silk and abrupt release
+  leinadClaw:[430,102,"square",.13,.16,2200,.15,2780],
   melee:[185,70,"triangle",.16,.16,980,.18,2200],       // heavy axe and displaced air
   magic:[190,710,"sine",.16,.22,1800,.035,900],        // rising violet spell
   arrow:[760,290,"triangle",.14,.095,2100,.055,3600],  // plucked bowstring and hiss
@@ -199,9 +209,12 @@ const soundtrack = (() => {
   [570,280,"sine",.045,.105,1850,.075,1120], // Morbius: cloak flutter
   [170,62,"triangle",.085,.06,800,.12,1200],
   [90,33,"square",.075,.12,420,.10,900],
-  [410,220,"sine",.04,.105,1400,.04,1800]
+  [410,220,"sine",.04,.105,1400,.04,1800],
+  [185,90,"sine",.06,.12,760,.09,1150], // Ashas: robe, leather
+  [680,112,"triangle",.047,.048,1800,.08,2500], // Leinad: four hard feet
+  [146,65,"triangle",.09,.085,690,.095,910] // Chapaevsk: unarmoured boots
  ];
- const stride=[23,33,25,30,21,34,27],heroWalkFPS=[9,7,11,8,12,7,8];
+ const stride=[23,33,25,30,21,34,27,30,17,25],heroWalkFPS=[9,7,11,8,12,7,8,8,13,9];
  const stepEnemy=[
   [320,120,"triangle",.05,.065,1900,.055,2600],
   [470,225,"sine",.04,.12,1250,.05,940],
@@ -363,13 +376,44 @@ const soundtrack = (() => {
   sweep(at,a*pitch,b*pitch,w,level*gain,dur,filter,priority);
   if(n)hiss(at+.003,n*gain,nf,Math.min(.21,dur*.82),"bandpass",priority);
  }
+ // A fictional human shout: a voiced reed source through parallel vowel formants.
+ // No voice sample, no imitation of any real person. Repeated attenuated sources
+ // model a stone-room echo; reserve each repeat against the shared mobile voice budget.
+ function shoutVoice(at,base,gain,dur,priority){
+  if(!reserveVoice(at+dur+.02,priority))return;
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type="sawtooth";
+  const f=base;
+  o.frequency.setValueAtTime(f*.91,at);
+  o.frequency.exponentialRampToValueAtTime(f*1.22,at+dur*.18);
+  o.frequency.exponentialRampToValueAtTime(f,at+dur*.49);
+  o.frequency.exponentialRampToValueAtTime(f*.64,at+dur);
+  for(const [center,q,level] of [[750,3.8,.85],[1180,5,.54],[2350,8,.22]]){
+   const resonator=ctx.createBiquadFilter(),mix=ctx.createGain();resonator.type="bandpass";resonator.frequency.value=center;resonator.Q.value=q;
+   mix.gain.value=level;o.connect(resonator);resonator.connect(mix);mix.connect(g);
+  }
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(gain,at+dur*.13);
+  g.gain.exponentialRampToValueAtTime(gain*.72,at+dur*.44);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  g.connect(effects);o.start(at);o.stop(at+dur+.016);
+ }
+ function echoShout(now,ultimate=false){
+  const base=ultimate?116:154,dur=ultimate?.58:.34;
+  shoutVoice(now,base,ultimate?.26:.20,dur,true);
+  hiss(now+.012,.11,950,.15,"bandpass",true);
+  shoutVoice(now+.19,base*.96,.10,dur*.82,true);
+  shoutVoice(now+.37,base*.89,.043,dur*.72,true);
+  if(ultimate)shoutVoice(now+.61,base*.82,.023,.34,true);
+ }
  function playSfx(kind="normal",critical=false,options={}){
   const now=beginCue("impact:"+kind,.068,false);if(now===null)return;
   const q=impact[kind]||impact.normal,boost=(critical?1.12:1)*(options?.evolution?1.08:1);
   sweep(now,q.a,q.b,q.w,q.level*boost,q.dur,q.filter);
   hiss(now+.002,q.n*boost,q.nf,Math.min(.15,q.dur*.65));
   // Secondary texture supplies the unmistakable material/elemental accent.
-  if(kind==="poison"){sweep(now+.075,760,230,"sine",.13*boost,.11,1250);}
+  if(kind==="ashasArc")sweep(now+.046,710,195,"sine",.10*boost,.16,1600);
+  else if(kind==="leinadClaw")hiss(now+.042,.13*boost,1760,.09,"bandpass");
+  else if(kind==="leinadWeb"){hiss(now+.038,.17*boost,620,.13,"lowpass");sweep(now+.066,126,56,"sine",.08*boost,.15,480);}
+  else if(kind==="chapaEcho"||kind==="chapaRoar")sweep(now+.05,96,29,"sine",.14*boost,.18,380);
+  else if(kind==="poison"){sweep(now+.075,760,230,"sine",.13*boost,.11,1250);}
   else if(kind==="ice"){sweep(now+.025,2850,720,"sine",.16*boost,.16,7600);}
   else if(kind==="lightning"){sweep(now+.022,3100,190,"sawtooth",.16*boost,.12,6800);}
   else if(kind==="magic"){sweep(now+.045,520,1040,"sine",.09*boost,.16,3400);}
@@ -397,10 +441,14 @@ const soundtrack = (() => {
   }
  }
  function playCast(payload={}){
-  const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat"}[payload.hero]||"magic");
+  const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat",7:"ashasArc",8:"leinadClaw",9:"chapaEcho"}[payload.hero]||"magic");
   const now=beginCue("cast:"+kind,.085,true);if(now===null)return;
   const evolved=!!payload.evolution;
+  if(kind==="chapaEcho"||kind==="chapaRoar"){echoShout(now,kind==="chapaRoar");return;}
   signature(now,cast[kind]||cast.magic,evolved?1.12:1,kind==="melee"&&payload.hero===4?1.3:kind==="melee"&&payload.hero===5?.72:kind==="hex"?.82:1,true);
+  if(kind==="ashasArc")sweep(now+.075,341,940,"triangle",.10,.19,2200,true);
+  else if(kind==="leinadWeb"){hiss(now+.055,.16,1580,.105,"bandpass",true);sweep(now+.068,412,97,"triangle",.09,.12,1180,true);}
+  else if(kind==="leinadClaw"){hiss(now+.035,.12,2200,.10,"highpass",true);sweep(now+.060,166,45,"sawtooth",.08,.12,640,true);}
   if(kind==="hex")sweep(now+.075,880,190,"triangle",.1,.22,2200,true);
   if(kind==="melee")hiss(now+.035,.09,3800,.06,"highpass",true);
   else if(kind==="magic")sweep(now+.04,330,1320,"sine",.06,.17,2800,true);
@@ -559,10 +607,24 @@ const soundtrack = (() => {
  function heroCue(payload,event){
   const id=payload?.hero??hero;
   const now=beginCue("hero:"+event,event==="hurt"?.20:.13,event==="hurt"?2:true);if(now===null)return;
-  if(event==="dash")signature(now,cast.gust,.72,1.1+id*.16,true);
-  else if(event==="hurt")confirmedDamage(payload,now,id);
+  if(event==="dash"){
+   if(id===7){signature(now,cast.ashasArc,.62,.75,true);sweep(now+.11,270,99,"sine",.08,.16,900,true);}
+   else if(id===8){signature(now,stepHero[8],1.2,.72,true);signature(now+.065,stepHero[8],.85,1.15,true);hiss(now+.10,.12,1500,.12,"bandpass",true);}
+   else if(id===9){signature(now,stepHero[9],1.2,1.05,true);hiss(now+.07,.11,650,.17,"lowpass",true);}
+   else signature(now,cast.gust,.72,1.1+id*.16,true);
+  }
+  else if(event==="hurt"){
+   confirmedDamage(payload,now,id);
+   // Preserve mob hit provenance, adding a quiet character-specific reaction.
+   if(id===7)sweep(now+.065,315,122,"triangle",.09,.13,1020,2);
+   else if(id===8)hiss(now+.046,.13,1860,.13,"bandpass",2);
+   else if(id===9)shoutVoice(now+.038,107,.11,.21,2);
+  }
   else if(event==="ultimate"){
-   if(id===0){sweep(now,150,45,"sawtooth",.24,.38,720,true);hiss(now+.06,.26,1220,.18,"lowpass",true);sweep(now+.18,870,190,"triangle",.13,.26,3200,true);}
+   if(id===7){sweep(now,210,840,"sine",.17,.46,2000,true);sweep(now+.16,325,1010,"triangle",.13,.31,2500,true);hiss(now+.24,.15,1800,.17,"bandpass",true);}
+   else if(id===8){sweep(now,187,45,"sawtooth",.24,.32,720,true);hiss(now+.07,.23,2500,.16,"bandpass",true);sweep(now+.18,530,88,"triangle",.14,.19,1700,true);}
+   else if(id===9)echoShout(now,true);
+   else if(id===0){sweep(now,150,45,"sawtooth",.24,.38,720,true);hiss(now+.06,.26,1220,.18,"lowpass",true);sweep(now+.18,870,190,"triangle",.13,.26,3200,true);}
    else if(id===1){sweep(now,58,98,"sine",.22,.55,850,true);sweep(now+.09,260,660,"triangle",.13,.5,1900,true);sweep(now+.22,390,780,"sine",.11,.4,2300,true);}
    else if(id===2){sweep(now,680,1560,"triangle",.13,.18,4300,true);hiss(now+.12,.30,3900,.14,"highpass",true);sweep(now+.20,1480,380,"sine",.10,.25,4000,true);}
    else if(id===4){sweep(now,200,45,"square",.16,.35,930,true);hiss(now+.06,.22,4000,.12,"highpass",true);}
@@ -573,7 +635,10 @@ const soundtrack = (() => {
  }
  function ultimateStep(v){
   const id=v?.hero??0,now=beginCue("ult:step:"+id,.20,true);if(now===null)return;
-  if(id===0){hiss(now,.12,1450,.12,"bandpass",true);sweep(now+.015,420,145,"triangle",.10,.13,2100,true);}
+  if(id===7){sweep(now,610,142,"sine",.13,.17,1700,true);sweep(now+.075,810,220,"triangle",.082,.16,2000,true);}
+  else if(id===8){sweep(now,204,49,"triangle",.17,.19,770,true);hiss(now+.05,.14,2200,.105,"bandpass",true);}
+  else if(id===9){sweep(now,88,30,"triangle",.20,.23,410,true);hiss(now+.035,.13,560,.18,"lowpass",true);}
+  else if(id===0){hiss(now,.12,1450,.12,"bandpass",true);sweep(now+.015,420,145,"triangle",.10,.13,2100,true);}
   else if(id===1){sweep(now,410,135,"triangle",.10,.14,1500,true);sweep(now+.04,820,460,"sine",.06,.14,2200,true);}
   else if(id===2){hiss(now,.11,v.stage==="arrow-hit"?3000:6000,.10,"highpass",true);sweep(now,1250,440,"triangle",.10,.11,3000,true);}
   else if(id===4){hiss(now,.10,3900,.12,"highpass",true);hiss(now+.075,.10,2600,.10,"highpass",true);}
@@ -599,7 +664,7 @@ const soundtrack = (() => {
     // Footfalls share the six-frame walk cycle: one for each three-frame stride.
     if(lastStepBeat!==null&&lastStepBeat!==beat&&stepTravel>2){
      const now=beginCue("hero:step",.12,false);
-     if(now!==null){signature(now,stepHero[hero]||stepHero[0],1,(beat%2)?.95:1.05);stepTravel=0;}
+     if(now!==null){signature(now,stepHero[hero]||stepHero[0],1,(beat%2)?.95:1.05);if(hero===8)signature(now+.055,stepHero[8],.65,1.26);stepTravel=0;}
     }
    }else stepTravel=0;
   }

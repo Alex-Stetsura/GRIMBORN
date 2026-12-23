@@ -126,16 +126,23 @@ let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
-b.x+=b.vx*dt;
-b.y+=b.vy*dt;
+const travelDT=b.kind==="leinadWeb"?Math.min(dt,b.life):dt;
+if(b.kind==="leinadWeb"&&LocationGeometry.firstBlock(map,b.x,b.y,b.vx*travelDT,b.vy*travelDT,0)){b.life=0;continue;}
+b.x+=b.vx*travelDT;
+b.y+=b.vy*travelDT;
 b.life-=dt;
 
 if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
 for(let e of grid.query(b.x,b.y,23)){
 if(e.dead||ghostPhased(e))continue;
 
-if(!b.hitTargets.includes(e)&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
-hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
+if(!b.hitTargets.includes(e)&&!(b.kind==="leinadWeb"&&(b.webHits?.has(e)||LocationGeometry.firstBlock(map,b.x,b.y,e.x-b.x,e.y-b.y,0)))&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
+if(b.kind==="leinadWeb"){
+ const before=e.hp;
+ b.webHits?.add(e);
+ hit(e,b.damage*(e.big?.18/.38:1),"leinadWeb",b);
+ if(!e.dead&&!e.big&&e.hp<before)e.webSlowUntil=Math.max(e.webSlowUntil||0,time+LEINAD_WEB.slowSeconds);
+}else hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
 particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
 weaponDefinitions.get(b.kind)?.onHit?.(b,e);
 if(b.kind==="hex"){

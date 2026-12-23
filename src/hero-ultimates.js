@@ -11,7 +11,10 @@ const HeroUltimateDefs=Object.freeze([
  {id:"bats",name:"Рой ночи",short:"РОЙ НОЧИ",symbol:"☾",color:"#f181ae",duration:3.2,description:"Три расходящихся круга летучих мышей, наносящих урон на своём пути."},
  {id:"rampage",name:"Кровавый натиск",short:"НАТИСК",symbol:"⚔",color:"#fb684b",duration:4,radius:118,interval:.55,description:"Семь волн двойных секир вокруг героя; урон сильнее при низком здоровье."},
  {id:"bastion",name:"Могильный бастион",short:"БАСТИОН",symbol:"⛨",color:"#92ddba",duration:4,radius:146,interval:1,description:"Четыре ударные волны и 40% дополнительного снижения входящего урона на 4 с."},
- {id:"coven",name:"Лунный шабаш",short:"ШАБАШ",symbol:"☽",color:"#ce85ff",duration:4.2,radius:72,interval:1,description:"Четыре проклятия на земле вокруг ближайших врагов; каждый круг взрывается после короткого предвестника."}
+ {id:"coven",name:"Лунный шабаш",short:"ШАБАШ",symbol:"☽",color:"#ce85ff",duration:4.2,radius:72,interval:1,description:"Четыре проклятия на земле вокруг ближайших врагов; каждый круг взрывается после короткого предвестника."},
+ {id:"ashasStorm",name:"Двойная буря",short:"БУРЯ",symbol:"✧",color:"#79caff",duration:3.2,radius:145,interval:.8,description:"Четыре двойных магических импульса вокруг Заклинателя."},
+ {id:"leinadPounce",name:"Паучий натиск",short:"НАТИСК",symbol:"✣",color:"#91bd75",duration:2.6,radius:120,interval:.52,description:"Пять стремительных атак когтями в сторону ближайшей цели."},
+ {id:"chapaRoar",name:"Великий отзвук",short:"ОТЗВУК",symbol:"♪",color:"#e5c084",duration:3.1,radius:175,interval:1,description:"Четыре мощных крика, поражающих всех врагов вокруг."}
 ].map(Object.freeze));
 function heroUltimateDef(){return HeroUltimateDefs[hero]||HeroUltimateDefs[0];}
 function ultimateOwner(){return "solo";} // Local adapter; a future server supplies the actual owner ID.
@@ -131,6 +134,17 @@ function updateTrialUltimate(u,def){
   u.serial++;u.next+=def.interval;
  }
 }
+function updateFriendUltimate(u,def){
+ if(time>=u.ends||time<u.next)return;
+ const kind=u.hero===7?"ashasArc":u.hero===8?"leinadClaw":"chapaEcho";
+ const targets=ultimateTargets(p,def.radius),angle=aimAngle(targets[0]);
+ for(const e of targets){
+  const a=Math.atan2(e.y-p.y,e.x-p.x)-angle;
+  if(u.hero===8&&Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>1.3)continue;
+  if(!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0))ultimateDamage(e,u.damage*(u.hero===7?1.35:u.hero===8?1.1:1.6),kind,u.owner);
+ }
+ ultimatePulse(u,p.x,p.y,def.radius,kind);u.pulses.at(-1).angle=angle;ultimateCue(u,"pulse");u.serial++;u.next+=def.interval;
+}
 function updateHeroUltimate(dt){
  const u=p.ultimateState;if(!u||state!=="play")return;
  const def=HeroUltimateDefs[u.hero];
@@ -138,6 +152,7 @@ function updateHeroUltimate(dt){
  else if(u.kind==="fallen")updateFallen(u,dt);
  else if(u.kind==="arrowstorm")updateArrowstorm(u,def);
  else if(u.kind==="bats")updateBats(u,dt);
+ else if(u.hero>=7)updateFriendUltimate(u,def);
  else if(u.hero>=4)updateTrialUltimate(u,def);
  u.pulses=u.pulses.filter(q=>time<q.ends);
  if(time>=u.ends&&u.bats.length===0&&u.zones.length===0){p.ultimateState=null;GameEvents.emit("player:ultimate-end",{hero:u.hero,owner:u.owner,kind:u.kind});}

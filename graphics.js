@@ -1084,6 +1084,167 @@ function trialHeroModel(r,poly,l,kind,dir,frame,stage){
   diamond(wx+3,wy+2,stage>=0?5:3,INK);diamond(wx+3,wy+2,stage>=0?4:2,magic);if(stage>=0){diamond(wx+3,wy+2,2,"#e5f5c0");R(wx-3,wy,2,2,magic);R(wx+8,wy+4,2,2,magic);}
  }
 }
+// Test1-only original pixel interpretations of three friends. Four
+// independent cardinal poses, six locomotion frames, four attack stages.
+function friendHeroModel(r,poly,l,kind,dir,frame,stage){
+ const side=dir===1||dir===3,back=dir===2,k=steps[frame],other=steps[(frame+3)%6],
+  wind=stage===0,release=stage===1||stage===2,recover=stage===3,bob=(frame===2||frame===5)?1:0,
+  ink="#181923",skin=kind===8?"#deb89f":kind===9?"#d5a78c":"#d8ae8d",skinL=kind===8?"#f2d2b7":"#efc7a6",skinD=kind===8?"#ae8978":"#a17663",hair=kind===7?"#2d292b":"#4d352e",hairL=kind===7?"#615047":"#8d5c42";
+ const R=(x,y,w,h,col)=>r(x,y+bob,w,h,col),P=(ps,col)=>poly(ps.map(([x,y])=>[x,y+bob]),col),L=(x,y,xx,yy,col,w)=>l(x,y+bob,xx,yy+bob,col,w);
+ const diamond=(x,y,n,col)=>P([[x,y-n],[x+n,y],[x,y+n],[x-n,y]],col);
+ // All three share ordinary human proportions and separate facial features;
+ // only the animal-like Leinaid crouches on exactly four articulated limbs.
+ function humanHead(hx,hy,shout=false){
+  const beard=kind===7,fringe=kind===8;
+  P([[hx-9,hy+1],[hx-6,hy-3],[hx+5,hy-3],[hx+9,hy+1],[hx+9,hy+8],[hx+6,hy+12],[hx-5,hy+12],[hx-9,hy+8]],ink);
+  P([[hx-7,hy+2],[hx-4,hy-1],[hx+4,hy-1],[hx+7,hy+2],[hx+7,hy+8],[hx+4,hy+10],[hx-4,hy+10],[hx-7,hy+7]],back?hair:skinD);
+  if(back){
+   R(hx-6,hy,12,8,hair);L(hx-5,hy+1,hx+3,hy+2,hairL,1);L(hx-4,hy+3,hx+4,hy+4,hairL);
+   R(hx-4,hy+8,8,2,skinD);
+  }else if(side){
+   P([[hx-1,hy+1],[hx+5,hy+1],[hx+7,hy+5],[hx+10,hy+6],[hx+7,hy+7],[hx+7,hy+9],[hx+4,hy+11],[hx-1,hy+9]],skin);
+   R(hx+1,hy+2,4,2,skinL);R(hx+4,hy+4,4,1,"#513a35");R(hx+5,hy+5,3,1,"#eee0cc");R(hx+6,hy+5,1,1,"#342b30");R(hx+6,hy+6,2,1,skinL);
+   R(hx-3,hy+5,2,3,skinD);R(hx-2,hy+5,1,2,skinL);
+   if(beard){P([[hx-2,hy+7],[hx+3,hy+8],[hx+6,hy+7],[hx+8,hy+9],[hx+5,hy+12],[hx+1,hy+11],[hx-2,hy+9]],hair);R(hx+5,hy+8,3,1,"#74544c");R(hx+4,hy+9,2,1,skinL);}
+   else if(shout){P([[hx+4,hy+7],[hx+8,hy+7],[hx+9,hy+10],[hx+5,hy+11],[hx+3,hy+9]],"#49272e");R(hx+5,hy+7,3,1,"#f1e0cc");R(hx+5,hy+10,2,1,"#c17e76");}
+   else{R(hx+4,hy+8,4,1,"#9f625d");R(hx+4,hy+9,3,1,"#e5c4a4");}
+  }else{
+   P(kind===8?[[hx-6,hy+2],[hx+6,hy+2],[hx+6,hy+6],[hx+4,hy+10],[hx,hy+12],[hx-4,hy+10],[hx-6,hy+7]]:[[hx-6,hy+2],[hx+6,hy+2],[hx+7,hy+6],[hx+5,hy+9],[hx+2,hy+11],[hx-3,hy+10],[hx-7,hy+7]],skin);
+   R(hx-4,hy+2,8,2,skinL);
+   R(hx-6,hy+4,5,1,beard?"#3a2b29":"#765047");R(hx+1,hy+4,5,1,beard?"#3a2b29":"#765047");
+   R(hx-5,hy+5,4,1,"#e9dfc9");R(hx+1,hy+5,4,1,"#e9dfc9");R(hx-3,hy+5,1,1,"#383039");R(hx+2,hy+5,1,1,"#383039");
+   R(hx-1,hy+6,2,2,skinD);R(hx,hy+6,1,1,skinL);
+   if(beard){P([[hx-6,hy+7],[hx-2,hy+9],[hx+2,hy+9],[hx+6,hy+7],[hx+5,hy+11],[hx,hy+13],[hx-4,hy+11]],hair);R(hx-3,hy+8,6,1,hair);R(hx-2,hy+9,4,1,"#b47965");R(hx-1,hy+11,3,1,hairL);}
+   else if(shout){P([[hx-4,hy+8],[hx+4,hy+8],[hx+5,hy+10],[hx+2,hy+13],[hx-2,hy+13],[hx-5,hy+10]],"#51292e");R(hx-3,hy+8,6,1,"#f7e0ca");R(hx-2,hy+11,4,1,"#c77d75");}
+   else if(kind===9){R(hx-5,hy+8,10,2,"#9a5c5b");R(hx-4,hy+8,8,1,"#f3ded0");R(hx-3,hy+10,6,1,skinL);R(hx-6,hy+7,2,1,"#c48779");R(hx+4,hy+7,2,1,"#c48779");}
+   else{R(hx-2,hy+9,4,1,"#ac6b65");R(hx-1,hy+10,3,1,skinL);}
+  }
+  // Individually styled hair: cropped dark, swooped fringe, short brown.
+  if(fringe){
+   P([[hx-9,hy],[hx-8,hy-4],[hx-4,hy-6],[hx+4,hy-5],[hx+9,hy-2],[hx+10,hy+2],[hx+4,hy+4],[hx,hy+1],[hx-5,hy+3],[hx-8,hy+5]],hair);
+   L(hx-6,hy-3,hx+3,hy-4,hairL,2);L(hx+2,hy-3,hx+7,hy,hairL,1);L(hx-5,hy,hx+2,hy-2,"#a36d50",1);if(back)L(hx-4,hy,hx+1,hy+5,hairL);
+  }else{
+   const ht=kind===7?-3:-4;
+   P([[hx-8,hy+2],[hx-8,hy-1],[hx-5,hy+ht],[hx+4,hy+ht],[hx+8,hy-1],[hx+8,hy+2],[hx+4,hy+1],[hx-4,hy+1]],hair);
+   R(hx-5,hy+ht,9,1,hairL);R(hx-7,hy+1,2,3,hair);if(!side)R(hx+5,hy+1,2,3,hair);
+   if(kind===9){L(hx-4,hy-2,hx+2,hy-3,hairL);L(hx+2,hy-3,hx+5,hy-1,hairL);}
+  }
+ }
+ if(kind===8){
+  // Dark-fantasy arachnid hybrid: human head retained from the photo,
+  // but a connected thorax, bulbous segmented abdomen and exactly four
+  // long jointed chitin limbs replace the human tracksuit and shoes.
+  const shell="#353344",edge="#8a748c",dark="#232430",facet="#51475d",vein="#a493ac",cx=side?24:24,
+   headX=side?35:24,headY=back?10:side?11:13,step=steps[frame],alt=steps[(frame+3)%6];
+  // Front and rear pairs use alternating opposing gaits. Pointed,
+  // triangulated joints instead of human fingers or straight legs.
+  const limbs=side?
+   [[15,25,5-step*1.5,23,2-step,38,0],[20,28,10+alt*1.7,34,5+alt*1.9,45,1],
+    [28,25,38+alt*1.5,23,46+alt*.5,36,2],[31,28,40-step*1.6,34,45-step,44,3]]:
+   [[17,25,6-step,20,2-step,35,0],[30,25,42+alt,20,46+alt,35,1],
+    [18,28,10+alt,34,4+alt,45,2],[29,28,38-step,35,44-step,45,3]];
+  for(const [x,y,jx,jy,fx,fy,index] of limbs){
+   const fore=index>=2,hit=release&&fore,footX=Math.max(2,Math.min(46,fx+(side&&hit?2:0))),footY=fy-(hit?(stage===1?4:8):wind&&fore?3:0),kneeY=jy-(hit?(stage===1?4:7):0),near=index%2===1;
+   L(x,y,jx,kneeY,ink,7);L(jx,kneeY,footX,footY,ink,5);
+   L(x,y,jx,kneeY,near?facet:shell,4);L(jx,kneeY,footX,footY,near?shell:dark,3);
+   L(x+1,y,jx+1,kneeY,near?edge:"#65586f",1);L(jx+1,kneeY,footX+1,footY,near?edge:"#514859",1);
+   diamond(jx,kneeY,2,near?edge:facet);
+   // Hooked feet point out from the body, read as claws even at game scale.
+   const sign=side?(index<2?-1:1):(index%2?-1:1);
+   L(footX,footY,footX+sign*3,footY+2,"#b2a1ad",1);
+  }
+  // Large oval abdomen with angled chitin plates, small separate thorax,
+  // narrow waist between them. No human torso/athletic jacket.
+  if(side){
+   P([[3,20],[7,13],[15,11],[23,15],[29,21],[25,28],[20,32],[9,30],[3,25]],ink);
+   P([[5,20],[9,15],[15,13],[22,17],[26,22],[23,27],[19,30],[10,28],[5,24]],shell);
+   P([[8,17],[15,14],[22,18],[22,22],[15,24],[7,22]],facet);
+   L(9,17,14,15,edge,2);L(10,15,10,27,dark,2);L(17,15,18,28,dark,2);L(18,16,19,24,"#a18c9f");
+   diamond(13,20,3,"#806f94");diamond(13,20,1,"#d1b7c8");R(7,25,4,1,vein);
+   // Waist and thorax are visibly separate segments.
+   R(23,23,6,6,ink);P([[25,19],[32,19],[36,24],[34,30],[27,33],[23,27]],ink);
+   P([[27,21],[31,21],[34,24],[32,29],[27,31],[25,26]],facet);L(27,22,32,23,vein);L(30,26,29,30,dark,2);
+  }else if(back){
+   // Rear-facing: human hair is ahead of the much larger abdominal shell.
+   P([[11,18],[19,14],[30,14],[37,20],[39,28],[35,36],[25,40],[14,36],[9,28]],ink);
+   P([[13,19],[20,16],[29,16],[35,21],[37,28],[33,34],[25,38],[15,34],[11,28]],shell);
+   P([[15,20],[24,17],[33,21],[35,28],[25,33],[15,28]],facet);L(19,18,18,32,dark,2);L(28,18,29,35,dark,2);L(24,18,24,35,edge);
+   diamond(24,25,5,"#766387");diamond(24,25,2,"#bba8c1");R(15,28,4,2,edge);R(30,28,4,2,edge);
+  }else{
+   // Abdomen rises behind the head; thorax below has four visible hip sockets.
+   P([[10,13],[16,8],[30,8],[38,14],[39,25],[34,32],[24,35],[13,31],[9,24]],ink);
+   P([[12,14],[17,10],[29,10],[36,15],[37,24],[32,30],[24,33],[14,29],[11,23]],shell);
+   L(13,14,17,11,edge,2);L(35,15,30,11,edge,2);L(13,24,17,29,facet,2);L(34,24,30,29,facet,2);
+   P([[17,24],[24,22],[31,24],[34,29],[30,35],[24,37],[17,34],[14,29]],ink);
+   P([[18,25],[24,24],[30,25],[32,29],[29,33],[24,35],[18,33],[16,29]],facet);
+   diamond(24,30,4,"#897195");diamond(24,30,2,"#c2afc7");R(16,26,3,2,edge);R(30,26,3,2,edge);
+  }
+  // Human neck/face and hairstyle remain exactly the recognizable portrait.
+  R(headX-3,headY+11,6,4,skinD);humanHead(headX,headY-(release?(stage===1?1:2):0),false);
+  if(release){for(const xx of [side?43:6,side?38:40]){L(xx-2,34,xx-5,37,vein,1);L(xx+1,35,xx-2,39,"#d7c9c4",1);}}
+  // Only the web-specific event uses this stage: raised abdomen and pale
+  // paired spinnerets at the rear (not the human mouth or front claws).
+  if(stage===4){
+   const wx=side?6:24,wy=side?22:back?35:10;
+   diamond(wx,wy,4,"#423747");diamond(wx,wy,3,"#a897b5");
+   if(side){R(wx-4,wy-1,4,2,"#eee4d8");L(wx-3,wy,1,wy-3,"#e8ddd7");L(wx-3,wy+1,1,wy+4,"#c9bbc9");}
+   else{R(wx-3,wy-1,6,2,"#eee4d8");const sign=back?1:-1;L(wx-2,wy,wx-5,wy+sign*5,"#dbd0d5");L(wx+2,wy,wx+5,wy+sign*5,"#dbd0d5");}
+   diamond(wx,wy,1,"#fff4df");
+  }
+ }else{
+  const cx=side?25:24,ash=kind===7,shirt=ash?"#393449":"#637581",shirtD=ash?"#242332":"#394850",edge=ash?"#9c8baf":"#a6ac9c",pants=ash?"#35323e":"#4d443e",trim=ash?"#b59a6b":"#b99b6f";
+  // A sorcerer's long rune-embroidered mantle or a mounted wandering
+  // bard's travel cloak. Both use open heads, not masks or hoods.
+  const cloak=ash?"#30273e":"#435b65",cloakL=ash?"#675175":"#718b8e";
+  P([[cx-12,16],[cx+11,16],[cx+16,29],[side?cx+7:39,43-other],[cx+3,39],[cx-8,46+k],[side?6:9,40]],ink);
+  P([[cx-11,18],[cx+10,18],[cx+14,29],[side?cx+6:37,41-other],[cx+3,37],[cx-8,44+k],[side?8:11,39]],cloak);
+  L(cx-10,20,side?9:13,40+k,cloakL,2);L(cx+10,20,side?cx+5:36,39-other,cloakL);L(cx-2,24,cx-3,40,"#242632",2);
+  if(back){L(cx-10,19,cx+10,19,trim,2);L(cx,20,cx,41,trim,1);for(let j=0;j<3;j++){diamond(cx,26+j*5,2,ash?"#9788cc":"#bda57c");}}
+  const legs=side?[[18-k*2,32+k],[27+other*2,32+other]]:[[17,32+k],[27,32+other]];
+  for(const [x,y] of legs){
+   P([[x-1,y],[x+5,y],[x+6,y+9],[x+8,y+12],[x-3,y+12],[x-2,y+7]],ink);
+   R(x,y,5,9,pants);R(x+1,y+1,3,5,shirtD);R(x-1,y+9,7,3,"#292730");R(x-1,y+10,8,1,trim);R(x+1,y+5,4,1,edge);
+  }
+  const hw=side?10:14;
+  P([[cx-hw,20],[cx-hw+4,16],[cx+hw-3,16],[cx+hw,20],[cx+hw-2,32],[cx-hw+2,32]],ink);
+  P([[cx-hw+1,21],[cx-hw+5,18],[cx+hw-4,18],[cx+hw-1,21],[cx+hw-3,31],[cx-hw+3,31]],shirt);
+  if(ash){
+   // Golden geometric embroidery on open-collar violet mage's vest.
+   L(cx-8,19,cx-6,31,trim,2);L(cx+8,19,cx+6,31,trim,2);
+   if(!back){L(cx-5,18,cx,23,edge,2);L(cx+5,18,cx,23,edge,2);diamond(cx+(side?2:0),25,4,"#8d77ba");diamond(cx+(side?2:0),25,2,"#d2c8f2");}
+   else{diamond(cx,24,5,"#766490");diamond(cx,24,2,"#b8a8de");}
+   for(let j=0;j<3;j++){R(cx-6+j*5,28,2,2,trim);}
+   R(cx-9,31,18,3,"#2b2535");R(cx-3,30,6,4,trim);R(cx-1,31,2,2,"#b5b4db");
+   // Split robe panel below belt; sigils remain legible on all views.
+   P([[cx-7,33],[cx+6,33],[cx+4,43-other],[cx,40],[cx-5,44+k]],ash?"#43344f":"#423842");L(cx-5,34,cx-4,41+k,trim);L(cx+5,34,cx+3,41-other,trim);diamond(cx,37,2,"#a9a0d4");
+  }else{
+   // Woven blue-green tunic with engraved leather belts, travel satchel,
+   // red scarf and cloak clasp: medieval wanderer / echo bard.
+   P([[cx-10,19],[cx+9,19],[cx+11,25],[cx+6,30],[cx-7,30]],"#6c5347");
+   P([[cx-8,20],[cx+7,20],[cx+8,24],[cx+4,27],[cx-5,27]],"#8b745a");
+   for(let j=0;j<3;j++)L(cx-7,21+j*3,cx+7,21+j*3,"#554843",1);
+   if(back){L(cx-8,18,cx+7,30,"#3d3332",3);L(cx-7,19,cx+8,30,trim,1);}
+   else{L(cx+7,18,cx-7,30,"#3c3131",3);L(cx+6,19,cx-6,30,trim,1);R(cx-4,25,4,4,GOLD);R(cx-3,26,2,2,"#605244");}
+   P([[cx-8,17],[cx+7,17],[cx+5,21],[cx,20],[cx-6,22]],"#795258");L(cx-6,18,cx+6,18,"#b77d75",1);
+   R(cx-9,30,18,3,"#523a32");R(cx-3,30,6,4,trim);R(cx-1,31,2,2,"#55483d");
+   const bag=side?cx-9:cx+7;
+   P([[bag-3,28],[bag+5,28],[bag+5,36],[bag-3,36]],ink);R(bag-2,29,6,6,"#94775b");R(bag-2,29,6,2,"#b29b76");R(bag,31,2,2,"#6b5543");
+  }
+  // Neck and distinct photo-matched face.
+  R(cx-3,15,6,5,skinD);humanHead(side?cx+1:cx,5-(wind?1:0),kind===9&&release);
+  for(const sign of [-1,1]){
+   const ax=cx+sign*(hw-2),raised=ash?(wind?19:release?(stage===1?24:24+sign*3):recover?27:23+sign*k):(release?(stage===1?21:21+sign*2):wind?18:recover?26:24+sign*k),
+    handX=side?(sign===1?35+(release?5:0):16+(release?3:0)):cx+sign*(ash&&release?17:16),handY=raised;
+   L(ax,20,handX,handY,ink,7);L(ax,20,handX,handY,shirtD,5);L(ax,20,handX,handY,shirt,3);
+   R(ax-2,19,4,3,ash?cloakL:"#9a8064");
+   R(handX-2,handY-1,5,3,ash?trim:"#745842");R(handX-1,handY,3,1,ash?"#d1c5e0":"#bfa37a");
+   R(handX-1,handY+2,4,4,skin);R(handX,handY+2,2,1,skinL);
+   if(ash&&stage>=0){const xx=handX+(side?2:sign*2),yy=handY+4;diamond(xx,yy,release?(stage===1?5:4):wind?3:2,"#4f547f");diamond(xx,yy,release?(stage===1?4:3):2,sign===1?"#a4cbf3":"#b9a2f0");diamond(xx,yy,1,"#eef5ff");}
+  }
+  // The scream is not a weapon held in the hand; it comes from the mouth.
+  if(kind===9&&release){const hx=side?cx+12:cx,hy=16;for(let j=0;j<3;j++){const z=3+j*3;L(hx+(side?z:-z),hy-2-j,hx+(side?z+2:z),hy+2+j,"#8fbac9",1);}}
+ }
+}
 function directionalHero(kind,dir,frame,stage){
  return artAsset("hero:"+kind+":"+dir+":"+frame+":"+stage,48,({r:pr,poly:pp,l:pl})=>{
   const t=heroThemes[kind],side=dir===1||dir===3,back=dir===2,step=steps[frame],other=steps[(frame+3)%6],bob=frame===2||frame===5?1:0,strike=stage===1||stage===2;
@@ -1092,6 +1253,7 @@ function directionalHero(kind,dir,frame,stage){
   const l=(x,y,tx,ty,col,w)=>pl(dir===3?47-x:x,y,dir===3?47-tx:tx,ty,col,w);
   const addY=(x,y,w,h,col)=>r(x,y+bob,w,h,col);
   if(kind===2){huntressModel(r,poly,l,dir,frame,stage);return;}
+  if(kind>=7&&kind<=9){friendHeroModel(r,poly,l,kind,dir,frame,stage);return;}
   if(kind>=4){trialHeroModel(r,poly,l,kind,dir,frame,stage);return;}
   // Capes and shoulder silhouette are drawn before legs and armor.
   if(kind!==0){
@@ -1484,6 +1646,13 @@ function drawAttackFx(kind,x,y,scale){
   const z=8+progress*22;c.strokeStyle="#a5d19c";c.lineWidth=1.7;c.beginPath();c.arc(z,0,6+3*progress,0,Math.PI*2);c.stroke();
   c.strokeStyle="#dcb4ec";c.beginPath();c.moveTo(z,-7);c.lineTo(z+7,4);c.lineTo(z-7,4);c.closePath();c.stroke();
   for(let i=0;i<3;i++)line(z-4-i*5,Math.sin(i+progress*7)*4,z-i*5,0,"#a87fc1",1.2);
+ }else if(kind===7){
+  for(const sign of [-1,1]){const xx=8+progress*12,yy=sign*(7+progress*3);c.strokeStyle=sign<0?"#c5a9ee":"#91c7fa";c.lineWidth=1.8;c.beginPath();c.arc(xx,yy,4+progress*3,0,Math.PI*2);c.stroke();line(xx-5,yy,xx+5,yy,sign<0?"#dbc9ff":"#d4efff",1);}
+ }else if(kind===8){
+  for(let j=0;j<3;j++){const a=(j-1)*.52+progress*.18;c.strokeStyle=j===1?"#e2dac7":"#9eaeb1";c.lineWidth=j===1?2.4:1.5;c.beginPath();c.arc(0,0,17+progress*13,a-.18,a+.24);c.stroke();}
+ }else if(kind===9){
+  // Visible mouth-origin pressure wave; the exact radius is drawn by cast event.
+  for(let j=0;j<3;j++){const xx=8+j*6+progress*9;c.strokeStyle=j===0?"#d1e7e8":"#8fbac9";c.lineWidth=1.4;c.beginPath();c.moveTo(xx-3,-5-j*2);c.quadraticCurveTo(xx+3,0,xx-3,5+j*2);c.stroke();}
  }else{
   c.strokeStyle="#e35a7e";c.lineWidth=1.2;for(let i=0;i<3;i++){const u=12+progress*18+i*5,v=(i-1)*6;c.beginPath();c.moveTo(u-5,v-3);c.quadraticCurveTo(u,v-8,u+3,v);c.quadraticCurveTo(u+6,v-8,u+11,v-3);c.stroke();}
  }
@@ -1492,7 +1661,7 @@ function drawAttackFx(kind,x,y,scale){
 
 // Seven unmistakable dash signatures. Effects derive exclusively from the
 // dash event and real sampled positions. No simulation or random calls.
-const dashPalette=[["#836049","#d1a069"],["#533a78","#d1a4f5"],["#456a52","#bdd4a0"],["#6d304f","#e99a9d"],["#8b302f","#ff9a61"],["#40545b","#9fe6d4"],["#5a3d6c","#b2daac"]];
+const dashPalette=[["#836049","#d1a069"],["#533a78","#d1a4f5"],["#456a52","#bdd4a0"],["#6d304f","#e99a9d"],["#8b302f","#ff9a61"],["#40545b","#9fe6d4"],["#5a3d6c","#b2daac"],["#555b97","#c6cefc"],["#56676b","#e1e4d5"],["#48727e","#c2e0e5"]];
 function dashTrail(d,scale){
  if(!d||state!=="play"||window.gameSettings?.particles===false)return;
  const low=window.gameSettings?.graphics==="low",color=dashPalette[d.kind]||dashPalette[0];
@@ -1536,6 +1705,19 @@ function dashTrail(d,scale){
    c.globalAlpha=fade*.7;c.strokeStyle=color[1];c.lineWidth=1.5;c.beginPath();c.moveTo(3,0);c.bezierCurveTo(-4,-12,-15,11,-24-10*t,0);c.stroke();
    c.strokeStyle=color[0];c.beginPath();c.moveTo(3,3);c.bezierCurveTo(-6,13,-16,-11,-30-8*t,2);c.stroke();c.restore();
    c.strokeStyle=color[1];c.lineWidth=1;c.beginPath();c.arc(0,0,6+8*t,0,Math.PI*2);c.stroke();
+  }else if(d.kind===7){
+   // Two arcane hand lights separate and leave paired blue-violet trails.
+   if(!low)c.drawImage(directionalHero(7,dir,q.frame,1),-18,-33,36,36);
+   const a=dir===0?Math.PI/2:dir===2?-Math.PI/2:dir===3?Math.PI:0;c.rotate(a);
+   for(const sign of [-1,1]){c.globalAlpha=fade*.72;c.strokeStyle=sign<0?"#c3a5ec":"#98c9f8";c.lineWidth=1.5;c.beginPath();c.moveTo(0,sign*8);c.quadraticCurveTo(-9,-sign*(4+7*t),-22-9*t,sign*12);c.stroke();}
+  }else if(d.kind===8){
+   // Feral low quadrupedal rush with four alternating ground scuffs.
+   c.globalAlpha=fade*.32;c.drawImage(directionalHero(8,dir,q.frame,-1),-19,-26,38,28);
+   c.globalAlpha=fade*.68;c.fillStyle=color[1];for(let j=0;j<4;j++)c.fillRect((j%2?7:-7)+Math.sin(q.frame+j)*2,Math.floor(j/2)*4-2,3,2);
+  }else if(d.kind===9){
+   // Human sprint leaves rippled air rings, not magical weapons.
+   if(!low){c.globalAlpha=fade*.24;c.drawImage(directionalHero(9,dir,q.frame,-1),-18,-33,36,36);}
+   c.globalAlpha=fade*.75;c.strokeStyle=color[1];c.lineWidth=1.1;for(let j=0;j<2;j++){const r=5+11*t+j*4;c.beginPath();c.ellipse(0,-12,r,r*.75,0,0,Math.PI*2);c.stroke();}
   }else{
    // Vampire leaves a fading wing-beat echo and a few small red-black bats.
    c.globalAlpha=fade*.37;c.drawImage(morbiusBatSprite(q.frame,true),-23,-39,46,46);
@@ -1577,6 +1759,15 @@ function drawDashPlayer(d,sprite,x,y,scale){
    c.strokeStyle=color[1];c.lineWidth=1.6;c.globalAlpha=(1-recovery)*.7;c.beginPath();c.moveTo(-9,-16);c.lineTo(9,-16);c.lineTo(9,0);c.lineTo(0,6);c.lineTo(-9,0);c.closePath();c.stroke();
   }else if(d.kind===6){
    c.globalAlpha=.68+.32*recovery;c.drawImage(directionalHero(6,dir,f,0),-18,-35,36,36);c.globalAlpha=(1-recovery)*.7;c.strokeStyle=color[1];c.lineWidth=1.4;c.beginPath();c.arc(0,-14,9,age*18,age*18+Math.PI*1.6);c.stroke();
+  }else if(d.kind===7){
+   c.rotate((1-recovery)*d.dx*.14);c.drawImage(directionalHero(7,dir,f,1),-18,-33,36,36);
+   c.globalAlpha=.55*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-14,8,7,0,0,Math.PI*2);c.stroke();
+  }else if(d.kind===8){
+   // Every burst frame remains on the human's four limbs.
+   c.scale(1+(1-recovery)*.14,1-(1-recovery)*.12);c.drawImage(directionalHero(8,dir,f,-1),-20,-29,40,33);
+  }else if(d.kind===9){
+   c.rotate((1-recovery)*d.dx*.20);c.drawImage(directionalHero(9,dir,f,-1),-18,-33,36,36);
+   c.globalAlpha=.6*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-23,10,7,0,0,Math.PI*2);c.stroke();
   }else{
    c.scale(1+(1-recovery)*.09,1-(1-recovery)*.07);
    c.drawImage(directionalHero(2,dir,f,-1),-18,-33,36,36);
@@ -1589,16 +1780,18 @@ function drawActor(x,y,type,color,scale=1,e){
  let sprite, bob=0, direction=1, sx=scale, sy=scale;
  if(type===-1){
   const moving=AnimationState.moving, progress=AnimationState.attackProgress;
-  const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):-1;
-  const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8][hero]||8)%6):0;
+  const web=hero===8?AnimationState.webVisual:-1;
+  const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):web>=0?4:-1;
+  const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
-  sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,AnimationState.direction,frame,stage);
+  sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage);
   if(moving){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff");
   if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72");
   if(hero===4&&p.hp<p.max*.5)glow(x,y-18,20,"#b74938");
   if(hero===5)glow(x+AnimationState.dx*9,y-18,15,"#5ba997");
   if(hero===6)glow(x+AnimationState.dx*10,y-23,19,"#87b18c");
+  if(hero===7&&progress>=0){glow(x-7,y-14,13,"#a18ce2");glow(x+7,y-14,13,"#8ac3f1");}
  }else{
   direction=x<W/2?1:-1;
   const speed=[7,5,10,5,4,9,6][type]||7;
@@ -1622,7 +1815,7 @@ function drawActor(x,y,type,color,scale=1,e){
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
  if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=false;
- const displayed=type===-1?36:e?.big?48:34;
+ const displayed=type===-1?(hero===8?41:36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
  c.restore();}
  if(type===-1){

@@ -228,6 +228,7 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
  if(!lockedMovement){let stepX=e.x-oldX,stepY=e.y-oldY;e.x=oldX;e.y=oldY;
+ if(!e.big&&time<(e.webSlowUntil||0)){stepX*=LEINAD_WEB.slow;stepY*=LEINAD_WEB.slow;}
  if(e.big){const step=separateBossStep(e,stepX,stepY,dt,n);stepX=step.dx;stepY=step.dy;}
  if(stepX||stepY){if(enemyFlies(e)){e.x+=stepX;e.y+=stepY;}else LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11,level>0?((e.flankLane??e.wave??0)%2?1:-1):0);}}
 }

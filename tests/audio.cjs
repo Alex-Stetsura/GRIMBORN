@@ -132,3 +132,50 @@ clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const
 run(shamanEvent('attack'));run(healEvent);run(shamanEvent('death'));run('soundtrack.updateScene(.8)');assert.equal(osc.length+noise.length,mutedHeal);
 assert.equal(randCalls,0);assert.equal(buffers,1);
 console.log("Shaman: six unique audio cues, actual healing validated and independent of release, distant/muted/no-op heals silent, bounded/RNG-free PASS");
+
+// Test1-only friends: separate material cues and fictional formant shout echo.
+clock+=2;run("gameSettings.sfx=true;soundtrack.resume();enemies=[];p={x:0,y:0,burst:0}");
+const friendKinds=["ashasArc","leinadClaw","chapaEcho"];
+const friendActions=Array.from({length:7},()=>new Set());
+for(let j=0;j<3;j++){
+ const heroId=7+j,kind=friendKinds[j];
+ const cast=cueShape(`GameEvents.emit('weapon:cast',{kind:'${kind}',hero:${heroId}})`);
+ const hit=cueShape(`soundtrack.playSfx('${kind}')`);
+ const dash=cueShape(`GameEvents.emit('player:dash',{hero:${heroId}})`);
+ const hurt=cueShape(`GameEvents.emit('player:hurt',{hero:${heroId},sourceType:0,kind:'contact'})`);
+ const ult=cueShape(`GameEvents.emit('player:ultimate',{hero:${heroId}})`);
+ const pulse=cueShape(`GameEvents.emit('player:ultimate-step',{hero:${heroId},stage:'pulse'})`);
+ run(`soundtrack.resume();hero=${heroId};soundtrack.updateScene(.6);p.x+=40`);
+ const walk=cueShape("soundtrack.updateScene(.6)");
+ const sounds=[cast,hit,dash,hurt,ult,pulse,walk];assert.equal(new Set(sounds).size,7);
+ sounds.forEach((v,i)=>friendActions[i].add(v));
+ if(heroId===9){assert(JSON.parse(cast).some(o=>o.offset>=370),"shout must have a delayed echo");assert(JSON.parse(ult).some(o=>o.offset>=610),"ultimate longer echo");}
+}
+for(const sounds of friendActions)assert.equal(sounds.size,3);
+clock+=2;const friendFlood=osc.length+noise.length;
+for(let i=0;i<500;i++)run("GameEvents.emit('weapon:cast',{hero:9,kind:'chapaEcho'});GameEvents.emit('player:ultimate',{hero:9});soundtrack.playSfx('chapaEcho')");
+assert(osc.length+noise.length-friendFlood<=24);
+clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const muteFriends=osc.length+noise.length;
+run("GameEvents.emit('weapon:cast',{hero:9,kind:'chapaEcho'});GameEvents.emit('player:ultimate',{hero:9});soundtrack.playSfx('chapaEcho')");
+assert.equal(osc.length+noise.length,muteFriends);assert.equal(randCalls,0);assert.equal(buffers,1);
+console.log("Test1 friends: 21 distinct cast/hit/dash/hurt/ultimate/pulse/footstep cues, fictional echo shout, capped/muted/RNG-free PASS");
+
+// Silk volley: separate gritty release and sticky landing; one cast for the
+// circular volley, many impacts rate-limited through the existing voice budget.
+clock+=2;run("gameSettings.sfx=true;soundtrack.resume();enemies=[]");
+const webSignals=[
+ cueShape("GameEvents.emit('weapon:cast',{kind:'leinadWeb',hero:8})"),
+ cueShape("soundtrack.playSfx('leinadWeb')"),
+ cueShape("GameEvents.emit('weapon:cast',{kind:'leinadClaw',hero:8})"),
+ cueShape("soundtrack.playSfx('leinadClaw')"),
+ cueShape("GameEvents.emit('weapon:cast',{kind:'poison',hero:8})")
+];
+assert.equal(new Set(webSignals).size,5);
+assert.equal(cueShape("GameEvents.emit('weapon:cast',{hero:8})"),webSignals[2],"legacy fallback claw remains available; radial web emits explicit kind");
+clock+=2;const webFlood=osc.length+noise.length;
+run("GameEvents.emit('weapon:cast',{kind:'leinadWeb',hero:8});for(let i=0;i<1000;i++)soundtrack.playSfx('leinadWeb')");
+assert(osc.length+noise.length-webFlood<=24);
+clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const webMute=osc.length+noise.length;
+run("GameEvents.emit('weapon:cast',{kind:'leinadWeb',hero:8});soundtrack.playSfx('leinadWeb')");
+assert.equal(osc.length+noise.length,webMute);assert.equal(randCalls,0);assert.equal(buffers,1);
+console.log("Leinad radial silk: separate cast/impact, explicit routing, no claw/poison alias, flood bounded, mute/RNG-free PASS");

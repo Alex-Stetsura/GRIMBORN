@@ -26,6 +26,27 @@ function castCue(kind,target,animate=true,options={}){
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 function shoot(e,fire=false){
+if(!fire&&hero===7){
+ // Both hands really launch a projectile, sharing one attack budget.
+ const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti;
+ for(let i=0;i<count;i++)for(const hand of [-1,1]){
+  const offset={x:p.x-Math.sin(angle)*hand*8,y:p.y+Math.cos(angle)*hand*8};
+  const origin=LocationGeometry.blocked(map,offset.x,offset.y,1)?p:offset;
+  const a=aimAngle(e,origin)+(i-(count-1)/2)*.17;
+  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,life:1.4,damage:p.damage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
+ }
+ castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
+}
+if(!fire&&(hero===8||hero===9)){
+ const angle=aimAngle(e),radius=p.range,kind=hero===8?"leinadClaw":"chapaEcho",halfArc=hero===8?1.12:Math.PI;
+ for(const target of enemies.slice()){
+  if(target.dead||ghostPhased(target)||dist(p,target)>radius)continue;
+  const a=Math.atan2(target.y-p.y,target.x-p.x)-angle;
+  if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>halfArc||LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))continue;
+  hit(target,p.damage*(hero===8?1:.86)*(target.big?.90:1),kind);
+ }
+ castCue(kind,e,true,{baseKind:kind,angle,radius});return;
+}
 if(isMeleeHero(hero)&&!fire){
  const angle=aimAngle(e),radius=hero===0?124:p.range,halfArc=hero===4?1.12:hero===5?1.50:1.31;
  const frenzy=hero===4?1+(.25+(p.frenzyBonus||0))*clamp(1-p.hp/p.max,0,1):1;
@@ -264,9 +285,27 @@ registerWeapon("voidBeam",{
   p.voidBeamCD=Math.max(2.15,3.65-r*.23);
  }
 });
+// Leinad's second native attack: one radial burst from the rear abdomen.
+// No upgrade slot or extra RNG; each enemy can be struck once per burst.
+const LEINAD_WEB=Object.freeze({cooldown:2.5,radius:160,trigger:164,speed:210,count:8,slow:.75,slowSeconds:1.10});
+function shootLeinadWeb(){
+ if(hero!==8||state!=="play"||(p.leinadWebCD||0)>0)return false;
+ const target=enemies.find(e=>!e.dead&&!ghostPhased(e)&&!(e.immortalBy&&!e.immortalBy.dead)&&dist(p,e)<=LEINAD_WEB.trigger&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0));
+ if(!target)return false;
+ const heading=Math.atan2(p.dy??0,p.dx??1),dx=-Math.cos(heading)*12,dy=-Math.sin(heading)*12;
+ const obstacle=LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,1),f=obstacle?Math.max(0,obstacle.t-.002):1;
+ const origin={x:p.x+dx*f,y:p.y+dy*f},webHits=new Set();
+ for(let i=0;i<LEINAD_WEB.count;i++){
+  const a=heading+i*Math.PI*2/LEINAD_WEB.count;
+  addShot({x:origin.x,y:origin.y,originX:origin.x,originY:origin.y,vx:Math.cos(a)*LEINAD_WEB.speed,vy:Math.sin(a)*LEINAD_WEB.speed,life:LEINAD_WEB.radius/LEINAD_WEB.speed,damage:p.damage*.38,pierce:1,hitTargets:[],webHits,webIndex:i,kind:"leinadWeb",castKind:"leinadWeb",evolution:false});
+ }
+ p.leinadWebCD=LEINAD_WEB.cooldown;
+ castCue("leinadWeb",target,false,{baseKind:"leinadWeb",origin,angle:heading,radius:LEINAD_WEB.radius,evolution:false});return true;
+}
 function updateWeapons(dt){
 
 p.cool-=dt;
+if(hero===8){p.leinadWebCD=Math.max(0,(p.leinadWebCD||0)-dt);shootLeinadWeb();}
 p.fireCD-=dt;
 p.boltCD-=dt;
 // Cooldowns for active weapon definitions, in original order.
