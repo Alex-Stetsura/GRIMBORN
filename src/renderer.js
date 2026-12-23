@@ -40,7 +40,8 @@ function bossSpecialShape(e,alpha,impact=false){
   c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
-  if(kind==="bones"){
+  if(e.finalGuardian){drawGuardianHazard(q,kind,col,f);}
+  else if(kind==="bones"){
    // Ivory blades erupt from the ground, black roots remain inside the ring.
    for(let j=-1;j<=1;j++){const x=q.x+j*8,y=q.y+Math.abs(j)*4,h=(14+10*(1-Math.abs(j)))*Math.sin(Math.PI*(.17+.75*f));c.fillStyle="#3b2b21";c.beginPath();c.moveTo(x-6,y+5);c.lineTo(x+7,y+5);c.lineTo(x+2,y-h);c.closePath();c.fill();c.fillStyle="#e9dcc0";c.beginPath();c.moveTo(x-4,y);c.lineTo(x+4,y);c.lineTo(x+1,y-h);c.closePath();c.fill();}
   }else if(kind==="spirits"){
@@ -794,6 +795,7 @@ drawRandomEncounter();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
 if(morbiusFight)drawMorbiusArena();
+drawRelicVisuals();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
@@ -840,7 +842,8 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
+if(e.finalGuardian)drawFinalGuardian(e,x,y);
+else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
@@ -848,17 +851,17 @@ drawEncounterEnemy(e,x,y);
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
 if(e.type===5)glow(x,y-14,22,"#ff9b48");
 if(e.type===6)glow(x,y-15,28,"#8c79e8");
-if(e.big&&!e.morbiusBoss)glow(x,y-30,55,"#ff3535");
+if(e.big&&!e.morbiusBoss&&!e.finalGuardian)glow(x,y-30,55,"#ff3535");
 if(e.frozen>0)drawFrozenArmor(e,x,y);
 if(e.big&&!e.morbiusBoss){
- const phase=e.phase||1,col=dangerColor(e);
- if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95);c.restore();}
+ const phase=e.phase||1,col=dangerColor(e),labelLift=e.finalGuardian?20:0;
+ if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104-labelLift,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95-labelLift);c.restore();}
  if(e.specialActive>0){const progress=clamp(e.specialElapsed/(e.specialDuration||1),0,1);c.save();c.globalAlpha=Math.min(.7,e.attackAnim*2);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(x,y-12,16+progress*27,6+progress*9,0,0,Math.PI*2);c.stroke();c.restore();}
- for(let j=0;j<3;j++){rect(x-24+j*17,y-89,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89,15,3,col);}
+ for(let j=0;j<3;j++){rect(x-24+j*17,y-89-labelLift,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89-labelLift,15,3,col);}
 }
 if(e.hp<e.max&&!e.morbiusBoss){
-rect(x-10,y-(e.big?84:34),20,2,"#361e29");
-rect(x-10,y-(e.big?84:34),
+rect(x-10,y-(e.finalGuardian?104:e.big?84:34),20,2,"#361e29");
+rect(x-10,y-(e.finalGuardian?104:e.big?84:34),
 20*e.hp/e.max,2,"#e9534e");
 }
 }

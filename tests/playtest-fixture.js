@@ -70,8 +70,10 @@ if(window.__qaStore instanceof Map){
    }
   },
   synergy(id,weapon){
-   this.weapon(id,weapon);
    const alias={lightning:"bolt",multishot:"multi",evoFire:"fire",evoBolt:"bolt",evoBlades:"blades",evoMulti:"multi"};
+   const evolutionEntry=Object.entries(weaponSynergies).find(([key,evo])=>evo.flag===weapon);
+   const preview=evolutionEntry?.[0]||({evoFire:"fire",evoBolt:"lightning",evoBlades:"blades",evoMulti:"multishot"}[weapon])||weapon;
+   this.weapon(id,preview);
    const entry=Object.entries(weaponSynergies).find(([key,evo])=>key===weapon||evo.flag===weapon);
    if(entry){const [key,evo]=entry;p[key]=weaponDefinitions.get(key).maxLevel??5;p[evo.passive]=evo.rank;p[evo.flag]=false;}
    else {const key=alias[weapon]||weapon;
@@ -96,6 +98,14 @@ if(window.__qaStore instanceof Map){
   boss(id,wave,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;
    bossSpawnCount=wave-1;spawn(true);boss.x=p.x+105;boss.y=p.y;this.phase(phase);
+  },
+  guardian(id,phase){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=1800;time=179.98;
+   update(.03);if(guardianRun.enemy){boss=guardianRun.enemy;Object.assign(boss,LocationGeometry.free(map,p.x+100,p.y,24));this.phase(phase);}
+  },
+  guardianVictory(id){
+   this.guardian(id,1);p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
+   setTimeout(()=>{if(sceneSerial===token&&state==="play"&&e&&!e.dead){hit(e,1e9,"normal");completeGuardianVictory();}},750);
   },
   cursedGift(id,wave){
    this.boss(id,wave,1);p.cool=999;const token=sceneSerial,e=boss;

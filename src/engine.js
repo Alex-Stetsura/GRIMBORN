@@ -8,9 +8,9 @@ const currentMinute=Math.floor(time/60);
 if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
 const goldPerRun=[100,150,200][level]||100;
-gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*dt/1800;
+gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*Math.max(0,Math.min(dt,1800-(time-dt)))/1800;
 if(time>=600)award(9);
-if(time>=1800){finish(true);return;}
+if(completeGuardianVictory())return;
 
 updatePlayer(dt);
 atlasTravel();
@@ -18,7 +18,7 @@ spawnCD-=dt;
 const bp=balanceProfile();
 if(!morbiusFight&&spawnCD<=0&&enemies.length<Math.min(130,Math.floor(bp.capStart+time/bp.capRamp))){
 spawn();
-spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
+spawnCD=Math.max(time>=1800?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 }
 
 // The clock is independent of boss deaths. An isolated secret duel
@@ -26,14 +26,20 @@ spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 if(!morbiusFight){
  while(time>=nextBoss&&nextBoss<1800){spawn(true);nextBoss+=180;}
 }
+updateGuardianClock();updateRunRelic();
+if(completeGuardianVictory())return;
 updateHeroUltimate(dt);
+if(completeGuardianVictory())return;
 updateWeapons(dt);
+if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
+if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
 if(state!=="play")return;
 updatePlayerShots(dt);
+if(completeGuardianVictory())return;
 
 if(state!=="play")return;
 
@@ -74,6 +80,7 @@ gems=gems.filter(g=>!g.used&&dist(p,g)<900);
 
 if(gems.length>350)gems.shift();
 
+relicLethalSave();
 if(p.hp<=0){if(hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);}else{finish(false);return;}}
 
 if(p.xp>=p.need){
@@ -101,10 +108,10 @@ $("timer").textContent=clock(time);
 // All bosses are represented, even when off-screen. A compact, short
 // label leaves room for the playfield on narrow phones.
 const bossHud=activeBosses().map(e=>
- "☠ "+(e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
+ "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?" ⚠":"")
-).concat(encounterStatus()?[encounterStatus()]:[]).join("\n");
+).concat(encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";

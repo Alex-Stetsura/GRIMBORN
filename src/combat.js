@@ -98,7 +98,7 @@ if(e.big){
  refreshBossPointer();
  if(!save.forest){save.forest=true;toast("✦ ОТКРЫТЫ ЗАБЫТЫЕ РУИНЫ");}
  store();
- toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+" · СЛЕДУЮЩИЙ В "+clock(nextBoss));
+ if(!e.finalGuardian)toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));
 }
 GameEvents.emit("enemy:death",e);
 }

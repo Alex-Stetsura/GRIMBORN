@@ -58,3 +58,5 @@ clock+=1.2;run('soundtrack.resume()');before=osc.length;run('soundtrack.playSfx(
 console.log('Audio: 19 distinct casts, 22 distinct impacts, 8 distinct species attack/death/confirmed-damage signatures, 15 cast/impact evolutions, 4 projectile source signatures, boss cues, footsteps for 4 heroes, reusable noise, bounded voice load, independent mute/volume, pause/resume, no RNG use: PASS');
 
 const ultimateStarts=new Set(),ultimateSteps=new Set();for(let i=0;i<4;i++){ultimateStarts.add(cueShape("GameEvents.emit('player:ultimate',{hero:"+i+"})"));ultimateSteps.add(cueShape("GameEvents.emit('player:ultimate-step',{hero:"+i+",stage:'impact'})"));}assert.equal(ultimateStarts.size,4);assert.equal(ultimateSteps.size,4);console.log("Four unique ultimate start and step sound signatures PASS");
+
+const guardians=new Set();for(let i=0;i<3;i++)guardians.add(cueShape("GameEvents.emit('boss:warn',{finalGuardian:true,guardianMap:"+i+",type:0,phase:1,x:0,y:0})"));assert.equal(guardians.size,3);console.log("Three unique guardian warning sounds PASS");

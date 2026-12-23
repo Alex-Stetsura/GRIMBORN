@@ -15,7 +15,7 @@ const BOSS_GIFT_LIMIT=2;
 function resetBossGifts(){bossSouls.length=0;activeBossGifts.clear();pendingBossSoul=null;}
 function bossGiftCount(){let count=0;for(const n of activeBossGifts.values())count+=n;return count;}
 function dropBossSoul(e){
- if(!e.big||e.cursedSoulDropped||state!=="play")return;
+ if(!e.big||e.finalGuardian||e.cursedSoulDropped||state!=="play")return;
  e.cursedSoulDropped=true;
  const type=e.morbiusBoss?7:(BossGiftDefinitions[e.type]?e.type:4);
  const def=BossGiftDefinitions[type];

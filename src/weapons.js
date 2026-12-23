@@ -91,9 +91,38 @@ const weaponSynergies={
  boneShield:{flag:"evoBoneShield",passive:"wardRank",rank:2,name:"Цитадель костей",description:"Щит дольше защищает, поглощает пять снарядов и отвечает костяными осколками"},
  voidBeam:{flag:"evoVoidBeam",passive:"shadowStep",rank:3,name:"Разлом бездны",description:"Два пересекающихся широких луча поражают больше целей"}
 };
-function isWeaponEvolved(id){return !!(weaponSynergies[id]&&p[weaponSynergies[id].flag]);}
-function canEvolveWeapon(id){const evo=weaponSynergies[id],def=weaponDefinitions.get(id);return !!(evo&&def&&!p[evo.flag]&&p[id]>=(def.maxLevel??5)&&p[evo.passive]>=evo.rank);}
-function evolveRunWeapon(id){if(!canEvolveWeapon(id))return false;p[weaponSynergies[id].flag]=true;return true;}
+// Four original evolutions remain prerequisites based on ordinary stats.
+// All fifteen share one per-player, run-only ledger.
+const MAX_RUN_EVOLUTIONS=5;
+const LegacyWeaponSynergies=Object.freeze({
+ fire:{flag:"evoFire",max:5,stat:"critPower",rank:2.5,name:"Адское пламя",description:"Огненные сферы взрываются сильнее и наносят больше урона"},
+ bolt:{flag:"evoBolt",max:6,stat:"range",rank:265,name:"Грозовой разряд",description:"Молния поражает больше целей и прыгает дальше"},
+ blades:{flag:"evoBlades",max:7,stat:"armor",rank:.14,name:"Клинки жнеца",description:"Клинки расширяют орбиту и наносят больше урона"},
+ multi:{flag:"evoMulti",max:6,stat:"projectileSpeed",rank:224,heroRestricted:0,name:"Тайная очередь",description:"Снаряды наносят больше урона и пробивают дополнительную цель"}
+});
+const allRunSynergies=Object.freeze({...LegacyWeaponSynergies,...weaponSynergies});
+const evolutionLedgers=new WeakMap();
+function initializeEvolutionSlots(player){
+ if(evolutionLedgers.has(player))return;
+ const claimed=new Set();evolutionLedgers.set(player,claimed);
+ for(const [id,d] of Object.entries(allRunSynergies)){
+  // True is monotonic for this run, including old/QA flag writes. An
+  // equipped synergy can't be un-evolved to buy a sixth. Fresh players get
+  // an entirely new ledger, so teammates have independent slots.
+  Object.defineProperty(player,d.flag,{enumerable:true,configurable:false,get:()=>claimed.has(id),
+   set:val=>{if(val===true&&(claimed.has(id)||claimed.size<MAX_RUN_EVOLUTIONS))claimed.add(id);}});
+ }
+}
+function evolutionCount(player=p){return evolutionLedgers.get(player)?.size??Object.values(allRunSynergies).filter(e=>player[e.flag]).length;}
+function isWeaponEvolved(id,player=p){return !!(allRunSynergies[id]&&player[allRunSynergies[id].flag]);}
+function canEvolveWeapon(id,player=p,heroId=hero){
+ const evo=allRunSynergies[id];if(!evo||player[evo.flag]||evolutionCount(player)>=MAX_RUN_EVOLUTIONS)return false;
+ const legacy=LegacyWeaponSynergies[id];
+ if(legacy)return legacy.heroRestricted!==heroId&&player[id]>=legacy.max&&player[legacy.stat]>=legacy.rank;
+ const def=weaponDefinitions.get(id);
+ return !!(def&&player[id]>=(def.maxLevel??5)&&player[evo.passive]>=evo.rank);
+}
+function evolveRunWeapon(id,player=p,heroId=hero){if(!canEvolveWeapon(id,player,heroId))return false;player[allRunSynergies[id].flag]=true;return isWeaponEvolved(id,player);}
 const runPassiveDefinitions=[
  {id:"ritualRank",name:"Ритм ритуала",max:4,description:"−5% перезарядки дополнительных оружий за уровень",status:n=>"−"+(n*5)+"%"},
  {id:"giantRank",name:"Убийца великанов",max:4,description:"+8% урона по боссам за уровень",status:n=>"+"+(n*8)+"%"},
@@ -110,7 +139,7 @@ function initializeRegisteredWeapons(player){
   if(!(id+"CD" in player))player[id+"CD"]=0;
  }
  for(const def of runPassiveDefinitions)player[def.id]=0;
- for(const evo of Object.values(weaponSynergies))player[evo.flag]=false;
+ initializeEvolutionSlots(player);
  player.wardCD=0;player.boneWard=0;player.boneCharges=0;player.boneRadius=0;
  weaponZones.length=0;
 }

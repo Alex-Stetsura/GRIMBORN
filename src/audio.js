@@ -382,6 +382,13 @@ const soundtrack = (() => {
   if(!e)return;const id=species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
   const now=beginCue("boss:"+event,event==="warn"?.20:.13,2);if(now===null)return;
   const gain=Math.max(.35,sceneGain(e));
+  if(e.finalGuardian){
+   const biome=e.guardianMap||0,weight=gain*(.88+phase*.06),warn=event==="warn";
+   if(biome===0){sweep(now,72,178,"triangle",.19*weight,.42,750,2);hiss(now+.08,.28*weight,680,.12,"lowpass",2);sweep(now+.18,warn?133:400,warn?560:110,"sine",.12*weight,.23,1200,2);}
+   else if(biome===1){sweep(now,1350,warn?2600:450,"triangle",.13*weight,.30,4200,2);sweep(now+.10,210,65,"sawtooth",.17*weight,.31,900,2);}
+   else{sweep(now,64,warn?250:29,"sawtooth",.24*weight,.43,640,2);hiss(now+.03,.35*weight,1100,.22,"lowpass",2);sweep(now+.16,340,warn?850:75,"triangle",.15*weight,.30,1300,2);}
+   return;
+  }
   if(event==="spawn"||event==="phase"){
    signature(now,speciesVoice[id],gain*1.1,.75+phase*.10,2);
    sweep(now+.12,78+phase*13,174+phase*47,"sawtooth",.12*gain,.29,980,2);
@@ -477,6 +484,11 @@ const soundtrack = (() => {
  GameEvents.on("player:hurt",v=>heroCue(v,"hurt"));
  GameEvents.on("player:ultimate",v=>heroCue(v,"ultimate"));
  GameEvents.on("player:ultimate-step",ultimateStep);
+ GameEvents.on("relic:activation",v=>{const now=beginCue("relic:"+v.id,.18,true);if(now===null)return;
+  if(v.id==="ancientHeart"){sweep(now,290,730,"sine",.14,.42,1900,true);}
+  else if(v.id==="fallenSeal"){sweep(now,600,92,"triangle",.16,.22,1800,true);}
+  else{sweep(now,92,42,"sawtooth",.18,.27,900,true);hiss(now+.04,.20,1600,.12,"lowpass",true);}
+ });
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));

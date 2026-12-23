@@ -34,7 +34,7 @@ function main(){
 state="menu";
 Atlas.reset();
 enemies=[];clearProjectiles();gems=[];clearEffects();
-resetBossEncounter();resetBossGifts();bossSpawnCount=0;altar=null;
+resetBossEncounter();resetBossGifts();resetGuardians();bossSpawnCount=0;altar=null;
 p={x:0,y:0,inv:0};
 
 const heroInfo=[
@@ -82,12 +82,13 @@ panel(`
  <div class="title-nav-label">ТВОЙ ПУТЬ · СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="title-secondary">
   <button onclick="characterProgression()"><b>✦ Прокачка персонажей</b><small>Постоянные навыки</small></button>
+  <button onclick="openRelics()"><b>♛ Реликвии</b><small>${save.equippedRelic?RelicDefinitions[save.equippedRelic].name:"Не экипированы"}</small></button>
   <button onclick="shop()"><b>⚒ Магазин</b><small>Предметы и усиления</small></button>
   <button onclick="book()"><b>♜ Достижения</b><small>${save.awards.length}/10 трофеев</small></button>
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
  </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.4 · TEST2</div>
+ <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.5 · TEST2</div>
 </div>
 `);
 }
@@ -161,7 +162,7 @@ function atlasMarkers(active){
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
-  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:"#df7767",symbol:"✕",name:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:false});
+  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!e.finalGuardian});
   for(const s of bossSouls)points.push({x:s.x,y:s.y,color:s.color,symbol:"♦",name:"Душа босса",track:false});
   // The blood trail remains a clue until the player reaches its vicinity.
   if(!morbiusEncounterDone&&!save.morbiusHero&&dist(p,morbiusPoint)<650)
@@ -415,14 +416,9 @@ let options=[
 ["Притяжение","+35 радиуса сбора опыта",()=>p.magnet+=35,p.magnet<300]
 ].filter(o=>o[3]!==false);
 
-if(p.fire>=5&&p.critPower>=2.5&&!p.evoFire)
-options.push(["Эволюция: Адское пламя","Огненные сферы взрываются сильнее и наносят больше урона",()=>p.evoFire=true]);
-if(p.bolt>=6&&p.range>=265&&!p.evoBolt)
-options.push(["Эволюция: Грозовой разряд","Молния поражает больше целей и прыгает дальше",()=>p.evoBolt=true]);
-if(p.blades>=7&&p.armor>=.14&&!p.evoBlades)
-options.push(["Эволюция: Клинки жнеца","Клинки расширяют орбиту и наносят больше урона",()=>p.evoBlades=true]);
-if(hero!==0&&p.multi>=6&&p.projectileSpeed>=224&&!p.evoMulti)
-options.push(["Эволюция: Тайная очередь","Снаряды наносят больше урона и пробивают дополнительную цель",()=>p.evoMulti=true]);
+for(const [id,evo] of Object.entries(LegacyWeaponSynergies)){
+ if(canEvolveWeapon(id))options.push(["Эволюция: "+evo.name,evo.description,()=>evolveRunWeapon(id),true,{category:"evolution",id}]);
+}
 
 for(const [id,def] of weaponDefinitions){
  if(def.upgrade && p[id]<(def.maxLevel??5))options.push([def.upgrade.name,def.upgrade.description,()=>p[id]++,true,{category:"weapon",id}]);
@@ -436,7 +432,7 @@ for(const def of runPassiveDefinitions){
 return options;
 }
 function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
- const pool=opts.slice(),choices=[];
+ const pool=opts.filter(o=>o[4]?.category!=="evolution"||canEvolveWeapon(o[4].id)),choices=[];
  const take=(predicate)=>{
   const matching=pool.filter(predicate);if(!matching.length)return false;
   const selected=matching[Math.floor(Math.random()*matching.length)];choices.push(selected);pool.splice(pool.indexOf(selected),1);return true;
@@ -458,11 +454,13 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
  }
  if(choices.length<3){
   const partner=[];
+  if(evolutionCount()<MAX_RUN_EVOLUTIONS){
   for(const [id,evo] of Object.entries(weaponSynergies))if(!p[evo.flag]&&p[id]>=3&&p[evo.passive]<evo.rank)partner.push({id:evo.passive,priority:p[id]>=5?2:1,rank:p[id]});
   if(!p.evoFire&&p.fire>=3&&p.critPower<2.5)partner.push({name:"Смертельный удар",priority:p.fire>=5?2:1,rank:p.fire});
   if(!p.evoBolt&&p.bolt>=3&&p.range<265)partner.push({name:"Охотничий инстинкт",priority:p.bolt>=6?2:1,rank:p.bolt});
   if(!p.evoBlades&&p.blades>=3&&p.armor<.14)partner.push({name:"Броня",priority:p.blades>=7?2:1,rank:p.blades});
   if(hero!==0&&!p.evoMulti&&p.multi>=3&&p.projectileSpeed<224)partner.push({name:"Ускоренные снаряды",priority:p.multi>=6?2:1,rank:p.multi});
+  }
   partner.sort((a,b)=>b.priority-a.priority||b.rank-a.rank);
   const defense=new Set(["Живучесть","Закалка","Регенерация","Броня","Страж рассвета","Шаг тени","Лёгкая поступь","Вампиризм"]);
   // Roughly a third of levels provide a survival option, another third explicitly
@@ -484,13 +482,14 @@ release();
 const choices=rollRunUpgradeChoices();
 window.selectSkill=i=>{
 if(state!=="upgrade"||!choices[i])return;
+if(choices[i][4]?.category==="evolution"&&!canEvolveWeapon(choices[i][4].id)){upgrade();return;}
 choices[i][2]();
 resume();
 };
 
 panel(`
 <h2>УРОВЕНЬ ${p.lv}</h2>
-<p>Выбери благословение</p>
+<p>Выбери благословение · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
 
 ${choices.map((o,i)=>`
 <button class="full" onclick="selectSkill(${i})">
@@ -500,27 +499,10 @@ ${o[0]}
 `);
 }
 
-function victory(){
-soundtrack.setMode("ambient");
-state="victory";
-release();
-
-panel(`
-<h2>БОСС ПОВЕРЖЕН!</h2>
-<p>🏆 ${diff[level][0]}</p>
-<p>Открыта карта «Проклятые руины»</p>
-<p class="gold">Добыча: ${Math.floor(gold)}</p>
-<button class="full start" onclick="resume()">
-∞ ПРОДОЛЖИТЬ
-</button>
-<button class="full" onclick="finish(true)">
-Забрать добычу
-</button>
-`);
-}
+function victory(){return completeGuardianVictory();}
 
 function finish(win){
-if(state==="over")return;
+if(state==="over"||win&&!guardianRun.defeated)return;
 cancelEncounterOnFinish();
 soundtrack.pause();
 
@@ -549,6 +531,7 @@ panel(`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
+${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
 ${win&&map===1&&level===2?`<p>Победа в Забытых руинах засчитана.</p>`:""}
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
 ${!win&&save.pendingSoul?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Начни забег, чтобы вернуться к месту гибели и забрать его.</p>`:""}
@@ -608,18 +591,18 @@ const passives=[
  ...runPassiveDefinitions.filter(def=>p[def.id]>0).map(def=>[def.name,def.status(p[def.id])+" · ур. "+p[def.id]])
 ];
 function comboInfo(w){
- const id=w[4],evo=weaponSynergies[id];if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":""}`;}
+ const id=w[4],evo=weaponSynergies[id];const capped=evolutionCount()>=MAX_RUN_EVOLUTIONS&&!w[2]?" · Лимит 5/5":"";if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":capped}`;}
  const old={fire:["Адское пламя",5,"Критический урон 2,5×",p.critPower>=2.5],bolt:["Грозовой разряд",6,"Дальность 265",p.range>=265],blades:["Клинки жнеца",7,"Броня 14%",p.armor>=.14],multi:["Тайная очередь",6,"Скорость снарядов 224",p.projectileSpeed>=224]}[id];
- return old?(w[2]?"★ "+old[0]:"Синергия: "+old[0]+" · оружие "+(w[1]||0)+"/"+old[1]+" + "+old[2]+(w[1]>=old[1]&&old[3]?" · Готово!":"")):"";
+ return old?(w[2]?"★ "+old[0]:"Синергия: "+old[0]+" · оружие "+(w[1]||0)+"/"+old[1]+" + "+old[2]+(canEvolveWeapon(id)?" · Готово!":capped)):"";
 }
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
-<div class="pause-build-section">ОРУЖИЕ</div>
+<div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
 <div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
-<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;
+<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${relicArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>

@@ -1,7 +1,7 @@
 // GRIMBORN | player
 function start(){
 GameEvents.emit("run:beforeStart");
-resetBossGifts();
+resetBossGifts();resetGuardians();
 soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
 if(save.pendingSoul)map=Number(save.pendingSoul.map)||0;
@@ -30,7 +30,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 applyClassRanks(p);
-initializeRegisteredWeapons(p);
+initializeRegisteredWeapons(p);initializeRunRelic(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;resetRandomEncounter();
 soulCache=save.pendingSoul?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
@@ -69,6 +69,7 @@ const sourceX=source?.sourceX??source?.x??p.x,sourceY=source?.sourceY??source?.y
 GameEvents.emit("player:hurt",{hero,sourceType,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:n*(1-p.armor)});
 if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sourceY,tx:p.x,ty:p.y,kind,big});
 particle(p.x,p.y,"#bc304b",12);
+relicLethalSave();
 }
 
 function dash(){

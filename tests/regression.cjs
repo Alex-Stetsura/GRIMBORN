@@ -43,7 +43,7 @@ function menuTest(app){
  get('dash').handlers.pointerdown({preventDefault(){}});assert(run('p.dash')>0);
  run('pause()');assert.equal(run('state'),'pause');run('resume()');assert.equal(run('state'),'play');
  run('openWorldMap()');assert.equal(run('state'),'play');run('pause();pauseTab("map")');assert.equal(run('state'),'pause');assert.match(get('panel').innerHTML,/КАРТА|Карта|ЛЕС ПРОКЛЯТЫХ|СЛЕД КРОВИ/);run('resume()');
- run('gold=100;finish(true)');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,877);assert.equal(save.customField,123);
+ run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,877);assert.equal(save.customField,123);
 }
 const snapshot='JSON.stringify({p,enemies:enemies.map(({bossKind,immortalBy,shieldTarget,...e})=>({...e,immortalBy:immortalBy?enemies.indexOf(immortalBy):null,shieldTarget:shieldTarget?enemies.indexOf(shieldTarget):null})),shots:shots.map(({hitTargets,...b})=>({...b,hitTargets:hitTargets.map(e=>enemies.indexOf(e))})),enemyShots,gems,poisonPools,time,kills,gold,save,spawnCD,nextBoss,state})';
 function trace(app,heroId){
@@ -240,7 +240,7 @@ console.log('Species-specific actual hits, projectile provenance/reset, cast ori
 // remain intact; future ones are earned only through a full successful run.
 const victories=load(root);
 victories.run('level=0;start();spawn(true);hit(boss,1e9,"normal");');assert(victories.run('!save.awards.includes(5)'));
-victories.run('time=1800;finish(true)');assert(victories.run('save.awards.includes(5)'));
+victories.run('time=1800;finish(true)');assert(victories.run('state==="play"&&!save.awards.includes(5)'));victories.run('spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');assert(victories.run('save.awards.includes(5)'));
 console.log('Full-run victory trophy (not boss kill) PASS');
 // A normal ghost fades before a brief, strictly bounded intangible window.
 // Direct attacks, targeting, projectiles, and status effects all respect it.
