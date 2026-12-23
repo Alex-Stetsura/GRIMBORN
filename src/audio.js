@@ -363,6 +363,8 @@ const soundtrack = (() => {
   const priority=event==="death"?2:event==="attack";
   const now=beginCue("mob:"+event+":"+id,event==="attack"?.19:event==="death"?.22:1.75,priority);if(now===null)return;
   if(event==="attack"){
+   if(id===1&&e.attackKind==="pursuit-warning"){sweep(now,270,920,"sine",.12*gain,.25,2300,true);hiss(now+.06,.10*gain,2200,.19,"highpass",true);return;}
+   if(id===1&&e.attackKind==="pursuit"){sweep(now,1250,180,"triangle",.16*gain,.25,3000,true);hiss(now,.13*gain,1400,.19,"lowpass",true);return;}
    signature(now,enemyAttack[id],gain*.90,1,true);
    // One distinct follow-on material accent for each enemy attack, even if it misses.
    if(id===0)sweep(now+.065,380,150,"square",.10*gain,.065,1900,true);

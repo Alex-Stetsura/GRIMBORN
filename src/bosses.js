@@ -99,8 +99,31 @@ function updateMartyrBoss(e,dt,n){
  if(e.attack<=0&&n<370)beginRecurringWarning(e);
 }
 
+// The enemy array is the sole source of truth for live bosses. Keep the
+// historical pointer as a convenience for mods and older game code.
+let suspendedRecurringBosses=[];
+function activeBosses(){return enemies.filter(e=>e.big&&!e.dead);}
+function refreshBossPointer(){
+ const live=activeBosses();boss=live.length?live[live.length-1]:null;
+ soundtrack.setMode(live.length?"boss":"ambient");
+}
+function resetBossEncounter(){suspendedRecurringBosses=[];boss=null;}
+function resumeRecurringBosses(){
+ const held=suspendedRecurringBosses;suspendedRecurringBosses=[];
+ // Restore the same boss objects/HP/phase without dragging old mobs into
+ // the arena or leaving bosses several screens behind the player.
+ for(let i=0;i<held.length;i++){
+  const e=held[i],a=i*Math.PI*2/Math.max(1,held.length)+Math.PI/4;
+  const r=enemySpawnDistance(a,true);
+  e.x=p.x+Math.cos(a)*r;e.y=p.y+Math.sin(a)*r;
+  e.warn=0;e.specialActive=0;e.attackAnim=0;e.lunge=0;e.attack=2.2;
+  e.shootWarn=0;e.shootCD=2.2;e.immortalBy=null;e.shieldTarget=null;e.pendingShield=e.type===6;
+  enemies.push(e);
+ }
+ spawnCD=.1;refreshBossPointer();
+}
 function startMorbiusEncounter(){
- if(morbiusFight||morbiusEncounterDone)return;morbiusFight=true;enemies=[];clearProjectiles();poisonPools=[];boss=null;
+ if(morbiusFight||morbiusEncounterDone)return;morbiusFight=true;suspendedRecurringBosses=activeBosses().filter(e=>!e.morbiusBoss);enemies=[];clearProjectiles();poisonPools=[];boss=null;
  const buildPower=1+Math.max(0,p.lv-1)*.035+Math.max(0,p.fire+p.bolt+p.blades+p.multi-4)*.07+(p.spear+p.poison+p.ice+p.gust+p.dragon)*.04+(p.evoFire?.12:0)+(p.evoBolt?.12:0)+(p.evoBlades?.12:0)+(p.evoMulti?.12:0);
  const base=(1900+p.damage*46+p.max*3.2)*diff[level][1]*buildPower;
  const e={x:morbiusPoint.x+38,y:morbiusPoint.y,hp:base,max:base,type:7,big:true,morbiusBoss:true,bossKind:"morbius",bossTitle:"МОРБИУС",wave:0,phase:1,speed:90,damage:(18+p.max*.025+p.damage*.08)*diff[level][2],dead:false,hit:0,bladeCD:0,mAttackCD:1.4,mWarn:0,mWarnMax:0,mAnim:0,mPattern:0,mMove:0,mNextPattern:0};

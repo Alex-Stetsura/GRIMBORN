@@ -6,6 +6,25 @@ if(window.__qaStore instanceof Map){
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
+  ghostPhase(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;spawn();const e=enemies.at(-1);
+   Object.assign(e,{type:1,big:false,x:p.x+65,y:p.y,hp:5000,max:5000,speed:0,damage:0,pursuitCD:999,ghostPhaseCD:.3});
+  },
+  pursuit(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;spawn();const e=enemies.at(-1),token=sceneSerial;
+   Object.assign(e,{type:1,big:false,x:p.x-100,y:p.y,hp:500,max:500,speed:72,damage:12,pursuitCD:0});
+   keys.KeyD=true;p.dx=1;p.dy=0;setTimeout(()=>{if(sceneSerial===token)release();},1600);
+  },
+  archers(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
+   for(let i=0;i<6;i++){spawn();const e=enemies.at(-1);Object.assign(e,{type:5,big:false,x:p.x+80,y:p.y,hp:500,max:500,speed:48,damage:2,shootCD:1.2+i*.18,shootWarn:0,archerCadence:.95+i*.04});}
+   for(let i=0;i<8;i++){spawn();const e=enemies.at(-1),a=i*Math.PI/4;Object.assign(e,{type:i%4,big:false,x:p.x+Math.cos(a)*110,y:p.y+Math.sin(a)*110,hp:200,max:200,speed:[48,72,57,43][i%4],damage:2});}
+  },
+  multiBoss(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;
+   time=179.98;update(.03);time=359.98;update(.03);
+   const live=activeBosses();live.forEach((e,i)=>{e.x=p.x+(i===0?-65:65);e.y=p.y+(i===0?35:-35);});
+  },
   mobs(id){
    this.run(id);
    spawnCD=99999;nextBoss=99999;p.hp=p.max=2000;p.need=1e8;
@@ -62,6 +81,15 @@ if(window.__qaStore instanceof Map){
   boss(id,wave,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;
    bossSpawnCount=wave-1;spawn(true);boss.x=p.x+105;boss.y=p.y;this.phase(phase);
+  },
+  cursedGift(id,wave){
+   this.boss(id,wave,1);p.cool=999;const token=sceneSerial,e=boss;
+   Object.assign(e,{x:p.x+75,y:p.y,speed:0,damage:0,attack:999,shootCD:999});
+   setTimeout(()=>{
+    if(token!==sceneSerial||state!=="play"||e.dead)return;
+    hit(e,1e9,"normal");
+    toast("ДУША БОССА · подойди, чтобы принять или отказаться");
+   },500);
   },
   morbius(id,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;morbiusEncounterDone=false;p.x=morbiusPoint.x;p.y=morbiusPoint.y;startMorbiusEncounter();this.phase(phase);

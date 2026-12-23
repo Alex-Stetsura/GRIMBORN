@@ -1,6 +1,7 @@
 // GRIMBORN | player
 function start(){
 GameEvents.emit("run:beforeStart");
+resetBossGifts();
 soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
 if(save.pendingSoul)map=Number(save.pendingSoul.map)||0;
@@ -32,14 +33,14 @@ initializeRegisteredWeapons(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;
 soulCache=save.pendingSoul?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
-spawnCD=0;nextBoss=180;boss=null;bossSpawnCount=0;
+spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
 $("portalEnter").classList.add("hidden");
 
 release();
 state="play";
 $("menu").classList.add("hidden");
-toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":map?"Проклятые руины":"Лес проклятых");
+toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Забытые руины","Пепельные пустоши"][map]||"Лес проклятых");
 $("ultimate").classList.toggle("hidden",!save.morbius);
 }
 
@@ -56,6 +57,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
  screenShake=Math.min(5,1+n*.08);
 }
 
+n*=p.curseIncoming||1;
 p.hp-=n*(1-p.armor);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
 const enemy=source?.type!==undefined?source:null;
@@ -70,7 +72,7 @@ particle(p.x,p.y,"#bc304b",12);
 
 function ultimate(){
  if(state!=="play"||!save.morbius||!p.ultimateReady)return;
- let count=0;for(const e of enemies){if(e.dead||dist(e,p)>235)continue;hit(e,p.damage*3.2,"morbius");if(!e.dead)e.frozen=Math.max(e.frozen||0,2.4);count++;}
+ let count=0;for(const e of enemies){if(e.dead||ghostPhased(e)||dist(e,p)>235)continue;hit(e,p.damage*3.2,"morbius");if(!e.dead)e.frozen=Math.max(e.frozen||0,2.4);count++;}
  GameEvents.emit("player:ultimate",{hero});
  p.ultimateReady=false;p.ultimateCharge=0;particle(p.x,p.y,"#d69cff",55);toast("МОРБИУС · ВОЛНА ПОРАЖАЕТ "+count+" ВРАГОВ");
 }
@@ -80,7 +82,7 @@ p.dash=Math.max(1.2,(p.classDashCD??3)-(p.shadowStep||0)*.25);
 p.inv=.32;
 p.burst=.17;
 GameEvents.emit("player:dash",{hero});
-particle(p.x,p.y,"#83cce4",12);
+particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#83cce4",12);
 }
 
 function updatePlayer(dt){
@@ -109,7 +111,7 @@ p.burst-=dt;
 if(p.burst>0){
 dx=p.dx*4;
 dy=p.dy*4;
-particle(p.x,p.y,"#75ccc6",1);
+particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
 p.x+=dx*p.speed*dt;

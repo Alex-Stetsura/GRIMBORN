@@ -24,7 +24,7 @@ function nearest(origin=p,used=[]){
 let best=null,range=p.range*p.range;
 
 for(let e of enemies){
-if(e.dead||used.includes(e))continue;
+if(e.dead||ghostPhased(e)||used.includes(e))continue;
 const dx=origin.x-e.x,dy=origin.y-e.y;
 let n=dx*dx+dy*dy;
 
@@ -37,7 +37,7 @@ return best;
 }
 
 function hit(e,damage,kind="normal",effect=null){
-if(e.dead)return;
+if(e.dead||ghostPhased(e))return;
 if(e.immortalBy&&!e.immortalBy.dead){
  e.shieldFlash=.14;
  return;
@@ -70,7 +70,7 @@ vx:0,vy:-24,life:.45
 
 if(e.hp<=0){
 e.dead=true;
-if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;boss=null;enemies=enemies.filter(o=>o!==e);clearEnemyShots();if(!save.awards.includes(4))save.awards.push(4);store();soundtrack.setMode("ambient");toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
+if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }
 if(e.type===6){
  for(const ally of enemies){
@@ -95,11 +95,10 @@ if(save.kills>=1000)award(2);
 
 if(e.big){
  p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().bossHeal);
- boss=null;
- soundtrack.setMode("ambient");
+ refreshBossPointer();
  if(!save.forest){save.forest=true;toast("✦ ОТКРЫТЫ ЗАБЫТЫЕ РУИНЫ");}
  store();
- toast("☠ БОСС ПОВЕРЖЕН · СЛЕДУЮЩАЯ УГРОЗА ЧЕРЕЗ 3 МИНУТЫ");
+ toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+" · СЛЕДУЮЩИЙ В "+clock(nextBoss));
 }
 GameEvents.emit("enemy:death",e);
 }
@@ -128,7 +127,7 @@ b.life-=dt;
 
 if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
 for(let e of grid.query(b.x,b.y,23)){
-if(e.dead)continue;
+if(e.dead||ghostPhased(e))continue;
 
 if(!b.hitTargets.includes(e)&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
@@ -136,7 +135,7 @@ particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="s
 weaponDefinitions.get(b.kind)?.onHit?.(b,e);
 if(b.kind==="ice"){
  e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
- if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
+ if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
 }
 if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution});
 if(b.kind==="spear"||b.kind==="bat"||b.kind==="arrow"){b.hitTargets.push(e);b.pierce--;if(b.pierce<=0)b.life=0;continue;}

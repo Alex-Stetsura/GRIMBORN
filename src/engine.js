@@ -22,10 +22,10 @@ spawn();
 spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 }
 
-if(time>=nextBoss&&!boss){
-spawn(true);
-// Never pile up several overdue waves immediately after a long boss fight.
-nextBoss=time+180;
+// The clock is independent of boss deaths. An isolated secret duel
+// defers scheduled waves, which resume immediately outside the arena.
+if(!morbiusFight){
+ while(time>=nextBoss&&nextBoss<1800){spawn(true);nextBoss+=180;}
 }
 updateWeapons(dt);
 if(state!=="play")return;
@@ -86,22 +86,25 @@ if(p.lv>=10)award(3);
 
 upgrade();
 }
+if(state==="play")updateBossSouls();
 
 $("stats").textContent=
 "LV "+p.lv+"  ♥ "+Math.ceil(p.hp)+
-"  ☠ "+kills+"  🪙 "+Math.floor(gold)+(portalMode?"  ⛧ ПОРТАЛ ×2":"");
+"  ☠ "+kills+"  🪙 "+Math.floor(gold)+(portalMode?"  ⛧ ПОРТАЛ ×2":"")+(bossGiftCount()?"  ✧ "+bossGiftCount():"");
 
 $("hp").style.width=clamp(p.hp/p.max*100,0,100)+"%";
 $("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
 
 $("timer").textContent=clock(time);
 
-$("boss").textContent=boss?(
- "☠ "+(boss.morbiusBoss?"МОРБИУС":boss.bossTitle||EnemyTypes.get(boss.type)?.bossName||"МУЧЕНИК")+
- (boss.wave&&!boss.morbiusBoss?" · ВОЛНА "+boss.wave:"")+
- " · ФАЗА "+(boss.phase||1)+" · "+Math.ceil(boss.hp/boss.max*100)+"%"+
- ((boss.warn>0||boss.mWarn>0)&&boss.specialName?" · "+boss.specialName:"")
-):"";
+// All bosses are represented, even when off-screen. A compact, short
+// label leaves room for the playfield on narrow phones.
+const bossHud=activeBosses().map(e=>
+ "☠ "+(e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
+ " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
+ ((e.warn>0||e.mWarn>0)&&e.specialName?" ⚠":"")
+).join("\n");
+if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
 $("ultimate").classList.toggle("hidden",!save.morbius);

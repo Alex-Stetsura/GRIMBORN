@@ -34,6 +34,7 @@ for(let type=0;type<8;type++){
  mobs.add(attack);death.add(deathCue);damage.add(damageCue);
 }
 assert.equal(mobs.size,8);assert.equal(death.size,8);assert.equal(damage.size,8);
+const ghostCues=['contact','pursuit-warning','pursuit'].map(kind=>cueShape(`GameEvents.emit('enemy:attack',{type:1,x:3,y:3,attackKind:'${kind}'})`));assert.equal(new Set(ghostCues).size,3,'ghost pursuit warning and dash sound different from ordinary attack');
 // Four evolution paths have extra audible signatures, including multishot and its primary-kind impacts.
 for(const kind of ['fire','lightning','blades','multishot','spear','poison','ice','gust','dragon','chakram','runeMine','hammer','vortex','boneShield','voidBeam']){
  const cast=cueShape(`GameEvents.emit('weapon:cast',{kind:'${kind}',hero:2,evolution:false})`);

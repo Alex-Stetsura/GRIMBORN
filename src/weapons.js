@@ -11,7 +11,7 @@ function aimAngle(target,origin=p){
 function autoTarget(origin=p,used=[],range=p.range){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
-  if(e.dead||used.includes(e))continue;
+  if(e.dead||ghostPhased(e)||used.includes(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
    if(n<blockedDist){blocked=e;blockedDist=n;}
@@ -29,7 +29,7 @@ function shoot(e,fire=false){
 if(hero===0&&!fire){
  const angle=aimAngle(e),radius=124,halfArc=1.31;
  const targets=enemies.filter(o=>{
-  if(o.dead)return false;
+  if(o.dead||ghostPhased(o))return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
   return distance<=radius&&Math.abs(delta)<=halfArc;
@@ -102,8 +102,8 @@ const runPassiveDefinitions=[
  {id:"execution",name:"Кровавая метка",max:4,description:"Добивает обычных врагов с остатком HP ≤2,5% за уровень; боссы не подвержены",status:n=>(n*2.5)+"% HP"},
  {id:"areaRank",name:"Кристалл эха",max:4,description:"+6% радиуса взрывов, облаков и зон за уровень",status:n=>"+"+(n*6)+"%"}
 ];
-function specialCooldown(seconds){return seconds*(1-(p.ritualRank||0)*.05);}
-function weaponRadius(radius){return radius*(1+(p.areaRank||0)*.06);}
+function specialCooldown(seconds){return seconds*(1-(p.ritualRank||0)*.05)*(p.curseCooldown||1);}
+function weaponRadius(radius){return radius*(1+(p.areaRank||0)*.06)*(p.curseArea||1);}
 function initializeRegisteredWeapons(player){
  for(const [id,def] of weaponDefinitions){
   if(!(id in player))player[id]=def.initialLevel||0;
@@ -123,7 +123,7 @@ registerWeapon("spear",{targetRequired:true,fire(target){
 }});
 registerWeapon("poison",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("poison");addShot({x:p.x,y:p.y,vx:Math.cos(a)*175,vy:Math.sin(a)*175,life:1.15,damage:p.damage*.48*(1+p.poison*.12),pierce:1,hitTargets:[],kind:"poison",evolution:evo});p.poisonCD=Math.max(1.7,4.2-p.poison*.3);castCue("poison",target,true,{evolution:evo});}});
 registerWeapon("ice",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("ice");addShot({x:p.x,y:p.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:1.35,damage:p.damage*.72*(1+p.ice*.12),pierce:1,hitTargets:[],kind:"ice",evolution:evo});p.iceCD=Math.max(1.4,3.8-p.ice*.28);castCue("ice",target,true,{evolution:evo});}});
-registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead)continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});e.x+=vx/n*(52+p.gust*8)*(evo?1.35:1);e.y+=vy/n*(52+p.gust*8)*(evo?1.35:1);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
+registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});e.x+=vx/n*(52+p.gust*8)*(evo?1.35:1);e.y+=vy/n*(52+p.gust*8)*(evo?1.35:1);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
 registerWeapon("dragon",{targetRequired:false,fire(){const dragonTarget=autoTarget();if(dragonTarget){const orbit=time*1.8,origin={x:p.x+Math.cos(orbit)*35,y:p.y+Math.sin(orbit)*25};const a=aimAngle(dragonTarget,origin),evo=isWeaponEvolved("dragon");for(const offset of evo?[-.10,.10]:[0]){const angle=a+offset;addShot({x:origin.x,y:origin.y,vx:Math.cos(angle)*210,vy:Math.sin(angle)*210,life:1.5,damage:p.damage*.65*(1+p.dragon*.18)*(evo?1.12:1),pierce:evo?2:1,hitTargets:[],kind:"dragon",evolution:evo});}p.dragonCD=Math.max(.8,2.8-p.dragon*.22);castCue("dragon",dragonTarget,false,{origin,angle:a,evolution:evo});}}});
 // Expanded arsenal. Separate active zones are bounded and reset when a run starts.
 const weaponZones=[];
@@ -142,7 +142,7 @@ function updateWeaponZones(dt){
   z.life-=dt;z.arm=Math.max(0,z.arm-dt);
   if(z.kind==="runeMine"){
    if(z.life<=0)continue;
-   if(z.arm<=0&&enemies.some(e=>!e.dead&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius*.76)){
+   if(z.arm<=0&&enemies.some(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius*.76)){
     zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);continue;
    }
   }else if(z.kind==="hammer"&&z.arm<=0){
@@ -196,7 +196,7 @@ registerWeapon("hammer",{
 });
 function vortexPulse(x,y,radius,damage,force,evo){
  for(const e of enemies.slice()){
-  if(e.dead)continue;const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d>radius)continue;
+  if(e.dead||ghostPhased(e))continue;const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d>radius)continue;
   hit(e,damage,"vortex",{evolution:evo});
   if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);e.x+=dx/d*move;e.y+=dy/d*move;}
  }
@@ -225,7 +225,7 @@ registerWeapon("voidBeam",{
  fire(target){const r=p.voidBeam,a=aimAngle(target),evo=isWeaponEvolved("voidBeam"),reach=p.range+35+(evo?40:0),width=weaponRadius((11+r*2)*(evo?1.2:1)),used=new Set();
   for(const offset of evo?[-.095,.095]:[0]){
    const angle=a+offset,vx=Math.cos(angle),vy=Math.sin(angle),targets=[];
-   for(const e of enemies){if(e.dead||used.has(e))continue;const dx=e.x-p.x,dy=e.y-p.y,along=dx*vx+dy*vy,across=Math.abs(dx*vy-dy*vx);if(along>=0&&along<=reach&&across<=width+(e.big?12:5))targets.push([e,along]);}
+   for(const e of enemies){if(e.dead||ghostPhased(e)||used.has(e))continue;const dx=e.x-p.x,dy=e.y-p.y,along=dx*vx+dy*vy,across=Math.abs(dx*vy-dy*vx);if(along>=0&&along<=reach&&across<=width+(e.big?12:5))targets.push([e,along]);}
    targets.sort((a,b)=>a[1]-b[1]);for(const [e] of targets.slice(0,3+r)){used.add(e);hit(e,p.damage*(.78+r*.18)*(evo?1.08:1),"voidBeam",{evolution:evo});}
    castCue("voidBeam",target,offset<=0,{angle,radius:reach,evolution:evo});
   }
@@ -264,6 +264,7 @@ for(const [id,def] of weaponDefinitions){
 updateWeaponZones(dt);
 }
 function updateBladeHits(e,size){
+if(ghostPhased(e))return;
 if(e.bladeCD<=0){
 for(let i=0;i<p.blades;i++){
 let a=time*3+i*Math.PI*2/p.blades;

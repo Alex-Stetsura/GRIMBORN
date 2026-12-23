@@ -196,6 +196,31 @@ assert(spawnViewport.run('enemies.every(e=>Math.abs(e.x-p.x)>=W/2+(e.big?85:65)-
 }
 
 console.log('Offscreen ray-spawn margin in four viewports, recycling no rewards or dangling shields PASS');
+const pursuit=load(root);
+pursuit.run('hero=2;level=0;start();p.x=0;p.y=0;p.dx=1;p.dy=0;mx=1;my=0;let ghost={x:-120,y:0,type:1,speed:72,damage:12,pursuitCD:0,shootCD:1.5,dead:false,big:false};enemies=[ghost];EnemyTypes.get(1).move(ghost,.01,120,1,0);let lockX=ghost.pursuitTX,lockY=ghost.pursuitTY,priorHP=p.hp');
+assert(pursuit.run('ghost.pursuitWarn===.68&&ghost.x===-120&&ghost.pursuitTX>0&&ghost.speed===72'));
+pursuit.run('p.y=80;EnemyTypes.get(1).move(ghost,.68,120,1,0);EnemyTypes.get(1).move(ghost,.52,120,1,0)');
+assert(pursuit.run('ghost.pursuitDash===0&&Math.abs(ghost.x-lockX)<1e-8&&Math.abs(ghost.y-lockY)<1e-8&&p.hp===priorHP&&ghost.pursuitCD>5&&ghost.speed===72'));
+pursuit.run('p.y=0;p.inv=0;ghost.x=-120;ghost.y=0;ghost.pursuitCD=0;EnemyTypes.get(1).move(ghost,.01,120,1,0);EnemyTypes.get(1).move(ghost,.68,120,1,0);EnemyTypes.get(1).move(ghost,.52,120,1,0)');
+assert(pursuit.run('p.hp<priorHP&&ghost.pursuitHit&&ghost.attackKind==="pursuit"'));
+// Running straight ahead must not defeat the attack merely because the player
+// is the fastest class. The same telegraph is avoidable by changing direction.
+pursuit.run('hero=2;start();p.x=0;p.y=0;p.dx=1;p.dy=0;mx=1;my=0;let runnerGhost={x:-95,y:0,type:1,speed:72,damage:12,pursuitCD:0,shootCD:1.5,dead:false,big:false};enemies=[runnerGhost];let runnerHP=p.hp;EnemyTypes.get(1).move(runnerGhost,.01,95,1,0);for(let i=0;i<32&&(runnerGhost.pursuitWarn>0||runnerGhost.pursuitDash>0);i++){p.x+=p.speed*.04;EnemyTypes.get(1).move(runnerGhost,.04,Math.abs(p.x-runnerGhost.x),1,0)}');
+assert(pursuit.run('runnerGhost.pursuitHit&&p.hp<runnerHP&&runnerGhost.speed===72'));
+
+pursuit.run('let bigGhost={x:-120,y:0,type:1,speed:67,damage:12,pursuitCD:0,big:true,dead:false};EnemyTypes.get(1).move(bigGhost,.1,120,1,0)');
+assert(pursuit.run('bigGhost.pursuitWarn===undefined&&Math.abs(bigGhost.x+113.3)<1e-6'));
+pursuit.run('let first={type:1,big:false,dead:false,pursuitWarn:.5},second={type:1,big:false,dead:false,pursuitDash:.2},third={x:-120,y:0,type:1,speed:72,damage:12,pursuitCD:0,dead:false,big:false};enemies=[first,second,third];EnemyTypes.get(1).move(third,.01,120,1,0)');
+assert(pursuit.run('!third.pursuitWarn&&third.x>-120'));
+console.log('Ghost pursuit limited, telegraph locked, sidestep safe and swept hit confirmed; boss base movement unchanged PASS');
+const healTuning=load(root);
+healTuning.run('start();let previousRegen=p.regen;getRunUpgradeOptions().find(o=>o[0]==="Регенерация")[2]()');
+assert(healTuning.run('Math.abs(p.regen-previousRegen-.22)<1e-8'));
+healTuning.run('p.regen=2.5');
+assert(healTuning.run('!getRunUpgradeOptions().some(o=>o[0]==="Регенерация")'));
+console.log('Run regeneration rank increment and cap reflect balance profile PASS');
+
+
 
 const effects=load(root);
 effects.run('start();let hurts=[],impacts=[],casts=[];GameEvents.on("player:hurt",ev=>hurts.push(ev));GameEvents.on("enemy:impact",ev=>impacts.push(ev));GameEvents.on("weapon:cast",ev=>casts.push(ev));let m={type:3,x:p.x+5,y:p.y+2,big:false,attackKind:"contact"};p.inv=0;takeDamage(8,m);takeDamage(8,m);');
@@ -217,3 +242,124 @@ const victories=load(root);
 victories.run('level=0;start();spawn(true);hit(boss,1e9,"normal");');assert(victories.run('!save.awards.includes(5)'));
 victories.run('time=1800;finish(true)');assert(victories.run('save.awards.includes(5)'));
 console.log('Full-run victory trophy (not boss kill) PASS');
+// A normal ghost fades before a brief, strictly bounded intangible window.
+// Direct attacks, targeting, projectiles, and status effects all respect it.
+const intangible=load(root);
+intangible.run('start();p.crit=0;let shade={x:p.x+40,y:p.y,type:1,big:false,dead:false,hp:100,max:100,speed:72,damage:6,ghostPhaseCD:0},visibleMob={x:p.x+60,y:p.y,type:0,big:false,dead:false,hp:100,max:100};enemies=[shade,visibleMob];EnemyTypes.get(1).tick(shade,.01)');
+assert(intangible.run('shade.ghostPhaseWarn===.24&&!ghostPhased(shade)'));
+intangible.run('EnemyTypes.get(1).tick(shade,.24);hit(shade,90,"normal")');
+assert(intangible.run('ghostPhased(shade)&&shade.hp===100&&autoTarget()===visibleMob'));
+intangible.run('addShot({x:shade.x,y:shade.y,vx:0,vy:0,life:1,damage:50,pierce:1,kind:"ice",hitTargets:[]});updatePlayerShots(0)');
+assert(intangible.run('shade.hp===100&&!shade.frozen&&shots.length===1&&shots[0].hitTargets.length===0'));
+intangible.run('shade.frozen=2;EnemyTypes.get(1).tick(shade,.36);hit(shade,50,"normal")');
+assert(intangible.run('!ghostPhased(shade)&&shade.hp===50&&shade.ghostPhaseCD>4'));
+intangible.run('let bossGhost={type:1,big:true,dead:false,ghostPhaseCD:0};EnemyTypes.get(1).tick(bossGhost,1);shade.ghostPhaseCD=0;shade.frozen=0;shade.pursuitWarn=.5;EnemyTypes.get(1).tick(shade,.1)');
+assert(intangible.run('!ghostPhased(bossGhost)&&!bossGhost.ghostPhaseWarn&&!shade.ghostPhaseWarn'));
+console.log('Brief telegraphed ghost intangibility, no damage/projectile waste, boss unaffected PASS');
+// Archers must be a supplementary group, not a dense ball of ranged attacks.
+const archers=load(root);
+for(const tier of [0,1,2]){
+ archers.run(`hero=0;level=${tier};start();time=900;for(let i=0;i<130;i++)spawn();`);
+ assert(archers.run('enemies.filter(e=>!e.big&&e.type===5).length<=balanceProfile().archerMax'));
+ assert(archers.run('enemies.filter(e=>!e.big&&e.type>=0&&e.type<=4).length>=.80*130'));
+ archers.run('var counted=0,melee=0;for(let i=0;i<250;i++){if(enemies.length>60){const old=enemies.shift();retireEnemy(old)}spawn();counted++;melee+=enemies.at(-1).type<=4?1:0;}');
+ assert(archers.run('melee/counted>.8'));
+}
+const spacing=load(root);
+spacing.run('start();p.x=0;p.y=0;let a={x:200,y:0,type:5,big:false,dead:false,speed:48,shootCD:99,shootWarn:0},b={x:200,y:0,type:5,big:false,dead:false,speed:48,shootCD:99,shootWarn:0};enemies=[a,b];for(let i=0;i<100;i++){for(const e of [a,b]){let n=dist(e,p);let x=e.x,y=e.y;EnemyTypes.get(5).move(e,.04,n,(p.x-e.x)/n,(p.y-e.y)/n);if(Math.hypot(e.x-x,e.y-y)>e.speed*.04+1e-8)throw Error("Archer speed exceeded")}}');
+assert(spacing.run('Math.hypot(a.x-b.x,(a.y-b.y)*.72)>=28'));
+spacing.run('let bossArcher={x:100,y:0,type:5,big:true,dead:false,speed:61,shootCD:99,shootWarn:0},neighbor={x:100,y:0,type:5,big:false,dead:false,speed:48,shootCD:99,shootWarn:0};enemies=[bossArcher,neighbor];EnemyTypes.get(5).move(bossArcher,.1,100,-1,0)');
+assert(spacing.run('bossArcher.x===100&&bossArcher.y===0'));
+spacing.run('bossArcher.shootWarn=.01;bossArcher.shotTX=p.x;bossArcher.shotTY=p.y;EnemyTypes.get(5).move(bossArcher,.1,100,-1,0);');
+assert(spacing.run('bossArcher.shootCD===balanceProfile().arrowGap'));
+spacing.run('a.archerCadence=.95;b.archerCadence=1.15;a.shootWarn=b.shootWarn=.01;a.shotTX=b.shotTX=p.x;a.shotTY=b.shotTY=p.y;enemies=[a,b];for(const e of [a,b]){let n=dist(e,p);EnemyTypes.get(5).move(e,.1,n,(p.x-e.x)/n,(p.y-e.y)/n)}');
+assert(spacing.run('a.shootCD!==b.shootCD&&a.shootCD<b.shootCD'));
+console.log('Ordinary archer cap, melee majority, projected separation, bounded speed, staggered shots and untouched boss PASS');
+
+// Boss waves follow the absolute game clock, not the last kill. Simulate
+// the clock boundaries with the real update loop, while keeping combat inert.
+const multiBoss=load(root);
+multiBoss.run('start();p.hp=p.max=1e8;p.need=1e9;p.cool=1e9;spawnCD=1e9;let modes=[];let oldMode=soundtrack.setMode;soundtrack.setMode=m=>{modes.push(m);oldMode(m)};time=179.98;update(.03);');
+assert(multiBoss.run('activeBosses().length===1&&nextBoss===360&&boss.wave===1'));
+multiBoss.run('let first=activeBosses()[0];let hpFirst=first.hp;time=359.98;update(.03);let second=boss;');
+assert(multiBoss.run('activeBosses().length===2&&nextBoss===540&&first!==second&&first.hp===hpFirst'));
+assert.match(multiBoss.get('boss').textContent,/#1/);assert.match(multiBoss.get('boss').textContent,/#2/);
+assert.equal(multiBoss.run('atlasMarkers(true).filter(m=>m.symbol==="✕").length'),2);
+multiBoss.run('hit(first,1e9,"normal");');
+assert(multiBoss.run('activeBosses().length===1&&boss===second&&modes.at(-1)==="boss"&&nextBoss===540'));
+multiBoss.run('hit(second,1e9,"normal");');
+assert(multiBoss.run('activeBosses().length===0&&boss===null&&modes.at(-1)==="ambient"&&nextBoss===540'));
+multiBoss.run('time=539.98;update(.03);');
+assert(multiBoss.run('activeBosses().length===1&&boss.wave===3'));
+multiBoss.run('for(let i=4;i<=9;i++){time=i*180-.02;update(.03)}');
+assert(multiBoss.run('activeBosses().length===7&&boss.wave===9&&nextBoss===1800'));
+multiBoss.run('main();start();');
+assert(multiBoss.run('activeBosses().length===0&&nextBoss===180&&bossSpawnCount===0&&suspendedRecurringBosses.length===0'));
+
+// A duel may cross a scheduled wave. Existing bosses are hidden, retain HP,
+// and resume as the same objects; the scheduled wave appears once afterward.
+multiBoss.run('p.hp=p.max=1e8;p.need=1e9;p.cool=1e9;spawnCD=1e9;time=179.98;update(.03);let savedBoss=boss;savedBoss.hp*=.4;let savedHP=savedBoss.hp;startMorbiusEncounter();');
+assert(multiBoss.run('activeBosses().length===1&&boss.morbiusBoss&&suspendedRecurringBosses[0]===savedBoss'));
+multiBoss.run('time=359.98;update(.03);');
+assert(multiBoss.run('activeBosses().length===1&&boss.morbiusBoss&&nextBoss===360&&bossSpawnCount===1'));
+multiBoss.run('hit(boss,1e9,"normal");');
+assert(multiBoss.run('!morbiusFight&&boss===savedBoss&&boss.hp===savedHP&&modes.at(-1)==="boss"&&suspendedRecurringBosses.length===0'));
+multiBoss.run('update(.03);');
+assert(multiBoss.run('activeBosses().length===2&&boss.wave===2&&nextBoss===540'));
+
+// At equal starting positions, opposite flank lanes spread out while both
+// advance toward the player within the unmodified species speed.
+multiBoss.run('main();start();p.x=0;p.y=0;p.dx=1;p.dy=0;let left={x:150,y:0,type:0,speed:48,flankLane:2};let right={x:150,y:0,type:0,speed:48,flankLane:6};enemies=[left,right];rebuildMeleeGrid();moveFlankingMelee(left,1,150,-1,0);moveFlankingMelee(right,1,150,-1,0);');
+assert(multiBoss.run('left.y>0&&right.y<0&&dist(left,p)<150&&dist(right,p)<150&&Math.hypot(left.x-150,left.y)<=48.000001&&Math.hypot(right.x-150,right.y)<=48.000001'));
+console.log('Fixed nine-wave clock, simultaneous boss HUD/map, individual death/music, isolated duel restore, flank speed and separation PASS');
+
+// Cursed gifts are voluntary and run-only, with an actual persistent soul drop.
+const gifts=load(root);
+gifts.run('hero=0;start();p.hp=p.max=200;p.damage=30;p.speed=80;p.armor=.10;p.regen=1;p.crit=.20;p.magnet=80;p.projectileSpeed=200;p.rate=.5;p.leech=.03;p.xpBonus=.2;');
+const baseStats='[p.damage,p.max,p.hp,p.speed,p.armor,p.regen,p.crit,p.magnet,p.projectileSpeed,p.rate,p.leech,p.xpBonus,p.curseIncoming||1,weaponRadius(100),specialCooldown(10),p.classLeechRecovery||0]';
+const baseGift=gifts.run('JSON.stringify('+baseStats+')');
+gifts.run('let giftBoss={x:p.x,y:p.y,type:0,big:true,hp:1,max:10};enemies=[giftBoss];hit(giftBoss,100,"normal");');
+assert(gifts.run('bossSouls.length===1&&bossSouls[0].x===giftBoss.x&&bossSouls[0].y===giftBoss.y'));
+gifts.run('updateBossSouls();');assert.equal(gifts.run('state'),'play');
+const soulArt=gifts.capture(()=>gifts.run('drawBossSoul(bossSouls[0])'));
+assert.match(soulArt,/quadraticCurveTo/);
+gifts.run('time+=.5;p.x+=500;updateBossSouls();');assert.equal(gifts.run('state'),'play');assert.equal(gifts.run('bossSouls.length'),1);
+gifts.run('p.x=giftBoss.x;updateBossSouls();');
+assert.equal(gifts.run('state'),'curse');assert.match(gifts.get('panel').innerHTML,/ПРИНЯТЬ ДАР И ПРОКЛЯТИЕ/);assert.match(gifts.get('panel').innerHTML,/ОТКАЗАТЬСЯ БЕЗ ПОСЛЕДСТВИЙ/);
+gifts.run('let refusal=pendingBossSoul.id;let beforeRefusal=JSON.stringify('+baseStats+');let saveBeforeRefusal=JSON.stringify(save);resume();');
+assert.equal(gifts.run('state'),'curse');assert.equal(gifts.run('resolveBossGift(refusal,false)'),true);assert.equal(gifts.run('resolveBossGift(refusal,true)'),false);
+assert(gifts.run('state==="play"&&bossSouls.length===0&&bossGiftCount()===0&&JSON.stringify('+baseStats+')===beforeRefusal&&JSON.stringify(save)===saveBeforeRefusal'));
+
+// Each type uses a separately reset actual run and applies exact numeric changes.
+const expected=[
+ [37.5,176,176,80,.1,1,.2,80,200,.5,.03,.2,1,100,10,0],
+ [30,200,200,96,.1,1,.2,80,200,.5,.03,.2,1.18,100,10,0],
+ [30,200,200,80,.1,.65,.2,80,200,.5,.03,.2,1,125,10,0],
+ [30,200,200,72,.25,1,.2,80,200,.5,.03,.2,1,100,10,0],
+ [30,240,240,80,.1,1,.2,80,200,.59,.03,.2,1,100,10,0],
+ [30,200,200,80,.1,1,.2,60,270,.5,.03,.2,1,100,10,0],
+ [30,200,200,80,.1,1,.2,80,200,.5,.03,.4,1,100,11.2,0],
+ [30,200,200,80,.1,1,.13,80,200,.5,.05,.2,1,100,10,.25]
+];
+for(let type=0;type<8;type++){
+ gifts.run('start();p.hp=p.max=200;p.damage=30;p.speed=80;p.armor=.10;p.regen=1;p.crit=.20;p.magnet=80;p.projectileSpeed=200;p.rate=.5;p.leech=.03;p.xpBonus=.2;');
+ gifts.run(`dropBossSoul({x:p.x,y:p.y,type:${type},big:true});time+=.5;updateBossSouls();let oldSave${type}=JSON.stringify(save);let id${type}=pendingBossSoul.id;resolveBossGift(id${type},true);`);
+ const actual=JSON.parse(gifts.run('JSON.stringify('+baseStats+')'));
+ for(let i=0;i<actual.length;i++)assert(Math.abs(actual[i]-expected[type][i])<1e-8,`type ${type} stat ${i}: ${actual[i]} instead of ${expected[type][i]}`);
+ assert(gifts.run(`JSON.stringify(save)===oldSave${type}&&bossGiftCount()===1&&bossSouls.length===0&&state==="play"&&!resolveBossGift(id${type},true)`));
+ if(type===1){const before=gifts.run('p.hp');gifts.run('p.inv=0;takeDamage(10)');assert(Math.abs(before-gifts.run('p.hp')-10*.9*1.18)<1e-8);}
+ gifts.run('pause();pauseTab("build")');assert.match(gifts.get('panel').innerHTML,/ПРОКЛЯТЫЕ ДАРЫ/);gifts.run('resume()');
+}
+gifts.run('start();let dropped={x:p.x,y:p.y,type:0,big:true};dropBossSoul(dropped);dropBossSoul(dropped);dropBossSoul({x:p.x,y:p.y,type:0,big:true});dropBossSoul({x:p.x,y:p.y,type:0,big:true});time+=.5;updateBossSouls();');
+assert.equal(gifts.run('bossSouls.length'),3);
+gifts.run('resolveBossGift(pendingBossSoul.id,true);updateBossSouls();resolveBossGift(pendingBossSoul.id,true);updateBossSouls();');
+assert.equal(gifts.run('bossGiftCount()'),2);assert.equal(gifts.run('resolveBossGift(pendingBossSoul.id,true)'),false);
+gifts.run('resolveBossGift(pendingBossSoul.id,false);main();start();');
+assert(gifts.run('bossGiftCount()===0&&bossSouls.length===0&&pendingBossSoul===null&&!p.curseIncoming&&!p.curseArea&&!p.curseCooldown'));
+// XP menus take priority; a nearby soul waits rather than replacing them.
+gifts.run('dropBossSoul({x:p.x,y:p.y,type:4,big:true});time+=.5;p.xp=p.need;update(.03);');
+assert.equal(gifts.run('state'),'upgrade');assert.equal(gifts.run('pendingBossSoul'),null);
+gifts.run('selectSkill(0);update(.03);');assert.equal(gifts.run('state'),'curse');
+gifts.run('resolveBossGift(pendingBossSoul.id,false);startMorbiusEncounter();hit(boss,1e9,"normal");');
+assert(gifts.run('bossSouls.some(s=>s.type===7)&&save.morbiusHero'));
+console.log('Eight actual curse effects, visible persistent boss soul, refusal/no save mutation, double-click guard, cap/reset, XP menu priority, Morbius drop and arsenal PASS');

@@ -2,9 +2,9 @@
 // Difficulty changes encounter density, durability, damage and recovery.
 // Enemy movement speeds are fixed by species, never by difficulty or player stats.
 const DifficultyBalance=Object.freeze([
- {front:.60,guardAfter:90,guardChance:.050,archerAfter:55,archerChance:.19,spawnStart:.75,spawnMin:.13,spawnRamp:.00105,capStart:64,capRamp:25,hpClock:315,bossBase:850,bossTime:1.3,bossClock:550,bossWave:.15,damageStart:.86,damageLate:.83,regen:.25,levelHeal:.030,bossHeal:.10,inv:.72,xpRamp:1.093,xpScale:.92,bossXP:48,leechBase:.58,leechFactor:15,leechMax:.8,arrowGap:3.15,arrowWarn:.8,bossGap:118,bossRetreat:88,guardRetreat:82},
- {front:.70,guardAfter:80,guardChance:.060,archerAfter:50,archerChance:.23,spawnStart:.68,spawnMin:.105,spawnRamp:.00115,capStart:70,capRamp:24,hpClock:295,bossBase:890,bossTime:1.35,bossClock:535,bossWave:.16,damageStart:.88,damageLate:.79,regen:.24,levelHeal:.029,bossHeal:.097,inv:.69,xpRamp:1.096,xpScale:.84,bossXP:46,leechBase:.54,leechFactor:14,leechMax:.7,arrowGap:3,arrowWarn:.76,bossGap:108,bossRetreat:80,guardRetreat:78},
- {front:.80,guardAfter:70,guardChance:.070,archerAfter:45,archerChance:.27,spawnStart:.61,spawnMin:.085,spawnRamp:.00125,capStart:76,capRamp:23,hpClock:280,bossBase:930,bossTime:1.4,bossClock:520,bossWave:.17,damageStart:.90,damageLate:.75,regen:.20,levelHeal:.025,bossHeal:.085,inv:.66,xpRamp:1.102,xpScale:.76,bossXP:44,leechBase:.50,leechFactor:13,leechMax:.6,arrowGap:2.85,arrowWarn:.72,bossGap:106,bossRetreat:78,guardRetreat:76}
+ {front:.60,guardAfter:90,guardChance:.050,archerAfter:55,archerChance:.11,archerMax:6,archerShare:.10,spawnStart:.75,spawnMin:.13,spawnRamp:.00105,capStart:64,capRamp:25,hpClock:280,bossBase:850,bossTime:1.3,bossClock:620,bossWave:.105,damageStart:.86,damageLate:1.14,regen:.16,levelHeal:.022,bossHeal:.070,inv:.72,xpRamp:1.093,xpScale:.75,bossXP:48,leechBase:.50,leechFactor:15,leechMax:.65,arrowGap:3.15,arrowWarn:.8,bossGap:118,bossRetreat:88,guardRetreat:82},
+ {front:.70,guardAfter:80,guardChance:.060,archerAfter:50,archerChance:.135,archerMax:8,archerShare:.11,spawnStart:.68,spawnMin:.105,spawnRamp:.00115,capStart:70,capRamp:24,hpClock:260,bossBase:890,bossTime:1.35,bossClock:600,bossWave:.115,damageStart:.88,damageLate:.79,regen:.14,levelHeal:.018,bossHeal:.060,inv:.69,xpRamp:1.096,xpScale:.69,bossXP:46,leechBase:.46,leechFactor:14,leechMax:.60,arrowGap:3,arrowWarn:.76,bossGap:108,bossRetreat:80,guardRetreat:78},
+ {front:.80,guardAfter:70,guardChance:.070,archerAfter:45,archerChance:.16,archerMax:10,archerShare:.12,spawnStart:.61,spawnMin:.085,spawnRamp:.00125,capStart:76,capRamp:23,hpClock:240,bossBase:930,bossTime:1.4,bossClock:580,bossWave:.125,damageStart:.90,damageLate:.75,regen:.12,levelHeal:.015,bossHeal:.050,inv:.66,xpRamp:1.102,xpScale:.62,bossXP:44,leechBase:.42,leechFactor:13,leechMax:.55,arrowGap:2.85,arrowWarn:.72,bossGap:106,bossRetreat:78,guardRetreat:76}
 ].map(Object.freeze));
 function balanceProfile(){return DifficultyBalance[level];}
 function mapThreat(){return [1,1.12,1.23][map]??1;}
@@ -23,6 +23,15 @@ function enemySpawnDistance(angle,big=false){
  return Math.min((W/2+margin)/Math.max(.0001,Math.abs(Math.cos(angle))),
  (H/2+margin)/Math.max(.0001,.72*Math.abs(Math.sin(angle))));
 }
+// Ordinary ranged attacks are supplementary to the melee wave. A capped
+// archer slot falls through to a normal melee spawn, never an empty spawn.
+function canSpawnOrdinaryArcher(bp){
+ let ordinary=0,archers=0;
+ for(const e of enemies)if(!e.dead&&!e.big){ordinary++;if(e.type===5)archers++;}
+ const cap=Math.min(bp.archerMax,Math.max(1,Math.floor((ordinary+1)*bp.archerShare)));
+ return archers<cap;
+}
+let mobFlankSerial=0;
 function spawn(big=false){
 if(morbiusFight)return;
 const bp=balanceProfile();
@@ -41,7 +50,7 @@ if(big){
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
  const roll=Math.random();
  if(time>bp.guardAfter&&!guardianAlive&&roll<bp.guardChance)type=6;
- else if(time>bp.archerAfter&&roll<bp.archerChance)type=5;
+ else if(time>bp.archerAfter&&roll<bp.archerChance&&canSpawnOrdinaryArcher(bp))type=5;
  else type=Math.floor(rnd(0,Math.min(4,2+time/35)));
  type=EnemyTypes.chooseExtra(type,time);
 }
@@ -69,7 +78,9 @@ shootCD:rnd(1.2,2.1),shootWarn:0,
 immortalBy:null,shieldFlash:0
 };
 
+if(type===5&&!big)e.archerCadence=.95+.20*clamp((e.shootCD-1.2)/.9,0,1);
 if(big){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}
+ if(!big)e.flankLane=(mobFlankSerial++)%8;
  definition.init?.(e,{big,time,level,map});
  enemies.push(e);
 
@@ -114,7 +125,49 @@ function retireEnemy(e){
  }
  e.immortalBy=null;e.dead=true;
 }
+// A small spatial grid keeps avoidance bounded in crowded fights. Ordinary
+// melee mobs aim at different positions around the PLAYER, not any boss.
+const meleeGrid=new Map(),MELEE_CELL=40;
+function gridKey(x,y){return x+","+y;}
+function rebuildMeleeGrid(){
+ meleeGrid.clear();
+ for(const e of enemies){
+  if(e.dead||e.morbiusBoss)continue;
+  const key=gridKey(Math.floor(e.x/MELEE_CELL),Math.floor(e.y/MELEE_CELL));
+  let cell=meleeGrid.get(key);if(!cell){cell=[];meleeGrid.set(key,cell);}
+  if(cell.length<8)cell.push(e);
+ }
+}
+function moveFlankingMelee(e,dt,n,vx,vy){
+ if(n<=10)return;
+ if(e.flankLane===undefined)e.flankLane=(mobFlankSerial++)%8;
+ const lane=e.flankLane,heading=Math.atan2(p.dy||0,p.dx||1);
+ const a=heading+lane*Math.PI/4;
+ const radius=40*clamp((n-28)/65,0,1);
+ let dx=p.x+Math.cos(a)*radius-e.x,dy=p.y+Math.sin(a)*radius-e.y,len=Math.hypot(dx,dy)||1;
+ dx/=len;dy/=len;
+ let sx=0,sy=0;
+ const gx=Math.floor(e.x/MELEE_CELL),gy=Math.floor(e.y/MELEE_CELL);
+ for(let iy=-1;iy<=1;iy++)for(let ix=-1;ix<=1;ix++){
+  const cell=meleeGrid.get(gridKey(gx+ix,gy+iy));if(!cell)continue;
+  for(const other of cell){
+   if(other===e||other.dead)continue;
+   let ox=e.x-other.x,oy=e.y-other.y,d=Math.hypot(ox,oy);
+   const gap=other.big?35:22;
+   if(d>=gap)continue;
+   if(d<.01){ox=Math.cos(a);oy=Math.sin(a);d=1;}
+   const force=(1-d/gap)*(other.big?.85:.46);sx+=ox/d*force;sy+=oy/d*force;
+  }
+ }
+ const rep=Math.hypot(sx,sy);
+ if(rep>.65){sx*=.65/rep;sy*=.65/rep;}
+ const fade=clamp((n-14)/30,.15,1);
+ dx+=sx*fade;dy+=sy*fade;
+ len=Math.hypot(dx,dy)||1;
+ e.x+=dx/len*e.speed*dt;e.y+=dy/len*e.speed*dt;
+}
 function updateEnemies(dt){
+rebuildMeleeGrid();
 for(let e of enemies){
 if(e.dead)continue;
 
@@ -126,14 +179,16 @@ e.attackAnim=Math.max(0,(e.attackAnim||0)-dt);
 e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
+EnemyTypes.get(e.type)?.tick?.(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  if(definition?.move)definition.move(e,dt,n,vx,vy);
+ else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
 }
 
-if(!e.morbiusBoss&&n<size+3&&!(e.big&&e.warn>0)){
+if(!e.morbiusBoss&&!ghostPhased(e)&&n<size+3&&!(e.big&&e.warn>0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
 }

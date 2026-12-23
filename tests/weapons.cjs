@@ -101,3 +101,21 @@ for(const key of all){
 }
 run('GrimbornQA.dashDemo(3)');assert(run('hero===3&&p.burst>0&&state==="play"'));
 console.log('Public fixture: isolated guard, maps/difficulty, dash, class menu and 11 real upgrade choices PASS');
+
+// Ghost pursuit telegraph and afterimages share the simulated locked path;
+// they draw without touching enemy/player states or consuming gameplay RNG.
+run('start();let pursuitGhost={type:1,big:false,x:-95,y:0,pursuitOX:-95,pursuitOY:0,pursuitTX:135,pursuitTY:0,pursuitWarn:.34,pursuitWarnMax:.68};');
+let before=run('JSON.stringify({p,pursuitGhost})');
+let warnDraw=app.capture(()=>run('drawGhostPursuit(pursuitGhost)'));
+assert(warnDraw.includes('setLineDash')&&warnDraw.includes('#a2f2ef'));
+assert.equal(run('JSON.stringify({p,pursuitGhost})'),before);
+run('pursuitGhost.pursuitWarn=0;pursuitGhost.pursuitDash=.26;pursuitGhost.pursuitElapsed=.26;pursuitGhost.x=20;');
+before=run('JSON.stringify({p,pursuitGhost})');let rush=app.capture(()=>run('drawGhostPursuit(pursuitGhost)'));
+assert(rush.includes('drawImage')&&rush!==warnDraw);assert.equal(run('JSON.stringify({p,pursuitGhost})'),before);
+console.log('Ghost pursuit warning corridor and dash afterimages PASS');
+run('GrimbornQA.pursuit(2);update(.01)');assert(run('enemies.length===1&&enemies[0].type===1&&enemies[0].pursuitWarn>0&&state==="play"'));
+console.log('Public fixture triggers the real ghost pursuit warning PASS');
+run('GrimbornQA.ghostPhase(2);for(let i=0;i<15;i++)update(.04)');assert(run('enemies.length===1&&ghostPhased(enemies[0])'));
+run('GrimbornQA.archers(2);update(.04)');assert(run('enemies.filter(e=>e.type===5).length===6&&enemies.length===14'));
+run('GrimbornQA.multiBoss(2)');assert(run('activeBosses().length===2&&nextBoss===540'));
+console.log('Playtest stand: ghost phase, archer spread and two scheduled bosses PASS');

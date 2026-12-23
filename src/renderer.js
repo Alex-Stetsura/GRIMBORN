@@ -84,36 +84,15 @@ function vampireSpecialShape(e,alpha,impact=false){
  c.restore();
 }
 function drawMorbiusBoss(e,x,y){
- const phase=e.phase||1,breath=Math.sin(anim*8)*1.5,cloak=phase===1?"#38243b":phase===2?"#4d1f39":"#641b32",edge=phase===3?"#ae3f5b":"#704563";
+ const phase=e.phase||1;
  if(e.mWarn>0)vampireSpecialShape(e,.58+.28*Math.sin(anim*18));
  if(e.mMove>0){c.save();for(let i=1;i<=5;i++){const a=e.mDashAngle,px=x-Math.cos(a)*i*11,py=y-Math.sin(a)*i*8;c.globalAlpha=(6-i)*.075;c.fillStyle="#e93565";c.beginPath();c.ellipse(px,py-19,25-i,22-i,0,0,Math.PI*2);c.fill();}c.restore();}
  if(e.mWarn<=0&&e.mAnim>0)vampireSpecialShape(e,Math.min(.6,e.mAnim*1.25),true);
- c.save();c.translate(x,y+breath);
- // Cape, faceted armor and wing silhouette change with phase.
- const spread=(phase-1)*6,flutter=Math.round(Math.sin(anim*(phase===3?10:4))*3);
- c.fillStyle="#1c1323";c.beginPath();c.moveTo(-12,-26);c.lineTo(-30-spread,-35+flutter);c.lineTo(-25-spread,-11);c.lineTo(-18,1);c.lineTo(0,-6);c.lineTo(18,1);c.lineTo(25+spread,-11);c.lineTo(30+spread,-35-flutter);c.lineTo(12,-26);c.closePath();c.fill();
- rect(-22,-29,44,28,"#100e18");rect(-20,-27,40,25,cloak);rect(-26,-20,11,17,cloak);rect(15,-20,11,17,cloak);rect(-15,-27,30,7,edge);rect(-10,-20,20,16,"#241725");
- rect(-13,-43,26,18,"#17111c");rect(-11,-42,22,14,"#c18a83");rect(-14,-45,28,8,"#17111d");rect(-10,-43,20,2,"#5a3448");
- rect(-9,-36,6,3,phase===3?"#ff3159":"#df4b68");rect(4,-36,6,3,phase===3?"#ff3159":"#df4b68");rect(-8,-36,2,1,"#fff0c4");rect(5,-36,2,1,"#fff0c4");rect(-6,-28,12,3,"#4b1b2b");rect(-5,-28,3,2,"#f0d7d1");rect(3,-28,3,2,"#f0d7d1");
- rect(-22,-31,9,16,"#211725");rect(13,-31,9,16,"#211725");rect(-20,-30,6,3,edge);rect(14,-30,6,3,edge);rect(-3,-25,6,8,"#c7a2a5");rect(-2,-24,4,4,"#f0cdd2");
- // Ornate, faceted vampire armor and a real wing silhouette in the final form.
- for(const sign of [-1,1]){
-  const wing=sign; c.save();c.scale(wing,1);
-  c.strokeStyle=phase===3?"#a84561":"#65425d";c.lineWidth=2;
-  c.beginPath();c.moveTo(12,-29);c.lineTo(26+spread,-35-flutter*wing);c.lineTo(22+spread,-13);c.lineTo(16,-5);c.stroke();
-  c.beginPath();c.moveTo(12,-23);c.lineTo(22+spread,-13);c.lineTo(12,-8);c.stroke();
-  rect(13,-27,9,3,"#ac7f91");rect(14,-22,5,3,"#6e3b52");rect(15,-19,4,8,"#4d293c");
-  if(phase===3){c.fillStyle="#482238";c.beginPath();c.moveTo(15,-30);c.lineTo(43,-48-flutter*wing);c.lineTo(37,-29);c.lineTo(46,-15);c.lineTo(30,-21);c.lineTo(28,-6);c.lineTo(15,-20);c.closePath();c.fill();c.strokeStyle="#c15776";c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(17,-27);c.lineTo(37,-29);c.moveTo(17,-27);c.lineTo(30,-21);c.stroke();}
-  c.restore();
- }
- rect(-17,-29,34,2,"#95777d");rect(-9,-25,18,3,"#70384c");rect(-7,-22,14,2,"#b48d91");rect(-5,-19,10,2,"#51273a");
- rect(-3,-23,6,7,phase===3?"#f25575":"#c78595");rect(-1,-22,2,3,"#ffe0dc");
- rect(-14,-10,28,3,"#312430");rect(-3,-10,6,3,"#c5a26c");for(let j=0;j<phase;j++){rect(-7+j*6,-16,3,5,edge);rect(-6+j*6,-15,1,2,"#fbbfc0");}
- const swing=e.mAnim>0?Math.sin((.48-e.mAnim)*Math.PI/.48):Math.sin(anim*2)*.12;c.save();c.translate(16,-18);c.rotate(swing*1.35);rect(-2,-2,7,16,"#c18a83");rect(2,10,3,19,"#321b2a");rect(0,26,8,3,"#a9a0a9");c.restore();
- if(phase>=2){rect(-16,-49,5,5,edge);rect(11,-49,5,5,edge);rect(-2,-50,4,6,"#d4c2b1");}
- c.restore();glow(x,y-27,phase===3?54:34,phase===3?"#d52c59":"#9d3b70");
+ // Directional cached vampire art; beam/warning and health remain unchanged.
+ window.drawMorbiusBossSprite(e,x,y);
+ glow(x,y-27,phase===3?54:34,phase===3?"#d52c59":"#9d3b70");
  for(let i=0;i<3;i++){const part=clamp(e.hp/e.max*3-i,0,1);rect(x-25+i*17,y-62,15,4,"#24131d");rect(x-25+i*17,y-62,15*part,4,phase===3?"#ff3159":phase===2?"#d65a84":"#a95b9a");}
- if(phase===3){c.save();c.globalAlpha=.76;for(let i=0;i<2;i++){const a=anim*2.5+i*Math.PI;c.strokeStyle="#d83b61";c.lineWidth=3;c.beginPath();c.moveTo(x-9,y-22);c.quadraticCurveTo(x-48,y-48+Math.sin(a)*8,x-35,y-4);c.moveTo(x+9,y-22);c.quadraticCurveTo(x+48,y-48+Math.sin(a)*8,x+35,y-4);c.stroke();}c.restore();}
+
 }
 function rect(x,y,w,h,color){
 c.fillStyle=color;
@@ -765,6 +744,46 @@ function drawLightningEffect(f){
  circle(x2,y2,evo?3:2,"#e5ffff");
 }
 const enemyColors=["#bbb59b","#75b9c4","#ad3942","#74798d","#9e453c","#b08a55","#7869a9"];
+// Ordinary ghost pursuit: the warning corridor uses the locked world-space
+// path and actual 16-unit swept contact radius, never a retargeted line.
+function drawGhostPursuit(e){
+ if(e.big||e.type!==1||(!(e.pursuitWarn>0)&&!(e.pursuitDash>0)))return;
+ const {pursuitOX:ox,pursuitOY:oy,pursuitTX:tx,pursuitTY:ty}=e;
+ if(![ox,oy,tx,ty].every(Number.isFinite))return;
+ const dx=tx-ox,dy=ty-oy,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,nx=-uy,ny=ux;
+ if(e.pursuitWarn>0){
+  const t=1-clamp(e.pursuitWarn/(e.pursuitWarnMax||.68),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  c.beginPath();c.moveTo(ox+nx*16,oy+ny*16);c.lineTo(tx+nx*16,ty+ny*16);c.arc(tx,ty,16,Math.atan2(ny,nx),Math.atan2(-ny,-nx),true);c.lineTo(ox-nx*16,oy-ny*16);c.arc(ox,oy,16,Math.atan2(-ny,-nx),Math.atan2(ny,nx),true);c.closePath();
+  c.fillStyle="#70dce7";c.globalAlpha=.12+.14*t;c.fill();c.strokeStyle="#a2f2ef";c.globalAlpha=.68+.22*t;c.lineWidth=1.5;c.setLineDash([6,5]);c.stroke();c.setLineDash([]);
+  c.strokeStyle="#dbffff";c.lineWidth=2;for(let i=1;i<=5;i++){const f=(i/6+t*.14)%1,x=ox+dx*f,y=oy+dy*f;c.globalAlpha=.45+.42*t;c.beginPath();c.moveTo(x-ux*8+nx*5,y-uy*8+ny*5);c.lineTo(x+ux*4,y+uy*4);c.lineTo(x-ux*8-nx*5,y-uy*8-ny*5);c.stroke();}
+  c.restore();glow(X(ox),Y(oy)-12,24,"#6ce5ff");
+ }else{
+  const sprite=GraphicsPacks.deathSprite(1,false,1),progress=clamp((e.pursuitElapsed||0)/.52,0,1);
+  const quality=window.gameSettings?.graphics||"high",count=window.gameSettings?.particles===false?1:quality==="low"?2:4;
+  c.save();for(let i=count;i>=1;i--){const f=Math.max(0,progress-i*.075),x=X(ox+dx*f),y=Y(oy+dy*f);c.globalAlpha=.34*(1-i/(count+1));if(sprite)c.drawImage(sprite,x-19,y-32,38,34);else {c.fillStyle="#a2f2ef";c.beginPath();c.ellipse(x,y-10,12,8,0,0,Math.PI*2);c.fill();}}c.restore();
+  c.save();c.globalAlpha=.62;c.strokeStyle="#baf8ff";c.lineWidth=2;c.beginPath();c.moveTo(X(e.x-ux*24),Y(e.y-uy*24)-12);c.lineTo(X(e.x),Y(e.y)-12);c.stroke();c.restore();
+ }
+}
+function drawBossSoul(s){
+ const x=X(s.x),y=Y(s.y);
+ if(x<-45||x>W+45||y<-55||y>H+55)return;
+ const t=anim*2.7+s.id*.71,bob=Math.sin(t)*3,cy=y-22+bob;
+ c.save();
+ // Ground seal aligns with the exact pickup position. The hovering core
+ // and orbiting sparks are deliberately brighter than ordinary XP gems.
+ c.globalAlpha=.72+.12*Math.sin(t*2);c.strokeStyle=s.color;c.lineWidth=1.5;
+ c.beginPath();c.ellipse(x,y,18,8,0,0,Math.PI*2);c.stroke();
+ c.globalAlpha=.26;c.fillStyle=s.color;c.beginPath();c.ellipse(x,y,16,6,0,0,Math.PI*2);c.fill();
+ c.globalAlpha=.37;c.beginPath();c.moveTo(x-7,cy+4);c.lineTo(x-15,y-2);c.lineTo(x+15,y-2);c.lineTo(x+7,cy+4);c.closePath();c.fill();
+ // Faceted flame, dark rim, translucent edge, bright center.
+ c.globalAlpha=.93;c.fillStyle="#1d1424";c.beginPath();c.moveTo(x,cy-16);c.quadraticCurveTo(x+16,cy-5,x+9,cy+8);c.quadraticCurveTo(x,cy+16,x-9,cy+8);c.quadraticCurveTo(x-16,cy-4,x,cy-16);c.fill();
+ c.fillStyle=s.color;c.beginPath();c.moveTo(x,cy-13);c.quadraticCurveTo(x+12,cy-4,x+7,cy+7);c.quadraticCurveTo(x,cy+12,x-7,cy+7);c.quadraticCurveTo(x-12,cy-4,x,cy-13);c.fill();
+ c.fillStyle="#fff6de";c.beginPath();c.moveTo(x,cy-8);c.lineTo(x+4,cy-1);c.lineTo(x,cy+7);c.lineTo(x-4,cy-1);c.closePath();c.fill();
+ c.globalAlpha=.8;c.font="bold 11px monospace";c.textAlign="center";c.fillStyle="#201325";c.fillText(BossGiftDefinitions[s.type].symbol,x,cy+3);
+ for(let i=0;i<5;i++){const a=t+i*Math.PI*2/5,px=x+Math.cos(a)*15,py=cy+Math.sin(a)*8;rect(px-1,py-1,3,3,i%2?s.color:"#fff6de");}
+ c.restore();glow(x,cy,34,s.color);
+}
 function render(){
 lights=[];
 
@@ -773,6 +792,7 @@ world();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
 if(morbiusFight)drawMorbiusArena();
+for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
@@ -801,6 +821,10 @@ let x=X(e.x),y=Y(e.y);
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
 else if(e.big&&e.specialActive>0){bossSpecialShape(e,.85,true);}
+if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)){
+ const t=ghostPhased(e)?1-(e.ghostPhase/.36):1-(e.ghostPhaseWarn/.24);
+ c.save();c.globalAlpha=ghostPhased(e)?.38:.35+.4*t;c.strokeStyle="#b4f7f0";c.lineWidth=1.5;c.setLineDash([3,5]);c.beginPath();c.ellipse(x,y-11,13+t*6,7+t*3,0,0,Math.PI*2);c.stroke();c.setLineDash([]);c.restore();
+}}
 if(e.type===5&&e.shootWarn>0){
  c.save();c.globalAlpha=.7;c.strokeStyle="#ffb45c";c.lineWidth=2;
  c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.shotTX),Y(e.shotTY));c.stroke();c.restore();
@@ -812,13 +836,13 @@ if(e.immortalBy&&!e.immortalBy.dead){
 }
 if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
-c.globalAlpha=e.hit>0?.35:e.type===1?.58:1;
+c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
 if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
 
-if(e.type===1)glow(x,y-12,17,"#6ce5ff");
+if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
 if(e.type===5)glow(x,y-14,22,"#ff9b48");
 if(e.type===6)glow(x,y-15,28,"#8c79e8");
 if(e.big&&!e.morbiusBoss)glow(x,y-30,55,"#ff3535");

@@ -142,7 +142,9 @@ all.run('p.leechBudget=0;updatePlayer(1)');close(all.player().leechBudget,all.ru
 
 // Ranger menu, cost and formula remain the same.
 const ranger=load({gold:900,ranger:{damage:2,revives:1}});
-ranger.click('characterProgression()');ranger.click('rangerPermanentMenu()');ranger.click("rangerPermanentBranch('damage')");
+ranger.click('characterProgression()');assert.match(ranger.panel(),/Охотница/);assert.doesNotMatch(ranger.panel(),/Следопыт/);
+ranger.click('rangerPermanentMenu()');for(const branch of ['МЕТКОСТЬ','ТРОПА ОХОТЫ','ЛЕСНАЯ ЗАЩИТА'])assert(ranger.panel().includes(branch));
+assert.doesNotMatch(ranger.panel(),/Следопыт/);ranger.click("rangerPermanentBranch('damage')");assert.match(ranger.panel(),/ОСТРЫЕ СТРЕЛЫ/);assert.match(ranger.panel(),/Ранг 2\/8/);
 ranger.click("buyRangerUpgrade('damage',8,'damage')");
 assert.equal(ranger.run('save.ranger.damage'),3);assert.equal(ranger.run('save.gold'),780);
 ranger.run('hero=2;start()');

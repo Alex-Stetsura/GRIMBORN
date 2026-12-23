@@ -1,5 +1,5 @@
 // ==========================================
-// GRIMBORN 0.4.0
+// GRIMBORN 0.4.1
 // DARK PIXEL GRAPHICS
 // ==========================================
 
@@ -1104,28 +1104,164 @@ function animatedEnemySprite(type,frame,action){
   }
  });
 }
-function detailedBossSprite(type,phase,frame,action){
- return artAsset("boss:"+type+":"+phase+":"+frame+":"+action,64,({r,poly,l,g})=>{
-  const t=bossThemes[type]||bossThemes[4],dark=t[0],metal=t[1],gl=t[2],k=steps[frame],charge=Math.max(1,Math.min(3,phase));
-  // Unique colossal armature behind each ordinary design. Deep armor, rune banners,
-  // ghost mantle, infernal wings, royal shields or magician's crystal.
-  poly([[7,20],[17,12],[45,12],[57,22],[62,50],[48,61],[32,54],[18,62],[2,51]],INK);
-  poly([[9,22],[18,14],[44,14],[55,23],[59,49],[47,57],[32,51],[18,58],[5,49]],dark);
-  if(type===0||type===4){for(const sign of [-1,1])for(let i=0;i<4;i++){const x=32+sign*(18+i*3),y=18-i*5;l(x,y,x+sign*4,y-8,INK,4);l(x,y,x+sign*4,y-8,metal,2);l(x+sign*2,y-4,x-sign*3,y-7,metal,1);}}
-  if(type===1){for(let i=0;i<5;i++){const x=5+i*3;poly([[x,13+i*3],[x+10,25+i*2],[x+3,49-i*2+k],[x-3,34+i*2]],i%2?dark:metal);poly([[64-x,13+i*3],[54-x,25+i*2],[61-x,49-i*2-k],[67-x,34+i*2]],i%2?dark:metal);}}
-  if(type===2){for(const sign of [-1,1]){poly([[32+sign*12,18],[32+sign*24,5+k*sign],[32+sign*30,14],[32+sign*26,42],[32+sign*20,34],[32+sign*13,49]],INK);poly([[32+sign*13,20],[32+sign*24,8+k*sign],[32+sign*28,15],[32+sign*25,39],[32+sign*18,31]],dark);l(32+sign*24,10+k*sign,32+sign*18,37,gl,2);}}
-  if(type===3){poly([[1,24],[14,17],[23,22],[20,49],[12,58],[3,49]],INK);poly([[4,25],[14,20],[20,23],[18,47],[12,54],[6,47]],metal);poly([[7,27],[14,23],[17,26],[15,45],[12,49],[9,43]],dark);l(12,27,12,45,gl,2);l(8,34,16,34,gl,2);r(53,15,5,34,metal);}
-  if(type===5){r(3,13,10,38,INK);r(5,15,7,34,dark);for(let i=0;i<4;i++){l(7+i,20,3+i*2,4+i*2,metal,2);}drawWeapon(r,l,poly,2,53,11,action?1:-1,true,false);}
-  if(type===6){r(51,9,5,48,INK);r(52,10,3,45,metal);poly([[53,0],[61,9],[56,20],[49,20],[45,8]],INK);poly([[53,2],[58,9],[54,17],[50,15],[48,8]],gl);l(54,4,54,13,metal,2);for(let i=0;i<3;i++){poly([[5,12+i*4],[11,16+i*4],[5,20+i*4],[0,16+i*4]],gl);}}
-  g.drawImage(animatedEnemySprite(type,frame,action),8,10,48,48);
-  // Phase regalia: bronze coronet turns into illuminated iron halo and cracked core.
-  poly([[16,12],[20,5],[26,10],[32,1],[38,10],[44,5],[48,12],[45,17],[19,17]],INK);
-  poly([[19,12],[21,8],[26,13],[32,4],[38,13],[43,8],[45,12],[43,15],[21,15]],metal);
-  r(30,9,5,5,gl);r(31,10,2,2,"#fff0c8");l(19,15,45,15,BRASS);
-  for(let i=0;i<charge;i++){poly([[19+i*12,47],[23+i*12,43],[27+i*12,47],[23+i*12,52]],gl);r(23+i*12,46,1,3,metal);}
-  if(charge>=2){for(const sign of [-1,1]){l(32+sign*25,22,32+sign*20,38,metal,3);l(32+sign*20,38,32+sign*25,46,gl,2);l(32+sign*8,18,32+sign*12,28,gl,1);}}
-  if(charge>=3){for(let i=0;i<6;i++){const a=i*Math.PI/3,r0=23,x=32+Math.cos(a)*r0,y=28+Math.sin(a)*r0;poly([[x,y-4],[x+3,y],[x,y+4],[x-3,y]],gl);}poly([[25,29],[32,24],[39,29],[35,37],[29,37]],INK);poly([[28,30],[32,27],[36,30],[33,34],[30,34]],gl);r(31,30,2,2,"#fff1c8");}
-  if(action){for(const x of [6,54]){r(x,29,3,3,metal);r(x+1,28,1,5,"#fff2c0");}}
+// Four-view colossal boss atlas. Each direction has its own anatomy: an
+// uncovered front, profile silhouette and genuinely rear-facing armor/robes.
+// The left profile is reflected at asset construction, not at screen position.
+const bossStride=[0,3,5,0,-3,-5],bossFlight=[-5,-2,3,7,3,-2];
+function detailedBossSprite(type,phase,frame,action,dir=0){
+ return artAsset("boss:"+type+":"+phase+":"+frame+":"+action+":"+dir,64,({r:pr,poly:pp,l:pl})=>{
+  const t=bossThemes[type]||["#572c48","#e1bdba","#e76b8b"],dark=t[0],metal=t[1],gl=t[2],charge=Math.max(1,Math.min(3,phase));
+  const side=dir===1||dir===3,back=dir===2,air=type===1||type===2||type===6||type===7;
+  const k=bossStride[frame],flap=bossFlight[frame],bob=air?0:Math.abs(k)>3?1:0,bodyX=side?34:32;
+  const r=(x,y,w,h,col)=>pr(dir===3?64-x-w:x,y,w,h,col);
+  const poly=(ps,col)=>pp(dir===3?ps.map(([x,y])=>[64-x,y]):ps,col);
+  const l=(x,y,xx,yy,col,w)=>pl(dir===3?63-x:x,y,dir===3?63-xx:xx,yy,col,w);
+  const D=(x,y,rad,col)=>poly([[x,y-rad],[x+rad,y],[x,y+rad],[x-rad,y]],col);
+  // Capes, ghostly vestments, and wing membranes are behind the torso.
+  if(type===2||(type===7&&charge===3)){
+   const wide=type===7?29:27,wing=type===7?"#542039":"#682c36",highlight=type===7?"#a84e72":"#bd4a3b";
+   for(const sign of [-1,1]){
+    const s=side?sign===1?.60:1:1,root=bodyX+sign*10,x=d=>root+sign*d*s;
+    const lift=flap*(side&&sign===1?.65:1),top=12+lift;
+    poly([[root,22],[x(13),top+3],[x(wide-9),top-7],[x(wide-4),top+9],[x(wide-8),38+lift],[x(13),31+lift],[x(11),49+lift],[root,42]],INK);
+    poly([[root+sign,23],[x(13),top+5],[x(wide-10),top-4],[x(wide-6),top+10],[x(wide-10),35+lift],[x(13),29+lift],[x(10),45+lift],[root+sign,39]],wing);
+    poly([[root+sign,24],[x(13),top+5],[x(wide-10),top-4],[x(15),top+12],[x(9),34]],highlight);
+    l(root,25,x(wide-10),top-4,metal,1);l(root,27,x(wide-10),35+lift,highlight,2);l(root,29,x(10),45+lift,highlight,1);
+   }
+  }else if(type===1||type===6||type===7){
+   const end=type===1?52:57,trail=type===1?flap:Math.round(flap*.65);
+   poly([[bodyX-15,17],[bodyX+14,17],[bodyX+20,36],[side?bodyX+10:56,end-trail],[bodyX+7,51],[bodyX-2,end+trail],[bodyX-7,50],[side?5:9,end-trail],[bodyX-20,35]],INK);
+   poly([[bodyX-14,19],[bodyX+13,19],[bodyX+18,36],[side?bodyX+8:53,end-trail-2],[bodyX+6,49],[bodyX-2,end+trail-2],[bodyX-7,47],[side?8:12,end-trail-2],[bodyX-18,34]],dark);
+   l(bodyX-14,22,side?9:13,end-trail-3,metal,2);l(bodyX-6,32,bodyX-2,end+trail-4,gl);l(bodyX+13,24,side?bodyX+6:49,end-trail-5,metal,2);
+  }else{
+   // Short heraldic cloak clears both boots in all six walking frames.
+   poly([[bodyX-19,19],[bodyX+17,19],[bodyX+17,43],[bodyX+12,49-k],[bodyX,45],[bodyX-15,50+k],[bodyX-21,40]],INK);
+   poly([[bodyX-17,21],[bodyX+15,21],[bodyX+15,42],[bodyX+11,46-k],[bodyX,43],[bodyX-14,47+k],[bodyX-19,39]],dark);
+   l(bodyX-15,23,bodyX-14,44+k,metal,2);l(bodyX+14,25,bodyX+12,43-k,gl);
+  }
+  // Anatomical feet with independently swinging thighs and articulated knees.
+  if(!air){
+   const legs=side?[[bodyX-5-k, k],[bodyX+3+k,-k]]:[[bodyX-9,k],[bodyX+9,-k]];
+   for(let j=0;j<2;j++){
+    const [x,o]=legs[j],footY=59-Math.max(0,o)*.8,kneeY=49-Math.abs(o)*.35,toe=side?4:0;
+    l(bodyX+(j?5:-5),40,x,kneeY,INK,type===0?10:12);
+    l(x,kneeY,x+(side?-o*.4:0),footY,INK,type===0?8:11);
+    l(bodyX+(j?5:-5),40,x,kneeY,dark,type===0?5:8);
+    l(x,kneeY,x+(side?-o*.4:0),footY,type===0?metal:dark, type===0?4:8);
+    r(x-3,kneeY,7,4,metal);r(x-2,kneeY+1,4,2,gl);
+    r(x-4,footY-1,10+toe,4,INK);r(x-3,footY,8+toe,2,metal);r(x-2,footY,5,1,gl);
+   }
+  }else if(type===2){ // talons tucked beneath the airborne demon
+   for(const sign of [-1,1]){const x=bodyX+sign*7;l(x,46,x+sign*flap*.2,52+Math.abs(flap)*.35,INK,5);l(x,46,x+sign*flap*.2,52+Math.abs(flap)*.35,metal,2);r(x-2,52,5,2,gl);}
+  }
+  // Torso, pauldrons and accumulated phase regalia.
+  const w=side?(type===1?11:13):(type===1?15:19),top=20+bob,xx=bodyX;
+  poly([[xx-w-4,top+2],[xx-w+2,top-5],[xx+w-4,top-5],[xx+w+5,top+3],[xx+w-1,44],[xx-w+1,44]],INK);
+  poly([[xx-w-2,top+3],[xx-w+3,top-3],[xx+w-5,top-3],[xx+w+3,top+4],[xx+w-3,42],[xx-w+3,42]],dark);
+  if(type===0){
+   for(let j=0;j<4;j++){const y=top+4+j*4;
+    if(back){r(xx-2,y,4,3,metal);l(xx-4,y,xx-w+4,y-2,metal,2);l(xx+4,y,xx+w-4,y-2,metal,2);}
+    else if(side){l(xx-5,y,xx+9,y+1,metal,3);r(xx+3,y,4,1,"#e8dbc1");}
+    else{l(xx-w+4,y,xx,y+3,metal,3);l(xx,y+3,xx+w-4,y,metal,3);}
+   }
+  }else if(type===1||type===6){
+   if(back){l(xx,top,xx,44,metal,2);for(let j=0;j<charge;j++)D(xx,top+7+j*6,3,gl);}
+   else{l(xx-w+5,top,xx-w+7,43,metal,2);l(xx+w-6,top,xx+w-8,43,metal,2);D(xx+(side?5:0),top+12,6,gl);D(xx+(side?5:0),top+12,3,metal);}
+   for(let j=0;j<3;j++)r(xx-8+j*7,39,4,2,gl);
+  }else if(type===2){
+   for(let j=0;j<4;j++){l(xx-w+5,top+j*5,xx-3,top+4+j*4,gl,2);l(xx+w-5,top+j*5,xx+3,top+4+j*4,gl,2);}
+   D(xx+(side?5:0),30,back?4:7,gl);D(xx+(side?5:0),30,3,"#ffe2a2");
+  }else if(type===4){
+   for(let j=0;j<4;j++){l(xx-w+4+j*6,top,xx-w+8+j*4,42,metal,2);l(xx-w+4+j*6,top+2,xx-w+8+j*4,35,gl);}
+   if(!back)D(xx+(side?5:0),32,5,gl);
+  }else{
+   if(back){poly([[xx-w+3,top+2],[xx+w-4,top+2],[xx+8,40],[xx-8,40]],dark);l(xx,top+2,xx,39,metal,2);for(let j=0;j<charge;j++)D(xx,top+4+j*6,3,gl);}
+   else{poly([[xx-w+6,top+2],[xx+w-5,top+2],[xx+w-7,34],[xx,39],[xx-w+7,34]],metal);poly([[xx-w+8,top+4],[xx+w-7,top+4],[xx+w-9,33],[xx,36],[xx-w+9,33]],dark);D(xx+(side?5:0),30,4+charge,gl);D(xx+(side?5:0),30,2,metal);}
+  }
+  r(xx-w+4,42,w*2-8,3,INK);r(xx-w+5,42,w*2-10,1,metal);D(xx,43,3,gl);
+  // Species-specific shoulder ornaments and arm swing, not front-facing flips.
+  for(const sign of [-1,1]){
+   const x=xx+sign*(w-1),a=action===1?-5:action===2?6:sign*k,b=side?sign*k:0,handX=x+sign*3+b,handY=36+a;
+   poly([[x-5,top-1],[x+5,top-3],[x+6,top+6],[x,top+11],[x-6,top+6]],INK);
+   poly([[x-4,top],[x+4,top-1],[x+4,top+5],[x,top+8],[x-4,top+5]],type===1?dark:metal);
+   l(x,top+4,handX,handY,INK,8);l(x,top+4,handX,handY,dark,5);r(handX-2,handY-2,6,5,metal);
+   if(type===0||type===4){l(x,top-1,x+sign*6,top-10,INK,4);l(x,top-1,x+sign*6,top-10,metal,2);}
+   if(type===2){for(let j=0;j<3;j++)l(handX-2+j*2,handY,handX-3+j*3,handY+6,gl,1);}
+  }
+  // Separate directional head with hidden face on rear and one eye in profile.
+  const hx=xx,hy=10+bob;
+  if(type===1||type===6||type===5){
+   poly([[hx-13,hy+3],[hx-8,hy-8],[hx+6,hy-9],[hx+13,hy],[hx+14,hy+12],[hx-13,hy+12]],INK);
+   poly([[hx-11,hy+3],[hx-7,hy-6],[hx+5,hy-7],[hx+11,hy+1],[hx+12,hy+10],[hx-11,hy+10]],dark);
+   l(hx-8,hy-5,hx+4,hy-6,metal,2);
+  }else{
+   poly([[hx-12,hy-3],[hx-8,hy-7],[hx+8,hy-7],[hx+13,hy-2],[hx+13,hy+8],[hx+8,hy+13],[hx-8,hy+13],[hx-12,hy+7]],INK);
+   poly([[hx-10,hy-3],[hx-7,hy-5],[hx+7,hy-5],[hx+11,hy-1],[hx+11,hy+7],[hx+7,hy+11],[hx-7,hy+11],[hx-10,hy+6]],dark);
+   if(type===2||type===4){for(const sign of [-1,1]){l(hx+sign*8,hy-2,hx+sign*14,hy-9,INK,5);l(hx+sign*8,hy-2,hx+sign*14,hy-9,metal,2);if(type===4)l(hx+sign*12,hy-6,hx+sign*17,hy-3,metal,2);}}
+  }
+  if(back){l(hx,hy-4,hx,hy+10,metal,2);l(hx-8,hy+2,hx-6,hy+9,gl);l(hx+8,hy+2,hx+6,hy+9,gl);r(hx-4,hy+9,8,2,dark);}
+  else if(side){
+   const fc=type===7?"#d3a6a4":type===0?"#c8bca1":type===2?"#b15440":type===4?"#9f785c":type===3?metal:"#312b43";
+   poly([[hx,hy-2],[hx+9,hy-1],[hx+12,hy+4],[hx+15,hy+6],[hx+11,hy+7],[hx+10,hy+11],[hx+4,hy+12],[hx,hy+8]],fc);
+   r(hx+7,hy+3,4,3,INK);r(hx+9,hy+4,2,1,gl);r(hx+9,hy+8,3,1,INK);
+   if(type===0||type===7)r(hx+10,hy+9,1,2,"#f3d9bb");
+   l(hx-7,hy-2,hx-3,hy+8,metal,2);
+  }else{
+   const fc=type===7?"#d3a6a4":type===0?"#c8bca1":type===2?"#b15440":type===4?"#9f785c":type===3?metal:"#312b43";
+   poly([[hx-9,hy-2],[hx+9,hy-2],[hx+10,hy+5],[hx+6,hy+11],[hx-6,hy+11],[hx-10,hy+5]],fc);
+   for(const sign of [-1,1]){const x=hx+sign*5;r(x-3,hy+2,6,4,INK);r(x-1,hy+3,3,2,gl);}
+   r(hx-2,hy+6,4,2,INK);r(hx-5,hy+9,10,2,INK);if(type===0||type===7)for(let j=0;j<3;j++)r(hx-4+j*4,hy+9,2,2,"#e6d3bc");
+  }
+  // Crown stripe is maintained through all phases; phase II/III add crests,
+  // gemstones and taller spikes rather than relying on a color swap.
+  if(type===0||type===3){
+   // Royal bone and iron crowns, raised by phase without leaving atlas bounds.
+   for(let j=0;j<charge+2;j++){const x=hx-8+j*16/(charge+1),h=j===1?5+charge:3+charge,y=Math.max(1,hy-3-h);l(x,hy-3,x,y,INK,4);l(x,hy-3,x,y,metal,2);r(x,hy-4,2,1,gl);}
+   r(hx-9,hy-4,18,2,metal);D(hx+(side?6:0),hy-4,charge+1,gl);
+   if(type===3&&!back){const vx=side?hx+2:hx-9,vw=side?10:18;r(vx,hy+1,vw,4,INK);r(vx+1,hy+2,vw-2,1,gl);l(hx+3,hy+6,hx+3,hy+10,dark,2);}
+  }else if(type===1||type===6){
+   // Abbot's spectral cowl and seal mage's orbiting crystals.
+   l(hx-10,hy-4,hx-6,1,gl,1);l(hx-6,1,hx+6,1,metal,1);l(hx+6,1,hx+10,hy-4,gl,1);
+   for(let j=0;j<charge;j++)D(hx-7+j*7,hy-3,2,gl);
+   if(type===6){D(hx-15,hy-3,2+charge,gl);D(hx+15,hy-3,2+charge,gl);}
+  }else if(type===2||type===4){
+   // Infernal swept horns or a forest of forked antlers.
+   for(const sign of [-1,1]){const xx2=hx+sign*9,lx=hx+sign*(14+charge*2);l(xx2,hy-3,lx,Math.max(1,hy-7-charge),INK,4);l(xx2,hy-3,lx,Math.max(1,hy-7-charge),metal,2);
+    if(type===4){l(lx,hy-4,lx+sign*4,hy-8,metal,2);l(lx,hy-8,lx-sign*4,1,metal,1);}
+    if(charge>=2)r(lx-1,Math.max(1,hy-7-charge),2,2,gl);
+   }
+   D(hx,hy-3,charge+1,gl);
+  }else if(type===5){
+   // Hunter's hood stays intact; feather trophies replace the royal crown.
+   for(let j=0;j<charge;j++){l(hx-8+j*3,hy-4,hx-13+j*3,Math.max(1,hy-9),metal,2);r(hx-13+j*3,Math.max(1,hy-9),2,2,gl);}
+   l(hx-7,hy-5,hx+6,hy-5,metal,1);
+  }else{
+   // A vampire widow's peak, swept hair and crimson diadem, not a helmet.
+   if(!back){poly([[hx-9,hy-2],[hx-7,hy-5],[hx+7,hy-5],[hx+11,hy-2],[hx+(side?3:0),hy+1],[hx-7,hy-1],[hx-9,hy+5]],"#302033");l(hx-6,hy-4,hx+6,hy-4,dark,2);}
+   for(let j=0;j<charge;j++)D(hx-5+j*5,hy-5,2,gl);
+  }
+  for(let j=0;j<charge;j++)D(xx-w+8+j*6,41,2,gl);
+  if(type===3){
+   // Shield carried toward each facing direction, crest on front, straps on rear.
+   const sh=side?xx+13:xx-21,yy=action===1?19:action===2?26:24+k*.35;
+   poly([[sh-7,yy],[sh+8,yy],[sh+9,yy+15],[sh+1,yy+23],[sh-7,yy+16]],INK);
+   poly([[sh-5,yy+2],[sh+6,yy+2],[sh+7,yy+14],[sh+1,yy+20],[sh-5,yy+15]],metal);
+   poly([[sh-3,yy+4],[sh+4,yy+4],[sh+5,yy+13],[sh+1,yy+17],[sh-3,yy+13]],dark);
+   l(sh+1,yy+5,sh+1,yy+15,gl,2);l(sh-3,yy+9,sh+5,yy+9,gl,2);
+  }else if(type===5){
+   const qx=side?13:back?46:10; r(qx,14,7,29,INK);r(qx+1,16,5,25,dark);
+   for(let j=0;j<4;j++)l(qx+j,18,qx+j-2,5+j*2,metal,2);
+   drawWeapon(r,l,poly,2,side?50:47,action===1?17:action===2?25:20,action?1:-1,side,back);
+  }else if(type===6){
+   const wx=side?51:50;drawWeapon(r,l,poly,1,wx,action?11:15,action?1:-1,side,back);D(wx,8,charge+1,gl);
+  }else if(type===0||type===4){
+   const wx=side?50:49,wy=action===2?34:16;
+   l(wx,wy+8,wx-3,57,INK,5);l(wx,wy+8,wx-3,57,metal,2);
+   poly([[wx-4,wy+9],[wx+2,wy],[wx+7,wy-8],[wx+9,wy+8],[wx+2,wy+16]],INK);
+   poly([[wx-2,wy+9],[wx+3,wy],[wx+6,wy-5],[wx+7,wy+7],[wx+2,wy+13]],metal);l(wx+3,wy+1,wx+6,wy+6,gl,2);
+  }else if(type===7){for(let j=0;j<3;j++){const x=side?47+j*2:46+j*2,y=action?29:37;l(x,y,x+1,y+5,metal);}}
+  if(charge>=2){for(let j=0;j<2;j++){D(xx-w+5+j*(w*2-10),top+2,3,gl);}}
+  if(charge>=3){D(xx+(side?6:0),34,5,gl);D(xx+(side?6:0),34,2,metal);}
  });
 }
 // Morbius projectiles are readable in flight: wide bat wings, pointed ears,
@@ -1161,6 +1297,27 @@ function enemyFrame(e,speed){
  let offset=enemyPhases.get(e);if(offset===undefined){offset=Math.abs(Math.sin(e.x*.07+e.y*.019+e.type*2))*7;enemyPhases.set(e,offset);}
  return Math.floor((anim+offset)*speed)%6;
 }
+// Direction and gait are inferred only from the actual simulated trajectory.
+const bossPoseMemo=new WeakMap();
+function bossPose(e,type){
+ const cardinal=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);
+ let q=bossPoseMemo.get(e);
+ if(!q){q={x:e.x,y:e.y,last:anim,gait:0,dir:cardinal(p.x-e.x,p.y-e.y),moving:false,frame:0};bossPoseMemo.set(e,q);}
+ const vx=e.x-q.x,vy=e.y-q.y,d=Math.hypot(vx,vy),air=type===1||type===2||type===6||type===7;
+ if(d>.03){q.moving=true;q.dir=cardinal(vx,vy);q.gait=(q.gait+Math.min(d,40))%48;}
+ else if(anim>q.last)q.moving=false;
+ q.x=e.x;q.y=e.y;q.last=anim;
+ const aiming=type===7?(e.mWarn>0||e.mAnim>0||e.mMove>0):(e.warn>0||e.attackAnim>0||e.specialActive>0),angle=type===7?e.mDashAngle:e.specialAngle;
+ if(aiming&&Number.isFinite(angle))q.dir=cardinal(Math.cos(angle),Math.sin(angle));
+ q.frame=e.frozen>0?0:air?Math.floor(anim*(type===2||type===7&&e.phase===3?10:5))%6:q.moving?Math.floor(q.gait/8)%6:0;
+ return q;
+}
+window.drawMorbiusBossSprite=(e,x,y)=>{
+ const q=bossPose(e,7),phase=e.phase||1,action=e.mWarn>0?1:e.mAnim>0?2:0,
+  sprite=detailedBossSprite(7,phase,q.frame,action,q.dir),bob=-5+Math.sin(anim*(phase===3?7:4))*3;
+ drawShadow(x,y,2);c.save();c.imageSmoothingEnabled=false;
+ const size=phase===3?100:83;c.drawImage(sprite,Math.round(x-size/2),Math.round(y-size+10+bob),size,size);c.restore();
+};
 function drawAttackFx(kind,x,y,scale){
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
@@ -1264,10 +1421,12 @@ function drawActor(x,y,type,color,scale=1,e){
  }else{
   direction=x<W/2?1:-1;
   const speed=[7,5,10,5,4,9,6][type]||7;
-  const frame=e?.frozen>0?0:enemyFrame(e,speed);
+  const pose=e?.big?bossPose(e,type):null;
+  const frame=pose?pose.frame:e?.frozen>0?0:enemyFrame(e,speed);
   const near=!!e&&Math.hypot(e.x-p.x,e.y-p.y)<(e.big?40:19);
   let action=e?.big?(e.warn>0?1:e.attackAnim>0?2:0):type===5?(e?.shootWarn>0?1:e?.shootCD>2.42?2:0):type===6?(e?.shieldTarget&&!e.shieldTarget.dead?1:0):(near?1:0);
-  sprite=e?.big?detailedBossSprite(type,e.phase||1,frame,action):animatedEnemySprite(type,frame,action);
+  sprite=e?.big?detailedBossSprite(type,e.phase||1,frame,action,pose.dir):animatedEnemySprite(type,frame,action);
+  if(pose)direction=1;
   if(type===0)bob=steps[frame]*.7;
   if(type===1){bob=-3+Math.sin(anim*3+x*.03)*3;sx*=1+Math.sin(anim*4+x*.03)*.04;sy*=1+Math.cos(anim*4+x*.03)*.07;}
   if(type===2){bob=Math.sin(anim*9+x*.025)*1.7;if(action)sx*=1.08;glow(x,y-12,12,"#d53935");}
@@ -1275,7 +1434,7 @@ function drawActor(x,y,type,color,scale=1,e){
   if(type===4)bob=Math.sin(anim*3+x*.015)*1.9;
   if(type===5)glow(x+direction*12,y-17,13,"#d88b48");
   if(type===6){bob=-2+Math.sin(anim*4+x*.015)*2;glow(x+direction*10,y-19,19,"#a66be8");}
-  if(e?.big){sx*=.82;sy*=.82;const phase=e.phase||1;c.save();c.globalAlpha*=.38+.12*Math.sin(anim*3);c.strokeStyle=e.specialColor||bossThemes[type]?.[2]||"#d68765";c.lineWidth=1.2;c.beginPath();c.ellipse(x,y+3,22+phase*3,8+phase*2,0,0,Math.PI*2);c.stroke();c.restore();}
+  if(e?.big){bob=type===1?-6+Math.sin(anim*3)*3:type===2?-6+Math.sin(anim*10)*1.5:type===6?-5+Math.sin(anim*4)*2:pose.moving?-Math.abs(bossStride[frame])*.45:0;sx*=.82;sy*=.82;const phase=e.phase||1;c.save();c.globalAlpha*=.38+.12*Math.sin(anim*3);c.strokeStyle=e.specialColor||bossThemes[type]?.[2]||"#d68765";c.lineWidth=1.2;c.beginPath();c.ellipse(x,y+3,22+phase*3,8+phase*2,0,0,Math.PI*2);c.stroke();c.restore();}
  }
  const dash=type===-1?AnimationState.dashVisual:null;
  if(dash)dashTrail(dash,scale);
@@ -1490,7 +1649,7 @@ function drawWorldOverlay(){
 GraphicsPacks.register("dark-pixel", {
  actor:drawActor, world:drawWorldOverlay,
  deathSprite(type,big=false,phase=1){
-  return type===7?directionalHero(3,0,0,-1):big?detailedBossSprite(type,phase,0,0):animatedEnemySprite(type,0,0);
+  return big?detailedBossSprite(type,phase,0,0):type===7?directionalHero(3,0,0,-1):animatedEnemySprite(type,0,0);
  }
 });
 GraphicsPacks.select("dark-pixel");
@@ -1502,12 +1661,12 @@ GraphicsPacks.select("dark-pixel");
 window.graphicsLoaded=true;
 
 console.log(
- "GRIMBORN 0.4.0 — DARK ATLAS LOADED"
+ "GRIMBORN 0.4.1 — DARK ATLAS LOADED"
 );
 
 const graphicsStatus=document.createElement("div");
 
-graphicsStatus.textContent="DARK ATLAS 0.4.0 ✓";
+graphicsStatus.textContent="DARK ATLAS 0.4.1 ✓";
 
 graphicsStatus.style.cssText=`
  position:fixed;

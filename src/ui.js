@@ -34,13 +34,13 @@ function main(){
 state="menu";
 Atlas.reset();
 enemies=[];clearProjectiles();gems=[];clearEffects();
-boss=null;bossSpawnCount=0;altar=null;
+resetBossEncounter();resetBossGifts();bossSpawnCount=0;altar=null;
 p={x:0,y:0,inv:0};
 
 const heroInfo=[
  ["Владыка секиры","Ближний бой · широкие размашистые удары","Сокрушает группы врагов тяжёлыми взмахами. 10% врождённой брони."],
  ["Повелитель праха","Тёмная магия · высокий урон","Хрупок, но карает врагов запретными силами."],
- ["Следопыт","Скорость · ловкость","Быстро меняет позицию и избегает окружения."],
+ ["Охотница","Скорость · ловкость","Быстро меняет позицию и избегает окружения."],
  ["Морбиус","Вампир · стремительные атаки и похищение жизни","Питается кровью врагов и обращает их силу против них."]
 ];
 panel(`
@@ -87,7 +87,7 @@ panel(`
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
  </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.0 · TEST2</div>
+ <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.1 · TEST2</div>
 </div>
 `);
 }
@@ -160,7 +160,8 @@ function atlasMarkers(active){
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
-  if(boss&&!boss.dead)points.push({x:boss.x,y:boss.y,color:"#df7767",symbol:"✕",name:"Босс",track:false});
+  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:"#df7767",symbol:"✕",name:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:false});
+  for(const s of bossSouls)points.push({x:s.x,y:s.y,color:s.color,symbol:"♦",name:"Душа босса",track:false});
   // The blood trail remains a clue until the player reaches its vicinity.
   if(!morbiusEncounterDone&&!save.morbiusHero&&dist(p,morbiusPoint)<650)
    points.push({x:morbiusPoint.x,y:morbiusPoint.y,color:"#dba3bb",symbol:"?",name:"След крови",track:false});
@@ -305,7 +306,7 @@ function characterProgression(){
  const cards=[
   ["barbarian",0,"⚒","Варвар","Ярость · Стойкость · Железная кожа"],
   ["necromancer",1,"✧","Некромант","Тёмная магия · Знание душ · Покров теней"],
-  ["ranger",2,"➶","Охотница (Следопыт)","Урон · Здоровье · Броня"],
+  ["ranger",2,"➶","Охотница","Меткость · Тропа охоты · Лесная защита"],
   ["morbius",3,"☠","Морбиус","Ночная охота · Кровавый обет · Тёмный покров"]
  ];
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cards.map(([id,n,symbol,name,desc])=>{
@@ -340,26 +341,41 @@ function buyClassUpgrade(id,key,node){
  if(rank>=entry[3]||!Number.isFinite(Number(save.gold))||save.gold<price)return;
  save.gold-=price;ranks[node]=rank+1;store();classPermanentBranch(id,key);
 }
+// Huntress keeps the original durable ranger save keys and purchased ranks;
+// only her presentation now matches the other class-specific branch trees.
+const HuntressBranches={
+ damage:{name:"МЕТКОСТЬ",symbol:"➶",summary:"Урон стрел · Скорость натяжения · Критические попадания",nodes:[
+  ["damage","ОСТРЫЕ СТРЕЛЫ","+12% к урону",8],
+  ["rate","БЫСТРАЯ ТЕТИВА","−10% к интервалу основной атаки",8],
+  ["crit","ВЗОР ОХОТНИЦЫ","+7 п.п. критического шанса",8]]},
+ health:{name:"ТРОПА ОХОТЫ",symbol:"☽",summary:"Выживание · Восстановление · Скорость",nodes:[
+  ["revives","ПОСЛЕДНЯЯ СТРЕЛА","+1 воскрешение (максимум 3)",3],
+  ["hp","ЛЕСНАЯ СТОЙКОСТЬ","+20 максимального HP",8],
+  ["regen","ЦЕЛЕБНЫЕ ТРАВЫ","+0,6 HP/с регенерации",7],
+  ["speed","БЕСШУМНЫЙ СЛЕД","+8% скорости движения",8]]},
+ armor:{name:"ЛЕСНАЯ ЗАЩИТА",symbol:"⛨",summary:"Кожаный доспех · Уклонение · Ответная стрела",nodes:[
+  ["armor","КЛЁПАНАЯ КОЖА","+6 п.п. поглощения урона",8],
+  ["dodge","УСКОЛЬЗАЮЩАЯ ТЕНЬ","+5 п.п. уклонения",7],
+  ["reflect","ОТВЕТНАЯ СТРЕЛА","+5 п.п. шанса отражения атаки",6]]}
+};
 function rangerPermanentMenu(){
-state="progression";
-const r=save.ranger;
-const branches=[["damage","УРОН","Сила атаки · Скорость стрельбы · Критический шанс"],["health","ЗДОРОВЬЕ","Воскрешение · Запас HP · Регенерация · Скорость"],["armor","БРОНЯ","Поглощение · Уклонение · Отражение"]];
-panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · Следопыт</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${branches.map(v=>`<button class="hero-card" onclick="rangerPermanentBranch('${v[0]}')"><span class="hero-card-symbol">${v[0]==="damage"?"⚔":v[0]==="health"?"♥":"⛨"}</span><b>${v[1]}</b><small>${v[2]}</small><em>ОТКРЫТЬ</em></button>`).join("")}</div><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
+ state="progression";
+ panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · Охотница</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${Object.entries(HuntressBranches).map(([key,b])=>{
+  const acquired=b.nodes.reduce((sum,[id])=>sum+(save.ranger[id]||0),0),max=b.nodes.reduce((sum,[,,,cap])=>sum+cap,0);
+  return `<button class="hero-card" onclick="rangerPermanentBranch('${key}')"><span class="hero-card-symbol">${b.symbol}</span><b>${b.name}</b><small>${b.summary}</small><em>${acquired}/${max} РАНГОВ</em></button>`;
+ }).join("")}</div><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
 }
 function rangerPermanentBranch(k){
-state="progression";
-const defs={
-damage:[["damage","МЕТКИЙ ВЫСТРЕЛ","+12% урона",8],["rate","БЫСТРАЯ ТЕТИВА","+10% скорости стрельбы",8],["crit","СМЕРТЕЛЬНАЯ ТОЧНОСТЬ","+7% критического шанса",8]],
-health:[["revives","ВТОРОЕ ДЫХАНИЕ","+1 воскрешение (максимум 3)",3],["hp","КРЕПКОЕ ТЕЛО","+20 максимального HP",8],["regen","ЖИВИТЕЛЬНАЯ СИЛА","+0.6 HP/с",7],["speed","ЛЁГКИЙ ШАГ","+8% скорости движения",8]],
-armor:[["armor","ЗАКАЛЁННАЯ КОЖА","+6% поглощения урона",8],["dodge","ШАГ В СТОРОНУ","+5% уклонения",7],["reflect","ОТВЕТНЫЙ УДАР","+5% отражения атаки",6]]
-};
-const names={damage:"ВЕТКА УРОНА",health:"ВЕТКА ЗДОРОВЬЯ",armor:"ВЕТКА БРОНИ"};
-panel(`<div class="hero-select-screen"><div class="title-kicker">Следопыт · ${names[k]}</div><h2>${names[k]}</h2><p class="gold">🪙 ${save.gold} золота</p>${defs[k].map(([id,name,desc,max])=>{const rank=save.ranger[id]||0,price=50+rank*35,done=rank>=max;return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyRangerUpgrade('${id}',${max},'${k}')"><b>${name}</b><small>${desc} · Уровень ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;}).join("")}<button class="title-start" onclick="rangerPermanentMenu()">НАЗАД К ВЕТКАМ</button></div>`);
+ if(!Object.hasOwn(HuntressBranches,k))return;
+ state="progression";const b=HuntressBranches[k];
+ panel(`<div class="hero-select-screen"><div class="title-kicker">Охотница · ${b.name}</div><h2>${b.name}</h2><p class="gold">🪙 ${save.gold} золота</p><p>Эффекты указаны за один приобретённый ранг.</p>${b.nodes.map(([id,name,desc,max])=>{const rank=save.ranger[id]||0,price=classUpgradePrice(rank),done=rank>=max;return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyRangerUpgrade('${id}',${max},'${k}')"><b>${name}</b><small>${desc} · Ранг ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;}).join("")}<button class="title-start" onclick="rangerPermanentMenu()">НАЗАД К ВЕТКАМ</button></div>`);
 }
 function buyRangerUpgrade(id,max,k){
-const rank=save.ranger[id]||0,price=50+rank*35;
-if(rank>=max||save.gold<price)return;
-save.gold-=price;save.ranger[id]=rank+1;store();rangerPermanentBranch(k);
+ if(state!=="progression"||!Object.hasOwn(HuntressBranches,k))return;
+ const node=HuntressBranches[k].nodes.find(n=>n[0]===id);if(!node)return;
+ const rank=save.ranger[id]||0,price=classUpgradePrice(rank);
+ if(rank>=node[3]||!Number.isFinite(Number(save.gold))||save.gold<price)return;
+ save.gold-=price;save.ranger[id]=rank+1;store();rangerPermanentBranch(k);
 }
 function getRunUpgradeOptions(){
 let options=[
@@ -370,7 +386,7 @@ let options=[
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7,{category:"weapon",id:"blades"}],
 ["Мультивыстрел","+1 снаряд",()=>p.multi++,hero!==0&&p.multi<6,{category:"weapon",id:"multi"}],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
-["Регенерация","+0.5 HP/сек",()=>p.regen+=.5,p.regen<4],
+["Регенерация","+0.22 HP/сек",()=>p.regen+=.22,p.regen<2.5],
 ["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
 ["Вампиризм","+1% лечения от урона",()=>p.leech+=.01,p.leech<.05],
 ["Точность","+8% критического шанса",()=>p.crit+=.08,p.crit<.72],
@@ -593,7 +609,7 @@ content=`
 <div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
-<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>`;
+<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}`;
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
@@ -624,6 +640,7 @@ function pauseGraphics(value){
 }
 
 function resume(){
+if(state==="curse"&&pendingBossSoul)return;
 Atlas.full=false;
 soundtrack.resume();
 state="play";

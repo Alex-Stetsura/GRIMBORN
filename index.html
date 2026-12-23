@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.4.0 · test2</title>
+<title>GRIMBORN 0.4.1 · test2</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -139,7 +139,8 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 .title-traits{font-size:10px}
 .control-top{top:max(13px,env(safe-area-inset-top));right:14px}
 #pause{min-height:44px;min-width:44px;top:max(58px,calc(env(safe-area-inset-top) + 45px))}
-#boss{max-width:62%}
+#boss{max-width:calc(100% - 48px);white-space:pre-line;font-size:10px;line-height:1.35;letter-spacing:.025em;column-count:1}
+@media (min-width:500px){#boss{max-width:420px;column-count:2}}
 .pause-head{position:sticky;top:0;z-index:2;background:#181923f5;padding:3px 0;display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:10px}
 .pause-head .eyebrow{margin:0;text-align:left}
 .pause-head button{padding:10px;min-height:43px;letter-spacing:.045em;font-size:11px;border-color:#a88b53;color:#f4d18a}
@@ -168,6 +169,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 .atlas-status{padding:8px;border:1px solid #554832;background:#10121b;font-size:11px;color:#e6c98e;line-height:1.55}
 @media(max-width:390px){.title-map b{font-size:11px}.title-map small{font-size:8px!important}.title-screen h1{font-size:clamp(35px,10.5vw,47px)}.hero-current small{font-size:9px}.title-secondary button,.title-secondary button b{font-size:9px!important}.pause-tabs button{font-size:9px}}
 @media(max-height:500px) and (orientation:landscape){#pause{top:max(12px,env(safe-area-inset-top));right:11px}#timer{right:60px}}
+.curse-card{text-align:center}.curse-sigil{margin:0 auto 10px;width:62px;height:62px;display:grid;place-items:center;border:1px solid var(--soul-color);border-radius:50%;color:var(--soul-color);font-size:35px;box-shadow:0 0 25px color-mix(in srgb,var(--soul-color),transparent 65%);background:#201725}.curse-card h2{color:var(--soul-color)}.curse-good,.curse-bad{padding:10px;margin:6px 0;border:1px solid;text-align:left;background:#12151d}.curse-good{border-color:#538665;color:#b8e4ae}.curse-bad{border-color:#9c4e57;color:#ffb1ab}.curse-good b,.curse-bad b{font-size:9px;display:block;letter-spacing:.13em;margin-bottom:5px}.curse-good span,.curse-bad span{font-size:13px;font-weight:bold}.curse-card button{min-height:44px}
 </style>
 </head>
 <body>
@@ -193,24 +195,25 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 </div>
 
 
-<script src="src/state.js?v=test2-6"></script>
-<script src="src/events.js?v=test2-6"></script>
-<script src="src/performance.js?v=test2-6"></script>
-<script src="src/audio.js?v=test2-6"></script>
-<script src="src/enemy-config.js?v=test2-6"></script>
-<script src="src/bosses.js?v=test2-6"></script>
-<script src="src/enemies.js?v=test2-6"></script>
-<script src="src/combat.js?v=test2-6"></script>
-<script src="src/weapons.js?v=test2-6"></script>
-<script src="src/player.js?v=test2-6"></script>
-<script src="src/world.js?v=test2-6"></script>
-<script src="src/ui.js?v=test2-6"></script>
-<script src="src/renderer.js?v=test2-6"></script>
-<script src="src/animation.js?v=test2-6"></script>
-<script src="src/input.js?v=test2-6"></script>
-<script src="settings.js?v=test2-6"></script>
-<script src="graphics.js?v=test2-6"></script>
-<script src="terrain.js?v=test2-6"></script>
-<script src="src/engine.js?v=test2-6"></script>
+<script src="src/state.js?v=test2-8"></script>
+<script src="src/events.js?v=test2-8"></script>
+<script src="src/performance.js?v=test2-8"></script>
+<script src="src/audio.js?v=test2-8"></script>
+<script src="src/enemy-config.js?v=test2-8"></script>
+<script src="src/bosses.js?v=test2-8"></script>
+<script src="src/enemies.js?v=test2-8"></script>
+<script src="src/combat.js?v=test2-8"></script>
+<script src="src/weapons.js?v=test2-8"></script>
+<script src="src/cursed-gifts.js?v=test2-8"></script>
+<script src="src/player.js?v=test2-8"></script>
+<script src="src/world.js?v=test2-8"></script>
+<script src="src/ui.js?v=test2-8"></script>
+<script src="src/renderer.js?v=test2-8"></script>
+<script src="src/animation.js?v=test2-8"></script>
+<script src="src/input.js?v=test2-8"></script>
+<script src="settings.js?v=test2-8"></script>
+<script src="graphics.js?v=test2-8"></script>
+<script src="terrain.js?v=test2-8"></script>
+<script src="src/engine.js?v=test2-8"></script>
 </body>
 </html>
