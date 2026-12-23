@@ -11,6 +11,15 @@ if(window.__qaStore instanceof Map){
    if(cross){const x=cross.x+cross.w/2,y=cross.y+cross.h/2;Object.assign(p,LocationGeometry.free(map,map===0?x-55:x,map===0?y:y-55,12));}
    toast("ТЕСТ ЛОКАЦИИ · попробуй пройти через препятствие и найти проход");
   },
+  pressureDemo(id){
+   this.scene(id,0,2);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
+   const cell=LocationGeometry.cell(0,1,1),stream=cell.blocks.find(q=>q.kind==="stream");
+   if(!stream)return;Object.assign(p,LocationGeometry.free(0,stream.x+stream.w+65,stream.y+stream.h/2,12));
+   spawn(true);const ground=boss;spawn(true);const flyer=boss;
+   Object.assign(ground,LocationGeometry.free(0,stream.x-34,p.y-30,24));Object.assign(flyer,LocationGeometry.free(0,stream.x-34,p.y+28,24));
+   for(let i=0;i<16;i++){spawn();const e=enemies.at(-1),angle=e.flankWorldAngle??i*Math.PI/4,d=110+(i%2)*30;Object.assign(e,LocationGeometry.free(0,p.x+Math.cos(angle)*d,p.y+Math.sin(angle)*d,11));}
+   toast("КОШМАР · ОБХОД МОСТА И ОКРУЖЕНИЕ · HP 2000 ДЛЯ ТЕСТА");
+  },
   ultimateDemo(id){
    this.run(id);save.morbius=true;spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
    for(let i=0;i<14;i++){spawn();const e=enemies.at(-1),a=i*Math.PI*2/14,r=id===0?65+(i%3)*15:75+(i%3)*26;

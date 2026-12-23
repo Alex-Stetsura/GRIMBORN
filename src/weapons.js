@@ -128,7 +128,7 @@ const runPassiveDefinitions=[
  {id:"ritualRank",name:"Ритм ритуала",max:4,description:"−5% перезарядки дополнительных оружий за уровень",status:n=>"−"+(n*5)+"%"},
  {id:"giantRank",name:"Убийца великанов",max:4,description:"+8% урона по боссам за уровень",status:n=>"+"+(n*8)+"%"},
  {id:"wardRank",name:"Страж рассвета",max:3,description:"Поглощает один удар, восстанавливается; следующий уровень ускоряет восстановление",status:n=>"щит раз в "+(22-2*n)+" с"},
- {id:"shadowStep",name:"Шаг тени",max:4,description:"−0,25 с перезарядки рывка за уровень",status:n=>"−"+(n*.25).toFixed(2)+" с"},
+ {id:"shadowStep",name:"Шаг тени",max:4,get description(){return "−"+sustainProfile().dashRank.toFixed(2)+" с перезарядки рывка за уровень"},status:n=>"−"+(n*sustainProfile().dashRank).toFixed(2)+" с"},
  {id:"execution",name:"Кровавая метка",max:4,description:"Добивает обычных врагов с остатком HP ≤2,5% за уровень; боссы не подвержены",status:n=>(n*2.5)+"% HP"},
  {id:"areaRank",name:"Кристалл эха",max:4,description:"+6% радиуса взрывов, облаков и зон за уровень",status:n=>"+"+(n*6)+"%"}
 ];

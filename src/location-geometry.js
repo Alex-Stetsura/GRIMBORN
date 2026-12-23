@@ -102,7 +102,7 @@ const LocationGeometry=(()=>{
  // its expanded corners. A complete corner sequence prevents oscillation at
  // the first corner. No per-mob global grid or pathfinding allocations on a
  // clear approach; only an obstructed movement computes routes.
- function detour(mapId,x,y,ux,uy,o,r){
+ function detour(mapId,x,y,ux,uy,o,r,bias=0){
   const m=r+4,projection=Math.max(o.w,o.h)+100;
   const target=free(mapId,x+ux*projection,y+uy*projection,r);
   const corners=q=>[{x:q.x-m,y:q.y-m},{x:q.x+q.w+m,y:q.y-m},{x:q.x-m,y:q.y+q.h+m},{x:q.x+q.w+m,y:q.y+q.h+m}];
@@ -118,7 +118,8 @@ const LocationGeometry=(()=>{
    let at=-1;for(let i=0;i<n;i++)if(!visited[i]&&(at<0||dist[i]<dist[at]))at=i;
    if(at<0||!Number.isFinite(dist[at]))break;visited[at]=true;if(at===n-1)break;
    const a=pts[at];for(let i=1;i<n;i++){if(visited[i])continue;const b=pts[i],dx=b.x-a.x,dy=b.y-a.y;if(blocked(mapId,b.x,b.y,r)||firstBlock(mapId,a.x,a.y,dx,dy,r))continue;
-    const d=dist[at]+Math.hypot(dx,dy);if(d<dist[i]){dist[i]=d;prev[i]=at;}
+    const side=(b.x-x)*-uy+(b.y-y)*ux;const penalty=bias&&side*bias<0?Math.min(40,Math.abs(side)*.22):0;
+    const d=dist[at]+Math.hypot(dx,dy)+penalty;if(d<dist[i]){dist[i]=d;prev[i]=at;}
    }
   }
   if(prev[n-1]>=0){const points=[];for(let j=prev[n-1];j>0;j=prev[j])points.unshift(pts[j]);if(points.length)return points;}
@@ -128,21 +129,26 @@ const LocationGeometry=(()=>{
   for(const [a,b] of [[1,2],[2,1],[1,3],[3,1],[2,4],[4,2],[3,4],[4,3]]){
    const q=pts[a],z=pts[b];if(Math.hypot(q.x-x,q.y-y)<2)continue;
    if(firstBlock(mapId,x,y,q.x-x,q.y-y,r)||firstBlock(mapId,q.x,q.y,z.x-q.x,z.y-q.y,r))continue;
-   const cost=Math.hypot(q.x-x,q.y-y)+Math.hypot(z.x-q.x,z.y-q.y)+Math.hypot(target.x-z.x,target.y-z.y);
+   const side=(z.x-x)*-uy+(z.y-y)*ux;const penalty=bias&&side*bias<0?Math.min(80,Math.abs(side)*.40):0;
+   const cost=Math.hypot(q.x-x,q.y-y)+Math.hypot(z.x-q.x,z.y-q.y)+Math.hypot(target.x-z.x,target.y-z.y)+penalty;
    if(cost<score){score=cost;best=[q,z];}
   }
   return best;
  }
- function steer(mapId,entity,dx,dy,r=12){
+ function steer(mapId,entity,dx,dy,r=12,bias=0){
   const budget=Math.hypot(dx,dy);if(budget<1e-7)return;
   if(blocked(mapId,entity.x,entity.y,r)){const q=free(mapId,entity.x,entity.y,r);entity.x=q.x;entity.y=q.y;}
   const x=entity.x,y=entity.y,ux=dx/budget,uy=dy/budget;
   let route=routeMemo.get(entity);
   if(route&&route.map!==mapId)route=null;
+  // A moving target may have rounded the obstacle while a pursuer was
+  // following the old route. Release a stale detour once its current line
+  // is genuinely clear, rather than following an obsolete long corridor.
+  if(bias&&route&&route.ux*ux+route.uy*uy<.45&&!firstBlock(mapId,x,y,ux*85,uy*85,r))route=null;
   if(route){while(route.points.length&&Math.hypot(route.points[0].x-x,route.points[0].y-y)<2.5)route.points.shift();if(!route.points.length)route=null;}
   if(!route){
    const hit=firstBlock(mapId,x,y,dx,dy,r)||firstBlock(mapId,x,y,ux*25,uy*25,r);
-   if(hit){const points=detour(mapId,x,y,ux,uy,hit.o,r);if(points)route={map:mapId,points};}
+   if(hit){const points=detour(mapId,x,y,ux,uy,hit.o,r,bias);if(points)route={map:mapId,points,ux,uy};}
   }
   if(route){
    routeMemo.set(entity,route);const q=route.points[0],vx=q.x-x,vy=q.y-y,n=Math.hypot(vx,vy),step=Math.min(budget,n);

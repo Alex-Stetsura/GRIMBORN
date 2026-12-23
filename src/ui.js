@@ -50,7 +50,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.7 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.8 TEST2</small></span>
  </button>`);
 }
 addEventListener("keydown",event=>{if(state==="lobby"&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
@@ -70,7 +70,7 @@ function main(){
  <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${info[0]}</span><span><b>${h[0]}</b><small>${info[2]}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
  <div class="dashboard-label">ЛОКАЦИЯ <small>${maps[map]}</small></div>
  <div class="dashboard-maps">${maps.map((name,i)=>`<button class="dash-map map-${i} ${map===i?"selected":""}" ${accessible[i]?`onclick="map=${i};main()"`:i===2?`onclick="unlockAshlands()" ${save.gold>=1400?"":"disabled"}`:"disabled"}><span>${["♣","◆","⌂"][i]}</span><b>${name}</b><small>${accessible[i]?(map===i?"ВЫБРАНА":"ДОСТУПНА"):i===2?"🔒 1400 ◈":"🔒 Босс леса"}</small></button>`).join("")}</div>
- <div class="dashboard-label">СЛОЖНОСТЬ <small>${diff[level][0]}</small></div>
+ <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<button class="${level===i?"selected":""}" onclick="level=${i};main()">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button>`).join("")}</div>
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startNormalRun()"><span>⚔</span> ОБЫЧНЫЙ ЗАБЕГ <i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
@@ -78,7 +78,7 @@ function main(){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.7 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.8 TEST2</small></footer>
  </div>`);
 }
 function unlockAshlands(){
@@ -390,9 +390,9 @@ let options=[
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7,{category:"weapon",id:"blades"}],
 ["Мультивыстрел","+1 снаряд",()=>p.multi++,!isMeleeHero(hero)&&p.multi<6,{category:"weapon",id:"multi"}],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
-["Регенерация","+0.22 HP/сек",()=>p.regen+=.22,p.regen<2.5],
+["Регенерация","+"+sustainProfile().regenAdd.toFixed(2)+" HP/сек"+(level>0?" · "+(p.runRegenRank||0)+"/"+sustainProfile().regenRanks+" за забег":""),()=>buyRunRegen(),runRegenAvailable()],
 ["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
-["Вампиризм","+1% лечения от урона",()=>p.leech+=.01,p.leech<.05],
+["Вампиризм","+1% лечения от урона"+(level>0?" · лимит восстановления ниже на этой сложности":""),()=>p.leech+=.01,p.leech<.05],
 ["Точность","+8% критического шанса",()=>p.crit+=.08,p.crit<.72],
 ["Ярость","Атака быстрее на 14%",()=>p.rate*=.86,p.rate>.12],
 ["Жадность","+20% получаемого опыта",()=>p.xpBonus+=.2,p.xpBonus<1.01],
@@ -405,7 +405,7 @@ let options=[
 ["Порыв воздуха","+1 уровень отталкивающей волны",()=>p.gust++,p.gust<5,{category:"weapon",id:"gust"}],
 ["Маленький дракон","+1 уровень драконьего плевка",()=>p.dragon++,p.dragon<5,{category:"weapon",id:"dragon"}],
 ["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
-["Лёгкая поступь","+8% скорости движения",()=>p.speed*=1.08,p.speed<150],
+["Лёгкая поступь","+"+(sustainProfile().speedAdd*100).toFixed(1).replace(/\.0$/,"")+"% скорости движения"+(level>0?" · "+(p.runSpeedRank||0)+"/"+sustainProfile().speedRanks+" за забег":""),()=>buyRunSpeed(),runSpeedAvailable()],
 ["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
 ["Притяжение","+35 радиуса сбора опыта",()=>p.magnet+=35,p.magnet<300]
 ].filter(o=>o[3]!==false);
@@ -581,9 +581,9 @@ const passives=[
 ["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
 ["Скорость движения",Math.round(p.speed)],
 ["Максимальное здоровье",Math.round(p.max)],
-["Регенерация",p.regen.toFixed(1)+" HP/с"],
+["Регенерация",effectiveRegen().toFixed(2)+" HP/с"+(effectiveRegen()<p.regen?" · ранение":"")],
 ["Броня",Math.round(p.armor*100)+"%"],
-["Вампиризм",Math.round(p.leech*100)+"%"],
+["Вампиризм",Math.round(p.leech*100)+"% · до "+leechRecoveryRate().toFixed(2)+" HP/с"],
 ["Критический шанс",Math.round(p.crit*100)+"%"],["Воскрешения",p.rangerRevives||0],["Уклонение",Math.round((p.rangerDodge||0)*100)+"%"],["Отражение",Math.round((p.rangerReflect||0)*100)+"%"],
 ["Критический урон",p.critPower.toFixed(2)+"×"],
 ["Радиус сбора",Math.round(p.magnet)],

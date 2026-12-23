@@ -7,7 +7,7 @@ const GuardianRules=(()=>{
  ]);
  function profile(map,difficulty=0,partySize=1){
   const base=profiles[map]||profiles[0],tier=Math.max(0,Math.min(2,difficulty|0)),party=Math.max(1,Math.min(4,partySize|0));
-  return {...base,hp:Math.round(base.hp*[1,1.14,1.32][tier]*(1+(party-1)*.70)),contact:base.contact*[.85,1.15,1.55][tier],damage:base.damage*[.8,1.10,1.45][tier]};
+  return {...base,hp:Math.round(base.hp*[1,1.25,1.55][tier]*(1+(party-1)*.70)),contact:base.contact*[.85,1.22,1.85][tier],damage:base.damage*[.8,1.18,1.68][tier]};
  }
  function attack(kind,phase,origin,target,serial=0){
   const z=[],a=Math.atan2(target.y-origin.y,target.x-origin.x),ox=origin.x,oy=origin.y,tx=target.x,ty=target.y;

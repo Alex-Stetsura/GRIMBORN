@@ -55,7 +55,7 @@ if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
 
-let healed=Math.min(p.classLeechHitLimit??3,damage*p.leech);
+let healed=Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBefore,Math.max(0,damage)))*p.leech);
 {
  healed=Math.min(healed,p.leechBudget||0);
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);

@@ -1,4 +1,20 @@
 // GRIMBORN | player
+// Only run-acquired sustain/mobility is limited on high tiers. Permanent
+// class ranks and their unique bonuses remain effective on every difficulty.
+const SustainBalance=Object.freeze([
+ {regenAdd:.22,regenRanks:Infinity,regenWounded:1,regenDelay:0,leechBaseScale:1,dashPenalty:0,dashRank:.25,speedAdd:.08,speedRanks:Infinity},
+ {regenAdd:.14,regenRanks:4,regenWounded:.65,regenDelay:3,leechBaseScale:.60,dashPenalty:.30,dashRank:.18,speedAdd:.05,speedRanks:5},
+ {regenAdd:.08,regenRanks:3,regenWounded:.42,regenDelay:5,leechBaseScale:.34,dashPenalty:.65,dashRank:.12,speedAdd:.035,speedRanks:4}
+].map(Object.freeze));
+function sustainProfile(tier=level){return SustainBalance[Math.max(0,Math.min(2,tier|0))];}
+function effectiveRegen(player=p,tier=level,at=time){const rule=sustainProfile(tier);return Math.max(0,player.regen||0)*(at<(player?.woundUntil||0)?rule.regenWounded:1);}
+function runRegenAvailable(player=p){return level===0?player.regen<2.5:(player.runRegenRank||0)<sustainProfile().regenRanks;}
+function buyRunRegen(player=p){if(!runRegenAvailable(player))return false;player.runRegenRank=(player.runRegenRank||0)+1;player.regen+=sustainProfile().regenAdd;return true;}
+function runSpeedAvailable(player=p){return player.speed<150&&(level===0||(player.runSpeedRank||0)<sustainProfile().speedRanks);}
+function buyRunSpeed(player=p){if(!runSpeedAvailable(player))return false;player.runSpeedRank=(player.runSpeedRank||0)+1;player.speed*=1+sustainProfile().speedAdd;return true;}
+function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);return Math.max(1.2,(player.classDashCD??3)+rule.dashPenalty-(player.shadowStep||0)*rule.dashRank);}
+function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier],rule=sustainProfile(tier);return Math.max(0,(bp.leechBase+Math.min(bp.leechMax,player.leech*bp.leechFactor))*rule.leechBaseScale+(player.classLeechRecovery||0));}
+
 function start(options={}){
 resetRunIntroduction();
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
@@ -19,7 +35,7 @@ damage:h[2]*(1+save.damage*.05)*Math.pow(1.12,rg.damage||0),
 speed:h[3]*(1+save.speed*.03)*Math.pow(1.08,rg.speed||0),
 rate:h[4]*Math.pow(.9,rg.rate||0),cool:0,
 lv:1,xp:0,need:6,
-inv:0,dash:0,burst:0,
+inv:0,dash:0,burst:0,woundUntil:0,runRegenRank:0,runSpeedRank:0,
 dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
@@ -67,6 +83,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
 const hpBeforeDamage=Math.max(0,p.hp);
 p.hp-=n*(1-p.armor);
+if(p.hp<hpBeforeDamage)p.woundUntil=Math.max(p.woundUntil||0,time+sustainProfile().regenDelay);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
 const enemy=source?.type!==undefined?source:null;
 const sourceType=source?.sourceType??enemy?.type??-1;
@@ -81,7 +98,7 @@ relicLethalSave();
 
 function dash(){
 if(state!=="play"||p.dash>0)return;
-p.dash=Math.max(1.2,(p.classDashCD??3)-(p.shadowStep||0)*.25);
+p.dash=runDashCooldown();
 p.inv=.32;
 p.burst=.17;
 GameEvents.emit("player:dash",{hero});
@@ -122,10 +139,9 @@ boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
 
-p.hp=Math.min(p.max,p.hp+p.regen*dt);
+p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt);
 {
- const bp=balanceProfile();
- const recovery=bp.leechBase+Math.min(bp.leechMax,p.leech*bp.leechFactor)+(p.classLeechRecovery||0);
+ const recovery=leechRecoveryRate();
  p.leechBudget=Math.min(recovery*1.5,(p.leechBudget||0)+recovery*dt);
 }
 

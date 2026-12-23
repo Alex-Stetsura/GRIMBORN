@@ -101,7 +101,7 @@ if(state==="play")updateRandomEncounter(dt);
 
 $("stats").textContent=
 "LV "+p.lv+"  ♥ "+Math.ceil(p.hp)+
-"  ☠ "+kills+"  🪙 "+Math.floor(gold)+(portalMode?"  ⛧ ПОРТАЛ ×2":"")+(bossGiftCount()?"  ✧ "+bossGiftCount():"");
+"  ☠ "+kills+"  🪙 "+Math.floor(gold)+(level>0&&time<(p.woundUntil||0)?"  · РАНЕН":"")+(portalMode?"  ⛧ ПОРТАЛ ×2":"")+(bossGiftCount()?"  ✧ "+bossGiftCount():"");
 
 $("hp").style.width=clamp(p.hp/p.max*100,0,100)+"%";
 $("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
