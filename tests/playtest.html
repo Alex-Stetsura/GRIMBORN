@@ -30,7 +30,7 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
  const base=new URL("../",location.href).href;
  const init='window.__qaStore=new Map([["cb03",JSON.stringify({gold:5000,mapChart:true,bestiary:true,morbius:true,morbiusHero:true,forest:true,ashlands:true})],["cb_settings",JSON.stringify({music:true,sfx:true,fps:true,musicVolume:.24})]]);Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__qaStore.get(k)??null,setItem:(k,v)=>window.__qaStore.set(k,String(v)),removeItem:k=>window.__qaStore.delete(k),clear:()=>window.__qaStore.clear()}});';
  html=html.replace(/<head>/i,'<head><base href="'+base.replace(/"/g,"&quot;")+'"><script>'+init+'<\/script>');
- html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-9"><\/script></body>');
+ html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-10"><\/script></body>');
  frame.addEventListener("load",()=>{
   if(!frame.contentWindow.GrimbornQA){status.textContent="Не удалось загрузить стенд";return;}
   status.textContent="Готов к проверке";

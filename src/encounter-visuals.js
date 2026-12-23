@@ -50,11 +50,12 @@ function drawRandomEncounter(){
  case "caravan":rect(x-26,y-16,52,17,"#503f39");for(const dx of [-17,17])weaponEllipse(x+dx,y+4,10,10,"#867658",3);encounterChest(x,y-10,col);encounterPerson(x+32,y-1,"#878279");break;
  case "portal":weaponEllipse(x,y-17,19,31,col,3);weaponEllipse(x,y-17,12,23,"#4f2e69",5);for(let i=0;i<8;i++){const a=t+i*Math.PI/4;rect(x+Math.cos(a)*20-1,y-17+Math.sin(a)*31-1,3,3,col);}glow(x,y-17,45,col);break;
  }
- if(active)for(const q of e.points){if(q.done)continue;const qx=X(q.x),qy=Y(q.y);if(e.def.id==="wagon")encounterChest(qx,qy,col);else encounterRune(qx,qy,col);glow(qx,qy-5,25,col);}
+ if(active)for(const q of e.points){if(q.done)continue;const qx=X(q.x),qy=Y(q.y);if(e.def.id==="wagon")encounterChest(qx,qy,col);else encounterRune(qx,qy,col);if(q.hold>0){rect(qx-14,qy+11,28,3,"#342631");rect(qx-14,qy+11,28*clamp(q.hold/e.profile.collectHold,0,1),3,col);}glow(qx,qy-5,25,col);}
  if(!active||e.mode==="defend"||e.mode==="siege"||e.mode==="escort"){
   const yy=y-(k==="chapel"?90:k==="portal"?58:51);c.font="bold 11px sans-serif";c.textAlign="center";const label=e.def.icon+" "+e.def.name;c.fillStyle="#15131ddd";c.fillRect(x-79,yy-12,158,17);c.fillStyle=col;c.fillText(label,x,yy);
   if(active){rect(x-26,yy+7,52,4,"#3b2633");rect(x-26,yy+7,52*clamp(e.hp/e.maxHp,0,1),4,"#9ad398");}
  }
+ if(active&&e.mode==="rain")for(const h of e.hazards){const hx=X(h.x),hy=Y(h.y),ratio=h.hit?1:clamp((time-h.warnAt)/(h.strikeAt-h.warnAt),0,1);c.save();c.globalAlpha=h.hit?.42:.10+ratio*.12;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#d84757",1,true);c.globalAlpha=h.hit?.9:.75;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#ff7b82",2);weaponEllipse(hx,hy,h.radius*ratio,h.radius*.72*ratio,"#ff9b9a",1.3);if(h.hit){line(hx-11,hy-45,hx,hy+2,"#f78a88",2);line(hx+9,hy-39,hx,hy+2,"#a22439",3);glow(hx,hy,34,"#e85e6c");}c.restore();}
  c.restore();glow(x,y-15,25,col);
 }
 function drawEncounterEnemy(mob,x,y){if(!mob.encounterId||randomEncounter?.id!==mob.encounterId)return;const col=randomEncounter.def.color;weaponEllipse(x,y+3,mob.encounterElite?19:12,mob.encounterElite?8:5,col,1.2);if(mob.eventImpact&&mob.eventWarn>0){const q=mob.eventImpact,xx=X(q.x),yy=Y(q.y);c.save();c.globalAlpha=.22;weaponEllipse(xx,yy,q.radius,q.radius*.72,col,1,true);c.globalAlpha=.85;weaponEllipse(xx,yy,q.radius,q.radius*.72,col,2);c.restore();}if(mob.encounterElite){c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle=col;c.fillText("✦ ЭЛИТА",x,y-40);}}

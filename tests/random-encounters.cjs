@@ -24,10 +24,10 @@ for(let i=0;i<20;i++){
  // Canonical choices and actual objectives; no direct reward injection.
  if(r("randomEncounter.phase")==="active"){
   const mode=r("randomEncounter.mode");
-  if(mode==="collect"){r("for(const q of randomEncounter.points){p.x=q.x;p.y=q.y;updateRandomEncounter(.01);}");}
+  if(mode==="collect"){r("for(const q of randomEncounter.points){p.x=q.x;p.y=q.y;for(let j=0;j<15;j++){time+=.1;updateRandomEncounter(.1);}}");}
   else if(mode==="rest"){r("p.hp=p.max*.5;const restHP=p.hp;takeDamage(80);if(p.hp!==restHP)throw Error('safe zone');for(let j=0;j<151;j++){time+=.1;updateRandomEncounter(.1);}") }
   else if(mode==="escort"){r("for(let j=0;j<350&&encounterActive();j++){time+=.1;p.x=randomEncounter.x;p.y=randomEncounter.y;updateRandomEncounter(.1);for(const m of randomEncounter.targets)if(!m.dead){m.ghostPhase=0;hit(m,1e9);}}");}
-  else if(mode==="siege"||mode==="rain"){r("while(encounterActive()&&time<60){time+=.25;updateRandomEncounter(.25);for(const m of randomEncounter.targets)if(!m.dead){m.ghostPhase=0;hit(m,1e9);}}");}
+  else if(mode==="siege"||mode==="rain"){r("while(encounterActive()&&time<65){time+=.25;if(randomEncounter.mode===\"rain\"){const h=randomEncounter.hazards.find(h=>!h.hit);if(h&&dist(p,h)<h.radius+5)p.x=h.x+h.radius+20;}updateRandomEncounter(.25);for(const m of randomEncounter.targets)if(!m.dead){m.ghostPhase=0;hit(m,1e9);}}");}
   else {
    if(mode==="arena"){r("p.x=randomEncounter.x+400;boundEncounterArena()");assert(r("dist(p,randomEncounter)<randomEncounter.arenaRadius"));r("p.x=randomEncounter.x;p.y=randomEncounter.y");}
    if(mode==="eater"){r("updateRandomEncounter(.01);const thief=randomEncounter.targets[0];gems=[{x:thief.x,y:thief.y,value:9}];time+=.1;updateRandomEncounter(.1)");assert.equal(r("randomEncounter.stolen"),9);assert(r("gems[0].used"));}
@@ -47,6 +47,6 @@ r("start();encounterPlan=null;forceRandomEncounter(3);p.x=randomEncounter.x;upda
 r("start();encounterPlan=null;forceRandomEncounter(5);p.x=randomEncounter.x;updateRandomEncounter(.01);resolveRandomEncounter(randomEncounter.id,'banish');for(let j=0;j<40&&encounterActive();j++){time+=.5;updateRandomEncounter(.5);for(const m of randomEncounter.targets)if(!m.dead){m.ghostPhase=0;hit(m,1e9);}}");assert.equal(r("gold"),8);
 r("start();encounterPlan=null;forceRandomEncounter(4);p.x=randomEncounter.x;updateRandomEncounter(.01)");assert.equal(r("resolveRandomEncounter(randomEncounter.id,'accept')"),false);assert.equal(r("gold"),0);assert(r("resolveRandomEncounter(randomEncounter.id,'later')"));assert.equal(r("state"),"play");
 r("start();encounterPlan=null;forceRandomEncounter(7);p.x=randomEncounter.x;updateRandomEncounter(.01);let hpBefore=p.hp;resolveRandomEncounter(randomEncounter.id,'accept')");assert(Math.abs(r("p.hp/hpBefore")-.8)<1e-8);assert.equal(r("encounterModifier('damage')"),1.35);r("time+=121");assert.equal(r("encounterModifier('damage')"),1);
-r("start();encounterPlan=null;forceRandomEncounter(0);p.x=randomEncounter.x;updateRandomEncounter(.01);resolveRandomEncounter(randomEncounter.id,'accept');updateRandomEncounter(.01);render()");assert(r("encounterActive()&&randomEncounter.targets.length===1"));
+r("start();encounterPlan=null;forceRandomEncounter(0);p.x=randomEncounter.x;updateRandomEncounter(.01);resolveRandomEncounter(randomEncounter.id,'accept');updateRandomEncounter(.01);render()");assert(r("encounterActive()&&randomEncounter.targets.length===4"));
 r("pause();pauseTab('map')");assert(r("atlasMarkers(true).some(m=>m.name.includes('Лагерь'))"));r("resume();start()");assert.equal(r("randomEncounter"),null);assert.equal(r("encounterBuffs.length"),0);
 console.log("3% one-time roll, all selections, failure/refusal, alternate necromancer path, cost guards, expiry, reset, map and active rendering PASS");

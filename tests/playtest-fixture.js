@@ -4,7 +4,7 @@ if(window.__qaStore instanceof Map){
  window.GrimbornQA=Object.freeze({
   run(id){sceneSerial++;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
-  encounter(id,index){this.run(id);p.hp=p.max=500;p.need=1e8;gold=30;spawnCD=99999;nextBoss=99999;if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
+  encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
   ghostPhase(id){

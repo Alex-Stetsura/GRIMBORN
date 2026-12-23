@@ -87,7 +87,7 @@ panel(`
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
  </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.2 · TEST2</div>
+ <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.3 · TEST2</div>
 </div>
 `);
 }
@@ -513,6 +513,7 @@ panel(`
 
 function finish(win){
 if(state==="over")return;
+cancelEncounterOnFinish();
 soundtrack.pause();
 
 state="over";
