@@ -20,7 +20,7 @@ try {
  Object.assign(
   gameSettings,
   JSON.parse(
-   localStorage.getItem("cb_settings") || "{}"
+   localStorage.getItem("grimborn_test1_qa_settings_v1") || "{}"
   )
  );
 } catch(e) {}
@@ -28,7 +28,7 @@ try {
 function saveGameSettings() {
  try {
   localStorage.setItem(
-   "cb_settings",
+   "grimborn_test1_qa_settings_v1",
    JSON.stringify(gameSettings)
   );
  } catch(e) {}

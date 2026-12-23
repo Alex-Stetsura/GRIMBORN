@@ -28,13 +28,13 @@ return n-Math.floor(n);
 }
 
 let save={
-gold:0,damage:0,health:0,speed:0,
-kills:0,best:0,awards:[],forest:false
+gold:100000,damage:0,health:0,speed:0,
+kills:0,best:0,awards:[],forest:true,ashlands:true
 };
 
 try{
 Object.assign(save,
-JSON.parse(localStorage.getItem("cb03")||"{}"));
+JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")||"{}"));
 }catch(e){}
 save.ranger=Object.assign({
 damage:0,rate:0,crit:0,revives:0,hp:0,regen:0,speed:0,armor:0,dodge:0,reflect:0
@@ -177,7 +177,7 @@ save.morbiusHero=!!save.morbiusHero;
 
 function store(){
 try{
-localStorage.setItem("cb03",JSON.stringify(save));
+localStorage.setItem("grimborn_test1_qa_save_v1",JSON.stringify(save));
 }catch(e){}
 }
 
