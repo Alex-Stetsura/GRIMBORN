@@ -14,6 +14,7 @@ if(time>=600)award(9);
 if(time>=1800){finish(true);return;}
 
 updatePlayer(dt);
+atlasTravel();
 spawnCD-=dt;
 if(!morbiusFight&&spawnCD<=0&&enemies.length<130){
 spawn();
@@ -27,6 +28,7 @@ nextBoss+=180;
 updateWeapons(dt);
 if(state!=="play")return;
 updateEnemies(dt);
+if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
 if(state!=="play")return;
 updatePlayerShots(dt);
@@ -91,7 +93,12 @@ $("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
 
 $("timer").textContent=clock(time);
 
-$("boss").textContent=boss?(boss.morbiusBoss?"☠ МОРБИУС · ФАЗА "+boss.phase+" · "+Math.ceil(boss.hp/boss.max*100)+"%":"☠ "+(EnemyTypes.get(boss.type)?.bossName||"МУЧЕНИК")+" "+Math.ceil(boss.hp/boss.max*100)+"%"):"";
+$("boss").textContent=boss?(
+ "☠ "+(boss.morbiusBoss?"МОРБИУС":boss.bossTitle||EnemyTypes.get(boss.type)?.bossName||"МУЧЕНИК")+
+ (boss.wave&&!boss.morbiusBoss?" · ВОЛНА "+boss.wave:"")+
+ " · ФАЗА "+(boss.phase||1)+" · "+Math.ceil(boss.hp/boss.max*100)+"%"+
+ ((boss.warn>0||boss.mWarn>0)&&boss.specialName?" · "+boss.specialName:"")
+):"";
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
 $("ultimate").classList.toggle("hidden",!save.morbius);
@@ -105,13 +112,14 @@ let last=performance.now();
 
 function loop(now){
 countFPS(now);
-$("mapOpen").classList.toggle("hidden",!save.mapChart||state!=="play");
+
 let dt=Math.min(.045,(now-last)/1000);
 last=now;
 
 const speedFactor=save.clock?2:1;
 if(state==="play"||state==="menu")anim+=dt*speedFactor;
 update(dt*speedFactor);
+refreshAtlas(now);
 
 if(state==="play"){
 for(let f of fx){

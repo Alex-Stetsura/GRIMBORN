@@ -10,6 +10,7 @@ const gameSettings = {
  joystick: true,
  fps: false,
  music: true,
+ sfx: true,
  musicVolume: 0.28
 };
 
@@ -35,6 +36,7 @@ function saveGameSettings() {
 
 function toggleSetting(key) {
  gameSettings[key] = !gameSettings[key];
+ if(key==="sfx")window.soundtrack?.setEffectsEnabled?.(gameSettings.sfx);
  saveGameSettings();
  openSettings();
 }
@@ -62,7 +64,8 @@ function openSettings() {
  panel(`
  <h2>НАСТРОЙКИ</h2>
  <button class="full" onclick="toggleMusic()">Музыка: ${gameSettings.music ? '<span style="color:#8dd77a">ВКЛ</span>' : '<span style="color:#db6262">ВЫКЛ</span>'}</button>
- <p>Громкость музыки: ${Math.round((gameSettings.musicVolume ?? 0.28)*100)}%</p>
+ ${settingButton("sfx","Звуковые эффекты")}
+ <p>Общая громкость: ${Math.round((gameSettings.musicVolume ?? 0.28)*100)}%</p>
  <input type="range" min="0" max="1" step="0.05" value="${gameSettings.musicVolume ?? 0.28}" oninput="changeMusicVolume(this.value)" style="width:100%;accent-color:#c5a36a">
 
  <p>Качество графики</p>

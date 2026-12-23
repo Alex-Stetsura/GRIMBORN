@@ -3,7 +3,8 @@ const EnemyTypes = (()=>{
  const defs=new Map();
  const custom=[];
  const builtins=[ [27,25,8],[18,38,6],[46,33,12],[85,17,15],null,[58,14,7],[72,12,8] ];
- builtins.forEach((v,i)=>defs.set(i,{stats:t=>v||[1200+t*2,22,24],boss:[0,1,2,3,5,6].includes(i)}));
+ const bossNames=["КОСТЯНОЙ МАРШАЛ","ПРИЗРАЧНЫЙ АББАТ","ПЕПЕЛЬНЫЙ ПАЛАЧ","ПАДШИЙ МАРШАЛ","ЛЕСНОЙ МУЧЕНИК","БАГРОВЫЙ СТРЕЛОК","МАГ ПЕЧАТЕЙ"];
+ builtins.forEach((v,i)=>defs.set(i,{stats:t=>v||[1200+t*2,22,24],boss:[0,1,2,3,5,6].includes(i),bossName:bossNames[i]}));
  defs.set(7,{stats:()=>[1900,18,18]});
  defs.get(5).move=(e,dt,n,vx,vy)=>{
   if(n>245){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
@@ -14,7 +15,7 @@ const EnemyTypes = (()=>{
    if(e.shootWarn<=0){
     const dx=p.x-e.x,dy=p.y-e.y,len=Math.hypot(dx,dy)||1;
     addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2]});
-    e.shootCD=2.65;
+    e.shootCD=2.65;e.attackAnim=.32;GameEvents.emit("enemy:attack",e);
    }
   }else if(e.shootCD<=0&&n<440){
    e.shootWarn=.55;

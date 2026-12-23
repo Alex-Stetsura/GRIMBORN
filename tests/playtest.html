@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GRIMBORN · Стенд проверки</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0b0c14;color:#e3c991;font:14px system-ui}
+body{display:flex;flex-direction:column}header{padding:9px 10px 6px;background:#1a1923;border-bottom:1px solid #6c5735;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+b{font:700 14px Georgia,serif;letter-spacing:.08em}small{color:#aaa29a;font-size:11px}
+button,select{font:inherit;background:#26222b;border:1px solid #92754a;color:#eed8ad;padding:9px 10px;border-radius:4px;min-height:40px}
+button:active{background:#615039}button:disabled,select:disabled{opacity:.5}.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#status{font-size:11px;color:#c4c6bf;margin-left:auto}
+iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c14}#hint{padding:4px 10px;font-size:11px;color:#b9b29f}
+</style></head>
+<body><header><b>GRIMBORN · PLAYTEST</b><small>Проверочные сцены · изолированные сохранения</small><span id="status">Загрузка…</span>
+<div class="controls"><select id="hero" aria-label="Герой" disabled><option value="0">Варвар</option><option value="1">Некромант</option><option value="2">Охотница</option><option value="3">Морбиус</option></select>
+<button id="run" disabled>Обычный забег</button><button id="mobs" disabled>Все мобы</button><button id="boss" disabled>Босс</button><button id="morbius" disabled>Морбиус</button>
+<select id="wave" aria-label="Волна босса" disabled><option value="1">Волна 1</option><option value="2">Волна 2</option><option value="3">Волна 3</option><option value="4">Волна 4</option><option value="5">Волна 5</option><option value="6">Волна 6</option></select>
+<select id="phase" aria-label="Фаза здоровья" disabled><option value="1">Фаза 1</option><option value="2">Фаза 2</option><option value="3">Фаза 3</option></select><button id="map" disabled>Карта</button></div></header>
+<div id="hint">Джойстик / WASD — движение и направление атаки. В стенде куплены карта и бестиарий; обычные сохранения не читаются и не записываются.</div>
+<iframe id="gameFrame" title="GRIMBORN тестовый забег" allow="autoplay"></iframe>
+<script>
+(async()=>{
+ const $q=id=>document.getElementById(id),frame=$q("gameFrame"),status=$q("status");
+ try{
+ const source=new URL("../index.html",location.href),response=await fetch(source,{cache:"no-store"});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ let html=await response.text();
+ if(!html.includes("src/engine.js"))throw Error("Не найдена актуальная игра");
+ // Run exactly the game entry point; intercept storage before any game code.
+ // The demo never reads or writes localStorage from the real game.
+ const base=new URL("../",location.href).href;
+ const init='window.__qaStore=new Map([["cb03",JSON.stringify({gold:5000,mapChart:true,bestiary:true,morbius:true,morbiusHero:true,forest:true,ashlands:true})],["cb_settings",JSON.stringify({music:true,sfx:true,fps:true,musicVolume:.24})]]);Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__qaStore.get(k)??null,setItem:(k,v)=>window.__qaStore.set(k,String(v)),removeItem:k=>window.__qaStore.delete(k),clear:()=>window.__qaStore.clear()}});';
+ html=html.replace(/<head>/i,'<head><base href="'+base.replace(/"/g,"&quot;")+'"><script>'+init+'<\/script>');
+ html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-2"><\/script></body>');
+ frame.addEventListener("load",()=>{
+  if(!frame.contentWindow.GrimbornQA){status.textContent="Не удалось загрузить стенд";return;}
+  status.textContent="Готов к проверке";
+  document.querySelectorAll("button,select").forEach(el=>el.disabled=false);
+  const api=()=>frame.contentWindow.GrimbornQA;
+  $q("run").onclick=()=>api().run(+$q("hero").value);
+  $q("hero").onchange=()=>api().run(+$q("hero").value);
+  $q("mobs").onclick=()=>api().mobs(+$q("hero").value);
+  $q("boss").onclick=()=>api().boss(+$q("hero").value,+$q("wave").value,+$q("phase").value);
+  $q("morbius").onclick=()=>api().morbius(+$q("hero").value,+$q("phase").value);
+  $q("map").onclick=()=>api().map();
+  $q("phase").onchange=()=>api().phase(+$q("phase").value);
+ },{once:true});
+ frame.srcdoc=html;
+ }catch(e){status.textContent="Ошибка: "+e.message;}
+})();
+</script></body></html>

@@ -88,3 +88,29 @@ Main Pages was smoke-tested in cloud Chromium at 60 FPS in a short run
 (not a benchmark, no physical phone). For fair phone comparison, start the
 same hero, map, difficulty and quality, enable FPS in settings, record
 early-run and 100+ enemy values without changing saved progression.
+
+## test2 — directional combat and animation release
+This release intentionally changes auto-attack direction and boss behavior. Direct
+hero attacks and cast projectiles follow the movement vector, keeping the last
+nonzero heading; the lightning chain starts in the forward cone, while orbiting
+blades, radial gust and dragon companion keep their area/companion roles.
+All four heroes have direction-specific cached pixel walk and attack cycles.
+Monsters have their own animations and six recurring boss archetypes alternate
+by wave, with three health phases and locked geometry telegraphs. Morbius
+has separate fixed-direction warnings and attacks. Sound uses species/weapon
+presets, movement cadence and bounded voice load; SFX can be muted independently
+of music. Map purchase unlocks the route-tracking HUD and full atlas.
+The normal save format remains unchanged.
+
+For the current release, `node tests/regression.cjs` verifies directional
+projectiles, melee, basic movement, save compatibility and the live map.
+Intentional changes are not expected to match the old exact combat trace.
+Additional repeatable isolated tests:
+```sh
+node tests/audio.cjs
+node tests/bosses.cjs
+node tests/visuals.cjs
+```
+The browser-only development stand at `tests/playtest.html` loads the real
+entry point into a separate frame with in-memory fixture storage. It includes
+hero, mob, boss/phase and map scenes; it cannot change the standard game save.

@@ -20,6 +20,9 @@ let n=Math.max(40,Math.hypot(dx,dy));
 
 mx=dx/n;
 my=dy/n;
+// The sprite and an immediately pressed dash both follow the current joystick.
+const inputLength=Math.hypot(mx,my);
+if(inputLength>.05){p.dx=mx/inputLength;p.dy=my/inputLength;}
 });
 
 function end(e){

@@ -28,7 +28,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 };
 
 initializeRegisteredWeapons(p);
-enemies=[];clearProjectiles();gems=[];clearEffects();
+enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;
 soulCache=save.pendingSoul?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
 spawnCD=0;nextBoss=180;boss=null;bossSpawnCount=0;
@@ -53,12 +53,14 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 
 p.hp-=n*(1-p.armor);
 p.inv=.65;
+GameEvents.emit("player:hurt",{hero});
 particle(p.x,p.y,"#bc304b",12);
 }
 
 function ultimate(){
  if(state!=="play"||!save.morbius||!p.ultimateReady)return;
  let count=0;for(const e of enemies){if(e.dead||dist(e,p)>235)continue;hit(e,p.damage*3.2,"morbius");if(!e.dead)e.frozen=Math.max(e.frozen||0,2.4);count++;}
+ GameEvents.emit("player:ultimate",{hero});
  p.ultimateReady=false;p.ultimateCharge=0;particle(p.x,p.y,"#d69cff",55);toast("МОРБИУС · ВОЛНА ПОРАЖАЕТ "+count+" ВРАГОВ");
 }
 function dash(){
@@ -66,6 +68,7 @@ if(state!=="play"||p.dash>0)return;
 p.dash=3;
 p.inv=.32;
 p.burst=.17;
+GameEvents.emit("player:dash",{hero});
 particle(p.x,p.y,"#83cce4",12);
 }
 

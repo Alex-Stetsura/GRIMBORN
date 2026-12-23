@@ -802,114 +802,226 @@ function drawShadow(x,y,size){
 // НОВАЯ ОТРИСОВКА ПЕРСОНАЖЕЙ
 // ==========================================
 
-function drawActor(x,y,type,color,scale=1){
-
- let frame=Math.floor(anim*7)%4;
- let attack=anim<AnimationState.attackTimer;
-
- let sprite;
- let bob=0;
- let direction=1;
-
- if(type===-1){
-
-  if(!AnimationState.moving)frame=0;
-
-  direction=AnimationState.facing;
-
-  if(hero===0){
-   sprite=barbarian(frame,attack);
+// Directional 32px pixel animation, no image downloads or per-frame sprite allocation.
+// dir: 0 front/down, 1 right, 2 back/up, 3 left.
+const heroThemes=[
+ {dark:"#39251f",mid:"#86553a",light:"#c38c5b",skin:"#d09a68",hair:"#4e2d23",trim:"#d0a35f",cape:"#523126",eye:"#e8c98c"},
+ {dark:"#241631",mid:"#58327d",light:"#9c62c8",skin:"#d4c9ac",hair:"#211529",trim:"#bb934b",cape:"#39234f",eye:"#83f7b7"},
+ {dark:"#193025",mid:"#426449",light:"#7da16d",skin:"#edb77b",hair:"#243b2c",trim:"#c9a35b",cape:"#254539",eye:"#292c29"},
+ {dark:"#211522",mid:"#66334e",light:"#a5506d",skin:"#c18a83",hair:"#21131b",trim:"#efc682",cape:"#4c2037",eye:"#ff3b64"}
+];
+const steps=[0,1,2,1,0,-1];
+function directionalHero(kind,dir,frame,stage){
+ return createSprite("hero4:"+kind+":"+dir+":"+frame+":"+stage,r=>{
+  const t=heroThemes[kind], O=palette.outline, P=palette, side=dir===1||dir===3, back=dir===2;
+  const step=steps[frame], swing=steps[(frame+3)%6], bob=frame===2||frame===5?1:0;
+  // Left and right have different equipment occlusion; keep the bow/staff/axe on the true right hand.
+  const R=(x,y,w,h,col)=>r(dir===3?32-x-w:x,y,w,h,col);
+  const rr=(x,y,w,h,col)=>R(x,y+bob,w,h,col);
+  if(!side){
+   if(kind!==0){
+    R(7-step,13,18+step,15,t.dark);R(8-step,14,16+step,13,t.cape);
+    R(9-step,24,5,5+swing,t.mid);R(19,24,5,5-swing,t.mid);
+    R(9,15,2,11,t.light);R(21,15,2,11,t.dark);
+   }
+   R(9,22+step,6,8-step,O);R(17,22+swing,6,8-swing,O);
+   R(10,23+step,4,5-step,t.dark);R(18,23+swing,4,5-swing,t.dark);
+   R(9,28+step*.5,6,2,t.trim);R(17,28+swing*.5,6,2,t.trim);
+   rr(8,12,16,13,O);rr(9,13,14,10,t.mid);rr(11,14,10,5,t.light);
+   rr(9,19,14,3,t.dark);rr(13,20,6,2,t.trim);
+   if(back){
+    // Back of hood/hair, no eyes; authentic cape straps and embroidered insignia.
+    rr(8,4,16,12,O);rr(10,3,12,12,kind===0?t.hair:t.cape);
+    rr(12,4,8,2,t.light);rr(10,13,12,3,t.dark);
+    if(kind===0){rr(10,9,12,5,t.hair);rr(11,6,2,6,"#86563a");rr(19,6,2,6,"#754832");rr(9,13,2,10,t.trim);rr(19,15,2,9,t.dark);}
+    else if(kind===1){rr(15,13,2,13,t.trim);rr(12,17,8,1,t.light);rr(14,15,4,5,t.mid);rr(15,16,2,3,t.trim);}
+    else if(kind===2){rr(8,12,4,13,t.dark);rr(10,11,2,12,t.trim);rr(8,8,1,9,P.goldLight);rr(10,8,1,8,P.silver);rr(20,14,2,11,t.light);}
+    else{rr(9,13,14,3,t.light);rr(15,16,2,12,"#8c405b");rr(12,18,3,5,t.trim);rr(18,18,3,5,t.trim);}
+   }else{
+    rr(8,4,16,12,O);rr(10,3,12,4,t.hair);
+    rr(10,6,12,9,kind===1?"#191222":t.skin);
+    rr(12,7,8,3,kind===1?"#281d3a":kind===2?"#f5c88b":t.skin);
+    if(kind===0){rr(9,4,13,3,t.hair);rr(9,8,3,2,t.hair);rr(19,8,3,2,t.hair);rr(11,12,10,5,t.hair);rr(13,13,6,3,"#81502e");}
+    if(kind===1||kind===2){rr(8,5,3,11,t.mid);rr(21,5,3,11,t.mid);rr(12,3,8,2,t.light);rr(9,10,2,4,t.trim);rr(21,10,2,4,t.trim);}
+    if(kind===2){rr(11,12,10,4,t.dark);}
+    if(kind===3){rr(8,4,16,3,t.hair);rr(13,13,6,2,"#542333");rr(13,14,1,2,"#e8ddce");rr(18,14,1,2,"#e8ddce");}
+    rr(12,9,3,2,t.eye);rr(18,9,3,2,t.eye);
+    if(kind===1||kind===3){rr(13,9,1,1,"#fff4d8");rr(19,9,1,1,"#fff4d8");}
+    if(kind===1){rr(14,15,4,4,t.trim);rr(15,16,2,2,t.eye);}
+    if(kind===3){rr(8,13,5,7,t.mid);rr(19,13,5,7,t.mid);rr(13,20,6,2,t.trim);}
+   }
+   rr(5,13,5,8,O);rr(6,14,4,6,t.dark);
+   rr(22,13,5,8,O);rr(22,14,4,6,t.dark);
+   rr(5,19+step,5,4,t.skin);rr(22,19+swing,5,4,t.skin);
+  }else{
+   // True profile; one shoulder, nose, one eye, offset stepping legs and trailing cloak.
+   if(kind!==0){R(4-step,12,17,17,O);R(5-step,13,16,14,t.cape);R(7-step,14,3,12,t.light);R(4-step,26,6,4+swing,t.mid);}
+   R(12-step,22,6,8,O);R(13-step,23,4,5,t.dark);R(12-step,28,8,2,t.trim);
+   R(16+step,21,6,8,O);R(17+step,22,4,5,t.mid);R(16+step,27,8,2,t.trim);
+   rr(9,12,13,12,O);rr(10,13,11,9,t.mid);rr(12,14,8,4,t.light);rr(11,20,11,2,t.dark);rr(19,20,3,2,t.trim);
+   rr(9,3,14,13,O);rr(10,4,12,11,kind===0||kind===3?t.hair:t.cape);rr(15,6,8,8,kind===1?"#261a33":t.skin);rr(20,9,5,3,kind===1?t.dark:t.skin);
+   rr(18,8,3,2,t.eye);rr(19,8,1,1,kind===3||kind===1?"#fff0dd":t.dark);
+   if(kind===0){rr(12,4,11,3,t.hair);rr(17,12,7,5,t.hair);rr(20,13,3,3,"#81502e");}
+   if(kind===2){rr(13,12,10,3,t.dark);rr(7,7,3,14,t.trim);rr(6,4,2,11,t.light);}
+   if(kind===1){rr(9,5,3,11,t.trim);rr(13,4,6,2,t.light);}
+   if(kind===3){rr(17,13,6,3,t.mid);rr(21,12,1,2,"#ead9d0");}
+   rr(10,13,7,7,O);rr(11,14,5,5,dir===3?t.dark:t.light);rr(14,18+step,6,4,t.skin);
   }
-
-  if(hero===1){
-
-   sprite=necromancer(frame,attack);
-
-   glow(
-    x+direction*10,
-    y-23,
-    18,
-    "#aa65ff"
-   );
+  // Individually staged attacks: weapon poses change rather than simply swapping a flash.
+  const attack=stage>=0, wind=stage===0, strike=stage===1||stage===2;
+  if(kind===0){
+   if(side){let ax=wind?14:stage===1?22:stage===2?24:24,ay=wind?3:stage===1?9:stage===2?14:stage===3?17:5;R(ax,ay,3,Math.max(7,27-ay),t.dark);R(ax+1,ay,1,Math.max(6,26-ay),t.trim);R(ax-3,ay,9,6,O);R(ax-2,ay-1,8,4,P.steel);R(ax+1,ay-1,5,1,P.shine);if(strike)R(20,stage===1?17:19,10,4,t.skin);}
+   else{let ax=back?(stage===1?13:stage===2?17:wind?20:24):(stage===1?14:stage===2?18:wind?22:24),ay=back?(wind?4:stage===1?0:stage===2?1:stage===3?5:7):(wind?5:stage===1?21:stage===2?22:stage===3?16:7);R(ax,ay+2,2,back?Math.min(20,24-ay):Math.min(15,30-ay),t.dark);R(ax-3,ay,8,6,O);R(ax-2,ay,7,4,P.steel);R(ax,ay,5,1,P.shine);if(strike)R(10,back?11:21,12,4,t.skin);}
+  }else if(kind===1){
+   let sx=side?(strike?23:24):(strike?15:25),sy=back&&strike?stage-1:attack?4-stage:5+bob;
+   R(sx,sy+6,3,Math.min(20,30-sy-6),O);R(sx+1,sy+6,1,Math.min(20,30-sy-6),t.trim);R(sx-2,sy+3,7,3,t.trim);
+   R(sx-1,sy,5,6,t.dark);R(sx,sy,3,6,attack?"#d6a0ff":t.light);R(sx-1,sy+2,5,2,"#b789f0");R(sx+1,sy+1,1,3,"#fff5ff");
+   if(strike){R(side?19:12,back?9:17,side?10:8,3,t.skin);R(sx-2,sy-1,7,1,t.light);}
+  }else if(kind===2){
+   let bx=side?(dir===3?25:26):(stage===1?13:stage===2?16:25),by=back&&strike?stage-1:attack?7+stage:9;
+   R(bx-2,by,3,2,t.trim);R(bx,by+2,2,12,t.trim);R(bx-2,by+14,3,2,t.trim);R(bx-3,by+2,1,12,"#ddd5b9");
+   if(attack){
+    if(side){R(wind?15:19,by+7,wind?11:13,1,P.goldLight);R(29,by+6,3,3,P.silver);R(wind?15:20,by+6,4,3,t.skin);}
+    else{R(bx,back?0:19,1,back?16:12,P.goldLight);R(bx-1,back?0:29,3,2,P.silver);R(11,back?12:19,11,3,t.skin);}
+   }
+  }else{
+   if(strike){let cx=side?26:back?15:15,cy=(back?2:side?11:23)+(stage-1)*2;R(cx-4,cy+1,9,3,t.hair);R(cx-6,cy,4,4,t.mid);R(cx+4,cy-1,4,5,t.mid);R(cx,cy+1,2,1,"#ff6384");}
+   if(attack){R(side?19:8,(back?7:18)+stage,side?11:6,3,t.skin);R(side?26:19,(back?7:18)+stage,side?4:6,3,t.light);}
   }
-
-  if(hero===2){
-   sprite=hunter(frame,attack);
-  }
-
-  if(hero===3){
-   sprite=morbiusPlayer(frame,attack);
-   glow(x+direction*9,y-22,22,"#b64c72");
-  }
-
+ });
+}
+function animatedEnemySprite(type,frame,action){
+ const base=[skeleton,ghost,demon,fallen,forestBoss,enemyArcher,wardMage][type];
+ if(!base)return EnemyTypes.get(type)?.sprite?.(frame,action>0)||skeleton(frame);
+ // Existing detailed sprites are cached; add hand/weapon silhouette, flapping wings,
+ // ward crystal, or tail frames in a second cached pixel layer.
+ const key="enemy-anim:"+type+":"+frame+":"+action;
+ if(cache.has(key))return cache.get(key);
+ const cv=document.createElement("canvas");cv.width=cv.height=32;
+ const ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+ const s=base(frame,action>0),k=steps[frame];
+ ctx.drawImage(s,0,0);
+ const r=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h);};
+ if(type===0){
+  // Bone sword reaches forward on attack, separate wrist and knee swing.
+  r(24,12+action*2,3,5,palette.bone);r(26,9-action*2,1,12,palette.silver);
+  if(action){r(22,12,9,2,palette.steel);r(30,11,2,2,palette.shine);r(20,13,4,2,palette.bone);}
+  else{r(8,20+k,2,4,palette.boneLight);r(21,20-k,2,4,palette.boneDark);}
+ }else if(type===1){
+  r(8+k,24,3,4+k,"#7daeb8");r(13-k,26,4,4,"#94c2c1");r(20+k,23,3,5-k,"#5b879a");
+  if(action){r(2,12,6,3,"#85c5c8");r(24,12,6,3,"#85c5c8");r(13,16,6,4,"#102d40");r(14,18,4,1,"#5df5f8");}
+ }else if(type===2){
+  // membranous wing silhouettes change with frame, claws open in a lunge.
+  r(1,6+k,4,8-k,"#411928");r(3,8+k,4,5,"#7f2137");r(27,6-k,4,8+k,"#411928");r(25,8-k,4,5,"#7f2137");
+  if(action){r(3,17,6,4,"#c5423e");r(23,17,6,4,"#c5423e");for(let j=0;j<3;j++){r(2+j*2,20,1,3,"#ebc8a4");r(24+j*2,20,1,3,"#ebc8a4");}}
+ }else if(type===3){
+  if(action){r(1,11,10,13,"#313746");r(2,12,8,10,"#6f7788");r(5,13,2,8,"#a93248");r(24,12,8,4,palette.steel);r(25,12,7,1,palette.shine);}
+  else{r(3,16+k,2,8,"#9f6570");r(27,8-k,2,7,palette.steel);}
+ }else if(type===4){
+  r(2,22+k,3,6,palette.bone);r(27,22-k,3,6,palette.bone);if(action){r(10,19,12,7,"#ff763f");r(13,20,6,3,"#fff1a4");}
+ }else if(type===5){
+  if(action===1){r(12,14,9,1,"#ede0b7");r(12,13,3,4,palette.boneLight);r(23,10,3,14,palette.gold);}
+  else if(action===2){r(23,14,9,1,"#fff0b0");r(27,12,5,1,palette.goldLight);}
+ }else if(type===6){
+  const y=5+Math.abs(k);r(26,y,5,3,action?"#e1acfb":"#9667c7");r(27,y-1,3,5,action?"#f0d7ff":"#b98de0");
+  if(action){r(1,12+k,6,1,"#c39aff");r(3,10+k,2,5,"#9275d5");r(3,12+k,2,1,"#f1e0ff");}
+ }
+ cache.set(key,cv);return cv;
+}
+const bossThemes=[
+ ["#a6a693","#d7ddc7","#a96f48"],["#639ca8","#b9e8e7","#62b9cc"],
+ ["#7d2537","#ea5750","#ad2a37"],["#40495c","#b7c1d0","#bf5968"],
+ ["#5d2739","#b99586","#d34c50"],["#6b4a31","#e3b46e","#cc8f4e"],
+ ["#4c366d","#c8ade6","#9874d3"]
+];
+function detailedBossSprite(type,phase,frame,action){
+ const key="boss-detail:"+type+":"+phase+":"+frame+":"+action;
+ if(cache.has(key))return cache.get(key);
+ const cv=document.createElement("canvas");cv.width=cv.height=48;
+ const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+ const [dark,metal,gl]=bossThemes[type]||bossThemes[4],r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h);};
+ const k=steps[frame], charge=Math.min(phase,3);
+ r(5,16,38,26,"#15101b");r(7,18,34,22,dark);
+ // Individual giant forms: bones, wispy mantle, horns, armored shields, quiver, or crystal scepters.
+ if(type===0||type===4){for(let j=0;j<3;j++){r(2+j*3,11-j*3,3,10,metal);r(43-j*3,11-j*3,3,10,metal);}r(2,25,9,5,metal);r(36,25,9,5,metal);}
+ if(type===1){for(let j=0;j<4;j++){r(4+j*3,19+j*3+k,5,15-j,metal);r(39-j*3,18+j*3-k,5,14-j,dark);}}
+ if(type===2){r(1,8+k,10,19,metal);r(37,8-k,10,19,metal);r(4,17,11,14,dark);r(33,17,11,14,dark);r(13,3,4,12,metal);r(31,3,4,12,metal);}
+ if(type===3){r(1,15,12,22,metal);r(2,17,10,18,dark);r(5,19,3,14,gl);r(35,12,10,6,metal);r(41,15,3,22,dark);}
+ if(type===5){r(3,8,7,28,dark);r(5,3,2,22,metal);r(9,6,2,20,gl);r(40,5,4,22,metal);r(37,5,5,2,gl);r(37,26,5,2,gl);}
+ if(type===6){r(39,7,4,32,dark);r(40,3,2,31,metal);r(38,1,7,6,gl);r(40,0,3,4,metal);r(3,9+k,6,6,gl);r(5,7+k,2,10,metal);}
+ g.drawImage(animatedEnemySprite(type,frame,action),8,10);
+ // Regalia and wounds evolve with the actual boss phase.
+ r(12,12,24,3,metal);r(14,11,4,2,gl);r(30,11,4,2,gl);r(22,8,4,7,metal);r(21,11,6,4,gl);r(23,12,2,2,"#fff0c1");
+ r(7,19,5,3,metal);r(36,19,5,3,metal);r(11,22,3,9,gl);r(34,22,3,9,gl);
+ for(let j=0;j<charge;j++){r(16+j*6,33,3,5,gl);r(17+j*6,34,1,3,"#f6dfbd");}
+ if(charge>=2){r(7,13,4,3,gl);r(37,13,4,3,gl);r(12,31,2,8,gl);r(33,31,2,8,gl);}
+ if(charge>=3){r(2,14+k,5,8,gl);r(41,14-k,5,8,gl);r(20,3,8,4,metal);r(23,1,2,5,gl);r(19,27,10,6,gl);r(22,28,4,3,"#fff1cc");}
+ if(action){r(7,26,5,3,"#fff2c0");r(36,26,5,3,"#fff2c0");}
+ cache.set(key,cv);return cv;
+}
+const enemyPhases=new WeakMap();
+function enemyFrame(e,speed){
+ if(!e)return Math.floor(anim*speed)%6;
+ let offset=enemyPhases.get(e);if(offset===undefined){offset=Math.abs(Math.sin(e.x*.07+e.y*.019+e.type*2))*7;enemyPhases.set(e,offset);}
+ return Math.floor((anim+offset)*speed)%6;
+}
+function drawAttackFx(kind,x,y,scale){
+ const progress=AnimationState.attackProgress;
+ if(progress<0||progress>=1)return;
+ const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);
+ c.save();c.translate(x,y-11*scale);c.rotate(angle);
+ c.globalAlpha*=Math.sin(Math.PI*Math.min(.99,progress))*.86;
+ if(kind===0){
+  c.strokeStyle="#f1d09a";c.lineWidth=3.5;c.beginPath();c.arc(0,0,32+progress*12,-1.05+progress*.5,.98+progress*.5);c.stroke();
+  c.strokeStyle="#8e603b";c.lineWidth=1;c.beginPath();c.arc(0,0,35+progress*12,-.9+progress*.5,.86+progress*.5);c.stroke();
+ }else if(kind===1){
+  const z=8+progress*15;c.strokeStyle="#bc88ee";c.lineWidth=1.5;c.beginPath();c.moveTo(z+7,-7);c.lineTo(z+14,0);c.lineTo(z+7,7);c.lineTo(z,0);c.closePath();c.stroke();line(z+2,-4,z+12,4,"#d4b8ff");
+ }else if(kind===2){
+  line(8+progress*14,0,30+progress*14,0,"#e6ce91",1.3);line(30+progress*14,0,25+progress*14,-3,"#ece4c9");line(30+progress*14,0,25+progress*14,3,"#ece4c9");
  }else{
-
-  direction=x<W/2?1:-1;
-
-  switch(type){
-
-   case 0:
-    sprite=skeleton(frame);
-    break;
-
-   case 1:
-    sprite=ghost(frame);
-    bob=Math.round(
-     Math.sin(anim*3+x*.03)*3
-    )-3;
-    break;
-
-   case 2:
-    sprite=demon(frame);
-    glow(x,y-12,12,"#d53935");
-    break;
-
-   case 3:
-    sprite=fallen(frame);
-    break;
-
-   case 4:
-    sprite=forestBoss(frame);
-    break;
-
-   case 5:
-    sprite=enemyArcher(frame,attack);
-    glow(x+direction*12,y-17,13,"#d88b48");
-    break;
-
-   case 6:
-    sprite=wardMage(frame,attack);
-    glow(x+direction*10,y-19,19,"#a66be8");
-    break;
-
-   default:
-    sprite=EnemyTypes.get(type)?.sprite?.(frame,attack)||skeleton(frame);
-  }
+  c.strokeStyle="#e35a7e";c.lineWidth=1.2;for(let i=0;i<3;i++){const u=12+progress*18+i*5,v=(i-1)*6;c.beginPath();c.moveTo(u-5,v-3);c.quadraticCurveTo(u,v-8,u+3,v);c.quadraticCurveTo(u+6,v-8,u+11,v-3);c.stroke();}
  }
-
- drawShadow(x,y,scale);
-
- c.save();
-
- c.translate(
-  Math.round(x),
-  Math.round(y+bob)
- );
-
- c.scale(direction*scale,scale);
-
- c.imageSmoothingEnabled=false;
-
- c.drawImage(sprite,-16,-29);
-
- // Полупрозрачный след меча
- if(type===-1&&attack&&hero===0){
-  c.strokeStyle="#e2bb70aa";c.lineWidth=4;c.beginPath();c.arc(0,-11,35,-1.15,.85);c.stroke();
- }
-
  c.restore();
-};
+}
 
+function drawActor(x,y,type,color,scale=1,e){
+ let sprite, bob=0, direction=1, sx=scale, sy=scale;
+ if(type===-1){
+  const moving=AnimationState.moving, progress=AnimationState.attackProgress;
+  const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):-1;
+  const frame=moving?Math.floor(anim*[9,7,11,8][hero]%6):0;
+  sprite=directionalHero(hero,AnimationState.direction,frame,stage);
+  if(moving){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
+  if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff");
+  if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72");
+ }else{
+  direction=x<W/2?1:-1;
+  const speed=[7,5,10,5,4,9,6][type]||7;
+  const frame=e?.frozen>0?0:enemyFrame(e,speed);
+  const near=!!e&&Math.hypot(e.x-p.x,e.y-p.y)<(e.big?40:19);
+  let action=e?.big?(e.warn>0?1:e.attackAnim>0?2:0):type===5?(e?.shootWarn>0?1:e?.shootCD>2.42?2:0):type===6?(e?.shieldTarget&&!e.shieldTarget.dead?1:0):(near?1:0);
+  sprite=e?.big?detailedBossSprite(type,e.phase||1,frame,action):animatedEnemySprite(type,frame,action);
+  if(type===0)bob=steps[frame]*.7;
+  if(type===1){bob=-3+Math.sin(anim*3+x*.03)*3;sx*=1+Math.sin(anim*4+x*.03)*.04;sy*=1+Math.cos(anim*4+x*.03)*.07;}
+  if(type===2){bob=Math.sin(anim*9+x*.025)*1.7;if(action)sx*=1.08;glow(x,y-12,12,"#d53935");}
+  if(type===3)bob=Math.max(0,steps[frame])*0.8;
+  if(type===4)bob=Math.sin(anim*3+x*.015)*1.9;
+  if(type===5)glow(x+direction*12,y-17,13,"#d88b48");
+  if(type===6){bob=-2+Math.sin(anim*4+x*.015)*2;glow(x+direction*10,y-19,19,"#a66be8");}
+  if(e?.big){sx*=.82;sy*=.82;const phase=e.phase||1;c.save();c.globalAlpha*=.38+.12*Math.sin(anim*3);c.strokeStyle=e.specialColor||bossThemes[type]?.[2]||"#d68765";c.lineWidth=1.2;c.beginPath();c.ellipse(x,y+3,22+phase*3,8+phase*2,0,0,Math.PI*2);c.stroke();c.restore();}
+ }
+ drawShadow(x,y,scale);
+ c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=false;
+ c.drawImage(sprite,-sprite.width/2,-sprite.height+3);
+ c.restore();
+ if(type===-1){
+  // A small brass facing chevron shows the exact (including diagonal) attack heading.
+  if(state==="play"){const dx=AnimationState.dx,dy=AnimationState.dy*.72;c.save();c.translate(x+dx*18,y+dy*18+2);c.rotate(Math.atan2(dy,dx));c.strokeStyle="#aa9069b8";c.lineWidth=1.3;c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);c.stroke();c.restore();}
+  drawAttackFx(hero,x,y,scale);
+ }else if(type===6&&e?.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){
+  const tx=X(e.shieldTarget.x),ty=Y(e.shieldTarget.y);c.save();c.globalAlpha*=.22+.16*Math.sin(anim*7);c.strokeStyle="#a48ae8";c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(tx,ty-10);c.stroke();c.restore();
+ }
+};
 // ==========================================
 // СВЕТЯЩИЕСЯ ГРИБЫ
 // ==========================================
@@ -1105,7 +1217,7 @@ function drawWorldOverlay(){
 GraphicsPacks.register("dark-pixel", {
  actor:drawActor, world:drawWorldOverlay,
  deathSprite(type){
-  return [skeleton,ghost,demon,fallen,forestBoss][type]?.(0)||EnemyTypes.get(type)?.sprite?.(0,false);
+  return type===7?morbiusPlayer(0,false):animatedEnemySprite(type,0,0);
  }
 });
 GraphicsPacks.select("dark-pixel");

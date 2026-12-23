@@ -1,7 +1,7 @@
 // GRIMBORN | enemies
 function spawn(big=false){
 if(morbiusFight)return;
-const forward=Math.atan2(p.dy||0,p.dx||1);
+const forward=Math.atan2(p.dy??0,p.dx??1);
 const a=Math.random()<.72
  ? forward+rnd(-1.05,1.05)
  : rnd(0,Math.PI*2);
@@ -10,7 +10,7 @@ const r=Math.hypot(W,H)*.68+35;
 let type;
 if(big){
  const bossTypes=EnemyTypes.bossPool();
- type=bossTypes[Math.floor(Math.random()*bossTypes.length)];
+ type=bossTypes[bossSpawnCount%bossTypes.length];
  bossSpawnCount++;
 }else{
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
@@ -46,7 +46,7 @@ shootCD:rnd(1.2,2.1),shootWarn:0,
 immortalBy:null,shieldFlash:0
 };
 
-if(big) e.bossKind=definition.bossKind||"martyr";
+if(big){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}
  definition.init?.(e,{big,time,level,map});
  enemies.push(e);
 
@@ -56,6 +56,7 @@ if(type===6){
   const target=candidates[Math.floor(Math.random()*candidates.length)];
   target.immortalBy=e;
   e.shieldTarget=target;
+  e.attackAnim=.4;GameEvents.emit("enemy:attack",e);
  }else{
   e.pendingShield=true;
  }
@@ -66,14 +67,16 @@ if(type===6){
   e.immortalBy=guardian;
   guardian.shieldTarget=e;
   guardian.pendingShield=false;
+  guardian.attackAnim=.4;GameEvents.emit("enemy:attack",guardian);
  }
 }
 
 if(big){
 boss=e;
 soundtrack.setMode("boss");
-toast("☠ "+(definition.bossName||"ЛЕСНОЙ МУЧЕНИК")+" · УГРОЗА "+bossSpawnCount);
-}
+toast("☠ "+(e.bossTitle||definition.bossName||"ЛЕСНОЙ МУЧЕНИК")+" · УГРОЗА "+bossSpawnCount);
+GameEvents.emit("boss:spawn",e);
+}else GameEvents.emit("enemy:spawn",e);
 }
 
 function updateEnemies(dt){
@@ -88,16 +91,19 @@ e.attackAnim=Math.max(0,(e.attackAnim||0)-dt);
 e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
-if(!(e.frozen>0)){
+if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  if(definition?.move)definition.move(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
 }
 
-if(!e.morbiusBoss&&n<size+3)takeDamage(e.damage);
+if(!e.morbiusBoss&&n<size+3&&!(e.big&&e.warn>0)){
+ if(p.inv<=0){e.attackAnim=e.big?.36:.28;GameEvents.emit("enemy:attack",e);}
+ takeDamage(e.damage);
+}
 
-if(e.big)BossTypes.update(e,dt,n);
+if(e.big&&!e.dead)BossTypes.update(e,dt,n);
 
 updateBladeHits(e,size);
 

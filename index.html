@@ -13,7 +13,7 @@ viewport-fit=cover">
  --red:#9f4650;--green:#647d5a;--cyan:#83b9bd;
 }
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
-body{background:var(--ink);color:#e9e4d8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:none}
+body{background:var(--ink);color:#e9e4d8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:manipulation}
 canvas{position:fixed;width:100%;height:100%;inset:0;image-rendering:pixelated}
 button{appearance:none;position:relative;background:linear-gradient(145deg,#242633,#171923);color:#e8e2d4;border:1px solid #454252;border-radius:10px;padding:13px 15px;font-family:inherit;font-size:13px;font-weight:650;line-height:1.25;letter-spacing:.025em;cursor:pointer;touch-action:manipulation;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
 button:active{transform:translateY(1px);background:#34303a}
@@ -113,6 +113,70 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 
 
 #panel:has(.hero-select-screen){width:min(760px,100%)}.hero-current{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #554832;background:#0d0e17;border-radius:4px;text-align:left}.hero-current-symbol{font-size:30px;color:#d9b36f}.hero-current div{flex:1;min-width:0}.hero-current b,.hero-current small{display:block}.hero-current b{font: bold 16px Georgia,serif;color:#f0d39a}.hero-current small{font-size:10px;color:#aaa5a2;margin-top:4px}.hero-current button{font-size:9px;padding:9px 10px;border-color:#92764b}.hero-select-screen h2{margin:12px 0 5px}.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0;text-align:center}.hero-card{min-height:112px;padding:10px 6px!important;border-radius:3px!important;background:linear-gradient(155deg,#292631,#12141e)!important;border-color:#49434a!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.hero-card.selected{border-color:#d6b36a!important;box-shadow:inset 0 -3px #d6b36a,0 0 18px #c39a4b20!important}.hero-card-symbol{font-size:23px;color:#e0c58e}.hero-card b{font: bold 13px Georgia,serif}.hero-card small{font-size:9px!important;line-height:1.35;color:#aaa5a2!important}.hero-card em{font-style:normal;font-size:8px;letter-spacing:.13em;color:#d3b77f;margin-top:3px}.hero-card.locked{opacity:.42;filter:grayscale(.8)}.hero-card.locked em{color:#85858e}@media(max-width:390px){.hero-grid{gap:5px}.hero-card{min-height:103px;padding:7px 3px!important}.hero-card b{font-size:11px}.hero-card small{font-size:8px!important}.hero-current{gap:7px;padding:8px}.hero-current button{font-size:8px;padding:8px 6px}}
+
+/* Compact expedition navigation and cartographer's atlas. */
+#game{touch-action:none}
+#menu,#panel{touch-action:pan-y}
+#dash,#ultimate,#portalEnter{touch-action:none}
+#panel{scroll-padding-bottom:16px}
+#panel.title-mode{max-height:calc(100dvh - max(28px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 10px));}
+.title-section{margin:11px 0 7px}
+.title-emblem{width:53px;height:53px;margin:9px auto 5px}
+.title-emblem span{font-size:27px}
+.title-emblem:after{inset:10px}
+.title-rule{margin:11px auto 9px}
+.title-meta{margin:0 0 9px}
+.title-map{min-height:48px;padding:8px 7px!important}
+.title-maps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.title-diff{min-height:45px;padding:8px 3px!important}
+.title-nav-label{font-size:9px;letter-spacing:.14em;color:#a38b67;text-align:left;margin:11px 0 7px}
+.title-secondary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.title-secondary button,.title-secondary button b{font-size:11px!important}
+.title-secondary button{min-height:45px;padding:8px 5px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.title-secondary button small{margin:0;font-size:8px;color:#8f8a86}
+.title-primary{position:sticky;bottom:-2px;z-index:2;background:linear-gradient(180deg,#12131e00,#12131e 35%);padding:3px 0 6px}
+.title-primary .title-start{margin:3px 0!important;min-height:48px;padding:12px 8px!important}
+.hero-current button{min-height:42px}
+.title-traits{font-size:10px}
+.control-top{top:max(13px,env(safe-area-inset-top));right:14px}
+#pause{min-height:44px;min-width:44px;top:max(58px,calc(env(safe-area-inset-top) + 45px))}
+#boss{max-width:62%}
+.pause-head{position:sticky;top:0;z-index:2;background:#181923f5;padding:3px 0;display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:10px}
+.pause-head .eyebrow{margin:0;text-align:left}
+.pause-head button{padding:10px;min-height:43px;letter-spacing:.045em;font-size:11px;border-color:#a88b53;color:#f4d18a}
+.pause-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 15px}
+.pause-tabs button{min-height:44px;padding:9px 2px;font-size:10px;letter-spacing:.025em}
+.pause-tabs button:disabled{opacity:.5}
+.pause-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:13px 0}
+.pause-overview div{display:flex;flex-direction:column;padding:11px 5px;border:1px solid #554832;background:#0d0e17;text-align:center;border-radius:4px;gap:5px}
+.pause-overview b{font-size:16px;font-family:Georgia,serif;color:#f4d18a}
+.pause-overview span{font-size:9px;color:#a8a8b3}
+.pause-build-card.inactive{opacity:.47}
+.pause-build-card.active{border-color:#8f7547;background:linear-gradient(145deg,#29251e,#0c0e17)}
+.pause-build-card.evolved{border-color:#d6b36a;box-shadow:inset 0 0 8px #d8b36b25}
+.pause-exit{border-color:#654047;color:#e5adad}
+.pause-settings .full{min-height:44px}
+#mapHud{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(110px,calc(env(safe-area-inset-top) + 98px));width:156px;border:1px solid #6f5c3a;border-radius:7px;z-index:3;overflow:hidden;background:linear-gradient(145deg,#27232bf0,#0e1219ed);box-shadow:0 3px 12px #000b}
+#mapHud .map-toolbar{display:grid;grid-template-columns:1fr 40px;gap:3px;align-items:center;padding:3px;border-bottom:1px solid #705f3a70}
+#mapOpen,#mapCollapse{position:static;width:auto;min-width:0;height:38px;min-height:38px;padding:4px 3px;border-radius:4px;background:#14151d;color:#e6c98e;border:1px solid #54483a;font-size:10px}
+#mapCollapse{font-size:14px}
+#miniMap,#fullMap{display:block;position:static;inset:auto;width:100%;height:auto;image-rendering:auto;pointer-events:none;background:#071014}
+#miniMap{aspect-ratio:160/116}
+#mapHint{padding:5px 5px;font:10px/1.35 Georgia,serif;color:#d9bd85;text-align:center;min-height:22px;letter-spacing:.015em}
+#mapHud.folded{width:126px}
+#mapHud.folded #miniMap,#mapHud.folded #mapHint{display:none}
+.atlas{margin:10px 0;text-align:left}
+.atlas-frame{position:relative;padding:5px;background:#0a0e14;border:1px solid #957a50;box-shadow:inset 0 0 12px #0008;overflow:hidden}
+.atlas-frame:before{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid #73543860}
+#fullMap{aspect-ratio:420/285}
+.atlas-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.atlas-toolbar button{min-height:42px;padding:8px 3px;font-size:10px}
+.atlas-legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:10px 0}
+.atlas-legend span{font-size:11px;color:#b8ab99}
+.atlas-legend b{display:inline-block;width:12px;text-align:center;margin-right:5px}
+.atlas-status{padding:8px;border:1px solid #554832;background:#10121b;font-size:11px;color:#e6c98e;line-height:1.55}
+@media(max-width:390px){#mapHud{width:134px;right:max(9px,env(safe-area-inset-right))}#mapHud .map-toolbar{grid-template-columns:1fr 36px}#mapOpen,#mapCollapse{height:36px;min-height:36px}.title-map b{font-size:11px}.title-map small{font-size:8px!important}.title-screen h1{font-size:clamp(35px,10.5vw,47px)}.hero-current small{font-size:9px}.title-secondary button,.title-secondary button b{font-size:9px!important}.pause-tabs button{font-size:9px}}
+@media(max-height:500px) and (orientation:landscape){#mapHud{width:128px;top:max(78px,calc(env(safe-area-inset-top) + 73px));right:max(11px,env(safe-area-inset-right))}#pause{top:max(12px,env(safe-area-inset-top));right:11px}#timer{right:60px}}
 </style>
 </head>
 <body>
@@ -130,7 +194,10 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 <button id="ultimate" class="hidden" onclick="ultimate()">МОРБИУС</button>
 <button id="portalEnter" class="hidden" onclick="enterPortal()">ВОЙТИ В ПОРТАЛ · ×2 ЗОЛОТА</button>
 <button id="pause">Ⅱ</button>
-<button id="mapOpen" class="hidden" onclick="openWorldMap()">🗺 КАРТА</button>
+<section id="mapHud" class="hidden" aria-label="Мини-карта">
+<div class="map-toolbar"><button id="mapOpen" onclick="openWorldMap()" aria-label="Открыть полную карту">✦ КАРТА</button><button id="mapCollapse" onclick="toggleMiniMap()" aria-label="Свернуть мини-карту">−</button></div>
+<canvas id="miniMap" width="160" height="116"></canvas><div id="mapHint">Разведка</div>
+</section>
 <div id="skills"></div>
 <div id="toast" class="hidden"></div>
 
@@ -139,24 +206,24 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 </div>
 
 
-<script src="src/state.js?v=test2-1"></script>
-<script src="src/events.js?v=test2-1"></script>
-<script src="src/performance.js?v=test2-1"></script>
-<script src="src/audio.js?v=test2-1"></script>
-<script src="src/enemy-config.js?v=test2-1"></script>
-<script src="src/bosses.js?v=test2-1"></script>
-<script src="src/enemies.js?v=test2-1"></script>
-<script src="src/combat.js?v=test2-1"></script>
-<script src="src/weapons.js?v=test2-1"></script>
-<script src="src/player.js?v=test2-1"></script>
-<script src="src/world.js?v=test2-1"></script>
-<script src="src/ui.js?v=test2-1"></script>
-<script src="src/renderer.js?v=test2-1"></script>
-<script src="src/animation.js?v=test2-1"></script>
-<script src="src/input.js?v=test2-1"></script>
-<script src="settings.js?v=test2-1"></script>
-<script src="graphics.js?v=test2-1"></script>
-<script src="terrain.js?v=test2-1"></script>
-<script src="src/engine.js?v=test2-1"></script>
+<script src="src/state.js?v=test2-2"></script>
+<script src="src/events.js?v=test2-2"></script>
+<script src="src/performance.js?v=test2-2"></script>
+<script src="src/audio.js?v=test2-2"></script>
+<script src="src/enemy-config.js?v=test2-2"></script>
+<script src="src/bosses.js?v=test2-2"></script>
+<script src="src/enemies.js?v=test2-2"></script>
+<script src="src/combat.js?v=test2-2"></script>
+<script src="src/weapons.js?v=test2-2"></script>
+<script src="src/player.js?v=test2-2"></script>
+<script src="src/world.js?v=test2-2"></script>
+<script src="src/ui.js?v=test2-2"></script>
+<script src="src/renderer.js?v=test2-2"></script>
+<script src="src/animation.js?v=test2-2"></script>
+<script src="src/input.js?v=test2-2"></script>
+<script src="settings.js?v=test2-2"></script>
+<script src="graphics.js?v=test2-2"></script>
+<script src="terrain.js?v=test2-2"></script>
+<script src="src/engine.js?v=test2-2"></script>
 </body>
 </html>
