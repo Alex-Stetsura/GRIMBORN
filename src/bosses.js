@@ -3,108 +3,85 @@
 // encounters follow a named archetype with its own three-phase attack set.
 // Geometries are world-space and locked when the corresponding warning starts.
 const RecurringBossProfiles=Object.freeze({
- 0:{title:"КОСТЯНОЙ МАРШАЛ",color:"#e4d3a6",moves:[
-  {type:1,name:"Костяной обвал",radius:49,damage:30,warn:1.28},
-  {type:2,name:"Пронзающий хребет",radius:240,width:21,damage:30,warn:1.12},
-  {type:5,name:"Костяной крест",radius:110,width:19,damage:32,warn:1.22}]},
- 1:{title:"ПРИЗРАЧНЫЙ АББАТ",color:"#84e7ef",moves:[
-  {type:3,name:"Обряд пустоты",radius:120,inner:61,damage:25,warn:1.28},
-  {type:1,name:"Холод могилы",radius:54,damage:31,warn:1.22},
-  {type:4,name:"Вой заблудших",radius:174,arc:.55,damage:30,warn:1.15}]},
- 2:{title:"ПЕПЕЛЬНЫЙ ПАЛАЧ",color:"#ff6649",moves:[
-  {type:4,name:"Горящая пасть",radius:148,arc:.65,damage:29,warn:1.18},
-  {type:1,name:"Расплавленная печать",radius:55,damage:32,warn:1.27},
-  {type:3,name:"Кольцо пекла",radius:138,inner:55,damage:30,warn:1.28}]},
- 3:{title:"ПАДШИЙ МАРШАЛ",color:"#b2bfdf",moves:[
-  {type:2,name:"Смертный выпад",radius:255,width:23,damage:29,warn:1.16},
-  {type:4,name:"Тёмный замах",radius:126,arc:1.03,damage:31,warn:1.24},
-  {type:5,name:"Чёрная клятва",radius:115,width:21,damage:32,warn:1.22}]},
- 4:{title:"ЛЕСНОЙ МУЧЕНИК",color:"#dc735d",moves:[
-  {type:1,name:"Кровавый знак",radius:53,damage:32,warn:1.25},
-  {type:2,name:"Проклятый удар",radius:255,width:24,damage:29,warn:1.15},
-  {type:3,name:"Огненное кольцо",radius:112,inner:50,damage:25,warn:1.25}]},
- 5:{title:"БАГРОВЫЙ СТРЕЛОК",color:"#efa950",moves:[
-  {type:2,name:"Кровавая стрела",radius:305,width:15,damage:27,warn:1.1},
-  {type:5,name:"Перекрёстный обстрел",radius:125,width:17,damage:29,warn:1.20},
-  {type:1,name:"Залп в землю",radius:56,damage:31,warn:1.25}]},
- 6:{title:"МАГ ПЕЧАТЕЙ",color:"#b899ff",moves:[
-  {type:3,name:"Разлом оберега",radius:125,inner:57,damage:25,warn:1.28},
-  {type:5,name:"Рунные лучи",radius:118,width:18,damage:30,warn:1.25},
-  {type:4,name:"Проклятие печати",radius:190,arc:.66,damage:31,warn:1.18}]}
+ 0:{title:"КОСТЯНОЙ МАРШАЛ",color:"#e4d3a6",kind:"bones",names:["Костяной хребет","Раздвоенный хребет","Лес костей"],damage:30},
+ 1:{title:"ПРИЗРАЧНЫЙ АББАТ",color:"#84e7ef",kind:"spirits",names:["Шествие душ","Сбор призраков","Последняя литания"],damage:28},
+ 2:{title:"ПЕПЕЛЬНЫЙ ПАЛАЧ",color:"#ff6649",kind:"flame",names:["Волна пепла","Двойной пожар","Огненный прилив"],damage:30},
+ 3:{title:"ПАДШИЙ МАРШАЛ",color:"#b2bfdf",kind:"charge",names:["Таран щитом","Раскол строя","Клятва стали"],damage:31},
+ 4:{title:"ЛЕСНОЙ МУЧЕНИК",color:"#dc735d",kind:"roots",names:["Кровавые корни","Терновая клетка","Распятие леса"],damage:30},
+ 5:{title:"БАГРОВЫЙ СТРЕЛОК",color:"#efa950",kind:"volley",names:["Кровавый залп","Двойная очередь","Град стрел"],damage:28},
+ 6:{title:"МАГ ПЕЧАТЕЙ",color:"#b899ff",kind:"sigils",names:["Три печати","Сломанная руна","Печать затмения"],damage:30}
 });
 function recurringProfile(e){return RecurringBossProfiles[e.type]||RecurringBossProfiles[4];}
 function initRecurringBoss(e,wave){
  const profile=recurringProfile(e);
  e.wave=Math.max(1,wave||1);e.phase=1;e.bossTitle=profile.title;
  e.specialColor=profile.color;e.specialName="";e.warnMax=0;
- e.specialOX=e.x;e.specialOY=e.y;e.specialRadius=0;e.specialLength=0;
- e.specialWidth=0;e.specialInner=0;e.specialArc=0;e.specialDamage=0;e.attackAnim=0;
- e.bossMoveCycle=0;
+ e.specialOX=e.x;e.specialOY=e.y;e.attackAnim=0;e.specialZones=[];e.specialActive=0;e.bossMoveCycle=0;
 }
 function beginRecurringWarning(e){
- const profile=recurringProfile(e);
- // Each archetype has one signature move per health phase. On following
- // cycles of the six archetypes, rotate which move opens the encounter.
- const rotation=Math.floor((e.wave-1)/6)%3;
- const move=profile.moves[(e.phase-1+rotation)%3];
+ const profile=recurringProfile(e),phase=e.phase,rotation=(phase-1+Math.floor((e.wave-1)/6))%3;
  const scale=1+Math.min(.15,(e.wave-1)*.025);
- e.specialType=move.type;e.specialName=move.name;e.specialColor=profile.color;
- e.specialOX=e.x;e.specialOY=e.y;
- e.specialRadius=move.radius*scale;e.specialLength=e.specialRadius;
- e.specialWidth=(move.width||0)*scale;e.specialInner=(move.inner||0)*scale;e.specialArc=move.arc||0;
- e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
- if(move.type===1||move.type===5){e.tx=p.x;e.ty=p.y;}
- else if(move.type===2){e.tx=e.x+Math.cos(e.specialAngle)*e.specialRadius;e.ty=e.y+Math.sin(e.specialAngle)*e.specialRadius;}
- else{e.tx=e.x;e.ty=e.y;}
- e.specialDamage=move.damage*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));
- // All attacks maintain a readable wind-up, even at low HP/later waves.
- e.warnMax=Math.max(1.05,move.warn-(e.phase-1)*.04);
- e.warn=e.warnMax;e.attackAnim=0;
+ e.specialType=rotation+1;e.specialKind=profile.kind;e.specialName=profile.names[rotation];e.specialColor=profile.color;
+ e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
+ e.specialDamage=profile.damage*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));
+ const ox=e.x,oy=e.y,angle=e.specialAngle,tx=p.x,ty=p.y,z=[];
+ // All world-space primitives carry their actual activation time. The same
+ // zones are rendered and tested; no retargeting or hidden secondary hitbox.
+ const circle=(x,y,r,t=.0,d=.20)=>z.push({shape:"disc",x,y,r:r*scale,t,d});
+ const polar=(dist,a=angle)=>[ox+Math.cos(a)*dist*scale,oy+Math.sin(a)*dist*scale];
+ const line=(x,y,a,len,w,t=.0,d=.20)=>z.push({shape:"strip",x,y,a,len:len*scale,w:w*scale,t,d});
+ const wave=(r,t,a=angle,arc=.84)=>z.push({shape:"sector",x:ox,y:oy,a,r:r*scale,w:23*scale,arc,t,d:.18});
+ if(profile.kind==="bones"){
+  for(let k=1;k<=8;k++){const a=rotation===0?[angle]:rotation===1?[angle-.18,angle+.18]:[angle-.27,angle,angle+.27];for(const dir of a){const [x,y]=polar(k*30,dir);circle(x,y,18,(k-1)*.075);}}
+ }else if(profile.kind==="spirits"){
+  // Procession of ghosts in offset lanes; opposite directions in phase III.
+  for(let k=0;k<6;k++){for(let j=0;j<2+(rotation===2?1:0);j++){const dir=angle+Math.PI/2+j*Math.PI*2/(2+(rotation===2?1:0));const a=dir+Math.PI/2;const x=tx+Math.cos(dir)*((k-2.5)*34)+Math.cos(a)*(rotation===1?52:35),y=ty+Math.sin(dir)*((k-2.5)*34)+Math.sin(a)*(rotation===1?52:35);circle(x,y,20,k*.10,.24);}}
+ }else if(profile.kind==="flame"){
+  for(let k=1;k<=6;k++)wave(k*27,(k-1)*.085,angle,.72+rotation*.12);
+  if(rotation>0)for(let k=1;k<=5;k++)wave(k*27,.48+(k-1)*.085,angle+(rotation===1?Math.PI/2:Math.PI),.68);
+ }else if(profile.kind==="charge"){
+  // Shield rush traverses a locked path and stops at its telegraphed end.
+  const len=rotation===0?215:rotation===1?245:260;
+  for(let k=0;k<8;k++){const [x,y]=polar(k*len/8);line(x,y,angle,len/8+4,25,k*.065,.12);}
+  if(rotation>0){const [x,y]=polar(len);line(x,y,angle+Math.PI/2,80,18,.53);line(x,y,angle-Math.PI/2,80,18,.53);}
+ }else if(profile.kind==="roots"){
+  const count=3+rotation;for(let i=0;i<count;i++){const a=angle+i*Math.PI*2/count;const x=tx+Math.cos(a)*78,y=ty+Math.sin(a)*78;line(x,y,a+Math.PI,110,14,i*.1,.30);}
+ }else if(profile.kind==="volley"){
+  // Each locked trajectory is an advancing arrow head, never an instant ray.
+  const count=3+rotation*2;
+  for(let j=0;j<count;j++){const a=angle+(j-(count-1)/2)*.19;for(let k=0;k<6;k++){const [x,y]=polar(k*51,a);line(x,y,a,55,9,k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),.12);}}
+ }else{
+  // Discrete runes, not a blanket circle: the gaps remain safe.
+  const count=3+rotation;for(let j=0;j<count;j++){const a=angle+j*Math.PI*2/count;circle(tx+Math.cos(a)*60,ty+Math.sin(a)*60,29,j*.14,.25);}
+  if(rotation===2)circle(tx,ty,24,.75,.22);
+ }
+ e.specialZones=z;e.specialDuration=Math.max(...z.map(q=>q.t+q.d));e.specialElapsed=0;e.specialActive=0;e.specialHit=false;
+ e.warnMax=Math.max(1.05,1.27-(phase-1)*.04);e.warn=e.warnMax;e.attackAnim=0;
  GameEvents.emit("boss:warn",e);
 }
-function insideBossSpecial(e,x,y){
- const dx=x-e.specialOX,dy=y-e.specialOY;
- const cx=x-e.tx,cy=y-e.ty;
- if(e.specialType===1)return cx*cx+cy*cy<e.specialRadius*e.specialRadius;
- if(e.specialType===2){
-  const cos=Math.cos(e.specialAngle),sin=Math.sin(e.specialAngle);
-  const along=dx*cos+dy*sin,across=-dx*sin+dy*cos;
-  return along>0&&along<e.specialRadius&&Math.abs(across)<e.specialWidth;
- }
- if(e.specialType===3){
-  const d2=cx*cx+cy*cy;
-  return d2>e.specialInner*e.specialInner&&d2<e.specialRadius*e.specialRadius;
- }
- if(e.specialType===4){
-  const d2=dx*dx+dy*dy;
-  if(d2>=e.specialRadius*e.specialRadius)return false;
-  const a=Math.atan2(dy,dx)-e.specialAngle;
-  return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))<e.specialArc;
- }
- if(e.specialType===5){
-  return Math.abs(cx)<e.specialRadius&&Math.abs(cy)<e.specialWidth||
-         Math.abs(cy)<e.specialRadius&&Math.abs(cx)<e.specialWidth;
- }
- return false;
+function insideBossZone(q,x,y){
+ const dx=x-q.x,dy=y-q.y;
+ if(q.shape==="disc")return dx*dx+dy*dy<q.r*q.r;
+ if(q.shape==="strip"){const co=Math.cos(q.a),si=Math.sin(q.a),along=dx*co+dy*si;return along>=0&&along<=q.len&&Math.abs(-dx*si+dy*co)<q.w;}
+ const d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)-q.a;
+ return d>=Math.max(0,q.r-q.w)&&d<=q.r&&Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))<=q.arc;
 }
+function insideBossSpecial(e,x,y){return (e.specialZones||[]).some(q=>insideBossZone(q,x,y));}
 function finishRecurringSpecial(e){
- e.warn=0;e.attackAnim=.42;e.lunge=.16;e.attack=4.05-(e.phase-1)*.42;
+ e.warn=0;e.specialActive=e.specialDuration;e.specialElapsed=0;e.attackAnim=e.specialDuration;e.lunge=.16;e.attack=4.05-(e.phase-1)*.42;
  GameEvents.emit("boss:attack",e);
- if(insideBossSpecial(e,p.x,p.y))takeDamage(e.specialDamage,{sourceType:e.type,sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special"});
- // Small bursts illustrate the actual impact shapes; bounded per attack,
- // and particle() itself respects the user's graphics/particles settings.
- const color=e.specialColor;
- if(e.specialType===1){particle(e.tx,e.ty,color,24);}
- else if(e.specialType===2){
-  for(let k=1;k<=5;k++){const t=k/5;particle(e.specialOX+(e.tx-e.specialOX)*t,e.specialOY+(e.ty-e.specialOY)*t,color,5);}
- }else if(e.specialType===3){
-  for(let i=0;i<8;i++){const a=i*Math.PI/4;const r=(e.specialInner+e.specialRadius)*.5;particle(e.tx+Math.cos(a)*r,e.ty+Math.sin(a)*r,color,4);}
- }else if(e.specialType===4){
-  for(let i=-2;i<=2;i++){const a=e.specialAngle+i*e.specialArc/2;particle(e.specialOX+Math.cos(a)*e.specialRadius*.72,e.specialOY+Math.sin(a)*e.specialRadius*.72,color,5);}
- }else if(e.specialType===5){
-  particle(e.tx,e.ty,color,8);
-  for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5])particle(e.tx+Math.cos(a)*e.specialRadius*.7,e.ty+Math.sin(a)*e.specialRadius*.7,color,6);
+ advanceRecurringSpecial(e,0);
+}
+function advanceRecurringSpecial(e,dt){
+ const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt);
+ for(const q of e.specialZones){
+  if(q.t>to||q.t+q.d<from)continue;
+  if(!q.fired){q.fired=true;const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
+  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special"});}
  }
+ e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
+ // Actual shield movement is cosmetic-position consistent with its strip.
+ if(e.specialKind==="charge"){const last=e.specialZones[7],len=Math.hypot(last.x-e.specialOX,last.y-e.specialOY)*8/7,progress=Math.min(1,to/.52);e.x=e.specialOX+Math.cos(e.specialAngle)*len*progress;e.y=e.specialOY+Math.sin(e.specialAngle)*len*progress;}
 }
 function updateMartyrBoss(e,dt,n){
  if(!e.phase)initRecurringBoss(e,bossSpawnCount||1);
@@ -112,25 +89,44 @@ function updateMartyrBoss(e,dt,n){
  e.lunge=Math.max(0,(e.lunge||0)-dt);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
  if(phase!==e.phase){
-  e.phase=phase;e.warn=0;e.attack=.8;e.attackAnim=0;e.lunge=0;
+  e.phase=phase;e.warn=0;e.attack=.8;e.attackAnim=0;e.lunge=0;e.specialActive=0;
   GameEvents.emit("boss:phase",e);
   toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,24);
  }
- if(e.warn>0){
-  e.warn-=dt;
-  if(e.warn<=0)finishRecurringSpecial(e);
-  return;
- }
+ if(e.warn>0){e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
+ if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  e.attack-=dt;
- // Start signature attack within reach; targets do not retarget during windup.
  if(e.attack<=0&&n<370)beginRecurringWarning(e);
 }
 
+// The enemy array is the sole source of truth for live bosses. Keep the
+// historical pointer as a convenience for mods and older game code.
+let suspendedRecurringBosses=[];
+function activeBosses(){return enemies.filter(e=>e.big&&!e.dead);}
+function refreshBossPointer(){
+ const live=activeBosses();boss=live.length?live[live.length-1]:null;
+ soundtrack.setMode(live.length?"boss":"ambient");
+}
+function resetBossEncounter(){suspendedRecurringBosses=[];boss=null;}
+function resumeRecurringBosses(){
+ const held=suspendedRecurringBosses;suspendedRecurringBosses=[];
+ // Restore the same boss objects/HP/phase without dragging old mobs into
+ // the arena or leaving bosses several screens behind the player.
+ for(let i=0;i<held.length;i++){
+  const e=held[i],a=i*Math.PI*2/Math.max(1,held.length)+Math.PI/4;
+  const r=enemySpawnDistance(a,true);
+  e.x=p.x+Math.cos(a)*r;e.y=p.y+Math.sin(a)*r;
+  e.warn=0;e.specialActive=0;e.attackAnim=0;e.lunge=0;e.attack=2.2;
+  e.shootWarn=0;e.shootCD=2.2;e.immortalBy=null;e.shieldTarget=null;e.pendingShield=e.type===6;
+  enemies.push(e);
+ }
+ spawnCD=.1;refreshBossPointer();
+}
 function startMorbiusEncounter(){
- if(morbiusFight||morbiusEncounterDone)return;morbiusFight=true;enemies=[];clearProjectiles();poisonPools=[];boss=null;
+ if(morbiusFight||morbiusEncounterDone)return;morbiusFight=true;suspendedRecurringBosses=activeBosses().filter(e=>!e.morbiusBoss);enemies=[];clearProjectiles();poisonPools=[];boss=null;
  const buildPower=1+Math.max(0,p.lv-1)*.035+Math.max(0,p.fire+p.bolt+p.blades+p.multi-4)*.07+(p.spear+p.poison+p.ice+p.gust+p.dragon)*.04+(p.evoFire?.12:0)+(p.evoBolt?.12:0)+(p.evoBlades?.12:0)+(p.evoMulti?.12:0);
  const base=(1900+p.damage*46+p.max*3.2)*diff[level][1]*buildPower;
- const e={x:morbiusPoint.x+38,y:morbiusPoint.y,hp:base,max:base,type:7,big:true,morbiusBoss:true,bossKind:"morbius",bossTitle:"МОРБИУС",wave:0,phase:1,speed:p.speed*.92+18,damage:(18+p.max*.025+p.damage*.08)*diff[level][2],dead:false,hit:0,bladeCD:0,mAttackCD:1.4,mWarn:0,mWarnMax:0,mAnim:0,mPattern:0,mMove:0,mNextPattern:0};
+ const e={x:morbiusPoint.x+38,y:morbiusPoint.y,hp:base,max:base,type:7,big:true,morbiusBoss:true,bossKind:"morbius",bossTitle:"МОРБИУС",wave:0,phase:1,speed:90,damage:(18+p.max*.025+p.damage*.08)*diff[level][2],dead:false,hit:0,bladeCD:0,mAttackCD:1.4,mWarn:0,mWarnMax:0,mAnim:0,mPattern:0,mMove:0,mNextPattern:0};
  enemies.push(e);boss=e;spawnCD=999;soundtrack.setMode("boss");toast("☠ МОРБИУС ПРОСНУЛСЯ · ДУЭЛЬ НАЧАЛАСЬ");GameEvents.emit("boss:spawn",e);
 }
 // Morbius's patterns also use fixed wind-ups rather than re-aiming at the

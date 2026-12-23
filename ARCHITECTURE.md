@@ -143,3 +143,81 @@ The dragon selects targets independently and casts from its actual position.
 All graphical effects remain event-driven. The purchased map is displayed only
 in pause, with its route tracked throughout the run. Save compatibility is
 unchanged. See BALANCE.md for the subsequent auto-target calibration.
+
+## test2 0.4.0 — Dark Atlas, class trees and expanded arsenal
+
+- `state.js` adds independent, validated `save.classRanks` trees for the Barbarian,
+  Necromancer and Morbius. The legacy `save.ranger` tree and other save keys are
+  migrated without discarding unknown fields. Class nodes apply at `start()`;
+  locked Morbius cannot buy ranks before being unlocked. In-run upgrades are not
+  persisted across runs.
+- `weapons.js` registers six additional weapon definitions (chakram, rune mine,
+  hammer, vortex, bone shield and void beam) and six run passives. Eleven new
+  `weaponSynergies` entries define max-level prerequisites and the necessary
+  passive rank, actual evolved behavior and visual/audio identity. Four earlier
+  evolutions remain compatible. `getRunUpgradeOptions`/`rollRunUpgradeChoices`
+  offer three distinct legal options, prioritize acquired weapons, and regularly
+  offer defensive or matching passive choices. The arsenal shows prerequisites.
+- `bosses.js` gives each archetype an independent timed choreography. Warning
+  and active hit zones share world-space geometry and activation time; one cast
+  cannot damage the hero twice. Phases are clearly announced; the player has an
+  actual dodge window. The Morbius duel retains its distinct dash, fan and vortex.
+- `graphics.js` and `terrain.js` implement the Dark Atlas pixel pack: 48px
+  directional hero/mob sprites, 64px recurring boss sprites, cached flapping bat
+  projectiles, and three deterministic biome chunk palettes (dark forest, cold
+  stone ruins, charcoal ashlands). Caches are bounded by quality setting; scenery
+  remains cosmetic, with contrast reserved for actors and attack telegraphs.
+- Difficulty profiles are centralized in `src/enemies.js`; independent enemy
+  pace fixed by species at every tier/time/map/player upgrade, spawn ramps, defense/health recovery, experience and boss scaling are
+  tier-specific. Permanent upgrades are verified separate from difficulty.
+  The balance simulator records legal offers/picks, damage, HP and boss timing
+  for mobile-sized no-rank runs; it is not a physical-device benchmark.
+
+The isolated `tests/playtest.html` stand now has all three maps, all difficulties,
+class-tree preview, individual weapons, evolution previews and a synergy test
+that shows the real level-up selection at max weapon + required passive. It
+never uses the normal save. Run the existing regression suite plus:
+
+```sh
+node tests/progression.cjs
+node tests/weapons.cjs
+node tests/art-atlas.cjs
+node tests/dash-visuals.cjs
+```
+
+### Подвижные противники без глобального ускорения
+
+`enemySpawnDistance` places enemies beyond the projected viewport along the
+chosen ray. Ordinary offscreen recycling clears guardian references; it never
+grants XP, gold, kills or death effects. `EnemyTypes` gives ordinary ghosts a
+limited pursuit lunge with a locked endpoint, wind-up and cooldown; collision
+uses the swept path, the renderer draws that same corridor, and the audio cue
+announces warning and movement distinctly. The boss ghost does not inherit
+this behavior. The fixed base movement table and the player's upgrades remain
+independent. `tests/regression.cjs` exercises fastest-class straight pursuit and
+sidestep escape; the isolated stand has a dedicated ghost pursuit scene.
+
+## 0.4.1 — фиксированные волны, формации и проклятые дары
+
+`activeBosses()` derives living bosses instead of relying on the latest boss
+pointer. Waves are scheduled by absolute run time, while the compatibility
+pointer refers to a surviving boss only. Each boss record in the balance
+simulator is keyed by its actual object. The Morbius encounter suspends and
+restores normal boss objects/HP rather than destroying them, and keeps its
+isolated arena.
+
+Ordinary ranged mobs use a population-aware cap, local projected-screen
+spacing and individual firing cooldowns. Ordinary melee uses stable flank
+lanes and a bounded local spatial grid to surround the player without
+increasing speed. Ghost intangibility blocks both the damage path and the
+projectile collision/status path; it expires independently of movement.
+The directional boss atlas maps actual movement or locked attack direction
+to distinct cached sprites and locomotion frames.
+
+`cursed-gifts.js` stores run-local boss souls and accepted gift counts. Souls
+are created only for actual boss death events, the menu opens on proximity,
+consumes the exact soul once, and pauses for an explicit accept/refuse choice.
+The rest of the systems continue to share the same simulation loop. The
+balance driver supports `BALANCE_GIFTS=accept` for optional gift-seeking tests;
+default declines gifts to compare base balance fairly. Huntress progression
+keeps the legacy ranger ranks and formulas while exposing unique branch names.

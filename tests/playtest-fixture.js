@@ -1,8 +1,30 @@
 // Dev-only fixture. Refuse to run if the separate in-memory store was not injected.
 if(window.__qaStore instanceof Map){
- let sceneSerial=0;
+ let sceneSerial=0,sceneArea=0,sceneLevel=0;
  window.GrimbornQA=Object.freeze({
-  run(id){sceneSerial++;hero=id;map=0;level=0;main();start();},
+  run(id){sceneSerial++;hero=id;map=sceneArea;level=sceneLevel;main();start();},
+  scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
+  progression(id){sceneSerial++;hero=id;main();characterProgression();},
+  dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
+  ghostPhase(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;spawn();const e=enemies.at(-1);
+   Object.assign(e,{type:1,big:false,x:p.x+65,y:p.y,hp:5000,max:5000,speed:0,damage:0,pursuitCD:999,ghostPhaseCD:.3});
+  },
+  pursuit(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;spawn();const e=enemies.at(-1),token=sceneSerial;
+   Object.assign(e,{type:1,big:false,x:p.x-100,y:p.y,hp:500,max:500,speed:72,damage:12,pursuitCD:0});
+   keys.KeyD=true;p.dx=1;p.dy=0;setTimeout(()=>{if(sceneSerial===token)release();},1600);
+  },
+  archers(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
+   for(let i=0;i<6;i++){spawn();const e=enemies.at(-1);Object.assign(e,{type:5,big:false,x:p.x+80,y:p.y,hp:500,max:500,speed:48,damage:2,shootCD:1.2+i*.18,shootWarn:0,archerCadence:.95+i*.04});}
+   for(let i=0;i<8;i++){spawn();const e=enemies.at(-1),a=i*Math.PI/4;Object.assign(e,{type:i%4,big:false,x:p.x+Math.cos(a)*110,y:p.y+Math.sin(a)*110,hp:200,max:200,speed:[48,72,57,43][i%4],damage:2});}
+  },
+  multiBoss(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;
+   time=179.98;update(.03);time=359.98;update(.03);
+   const live=activeBosses();live.forEach((e,i)=>{e.x=p.x+(i===0?-65:65);e.y=p.y+(i===0?35:-35);});
+  },
   mobs(id){
    this.run(id);
    spawnCD=99999;nextBoss=99999;p.hp=p.max=2000;p.need=1e8;
@@ -18,16 +40,32 @@ if(window.__qaStore instanceof Map){
    const settings={
     fire:["fire",3],lightning:["bolt",3],blades:["blades",3],multishot:["multi",3],
     spear:["spear",3],poison:["poison",3],ice:["ice",3],gust:["gust",3],dragon:["dragon",3],
+    chakram:["chakram",3],runeMine:["runeMine",3],hammer:["hammer",3],vortex:["vortex",3],boneShield:["boneShield",3],voidBeam:["voidBeam",3],
     evoFire:["fire",5,"evoFire"],evoBolt:["bolt",6,"evoBolt"],evoBlades:["blades",7,"evoBlades"],evoMulti:["multi",6,"evoMulti"]
    };
-   const cfg=settings[weapon];if(!cfg)return;
-   p[cfg[0]]=cfg[1];if(cfg[2])p[cfg[2]]=true;
+   let cfg=settings[weapon];
+   if(!cfg){const entry=Object.entries(weaponSynergies).find(([,evo])=>evo.flag===weapon);if(entry){const [id,evo]=entry;cfg=[id,5,evo.flag];}}
+   if(!cfg)return;
+   p[cfg[0]]=cfg[1];if(cfg[2]){const evo=weaponSynergies[cfg[0]];if(evo){p[evo.passive]=evo.rank;evolveRunWeapon(cfg[0]);}else p[cfg[2]]=true;}
    if(cfg[0]==="multi"){p.cool=0;}
    // Move spawn targets into reach so every weapon can be observed quickly.
    for(let i=0;i<enemies.length;i++){const e=enemies[i],a=i*Math.PI*2/enemies.length;
-    const r=cfg[0]==="blades"?43:cfg[0]==="gust"?74:96;
+    const r=cfg[0]==="blades"?43:cfg[0]==="gust"?74:cfg[0]==="runeMine"?35:cfg[0]==="boneShield"?44:96;
     e.x=p.x+Math.cos(a)*r;e.y=p.y+Math.sin(a)*r;
    }
+  },
+  synergy(id,weapon){
+   this.weapon(id,weapon);
+   const alias={lightning:"bolt",multishot:"multi",evoFire:"fire",evoBolt:"bolt",evoBlades:"blades",evoMulti:"multi"};
+   const entry=Object.entries(weaponSynergies).find(([key,evo])=>key===weapon||evo.flag===weapon);
+   if(entry){const [key,evo]=entry;p[key]=weaponDefinitions.get(key).maxLevel??5;p[evo.passive]=evo.rank;p[evo.flag]=false;}
+   else {const key=alias[weapon]||weapon;
+    if(key==="fire"){p.fire=5;p.critPower=2.5;p.evoFire=false;}
+    else if(key==="bolt"){p.bolt=6;p.range=265;p.evoBolt=false;}
+    else if(key==="blades"){p.blades=7;p.armor=.14;p.evoBlades=false;}
+    else if(key==="multi"){p.multi=6;p.projectileSpeed=224;p.evoMulti=false;}
+   }
+   p.lv=12;upgrade();
   },
   deaths(id){
    this.mobs(id);p.cool=999;
@@ -43,6 +81,15 @@ if(window.__qaStore instanceof Map){
   boss(id,wave,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;
    bossSpawnCount=wave-1;spawn(true);boss.x=p.x+105;boss.y=p.y;this.phase(phase);
+  },
+  cursedGift(id,wave){
+   this.boss(id,wave,1);p.cool=999;const token=sceneSerial,e=boss;
+   Object.assign(e,{x:p.x+75,y:p.y,speed:0,damage:0,attack:999,shootCD:999});
+   setTimeout(()=>{
+    if(token!==sceneSerial||state!=="play"||e.dead)return;
+    hit(e,1e9,"normal");
+    toast("ДУША БОССА · подойди, чтобы принять или отказаться");
+   },500);
   },
   morbius(id,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;morbiusEncounterDone=false;p.x=morbiusPoint.x;p.y=morbiusPoint.y;startMorbiusEncounter();this.phase(phase);

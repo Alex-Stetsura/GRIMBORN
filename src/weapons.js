@@ -11,7 +11,7 @@ function aimAngle(target,origin=p){
 function autoTarget(origin=p,used=[],range=p.range){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
-  if(e.dead||used.includes(e))continue;
+  if(e.dead||ghostPhased(e)||used.includes(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
    if(n<blockedDist){blocked=e;blockedDist=n;}
@@ -20,21 +20,21 @@ function autoTarget(origin=p,used=[],range=p.range){
  return best||blocked;
 }
 function castCue(kind,target,animate=true,options={}){
- const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:false);
+ const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
  const origin=options.origin||{x:p.x,y:p.y};
  GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,baseKind:options.baseKind});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 function shoot(e,fire=false){
 if(hero===0&&!fire){
- const angle=aimAngle(e),radius=level===0?124:112,halfArc=level===0?1.31:1.18;
+ const angle=aimAngle(e),radius=124,halfArc=1.31;
  const targets=enemies.filter(o=>{
-  if(o.dead)return false;
+  if(o.dead||ghostPhased(o))return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
   return distance<=radius&&Math.abs(delta)<=halfArc;
  });
- for(const target of targets){hit(target,p.damage*(target.big ? 0.78 : 1),"melee");particle(target.x,target.y,"#d8a45c",4);}
+ for(const target of targets){hit(target,p.damage*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,"#d8a45c",4);}
  castCue("melee",e,true,{angle});return;
 }
 let angle=aimAngle(e);
@@ -78,17 +78,160 @@ function registerWeapon(id,def){
  if(!/^[a-z][a-zA-Z0-9]*$/.test(id)||weaponDefinitions.has(id)||typeof def.fire!=="function")throw Error("Invalid weapon: "+id);
  weaponDefinitions.set(id,Object.freeze({...def}));
 }
+const weaponSynergies={
+ spear:{flag:"evoSpear",passive:"ritualRank",rank:3,name:"Копьё вечности",description:"Два усиленных копья расходятся веером и пронзают больше целей"},
+ poison:{flag:"evoPoison",passive:"areaRank",rank:3,name:"Чумной котёл",description:"Разросшееся облако сильнее отравляет и намного дольше остаётся"},
+ ice:{flag:"evoIce",passive:"giantRank",rank:3,name:"Хрустальный ледник",description:"Ледяной снаряд разбивается с замораживающей волной по группе врагов"},
+ gust:{flag:"evoGust",passive:"areaRank",rank:3,name:"Ураган",description:"Расширенная воздушная волна наносит больше урона и отбрасывает дальше"},
+ dragon:{flag:"evoDragon",passive:"execution",rank:3,name:"Пожиратель душ",description:"Дракон выпускает две пронзающие тёмные струи"},
+ chakram:{flag:"evoChakram",passive:"ritualRank",rank:3,name:"Луна жнеца",description:"Два диска возвращаются разными путями и режут больше целей"},
+ runeMine:{flag:"evoRuneMine",passive:"areaRank",rank:3,name:"Руническая засада",description:"Две разросшиеся ловушки возникают по обе стороны героя"},
+ hammer:{flag:"evoHammer",passive:"giantRank",rank:3,name:"Молот титанов",description:"За сильным ударом проходит отдельная мощная ударная волна"},
+ vortex:{flag:"evoVortex",passive:"execution",rank:3,name:"Чёрная дыра",description:"Печать сильнее стягивает врагов и повторно затягивает их второй волной"},
+ boneShield:{flag:"evoBoneShield",passive:"wardRank",rank:2,name:"Цитадель костей",description:"Щит дольше защищает, поглощает пять снарядов и отвечает костяными осколками"},
+ voidBeam:{flag:"evoVoidBeam",passive:"shadowStep",rank:3,name:"Разлом бездны",description:"Два пересекающихся широких луча поражают больше целей"}
+};
+function isWeaponEvolved(id){return !!(weaponSynergies[id]&&p[weaponSynergies[id].flag]);}
+function canEvolveWeapon(id){const evo=weaponSynergies[id],def=weaponDefinitions.get(id);return !!(evo&&def&&!p[evo.flag]&&p[id]>=(def.maxLevel??5)&&p[evo.passive]>=evo.rank);}
+function evolveRunWeapon(id){if(!canEvolveWeapon(id))return false;p[weaponSynergies[id].flag]=true;return true;}
+const runPassiveDefinitions=[
+ {id:"ritualRank",name:"Ритм ритуала",max:4,description:"−5% перезарядки дополнительных оружий за уровень",status:n=>"−"+(n*5)+"%"},
+ {id:"giantRank",name:"Убийца великанов",max:4,description:"+8% урона по боссам за уровень",status:n=>"+"+(n*8)+"%"},
+ {id:"wardRank",name:"Страж рассвета",max:3,description:"Поглощает один удар, восстанавливается; следующий уровень ускоряет восстановление",status:n=>"щит раз в "+(22-2*n)+" с"},
+ {id:"shadowStep",name:"Шаг тени",max:4,description:"−0,25 с перезарядки рывка за уровень",status:n=>"−"+(n*.25).toFixed(2)+" с"},
+ {id:"execution",name:"Кровавая метка",max:4,description:"Добивает обычных врагов с остатком HP ≤2,5% за уровень; боссы не подвержены",status:n=>(n*2.5)+"% HP"},
+ {id:"areaRank",name:"Кристалл эха",max:4,description:"+6% радиуса взрывов, облаков и зон за уровень",status:n=>"+"+(n*6)+"%"}
+];
+function specialCooldown(seconds){return seconds*(1-(p.ritualRank||0)*.05)*(p.curseCooldown||1);}
+function weaponRadius(radius){return radius*(1+(p.areaRank||0)*.06)*(p.curseArea||1);}
 function initializeRegisteredWeapons(player){
  for(const [id,def] of weaponDefinitions){
   if(!(id in player))player[id]=def.initialLevel||0;
   if(!(id+"CD" in player))player[id+"CD"]=0;
  }
+ for(const def of runPassiveDefinitions)player[def.id]=0;
+ for(const evo of Object.values(weaponSynergies))player[evo.flag]=false;
+ player.wardCD=0;player.boneWard=0;player.boneCharges=0;player.boneRadius=0;
+ weaponZones.length=0;
 }
-  registerWeapon("spear", {targetRequired:true,fire:(target)=>{const a=aimAngle(target);addShot({x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*1.35,vy:Math.sin(a)*p.projectileSpeed*1.35,life:1.9,damage:p.damage*(1+p.spear*.16),pierce:Math.min(7,2+p.spear),hitTargets:[],kind:"spear"});p.spearCD=Math.max(.65,2.4-p.spear*.18);castCue("spear",target);}});
-  registerWeapon("poison", {targetRequired:true,fire:(target)=>{const a=aimAngle(target);addShot({x:p.x,y:p.y,vx:Math.cos(a)*175,vy:Math.sin(a)*175,life:1.15,damage:p.damage*.48*(1+p.poison*.12),pierce:1,hitTargets:[],kind:"poison"});p.poisonCD=Math.max(1.7,4.2-p.poison*.3);castCue("poison",target);}});
-  registerWeapon("ice", {targetRequired:true,fire:(target)=>{const a=aimAngle(target);addShot({x:p.x,y:p.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:1.35,damage:p.damage*.72*(1+p.ice*.12),pierce:1,hitTargets:[],kind:"ice"});p.iceCD=Math.max(1.4,3.8-p.ice*.28);castCue("ice",target);}});
-  registerWeapon("gust", {targetRequired:true,fire:(target)=>{const radius=72+p.gust*9;for(const e of enemies){if(e.dead)continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1),"gust");e.x+=vx/n*(52+p.gust*8);e.y+=vy/n*(52+p.gust*8);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius});}});
-  registerWeapon("dragon", {targetRequired:false,fire:(target)=>{const dragonTarget=autoTarget();if(dragonTarget){const orbit=time*1.8,origin={x:p.x+Math.cos(orbit)*35,y:p.y+Math.sin(orbit)*25};const a=aimAngle(dragonTarget,origin);addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,life:1.5,damage:p.damage*.65*(1+p.dragon*.18),pierce:1,hitTargets:[],kind:"dragon"});p.dragonCD=Math.max(.8,2.8-p.dragon*.22);castCue("dragon",dragonTarget,false,{origin,angle:a});}}});
+registerWeapon("spear",{targetRequired:true,fire(target){
+ const a=aimAngle(target),evo=isWeaponEvolved("spear");
+ for(const offset of evo?[-.09,.09]:[0]){
+  const angle=a+offset;addShot({x:p.x,y:p.y,vx:Math.cos(angle)*p.projectileSpeed*1.35,vy:Math.sin(angle)*p.projectileSpeed*1.35,life:1.9,damage:p.damage*(1+p.spear*.16)*(evo?1.12:1),pierce:Math.min(7,2+p.spear)+(evo?2:0),hitTargets:[],kind:"spear",evolution:evo});
+ }
+ p.spearCD=Math.max(.65,2.4-p.spear*.18);castCue("spear",target,true,{evolution:evo});
+}});
+registerWeapon("poison",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("poison");addShot({x:p.x,y:p.y,vx:Math.cos(a)*175,vy:Math.sin(a)*175,life:1.15,damage:p.damage*.48*(1+p.poison*.12),pierce:1,hitTargets:[],kind:"poison",evolution:evo});p.poisonCD=Math.max(1.7,4.2-p.poison*.3);castCue("poison",target,true,{evolution:evo});}});
+registerWeapon("ice",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("ice");addShot({x:p.x,y:p.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:1.35,damage:p.damage*.72*(1+p.ice*.12),pierce:1,hitTargets:[],kind:"ice",evolution:evo});p.iceCD=Math.max(1.4,3.8-p.ice*.28);castCue("ice",target,true,{evolution:evo});}});
+registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});e.x+=vx/n*(52+p.gust*8)*(evo?1.35:1);e.y+=vy/n*(52+p.gust*8)*(evo?1.35:1);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
+registerWeapon("dragon",{targetRequired:false,fire(){const dragonTarget=autoTarget();if(dragonTarget){const orbit=time*1.8,origin={x:p.x+Math.cos(orbit)*35,y:p.y+Math.sin(orbit)*25};const a=aimAngle(dragonTarget,origin),evo=isWeaponEvolved("dragon");for(const offset of evo?[-.10,.10]:[0]){const angle=a+offset;addShot({x:origin.x,y:origin.y,vx:Math.cos(angle)*210,vy:Math.sin(angle)*210,life:1.5,damage:p.damage*.65*(1+p.dragon*.18)*(evo?1.12:1),pierce:evo?2:1,hitTargets:[],kind:"dragon",evolution:evo});}p.dragonCD=Math.max(.8,2.8-p.dragon*.22);castCue("dragon",dragonTarget,false,{origin,angle:a,evolution:evo});}}});
+// Expanded arsenal. Separate active zones are bounded and reset when a run starts.
+const weaponZones=[];
+GameEvents.on("run:beforeStart",()=>{weaponZones.length=0;});
+function placeWeaponZone(zone){if(weaponZones.length>=16)weaponZones.shift();weaponZones.push(zone);}
+function zoneHit(kind,x,y,radius,damage,evolution=isWeaponEvolved(kind)){
+ // Snapshot the targets; killing a shield caster or boss mustn't invalidate iteration.
+ for(const e of enemies.slice())if(!e.dead&&Math.hypot(e.x-x,e.y-y)<=radius+(e.big?8:0))hit(e,damage,kind,{evolution});
+ castCue(kind,null,false,{origin:{x,y},radius,angle:0,evolution});
+}
+function updateWeaponZones(dt){
+ p.boneWard=Math.max(0,(p.boneWard||0)-dt);
+ if(p.boneWard<=0)p.boneCharges=0;
+ let write=0;
+ for(const z of weaponZones){
+  z.life-=dt;z.arm=Math.max(0,z.arm-dt);
+  if(z.kind==="runeMine"){
+   if(z.life<=0)continue;
+   if(z.arm<=0&&enemies.some(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius*.76)){
+    zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);continue;
+   }
+  }else if(z.kind==="hammer"&&z.arm<=0){
+   zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);
+   if(z.evolution){z.kind="hammerShock";z.arm=.20;z.life=.32;z.radius*=1.35;z.damage*=.52;}
+   else continue;
+  }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true);continue;}
+  else if(z.kind==="vortexEcho"&&z.arm<=0){vortexPulse(z.x,z.y,z.radius,z.damage,26,true);continue;}
+
+  if(z.life>0)weaponZones[write++]=z;
+ }
+ weaponZones.length=write;
+}
+function interceptBoneShot(b){
+ if(b.life<=0||p.boneWard<=0||p.boneCharges<=0||Math.hypot(b.x-p.x,b.y-p.y)>p.boneRadius)return false;
+ p.boneCharges--;b.life=0;
+ const evo=isWeaponEvolved("boneShield");
+ soundtrack.playSfx("boneShield",false,{evolution:evo});GameEvents.emit("weapon:impact",{kind:"boneShield",x:b.x,y:b.y,evolution:evo,origin:{x:p.x,y:p.y}});
+ if(evo){const target=autoTarget({x:b.x,y:b.y},[],90);if(target){hit(target,p.damage*.75,"boneShield",{evolution:true});castCue("boneShield",target,false,{origin:{x:b.x,y:b.y},evolution:true,radius:20});}}
+ particle(b.x,b.y,"#e9dfc5",4);return true;
+}
+registerWeapon("chakram",{
+ maxLevel:5,upgrade:{name:"Лунный чакрам",description:"Лезвие возвращается к герою, нанося урон на обоих путях; уровень повышает урон и число целей"},
+ targetRequired:true,fire(target){const r=p.chakram,a=aimAngle(target),evo=isWeaponEvolved("chakram");
+  for(const offset of evo?[-.19,.19]:[0]){const angle=a+offset;addShot({x:p.x,y:p.y,vx:Math.cos(angle)*225,vy:Math.sin(angle)*225,life:1.75,damage:p.damage*(.62+.13*r),pierce:99,hitTargets:[],kind:"chakram",maxHits:1+r+(evo?1:0),returning:false,evolution:evo});}
+  p.chakramCD=Math.max(2.1,3.55-r*.19);castCue("chakram",target,false,{angle:a,evolution:evo});
+ },
+ updateProjectile(b){
+  if(b.life<=.88){if(!b.returning){b.returning=true;b.hitTargets.length=0;}
+   const dx=p.x-b.x,dy=p.y-b.y,d=Math.hypot(dx,dy);if(d<13){b.life=0;return;}
+   b.vx=dx/(d||1)*285;b.vy=dy/(d||1)*285;
+  }
+ },canHit(b){return b.hitTargets.length<(b.maxHits||2);}
+});
+registerWeapon("runeMine",{
+ maxLevel:5,upgrade:{name:"Рунные мины",description:"Ставит печать под героем: взрывается, когда враг приближается; уровень усиливает взрыв"},targetRequired:false,
+ fire(){const r=p.runeMine,evo=isWeaponEvolved("runeMine"),radius=weaponRadius((36+r*6)*(evo?1.18:1)),a=aimAngle(null)+Math.PI/2;
+  for(const offset of evo?[-34,34]:[0]){const x=p.x+Math.cos(a)*offset,y=p.y+Math.sin(a)*offset;
+   placeWeaponZone({kind:"runeMine",x,y,arm:evo?.22:.35,life:5,damage:p.damage*(.90+r*.19)*(evo?.88:1),radius,evolution:evo});
+   castCue("runeMine",null,false,{origin:{x,y},radius,evolution:evo});
+  }
+  p.runeMineCD=Math.max(2.5,4.1-r*.21);
+ }
+});
+registerWeapon("hammer",{
+ maxLevel:5,upgrade:{name:"Небесный молот",description:"Отмечает ближайшего врага; через 0,42 с тяжёлый удар поражает зону; уровень усиливает урон и радиус"},targetRequired:true,
+ fire(target){const r=p.hammer,evo=isWeaponEvolved("hammer"),radius=weaponRadius((47+r*6)*(evo?1.14:1));
+  placeWeaponZone({kind:"hammer",x:target.x,y:target.y,arm:.42,life:.65,damage:p.damage*(1.13+r*.20),radius,evolution:evo});
+  p.hammerCD=Math.max(2.5,4.35-r*.23);castCue("hammer",target,false,{origin:{x:target.x,y:target.y},radius,evolution:evo});
+ }
+});
+function vortexPulse(x,y,radius,damage,force,evo){
+ for(const e of enemies.slice()){
+  if(e.dead||ghostPhased(e))continue;const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d>radius)continue;
+  hit(e,damage,"vortex",{evolution:evo});
+  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);e.x+=dx/d*move;e.y+=dy/d*move;}
+ }
+ castCue("vortex",null,false,{origin:{x,y},radius,evolution:evo});
+}
+registerWeapon("vortex",{
+ maxLevel:5,upgrade:{name:"Гравитационная печать",description:"Стягивает обычных врагов к выбранной цели и ранит их; боссы не смещаются"},targetRequired:true,
+ fire(target){const r=p.vortex,evo=isWeaponEvolved("vortex"),x=target.x,y=target.y,radius=weaponRadius((48+r*7)*(evo?1.26:1)),damage=p.damage*(.45+r*.14);
+  vortexPulse(x,y,radius,damage,(20+r*5)*(evo?1.3:1),evo);
+  if(evo)placeWeaponZone({kind:"vortexEcho",x,y,arm:.36,life:.53,damage:damage*.58,radius,evolution:true});
+  p.vortexCD=Math.max(2.45,3.9-r*.20);
+ }
+});
+registerWeapon("boneShield",{
+ maxLevel:5,upgrade:{name:"Костяной заслон",description:"Волна ранит врагов рядом; короткий щит поглощает 1–3 вражеских снаряда"},targetRequired:false,
+ fire(){const r=p.boneShield,evo=isWeaponEvolved("boneShield"),radius=weaponRadius((43+r*6)*(evo?1.18:1));
+  const close=autoTarget(p,[],radius)||enemyShots.some(b=>b.life>0&&Math.hypot(b.x-p.x,b.y-p.y)<radius+54);
+  if(!close)return;
+  p.boneWard=evo?2.20:.68+r*.11;p.boneCharges=evo?5:1+Math.floor(r/2);p.boneRadius=radius;
+  zoneHit("boneShield",p.x,p.y,radius,p.damage*(.36+r*.12),evo);
+  p.boneShieldCD=Math.max(2.65,4.4-r*.22);
+ }
+});
+registerWeapon("voidBeam",{
+ maxLevel:5,upgrade:{name:"Луч бездны",description:"Пронзает цели мгновенным лучом в направлении ближайшего врага; уровень усиливает ширину, урон и число целей"},targetRequired:true,
+ fire(target){const r=p.voidBeam,a=aimAngle(target),evo=isWeaponEvolved("voidBeam"),reach=p.range+35+(evo?40:0),width=weaponRadius((11+r*2)*(evo?1.2:1)),used=new Set();
+  for(const offset of evo?[-.095,.095]:[0]){
+   const angle=a+offset,vx=Math.cos(angle),vy=Math.sin(angle),targets=[];
+   for(const e of enemies){if(e.dead||ghostPhased(e)||used.has(e))continue;const dx=e.x-p.x,dy=e.y-p.y,along=dx*vx+dy*vy,across=Math.abs(dx*vy-dy*vx);if(along>=0&&along<=reach&&across<=width+(e.big?12:5))targets.push([e,along]);}
+   targets.sort((a,b)=>a[1]-b[1]);for(const [e] of targets.slice(0,3+r)){used.add(e);hit(e,p.damage*(.78+r*.18)*(evo?1.08:1),"voidBeam",{evolution:evo});}
+   castCue("voidBeam",target,offset<=0,{angle,radius:reach,evolution:evo});
+  }
+  p.voidBeamCD=Math.max(2.15,3.65-r*.23);
+ }
+});
 function updateWeapons(dt){
 
 p.cool-=dt;
@@ -98,24 +241,30 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=hero===0?autoTarget(p,[],level===0?124:112):target;
+const basicTarget=hero===0?autoTarget(p,[],124):target;
 if(basicTarget&&p.cool<=0){
 shoot(basicTarget);
 p.cool=p.rate;
 }
 
+if(target?.dead)target=autoTarget();
 if(target&&p.fire&&p.fireCD<=0){
 shoot(target,true);
-p.fireCD=1.6;
+p.fireCD=specialCooldown(1.6);
 }
 
-if(p.bolt&&p.boltCD<=0&&autoTarget()){lightning();p.boltCD=2;}
+if(p.bolt&&p.boltCD<=0&&autoTarget()){lightning();p.boltCD=specialCooldown(2);}
 for(const [id,def] of weaponDefinitions){
- const chosen=id==="gust"?autoTarget(p,[],72+p.gust*9):target;
- if(p[id]&&p[id+"CD"]<=0&&(!def.targetRequired||chosen))def.fire(chosen);
+ if(target?.dead)target=autoTarget();
+ const chosen=id==="gust"?autoTarget(p,[],weaponRadius((72+p.gust*9)*(isWeaponEvolved("gust")?1.28:1))):target;
+ if(p[id]&&p[id+"CD"]<=0&&(!def.targetRequired||chosen)){
+  def.fire(chosen);if(p[id+"CD"]>0)p[id+"CD"]=specialCooldown(p[id+"CD"]);
+ }
 }
+updateWeaponZones(dt);
 }
 function updateBladeHits(e,size){
+if(ghostPhased(e))return;
 if(e.bladeCD<=0){
 for(let i=0;i<p.blades;i++){
 let a=time*3+i*Math.PI*2/p.blades;
@@ -125,7 +274,7 @@ let y=p.y+Math.sin(a)*orbit;
 if(Math.hypot(e.x-x,e.y-y)<size+(p.evoBlades?12:6)){
 hit(e,p.damage*(p.evoBlades?1.8:1.2),"melee",{castKind:"blades",evolution:p.evoBlades});
 castCue("blades",e,false,{origin:{x,y},angle:a});
-e.bladeCD=p.evoBlades ? .22 : .35;
+e.bladeCD=specialCooldown(p.evoBlades ? .22 : .35);
 break;
 }
 }

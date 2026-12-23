@@ -24,7 +24,7 @@ function nearest(origin=p,used=[]){
 let best=null,range=p.range*p.range;
 
 for(let e of enemies){
-if(e.dead||used.includes(e))continue;
+if(e.dead||ghostPhased(e)||used.includes(e))continue;
 const dx=origin.x-e.x,dy=origin.y-e.y;
 let n=dx*dx+dy*dy;
 
@@ -37,7 +37,7 @@ return best;
 }
 
 function hit(e,damage,kind="normal",effect=null){
-if(e.dead)return;
+if(e.dead||ghostPhased(e))return;
 if(e.immortalBy&&!e.immortalBy.dead){
  e.shieldFlash=.14;
  return;
@@ -46,12 +46,14 @@ if(e.immortalBy&&!e.immortalBy.dead){
 let crit=Math.random()<p.crit;
 soundtrack.playSfx(effect?.castKind||kind,crit,{evolution:!!effect?.evolution});
 damage*=crit?p.critPower:1;
+if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
+if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
 e.hp-=damage;
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
 
-let healed=Math.min(3,damage*p.leech);
-if(level===0){
+let healed=Math.min(p.classLeechHitLimit??3,damage*p.leech);
+{
  healed=Math.min(healed,p.leechBudget||0);
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
 }
@@ -68,7 +70,7 @@ vx:0,vy:-24,life:.45
 
 if(e.hp<=0){
 e.dead=true;
-if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;boss=null;enemies=enemies.filter(o=>o!==e);clearEnemyShots();if(!save.awards.includes(4))save.awards.push(4);store();soundtrack.setMode("ambient");toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
+if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }
 if(e.type===6){
  for(const ally of enemies){
@@ -83,7 +85,7 @@ save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 // Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
 
 gems.push({x:e.x,y:e.y,
-value:e.big?(level===0?48:35):e.type===3?3:level===0&&e.type===2?2:1});
+value:e.big?balanceProfile().bossXP:e.type===3?3:e.type===2?2:1});
 
 particle(e.x,e.y,"#b89c75",9);
 
@@ -92,13 +94,11 @@ if(save.kills>=100)award(1);
 if(save.kills>=1000)award(2);
 
 if(e.big){
- if(level===0)p.hp=Math.min(p.max,p.hp+p.max*.12);
- boss=null;
- soundtrack.setMode("ambient");
+ p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().bossHeal);
+ refreshBossPointer();
  if(!save.forest){save.forest=true;toast("✦ ОТКРЫТЫ ЗАБЫТЫЕ РУИНЫ");}
- award(5+level);
  store();
- toast("☠ БОСС ПОВЕРЖЕН · СЛЕДУЮЩАЯ УГРОЗА ЧЕРЕЗ 3 МИНУТЫ");
+ toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+" · СЛЕДУЮЩИЙ В "+clock(nextBoss));
 }
 GameEvents.emit("enemy:death",e);
 }
@@ -107,6 +107,7 @@ GameEvents.emit("enemy:death",e);
 function updateEnemyShots(dt){
 for(let b of enemyShots){
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+ if(b.life>0&&interceptBoneShot(b))continue;
  if(dist(b,p)<13){
   takeDamage(b.damage,b);
   particle(b.x,b.y,"#e98b55",6);
@@ -118,25 +119,30 @@ recycleExpired(enemyShots,enemyShotPool);
 function updatePlayerShots(dt){
 let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
+const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
+if(b.life<=0)continue;
 b.x+=b.vx*dt;
 b.y+=b.vy*dt;
 b.life-=dt;
 
 if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
 for(let e of grid.query(b.x,b.y,23)){
-if(e.dead)continue;
+if(e.dead||ghostPhased(e))continue;
 
-if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
+if(!b.hitTargets.includes(e)&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
 particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
 weaponDefinitions.get(b.kind)?.onHit?.(b,e);
-if(b.kind==="ice")e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
-if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:34+p.poison*5,life:3.2+p.poison*.45,damage:b.damage*.28,acc:0});
+if(b.kind==="ice"){
+ e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
+ if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
+}
+if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution});
 if(b.kind==="spear"||b.kind==="bat"||b.kind==="arrow"){b.hitTargets.push(e);b.pierce--;if(b.pierce<=0)b.life=0;continue;}
 
 if(b.fire){
 for(let o of enemies){
-if(o!==e&&dist(b,o)<(p.evoFire?52:32))
+if(o!==e&&dist(b,o)<weaponRadius(p.evoFire?52:32))
 hit(o,b.damage*(p.evoFire ? .75 : .5),"fire",b);
 }
 }
@@ -148,6 +154,6 @@ break;
 }
 }
 }
-for(const pool of poisonPools){pool.life-=dt;pool.acc+=dt;if(pool.acc>=.45){pool.acc=0;for(const e of enemies){if(!e.dead&&dist(pool,e)<pool.radius)hit(e,pool.damage,"poison");}}}
+for(const pool of poisonPools){pool.life-=dt;pool.acc+=dt;if(pool.acc>=.45){pool.acc=0;for(const e of enemies){if(!e.dead&&dist(pool,e)<pool.radius)hit(e,pool.damage,"poison",{evolution:!!pool.evolution});}}}
 poisonPools=poisonPools.filter(v=>v.life>0);
 }
