@@ -40,7 +40,10 @@ const MainHeroInfo=[
  ["☠","Летучие мыши","Вампиризм · быстрые атаки"],
  ["⚔","Две секиры","Ярость при низком HP"],
  ["⛨","Проклятый клинок","Щит · широкие взмахи"],
- ["☽","Проклятие","Магический взрыв по области"]
+ ["☽","Проклятие","Магический взрыв по области"],
+ ["✧","Двуручная магия","Два магических снаряда · дальний бой"],
+ ["◇","Дуга когтей","Быстрый бег на четырёх лапах · ближний бой"],
+ ["◎","Крик-эхо","Круговая звуковая атака · ближний бой"]
 ];
 let openingEntered=false;
 function showOpening(){
@@ -50,10 +53,15 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.9 TEST1</small></span>
- </button>`);
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.11 TEST1</small></span>
+ </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
-addEventListener("keydown",event=>{if(state==="lobby"&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
+function playOpeningMusic(){
+ if(state!=="lobby")return;
+ if(!gameSettings.music){gameSettings.music=true;saveGameSettings();soundtrack.setEnabled(true);}
+ soundtrack.startMenu?.();soundtrack.unlock?.();
+}
+addEventListener("keydown",event=>{if(state==="lobby"&&!event.target?.classList?.contains("opening-music")&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
 function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();}
 // Derived from live balance data, not duplicated magic numbers. Only high
 // tiers show restrictions; permanent ranks remain independently effective.
@@ -91,7 +99,7 @@ function main(showDifficulty=false){
  const maps=["Лес проклятых","Пещера","Кровавая деревня"],accessible=[true,save.forest,save.ashlands];
  panel(`<div class="dashboard-screen">
  <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
- <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${info[0]}</span><span><b>${h[0]}</b><small>${info[2]}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
+ <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
  <div class="dashboard-label">ЛОКАЦИЯ <small>${maps[map]}</small></div>
  <div class="dashboard-maps">${maps.map((name,i)=>`<button class="dash-map map-${i} ${map===i?"selected":""}" ${accessible[i]?`onclick="map=${i};main()"`:i===2?`onclick="unlockAshlands()" ${save.gold>=1400?"":"disabled"}`:"disabled"}><span>${["♣","◆","⌂"][i]}</span><b>${name}</b><small>${accessible[i]?(map===i?"ВЫБРАНА":"ДОСТУПНА"):i===2?"🔒 1400 ◈":"🔒 Босс леса"}</small></button>`).join("")}</div>
  <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
@@ -101,9 +109,9 @@ function main(showDifficulty=false){
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
- <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button>
+ <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.9 TEST1</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.11 TEST1</small></footer>
  </div>`);
 }
 function unlockAshlands(){
@@ -114,11 +122,15 @@ function unlockAshlands(){
 function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();return true;}
 function heroSelect(){
  state="heroes";
- const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области"];
- const symbols=["⚒","✧","➶","☠","⚔","⛨","☽"];
- let cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]:i===3?"Найдите Морбиуса на карте и победите":"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i)?.title,symbol:symbols[i],index:i,open:heroUnlocked(i)}));
- lockedHeroes.slice(4).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",symbol:"🔒",index:i+7,open:false}));
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+v.symbol+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Двуручная магия · два магических снаряда","Человек-паук · быстрый бег на четырёх лапах и дуга когтей","Человеческий герой · круговой крик-эхо"];
+ const names=new Set(heroes.map(v=>v[0]));
+ let cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
+ // Placeholder IDs must begin after the actual hero list. Never render an
+ // unlocked hero portrait on a locked placeholder, or duplicate its name.
+ lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
+ const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Ашас, Лэинад и Чапаевск. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
+
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -128,15 +140,18 @@ function shop(){
   {id:"soulStone",name:"Камень души",desc:"Сохраняет потерянное золото: вернись к месту гибели и подбери его.",price:320,owned:save.soulStone||!!save.pendingSoul},
   {id:"midas",name:"Мидас",desc:"Увеличивает весь заработок золота в 1,4 раза.",price:420,owned:save.midas},
   {id:"clock",name:"Часы",desc:"Ускоряют игровой процесс и ход игрового времени в 2 раза.",price:520,owned:save.clock},
-  {id:"morbius",name:"Свиток Морбиуса",desc:"Открывает уникальную ультимативную способность каждого героя. Заряд: 100 побеждённых врагов. Убийства самой ультой не заряжают новую.",price:650,owned:save.morbius}
+  {id:"morbius",name:"Свиток Морбиуса",desc:"Открывает уникальную ультимативную способность каждого героя. Заряд: 100 побеждённых врагов. Убийства самой ультой не заряжают новую.",price:650,owned:save.morbius},
+  ...grimoireShopItems()
  ];
  panel(`<div class="title-kicker">Торговец у проклятого алтаря</div><h2>МАГАЗИН</h2><p class="gold">🪙 ${save.gold} золота</p>
  ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Камень уже хранит потерянное золото":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
+ <button class="full" onclick="openGrimoires()">ОТКРЫТЬ ГРИМУАРЫ</button>
  <div class="section-label">Постоянные улучшения</div>
  ${[["damage","Урон +5%"],["health","Здоровье +10"],["speed","Скорость +3%"]].map(([id,name])=>{const price=60+save[id]*50;return `<button class="full" ${save.gold<price||save[id]>=10?"disabled":""} onclick="buy('${id}')">${name} · ${save[id]}/10 <small>${save[id]>=10?"Максимум":price+" золота"}</small></button>`;}).join("")}
  <button class="full" onclick="main()">НАЗАД</button>`);
 }
 function purchaseItem(id){
+ if(Object.hasOwn(GrimoireDefinitions,id))return purchaseGrimoire(id);
  const prices={mapChart:180,bestiary:220,purse:150+save.purse*100,soulStone:320,midas:420,clock:520,morbius:650};
  const price=prices[id];if(!price||save.gold<price)return;
  if((id==="mapChart"&&save.mapChart)||(id==="bestiary"&&save.bestiary)||(id==="purse"&&save.purse>=3)||(id==="soulStone"&&(save.soulStone||save.pendingSoul))||(["midas","clock","morbius"].includes(id)&&save[id]))return;
@@ -341,10 +356,17 @@ function characterProgression(){
   ["cursedKnight",5,"⛨","Проклятый рыцарь","Клинок могил · Бессмертный обет · Щит проклятых"],
   ["witch",6,"☽","Ведьма","Ведьмин ритуал · Алхимия · Печать луны"]
  ];
+ const represented=new Set(cards.map(card=>card[1]));
+ for(const [id,def] of Object.entries(permanentClassDefinitions)){
+  if(represented.has(def.hero))continue;
+  cards.push([id,def.hero,def.symbol,def.name,Object.values(def.branches).map(branch=>branch.name).join(" · ")]);
+  represented.add(def.hero);
+ }
+ cards.sort((a,b)=>a[1]-b[1]);
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cards.map(([id,n,symbol,name,desc])=>{
   const unlocked=id==="ranger"||classProgressionUnlocked(getClassProgression(id));
   const handler=id==="ranger"?"rangerPermanentMenu()":`classPermanentMenu('${id}')`;
-  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${symbol}</span><b>${name}</b><small>${unlocked?desc:n===3?"Победи Морбиуса, чтобы открыть его навыки":"Пройди обет · "+Object.values(ChallengeDefinitions).find(d=>d.hero===n)?.title}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
+  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${MenuIcons.hero(n)}</span><b>${name}</b><small>${unlocked?desc:n===3?"Победи Морбиуса, чтобы открыть его навыки":Object.values(ChallengeDefinitions).some(d=>d.hero===n)?"Пройди обет · "+Object.values(ChallengeDefinitions).find(d=>d.hero===n).title:"Герой пока недоступен"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
  }).join("")}</div><p class="gold">🪙 ${save.gold} золота</p><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
 }
 function classPermanentMenu(id){
@@ -514,9 +536,9 @@ panel(`
 <p>Выбери благословение · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
 
 ${choices.map((o,i)=>`
-<button class="full" onclick="selectSkill(${i})">
-${o[0]}
-<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${o[1]}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small>
+<button class="full upgrade-option ${o[4]?.category==="evolution"?"upgrade-evolved":""}" onclick="selectSkill(${i})">
+${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
+<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${o[1]}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
 </button>`).join("")}
 `);
 }
@@ -626,9 +648,10 @@ function comboInfo(w){
 }
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
+<button class="full" onclick="openGrimoires()">✧ ГРИМУАРЫ · СПРАВОЧНИКИ</button>
 <div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
-<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
+<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2])}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
 <div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${relicArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;

@@ -176,4 +176,5 @@ requestAnimationFrame(loop);
 }
 
 showOpening();
+soundtrack.startMenu?.();
 requestAnimationFrame(loop);

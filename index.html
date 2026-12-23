@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.4.9 · test1</title>
+<title>GRIMBORN 0.4.11 · test1 + friends</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -177,6 +177,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 #menu:has(.opening-mode){padding:0}
 .opening-screen{display:block;width:100%;height:100%;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#0b0f18!important;isolation:isolate;color:#f5e1b5!important}
 .opening-screen:active{transform:none}
+.opening-music{position:absolute!important;z-index:5;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));padding:8px 10px!important;min-height:36px;font:600 11px system-ui!important;color:#e5cda4;border:1px solid #8a6c45!important;background:#241e27d9!important;border-radius:8px!important}
 .opening-art,.opening-fog,.opening-embers{position:absolute;inset:0;pointer-events:none}
 .opening-art{background:linear-gradient(180deg,#05081175 0%,transparent 30%,transparent 59%,#06070de9 88%),url("src/lobby-art.svg") center 48% / cover;animation:opening-breathe 13s ease-in-out infinite alternate}
 .opening-fog{background:radial-gradient(ellipse at 42% 60%,#a7a5a31c,transparent 58%),radial-gradient(ellipse at 15% 50%,#b4b1b426,transparent 50%);animation:fog-drift 13s ease-in-out infinite alternate}
@@ -277,6 +278,13 @@ body.intro-active #hud,body.intro-active #dash,body.intro-active #pause,body.int
 @keyframes intro-fade{0%{opacity:1}90%{opacity:.55}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.intro-vignette,.intro-text{animation:none}}
 .bestiary-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:left;padding:10px;border:1px solid #383542;background:#0d0f18;margin:5px 0;border-radius:4px}.bestiary-entry span{font-size:13px;font-weight:650}.bestiary-entry small{display:block;color:#a6a3ad;font-size:10px;margin-top:3px;line-height:1.35}
+
+/* Handcrafted GRIMBORN inventory tiles, crisp at any phone pixel density. */
+.game-icon{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--icon-accent) 18%,#15131c),#100f17 82%);border:1px solid var(--icon-accent);border-radius:5px;box-shadow:inset 0 0 0 2px #121019,0 2px 6px #0007;vertical-align:middle}
+.game-icon svg{width:85%;height:85%;display:block;filter:drop-shadow(0 1px 1px #000)}
+.hero-card-symbol{display:flex;align-items:center;justify-content:center}.hero-card-symbol .game-icon{width:54px;height:54px;border-radius:4px}.dashboard-icon{background:transparent;border:0;padding:0;box-shadow:none}.dashboard-icon .game-icon{width:48px;height:48px}
+button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;padding:12px!important;margin:8px 0;min-height:77px}.upgrade-option .game-icon{width:50px;height:50px}.upgrade-copy{display:grid;flex:1;min-width:0;gap:4px;line-height:1.28}.upgrade-copy>b{color:#f3d7a4;font-size:15px}.upgrade-copy small{margin:0!important;line-height:1.45}.upgrade-evolved{border-color:#d6b36a!important;background:linear-gradient(130deg,#39283b,#1a1724)!important}.icon-evolved{border-color:#e4c371;box-shadow:inset 0 0 0 2px #292037,0 0 10px #d9b65c36}.arsenal-icon-title{display:flex!important;align-items:center;gap:6px;min-width:0}.arsenal-icon-title .game-icon{width:28px;height:28px}.arsenal-icon-title span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.hero-card-symbol .game-icon{width:47px;height:47px}.upgrade-option .game-icon{width:42px;height:42px}button.upgrade-option{gap:8px;padding:9px!important}.upgrade-copy>b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -303,42 +311,45 @@ body.intro-active #hud,body.intro-active #dash,body.intro-active #pause,body.int
 </div>
 
 
-<script src="src/state.js?v=test1-qa-16"></script>
-<script src="src/events.js?v=test1-qa-16"></script>
-<script src="src/run-analytics.js?v=test1-qa-16"></script>
-<script src="src/performance.js?v=test1-qa-16"></script>
-<script src="src/audio.js?v=test1-qa-16"></script>
-<script src="src/location-geometry.js?v=test1-qa-16"></script>
-<script src="src/enemy-config.js?v=test1-qa-16"></script>
-<script src="src/bosses.js?v=test1-qa-16"></script>
-<script src="src/enemies.js?v=test1-qa-16"></script>
-<script src="src/combat.js?v=test1-qa-16"></script>
-<script src="src/weapons.js?v=test1-qa-16"></script>
-<script src="src/cursed-gifts.js?v=test1-qa-16"></script>
-<script src="src/encounter-rules.js?v=test1-qa-16"></script>
-<script src="src/random-encounters.js?v=test1-qa-16"></script>
-<script src="src/guardian-rules.js?v=test1-qa-16"></script>
-<script src="src/guardians.js?v=test1-qa-16"></script>
-<script src="src/hero-ultimates.js?v=test1-qa-16"></script>
-<script src="src/challenges.js?v=test1-qa-16"></script>
-<script src="src/map-enemies.js?v=test1-qa-16"></script>
-<script src="src/cave-enemies.js?v=test1-qa-16"></script>
-<script src="src/run-intro.js?v=test1-qa-16"></script>
-<script src="src/player.js?v=test1-qa-16"></script>
-<script src="src/world.js?v=test1-qa-16"></script>
-<script src="src/ui.js?v=test1-qa-16"></script>
-<script src="src/renderer.js?v=test1-qa-16"></script>
-<script src="src/challenge-visuals.js?v=test1-qa-16"></script>
-<script src="src/guardian-visuals.js?v=test1-qa-16"></script>
-<script src="src/map-enemy-visuals.js?v=test1-qa-16"></script>
-<script src="src/location-visuals.js?v=test1-qa-16"></script>
-<script src="src/encounter-visuals.js?v=test1-qa-16"></script>
-<script src="src/ultimate-visuals.js?v=test1-qa-16"></script>
-<script src="src/animation.js?v=test1-qa-16"></script>
-<script src="src/input.js?v=test1-qa-16"></script>
-<script src="settings.js?v=test1-qa-16"></script>
-<script src="graphics.js?v=test1-qa-16"></script>
-<script src="terrain.js?v=test1-qa-16"></script>
-<script src="src/engine.js?v=test1-qa-16"></script>
+<script src="src/state.js?v=test1-friends-01"></script>
+<script src="src/events.js?v=test1-friends-01"></script>
+<script src="src/run-analytics.js?v=test1-friends-01"></script>
+<script src="src/performance.js?v=test1-friends-01"></script>
+<script src="src/audio.js?v=test1-friends-01"></script>
+<script src="src/location-geometry.js?v=test1-friends-01"></script>
+<script src="src/enemy-config.js?v=test1-friends-01"></script>
+<script src="src/bosses.js?v=test1-friends-01"></script>
+<script src="src/enemies.js?v=test1-friends-01"></script>
+<script src="src/combat.js?v=test1-friends-01"></script>
+<script src="src/weapons.js?v=test1-friends-01"></script>
+<script src="src/cursed-gifts.js?v=test1-friends-01"></script>
+<script src="src/encounter-rules.js?v=test1-friends-01"></script>
+<script src="src/random-encounters.js?v=test1-friends-01"></script>
+<script src="src/guardian-rules.js?v=test1-friends-01"></script>
+<script src="src/guardians.js?v=test1-friends-01"></script>
+<script src="src/hero-ultimates.js?v=test1-friends-01"></script>
+<script src="src/challenges.js?v=test1-friends-01"></script>
+<script src="src/map-enemies.js?v=test1-friends-01"></script>
+<script src="src/cave-enemies.js?v=test1-friends-01"></script>
+<script src="src/weather.js?v=test1-friends-01"></script>
+<script src="src/run-intro.js?v=test1-friends-01"></script>
+<script src="src/player.js?v=test1-friends-01"></script>
+<script src="src/world.js?v=test1-friends-01"></script>
+<script src="src/grimoires.js?v=test1-friends-01"></script>
+<script src="src/menu-icons.js?v=test1-friends-01"></script>
+<script src="src/ui.js?v=test1-friends-01"></script>
+<script src="src/renderer.js?v=test1-friends-01"></script>
+<script src="src/challenge-visuals.js?v=test1-friends-01"></script>
+<script src="src/guardian-visuals.js?v=test1-friends-01"></script>
+<script src="src/map-enemy-visuals.js?v=test1-friends-01"></script>
+<script src="src/location-visuals.js?v=test1-friends-01"></script>
+<script src="src/encounter-visuals.js?v=test1-friends-01"></script>
+<script src="src/ultimate-visuals.js?v=test1-friends-01"></script>
+<script src="src/animation.js?v=test1-friends-01"></script>
+<script src="src/input.js?v=test1-friends-01"></script>
+<script src="settings.js?v=test1-friends-01"></script>
+<script src="graphics.js?v=test1-friends-01"></script>
+<script src="terrain.js?v=test1-friends-01"></script>
+<script src="src/engine.js?v=test1-friends-01"></script>
 </body>
 </html>

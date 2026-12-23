@@ -12,8 +12,8 @@ function load(dir, viewport=[390,844]){
  function el(id){const classes=new Set();const handlers={};return {id,width:0,height:0,style:{},handlers,innerHTML:'',textContent:'',classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,b){if(b===undefined)b=!classes.has(x);b?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},getContext:()=>canvasContext(),addEventListener(k,f){handlers[k]=f},setPointerCapture(){},appendChild(){},remove(){},setAttribute(){},getAttribute(){return null},querySelector(){return null},querySelectorAll(){return []},getBoundingClientRect(){return {width:160,height:130,left:0,top:0}},focus(){}}}
  function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener(k,f){events[k]=f},hidden:false};
- storage.set('cb03',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
- storage.set('cb_settings',JSON.stringify({music:false,fps:true}));
+ storage.set('grimborn_test1_qa_save_v1',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
+ storage.set('grimborn_test1_qa_settings_v1',JSON.stringify({music:false,fps:true}));
  let seed=12345678,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  let math=Object.create(Math);math.random=rand;
  const ctx=vm.createContext({crypto:{getRandomValues(a){a[0]=0xffffffff;return a;}},document:doc,console:{log(){},warn(){}},Math:math,innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener:(k,f)=>events[k]=f,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
@@ -83,7 +83,7 @@ for(const id of ['spear','poison','ice','gust','dragon',...newWeapons]){
  const base=compare(false),advanced=compare(true);assert(base.length>2,`draw ${id}`);assert(advanced.length>2,`draw evolved ${id}`);assert.notEqual(base,advanced,'evolved drawing changes '+id);
 }
 setup();assert(run('Object.keys(weaponSynergies).every(id=>!p[weaponSynergies[id].flag])&&runPassiveDefinitions.every(d=>p[d.id]===0)'));
-assert.equal(run('JSON.parse(localStorage.getItem("cb03")).gold'),JSON.parse(saveBefore).gold); // run ranks never alter permanent gold/save
+assert.equal(run('JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")).gold'),JSON.parse(saveBefore).gold); // run ranks never alter permanent gold/save
 console.log('Expanded arsenal: 6 new weapons, 6 passives, 11 evolutions, legal caps/prerequisites, focused picker, defense and synergy partner slots, actual impact/return/pull/block/delay mechanics, distinct evolved draw commands, run reset/save safety PASS');
 // The public development stand executes the real menu and real upgrade chooser.
 // A normal game does not expose fixture methods; the isolated store is required.
@@ -95,7 +95,7 @@ run('GrimbornQA.progression(3)');assert(run('state==="progression"'));assert.mat
 for(const key of all){
  run(`GrimbornQA.synergy(2,"${key}")`);assert.equal(run('state'),'upgrade');
  assert(run(`canEvolveWeapon("${key}")`));const title=run(`weaponSynergies.${key}.name`);
- const html=app.get('panel').innerHTML;const options=[...html.matchAll(/onclick="selectSkill\((\d+)\)">\s*([^<]+)/g)];
+ const html=app.get('panel').innerHTML;const options=[...html.matchAll(/onclick="selectSkill\((\d+)\)">[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>/g)];
  const index=options.find(m=>m[2].trim()==='Эволюция: '+title)?.[1];assert.notEqual(index,undefined,title+' appears');
  run(`window.selectSkill(${index})`);assert(run(`state==="play"&&isWeaponEvolved("${key}")`));
 }

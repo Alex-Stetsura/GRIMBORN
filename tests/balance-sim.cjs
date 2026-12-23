@@ -42,8 +42,9 @@ function load(hero,seed){
  function el(id){const classes=new Set();const handlers={};return {id,width:0,height:0,style:{},handlers,innerHTML:'',textContent:'',classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,b){if(b===undefined)b=!classes.has(x);b?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},getContext:()=>canvasContext(),addEventListener(k,f){handlers[k]=f},setPointerCapture(){},appendChild(){},remove(){},setAttribute(){},getAttribute(){return null},querySelector(){return null},querySelectorAll(){return []},getBoundingClientRect(){return {width:160,height:130,left:0,top:0}},focus(){}}}
  function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener(){},hidden:false};
- if(hero===3||hero>3||mapId>0||scrollUnlocked||trialMode||metaRanks)storage.set('cb03',JSON.stringify({morbiusHero:hero===3,forest:mapId>0,ashlands:mapId===2,morbius:scrollUnlocked,challengeUnlocked:!!trialMode,challengeHeroes:hero>3?{[hero]:true}:{},...(metaRanks&&hero===2?{ranger:{damage:metaRanks,rate:metaRanks,crit:metaRanks,hp:metaRanks,regen:metaRanks,speed:Math.min(2,metaRanks),armor:metaRanks,dodge:metaRanks,reflect:metaRanks,revives:Math.min(2,metaRanks)}}:{})}));
- storage.set('cb_settings',JSON.stringify({music:false,fps:false}));
+ storage.set('grimborn_test1_qa_save_v1',JSON.stringify({gold:0,forest:false,ashlands:false}));
+ if(hero===3||hero>3||mapId>0||scrollUnlocked||trialMode||metaRanks)storage.set('grimborn_test1_qa_save_v1',JSON.stringify({gold:0,morbiusHero:hero===3,forest:mapId>0,ashlands:mapId===2,morbius:scrollUnlocked,challengeUnlocked:!!trialMode,challengeHeroes:hero>3?{[hero]:true}:{},...(metaRanks&&hero===2?{ranger:{damage:metaRanks,rate:metaRanks,crit:metaRanks,hp:metaRanks,regen:metaRanks,speed:Math.min(2,metaRanks),armor:metaRanks,dodge:metaRanks,reflect:metaRanks,revives:Math.min(2,metaRanks)}}:{})}));
+ storage.set('grimborn_test1_qa_settings_v1',JSON.stringify({music:false,fps:false}));
  const ctx=vm.createContext({crypto:{getRandomValues(a){a[0]=0xffffffff;return a;}},document:doc,console:{log(){},warn(){}},innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener(){},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
  ctx.window=ctx;ctx.globalThis=ctx;
  vm.runInContext('let simSeed='+seed+';Math.random=()=>((simSeed=Math.imul(simSeed,1664525)+1013904223>>>0)/4294967296);',ctx);
@@ -86,7 +87,7 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGift
  GameEvents.on('player:hurt',()=>{damageEvents.count++;});
  function pickUpgrade(){
   const raw=$('panel').innerHTML;
-  const offered=Array.from(raw.matchAll(/onclick="selectSkill\((\d+)\)"[^>]*>\s*([^<]+?)\s*<small>/g),m=>({i:Number(m[1]),name:m[2].trim()}));
+  const offered=Array.from(raw.matchAll(/onclick="selectSkill\((\d+)\)"[^>]*>(?:\s*([^<]+?)\s*<small>|[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>)/g),m=>({i:Number(m[1]),name:(m[2]||m[3]).trim()}));
   if(!offered.length||typeof window.selectSkill!=='function')throw Error('No actual legal upgrade options: '+raw.slice(0,200));
   const hurt=1-p.hp/p.max;
   function score(name){

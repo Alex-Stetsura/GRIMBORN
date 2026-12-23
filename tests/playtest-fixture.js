@@ -2,9 +2,16 @@
 if(window.__qaStore instanceof Map){
  let sceneSerial=0,sceneArea=0,sceneLevel=0;
  window.GrimbornQA=Object.freeze({
-  run(id){sceneSerial++;if(id>=4)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
+  run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
+  weatherDemo(id,kind){
+   this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
+   if(map===1){WeatherState.preview(map,kind,time);toast("ПЕЩЕРА · НЕТ СОЛНЦА И ОСАДКОВ");return;}
+   const q=LocationGeometry.cell(map,1,1).objects.find(o=>o.kind==="bridge"||o.kind==="villageLane");
+   if(q)Object.assign(p,LocationGeometry.free(map,q.x+q.w/2,q.y+q.h/2,12));
+   if(WeatherState.preview(map,kind,time))toast("ПОГОДА · "+(WeatherState.weatherLabels[kind]||WeatherState.skyLabels[kind]));
+  },
   locationDemo(id){
    this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
    const cell=LocationGeometry.cell(map,1,1),cross=cell.objects.find(o=>["bridge","cavePass","villageLane"].includes(o.kind));
@@ -19,6 +26,13 @@ if(window.__qaStore instanceof Map){
    Object.assign(ground,LocationGeometry.free(0,stream.x-34,p.y-30,24));Object.assign(flyer,LocationGeometry.free(0,stream.x-34,p.y+28,24));
    for(let i=0;i<16;i++){spawn();const e=enemies.at(-1),angle=e.flankWorldAngle??i*Math.PI/4,d=110+(i%2)*30;Object.assign(e,LocationGeometry.free(0,p.x+Math.cos(angle)*d,p.y+Math.sin(angle)*d,11));}
    toast("КОШМАР · ОБХОД МОСТА И ОКРУЖЕНИЕ · HP 2000 ДЛЯ ТЕСТА");
+  },
+  friendDemo(id){
+   this.scene(id,sceneArea,0);p.hp=p.max=2000;p.need=1e8;p.cool=0;p.crit=0;spawnCD=99999;nextBoss=99999;
+   // Real enemy entities with deliberately high HP and low speed to show each ordinary auto-attack.
+   for(let i=0;i<8;i++){spawn();const e=enemies.at(-1),a=i*Math.PI/4,r=id===7?105:67;
+    Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,9));Object.assign(e,{type:0,hp:500,max:500,speed:2,damage:0.1,ghostPhaseCD:999,pursuitCD:999});}
+   toast("ТЕСТ АТАКИ · "+heroes[id][0]);
   },
   ultimateDemo(id){
    this.run(id);save.morbius=true;spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;

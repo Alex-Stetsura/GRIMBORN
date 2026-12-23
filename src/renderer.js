@@ -324,7 +324,8 @@ glow(x+11,y-3,
 function lighting(){
 d.globalCompositeOperation="source-over";
 d.clearRect(0,0,W,H);
-d.fillStyle="rgba(5,7,19,.73)";
+const sky=WeatherState.ambient(time,map);
+d.fillStyle="rgba("+sky.r+","+sky.g+","+sky.b+","+sky.a+")";
 d.fillRect(0,0,W,H);
 
 d.globalCompositeOperation="destination-out";
@@ -373,12 +374,12 @@ function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
- const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex"]);
+ const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho"]);
  function add(kind,x,y,angle,evo,stage,radius){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
   if(window.gameSettings?.particles===false&&kind!=="gust"&&stage!=="cast")return;
-  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
+  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
@@ -408,7 +409,22 @@ const WeaponVisuals=(()=>{
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
-   if(e.kind==="gust"&&e.stage==="cast"){
+   if(e.kind==="chapaEcho"&&e.stage==="cast"){
+    // The shouted echo has an actual full-circle world radius, never a projectile.
+    const r=e.radius||108;weaponEllipse(x,y,r,r*.72,"#93b7c8",1.3);
+    for(let i=0;i<3;i++){const rr=r*Math.max(.08,Math.min(1,t*1.35-i*.19));weaponEllipse(x,y,rr,rr*.72,i===0?"#dbedf0":"#8fbac9",i===0?2.3:1.6);}
+    if(window.gameSettings?.particles!==false)for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.3,rr=r*t;line(x+Math.cos(a)*(rr-5),y+Math.sin(a)*(rr-5)*.72,x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,"#bfdbdf",1);}
+   }else if(e.kind==="leinadClaw"&&e.stage==="cast"){
+    // Exact 1.12-radian half cone in world coords, compressed by isometric Y.
+    const r=e.radius||98;c.save();c.translate(x,y);c.scale(1,.72);c.rotate(e.angle);
+    c.strokeStyle="#c1c9bb";c.lineWidth=1.4;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-1.12,1.12);c.closePath();c.stroke();
+    for(let j=0;j<3;j++){const a=(j-1)*.52,rr=r*(.45+.55*t);c.strokeStyle=j%2?"#a8b8b2":"#f2dfbf";c.lineWidth=2;c.beginPath();c.arc(0,0,rr,a-.18,a+.24);c.stroke();}
+    c.restore();
+   }else if(e.kind==="ashasArc"&&e.stage==="cast"){
+    // Actual dual hand origins are +/-8 perpendicular to the shot angle.
+    const a=screenAngle(e.angle),nx=-Math.sin(e.angle)*8,ny=Math.cos(e.angle)*8*.72;
+    for(const sign of [-1,1]){const xx=x+sign*nx,yy=y-12+sign*ny,col=sign<0?"#be9df1":"#93c4fa";weaponEllipse(xx,yy,5+t*4,4+t*3,col,1.5);line(xx,yy,xx+Math.cos(a)*(7+t*14),yy+Math.sin(a)*(7+t*14),col,2);}
+   }else if(e.kind==="gust"&&e.stage==="cast"){
     // The true gust is a circular world-space knockback, expanded into two
     // wind fronts at the actual radius (elliptical isometric projection).
     const r=(e.radius||72)*(.32+.68*t);
@@ -518,6 +534,12 @@ const WeaponVisuals=(()=>{
     }
    }else if(e.kind==="gust"){
     weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
+   }else if(e.kind==="ashasArc"){
+    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ccb2fa":"#b3dcf9",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
+   }else if(e.kind==="leinadClaw"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle));for(let j=0;j<3;j++)line(-8,-7+j*5,7,1+j*5,"#ecd5b8",2);
+   }else if(e.kind==="chapaEcho"){
+    const rr=5+t*13;weaponEllipse(x,y-9,rr,rr*.72,"#d6eced",1.6);weaponEllipse(x,y-9,rr*.6,rr*.44,"#86b4c7",1.2);
    }else if(e.kind==="hex"){
     const rr=(e.radius||28)*(.35+.65*t);
     weaponEllipse(x,y,rr,rr*.72,"#96c09c",1.8);
@@ -634,7 +656,7 @@ function drawWeaponProjectile(b){
  const multi=b.castKind==="multishot"||b.kind==="multishot";
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
- const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex")?p.evoMulti:false));
+ const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
  if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
@@ -681,6 +703,13 @@ function drawWeaponProjectile(b){
   line(-12,0,9,0,"#705136",2.5);line(-12,0,9,0,"#e8c779",1.4);
   weaponPolygon(c,"#914c49",-14,-4,-7,-1,-10,0,-7,1,-14,4,-11,0);
   weaponPolygon(c,evo?"#fff4c0":"#f5e8ca",14,0,6,-3,7,0,6,3);
+ }else if(kind==="ashasArc"){
+  // Two cyan / violet hand-cast bolts with unique paired crystal silhouette.
+  const violet=(b.hand??1)<0;col=violet?"#bba1f1":"#91c7fa";light=evo?26:18;
+  line(-16,-2,-6,-2,violet?"#a38adb":"#7fa7da",1.4);line(-16,2,-6,2,violet?"#a38adb":"#7fa7da",1.4);
+  weaponPolygon(c,"#37425f",-7,0,-2,-5,7,-2,11,0,7,2,-2,5);
+  weaponPolygon(c,col,-5,0,-1,-3,6,-1,9,0,6,1,-1,3);
+  weaponPolygon(c,"#eef5ff",-1,-2,6,0,-1,2);if(evo)weaponEllipse(1,0,11,7,col,1.2);
  }else if(kind==="hex"){
   // A green-violet rotating hex seal with a solid faceted moonstone core.
   col=evo?"#d3e6a3":"#9dcb9c";light=evo?27:21;
@@ -811,6 +840,7 @@ lights=[];
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
 drawChallengeSite();
@@ -936,6 +966,7 @@ c.globalAlpha=1;
 if(window.gameSettings?.lighting!==false){
  lighting();
 }
+WeatherState.draw(time,map,"air");
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);
@@ -956,9 +987,9 @@ rect(x,y,2,2,f.color);
 c.globalAlpha=1;
 WeaponVisuals.draw();
 
-// Туман.
-// Туман.
-if(window.gameSettings?.fog!==false)
+// The cave keeps its original underground ambience. Outdoor fog now follows
+// the run schedule and is drawn under combat effects.
+if(map===1&&window.gameSettings?.fog!==false)
 for(let i=0;i<5;i++){
 let x=(i*87+anim*5)%(W+160)-80;
 let y=(i*71+Math.cos(anim*.25+i)*14)%H;

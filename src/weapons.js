@@ -26,6 +26,27 @@ function castCue(kind,target,animate=true,options={}){
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 function shoot(e,fire=false){
+if(!fire&&hero===7){
+ // Both hands really launch a projectile, sharing one attack budget.
+ const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti;
+ for(let i=0;i<count;i++)for(const hand of [-1,1]){
+  const offset={x:p.x-Math.sin(angle)*hand*8,y:p.y+Math.cos(angle)*hand*8};
+  const origin=LocationGeometry.blocked(map,offset.x,offset.y,1)?p:offset;
+  const a=aimAngle(e,origin)+(i-(count-1)/2)*.17;
+  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,life:1.4,damage:p.damage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
+ }
+ castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
+}
+if(!fire&&(hero===8||hero===9)){
+ const angle=aimAngle(e),radius=p.range,kind=hero===8?"leinadClaw":"chapaEcho",halfArc=hero===8?1.12:Math.PI;
+ for(const target of enemies.slice()){
+  if(target.dead||ghostPhased(target)||dist(p,target)>radius)continue;
+  const a=Math.atan2(target.y-p.y,target.x-p.x)-angle;
+  if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>halfArc||LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))continue;
+  hit(target,p.damage*(hero===8?1:.86)*(target.big?.90:1),kind);
+ }
+ castCue(kind,e,true,{baseKind:kind,angle,radius});return;
+}
 if(isMeleeHero(hero)&&!fire){
  const angle=aimAngle(e),radius=hero===0?124:p.range,halfArc=hero===4?1.12:hero===5?1.50:1.31;
  const frenzy=hero===4?1+(.25+(p.frenzyBonus||0))*clamp(1-p.hp/p.max,0,1):1;

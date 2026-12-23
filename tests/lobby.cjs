@@ -4,7 +4,7 @@ const load=new Function("require","__dirname",harness+";return load;")(require,_
 for(const viewport of [[390,844],[320,568],[1280,720]]){
  const a=load(root,viewport),r=a.run;
  assert.equal(r("state"),"lobby");assert.match(a.get("panel").innerHTML,/КОСНИСЬ, ЧТОБЫ НАЧАТЬ/);assert(a.get("panel").classList.contains("opening-mode"));
- r("enterOpening()");assert.equal(r("state"),"menu");assert(a.get("panel").classList.contains("dashboard-mode"));assert(!a.get("panel").classList.contains("opening-mode"));
+ assert.match(a.get("panel").innerHTML,/Включить музыку заставки/);r("playOpeningMusic()");assert.equal(r("state"),"lobby");assert.equal(r("gameSettings.music"),true);r("enterOpening()");assert.equal(r("state"),"menu");assert(a.get("panel").classList.contains("dashboard-mode"));assert(!a.get("panel").classList.contains("opening-mode"));
  const menu=a.get("panel").innerHTML;for(const label of ["ОБЫЧНЫЙ ЗАБЕГ","ИСПЫТАНИЯ","Прокачка","Реликвии","Магазин","Бестиарий","Настройки","Пещера","Кровавая деревня"])assert(menu.includes(label));
  r("heroSelect();main();level=2;main();startNormalRun(false)");assert.equal(r("state"),"play");r("pause();main()");assert.equal(r("state"),"menu");
  assert(!a.get("panel").classList.contains("opening-mode"));

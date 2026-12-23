@@ -1,6 +1,6 @@
 // GRIMBORN | animation
 const AnimationState=(()=>{
-const attackDurations=[.31,.24,.21,.27,.19,.33,.28];
+const attackDurations=[.31,.24,.21,.27,.19,.33,.28,.29,.21,.35];
 let dashFX=null;
 let corpses=[],stains=[],attackTimer=0,attackStart=-1,attackDuration=.24,
     attackDX=1,attackDY=0,facing=1,direction=1,dx=1,dy=0,lastPlayerX=0,lastPlayerY=0,moving=false;

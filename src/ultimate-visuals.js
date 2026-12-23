@@ -75,7 +75,16 @@ function drawHeroUltimateVisuals(){
  }
  c.restore();
  for(const q of u.pulses){const f=clamp((time-q.born)/(q.ends-q.born),0,1),xx=X(q.x),yy=Y(q.y);if(!weaponVisible(xx,yy,q.radius))continue;c.save();c.globalAlpha=(1-f)*.75;
-  const r=q.radius*(.45+.55*f);weaponEllipse(xx,yy,r,r*.72,def.color,q.kind==="axe"?2.4:1.6);
+  const r=q.radius*(.45+.55*f);
+  if(q.kind==="leinadClaw"){
+   c.translate(xx,yy);c.scale(1,.72);c.strokeStyle=def.color;c.lineWidth=3;
+   for(let j=0;j<3;j++){c.beginPath();c.arc(0,0,r*(.85+j*.075),(q.angle||0)-1.3,(q.angle||0)+1.3);c.stroke();}
+  }else if(q.kind==="ashasArc"){
+   weaponEllipse(xx,yy,r,r*.72,"#77bbff",2.4);weaponEllipse(xx,yy,r*.86,r*.62,"#d4a9ff",2);
+   for(let j=0;j<8;j++){const a=j*Math.PI/4+f;line(xx+Math.cos(a)*r*.62,yy+Math.sin(a)*r*.45,xx+Math.cos(a)*r,yy+Math.sin(a)*r*.72,j%2?"#d4a9ff":"#77bbff",1.4);}
+  }else if(q.kind==="chapaEcho"){
+   for(let j=0;j<3;j++){const rr=r*(1-j*.16);weaponEllipse(xx,yy,rr,rr*.72,j===0?"#ffe2a0":def.color,j===0?2.7:1.7);}
+  }else weaponEllipse(xx,yy,r,r*.72,def.color,q.kind==="axe"?2.4:1.6);
   if(q.kind==="bone"){for(let j=0;j<4;j++){const a=j*Math.PI/2+f;rect(xx+Math.cos(a)*r-1,yy+Math.sin(a)*r*.72-1,3,3,"#e6d9fc");}}
   if(q.kind==="blood")weaponEllipse(xx,yy,r*.75,r*.54,"#f086ad",1.2);
   c.restore();

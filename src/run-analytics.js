@@ -12,12 +12,12 @@ const RunAnalytics=(()=>{
   fire:"Огненные сферы",lightning:"Молния",blades:"Вращающиеся клинки",multishot:"Мультивыстрел",
   spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон",
   chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
-  hex:"Проклятие ведьмы",rangerReflect:"Ответный удар охотницы",normal:"Основной удар"
+  hex:"Проклятие ведьмы",ashasArc:"Двуручная магия Ашаса",leinadClaw:"Когти Лэинада",chapaEcho:"Эхо Чапаевска",rangerReflect:"Ответный удар охотницы",normal:"Основной удар"
  };
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь"};
  const defenseNames={dodge:"Уклонения",reflect:"Отражения",dawnWard:"Удары, поглощённые Стражем рассвета",boneShield:"Снаряды, поглощённые Костяным щитом"};
- const baseAttack=heroId=>["melee","magic","arrow","bat","melee","melee","hex"][heroId]||"normal";
+ const baseAttack=heroId=>["melee","magic","arrow","bat","melee","melee","hex","ashasArc","leinadClaw","chapaEcho"][heroId]||"normal";
  function weaponName(key,heroId){
   if(key==="melee"&&heroId===4)return "Двойные секиры Берсерка";
   if(key==="melee"&&heroId===5)return "Проклятый клинок";
@@ -82,7 +82,7 @@ const RunAnalytics=(()=>{
   if(!map.has(key))map.set(key,{id:key,name:label,damage:0,hits:0,critical:0,lethalHits:0});
   return map.get(key);
  }
- function synergyId(kind){return kind==="lightning"?"bolt":kind==="multishot"?"multi":kind;}
+ function synergyId(kind){return kind==="lightning"?"bolt":kind==="multishot"||kind==="ashasArc"?"multi":kind;}
  function synergy(rec,id,at,used=false){
   if(!Object.hasOwn(allRunSynergies,id))return null;
   let s=rec.synergies.get(id);

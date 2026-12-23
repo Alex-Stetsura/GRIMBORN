@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),root=path.resolve(__dirname,"..");
-const h=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const h=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0].replaceAll("grimborn_test1_qa_save_v1","cb03").replaceAll("grimborn_test1_qa_settings_v1","cb_settings");
 const a=new Function("require","__dirname",h+";return load;")(require,__dirname)(root,[390,844]),r=a.run;
 const originalSave=a.storage.get("cb03"),originalSettings=a.storage.get("cb_settings");
 r("enterOpening()");

@@ -9,8 +9,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 function load(initial={},directory=root){
  const elements=new Map(),storage=new Map([
-  ['cb03',JSON.stringify(initial)],
-  ['cb_settings',JSON.stringify({music:false,sfx:false,fps:false})]
+  ['grimborn_test1_qa_save_v1',JSON.stringify(initial)],
+  ['grimborn_test1_qa_settings_v1',JSON.stringify({music:false,sfx:false,fps:false})]
  ]);
  const context2d=()=>new Proxy({},{
   get(o,k){if(k in o)return o[k];if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return ()=>{};},
@@ -43,7 +43,7 @@ function load(initial={},directory=root){
   assert(!/\bdisabled\b/.test(button),'Disabled button for '+handler);
   return run(handler);
  }
- return {run,panel,click,persisted:()=>JSON.parse(storage.get('cb03')),player:()=>JSON.parse(run('JSON.stringify(p)'))};
+ return {run,panel,click,persisted:()=>JSON.parse(storage.get('grimborn_test1_qa_save_v1')),player:()=>JSON.parse(run('JSON.stringify(p)'))};
 }
 const close=(actual,expected)=>assert(Math.abs(actual-expected)<1e-8,`expected ${expected}, got ${actual}`);
 const oldSave={gold:120000,forest:true,ashlands:true,ranger:{damage:2,hp:3,unknownRangerField:11},customField:123};
@@ -117,7 +117,7 @@ for(const def of JSON.parse(classes)){
   all.click(`classPermanentMenu('${def.id}')`);
  }
 }
-assert.equal(all.run('save.gold'),97150);
+assert.equal(all.run('save.gold'),95800);
 const getPlayer=(hero,level=0)=>{all.run(`hero=${hero};level=${level};start()`);return all.player();};
 let p=getPlayer(0);
 close(p.damage,25*1.12);close(p.rate,.60*.9);close(p.crit,.13);close(p.critPower,2.15);
@@ -166,4 +166,4 @@ for(let h=0;h<4;h++)for(let level=0;level<3;level++){
  close(player.regen,changed.run("balanceProfile().regen"));close(player.armor,h===0?.10:0);
  if(original){original.run(init);assert.deepEqual(player,original.player());}
 }
-console.log('PASS: all 57 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));
+console.log('PASS: all 84 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));
