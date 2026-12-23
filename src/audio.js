@@ -3,7 +3,8 @@
 const soundtrack = (() => {
  let ctx=null, master=null, effects=null, noiseBuffer=null, buses=[], active=0, timer=null, mode="ambient", step=0;
  let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0, runClock=0;
- const TRACK_SECONDS=120;
+ const TRACK_SECONDS=120, MUSIC_GAIN=1.15;
+ let unlockBuffer=null;
  // Individual melodies, harmonic journeys, meters, tempos and instrumental colours.
  // MIDI roots: D minor, C minor, etc.; motifs are semitone intervals relative to each chord.
  const themes=[
@@ -38,7 +39,7 @@ const soundtrack = (() => {
    effects.connect(compressor);compressor.connect(master);
   }else effects.connect(master);
   buses=[ctx.createGain(),ctx.createGain()];
-  buses.forEach((b,i)=>{b.gain.value=i===0?.62:0;b.connect(master);});
+  buses.forEach((b,i)=>{b.gain.value=i===0?MUSIC_GAIN:0;b.connect(master);});
   if(ctx.createPeriodicWave){
    // Harmonic profiles deliberately avoid square-wave chip tones.
    for(const [name,partials] of Object.entries({
@@ -47,6 +48,8 @@ const soundtrack = (() => {
     reed:[0,1,.31,.44,.12,.17,.05,.07],skin:[0,1,.45,.27,.12,.07]
    }))instruments[name]=ctx.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
   }
+  // Recover the beat clock after iOS interruption/backgrounding, not just resume().
+  if(typeof ctx.addEventListener==="function")ctx.addEventListener("statechange",contextChanged);
  }
  function timbre(o,patch){if(instruments[patch]&&o.setPeriodicWave)o.setPeriodicWave(instruments[patch]);else o.type=patch==="cello"||patch==="reed"||patch==="skin"?"triangle":"sine";}
  function note(bus,midi,dur,patch,level,at,cutoff,attack=.35){
@@ -716,7 +719,7 @@ const soundtrack = (() => {
   const next=1-active,old=active,now=ctx.currentTime;active=next;
   buses[next].gain.cancelScheduledValues(now);buses[old].gain.cancelScheduledValues(now);
   buses[next].gain.setValueAtTime(Math.max(.0001,buses[next].gain.value),now);
-  buses[next].gain.linearRampToValueAtTime(.62,now+3.5);
+  buses[next].gain.linearRampToValueAtTime(MUSIC_GAIN,now+3.5);
   buses[old].gain.setValueAtTime(buses[old].gain.value,now);buses[old].gain.linearRampToValueAtTime(0,now+3.5);
   schedule();
  }
@@ -726,15 +729,45 @@ const soundtrack = (() => {
   const v=Number(window.gameSettings?.musicVolume);if(Number.isFinite(v))volume=Math.max(0,Math.min(1,v));
   if(master&&ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);
  }
- function wakeContext(){
-  if(ctx?.resume){try{const result=ctx.resume();if(result?.then)result.then(()=>{
-   if(playing&&enabled&&timer===null&&(!ctx.state||ctx.state==="running"))schedule();
-  }).catch(()=>{});}catch(e){}}
+ function contextChanged(){
+  if(!ctx)return;
+  if(ctx.state&&ctx.state!=="running"){
+   clearInterval(timer);timer=null;
+   return;
+  }
+  if(playing&&enabled&&timer===null){
+   const now=ctx.currentTime;
+   // A theme might have advanced while WebKit suspended the audio clock.
+   buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.08);});
+   schedule();
+  }
  }
- // Safari/iOS intentionally blocks audio before a genuine user gesture.
- // Attempt the title score immediately, then unlock on the first tap/key.
- function unlockAudio(){if(!playing)return;init();if(!ctx)return;if(ctx.state!=="running")wakeContext();else if(enabled&&timer===null)schedule();}
- if(typeof addEventListener==="function"){addEventListener("pointerdown",unlockAudio,true);addEventListener("keydown",unlockAudio,true);}
+ function wakeContext(){
+  if(ctx?.resume&&ctx.state!=="running"){
+   try{const result=ctx.resume();if(result?.then)result.then(contextChanged).catch(()=>{});}catch(e){}
+  }
+ }
+ // Touch activation happens on release in Safari; pointerdown alone is insufficient.
+ // Start a silent one-frame source directly inside the real gesture, then resume.
+ // A pending autoplay resume must NEVER prevent subsequent genuine gesture attempts.
+ function unlockAudio(){
+  if(!playing||(!enabled&&!effectsEnabled))return;
+  init();if(!ctx)return;
+  if(ctx.state&&ctx.state!=="running"){
+   try{
+    if(ctx.createBuffer&&ctx.createBufferSource){
+     unlockBuffer=unlockBuffer||ctx.createBuffer(1,1,ctx.sampleRate||44100);
+     const source=ctx.createBufferSource();source.buffer=unlockBuffer;
+     source.connect(ctx.destination);source.onended=()=>source.disconnect?.();source.start(0);
+    }
+   }catch(e){}
+   wakeContext();
+  }else contextChanged();
+ }
+ if(typeof addEventListener==="function"){
+  for(const event of ["pointerdown","pointerup","touchend","click","keydown"])
+   addEventListener(event,unlockAudio,{capture:true,passive:true});
+ }
 
  function silenceMusic(){
   clearInterval(timer);timer=null;
@@ -749,13 +782,14 @@ const soundtrack = (() => {
  function unmuteMusic(){
   if(!ctx||!enabled||!playing)return;
   wakeContext();const now=ctx.currentTime;
-  buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?.62:0,now,.7);});
+  buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.7);});
   schedule();
  }
  function start(next){
   syncSavedSettings();init();resetScene();mode=next||"ambient";themeIndex=0;runClock=0;playing=true;step=0;active=0;
   if(!ctx)return;wakeContext();const now=ctx.currentTime;cueTimes.clear();cueWindowStart=-1000;cueCount=0;
-  buses[0].gain.setValueAtTime(enabled?.62:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
+  buses.forEach(b=>b.gain.cancelScheduledValues(now));
+  buses[0].gain.setValueAtTime(enabled?MUSIC_GAIN:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
   if(enabled)schedule();else silenceMusic();
   if(!effectsEnabled)silenceEffects();
  }
@@ -769,6 +803,7 @@ const soundtrack = (() => {
  function startMenu(){if(playing&&mode==="menu")return;start("menu");}
  function menuCue(primary=false){
   syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
+  if(ctx.state&&ctx.state!=="running")return;
   const now=ctx.currentTime;if((cueTimes.get("menu")??-10)+.065>now)return;
   cueTimes.set("menu",now);effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(.85,now,.018);
   // A soft metallic click and a deeper confirmation chime, never a combat sound.
