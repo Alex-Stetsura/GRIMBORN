@@ -100,7 +100,7 @@ if(window.__qaStore instanceof Map){
    bossSpawnCount=wave-1;spawn(true);boss.x=p.x+105;boss.y=p.y;this.phase(phase);
   },
   guardian(id,phase){
-   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=1800;time=179.98;
+   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=1800;time=1799.98;
    update(.03);if(guardianRun.enemy){boss=guardianRun.enemy;Object.assign(boss,LocationGeometry.free(map,p.x+100,p.y,24));this.phase(phase);}
   },
   guardianVictory(id){

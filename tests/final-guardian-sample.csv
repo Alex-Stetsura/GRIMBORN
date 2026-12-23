@@ -1,0 +1,5 @@
+hero,name,difficulty,map,seed,time,win,death,timeout,hp,maxHp,minAliveHpRatio,kills,level,ultimateUses,bossesSpawned,bossesKilled,finalSpawned,finalKilled,giftsAccepted,evolutions
+0,Варвар,0,0,12345678,1856.84,True,False,False,211.84,211.84,0.779,9199,41,0,10,10,True,True,9,1
+1,Некромант,0,0,12345678,1846,True,False,False,141.44,141.44,0.601,9172,41,0,10,10,True,True,9,1
+2,Охотница,0,0,12345678,1125.8,False,True,False,-6.95,156.8,0.002,3969,31,0,6,4,False,False,4,0
+3,Морбиус,0,0,12345678,1878.64,True,False,False,161.18,161.1808,0.605,9223,41,0,10,10,True,True,9,1

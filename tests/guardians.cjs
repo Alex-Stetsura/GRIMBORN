@@ -49,3 +49,7 @@ assert(r('ringEnemy.hp<500&&p.relic.auraUntil===186&&p.relic.nextAt===360'));r('
 r('main();start()'); // replaced below: verify new run resets state.
 assert(r('p.relic.id==="ashenCrown"&&p.relic.auraUntil===0&&!guardianRun.spawned'));
 console.log("PASS all 3 final guardians × 3 phases, distinct art/patterns, real damage, prior waves, victory/relic idempotence, all three relic effects and slot/reset");
+// The public stand must cross the actual 30-minute threshold, not 3 minutes.
+const qa=load(root);qa.run('window.__qaStore=new Map()');qa.run(fs.readFileSync(path.join(root,'tests/playtest-fixture.js'),'utf8'));
+qa.run('GrimbornQA.scene(0,2,0);GrimbornQA.guardian(0,1)');
+assert(qa.run('time>=1800&&guardianRun.spawned&&guardianRun.enemy?.finalGuardian&&guardianRun.enemy.guardianMap===2'));console.log("Public guardian scene starts actual 30:00 encounter PASS");
