@@ -78,7 +78,7 @@ const a=load(root);a.run('start();p.crit=0;let soundKinds=[];soundtrack.playSfx=
 assert.equal(a.run('soundKinds.join(",")'),'ice,poison,lightning');assert.equal(a.run('observedDeaths'),1);
 a.run('addShot({x:1,y:2,life:0,kind:"fire",hitTargets:[e]});let oldShot=shots[0];recycleExpired(shots,shotPool);addShot({x:5,y:2,life:1,hitTargets:[]});');
 assert(a.run('shots[0]===oldShot&&shots[0].kind===undefined&&shots[0].hitTargets.length===0'));
-a.run('EnemyTypes.register(13,{stats:t=>[33,20,7],spawnChance:1,init:e=>e.custom=true});start();spawn()');assert(a.run('enemies[0].type===13&&enemies[0].custom'));
+a.run('EnemyTypes.register(19,{stats:t=>[33,20,7],spawnChance:1,init:e=>e.custom=true});start();spawn()');assert(a.run('enemies[0].type===19&&enemies[0].custom'));
 a.run('BossTypes.register("custom",e=>e.customBoss=true);let customBoss={bossKind:"custom"};BossTypes.update(customBoss,.01,1)');assert(a.run('customBoss.customBoss'));
 a.run('registerWeapon("testWeapon",{initialLevel:1,targetRequired:false,fire:()=>p.testWeaponCD=9});start();updateWeapons(.01)');assert.equal(a.run('p.testWeaponCD'),9);
 console.log('Single-loop, event routing, projectile reuse, enemy/boss/weapon extension PASS');

@@ -89,7 +89,7 @@ save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 // Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
 
 gems.push({x:e.x,y:e.y,
-value:(e.miniBoss?14:e.big?balanceProfile().bossXP:e.type===3?3:e.type===2?2:1)*(e.encounterXp||1)});
+value:(e.miniBoss?14:e.big?balanceProfile().bossXP:e.type===3?3:[2,8,13,17,18].includes(e.type)?2:1)*(e.encounterXp||1)});
 
 particle(e.x,e.y,"#b89c75",9);
 

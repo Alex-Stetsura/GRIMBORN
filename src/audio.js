@@ -218,10 +218,97 @@ const soundtrack = (() => {
   [320,500,"sine",.035,.13,1550,.045,1300],
   [95,42,"sine",.08,.13,420,.07,920]
  ];
+ // The deep cavern bestiary has its own material palette, not aliases of surface mobs.
+ // Columns: low voice, locomotion, warning, attack, confirmed hit, death.
+ const caveSounds=[
+  [ // stone thrower: grinding stone, gravel tread, winding rumble, rock release, crush, rubble
+   [57,88,"sawtooth",.13,.37,460,.13,540],[78,36,"triangle",.09,.12,380,.1,1050],
+   [45,135,"triangle",.16,.33,570,.09,750],[148,48,"square",.16,.24,820,.20,940],
+   [52,22,"triangle",.25,.25,290,.24,1100],[105,23,"sawtooth",.23,.37,530,.27,1650]],
+  [ // gargoyle: rasping call, leather wings, screech, dive, talons, broken wings
+   [710,205,"square",.075,.28,1750,.10,1850],[165,70,"sine",.05,.17,850,.15,820],
+   [360,1640,"triangle",.13,.32,3000,.085,2700],[1710,210,"sawtooth",.12,.22,3000,.16,2200],
+   [1260,104,"triangle",.18,.19,3400,.19,3400],[890,55,"square",.14,.36,1650,.18,2200]],
+  [ // spider: mandible ticks, scuttle, silk tension, sticky web, whip, chitin collapse
+   [1820,490,"triangle",.065,.085,4200,.11,4100],[1980,620,"square",.035,.04,3000,.065,4600],
+   [450,2000,"sine",.09,.26,4300,.06,3000],[2460,480,"sine",.13,.15,4500,.13,1850],
+   [550,132,"square",.16,.16,1650,.20,2100],[2550,190,"triangle",.16,.13,5400,.21,3900]],
+  [ // blind hunter: echolocation, dragging pad, sonar lock, rushing howl, bite, last call
+   [1280,920,"sine",.09,.12,2100,.035,900],[210,45,"triangle",.065,.13,650,.11,620],
+   [1100,2150,"sine",.14,.10,3800,.025,2450],[265,74,"sawtooth",.19,.28,1150,.14,790],
+   [385,51,"square",.19,.24,920,.19,670],[690,37,"triangle",.19,.38,1150,.14,800]],
+  [ // crystal guardian: singing facets, glass clicks, resonant charge, beam, fracture, shatter
+   [880,1320,"sine",.083,.34,4100,.045,3600],[3250,1100,"sine",.04,.10,5500,.045,4300],
+   [630,1890,"sine",.17,.38,4800,.055,3600],[415,2300,"square",.16,.30,4200,.08,4500],
+   [1940,530,"triangle",.19,.21,4900,.11,5700],[3800,760,"sine",.18,.31,7100,.19,5700]],
+  [ // fungus: wet bubbling breath, squelch, expanding sac, puff, spore burn, deflation
+   [94,165,"sine",.11,.29,430,.13,680],[92,47,"sine",.075,.12,520,.12,1300],
+   [72,245,"sine",.14,.35,730,.10,620],[185,42,"triangle",.15,.28,880,.21,1200],
+   [185,83,"sine",.18,.22,490,.22,900],[165,25,"sine",.17,.43,380,.23,850]]
+ ];
+ function caveCue(now,id,part,gain,priority){
+  const n=id-13,profile=caveSounds[n][part];
+  signature(now,profile,gain,1,priority);
+  if(part===1){ // movement: second flap, tick, or droplet, never a new sound loop
+   if(n===1)hiss(now+.085,.08*gain,1150,.085,"bandpass",priority);
+   else if(n===2)sweep(now+.045,1720,510,"triangle",.045*gain,.04,4200,priority);
+   else if(n===5)sweep(now+.065,145,65,"sine",.06*gain,.065,520,priority);
+   return;
+  }
+  if(part===0&&n===3)sweep(now+.12,1500,1100,"sine",.06*gain,.08,3000,priority);
+  if(part===2){
+   if(n===3)sweep(now+.14,2160,2420,"sine",.10*gain,.09,4200,priority);
+   else if(n===4)sweep(now+.10,945,2835,"sine",.07*gain,.25,6100,priority);
+   return;
+  }
+  if(part<3)return;
+  // Character-specific material accents after the cast, landed blow, or death.
+  const death=part===5,impact=part===4;
+  if(n===0){hiss(now+.10,.16*gain,death?2100:730,.14,"bandpass",priority);if(death)sweep(now+.22,65,21,"triangle",.16*gain,.20,350,priority);}
+  else if(n===1){hiss(now+.06,.14*gain,death?1700:2500,.16,"highpass",priority);if(death)sweep(now+.18,460,74,"triangle",.09*gain,.18,1200,priority);}
+  else if(n===2){sweep(now+.065,death?1940:impact?710:990,death?510:280,"square",.10*gain,.075,3200,priority);if(death)sweep(now+.145,1020,220,"triangle",.08*gain,.08,3200,priority);}
+  else if(n===3){sweep(now+.075,death?1360:impact?185:220,death?120:43,"sawtooth",.10*gain,.19,1500,priority);}
+  else if(n===4){sweep(now+.075,death?5240:impact?2870:1060,death?1250:impact?720:3180,"sine",.12*gain,.23,7300,priority);if(death)sweep(now+.19,2650,860,"triangle",.08*gain,.22,5500,priority);}
+  else{hiss(now+.10,.16*gain,death?530:1100,.22,"lowpass",priority);sweep(now+.085,death?102:impact?68:150,35,"sine",.08*gain,.14,540,priority);}
+ }
+ // The fungal shaman's sounds follow the ritual: low minor chant, dry staff
+ // strike on release, then a clearly separate rising healing resonance at the ally.
+ // All sounds are one-shots, so an interrupted ritual never leaves a loop playing.
+ const healerSounds=[
+  [196,147,"triangle",.12,.36,580,.09,750], // throaty antiphonal chant
+  [330,85,"triangle",.07,.10,1150,.075,1600], // staff tap, soft robe
+  [147,175,"sine",.14,.72,1000,.065,550], // preparing magic
+  [417,123,"triangle",.17,.23,1550,.10,1800], // completed wand strike
+  [262,392,"sine",.17,.42,2600,.055,1000], // restoring flesh, successful heal
+  [247,36,"sawtooth",.18,.44,510,.17,850] // breath falls away into mycelium
+ ];
+ function healerCue(now,part,gain,priority){
+  signature(now,healerSounds[part],gain,1,priority);
+  if(part===0)sweep(now+.14,294,220,"sine",.07*gain,.29,950,priority);
+  else if(part===1)sweep(now+.055,125,75,"sine",.045*gain,.09,470,priority);
+  else if(part===2){
+   sweep(now+.18,220,294,"triangle",.075*gain,.48,1450,priority);
+   sweep(now+.56,349,440,"sine",.10*gain,.31,2500,priority);
+  }else if(part===3)sweep(now+.065,740,196,"triangle",.09*gain,.15,1950,priority);
+  else if(part===4){
+   sweep(now+.09,392,523,"sine",.12*gain,.33,3700,priority);
+   sweep(now+.20,523,659,"sine",.085*gain,.25,4100,priority);
+  }else if(part===5){
+   sweep(now+.09,311,55,"triangle",.10*gain,.32,1150,priority);
+   hiss(now+.19,.14*gain,520,.23,"lowpass",priority);
+  }
+ }
+ function confirmedHeal(payload){
+  const source=payload?.source,target=payload?.target;
+  if(source?.type!==20||!Number.isFinite(payload.amount)||payload.amount<=0||!target)return;
+  const gain=sceneGain(target);if(gain<.08)return;
+  const now=beginCue("healer:heal",.20,2);
+  if(now!==null)healerCue(now,4,gain,2);
+ }
  const voiceEnds=[], cueTimes=new Map();
  let cueWindowStart=-1000,cueCount=0,noiseCursor=0;
  let lastX=null,lastY=null,stepTravel=0,lastStepBeat=null,stepClock=0,ambientTick=0,enemyVoiceCD=0,cueSpecies=0;
- const nearby=new Array(8),nearDistance=new Float64Array(8),nearMoving=new Uint8Array(8);
+ const nearby=new Array(21),nearDistance=new Float64Array(21),nearMoving=new Uint8Array(21);
  let enemyPositions=new WeakMap();
  function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
@@ -343,7 +430,7 @@ const soundtrack = (() => {
   }
  }
  function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Number.isFinite(n)?Math.max(0,1-Math.sqrt(n)/470):.8;}
- function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&n<8?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
+ function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||n===20)?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
  function playDeath(e,id,gain,now){
   // Raise death transients above ambient footsteps, without changing the master volume.
   const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
@@ -376,6 +463,22 @@ const soundtrack = (() => {
  }
  function mobCue(e,event){
   if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08&&!e.big)return;
+  if(id===20){
+   const part=event==="death"?5:event==="attack"?e.attackKind==="cave-heal-warn"?2:e.attackKind==="cave-heal"?3:-1:0;
+   if(part<0)return;
+   const priority=part===5||part===2?2:part===3;
+   const now=beginCue("healer:"+part,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)healerCue(now,part,part===5?Math.min(1,gain+.26):part===0?gain*.58:gain*.94,priority);
+   return;
+  }
+  if(id>=13){
+   const warning=event==="attack"&&String(e.attackKind||"").endsWith("-warn");
+   const part=event==="death"?5:event==="attack"?warning?2:3:0;
+   const priority=part===5||warning?2:part===3;
+   const now=beginCue("cave:"+part+":"+id,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)caveCue(now,id,part,part===5?Math.min(1,gain+.26):part===0?gain*.58:gain*.94,priority);
+   return;
+  }
   const priority=event==="death"?2:event==="attack";
   const now=beginCue("mob:"+event+":"+id,event==="attack"?.19:event==="death"?.22:1.75,priority);if(now===null)return;
   if(e.type>=8&&e.type<=12&&(event==="attack"||event==="death")){
@@ -404,7 +507,7 @@ const soundtrack = (() => {
   else signature(now,speciesVoice[id],gain*.49);
  }
  function bossCue(e,event){
-  if(!e)return;const id=species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
+  if(!e)return;const id=species(e)>=13?4:species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
   const now=beginCue("boss:"+event,event==="warn"?.20:.13,2);if(now===null)return;
   const gain=Math.max(.35,sceneGain(e));
   if(e.trialJudge){const warn=event==="warn";sweep(now,144+phase*24,warn?810:65,"triangle",.20*gain,.38,1200,2);sweep(now+.11,560,warn?1120:210,"sine",.14*gain,.32,2500,2);hiss(now+.06,.18*gain,900,.20,"bandpass",2);return;}
@@ -433,6 +536,7 @@ const soundtrack = (() => {
  const heroPain=[[245,66,"triangle",.18,.17,900,.07,920],[380,102,"sine",.16,.23,1200,.04,1400],[520,185,"triangle",.13,.14,1800,.05,1850],[145,44,"sawtooth",.16,.20,620,.05,710]];
  function confirmedDamage(payload,now,id){
   const source=Number.isInteger(payload?.sourceType)?payload.sourceType:payload?.enemy?.type;
+  if(source>=13&&source<=18){caveCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
   const kind=payload?.kind,weight=payload?.big?1.12:1;
   signature(now,inflicted[source],weight,1,2);
@@ -506,7 +610,7 @@ const soundtrack = (() => {
    const id=(cueSpecies+offset)%nearby.length,e=nearby[id];if(!e)continue;
    cueSpecies=(id+1)%nearby.length;
    const gain=Math.max(.1,1-Math.sqrt(nearDistance[id])/220);
-   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null)signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}
+   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null){if(id===20)healerCue(now,1,gain*.65,false);else if(id>=13)caveCue(now,id,1,gain*.65,false);else signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}}
    if(enemyVoiceCD<=0){mobCue(e,"voice");enemyVoiceCD=1.6;}
    break;
   }
@@ -524,6 +628,7 @@ const soundtrack = (() => {
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
+ GameEvents.on("enemy:heal",confirmedHeal);
  for(const event of ["spawn","phase","warn","attack"])GameEvents.on("boss:"+event,e=>bossCue(e,event));
  function schedule(){clearInterval(timer);hit();timer=setInterval(hit,mode==="menu"?2100:mode==="boss"?1250:themes[themeIndex].pulse);}
  function planTransition(){clearTimeout(transitionTimer);if(!playing||mode==="boss"||mode==="menu")return;

@@ -32,8 +32,9 @@ function canSpawnOrdinaryArcher(bp){
  return archers<cap;
 }
 let mobFlankSerial=0;
-function spawn(big=false){
+function spawn(big=false,forcedType=null){
 if(morbiusFight)return;
+if(forcedType!==null&&(big||map!==1||!CaveEnemyRules[forcedType]||Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20)))return;
 const bp=balanceProfile();
 const forward=Math.atan2(p.dy??0,p.dx??1);
 // Strannik retains its existing stochastic spawn distribution. Higher
@@ -47,8 +48,10 @@ if(big){
  const bossTypes=EnemyTypes.bossPool();
  type=(map===0?null:mapBossType(map,bossSpawnCount+1))??bossTypes[bossSpawnCount%bossTypes.length];
  bossSpawnCount++;
+}else if(forcedType!==null){
+ type=Number(forcedType);
 }else if(map!==0){
- type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);
+ type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);if(map===1)type=capCaveSpawn(type);
 }else{
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
  const roll=Math.random();
@@ -178,7 +181,7 @@ function moveFlankingMelee(e,dt,n,vx,vy){
 }
 // These recurring models visibly float or fly. Ground guardians, hands,
  // cave/village bosses and the trial judge remain bound to solid geometry.
-function enemyFlies(e){return !!(e.big&&!e.finalGuardian&&!e.miniBoss&&(e.morbiusBoss||e.type===1||e.type===2||e.type===6));}
+function enemyFlies(e){return !!((!e.big&&e.type===14)||e.big&&!e.finalGuardian&&!e.miniBoss&&(e.morbiusBoss||e.type===1||e.type===2||e.type===6));}
 function separateBossStep(e,dx,dy,dt,n){
  if(!e.big||e.morbiusBoss||e.warn>0||e.specialActive>0||e.mWarn>0||e.mMove>0)return {dx,dy};
  let sx=0,sy=0;
@@ -216,7 +219,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
- const oldX=e.x,oldY=e.y,lockedMovement=e.type===1&&!e.big&&e.pursuitDash>0;
+ const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  const eventGoal=encounterMobGoal(e);
@@ -230,7 +233,7 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
 }
 
 if(e.type===9)trackAcidTrail(e,dt);
-if(!e.morbiusBoss&&n<size+3&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
 }

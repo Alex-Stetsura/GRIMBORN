@@ -36,7 +36,7 @@ updateWeapons(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
-updateMapEnemyHazards(dt);
+updateMapEnemyHazards(dt);updateCaveHazards(dt);
 if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);

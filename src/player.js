@@ -134,7 +134,8 @@ dy=p.dy*4;
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
-LocationGeometry.move(map,p,dx*p.speed*dt,dy*p.speed*dt,12);
+const webFactor=caveSlowFactor();
+LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}

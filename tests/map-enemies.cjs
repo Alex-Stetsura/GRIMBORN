@@ -6,7 +6,7 @@ const load=new Function("require","__dirname",harness+";return load;")(require,_
 const app=load(root),r=app.run;
 for(const area of [0,1,2]){
  r(`main();map=${area};start();time=200;for(let i=0;i<60;i++)spawn();`);
- assert(r(area===0?'enemies.every(e=>e.type<8)':area===1?'enemies.every(e=>e.type===8||e.type===9)&&enemies.some(e=>e.type===8)&&enemies.some(e=>e.type===9)':'enemies.every(e=>e.type===10||e.type===11)&&enemies.some(e=>e.type===10)&&enemies.some(e=>e.type===11)'));
+ assert(r(area===0?'enemies.every(e=>e.type<8)':area===1?'enemies.every(e=>e.type===8||e.type===9||(e.type>=13&&e.type<=16))&&enemies.some(e=>e.type===8)&&enemies.some(e=>e.type===9)':'enemies.every(e=>e.type===10||e.type===11)&&enemies.some(e=>e.type===10)&&enemies.some(e=>e.type===11)'));
  if(area){r('spawn(true);spawn(true)');assert(r(area===1?'activeBosses().map(e=>e.type).join(",")==="8,9"':'activeBosses().map(e=>e.type).join(",")==="10,11"'));assert(r('activeBosses().every(e=>e.bossKind==="mapRecurring"&&e.guardianProfile&&e.bossTitle)'));}
 }
 r('main();map=1;start();p.hp=p.max=200;let slime={type:9,x:p.x,y:p.y,dead:false,big:false};trackAcidTrail(slime,.1);');
@@ -15,7 +15,7 @@ r('trackAcidTrail(slime,1)');assert.equal(r('AcidTrails.length'),1);
 r('slime.x+=20;trackAcidTrail(slime,1);p.inv=0;let acidBefore=p.hp;updateMapEnemyHazards(.01)');
 assert(r('AcidTrails.length===2&&p.hp<acidBefore'));
 r('let afterAcid=p.hp;p.inv=0;updateMapEnemyHazards(.01)');assert(r('p.hp===afterAcid'));
-r('for(let i=0;i<80;i++){slime.x+=20;trackAcidTrail(slime,1)}');assert(r('AcidTrails.length===36'));
+r('for(let i=0;i<80;i++){slime.x+=20;trackAcidTrail(slime,1)}');assert(r('AcidTrails.length===16'));r('time=900;for(let i=0;i<80;i++){slime.x+=20;trackAcidTrail(slime,1)}');assert(r('AcidTrails.length===36'));
 r('updateMapEnemyHazards(3)');assert.equal(r('AcidTrails.length'),0);
 r('let troll={type:8,x:p.x+50,y:p.y,big:false,damage:12,speed:43,slamCD:0};moveTroll(troll,.01,50,-1,0);let lockX=troll.slamX,lockY=troll.slamY,pBefore=p.hp;p.x+=100;moveTroll(troll,1,50,-1,0);');
 assert(r('p.hp===pBefore&&troll.slamX===lockX&&troll.slamY===lockY'));

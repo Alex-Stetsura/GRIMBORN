@@ -159,6 +159,12 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGift
   const nearest=seenEnemies.reduce((best,e)=>!best||e.d<best.d?e:best,null);
   const bossThreats=seenEnemies.filter(v=>v.e.big&&(v.e.warn>0||v.e.specialActive>0)).map(v=>v.e);
   const ghostWarnings=seenEnemies.filter(v=>v.e.type===1&&v.e.pursuitWarn>0&&v.e.pursuitWarn<.58).map(v=>v.e);
+  // The driver can react to visible cave-specific paths and active hazards,
+  // never reads the future RNG or internal cooldowns.
+  const caveWarnings=map===1?seenEnemies.filter(v=>v.e.caveWarn>0&&v.e.caveWarn<.60).map(v=>v.e):[];
+  const caveHazards=map===1?[...(typeof CaveHazards!=="undefined"?CaveHazards:[]),...(typeof AcidTrails!=="undefined"?AcidTrails.map(q=>({...q,kind:"acid"})):[])].filter(q=>visible(q,24)&&q.life>0):[];
+  const segmentDistance=(x,y,a,b,c,d)=>{const dx=c-a,dy=d-b,len=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/len));return Math.hypot(x-a-dx*t,y-b-dy*t);};
+
   let best=null, bestScore=-Infinity;
   for(const d of dirs){
    const mx0=d.x*p.speed,my0=d.y*p.speed;
@@ -222,6 +228,20 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGift
     const x=p.x+mx0*.42,y=p.y+my0*.42,dx=g.pursuitTX-g.pursuitOX,dy=g.pursuitTY-g.pursuitOY;
     const t=Math.max(0,Math.min(1,((x-g.pursuitOX)*dx+(y-g.pursuitOY)*dy)/(dx*dx+dy*dy||1)));
     if(Math.hypot(x-g.pursuitOX-dx*t,y-g.pursuitOY-dy*t)<22)score-=13;
+   }
+   for(const e of caveWarnings){
+    const x=p.x+mx0*.42,y=p.y+my0*.42,k=e.caveKind;
+    let danger=false;
+    if((k==="rock"||k==="beam")&&Array.isArray(e.caveRays))danger=e.caveRays.some(q=>segmentDistance(x,y,q.x,q.y,q.tx,q.ty)<q.width+7);
+    else if(k==="dive"||k==="hunt")danger=segmentDistance(x,y,e.caveOX,e.caveOY,e.caveTX,e.caveTY)<23;
+    else danger=Math.hypot(x-e.caveTX,y-e.caveTY)<(e.caveRadius||28)+9;
+    if(danger)score-=14;
+   }
+   for(const q of caveHazards){
+    const x=p.x+mx0*.42,y=p.y+my0*.42;
+    const dx=q.kind==="rock"?(q.vx||0)*.42:0,dy=q.kind==="rock"?(q.vy||0)*.42:0;
+    const gap=q.kind==="rock"?segmentDistance(x,y,q.x,q.y,q.x+dx,q.y+dy):Math.hypot(x-q.x,y-q.y);
+    if(gap<(q.radius||18)+9)score-=q.kind==="web"?6:10;
    }
    if(altar&&visible(altar)&&!altar.used&&dist(altar,p)<150){
     const before=dist(altar,p),after=Math.hypot(altar.x-p.x-mx0*.42,altar.y-p.y-my0*.42);

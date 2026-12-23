@@ -67,3 +67,68 @@ clock+=1.2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");men
 console.log("Menu score, no replay on render, distinct click/confirm and SFX mute PASS");
 clock+=1.3;run("gameSettings.sfx=true;soundtrack.setEffectsEnabled(true);soundtrack.pause()");const funeralSignatures=new Set();for(const stage of ["embers","flare","rise"])funeralSignatures.add(cueShape("soundtrack.funeralCue('"+stage+"',2)"));assert.equal(funeralSignatures.size,3);
 console.log("Funeral embers, ignition, breath/rise unique audio while simulation is paused PASS");
+
+// Cave bestiary: actual event payloads, with separate warn/cast cooldowns.
+clock+=2;run("gameSettings.music=false;soundtrack.resume();hero=0;p={x:0,y:0,burst:0};enemies=[]");
+const caveKinds=['cave-rock','cave-dive','cave-web','cave-hunt','cave-beam','cave-spore'];
+const caveShapes=Array.from({length:6},()=>new Set());
+const oldShapes=Array.from({length:6},()=>new Set());
+for(let type=0;type<=18;type++){
+ const kind=caveKinds[type-13]||'contact';
+ const shapes=type<13?oldShapes:caveShapes;
+ const event=e=>`GameEvents.emit('enemy:${e}',{type:${type},x:0,y:0,attackKind:'${kind}'})`;
+ const attack=cueShape(event('attack'));
+ const warn=type>=13?cueShape(`GameEvents.emit('enemy:attack',{type:${type},x:0,y:0,attackKind:'${kind}-warn'})`):attack;
+ const damage=cueShape(`GameEvents.emit('player:hurt',{hero:0,sourceType:${type},kind:'${kind}'})`);
+ const die=cueShape(event('death'));
+ const voice=cueShape(event('spawn'));
+ // A single selected nearby enemy moves. The first update samples its starting position;
+ // after resume the voice timer is 1.1s, so at .53+.53 only locomotion can sound.
+ run(`soundtrack.resume();enemies=[{type:${type},x:0,y:0}];soundtrack.updateScene(.53);enemies[0].x=5;`);
+ const move=cueShape('soundtrack.updateScene(.53)');
+ const signals=[attack,warn,damage,die,voice,move];
+ if(type>=13){
+  assert.equal(new Set(signals).size,6,'each action unique for cave species '+type);
+  for(let i=0;i<signals.length;i++)assert(!oldShapes[i].has(signals[i]),'distinct surface/cave audio '+type+':'+i);
+ }
+ signals.forEach((v,i)=>shapes[i].add(v));
+}
+for(const shapes of caveShapes)assert.equal(shapes.size,6);
+clock+=2;const warningThenAttack=osc.length;
+run("GameEvents.emit('enemy:attack',{type:13,x:0,y:0,attackKind:'cave-rock-warn'})");
+const afterWarning=osc.length;assert(afterWarning>warningThenAttack);
+clock+=.05;run("GameEvents.emit('enemy:attack',{type:13,x:0,y:0,attackKind:'cave-rock'})");assert(osc.length>afterWarning,'warning cannot swallow a following cast');
+clock+=2;const beforeCaveFlood=osc.length+noise.length;
+for(let i=0;i<500;i++)run("for(let t=13;t<=18;t++){GameEvents.emit('enemy:attack',{type:t,x:0,y:0,attackKind:'cave-beam-warn'});GameEvents.emit('enemy:death',{type:t,x:0,y:0});GameEvents.emit('player:hurt',{sourceType:t,hero:0})}");
+assert(osc.length+noise.length-beforeCaveFlood<=24);
+clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const mutedCave=osc.length+noise.length;
+run("GameEvents.emit('enemy:attack',{type:14,x:0,y:0});GameEvents.emit('enemy:death',{type:18,x:0,y:0});GameEvents.emit('player:hurt',{sourceType:17});soundtrack.updateScene(.8)");
+assert.equal(osc.length+noise.length,mutedCave);assert.equal(randCalls,0);assert.equal(buffers,1);
+console.log("Six cave species distinct warning, attack, damage, death, voice, movement; no surface aliases, independent warning/cast, capped/muted/RNG-free: PASS");
+
+// A support ritual never masquerades as damage. Warning, release, actual heal,
+// voice, footsteps and death all have separate identifiable signatures.
+clock+=2;run("gameSettings.sfx=true;soundtrack.resume();enemies=[]");
+const shamanEvent=(e,kind='cave-heal')=>`GameEvents.emit('enemy:${e}',{type:20,x:0,y:0,attackKind:'${kind}'})`;
+const healEvent="GameEvents.emit('enemy:heal',{source:{type:20,x:0,y:0},target:{type:13,x:0,y:0},amount:12,x:0,y:0})";
+const shamanCast=cueShape(shamanEvent('attack'));
+const shamanWarn=cueShape(shamanEvent('attack','cave-heal-warn'));
+const shamanHeal=cueShape(healEvent);
+const shamanDeath=cueShape(shamanEvent('death'));
+const shamanVoice=cueShape(shamanEvent('spawn'));
+run('soundtrack.resume();enemies=[{type:20,x:0,y:0}];soundtrack.updateScene(.53);enemies[0].x=5');
+const shamanMove=cueShape('soundtrack.updateScene(.53)');
+const shamanSignals=[shamanCast,shamanWarn,shamanHeal,shamanDeath,shamanVoice,shamanMove];
+assert.equal(new Set(shamanSignals).size,6);
+for(let i=0;i<6;i++)assert(!oldShapes[i].has(shamanSignals[i])&&!caveShapes[i].has(shamanSignals[i]));
+clock+=2;const rejectedHeal=osc.length+noise.length;
+run(healEvent.replace('amount:12','amount:0'));run(healEvent.replace('type:20','type:18'));run(healEvent.replace('target:{type:13,x:0,y:0}','target:{type:13,x:1200,y:0}'));
+assert.equal(osc.length+noise.length,rejectedHeal);
+run(shamanEvent('attack'));const released=osc.length;run(healEvent);assert(osc.length>released,'confirmed heal is not suppressed by simultaneous cast');
+clock+=2;const floodHeal=osc.length+noise.length;
+for(let i=0;i<500;i++){run(shamanEvent('attack'));run(shamanEvent('death'));run(healEvent);}
+assert(osc.length+noise.length-floodHeal<=24);
+clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const mutedHeal=osc.length+noise.length;
+run(shamanEvent('attack'));run(healEvent);run(shamanEvent('death'));run('soundtrack.updateScene(.8)');assert.equal(osc.length+noise.length,mutedHeal);
+assert.equal(randCalls,0);assert.equal(buffers,1);
+console.log("Shaman: six unique audio cues, actual healing validated and independent of release, distant/muted/no-op heals silent, bounded/RNG-free PASS");

@@ -1,0 +1,35 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,".."),harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+const a=load(root),r=a.run;
+assert(r('Array.from({length:100},(_,i)=>caveMobType((i+.5)/100,0)).every(t=>t===8||t===9)'));
+assert(r('new Set(Array.from({length:100},(_,i)=>caveMobType((i+.5)/100,300))).size===8'));
+r('main();map=0;start();let pre=enemies.length;spawn(false,13);');assert(r('enemies.length===pre'));
+r('map=2;spawn(false,18)');assert(r('enemies.length===pre'));
+r('main();map=1;start();p.hp=p.max=2000;p.crit=0;p.need=1e9;for(let i=13;i<=18;i++)spawn(false,i);');
+assert(r('enemies.map(e=>e.type).join(",")==="13,14,15,16,17,18"&&enemies.every(e=>e.speed===CaveEnemyRules[e.type].stats[1])'));
+r('let caveTest=enemies.slice();enemies=[];p.x=0;p.y=0;let casts=[];GameEvents.on("enemy:attack",e=>casts.push(e.attackKind));');
+for(let type=13;type<=18;type++){
+ r(`let creature${type}=caveTest[${type}-13],d${type}=CaveEnemyRules[${type}];Object.assign(creature${type},{x:-90,y:0,caveCD:0});enemies=[creature${type}];caveWarn(creature${type},d${type},p);`);
+ assert(r(`creature${type}.caveWarn>=.8&&casts.at(-1)==="cave-"+d${type}.kind+"-warn"`));
+ r(`moveCaveEnemy(creature${type},creature${type}.caveWarn+.01,90,1,0)`);
+ assert(r(`casts.at(-1)==="cave-"+d${type}.kind`));
+}
+assert(r('CaveHazards.some(q=>q.kind==="rock")&&CaveHazards.some(q=>q.kind==="web")&&CaveHazards.some(q=>q.kind==="spore")'));
+assert(r('creature14.caveDash>0&&creature16.caveDash>0&&creature17.caveRays.length>0'));
+r('resetCaveHazards();p.x=0;p.y=0;p.inv=0;let hpBefore=p.hp;caveAddHazard({kind:"web",x:0,y:0,radius:30,life:3,maxLife:3,damage:0});updateCaveHazards(.01)');
+assert(r('caveSlowFactor()===.70&&p.hp===hpBefore'));
+r('p.burst=.2');assert(r('caveSlowFactor()===1'));r('p.burst=0;time+=1');assert(r('caveSlowFactor()===1'));
+r('p.inv=0;caveAddHazard({kind:"spore",x:0,y:0,radius:32,life:3,maxLife:3,damage:8});caveAddHazard({kind:"spore",x:0,y:0,radius:32,life:3,maxLife:3,damage:4});updateCaveHazards(.04)');
+assert(r('p.hp<hpBefore'));r('let afterSpore=p.hp;p.inv=0;updateCaveHazards(.04)');assert(r('p.hp===afterSpore'));
+r('resetCaveHazards();let wall=LocationGeometry.cell(1,1,1).blocks.find(q=>q.kind==="caveWall");p.x=0;p.y=0;let stone={kind:"rock",x:wall.x-11,y:wall.y+wall.h/2,radius:10,life:2.55,maxLife:2.55,vx:128,vy:0,bounces:1,damage:6};caveAddHazard(stone);updateCaveHazards(.04)');
+assert(r('stone.bounces===0&&stone.vx<0&&!LocationGeometry.blocked(1,stone.x,stone.y,10)'));
+r('let rays=caveRaySegments(wall.x-21,wall.y+wall.h/2,0,180,8)');assert(r('rays.length===2&&rays[1].tx<rays[1].x'));
+r('resetCaveHazards();for(let i=0;i<60;i++)caveAddHazard({kind:"web",x:i*5,y:0,radius:30,life:1,maxLife:1});');assert.equal(r('CaveHazards.length'),28);r('updateCaveHazards(2)');assert.equal(r('CaveHazards.length'),0);
+r('main();map=1;start();spawn(false,16);let hunter=enemies[0];hunter.x=p.x-90;hunter.y=p.y;hunter.caveCD=0;p.cool=999;moveCaveEnemy(hunter,.04,90,1,0)');assert(r('!hunter.caveWarn'));
+r('caveNoise();moveCaveEnemy(hunter,.04,90,1,0)');assert(r('hunter.caveWarn>0'));r('let locked=hunter.caveTX;p.x+=80;moveCaveEnemy(hunter,hunter.caveWarn+.01,90,1,0);');assert(r('hunter.caveTX===locked&&hunter.caveDash>0'));
+r('main();map=1;start();spawn(false,14);let gargoyle=enemies[0];gargoyle.x=0;gargoyle.y=0;p.x=100;p.y=0;gargoyle.caveCD=999;time=0;moveCaveEnemy(gargoyle,.04,100,1,0);let y1=gargoyle.y;gargoyle.x=gargoyle.y=0;time=.65;moveCaveEnemy(gargoyle,.04,100,1,0);');
+assert(r('enemyFlies(gargoyle)&&Math.sign(y1)!==Math.sign(gargoyle.y)&&Math.hypot(gargoyle.x,gargoyle.y)<=gargoyle.speed*.04+1e-8'));
+r('let tackTimes=new Set();for(let i=0;i<8;i++){time=gargoyle.caveFlightNext+.001;moveCaveEnemy(gargoyle,.04,100,1,0);tackTimes.add(Math.round((gargoyle.caveFlightNext-time)*1000));}');assert(r('tackTimes.size>=5'));
+r('main();map=1;level=0;start();time=400;for(let i=0;i<130;i++)spawn();');assert(r('enemies.filter(e=>e.type===13||e.type===17).length<=6&&enemies.filter(e=>e.type===15||e.type===18).length<=6'));
+console.log("PASS staged eight cave types, no cross-map force, 6 unique locked warnings/casts, web slow/dash escape, spores no stacking, stone ricochet, reflected beam, capped expiry, hunter noise lock, gargoyle zigzag flight and fixed speed");

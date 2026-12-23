@@ -819,6 +819,7 @@ if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
 if(morbiusFight)drawMorbiusArena();
 drawRelicVisuals();
 drawMapHazards();
+drawCaveHazards();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
@@ -845,6 +846,8 @@ if(e.dead)continue;
 
 let x=X(e.x),y=Y(e.y);
 drawMapMobWarning(e);
+drawCaveWarning(e);
+drawCaveHealerChannel(e);
 
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
@@ -868,6 +871,7 @@ c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
 if(e.trialJudge)drawTrialJudge(e,x,y);
 else if(e.finalGuardian)drawFinalGuardian(e,x,y);
+else if((e.type>=13&&e.type<=18)||e.type===20)drawCaveCreature(e,x,y);
 else if(e.type>=8&&e.type<=12)drawMapCreature(e,x,y);
 else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
@@ -886,13 +890,14 @@ if(e.big&&!e.morbiusBoss){
  for(let j=0;j<3;j++){rect(x-24+j*17,y-89-labelLift,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89-labelLift,15,3,col);}
 }
 if(e.hp<e.max&&!e.morbiusBoss){
-rect(x-10,y-(e.finalGuardian?104:e.big?84:34),20,2,"#361e29");
-rect(x-10,y-(e.finalGuardian?104:e.big?84:34),
+rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20?47:34),20,2,"#361e29");
+rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20?47:34),
 20*e.hp/e.max,2,"#e9534e");
 }
 }
 
 AnimationState.drawEnemyAttacks?.();
+drawCaveHealEffects();
 drawRunWeaponZones();
 for(const pool of poisonPools)drawPoisonPool(pool);
 for(const b of shots)drawWeaponProjectile(b);

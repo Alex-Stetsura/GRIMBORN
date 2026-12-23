@@ -69,6 +69,14 @@ if(window.__qaStore instanceof Map){
    }
    if(map===0){const guardian=enemies[6],ally=enemies[0];guardian.shieldTarget=ally;ally.immortalBy=guardian;}
   },
+  caveDemo(id,type){
+   this.scene(id,1,sceneLevel);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
+   const ids=type===-1?[13,14,15,16,17,18,20]:[type];
+   ids.forEach((value,i)=>{const count=enemies.length;spawn(false,value);if(enemies.length===count)return;const e=enemies.at(-1),angle=ids.length===1?Math.PI:i*Math.PI*2/ids.length,radius=ids.length===1?102:110;
+    Object.assign(e,LocationGeometry.free(1,p.x+Math.cos(angle)*radius,p.y+Math.sin(angle)*radius,11));e.caveCD=0;if(value===20)e.caveHealCD=0;});
+   if(type===20){spawn();const ally=enemies.at(-1),healer=enemies[0];if(ally!==healer){Object.assign(ally,LocationGeometry.free(1,healer.x+30,healer.y+10,11));ally.hp=ally.max*.22;}}else if(type===-1&&enemies.length>1){enemies[0].hp=enemies[0].max*.25;}
+   toast(type===-1?"СЕМЬ ВИДОВ ПЕЩЕРЫ · HP 2000 ДЛЯ ТЕСТА":MapEnemyNames[type]+" · HP 2000 ДЛЯ ТЕСТА");
+  },
   weapon(id,weapon){
    this.mobs(id);p.cool=999; // test one extra weapon, not the hero's basic attack
    for(const e of enemies){e.hp=e.max=2500;e.speed=4;e.damage=1;}

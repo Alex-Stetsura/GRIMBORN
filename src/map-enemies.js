@@ -1,11 +1,11 @@
 // Themed enemy pool and bounded environmental damage for cave/village.
-const MapEnemyNames=Object.freeze({8:"Пещерный тролль",9:"Кислотный слизень",10:"Кровавый зомби",11:"Голодный мертвец",12:"Оторванная рука"});
+const MapEnemyNames=Object.freeze({8:"Пещерный тролль",9:"Кислотный слизень",10:"Кровавый зомби",11:"Голодный мертвец",12:"Оторванная рука",13:"Каменный голем-метатель",14:"Пещерная горгулья",15:"Пещерный паук",16:"Слепой охотник",17:"Кристальный страж",18:"Грибной заразитель",20:"Грибной шаман-целитель"});
 const AcidTrails=[];
 let acidNextHit=0;
 function resetMapEnemyHazards(){AcidTrails.length=0;acidNextHit=0;}
 GameEvents.on("run:beforeStart",resetMapEnemyHazards);
 GameEvents.on("boss:spawn",e=>{if(e.morbiusBoss)resetMapEnemyHazards();});
-function mapMobType(area,roll){return area===1?(roll<.50?8:9):area===2?(roll<.72?10:11):null;}
+function mapMobType(area,roll){return area===1?caveMobType(roll,time):area===2?(roll<.72?10:11):null;}
 function mapBossType(area,wave){return area===1?[8,9][(wave-1)%2]:area===2?[10,11][(wave-1)%2]:null;}
 function localMove(e,dt,n,vx,vy){
  if(e.big){if(n>24){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}return;}
@@ -29,10 +29,10 @@ function trackAcidTrail(e,dt){
  e.acidCD=Math.max(0,(e.acidCD||0)-dt);
  const before=e.acidX===undefined?Infinity:Math.hypot(e.x-e.acidX,e.y-e.acidY);
  if(e.acidCD>0||before<16)return;
- e.acidCD=e.big?.45:.60;e.acidX=e.x;e.acidY=e.y;
+ const maturity=clamp(time/900,0,1);e.acidCD=e.big?.45:.85-.25*maturity;e.acidX=e.x;e.acidY=e.y;
  // Moved spots only; a stationary slime does not repeatedly stack hazards.
- if(AcidTrails.length>=36)AcidTrails.shift();
- AcidTrails.push({x:e.x,y:e.y,radius:e.big?24:18,life:2.7,maxLife:2.7,damage:(e.big?7:4.5)*diff[level][2]});
+ const maxTrails=e.big?36:Math.floor(16+20*maturity);while(AcidTrails.length>=maxTrails)AcidTrails.shift();
+ AcidTrails.push({x:e.x,y:e.y,radius:e.big?24:18,life:2.7,maxLife:2.7,damage:(e.big?7:3+1.5*maturity)*diff[level][2]});
 }
 function updateMapEnemyHazards(dt){
  if(morbiusFight||map!==1){resetMapEnemyHazards();return;}
@@ -58,8 +58,8 @@ function initMapRecurringBoss(e,wave){
 }
 BossTypes.register("mapRecurring",updateFinalGuardian);
 BossTypes.register("detachedArm",updateFinalGuardian);
-EnemyTypes.register(8,{stats:()=>[70,43,13],bossSpeed:51,move:moveTroll});
-EnemyTypes.register(9,{stats:()=>[37,49,7],bossSpeed:55,move:localMove});
+EnemyTypes.register(8,{stats:t=>[35+22*clamp(t/900,0,1),43,9+3*clamp(t/900,0,1)],bossSpeed:51,move:moveTroll});
+EnemyTypes.register(9,{stats:t=>[22+12*clamp(t/900,0,1),49,5.5+1.5*clamp(t/900,0,1)],bossSpeed:55,move:localMove});
 EnemyTypes.register(10,{stats:()=>[50,51,10],bossSpeed:55,move:localMove});
 EnemyTypes.register(11,{stats:()=>[28,69,8],bossSpeed:59,move:localMove});
 EnemyTypes.register(12,{stats:()=>[100,65,13],bossSpeed:65,move:localMove});

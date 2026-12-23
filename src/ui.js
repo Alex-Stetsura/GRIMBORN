@@ -50,17 +50,37 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.8 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.9 TEST2</small></span>
  </button>`);
 }
 addEventListener("keydown",event=>{if(state==="lobby"&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
 function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();}
+// Derived from live balance data, not duplicated magic numbers. Only high
+// tiers show restrictions; permanent ranks remain independently effective.
+function difficultyDebuffs(tier){
+ if(tier===0)return [];
+ const s=sustainProfile(tier),b=DifficultyBalance[tier],easy=DifficultyBalance[0],fmt=n=>Number(n.toFixed(2)).toLocaleString("ru-RU"),pct=n=>fmt(n*100)+"%";
+ return [
+  ["Реген / ранг","+"+fmt(s.regenAdd)+" HP/с · до "+s.regenRanks],
+  ["После ранения","−"+pct(1-s.regenWounded)+" на "+s.regenDelay+" с"],
+  ["Вампиризм","×"+fmt(s.leechBaseScale)+" лимит"],
+  ["Рывок",fmt(3+s.dashPenalty)+" с · −"+fmt(s.dashRank)+" с/ранг тени"],
+  ["Скорость / ранг","+"+pct(s.speedAdd)+" · до "+s.speedRanks],
+  ["Лечение ур./босс",pct(b.levelHeal)+" / "+pct(b.bossHeal)],
+  ["Опыт","−"+Math.round((1-b.xpScale/easy.xpScale)*100)+"%"],
+  ["Враги · старт","+"+Math.round((diff[tier][1]/diff[0][1]-1)*100)+"% HP · +"+Math.round((diff[tier][2]*b.damageStart/(diff[0][2]*easy.damageStart)-1)*100)+"% урон"]
+ ];
+}
+function renderDifficultyDebuffs(tier){
+ const rows=difficultyDebuffs(tier);
+ return rows.length?'<div class="difficulty-debuffs" aria-label="Ограничения '+diff[tier][0]+'"><div class="debuff-caption">ОГРАНИЧЕНИЯ</div>'+rows.map(([label,value])=>'<div class="debuff-line"><span>'+label+'</span><b>'+value+'</b></div>').join("")+'</div>':"";
+}
 function main(){
  state="menu";
  resetRunIntroduction();
  chosenChallenge=null;challengeDiscovery=null;
  Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
- resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();bossSpawnCount=0;altar=null;
+ resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();resetCaveHazards();bossSpawnCount=0;altar=null;
  p={x:0,y:0,inv:0};
  if(openingEntered)soundtrack.startMenu?.();
  const info=MainHeroInfo[hero]||MainHeroInfo[0],h=heroes[hero]||heroes[0];
@@ -71,14 +91,14 @@ function main(){
  <div class="dashboard-label">ЛОКАЦИЯ <small>${maps[map]}</small></div>
  <div class="dashboard-maps">${maps.map((name,i)=>`<button class="dash-map map-${i} ${map===i?"selected":""}" ${accessible[i]?`onclick="map=${i};main()"`:i===2?`onclick="unlockAshlands()" ${save.gold>=1400?"":"disabled"}`:"disabled"}><span>${["♣","◆","⌂"][i]}</span><b>${name}</b><small>${accessible[i]?(map===i?"ВЫБРАНА":"ДОСТУПНА"):i===2?"🔒 1400 ◈":"🔒 Босс леса"}</small></button>`).join("")}</div>
  <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
- <div class="dashboard-difficulty">${diff.map((d,i)=>`<button class="${level===i?"selected":""}" onclick="level=${i};main()">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button>`).join("")}</div>
+ <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="level=${i};main()">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button>${renderDifficultyDebuffs(i)}</div>`).join("")}</div>
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startNormalRun()"><span>⚔</span> ОБЫЧНЫЙ ЗАБЕГ <i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.8 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.9 TEST2</small></footer>
  </div>`);
 }
 function unlockAshlands(){
@@ -274,10 +294,13 @@ function openWorldMap(){
 }
 function bestiary(){
  if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
- const names=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус",...Object.values(MapEnemyNames)];
- const total=names.reduce((n,_,i)=>n+(Number(save.bestiaryKills[i])||0),0);
+ const entries=[...["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"].map((name,id)=>[id,name]),...Object.entries(MapEnemyNames).map(([id,name])=>[Number(id),name])];
+ const caveNotes={13:"Бросает камни, которые катятся и рикошетят от породы.",14:"Меняет маршрут полёта и внезапно пикирует после предупреждения.",15:"Оставляет липкую паутину, замедляющую передвижение.",16:"Выслеживает движение и бросается на зафиксированный источник шума.",17:"Использует преломляющиеся кристаллические лучи.",18:"Оставляет ограниченные облака токсичных спор.",20:"Редкий целитель проводит ритуал восстановления раненого союзника."};
+ const total=entries.reduce((n,[id])=>n+(Number(save.bestiaryKills[id])||0),0);
+ const groups=[["ЛЕС ПРОКЛЯТЫХ",id=>id<8],["ПЕЩЕРА",id=>id===8||id===9||id>=13&&id<=18||id===20],["КРОВАВАЯ ДЕРЕВНЯ",id=>id>=10&&id<=12]];
  panel(`<div class="title-kicker">Полевые записи охотника</div><h2>БЕСТИАРИЙ</h2><p class="gold">Всего повержено: ${total}</p>
- ${names.map((name,i)=>`<div style="display:flex;justify-content:space-between;gap:12px;text-align:left;padding:10px;border:1px solid #383542;background:#0d0f18;margin:5px 0"><span>${name}</span><b class="gold">${Number(save.bestiaryKills[i])||0}</b></div>`).join("")}
+ ${groups.map(([label,filter])=>`<div class="section-label">${label}</div>${entries.filter(([id])=>filter(id)).map(([id,name])=>{const killed=Number(save.bestiaryKills[id])||0;return '<div class="bestiary-entry"><div><span>'+name+'</span>'+(caveNotes[id]&&killed?'<small>'+caveNotes[id]+'</small>':"")+'</div><b class="gold">'+killed+'</b></div>';}).join("")}`).join("")}
+
  <button class="full" onclick="main()">НАЗАД</button>`);
 }
 
