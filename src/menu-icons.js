@@ -1,4 +1,5 @@
-// Original, hand-drawn SVG silhouettes. No external fonts/images, no requests.
+// Original SVG inventory silhouettes and actual in-game atlas hero portraits.
+// No external images or network requests.
 // One immutable set of tiles reused by upgrades, hero cards and the arsenal.
 const MenuIcons=(()=>{
  const weapon={
@@ -42,21 +43,30 @@ const MenuIcons=(()=>{
  execution:['#d8888a','<path fill="#a54052" d="M16 2 27 16 16 30 5 16Z"/><path fill="#e9a3a0" d="m10 10 6 6 6-6-3 9 3 4-6-3-6 3 3-4Z"/>'],
  areaRank:['#b6b5e3','<path fill="#7975b8" d="m16 2 8 10-2 12-6 6-8-7V12Z"/><path fill="#d8d0f7" d="m16 3 0 13-8-4Z"/><path stroke="#b7a3d8" stroke-width="1.5" d="M3 5 7 8m22-3-4 3M1 16h5m21 0h5M3 27l5-3m21 3-5-3"/>']
  };
- const portraits=[
- ['#d29e72','<path fill="#643e2c" d="m1 28 4-8 7-3h8l8 3 3 8-7 3H7Z"/><path fill="#a97a58" d="M8 5 16 2 24 5 25 16 20 23H12L7 16Z"/><path fill="#6b422d" d="m6 8 5-5h11l4 4-1 6-3-5-12 2-3 4Z"/><path fill="#4a302a" d="m9 17 4 2 6 0 4-3-1 8-6 5-6-5Z"/><path fill="#d5ad7f" d="M10 12h5v2h-5Zm8 0h5v2h-5Z"/><path fill="#b8a78d" d="m25 21 5-7 2 3-2 11Z"/>'],
- ['#ac91d3','<path fill="#392f52" d="M2 30 5 17 6 8 13 2h7l6 7 1 9 4 12Z"/><path fill="#75628f" d="m8 8 8-4 8 4 2 13-6-5-4-8-5 10-5 3Z"/><path fill="#23202e" d="m11 10 5-3 5 3 1 8-6 7-6-7Z"/><path fill="#b8a4c5" d="M12 14h3v2h-3Zm6 0h3v2h-3Z"/><path fill="#bdad9e" d="m14 20 4-1 2 4-4 4-4-4Z"/><path stroke="#a490db" d="M16 23v7" stroke-width="2"/>'],
- ['#a8c38b','<path fill="#39483c" d="M2 30 6 18 7 7 16 2 25 7 27 20 31 30Z"/><path fill="#68876a" d="M6 11 9 5l7-3 8 5 3 8-5 7-3-12-8-1-4 12Z"/><path fill="#ba9976" d="m11 9 8 1 3 7-3 5-4 1-5-7Z"/><path fill="#e1d3a2" d="m10 12 7-2-1 4-5 1Z"/><path fill="#332d35" d="M13 15h3v1h-3Zm5 0h3v1h-3Z"/><path stroke="#b8a06e" stroke-width="2" d="M4 29 10 21m13 10 4-10"/><path fill="#c7b47e" d="m24 3 5 3-4 5Z"/>'],
- ['#c97e9f','<path fill="#56313f" d="M1 29 3 13 10 17 17 22 29 13 31 29 22 31H9Z"/><path fill="#d0bbc2" d="m9 5 7-3 7 3 2 10-4 9H11L7 15Z"/><path fill="#382936" d="m7 6 8-4 9 3 1 8-6-6-4 4-6-4-2 6Z"/><path fill="#ae4d6c" d="M10 13h5v2h-5Zm7 0h5v2h-5Z"/><path fill="#52404e" d="m12 18 4 2 4-2-2 5h-4Z"/><path fill="#f8ded0" d="m13 19 2 1-1 3Zm6 0-2 1 1 3Z"/>'],
- ['#d08259','<path fill="#8c483a" d="m1 30 3-11 7-5 10 3 7 0 3 13Z"/><path fill="#bd805b" d="m8 6 8-3 8 3 1 12-5 6H12l-5-6Z"/><path fill="#883d2c" d="m6 7 5-4 1-2 4 3 5-3 6 7-2 8-4-7-6 4-7-2Z"/><path fill="#4c3030" d="m9 17 7 2 7-2-2 7-5 4-5-4Z"/><path fill="#efb16f" d="M10 12h5v2h-5Zm8 0h5v2h-5Z"/><path fill="#c4b1a2" d="m1 23 4-8 4 9-4 6Zm23 1 5-9 3 9-5 6Z"/>'],
- ['#85b9a7','<path fill="#3f514f" d="m1 30 4-10 7-4h9l7 4 4 10Z"/><path fill="#8c9795" d="M8 7 16 2 25 7 26 17 20 25H12L6 17Z"/><path fill="#b3bab0" d="m9 8 7-4 7 4-2 7-5-3-5 4Z"/><path fill="#293535" d="M9 14h14v4l-7 2-7-2Z"/><path fill="#9addbc" d="M10 15h5v1h-5Zm7 0h5v1h-5Z"/><path fill="#667d75" d="m12 19 4 2 4-2-1 7-3 3-4-3Z"/><path stroke="#a4bca7" d="M4 25h6m12 0h6M16 2v10"/>'],
- ['#cb95e1','<path fill="#49375d" d="M1 31 6 20l5-4h10l5 5 5 10Z"/><path fill="#b6a2b3" d="m10 9 12 0 2 9-5 6h-6l-5-6Z"/><path fill="#342d43" d="m1 12 8-3 5-8 8 3 2 6 7 3-6 4-16-1Z"/><path fill="#79558c" d="m9 9 13-1 2 3-16 2Z"/><path fill="#dbb4e8" d="M11 16h4v2h-4Zm7 0h4v2h-4Z"/><path stroke="#ddd0d9" d="m7 16 1 9 4 3m12-12-1 9-4 3" fill="none" stroke-width="2"/>']
- ];
+ // The actual graphics pack is authoritative. Cache serialization by canvas
+ // identity so the menu follows a new pack/model without stale artwork.
+ const heroImageCache=new WeakMap();
  const named={"Сила":"strength","Живучесть":"heart","Магнит":"magnet","Регенерация":"regen","Броня":"armor","Вампиризм":"leech","Точность":"crit","Ярость":"fury","Жадность":"xp","Ускоренные снаряды":"projectiles","Охотничий инстинкт":"range","Смертельный удар":"critPower","Закалка":"stamina","Лёгкая поступь":"speed","Тяжёлые удары":"hammerHit","Притяжение":"pull"};
  function tile(kind,id,entry,evolved=false){
   const [col,drawing]=entry;
   return '<span class="game-icon '+kind+(evolved?' icon-evolved':'')+'" data-icon="'+id+'" style="--icon-accent:'+col+'"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="'+col+'" opacity=".09" d="M16 0 32 16 16 32 0 16Z"/><g stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g>'+(evolved?'<path fill="#f8d78e" stroke="#271b2b" stroke-width=".7" d="m26 0 2 4 4 1-3 3 1 5-4-3-4 3 1-5-3-3 4-1Z"/>':'')+'</svg></span>';
  }
- function hero(id){return portraits[id]?tile("hero-icon","hero-"+id,portraits[id]):tile("hero-icon","locked",["#958d9e",'<path fill="#766d81" d="M7 14h18v15H7Z"/><path stroke="#aaa0b1" stroke-width="3" fill="none" d="M11 14V8a5 5 0 0 1 10 0v6"/><path fill="#25202f" d="M14 19h4v6h-4Z"/>']);}
+ function hero(id){
+  if(Number.isInteger(id)&&id>=0&&id<heroes.length){
+   // Direction 0 = front, frame 0 = standing, stage -1 = no attack.
+   // The live actor uses this exact same atlas frame.
+   const sprite=GraphicsPacks.heroSprite(id,0,0,-1);
+   const accent=heroes[id][5]||"#958d9e";
+   let image="";
+   if(sprite&&typeof sprite.toDataURL==="function"){
+    image=heroImageCache.get(sprite)||"";
+    if(!image){image=sprite.toDataURL("image/png");heroImageCache.set(sprite,image);}
+   }
+   const artwork=image?'<img src="'+image+'" alt="" aria-hidden="true" draggable="false" width="'+sprite.width+'" height="'+sprite.height+'" style="display:block;width:96%;height:96%;object-fit:contain;image-rendering:pixelated">':"";
+   return '<span class="game-icon hero-icon" data-icon="hero-'+id+'" style="--icon-accent:'+accent+'">'+artwork+'</span>';
+  }
+  return tile("hero-icon","locked",["#958d9e",'<path fill="#766d81" d="M7 14h18v15H7Z"/><path stroke="#aaa0b1" stroke-width="3" fill="none" d="M11 14V8a5 5 0 0 1 10 0v6"/><path fill="#25202f" d="M14 19h4v6h-4Z"/>']);
+ }
  function arm(id,evolved=false){return tile("weapon-icon",weapon[id]?id:"unknown",weapon[id]||passive.strength,evolved);}
  function option(o){const meta=o[4]||{};if(meta.category==="weapon"||meta.category==="evolution")return arm(meta.id,meta.category==="evolution");const id=meta.id||named[o[0]]||"strength";return tile("passive-icon",passive[id]?id:"strength",passive[id]||passive.strength);}
  return Object.freeze({hero,arm,option,weaponIds:Object.freeze(Object.keys(weapon)),passiveIds:Object.freeze(Object.keys(passive))});

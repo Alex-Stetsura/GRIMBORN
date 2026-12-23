@@ -324,7 +324,8 @@ glow(x+11,y-3,
 function lighting(){
 d.globalCompositeOperation="source-over";
 d.clearRect(0,0,W,H);
-d.fillStyle="rgba(5,7,19,.73)";
+const sky=WeatherState.ambient(time,map);
+d.fillStyle="rgba("+sky.r+","+sky.g+","+sky.b+","+sky.a+")";
 d.fillRect(0,0,W,H);
 
 d.globalCompositeOperation="destination-out";
@@ -811,6 +812,7 @@ lights=[];
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
 drawChallengeSite();
@@ -936,6 +938,7 @@ c.globalAlpha=1;
 if(window.gameSettings?.lighting!==false){
  lighting();
 }
+WeatherState.draw(time,map,"air");
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);
@@ -956,9 +959,9 @@ rect(x,y,2,2,f.color);
 c.globalAlpha=1;
 WeaponVisuals.draw();
 
-// Туман.
-// Туман.
-if(window.gameSettings?.fog!==false)
+// The cave keeps its original underground ambience. Outdoor fog now follows
+// the run schedule and is drawn under combat effects.
+if(map===1&&window.gameSettings?.fog!==false)
 for(let i=0;i<5;i++){
 let x=(i*87+anim*5)%(W+160)-80;
 let y=(i*71+Math.cos(anim*.25+i)*14)%H;

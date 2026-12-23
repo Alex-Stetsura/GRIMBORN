@@ -5,6 +5,13 @@ if(window.__qaStore instanceof Map){
   run(id){sceneSerial++;if(id>=4)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
+  weatherDemo(id,kind){
+   this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
+   if(map===1){WeatherState.preview(map,kind,time);toast("ПЕЩЕРА · НЕТ СОЛНЦА И ОСАДКОВ");return;}
+   const q=LocationGeometry.cell(map,1,1).objects.find(o=>o.kind==="bridge"||o.kind==="villageLane");
+   if(q)Object.assign(p,LocationGeometry.free(map,q.x+q.w/2,q.y+q.h/2,12));
+   if(WeatherState.preview(map,kind,time))toast("ПОГОДА · "+(WeatherState.weatherLabels[kind]||WeatherState.skyLabels[kind]));
+  },
   locationDemo(id){
    this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
    const cell=LocationGeometry.cell(map,1,1),cross=cell.objects.find(o=>["bridge","cavePass","villageLane"].includes(o.kind));
