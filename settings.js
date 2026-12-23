@@ -147,7 +147,5 @@ function countFPS(now) {
  fpsCounter.style.display=
  gameSettings.fps?"block":"none";
 
- requestAnimationFrame(countFPS);
-}
 
-requestAnimationFrame(countFPS);
+}

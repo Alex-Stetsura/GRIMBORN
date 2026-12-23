@@ -1,0 +1,147 @@
+// GRIMBORN | combat
+function particle(x,y,color,n=5){
+
+ if(window.gameSettings?.particles===false)return;
+
+if(window.gameSettings?.graphics==="low"){
+ n=Math.max(1,Math.floor(n*.3));
+}
+
+if(window.gameSettings?.graphics==="medium"){
+ n=Math.max(1,Math.floor(n*.65));
+}
+
+for(let i=0;i<n;i++){
+addEffect({
+x,y,color,
+vx:rnd(-40,40),vy:rnd(-38,16),
+life:rnd(.15,.45)
+});
+}
+}
+
+function nearest(origin=p,used=[]){
+let best=null,range=p.range*p.range;
+
+for(let e of enemies){
+if(e.dead||used.includes(e))continue;
+const dx=origin.x-e.x,dy=origin.y-e.y;
+let n=dx*dx+dy*dy;
+
+if(n<range){
+range=n;
+best=e;
+}
+}
+return best;
+}
+
+function hit(e,damage,kind="normal"){
+if(e.dead)return;
+if(e.immortalBy&&!e.immortalBy.dead){
+ e.shieldFlash=.14;
+ return;
+}
+
+let crit=Math.random()<p.crit;
+soundtrack.playSfx(kind,crit);
+damage*=crit?p.critPower:1;
+e.hp-=damage;
+e.hit=.1;
+
+p.hp=Math.min(p.max,p.hp+
+Math.min(3,damage*p.leech));
+
+if(fx.length<180){
+addEffect({
+x:e.x,y:e.y-28,
+text:Math.ceil(damage),
+color:crit?"#ffd45b":"#e8dfcf",
+vx:0,vy:-24,life:.45
+});
+}
+
+if(e.hp<=0){
+e.dead=true;
+if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;boss=null;enemies=enemies.filter(o=>o!==e);clearEnemyShots();if(!save.awards.includes(4))save.awards.push(4);store();soundtrack.setMode("ambient");toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
+}
+if(e.type===6){
+ for(const ally of enemies){
+  if(ally.immortalBy===e)ally.immortalBy=null;
+ }
+ toast("✧ ОБЕРЕГ РАЗРУШЕН · ЗАЩИТА СНЯТА");
+}
+kills++;
+save.kills++;
+save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
+
+// Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
+
+gems.push({x:e.x,y:e.y,
+value:e.big?35:e.type===3?3:1});
+
+particle(e.x,e.y,"#b89c75",9);
+
+if(save.kills>=1)award(0);
+if(save.kills>=100)award(1);
+if(save.kills>=1000)award(2);
+
+if(e.big){
+ boss=null;
+ soundtrack.setMode("ambient");
+ if(!save.forest){save.forest=true;toast("✦ ОТКРЫТЫ ЗАБЫТЫЕ РУИНЫ");}
+ award(5+level);
+ store();
+ toast("☠ БОСС ПОВЕРЖЕН · СЛЕДУЮЩАЯ УГРОЗА ЧЕРЕЗ 3 МИНУТЫ");
+}
+GameEvents.emit("enemy:death",e);
+}
+}
+
+function updateEnemyShots(dt){
+for(let b of enemyShots){
+ b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+ if(dist(b,p)<13){
+  takeDamage(b.damage);
+  particle(b.x,b.y,"#e98b55",6);
+  b.life=0;
+ }
+}
+recycleExpired(enemyShots,enemyShotPool);
+}
+function updatePlayerShots(dt){
+let grid=shots.length?buildEnemyGrid(enemies):null;
+for(let b of shots){
+b.x+=b.vx*dt;
+b.y+=b.vy*dt;
+b.life-=dt;
+
+if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+for(let e of grid.query(b.x,b.y,23)){
+if(e.dead)continue;
+
+if(!b.hitTargets.includes(e)&&dist(b,e)<(e.big?23:10)){
+hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"));
+particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
+weaponDefinitions.get(b.kind)?.onHit?.(b,e);
+if(b.kind==="ice")e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
+if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:34+p.poison*5,life:3.2+p.poison*.45,damage:b.damage*.28,acc:0});
+if(b.kind==="spear"||b.kind==="bat"||b.kind==="arrow"){b.hitTargets.push(e);b.pierce--;if(b.pierce<=0)b.life=0;continue;}
+
+if(b.fire){
+for(let o of enemies){
+if(o!==e&&dist(b,o)<(p.evoFire?52:32))
+hit(o,b.damage*(p.evoFire ? .75 : .5),"fire");
+}
+}
+
+b.hitTargets.push(e);
+b.pierce--;
+if(b.pierce<=0)b.life=0;
+break;
+}
+}
+}
+for(const pool of poisonPools){pool.life-=dt;pool.acc+=dt;if(pool.acc>=.45){pool.acc=0;for(const e of enemies){if(!e.dead&&dist(pool,e)<pool.radius)hit(e,pool.damage,"poison");}}}
+poisonPools=poisonPools.filter(v=>v.life>0);
+}

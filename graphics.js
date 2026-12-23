@@ -6,19 +6,7 @@
 (()=>{
 "use strict";
 
-const oldWorld=world;
-const oldHit=hit;
-const oldShoot=shoot;
-const oldStart=start;
 
-let corpses=[];
-let stains=[];
-let attackTimer=0;
-
-let facing=1;
-let lastPlayerX=0;
-let lastPlayerY=0;
-let moving=false;
 
 const cache=new Map();
 
@@ -814,10 +802,10 @@ function drawShadow(x,y,size){
 // НОВАЯ ОТРИСОВКА ПЕРСОНАЖЕЙ
 // ==========================================
 
-actor=function(x,y,type,color,scale=1){
+function drawActor(x,y,type,color,scale=1){
 
  let frame=Math.floor(anim*7)%4;
- let attack=anim<attackTimer;
+ let attack=anim<AnimationState.attackTimer;
 
  let sprite;
  let bob=0;
@@ -825,9 +813,9 @@ actor=function(x,y,type,color,scale=1){
 
  if(type===-1){
 
-  if(!moving)frame=0;
+  if(!AnimationState.moving)frame=0;
 
-  direction=facing;
+  direction=AnimationState.facing;
 
   if(hero===0){
    sprite=barbarian(frame,attack);
@@ -895,7 +883,7 @@ actor=function(x,y,type,color,scale=1){
     break;
 
    default:
-    sprite=skeleton(frame);
+    sprite=EnemyTypes.get(type)?.sprite?.(frame,attack)||skeleton(frame);
   }
  }
 
@@ -1023,96 +1011,13 @@ function drawDeadTree(x,y){
 // СЛЕДЫ И АНИМАЦИИ СМЕРТИ
 // ==========================================
 
-function drawDeaths(){
-
- stains=stains.filter(
-  s=>anim-s.born<20
- );
-
- for(let s of stains){
-
-  let age=anim-s.born;
-
-  let x=X(s.x);
-  let y=Y(s.y);
-
-  if(x<-25||x>W+25||
-     y<-25||y>H+25)continue;
-
-  c.save();
-
-  c.globalAlpha=.65*
-   Math.min(1,(20-age)/5);
-
-  rect(x-4,y-2,9,4,s.color);
-  rect(x-2,y-4,5,7,s.color);
-  rect(x+5,y,3,2,s.color);
-  rect(x-7,y+2,2,2,s.color);
-
-  c.restore();
- }
-
- corpses=corpses.filter(
-  s=>anim-s.born<.65
- );
-
- for(let s of corpses){
-
-  let age=anim-s.born;
-
-  c.save();
-
-  c.globalAlpha=Math.max(
-   0,1-age/.65
-  );
-
-  c.translate(X(s.x),Y(s.y));
-
-  c.rotate(age*2.4);
-
-  let sprite;
-
-  if(s.type===0)sprite=skeleton(0);
-  if(s.type===1)sprite=ghost(0);
-  if(s.type===2)sprite=demon(0);
-  if(s.type===3)sprite=fallen(0);
-  if(s.type===4)sprite=forestBoss(0);
-
-  if(sprite){
-
-   let size=s.type===4?54:27;
-
-   c.drawImage(
-    sprite,
-    -size/2,
-    -size,
-    size,
-    size
-   );
-  }
-
-  c.restore();
- }
-}
-
 // ==========================================
 // ОБНОВЛЕНИЕ ОКРУЖЕНИЯ
 // ==========================================
 
-world=function(){
+function drawWorldOverlay(){
 
- oldWorld();
-
- let dx=p.x-lastPlayerX;
- let dy=p.y-lastPlayerY;
-
- moving=Math.abs(dx)+Math.abs(dy)>.015;
-
- if(dx>.015)facing=1;
- if(dx<-.015)facing=-1;
-
- lastPlayerX=p.x;
- lastPlayerY=p.y;
+ AnimationState.updateMovement();
 
  // Процедурные декорации
 
@@ -1159,7 +1064,7 @@ world=function(){
   }
  }
 
- drawDeaths();
+ AnimationState.drawDeaths();
 
  // Парящий пепел
 
@@ -1197,82 +1102,13 @@ world=function(){
 // АНИМАЦИЯ АТАКИ
 // ==========================================
 
-shoot=function(target,fire=false){
-
- oldShoot(target,fire);
-
- attackTimer=anim+.16;
-
- if(target){
-  facing=target.x>=p.x?1:-1;
+GraphicsPacks.register("dark-pixel", {
+ actor:drawActor, world:drawWorldOverlay,
+ deathSprite(type){
+  return [skeleton,ghost,demon,fallen,forestBoss][type]?.(0)||EnemyTypes.get(type)?.sprite?.(0,false);
  }
-};
-
-// ==========================================
-// УНИЧТОЖЕНИЕ ПРОТИВНИКА
-// ==========================================
-
-hit=function(enemy,damage){
-
- let wasAlive=!enemy.dead;
-
- oldHit(enemy,damage);
-
- if(wasAlive&&enemy.dead){
-
-  corpses.push({
-   x:enemy.x,
-   y:enemy.y,
-   type:enemy.type,
-   born:anim
-  });
-
-  if(enemy.type!==1){
-
-   stains.push({
-    x:enemy.x,
-    y:enemy.y,
-    color:enemy.type===0?
-     "#665949":"#681f2c",
-    born:anim
-   });
-  }
-
-  if(corpses.length>24){
-   corpses.shift();
-  }
-
-  if(stains.length>80){
-   stains.shift();
-  }
-
-  if(enemy.big&&
-   window.gameSettings?.shake!==false&&
-   typeof screenShake!=="undefined"){
-
-   screenShake=7;
-  }
- }
-};
-
-// ==========================================
-// ОЧИСТКА ПРИ НОВОМ ЗАБЕГЕ
-// ==========================================
-
-start=function(){
-
- corpses=[];
- stains=[];
-
- attackTimer=0;
-
- facing=1;
-
- lastPlayerX=0;
- lastPlayerY=0;
-
- oldStart();
-};
+});
+GraphicsPacks.select("dark-pixel");
 
 // ==========================================
 // ПРОВЕРКА ЗАГРУЗКИ ГРАФИКИ

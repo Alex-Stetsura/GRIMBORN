@@ -355,8 +355,9 @@ function getChunk(x,y,area,quality){
  const id=
  x+":"+y+":"+area+":"+quality;
 
- if(cache.has(id))
-  return cache.get(id);
+ if(cache.has(id)){
+  const tile=cache.get(id);cache.delete(id);cache.set(id,tile);return tile;
+ }
 
  const tile=createChunk(
   x,y,area,quality
