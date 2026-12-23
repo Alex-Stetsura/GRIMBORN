@@ -133,8 +133,7 @@ let dt=Math.min(.045,(now-last)/1000);
 last=now;
 
 const speedFactor=save.clock?2:1;
-if(state==="play"||state==="menu")anim+=dt*speedFactor;
-update(dt*speedFactor);
+if(state==="intro"){anim+=dt;updateRunIntroduction(dt);}else{if(state==="play"||state==="menu")anim+=dt*speedFactor;update(dt*speedFactor);}
 refreshAtlas(now);
 
 if(state==="play"){

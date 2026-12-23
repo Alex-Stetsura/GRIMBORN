@@ -19,6 +19,7 @@ const GraphicsPacks = (() => {
   select(id) { if(!packs.has(id)) throw Error('Unknown graphics pack: '+id); active = packs.get(id); },
   actor(...args) { return active?.actor ? active.actor(...args) : drawBaseActor(...args); },
   world() { active?.world?.(); },
+  heroSprite(...args) { return active?.heroSprite?.(...args); },
   deathSprite(...args) { return active?.deathSprite?.(...args); }
  });
 })();

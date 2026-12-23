@@ -6,7 +6,7 @@ for(const viewport of [[390,844],[320,568],[1280,720]]){
  assert.equal(r("state"),"lobby");assert.match(a.get("panel").innerHTML,/КОСНИСЬ, ЧТОБЫ НАЧАТЬ/);assert(a.get("panel").classList.contains("opening-mode"));
  r("enterOpening()");assert.equal(r("state"),"menu");assert(a.get("panel").classList.contains("dashboard-mode"));assert(!a.get("panel").classList.contains("opening-mode"));
  const menu=a.get("panel").innerHTML;for(const label of ["ОБЫЧНЫЙ ЗАБЕГ","ИСПЫТАНИЯ","Прокачка","Реликвии","Магазин","Бестиарий","Настройки","Пещера","Кровавая деревня"])assert(menu.includes(label));
- r("heroSelect();main();level=2;main();startNormalRun()");assert.equal(r("state"),"play");r("pause();main()");assert.equal(r("state"),"menu");
+ r("heroSelect();main();level=2;main();startNormalRun(false)");assert.equal(r("state"),"play");r("pause();main()");assert.equal(r("state"),"menu");
  assert(!a.get("panel").classList.contains("opening-mode"));
 }
 assert(fs.statSync(path.join(root,"src/lobby-art.svg")).size>1000);

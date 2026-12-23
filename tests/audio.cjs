@@ -65,3 +65,5 @@ run("soundtrack.startMenu()");assert(osc.length>menuBefore);let menuMusicLen=osc
 const click=cueShape("soundtrack.menuCue(false)"),confirm=cueShape("soundtrack.menuCue(true)");assert.notEqual(click,confirm);
 clock+=1.2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");menuBefore=osc.length;run("soundtrack.menuCue(true)");assert.equal(osc.length,menuBefore);
 console.log("Menu score, no replay on render, distinct click/confirm and SFX mute PASS");
+clock+=1.3;run("gameSettings.sfx=true;soundtrack.setEffectsEnabled(true);soundtrack.pause()");const funeralSignatures=new Set();for(const stage of ["embers","flare","rise"])funeralSignatures.add(cueShape("soundtrack.funeralCue('"+stage+"',2)"));assert.equal(funeralSignatures.size,3);
+console.log("Funeral embers, ignition, breath/rise unique audio while simulation is paused PASS");

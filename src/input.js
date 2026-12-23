@@ -41,6 +41,7 @@ dash();
 $("pause").onclick=pause;
 
 addEventListener("keydown",e=>{
+if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefault();skipRunIntroduction();return;}
 keys[e.code]=true;
 
 if(e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}

@@ -1,11 +1,12 @@
 // GRIMBORN | player
-function start(){
+function start(options={}){
+resetRunIntroduction();
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
 
 if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
 GameEvents.emit("run:beforeStart");
 resetBossGifts();resetGuardians();
-soundtrack.start("ambient");
+if(!options.cinematic)soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
 if(save.pendingSoul&&!chosenChallenge)map=Number(save.pendingSoul.map)||0;
 let h=heroes[hero];
@@ -43,10 +44,11 @@ $("portalEnter").classList.add("hidden");
 
 release();
 state="play";
-GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
+if(!options.cinematic)GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
-toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Пещера","Кровавая деревня"][map]||"Лес проклятых");
+if(!options.cinematic)toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Пещера","Кровавая деревня"][map]||"Лес проклятых");
 refreshHeroUltimateUI();
+if(options.cinematic)beginRunIntroduction();
 }
 
 function takeDamage(n,source=null){

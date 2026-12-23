@@ -811,6 +811,7 @@ lights=[];
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+drawFuneralCamp();
 drawRandomEncounter();
 drawChallengeSite();
 
@@ -921,7 +922,7 @@ drawHeroUltimateVisuals();
 
 if(p.inv>0)c.globalAlpha=.6;
 
-actor(W/2,H/2,
+if(!drawIntroductionHero())actor(W/2,H/2,
 -1,heroes[hero][5]);
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
 

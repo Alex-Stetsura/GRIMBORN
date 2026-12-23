@@ -1849,7 +1849,7 @@ function drawWorldOverlay(){
 // ==========================================
 
 GraphicsPacks.register("dark-pixel", {
- actor:drawActor, world:drawWorldOverlay,
+ actor:drawActor, world:drawWorldOverlay, heroSprite:directionalHero,
  deathSprite(type,big=false,phase=1){
   return big?detailedBossSprite(type,phase,0,0):type===7?directionalHero(3,0,0,-1):animatedEnemySprite(type,0,0);
  }
@@ -1863,32 +1863,8 @@ GraphicsPacks.select("dark-pixel");
 window.graphicsLoaded=true;
 
 console.log(
- "GRIMBORN 0.4.1 — DARK ATLAS LOADED"
+ "GRIMBORN 0.4.7 — DARK ATLAS LOADED"
 );
 
-const graphicsStatus=document.createElement("div");
-
-graphicsStatus.textContent="DARK ATLAS 0.4.1 ✓";
-
-graphicsStatus.style.cssText=`
- position:fixed;
- top:30%;
- left:50%;
- transform:translateX(-50%);
- background:#101820ee;
- color:#83ff96;
- border:2px solid #4e8757;
- padding:12px;
- font:bold 14px monospace;
- z-index:999;
- pointer-events:none;
- white-space:nowrap;
-`;
-
-document.body.appendChild(graphicsStatus);
-
-setTimeout(()=>{
- graphicsStatus.remove();
-},4000);
 
 })();

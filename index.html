@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.4.6 · test2</title>
+<title>GRIMBORN 0.4.7 · test2</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -256,6 +256,16 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 .report-synergy small{display:block;color:#a7a0b0;font-size:10px;margin-top:3px}
 .report-synergy strong{white-space:nowrap;color:#d9b36b;font-size:11px}
 @media(min-width:650px){#panel:has(.run-report){width:min(650px,100%)}}
+/* Pogrebalny ogon — short non-blocking opening scene before the run clock. */
+body.intro-active #hud,body.intro-active #dash,body.intro-active #pause,body.intro-active #ultimate,body.intro-active #toast{visibility:hidden}
+#runIntro{position:fixed;inset:0;z-index:4;pointer-events:none;text-align:center;color:#e8cda2}
+.intro-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,transparent 34%,#05060cc9 99%);animation:intro-fade 3.6s ease-out both}
+.intro-text{position:absolute;bottom:15%;left:10px;right:10px;padding:12px;background:linear-gradient(90deg,transparent,#090b13b8,transparent);text-shadow:0 2px 6px #000;animation:panel-in .6s ease-out both}
+#introTitle{font:bold clamp(18px,5.3vw,34px) Georgia,serif;letter-spacing:.09em;color:#e7c68c}#introSubtitle{display:block;color:#a89c95;font-size:10px;letter-spacing:.11em;margin:8px 0}
+#introLine{font:italic 14px Georgia,serif;color:#f1ddba;margin:9px 0}
+#runIntro>button{position:absolute;right:14px;bottom:max(15px,env(safe-area-inset-bottom));pointer-events:auto;font-size:10px;background:#12151ea0;padding:10px 13px;min-height:44px}
+@keyframes intro-fade{0%{opacity:1}90%{opacity:.55}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.intro-vignette,.intro-text{animation:none}}
 </style>
 </head>
 <body>
@@ -275,46 +285,48 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 <button id="pause">Ⅱ</button>
 <div id="skills"></div>
 <div id="toast" class="hidden"></div>
+<div id="runIntro" class="hidden"><div class="intro-vignette"></div><div class="intro-text"><div id="introTitle"></div><small id="introSubtitle"></small><p id="introLine"></p></div><button onclick="skipRunIntroduction()" aria-label="Пропустить вступление">ПРОПУСТИТЬ ›</button></div>
 
 <div id="menu">
 <div id="panel"></div>
 </div>
 
 
-<script src="src/state.js?v=test2-13"></script>
-<script src="src/events.js?v=test2-13"></script>
-<script src="src/run-analytics.js?v=test2-13"></script>
-<script src="src/performance.js?v=test2-13"></script>
-<script src="src/audio.js?v=test2-13"></script>
-<script src="src/location-geometry.js?v=test2-13"></script>
-<script src="src/enemy-config.js?v=test2-13"></script>
-<script src="src/bosses.js?v=test2-13"></script>
-<script src="src/enemies.js?v=test2-13"></script>
-<script src="src/combat.js?v=test2-13"></script>
-<script src="src/weapons.js?v=test2-13"></script>
-<script src="src/cursed-gifts.js?v=test2-13"></script>
-<script src="src/encounter-rules.js?v=test2-13"></script>
-<script src="src/random-encounters.js?v=test2-13"></script>
-<script src="src/guardian-rules.js?v=test2-13"></script>
-<script src="src/guardians.js?v=test2-13"></script>
-<script src="src/hero-ultimates.js?v=test2-13"></script>
-<script src="src/challenges.js?v=test2-13"></script>
-<script src="src/map-enemies.js?v=test2-13"></script>
-<script src="src/player.js?v=test2-13"></script>
-<script src="src/world.js?v=test2-13"></script>
-<script src="src/ui.js?v=test2-13"></script>
-<script src="src/renderer.js?v=test2-13"></script>
-<script src="src/challenge-visuals.js?v=test2-13"></script>
-<script src="src/guardian-visuals.js?v=test2-13"></script>
-<script src="src/map-enemy-visuals.js?v=test2-13"></script>
-<script src="src/location-visuals.js?v=test2-13"></script>
-<script src="src/encounter-visuals.js?v=test2-13"></script>
-<script src="src/ultimate-visuals.js?v=test2-13"></script>
-<script src="src/animation.js?v=test2-13"></script>
-<script src="src/input.js?v=test2-13"></script>
-<script src="settings.js?v=test2-13"></script>
-<script src="graphics.js?v=test2-13"></script>
-<script src="terrain.js?v=test2-13"></script>
-<script src="src/engine.js?v=test2-13"></script>
+<script src="src/state.js?v=test2-14"></script>
+<script src="src/events.js?v=test2-14"></script>
+<script src="src/run-analytics.js?v=test2-14"></script>
+<script src="src/performance.js?v=test2-14"></script>
+<script src="src/audio.js?v=test2-14"></script>
+<script src="src/location-geometry.js?v=test2-14"></script>
+<script src="src/enemy-config.js?v=test2-14"></script>
+<script src="src/bosses.js?v=test2-14"></script>
+<script src="src/enemies.js?v=test2-14"></script>
+<script src="src/combat.js?v=test2-14"></script>
+<script src="src/weapons.js?v=test2-14"></script>
+<script src="src/cursed-gifts.js?v=test2-14"></script>
+<script src="src/encounter-rules.js?v=test2-14"></script>
+<script src="src/random-encounters.js?v=test2-14"></script>
+<script src="src/guardian-rules.js?v=test2-14"></script>
+<script src="src/guardians.js?v=test2-14"></script>
+<script src="src/hero-ultimates.js?v=test2-14"></script>
+<script src="src/challenges.js?v=test2-14"></script>
+<script src="src/map-enemies.js?v=test2-14"></script>
+<script src="src/run-intro.js?v=test2-14"></script>
+<script src="src/player.js?v=test2-14"></script>
+<script src="src/world.js?v=test2-14"></script>
+<script src="src/ui.js?v=test2-14"></script>
+<script src="src/renderer.js?v=test2-14"></script>
+<script src="src/challenge-visuals.js?v=test2-14"></script>
+<script src="src/guardian-visuals.js?v=test2-14"></script>
+<script src="src/map-enemy-visuals.js?v=test2-14"></script>
+<script src="src/location-visuals.js?v=test2-14"></script>
+<script src="src/encounter-visuals.js?v=test2-14"></script>
+<script src="src/ultimate-visuals.js?v=test2-14"></script>
+<script src="src/animation.js?v=test2-14"></script>
+<script src="src/input.js?v=test2-14"></script>
+<script src="settings.js?v=test2-14"></script>
+<script src="graphics.js?v=test2-14"></script>
+<script src="terrain.js?v=test2-14"></script>
+<script src="src/engine.js?v=test2-14"></script>
 </body>
 </html>

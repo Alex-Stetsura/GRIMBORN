@@ -50,13 +50,14 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.6 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.7 TEST2</small></span>
  </button>`);
 }
 addEventListener("keydown",event=>{if(state==="lobby"&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
 function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();}
 function main(){
  state="menu";
+ resetRunIntroduction();
  chosenChallenge=null;challengeDiscovery=null;
  Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
  resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();bossSpawnCount=0;altar=null;
@@ -77,7 +78,7 @@ function main(){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.6 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.7 TEST2</small></footer>
  </div>`);
 }
 function unlockAshlands(){
@@ -533,7 +534,7 @@ ${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
 ${!win&&save.pendingSoul?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Начни забег, чтобы вернуться к месту гибели и забрать его.</p>`:""}
 ${reportPlayer?`<div class="report-result-mini"><div><span>Нанесено</span><b>${RunReportUI.number(reportPlayer.damage)} HP</b></div><div><span>Получено</span><b>${RunReportUI.number(reportPlayer.incoming)} HP</b></div></div><button class="full report-open" onclick="showRunAnalytics()">✧ РАЗБОР ЗАБЕГА · ГРАФИКИ И БОССЫ</button>`:""}
-<button class="full start" onclick="start()">
+<button class="full start" onclick="start({cinematic:true})">
 ЕЩЁ РАЗ
 </button>
 <button class="full" onclick="main()">В МЕНЮ</button>

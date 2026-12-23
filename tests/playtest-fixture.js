@@ -19,6 +19,7 @@ if(window.__qaStore instanceof Map){
    p.ultimateCharge=HERO_ULTIMATE_KILLS-1;spawn();const last=enemies.at(-1);Object.assign(last,{x:p.x+10,y:p.y,hp:1,max:1});hit(last,10,"normal");refreshHeroUltimateUI();
    toast("УЛЬТА ГОТОВА · "+heroUltimateDef().name+" · нажми круглую кнопку");
   },
+  introDemo(id){this.run(id);start({cinematic:true});},
   reportDemo(id){this.run(id);p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;p.crit=0;
    // Isolated QA: real combat hooks generate the report; no fabricated ledger values.
    for(let i=0;i<4;i++){time=30+i*65;RunAnalytics.sample("solo",time,p.hp,p.max,hero);spawn();const e=enemies.at(-1);Object.assign(e,{x:p.x+25,y:p.y,hp:180,max:180});
@@ -27,7 +28,7 @@ if(window.__qaStore instanceof Map){
    if(state==="play")finish(false);showRunAnalytics("damage");},
   trialJudge(id){this.scene(id,sceneArea,2);save.challengeUnlocked=false;initializeChallenge(p);p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;const q=challengeDiscovery;Object.assign(p,LocationGeometry.free(map,q.x-40,q.y,12));challengeUpdate();toast("СУДЬЯ ОБЕТОВ · проверочная сцена");},
   trialUnlock(id){this.trialJudge(id);const e=challengeDiscovery.enemy;if(e)hit(e,1e9,"normal");main();openChallenges();},
-  trialPreview(id,challenge){this.run(id);save.challengeUnlocked=true;main();openChallenges();trialBegin(challenge);p.need=1e8;spawnCD=99999;nextBoss=99999;if(challenge==="dash")p.challenge.dashes=99;toast(challenge==="dash"?"99/100 · нажми РЫВОК":"ИСПЫТАНИЕ · "+ChallengeDefinitions[challenge].title);},
+  trialPreview(id,challenge){this.run(id);save.challengeUnlocked=true;main();openChallenges();trialBegin(challenge,false);p.need=1e8;spawnCD=99999;nextBoss=99999;if(challenge==="dash")p.challenge.dashes=99;toast(challenge==="dash"?"99/100 · нажми РЫВОК":"ИСПЫТАНИЕ · "+ChallengeDefinitions[challenge].title);},
   trialVictory(id,challenge){this.trialPreview(id,challenge);if(challenge==="dash"){p.dash=0;dash();}if(challenge==="solo"){for(let i=0;i<9;i++){spawn(true);hit(boss,1e9);}}time=1800;nextBoss=1800;spawnFinalGuardian();if(guardianRun.enemy){hit(guardianRun.enemy,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},

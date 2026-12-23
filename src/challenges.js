@@ -8,11 +8,11 @@ save.challengeUnlocked=save.challengeUnlocked===true;
 save.challengeHeroes=Object.fromEntries(Object.values(ChallengeDefinitions).map(d=>[d.hero,save.challengeHeroes?.[d.hero]===true]));
 let chosenChallenge=null,challengeDiscovery=null;
 function challengeAvailable(id){return save.challengeUnlocked&&Object.hasOwn(ChallengeDefinitions,id);}
-function trialBegin(id){
+function trialBegin(id,cinematic=true){
  if(state!=="challenges"||!challengeAvailable(id))return false;
- chosenChallenge=id;level=Math.max(1,level);start();return true;
+ chosenChallenge=id;level=Math.max(1,level);start({cinematic});return true;
 }
-function startNormalRun(){chosenChallenge=null;start();}
+function startNormalRun(cinematic=true){chosenChallenge=null;start({cinematic});}
 function openChallenges(){
  if(!["menu","challenges"].includes(state))return;
  state="challenges";

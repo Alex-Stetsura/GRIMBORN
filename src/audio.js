@@ -569,6 +569,13 @@ const soundtrack = (() => {
   if(enabled){schedule();if(mode!=="boss")planTransition();}else silenceMusic();
   if(!effectsEnabled)silenceEffects();
  }
+ function funeralCue(stage,area){
+  syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
+  const now=ctx.currentTime;effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(.85,now,.018);
+  if(stage==="embers"){hiss(now,.18,460+area*150,.32,"lowpass",true);sweep(now,72,48,"sine",.11,.36,550,true);}
+  if(stage==="flare"){hiss(now,.24,1000+area*350,.46,"bandpass",true);sweep(now,105,260+area*60,"triangle",.13,.40,1250,true);}
+  if(stage==="rise"){hiss(now,.15,2600,.36,"bandpass",true);sweep(now+.05,130,285,"sine",.15,.42,1100,true);sweep(now+.18,390+area*40,185,"triangle",.075,.25,1800,true);}
+ }
  function startMenu(){if(playing&&mode==="menu")return;start("menu");}
  function menuCue(primary=false){
   syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
@@ -584,6 +591,6 @@ const soundtrack = (() => {
  function setEnabled(v){enabled=!!v;if(!enabled)silenceMusic();else if(playing){init();unmuteMusic();}}
  function setEffectsEnabled(v){effectsEnabled=!!v;resetScene();if(!effectsEnabled)silenceEffects();else if(playing){init();unmuteEffects();}}
  function setVolume(v){v=Number(v);if(!Number.isFinite(v))return;volume=Math.max(0,Math.min(1,v));if(ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}
- return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene,startMenu,menuCue};
+ return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene,startMenu,menuCue,funeralCue};
 })();
 window.soundtrack=soundtrack;
