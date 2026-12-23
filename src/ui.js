@@ -87,7 +87,7 @@ panel(`
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
  </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.1 · TEST2</div>
+ <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.3 · TEST2</div>
 </div>
 `);
 }
@@ -157,6 +157,7 @@ function atlasRecordPosition(){
 function atlasMarkers(active){
  const points=[];
  if(active){
+  const rare=encounterEventMarker();if(rare)points.push(rare);
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
@@ -512,6 +513,7 @@ panel(`
 
 function finish(win){
 if(state==="over")return;
+cancelEncounterOnFinish();
 soundtrack.pause();
 
 state="over";
@@ -609,7 +611,7 @@ content=`
 <div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
-<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}`;
+<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${encounterArsenal()}`;
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
@@ -640,7 +642,7 @@ function pauseGraphics(value){
 }
 
 function resume(){
-if(state==="curse"&&pendingBossSoul)return;
+if(state==="curse"&&pendingBossSoul||state==="encounter"&&randomEncounter?.phase==="offer")return;
 Atlas.full=false;
 soundtrack.resume();
 state="play";

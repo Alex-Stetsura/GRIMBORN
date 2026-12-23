@@ -221,3 +221,15 @@ The rest of the systems continue to share the same simulation loop. The
 balance driver supports `BALANCE_GIFTS=accept` for optional gift-seeking tests;
 default declines gifts to compare base balance fairly. Huntress progression
 keeps the legacy ranger ranks and formulas while exposing unique branch names.
+
+## 0.4.2 test2 — rare encounters
+
+`random-encounters.js` owns the one-shot per-run probability (3%), the 20-entry immutable registry, event-local NPC and enemy lifecycles, objective progress, choices and validated rewards. It consumes no combat RNG in browsers (Web Crypto, independent from combat RNG) and adds no timers or second game loop. Event buffs are evaluated at damage/XP application, never by multiplying/dividing the same permanent stat on expiry. Event-assigned enemies are identified by encounter ID, and XP/level/cursed-gift menus keep priority. All event state is reset at new-run start. Objective markers are available only in the bought pause map.
+
+`encounter-visuals.js` renders separate pixel props and NPCs, quest markers, motion, arena borders and elite telegraphs. The normal game uses one event roll; the isolated playtest stand can force any of the twenty events. The base balance driver deliberately disables rare encounters, so earlier calibration remains comparable.
+
+## 0.4.3 — design for solo and future cooperative gameplay
+
+New mechanics should have an authority-owned simulation step, deterministic world/configuration inputs and explicit entity ownership rather than browser-only timers or input side effects. Keep visual/audio cues as consumers of gameplay state and events; authoritative rewards and damage must be idempotent. Local input and UI may differ between solo and coop (e.g. upgrades cannot pause other participants in a future room). Preserve solo mode and existing saves.
+
+`encounter-rules.js` is a pure, portable rules contract: a host can supply difficulty, stable party size and participant snapshots. Its profile scales count, elite HP, active cap and objective HP; hazard targets are stable-ordered by participant ID. The current solo adapter uses only one hero; no multiplayer connection, shared reward dispatch or replication is claimed. The event warning uses simulation clock and a locked world-space circle; it hits at most once and respects ordinary damage rules. Party sizes 1–4 and one-hit/dodge behavior are tested. Future authoritative multiplayer must bind participant damage to the correct owner, implement shared objective state, vote/dialogue policy and team reward distribution.

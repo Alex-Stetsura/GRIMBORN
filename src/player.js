@@ -31,7 +31,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 applyClassRanks(p);
 initializeRegisteredWeapons(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
-time=0;gold=0;kills=0;
+time=0;gold=0;kills=0;resetRandomEncounter();
 soulCache=save.pendingSoul?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
@@ -45,7 +45,7 @@ $("ultimate").classList.toggle("hidden",!save.morbius);
 }
 
 function takeDamage(n,source=null){
-if(p.inv>0)return;
+if(p.inv>0||encounterSafeZone())return;
 if(p.wardRank>0&&p.wardCD<=0){
  p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
@@ -57,7 +57,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
  screenShake=Math.min(5,1+n*.08);
 }
 
-n*=p.curseIncoming||1;
+n*=(p.curseIncoming||1)*encounterModifier("incoming");
 p.hp-=n*(1-p.armor);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
 const enemy=source?.type!==undefined?source:null;
@@ -116,6 +116,7 @@ particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 
 p.x+=dx*p.speed*dt;
 p.y+=dy*p.speed*dt;
+boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
 

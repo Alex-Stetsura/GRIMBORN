@@ -1,0 +1,242 @@
+// GRIMBORN | rare run-local encounters. One 3% roll at start, never per frame.
+const RANDOM_ENCOUNTER_CHANCE=.03;
+const RandomEncounterDefs=Object.freeze([
+ {id:"refugees",name:"Лагерь беженцев",icon:"⚑",color:"#c8ae77",art:"camp",mode:"defend",duration:52,count:20,hp:145,desc:"Отрази несколько волн с разных сторон. Враги ломятся к беженцам. Береги здоровье лагеря.",reward:"5 золота и 25 XP",gold:5,xp:25},
+ {id:"knight",name:"Раненый рыцарь",icon:"⛨",color:"#9eb1c8",art:"knight",mode:"defend",duration:40,count:12,hp:88,desc:"Отбей нападение на раненого рыцаря.",reward:"4 золота и −25% входящего урона на 90 с",gold:4,perk:"armor"},
+ {id:"child",name:"Заблудший ребёнок",icon:"✦",color:"#d4b68f",art:"child",mode:"escort",duration:52,count:14,hp:92,desc:"Держись рядом, пока ребёнок идёт к укрытию. Отбивай атакующих.",reward:"8 золота и 25 XP",gold:8,xp:25},
+ {id:"chapel",name:"Осада часовни",icon:"†",color:"#e6c997",art:"chapel",mode:"siege",duration:30,count:24,hp:145,desc:"Удержи двери часовни 30 секунд. Нападающие постоянно прибывают.",reward:"12 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)",gold:12,perk:"weapon"},
+ {id:"merchant",name:"Проклятый купец",icon:"⚖",color:"#c492bd",art:"merchant",mode:"choice",desc:"Купец отдаст случайное благословение за 3 золота.",reward:"Случайное благословение на 90 с и 5 золота",gold:5,perk:"blessing",cost:3},
+ {id:"prisoner",name:"Пленный некромант",icon:"⛓",color:"#a698ce",art:"prisoner",mode:"choice",desc:"Снять оковы или уничтожить пленника? Он явно знает запретные тайны.",reward:"Освободить: +20% опыта на 120 с и 5 золота. Изгнать: 8 золота после победы над духами.",gold:5,perk:"wisdom"},
+ {id:"wagon",name:"Горящий обоз",icon:"✺",color:"#f39055",art:"wagon",mode:"collect",duration:30,count:12,desc:"Собери три ящика припасов до того, как пламя поглотит обоз. Удерживайся у каждого ящика 1,3 с.",reward:"9 золота и +25 к максимуму HP с восстановлением 25 HP",gold:9,perk:"health"},
+ {id:"altar",name:"Чёрный алтарь",icon:"◈",color:"#b681d9",art:"altar",mode:"choice",desc:"Отдай 20% максимума HP (останется не менее 1 HP), чтобы получить силу.",reward:"5 золота и +35% урона на 120 с",gold:5,perk:"fury"},
+ {id:"smith",name:"Странствующий кузнец",icon:"⚒",color:"#e3a771",art:"smith",mode:"choice",desc:"Кузнец предлагает закалить твоё оружие в огне.",reward:"4 золота и случайное улучшение основного оружия до конца забега",gold:4,perk:"forge"},
+ {id:"hunt",name:"Охота на чудовище",icon:"☠",color:"#d97c69",art:"tracks",mode:"hunt",duration:65,count:7,desc:"Победи элитное чудовище и его свиту. Уклоняйся от отмеченных атак.",reward:"12 золота и 35 XP",gold:12,xp:35},
+ {id:"grave",name:"Могила без имени",icon:"♰",color:"#adc4bd",art:"grave",mode:"choice",desc:"Прикоснись к надгробию: духи могут напасть, а могут благословить тебя.",reward:"6 золота и благословение на 90 с, после изгнания духов — дополнительно 20 XP",gold:6,perk:"blessing"},
+ {id:"rain",name:"Кровавый дождь",icon:"✥",color:"#c75566",art:"rain",mode:"rain",duration:45,count:34,desc:"Переживи 45 секунд. Усиленные мобы атакуют волнами; кровавые удары отмечаются красными кругами. Уходи из них!",reward:"10 золота и 40 XP сверху",gold:10,xp:40},
+ {id:"seal",name:"Разорванная печать",icon:"✧",color:"#8cbbdc",art:"seal",mode:"collect",duration:38,count:16,desc:"Закрой три руны под натиском тварей: удерживайся возле каждой 1,3 с.",reward:"10 золота и +20% урона на 90 с",gold:10,perk:"furySmall"},
+ {id:"eater",name:"Пожиратель душ",icon:"◇",color:"#6bd2c8",art:"soul",mode:"eater",duration:55,count:6,desc:"Существо крадёт кристаллы опыта. Убей пожирателя и его охрану, верни добычу.",reward:"8 золота, украденный XP и ещё 30 XP",gold:8,xp:30},
+ {id:"saint",name:"Ложный святой",icon:"☩",color:"#d1ae80",art:"saint",mode:"hunt",duration:65,count:8,desc:"Прими помощь святого. Его личина спадёт: сразись с мини-боссом и его культистами.",reward:"15 золота и случайное усиление оружия",gold:15,perk:"weapon"},
+ {id:"relic",name:"Проклятая реликвия",icon:"◆",color:"#b99ae1",art:"relic",mode:"choice",desc:"Взять проклятую реликвию? Эффект известен заранее.",reward:"7 золота, +30% урона и +12% входящего урона до конца забега",gold:7,perk:"relic"},
+ {id:"well",name:"Колодец забвения",icon:"◎",color:"#82a9c5",art:"well",mode:"choice",desc:"Обменяй один ранг выбранной пассивки на случайную другую. Эволюции не будут разрушены.",reward:"6 золота и новый ранг пассивки; если нечего обменивать — бесплатное усиление",gold:6,perk:"well"},
+ {id:"fire",name:"Последний костёр",icon:"♨",color:"#efad68",art:"fire",mode:"rest",duration:15,count:0,desc:"Останься у костра 15 секунд. В круге ты защищён и постепенно лечишься.",reward:"6 золота, +15% максимума HP к окончанию отдыха и восстановление",gold:6,perk:"rest"},
+ {id:"caravan",name:"Караван мертвецов",icon:"▣",color:"#b39871",art:"caravan",mode:"caravan",duration:52,count:14,desc:"Перехвати движущийся караван, уничтожь охрану и коснись сундука.",reward:"15 золота и 30 XP",gold:15,xp:30},
+ {id:"dungeon",name:"Зов подземелья",icon:"◉",color:"#c085e2",art:"portal",mode:"arena",duration:72,count:18,desc:"Войди через портал в замкнутую арену и уничтожь три волны врагов, входящих с разных сторон.",reward:"18 золота и случайное усиление оружия",gold:18,perk:"weapon"}
+].map(Object.freeze));
+let randomEncounter=null, encounterPlan=null, encounterSerial=0, encounterBuffs=[], encounterFlight=null;
+// Solo adapter boundary: the future authoritative host provides the same
+// participant snapshot/target contract, party size and applies damage/rewards.
+// The current client has one local hero; this does not implement networking.
+function encounterParticipants(){return [{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
+function encounterProfile(e,baseCount=e.def.count??0){return EncounterRules.profile({mode:e.mode??e.def.mode,id:e.def.id,baseCount,difficulty:level,partySize:encounterParticipants().filter(q=>q.alive).length});}
+function encounterRandom(){
+ const a=new Uint32Array(1);
+ if(globalThis.crypto?.getRandomValues){globalThis.crypto.getRandomValues(a);return a[0]/4294967296;}
+ return Math.random();
+}
+function rollEncounterPlan(rng=encounterRandom){
+ if(rng()>=RANDOM_ENCOUNTER_CHANCE)return null;
+ return {index:Math.min(RandomEncounterDefs.length-1,Math.floor(rng()*RandomEncounterDefs.length)),at:75+Math.floor(rng()*1320)};
+}
+function resetRandomEncounter(){randomEncounter=null;encounterFlight=null;encounterBuffs=[];encounterPlan=rollEncounterPlan();}
+function encounterActive(){return randomEncounter?.phase==="active";}
+function encounterModifier(type){let n=1;for(const b of encounterBuffs){if(b.type===type&&time<b.until)n*=b.factor;}return n;}
+function encounterBuff(type,factor,seconds,label){encounterBuffs.push({type,factor,until:time+seconds,label});}
+function encounterPick(list){return list[Math.floor(encounterRandom()*list.length)];}
+function placeRandomEncounter(index,x,y){
+ const def=RandomEncounterDefs[index];if(!def)return false;
+ randomEncounter={id:++encounterSerial,index,def,x,y,phase:"waiting",born:time,near:false,targets:[],points:[],hp:def.hp||100,maxHp:def.hp||100,spawned:0,defeated:0,stolen:0,hazards:[],hazardSerial:0};
+ encounterPlan=null;return true;
+}
+function forceRandomEncounter(index){return placeRandomEncounter(index,p.x+58,p.y);}
+function encounterEventMarker(){const e=randomEncounter;return e&&["waiting","active","offer"].includes(e.phase)?{x:e.x,y:e.y,color:e.def.color,symbol:"?",name:e.def.name,track:true}:null;}
+function encounterOffer(e){
+ if(state!=="play"||e.phase!=="waiting")return;
+ e.phase="offer";state="encounter";release();soundtrack.pause();
+ let options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ПРИНЯТЬ ИСПЫТАНИЕ</button>';
+ if(e.def.id==="prisoner")options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;free&quot;)">ОСВОБОДИТЬ</button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;banish&quot;)">ИЗГНАТЬ</button>';
+ if(e.def.id==="merchant"&&gold<3)options='<p>Недостаточно золота: нужно 3.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
+ if(e.def.id==="altar"&&p.hp<=p.max*.20)options='<p>Недостаточно здоровья для жертвы.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
+ if(e.def.id==="well"){
+  const choices=encounterWellChoices();
+  if(choices.length)options=choices.map(d=>'<button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;well:'+d.id+'&quot;)">ОБМЕНЯТЬ: '+d.name+'</button>').join("");
+ }
+ const preview=encounterProfile(e),threat=preview.count>0?'<p class="gold">Угроза: до '+preview.count+' нападающих · '+e.def.duration+' с</p>':"";
+ panel('<div class="curse-card" style="--soul-color:'+e.def.color+'"><div class="curse-sigil">'+e.def.icon+'</div><div class="eyebrow">РЕДКОЕ СОБЫТИЕ</div><h2>'+e.def.name+'</h2><p>'+e.def.desc+'</p>'+threat+'<div class="curse-good"><b>НАГРАДА</b><span>'+e.def.reward+'</span></div>'+options+'<button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;decline&quot;)">ПРОЙТИ МИМО</button></div>');
+}
+function encounterWellChoices(){
+ const d=runPassiveDefinitions;
+ return d.filter(o=>p[o.id]>0&&!Object.values(weaponSynergies).some(s=>s.passive===o.id&&p[s.flag]&&p[o.id]<=s.rank)&&d.some(t=>t.id!==o.id&&p[t.id]<t.max));
+}
+function encounterUpgradeWeapon(){
+ const builtins=[["fire",5],["bolt",6],["blades",7],["spear",5],["poison",5],["ice",5],["gust",5],["dragon",5]];
+ if(hero!==0)builtins.push(["multi",6]);
+ for(const [id,d] of weaponDefinitions)if(!builtins.some(a=>a[0]===id))builtins.push([id,d.maxLevel??5]);
+ const pool=builtins.filter(([id,max])=>(p[id]||0)<max),owned=pool.filter(([id])=>p[id]>0);
+ if(!pool.length){p.damage*=1.20;return "Урон +20%";}
+ const [id]=encounterPick(owned.length?owned:pool);p[id]=(p[id]||0)+1;
+ const opt=getRunUpgradeOptions().find(o=>o[4]?.id===id);
+ return (opt?.[0]||({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Копьё",poison:"Яд",ice:"Лёд",gust:"Ветер",dragon:"Дракон"}[id])||weaponDefinitions.get(id)?.upgrade?.name||id)+" +1 ур.";
+}
+function encounterBlessing(){const a=encounterPick([["damage",1.25,"Урон +25%"],["incoming",.75,"Входящий урон −25%"],["xp",1.30,"Опыт +30%"]]);encounterBuff(a[0],a[1],90,a[2]);return a[2]+" · 90 с";}
+function randomEncounterReward(e){
+ if(e.rewarded)return false;e.rewarded=true;
+ const def=e.def;let bonus="",amount=e.goldOverride??def.gold,extraXP=(def.xp||0)+(e.extraXP||0)+e.stolen;
+ gold+=amount; p.xp+=extraXP;
+ switch(e.perkOverride??def.perk){
+  case "armor":encounterBuff("incoming",.75,90,"Доспех рыцаря");bonus="Броня · 90 с";break;
+  case "blessing":bonus=encounterBlessing();break;
+  case "wisdom":encounterBuff("xp",1.20,120,"Знание некроманта");bonus="+20% XP · 120 с";break;
+  case "health":p.max+=25;p.hp=Math.min(p.max,p.hp+25);bonus="+25 максимум HP";break;
+  case "fury":encounterBuff("damage",1.35,120,"Чёрная сила");bonus="+35% урона · 120 с";break;
+  case "furySmall":encounterBuff("damage",1.20,90,"Сила печати");bonus="+20% урона · 90 с";break;
+  case "forge":{const a=encounterPick([["Урон +18%",()=>p.damage*=1.18],["Атака быстрее на 12%",()=>p.rate*=.88],["Критический урон +0.3×",()=>p.critPower+=.3]]);a[1]();bonus=a[0];break;}
+  case "weapon":bonus=encounterUpgradeWeapon();break;
+  case "relic":p.damage*=1.30;p.curseIncoming=(p.curseIncoming||1)*1.12;bonus="+30% урона, +12% входящего";break;
+  case "well":{const from=runPassiveDefinitions.find(d=>d.id===e.swap);const pool=runPassiveDefinitions.filter(d=>d.id!==from?.id&&p[d.id]<d.max);if(pool.length){const to=encounterPick(pool);if(from)p[from.id]--;p[to.id]++;bonus=to.name+" +1 ур.";}else{p.damage*=1.10;bonus="Урон +10%";}break;}
+  case "rest":p.max*=1.15;p.hp=Math.min(p.max,p.hp+p.max*.15);bonus="+15% максимум HP";break;
+ }
+ return {amount,extraXP,bonus};
+}
+function finishRandomEncounter(success){
+ const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase))return false;
+ e.phase=success?"done":"failed";e.ended=time;
+ for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);
+ if(!success){if(e.stolen>0){gems.push({x:e.x,y:e.y,value:e.stolen});e.stolen=0;}toast("СОБЫТИЕ НЕ ПРОЙДЕНО · "+e.def.name);return false;}
+ const r=randomEncounterReward(e);e.result=r;
+ if(["camp","knight","child","merchant","prisoner","smith","saint"].includes(e.def.art))encounterFlight={x:e.x,y:e.y,art:e.def.art,color:e.def.color,until:time+3,born:time};
+ particle(e.x,e.y,e.def.color,20);soundtrack.playSfx("dawnWard",false);
+ toast("✦ "+e.def.name+" · +"+r.amount+" золота"+(r.extraXP?" · +"+r.extraXP+" XP":"")+(r.bonus?" · "+r.bonus:""));
+ return true;
+}
+function resolveRandomEncounter(id,answer){
+ const e=randomEncounter;if(state!=="encounter"||e?.id!==id||e.phase!=="offer")return false;
+ const def=e.def;
+ if(answer==="later"){e.phase="waiting";e.retryAt=time+5;resume();return true;}
+ if(answer==="decline"){e.phase="declined";toast("ВСТРЕЧА ОСТАВЛЕНА");resume();return true;}
+ if(def.id==="merchant"&&gold<3||def.id==="altar"&&p.hp<=p.max*.20)return false;
+ if(def.id==="prisoner"&&!["free","banish"].includes(answer))return false;
+ if(def.id==="well"){
+  const choices=encounterWellChoices();
+  if(choices.length&&!choices.some(d=>answer==="well:"+d.id))return false;
+  e.swap=answer.startsWith("well:")?answer.slice(5):null;
+ }else if(def.id!=="prisoner"&&answer!=="accept")return false;
+ e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
+ if(def.id==="merchant")gold-=3;
+ if(def.id==="altar")p.hp=Math.max(1,p.hp-p.max*.20);
+ if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=8;e.perkOverride="none";}
+ if(def.id==="grave"&&encounterRandom()<.50){e.mode="hunt";e.count=12;e.extraXP=20;}
+ if(def.id==="well"&&e.swap&&!encounterWellChoices().some(d=>d.id===e.swap)){e.phase="offer";return false;}
+ if(e.mode==="choice"){finishRandomEncounter(true);resume();return true;}
+ e.profile=encounterProfile(e,e.count??def.count??0);e.count=e.profile.count;
+ e.maxHp*=e.profile.objectiveHP;e.hp=e.maxHp;e.nextHazard=time+2.2;
+ if(e.mode==="rain")e.spawnAt=time+.25;
+ if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({x:e.x+Math.cos(a)*e.profile.collectRadius,y:e.y+Math.sin(a)*e.profile.collectRadius,done:false,hold:0});}
+ if(e.mode==="escort"){e.destination={x:e.x+210,y:e.y-110};}
+ if(e.mode==="caravan"){e.destination={x:e.x+170,y:e.y+65};}
+ if(e.mode==="arena"){p.x=e.x;p.y=e.y;e.arenaRadius=132;clearProjectiles();}
+ resume();return true;
+}
+function spawnEncounterMob(e,type,elite=false){
+ if(enemies.length>=150||e.targets.filter(m=>!m.dead).length>=e.profile.maxActive)return false;
+ const def=EnemyTypes.get(type),values=def.stats(time),bp=balanceProfile(),a=(e.spawned+1)*2.399963;
+ const origin=e.mode==="hunt"?{x:e.x+62,y:e.y-28}:e;
+ const radius=elite?38:e.mode==="arena"?106:86+(e.spawned%3)*16;
+ const hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat()*(elite?e.profile.eliteHp:e.profile.mobHp);
+ const mob={x:origin.x+Math.cos(a)*radius,y:origin.y+Math.sin(a)*radius,hp,max:hp,type,speed:enemyMovementSpeed(type,false,values),damage:values[2]*diff[level][2]*bp.damageStart*(elite?e.profile.eliteDamage:e.profile.mobDamage),hit:0,bladeCD:0,dead:false,big:false,attack:0,warn:0,attackAnim:0,shootCD:1.6,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:(mobFlankSerial++)%8,encounterId:e.id,encounterElite:elite,encounterXp:e.mode==="rain"?2:1,encounterRaid:e.spawned%3!==2};
+ def.init?.(mob,{big:false,time,level,map});enemies.push(mob);e.targets.push(mob);e.spawned++;GameEvents.emit("enemy:spawn",mob);return true;
+}
+function encounterSpawnType(e){
+ const special=e.def.id==="hunt"||e.def.id==="saint"||e.def.id==="eater";
+ if(special&&e.spawned===0)return {type:e.def.id==="eater"?1:e.def.id==="saint"?3:2,elite:true};
+ if(e.def.id==="grave"||e.def.id==="prisoner")return {type:1,elite:false};
+ // A mix of fast ghosts, resilient knights and ordinary melee. No ranged
+ // ball, no speed multiplier, no extra guardians locking the whole wave.
+ return {type:(e.spawned+e.index)%4,elite:false};
+}
+function spawnEncounterWave(e,total){
+ const amount=e.mode==="arena"?e.profile.arenaWave:e.profile.waveSize;
+ for(let j=0;j<amount&&e.spawned<total;j++){const spec=encounterSpawnType(e);if(!spawnEncounterMob(e,spec.type,spec.elite))break;}
+}
+function updateEncounterHazards(e){
+ if(e.mode!=="rain")return;
+ // A warning is fixed in world coordinates after creation, so the hero
+ // can walk or dash out. Damage uses actual hit position and normal i-frames.
+ if(time>=e.nextHazard&&time+e.profile.rainWarning<e.deadline){
+  for(const q of EncounterRules.hazardTargets(encounterParticipants())){
+   e.hazards.push({id:++e.hazardSerial,target:q.id,x:q.x,y:q.y,radius:e.profile.rainRadius,warnAt:time,strikeAt:time+e.profile.rainWarning,endAt:time+e.profile.rainWarning+.30,damage:Math.max(12,q.maxHp*e.profile.rainDamage),hit:false});
+  }
+  e.nextHazard=time+e.profile.rainGap;soundtrack.playSfx("dawnWard",false);
+ }
+ for(const h of e.hazards)if(!h.hit&&time>=h.strikeAt){h.hit=true;
+  const local=encounterParticipants().find(q=>q.id===h.target&&q.alive);
+  // Current solo adapter only; shared host will dispatch each participant's
+  // validated damage once. A strike is never applied twice.
+  if(local&&EncounterRules.inside(local,h))takeDamage(h.damage,{kind:"blood-rain",x:h.x,y:h.y});
+  particle(h.x,h.y,"#d85062",14);soundtrack.playSfx("poison",false);
+ }
+ e.hazards=e.hazards.filter(h=>time<h.endAt);
+}
+GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase==="active"&&mob.encounterId===e.id)e.defeated++;});
+function boundEncounterArena(){const e=randomEncounter;if(!encounterActive()||e.mode!=="arena")return;const dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy),r=e.arenaRadius-12;if(n>r){p.x=e.x+dx/n*r;p.y=e.y+dy/n*r;}}
+function encounterSafeZone(){const e=randomEncounter;return encounterActive()&&e.mode==="rest"&&dist(p,e)<45;}
+function updateRandomEncounter(dt){
+ if(state!=="play"||morbiusFight)return;
+ if(encounterPlan&&time>=encounterPlan.at){const a=Math.atan2(p.dy||0,p.dx||1)+.6;let x=p.x+Math.cos(a)*120,y=p.y+Math.sin(a)*120;placeRandomEncounter(encounterPlan.index,x,y);}
+ if(!randomEncounter)return;
+ const e=randomEncounter,def=e.def,n=dist(p,e);
+ if(e.phase==="waiting"){
+  if(n<180&&!e.near){e.near=true;toast("◇ НЕОБЫЧНАЯ ВСТРЕЧА · "+def.name);}
+  if(n<28&&time>=(e.retryAt||0))encounterOffer(e);
+  return;
+ }
+ if(e.phase!=="active")return;
+ const elapsed=time-e.start,total=e.count??def.count??0;
+ if(e.mode==="rest"){
+  if(n<45){e.rest=(e.rest||0)+dt;p.hp=Math.min(p.max,p.hp+p.max*.012*dt);}else e.rest=Math.max(0,(e.rest||0)-dt);
+  if(e.rest>=15){finishRandomEncounter(true);return;}if(elapsed>45){finishRandomEncounter(false);return;}return;
+ }
+ if(e.mode==="rain"){e.x=p.x;e.y=p.y;}
+ if(e.mode==="escort"||e.mode==="caravan"){
+  const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70;
+  if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);e.x+=(e.destination.x-e.x)/d*step;e.y+=(e.destination.y-e.y)/d*step;}
+ }
+ if(e.mode==="arena"){
+  if(e.spawned<total&&e.defeated>=e.spawned&&time>=e.spawnAt){spawnEncounterWave(e,total);e.spawnAt=time+2.2;}
+ }else if(e.spawned<total&&time>=e.spawnAt){
+  const before=e.spawned;
+  spawnEncounterWave(e,total);
+  const gap=["siege","rain"].includes(e.mode)?def.duration*e.profile.waveSize/total:e.mode==="defend"?5.0:e.mode==="escort"?3.8:3.0;
+  e.spawnAt=time+(e.spawned===before?.5:gap);
+ }
+ if(["defend","siege","escort"].includes(e.mode)){
+  const pressure=e.targets.reduce((n,m)=>n+(!m.dead&&dist(m,e)<30?1:0),0);
+  e.hp-=pressure*e.profile.objectivePressure*dt;
+  if(e.hp<=0){finishRandomEncounter(false);return;}
+ }
+ updateEncounterHazards(e);
+ if(p.hp<=0){finishRandomEncounter(false);return;}
+ for(const mob of e.targets)if(!mob.dead&&mob.encounterElite&&e.mode!=="eater"){
+  if(mob.eventWarn>0){
+   mob.eventWarn=Math.max(0,mob.eventWarn-dt);
+   if(mob.eventWarn===0){const target=mob.eventImpact;if(target&&dist(p,target)<target.radius)takeDamage(mob.damage*1.35,mob);particle(target.x,target.y,e.def.color,14);mob.eventImpact=null;mob.eventAttackAt=time+3.4;}
+  }else if(time>=(mob.eventAttackAt??e.start+2)&&dist(mob,p)<145){mob.eventImpact=e.def.id==="saint"?{x:mob.x,y:mob.y,radius:58}:{x:p.x,y:p.y,radius:39};mob.eventWarn=.95;mob.attackAnim=.95;GameEvents.emit("enemy:attack",mob);}
+ }
+ if(e.mode==="eater"){
+  const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
+ }
+ if(e.mode==="collect"){for(const node of e.points){if(node.done)continue;node.hold=dist(p,node)<23?node.hold+dt:Math.max(0,node.hold-dt*1.5);if(node.hold>=e.profile.collectHold){node.done=true;particle(node.x,node.y,def.color,8);}}if(e.points.every(q=>q.done)){finishRandomEncounter(true);return;}}
+ if(e.mode==="escort"&&dist(e,e.destination)<4&&n<80){finishRandomEncounter(true);return;}
+ if(e.mode==="caravan"&&e.defeated>=total&&e.spawned>=total&&n<35){finishRandomEncounter(true);return;}
+ if(["defend","hunt","eater","arena"].includes(e.mode)&&e.defeated>=total&&e.spawned>=total){finishRandomEncounter(true);return;}
+ if(["siege","rain"].includes(e.mode)&&time>=e.deadline&&(e.mode==="rain"||n<150)){finishRandomEncounter(true);return;}
+ if(time>=e.deadline||e.mode!=="rain"&&n>420){finishRandomEncounter(false);}
+}
+function encounterStatus(){const e=randomEncounter;if(!e||e.phase!=="active")return "";const left=Math.max(0,Math.ceil(e.deadline-time));let task="";
+ if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.mode==="caravan")task=e.defeated+"/"+(e.count??e.def.count)+" · сундук";else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
+ return "◇ "+e.def.name+" · "+task;
+}
+function encounterArsenal(){const active=encounterBuffs.filter(b=>time<b.until),e=randomEncounter;const done=e?.result?'<div class="pause-build-section">РЕДКОЕ СОБЫТИЕ</div><div class="pause-build-card"><b>'+e.def.name+'</b><small>+'+e.result.amount+' золота'+(e.result.extraXP?" · +"+e.result.extraXP+" XP":"")+(e.result.bonus?" · "+e.result.bonus:"")+'</small></div>':"";return done+(active.length?'<div class="pause-build-section">БЛАГОСЛОВЕНИЯ СОБЫТИЙ</div>'+active.map(b=>'<div class="pause-build-card"><b>'+b.label+'</b><small>'+Math.ceil(b.until-time)+' с</small></div>').join(""):"");}
+
+function encounterMobGoal(mob){const e=randomEncounter;if(!encounterActive()||mob.encounterId!==e.id||!["defend","siege","escort"].includes(e.mode)||mob.type===1)return null;return !mob.encounterRaid||dist(mob,p)<28?null:e;}
+
+function cancelEncounterOnFinish(){const e=randomEncounter;if(e?.phase!=="active")return;e.phase="failed";e.ended=time;e.hazards.length=0;for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);}
