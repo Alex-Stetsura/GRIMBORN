@@ -16,15 +16,16 @@ if(time>=1800){finish(true);return;}
 updatePlayer(dt);
 atlasTravel();
 spawnCD-=dt;
-if(!morbiusFight&&spawnCD<=0&&enemies.length<(level===0?Math.min(130,Math.floor(58+time/25)):130)){
+const bp=balanceProfile();
+if(!morbiusFight&&spawnCD<=0&&enemies.length<Math.min(130,Math.floor(bp.capStart+time/bp.capRamp))){
 spawn();
-spawnCD=level===0?Math.max(.18,.83-time*.00090):Math.max(.12,.58-time*.0018);
+spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 }
 
 if(time>=nextBoss&&!boss){
 spawn(true);
 // Never pile up several overdue waves immediately after a long boss fight.
-nextBoss=level===0?time+180:nextBoss+180;
+nextBoss=time+180;
 }
 updateWeapons(dt);
 if(state!=="play")return;
@@ -46,7 +47,7 @@ g.y+=(p.y-g.y)*f;
 }
 
 if(n<11){
-p.xp+=g.value*(1+p.xpBonus);
+p.xp+=g.value*bp.xpScale*(1+p.xpBonus);
 g.used=true;
 }
 }
@@ -77,8 +78,8 @@ if(p.hp<=0){if(hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed+
 
 if(p.xp>=p.need){
 p.xp-=p.need;
-p.need=Math.floor(p.need*(level===0?1.09:1.1))+3;
-if(level===0)p.hp=Math.min(p.max,p.hp+p.max*.03);
+p.need=Math.floor(p.need*bp.xpRamp)+3;
+p.hp=Math.min(p.max,p.hp+p.max*bp.levelHeal);
 p.lv++;
 
 if(p.lv>=10)award(3);

@@ -1,6 +1,7 @@
 // GRIMBORN | animation
 const AnimationState=(()=>{
 const attackDurations=[.31,.24,.21,.27];
+let dashFX=null;
 let corpses=[],stains=[],attackTimer=0,attackStart=-1,attackDuration=.24,
     attackDX=1,attackDY=0,facing=1,direction=1,dx=1,dy=0,lastPlayerX=0,lastPlayerY=0,moving=false;
 function normalizeFacing(){
@@ -9,7 +10,31 @@ function normalizeFacing(){
  facing=dx<0?-1:1;
  direction=Math.abs(dx)>=Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);
 }
-GameEvents.on("run:beforeStart",()=>{corpses=[];stains=[];attackFX=[];attackTimer=0;attackStart=-1;attackDX=dx=1;attackDY=dy=0;facing=direction=1;lastPlayerX=0;lastPlayerY=0;moving=false;});
+GameEvents.on("run:beforeStart",()=>{dashFX=null;corpses=[];stains=[];attackFX=[];attackTimer=0;attackStart=-1;attackDX=dx=1;attackDY=dy=0;facing=direction=1;lastPlayerX=0;lastPlayerY=0;moving=false;});
+// A dash animation samples real travelled positions, never predicts or moves
+// the character. Trails are world-space and bounded even on slow devices.
+GameEvents.on("player:dash",event=>{
+ normalizeFacing();
+ const kind=Number.isInteger(event?.hero)?event.hero:hero;
+ dashFX={kind,born:anim,end:-1,active:true,dx,dy,direction,
+  points:[{x:p.x,y:p.y,born:anim,direction,frame:0}],lastX:p.x,lastY:p.y,lastSample:anim};
+});
+function updateDash(){
+ const d=dashFX;if(!d)return;
+ if(state!=="play")return;
+ if(d.active){
+  d.dx=dx;d.dy=dy;d.direction=direction;
+  const travelled=Math.hypot(p.x-d.lastX,p.y-d.lastY);
+  if(travelled>=7||anim-d.lastSample>=.034&&travelled>.1){
+   const cap=window.gameSettings?.graphics==="low"?4:8;
+   if(d.points.length>=cap)d.points.shift();
+   d.points.push({x:p.x,y:p.y,born:anim,direction,frame:Math.floor((anim-d.born)*36)%6});
+   d.lastX=p.x;d.lastY=p.y;d.lastSample=anim;
+  }
+  if(!(p.burst>0)){d.active=false;d.end=anim;}
+ }
+ if(!d.active&&anim-d.end>.46)dashFX=null;
+}
 GameEvents.on("player:shoot",target=>{
  normalizeFacing();
  if(Number.isFinite(target?.angle)){attackDX=Math.cos(target.angle);attackDY=Math.sin(target.angle);}
@@ -286,6 +311,7 @@ function updateMovement(){
  const mx=p.x-lastPlayerX,my=p.y-lastPlayerY;
  moving=state==="play"&&Math.abs(mx)+Math.abs(my)>.015;
  normalizeFacing();
+ updateDash();
  lastPlayerX=p.x;lastPlayerY=p.y;
 }
 function drawDeaths(){
@@ -294,5 +320,5 @@ function drawDeaths(){
  for(const s of stains){const x=X(s.x),y=Y(s.y);if(x<-30||x>W+30||y<-30||y>H+30)continue;drawUniqueRemains(s);}
  for(const s of corpses)drawUniqueDeath(s);
 }
-return Object.freeze({get attackTimer(){return attackTimer;},get attackProgress(){return attackStart<0||anim>=attackTimer?-1:(anim-attackStart)/attackDuration;},get attackDX(){return attackDX;},get attackDY(){return attackDY;},get facing(){return facing;},get direction(){return attackStart>=0&&anim<attackTimer?(Math.abs(attackDX)>=Math.abs(attackDY)?(attackDX>=0?1:3):(attackDY>=0?0:2)):direction;},get dx(){return attackStart>=0&&anim<attackTimer?attackDX:dx;},get dy(){return attackStart>=0&&anim<attackTimer?attackDY:dy;},get moving(){return moving;},updateMovement,drawDeaths,drawEnemyAttacks});
+return Object.freeze({get dashVisual(){return dashFX;},get attackTimer(){return attackTimer;},get attackProgress(){return attackStart<0||anim>=attackTimer?-1:(anim-attackStart)/attackDuration;},get attackDX(){return attackDX;},get attackDY(){return attackDY;},get facing(){return facing;},get direction(){return attackStart>=0&&anim<attackTimer?(Math.abs(attackDX)>=Math.abs(attackDY)?(attackDX>=0?1:3):(attackDY>=0?0:2)):direction;},get dx(){return attackStart>=0&&anim<attackTimer?attackDX:dx;},get dy(){return attackStart>=0&&anim<attackTimer?attackDY:dy;},get moving(){return moving;},updateMovement,drawDeaths,drawEnemyAttacks});
 })();

@@ -105,6 +105,13 @@ const soundtrack = (() => {
   lightning:{a:2450,b:105,w:"square",level:.24,dur:.2,filter:6200,n:.23,nf:4800},
   blades:{a:1180,b:255,w:"triangle",level:.23,dur:.16,filter:4500,n:.18,nf:3150},
   multishot:{a:890,b:275,w:"triangle",level:.18,dur:.16,filter:3700,n:.16,nf:2300},
+  chakram:{a:1850,b:550,w:"triangle",level:.21,dur:.15,filter:5200,n:.12,nf:2800},
+  runeMine:{a:310,b:58,w:"square",level:.16,dur:.22,filter:980,n:.17,nf:1500},
+  hammer:{a:105,b:31,w:"triangle",level:.27,dur:.30,filter:660,n:.22,nf:620},
+  vortex:{a:270,b:43,w:"sawtooth",level:.17,dur:.32,filter:1150,n:.15,nf:850},
+  boneShield:{a:910,b:180,w:"square",level:.13,dur:.18,filter:2700,n:.17,nf:2350},
+  voidBeam:{a:410,b:1700,w:"sawtooth",level:.16,dur:.22,filter:2900,n:.12,nf:3500},
+  dawnWard:{a:740,b:1970,w:"sine",level:.16,dur:.26,filter:4300,n:.05,nf:1100},
   morbius:{a:170,b:48,w:"sawtooth",level:.25,dur:.36,filter:1050,n:.15,nf:700}
  };
  // A cast is a different sound from a hit; these signatures belong to each weapon.
@@ -121,7 +128,17 @@ const soundtrack = (() => {
   gust:[300,82,"triangle",.10,.24,780,.20,980],        // moving wind
   dragon:[71,205,"sawtooth",.13,.25,820,.13,680],      // low growl
   blades:[1620,440,"triangle",.16,.14,4100,.15,2850], // ringing sword orbit
-  multishot:[920,345,"triangle",.14,.12,3800,.12,3100] // staggered shots
+  multishot:[920,345,"triangle",.14,.12,3800,.12,3100], // staggered shots
+  chakram:[2250,980,"triangle",.16,.19,6200,.13,4000], // ringing spinning metal
+  runeMine:[392,587,"sine",.13,.14,2200,.06,1100], // rune placement
+  hammer:[82,198,"triangle",.18,.24,820,.15,740], // wind-up before earth strike
+  vortex:[530,90,"sawtooth",.15,.36,1480,.14,610], // dark vacuum collapse
+  boneShield:[660,285,"square",.12,.16,2200,.15,2750], // rattling bones
+  voidBeam:[175,990,"sawtooth",.17,.23,3100,.15,4300] // rising void laser
+ };
+ const extraEvolution={
+  spear:[2580,920,"triangle",.14,.18,6900],poison:[140,42,"sine",.18,.27,580],ice:[3350,1420,"sine",.16,.24,7200],gust:[250,45,"triangle",.18,.28,780],dragon:[110,310,"sawtooth",.17,.24,1350],
+  chakram:[2850,620,"sine",.13,.23,7100],runeMine:[740,196,"square",.15,.24,2300],hammer:[72,28,"sawtooth",.21,.38,440],vortex:[620,38,"triangle",.18,.34,1350],boneShield:[1580,410,"triangle",.16,.22,4600],voidBeam:[320,2450,"square",.16,.22,6200]
  };
  // Horn, howl/air, demon growl, armour, chthonic rumble, bone/string, rune/chime, vampire.
  // Layout: [start,end,wave,level,duration,filter,noise level,noise centre].
@@ -258,10 +275,18 @@ const soundtrack = (() => {
   else if(kind==="gust"){hiss(now+.065,.12*boost,620,.17,"lowpass");}
   else if(kind==="spear"){sweep(now+.022,2540,540,"triangle",.14*boost,.11,5300);}
   else if(kind==="multishot"){sweep(now+.055,660,175,"triangle",.11*boost,.085,3500);}
+  else if(kind==="chakram")sweep(now+.055,2440,740,"sine",.13*boost,.14,6400);
+  else if(kind==="runeMine")hiss(now+.04,.13*boost,800,.18,"lowpass");
+  else if(kind==="hammer")sweep(now+.05,58,28,"sine",.20*boost,.28,360);
+  else if(kind==="vortex")sweep(now+.10,700,140,"sine",.13*boost,.18,1500);
+  else if(kind==="boneShield")sweep(now+.08,1460,310,"triangle",.11*boost,.12,4200);
+  else if(kind==="voidBeam")sweep(now+.05,1460,420,"square",.11*boost,.15,3900);
+  else if(kind==="dawnWard")sweep(now+.075,988,1568,"sine",.11*boost,.22,5000);
   if(options?.evolution){
    if(kind==="fire"){sweep(now+.09,112,29,"sawtooth",.16*boost,.27,580);}
    else if(kind==="lightning"){sweep(now+.08,1320,3100,"square",.12*boost,.10,6400);}
    else if(kind==="blades"){sweep(now+.10,2900,780,"triangle",.12*boost,.19,5900);}
+   else if(extraEvolution[kind]){const [a,b,w,vol,dur,filter]=extraEvolution[kind];sweep(now+.09,a,b,w,vol*boost,dur,filter);}
    else {sweep(now+.065,1560,410,"triangle",.12*boost,.13,4200);}
   }
  }
@@ -286,12 +311,19 @@ const soundtrack = (() => {
    sweep(now+.044,f,f*.49,payload.hero===3?"sine":"triangle",.13,.09,4400,true);
    sweep(now+.10,f*.77,f*.4,"triangle",.085,.08,3500,true);
   }
+  else if(kind==="chakram")sweep(now+.065,1650,2850,"sine",.10,.14,6100,true);
+  else if(kind==="runeMine")sweep(now+.057,523,784,"sine",.08,.12,2800,true);
+  else if(kind==="hammer")hiss(now+.075,.17,530,.18,"lowpass",true);
+  else if(kind==="vortex")sweep(now+.08,420,72,"sine",.14,.25,900,true);
+  else if(kind==="boneShield")sweep(now+.045,1360,285,"triangle",.11,.115,3700,true);
+  else if(kind==="voidBeam")sweep(now+.09,630,1780,"square",.12,.15,4400,true);
   // Evolved weapons retain the original recognizable sound plus their own distinctive finisher.
   if(evolved){
    if(kind==="fire"){sweep(now+.11,95,28,"sawtooth",.20,.31,520,true);}
    else if(kind==="lightning"){sweep(now+.10,840,3100,"square",.14,.11,6400,true);}
    else if(kind==="blades"){sweep(now+.115,2980,720,"triangle",.13,.24,5600,true);}
    else if(kind==="multishot"||kind==="arrow"||kind==="magic"||kind==="bat"||kind==="melee"){sweep(now+.18,1380,310,"triangle",.15,.12,3800,true);}
+   else if(extraEvolution[kind]){const [a,b,w,vol,dur,filter]=extraEvolution[kind];sweep(now+.12,a,b,w,vol,dur,filter,true);}
   }
  }
  function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Number.isFinite(n)?Math.max(0,1-Math.sqrt(n)/470):.8;}

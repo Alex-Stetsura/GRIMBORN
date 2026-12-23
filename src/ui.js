@@ -38,7 +38,7 @@ boss=null;bossSpawnCount=0;altar=null;
 p={x:0,y:0,inv:0};
 
 const heroInfo=[
- ["Владыка секиры","Ближний бой · широкие размашистые удары","Сокрушает группы врагов тяжёлыми взмахами."],
+ ["Владыка секиры","Ближний бой · широкие размашистые удары","Сокрушает группы врагов тяжёлыми взмахами. 10% врождённой брони."],
  ["Повелитель праха","Тёмная магия · высокий урон","Хрупок, но карает врагов запретными силами."],
  ["Следопыт","Скорость · ловкость","Быстро меняет позицию и избегает окружения."],
  ["Морбиус","Вампир · стремительные атаки и похищение жизни","Питается кровью врагов и обращает их силу против них."]
@@ -87,7 +87,7 @@ panel(`
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
  </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.3.2 · ПУТЬ НЕВОЗВРАТЕН</div>
+ <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.0 · TEST2</div>
 </div>
 `);
 }
@@ -301,8 +301,44 @@ ${save.awards.includes(i)?"🏆":"🔒"} ${a}
 }
 
 function characterProgression(){
-state="progression";
-panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>Улучшения покупаются за золото и сохраняются между забегами.</p><div class="hero-grid"><button class="hero-card selected" onclick="rangerPermanentMenu()"><span class="hero-card-symbol">➶</span><b>Следопыт</b><small>Урон · Здоровье · Броня</small><em>ОТКРЫТ</em></button></div><p class="gold">🪙 ${save.gold} золота</p><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
+ state="progression";
+ const cards=[
+  ["barbarian",0,"⚒","Варвар","Ярость · Стойкость · Железная кожа"],
+  ["necromancer",1,"✧","Некромант","Тёмная магия · Знание душ · Покров теней"],
+  ["ranger",2,"➶","Охотница (Следопыт)","Урон · Здоровье · Броня"],
+  ["morbius",3,"☠","Морбиус","Ночная охота · Кровавый обет · Тёмный покров"]
+ ];
+ panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cards.map(([id,n,symbol,name,desc])=>{
+  const unlocked=id==="ranger"||classProgressionUnlocked(getClassProgression(id));
+  const handler=id==="ranger"?"rangerPermanentMenu()":`classPermanentMenu('${id}')`;
+  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${symbol}</span><b>${name}</b><small>${unlocked?desc:"Победи Морбиуса, чтобы открыть его навыки"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
+ }).join("")}</div><p class="gold">🪙 ${save.gold} золота</p><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
+}
+function classPermanentMenu(id){
+ if(state!=="progression")return;
+ const def=getClassProgression(id);if(!classProgressionUnlocked(def))return;
+ const ranks=save.classRanks[id];
+ panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · ${def.name}</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${Object.entries(def.branches).map(([key,b])=>{
+  const acquired=b.nodes.reduce((sum,[node])=>sum+ranks[node],0),max=b.nodes.reduce((sum,[,,,cap])=>sum+cap,0);
+  return `<button class="hero-card" onclick="classPermanentBranch('${id}','${key}')"><span class="hero-card-symbol">${b.symbol}</span><b>${b.name}</b><small>${b.summary}</small><em>${acquired}/${max} РАНГОВ</em></button>`;
+ }).join("")}</div><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
+}
+function classPermanentBranch(id,key){
+ if(state!=="progression")return;
+ const def=getClassProgression(id);if(!classProgressionUnlocked(def)||!Object.hasOwn(def.branches,key))return;
+ const b=def.branches[key],ranks=save.classRanks[id];
+ panel(`<div class="hero-select-screen"><div class="title-kicker">${def.name} · ${b.name}</div><h2>${b.name}</h2><p class="gold">🪙 ${save.gold} золота</p><p>Эффекты указаны за один приобретённый ранг.</p>${b.nodes.map(([node,name,desc,max])=>{
+  const rank=ranks[node],price=classUpgradePrice(rank),done=rank>=max;
+  return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyClassUpgrade('${id}','${key}','${node}')"><b>${name}</b><small>${desc} · Ранг ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;
+ }).join("")}<button class="title-start" onclick="classPermanentMenu('${id}')">НАЗАД К ВЕТКАМ</button></div>`);
+}
+function buyClassUpgrade(id,key,node){
+ if(state!=="progression")return;
+ const def=getClassProgression(id);if(!classProgressionUnlocked(def)||!Object.hasOwn(def.branches,key))return;
+ const entry=def.branches[key].nodes.find(n=>n[0]===node);if(!entry)return;
+ const ranks=save.classRanks[id],rank=ranks[node],price=classUpgradePrice(rank);
+ if(rank>=entry[3]||!Number.isFinite(Number(save.gold))||save.gold<price)return;
+ save.gold-=price;ranks[node]=rank+1;store();classPermanentBranch(id,key);
 }
 function rangerPermanentMenu(){
 state="progression";
@@ -325,17 +361,14 @@ const rank=save.ranger[id]||0,price=50+rank*35;
 if(rank>=max||save.gold<price)return;
 save.gold-=price;save.ranger[id]=rank+1;store();rangerPermanentBranch(k);
 }
-function upgrade(){
-state="upgrade";
-release();
-
+function getRunUpgradeOptions(){
 let options=[
 ["Сила","+20% урона",()=>p.damage*=1.2],
 ["Живучесть","+25 HP",()=>{p.max+=25;p.hp+=25;}],
-["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5],
-["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6],
-["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7],
-["Мультивыстрел","+1 снаряд",()=>p.multi++,p.multi<6],
+["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5,{category:"weapon",id:"fire"}],
+["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6,{category:"weapon",id:"bolt"}],
+["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7,{category:"weapon",id:"blades"}],
+["Мультивыстрел","+1 снаряд",()=>p.multi++,hero!==0&&p.multi<6,{category:"weapon",id:"multi"}],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
 ["Регенерация","+0.5 HP/сек",()=>p.regen+=.5,p.regen<4],
 ["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
@@ -346,11 +379,11 @@ let options=[
 ["Ускоренные снаряды","+15% скорости снарядов",()=>p.projectileSpeed*=1.15,p.projectileSpeed<500],
 ["Охотничий инстинкт","+25 к дальности автоатаки",()=>p.range+=25,p.range<390],
 ["Смертельный удар","+0.25× критического урона",()=>p.critPower+=.25,p.critPower<4],
-["Метательное копьё","+1 копьё, пробивающее до 4 врагов",()=>p.spear++,p.spear<5],
-["Выплеск яда","+1 уровень ядовитого выброса",()=>p.poison++,p.poison<5],
-["Ледяная глыба","+1 уровень замораживающей атаки",()=>p.ice++,p.ice<5],
-["Порыв воздуха","+1 уровень отталкивающей волны",()=>p.gust++,p.gust<5],
-["Маленький дракон","+1 уровень серого драконьего плевка",()=>p.dragon++,p.dragon<5],
+["Метательное копьё","Больше урона и пробиваемых врагов",()=>p.spear++,p.spear<5,{category:"weapon",id:"spear"}],
+["Выплеск яда","+1 уровень ядовитого выброса",()=>p.poison++,p.poison<5,{category:"weapon",id:"poison"}],
+["Ледяная глыба","+1 уровень замораживающей атаки",()=>p.ice++,p.ice<5,{category:"weapon",id:"ice"}],
+["Порыв воздуха","+1 уровень отталкивающей волны",()=>p.gust++,p.gust<5,{category:"weapon",id:"gust"}],
+["Маленький дракон","+1 уровень драконьего плевка",()=>p.dragon++,p.dragon<5,{category:"weapon",id:"dragon"}],
 ["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
 ["Лёгкая поступь","+8% скорости движения",()=>p.speed*=1.08,p.speed<150],
 ["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
@@ -363,32 +396,69 @@ if(p.bolt>=6&&p.range>=265&&!p.evoBolt)
 options.push(["Эволюция: Грозовой разряд","Молния поражает больше целей и прыгает дальше",()=>p.evoBolt=true]);
 if(p.blades>=7&&p.armor>=.14&&!p.evoBlades)
 options.push(["Эволюция: Клинки жнеца","Клинки расширяют орбиту и наносят больше урона",()=>p.evoBlades=true]);
-if(p.multi>=6&&p.projectileSpeed>=224&&!p.evoMulti)
+if(hero!==0&&p.multi>=6&&p.projectileSpeed>=224&&!p.evoMulti)
 options.push(["Эволюция: Тайная очередь","Снаряды наносят больше урона и пробивают дополнительную цель",()=>p.evoMulti=true]);
 
 for(const [id,def] of weaponDefinitions){
- if(def.upgrade && p[id]<(def.maxLevel??5))options.push([def.upgrade.name,def.upgrade.description,()=>p[id]++]);
+ if(def.upgrade && p[id]<(def.maxLevel??5))options.push([def.upgrade.name,def.upgrade.description,()=>p[id]++,true,{category:"weapon",id}]);
 }
-
-let choices=[];
-
-// Если условия эволюции выполнены, одна эволюция гарантированно
-// появляется среди трёх вариантов улучшения.
-let evolutions=options.filter(o=>o[0].startsWith("Эволюция:"));
-
-if(evolutions.length){
-let evolution=evolutions[Math.floor(Math.random()*evolutions.length)];
-choices.push(evolution);
-options=options.filter(o=>o!==evolution);
+for(const [id,evo] of Object.entries(weaponSynergies)){
+ if(canEvolveWeapon(id))options.push(["Эволюция: "+evo.name,evo.description,()=>evolveRunWeapon(id),true,{category:"evolution",id}]);
 }
-
-while(choices.length<3&&options.length){
-let index=Math.floor(Math.random()*options.length);
-choices.push(options.splice(index,1)[0]);
+for(const def of runPassiveDefinitions){
+ if(p[def.id]<def.max)options.push([def.name,def.description,()=>p[def.id]++,true,{category:"passive",id:def.id}]);
 }
-
+return options;
+}
+function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
+ const pool=opts.slice(),choices=[];
+ const take=(predicate)=>{
+  const matching=pool.filter(predicate);if(!matching.length)return false;
+  const selected=matching[Math.floor(Math.random()*matching.length)];choices.push(selected);pool.splice(pool.indexOf(selected),1);return true;
+ };
+ // A larger pool should not strand a build: offer an available evolution first,
+ // then prioritize a real acquired-weapon rank (not the starter's base shot).
+ // Retain a passive and/or discovery slot so fresh arsenals still have room to grow.
+ const evolution=o=>o[0].startsWith("Эволюция:");
+ const active=o=>o[4]?.category==="weapon"&&p[o[4].id]>(o[4].id==="multi"?1:0);
+ const fresh=o=>o[4]?.category==="weapon"&&!active(o);
+ const passive=o=>o[4]?.category!=="weapon"&&!evolution(o);
+ take(evolution);
+ if(choices.length<3){
+  const owned=pool.filter(active),highest=Math.max(0,...owned.map(o=>p[o[4].id]||0));
+  // Bias toward the player's invested weapon, rather than forcing each new weapon
+  // to level 1; still keep an owned weapon choice whenever any legal one exists.
+  if(highest>=2&&!take(o=>active(o)&&(p[o[4].id]||0)===highest))take(active);
+  else if(highest<2)take(active);
+ }
+ if(choices.length<3){
+  const partner=[];
+  for(const [id,evo] of Object.entries(weaponSynergies))if(!p[evo.flag]&&p[id]>=3&&p[evo.passive]<evo.rank)partner.push({id:evo.passive,priority:p[id]>=5?2:1,rank:p[id]});
+  if(!p.evoFire&&p.fire>=3&&p.critPower<2.5)partner.push({name:"Смертельный удар",priority:p.fire>=5?2:1,rank:p.fire});
+  if(!p.evoBolt&&p.bolt>=3&&p.range<265)partner.push({name:"Охотничий инстинкт",priority:p.bolt>=6?2:1,rank:p.bolt});
+  if(!p.evoBlades&&p.blades>=3&&p.armor<.14)partner.push({name:"Броня",priority:p.blades>=7?2:1,rank:p.blades});
+  if(hero!==0&&!p.evoMulti&&p.multi>=3&&p.projectileSpeed<224)partner.push({name:"Ускоренные снаряды",priority:p.multi>=6?2:1,rank:p.multi});
+  partner.sort((a,b)=>b.priority-a.priority||b.rank-a.rank);
+  const defense=new Set(["Живучесть","Закалка","Регенерация","Броня","Страж рассвета","Шаг тени","Лёгкая поступь","Вампиризм"]);
+  // Roughly a third of levels provide a survival option, another third explicitly
+  // helps finish an invested combo. A maxed weapon waiting for a partner is favored
+  // on non-defense levels, so synergy is reachable with the larger selection pool.
+  let found=p.lv%3===0&&take(o=>passive(o)&&defense.has(o[0]));
+  if(!found&&(p.lv%3===1||partner[0]?.priority===2)){for(const needed of partner){if(take(o=>passive(o)&&(needed.id?o[4]?.id===needed.id:o[0]===needed.name))){found=true;break;}}}
+  if(!found)take(passive);
+ }
+ if(choices.length<3)take(fresh);
+ while(choices.length<3&&pool.length)take(()=>true);
+ // Randomize positions; no slot is a predictable 'correct' choice.
+ for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
+ return choices;
+}
+function upgrade(){
+state="upgrade";
+release();
+const choices=rollRunUpgradeChoices();
 window.selectSkill=i=>{
-if(state!=="upgrade")return;
+if(state!=="upgrade"||!choices[i])return;
 choices[i][2]();
 resume();
 };
@@ -400,7 +470,7 @@ panel(`
 ${choices.map((o,i)=>`
 <button class="full" onclick="selectSkill(${i})">
 ${o[0]}
-<small>${o[1]}</small>
+<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${o[1]}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small>
 </button>`).join("")}
 `);
 }
@@ -439,6 +509,7 @@ if(win&&map===1&&level===2){save.ruinsClears=(Number(save.ruinsClears)||0)+1;}
 save.gold+=earned;
 save.best=Math.max(save.best,Math.floor(time));
 
+if(win&&time>=1800)award(5+level);
 if(save.gold>=1000)award(8);
 
 store();
@@ -484,15 +555,16 @@ const tabs=`
 let content="";
 if(tab==="build"){
 const weapons=[
-["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды"],
-["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам"],
-["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя"],
-["Мультивыстрел",p.multi,p.evoMulti,"Количество обычных снарядов"],
-["Метательное копьё",p.spear,false,"Пробивает несколько целей"],
-["Выплеск яда",p.poison,false,"Ядовитая область с периодическим уроном"],
-["Ледяная глыба",p.ice,false,"Замораживает поражённых врагов"],
-["Порыв воздуха",p.gust,false,"Отбрасывает врагов от героя"],
-["Маленький дракон",p.dragon,false,"Спутник плюётся серыми сгустками"]
+["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды","fire"],
+["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам","bolt"],
+["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя","blades"],
+["Мультивыстрел",hero===0?0:p.multi,p.evoMulti,"Количество обычных снарядов","multi"],
+["Метательное копьё",p.spear,p.evoSpear,"Пробивает несколько целей","spear"],
+["Выплеск яда",p.poison,p.evoPoison,"Ядовитая область с периодическим уроном","poison"],
+["Ледяная глыба",p.ice,p.evoIce,"Замораживает поражённых врагов","ice"],
+["Порыв воздуха",p.gust,p.evoGust,"Отбрасывает врагов от героя","gust"],
+["Маленький дракон",p.dragon,p.evoDragon,"Спутник плюётся серыми сгустками","dragon"],
+ ...Array.from(weaponDefinitions,([id,def])=>def.upgrade?[def.upgrade.name,p[id]||0,isWeaponEvolved(id),def.upgrade.description,id]:null).filter(Boolean)
 ];
 const passives=[
 ["Урон",Math.round(p.damage)],
@@ -506,13 +578,19 @@ const passives=[
 ["Критический урон",p.critPower.toFixed(2)+"×"],
 ["Радиус сбора",Math.round(p.magnet)],
 ["Дальность атаки",Math.round(p.range)],
-["Бонус опыта",Math.round(p.xpBonus*100)+"%"]
+["Бонус опыта",Math.round(p.xpBonus*100)+"%"],
+ ...runPassiveDefinitions.filter(def=>p[def.id]>0).map(def=>[def.name,def.status(p[def.id])+" · ур. "+p[def.id]])
 ];
+function comboInfo(w){
+ const id=w[4],evo=weaponSynergies[id];if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":""}`;}
+ const old={fire:["Адское пламя",5,"Критический урон 2,5×",p.critPower>=2.5],bolt:["Грозовой разряд",6,"Дальность 265",p.range>=265],blades:["Клинки жнеца",7,"Броня 14%",p.armor>=.14],multi:["Тайная очередь",6,"Скорость снарядов 224",p.projectileSpeed>=224]}[id];
+ return old?(w[2]?"★ "+old[0]:"Синергия: "+old[0]+" · оружие "+(w[1]||0)+"/"+old[1]+" + "+old[2]+(w[1]>=old[1]&&old[3]?" · Готово!":"")):"";
+}
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
 <div class="pause-build-section">ОРУЖИЕ</div>
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
-<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[2]?"★ ЭВОЛЮЦИЯ ОТКРЫТА":w[3]}</small></div>`).join("")}</div>
+<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
 <div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>`;

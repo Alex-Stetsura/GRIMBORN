@@ -134,17 +134,69 @@ console.log('Pause-only purchased map, moving route, map markers and full-map zo
 const tuning=load(root);
 tuning.run('hero=0;level=0;start();p.speed=100;for(let i=0;i<8;i++)spawn();');
 assert(tuning.run('enemies.some(e=>e.speed<p.speed)'));
-tuning.run('level=1;start();spawn();');
-assert(tuning.run('enemies.every(e=>e.speed>=p.speed*1.02+4-1e-8)'));
+for(const tier of [0,1,2]){
+ tuning.run(`level=${tier};start();p.speed=100;for(let i=0;i<20;i++)spawn();`);
+ assert(tuning.run('enemies.some(e=>e.speed<p.speed)&&new Set(enemies.map(e=>e.speed)).size>1'));
+}
+assert(tuning.run('DifficultyBalance.every((b,i)=>i===0||b.spawnStart<DifficultyBalance[i-1].spawnStart&&b.spawnMin<DifficultyBalance[i-1].spawnMin&&diff[i][1]>diff[i-1][1]&&diff[i][2]>diff[i-1][2]&&b.xpScale<DifficultyBalance[i-1].xpScale&&b.regen<DifficultyBalance[i-1].regen&&b.levelHeal<DifficultyBalance[i-1].levelHeal&&b.bossHeal<DifficultyBalance[i-1].bossHeal&&b.inv<DifficultyBalance[i-1].inv)'));
+tuning.run('level=0;map=0;start();time=900;bossSpawnCount=4;spawn(true);var easyBoss={hp:boss.hp,speed:boss.speed,damage:boss.damage};level=1;map=0;start();time=900;bossSpawnCount=4;spawn(true);var midBoss={hp:boss.hp,speed:boss.speed,damage:boss.damage};level=2;start();time=900;bossSpawnCount=4;spawn(true)');
+assert(tuning.run('boss.hp>midBoss.hp&&midBoss.hp>easyBoss.hp&&boss.speed===midBoss.speed&&midBoss.speed===easyBoss.speed&&boss.damage>midBoss.damage&&midBoss.damage>easyBoss.damage'));
+tuning.run('map=2;start();time=900;bossSpawnCount=4;spawn(true);');
+assert(tuning.run('mapThreat()>1&&boss.hp>midBoss.hp'));
+// The user's no-acceleration rule: any same enemy type has exactly the same
+// base movement speed under all heroes, tiers, maps, portal states and times.
+for(const tier of [0,1,2])for(const h of [0,1,2,3])for(const m of [0,1,2]){
+ tuning.run(`hero=${h};level=${tier};map=${m};start();p.speed=180;portalMode=true;time=1250;for(let i=0;i<20;i++)spawn();bossSpawnCount=4;spawn(true)`);
+ assert(tuning.run('enemies.every(e=>e.speed===enemyMovementSpeed(e.type,e.big,EnemyTypes.get(e.type).stats(time)))'));
+ assert(tuning.run('boss.speed===easyBoss.speed'));
+}
+tuning.run('hero=0;level=0;map=0;start();p.speed=50;startMorbiusEncounter();var duelSpeed=boss.speed;main();hero=2;level=2;start();p.speed=180;startMorbiusEncounter();');
+assert(tuning.run('boss.speed===duelSpeed&&duelSpeed===90'));
+tuning.run('main();hero=0;level=0;map=0;start();');
+
+// Effective tier pressure, not just individual coefficients: test the entire run
+// horizon and recurring boss wave range, including the tuned late Wanderer curve.
+assert(tuning.run(`Array.from({length:31},(_,i)=>i*60).every(t=>
+ [1,2].every(i=>{
+ const a=DifficultyBalance[i-1],b=DifficultyBalance[i],hp=(p,l)=>diff[l][1]*(1+t/p.hpClock),
+ dmg=(p,l)=>diff[l][2]*p.damageStart*(1+Math.max(0,t-300)/1500*p.damageLate),
+ boss=(p,l,w)=>(p.bossBase+t*p.bossTime)*diff[l][1]*(1+t/p.bossClock)*(1+p.bossWave*(w-1));
+ return hp(b,i)>hp(a,i-1)&&dmg(b,i)>dmg(a,i-1)&&
+ Array.from({length:10},(_,w)=>w+1).every(w=>boss(b,i,w)>boss(a,i-1,w));
+ }))`));
+tuning.run('map=0');
 tuning.run('level=0;start();p.hp=20;p.crit=0;p.leech=.12;p.leechBudget=.5;let testTarget={x:1,y:0,hp:500,max:500,type:0,dead:false};hit(testTarget,50);hit(testTarget,50);');
 assert(tuning.run('p.hp===20.5&&p.leechBudget===0'));
 tuning.run('let ranged={x:170,y:0,speed:80,big:true,shootCD:100,shootWarn:0},ward={x:170,y:0,speed:80,big:true}; EnemyTypes.get(5).move(ranged,.1,170,-1,0);EnemyTypes.get(6).move(ward,.1,170,-1,0)');
 assert(tuning.run('ranged.x<170&&ward.x<170'));
 tuning.run('ranged.x=110;ward.x=110;EnemyTypes.get(5).move(ranged,.1,110,-1,0);EnemyTypes.get(6).move(ward,.1,110,-1,0)');
 assert(tuning.run('ranged.x===110&&ward.x===110'));
-tuning.run('level=1;EnemyTypes.get(5).move(ranged,.1,110,-1,0);EnemyTypes.get(6).move(ward,.1,110,-1,0)');
-assert(tuning.run('ranged.x>110&&ward.x>110'));
-console.log('Wanderer speed separation, accessible ranged bosses, unchanged Warrior speed floor and bounded lifesteal PASS');
+for(const tier of [1,2]){
+ tuning.run(`level=${tier};ranged.x=170;ward.x=170;EnemyTypes.get(5).move(ranged,.1,170,-1,0);EnemyTypes.get(6).move(ward,.1,170,-1,0)`);
+ assert(tuning.run('ranged.x<170&&ward.x<170'));
+ tuning.run('start();p.hp=20;p.crit=0;p.leech=.12;p.leechBudget=.5;hit(testTarget,50);hit(testTarget,50)');
+ assert(tuning.run('p.hp===20.5&&p.leechBudget===0'));
+}
+console.log('Monotonic difficulty, fixed enemy speeds on every map/tier/hero, accessible ranged bosses, map scaling and bounded lifesteal across all tiers PASS');
+const retired=load(root);
+retired.run('start();let escaped={x:p.x+Math.hypot(W,H)*1.5+100,y:p.y,type:0,dead:false,big:false},keeper={x:0,y:0,type:6,dead:false,big:false},other={x:10,y:0,type:1,dead:false,big:false};escaped.immortalBy=keeper;keeper.shieldTarget=escaped;enemies=[escaped,keeper,other];let beforeKills=kills,beforeXP=p.xp,beforeGems=gems.length;retireEnemy(escaped)');
+assert(retired.run('escaped.dead&&escaped.immortalBy===null&&keeper.shieldTarget===null&&keeper.pendingShield&&kills===beforeKills&&p.xp===beforeXP&&gems.length===beforeGems'));
+retired.run('other.immortalBy=keeper;keeper.shieldTarget=other;keeper.pendingShield=false;retireEnemy(keeper)');
+assert(retired.run('keeper.dead&&keeper.shieldTarget===null&&!keeper.pendingShield&&other.immortalBy===null&&kills===beforeKills&&gems.length===beforeGems'));
+assert(retired.run('Math.hypot(W,H)*1.25+80>Math.hypot(W/2,H/.72/2)'));
+for(const viewport of [[390,844],[844,390],[1024,768],[1600,900]]){
+ const spawnViewport=load(root,viewport);
+assert(spawnViewport.run(`Array.from({length:64},(_,i)=>i*Math.PI/32).every(a=>[false,true].every(big=>{
+ const r=enemySpawnDistance(a,big),margin=big?85:65;
+ return Math.abs(Math.cos(a)*r)>=W/2+margin-1e-6||Math.abs(Math.sin(a)*r*.72)>=H/2+margin-1e-6;
+ }))`));
+spawnViewport.run('start();for(let i=0;i<40;i++)spawn();spawn(true)');
+assert(spawnViewport.run('enemies.every(e=>Math.abs(e.x-p.x)>=W/2+(e.big?85:65)-1e-6||Math.abs(e.y-p.y)*.72>=H/2+(e.big?85:65)-1e-6)'));
+
+}
+
+console.log('Offscreen ray-spawn margin in four viewports, recycling no rewards or dangling shields PASS');
+
 const effects=load(root);
 effects.run('start();let hurts=[],impacts=[],casts=[];GameEvents.on("player:hurt",ev=>hurts.push(ev));GameEvents.on("enemy:impact",ev=>impacts.push(ev));GameEvents.on("weapon:cast",ev=>casts.push(ev));let m={type:3,x:p.x+5,y:p.y+2,big:false,attackKind:"contact"};p.inv=0;takeDamage(8,m);takeDamage(8,m);');
 assert(effects.run('hurts.length===1&&impacts.length===1&&hurts[0].sourceType===3&&hurts[0].kind==="contact"'));
@@ -159,3 +211,9 @@ assert(effects.run('casts.at(-1).kind==="dragon"&&casts.at(-1).origin.x===shots.
 effects.run('let wepHits=[];GameEvents.on("weapon:impact",ev=>wepHits.push(ev));hit(targetFx,1,"melee",{castKind:"blades",evolution:true});');
 assert(effects.run('wepHits.at(-1).kind==="blades"&&wepHits.at(-1).evolution'));
 console.log('Species-specific actual hits, projectile provenance/reset, cast origins and evolved weapon cues PASS');
+// A boss kill is not completion of the 30-minute map. Existing saved trophies
+// remain intact; future ones are earned only through a full successful run.
+const victories=load(root);
+victories.run('level=0;start();spawn(true);hit(boss,1e9,"normal");');assert(victories.run('!save.awards.includes(5)'));
+victories.run('time=1800;finish(true)');assert(victories.run('save.awards.includes(5)'));
+console.log('Full-run victory trophy (not boss kill) PASS');

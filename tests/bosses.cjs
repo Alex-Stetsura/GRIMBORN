@@ -18,7 +18,7 @@ const soundtrack={setMode(){}};
 vm.runInContext(base,ctx);
 for (const name of ["bosses.js","enemy-config.js","enemies.js"])vm.runInContext(fs.readFileSync(require("node:path").resolve(__dirname,"../src",name),"utf8"),ctx);
 vm.runInContext(`
-const seen=[];
+const seen=[],styles=new Set();
 for(let i=0;i<6;i++){
  spawn(true);seen.push(boss.type);
  for(let phase=1;phase<=3;phase++){
@@ -26,21 +26,30 @@ for(let i=0;i<6;i++){
   updateMartyrBoss(e,.02,100);
   if(e.warn<=0){e.attack=0;updateMartyrBoss(e,.02,100);}
   if(!(e.warn>0&&e.phase===phase&&e.specialName&&e.warnMax>=1.05))throw Error("phase/telegraph broken");
-  const x=e.tx,y=e.ty;
+  styles.add(e.specialKind);
+  if(!e.specialZones.length||e.specialZones.length>50)throw Error("zone cap");
+  const x=e.tx,y=e.ty,locked=JSON.stringify(e.specialZones);
+  if(!e.specialZones.some(q=>q.t>0))throw Error("no timed phases");
   p.x=10000;p.y=10000;let before=damage;
   updateMartyrBoss(e,e.warn+.02,1000);
-  if(damage!==before||e.warn!==0||e.tx!==x||e.ty!==y)throw Error("dodge or locked aim broken");
+  while(e.specialActive>0)updateMartyrBoss(e,.04,1000);
+  if(damage!==before||e.warn!==0||e.tx!==x||e.ty!==y||JSON.stringify(e.specialZones.map(({fired,...q})=>q))!==locked)throw Error("dodge or locked aim broken");
+  // Deliberately stand on a live primitive; check one hit max over entire sequence.
+  p.x=100;p.y=0;beginRecurringWarning(e);
+  const q=e.specialZones[0];p.x=q.x;p.y=q.y;
+  if(q.shape==="strip"){p.x+=Math.cos(q.a)*q.len*.5;p.y+=Math.sin(q.a)*q.len*.5;}
+  if(q.shape==="sector"){p.x+=Math.cos(q.a)*(q.r-q.w*.5);p.y+=Math.sin(q.a)*(q.r-q.w*.5);}
+  before=damage;finishRecurringSpecial(e);
+  while(e.specialActive>0)advanceRecurringSpecial(e,.04);
+  if(Math.abs(damage-before-e.specialDamage)>1e-8)throw Error("hit missing or repeated: "+e.specialKind);
   p.x=100;p.y=0;
  }
 }
 if(seen.join(",")!=="0,1,2,3,5,6")throw Error("boss rotation broken "+seen);
-const e={x:0,y:0,hp:100,max:100,type:0,dead:false};initRecurringBoss(e,1);
-e.specialOX=0;e.specialOY=0;e.specialAngle=0;e.specialRadius=100;e.specialInner=40;e.specialWidth=10;e.specialArc=.5;e.tx=50;e.ty=0;
-e.specialType=1;if(!insideBossSpecial(e,100,0)||insideBossSpecial(e,151,0))throw Error("circle");
-e.specialType=2;if(!insideBossSpecial(e,50,5)||insideBossSpecial(e,50,12))throw Error("line");
-e.specialType=3;if(insideBossSpecial(e,51,0)||!insideBossSpecial(e,110,0)||insideBossSpecial(e,151,0))throw Error("ring");
-e.specialType=4;if(!insideBossSpecial(e,50,5)||insideBossSpecial(e,10,50))throw Error("cone");
-e.specialType=5;if(!insideBossSpecial(e,120,5)||insideBossSpecial(e,100,50))throw Error("cross");
+if(styles.size!==6)throw Error("shared boss signature");
+if(!insideBossZone({shape:"disc",x:0,y:0,r:20},10,0)||insideBossZone({shape:"disc",x:0,y:0,r:20},30,0))throw Error("disc");
+if(!insideBossZone({shape:"strip",x:0,y:0,a:0,len:100,w:10},50,5)||insideBossZone({shape:"strip",x:0,y:0,a:0,len:100,w:10},50,12))throw Error("strip");
+if(!insideBossZone({shape:"sector",x:0,y:0,a:0,r:100,w:20,arc:.5},90,0)||insideBossZone({shape:"sector",x:0,y:0,a:0,r:100,w:20,arc:.5},50,0))throw Error("wave");
 startMorbiusEncounter();
 for(let phase=1;phase<=3;phase++){
  boss.hp=boss.max*[1,.6,.25][phase-1];
@@ -51,5 +60,5 @@ for(let phase=1;phase<=3;phase++){
  if(boss.mDashAngle!==angle)throw Error("morbius retarget");
  p.x=100;p.y=0;boss.mMove=0;
 }
-console.log("PASS six bosses, three phases each, locked telegraphs/dodge tests, five hit geometries, Morbius phase/aim, event counts",events.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}));
+console.log("PASS six bosses, three phases each, locked telegraphs/dodge tests, six unique timed patterns, hit once, disc/strip/sector, Morbius phase/aim, event counts",events.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}));
 `,ctx);

@@ -143,3 +143,44 @@ The dragon selects targets independently and casts from its actual position.
 All graphical effects remain event-driven. The purchased map is displayed only
 in pause, with its route tracked throughout the run. Save compatibility is
 unchanged. See BALANCE.md for the subsequent auto-target calibration.
+
+## test2 0.4.0 — Dark Atlas, class trees and expanded arsenal
+
+- `state.js` adds independent, validated `save.classRanks` trees for the Barbarian,
+  Necromancer and Morbius. The legacy `save.ranger` tree and other save keys are
+  migrated without discarding unknown fields. Class nodes apply at `start()`;
+  locked Morbius cannot buy ranks before being unlocked. In-run upgrades are not
+  persisted across runs.
+- `weapons.js` registers six additional weapon definitions (chakram, rune mine,
+  hammer, vortex, bone shield and void beam) and six run passives. Eleven new
+  `weaponSynergies` entries define max-level prerequisites and the necessary
+  passive rank, actual evolved behavior and visual/audio identity. Four earlier
+  evolutions remain compatible. `getRunUpgradeOptions`/`rollRunUpgradeChoices`
+  offer three distinct legal options, prioritize acquired weapons, and regularly
+  offer defensive or matching passive choices. The arsenal shows prerequisites.
+- `bosses.js` gives each archetype an independent timed choreography. Warning
+  and active hit zones share world-space geometry and activation time; one cast
+  cannot damage the hero twice. Phases are clearly announced; the player has an
+  actual dodge window. The Morbius duel retains its distinct dash, fan and vortex.
+- `graphics.js` and `terrain.js` implement the Dark Atlas pixel pack: 48px
+  directional hero/mob sprites, 64px recurring boss sprites, cached flapping bat
+  projectiles, and three deterministic biome chunk palettes (dark forest, cold
+  stone ruins, charcoal ashlands). Caches are bounded by quality setting; scenery
+  remains cosmetic, with contrast reserved for actors and attack telegraphs.
+- Difficulty profiles are centralized in `src/enemies.js`; independent enemy
+  pace fixed by species at every tier/time/map/player upgrade, spawn ramps, defense/health recovery, experience and boss scaling are
+  tier-specific. Permanent upgrades are verified separate from difficulty.
+  The balance simulator records legal offers/picks, damage, HP and boss timing
+  for mobile-sized no-rank runs; it is not a physical-device benchmark.
+
+The isolated `tests/playtest.html` stand now has all three maps, all difficulties,
+class-tree preview, individual weapons, evolution previews and a synergy test
+that shows the real level-up selection at max weapon + required passive. It
+never uses the normal save. Run the existing regression suite plus:
+
+```sh
+node tests/progression.cjs
+node tests/weapons.cjs
+node tests/art-atlas.cjs
+node tests/dash-visuals.cjs
+```

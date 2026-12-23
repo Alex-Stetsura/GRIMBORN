@@ -8,26 +8,26 @@ const EnemyTypes = (()=>{
  defs.set(7,{stats:()=>[1900,18,18]});
  defs.get(5).move=(e,dt,n,vx,vy)=>{
   // Ranged bosses must expose themselves to melee between telegraphs. On
-  // Wanderer the archer closes to 118 and retreats only inside 88; regular
-  // archers and the harder modes keep their original ranged behavior.
-  const close=e.big&&level===0?118:245,retreat=e.big&&level===0?88:155;
+  // every difficulty, ranged bosses close to within the barbarian
+  // melee reach; regular archers keep their original ranged behavior.
+  const bp=balanceProfile(),close=e.big?bp.bossGap:245,retreat=e.big?bp.bossRetreat:155;
   if(n>close){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
   else if(n<retreat){e.x-=vx*e.speed*.72*dt;e.y-=vy*e.speed*.72*dt;}
   e.shootCD-=dt;
   if(e.shootWarn>0){
    e.shootWarn-=dt;
    if(e.shootWarn<=0){
-    const dx=(level===0?(e.shotTX??p.x):p.x)-e.x,dy=(level===0?(e.shotTY??p.y):p.y)-e.y,len=Math.hypot(dx,dy)||1;
+    const dx=(e.shotTX??p.x)-e.x,dy=(e.shotTY??p.y)-e.y,len=Math.hypot(dx,dy)||1;
     addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2],sourceType:e.type,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
-    e.shootCD=level===0?3.15:2.65;e.attackAnim=.32;e.attackKind="ranged";e.attackTX=e.x+dx;e.attackTY=e.y+dy;GameEvents.emit("enemy:attack",e);
+    e.shootCD=bp.arrowGap;e.attackAnim=.32;e.attackKind="ranged";e.attackTX=e.x+dx;e.attackTY=e.y+dy;GameEvents.emit("enemy:attack",e);
    }
   }else if(e.shootCD<=0&&n<440){
-   e.shootWarn=level===0?.8:.55;
+   e.shootWarn=bp.arrowWarn;
    e.shotTX=p.x;e.shotTY=p.y;
   }
  };
  defs.get(6).move=(e,dt,n,vx,vy)=>{
-  const retreat=e.big&&level===0?82:165,close=e.big&&level===0?118:215;
+  const bp=balanceProfile(),retreat=e.big?bp.guardRetreat:165,close=e.big?bp.bossGap:215;
   if(n<retreat){e.x-=vx*e.speed*.72*dt;e.y-=vy*e.speed*.72*dt;}
   else if(n>close){e.x+=vx*e.speed*.38*dt;e.y+=vy*e.speed*.38*dt;}
  };

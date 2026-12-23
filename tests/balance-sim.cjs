@@ -10,6 +10,8 @@
  * BALANCE_AUTO=1 uses a range/safety movement policy for auto-target attacks;
  * unset keeps the original directional aiming policy for historical reproduction.
  * BALANCE_DIFFICULTY=0/1/2 selects difficulty (default Wanderer, 0).
+ * BALANCE_MAP=0/1/2 selects map (default Forest, 0); unlocks it without upgrades.
+ * BALANCE_SEED_OFFSET=N selects a disjoint series of deterministic seeds.
  */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const gameDir=path.resolve(process.argv[2]||path.join(__dirname,'..'));
@@ -19,6 +21,9 @@ const viewport=[390,844];
 const autoPolicy=process.env.BALANCE_AUTO==="1";
 const difficulty=Number(process.env.BALANCE_DIFFICULTY??0);
 if(!Number.isInteger(difficulty)||difficulty<0||difficulty>2)throw Error("Invalid BALANCE_DIFFICULTY");
+const mapId=Number(process.env.BALANCE_MAP??0);
+const seedOffset=Number(process.env.BALANCE_SEED_OFFSET??0);
+if(!Number.isInteger(mapId)||mapId<0||mapId>2||!Number.isInteger(seedOffset)||seedOffset<0)throw Error("Invalid map or seed offset");
 const selectedHeroes=process.env.BALANCE_HERO===undefined?[0,1,2,3]:[Number(process.env.BALANCE_HERO)];
 if(selectedHeroes.some(h=>!Number.isInteger(h)||h<0||h>3))throw Error('Invalid BALANCE_HERO');
 function load(hero,seed){
@@ -27,7 +32,7 @@ function load(hero,seed){
  function el(id){const classes=new Set();const handlers={};return {id,width:0,height:0,style:{},handlers,innerHTML:'',textContent:'',classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,b){if(b===undefined)b=!classes.has(x);b?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},getContext:()=>canvasContext(),addEventListener(k,f){handlers[k]=f},setPointerCapture(){},appendChild(){},remove(){},setAttribute(){},getAttribute(){return null},querySelector(){return null},querySelectorAll(){return []},getBoundingClientRect(){return {width:160,height:130,left:0,top:0}},focus(){}}}
  function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener(){},hidden:false};
- if(hero===3)storage.set('cb03',JSON.stringify({morbiusHero:true}));
+ if(hero===3||mapId>0)storage.set('cb03',JSON.stringify({morbiusHero:hero===3,forest:mapId>0,ashlands:mapId===2}));
  storage.set('cb_settings',JSON.stringify({music:false,fps:false}));
  const ctx=vm.createContext({document:doc,console:{log(){},warn(){}},innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener(){},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
  ctx.window=ctx;ctx.globalThis=ctx;
@@ -40,10 +45,10 @@ function load(hero,seed){
  return ctx;
 }
 const driver=String.raw`
-function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
- hero=heroId;level=difficulty;map=0;start();
+function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId){
+ hero=heroId;level=difficulty;map=mapId;start();
  // Assert the permanent-upgrade-free starting state before simulated input.
- if(save.damage!==0||save.health!==0||save.speed!==0||save.gold!==0||Object.values(save.ranger).some(v=>v!==0)||p.lv!==1||p.xp!==0)throw Error('Fresh-save violation');
+ if(save.damage!==0||save.health!==0||save.speed!==0||save.gold!==0||Object.values(save.ranger).some(v=>v!==0)||Object.values(save.classRanks||{}).some(tree=>Object.values(tree).some(v=>v!==0))||p.lv!==1||p.xp!==0)throw Error('Fresh-save violation');
  const init={hp:p.hp,damage:p.damage,speed:p.speed,rate:p.rate,range:p.range};
  const picks=[],bosses=[],minuteStats=[],damageEvents={count:0,sum:0};
  let simFrames=0,commands=0,dashes=0,peakEnemies=0,pendingDash=false,prevDash=false,reactAt=0,nextMinute=60;
@@ -52,6 +57,16 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
  const botRnd=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
  const dirs=Array.from({length:16},(_,i)=>({x:Math.cos(i*Math.PI/8),y:Math.sin(i*Math.PI/8)}));
  const visible=(o,pad=6)=>Math.abs(o.x-p.x)<=W/2+pad&&Math.abs(o.y-p.y)*.72<=H/2+pad;
+ function bossDangerAt(e,x,y,ahead){
+  // Only react to displayed telegraphs. The new moving hazards have a visible
+  // activation order, so estimate the dangerous zone near the projected time.
+  if(Array.isArray(e.specialZones)&&e.specialZones.length&&typeof insideBossZone==='function'){
+   const t=e.warn>0?ahead-e.warn:e.specialElapsed+ahead;
+   if(t<-.20)return false;
+   return e.specialZones.some(q=>q.t<=t+.20&&q.t+q.d>=t-.20&&insideBossZone(q,x,y));
+  }
+  return e.warn>0&&e.warn<ahead+.13&&typeof insideBossSpecial==='function'&&insideBossSpecial(e,x,y);
+ }
  function noteBoss(e){bosses.push({wave:e.wave||0,type:e.type,title:e.bossTitle||'',start:Math.round(time),hp:Math.round(e.hp),maxHp:Math.round(e.max),end:null});}
  GameEvents.on('boss:spawn',noteBoss);
  GameEvents.on('enemy:death',e=>{if(e.big){let b=bosses.at(-1);if(b)b.end=Math.round(time);}});
@@ -66,8 +81,8 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
    if(name==='Клинки')return 10+(p.blades===0?2:0)-(p.blades*.2);
    if(name==='Маленький дракон')return 8+(p.dragon===0?2:0);
    if(name==='Молния')return 8+(p.bolt===0?2:0);
-   if(name==='Регенерация')return 6+hurt*8+(p.regen===0?2:0);
-   if(name==='Вампиризм')return p.leech<.02?7+hurt*6:5+hurt*3;
+   if(name==='Регенерация')return (p.regen<.82?10.3:7)+hurt*8;
+   if(name==='Вампиризм')return p.leech<.02?9.1+hurt*6:5+hurt*3;
    if(name==='Сила')return 8.5;
    if(name==='Тяжёлые удары')return 6.5;
    if(name==='Ярость')return 7;
@@ -78,13 +93,25 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
    if(name==='Ледяная глыба')return 7.2+(p.ice===0?1:0);
    if(name==='Выплеск яда')return 6.5+(p.poison===0?1:0);
    if(name==='Лёгкая поступь')return 8.5;
-   if(name==='Броня')return 6+hurt*4;
-   if(name==='Живучесть'||name==='Закалка')return 4.5+hurt*10;
+   if(name==='Броня')return (p.armor<.14?9.3:6.5)+hurt*4;
+   if(name==='Живучесть'||name==='Закалка')return (p.max<heroes[hero][1]+40?8.6:5)+hurt*8;
    if(name==='Магнит'||name==='Притяжение')return p.magnet<90?6.5:5;
    if(name==='Жадность')return time<480?7:4;
    if(name==='Точность')return 5.5;
    if(name==='Охотничий инстинкт')return 5;
    if(name==='Смертельный удар')return 4;
+   if(name==='Лунный чакрам')return 8+(p.chakram===0?2:0);
+   if(name==='Рунные мины')return 6.5+(p.runeMine===0?2:0);
+   if(name==='Небесный молот')return 7.5+(p.hammer===0?2:0);
+   if(name==='Гравитационная печать')return 7.2+(p.vortex===0?2:0);
+   if(name==='Костяной заслон')return 7+hurt*5+(p.boneShield===0?1:0);
+   if(name==='Луч бездны')return 8+(p.voidBeam===0?2:0);
+   if(name==='Ритм ритуала')return 7.2;
+   if(name==='Убийца великанов')return 6.8;
+   if(name==='Страж рассвета')return (p.wardRank<1?9.0:7)+hurt*4;
+   if(name==='Шаг тени')return 6.5;
+   if(name==='Кровавая метка')return 7;
+   if(name==='Кристалл эха')return 7.5;
    return 3;
   }
   const ranked=offered.map(o=>({...o,score:score(o.name)+botRnd()*.08})).sort((a,b)=>b.score-a.score);
@@ -99,14 +126,19 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
    // Approximate motion of a seen character over the reaction window; no
    // use of future spawn or random values. Ranged mobs visibly maintain gap.
    let es=e.frozen>0||e.warn>0?0:e.speed;
-   if(e.type===5&&d<245)es=d<155?-es*.72:0;
-   if(e.type===6)es=d<165?-es*.72:d>215?es*.38:0;
+   const bp=typeof balanceProfile==='function'?balanceProfile():null;
+   const archerClose=e.big?(bp?.bossGap??(level===0?118:245)):245;
+   const archerRetreat=e.big?(bp?.bossRetreat??(level===0?88:155)):155;
+   const guardClose=e.big?(bp?.bossGap??(level===0?118:215)):215;
+   const guardRetreat=e.big?(bp?.guardRetreat??(level===0?82:165)):165;
+   if(e.type===5&&d<archerClose)es=d<archerRetreat?-es*.72:0;
+   if(e.type===6)es=d<guardRetreat?-es*.72:d>guardClose?es*.38:0;
    return {e,dx,dy,d,vx:dx/d*(-es),vy:dy/d*(-es),size:e.big?26:e.type===6?15:13};
   });
   const drops=gems.filter(g=>!g.used&&visible(g)).map(g=>({dx:g.x-p.x,dy:g.y-p.y,d:dist(p,g),value:g.value}));
   const projectiles=enemyShots.filter(q=>q.life>0&&visible(q)).map(q=>({dx:q.x-p.x,dy:q.y-p.y,vx:q.vx,vy:q.vy}));
   const nearest=seenEnemies.reduce((best,e)=>!best||e.d<best.d?e:best,null);
-  const bossThreat=seenEnemies.find(v=>v.e.big&&v.e.warn>0)?.e;
+  const bossThreat=seenEnemies.find(v=>v.e.big&&(v.e.warn>0||v.e.specialActive>0))?.e;
   let best=null, bestScore=-Infinity;
   for(const d of dirs){
    const mx0=d.x*p.speed,my0=d.y*p.speed;
@@ -129,7 +161,7 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
      // Auto-targeting frees movement from the attack angle. Prefer a position
      // from which a visible enemy is still in useful striking range after
      // the reaction interval, without steering into contact danger.
-     const reach=hero===0?(level===0?124:112):p.range;
+     const reach=hero===0?124:p.range;
      const vulnerable=!v.e.immortalBy||v.e.immortalBy.dead;
      if(vulnerable){
       const projected=end+v.size;
@@ -164,9 +196,7 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
     const sep=Math.hypot(q.dx+rx*t,q.dy+ry*t);
     if(sep<13)score-=12;else if(sep<23)score-=3*(1-(sep-13)/10);
    }
-   if(bossThreat&&typeof insideBossSpecial==='function'&&bossThreat.warn<.55){
-    if(insideBossSpecial(bossThreat,p.x+mx0*.42,p.y+my0*.42))score-=18;
-   }
+   if(bossThreat&&bossDangerAt(bossThreat,p.x+mx0*.42,p.y+my0*.42,.42))score-=18;
    if(altar&&visible(altar)&&!altar.used&&dist(altar,p)<150){
     const before=dist(altar,p),after=Math.hypot(altar.x-p.x-mx0*.42,altar.y-p.y-my0*.42);
     score+=Math.max(-2,Math.min(5,(before-after)/6));
@@ -188,7 +218,7 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
   }
   mx=best.x;my=best.y;keys={};commands++;
   // Schedule next legal dash after this movement input has actually turned the hero.
-  if(p.dash<=0&&(best.risk>12||(nearest&&nearest.d<nearest.size+13)||bossThreat&&bossThreat.warn<.42&&typeof insideBossSpecial==='function'&&insideBossSpecial(bossThreat,p.x+mx*p.speed*.22,p.y+my*p.speed*.22)))pendingDash=true;
+  if(p.dash<=0&&(best.risk>12||(nearest&&nearest.d<nearest.size+13)||bossThreat&&bossDangerAt(bossThreat,p.x+mx*p.speed*.22,p.y+my*p.speed*.22,.28)))pendingDash=true;
   reactAt=time+.28;
  }
  while(state!=='over'&&simFrames<Math.ceil(1800/.04)+3000){
@@ -217,18 +247,18 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty){
  const win=state==='over'&&/ПОБЕДА/.test($('panel').innerHTML);
  if(state!=='over')throw Error('Run timeout without finish');
  if(bosses.length&&bosses.at(-1).end===null){bosses.at(-1).remainingHp=Math.round(boss?.hp||0);}
- return {hero:heroId,name:heroes[heroId][0],seed:trialSeed,policy:autoPolicy?"auto-target":"directional",difficulty,minAliveHpRatio:Math.round(minAliveHpRatio*1000)/1000,minimumHpAt:Math.round(minimumHpAt*100)/100,lowHpSeconds:Math.round(lowHpSeconds*100)/100,init,time:Math.round(time*100)/100,kills,level:p.lv,win,death:!win,hp:Math.round(p.hp*100)/100,maxHp:p.max,gold:Math.floor(gold),earned:save.gold,damageEvents,peakEnemies,bosses,upgradeChoices:picks,minuteStats,dashes,commands,frames:simFrames,finalStats:{damage:p.damage,speed:p.speed,regen:p.regen,armor:p.armor,rate:p.rate,fire:p.fire,bolt:p.bolt,blades:p.blades,multi:p.multi,spear:p.spear,poison:p.poison,ice:p.ice,gust:p.gust,dragon:p.dragon,leech:p.leech}};
+ return {hero:heroId,name:heroes[heroId][0],seed:trialSeed,policy:autoPolicy?"auto-target":"directional",difficulty,map:mapId,minAliveHpRatio:Math.round(minAliveHpRatio*1000)/1000,minimumHpAt:Math.round(minimumHpAt*100)/100,lowHpSeconds:Math.round(lowHpSeconds*100)/100,init,time:Math.round(time*100)/100,kills,level:p.lv,win,death:!win,hp:Math.round(p.hp*100)/100,maxHp:p.max,gold:Math.floor(gold),earned:save.gold,damageEvents,peakEnemies,bosses,upgradeChoices:picks,minuteStats,dashes,commands,frames:simFrames,finalStats:{damage:p.damage,speed:p.speed,regen:p.regen,armor:p.armor,rate:p.rate,fire:p.fire,bolt:p.bolt,blades:p.blades,multi:p.multi,spear:p.spear,poison:p.poison,ice:p.ice,gust:p.gust,dragon:p.dragon,leech:p.leech}};
 }
 `;
 const results=[];
 for(const hero of selectedHeroes){
  for(let trial=0;trial<trials;trial++){
-  const seed=(12345678+trial*104729)>>>0;
+  const seed=(12345678+(trial+seedOffset)*104729)>>>0;
   const ctx=load(hero,seed);
-  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+','+autoPolicy+','+difficulty+')',ctx,{filename:'balance-driver.js',timeout:120000});
+  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+','+autoPolicy+','+difficulty+','+mapId+')',ctx,{filename:'balance-driver.js',timeout:300000});
   results.push(r);
   console.log([r.name,trial+1,r.seed,r.time.toFixed(2),r.kills,r.level,r.win?'WIN':'DEATH','HP '+r.hp+'/'+r.maxHp,'bosses '+r.bosses.filter(b=>b.end!==null).length+'/'+r.bosses.length,'dash '+r.dashes].join(' | '));
-  fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,results},null,2));
+  fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,map:mapId,seedOffset,results},null,2));
  }
 }
 const summary=selectedHeroes.map(i=>{
@@ -236,5 +266,5 @@ const summary=selectedHeroes.map(i=>{
  const avg=k=>Math.round(xs.reduce((n,r)=>n+r[k],0)/xs.length*100)/100;
  return {hero:i,name:xs[0].name,wins:xs.filter(x=>x.win).length,deaths:xs.filter(x=>x.death).length,minTime:Math.min(...xs.map(x=>x.time)),maxTime:Math.max(...xs.map(x=>x.time)),avgTime:avg('time'),avgKills:avg('kills'),avgLevel:avg('level'),avgMinAliveHpRatio:avg('minAliveHpRatio'),avgLowHpSeconds:avg('lowHpSeconds')};
 });
-fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,results,summary},null,2));
+fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,map:mapId,seedOffset,results,summary},null,2));
 console.log(JSON.stringify(summary,null,2));
