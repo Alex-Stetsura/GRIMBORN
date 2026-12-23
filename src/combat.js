@@ -49,8 +49,12 @@ damage*=crit?p.critPower:1;
 e.hp-=damage;
 e.hit=.1;
 
-p.hp=Math.min(p.max,p.hp+
-Math.min(3,damage*p.leech));
+let healed=Math.min(3,damage*p.leech);
+if(level===0){
+ healed=Math.min(healed,p.leechBudget||0);
+ p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
+}
+p.hp=Math.min(p.max,p.hp+healed);
 
 if(fx.length<180){
 addEffect({
@@ -78,7 +82,7 @@ save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 // Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
 
 gems.push({x:e.x,y:e.y,
-value:e.big?35:e.type===3?3:1});
+value:e.big?(level===0?48:35):e.type===3?3:level===0&&e.type===2?2:1});
 
 particle(e.x,e.y,"#b89c75",9);
 
@@ -87,6 +91,7 @@ if(save.kills>=100)award(1);
 if(save.kills>=1000)award(2);
 
 if(e.big){
+ if(level===0)p.hp=Math.min(p.max,p.hp+p.max*.14);
  boss=null;
  soundtrack.setMode("ambient");
  if(!save.forest){save.forest=true;toast("✦ ОТКРЫТЫ ЗАБЫТЫЕ РУИНЫ");}

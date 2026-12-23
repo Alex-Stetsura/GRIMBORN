@@ -18,8 +18,8 @@ inv:0,dash:0,burst:0,
 dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
-regen:(rg.regen||0)*.6,armor:Math.min(.55,(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
-magnet:48,leech:hero===3?.12:0,
+regen:(rg.regen||0)*.6+(level===0?.12:0),armor:Math.min(.55,(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
+magnet:48,leech:hero===3?.12:0,leechBudget:0,
 xpBonus:0,projectileSpeed:195,range:hero===0?125:240,critPower:2,
 evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
 ultimateCharge:0,ultimateReady:false,
@@ -52,7 +52,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 }
 
 p.hp-=n*(1-p.armor);
-p.inv=.65;
+p.inv=level===0?.78:.65;
 GameEvents.emit("player:hurt",{hero});
 particle(p.x,p.y,"#bc304b",12);
 }
@@ -106,6 +106,10 @@ p.y+=dy*p.speed*dt;
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
 
 p.hp=Math.min(p.max,p.hp+p.regen*dt);
+if(level===0){
+ const recovery=.7+Math.min(2.4,p.leech*20);
+ p.leechBudget=Math.min(recovery*1.5,(p.leechBudget||0)+recovery*dt);
+}
 
 
 }

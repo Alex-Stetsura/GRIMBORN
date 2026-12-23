@@ -22,7 +22,7 @@ function castCue(kind,target,animate=true){
 }
 function shoot(e,fire=false){
 if(hero===0&&!fire){
- const angle=aimAngle(),radius=112,halfArc=1.18;
+ const angle=aimAngle(),radius=level===0?124:112,halfArc=level===0?1.31:1.18;
  const targets=enemies.filter(o=>{
   if(o.dead)return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
@@ -91,20 +91,21 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=nearest();
-
-if(target&&p.cool<=0){
-shoot(target);
+const aimTarget=level===0?nearestAhead(hero===0?1.31:.65):target;
+if(aimTarget&&p.cool<=0&&(level!==0||hero!==0||dist(aimTarget,p)<=124)){
+shoot(aimTarget);
 p.cool=p.rate;
 }
 
-if(target&&p.fire&&p.fireCD<=0){
-shoot(target,true);
+if(aimTarget&&p.fire&&p.fireCD<=0){
+shoot(aimTarget,true);
 p.fireCD=1.6;
 }
 
 if(p.bolt&&p.boltCD<=0&&nearestAhead()){lightning();p.boltCD=2;}
 for(const [id,def] of weaponDefinitions){
- if(p[id]&&p[id+"CD"]<=0&&(!def.targetRequired||target))def.fire(target);
+ const chosen=level===0&&["spear","poison","ice"].includes(id)?aimTarget:target;
+ if(p[id]&&p[id+"CD"]<=0&&(!def.targetRequired||chosen))def.fire(chosen);
 }
 }
 function updateBladeHits(e,size){

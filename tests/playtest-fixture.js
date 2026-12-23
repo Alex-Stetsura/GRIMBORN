@@ -19,6 +19,6 @@ if(window.__qaStore instanceof Map){
    this.run(id);p.hp=p.max=2000;p.need=1e8;morbiusEncounterDone=false;p.x=morbiusPoint.x;p.y=morbiusPoint.y;startMorbiusEncounter();this.phase(phase);
   },
   phase(phase){if(boss){boss.hp=boss.max*[1,.56,.24][phase-1];}},
-  map(){if(state==="play")openWorldMap();else if(state==="pause")resume();else worldMap();}
+  map(){if(state==="play")pause();if(state==="pause")pauseTab("map");}
  });
 }

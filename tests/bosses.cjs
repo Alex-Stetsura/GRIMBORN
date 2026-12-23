@@ -1,6 +1,7 @@
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const ctx=vm.createContext({console,Math,Set,Map});
 const base=`
+let hero=0,heroes=[["Варвар",155,25,68,.62]];
 let p={x:100,y:0,speed:80,hp:100,max:100,inv:0,dx:1,dy:0,lv:1,fire:1,bolt:0,blades:0,multi:1,spear:0,poison:0,ice:0,gust:0,dragon:0,damage:20},level=0,diff=[[1,1,1]],time=100,portalMode=false,map=0,bossSpawnCount=0,W=600,H=400;
 let damage=0, events=[],enemies=[],enemyShots=[], morbiusFight=false,morbiusEncounterDone=false,boss=null,poisonPools=[],spawnCD=0,morbiusPoint={x:0,y:0},morbiusArenaRadius=170;
 function takeDamage(n){damage+=n;}

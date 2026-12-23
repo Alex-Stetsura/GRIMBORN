@@ -83,7 +83,6 @@ panel(`
  <div class="title-secondary">
   <button onclick="characterProgression()"><b>✦ Прокачка персонажей</b><small>Постоянные навыки</small></button>
   <button onclick="shop()"><b>⚒ Магазин</b><small>Предметы и усиления</small></button>
-  <button onclick="worldMap()"><b>🗺 Карта</b><small>${save.mapChart?"Атлас земель":"Не куплена"}</small></button>
   <button onclick="book()"><b>♜ Достижения</b><small>${save.awards.length}/10 трофеев</small></button>
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
@@ -107,7 +106,7 @@ function heroSelect(){
 }
 function shop(){
  const items=[
-  {id:"mapChart",name:"Карта Леса проклятых",desc:"Динамическая мини-карта, пройденный путь и метки найденных объектов.",price:180,owned:save.mapChart},
+  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта доступна в меню паузы: пройденный путь и метки найденных объектов.",price:180,owned:save.mapChart},
   {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:220,owned:save.bestiary},
   {id:"purse",name:"Кошель",desc:"Снижает потери золота при смерти. До 3 уровней.",price:150+save.purse*100,owned:save.purse>=3,level:save.purse},
   {id:"soulStone",name:"Камень души",desc:"Сохраняет потерянное золото: вернись к месту гибели и подбери его.",price:320,owned:save.soulStone||!!save.pendingSoul},
@@ -130,15 +129,18 @@ function purchaseItem(id){
 }
 // Cartographer: transient run-only history, no changes to save format.
 const Atlas={
- active:false,full:false,folded:false,overview:false,trail:[],cx:0,cy:0,
+ active:false,full:false,overview:false,trail:[],cx:0,cy:0,
  lastFrame:-Infinity,reset(){
-  this.active=false;this.full=false;this.folded=false;this.overview=false;
+  this.active=false;this.full=false;this.overview=false;
   this.trail=[];this.cx=this.cy=0;this.lastFrame=-Infinity;
  }
 };
 GameEvents.on("run:beforeStart",()=>Atlas.reset());
 function atlasTravel(){
  if(!save.mapChart||state!=="play")return;
+ atlasRecordPosition();
+}
+function atlasRecordPosition(){
  if(!Atlas.active){Atlas.active=true;Atlas.cx=p.x;Atlas.cy=p.y;}
  const last=Atlas.trail[Atlas.trail.length-1];
  if(!last||dist(last,p)>=26){
@@ -167,21 +169,15 @@ function atlasMarkers(active){
  }
  return points;
 }
-function toggleMiniMap(){
- if(!save.mapChart)return;
- Atlas.folded=!Atlas.folded;
- $("mapHud").classList.toggle("folded",Atlas.folded);
- $("mapCollapse").textContent=Atlas.folded?"+":"−";
- $("mapCollapse").setAttribute?.("aria-label",Atlas.folded?"Развернуть мини-карту":"Свернуть мини-карту");
- Atlas.lastFrame=-Infinity;
-}
 function atlasZoom(overview){
+ if(state!=="pause"||!save.mapChart||!Atlas.full)return;
  Atlas.overview=!!overview;
  $("mapLocal").classList.toggle("selected",!Atlas.overview);
  $("mapOverview").classList.toggle("selected",Atlas.overview);
  Atlas.lastFrame=-Infinity;
 }
 function drawAtlas(canvasId,now,large){
+ if(state!=="pause"||!save.mapChart||!Atlas.full)return;
  const element=$(canvasId),ctx=element?.getContext?.("2d");if(!ctx)return;
  const w=element.width||(large?420:160),h=element.height||(large?285:116);
  const active=Atlas.active&&state!=="menu"&&state!=="heroes"&&state!=="progression";
@@ -251,39 +247,28 @@ function drawAtlas(canvasId,now,large){
  }
 }
 function refreshAtlas(now){
- const shown=save.mapChart&&state==="play";
- $("mapHud").classList.toggle("hidden",!shown);
- $("mapOpen").classList.toggle("hidden",!shown);
- $("mapHud").classList.toggle("folded",Atlas.folded);
- if(!save.mapChart||now-Atlas.lastFrame<50)return;
- if(shown&&!Atlas.folded){
-  drawAtlas("miniMap",now,false);
-  const target=atlasMarkers(true).find(a=>a.track);
-  const label=target?`${target.symbol} ${target.name}`:"Разведка · север ↑";
-  if($("mapHint").textContent!==label)$("mapHint").textContent=label;
- }
- if(Atlas.full)drawAtlas("fullMap",now,true);
+ // Record the route in the simulation, render it only inside the paused atlas.
+ if(state!=="pause"||!save.mapChart||!Atlas.full||now-Atlas.lastFrame<50)return;
+ drawAtlas("fullMap",now,true);
  Atlas.lastFrame=now;
 }
-function worldMap(returnToGame=false){
- if(!save.mapChart){
-  if(returnToGame){toast("Сначала купи карту в магазине");return;}
-  panel(`<div class="title-kicker">Разведка</div><h2>КАРТА ЗАКРЫТА</h2><p>Купи карту за 180 золота в магазине. В забеге она покажет маршрут, ближайших противников и обнаруженные объекты.</p><button class="full start" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;
- }
+function worldMap(){
+ if(state!=="pause")return;
+ if(!save.mapChart){toast("Сначала купи карту в магазине");return;}
+ if(!Atlas.active)atlasRecordPosition();
  Atlas.overview=false;
  const title=["ЛЕС ПРОКЛЯТЫХ","ЗАБЫТЫЕ РУИНЫ","ПЕПЕЛЬНЫЕ ПУСТОШИ"][map]||"АТЛАС ЗЕМЕЛЬ";
  panel(`<div class="title-kicker">Атлас проклятых земель</div><h2>${title}</h2>
  <div class="atlas"><div class="atlas-frame"><canvas id="fullMap" width="420" height="285"></canvas></div>
  <div class="atlas-toolbar"><button id="mapLocal" class="selected" onclick="atlasZoom(false)">ВБЛИЗИ</button><button id="mapOverview" onclick="atlasZoom(true)">ВЕСЬ МАРШРУТ</button></div>
  <div class="atlas-legend"><span><b style="color:#f4d18a">➤</b>Герой / путь</span><span><b style="color:#efc46d">✦</b>Алтарь</span><span><b style="color:#c080ee">◎</b>Портал</span><span><b style="color:#7fd7e6">◇</b>Камень души</span><span><b style="color:#df7767">✕</b>Ближайшая угроза</span><span><b style="color:#dba3bb">?</b>Тайна</span></div>
- <div class="atlas-status">${!save.morbiusHero?"СЛЕД КРОВИ · Скрытая тайна находится далеко на западе; точная метка появится рядом с ней.":"Тайна Следа крови раскрыта."}<br>${returnToGame?"Карта обновляется из текущего забега. Пунктир — пройденный путь.":"Маршрут и метки открываются во время забега."}</div></div>
- ${returnToGame?'<button class="full start" onclick="resume()">ВЕРНУТЬСЯ В ИГРУ</button><button class="full" onclick="pauseTab(&quot;game&quot;)">К ПАУЗЕ</button>':'<button class="full" onclick="main()">НАЗАД</button>'}`);
+ <div class="atlas-status">${!save.morbiusHero?"СЛЕД КРОВИ · Скрытая тайна находится далеко на западе; точная метка появится рядом с ней.":"Тайна Следа крови раскрыта."}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
+ <button class="full start" onclick="resume()">ВЕРНУТЬСЯ В ИГРУ</button><button class="full" onclick="pauseTab(&quot;game&quot;)">К ПАУЗЕ</button>`);
  drawAtlas("fullMap",performance.now(),true);
 }
 function openWorldMap(){
- if(state!=="play")return;
- if(!save.mapChart){toast("Сначала купи карту в магазине");return;}
- soundtrack.pause();state="pause";release();worldMap(true);
+ // Keep this compatibility entry point gated; it may never pause the game.
+ if(state==="pause")worldMap();
 }
 function bestiary(){
  if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
@@ -487,7 +472,7 @@ pauseTab("game");
 
 function pauseTab(tab){
 if(state!=="pause")return;
-if(tab==="map"){worldMap(true);return;}
+if(tab==="map"){openWorldMap();return;}
 const tabs=`
 <div class="pause-head"><div class="eyebrow">ПАУЗА · ${clock(time)}</div><button onclick="resume()">▶ ПРОДОЛЖИТЬ</button></div>
 <div class="pause-tabs">

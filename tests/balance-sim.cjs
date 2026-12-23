@@ -1,0 +1,217 @@
+/*
+ * Real-engine deterministic balance simulation (no canvas rendering). Each game
+ * starts fresh, Wanderer / first map, no permanent upgrades. The input driver
+ * observes enemies/gems/attack telegraphs only within mobile viewport, updates
+ * joystick direction every 0.28 seconds, invokes legal dash() and selects one of
+ * the three actual UI upgrade options. This is a fixed-policy playtest, not a
+ * proof that all humans can/cannot beat the difficulty.
+ * Usage: node tests/balance-sim.cjs [checkout dir] [results.json] [seeds per hero]
+ * Set BALANCE_HERO=0..3 to split the four hero groups into parallel processes.
+ */
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const gameDir=path.resolve(process.argv[2]||path.join(__dirname,'..'));
+const output=process.argv[3]||'/tmp/grimborn-balance-results.json';
+const trials=Math.max(1,Math.min(50,Number(process.argv[4])||5));
+const viewport=[390,844];
+const selectedHeroes=process.env.BALANCE_HERO===undefined?[0,1,2,3]:[Number(process.env.BALANCE_HERO)];
+if(selectedHeroes.some(h=>!Number.isInteger(h)||h<0||h>3))throw Error('Invalid BALANCE_HERO');
+function load(hero,seed){
+ const elements=new Map(),storage=new Map(),frames=[];
+ const canvasContext=()=>new Proxy({},{get(o,k){if(k in o)return o[k];if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return ()=>{};},set(o,k,v){o[k]=v;return true;}});
+ function el(id){const classes=new Set();const handlers={};return {id,width:0,height:0,style:{},handlers,innerHTML:'',textContent:'',classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,b){if(b===undefined)b=!classes.has(x);b?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},getContext:()=>canvasContext(),addEventListener(k,f){handlers[k]=f},setPointerCapture(){},appendChild(){},remove(){},setAttribute(){},getAttribute(){return null},querySelector(){return null},querySelectorAll(){return []},getBoundingClientRect(){return {width:160,height:130,left:0,top:0}},focus(){}}}
+ function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
+ const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener(){},hidden:false};
+ if(hero===3)storage.set('cb03',JSON.stringify({morbiusHero:true}));
+ storage.set('cb_settings',JSON.stringify({music:false,fps:false}));
+ const ctx=vm.createContext({document:doc,console:{log(){},warn(){}},innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener(){},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
+ ctx.window=ctx;ctx.globalThis=ctx;
+ vm.runInContext('let simSeed='+seed+';Math.random=()=>((simSeed=Math.imul(simSeed,1664525)+1013904223>>>0)/4294967296);',ctx);
+ const html=fs.readFileSync(path.join(gameDir,'index.html'),'utf8');
+ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
+  const src=match[1].match(/src="([^"]+)"/);
+  vm.runInContext(src?fs.readFileSync(path.join(gameDir,src[1].split('?')[0]),'utf8'):match[2],ctx,{filename:src?src[1]:'inline.js'});
+ }
+ return ctx;
+}
+const driver=String.raw`
+function runBalanceTrial(heroId,trialSeed){
+ hero=heroId;level=0;map=0;start();
+ // Assert the permanent-upgrade-free starting state before simulated input.
+ if(save.damage!==0||save.health!==0||save.speed!==0||save.gold!==0||Object.values(save.ranger).some(v=>v!==0)||p.lv!==1||p.xp!==0)throw Error('Fresh-save violation');
+ const init={hp:p.hp,damage:p.damage,speed:p.speed,rate:p.rate,range:p.range};
+ const picks=[],bosses=[],minuteStats=[],damageEvents={count:0,sum:0};
+ let simFrames=0,commands=0,dashes=0,peakEnemies=0,pendingDash=false,prevDash=false,reactAt=0,nextMinute=60;
+ let rng=(trialSeed^0xd1b54a32)>>>0;
+ const botRnd=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
+ const dirs=Array.from({length:16},(_,i)=>({x:Math.cos(i*Math.PI/8),y:Math.sin(i*Math.PI/8)}));
+ const visible=(o,pad=6)=>Math.abs(o.x-p.x)<=W/2+pad&&Math.abs(o.y-p.y)*.72<=H/2+pad;
+ function noteBoss(e){bosses.push({wave:e.wave||0,type:e.type,title:e.bossTitle||'',start:Math.round(time),hp:Math.round(e.hp),maxHp:Math.round(e.max),end:null});}
+ GameEvents.on('boss:spawn',noteBoss);
+ GameEvents.on('enemy:death',e=>{if(e.big){let b=bosses.at(-1);if(b)b.end=Math.round(time);}});
+ GameEvents.on('player:hurt',()=>{damageEvents.count++;});
+ function pickUpgrade(){
+  const raw=$('panel').innerHTML;
+  const offered=Array.from(raw.matchAll(/onclick="selectSkill\((\d+)\)"[^>]*>\s*([^<]+?)\s*<small>/g),m=>({i:Number(m[1]),name:m[2].trim()}));
+  if(!offered.length||typeof window.selectSkill!=='function')throw Error('No actual legal upgrade options: '+raw.slice(0,200));
+  const hurt=1-p.hp/p.max;
+  function score(name){
+   if(name.startsWith('Эволюция:'))return 14;
+   if(name==='Клинки')return 10+(p.blades===0?2:0)-(p.blades*.2);
+   if(name==='Маленький дракон')return 8+(p.dragon===0?2:0);
+   if(name==='Молния')return 8+(p.bolt===0?2:0);
+   if(name==='Регенерация')return 6+hurt*8+(p.regen===0?2:0);
+   if(name==='Вампиризм')return p.leech<.02?7+hurt*6:5+hurt*3;
+   if(name==='Сила')return 8.5;
+   if(name==='Тяжёлые удары')return 6.5;
+   if(name==='Ярость')return 7;
+   if(name==='Мультивыстрел')return hero===0?1:7+(p.multi===1?1.5:0);
+   if(name==='Метательное копьё')return 7+(p.spear===0?2:0);
+   if(name==='Пламя')return 6.5+(p.fire===0?2:0);
+   if(name==='Порыв воздуха')return 7.5+(p.gust===0?2:0);
+   if(name==='Ледяная глыба')return 7.2+(p.ice===0?1:0);
+   if(name==='Выплеск яда')return 6.5+(p.poison===0?1:0);
+   if(name==='Лёгкая поступь')return 8.5;
+   if(name==='Броня')return 6+hurt*4;
+   if(name==='Живучесть'||name==='Закалка')return 4.5+hurt*10;
+   if(name==='Магнит'||name==='Притяжение')return p.magnet<90?6.5:5;
+   if(name==='Жадность')return time<480?7:4;
+   if(name==='Точность')return 5.5;
+   if(name==='Охотничий инстинкт')return 5;
+   if(name==='Смертельный удар')return 4;
+   return 3;
+  }
+  const ranked=offered.map(o=>({...o,score:score(o.name)+botRnd()*.08})).sort((a,b)=>b.score-a.score);
+  const chosen=ranked[0];
+  picks.push({time:Math.round(time*100)/100,level:p.lv,offered:offered.map(o=>o.name),chosen:chosen.name});
+  window.selectSkill(chosen.i);
+  if(state!=='play')throw Error('Upgrade UI failed to resume');
+ }
+ function steer(){
+  const seenEnemies=enemies.filter(e=>!e.dead&&visible(e,10)).map(e=>{
+   const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||.01;
+   // Approximate motion of a seen character over the reaction window; no
+   // use of future spawn or random values. Ranged mobs visibly maintain gap.
+   let es=e.frozen>0||e.warn>0?0:e.speed;
+   if(e.type===5&&d<245)es=d<155?-es*.72:0;
+   if(e.type===6)es=d<165?-es*.72:d>215?es*.38:0;
+   return {e,dx,dy,d,vx:dx/d*(-es),vy:dy/d*(-es),size:e.big?26:e.type===6?15:13};
+  });
+  const drops=gems.filter(g=>!g.used&&visible(g)).map(g=>({dx:g.x-p.x,dy:g.y-p.y,d:dist(p,g),value:g.value}));
+  const projectiles=enemyShots.filter(q=>q.life>0&&visible(q)).map(q=>({dx:q.x-p.x,dy:q.y-p.y,vx:q.vx,vy:q.vy}));
+  const nearest=seenEnemies.reduce((best,e)=>!best||e.d<best.d?e:best,null);
+  const bossThreat=seenEnemies.find(v=>v.e.big&&v.e.warn>0)?.e;
+  let best=null, bestScore=-Infinity;
+  for(const d of dirs){
+   const mx0=d.x*p.speed,my0=d.y*p.speed;
+   let score=.7*(d.x*p.dx+d.y*p.dy);
+   let risk=0,closest=Infinity,attack=-1;
+   let crowded=0;
+   for(const v of seenEnemies){
+    // Project relative trajectories for a short reaction window.
+    const rvx=v.vx-mx0,rvy=v.vy-my0;
+    const den=rvx*rvx+rvy*rvy||1;
+    const t=Math.max(0,Math.min(.42,-(v.dx*rvx+v.dy*rvy)/den));
+    const gap=Math.hypot(v.dx+rvx*t,v.dy+rvy*t)-v.size;
+    const end=Math.hypot(v.dx+rvx*.42,v.dy+rvy*.42)-v.size;
+    closest=Math.min(closest,gap);
+    if(gap<0)risk+=14+Math.min(10,-gap);
+    else if(gap<10)risk+=5*(1-gap/10);
+    else if(gap<30)risk+=1.2*(1-gap/30);
+    if(end<45)crowded+=Math.max(0,1-end/45);
+    if(v.d<170||v.d<p.range){
+     const align=(v.dx*d.x+v.dy*d.y)/v.d;
+     const vulnerable=!v.e.immortalBy||v.e.immortalBy.dead;
+     if(vulnerable&&align>.70){
+      let reach=hero===0?112:p.range;
+      let aimFit=hero===0?Math.max(0,(align-.7)/.3):Math.pow(align,16);
+      let rangeFit=Math.max(0,1-Math.max(0,v.d-reach*.7)/(reach*.65));
+      let val=aimFit*rangeFit*(hero===0?9:10);
+      if(v.e.type===6)val*=1.08;
+      if(v.e.big)val*=1.05;
+      attack=Math.max(attack,val);
+     }
+    }
+   }
+   score-=risk*(p.hp/p.max<.4?1.25:1);
+   score-=crowded*.65;
+   // Reward aiming just before the cooldown fires, but not while every
+   // direction is occupied. No aiming separate from movement is allowed.
+   if(attack>0&&p.cool<.34)score+=attack*(p.cool<=.06?1:.75);
+   for(const q of projectiles){
+    const rx=q.vx-mx0,ry=q.vy-my0,t=Math.max(0,Math.min(.42,-(q.dx*rx+q.dy*ry)/(rx*rx+ry*ry||1)));
+    const sep=Math.hypot(q.dx+rx*t,q.dy+ry*t);
+    if(sep<13)score-=12;else if(sep<23)score-=3*(1-(sep-13)/10);
+   }
+   if(bossThreat&&typeof insideBossSpecial==='function'&&bossThreat.warn<.55){
+    if(insideBossSpecial(bossThreat,p.x+mx0*.42,p.y+my0*.42))score-=18;
+   }
+   if(altar&&visible(altar)&&!altar.used&&dist(altar,p)<150){
+    const before=dist(altar,p),after=Math.hypot(altar.x-p.x-mx0*.42,altar.y-p.y-my0*.42);
+    score+=Math.max(-2,Math.min(5,(before-after)/6));
+   }
+   // Loot visibly available nearby: use weighted improvement in approach,
+   // but avoid tunnel vision on distant high-value boss loot.
+   let lootScore=0;
+   for(const g of drops){
+    if(g.d<11||g.d>160)continue;
+    const end=Math.hypot(g.dx-mx0*.35,g.dy-my0*.35);
+    const val=Math.max(-.1,Math.min(1.2,(g.d-end)/20))*Math.min(2,Math.sqrt(g.value))*(1-g.d/190);
+    lootScore+=Math.max(0,val);
+   }
+   score+=Math.min(7,lootScore*2.7);
+   // When nobody is visible, retain the previous walk direction, with a
+   // light seeded jitter rather than knowing where a hidden spawn will occur.
+   score+=botRnd()*.16;
+   if(score>bestScore){bestScore=score;best={...d,closest,risk};}
+  }
+  mx=best.x;my=best.y;keys={};commands++;
+  // Schedule next legal dash after this movement input has actually turned the hero.
+  if(p.dash<=0&&(best.risk>12||(nearest&&nearest.d<nearest.size+13)||bossThreat&&bossThreat.warn<.42&&typeof insideBossSpecial==='function'&&insideBossSpecial(bossThreat,p.x+mx*p.speed*.22,p.y+my*p.speed*.22)))pendingDash=true;
+  reactAt=time+.28;
+ }
+ while(state!=='over'&&simFrames<Math.ceil(1800/.04)+3000){
+  if(state==='upgrade'){pickUpgrade();reactAt=time;continue;}
+  if(state!=='play')throw Error('Unexpected game state: '+state);
+  const dt=.04;
+  if(time>=reactAt)steer();
+  const doDash=prevDash;
+  prevDash=pendingDash;pendingDash=false;
+  if(doDash&&p.dash<=0){dash();dashes++;}
+  // Actual simulation half of loop(): same animation clock, capped dt, FX
+  // expiry and RNG consumption for shake; rendering disabled for speed.
+  anim+=dt;const previous=p.hp;update(dt);
+  if(p.hp<previous)damageEvents.sum+=previous-p.hp;
+  if(state==='play'){
+   for(let f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.life-=dt;}
+   recycleExpired(fx,effectPool);
+   if(fx.length>250){const excess=fx.splice(0,fx.length-250);for(const f of excess)effectPool.release(f);}
+  }
+  if(screenShake>0.1&&state==='play'&&window.gameSettings?.shake!==false){Math.random();Math.random();screenShake*=Math.exp(-14*dt);}else screenShake=0;
+  simFrames++;peakEnemies=Math.max(peakEnemies,enemies.length);
+  if(time>=nextMinute){minuteStats.push({time:Math.round(time),hp:Math.round(p.hp*10)/10,maxHp:p.max,kills,level:p.lv,enemies:enemies.length,damage:p.damage,speed:p.speed,regen:p.regen});nextMinute+=60;}
+  if(!Number.isFinite(p.hp)||!Number.isFinite(p.x)||!Number.isFinite(p.y))throw Error('Non-finite player state');
+ }
+ const win=state==='over'&&/ПОБЕДА/.test($('panel').innerHTML);
+ if(state!=='over')throw Error('Run timeout without finish');
+ if(bosses.length&&bosses.at(-1).end===null){bosses.at(-1).remainingHp=Math.round(boss?.hp||0);}
+ return {hero:heroId,name:heroes[heroId][0],seed:trialSeed,init,time:Math.round(time*100)/100,kills,level:p.lv,win,death:!win,hp:Math.round(p.hp*100)/100,maxHp:p.max,gold:Math.floor(gold),earned:save.gold,damageEvents,peakEnemies,bosses,upgradeChoices:picks,minuteStats,dashes,commands,frames:simFrames,finalStats:{damage:p.damage,speed:p.speed,regen:p.regen,armor:p.armor,rate:p.rate,fire:p.fire,bolt:p.bolt,blades:p.blades,multi:p.multi,spear:p.spear,poison:p.poison,ice:p.ice,gust:p.gust,dragon:p.dragon,leech:p.leech}};
+}
+`;
+const results=[];
+for(const hero of selectedHeroes){
+ for(let trial=0;trial<trials;trial++){
+  const seed=(12345678+trial*104729)>>>0;
+  const ctx=load(hero,seed);
+  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+')',ctx,{filename:'balance-driver.js',timeout:120000});
+  results.push(r);
+  console.log([r.name,trial+1,r.seed,r.time.toFixed(2),r.kills,r.level,r.win?'WIN':'DEATH','HP '+r.hp+'/'+r.maxHp,'bosses '+r.bosses.filter(b=>b.end!==null).length+'/'+r.bosses.length,'dash '+r.dashes].join(' | '));
+  fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,results},null,2));
+ }
+}
+const summary=selectedHeroes.map(i=>{
+ const xs=results.filter(r=>r.hero===i);
+ const avg=k=>Math.round(xs.reduce((n,r)=>n+r[k],0)/xs.length*100)/100;
+ return {hero:i,name:xs[0].name,wins:xs.filter(x=>x.win).length,deaths:xs.filter(x=>x.death).length,minTime:Math.min(...xs.map(x=>x.time)),maxTime:Math.max(...xs.map(x=>x.time)),avgTime:avg('time'),avgKills:avg('kills'),avgLevel:avg('level')};
+});
+fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,results,summary},null,2));
+console.log(JSON.stringify(summary,null,2));

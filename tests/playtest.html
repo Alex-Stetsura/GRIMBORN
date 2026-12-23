@@ -12,8 +12,8 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
 <div class="controls"><select id="hero" aria-label="Герой" disabled><option value="0">Варвар</option><option value="1">Некромант</option><option value="2">Охотница</option><option value="3">Морбиус</option></select>
 <button id="run" disabled>Обычный забег</button><button id="mobs" disabled>Все мобы</button><button id="boss" disabled>Босс</button><button id="morbius" disabled>Морбиус</button>
 <select id="wave" aria-label="Волна босса" disabled><option value="1">Волна 1</option><option value="2">Волна 2</option><option value="3">Волна 3</option><option value="4">Волна 4</option><option value="5">Волна 5</option><option value="6">Волна 6</option></select>
-<select id="phase" aria-label="Фаза здоровья" disabled><option value="1">Фаза 1</option><option value="2">Фаза 2</option><option value="3">Фаза 3</option></select><button id="map" disabled>Карта</button></div></header>
-<div id="hint">Джойстик / WASD — движение и направление атаки. В стенде куплены карта и бестиарий; обычные сохранения не читаются и не записываются.</div>
+<select id="phase" aria-label="Фаза здоровья" disabled><option value="1">Фаза 1</option><option value="2">Фаза 2</option><option value="3">Фаза 3</option></select></div></header>
+<div id="hint">Джойстик / WASD — движение и направление атаки. Купленная карта находится в меню паузы; обычные сохранения не читаются и не записываются.</div>
 <iframe id="gameFrame" title="GRIMBORN тестовый забег" allow="autoplay"></iframe>
 <script>
 (async()=>{
@@ -39,7 +39,7 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
   $q("mobs").onclick=()=>api().mobs(+$q("hero").value);
   $q("boss").onclick=()=>api().boss(+$q("hero").value,+$q("wave").value,+$q("phase").value);
   $q("morbius").onclick=()=>api().morbius(+$q("hero").value,+$q("phase").value);
-  $q("map").onclick=()=>api().map();
+
   $q("phase").onchange=()=>api().phase(+$q("phase").value);
  },{once:true});
  frame.srcdoc=html;

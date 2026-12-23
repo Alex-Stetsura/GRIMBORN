@@ -2,7 +2,7 @@
 function spawn(big=false){
 if(morbiusFight)return;
 const forward=Math.atan2(p.dy??0,p.dx??1);
-const a=Math.random()<.72
+const a=Math.random()<(level===0?.49:.72)
  ? forward+rnd(-1.05,1.05)
  : rnd(0,Math.PI*2);
 const r=Math.hypot(W,H)*.68+35;
@@ -15,8 +15,8 @@ if(big){
 }else{
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
  const roll=Math.random();
- if(time>55&&!guardianAlive&&roll<.075)type=6;
- else if(time>28&&roll<.24)type=5;
+ if(time>(level===0?90:55)&&!guardianAlive&&roll<(level===0?.045:.075))type=6;
+ else if(time>(level===0?55:28)&&roll<(level===0?.17:.24))type=5;
  else type=Math.floor(rnd(0,Math.min(4,2+time/35)));
  type=EnemyTypes.chooseExtra(type,time);
 }
@@ -26,18 +26,29 @@ let values=definition.stats(time);
 
 const realmScale=portalMode?1.65:1;
 let hp=values[0]*diff[level][1]*
-(1+time/300)*(map?1.15:1)*realmScale;
-if(big)hp=(1050+time*2)*diff[level][1]*(1+time/300)*(map?1.15:1)*(1+.22*(bossSpawnCount-1))*realmScale;
+(1+time/(level===0?390:300))*(map?1.15:1)*realmScale;
+if(big)hp=level===0
+ ?(760+time*1.1)*diff[level][1]*(1+time/650)*(map?1.15:1)*(1+.12*(bossSpawnCount-1))*realmScale
+ :(1050+time*2)*diff[level][1]*(1+time/300)*(map?1.15:1)*(1+.22*(bossSpawnCount-1))*realmScale;
+ // Wanderer: mobs have distinct movement speeds. Do not copy the player's
+ // upgraded movement speed into all enemies; speed upgrades must create space.
+ const easySpeed=[48,72,57,43,59,48,42][type]??55;
+ const lateSpeed=Math.min(1,time/1200);
+ const easyLate=[30,28,30,24,24,22,15][type]??24;
+ const heroSpeedFactor=1+(heroes[hero][3]-78)*.003;
+ const upgradePace=Math.max(0,p.speed-heroes[hero][3])*.32*lateSpeed;
+ const easyMobSpeed=(easySpeed+easyLate*lateSpeed)*heroSpeedFactor+upgradePace;
+ const easyBossSpeed=(61+Math.min(22,time/75)+ (type===1?6:type===3?-5:0))*heroSpeedFactor+upgradePace;
 
 const oldBossSpeed=values[1]+Math.min(18,time/30);
 let e={
 x:p.x+Math.cos(a)*r,
 y:p.y+Math.sin(a)*r,
 hp,max:hp,type,
-speed:big
+speed:level===0?(big?easyBossSpeed:easyMobSpeed)*(portalMode?1.12:1):big
  ? Math.max(oldBossSpeed,p.speed*1.22+10)*.8
  : Math.max(values[1]+Math.min(18,time/30),p.speed*1.02+4)*(portalMode?1.12:1),
-damage:values[2]*(big?2.15:1)*diff[level][2]*(portalMode?1.4:1),
+damage:values[2]*(big?2.15:1)*diff[level][2]*(level===0?.87*(1+Math.max(0,time-300)/1500*.40):1)*(portalMode?1.4:1),
 hit:0,bladeCD:0,
 dead:false,big,
 attack:big?3.5:0,warn:0,

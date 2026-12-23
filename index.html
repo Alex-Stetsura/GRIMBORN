@@ -59,7 +59,6 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 #ultimate:after{content:"";position:absolute;inset:5px;border:1px solid #e0b5ff44;border-radius:50%}
 #portalEnter{position:fixed;left:50%;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));transform:translateX(-50%);z-index:4;width:min(245px,78vw);padding:13px 15px;border:1px solid #c18ae8;background:linear-gradient(145deg,#58366d,#24152f);color:#f1d9ff;box-shadow:0 0 25px #a04bd866;letter-spacing:.06em}
 #pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}
-#mapOpen{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));left:14px;padding:10px 12px;border-radius:9px;background:#11141de8;border-color:#b99a61;color:#f0d5a0;font-size:10px;z-index:3;backdrop-filter:blur(5px)}
 #toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}
 #skills{display:none!important}.pause-tabs{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin:0 0 15px}.pause-tabs button{padding:11px 5px;font-size:9px;letter-spacing:.07em}.pause-build-section{margin:16px 0 8px;text-align:left;color:#c5b28d;font-size:9px;font-weight:800;letter-spacing:.2em}.pause-build-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pause-build-card{padding:10px;border:1px solid #45404a;background:#0c0e17;text-align:left}.pause-build-card b,.pause-build-card strong,.pause-build-card small{display:block}.pause-build-card b{font:bold 12px Georgia,serif;color:#e4d0a6}.pause-build-card strong{margin-top:5px;color:#f0c77c;font-size:13px}.pause-build-card small{margin-top:4px;color:#9696a1;font-size:9px;line-height:1.4}.pause-passives{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pause-passives div{display:flex;justify-content:space-between;gap:6px;padding:8px;border:1px solid #343440;background:#0c0e17;font-size:10px}.pause-passives span{color:#aaa9b1}.pause-passives b{color:#e6c98e;white-space:nowrap}@media(max-width:390px){.pause-passives div{font-size:9px;padding:7px 5px}.pause-build-card{padding:8px}}
 #panel input[type=range]{accent-color:#d6b16e}
@@ -156,15 +155,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 .pause-build-card.evolved{border-color:#d6b36a;box-shadow:inset 0 0 8px #d8b36b25}
 .pause-exit{border-color:#654047;color:#e5adad}
 .pause-settings .full{min-height:44px}
-#mapHud{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(110px,calc(env(safe-area-inset-top) + 98px));width:156px;border:1px solid #6f5c3a;border-radius:7px;z-index:3;overflow:hidden;background:linear-gradient(145deg,#27232bf0,#0e1219ed);box-shadow:0 3px 12px #000b}
-#mapHud .map-toolbar{display:grid;grid-template-columns:1fr 40px;gap:3px;align-items:center;padding:3px;border-bottom:1px solid #705f3a70}
-#mapOpen,#mapCollapse{position:static;width:auto;min-width:0;height:38px;min-height:38px;padding:4px 3px;border-radius:4px;background:#14151d;color:#e6c98e;border:1px solid #54483a;font-size:10px}
-#mapCollapse{font-size:14px}
-#miniMap,#fullMap{display:block;position:static;inset:auto;width:100%;height:auto;image-rendering:auto;pointer-events:none;background:#071014}
-#miniMap{aspect-ratio:160/116}
-#mapHint{padding:5px 5px;font:10px/1.35 Georgia,serif;color:#d9bd85;text-align:center;min-height:22px;letter-spacing:.015em}
-#mapHud.folded{width:126px}
-#mapHud.folded #miniMap,#mapHud.folded #mapHint{display:none}
+#fullMap{display:block;position:static;inset:auto;width:100%;height:auto;image-rendering:auto;pointer-events:none;background:#071014}
 .atlas{margin:10px 0;text-align:left}
 .atlas-frame{position:relative;padding:5px;background:#0a0e14;border:1px solid #957a50;box-shadow:inset 0 0 12px #0008;overflow:hidden}
 .atlas-frame:before{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid #73543860}
@@ -175,8 +166,8 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 .atlas-legend span{font-size:11px;color:#b8ab99}
 .atlas-legend b{display:inline-block;width:12px;text-align:center;margin-right:5px}
 .atlas-status{padding:8px;border:1px solid #554832;background:#10121b;font-size:11px;color:#e6c98e;line-height:1.55}
-@media(max-width:390px){#mapHud{width:134px;right:max(9px,env(safe-area-inset-right))}#mapHud .map-toolbar{grid-template-columns:1fr 36px}#mapOpen,#mapCollapse{height:36px;min-height:36px}.title-map b{font-size:11px}.title-map small{font-size:8px!important}.title-screen h1{font-size:clamp(35px,10.5vw,47px)}.hero-current small{font-size:9px}.title-secondary button,.title-secondary button b{font-size:9px!important}.pause-tabs button{font-size:9px}}
-@media(max-height:500px) and (orientation:landscape){#mapHud{width:128px;top:max(78px,calc(env(safe-area-inset-top) + 73px));right:max(11px,env(safe-area-inset-right))}#pause{top:max(12px,env(safe-area-inset-top));right:11px}#timer{right:60px}}
+@media(max-width:390px){.title-map b{font-size:11px}.title-map small{font-size:8px!important}.title-screen h1{font-size:clamp(35px,10.5vw,47px)}.hero-current small{font-size:9px}.title-secondary button,.title-secondary button b{font-size:9px!important}.pause-tabs button{font-size:9px}}
+@media(max-height:500px) and (orientation:landscape){#pause{top:max(12px,env(safe-area-inset-top));right:11px}#timer{right:60px}}
 </style>
 </head>
 <body>
@@ -194,10 +185,6 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 <button id="ultimate" class="hidden" onclick="ultimate()">МОРБИУС</button>
 <button id="portalEnter" class="hidden" onclick="enterPortal()">ВОЙТИ В ПОРТАЛ · ×2 ЗОЛОТА</button>
 <button id="pause">Ⅱ</button>
-<section id="mapHud" class="hidden" aria-label="Мини-карта">
-<div class="map-toolbar"><button id="mapOpen" onclick="openWorldMap()" aria-label="Открыть полную карту">✦ КАРТА</button><button id="mapCollapse" onclick="toggleMiniMap()" aria-label="Свернуть мини-карту">−</button></div>
-<canvas id="miniMap" width="160" height="116"></canvas><div id="mapHint">Разведка</div>
-</section>
 <div id="skills"></div>
 <div id="toast" class="hidden"></div>
 
@@ -206,24 +193,24 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 </div>
 
 
-<script src="src/state.js?v=test2-2"></script>
-<script src="src/events.js?v=test2-2"></script>
-<script src="src/performance.js?v=test2-2"></script>
-<script src="src/audio.js?v=test2-2"></script>
-<script src="src/enemy-config.js?v=test2-2"></script>
-<script src="src/bosses.js?v=test2-2"></script>
-<script src="src/enemies.js?v=test2-2"></script>
-<script src="src/combat.js?v=test2-2"></script>
-<script src="src/weapons.js?v=test2-2"></script>
-<script src="src/player.js?v=test2-2"></script>
-<script src="src/world.js?v=test2-2"></script>
-<script src="src/ui.js?v=test2-2"></script>
-<script src="src/renderer.js?v=test2-2"></script>
-<script src="src/animation.js?v=test2-2"></script>
-<script src="src/input.js?v=test2-2"></script>
-<script src="settings.js?v=test2-2"></script>
-<script src="graphics.js?v=test2-2"></script>
-<script src="terrain.js?v=test2-2"></script>
-<script src="src/engine.js?v=test2-2"></script>
+<script src="src/state.js?v=test2-3"></script>
+<script src="src/events.js?v=test2-3"></script>
+<script src="src/performance.js?v=test2-3"></script>
+<script src="src/audio.js?v=test2-3"></script>
+<script src="src/enemy-config.js?v=test2-3"></script>
+<script src="src/bosses.js?v=test2-3"></script>
+<script src="src/enemies.js?v=test2-3"></script>
+<script src="src/combat.js?v=test2-3"></script>
+<script src="src/weapons.js?v=test2-3"></script>
+<script src="src/player.js?v=test2-3"></script>
+<script src="src/world.js?v=test2-3"></script>
+<script src="src/ui.js?v=test2-3"></script>
+<script src="src/renderer.js?v=test2-3"></script>
+<script src="src/animation.js?v=test2-3"></script>
+<script src="src/input.js?v=test2-3"></script>
+<script src="settings.js?v=test2-3"></script>
+<script src="graphics.js?v=test2-3"></script>
+<script src="terrain.js?v=test2-3"></script>
+<script src="src/engine.js?v=test2-3"></script>
 </body>
 </html>

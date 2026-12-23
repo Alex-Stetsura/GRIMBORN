@@ -13,12 +13,12 @@ const EnemyTypes = (()=>{
   if(e.shootWarn>0){
    e.shootWarn-=dt;
    if(e.shootWarn<=0){
-    const dx=p.x-e.x,dy=p.y-e.y,len=Math.hypot(dx,dy)||1;
+    const dx=(level===0?(e.shotTX??p.x):p.x)-e.x,dy=(level===0?(e.shotTY??p.y):p.y)-e.y,len=Math.hypot(dx,dy)||1;
     addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2]});
-    e.shootCD=2.65;e.attackAnim=.32;GameEvents.emit("enemy:attack",e);
+    e.shootCD=level===0?3.15:2.65;e.attackAnim=.32;GameEvents.emit("enemy:attack",e);
    }
   }else if(e.shootCD<=0&&n<440){
-   e.shootWarn=.55;
+   e.shootWarn=level===0?.8:.55;
    e.shotTX=p.x;e.shotTY=p.y;
   }
  };
