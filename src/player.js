@@ -23,11 +23,12 @@ regen:(rg.regen||0)*.6+balanceProfile().regen,armor:Math.min(.55,(hero===0?.10:0
 magnet:48,leech:hero===3?.12:0,leechBudget:0,
 xpBonus:0,projectileSpeed:195,range:hero===0?125:240,critPower:2,
 evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
-ultimateCharge:0,ultimateReady:false,
+ultimateCharge:0,ultimateReady:false,ultimateState:null,
 spear:0,poison:0,ice:0,gust:0,dragon:0,
 spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 };
 
+const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 applyClassRanks(p);
 initializeRegisteredWeapons(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
@@ -41,7 +42,7 @@ release();
 state="play";
 $("menu").classList.add("hidden");
 toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Забытые руины","Пепельные пустоши"][map]||"Лес проклятых");
-$("ultimate").classList.toggle("hidden",!save.morbius);
+refreshHeroUltimateUI();
 }
 
 function takeDamage(n,source=null){
@@ -70,12 +71,6 @@ if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sou
 particle(p.x,p.y,"#bc304b",12);
 }
 
-function ultimate(){
- if(state!=="play"||!save.morbius||!p.ultimateReady)return;
- let count=0;for(const e of enemies){if(e.dead||ghostPhased(e)||dist(e,p)>235)continue;hit(e,p.damage*3.2,"morbius");if(!e.dead)e.frozen=Math.max(e.frozen||0,2.4);count++;}
- GameEvents.emit("player:ultimate",{hero});
- p.ultimateReady=false;p.ultimateCharge=0;particle(p.x,p.y,"#d69cff",55);toast("МОРБИУС · ВОЛНА ПОРАЖАЕТ "+count+" ВРАГОВ");
-}
 function dash(){
 if(state!=="play"||p.dash>0)return;
 p.dash=Math.max(1.2,(p.classDashCD??3)-(p.shadowStep||0)*.25);
@@ -114,8 +109,7 @@ dy=p.dy*4;
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
-p.x+=dx*p.speed*dt;
-p.y+=dy*p.speed*dt;
+LocationGeometry.move(map,p,dx*p.speed*dt,dy*p.speed*dt,12);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}

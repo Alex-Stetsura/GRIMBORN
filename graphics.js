@@ -1414,7 +1414,8 @@ function drawActor(x,y,type,color,scale=1,e){
   const moving=AnimationState.moving, progress=AnimationState.attackProgress;
   const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):-1;
   const frame=moving?Math.floor(anim*[9,7,11,8][hero]%6):0;
-  sprite=directionalHero(hero,AnimationState.direction,frame,stage);
+  const whirl=hero===0&&p.ultimateState?.kind==="berserk";
+  sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,AnimationState.direction,frame,stage);
   if(moving){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff");
   if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72");
@@ -1447,7 +1448,7 @@ function drawActor(x,y,type,color,scale=1,e){
  if(type===-1){
   // A small brass facing chevron shows the exact (including diagonal) attack heading.
   if(state==="play"){const dx=AnimationState.dx,dy=AnimationState.dy*.72;c.save();c.translate(x+dx*18,y+dy*18+2);c.rotate(Math.atan2(dy,dx));c.strokeStyle="#aa9069b8";c.lineWidth=1.3;c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);c.stroke();c.restore();}
-  if(!dashDrawn)drawAttackFx(hero,x,y,scale);
+  if(!dashDrawn&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale);
  }else if(type===6&&e?.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){
   const tx=X(e.shieldTarget.x),ty=Y(e.shieldTarget.y);c.save();c.globalAlpha*=.22+.16*Math.sin(anim*7);c.strokeStyle="#a48ae8";c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(tx,ty-10);c.stroke();c.restore();
  }
@@ -1618,14 +1619,14 @@ function drawWorldOverlay(){
    const h=hash(i+70*b+17,j+31);if(h>density)continue;
    const wx=i*step+hash(i,j+13)*(step-24)+12,wy=j*step+hash(i+9,j)*(step-24)+12;
    const x=X(wx),y=Y(wy);if(x<-65||x>W+65||y<-50||y>H+70)continue;
-   const idx=Math.min(types.length-1,Math.floor(hash(i+33,j+19*b)*types.length)),kind=types[idx],variant=Math.floor(hash(i,j+67)*3),asset=decorSprite(kind,variant);
-   // Paths remain walkable. Tall silhouettes are transparent near player.
-   const tall=kind==="deadwood"||kind==="ashTree"||kind==="arch"||kind==="pillar"||kind==="statue";
-   c.save();
-   // Moody ground shadow anchors silhouettes without a costly lighting pass.
-   const opacity=tall?.80:.73,near=tall&&Math.abs(x-W/2)<25&&y>=H/2-5&&y<H/2+46;
-   c.globalAlpha=near?.32:opacity;
-   const size=tall?55:kind==="fern"||kind==="stone"||kind==="rubble"||kind==="cinders"?32:40;
+   const idx=Math.min(types.length-1,Math.floor(hash(i+33,j+19*b)*types.length)),kind=types[idx],variant=Math.floor(hash(i,j+67)*3);
+   // Large solid-looking scenery now comes exclusively from LocationGeometry.
+   // Tiny ground details remain walkable and cannot be mistaken for barriers.
+   if(["deadwood","ashTree","arch","pillar","statue","obsidian","spikes","tomb"].includes(kind))continue;
+   if(LocationGeometry.blocked(map,wx,wy,5))continue;
+   const asset=decorSprite(kind,variant);
+   c.save();c.globalAlpha=.73;
+   const size=kind==="fern"||kind==="stone"||kind==="rubble"||kind==="cinders"?24:29;
    c.drawImage(asset,Math.round(x-size/2),Math.round(y-size+3),size,size);c.restore();
    if(window.gameSettings?.lighting!==false&&quality!=="low"&&idx===3&&b===0)glow(x,y-6,13,"#816b92");
   }

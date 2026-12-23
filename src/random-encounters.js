@@ -44,6 +44,7 @@ function encounterBuff(type,factor,seconds,label){encounterBuffs.push({type,fact
 function encounterPick(list){return list[Math.floor(encounterRandom()*list.length)];}
 function placeRandomEncounter(index,x,y){
  const def=RandomEncounterDefs[index];if(!def)return false;
+ const pos=LocationGeometry.clearing(map,x,y,def.mode==="arena"?155:def.mode==="collect"?115:40);x=pos.x;y=pos.y;
  randomEncounter={id:++encounterSerial,index,def,x,y,phase:"waiting",born:time,near:false,targets:[],points:[],hp:def.hp||100,maxHp:def.hp||100,spawned:0,defeated:0,stolen:0,hazards:[],hazardSerial:0};
  encounterPlan=null;return true;
 }
@@ -130,9 +131,9 @@ function resolveRandomEncounter(id,answer){
  e.profile=encounterProfile(e,e.count??def.count??0);e.count=e.profile.count;
  e.maxHp*=e.profile.objectiveHP;e.hp=e.maxHp;e.nextHazard=time+2.2;
  if(e.mode==="rain")e.spawnAt=time+.25;
- if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({x:e.x+Math.cos(a)*e.profile.collectRadius,y:e.y+Math.sin(a)*e.profile.collectRadius,done:false,hold:0});}
- if(e.mode==="escort"){e.destination={x:e.x+210,y:e.y-110};}
- if(e.mode==="caravan"){e.destination={x:e.x+170,y:e.y+65};}
+ if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({...LocationGeometry.free(map,e.x+Math.cos(a)*e.profile.collectRadius,e.y+Math.sin(a)*e.profile.collectRadius,15),done:false,hold:0});}
+ if(e.mode==="escort"){e.destination=LocationGeometry.free(map,e.x+210,e.y-110,16);}
+ if(e.mode==="caravan"){e.destination=LocationGeometry.free(map,e.x+170,e.y+65,16);}
  if(e.mode==="arena"){p.x=e.x;p.y=e.y;e.arenaRadius=132;clearProjectiles();}
  resume();return true;
 }
@@ -143,7 +144,7 @@ function spawnEncounterMob(e,type,elite=false){
  const radius=elite?38:e.mode==="arena"?106:86+(e.spawned%3)*16;
  const hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat()*(elite?e.profile.eliteHp:e.profile.mobHp);
  const mob={x:origin.x+Math.cos(a)*radius,y:origin.y+Math.sin(a)*radius,hp,max:hp,type,speed:enemyMovementSpeed(type,false,values),damage:values[2]*diff[level][2]*bp.damageStart*(elite?e.profile.eliteDamage:e.profile.mobDamage),hit:0,bladeCD:0,dead:false,big:false,attack:0,warn:0,attackAnim:0,shootCD:1.6,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:(mobFlankSerial++)%8,encounterId:e.id,encounterElite:elite,encounterXp:e.mode==="rain"?2:1,encounterRaid:e.spawned%3!==2};
- def.init?.(mob,{big:false,time,level,map});enemies.push(mob);e.targets.push(mob);e.spawned++;GameEvents.emit("enemy:spawn",mob);return true;
+ Object.assign(mob,LocationGeometry.free(map,mob.x,mob.y,11));def.init?.(mob,{big:false,time,level,map});enemies.push(mob);e.targets.push(mob);e.spawned++;GameEvents.emit("enemy:spawn",mob);return true;
 }
 function encounterSpawnType(e){
  const special=e.def.id==="hunt"||e.def.id==="saint"||e.def.id==="eater";
@@ -198,7 +199,7 @@ function updateRandomEncounter(dt){
  if(e.mode==="rain"){e.x=p.x;e.y=p.y;}
  if(e.mode==="escort"||e.mode==="caravan"){
   const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70;
-  if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);e.x+=(e.destination.x-e.x)/d*step;e.y+=(e.destination.y-e.y)/d*step;}
+  if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);LocationGeometry.steer(map,e,(e.destination.x-e.x)/d*step,(e.destination.y-e.y)/d*step,16);}
  }
  if(e.mode==="arena"){
   if(e.spawned<total&&e.defeated>=e.spawned&&time>=e.spawnAt){spawnEncounterWave(e,total);e.spawnAt=time+2.2;}

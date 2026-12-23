@@ -16,7 +16,7 @@ const GameEvents={emit:(type,e)=>events.push(type)};
 const soundtrack={setMode(){}};
 `;
 vm.runInContext(base,ctx);
-for (const name of ["bosses.js","enemy-config.js","enemies.js"])vm.runInContext(fs.readFileSync(require("node:path").resolve(__dirname,"../src",name),"utf8"),ctx);
+for (const name of ["location-geometry.js","bosses.js","enemy-config.js","enemies.js"])vm.runInContext(fs.readFileSync(require("node:path").resolve(__dirname,"../src",name),"utf8"),ctx);
 vm.runInContext(`
 const seen=[],styles=new Set();
 for(let i=0;i<6;i++){

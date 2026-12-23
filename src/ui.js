@@ -87,7 +87,7 @@ panel(`
   <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
   <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
  </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.3 · TEST2</div>
+ <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.4 · TEST2</div>
 </div>
 `);
 }
@@ -112,7 +112,7 @@ function shop(){
   {id:"soulStone",name:"Камень души",desc:"Сохраняет потерянное золото: вернись к месту гибели и подбери его.",price:320,owned:save.soulStone||!!save.pendingSoul},
   {id:"midas",name:"Мидас",desc:"Увеличивает весь заработок золота в 1,4 раза.",price:420,owned:save.midas},
   {id:"clock",name:"Часы",desc:"Ускоряют игровой процесс и ход игрового времени в 2 раза.",price:520,owned:save.clock},
-  {id:"morbius",name:"Свиток Морбиуса",desc:"Ультимативная способность с зарядом раз в 2 минуты.",price:650,owned:save.morbius}
+  {id:"morbius",name:"Свиток Морбиуса",desc:"Открывает уникальную ультимативную способность каждого героя. Заряд: 100 побеждённых врагов. Убийства самой ультой не заряжают новую.",price:650,owned:save.morbius}
  ];
  panel(`<div class="title-kicker">Торговец у проклятого алтаря</div><h2>МАГАЗИН</h2><p class="gold">🪙 ${save.gold} золота</p>
  ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Камень уже хранит потерянное золото":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
@@ -213,6 +213,14 @@ function drawAtlas(canvasId,now,large){
   for(let i=1;i<Atlas.trail.length;i++){const a=Atlas.trail[i];ctx.lineTo(X(a.x),Y(a.y));}
   ctx.lineTo(X(player.x),Y(player.y));ctx.stroke();
   ctx.strokeStyle="#d6b36a9c";ctx.lineWidth=large?1.5:1.2;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+ }
+ // Survey only nearby physical objects, not unexplored regions or secrets.
+ if(active){
+  for(const o of LocationGeometry.query(map,player.x-400,player.y-400,player.x+400,player.y+400,false)){
+   const ox=X(o.x),oy=Y(o.y);if(!visible(ox,oy,30))continue;
+   ctx.fillStyle=o.solid?o.kind==="stream"?"#49737b9c":o.kind==="fissure"?"#98614499":"#a6a39781":"#c3a8759c";
+   ctx.fillRect(ox,oy,Math.max(1,o.w*scale),Math.max(1,o.h*scale));
+  }
  }
  // Nearby enemies only; unexplored offscreen mobs remain hidden.
  if(active){ctx.fillStyle="#a95c57b9";let counted=0;
@@ -611,7 +619,7 @@ content=`
 <div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
-<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${encounterArsenal()}`;
+<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>

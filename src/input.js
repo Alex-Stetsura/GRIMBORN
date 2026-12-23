@@ -43,6 +43,7 @@ $("pause").onclick=pause;
 addEventListener("keydown",e=>{
 keys[e.code]=true;
 
+if(e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
 if(e.code==="Space"){
 e.preventDefault();
 dash();

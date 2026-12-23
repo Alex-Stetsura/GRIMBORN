@@ -1,0 +1,151 @@
+// GRIMBORN | deterministic world geometry, independent of player/renderer.
+// Future host can use this module with explicit mapId and coordinates.
+const LocationGeometry=(()=>{
+ const CELL=800, MAX_CELLS=128, cache=new Map(),routeMemo=new WeakMap();
+ const spawnSafe=[{x:0,y:0,r:300},{x:-17000,y:0,r:300}];
+ function hash(a,b,c){let n=Math.imul(a|0,73856093)^Math.imul(b|0,19349663)^Math.imul(c|0,83492791);n=Math.imul(n^(n>>>16),0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296;}
+ function cell(mapId,cx,cy){
+  const key=mapId+":"+cx+":"+cy;if(cache.has(key)){const q=cache.get(key);cache.delete(key);cache.set(key,q);return q;}
+  const x=cx*CELL,y=cy*CELL,objects=[],blocks=[],j=Math.floor(hash(cx,cy,mapId)*32)-16;
+  function add(kind,l,t,w,h,solid=true){
+   const o=Object.freeze({id:key+":"+objects.length,kind,x:x+l,y:y+t,w,h,solid,map:mapId,variant:Math.floor(hash(cx,cy,objects.length+17)*4)});
+   if(spawnSafe.some(q=>Math.hypot(Math.max(o.x-q.x,0,q.x-o.x-o.w),Math.max(o.y-q.y,0,q.y-o.y-o.h))<q.r))return;
+   objects.push(o);if(solid)blocks.push(o);
+  }
+  if(mapId===0){
+   // A narrow river with a real, wide wooden crossing and open ends.
+   add("stream",373+j,165,54,170);
+   add("bridge",373+j,335,54,130,false);
+   add("stream",373+j,465,54,170);
+   add("tree",213,245+j,38,34);add("tree",558,234-j,40,36);
+   add("tree",248+j,544,42,38);add("tree",565,561+j,36,32);
+   add("fallenLog",492,390+j,68,24);
+  }else if(mapId===1){
+   // Broken wall, broad breach and unobstructed approaches.
+   add("wall",165,354+j,164,34);add("wall",465,354+j,170,34);
+   add("wall",572+j,495,36,130);
+   add("pillar",244+j,208,38,38);add("pillar",476-j,573,38,38);
+   add("rubble",259,534+j,56,30);
+   add("breach",329,354+j,136,34,false);
+  }else{
+   // Open, broken fissures with a traversable stone causeway.
+   add("fissure",166,355+j,168,50);add("causeway",334,355+j,134,50,false);
+   add("fissure",468,355+j,166,50);
+   add("ridge",220+j,215,112,38);add("ridge",472,538+j,116,42);
+   add("boulder",576+j,240,45,38);add("boulder",246,574-j,38,36);
+  }
+  const result=Object.freeze({objects:Object.freeze(objects),blocks:Object.freeze(blocks)});cache.set(key,result);
+  if(cache.size>MAX_CELLS)cache.delete(cache.keys().next().value);return result;
+ }
+ function query(mapId,x1,y1,x2,y2,solid=true){
+  const list=[];
+  for(let cy=Math.floor(y1/CELL);cy<=Math.floor(y2/CELL);cy++)for(let cx=Math.floor(x1/CELL);cx<=Math.floor(x2/CELL);cx++){
+   for(const o of (solid?cell(mapId,cx,cy).blocks:cell(mapId,cx,cy).objects))if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
+  }
+  return list;
+ }
+ function overlaps(o,x,y,r){return x>o.x-r&&x<o.x+o.w+r&&y>o.y-r&&y<o.y+o.h+r;}
+ function blocked(mapId,x,y,r=12){const nearby=query(mapId,x-r,y-r,x+r,y+r);return nearby.some(o=>overlaps(o,x,y,r));}
+ // Slab intersection with inflated box: exact continuous collision, including
+ // a long dash/knockback, and deterministic corner behavior.
+ function intersection(o,x,y,dx,dy,r){
+  let a=0,b=1;for(const [v,d,min,max] of [[x,dx,o.x-r,o.x+o.w+r],[y,dy,o.y-r,o.y+o.h+r]]){
+   if(Math.abs(d)<1e-10){if(v<=min||v>=max)return null;continue;}
+   const q=(min-v)/d,t=(max-v)/d;a=Math.max(a,Math.min(q,t));b=Math.min(b,Math.max(q,t));if(a>=b)return null;
+  }
+  return a<1&&b>0?a:null;
+ }
+ function firstBlock(mapId,x,y,dx,dy,r){
+  let best=null,at=1;
+  for(const o of query(mapId,Math.min(x,x+dx)-r,Math.min(y,y+dy)-r,Math.max(x,x+dx)+r,Math.max(y,y+dy)+r)){
+   const t=intersection(o,x,y,dx,dy,r);if(t!==null&&t<at){best=o;at=t;}
+  }return best?{o:best,t:at}:null;
+ }
+ function free(mapId,x,y,r=12){
+  if(!blocked(mapId,x,y,r))return {x,y};
+  let best=null,dist=Infinity;
+  for(const o of query(mapId,x-r,y-r,x+r,y+r))if(overlaps(o,x,y,r)){
+   for(const q of [{x:o.x-r-1,y},{x:o.x+o.w+r+1,y},{x,y:o.y-r-1},{x,y:o.y+o.h+r+1}]){
+    const d=Math.hypot(q.x-x,q.y-y);if(d<dist&&!blocked(mapId,q.x,q.y,r)){best=q;dist=d;}
+   }
+  }
+  if(best)return best;
+  // Sparse deterministic search; outer road intersections always offer space.
+  for(let d=20;d<=CELL*2;d+=20)for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,q={x:x+Math.cos(a)*d,y:y+Math.sin(a)*d};if(!blocked(mapId,q.x,q.y,r))return q;
+  }return {x:Math.round(x/CELL)*CELL,y:Math.round(y/CELL)*CELL};
+ }
+ function slide(mapId,x,y,dx,dy,r){
+  const clear=firstBlock(mapId,x,y,dx,dy,r);if(!clear)return {x:x+dx,y:y+dy};
+  const t=Math.max(0,clear.t-.0001),ax=x+dx*t,ay=y+dy*t;
+  const rx=dx*(1-t),ry=dy*(1-t),hitX=firstBlock(mapId,ax,ay,rx,0,r),hitY=firstBlock(mapId,ax,ay,0,ry,r);
+  // Slide along whichever unblocked axis retains the greater distance.
+  const xx=rx*(hitX?Math.max(0,hitX.t-.0001):1),yy=ry*(hitY?Math.max(0,hitY.t-.0001):1);
+  return Math.abs(xx)>Math.abs(yy)?{x:ax+xx,y:ay}:{x:ax,y:ay+yy};
+ }
+ function move(mapId,entity,dx,dy,r=12){
+  if(!Number.isFinite(dx)||!Number.isFinite(dy))return;
+  const xy=blocked(mapId,entity.x,entity.y,r)?free(mapId,entity.x,entity.y,r):entity;
+  const p=slide(mapId,xy.x,xy.y,dx,dy,r);entity.x=p.x;entity.y=p.y;
+ }
+ // A tiny local visibility graph routes around the blocking rectangle via
+ // its expanded corners. A complete corner sequence prevents oscillation at
+ // the first corner. No per-mob global grid or pathfinding allocations on a
+ // clear approach; only an obstructed movement computes routes.
+ function detour(mapId,x,y,ux,uy,o,r){
+  const m=r+4,projection=Math.max(o.w,o.h)+100;
+  const target=free(mapId,x+ux*projection,y+uy*projection,r);
+  const corners=q=>[{x:q.x-m,y:q.y-m},{x:q.x+q.w+m,y:q.y-m},{x:q.x-m,y:q.y+q.h+m},{x:q.x+q.w+m,y:q.y+q.h+m}];
+  const pts=[{x,y},...corners(o)];
+  // Adjacent obstacles can overlap at boss-radius even when the scenery is
+  // separate. Include those corners so the route goes around the cluster.
+  for(const q of query(mapId,o.x-105,o.y-105,o.x+o.w+105,o.y+o.h+105)){
+   if(q.id!==o.id&&pts.length<28)pts.push(...corners(q));
+  }
+  pts.push(target);
+  const n=pts.length,dist=Array(n).fill(Infinity),prev=Array(n).fill(-1),visited=Array(n).fill(false);dist[0]=0;
+  for(let turn=0;turn<n;turn++){
+   let at=-1;for(let i=0;i<n;i++)if(!visited[i]&&(at<0||dist[i]<dist[at]))at=i;
+   if(at<0||!Number.isFinite(dist[at]))break;visited[at]=true;if(at===n-1)break;
+   const a=pts[at];for(let i=1;i<n;i++){if(visited[i])continue;const b=pts[i],dx=b.x-a.x,dy=b.y-a.y;if(blocked(mapId,b.x,b.y,r)||firstBlock(mapId,a.x,a.y,dx,dy,r))continue;
+    const d=dist[at]+Math.hypot(dx,dy);if(d<dist[i]){dist[i]=d;prev[i]=at;}
+   }
+  }
+  if(prev[n-1]>=0){const points=[];for(let j=prev[n-1];j>0;j=prev[j])points.unshift(pts[j]);if(points.length)return points;}
+  // If a second obstacle masks the distant target, first go around a visible
+  // side of this obstacle and replan there. Always choose two adjacent corners.
+  let best=null,score=Infinity;
+  for(const [a,b] of [[1,2],[2,1],[1,3],[3,1],[2,4],[4,2],[3,4],[4,3]]){
+   const q=pts[a],z=pts[b];if(Math.hypot(q.x-x,q.y-y)<2)continue;
+   if(firstBlock(mapId,x,y,q.x-x,q.y-y,r)||firstBlock(mapId,q.x,q.y,z.x-q.x,z.y-q.y,r))continue;
+   const cost=Math.hypot(q.x-x,q.y-y)+Math.hypot(z.x-q.x,z.y-q.y)+Math.hypot(target.x-z.x,target.y-z.y);
+   if(cost<score){score=cost;best=[q,z];}
+  }
+  return best;
+ }
+ function steer(mapId,entity,dx,dy,r=12){
+  const budget=Math.hypot(dx,dy);if(budget<1e-7)return;
+  if(blocked(mapId,entity.x,entity.y,r)){const q=free(mapId,entity.x,entity.y,r);entity.x=q.x;entity.y=q.y;}
+  const x=entity.x,y=entity.y,ux=dx/budget,uy=dy/budget;
+  let route=routeMemo.get(entity);
+  if(route&&route.map!==mapId)route=null;
+  if(route){while(route.points.length&&Math.hypot(route.points[0].x-x,route.points[0].y-y)<2.5)route.points.shift();if(!route.points.length)route=null;}
+  if(!route){
+   const hit=firstBlock(mapId,x,y,dx,dy,r)||firstBlock(mapId,x,y,ux*25,uy*25,r);
+   if(hit){const points=detour(mapId,x,y,ux,uy,hit.o,r);if(points)route={map:mapId,points};}
+  }
+  if(route){
+   routeMemo.set(entity,route);const q=route.points[0],vx=q.x-x,vy=q.y-y,n=Math.hypot(vx,vy),step=Math.min(budget,n);
+   if(n>0){move(mapId,entity,vx/n*step,vy/n*step,r);return;}
+  }
+  routeMemo.delete(entity);move(mapId,entity,dx,dy,r);
+ }
+ // Place an arena or interactable in permanently clear geometry, never remove
+ // obstacles dynamically. Roads/cleared intersections offer a deterministic fallback.
+ function clearing(mapId,x,y,r=130){
+  if(!blocked(mapId,x,y,r))return {x,y};
+  const q=free(mapId,x,y,r);if(!blocked(mapId,q.x,q.y,r))return q;
+  return {x:Math.round(x/CELL)*CELL,y:Math.round(y/CELL)*CELL};
+ }
+ return Object.freeze({CELL,cell,query,blocked,move,steer,free,clearing,firstBlock,cacheSize:()=>cache.size});
+})();

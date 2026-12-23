@@ -3,11 +3,10 @@ function update(dt){
 if(state!=="play")return;
 
 time+=dt;
-if(level===2&&time>=1500&&!portal&&!portalMode){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
+if(level===2&&time>=1500&&!portal&&!portalMode){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
 const currentMinute=Math.floor(time/60);
-if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
+if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
-if(save.morbius&&!p.ultimateReady){p.ultimateCharge=(p.ultimateCharge||0)+dt;if(p.ultimateCharge>=120){p.ultimateCharge=120;p.ultimateReady=true;toast("СВИТОК МОРБИУСА ЗАРЯЖЕН");}}
 const goldPerRun=[100,150,200][level]||100;
 gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*dt/1800;
 if(time>=600)award(9);
@@ -27,6 +26,7 @@ spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 if(!morbiusFight){
  while(time>=nextBoss&&nextBoss<1800){spawn(true);nextBoss+=180;}
 }
+updateHeroUltimate(dt);
 updateWeapons(dt);
 if(state!=="play")return;
 updateEnemies(dt);
@@ -108,8 +108,7 @@ const bossHud=activeBosses().map(e=>
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
-$("ultimate").classList.toggle("hidden",!save.morbius);
-if(save.morbius)$("ultimate").textContent=p.ultimateReady?"МОРБИУС ✓":"МОРБИУС "+Math.max(0,Math.ceil(120-(p.ultimateCharge||0)))+"с";
+refreshHeroUltimateUI();
 
 $("skills").textContent=
 "🔥 "+p.fire+(p.evoFire?"★":"")+" ⚡ "+p.bolt+(p.evoBolt?"★":"")+" 🌀 "+p.blades+(p.evoBlades?"★":"")+" 🏹 "+p.multi+(p.evoMulti?"★":"");

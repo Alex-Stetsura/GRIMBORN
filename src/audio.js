@@ -421,9 +421,18 @@ const soundtrack = (() => {
   if(event==="dash")signature(now,cast.gust,.72,1.1+id*.16,true);
   else if(event==="hurt")confirmedDamage(payload,now,id);
   else if(event==="ultimate"){
-   signature(now,[84,220,"sawtooth",.20,.44,1150,.17,930],1,1,true);
-   sweep(now+.10,500,1300,"sine",.11,.30,2850,true);
+   if(id===0){sweep(now,150,45,"sawtooth",.24,.38,720,true);hiss(now+.06,.26,1220,.18,"lowpass",true);sweep(now+.18,870,190,"triangle",.13,.26,3200,true);}
+   else if(id===1){sweep(now,58,98,"sine",.22,.55,850,true);sweep(now+.09,260,660,"triangle",.13,.5,1900,true);sweep(now+.22,390,780,"sine",.11,.4,2300,true);}
+   else if(id===2){sweep(now,680,1560,"triangle",.13,.18,4300,true);hiss(now+.12,.30,3900,.14,"highpass",true);sweep(now+.20,1480,380,"sine",.10,.25,4000,true);}
+   else{sweep(now,120,40,"sawtooth",.20,.45,870,true);sweep(now+.05,1650,520,"sine",.12,.28,2900,true);hiss(now+.12,.37,1250,.12,"lowpass",true);}
   }
+ }
+ function ultimateStep(v){
+  const id=v?.hero??0,now=beginCue("ult:step:"+id,.20,true);if(now===null)return;
+  if(id===0){hiss(now,.12,1450,.12,"bandpass",true);sweep(now+.015,420,145,"triangle",.10,.13,2100,true);}
+  else if(id===1){sweep(now,410,135,"triangle",.10,.14,1500,true);sweep(now+.04,820,460,"sine",.06,.14,2200,true);}
+  else if(id===2){hiss(now,.11,v.stage==="arrow-hit"?3000:6000,.10,"highpass",true);sweep(now,1250,440,"triangle",.10,.11,3000,true);}
+  else{sweep(now,1400,430,"sine",.10,.16,2800,true);hiss(now+.02,.13,1100,.065,"lowpass",true);}
  }
  function resetScene(){lastX=lastY=null;stepTravel=0;lastStepBeat=null;stepClock=0;ambientTick=0;enemyVoiceCD=1.1;cueSpecies=0;enemyPositions=new WeakMap();}
  function updateScene(dt){
@@ -467,6 +476,7 @@ const soundtrack = (() => {
  GameEvents.on("player:dash",v=>heroCue(v,"dash"));
  GameEvents.on("player:hurt",v=>heroCue(v,"hurt"));
  GameEvents.on("player:ultimate",v=>heroCue(v,"ultimate"));
+ GameEvents.on("player:ultimate-step",ultimateStep);
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));

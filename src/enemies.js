@@ -78,6 +78,9 @@ shootCD:rnd(1.2,2.1),shootWarn:0,
 immortalBy:null,shieldFlash:0
 };
 
+// Move only farther along the original spawn ray if it crosses a solid feature.
+for(let extra=0;LocationGeometry.blocked(map,e.x,e.y,big?24:11)&&extra<800;extra+=16){e.x+=Math.cos(a)*16;e.y+=Math.sin(a)*16;}
+if(LocationGeometry.blocked(map,e.x,e.y,big?24:11)){const pos=LocationGeometry.free(map,e.x,e.y,big?24:11);e.x=pos.x;e.y=pos.y;}
 if(type===5&&!big)e.archerCadence=.95+.20*clamp((e.shootCD-1.2)/.9,0,1);
 if(big){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}
  if(!big)e.flankLane=(mobFlankSerial++)%8;
@@ -181,6 +184,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
+ const oldX=e.x,oldY=e.y,lockedMovement=e.type===1&&!e.big&&e.pursuitDash>0;
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  const eventGoal=encounterMobGoal(e);
@@ -188,14 +192,16 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  else if(definition?.move)definition.move(e,dt,n,vx,vy);
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
+ if(!lockedMovement){const stepX=e.x-oldX,stepY=e.y-oldY;e.x=oldX;e.y=oldY;
+ if(stepX||stepY)LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11);}
 }
 
-if(!e.morbiusBoss&&!ghostPhased(e)&&n<size+3&&!(e.big&&e.warn>0)){
+if(!e.morbiusBoss&&n<size+3&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
 }
 
-if(e.big&&!e.dead)BossTypes.update(e,dt,n);
+if(e.big&&!e.dead){const ox=e.x,oy=e.y;BossTypes.update(e,dt,n);const dx=e.x-ox,dy=e.y-oy;e.x=ox;e.y=oy;if(dx||dy)LocationGeometry.move(map,e,dx,dy,24);}
 
 updateBladeHits(e,size);
 

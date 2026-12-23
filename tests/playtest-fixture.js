@@ -5,6 +5,20 @@ if(window.__qaStore instanceof Map){
   run(id){sceneSerial++;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
+  locationDemo(id){
+   this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
+   const cell=LocationGeometry.cell(map,1,1),cross=cell.objects.find(o=>["bridge","breach","causeway"].includes(o.kind));
+   if(cross){const x=cross.x+cross.w/2,y=cross.y+cross.h/2;Object.assign(p,LocationGeometry.free(map,map===0?x-55:x,map===0?y:y-55,12));}
+   toast("ТЕСТ ЛОКАЦИИ · попробуй пройти через препятствие и найти проход");
+  },
+  ultimateDemo(id){
+   this.run(id);save.morbius=true;spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
+   for(let i=0;i<14;i++){spawn();const e=enemies.at(-1),a=i*Math.PI*2/14,r=id===0?65+(i%3)*15:75+(i%3)*26;
+    Object.assign(e,{x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,type:i%4,hp:85,max:85,speed:14,damage:1,ghostPhaseCD:999,pursuitCD:999});}
+   // One genuine final kill completes the charge; the user presses the real button.
+   p.ultimateCharge=HERO_ULTIMATE_KILLS-1;spawn();const last=enemies.at(-1);Object.assign(last,{x:p.x+10,y:p.y,hp:1,max:1});hit(last,10,"normal");refreshHeroUltimateUI();
+   toast("УЛЬТА ГОТОВА · "+heroUltimateDef().name+" · нажми круглую кнопку");
+  },
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
   ghostPhase(id){

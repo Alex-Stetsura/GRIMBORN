@@ -150,7 +150,7 @@ function morbiusFinishWarning(e){
   for(let i=0;i<e.mFanCount;i++){const a=e.mDashAngle+(i-(e.mFanCount-1)/2)*e.mFanSpacing;addEnemyShot({x:e.x,y:e.y,vx:Math.cos(a)*190,vy:Math.sin(a)*190,life:2.5,damage:(e.phase===3?17:12)*diff[level][2],sourceType:e.type,sourceBig:true,sourceX:e.x,sourceY:e.y,kind:"ranged"});}
  }else{
   const dx=p.x-e.mOriginX,dy=p.y-e.mOriginY,len=Math.hypot(dx,dy);
-  if(len<145){takeDamage((e.phase===3?35:25)*diff[level][2],{sourceType:e.type,sourceBig:true,x:e.mOriginX,y:e.mOriginY,kind:"boss-special"});if(len>.01){p.x-=dx/len*45;p.y-=dy/len*45;}}
+  if(len<145){takeDamage((e.phase===3?35:25)*diff[level][2],{sourceType:e.type,sourceBig:true,x:e.mOriginX,y:e.mOriginY,kind:"boss-special"});if(len>.01){LocationGeometry.move(map,p,-dx/len*45,-dy/len*45,12);}}
   for(let i=0;i<8;i++)particle(e.mOriginX+Math.cos(i*Math.PI/4)*112,e.mOriginY+Math.sin(i*Math.PI/4)*112,"#a82a50",4);
  }
  e.mAttackCD=e.phase===1?2.45:e.phase===2?1.85:1.35;

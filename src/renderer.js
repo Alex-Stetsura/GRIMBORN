@@ -315,6 +315,7 @@ glow(x+11,y-3,
 }
 }
  GraphicsPacks.world();
+ LocationVisuals.world();
 }
 
 function lighting(){
@@ -888,6 +889,7 @@ if(p.dragon){
  drawDragonSprite(X(wx),Y(wy)-12,time);
 }
 drawOrbitingBlades();
+drawHeroUltimateVisuals();
 
 if(p.inv>0)c.globalAlpha=.6;
 

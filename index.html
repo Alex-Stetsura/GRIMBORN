@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.4.3 · test2</title>
+<title>GRIMBORN 0.4.4 · test2</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -55,7 +55,8 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 #boss{color:#ff8581;margin-top:7px;font-size:11px;letter-spacing:.08em}
 #dash{position:fixed;right:19px;bottom:max(27px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#345363,#14242d 70%);border:1px solid #7eaeb3;color:#d8f3ed;font-size:11px;letter-spacing:.08em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}
 #dash:after{content:"";position:absolute;inset:5px;border:1px solid #b2d8d344;border-radius:50%}
-#ultimate{position:fixed;left:19px;bottom:max(27px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#62407d,#24152f 72%);border:1px solid #c18ae8;color:#f0d7ff;font-size:10px;letter-spacing:.04em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}
+#ultimate{position:fixed;left:19px;bottom:max(27px,env(safe-area-inset-bottom));width:85px;height:85px;border-radius:50%;--ult-color:#d6a5ff;--ult-progress:0deg;background:radial-gradient(circle at center,#241b2f 56%,transparent 58%),conic-gradient(var(--ult-color) var(--ult-progress),#312937 0deg);border:1px solid var(--ult-color);color:#fff3dd;font-size:10px;line-height:1.35;white-space:pre-line;font-weight:bold;letter-spacing:.035em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}
+#ultimate.ultimate-ready{box-shadow:0 0 15px var(--ult-color),inset 0 0 12px var(--ult-color);color:#fff5d5;border-width:2px} #ultimate.ultimate-active{border-style:dashed}
 #ultimate:after{content:"";position:absolute;inset:5px;border:1px solid #e0b5ff44;border-radius:50%}
 #portalEnter{position:fixed;left:50%;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));transform:translateX(-50%);z-index:4;width:min(245px,78vw);padding:13px 15px;border:1px solid #c18ae8;background:linear-gradient(145deg,#58366d,#24152f);color:#f1d9ff;box-shadow:0 0 25px #a04bd866;letter-spacing:.06em}
 #pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}
@@ -184,7 +185,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 </div>
 
 <button id="dash">РЫВОК</button>
-<button id="ultimate" class="hidden" onclick="ultimate()">МОРБИУС</button>
+<button id="ultimate" class="hidden" onclick="ultimate()">УЛЬТА</button>
 <button id="portalEnter" class="hidden" onclick="enterPortal()">ВОЙТИ В ПОРТАЛ · ×2 ЗОЛОТА</button>
 <button id="pause">Ⅱ</button>
 <div id="skills"></div>
@@ -195,28 +196,32 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 </div>
 
 
-<script src="src/state.js?v=test2-10"></script>
-<script src="src/events.js?v=test2-10"></script>
-<script src="src/performance.js?v=test2-10"></script>
-<script src="src/audio.js?v=test2-10"></script>
-<script src="src/enemy-config.js?v=test2-10"></script>
-<script src="src/bosses.js?v=test2-10"></script>
-<script src="src/enemies.js?v=test2-10"></script>
-<script src="src/combat.js?v=test2-10"></script>
-<script src="src/weapons.js?v=test2-10"></script>
-<script src="src/cursed-gifts.js?v=test2-10"></script>
-<script src="src/encounter-rules.js?v=test2-10"></script>
-<script src="src/random-encounters.js?v=test2-10"></script>
-<script src="src/player.js?v=test2-10"></script>
-<script src="src/world.js?v=test2-10"></script>
-<script src="src/ui.js?v=test2-10"></script>
-<script src="src/renderer.js?v=test2-10"></script>
-<script src="src/encounter-visuals.js?v=test2-10"></script>
-<script src="src/animation.js?v=test2-10"></script>
-<script src="src/input.js?v=test2-10"></script>
-<script src="settings.js?v=test2-10"></script>
-<script src="graphics.js?v=test2-10"></script>
-<script src="terrain.js?v=test2-10"></script>
-<script src="src/engine.js?v=test2-10"></script>
+<script src="src/state.js?v=test2-11"></script>
+<script src="src/events.js?v=test2-11"></script>
+<script src="src/performance.js?v=test2-11"></script>
+<script src="src/audio.js?v=test2-11"></script>
+<script src="src/location-geometry.js?v=test2-11"></script>
+<script src="src/enemy-config.js?v=test2-11"></script>
+<script src="src/bosses.js?v=test2-11"></script>
+<script src="src/enemies.js?v=test2-11"></script>
+<script src="src/combat.js?v=test2-11"></script>
+<script src="src/weapons.js?v=test2-11"></script>
+<script src="src/cursed-gifts.js?v=test2-11"></script>
+<script src="src/encounter-rules.js?v=test2-11"></script>
+<script src="src/random-encounters.js?v=test2-11"></script>
+<script src="src/hero-ultimates.js?v=test2-11"></script>
+<script src="src/player.js?v=test2-11"></script>
+<script src="src/world.js?v=test2-11"></script>
+<script src="src/ui.js?v=test2-11"></script>
+<script src="src/renderer.js?v=test2-11"></script>
+<script src="src/location-visuals.js?v=test2-11"></script>
+<script src="src/encounter-visuals.js?v=test2-11"></script>
+<script src="src/ultimate-visuals.js?v=test2-11"></script>
+<script src="src/animation.js?v=test2-11"></script>
+<script src="src/input.js?v=test2-11"></script>
+<script src="settings.js?v=test2-11"></script>
+<script src="graphics.js?v=test2-11"></script>
+<script src="terrain.js?v=test2-11"></script>
+<script src="src/engine.js?v=test2-11"></script>
 </body>
 </html>

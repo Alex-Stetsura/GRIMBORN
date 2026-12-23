@@ -123,7 +123,7 @@ registerWeapon("spear",{targetRequired:true,fire(target){
 }});
 registerWeapon("poison",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("poison");addShot({x:p.x,y:p.y,vx:Math.cos(a)*175,vy:Math.sin(a)*175,life:1.15,damage:p.damage*.48*(1+p.poison*.12),pierce:1,hitTargets:[],kind:"poison",evolution:evo});p.poisonCD=Math.max(1.7,4.2-p.poison*.3);castCue("poison",target,true,{evolution:evo});}});
 registerWeapon("ice",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("ice");addShot({x:p.x,y:p.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:1.35,damage:p.damage*.72*(1+p.ice*.12),pierce:1,hitTargets:[],kind:"ice",evolution:evo});p.iceCD=Math.max(1.4,3.8-p.ice*.28);castCue("ice",target,true,{evolution:evo});}});
-registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});e.x+=vx/n*(52+p.gust*8)*(evo?1.35:1);e.y+=vy/n*(52+p.gust*8)*(evo?1.35:1);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
+registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});LocationGeometry.move(map,e,vx/n*(52+p.gust*8)*(evo?1.35:1),vy/n*(52+p.gust*8)*(evo?1.35:1),e.big?24:11);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
 registerWeapon("dragon",{targetRequired:false,fire(){const dragonTarget=autoTarget();if(dragonTarget){const orbit=time*1.8,origin={x:p.x+Math.cos(orbit)*35,y:p.y+Math.sin(orbit)*25};const a=aimAngle(dragonTarget,origin),evo=isWeaponEvolved("dragon");for(const offset of evo?[-.10,.10]:[0]){const angle=a+offset;addShot({x:origin.x,y:origin.y,vx:Math.cos(angle)*210,vy:Math.sin(angle)*210,life:1.5,damage:p.damage*.65*(1+p.dragon*.18)*(evo?1.12:1),pierce:evo?2:1,hitTargets:[],kind:"dragon",evolution:evo});}p.dragonCD=Math.max(.8,2.8-p.dragon*.22);castCue("dragon",dragonTarget,false,{origin,angle:a,evolution:evo});}}});
 // Expanded arsenal. Separate active zones are bounded and reset when a run starts.
 const weaponZones=[];
@@ -198,7 +198,7 @@ function vortexPulse(x,y,radius,damage,force,evo){
  for(const e of enemies.slice()){
   if(e.dead||ghostPhased(e))continue;const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d>radius)continue;
   hit(e,damage,"vortex",{evolution:evo});
-  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);e.x+=dx/d*move;e.y+=dy/d*move;}
+  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);LocationGeometry.move(map,e,dx/d*move,dy/d*move,11);}
  }
  castCue("vortex",null,false,{origin:{x,y},radius,evolution:evo});
 }
@@ -242,7 +242,7 @@ for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
 const basicTarget=hero===0?autoTarget(p,[],124):target;
-if(basicTarget&&p.cool<=0){
+if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;
 }
