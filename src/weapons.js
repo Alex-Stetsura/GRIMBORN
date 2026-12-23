@@ -26,15 +26,16 @@ function castCue(kind,target,animate=true,options={}){
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 function shoot(e,fire=false){
-if(hero===0&&!fire){
- const angle=aimAngle(e),radius=124,halfArc=1.31;
+if(isMeleeHero(hero)&&!fire){
+ const angle=aimAngle(e),radius=hero===0?124:p.range,halfArc=hero===4?1.12:hero===5?1.50:1.31;
+ const frenzy=hero===4?1+(.25+(p.frenzyBonus||0))*clamp(1-p.hp/p.max,0,1):1;
  const targets=enemies.filter(o=>{
   if(o.dead||ghostPhased(o))return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
   return distance<=radius&&Math.abs(delta)<=halfArc;
  });
- for(const target of targets){hit(target,p.damage*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,"#d8a45c",4);}
+ for(const target of targets){hit(target,p.damage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
  castCue("melee",e,true,{angle});return;
 }
 let angle=aimAngle(e);
@@ -42,11 +43,11 @@ let count=fire?p.fire:p.multi;
 
 for(let i=0;i<count;i++){
  let a=angle+(i-(count-1)/2)*.17;
- const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":"magic";
+ const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
  const castKind=!fire&&count>1?"multishot":kind;
  addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life:1.4,fire,damage:p.damage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:p.evoMulti?2:1,hitTargets:[],kind});
 }
-const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":"magic";
+const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
 castCue(!fire&&count>1?"multishot":baseKind,e,true,{baseKind,evolution:fire?p.evoFire:p.evoMulti,angle});
 }
 
@@ -118,11 +119,11 @@ function isWeaponEvolved(id,player=p){return !!(allRunSynergies[id]&&player[allR
 function canEvolveWeapon(id,player=p,heroId=hero){
  const evo=allRunSynergies[id];if(!evo||player[evo.flag]||evolutionCount(player)>=MAX_RUN_EVOLUTIONS)return false;
  const legacy=LegacyWeaponSynergies[id];
- if(legacy)return legacy.heroRestricted!==heroId&&player[id]>=legacy.max&&player[legacy.stat]>=legacy.rank;
+ if(legacy)return legacy.heroRestricted!==heroId&&!(id==="multi"&&isMeleeHero(heroId))&&player[id]>=legacy.max&&player[legacy.stat]>=legacy.rank;
  const def=weaponDefinitions.get(id);
  return !!(def&&player[id]>=(def.maxLevel??5)&&player[evo.passive]>=evo.rank);
 }
-function evolveRunWeapon(id,player=p,heroId=hero){if(!canEvolveWeapon(id,player,heroId))return false;player[allRunSynergies[id].flag]=true;return isWeaponEvolved(id,player);}
+function evolveRunWeapon(id,player=p,heroId=hero){if(!canEvolveWeapon(id,player,heroId))return false;player[allRunSynergies[id].flag]=true;const evolved=isWeaponEvolved(id,player);if(evolved)GameEvents.emit("run:synergy",{id,hero:heroId,ownerId:player.ownerId||"solo"});return evolved;}
 const runPassiveDefinitions=[
  {id:"ritualRank",name:"Ритм ритуала",max:4,description:"−5% перезарядки дополнительных оружий за уровень",status:n=>"−"+(n*5)+"%"},
  {id:"giantRank",name:"Убийца великанов",max:4,description:"+8% урона по боссам за уровень",status:n=>"+"+(n*8)+"%"},
@@ -188,7 +189,9 @@ function updateWeaponZones(dt){
 function interceptBoneShot(b){
  if(b.life<=0||p.boneWard<=0||p.boneCharges<=0||Math.hypot(b.x-p.x,b.y-p.y)>p.boneRadius)return false;
  p.boneCharges--;b.life=0;
+ GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"boneShield"});
  const evo=isWeaponEvolved("boneShield");
+ if(evo)GameEvents.emit("analytics:synergy-used",{id:"boneShield",ownerId:"solo",hero});
  soundtrack.playSfx("boneShield",false,{evolution:evo});GameEvents.emit("weapon:impact",{kind:"boneShield",x:b.x,y:b.y,evolution:evo,origin:{x:p.x,y:p.y}});
  if(evo){const target=autoTarget({x:b.x,y:b.y},[],90);if(target){hit(target,p.damage*.75,"boneShield",{evolution:true});castCue("boneShield",target,false,{origin:{x:b.x,y:b.y},evolution:true,radius:20});}}
  particle(b.x,b.y,"#e9dfc5",4);return true;
@@ -270,7 +273,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=hero===0?autoTarget(p,[],124):target;
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;

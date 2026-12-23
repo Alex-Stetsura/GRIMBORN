@@ -2,8 +2,8 @@
 const GuardianRules=(()=>{
  const profiles=Object.freeze([
   Object.freeze({id:"forest",relic:"ancientHeart",title:"ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",type:0,kind:"guardianForest",color:"#80d599",hp:16400,speed:53,contact:22,damage:29,names:["Корни древних","Жатва терний","Гнев веков"]}),
-  Object.freeze({id:"ruins",relic:"fallenSeal",title:"КОРОЛЬ ПАВШИХ РУИН",type:3,kind:"guardianRuins",color:"#d4b8ff",hp:18100,speed:56,contact:24,damage:31,names:["Клинки трона","Казнь легиона","Приговор короля"]}),
-  Object.freeze({id:"ashlands",relic:"ashenCrown",title:"ВЛАДЫКА ПЕПЕЛЬНОЙ КОРОНЫ",type:2,kind:"guardianAsh",color:"#ff9867",hp:19900,speed:59,contact:26,damage:33,names:["Кольцо магмы","Пепельная буря","Сердце вулкана"]})
+  Object.freeze({id:"cave",relic:"fallenSeal",title:"ДРЕВНИЙ ТРОЛЛЬ ГРОТА",type:8,kind:"guardianCave",color:"#a7d078",hp:18100,speed:56,contact:24,damage:31,names:["Падающие сталактиты","Разлом пещеры","Обрушение свода"]}),
+  Object.freeze({id:"village",relic:"ashenCrown",title:"КРОВАВЫЙ СТАРОСТА",type:10,kind:"guardianVillage",color:"#d96866",hp:19900,speed:59,contact:26,damage:33,names:["Размах двух рук","Однорукая ярость","Кровавый пир"]})
  ]);
  function profile(map,difficulty=0,partySize=1){
   const base=profiles[map]||profiles[0],tier=Math.max(0,Math.min(2,difficulty|0)),party=Math.max(1,Math.min(4,partySize|0));
@@ -18,16 +18,25 @@ const GuardianRules=(()=>{
    // Thorn corridors sprout inward around the locked player position; spacing leaves escape lanes.
    for(let j=0;j<phase+2;j++){const b=a+j*Math.PI*2/(phase+2)+serial*.19;for(let k=0;k<4;k++){const r=112-k*28;disc(tx+Math.cos(b)*r,ty+Math.sin(b)*r,17+phase*2,k*.12+j*.035);}}
    if(phase===3)disc(tx,ty,24,.75,.30);
-  }else if(kind==="guardianRuins"){
-   // Long royal blades sweep in three or four locked directions, then a late execution line.
-   const count=2+phase;
-   for(let j=0;j<count;j++){const b=a+(j-(count-1)/2)*.37;for(let k=0;k<5;k++)strip(ox+Math.cos(b)*k*45,oy+Math.sin(b)*k*45,b,48,13+phase,j*.11+k*.06);}
-   if(phase===3)strip(tx-Math.cos(a+Math.PI/2)*95,ty-Math.sin(a+Math.PI/2)*95,a+Math.PI/2,190,17,.83,.30);
+  }else if(kind==="guardianCave"||kind==="caveTroll"){
+   // Falling stalactite clusters lock onto the original position, leaving gaps.
+   for(let j=0;j<phase+3;j++){const b=a+j*Math.PI*2/(phase+3);disc(tx+Math.cos(b)*(45+phase*6),ty+Math.sin(b)*(45+phase*6),18+phase*2,.15+j*.11,.28);}
+   if(phase>=2)for(let k=0;k<5;k++)strip(ox+Math.cos(a)*k*35,oy+Math.sin(a)*k*35,a,38,16,.50+k*.075);
+   if(phase===3)disc(tx,ty,24,1.05,.26);
+  }else if(kind==="caveSlime"){
+   for(let k=1;k<=4+phase;k++)arc(ox,oy,a,k*30,20,.65+phase*.10,k*.10);
+   if(phase>=2)for(let j=0;j<3;j++){const b=a+j*Math.PI*2/3;disc(tx+Math.cos(b)*35,ty+Math.sin(b)*35,20,.65+j*.15);}
+  }else if(kind==="guardianArm"||kind==="villageGhoul"){
+   const count=kind==="guardianArm"?3:4+phase;
+   for(let k=0;k<count;k++)strip(ox+Math.cos(a)*k*32,oy+Math.sin(a)*k*32,a,35,14,k*.095,.22);
+   if(phase>=2)disc(tx,ty,27,.56,.25);
   }else{
-   // Expanding lava ring arcs with an actual unoccupied safe wedge, plus delayed vents.
-   const gap=a+Math.PI*(serial%2?.5:-.5);
-   for(let k=1;k<=5;k++)arc(ox,oy,gap+Math.PI,k*34,23,Math.PI-(.42-.04*phase),k*.13);
-   if(phase>=2)for(let j=0;j<phase+1;j++){const b=a+j*Math.PI*2/(phase+1);disc(tx+Math.cos(b)*55,ty+Math.sin(b)*55,21,.78+j*.08);}
+   // Village giant: two sweeping arms in phase 1; single wide uppercut in
+   // phase 2; blood erupts in an advancing lane in phase 3.
+   const count=phase===1?2:1;
+   for(let j=0;j<count;j++){const b=a+(j-(count-1)/2)*.7;
+    for(let k=1;k<=5;k++)arc(ox,oy,b,k*31,24,phase===1?.43:.85,k*.09+j*.12);}
+   if(phase>=2)for(let k=0;k<4+phase;k++){const d=(k-2)*28;disc(tx+Math.cos(a)*d,ty+Math.sin(a)*d,17+phase*2,.60+k*.09);}
   }
   return z;
  }

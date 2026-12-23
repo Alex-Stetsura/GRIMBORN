@@ -30,14 +30,14 @@ for(let m=0;m<3;m++){
   }
   assert(Math.hypot(t.x-q.x,t.y-q.y)<4,"boss detours around "+o.kind);routeCases++;
  }
- const crossing=G.cell(m,1,1).objects.find(o=>["bridge","breach","causeway"].includes(o.kind));
+ const crossing=G.cell(m,1,1).objects.find(o=>["bridge","cavePass","villageLane"].includes(o.kind));
  assert(crossing&&!crossing.solid);
  const a={x:crossing.x+crossing.w/2,y:crossing.y+crossing.h/2};
  assert(!G.blocked(m,a.x,a.y,24));
- // Cross the stream in X and walls/fissures in Y.
+ // Cross the stream in X and cavern walls/village street in Y.
  const q=m===0?{x:a.x-50,y:a.y}:{x:a.x,y:a.y-50};
  const t=m===0?{x:a.x+50,y:a.y}:{x:a.x,y:a.y+50};
- G.move(m,q,t.x-q.x,t.y-q.y,24);assert(Math.hypot(q.x-t.x,q.y-t.y)<.01,"open bridge or breach");
+ G.move(m,q,t.x-q.x,t.y-q.y,24);assert(Math.hypot(q.x-t.x,q.y-t.y)<.01,"open bridge or tunnel/street");
  for(const [x,y] of [[0,0],[-17000,0]])assert(!G.blocked(m,x,y,170),"spawn/secret arena clear");
 }
 const saved=JSON.stringify(G.cell(2,-7,11));for(let i=0;i<200;i++)G.cell(2,i,0);assert(G.cacheSize()<=128);assert.equal(JSON.stringify(G.cell(2,-7,11)),saved);
@@ -45,6 +45,11 @@ console.log("PASS: 147 deterministic cells, max solid coverage",(maxCoverage*100
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
 const app=load(path.resolve(__dirname,"..")),run=app.run;
+run("save.forest=true;save.ashlands=true;main()");
+assert.match(app.get("panel").innerHTML,/Пещера/);
+assert.match(app.get("panel").innerHTML,/Кровавая деревня/);
+assert(!/Забытые руины|Пепельные пустоши/.test(app.get("panel").innerHTML));
+
 for(let m=0;m<3;m++){
  run(`hero=0;map=${m};level=1;start();encounterPlan=null;spawnCD=9999;nextBoss=9999;p.need=1e9;p.hp=p.max=1e5;`);
  run("var testWall=LocationGeometry.cell(map,1,1).blocks[0];p.x=testWall.x-50;p.y=testWall.y+testWall.h/2;keys={KeyD:true};p.dx=1;p.dy=0;dash();for(let i=0;i<30;i++)updatePlayer(.035);release()");

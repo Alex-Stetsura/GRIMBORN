@@ -18,6 +18,8 @@ toast("🏆 "+awards[i]);
 function panel(html){
 const panelEl=$("panel");
 panelEl.classList.toggle("title-mode",html.includes("class=\"title-screen\""));
+panelEl.classList.toggle("opening-mode",html.includes("class=\"opening-screen\""));
+panelEl.classList.toggle("dashboard-mode",html.includes("class=\"dashboard-screen\""));
 panelEl.innerHTML=html;
 Atlas.full=html.includes('id="fullMap"');
 Atlas.lastFrame=-Infinity;
@@ -25,85 +27,72 @@ panelEl.scrollTop=0;
 $("menu").classList.remove("hidden");
 }
 
+$( "menu" ).addEventListener("click",event=>{const b=event.target?.closest?.("button");if(b&&!b.disabled)soundtrack.menuCue?.(b.classList.contains("opening-screen")||b.classList.contains("dashboard-start"));},true);
 function clock(t){
 return String(Math.floor(t/60)).padStart(2,"0")
 +":"+String(Math.floor(t%60)).padStart(2,"0");
 }
 
-function main(){
-state="menu";
-Atlas.reset();
-enemies=[];clearProjectiles();gems=[];clearEffects();
-resetBossEncounter();resetBossGifts();resetGuardians();bossSpawnCount=0;altar=null;
-p={x:0,y:0,inv:0};
-
-const heroInfo=[
- ["Владыка секиры","Ближний бой · широкие размашистые удары","Сокрушает группы врагов тяжёлыми взмахами. 10% врождённой брони."],
- ["Повелитель праха","Тёмная магия · высокий урон","Хрупок, но карает врагов запретными силами."],
- ["Охотница","Скорость · ловкость","Быстро меняет позицию и избегает окружения."],
- ["Морбиус","Вампир · стремительные атаки и похищение жизни","Питается кровью врагов и обращает их силу против них."]
+const MainHeroInfo=[
+ ["⚒","Размашистая секира","Ближний бой · 10% брони"],
+ ["✧","Тёмная магия","Дальний бой · высокий урон"],
+ ["➶","Ловкость и стрелы","Дальний бой · высокая скорость"],
+ ["☠","Летучие мыши","Вампиризм · быстрые атаки"],
+ ["⚔","Две секиры","Ярость при низком HP"],
+ ["⛨","Проклятый клинок","Щит · широкие взмахи"],
+ ["☽","Проклятие","Магический взрыв по области"]
 ];
-panel(`
-<div class="title-screen">
- <div class="title-kicker">Хроники проклятых земель</div>
- <div class="title-emblem"><span>†</span></div>
- <h1>GRIMBORN</h1>
- <div class="title-subtitle">Выживание начинается здесь</div>
- <div class="title-rule"></div>
- <div class="title-meta">
-  <span>◈ ${save.gold} золота</span>
-  <span>✦ ${save.awards.length}/10 трофеев</span>
+let openingEntered=false;
+function showOpening(){
+ state="lobby";
+ panel(`<button class="opening-screen" onclick="enterOpening()" aria-label="Начать игру — открыть главное меню">
+ <span class="opening-art"></span><span class="opening-fog"></span><span class="opening-embers">${Array.from({length:16},(_,i)=>`<i style="--x:${(i*53+7)%100}%;--delay:-${(i*1.7)%9}s;--duration:${5+(i%5)}s"></i>`).join("")}</span>
+ <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
+ <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
+ <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.4.6 TEST2</small></span>
+ </button>`);
+}
+addEventListener("keydown",event=>{if(state==="lobby"&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
+function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();}
+function main(){
+ state="menu";
+ chosenChallenge=null;challengeDiscovery=null;
+ Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
+ resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();bossSpawnCount=0;altar=null;
+ p={x:0,y:0,inv:0};
+ if(openingEntered)soundtrack.startMenu?.();
+ const info=MainHeroInfo[hero]||MainHeroInfo[0],h=heroes[hero]||heroes[0];
+ const maps=["Лес проклятых","Пещера","Кровавая деревня"],accessible=[true,save.forest,save.ashlands];
+ panel(`<div class="dashboard-screen">
+ <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
+ <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${info[0]}</span><span><b>${h[0]}</b><small>${info[2]}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
+ <div class="dashboard-label">ЛОКАЦИЯ <small>${maps[map]}</small></div>
+ <div class="dashboard-maps">${maps.map((name,i)=>`<button class="dash-map map-${i} ${map===i?"selected":""}" ${accessible[i]?`onclick="map=${i};main()"`:i===2?`onclick="unlockAshlands()" ${save.gold>=1400?"":"disabled"}`:"disabled"}><span>${["♣","◆","⌂"][i]}</span><b>${name}</b><small>${accessible[i]?(map===i?"ВЫБРАНА":"ДОСТУПНА"):i===2?"🔒 1400 ◈":"🔒 Босс леса"}</small></button>`).join("")}</div>
+ <div class="dashboard-label">СЛОЖНОСТЬ <small>${diff[level][0]}</small></div>
+ <div class="dashboard-difficulty">${diff.map((d,i)=>`<button class="${level===i?"selected":""}" onclick="level=${i};main()">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button>`).join("")}</div>
+ <div class="dashboard-actions"><button class="dashboard-start" onclick="startNormalRun()"><span>⚔</span> ОБЫЧНЫЙ ЗАБЕГ <i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
+ <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
+ <div class="dashboard-nav">
+ <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
+ <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button>
  </div>
- <div class="title-section">Избранный воин</div>
- <div class="hero-current"><span class="hero-current-symbol">${["⚒","✧","➶","☠"][hero]}</span><div><b>${heroes[hero][0]}</b><small>${heroInfo[hero][1]}</small></div><button onclick="heroSelect()">СМЕНИТЬ ГЕРОЯ</button></div>
- <div class="title-traits"><strong>${heroInfo[hero][0]}:</strong> ${heroInfo[hero][2]} <span style="color:#817b76">·</span> HP ${heroes[hero][1]} <span style="color:#817b76">·</span> Урон ${heroes[hero][2]}</div>
- <div class="title-section">Уровень угрозы</div>
- <div class="title-difficulties">
- ${diff.map((v,i)=>`
- <button class="title-diff ${level===i?"selected":""}" onclick="level=${i};main()">
-  <b>${v[0]}</b>
-  <small>${["Милосердный путь","Суровое испытание","На грани гибели"][i]}</small>
- </button>`).join("")}
- </div>
- <div class="title-section">Земли за завесой</div>
- <div class="title-maps">
- <button class="title-map ${map===0?"selected":""}" onclick="map=0;main()">
-  <b>Лес проклятых</b><small>Доступная область</small>
- </button>
- <button class="title-map ${map===1?"selected":""}" ${save.forest?"":"disabled"} onclick="map=1;main()">
-  <b>${save.forest?"Забытые руины":"Закрытая область"}</b><small>${save.forest?"Земля древнего зла":"Одержите победу над боссом"}</small>
- </button>
- <button class="title-map ${map===2?"selected":""}" ${save.ashlands?"":"disabled"} onclick="map=2;main()">
-  <b>${save.ashlands?"Пепельные пустоши":"Закрытая область"}</b><small>${save.ashlands?"Новая земля за завесой":"Требуется 1400 золота"}</small>
- </button>
- </div>
- ${!save.ashlands?'<button class="full" onclick="unlockAshlands()" '+(save.gold>=1400?'':'disabled')+'>ОТКРЫТЬ ПЕПЕЛЬНЫЕ ПУСТОШИ · 1400 ЗОЛОТА</button>':''}
- <div class="title-primary"><button class="title-start" onclick="start()">ВОЙТИ ВО ТЬМУ　➤</button></div>
- <div class="title-nav-label">ТВОЙ ПУТЬ · СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
- <div class="title-secondary">
-  <button onclick="characterProgression()"><b>✦ Прокачка персонажей</b><small>Постоянные навыки</small></button>
-  <button onclick="openRelics()"><b>♛ Реликвии</b><small>${save.equippedRelic?RelicDefinitions[save.equippedRelic].name:"Не экипированы"}</small></button>
-  <button onclick="shop()"><b>⚒ Магазин</b><small>Предметы и усиления</small></button>
-  <button onclick="book()"><b>♜ Достижения</b><small>${save.awards.length}/10 трофеев</small></button>
-  <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
-  <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
- </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.5 · TEST2</div>
-</div>
-`);
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.4.6 TEST2</small></footer>
+ </div>`);
 }
 function unlockAshlands(){
  if(save.ashlands)return;
  if(save.gold<1400){toast("Нужно 1400 золота");return;}
- save.gold-=1400;save.ashlands=true;store();toast("✦ ПЕПЕЛЬНЫЕ ПУСТОШИ ОТКРЫТЫ");main();
+ save.gold-=1400;save.ashlands=true;store();toast("✦ КРОВАВАЯ ДЕРЕВНЯ ОТКРЫТА");main();
 }
+function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();return true;}
 function heroSelect(){
  state="heroes";
- const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость"];
- const symbols=["⚒","✧","➶"];
- let cards=heroes.slice(0,3).map((v,i)=>({name:v[0],desc:descriptions[i],symbol:symbols[i],index:i,open:true}));
- lockedHeroes.forEach((name,i)=>{const hidden=name==="Морбиус";cards.push({name,desc:hidden?(save.morbiusHero?"Вампир · похищение жизни":"Скрытый вампир · найдите на карте и победите"):"Герой пока недоступен",symbol:hidden?"☠":"🔒",index:i+3,open:hidden&&save.morbiusHero});});
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Три воина готовы вступить в бой. Морбиус скрывается за тайной первой метки на карте.</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="hero='+v.index+';heroSelect()"':'disabled')+'><span class="hero-card-symbol">'+v.symbol+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области"];
+ const symbols=["⚒","✧","➶","☠","⚔","⛨","☽"];
+ let cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]:i===3?"Найдите Морбиуса на карте и победите":"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i)?.title,symbol:symbols[i],index:i,open:heroUnlocked(i)}));
+ lockedHeroes.slice(4).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",symbol:"🔒",index:i+7,open:false}));
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+v.symbol+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -158,11 +147,12 @@ function atlasRecordPosition(){
 function atlasMarkers(active){
  const points=[];
  if(active){
+  const trial=trialMapMarker();if(trial)points.push(trial);
   const rare=encounterEventMarker();if(rare)points.push(rare);
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
-  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!e.finalGuardian});
+  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});
   for(const s of bossSouls)points.push({x:s.x,y:s.y,color:s.color,symbol:"♦",name:"Душа босса",track:false});
   // The blood trail remains a clue until the player reaches its vicinity.
   if(!morbiusEncounterDone&&!save.morbiusHero&&dist(p,morbiusPoint)<650)
@@ -198,7 +188,7 @@ function drawAtlas(canvasId,now,large){
  const X=x=>w/2+(x-cx)*scale,Y=y=>h/2+(y-cy)*scale;
  const visible=(x,y,pad=0)=>x>=-pad&&x<=w+pad&&y>=-pad&&y<=h+pad;
  ctx.clearRect(0,0,w,h);
- ctx.fillStyle=map===2?"#1a181e":map===1?"#171b24":"#111c1b";ctx.fillRect(0,0,w,h);
+ ctx.fillStyle=map===2?"#201518":map===1?"#141c23":"#111c1b";ctx.fillRect(0,0,w,h);
  // Old cartographic paper grain, always tied to world coordinates, not the player.
  const step=Math.max(100,Math.ceil(25/scale/100)*100);
  const x0=Math.floor((cx-w/2/scale)/step)*step,y0=Math.floor((cy-h/2/scale)/step)*step;
@@ -219,7 +209,7 @@ function drawAtlas(canvasId,now,large){
  if(active){
   for(const o of LocationGeometry.query(map,player.x-400,player.y-400,player.x+400,player.y+400,false)){
    const ox=X(o.x),oy=Y(o.y);if(!visible(ox,oy,30))continue;
-   ctx.fillStyle=o.solid?o.kind==="stream"?"#49737b9c":o.kind==="fissure"?"#98614499":"#a6a39781":"#c3a8759c";
+   ctx.fillStyle=o.solid?o.kind==="stream"?"#49737b9c":o.kind==="plagueHouse"||o.kind==="villageFence"?"#a56d7099":o.kind==="caveWall"||o.kind==="stalagmite"?"#667887a6":o.kind==="crystalClump"?"#7582939c":"#a6a39781":o.kind==="villageLane"?"#a589759c":o.kind==="cavePass"?"#b6ad829c":o.kind==="dripPool"?"#507d829c":"#c3a8759c";
    ctx.fillRect(ox,oy,Math.max(1,o.w*scale),Math.max(1,o.h*scale));
   }
  }
@@ -268,7 +258,7 @@ function worldMap(){
  if(!save.mapChart){toast("Сначала купи карту в магазине");return;}
  if(!Atlas.active)atlasRecordPosition();
  Atlas.overview=false;
- const title=["ЛЕС ПРОКЛЯТЫХ","ЗАБЫТЫЕ РУИНЫ","ПЕПЕЛЬНЫЕ ПУСТОШИ"][map]||"АТЛАС ЗЕМЕЛЬ";
+ const title=["ЛЕС ПРОКЛЯТЫХ","ПЕЩЕРА","КРОВАВАЯ ДЕРЕВНЯ"][map]||"АТЛАС ЗЕМЕЛЬ";
  panel(`<div class="title-kicker">Атлас проклятых земель</div><h2>${title}</h2>
  <div class="atlas"><div class="atlas-frame"><canvas id="fullMap" width="420" height="285"></canvas></div>
  <div class="atlas-toolbar"><button id="mapLocal" class="selected" onclick="atlasZoom(false)">ВБЛИЗИ</button><button id="mapOverview" onclick="atlasZoom(true)">ВЕСЬ МАРШРУТ</button></div>
@@ -283,7 +273,7 @@ function openWorldMap(){
 }
 function bestiary(){
  if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
- const names=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега"];
+ const names=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус",...Object.values(MapEnemyNames)];
  const total=names.reduce((n,_,i)=>n+(Number(save.bestiaryKills[i])||0),0);
  panel(`<div class="title-kicker">Полевые записи охотника</div><h2>БЕСТИАРИЙ</h2><p class="gold">Всего повержено: ${total}</p>
  ${names.map((name,i)=>`<div style="display:flex;justify-content:space-between;gap:12px;text-align:left;padding:10px;border:1px solid #383542;background:#0d0f18;margin:5px 0"><span>${name}</span><b class="gold">${Number(save.bestiaryKills[i])||0}</b></div>`).join("")}
@@ -317,12 +307,15 @@ function characterProgression(){
   ["barbarian",0,"⚒","Варвар","Ярость · Стойкость · Железная кожа"],
   ["necromancer",1,"✧","Некромант","Тёмная магия · Знание душ · Покров теней"],
   ["ranger",2,"➶","Охотница","Меткость · Тропа охоты · Лесная защита"],
-  ["morbius",3,"☠","Морбиус","Ночная охота · Кровавый обет · Тёмный покров"]
+  ["morbius",3,"☠","Морбиус","Ночная охота · Кровавый обет · Тёмный покров"],
+  ["berserker",4,"⚔","Берсерк","Бешенство · Выносливость · Неукротимость"],
+  ["cursedKnight",5,"⛨","Проклятый рыцарь","Клинок могил · Бессмертный обет · Щит проклятых"],
+  ["witch",6,"☽","Ведьма","Ведьмин ритуал · Алхимия · Печать луны"]
  ];
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cards.map(([id,n,symbol,name,desc])=>{
   const unlocked=id==="ranger"||classProgressionUnlocked(getClassProgression(id));
   const handler=id==="ranger"?"rangerPermanentMenu()":`classPermanentMenu('${id}')`;
-  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${symbol}</span><b>${name}</b><small>${unlocked?desc:"Победи Морбиуса, чтобы открыть его навыки"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
+  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${symbol}</span><b>${name}</b><small>${unlocked?desc:n===3?"Победи Морбиуса, чтобы открыть его навыки":"Пройди обет · "+Object.values(ChallengeDefinitions).find(d=>d.hero===n)?.title}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
  }).join("")}</div><p class="gold">🪙 ${save.gold} золота</p><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
 }
 function classPermanentMenu(id){
@@ -394,7 +387,7 @@ let options=[
 ["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5,{category:"weapon",id:"fire"}],
 ["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6,{category:"weapon",id:"bolt"}],
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7,{category:"weapon",id:"blades"}],
-["Мультивыстрел","+1 снаряд",()=>p.multi++,hero!==0&&p.multi<6,{category:"weapon",id:"multi"}],
+["Мультивыстрел","+1 снаряд",()=>p.multi++,!isMeleeHero(hero)&&p.multi<6,{category:"weapon",id:"multi"}],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
 ["Регенерация","+0.22 HP/сек",()=>p.regen+=.22,p.regen<2.5],
 ["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
@@ -429,10 +422,10 @@ for(const [id,evo] of Object.entries(weaponSynergies)){
 for(const def of runPassiveDefinitions){
  if(p[def.id]<def.max)options.push([def.name,def.description,()=>p[def.id]++,true,{category:"passive",id:def.id}]);
 }
-return options;
+return challengeRunOptions(options);
 }
 function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
- const pool=opts.filter(o=>o[4]?.category!=="evolution"||canEvolveWeapon(o[4].id)),choices=[];
+ const pool=challengeRunOptions(opts).filter(o=>o[4]?.category!=="evolution"||canEvolveWeapon(o[4].id)),choices=[];
  const take=(predicate)=>{
   const matching=pool.filter(predicate);if(!matching.length)return false;
   const selected=matching[Math.floor(Math.random()*matching.length)];choices.push(selected);pool.splice(pool.indexOf(selected),1);return true;
@@ -459,7 +452,7 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
   if(!p.evoFire&&p.fire>=3&&p.critPower<2.5)partner.push({name:"Смертельный удар",priority:p.fire>=5?2:1,rank:p.fire});
   if(!p.evoBolt&&p.bolt>=3&&p.range<265)partner.push({name:"Охотничий инстинкт",priority:p.bolt>=6?2:1,rank:p.bolt});
   if(!p.evoBlades&&p.blades>=3&&p.armor<.14)partner.push({name:"Броня",priority:p.blades>=7?2:1,rank:p.blades});
-  if(hero!==0&&!p.evoMulti&&p.multi>=3&&p.projectileSpeed<224)partner.push({name:"Ускоренные снаряды",priority:p.multi>=6?2:1,rank:p.multi});
+  if(!isMeleeHero(hero)&&!p.evoMulti&&p.multi>=3&&p.projectileSpeed<224)partner.push({name:"Ускоренные снаряды",priority:p.multi>=6?2:1,rank:p.multi});
   }
   partner.sort((a,b)=>b.priority-a.priority||b.rank-a.rank);
   const defense=new Set(["Живучесть","Закалка","Регенерация","Броня","Страж рассвета","Шаг тени","Лёгкая поступь","Вампиризм"]);
@@ -502,7 +495,8 @@ ${o[0]}
 function victory(){return completeGuardianVictory();}
 
 function finish(win){
-if(state==="over"||win&&!guardianRun.defeated)return;
+if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish()))return;
+const trialReward=settleChallenge(win);
 cancelEncounterOnFinish();
 soundtrack.pause();
 
@@ -521,8 +515,10 @@ if(win&&time>=1800)award(5+level);
 if(save.gold>=1000)award(8);
 
 store();
+const report=RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:earned,duration:time,hp:p.hp,maxHp:p.max,outcome:win?"win":p.hp<=0?"dead":"exit",player:p});
+const reportPlayer=report?.players.find(r=>r.ownerId==="solo");
 
-panel(`
+const summaryHtml=`
 <h2>${win?"ПОБЕДА":"ТЫ ПАЛ"}</h2>
 <p>
 Воскрешения: ${hero===2?p.rangerReviveUsed+"/"+p.rangerRevives:"—"}<br>
@@ -531,15 +527,19 @@ panel(`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
+${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?" · НОВЫЙ ГЕРОЙ: "+trialReward:""}<br>${trialStatus()}</p>`:""}
 ${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
-${win&&map===1&&level===2?`<p>Победа в Забытых руинах засчитана.</p>`:""}
+${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</p>`:""}
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
 ${!win&&save.pendingSoul?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Начни забег, чтобы вернуться к месту гибели и забрать его.</p>`:""}
+${reportPlayer?`<div class="report-result-mini"><div><span>Нанесено</span><b>${RunReportUI.number(reportPlayer.damage)} HP</b></div><div><span>Получено</span><b>${RunReportUI.number(reportPlayer.incoming)} HP</b></div></div><button class="full report-open" onclick="showRunAnalytics()">✧ РАЗБОР ЗАБЕГА · ГРАФИКИ И БОССЫ</button>`:""}
 <button class="full start" onclick="start()">
 ЕЩЁ РАЗ
 </button>
 <button class="full" onclick="main()">В МЕНЮ</button>
-`);
+`;
+RunAnalytics.setSummary(summaryHtml);
+panel(summaryHtml);
 }
 
 function pause(){
@@ -554,7 +554,7 @@ function pauseTab(tab){
 if(state!=="pause")return;
 if(tab==="map"){openWorldMap();return;}
 const tabs=`
-<div class="pause-head"><div class="eyebrow">ПАУЗА · ${clock(time)}</div><button onclick="resume()">▶ ПРОДОЛЖИТЬ</button></div>
+<div class="pause-head"><div class="eyebrow">ПАУЗА · ${clock(time)}${p.challenge?" · "+trialStatus():""}</div><button onclick="resume()">▶ ПРОДОЛЖИТЬ</button></div>
 <div class="pause-tabs">
 <button class="${tab==="game"?"selected":""}" onclick="pauseTab('game')">ИГРА</button>
 <button class="${tab==="build"?"selected":""}" onclick="pauseTab('build')">АРСЕНАЛ</button>
@@ -567,7 +567,7 @@ const weapons=[
 ["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды","fire"],
 ["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам","bolt"],
 ["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя","blades"],
-["Мультивыстрел",hero===0?0:p.multi,p.evoMulti,"Количество обычных снарядов","multi"],
+["Мультивыстрел",isMeleeHero(hero)?0:p.multi,p.evoMulti,"Количество обычных снарядов","multi"],
 ["Метательное копьё",p.spear,p.evoSpear,"Пробивает несколько целей","spear"],
 ["Выплеск яда",p.poison,p.evoPoison,"Ядовитая область с периодическим уроном","poison"],
 ["Ледяная глыба",p.ice,p.evoIce,"Замораживает поражённых врагов","ice"],

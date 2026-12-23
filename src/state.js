@@ -96,6 +96,48 @@ const permanentClassDefinitions={
    ["inv","РАСТВОРЕНИЕ ВО МРАКЕ","+0.04 с неуязвимости после урона",6,(p,r)=>p.classInvTime=.04*r],
    ["dash","КРЫЛЬЯ НОЧИ","−0.15 с к перезарядке рывка",6,(p,r)=>p.classDashCD=3-.15*r]
   ]}
+ }},
+ berserker:{hero:4,symbol:"⚔",name:"Берсерк",branches:{
+  damage:{name:"БЕШЕНСТВО",symbol:"⚔",summary:"Урон · Ритм · Ярость",nodes:[
+   ["damage","ДВОЙНАЯ СЕКИРА","+10% урона",8,(p,r)=>p.damage*=1.1**r],
+   ["rate","БУЙСТВО","−8% интервала",8,(p,r)=>p.rate*=.92**r],
+   ["frenzy","КРОВАВЫЙ ГНЕВ","+5 п.п. предельной ярости",5,(p,r)=>p.frenzyBonus=.05*r]]},
+  health:{name:"ВЫНОСЛИВОСТЬ",symbol:"♥",summary:"HP · Регенерация · Скорость",nodes:[
+   ["hp","ЖИВУЧЕСТЬ","+14 HP",8,(p,r)=>{p.max+=14*r;p.hp+=14*r;}],
+   ["regen","ВТОРОЕ ДЫХАНИЕ","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],
+   ["speed","ПОГОНЯ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"НЕУКРОТИМОСТЬ",symbol:"⛨",summary:"Броня · Рывок · Крит",nodes:[
+   ["armor","РУНЫ КРОВИ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],
+   ["dash","НАТИСК","−0.15 с рывка",6,(p,r)=>p.classDashCD=3-.15*r],
+   ["crit","ЯРОСТНЫЕ УДАРЫ","+4 п.п. крита",6,(p,r)=>p.crit=Math.min(.65,p.crit+.04*r)]]}
+ }},
+ cursedKnight:{hero:5,symbol:"⛨",name:"Проклятый рыцарь",branches:{
+  damage:{name:"КЛИНОК МОГИЛ",symbol:"⚔",summary:"Урон · Скорость атаки · Дальность",nodes:[
+   ["damage","ЧЁРНАЯ СТАЛЬ","+10% урона",8,(p,r)=>p.damage*=1.1**r],
+   ["rate","ТЯЖЁЛЫЙ ВЗМАХ","−8% интервала",8,(p,r)=>p.rate*=.92**r],
+   ["range","ДЛИННЫЙ КЛИНОК","+4 дальности",5,(p,r)=>p.range+=4*r]]},
+  health:{name:"БЕССМЕРТНЫЙ ОБЕТ",symbol:"♥",summary:"HP · Регенерация · Движение",nodes:[
+   ["hp","МОГИЛЬНАЯ ПЛОТЬ","+18 HP",8,(p,r)=>{p.max+=18*r;p.hp+=18*r;}],
+   ["regen","ВОЗРОЖДЕНИЕ","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],
+   ["speed","СТАЛЬНЫЕ ШАГИ","+4% скорости",8,(p,r)=>p.speed*=1.04**r]]},
+  armor:{name:"ЩИТ ПРОКЛЯТЫХ",symbol:"⛨",summary:"Броня · Защита · Рывок",nodes:[
+   ["armor","ЛАТЫ МОГИЛ","+5 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.05*r)],
+   ["inv","НЕПРЕКЛОННОСТЬ","+0.04 с неуязвимости",6,(p,r)=>p.classInvTime=.04*r],
+   ["dash","ЩИТОВОЙ УДАР","−0.15 с рывка",6,(p,r)=>p.classDashCD=3-.15*r]]}
+ }},
+ witch:{hero:6,symbol:"☽",name:"Ведьма",branches:{
+  damage:{name:"ВЕДЬМИН РИТУАЛ",symbol:"✧",summary:"Урон · Скорость каста · Взрыв",nodes:[
+   ["damage","ПРОКЛЯТИЕ","+10% урона",8,(p,r)=>p.damage*=1.1**r],
+   ["rate","ШЁПОТ","−8% интервала",8,(p,r)=>p.rate*=.92**r],
+   ["splash","ВЕДЬМИН КРУГ","+3 радиуса взрыва",5,(p,r)=>p.hexRadius=30+3*r]]},
+  health:{name:"АЛХИМИЯ",symbol:"♥",summary:"HP · Регенерация · Скорость",nodes:[
+   ["hp","ЭЛИКСИР","+12 HP",8,(p,r)=>{p.max+=12*r;p.hp+=12*r;}],
+   ["regen","ЗЕЛЬЕ ЖИЗНИ","+0.35 HP/с",7,(p,r)=>p.regen+=.35*r],
+   ["speed","ВЕТЕР НОЧИ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"ПЕЧАТЬ ЛУНЫ",symbol:"⛨",summary:"Броня · Опыт · Дальность",nodes:[
+   ["armor","ОБЕРЕГ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],
+   ["xp","ТАЙНОЕ ЗНАНИЕ","+5% опыта",6,(p,r)=>p.xpBonus+=.05*r],
+   ["range","ВЗОР ЛУНЫ","+6 дальности",5,(p,r)=>p.range+=6*r]]}
  }}
 };
 const classRankRecord=value=>value&&typeof value==="object"&&!Array.isArray(value)?value:{};
@@ -112,7 +154,7 @@ for(const [id,def] of Object.entries(permanentClassDefinitions)){
 function getClassProgression(id){
  return Object.hasOwn(permanentClassDefinitions,id)?permanentClassDefinitions[id]:null;
 }
-function classProgressionUnlocked(def){return !!def&&(def.hero!==3||save.morbiusHero);}
+function classProgressionUnlocked(def){return !!def&&heroUnlocked(def.hero);}
 function classUpgradePrice(rank){return 50+rank*35;}
 function applyClassRanks(player){
  const id=Object.keys(permanentClassDefinitions).find(key=>permanentClassDefinitions[key].hero===hero);
@@ -143,8 +185,13 @@ const heroes=[
 ["Варвар",175,25,72,.60,"#a45b35"],
 ["Некромант",100,30,78,.52,"#884db2"],
 ["Охотница",110,16,91,.31,"#42845e"],
-["Морбиус",132,24,80,.48,"#9d3e62"]
+["Морбиус",132,24,80,.48,"#9d3e62"],
+["Берсерк",145,22,82,.43,"#d56b35"],
+["Проклятый рыцарь",190,25,70,.63,"#588b72"],
+["Ведьма",105,26,82,.50,"#9264bf"]
 ];
+function heroUnlocked(id){return Number.isInteger(id)&&id>=0&&id<heroes.length&&(id<3||(id===3?!!save.morbiusHero:save.challengeHeroes?.[id]===true));}
+function isMeleeHero(id){return id===0||id===4||id===5;}
 const lockedHeroes=["Морбиус","Берсерк","Проклятый рыцарь","Ведьма","Паладин","Дуэлянт","Шаман","Кровопийца","Стрелок","Монах","Повелительница теней","Изгнанник"];
 const morbiusPoint={x:-17000,y:0};
 const morbiusArenaRadius=170;

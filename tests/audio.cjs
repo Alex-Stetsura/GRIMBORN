@@ -60,3 +60,8 @@ console.log('Audio: 19 distinct casts, 22 distinct impacts, 8 distinct species a
 const ultimateStarts=new Set(),ultimateSteps=new Set();for(let i=0;i<4;i++){ultimateStarts.add(cueShape("GameEvents.emit('player:ultimate',{hero:"+i+"})"));ultimateSteps.add(cueShape("GameEvents.emit('player:ultimate-step',{hero:"+i+",stage:'impact'})"));}assert.equal(ultimateStarts.size,4);assert.equal(ultimateSteps.size,4);console.log("Four unique ultimate start and step sound signatures PASS");
 
 const guardians=new Set();for(let i=0;i<3;i++)guardians.add(cueShape("GameEvents.emit('boss:warn',{finalGuardian:true,guardianMap:"+i+",type:0,phase:1,x:0,y:0})"));assert.equal(guardians.size,3);console.log("Three unique guardian warning sounds PASS");
+clock+=1.2;run("gameSettings.music=true;gameSettings.sfx=true;soundtrack.pause();");let menuBefore=osc.length;
+run("soundtrack.startMenu()");assert(osc.length>menuBefore);let menuMusicLen=osc.length;run("soundtrack.startMenu()");assert.equal(osc.length,menuMusicLen);
+const click=cueShape("soundtrack.menuCue(false)"),confirm=cueShape("soundtrack.menuCue(true)");assert.notEqual(click,confirm);
+clock+=1.2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");menuBefore=osc.length;run("soundtrack.menuCue(true)");assert.equal(osc.length,menuBefore);
+console.log("Menu score, no replay on render, distinct click/confirm and SFX mute PASS");

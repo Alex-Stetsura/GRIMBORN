@@ -48,7 +48,10 @@ soundtrack.playSfx(effect?.castKind||kind,crit,{evolution:!!effect?.evolution});
 damage*=(crit?p.critPower:1)*encounterModifier("damage");
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
+const enemyHpBefore=Math.max(0,e.hp);
 e.hp-=damage;
+GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
+if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
 
@@ -70,6 +73,7 @@ vx:0,vy:-24,life:.45
 
 if(e.hp<=0){
 e.dead=true;e.killOwnerId=effect?.ownerId||"solo";e.killedByUltimate=!!effect?.ultimate;
+if(e.trialJudge){GameEvents.emit("enemy:death",e);return;}
 if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }
 if(e.type===6){
@@ -85,7 +89,7 @@ save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 // Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
 
 gems.push({x:e.x,y:e.y,
-value:(e.big?balanceProfile().bossXP:e.type===3?3:e.type===2?2:1)*(e.encounterXp||1)});
+value:(e.miniBoss?14:e.big?balanceProfile().bossXP:e.type===3?3:e.type===2?2:1)*(e.encounterXp||1)});
 
 particle(e.x,e.y,"#b89c75",9);
 
@@ -93,10 +97,11 @@ if(save.kills>=1)award(0);
 if(save.kills>=100)award(1);
 if(save.kills>=1000)award(2);
 
-if(e.big){
+if(e.miniBoss){refreshBossPointer();toast("☠ МИНИ-БОСС ПОВЕРЖЕН");}
+if(e.big&&!e.miniBoss){
  p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().bossHeal);
  refreshBossPointer();
- if(!save.forest){save.forest=true;toast("✦ ОТКРЫТЫ ЗАБЫТЫЕ РУИНЫ");}
+ if(!save.forest){save.forest=true;toast("✦ ОТКРЫТА ПЕЩЕРА");}
  store();
  if(!e.finalGuardian)toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));
 }
@@ -133,11 +138,16 @@ if(!b.hitTargets.includes(e)&&(!definition?.canHit||definition.canHit(b,e))&&dis
 hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
 particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
 weaponDefinitions.get(b.kind)?.onHit?.(b,e);
+if(b.kind==="hex"){
+ const radius=weaponRadius(p.hexRadius||30);
+ castCue("hex",e,false,{origin:{x:e.x,y:e.y},radius});
+ for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&dist(e,other)<radius)hit(other,b.damage*.35,"hex",{evolution:false,ownerId:b.ownerId});
+}
 if(b.kind==="ice"){
  e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
- if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
+ if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true,ownerId:b.ownerId});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
 }
-if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution});
+if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution,ownerId:b.ownerId});
 if(b.kind==="spear"||b.kind==="bat"||b.kind==="arrow"){b.hitTargets.push(e);b.pierce--;if(b.pierce<=0)b.life=0;continue;}
 
 if(b.fire){
@@ -154,6 +164,6 @@ break;
 }
 }
 }
-for(const pool of poisonPools){pool.life-=dt;pool.acc+=dt;if(pool.acc>=.45){pool.acc=0;for(const e of enemies){if(!e.dead&&dist(pool,e)<pool.radius)hit(e,pool.damage,"poison",{evolution:!!pool.evolution});}}}
+for(const pool of poisonPools){pool.life-=dt;pool.acc+=dt;if(pool.acc>=.45){pool.acc=0;for(const e of enemies){if(!e.dead&&dist(pool,e)<pool.radius)hit(e,pool.damage,"poison",{evolution:!!pool.evolution,ownerId:pool.ownerId});}}}
 poisonPools=poisonPools.filter(v=>v.life>0);
 }

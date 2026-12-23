@@ -7,6 +7,10 @@ const BossGiftDefinitions=Object.freeze({
  4:{name:"Терновый венец",symbol:"✥",color:"#d77c65",bonus:"+20% максимального здоровья (текущий % HP сохранён)",curse:"+18% времени перезарядки основной атаки",apply(){p.max*=1.20;p.hp*=1.20;p.rate*=1.18;}},
  5:{name:"Багровая тетива",symbol:"➶",color:"#efb052",bonus:"+35% скорости основных снарядов, огня и копья",curse:"−25% текущего радиуса сбора опыта",apply(){p.projectileSpeed*=1.35;p.magnet*=.75;}},
  6:{name:"Печать запретного знания",symbol:"✧",color:"#c1a0ff",bonus:"+20 п.п. к бонусу опыта",curse:"+12% перезарядки дополнительного оружия",apply(){p.xpBonus+=.20;p.curseCooldown=(p.curseCooldown||1)*1.12;}},
+ 8:{name:"Каменная кровь",symbol:"⬟",color:"#9cc18b",bonus:"+20% максимума HP",curse:"−12% скорости",apply(){p.max*=1.20;p.hp*=1.20;p.speed*=.88;}},
+ 9:{name:"Кислотная эссенция",symbol:"◈",color:"#a4e15c",bonus:"+25% радиуса зон",curse:"−20% максимума HP",apply(){p.curseArea=(p.curseArea||1)*1.25;p.max*=.80;p.hp=Math.min(p.hp,p.max);}},
+ 10:{name:"Кровавый обет",symbol:"✥",color:"#d16a64",bonus:"+22% текущего урона",curse:"−20% регенерации",apply(){p.damage*=1.22;p.regen*=.80;}},
+ 11:{name:"Голод мёртвых",symbol:"☾",color:"#b48c91",bonus:"−12% перезарядки основной атаки",curse:"+15% входящего урона",apply(){p.rate*=.88;p.curseIncoming=(p.curseIncoming||1)*1.15;}},
  7:{name:"Кровь Морбиуса",symbol:"☾",color:"#f46690",bonus:"+2 п.п. вампиризма и +0,25 HP/с к лимиту лечения",curse:"−35% текущего шанса критического удара",apply(){p.leech+=.02;p.classLeechRecovery=(p.classLeechRecovery||0)+.25;p.crit*=.65;}}
 });
 const bossSouls=[],activeBossGifts=new Map();
@@ -15,7 +19,7 @@ const BOSS_GIFT_LIMIT=2;
 function resetBossGifts(){bossSouls.length=0;activeBossGifts.clear();pendingBossSoul=null;}
 function bossGiftCount(){let count=0;for(const n of activeBossGifts.values())count+=n;return count;}
 function dropBossSoul(e){
- if(!e.big||e.finalGuardian||e.cursedSoulDropped||state!=="play")return;
+ if(!e.big||e.finalGuardian||e.trialJudge||e.miniBoss||e.cursedSoulDropped||state!=="play")return;
  e.cursedSoulDropped=true;
  const type=e.morbiusBoss?7:(BossGiftDefinitions[e.type]?e.type:4);
  const def=BossGiftDefinitions[type];

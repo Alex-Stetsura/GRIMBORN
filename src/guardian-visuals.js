@@ -1,5 +1,6 @@
 // Final guardian art is intentionally separate from recurring boss sprites.
 function drawFinalGuardian(e,x,y){
+ if(e.guardianId==="cave"||e.guardianId==="village"){drawMapCreature(e,x,y,true);return;}
  const phase=e.phase||1,t=anim*4,wind=e.warn>0?1-e.warn/(e.warnMax||1):0,hit=e.specialActive>0?Math.sin((e.specialElapsed||0)*13):0;
  const sway=Math.round(Math.sin(t)*2),lift=Math.round(wind*5),col=e.specialColor;
  c.save();c.translate(x,y);
@@ -79,6 +80,6 @@ function drawRelicVisuals(){
  const r=p.relic;if(!r?.id)return;
  c.save();c.translate(X(0),Y(0));c.scale(1,.72);
  if(r.id==="fallenSeal"&&time<r.shockUntil){const f=1-(r.shockUntil-time)/.5;c.globalAlpha=1-f;c.strokeStyle="#d4b8ff";c.lineWidth=3;c.beginPath();c.arc(r.shockX,r.shockY,112*Math.max(.1,f),0,Math.PI*2);c.stroke();}
- if(r.id==="ashenCrown"&&time<r.auraUntil){c.globalAlpha=.6+.2*Math.sin(anim*8);c.strokeStyle="#ff9867";c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,94,0,Math.PI*2);c.stroke();for(let i=0;i<12;i++){const a=anim*1.8+i*Math.PI/6,x=p.x+Math.cos(a)*91,y=p.y+Math.sin(a)*91;c.fillStyle=i%2?"#ff6a32":"#ffd166";c.beginPath();c.moveTo(x-3,y+3);c.lineTo(x+3,y+3);c.lineTo(x,y-7-Math.sin(anim*9+i)*3);c.closePath();c.fill();}}
+ if(r.id==="ashenCrown"&&time<r.auraUntil){c.globalAlpha=.6+.2*Math.sin(anim*8);c.strokeStyle="#e67279";c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,94,0,Math.PI*2);c.stroke();for(let i=0;i<12;i++){const a=anim*1.8+i*Math.PI/6,x=p.x+Math.cos(a)*91,y=p.y+Math.sin(a)*91;c.fillStyle=i%2?"#a82f4c":"#f48b93";c.beginPath();c.moveTo(x-3,y+3);c.lineTo(x+3,y+3);c.lineTo(x,y-7-Math.sin(anim*9+i)*3);c.closePath();c.fill();}}
  c.restore();
 }

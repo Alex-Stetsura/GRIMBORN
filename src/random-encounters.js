@@ -69,6 +69,7 @@ function encounterWellChoices(){
  return d.filter(o=>p[o.id]>0&&!Object.values(weaponSynergies).some(s=>s.passive===o.id&&p[s.flag]&&p[o.id]<=s.rank)&&d.some(t=>t.id!==o.id&&p[t.id]<t.max));
 }
 function encounterUpgradeWeapon(){
+ if(challengeSolo()){p.damage*=1.20;return "+20% урона основного оружия";}
  const builtins=[["fire",5],["bolt",6],["blades",7],["spear",5],["poison",5],["ice",5],["gust",5],["dragon",5]];
  if(hero!==0)builtins.push(["multi",6]);
  for(const [id,d] of weaponDefinitions)if(!builtins.some(a=>a[0]===id))builtins.push([id,d.maxLevel??5]);
@@ -123,7 +124,7 @@ function resolveRandomEncounter(id,answer){
  }else if(def.id!=="prisoner"&&answer!=="accept")return false;
  e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
  if(def.id==="merchant")gold-=3;
- if(def.id==="altar")p.hp=Math.max(1,p.hp-p.max*.20);
+ if(def.id==="altar"){const hpBeforeCost=p.hp;p.hp=Math.max(1,p.hp-p.max*.20);GameEvents.emit("player:hp-cost",{ownerId:"solo",hero,kind:"altar",appliedDamage:Math.max(0,hpBeforeCost-p.hp),hpAfter:p.hp,maxHp:p.max});}
  if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=8;e.perkOverride="none";}
  if(def.id==="grave"&&encounterRandom()<.50){e.mode="hunt";e.count=12;e.extraXP=20;}
  if(def.id==="well"&&e.swap&&!encounterWellChoices().some(d=>d.id===e.swap)){e.phase="offer";return false;}

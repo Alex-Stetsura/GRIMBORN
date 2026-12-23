@@ -2,12 +2,12 @@
 if(window.__qaStore instanceof Map){
  let sceneSerial=0,sceneArea=0,sceneLevel=0;
  window.GrimbornQA=Object.freeze({
-  run(id){sceneSerial++;hero=id;map=sceneArea;level=sceneLevel;main();start();},
+  run(id){sceneSerial++;if(id>=4)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(2,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
   locationDemo(id){
    this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
-   const cell=LocationGeometry.cell(map,1,1),cross=cell.objects.find(o=>["bridge","breach","causeway"].includes(o.kind));
+   const cell=LocationGeometry.cell(map,1,1),cross=cell.objects.find(o=>["bridge","cavePass","villageLane"].includes(o.kind));
    if(cross){const x=cross.x+cross.w/2,y=cross.y+cross.h/2;Object.assign(p,LocationGeometry.free(map,map===0?x-55:x,map===0?y:y-55,12));}
    toast("ТЕСТ ЛОКАЦИИ · попробуй пройти через препятствие и найти проход");
   },
@@ -19,6 +19,16 @@ if(window.__qaStore instanceof Map){
    p.ultimateCharge=HERO_ULTIMATE_KILLS-1;spawn();const last=enemies.at(-1);Object.assign(last,{x:p.x+10,y:p.y,hp:1,max:1});hit(last,10,"normal");refreshHeroUltimateUI();
    toast("УЛЬТА ГОТОВА · "+heroUltimateDef().name+" · нажми круглую кнопку");
   },
+  reportDemo(id){this.run(id);p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;p.crit=0;
+   // Isolated QA: real combat hooks generate the report; no fabricated ledger values.
+   for(let i=0;i<4;i++){time=30+i*65;RunAnalytics.sample("solo",time,p.hp,p.max,hero);spawn();const e=enemies.at(-1);Object.assign(e,{x:p.x+25,y:p.y,hp:180,max:180});
+    hit(e,24+i*12,["melee","ice","lightning","dragon"][i]);hit(e,180,["melee","ice","lightning","dragon"][i]);p.inv=0;takeDamage(8+i*2,e);p.dash=0;dash();}
+   time=300;spawn(true);const e=boss;time=342;hit(e,1e9,"melee");p.inv=0;takeDamage(1e9,{sourceType:3,sourceTitle:"QA · проверочный удар",sourceBig:true,kind:"boss-special"});
+   if(state==="play")finish(false);showRunAnalytics("damage");},
+  trialJudge(id){this.scene(id,sceneArea,2);save.challengeUnlocked=false;initializeChallenge(p);p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;const q=challengeDiscovery;Object.assign(p,LocationGeometry.free(map,q.x-40,q.y,12));challengeUpdate();toast("СУДЬЯ ОБЕТОВ · проверочная сцена");},
+  trialUnlock(id){this.trialJudge(id);const e=challengeDiscovery.enemy;if(e)hit(e,1e9,"normal");main();openChallenges();},
+  trialPreview(id,challenge){this.run(id);save.challengeUnlocked=true;main();openChallenges();trialBegin(challenge);p.need=1e8;spawnCD=99999;nextBoss=99999;if(challenge==="dash")p.challenge.dashes=99;toast(challenge==="dash"?"99/100 · нажми РЫВОК":"ИСПЫТАНИЕ · "+ChallengeDefinitions[challenge].title);},
+  trialVictory(id,challenge){this.trialPreview(id,challenge);if(challenge==="dash"){p.dash=0;dash();}if(challenge==="solo"){for(let i=0;i<9;i++){spawn(true);hit(boss,1e9);}}time=1800;nextBoss=1800;spawnFinalGuardian();if(guardianRun.enemy){hit(guardianRun.enemy,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
   ghostPhase(id){
@@ -45,9 +55,9 @@ if(window.__qaStore instanceof Map){
    spawnCD=99999;nextBoss=99999;p.hp=p.max=2000;p.need=1e8;
    for(let i=0;i<7;i++){
     spawn();const e=enemies.at(-1),a=i*Math.PI*2/7;
-    Object.assign(e,{x:p.x+Math.cos(a)*125,y:p.y+Math.sin(a)*125,type:i,hp:180,max:180,speed:30,damage:5,shootCD:.8,shootWarn:0,big:false});
+    Object.assign(e,{x:p.x+Math.cos(a)*125,y:p.y+Math.sin(a)*125,type:map===1?8+i%2:map===2?10+i%2:i,hp:180,max:180,speed:30,damage:5,shootCD:.8,shootWarn:0,big:false});
    }
-   const guardian=enemies[6],ally=enemies[0];guardian.shieldTarget=ally;ally.immortalBy=guardian;
+   if(map===0){const guardian=enemies[6],ally=enemies[0];guardian.shieldTarget=ally;ally.immortalBy=guardian;}
   },
   weapon(id,weapon){
    this.mobs(id);p.cool=999; // test one extra weapon, not the hero's basic attack
@@ -105,7 +115,7 @@ if(window.__qaStore instanceof Map){
   },
   guardianVictory(id){
    this.guardian(id,1);p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
-   setTimeout(()=>{if(sceneSerial===token&&state==="play"&&e&&!e.dead){hit(e,1e9,"normal");completeGuardianVictory();}},750);
+   setTimeout(()=>{if(sceneSerial===token&&state==="play"&&e&&!e.dead){hit(e,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},750);
   },
   cursedGift(id,wave){
    this.boss(id,wave,1);p.cool=999;const token=sceneSerial,e=boss;

@@ -1,6 +1,6 @@
 // GRIMBORN | animation
 const AnimationState=(()=>{
-const attackDurations=[.31,.24,.21,.27];
+const attackDurations=[.31,.24,.21,.27,.19,.33,.28];
 let dashFX=null;
 let corpses=[],stains=[],attackTimer=0,attackStart=-1,attackDuration=.24,
     attackDX=1,attackDY=0,facing=1,direction=1,dx=1,dy=0,lastPlayerX=0,lastPlayerY=0,moving=false;
@@ -43,9 +43,9 @@ GameEvents.on("player:shoot",target=>{
  }else{attackDX=dx;attackDY=dy;}
  attackDuration=attackDurations[hero]||.24;attackStart=anim;attackTimer=anim+attackDuration;
 });
-const deathDurations=[1.05,1.35,1.1,1.25,1.45,1.15,1.4,1.7];
+const deathDurations=[1.05,1.35,1.1,1.25,1.45,1.15,1.4,1.7,1.35,1.0,1.2,1.15,1.3];
 const deathPalette=["#c5bfaa","#8eced7","#da582f","#9a9eaa","#a5704e","#d5b278","#bc98f1","#d44768"];
-const residueDuration=[12,0,10,14,14,15,12,16];
+const residueDuration=[12,0,10,14,14,15,12,16,13,7,12,10,13];
 const ATTACK_CAP=56, DEATH_CAP=36, STAIN_CAP=80;
 let attackFX=[];
 function quality(){return window.gameSettings?.graphics||"high";}
@@ -88,6 +88,11 @@ function drawUniqueRemains(s){
  else if(kind===5){pixel(-7,-2,13,4,"#5f3434");slash(-8,1,6,-5,"#ac8657",1);slash(-7,1,-9,-1,"#d1b07b",1);pixel(5,-5,2,2,"#aeb2aa");}
  else if(kind===6){diamond(0,0,7,"#77718d");slash(-2,-3,1,1,"#a888bf",1);slash(1,1,5,4,"#594172",1);pixel(-4,0,1,1,"#c7a6dd");}
  else if(kind===7){ring(0,1,9,4,"#6f2948",2);pixel(-4,-2,8,3,"#481e2a");pixel(5,0,3,2,"#2e1824");}
+ else if(kind===8){pixel(-10,-2,7,5,"#4d5846");pixel(-8,-4,4,2,"#79846a");pixel(2,1,7,4,"#35483a");diamond(6,-3,3,"#6d8d79",true);}
+ else if(kind===9){ring(0,0,10,4,"#394a30",3);pixel(-5,-1,9,3,"#35442c");pixel(7,1,2,1,"#656e46");}
+ else if(kind===10){pixel(-9,-2,16,4,"#713b45");pixel(-6,-4,6,2,"#865052");slash(-5,1,6,3,"#58323b",2);}
+ else if(kind===11){slash(-9,-3,4,3,"#50323f",3);slash(-6,-5,9,1,"#8d5c64",1);pixel(6,1,4,2,"#61363f");}
+ else if(kind===12){pixel(-6,-3,12,7,"#75454b");for(let j=0;j<4;j++)pixel(-9+j*5,-6,3,7,"#91605a");}
  else{pixel(-6,-2,12,4,"#554334");pixel(2,2,5,2,"#77494c");}
  c.restore();
 }
@@ -162,10 +167,60 @@ function deathMorbius(s,sprite,t){
  if(detail()){ring(0,-2,7+14*t,4+6*t,"#c24c63",1.5);}
 }
 const deathDrawers=[deathBones,deathGhost,deathDemon,deathKnight,deathMartyr,deathArcher,deathWard,deathMorbius];
+// The five new creatures never enter the legacy skeleton/knight sprite
+// fallback. Draw their own model through a distinct collapse choreography,
+// followed by bounded, deterministic material fragments.
+function drawMapDeath(s,t,x,y){
+ const fade=Math.min(1,4*(1-t)),kind=s.type,dir=jitter(s.seed,4)<.5?-1:1;
+ const scale=s.finalGuardian?2.75:s.miniBoss?1.65:s.big?1.95:1;
+ c.save();c.translate(x,y);
+ const body=(dx,dy,angle,sx,sy,opacity)=>{
+  c.save();c.translate(dx,dy);c.rotate(angle);c.scale(sx,sy);
+  drawMapCreature(s,0,0,s.finalGuardian,fade*opacity,true);c.restore();
+ };
+ if(kind===8){
+  // Stone troll buckles, then its heavy crystal/stone armor breaks apart.
+  const g=Math.min(1,t*1.65);
+  if(t<.68)body(dir*5*g*scale,3*g*scale,dir*g*.87,1-.08*g,1-.43*g,1-Math.max(0,t-.42)*2.6);
+  c.save();c.scale(scale,scale);c.globalAlpha=fade;
+  for(let i=0;i<3+detail();i++){
+   const [dx,dy]=scatter(s.seed,i,Math.min(1,t*1.7),(i-2)*10,5+i,15+i*2);
+   c.save();c.translate(dx,dy-9+10*t);c.rotate(dir*t*(i+1));pixel(-4,-3,7,5,i%2?"#77876b":"#455b48");pixel(-3,-3,4,1,"#b8c2a1");c.restore();
+  }c.restore();
+ }else if(kind===9){
+  // Gel collapses and spreads; harmless dim stain is separate from active acid.
+  body(0,2*t*scale,0,1+t*.65,Math.max(.05,1-t*1.05),1);
+  c.save();c.scale(scale,scale);c.globalAlpha=fade;
+  for(let i=0;i<3+detail();i++){const a=i*2.399,rr=t*(12+i*3),dx=Math.cos(a)*rr,dy=Math.sin(a)*rr*.5-Math.sin(Math.PI*t)*5;ring(dx,dy,2+t,1.4+t*.6,"#a4dd64",1);pixel(dx,dy,2,2,"#dbf9a4");}
+  c.restore();
+ }else if(kind===10){
+  // Slow zombie folds at the knees and rolls fully onto the ground.
+  const g=Math.min(1,t*1.25);
+  body(dir*g*7*scale,6*g*scale,dir*g*1.5,1,1-.22*g,1);
+  c.save();c.scale(scale,scale);c.globalAlpha=fade;
+  for(let i=0;i<2+detail();i++){const a=i*2.399,rr=t*(9+i*3);pixel(Math.cos(a)*rr,Math.sin(a)*rr*.6,2,2,i%2?"#a75662":"#6c3644");}
+  c.restore();
+ }else if(kind===11){
+  // The thinner runner recoils and tumbles backwards, with torn shadow trails.
+  const g=Math.min(1,t*1.4);
+  body(-dir*g*13*scale,Math.sin(Math.PI*g)*-7*scale+6*g,dir*g*2.2,1-.23*g,1-.22*g,1);
+  c.save();c.scale(scale,scale);c.globalAlpha=fade*.75;
+  for(let i=0;i<3+detail();i++){const x=dir*(t*19+i*3),y=-9-i*2+t*9;slash(x-4,y,x+2,y-2,"#bc7882",1.3);}
+  c.restore();
+ }else{
+  // Severed hand curls and sinks with a distinctly radial finger twitch.
+  body(0,8*t*scale,dir*Math.sin(t*7)*.4,1-.28*t,Math.max(.12,1-.85*t),1);
+  c.save();c.scale(scale,scale);c.globalAlpha=fade;
+  for(let i=0;i<4;i++){const a=(i-1.5)*.8,rr=8+10*t;curve(Math.cos(a)*rr,-4,Math.cos(a+.4)*rr,-10*(1-t),Math.cos(a+.7)*rr,7*t,"#c17e77",1.5);}
+  c.restore();
+ }
+ c.restore();
+}
 function drawUniqueDeath(s){
  const t=clamp((anim-s.born)/s.duration,0,1);
  const x=X(s.x),y=Y(s.y);
  if(x<-100||x>W+100||y<-100||y>H+100)return;
+ if(s.type>=8&&s.type<=12&&typeof drawMapCreature==="function"){drawMapDeath(s,t,x,y);return;}
  const sprite=GraphicsPacks.deathSprite(s.type,s.big,s.phase);
  if(!sprite)return;
  c.save();
@@ -178,7 +233,7 @@ function drawUniqueDeath(s){
  }else draw(s,sprite,Math.min(1,(t-.13)/.87));
  c.restore();
 }
-const attackDurationsByType=[.38,.54,.42,.49,.5,.36,.78,.62];
+const attackDurationsByType=[.38,.54,.42,.49,.5,.36,.78,.62,.56,.47,.49,.38,.55];
 function snapshotAttack(e,kind){
  const s=e?.enemy||e;if(!s)return;
  const type=Math.max(0,Number(s.type)||0),x=valid(s.x),y=valid(s.y),boss=kind==="boss"||!!s.morbiusBoss;
@@ -245,6 +300,18 @@ function drawAttackSource(s,t,x,y,tx,ty){
   // Vampire: bats erupt from his chest and scarlet ribbons, separate from hit telegraph.
   for(let i=0;i<3;i++){const sx=5+t*(14+i*4),sy=(i-1)*6;drawBat(sx,sy,.55,Math.sin(t*27+i)*2,"#87324b");}
   if(s.pattern===2){ring(0,0,10+t*11,5+t*6,"#d44e72",1.5);}
+ }else if(type===8){
+  ring(range*.6,0,4+t*19,3+t*10,"#b3c18e",2.5);
+  for(let i=0;i<3;i++){const y=(i-1)*6;slash(2,y,range*.65,y+3,"#617455",3);diamond(range*.8,y,2,"#c0d0a6",true);}
+ }else if(type===9){
+  for(let i=0;i<4;i++){const a=(i-1.5)*.38,rr=range*(.4+t*.6);ring(Math.cos(a)*rr,Math.sin(a)*rr,3+t*2,2+t,"#b1e569",1.5);}
+ }else if(type===10){
+  curve(0,-8,range*.35,-15,range,5,"#9f4b57",3);curve(1,-5,range*.5,-12,range+2,4,"#d38b87",1.5);
+ }else if(type===11){
+  for(let i=0;i<3;i++)slash(2+i*3,-7+i*4,range+3,4+i*3,i%2?"#b65e76":"#e4b7aa",1.7);
+ }else if(type===12){
+  for(let i=0;i<4;i++){const a=(i-1.5)*.38;curve(0,i*3-5,range*.65,Math.sin(a)*range,range,Math.sin(a)*4,"#c79487",2.3);}
+  ring(range,0,6+t*3,5+t*2,"#8c454d",2);
  }else{arcStroke(0,0,range,-.9,.9,"#d9b8a2",2);}
  c.restore();
 }
@@ -282,6 +349,17 @@ function drawImpact(s,t,x,y){
   case 7:
    for(let i=0;i<2+detail();i++){const a=(i-.75)*1.5;drawBat(Math.cos(a)*t*18,Math.sin(a)*t*10,.55,Math.sin(t*16+i)*2,"#a53b5c");}
    slash(-5,-5,6,5,"#ef6d81",1.5);break;
+  case 8:
+   ring(0,0,5+15*t,3+9*t,"#a0b58a",2);for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;diamond(Math.cos(a)*t*15,Math.sin(a)*t*9,2.4,"#d4d7b4",true);}break;
+  case 9:
+   ring(0,0,5+12*t,3+6*t,"#9bd64e",2);for(let i=0;i<4;i++){const a=i*1.6;ring(Math.cos(a)*t*14,Math.sin(a)*t*9,2+t,1.4+t,"#dcffa1",1);}break;
+  case 10:
+   slash(-9,-5,6,6,"#c76470",3);curve(-5,-8,9,-4,4,7,"#f0a3a1",1.5);if(detail())attackSparks(s,t,"#743e45","#b56d77",9);break;
+  case 11:
+   for(let i=0;i<3;i++)slash(-7,-8+i*5,8,2+i*4,"#d3a9a5",1.5);if(detail())attackSparks(s,t,"#674153","#b47f91",11);break;
+  case 12:
+   for(let i=0;i<4;i++){const a=(i-1.5)*.7;curve(Math.cos(a)*10,Math.sin(a)*8,Math.cos(a+.3)*6,Math.sin(a+.3)*5,Math.cos(a+.6)*3,Math.sin(a+.6)*3,"#c17e77",2);}
+   ring(0,0,6+8*t,4+5*t,"#8e4d58",2);break;
   default: diamond(0,0,7+7*t,"#d8be9f");
  }
  c.restore();
@@ -302,7 +380,7 @@ function drawEnemyAttacks(){
 GameEvents.on("enemy:death",enemy=>{
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;

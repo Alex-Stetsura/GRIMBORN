@@ -2,12 +2,12 @@
 (()=>{
 "use strict";
 const SIZE=128,cache=new Map();
-// Souls-like nocturnal grades: smoke-green woods, cold slate ruins, charcoal ash.
+// Souls-like nocturnal grades: smoke-green woods, wet slate cavern, blood-dark village.
 // Highlights stay understated so pickup gems, characters and danger shapes read in low light.
 const BIOMES=[
  {base:"#25312b",patch:["#25352c","#29382f","#2d392f","#202e28","#343a2e","#2e352c"],dark:"#1c2824",light:"#3c4739",edge:"#3e372d",road:"#443a31",roadDark:"#302b29",roadLight:"#51473a",stone:"#53594f",stoneD:"#343b32",stoneL:"#6c7165",moss:"#374c38",leaf:"#66513b",water:"#24363c",waterL:"#3e5658",accent:"#675569"},
- {base:"#2a2b35",patch:["#31323c","#37353d","#2f343d","#36333b","#33343e","#292e37"],dark:"#20242e",light:"#44464e",edge:"#35323a",road:"#414149",roadDark:"#30313a",roadLight:"#5b5c62",stone:"#595b63",stoneD:"#383943",stoneL:"#727578",moss:"#41483d",leaf:"#5c503f",water:"#29323f",waterL:"#495769",accent:"#6b607f"},
- {base:"#2b292a",patch:["#37302e","#302c2e","#3b322f","#292529","#413831","#322c2e"],dark:"#211f25",light:"#4a403b",edge:"#3b302d",road:"#463a33",roadDark:"#322b2a",roadLight:"#5a4940",stone:"#5b5048",stoneD:"#3b3334",stoneL:"#74645a",moss:"#433b33",leaf:"#7a5c43",water:"#2c262a",waterL:"#593f38",accent:"#76503d"}
+ {base:"#1c272d",patch:["#222d32","#253039","#212c32","#29343a","#26333a","#202a30"],dark:"#141d24",light:"#39464c",edge:"#304249",road:"#303c42",roadDark:"#202a30",roadLight:"#43535a",stone:"#415158",stoneD:"#28373d",stoneL:"#65777a",moss:"#293e3b",leaf:"#384048",water:"#1b3035",waterL:"#426469",accent:"#65758c"},
+ {base:"#312327",patch:["#322629","#382a2a","#372a2d","#2c2327","#3c2c2d","#312429"],dark:"#21171d",light:"#4e3638",edge:"#4b3336",road:"#46393a",roadDark:"#32262a",roadLight:"#65504c",stone:"#5e5151",stoneD:"#3f3034",stoneL:"#766361",moss:"#4a3b37",leaf:"#60433b",water:"#371a24",waterL:"#6a303e",accent:"#773646"}
 ];
 function seed(x,y,s=0){let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,144269);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
 function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===1?Math.sin(x*.001)*25:a===2?Math.sin(x*.006)*20:0);}
@@ -33,21 +33,26 @@ function createChunk(cx,cy,area,quality){
    r(x,y,w,h,c);r(x+3,y-2,Math.max(3,w-6),2,c);r(x+2,y+h,Math.max(1,w-5),2,c);if(q>1){r(x+2,y+2,Math.max(1,w*.52),1,P.light);r(x+w-4,y+h-2,2,2,P.leaf);}
   }
  }else if(a===1){
-  // Forgotten ruins: slate flagstones with staggered joints, corner breaks and engraved trim.
-  for(let yy=Math.floor(oy/13)*13-oy;yy<140;yy+=13){const row=Math.floor((oy+yy)/13),offset=Math.abs(row%2)?9:0;for(let xx=Math.floor((ox-offset)/22)*22+offset-ox;xx<144;xx+=22){
-   if(path(xx+10,yy+5))continue;const col=P.patch[Math.floor(seed(Math.floor((ox+xx)/22),row,53)*P.patch.length)];r(xx,yy,21,12,P.dark);r(xx+1,yy+1,19,10,col);r(xx+1,yy+1,19,1,P.roadLight);r(xx+1,yy+2,1,7,P.light);r(xx+3,yy+10,17,1,P.roadDark);
-   if(seed(ox+xx,oy+yy,56)>.74){line(xx+10,yy+1,xx+14,yy+7,P.dark);line(xx+14,yy+7,xx+15,yy+10,P.dark);}
-  }}
-  // Rectangular decorative inlays from an old temple court, worn and non-colliding.
-  if(seed(cx,cy,72)>.52){const x=22,y=24;g.globalAlpha=.43;r(x,y,84,78,P.dark);r(x+2,y+2,80,74,P.roadDark);
-   for(let j=0;j<4;j++){r(x+7+j*18,y+6,3,66,P.stone);r(x+8,y+7+j*18,64,3,P.stone);}
-   r(x+32,y+25,20,20,P.stone);r(x+35,y+28,14,14,P.dark);r(x+40,y+32,4,6,P.accent);g.globalAlpha=1;
+  // Natural underground limestone: uneven layered strata, chips and wet
+  // mineral ribbons. No artificial marble or outdoor vegetation.
+  for(let i=0;i<30*q;i++){
+   const x=rnd(i,1)*128,y=rnd(i,2)*128;if(path(x,y))continue;
+   const w=5+Math.floor(rnd(i,3)*20),h=2+Math.floor(rnd(i,4)*10),tone=P.patch[Math.floor(rnd(i,5)*P.patch.length)];
+   r(x-1,y+2,w+1,h,P.dark);r(x,y,w,h,tone);r(x+3,y-2,w*.55,2,P.stoneD);r(x+2,y+1,w*.52,1,P.light);
+   if(rnd(i,6)>.65){line(x+2,y+h,x+w*.6,y+h+5,P.dark);line(x+w*.6,y+h+5,x+w,y+h+2,P.stoneD);}
   }
+  for(let i=0;i<3*q;i++){const x=rnd(i,70)*128,y=rnd(i,71)*128;if(path(x,y))continue;line(x,y,x+12,y+4,P.stoneD,2);line(x+12,y+4,x+21,y+2,P.waterL,1);}
  }else{
-  // Ashlands: cooled basalt slabs and quiet charcoal fissures; muted embers are scenic only.
-  for(let i=0;i<17*q;i++){const x=rnd(i,1)*128,y=rnd(i,2)*128;if(path(x,y))continue;const w=5+Math.floor(rnd(i,3)*14),h=3+Math.floor(rnd(i,4)*8);
-   r(x-1,y+2,w+2,h,P.dark);r(x,y,w,h,P.patch[Math.floor(rnd(i,5)*P.patch.length)]);r(x+1,y-2,Math.max(2,w-3),2,P.stoneD);r(x+2,y+1,Math.max(2,w-4),1,P.light);
-   if(rnd(i,6)>.64){line(x+w*.6,y+h,x+w*.35,y+h+5,P.dark);if(q>1)line(x+w*.55,y+h+1,x+w*.3,y+h+5,"#603e35");}
+  // Blood-soaked village: cracked mud, caked footprints, old brick scraps,
+  // red stains, rotten boards and intermittent stone paving.
+  for(let i=0;i<24*q;i++){
+   const x=rnd(i,1)*128,y=rnd(i,2)*128;if(path(x,y))continue;const w=3+Math.floor(rnd(i,3)*16),h=3+Math.floor(rnd(i,4)*8);
+   r(x-1,y+1,w+2,h,P.dark);r(x,y,w,h,P.patch[Math.floor(rnd(i,5)*P.patch.length)]);
+   if(rnd(i,6)>.60){r(x+1,y+1,w*.7,2,P.accent);r(x+w*.5,y+h,2,2,P.water);}else{r(x+1,y-1,w*.65,2,P.edge);r(x+2,y+1,w*.6,1,P.light);}
+  }
+  if(seed(cx,cy,72)>.4){
+   const x=18+Math.floor(rnd(22,72)*50),y=18+Math.floor(rnd(23,73)*67);
+   if(!path(x,y)){r(x,y,28,12,P.water);r(x+5,y-3,16,19,P.water);r(x+9,y+2,12,4,P.accent);r(x-4,y+11,9,3,P.water);r(x+27,y+13,3,2,P.accent);}
   }
  }
  // Continuous softly winding roads/old paving connect everything visually.
@@ -60,9 +65,9 @@ function createChunk(cx,cy,area,quality){
  // Characteristic material detail in the actual road surface, not a generic texture.
  for(let i=0;i<65*q;i++){
   const x=Math.floor(rnd(i,11)*SIZE),y=Math.floor(rnd(i,12)*SIZE);if(!path(x,y))continue;
-  const w=2+Math.floor(rnd(i,13)*(a===1?7:4));
-  if(a===1){r(x,y+1,w,3,P.roadDark);r(x,y,w,2,P.stone);r(x+1,y,w-1,1,P.roadLight);}
-  else if(a===2){r(x,y,w,1,P.roadLight);if(rnd(i,14)>.7)r(x+1,y+1,2,1,"#574337");}
+  const w=2+Math.floor(rnd(i,13)*(a===2?7:4));
+  if(a===2){r(x,y+1,w,3,P.roadDark);r(x,y,w,2,P.stone);r(x+1,y,w-1,1,P.roadLight);if(rnd(i,14)>.78)r(x+1,y+1,2,1,P.water);}
+  else if(a===1){r(x,y,w,1,P.roadLight);if(rnd(i,14)>.7)r(x+1,y+1,2,1,P.stoneD);}
   else{r(x,y,w,1,P.roadLight);if(rnd(i,14)>.72){r(x,y+1,2,1,P.stoneD);r(x+1,y,2,1,P.stone);}}
  }
  // Small low-contrast detail stays underneath actor silhouettes and bright attack zones.
@@ -84,7 +89,7 @@ function createChunk(cx,cy,area,quality){
    else{r(x,y,2,1,P.dark);if(q>1)r(x+1,y,1,1,P.accent);}
   }
  }
- // Reflective puddles, cracked flooded marble, or cooled cinder field.
+ // Reflective forest puddles, cavern seepage and village blood pools.
  if(rnd(44,50)>.47){
   const x=12+Math.floor(rnd(45,51)*90),y=12+Math.floor(rnd(46,52)*95);if(!path(x,y)){
    r(x-1,y+1,20,6,P.dark);r(x+3,y-2,13,10,P.dark);r(x+1,y+1,17,5,P.water);r(x+4,y-1,10,7,P.water);r(x+4,y+1,7,1,P.waterL);r(x+11,y+4,4,1,P.waterL);

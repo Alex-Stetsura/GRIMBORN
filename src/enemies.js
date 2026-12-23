@@ -12,7 +12,7 @@ function mapThreat(){return [1,1.12,1.23][map]??1;}
 // nor a hero's speed rank can ever increase the movement speed of the same mob.
 const FixedEnemySpeed=Object.freeze([48,72,57,43,59,48,42]);
 function enemyMovementSpeed(type,big,values){
- if(type>=FixedEnemySpeed.length)return Math.max(1,Number(EnemyTypes.get(type)?.stats(0)?.[1]??values?.[1])||55);
+ if(type>=FixedEnemySpeed.length)return Math.max(1,Number((big?EnemyTypes.get(type)?.bossSpeed:null)??EnemyTypes.get(type)?.stats(0)?.[1]??values?.[1])||55);
  return big?61+(type===1?6:type===3?-5:0):FixedEnemySpeed[type];
 }
 // Spawn on the ray just beyond the viewport border. A single circular spawn
@@ -44,8 +44,10 @@ const r=enemySpawnDistance(a,big);
 let type;
 if(big){
  const bossTypes=EnemyTypes.bossPool();
- type=bossTypes[bossSpawnCount%bossTypes.length];
+ type=(map===0?null:mapBossType(map,bossSpawnCount+1))??bossTypes[bossSpawnCount%bossTypes.length];
  bossSpawnCount++;
+}else if(map!==0){
+ type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);
 }else{
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
  const roll=Math.random();
@@ -82,7 +84,7 @@ immortalBy:null,shieldFlash:0
 for(let extra=0;LocationGeometry.blocked(map,e.x,e.y,big?24:11)&&extra<800;extra+=16){e.x+=Math.cos(a)*16;e.y+=Math.sin(a)*16;}
 if(LocationGeometry.blocked(map,e.x,e.y,big?24:11)){const pos=LocationGeometry.free(map,e.x,e.y,big?24:11);e.x=pos.x;e.y=pos.y;}
 if(type===5&&!big)e.archerCadence=.95+.20*clamp((e.shootCD-1.2)/.9,0,1);
-if(big){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}
+if(big){if(map===0||!initMapRecurringBoss(e,bossSpawnCount)){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}}
  if(!big)e.flankLane=(mobFlankSerial++)%8;
  definition.init?.(e,{big,time,level,map});
  enemies.push(e);
@@ -175,7 +177,7 @@ for(let e of enemies){
 if(e.dead)continue;
 
 let n=dist(e,p)||.01;
-let size=e.big?24:e.type===6?12:10;
+let size=e.big?24:e.type===8?15:e.type===6?12:10;
 e.hit-=dt;
 e.bladeCD-=dt;
 e.attackAnim=Math.max(0,(e.attackAnim||0)-dt);
@@ -196,6 +198,7 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  if(stepX||stepY)LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11);}
 }
 
+if(e.type===9)trackAcidTrail(e,dt);
 if(!e.morbiusBoss&&n<size+3&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);

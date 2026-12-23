@@ -8,8 +8,8 @@ function makePool(limit,reset){
  });
 }
 const effectPool=makePool(300,o=>{o.x=o.y=o.vx=o.vy=o.life=0;o.color=o.text=o.bolt=o.x2=o.y2=undefined;});
-const shotPool=makePool(200,o=>{o.x=o.y=o.vx=o.vy=o.life=o.damage=o.pierce=0;o.fire=o.kind=o.evolution=o.castKind=undefined;o.hitTargets=o.returning=o.maxHits=undefined;});
-const enemyShotPool=makePool(160,o=>{o.x=o.y=o.vx=o.vy=o.life=o.damage=0;o.sourceType=o.sourceBig=o.sourceX=o.sourceY=o.kind=undefined;});
+const shotPool=makePool(200,o=>{o.x=o.y=o.vx=o.vy=o.life=o.damage=o.pierce=0;o.fire=o.kind=o.evolution=o.castKind=o.ownerId=o.analyticsKind=o.ultimate=o.ultimateKind=undefined;o.hitTargets=o.returning=o.maxHits=undefined;});
+const enemyShotPool=makePool(160,o=>{o.x=o.y=o.vx=o.vy=o.life=o.damage=0;o.sourceType=o.sourceTitle=o.sourceBig=o.sourceX=o.sourceY=o.kind=undefined;});
 function addEffect(v){fx.push(effectPool.acquire(v));}
 function addShot(v){shots.push(shotPool.acquire(v));}
 function addEnemyShot(v){enemyShots.push(enemyShotPool.acquire(v));}

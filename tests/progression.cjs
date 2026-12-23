@@ -35,6 +35,7 @@ function load(initial={},directory=root){
   vm.runInContext(src?fs.readFileSync(path.join(directory,src[1].split('?')[0]),'utf8'):m[2],ctx,{filename:src?src[1]:'inline.js'});
  }
  const run=code=>vm.runInContext(code,ctx);
+ if(run("state")==="lobby")run("enterOpening()");
  const panel=()=>get('panel').innerHTML;
  function click(handler){
   const button=Array.from(panel().matchAll(/<button\b([^>]*)>/g),m=>m[1]).find(attrs=>attrs.includes('onclick="'+handler+'"'));
@@ -104,11 +105,11 @@ assert.equal(migrated.run('save.gold'),101);
 
 // Every node is purchased once through its actual HTML button, then the
 // runtime's player fields are checked against explicit expected values.
-const all=load({gold:100000,morbiusHero:true});
+const all=load({gold:100000,morbiusHero:true,challengeHeroes:{4:true,5:true,6:true}});
 const classes=all.run('JSON.stringify(Object.entries(permanentClassDefinitions).map(([id,d])=>({id,hero:d.hero,branches:Object.entries(d.branches).map(([b,v])=>({b,nodes:v.nodes.map(n=>n[0])}))})))');
 for(const def of JSON.parse(classes)){
  assert.equal(def.branches.length,3);
- assert.equal(def.branches.reduce((sum,b)=>sum+b.nodes.length,0),10);
+ assert.equal(def.branches.reduce((sum,b)=>sum+b.nodes.length,0),def.hero>=4?9:10);
  all.run('main()');all.click('characterProgression()');all.click(`classPermanentMenu('${def.id}')`);
  for(const branch of def.branches){
   all.click(`classPermanentBranch('${def.id}','${branch.b}')`);
@@ -116,7 +117,7 @@ for(const def of JSON.parse(classes)){
   all.click(`classPermanentMenu('${def.id}')`);
  }
 }
-assert.equal(all.run('save.gold'),98500);
+assert.equal(all.run('save.gold'),97150);
 const getPlayer=(hero,level=0)=>{all.run(`hero=${hero};level=${level};start()`);return all.player();};
 let p=getPlayer(0);
 close(p.damage,25*1.12);close(p.rate,.60*.9);close(p.crit,.13);close(p.critPower,2.15);
@@ -165,4 +166,4 @@ for(let h=0;h<4;h++)for(let level=0;level<3;level++){
  close(player.regen,changed.run("balanceProfile().regen"));close(player.armor,h===0?.10:0);
  if(original){original.run(init);assert.deepEqual(player,original.player());}
 }
-console.log('PASS: all 30 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));
+console.log('PASS: all 57 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));

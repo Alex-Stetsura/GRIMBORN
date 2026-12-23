@@ -21,18 +21,28 @@ const LocationGeometry=(()=>{
    add("tree",248+j,544,42,38);add("tree",565,561+j,36,32);
    add("fallenLog",492,390+j,68,24);
   }else if(mapId===1){
-   // Broken wall, broad breach and unobstructed approaches.
-   add("wall",165,354+j,164,34);add("wall",465,354+j,170,34);
-   add("wall",572+j,495,36,130);
-   add("pillar",244+j,208,38,38);add("pillar",476-j,573,38,38);
-   add("rubble",259,534+j,56,30);
-   add("breach",329,354+j,136,34,false);
+   // Speleothem curtains make an organic corridor within an open chamber.
+   // The pass is genuinely open, wide enough for a full boss footprint.
+   add("caveWall",165,342+j,160,52);
+   add("cavePass",325,342+j,150,52,false);
+   add("caveWall",475,342+j,160,52);
+   add("stalagmite",222+j,215,42,38);
+   add("crystalClump",555-j,215,42,38);
+   add("caveWall",570+j,500,40,120);
+   add("stalagmite",260,548+j,45,42);
+   add("dripPool",380,530+j,70,44,false);
+   add("minersLantern",395,310+j,14,16,false);
   }else{
-   // Open, broken fissures with a traversable stone causeway.
-   add("fissure",166,355+j,168,50);add("causeway",334,355+j,134,50,false);
-   add("fissure",468,355+j,166,50);
-   add("ridge",220+j,215,112,38);add("ridge",472,538+j,116,42);
-   add("boulder",576+j,240,45,38);add("boulder",246,574-j,38,36);
+   // Abandoned infected houses leave a generous cobbled village street.
+   // All houses are solid footprints, not enterable faux doors.
+   add("plagueHouse",170,318+j,130,86);
+   add("villageLane",300,318+j,188,86,false);
+   add("plagueHouse",488,303+j,130,101);
+   add("villageWell",225+j,212,42,40);
+   add("brokenCart",520,525+j,52,30);
+   add("villageFence",225,555+j,118,22);
+   add("bloodStain",405,504+j,50,36,false);
+   add("villageCandle",390,276+j,13,14,false);
   }
   const result=Object.freeze({objects:Object.freeze(objects),blocks:Object.freeze(blocks)});cache.set(key,result);
   if(cache.size>MAX_CELLS)cache.delete(cache.keys().next().value);return result;

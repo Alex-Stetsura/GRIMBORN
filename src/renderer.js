@@ -40,7 +40,9 @@ function bossSpecialShape(e,alpha,impact=false){
   c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
-  if(e.finalGuardian){drawGuardianHazard(q,kind,col,f);}
+  if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
+  else if(e.guardianProfile&&kind!=="guardianForest"){drawNewGuardianHazard(q,kind,col,f);}
+  else if(e.finalGuardian){drawGuardianHazard(q,kind,col,f);}
   else if(kind==="bones"){
    // Ivory blades erupt from the ground, black roots remain inside the ring.
    for(let j=-1;j<=1;j++){const x=q.x+j*8,y=q.y+Math.abs(j)*4,h=(14+10*(1-Math.abs(j)))*Math.sin(Math.PI*(.17+.75*f));c.fillStyle="#3b2b21";c.beginPath();c.moveTo(x-6,y+5);c.lineTo(x+7,y+5);c.lineTo(x+2,y-h);c.closePath();c.fill();c.fillStyle="#e9dcc0";c.beginPath();c.moveTo(x-4,y);c.lineTo(x+4,y);c.lineTo(x+1,y-h);c.closePath();c.fill();}
@@ -371,12 +373,12 @@ function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
- const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard"]);
+ const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex"]);
  function add(kind,x,y,angle,evo,stage,radius){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
   if(window.gameSettings?.particles===false&&kind!=="gust"&&stage!=="cast")return;
-  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="ice"?.48:stage==="cast"?.19:.29;
+  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
@@ -449,6 +451,10 @@ const WeaponVisuals=(()=>{
     c.translate(x,y-12);c.rotate(screenAngle(e.angle));
     if(e.kind==="melee"){
      c.strokeStyle="#ecb65c";c.lineWidth=2;c.beginPath();c.arc(0,0,23+10*t,-1.05,1.05);c.stroke();
+    }else if(e.kind==="hex"){
+     const z=8+t*15;weaponEllipse(z,0,6+t*3,5+t*2,"#b6d59c",1.3);
+     weaponPolygon(c,"#d4b8e4",z-2,-4,z+5,0,z-2,4,z-5,0);
+     line(z-9,-3,z-3,0,"#a87fc1",1);line(z-9,3,z-3,0,"#a87fc1",1);
     }else if(e.kind==="lightning"){
      for(let k=0;k<4;k++){const a=k*Math.PI/2+t*1.7;line(7,0,7+Math.cos(a)*(8+t*4),Math.sin(a)*(8+t*4),"#a7edff",1.3);}
     }else if(e.kind==="multishot"){
@@ -512,6 +518,11 @@ const WeaponVisuals=(()=>{
     }
    }else if(e.kind==="gust"){
     weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
+   }else if(e.kind==="hex"){
+    const rr=(e.radius||28)*(.35+.65*t);
+    weaponEllipse(x,y,rr,rr*.72,"#96c09c",1.8);
+    weaponEllipse(x,y,rr*.7,rr*.5,"#ad82c4",1.3);
+    for(let i=0;i<5;i++){const a=i*Math.PI*2/5+t*.8,xx=x+Math.cos(a)*rr*.74,yy=y+Math.sin(a)*rr*.52;weaponPolygon(c,"#d2dba1",xx-3,yy,xx,yy-3,xx+3,yy,xx,yy+3);}
    }else if(e.kind==="bat"){
     // Blood droplets arc down as the spectral bat dissolves.
     for(let i=0;i<4;i++){const a=i*Math.PI/2+.5,r=4+9*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.8+t*t*8,2,"#b84c72");}
@@ -623,7 +634,7 @@ function drawWeaponProjectile(b){
  const multi=b.castKind==="multishot"||b.kind==="multishot";
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
- const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat")?p.evoMulti:false));
+ const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex")?p.evoMulti:false));
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
  if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
@@ -670,6 +681,15 @@ function drawWeaponProjectile(b){
   line(-12,0,9,0,"#705136",2.5);line(-12,0,9,0,"#e8c779",1.4);
   weaponPolygon(c,"#914c49",-14,-4,-7,-1,-10,0,-7,1,-14,4,-11,0);
   weaponPolygon(c,evo?"#fff4c0":"#f5e8ca",14,0,6,-3,7,0,6,3);
+ }else if(kind==="hex"){
+  // A green-violet rotating hex seal with a solid faceted moonstone core.
+  col=evo?"#d3e6a3":"#9dcb9c";light=evo?27:21;
+  for(let i=0;i<3;i++){const yy=Math.sin(anim*12+i*2)*4;line(-7-i*5,yy,-12-i*5,yy+2,"#9f78bf88",1.4);}
+  c.strokeStyle="#b488c9";c.lineWidth=1.6;c.beginPath();c.arc(0,0,evo?10:8,anim*9,anim*9+Math.PI*1.7);c.stroke();
+  weaponPolygon(c,"#273c38",-7,0,-3,-5,4,-6,8,0,3,6,-3,5);
+  weaponPolygon(c,col,-5,0,-2,-4,4,-4,6,0,2,4,-2,3);
+  weaponPolygon(c,"#e8f4c8",-1,-3,4,-2,3,2,-1,1);
+  if(evo)weaponEllipse(0,0,12,8,"#e2bcf0",1.2);
  }else if(kind==="bat"){
   col=evo?"#c96d9d":"#a95678";light=21;
   // Cached six-frame hand-drawn bat (broad wings, two pointed ears, tiny torso).
@@ -792,10 +812,12 @@ lights=[];
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 drawRandomEncounter();
+drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
 if(morbiusFight)drawMorbiusArena();
 drawRelicVisuals();
+drawMapHazards();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
@@ -821,6 +843,7 @@ for(let e of enemies){
 if(e.dead)continue;
 
 let x=X(e.x),y=Y(e.y);
+drawMapMobWarning(e);
 
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
@@ -842,7 +865,9 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(e.finalGuardian)drawFinalGuardian(e,x,y);
+if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(e.finalGuardian)drawFinalGuardian(e,x,y);
+else if(e.type>=8&&e.type<=12)drawMapCreature(e,x,y);
 else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;

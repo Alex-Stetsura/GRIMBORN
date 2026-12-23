@@ -62,6 +62,17 @@ function drawHeroUltimateVisuals(){
   }
   if(t<.35)glow(x,y-12,50,def.color);
  }
+ else if(u.kind==="rampage"){
+  const spin=t*14;
+  for(let i=0;i<2;i++){const a=spin+i*Math.PI;drawUltimateAxe(x+Math.cos(a)*62,y+Math.sin(a)*44-8,a+Math.PI/2,def.color);}
+  weaponEllipse(x,y,def.radius,def.radius*.72,def.color,2);glow(x,y-10,46,def.color);
+ }else if(u.kind==="bastion"){
+  weaponEllipse(x,y,def.radius,def.radius*.72,def.color,1.8);
+  for(let i=0;i<6;i++){const a=t*1.6+i*Math.PI/3,xx=x+Math.cos(a)*45,yy=y+Math.sin(a)*32;weaponPolygon(c,"#385f55",xx-7,yy-12,xx+7,yy-12,xx+6,yy+1,xx,yy+7,xx-6,yy+1);line(xx,yy-10,xx,yy+4,def.color,2);}
+  glow(x,y-12,52,def.color);
+ }else if(u.kind==="coven"){
+  for(const z of u.zones){const xx=X(z.x),yy=Y(z.y),r=z.radius;if(!weaponVisible(xx,yy,r))continue;c.save();c.globalAlpha=z.hit?.42:.8;weaponEllipse(xx,yy,r,r*.72,def.color,2);for(let i=0;i<5;i++){const a=t+i*Math.PI*2/5,b=a+Math.PI*4/5;line(xx+Math.cos(a)*r,yy+Math.sin(a)*r*.72,xx+Math.cos(b)*r,yy+Math.sin(b)*r*.72,def.color,1.6);}c.restore();glow(xx,yy-5,z.hit?45:24,def.color);}
+ }
  c.restore();
  for(const q of u.pulses){const f=clamp((time-q.born)/(q.ends-q.born),0,1),xx=X(q.x),yy=Y(q.y);if(!weaponVisible(xx,yy,q.radius))continue;c.save();c.globalAlpha=(1-f)*.75;
   const r=q.radius*(.45+.55*f);weaponEllipse(xx,yy,r,r*.72,def.color,q.kind==="axe"?2.4:1.6);

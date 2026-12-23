@@ -1,16 +1,19 @@
 // GRIMBORN | player
 function start(){
+if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
+
+if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
 GameEvents.emit("run:beforeStart");
 resetBossGifts();resetGuardians();
 soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
-if(save.pendingSoul)map=Number(save.pendingSoul.map)||0;
+if(save.pendingSoul&&!chosenChallenge)map=Number(save.pendingSoul.map)||0;
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
 const rg=hero===2?save.ranger:{};
 p={
-x:save.pendingSoul?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul?Number(save.pendingSoul.y)||0:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
+x:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.y)||0:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
 damage:h[2]*(1+save.damage*.05)*Math.pow(1.12,rg.damage||0),
 speed:h[3]*(1+save.speed*.03)*Math.pow(1.08,rg.speed||0),
 rate:h[4]*Math.pow(.9,rg.rate||0),cool:0,
@@ -19,9 +22,9 @@ inv:0,dash:0,burst:0,
 dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
-regen:(rg.regen||0)*.6+balanceProfile().regen,armor:Math.min(.55,(hero===0?.10:0)+(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
+regen:(rg.regen||0)*.6+balanceProfile().regen,armor:Math.min(.55,(hero===0?.10:hero===5?.16:hero===4?.04:0)+(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
 magnet:48,leech:hero===3?.12:0,leechBudget:0,
-xpBonus:0,projectileSpeed:195,range:hero===0?125:240,critPower:2,
+xpBonus:0,projectileSpeed:195,range:hero===0?125:hero===4?104:hero===5?138:240,critPower:2,
 evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
 ultimateCharge:0,ultimateReady:false,ultimateState:null,
 spear:0,poison:0,ice:0,gust:0,dragon:0,
@@ -30,18 +33,19 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 applyClassRanks(p);
-initializeRegisteredWeapons(p);initializeRunRelic(p);
+initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;resetRandomEncounter();
-soulCache=save.pendingSoul?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
+soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
 $("portalEnter").classList.add("hidden");
 
 release();
 state="play";
+GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
-toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Забытые руины","Пепельные пустоши"][map]||"Лес проклятых");
+toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Пещера","Кровавая деревня"][map]||"Лес проклятых");
 refreshHeroUltimateUI();
 }
 
@@ -49,16 +53,17 @@ function takeDamage(n,source=null){
 if(p.inv>0||encounterSafeZone())return;
 if(p.wardRank>0&&p.wardCD<=0){
  p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
- soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
+ GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
 }
-if(hero===2&&p.rangerDodge>0&&Math.random()<p.rangerDodge){particle(p.x,p.y,"#a8e8d0",10);toast("УКЛОНЕНИЕ");p.inv=.18;return;}
-if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=nearest();if(target)hit(target,n*.8,"melee");particle(p.x,p.y,"#d8e6c2",12);toast("ОТРАЖЕНИЕ");p.inv=.35;return;}
+if(hero===2&&p.rangerDodge>0&&Math.random()<p.rangerDodge){particle(p.x,p.y,"#a8e8d0",10);toast("УКЛОНЕНИЕ");p.inv=.18;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dodge"});return;}
+if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=nearest();if(target)hit(target,n*.8,"melee",{analyticsKind:"rangerReflect"});particle(p.x,p.y,"#d8e6c2",12);toast("ОТРАЖЕНИЕ");p.inv=.35;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"reflect"});return;}
 
  if(window.gameSettings?.shake!==false){
  screenShake=Math.min(5,1+n*.08);
 }
 
-n*=(p.curseIncoming||1)*encounterModifier("incoming");
+n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
+const hpBeforeDamage=Math.max(0,p.hp);
 p.hp-=n*(1-p.armor);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
 const enemy=source?.type!==undefined?source:null;
@@ -66,7 +71,7 @@ const sourceType=source?.sourceType??enemy?.type??-1;
 const kind=source?.kind||enemy?.attackKind||(enemy?.big?"boss":"contact");
 const big=!!(source?.sourceBig??enemy?.big);
 const sourceX=source?.sourceX??source?.x??p.x,sourceY=source?.sourceY??source?.y??p.y;
-GameEvents.emit("player:hurt",{hero,sourceType,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:n*(1-p.armor)});
+GameEvents.emit("player:hurt",{ownerId:"solo",hero,sourceType,sourceTitle:source?.sourceTitle||enemy?.bossTitle,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:n*(1-p.armor),appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),hpAfter:Math.max(0,p.hp),maxHp:p.max});
 if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sourceY,tx:p.x,ty:p.y,kind,big});
 particle(p.x,p.y,"#bc304b",12);
 relicLethalSave();

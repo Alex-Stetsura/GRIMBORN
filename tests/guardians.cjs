@@ -30,6 +30,7 @@ for(let m=0;m<3;m++){
  r('var priorGoldG=gold;finish(true);');assert.equal(r('state'),'play');
  r(`hit(prev${m},1e9);completeGuardianVictory();`);assert.equal(r('state'),'play');
  r('hit(guardianRun.enemy,1e9);completeGuardianVictory()');
+ if(m===2){assert(r('state==="play"&&guardianRun.arm&&!guardianRun.arm.dead&&!guardianRun.defeated'));r('hit(guardianRun.arm,1e9);completeGuardianVictory()');}
  assert.equal(r('state'),'over');assert.match(app.get('panel').innerHTML,/ПОБЕДА/);assert.match(app.get('panel').innerHTML,/НОВАЯ РЕЛИКВИЯ/);
  assert.equal(r('Object.values(save.relics).filter(Boolean).length'),m+1);
  assert(r('gold===priorGoldG&&!bossSouls.some(s=>s.id===guardianRun.enemy.id)'));

@@ -35,6 +35,17 @@ const soundtrack = (() => {
  }
  function hit(){
   if(!ctx||!enabled||!playing)return;
+  if(mode==="menu"){
+   // Slow, percussion-free cathedral motif: separate from all six battle themes.
+   const roots=[55,49,46.25,41.20,46.25,49,55,61.74],notes=[1,1.5,1.19,1.34,1.5,1.78,1.34,1.19];
+   const i=step%8,root=roots[Math.floor(step/2)%8],t=ctx.currentTime,b=active;
+   note(b,root*.5,5.5,"sine",.076,t,240);
+   note(b,root,4.7,"triangle",.040,t+.10,850);
+   note(b,root*1.5,4.1,"sine",.030,t+.26,1250);
+   if(i%2===0)note(b,root*2*notes[i],3.2,"sine",.039,t+.50,3000);
+   if(i%4===3)note(b,root*4,2.4,"triangle",.025,t+.25,1900);
+   step++;return;
+  }
   const theme=themes[themeIndex],i=step%8,bar=Math.floor(step/4),root=theme.roots[bar%theme.roots.length],t=ctx.currentTime,b=active;
   // Driving percussion layer: kick on the downbeat, snare on the backbeat, tight hats between.
   const kick=ctx.createOscillator(),kg=ctx.createGain();kick.type="sine";kick.frequency.setValueAtTime(112,t);kick.frequency.exponentialRampToValueAtTime(43,t+.13);kg.gain.setValueAtTime(.0001,t);kg.gain.exponentialRampToValueAtTime(.105,t+.008);kg.gain.exponentialRampToValueAtTime(.0001,t+.19);kick.connect(kg);kg.connect(buses[b]);kick.start(t);kick.stop(t+.2);
@@ -91,6 +102,7 @@ const soundtrack = (() => {
  // The music is unchanged; effects are short, procedural cues on a dedicated bus.
  // No sound path uses gameplay Math.random() or allocates a noise PCM buffer per hit.
  const impact={
+  hex:{a:940,b:95,w:"sawtooth",level:.12,dur:.22,filter:1800,n:.08,nf:1300},
   normal:{a:520,b:115,w:"triangle",level:.20,dur:.13,filter:2100,n:.11,nf:1900},
   melee:{a:260,b:62,w:"triangle",level:.23,dur:.14,filter:1300,n:.16,nf:2150},
   magic:{a:830,b:165,w:"triangle",level:.20,dur:.24,filter:2700,n:.11,nf:1600},
@@ -190,9 +202,12 @@ const soundtrack = (() => {
   [130,48,"triangle",.10,.08,570,.09,770], // barbarian: heavy boots
   [230,98,"sine",.045,.085,750,.07,1700], // necromancer: robe and soft leather
   [410,155,"triangle",.055,.055,1700,.065,2900], // ranger: quick, crisp tread
-  [570,280,"sine",.045,.105,1850,.075,1120] // Morbius: cloak flutter
+  [570,280,"sine",.045,.105,1850,.075,1120], // Morbius: cloak flutter
+  [170,62,"triangle",.085,.06,800,.12,1200],
+  [90,33,"square",.075,.12,420,.10,900],
+  [410,220,"sine",.04,.105,1400,.04,1800]
  ];
- const stride=[23,33,25,30],heroWalkFPS=[9,7,11,8];
+ const stride=[23,33,25,30,21,34,27],heroWalkFPS=[9,7,11,8,12,7,8];
  const stepEnemy=[
   [320,120,"triangle",.05,.065,1900,.055,2600],
   [470,225,"sine",.04,.12,1250,.05,940],
@@ -294,7 +309,8 @@ const soundtrack = (() => {
   const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat"}[payload.hero]||"magic");
   const now=beginCue("cast:"+kind,.085,true);if(now===null)return;
   const evolved=!!payload.evolution;
-  signature(now,cast[kind]||cast.magic,evolved?1.12:1,1,true);
+  signature(now,cast[kind]||cast.magic,evolved?1.12:1,kind==="melee"&&payload.hero===4?1.3:kind==="melee"&&payload.hero===5?.72:kind==="hex"?.82:1,true);
+  if(kind==="hex")sweep(now+.075,880,190,"triangle",.1,.22,2200,true);
   if(kind==="melee")hiss(now+.035,.09,3800,.06,"highpass",true);
   else if(kind==="magic")sweep(now+.04,330,1320,"sine",.06,.17,2800,true);
   else if(kind==="bat")sweep(now+.075,1440,1840,"sine",.065,.08,4400,true);
@@ -327,7 +343,7 @@ const soundtrack = (() => {
   }
  }
  function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Number.isFinite(n)?Math.max(0,1-Math.sqrt(n)/470):.8;}
- function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&n<8?n:4;}
+ function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&n<8?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
  function playDeath(e,id,gain,now){
   // Raise death transients above ambient footsteps, without changing the master volume.
   const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
@@ -362,6 +378,15 @@ const soundtrack = (() => {
   if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08&&!e.big)return;
   const priority=event==="death"?2:event==="attack";
   const now=beginCue("mob:"+event+":"+id,event==="attack"?.19:event==="death"?.22:1.75,priority);if(now===null)return;
+  if(e.type>=8&&e.type<=12&&(event==="attack"||event==="death")){
+   const dying=event==="death",gain2=gain*(dying?.9:.75);
+   if(e.type===8){sweep(now,dying?108:82,dying?27:51,"triangle",.20*gain2,.27,580,2);hiss(now+.04,.12*gain2,760,.17,"lowpass",2);}
+   else if(e.type===9){sweep(now,dying?590:380,dying?62:850,"sine",.14*gain2,.23,1450,2);hiss(now+.05,.16*gain2,1820,.19,"bandpass",2);}
+   else if(e.type===10){sweep(now,dying?142:190,dying?33:72,"sawtooth",.13*gain2,.28,780,2);hiss(now,.09*gain2,930,.17,"lowpass",2);}
+   else if(e.type===11){sweep(now,dying?920:340,dying?84:1320,"triangle",.12*gain2,.22,2850,2);hiss(now+.06,.13*gain2,2400,.12,"highpass",2);}
+   else{sweep(now,dying?300:180,dying?45:68,"square",.10*gain2,.14,1500,2);sweep(now+.075,94,34,"sine",.16*gain2,.21,500,2);}
+   return;
+  }
   if(event==="attack"){
    if(id===1&&e.attackKind==="pursuit-warning"){sweep(now,270,920,"sine",.12*gain,.25,2300,true);hiss(now+.06,.10*gain,2200,.19,"highpass",true);return;}
    if(id===1&&e.attackKind==="pursuit"){sweep(now,1250,180,"triangle",.16*gain,.25,3000,true);hiss(now,.13*gain,1400,.19,"lowpass",true);return;}
@@ -382,6 +407,7 @@ const soundtrack = (() => {
   if(!e)return;const id=species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
   const now=beginCue("boss:"+event,event==="warn"?.20:.13,2);if(now===null)return;
   const gain=Math.max(.35,sceneGain(e));
+  if(e.trialJudge){const warn=event==="warn";sweep(now,144+phase*24,warn?810:65,"triangle",.20*gain,.38,1200,2);sweep(now+.11,560,warn?1120:210,"sine",.14*gain,.32,2500,2);hiss(now+.06,.18*gain,900,.20,"bandpass",2);return;}
   if(e.finalGuardian){
    const biome=e.guardianMap||0,weight=gain*(.88+phase*.06),warn=event==="warn";
    if(biome===0){sweep(now,72,178,"triangle",.19*weight,.42,750,2);hiss(now+.08,.28*weight,680,.12,"lowpass",2);sweep(now+.18,warn?133:400,warn?560:110,"sine",.12*weight,.23,1200,2);}
@@ -431,6 +457,9 @@ const soundtrack = (() => {
    if(id===0){sweep(now,150,45,"sawtooth",.24,.38,720,true);hiss(now+.06,.26,1220,.18,"lowpass",true);sweep(now+.18,870,190,"triangle",.13,.26,3200,true);}
    else if(id===1){sweep(now,58,98,"sine",.22,.55,850,true);sweep(now+.09,260,660,"triangle",.13,.5,1900,true);sweep(now+.22,390,780,"sine",.11,.4,2300,true);}
    else if(id===2){sweep(now,680,1560,"triangle",.13,.18,4300,true);hiss(now+.12,.30,3900,.14,"highpass",true);sweep(now+.20,1480,380,"sine",.10,.25,4000,true);}
+   else if(id===4){sweep(now,200,45,"square",.16,.35,930,true);hiss(now+.06,.22,4000,.12,"highpass",true);}
+   else if(id===5){sweep(now,96,55,"triangle",.21,.43,650,true);sweep(now+.11,650,210,"sine",.10,.4,1800,true);}
+   else if(id===6){sweep(now,320,880,"sine",.15,.42,2800,true);sweep(now+.18,1240,210,"triangle",.12,.46,3200,true);}
    else{sweep(now,120,40,"sawtooth",.20,.45,870,true);sweep(now+.05,1650,520,"sine",.12,.28,2900,true);hiss(now+.12,.37,1250,.12,"lowpass",true);}
   }
  }
@@ -439,6 +468,9 @@ const soundtrack = (() => {
   if(id===0){hiss(now,.12,1450,.12,"bandpass",true);sweep(now+.015,420,145,"triangle",.10,.13,2100,true);}
   else if(id===1){sweep(now,410,135,"triangle",.10,.14,1500,true);sweep(now+.04,820,460,"sine",.06,.14,2200,true);}
   else if(id===2){hiss(now,.11,v.stage==="arrow-hit"?3000:6000,.10,"highpass",true);sweep(now,1250,440,"triangle",.10,.11,3000,true);}
+  else if(id===4){hiss(now,.10,3900,.12,"highpass",true);hiss(now+.075,.10,2600,.10,"highpass",true);}
+  else if(id===5){sweep(now,150,45,"triangle",.16,.20,550,true);sweep(now+.06,900,175,"triangle",.10,.15,2100,true);}
+  else if(id===6){sweep(now,v.stage==="hex-mark"?440:1050,v.stage==="hex-mark"?980:120,"sine",.10,.22,2300,true);}
   else{sweep(now,1400,430,"sine",.10,.16,2800,true);hiss(now+.02,.13,1100,.065,"lowpass",true);}
  }
  function resetScene(){lastX=lastY=null;stepTravel=0;lastStepBeat=null;stepClock=0;ambientTick=0;enemyVoiceCD=1.1;cueSpecies=0;enemyPositions=new WeakMap();}
@@ -493,9 +525,9 @@ const soundtrack = (() => {
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
  for(const event of ["spawn","phase","warn","attack"])GameEvents.on("boss:"+event,e=>bossCue(e,event));
- function schedule(){clearInterval(timer);hit();timer=setInterval(hit,mode==="boss"?1250:themes[themeIndex].pulse);}
- function planTransition(){clearTimeout(transitionTimer);if(!playing||mode==="boss")return;
-  transitionTimer=setTimeout(()=>{if(!playing||mode==="boss")return;crossfadeTheme();},65000);
+ function schedule(){clearInterval(timer);hit();timer=setInterval(hit,mode==="menu"?2100:mode==="boss"?1250:themes[themeIndex].pulse);}
+ function planTransition(){clearTimeout(transitionTimer);if(!playing||mode==="boss"||mode==="menu")return;
+  transitionTimer=setTimeout(()=>{if(!playing||mode==="boss"||mode==="menu")return;crossfadeTheme();},65000);
  }
  function crossfadeTheme(){
   if(!ctx||!playing||!enabled)return;
@@ -531,11 +563,20 @@ const soundtrack = (() => {
   schedule();if(mode!=="boss")planTransition();
  }
  function start(next){
-  syncSavedSettings();init();resetScene();mode=next||"ambient";themeIndex=(themeIndex+1)%themes.length;playing=true;step=0;active=0;
+  syncSavedSettings();init();resetScene();mode=next||"ambient";if(mode!=="menu")themeIndex=(themeIndex+1)%themes.length;playing=true;step=0;active=0;
   if(!ctx)return;wakeContext();const now=ctx.currentTime;cueTimes.clear();cueWindowStart=-1000;cueCount=0;
   buses[0].gain.setValueAtTime(enabled?.62:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
   if(enabled){schedule();if(mode!=="boss")planTransition();}else silenceMusic();
   if(!effectsEnabled)silenceEffects();
+ }
+ function startMenu(){if(playing&&mode==="menu")return;start("menu");}
+ function menuCue(primary=false){
+  syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
+  const now=ctx.currentTime;if((cueTimes.get("menu")??-10)+.065>now)return;
+  cueTimes.set("menu",now);effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(.85,now,.018);
+  // A soft metallic click and a deeper confirmation chime, never a combat sound.
+  sweep(now,primary?305:780,primary?590:430,"triangle",primary?.10:.08,.085,1800,true);
+  if(primary)sweep(now+.06,610,915,"sine",.055,.18,2200,true);
  }
  function setMode(next){if(mode===next)return;mode=next;if(ctx&&playing&&enabled){schedule();if(mode==="boss")clearTimeout(transitionTimer);else planTransition();}}
  function pause(){playing=false;resetScene();silenceMusic();silenceEffects();}
@@ -543,6 +584,6 @@ const soundtrack = (() => {
  function setEnabled(v){enabled=!!v;if(!enabled)silenceMusic();else if(playing){init();unmuteMusic();}}
  function setEffectsEnabled(v){effectsEnabled=!!v;resetScene();if(!effectsEnabled)silenceEffects();else if(playing){init();unmuteEffects();}}
  function setVolume(v){v=Number(v);if(!Number.isFinite(v))return;volume=Math.max(0,Math.min(1,v));if(ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}
- return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene};
+ return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene,startMenu,menuCue};
 })();
 window.soundtrack=soundtrack;
