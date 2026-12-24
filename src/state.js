@@ -53,6 +53,21 @@ try{
 Object.assign(save,
 JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")||"{}"));
 }catch(e){}
+// TEST1-only one-time QA progression reset requested by the tester.
+// Preserve the complete previous QA profile before clearing only run modifiers.
+// The live game and ordinary cb03 data never enter this migration.
+(()=>{
+ const key="grimborn_test1_qa_save_v1";
+ if(!key.startsWith("grimborn_test1_qa_")||save.qaBaseStatsResetV1===true)return;
+ try{
+  const previous=localStorage.getItem(key);
+  const backup="grimborn_test1_qa_before_base_stats_reset_v1";
+  if(previous!==null&&localStorage.getItem(backup)===null)localStorage.setItem(backup,previous);
+  const fresh={...save,damage:0,health:0,speed:0,ranger:{},classRanks:{},chapterMastery:{version:1,heroes:{}},heroBuilds:{},equippedRelic:null,qaBaseStatsResetV1:true};
+  localStorage.setItem(key,JSON.stringify(fresh));
+  Object.assign(save,fresh);
+ }catch(e){ /* If backup/reset cannot be saved, keep existing data intact. */ }
+})();
 save.speed=clamp(Math.floor(Number(save.speed)||0),0,10);
 save.ranger=Object.assign({
 damage:0,rate:0,crit:0,revives:0,hp:0,regen:0,speed:0,armor:0,dodge:0,reflect:0

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.4 · TEST1 QA · HERO EXP</title>
+<title>GRIMBORN 0.8.4a · TEST1 QA · HERO EXP</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -438,6 +438,21 @@ try{
 Object.assign(save,
 JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")||"{}"));
 }catch(e){}
+// TEST1-only one-time QA progression reset requested by the tester.
+// Preserve the complete previous QA profile before clearing only run modifiers.
+// The live game and ordinary cb03 data never enter this migration.
+(()=>{
+ const key="grimborn_test1_qa_save_v1";
+ if(!key.startsWith("grimborn_test1_qa_")||save.qaBaseStatsResetV1===true)return;
+ try{
+  const previous=localStorage.getItem(key);
+  const backup="grimborn_test1_qa_before_base_stats_reset_v1";
+  if(previous!==null&&localStorage.getItem(backup)===null)localStorage.setItem(backup,previous);
+  const fresh={...save,damage:0,health:0,speed:0,ranger:{},classRanks:{},chapterMastery:{version:1,heroes:{}},heroBuilds:{},equippedRelic:null,qaBaseStatsResetV1:true};
+  localStorage.setItem(key,JSON.stringify(fresh));
+  Object.assign(save,fresh);
+ }catch(e){ /* If backup/reset cannot be saved, keep existing data intact. */ }
+})();
 save.speed=clamp(Math.floor(Number(save.speed)||0),0,10);
 save.ranger=Object.assign({
 damage:0,rate:0,crit:0,revives:0,hp:0,regen:0,speed:0,armor:0,dodge:0,reflect:0
@@ -7531,7 +7546,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.4 TEST1 QA · HERO EXP</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.4a TEST1 QA · HERO EXP</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7622,7 +7637,7 @@ function main(showDifficulty=false){
  </div>
  <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>Отдельная экспериментальная сетевая версия · вход по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.4 TEST1 QA · HERO EXP</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.4a TEST1 QA · HERO EXP</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
