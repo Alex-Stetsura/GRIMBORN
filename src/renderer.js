@@ -956,7 +956,7 @@ lights.length=0;
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 VisualPolish.ground();
-const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
+const finalArena=window.CampaignCoop?.renderArena()||GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
@@ -1075,12 +1075,13 @@ for(const b of enemyShots){
   circle(0,0,6,"#e17b43");circle(0,0,3,"#ffe0a0");c.restore();glow(x,y,19,"#ed8848");
  }
 }
-if(p.dragon&&typeof DragonCompanion!=="undefined"){
+if(p.dragon&&typeof DragonCompanion!=="undefined"&&!window.CampaignCoop?.guestActive()){
  const view=DragonCompanion.view();if(view)drawDragonSprite(view,time);
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();
 
+window.CampaignCoop?.drawPartner();
 if(p.inv>0)c.globalAlpha=.6;
 
 if(!drawIntroductionHero())actor(W/2,H/2,

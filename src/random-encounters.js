@@ -26,7 +26,7 @@ let randomEncounter=null, encounterPlan=null, encounterSerial=0, encounterBuffs=
 // Solo adapter boundary: the future authoritative host provides the same
 // participant snapshot/target contract, party size and applies damage/rewards.
 // The current client has one local hero; this does not implement networking.
-function encounterParticipants(){return [{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
+function encounterParticipants(){return window.CampaignCoop?.active?CampaignCoop.participants():[{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
 function encounterProfile(e,baseCount=e.def.count??0){return EncounterRules.profile({mode:e.mode??e.def.mode,id:e.def.id,baseCount,difficulty:level,partySize:encounterParticipants().filter(q=>q.alive).length});}
 function encounterRandom(){
  const a=new Uint32Array(1);

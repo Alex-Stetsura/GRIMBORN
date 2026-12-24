@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.6 TEST1 QA · EXP</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.7 TEST1 QA · EXP</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -111,6 +111,7 @@ function openCampaignMaps(){
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false){
+ if(window.CampaignCoop?.active){CampaignCoop.leave();return;}
  state="menu";
  DragonCompanion.reset();
  resetRunIntroduction();
@@ -139,9 +140,9 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Лес и Пещера</b><small>TEST1 · 10 героев · онлайн по коду</small><i>›</i></a>
+ <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>TEST1 · оригинальный движок · онлайн по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.6 TEST1 QA · EXP</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.7 TEST1 QA · EXP</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -580,6 +581,7 @@ ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
 function victory(){return completeGuardianVictory();}
 
 function finish(win){
+if(window.CampaignCoop?.active){CampaignCoop.finish(win);return;}
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish()))return;
 const trialReward=settleChallenge(win);
 const vowRecord=CursedVows.settle(win);
@@ -639,6 +641,7 @@ else if(p.hp<=0)CampaignStory.fallen({map,ownerId:"solo"});
 }
 
 function pause(){
+if(window.CampaignCoop?.guestActive()){CampaignCoop.openGuestPause();return;}
 if(state!=="play")return;
 soundtrack.pause();
 state="pause";

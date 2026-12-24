@@ -18,17 +18,8 @@ function buyRunSpeed(player=p){if(!runSpeedAvailable(player))return false;player
 function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);return CursedVows.dash(Math.max(1.2,(player.classDashCD??3)+rule.dashPenalty-(player.shadowStep||0)*rule.dashRank),player);}
 function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier],rule=sustainProfile(tier);return Math.max(0,(bp.leechBase+Math.min(bp.leechMax,player.leech*bp.leechFactor))*rule.leechBaseScale+(player.classLeechRecovery||0));}
 
-function start(options={}){
-resetRunIntroduction();
-if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
-
-if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
-GameEvents.emit("run:beforeStart");
-resetBossGifts();resetGuardians();
-if(!options.cinematic)soundtrack.start("ambient");
-morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
-if(save.pendingSoul&&!chosenChallenge&&CampaignProgress.valid(Number(save.pendingSoul.map)))map=Number(save.pendingSoul.map);
-if(map>=3)morbiusEncounterDone=true;
+// Also used for the second network hero; no world resets.
+function createRunPlayer(){
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
@@ -57,6 +48,21 @@ const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.
 ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
 ChapterMastery.apply(p,hero,map);
 initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);
+return p;
+}
+
+function start(options={}){
+resetRunIntroduction();
+if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
+
+if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
+GameEvents.emit("run:beforeStart");
+resetBossGifts();resetGuardians();
+if(!options.cinematic)soundtrack.start("ambient");
+morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
+if(save.pendingSoul&&!chosenChallenge&&CampaignProgress.valid(Number(save.pendingSoul.map)))map=Number(save.pendingSoul.map);
+if(map>=3)morbiusEncounterDone=true;
+createRunPlayer();
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();EliteEnemies.reset();
 soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
@@ -74,7 +80,7 @@ if(options.cinematic)beginRunIntroduction();
 }
 
 function takeDamage(n,source=null){
-if(p.inv>0||encounterSafeZone())return;
+if(p.inv>0||encounterSafeZone()||window.CampaignCoop?.active&&p.hp<=0)return;
 if(p.wardRank>0&&p.wardCD<=0){
  p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
@@ -107,6 +113,7 @@ relicLethalSave();
 }
 
 function dash(){
+if(window.CampaignCoop?.guestActive()){CampaignCoop.requestDash();return;}
 if(state!=="play"||p.dash>0)return;
 p.dash=runDashCooldown();
 p.inv=.32;
@@ -148,6 +155,7 @@ const webFactor=caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
 const oldX=p.x,oldY=p.y;
 LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
 GuardianArena.constrain(p,oldX,oldY);
+window.CampaignCoop?.constrain(p,oldX,oldY);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}

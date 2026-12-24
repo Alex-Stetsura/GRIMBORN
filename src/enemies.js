@@ -68,6 +68,7 @@ const realmScale=portalMode?1.65:1;
 let hp=values[0]*diff[level][1]*
 (1+time/bp.hpClock)*mapThreat()*realmScale;
 if(big)hp=(bp.bossBase+time*bp.bossTime)*diff[level][1]*(1+time/bp.bossClock)*mapThreat()*(1+bp.bossWave*(bossSpawnCount-1))*realmScale;
+ if(window.CampaignCoop?.active)hp*=big?1.55:1.28;
  const speed=enemyMovementSpeed(type,big,values);
 
 let e={
@@ -209,7 +210,10 @@ function updateEnemies(dt){
 rebuildMeleeGrid();
 for(let e of enemies){
 if(e.dead)continue;
-
+if(window.CampaignCoop?.active){CampaignCoop.enemyStep(e,()=>updateSingleEnemy(e,dt));}else updateSingleEnemy(e,dt);
+}
+}
+function updateSingleEnemy(e,dt){
 let n=dist(e,p)||.01;
 let size=e.big?24:e.type===8?15:e.type===6?12:10;
 e.hit-=dt;
@@ -244,10 +248,9 @@ if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&
 
 if(e.big&&!e.dead){const ox=e.x,oy=e.y;BossTypes.update(e,dt,n);const dx=e.x-ox,dy=e.y-oy;e.x=ox;e.y=oy;if(dx||dy){if(enemyFlies(e)){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,24);}if(GuardianArena.boundBoss(e))GuardianArena.constrain(e,ox,oy,24,enemyFlies(e));}
 
-updateBladeHits(e,size);
+if(window.CampaignCoop?.active)CampaignCoop.bladeHits(e,size,dt);else updateBladeHits(e,size);
 
 // Do not let old offscreen pursuers occupy the entire spawn budget. They
 // leave without a kill, XP or a death effect, only well outside the viewport.
-if(!e.big&&n>Math.hypot(W,H)*1.25+80)retireEnemy(e);
-}
+if(!e.big&&(window.CampaignCoop?.active?CampaignCoop.closestDistance(e):n)>Math.hypot(W,H)*1.25+80)retireEnemy(e);
 }

@@ -12,7 +12,7 @@ const makeRole=now=>({seen:now,seq:-1,input:zero,inputAt:0,rateAt:now,rateCount:
 // room that has begun relay never transitions to direct (or vice versa).
 const transport=r=>r.rtc?.mode||"relay";
 const phase=(r,now)=>!r.guest?"waiting":transport(r)==="negotiating"||now<r.startAt?"ready":"active";
-const state=(r,now)=>({code:r.code,status:phase(r,now),startsInMs:r.startAt===null?null:Math.max(0,r.startAt-now),world:r.world,transport:transport(r),deadlineInMs:r.rtc?.deadline?Math.max(0,r.rtc.deadline-now):null});
+const state=(r,now)=>({code:r.code,status:phase(r,now),startsInMs:r.startAt===null?null:Math.max(0,r.startAt-now),world:r.world,transport:transport(r),deadlineInMs:r.rtc?.deadline?Math.max(0,r.rtc.deadline-now):null,...(r.campaign?{campaign:true}:{})});
 function selectMode(r,mode,now){
  if(transport(r)!=="negotiating")return false;
  r.rtc={mode};
@@ -48,7 +48,7 @@ function validSdp(sdp,type){
   return (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)&&ip.split(".").every(n=>+n<=255))||(/^[a-f0-9:.]+$/.test(ip)&&ip.includes(":"))||/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.local\.?$/.test(ip);
  });
 }
-const expire=r=>Math.min(r.created+LIFE,r.guest?Math.min(r.host.seen,r.guest.seen)+ACTIVE:r.created+WAIT);
+const expire=r=>Math.min(r.created+(r.campaign?3900000:LIFE),r.guest?Math.min(r.host.seen,r.guest.seen)+ACTIVE:r.created+WAIT);
 function advance(r,now){
  if(transport(r)!=="relay"||!r.guest||now<r.startAt||["won","lost"].includes(r.world.phase))return;
  const quantum=1000/A.TICK_HZ,elapsed=Math.max(0,now-r.tickAt),steps=Math.min(6,Math.floor(elapsed/quantum));
@@ -59,6 +59,15 @@ function advance(r,now){
   for(const p of [r.host,r.guest]){if(p.input.dash||p.input.upgrade>=0)p.input={...p.input,dash:false,upgrade:-1};}
  }
  if(steps>0)r.tickAt=elapsed>6*quantum?now:r.tickAt+steps*quantum;
+}
+function campaignInputOk(v){
+ return exact(v,["x","y","dash","ult","choice","choiceId"])&&["x","y"].every(k=>typeof v[k]==="number"&&Math.abs(v[k])<=1)&&["dash","ult","choiceId"].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0&&v[k]<=1000000)&&Number.isInteger(v.choice)&&v.choice>=-1&&v.choice<=2;
+}
+function campaignFrameOk(f,w){
+ if(!f||f.v!==1||!Number.isSafeInteger(f.id)||f.id<0||!Number.isFinite(f.t)||f.t<0||f.t>7200||f.map!==w.map||f.level!==w.difficulty||JSON.stringify(f).length>180000)return false;
+ const actor=(p,h)=>p&&p.heroId===h&&["x","y","hp","max"].every(k=>Number.isFinite(p[k]))&&Math.abs(p.x)<100000&&Math.abs(p.y)<100000&&p.max>0&&p.max<100000;
+ if(!actor(f.host,w.host.hero)||!actor(f.guest,w.guest.hero))return false;
+ return ["enemies","shots","enemyShots","gems","fx","poison","zones","acid","cave","night","souls"].every(k=>Array.isArray(f[k])&&f[k].length<=350&&f[k].every(x=>x&&Number.isFinite(x.x)&&Number.isFinite(x.y)));
 }
 async function body(req,max=512){
  const reader=req.body?.getReader();if(!reader)throw Object.assign(Error("Требуется JSON."),{status:400});let bytes=0,parts=[];
@@ -72,7 +81,7 @@ async function limit(db,now){
  const row=await db.prepare("INSERT INTO native_rate_window(bucket,total) VALUES (?,1) ON CONFLICT(bucket) DO UPDATE SET total=total+1 RETURNING total").bind(bucket).first();
  return row?.total<=80;
 }
-async function cleanup(db,now){await db.prepare("DELETE FROM native_rooms WHERE expires_at<=?").bind(now).run();}
+async function cleanup(db,now){await db.prepare("DELETE FROM native_rooms WHERE expires_at<=?").bind(now).run();await db.prepare("DELETE FROM native_campaign_frames WHERE code NOT IN (SELECT code FROM native_rooms)").run();}
 async function byToken(db,h,now){return await db.prepare("SELECT * FROM native_rooms WHERE (host_token=? OR guest_token=?) AND expires_at>?").bind(h,h,now).first();}
 async function update(db,row,r,guestHash=row.guest_token){return (await db.prepare("UPDATE native_rooms SET data=?, guest_token=?, expires_at=?, rev=rev+1 WHERE code=? AND rev=?").bind(JSON.stringify(r),guestHash,expire(r),row.code,row.rev).run()).meta.changes===1;}
 async function route(req,env){
@@ -84,33 +93,33 @@ async function route(req,env){
  }
  if(!p.startsWith("/api/")){
   if(!["GET","HEAD"].includes(req.method))return fail(405,"Метод не поддерживается.");
-  const asset=ASSETS[p==="/"?"/coop-native.html":p];if(!asset)return fail(404,"Страница не найдена.");
-  return new Response(req.method==="HEAD"?null:asset[1],{headers:{"content-type":asset[0],"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'"}});
+  const asset=ASSETS[p==="/"?"/campaign.html":p];if(!asset)return fail(404,"Страница не найдена.");
+  return new Response(req.method==="HEAD"?null:asset[1],{headers:{"content-type":asset[0],"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":(p==="/"||p==="/campaign.html")?"default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'":"default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'"}});
  }
  if(req.method!=="POST")return fail(405,"Метод не поддерживается.");
  if(!String(req.headers.get("content-type")||"").startsWith("application/json"))return fail(415,"Требуется JSON.");
  const origin=req.headers.get("origin");if(origin&&origin!==url.origin)return fail(403,"Недопустимый источник.");
  if(!db)return fail(503,"Хранилище комнат недоступно.");
- const b=await body(req,p==="/api/room/signal"?MAX_SDP+4096:512);
+ const b=await body(req,p==="/api/room/signal"?MAX_SDP+4096:p==="/api/room/campaign"?240000:512);
  if(p==="/api/room/create"||p==="/api/room/join"){
   if(!await limit(db,now))return fail(429,"Слишком много попыток. Попробуйте через минуту.");
   await cleanup(db,now);
   if(p.endsWith("/create")){
-   if(!(exact(b,["version","map","hero","difficulty"])||exact(b,["version","map","hero","difficulty","rtc"])&&typeof b.rtc==="boolean")||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
+   if(!(exact(b,["version","map","hero","difficulty"])||exact(b,["version","map","hero","difficulty","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","map","hero","difficulty","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true)||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
    const t=token(),h=await hash(t);
-   for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty),rtc:b.rtc?{mode:"negotiating",deadline:null,offer:null,answer:null,hostReady:false,guestReady:false}:{mode:"relay"}};
+   for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,campaign:b.campaign===true,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty),rtc:b.rtc?{mode:"negotiating",deadline:null,offer:null,answer:null,hostReady:false,guestReady:false}:{mode:"relay"}};
     const result=await db.prepare("INSERT OR IGNORE INTO native_rooms(code,host_token,guest_token,rev,expires_at,data) SELECT ?,?,NULL,0,?,? WHERE (SELECT COUNT(*) FROM native_rooms)< ?").bind(code,h,expire(r),JSON.stringify(r),MAX_ROOMS).run();
     if(result.meta.changes===1)return response(201,{token:t,role:"host",...state(r,now)});
    }
    return fail(503,"Все комнаты заняты. Попробуйте позже.");
   }
-  if(!(exact(b,["version","code","hero"])||exact(b,["version","code","hero","rtc"])&&typeof b.rtc==="boolean")||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
+  if(!(exact(b,["version","code","hero"])||exact(b,["version","code","hero","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","code","hero","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true)||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
   const t=token(),h=await hash(t);
   for(let tries=0;tries<5;tries++){
    const row=await db.prepare("SELECT * FROM native_rooms WHERE code=? AND expires_at>?").bind(b.code,now).first();
    if(!row)return fail(404,"Комната не найдена или закрыта.");
    if(row.guest_token)return fail(409,"В комнате уже два игрока.");
-   const r=JSON.parse(row.data);r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;
+   const r=JSON.parse(row.data);if(!!r.campaign!==!!b.campaign)return fail(409,"Комната другого режима.");r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;
    if(transport(r)==="negotiating"&&b.rtc){r.rtc.deadline=now+NEGOTIATE;r.startAt=null;r.tickAt=now;}
    else{r.rtc={mode:"relay"};r.startAt=now+START;r.tickAt=r.startAt;}
    if(await update(db,row,r,h))return response(200,{token:t,role:"guest",...state(r,now)});
@@ -122,7 +131,7 @@ async function route(req,env){
  if(p==="/api/room/leave"){
   if(!exact(b,["version"])||b.version!==VERSION)return fail(400,"Обновите клиент комнаты.");
   const row=await byToken(db,h,Date.now());if(!row)return fail(401,"Комната закрыта.");
-  await db.prepare("DELETE FROM native_rooms WHERE code=? AND (host_token=? OR guest_token=?)").bind(row.code,h,h).run();return response(200,{ok:true});
+  await db.prepare("DELETE FROM native_rooms WHERE code=? AND (host_token=? OR guest_token=?)").bind(row.code,h,h).run();await db.prepare("DELETE FROM native_campaign_frames WHERE code=?").bind(row.code).run();return response(200,{ok:true});
  }
  if(p==="/api/room/signal"){
   const action=b?.action,description=action==="offer"||action==="answer";
@@ -152,11 +161,36 @@ async function route(req,env){
   }
   const row=await byToken(db,h,Date.now());return row?response(409,{error:"Повторите сетевой запрос."}):fail(401,"Комната закрыта.");
  }
+ if(p==="/api/room/campaign"){
+  if(!exact(b,["version","seq","input","frame"])||b.version!==VERSION||!Number.isSafeInteger(b.seq)||b.seq<0||b.seq>0x7fffffff)return fail(400,"Некорректный пакет.");
+  let row=await byToken(db,h,Date.now());if(!row)return fail(401,"Комната закрыта.");
+  let r=JSON.parse(row.data),isHost=row.host_token===h,me=isHost?r.host:r.guest;
+  if(!r.campaign||transport(r)==="direct")return fail(409,"Другой режим комнаты.");
+  const clock=Date.now();
+  // Independent mailbox: the host publishes its simulation; guest can only
+  // publish bounded intents. No request advances or slows any game clock.
+  if(isHost){if(b.input!==null||b.frame!==null&&!campaignFrameOk(b.frame,r.world))return fail(400,"Некорректное состояние игры.");}
+  else if(b.frame!==null||!campaignInputOk(b.input))return fail(400,"Некорректное управление.");
+  // Heartbeat uses room revision only infrequently. Frames and input don't
+  // contend with one another or with negotiation for the same JSON row.
+  if(clock-me.seen>1200){
+   for(let tries=0;tries<3;tries++){me.seen=clock;if(await update(db,row,r))break;row=await byToken(db,h,Date.now());if(!row)return fail(401,"Комната закрыта.");r=JSON.parse(row.data);me=isHost?r.host:r.guest;}
+  }
+  if(phase(r,clock)!=="active")return response(200,state(r,clock));
+  if(isHost&&b.frame!==null){
+   await db.prepare("INSERT INTO native_campaign_frames(code,host_seq,host_frame) VALUES(?,?,?) ON CONFLICT(code) DO UPDATE SET host_seq=excluded.host_seq, host_frame=excluded.host_frame WHERE excluded.host_seq>native_campaign_frames.host_seq").bind(r.code,b.seq,JSON.stringify(b.frame)).run();
+  }else if(!isHost){
+   await db.prepare("INSERT INTO native_campaign_frames(code,guest_seq,guest_input,guest_input_at) VALUES(?,?,?,?) ON CONFLICT(code) DO UPDATE SET guest_seq=excluded.guest_seq,guest_input=excluded.guest_input,guest_input_at=excluded.guest_input_at WHERE excluded.guest_seq>native_campaign_frames.guest_seq").bind(r.code,b.seq,JSON.stringify(b.input),clock).run();
+  }
+  const msg=isHost?await db.prepare("SELECT guest_input,guest_input_at FROM native_campaign_frames WHERE code=?").bind(r.code).first():await db.prepare("SELECT host_frame FROM native_campaign_frames WHERE code=?").bind(r.code).first();
+  return response(200,{...state(r,clock),...(isHost?{input:msg?.guest_input&&clock-msg.guest_input_at<850?JSON.parse(msg.guest_input):null,inputAge:msg?.guest_input_at?clock-msg.guest_input_at:0}:{frame:msg?.host_frame?JSON.parse(msg.host_frame):null})});
+ }
  if(p!=="/api/room/sync")return fail(404,"Не найдено.");
  if(!exact(b,["version","seq","input"])||b.version!==VERSION||!Number.isSafeInteger(b.seq)||b.seq<0||b.seq>0x7fffffff||!A.moveOk(b.input))return fail(400,"Некорректное управление.");
  for(let tries=0;tries<5;tries++){
   const tickNow=Date.now(),row=await byToken(db,h,tickNow);if(!row)return fail(401,"Комната закрыта. Войдите заново.");
   const r=JSON.parse(row.data),me=row.host_token===h?r.host:r.guest;
+  if(r.campaign)return fail(409,"Комната кампании.");
   const expired=expireNegotiation(r,tickNow);
   if(transport(r)==="direct")return response(200,state(r,tickNow));
   if(transport(r)==="negotiating"){

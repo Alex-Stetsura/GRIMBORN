@@ -13,7 +13,7 @@ gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*Math.max(0,Math.min(dt,1800
 if(time>=600)award(9);
 if(completeGuardianVictory())return;
 
-updatePlayer(dt);
+if(window.CampaignCoop?.active)CampaignCoop.stepPlayers(dt);else updatePlayer(dt);
 challengeUpdate();
 atlasTravel();
 spawnCD-=dt;
@@ -30,9 +30,9 @@ if(!morbiusFight){
 }
 updateGuardianClock();GuardianArena.tick();updateRunRelic();
 if(completeGuardianVictory())return;
-updateHeroUltimate(dt);
+if(window.CampaignCoop?.active)CampaignCoop.stepUltimates(dt);else updateHeroUltimate(dt);
 if(completeGuardianVictory())return;
-updateWeapons(dt);
+if(window.CampaignCoop?.active)CampaignCoop.stepWeapons(dt);else updateWeapons(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
@@ -41,12 +41,13 @@ if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
 if(state!=="play")return;
-updatePlayerShots(dt);
+if(window.CampaignCoop?.active)CampaignCoop.stepShots(dt);else updatePlayerShots(dt);
 if(completeGuardianVictory())return;
 
 if(state!=="play")return;
 
 for(let g of gems){
+if(window.CampaignCoop?.active){CampaignCoop.collectGem(g,dt,bp);continue;}
 let n=dist(p,g);
 
 if(n<RunShop.magnet()){
@@ -84,9 +85,10 @@ gems=gems.filter(g=>!g.used&&dist(p,g)<900);
 if(gems.length>350)gems.shift();
 
 relicLethalSave();
-if(p.hp<=0){if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});}else{finish(false);return;}}
+if(window.CampaignCoop?.active&&CampaignCoop.checkDeaths())return;
+if(p.hp<=0&&!window.CampaignCoop?.active){if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});}else{finish(false);return;}}
 
-if(p.xp>=p.need){
+if(window.CampaignCoop?.active){CampaignCoop.levelUp(bp);}else if(p.xp>=p.need){
 p.xp-=p.need;
 p.need=Math.floor(p.need*bp.xpRamp)+3;
 p.hp=Math.min(p.max,p.hp+p.max*bp.levelHeal);
@@ -135,10 +137,10 @@ let dt=Math.min(.045,(now-last)/1000);
 last=now;
 
 const speedFactor=save.clock?2:1;
-if(state==="intro"){anim+=dt;updateRunIntroduction(dt);}else{if(state==="play"||state==="menu")anim+=dt*speedFactor;update(dt*speedFactor);}
+if(window.CampaignCoop?.guestActive()){CampaignCoop.guestFrame(dt);anim+=dt;}else if(state==="intro"){anim+=dt;updateRunIntroduction(dt);}else{if(state==="play"||state==="menu")anim+=dt*speedFactor;update(dt*speedFactor);}
 refreshAtlas(now);
 
-if(state==="play"){
+if(state==="play"&&!window.CampaignCoop?.guestActive()){
 for(let f of fx){
 f.x+=f.vx*dt;
 f.y+=f.vy*dt;
@@ -170,13 +172,12 @@ window.gameSettings?.shake!==false){
  screenShake=0;
 }
 
-render();
+if(window.CampaignCoop?.active)CampaignCoop.render();else render();
 
 c.restore();
 
 requestAnimationFrame(loop);
 }
 
-showOpening();
-soundtrack.startMenu?.();
+if(window.CampaignCoop)CampaignCoop.openLobby();else{showOpening();soundtrack.startMenu?.();}
 requestAnimationFrame(loop);

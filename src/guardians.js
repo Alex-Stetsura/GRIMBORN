@@ -28,7 +28,7 @@ function openRelics(){
 }
 function spawnFinalGuardian(){
  if(guardianRun.spawned||morbiusFight||encounterActive()||sideQuestActive()||state!=="play")return null;
- const profile=GuardianRules.profile(map,level),a=Math.atan2(p.dy||0,p.dx||1)+.75,r=Math.min(175,enemySpawnDistance(a,true));
+ const profile=GuardianRules.profile(map,level,window.CampaignCoop?.active?2:1),a=Math.atan2(p.dy||0,p.dx||1)+.75,r=Math.min(175,enemySpawnDistance(a,true));
  const e={x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,type:profile.type,big:true,finalGuardian:true,
   guardianId:profile.id,guardianMap:map,bossKind:"finalGuardian",bossTitle:profile.title,wave:10,phase:1,hp:profile.hp,max:profile.hp,
   speed:profile.speed,damage:profile.contact,dead:false,hit:0,bladeCD:0,attack:2.4,warn:0,attackAnim:0,specialActive:0,specialZones:[],
@@ -51,7 +51,7 @@ function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
  e.specialDamage=q.damage*(1+(e.phase-1)*.12);e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,e.guardianAttackSerial++);
- e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
+ e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.coopBossHits=null;e.specialActive=0;
  e.warnMax=1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }
 function updateFinalGuardian(e,dt,n){

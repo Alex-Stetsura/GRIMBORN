@@ -184,7 +184,7 @@ registerWeapon("ice",{targetRequired:true,fire(target){const a=aimAngle(target),
 registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});LocationGeometry.move(map,e,vx/n*(52+p.gust*8)*(evo?1.35:1),vy/n*(52+p.gust*8)*(evo?1.35:1),e.big?24:11);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
 registerWeapon("dragon",{targetRequired:false,fire(){DragonCompanion.fire();}});
 // Expanded arsenal. Separate active zones are bounded and reset when a run starts.
-const weaponZones=[];
+let weaponZones=[];
 GameEvents.on("run:beforeStart",()=>{weaponZones.length=0;});
 function placeWeaponZone(zone){if(weaponZones.length>=16)weaponZones.shift();weaponZones.push(zone);}
 function zoneHit(kind,x,y,radius,damage,evolution=isWeaponEvolved(kind)){

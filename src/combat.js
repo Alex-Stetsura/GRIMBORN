@@ -62,7 +62,7 @@ let healed=Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBe
  healed=Math.min(healed,p.leechBudget||0);
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
 }
-p.hp=Math.min(p.max,p.hp+healed);
+if(!window.CampaignCoop?.active||p.hp>0)p.hp=Math.min(p.max,p.hp+healed);
 
 if(fx.length<180){
 addEffect({
@@ -74,7 +74,7 @@ vx:0,vy:-24,life:.45
 }
 
 if(e.hp<=0){
-e.dead=true;e.killOwnerId=effect?.ownerId||"solo";e.killedByUltimate=!!effect?.ultimate;
+e.dead=true;e.killOwnerId=window.CampaignCoop?.active?(p.ownerId||"host"):(effect?.ownerId||"solo");e.killedByUltimate=!!effect?.ultimate;
 if(e.trialJudge){GameEvents.emit("enemy:death",e);return;}
 if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }
@@ -114,6 +114,7 @@ GameEvents.emit("enemy:death",e);
 function updateEnemyShots(dt){
 for(let b of enemyShots){
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+ if(window.CampaignCoop?.active){CampaignCoop.enemyShot(b);continue;}
  if(b.life>0&&interceptBoneShot(b))continue;
  if(dist(b,p)<13){
   takeDamage(b.damage,b);

@@ -43,6 +43,7 @@ function updateMapEnemyHazards(dt){
   if(dist(p,q)<q.radius&&q.damage>damage&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){damage=q.damage;source=q;}
  }
  AcidTrails.length=write;
+ window.CampaignCoop?.guestAcid(dt);
  // Overlapping acid trails cannot multiply damage. Normal invulnerability still applies.
  if(damage&&acidNextHit<=0&&p.inv<=0){acidNextHit=.60;takeDamage(damage,{sourceType:9,sourceBig:!!source.sourceBoss,sourceBoss:source.sourceBoss,x:source.x,y:source.y,kind:"acid"});}
 }

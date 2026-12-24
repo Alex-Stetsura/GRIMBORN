@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";import {DatabaseSync} from "node:sqlite";import fs from "node:fs";import {pathToFileURL} from "node:url";import vm from "node:vm";
 const worker=(await import(pathToFileURL(process.argv[2]||"/tmp/native-rtc-worker.mjs").href)).default;
 const context=vm.createContext({console,performance,setInterval,clearInterval,setTimeout,clearTimeout});
-vm.runInContext(["location-geometry.js","coop-native-engine.js","coop-native-rtc.js"].map(p=>fs.readFileSync(new URL("../assets/src/"+p,import.meta.url),"utf8")).join("\n"),context);
+vm.runInContext(["location-geometry.js","coop-native-engine.js","coop-native-rtc.js"].map(p=>fs.readFileSync(new URL("../../src/"+p,import.meta.url),"utf8")).join("\n"),context);
 const {GrimbornCoopNative:A,GrimbornCoopRTC:RTC}=context;
-const db=new DatabaseSync(":memory:");db.exec(fs.readFileSync(new URL("./0001_native_rooms.sql",import.meta.url),"utf8"));
+const db=new DatabaseSync(":memory:");db.exec(fs.readFileSync(new URL("./0001_native_rooms.sql",import.meta.url),"utf8"));db.exec(fs.readFileSync(new URL("./0002_campaign_frames.sql",import.meta.url),"utf8"));
 class D1{prepare(sql){return {bind:(...args)=>this.prepareBound(sql,args),...this.prepareBound(sql,[])}}prepareBound(sql,args){const stmt=db.prepare(sql);return {first:async()=>stmt.get(...args)??null,run:async()=>({meta:{changes:Number(stmt.run(...args).changes)}})}}}
 const env={DB:new D1()},url="https://native.test";
 async function call(p,method="GET",b,token){const headers={};if(b)headers["content-type"]="application/json";if(token)headers.authorization="Bearer "+token;const r=await worker.fetch(new Request(url+p,{method,headers,body:b?JSON.stringify(b):undefined}),env);return [r.status,r.headers.get("content-type").includes("json")?await r.json():await r.text()]}

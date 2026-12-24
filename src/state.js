@@ -192,6 +192,7 @@ save.pendingSoul=save.pendingSoul&&typeof save.pendingSoul==="object"?save.pendi
 save.morbiusHero=!!save.morbiusHero;
 
 function store(){
+if(window.CampaignCoop?.active)return;
 try{
 localStorage.setItem("grimborn_test1_qa_save_v1",JSON.stringify(save));
 }catch(e){}

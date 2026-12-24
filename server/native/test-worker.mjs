@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import fs from 'node:fs';import {pathToFileURL} from 'node:url';
 const worker=(await import(pathToFileURL(process.argv[2]||'/tmp/native-worker-test.mjs').href)).default;
-const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(new URL('./0001_native_rooms.sql',import.meta.url),'utf8'));
+const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(new URL('./0001_native_rooms.sql',import.meta.url),'utf8'));db.exec(fs.readFileSync(new URL('./0002_campaign_frames.sql',import.meta.url),'utf8'));
 class D1{prepare(sql){return {bind:(...args)=>this.prepareBound(sql,args),...this.prepareBound(sql,[])}}prepareBound(sql,args){const stmt=db.prepare(sql);return {first:async()=>stmt.get(...args)??null,run:async()=>({meta:{changes:Number(stmt.run(...args).changes)}})}}}
 const env={DB:new D1()},url='https://native.test';
 async function call(p,method='GET',b,token){const headers={};if(b)headers['content-type']='application/json';if(token)headers.authorization='Bearer '+token;const r=await worker.fetch(new Request(url+p,{method,headers,body:b?JSON.stringify(b):undefined}),env);return [r.status,r.headers.get('content-type').includes('json')?await r.json():await r.text()]}
 const api=(p,b={},token)=>call('/api/room/'+p,'POST',{version:'room-2',...b},token);
 assert.deepEqual(await call('/api/room/health'),[200,{ok:true,version:'room-2'}]);
-const html=(await call('/'))[1];assert.match(html,/Лес проклятых/);assert.match(html,/Пещера/);
+const html=(await call('/coop-native.html'))[1];assert.match(html,/Лес проклятых/);assert.match(html,/Пещера/);
 for(const match of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)){const asset=await call(match[1]);assert.equal(asset[0],200,match[1]);}
 const make=(x=0,y=0,dash=false,upgrade=-1)=>({x,y,dash,upgrade});
 for(const map of [0,1]){

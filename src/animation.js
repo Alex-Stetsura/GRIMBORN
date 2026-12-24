@@ -14,6 +14,7 @@ GameEvents.on("run:beforeStart",()=>{dashFX=null;webBorn=-1;webDirection=1;corps
 // A dash animation samples real travelled positions, never predicts or moves
 // the character. Trails are world-space and bounded even on slow devices.
 GameEvents.on("player:dash",event=>{
+ if(window.CampaignCoop?.remoteContext())return;
  normalizeFacing();
  const kind=Number.isInteger(event?.hero)?event.hero:hero;
  dashFX={kind,born:anim,end:-1,active:true,dx,dy,direction,
@@ -36,6 +37,7 @@ function updateDash(){
  if(!d.active&&anim-d.end>.46)dashFX=null;
 }
 GameEvents.on("player:shoot",target=>{
+ if(window.CampaignCoop?.remoteContext())return;
  normalizeFacing();
  if(Number.isFinite(target?.angle)){attackDX=Math.cos(target.angle);attackDY=Math.sin(target.angle);}
  else if(Number.isFinite(target?.x)&&Number.isFinite(target?.y)&&Math.hypot(target.x-p.x,target.y-p.y)>.001){
@@ -45,7 +47,7 @@ GameEvents.on("player:shoot",target=>{
 });
 // A separate short spinneret release never replaces basic claw timing.
 GameEvents.on("weapon:cast",v=>{
- if(hero!==8||v?.kind!=="leinadWeb")return;
+ if(window.CampaignCoop?.remoteContext()||hero!==8||v?.kind!=="leinadWeb")return;
  webBorn=anim;const angle=Number.isFinite(v.angle)?v.angle:Math.atan2(p.dy||0,p.dx||1),wx=Math.cos(angle),wy=Math.sin(angle);
  webDirection=Math.abs(wx)>=Math.abs(wy)?(wx>=0?1:3):(wy>=0?0:2);
 });
