@@ -40,7 +40,8 @@ function bossSpecialShape(e,alpha,impact=false){
   c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
-  if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
+  if(e.questBoss){drawSideQuestImpact(q,e,f);}
+  else if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
   else if(typeof NightVisuals!=="undefined"&&NightVisuals.guardianBurst(q,e,col,f)){}
   else if(e.guardianProfile&&kind!=="guardianForest"){drawNewGuardianHazard(q,kind,col,f);}
   else if(e.finalGuardian){drawGuardianHazard(q,kind,col,f);}
@@ -141,7 +142,7 @@ function glow(x,y,r,color){
  if(x+r<0||x-r>W||y+r<0||y-r>H)return;
 
  if(lights.length<maxLights){
-  lights.push({x,y,r,color});
+  LightAtlas.collect(lights,x,y,r,color);
  }
 
 }
@@ -330,31 +331,15 @@ d.fillStyle="rgba("+sky.r+","+sky.g+","+sky.b+","+sky.a+")";
 d.fillRect(0,0,W,H);
 
 d.globalCompositeOperation="destination-out";
-
-for(let l of lights){
-let g=d.createRadialGradient(
-l.x,l.y,0,l.x,l.y,l.r);
-
-g.addColorStop(0,"#000");
-g.addColorStop(1,"#0000");
-
-d.fillStyle=g;
-d.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
-}
+const dSmooth=d.imageSmoothingEnabled;d.imageSmoothingEnabled=true;
+for(const l of lights)LightAtlas.draw(d,l,true);
+d.imageSmoothingEnabled=dSmooth;
 
 c.drawImage(dark,0,0);
 c.globalCompositeOperation="lighter";
-
-for(let l of lights){
-let g=c.createRadialGradient(
-l.x,l.y,0,l.x,l.y,l.r);
-
-g.addColorStop(0,l.color+"32");
-g.addColorStop(1,l.color+"00");
-
-c.fillStyle=g;
-c.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
-}
+const cSmooth=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
+for(const l of lights)LightAtlas.draw(c,l,false);
+c.imageSmoothingEnabled=cSmooth;
 
 c.globalCompositeOperation="source-over";
 }
@@ -883,7 +868,7 @@ function drawBossSoul(s){
  c.restore();glow(x,cy,34,s.color);
 }
 function render(){
-lights=[];
+lights.length=0;
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
@@ -891,6 +876,8 @@ VisualPolish.ground();
 WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
+drawSideQuestSites();
+for(const e of enemies)if(e.elite&&!e.dead)EliteEnemies.drawWarning(e);
 drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
@@ -900,6 +887,7 @@ drawMapHazards();
 drawCaveHazards();
 if(typeof NightVisuals!=="undefined")NightVisuals.hazards();
 for(const s of bossSouls)drawBossSoul(s);
+EliteEnemies.drawLoot();
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
@@ -957,6 +945,8 @@ else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
+drawSideQuestBoss(e,x,y);
+EliteEnemies.drawEnemy(e,x,y);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
@@ -1034,7 +1024,7 @@ VisualPolish.spark(f,x,y);
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();
+WeaponVisuals.draw();HeroBuilds.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.5.1 · test1 QA</title>
+<title>GRIMBORN 0.6.0 · test1 QA · EXP</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -340,6 +340,18 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 #dash:after{inset:4px;border:1px dashed #dccda64d}
 #dash:active,#ultimate:active{scale:.95;transition:scale .10s}
 @media(prefers-reduced-motion:reduce){#dash:active,#ultimate:active{scale:1;transition:none}}
+#sideQuestInteract{position:fixed;left:50%;bottom:max(167px,calc(env(safe-area-inset-bottom) + 160px));transform:translateX(-50%);z-index:4;width:min(230px,75vw);min-height:44px;padding:10px;border:1px solid #c0a376;background:linear-gradient(145deg,#544932,#24232f);color:#f1dfbf;box-shadow:0 0 15px #ae955b55;touch-action:none}
+/* Chapter mastery: scrollable geography and readable rank ladders. */
+#panel:has(.chapter-mastery-screen){touch-action:pan-x pan-y}
+.mastery-open{border-color:#ad8c52!important;background:linear-gradient(135deg,#3b3028,#1b1b25)!important}
+.chapter-mastery-screen{display:grid;gap:12px;text-align:left}.chapter-mastery-screen>h2{text-align:center}.chapter-mastery-screen>.title-kicker{text-align:center}
+.mastery-hero{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #625445;border-radius:8px;background:#141720}.mastery-hero>div{flex:1;min-width:0;display:grid;gap:3px}.mastery-hero b{color:#edd3a2;font:700 16px Georgia,serif}.mastery-hero small{font-size:10px;color:#ada9a6}.mastery-hero strong{white-space:nowrap;color:#e6c27a;font-size:12px}
+.mastery-land-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px;touch-action:pan-x}.mastery-land-strip button{flex:0 0 94px;display:grid;gap:3px;place-items:center;min-height:63px;font-size:9px;padding:5px!important}.mastery-land-strip button span{font-size:19px;color:#cbb587}.mastery-land-strip b{line-height:1.15}.mastery-land-strip small{margin:0;font-size:9px}
+.mastery-chapter{display:grid;gap:4px;padding:10px 12px;border:1px solid #8e7554;border-radius:9px;background:linear-gradient(145deg,#382c2a,#181a25);color:#e0c18c}.mastery-chapter>span{font-size:10px;letter-spacing:.13em}.mastery-chapter h3{font:700 22px Georgia,serif;color:#f1d39c}.mastery-chapter b{font-size:12px}.mastery-chapter small{font-size:11px;color:#b9afac}
+.mastery-note{font-size:11px;line-height:1.45;color:#b7b1b0;margin:0}
+.mastery-node{display:grid;gap:8px;padding:11px;border:1px solid #554b42;border-radius:8px;background:#141721}.mastery-node-head{display:flex;align-items:center;gap:9px}.mastery-node-head>span{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;border:1px solid var(--mastery-accent);color:var(--mastery-accent);font-size:20px}.mastery-node-head>div{flex:1;min-width:0}.mastery-node-head h4{font-size:13px;color:var(--mastery-accent)}.mastery-node-head small{font-size:10px;color:#b7aeac}.mastery-node-head strong{font:700 14px Georgia,serif;color:#d9c199}
+.mastery-node-ranks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.mastery-node-ranks i{display:grid;place-items:center;min-height:26px;border-radius:3px;border:1px solid #43424a;color:#a49ea2;font-style:normal;font-size:10px}.mastery-node-ranks i.owned{border-color:var(--mastery-accent);color:#f3dcc3;background:#4b3b32}
+.mastery-node-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:9px;color:#aaa5a4}.mastery-node-info span{display:grid;gap:3px}.mastery-node-info b{font-size:11px;color:var(--mastery-accent)}.mastery-node button{min-height:44px;margin:0!important;border-color:var(--mastery-accent)}
 </style>
 </head>
 <body>
@@ -356,6 +368,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <button id="dash">РЫВОК</button>
 <button id="ultimate" class="hidden" onclick="ultimate()">УЛЬТА</button>
 <button id="portalEnter" class="hidden" onclick="enterPortal()">ВОЙТИ В ПОРТАЛ · ×2 ЗОЛОТА</button>
+<button id="sideQuestInteract" class="hidden" onclick="sideQuestInteraction()">ОСМОТРЕТЬ · E</button>
 <button id="pause">Ⅱ</button>
 <div id="skills"></div>
 <div id="toast" class="hidden"></div>
@@ -366,53 +379,61 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 </div>
 
 
-<script src="src/state.js?v=test1-051"></script>
-<script src="src/campaign-progress.js?v=test1-051"></script>
-<script src="src/events.js?v=test1-051"></script>
-<script src="src/run-shop.js?v=test1-051"></script>
-<script src="src/run-analytics.js?v=test1-051"></script>
-<script src="src/performance.js?v=test1-051"></script>
-<script src="src/audio.js?v=test1-051"></script>
-<script src="src/location-geometry.js?v=test1-051"></script>
-<script src="src/enemy-config.js?v=test1-051"></script>
-<script src="src/bosses.js?v=test1-051"></script>
-<script src="src/enemies.js?v=test1-051"></script>
-<script src="src/combat.js?v=test1-051"></script>
-<script src="src/weapons.js?v=test1-051"></script>
-<script src="src/cursed-gifts.js?v=test1-051"></script>
-<script src="src/encounter-rules.js?v=test1-051"></script>
-<script src="src/random-encounters.js?v=test1-051"></script>
-<script src="src/night-rules.js?v=test1-051"></script>
-<script src="src/guardian-rules.js?v=test1-051"></script>
-<script src="src/guardians.js?v=test1-051"></script>
-<script src="src/hero-ultimates.js?v=test1-051"></script>
-<script src="src/challenges.js?v=test1-051"></script>
-<script src="src/map-enemies.js?v=test1-051"></script>
-<script src="src/cave-enemies.js?v=test1-051"></script>
-<script src="src/night-enemies.js?v=test1-051"></script>
-<script src="src/weather.js?v=test1-051"></script>
-<script src="src/run-intro.js?v=test1-051"></script>
-<script src="src/player.js?v=test1-051"></script>
-<script src="src/world.js?v=test1-051"></script>
-<script src="src/grimoires.js?v=test1-051"></script>
-<script src="src/menu-icons.js?v=test1-051"></script>
-<script src="src/story.js?v=test1-051"></script>
-<script src="src/story-ui.js?v=test1-051"></script>
-<script src="src/ui.js?v=test1-051"></script>
-<script src="src/visual-polish.js?v=test1-051"></script>
-<script src="src/renderer.js?v=test1-051"></script>
-<script src="src/challenge-visuals.js?v=test1-051"></script>
-<script src="src/guardian-visuals.js?v=test1-051"></script>
-<script src="src/map-enemy-visuals.js?v=test1-051"></script>
-<script src="src/night-visuals.js?v=test1-051"></script>
-<script src="src/location-visuals.js?v=test1-051"></script>
-<script src="src/encounter-visuals.js?v=test1-051"></script>
-<script src="src/ultimate-visuals.js?v=test1-051"></script>
-<script src="src/animation.js?v=test1-051"></script>
-<script src="src/input.js?v=test1-051"></script>
-<script src="settings.js?v=test1-051"></script>
-<script src="graphics.js?v=test1-051"></script>
-<script src="terrain.js?v=test1-051"></script>
-<script src="src/engine.js?v=test1-051"></script>
+<script src="src/state.js?v=test1-060-exp"></script>
+<script src="src/campaign-progress.js?v=test1-060-exp"></script>
+<script src="src/events.js?v=test1-060-exp"></script>
+<script src="src/run-shop.js?v=test1-060-exp"></script>
+<script src="src/run-analytics.js?v=test1-060-exp"></script>
+<script src="src/performance.js?v=test1-060-exp"></script>
+<script src="src/audio.js?v=test1-060-exp"></script>
+<script src="src/location-geometry.js?v=test1-060-exp"></script>
+<script src="src/enemy-config.js?v=test1-060-exp"></script>
+<script src="src/bosses.js?v=test1-060-exp"></script>
+<script src="src/elite-enemies.js?v=test1-060-exp"></script>
+<script src="src/enemies.js?v=test1-060-exp"></script>
+<script src="src/combat.js?v=test1-060-exp"></script>
+<script src="src/hero-builds.js?v=test1-060-exp"></script>
+<script src="src/weapons.js?v=test1-060-exp"></script>
+<script src="src/cursed-gifts.js?v=test1-060-exp"></script>
+<script src="src/encounter-rules.js?v=test1-060-exp"></script>
+<script src="src/random-encounters.js?v=test1-060-exp"></script>
+<script src="src/side-quest-rules.js?v=test1-060-exp"></script>
+<script src="src/side-quests.js?v=test1-060-exp"></script>
+<script src="src/night-rules.js?v=test1-060-exp"></script>
+<script src="src/guardian-rules.js?v=test1-060-exp"></script>
+<script src="src/guardians.js?v=test1-060-exp"></script>
+<script src="src/hero-ultimates.js?v=test1-060-exp"></script>
+<script src="src/challenges.js?v=test1-060-exp"></script>
+<script src="src/map-enemies.js?v=test1-060-exp"></script>
+<script src="src/cave-enemies.js?v=test1-060-exp"></script>
+<script src="src/night-enemies.js?v=test1-060-exp"></script>
+<script src="src/weather.js?v=test1-060-exp"></script>
+<script src="src/run-intro.js?v=test1-060-exp"></script>
+<script src="src/chapter-mastery.js?v=test1-060-exp"></script>
+<script src="src/player.js?v=test1-060-exp"></script>
+<script src="src/world.js?v=test1-060-exp"></script>
+<script src="src/grimoires.js?v=test1-060-exp"></script>
+<script src="src/menu-icons.js?v=test1-060-exp"></script>
+<script src="src/story.js?v=test1-060-exp"></script>
+<script src="src/story-ui.js?v=test1-060-exp"></script>
+<script src="src/chapter-mastery-ui.js?v=test1-060-exp"></script>
+<script src="src/ui.js?v=test1-060-exp"></script>
+<script src="src/visual-polish.js?v=test1-060-exp"></script>
+<script src="src/light-atlas.js?v=test1-060-exp"></script>
+<script src="src/side-quest-visuals.js?v=test1-060-exp"></script>
+<script src="src/renderer.js?v=test1-060-exp"></script>
+<script src="src/challenge-visuals.js?v=test1-060-exp"></script>
+<script src="src/guardian-visuals.js?v=test1-060-exp"></script>
+<script src="src/map-enemy-visuals.js?v=test1-060-exp"></script>
+<script src="src/night-visuals.js?v=test1-060-exp"></script>
+<script src="src/location-visuals.js?v=test1-060-exp"></script>
+<script src="src/encounter-visuals.js?v=test1-060-exp"></script>
+<script src="src/ultimate-visuals.js?v=test1-060-exp"></script>
+<script src="src/animation.js?v=test1-060-exp"></script>
+<script src="src/input.js?v=test1-060-exp"></script>
+<script src="settings.js?v=test1-060-exp"></script>
+<script src="graphics.js?v=test1-060-exp"></script>
+<script src="terrain.js?v=test1-060-exp"></script>
+<script src="src/engine.js?v=test1-060-exp"></script>
 </body>
 </html>

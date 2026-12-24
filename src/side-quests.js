@@ -1,0 +1,100 @@
+// Run-local expedition sites. Pure rules above, one explicit solo participant
+// adapter here; a future authoritative host owns decisions and reward grants.
+let sideQuest=null,sideSecret=null,sideQuestSerial=0;
+const SIDE_QUEST_REWARD=Object.freeze({gold:7,xp:16,secretGold:4,secretXP:8});
+function sideQuestParticipants(){return [{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
+function sideQuestActive(){return sideQuest?.phase==="active";}
+function sideQuestReset(){
+ const def=SideQuestRules.defs[map];sideQuest=sideSecret=null;
+ $("sideQuestInteract").classList.add("hidden");
+ if(!def||p.challenge||chosenChallenge)return;
+ const ps=SideQuestRules.positions(map),q=LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
+ sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};
+ sideSecret={id:++sideQuestSerial,...s,def,phase:"waiting",discovered:false,rewarded:false};
+}
+function sideQuestBusy(){return morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||guardianRun?.spawned||p.challenge||portalMode||time>=1730;}
+function sideQuestNearby(){
+ if(state!=="play"||sideQuestBusy())return null;
+ if(sideQuest?.phase==="waiting"&&dist(p,sideQuest)<42)return sideQuest;
+ if(sideSecret?.phase==="waiting"&&dist(p,sideSecret)<29&&!sideQuestActive())return sideSecret;
+ return null;
+}
+function sideQuestInteraction(){
+ const q=sideQuestNearby(),btn=$("sideQuestInteract");
+ if(!q)return false;
+ q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
+ const secret=q===sideSecret,d=q.def;
+ panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(secret?"4 золота · 8 XP":"7 золота · 16 XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
+ return true;
+}
+function sideQuestGrant(q){
+ if(q.rewarded)return false;
+ q.rewarded=true;const secret=q===sideSecret;gold+=secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold;p.xp+=secret?SIDE_QUEST_REWARD.secretXP:SIDE_QUEST_REWARD.xp;
+ particle(q.x,q.y,q.def.color,16);toast("✦ "+(secret?q.def.secret:q.def.name)+" · +"+(secret?4:7)+" золота");GameEvents.emit("sidequest:complete",{id:q.def.id,secret,ownerId:"solo",map});return true;
+}
+function resolveSideQuest(id,accept){
+ if(state!=="sideQuest"||typeof accept!=="boolean")return false;
+ const q=[sideQuest,sideSecret].find(z=>z?.id===id&&z.phase==="offer");if(!q)return false;
+ if(!accept){q.phase="declined";resume();return true;}
+ if(q===sideSecret){q.phase="done";sideQuestGrant(q);resume();return true;}
+ q.phase="active";q.start=time;q.deadline=time+75;q.hold=0;q.spawned=false;q.targets=[];
+ if(q.def.mode==="collect")for(let j=0;j<3;j++){const a=j*Math.PI*2/3-.5;q.points.push({...LocationGeometry.free(map,q.x+Math.cos(a)*67,q.y+Math.sin(a)*67,15),done:false,hold:0});}
+ resume();return true;
+}
+function sideQuestSpawn(q){
+ if(q.spawned||enemies.length>145)return false;
+ const def=EnemyTypes.get(q.def.type);if(!def)return false;
+ const stats=def.stats(time),scale=mapThreat(),bossPos=LocationGeometry.free(map,q.x+74,q.y-15,24);
+ const hp=(510+time*.48)*diff[level][1]*scale,damage=Math.min(32,stats[2]*1.18*diff[level][2]*balanceProfile().damageStart);
+ const m={...bossPos,questId:q.id,questBoss:true,miniBoss:true,big:true,type:q.def.type,bossTitle:q.def.boss,bossKind:"sideQuest",wave:0,phase:1,hp,max:hp,speed:Math.min(58,enemyMovementSpeed(q.def.type,true,stats)),damage,hit:0,bladeCD:0,dead:false,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:q.def.color,serial:0};
+ // Existing types supply genuine movement and model; custom attacks below.
+ def.init?.(m,{big:true,time,level,map});enemies.push(m);q.targets.push(m);q.boss=m;q.spawned=true;boss=m;
+ soundtrack.setMode("boss");GameEvents.emit("boss:spawn",m);
+ // Two ordinary attendants with the same map's native enemy type.
+ const minionType=map===0?0:map===1?8:map===2?10:21+(map-3)*4,md=EnemyTypes.get(minionType),values=md.stats(time);
+ for(let j=0;j<2;j++){const a=j*Math.PI+1.55,pos=LocationGeometry.free(map,q.x+Math.cos(a)*100,q.y+Math.sin(a)*100,11),life=values[0]*diff[level][1]*scale*(1+time/balanceProfile().hpClock);
+  const e={...pos,questId:q.id,big:false,type:minionType,hp:life,max:life,speed:enemyMovementSpeed(minionType,false,values),damage:values[2]*diff[level][2]*balanceProfile().damageStart,hit:0,bladeCD:0,dead:false,warn:0,attack:0,attackAnim:0,shootCD:2,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:j};
+  md.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
+ }
+ return true;
+}
+function sideQuestFinish(success){
+ const q=sideQuest;if(q?.phase!=="active")return false;
+ q.phase=success?"done":"failed";q.ended=time;
+ for(const e of q.targets)if(!e.dead)retireEnemy(e);
+ refreshBossPointer();if(success)sideQuestGrant(q);else toast("ОБЕТ НАРУШЕН · "+q.def.name);
+ return true;
+}
+function sideQuestUpdate(dt){
+ const btn=$("sideQuestInteract"),near=sideQuestNearby();btn.classList.toggle("hidden",!near);
+ if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
+ for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
+  q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
+ }
+ const q=sideQuest;if(q?.phase!=="active")return;
+ if(sideQuestBusy()||time>q.deadline||dist(p,q)>330||p.hp<=0){sideQuestFinish(false);return;}
+ if(!q.spawned){sideQuestSpawn(q);return;}
+ if(q.def.mode==="collect")for(const a of q.points)if(!a.done){a.hold=dist(p,a)<22?a.hold+dt:0;if(a.hold>=1.2){a.done=true;particle(a.x,a.y,q.def.color,8);}}
+ if(q.def.mode==="hold"&&dist(p,q)<55)q.hold+=dt;
+ if(q.boss?.questKilled&&q.targets.every(e=>e.questKilled)&&(q.def.mode!=="collect"||q.points.every(a=>a.done))&&(q.def.mode!=="hold"||q.hold>=12))sideQuestFinish(true);
+}
+function sideQuestCancel(){if(sideQuestActive())sideQuestFinish(false);$("sideQuestInteract").classList.add("hidden");}
+function sideQuestMarkers(){
+ const points=[];for(const q of [sideQuest,sideSecret])if(q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
+}
+function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
+BossTypes.register("sideQuest",(e,dt,n)=>{
+ if(e.dead||e.frozen>0)return;
+ const q=sideQuest;if(q?.phase!=="active"||q.id!==e.questId)return;
+ const phase=e.hp/e.max<.4?2:1;
+ if(phase!==e.phase){e.phase=phase;e.warn=0;e.specialActive=0;e.attack=.8;particle(e.x,e.y,e.specialColor,12);GameEvents.emit("boss:phase",e);}
+ if(e.warn>0){e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
+ if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
+ if((e.attack-=dt)<=0&&n<210){
+  e.specialKind="sideQuest";e.specialName=phase===2?"ПОСЛЕДНИЙ ОБЕТ":q.def.boss;
+  e.specialOX=e.x;e.specialOY=e.y;e.specialDamage=e.damage*1.35;e.specialZones=SideQuestRules.zones(q.def.pattern,phase,e,p,e.serial++);
+  e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.specialActive=0;e.warnMax=1.15;e.warn=e.warnMax;GameEvents.emit("boss:warn",e);
+ }
+});
+
+GameEvents.on("enemy:death",e=>{if(e.questId===sideQuest?.id)e.questKilled=true;});

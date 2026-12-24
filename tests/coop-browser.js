@@ -21,6 +21,10 @@ const server=http.createServer((req,res)=>{
   for(const page of [host,guest])page.on("pageerror",error=>errors.push(String(error)));
   const url="http://127.0.0.1:"+server.address().port+"/coop.html";
   await Promise.all([host.goto(url),guest.goto(url)]);
+  await host.getByRole("button",{name:"Локальная тренировка · с ИИ"}).click();
+  await host.waitForFunction(()=>document.querySelector("#tick").textContent.startsWith("Кадр ")&&Number(document.querySelector("#tick").textContent.split(" ")[1])>25,{},{timeout:5000});
+  assert.match(await host.locator("#status").textContent(),/сети нет/);
+  await host.getByRole("button",{name:"Сбросить"}).click();
   await host.getByRole("button",{name:"Создать комнату"}).click();
   await host.locator("#outgoing").waitFor({state:"visible",timeout:20000});
   const offer=await host.locator("#outgoing").inputValue();assert(offer.startsWith("GB1."));
@@ -32,7 +36,7 @@ const server=http.createServer((req,res)=>{
   for(const page of [host,guest])await page.waitForFunction(()=>document.querySelector("#status").textContent.startsWith("Связь установлена"),{},{timeout:20000});
   const getCanvas=page=>page.locator("#field").evaluate(e=>e.toDataURL());
   const before=await Promise.all([host,guest].map(getCanvas));
-  // Guest touches the right arrow. Verify both canvases redraw authoritative movement.
+  // Guest moves right. Verify both canvases redraw authoritative movement.
   // Real pointer capture needs a real pointer; use keyboard for portable automation.
   await guest.locator("#right").focus();await guest.keyboard.down("ArrowRight");
   await guest.waitForTimeout(500);await guest.keyboard.up("ArrowRight");
@@ -44,6 +48,6 @@ const server=http.createServer((req,res)=>{
   assert.deepEqual(errors,[]);
   await host.getByRole("button",{name:"Сбросить"}).click();
   await guest.waitForFunction(()=>document.querySelector("#status").textContent.includes("отключился"),{},{timeout:10000});
-  console.log("Coop LIVE: two genuine Chromium contexts, offer/answer, RTC channel, both marker snapshots/movement, isolated storage, disconnect PASS");
+  console.log("Coop LIVE: two genuine Chromium contexts, offer/answer, RTC channel, both combat snapshots/movement, isolated storage, disconnect PASS");
  }finally{if(browser)await browser.close();server.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

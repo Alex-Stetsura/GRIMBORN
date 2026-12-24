@@ -91,6 +91,7 @@ if(type===5&&!big)e.archerCadence=.95+.20*clamp((e.shootCD-1.2)/.9,0,1);
 if(big){if(map===0||!(map>=3?initNightBoss(e,bossSpawnCount):initMapRecurringBoss(e,bossSpawnCount))){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}}
  if(!big){e.flankLane=(mobFlankSerial++)%8;e.flankWorldAngle=a;}else e.flankWorldAngle=a;
  definition.init?.(e,{big,time,level,map});
+ if(!big&&forcedType===null)EliteEnemies.onSpawn(e);
  enemies.push(e);
 
 if(type===6){
@@ -218,6 +219,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
+EliteEnemies.tick(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;

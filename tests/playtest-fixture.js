@@ -7,6 +7,10 @@ if(window.__qaStore instanceof Map){
  window.GrimbornQA=Object.freeze({
   run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(7,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
+  eliteDemo(id,index,area,difficulty){
+   this.scene(id,area,difficulty);spawnCD=99999;nextBoss=99999;p.need=1e8;
+   for(let j=0;j<20;j++){spawn();const e=enemies.at(-1);if(EliteEnemies.empower(e,index,2)){enemies=[e];Object.assign(e,LocationGeometry.free(map,p.x+70,p.y,11));e.elite.cd=.2;toast("ЭЛИТА · "+EliteAffixes[index].name);return;}enemies.pop();}
+  },
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
   weatherDemo(id,kind){
    this.run(id);spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
@@ -54,8 +58,20 @@ if(window.__qaStore instanceof Map){
    if(state==="play")finish(false);showRunAnalytics("damage");},
   trialJudge(id){this.scene(id,sceneArea,2);save.challengeUnlocked=false;initializeChallenge(p);p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;const q=challengeDiscovery;Object.assign(p,LocationGeometry.free(map,q.x-40,q.y,12));challengeUpdate();toast("СУДЬЯ ОБЕТОВ · проверочная сцена");},
   trialUnlock(id){this.trialJudge(id);const e=challengeDiscovery.enemy;if(e)hit(e,1e9,"normal");main();openChallenges();},
-  trialPreview(id,challenge){this.run(id);save.challengeUnlocked=true;main();openChallenges();trialBegin(challenge,false);p.need=1e8;spawnCD=99999;nextBoss=99999;if(challenge==="dash")p.challenge.dashes=99;toast(challenge==="dash"?"99/100 · нажми РЫВОК":"ИСПЫТАНИЕ · "+ChallengeDefinitions[challenge].title);},
-  trialVictory(id,challenge){this.trialPreview(id,challenge);if(challenge==="dash"){p.dash=0;dash();}if(challenge==="solo"){for(let i=0;i<9;i++){spawn(true);hit(boss,1e9);}}time=1800;nextBoss=1800;spawnFinalGuardian();if(guardianRun.enemy){hit(guardianRun.enemy,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},
+  trialPreview(id,challenge){this.run(id);save.challengeUnlocked=true;main();openChallenges();trialBegin(challenge,false);p.need=1e8;spawnCD=99999;nextBoss=99999;if(challenge==="dash")p.challenge.dashes=99;
+   if(challenge==="swiftWaves"){for(let i=1;i<=2;i++){time=i*180+30;spawn(true);hit(boss,1e9);}time=565;spawn(true);}
+   if(challenge==="hunterCount"){time=300;for(let i=0;i<149;i++)hit({x:p.x,y:p.y,type:0,hp:1,max:1},1e9);spawn();const e=enemies[enemies.length-1];if(e)e.hp=1;}
+   if(challenge==="forge"){time=500;p.spear=5;p.ritualRank=3;evolveRunWeapon("spear");p.ice=5;p.giantRank=3;p.need=1;p.xp=1;}
+   if(challenge==="brink"){p.hp=p.max*.30;for(let i=0;i<440;i++){time+=.1;challengeUpdate();}}
+   toast(challenge==="dash"?"99/100 · нажми РЫВОК":"ИСПЫТАНИЕ · "+ChallengeDefinitions[challenge].title);},
+  trialVictory(id,challenge){this.trialPreview(id,challenge);if(challenge==="dash"){p.dash=0;dash();}if(challenge==="solo"){for(let i=0;i<9;i++){spawn(true);hit(boss,1e9);}}
+   if(challenge==="swiftWaves")hit(boss,1e9);
+   if(challenge==="hunterCount")hit({x:p.x,y:p.y,type:0,hp:1,max:1},1e9);
+   if(challenge==="forge")evolveRunWeapon("ice");
+   if(challenge==="brink")for(let i=0;i<12;i++){time+=.1;challengeUpdate();}
+   time=1800;nextBoss=1800;spawnFinalGuardian();if(guardianRun.enemy){hit(guardianRun.enemy,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},
+  buildDemo(id){this.run(id);main();openHeroBuilds();},
+  masteryDemo(id,area){this.scene(id,area,sceneLevel);main();characterProgression();ChapterMasteryUI.open(id,Math.max(1,area|0));},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
   ghostPhase(id){
@@ -93,6 +109,10 @@ if(window.__qaStore instanceof Map){
    for(let i=0;i<4;i++){const n=enemies.length;spawn(false,first+i);if(enemies.length===n)continue;const e=enemies.at(-1),a=i*Math.PI/2;Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(a)*92,p.y+Math.sin(a)*92,11));e.nightCD=.1+i*.35;e.hp=e.max=500;}
    if(enemies.length)enemies[0].hp=70;
    toast("ЧЕТЫРЕ ВИДА · "+CampaignProgress.maps[map].name+" · HP 2000 ДЛЯ ТЕСТА");
+  },
+  sideQuestDemo(id,secret){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=0;spawnCD=99999;nextBoss=99999;
+   const q=secret?sideSecret:sideQuest;if(!q)return;Object.assign(p,LocationGeometry.free(map,q.x-12,q.y,12));sideQuestInteraction();
   },
   storyDemo(id,area){
    sceneArea=Math.max(0,Math.min(7,area|0));hero=id;map=sceneArea;main();startStoryRun();

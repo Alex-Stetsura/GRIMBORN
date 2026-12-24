@@ -33,17 +33,18 @@ let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
 const rg=hero===2?save.ranger:{};
+const legacy=(value,base=0)=>ChapterMastery.legacyBlend(value,base,map);
 p={
-x:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.y)||0:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
-damage:h[2]*(1+save.damage*.05)*Math.pow(1.12,rg.damage||0),
-speed:h[3]*(1+save.speed*.03)*Math.pow(1.08,rg.speed||0),
-rate:h[4]*Math.pow(.9,rg.rate||0),cool:0,
+x:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.y)||0:0,hp:hp+legacy((rg.hp||0)*20),max:hp+legacy((rg.hp||0)*20),
+damage:h[2]*(1+save.damage*.05)*legacy(Math.pow(1.12,rg.damage||0),1),
+speed:h[3]*(1+save.speed*.03)*legacy(Math.pow(1.08,rg.speed||0),1),
+rate:h[4]*legacy(Math.pow(.9,rg.rate||0),1),cool:0,
 lv:1,xp:0,need:6,
 inv:0,dash:0,burst:0,woundUntil:0,runRegenRank:0,runSpeedRank:0,
 dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
-regen:(rg.regen||0)*.6+balanceProfile().regen+heroInnateRegen(hero),armor:Math.min(.55,(hero===0?.10:hero===5?.16:hero===4?.04:0)+(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
+regen:legacy((rg.regen||0)*.6)+balanceProfile().regen+heroInnateRegen(hero),armor:Math.min(.55,(hero===0?.10:hero===5?.16:hero===4?.04:0)+legacy((rg.armor||0)*.06)),crit:Math.min(.65,.08+legacy((rg.crit||0)*.07)),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
 magnet:48,leech:hero===3?.12:0,leechBudget:0,
 xpBonus:0,projectileSpeed:195,range:hero===0?125:hero===4?104:hero===5?138:hero===8?98:hero===9?108:240,critPower:2,
 evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
@@ -53,10 +54,11 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 };
 
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
-applyClassRanks(p);
-initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);
+ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
+ChapterMastery.apply(p,hero,map);
+initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
-time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();
+time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();EliteEnemies.reset();
 soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
@@ -87,6 +89,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 
 n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source);
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
+n=HeroBuilds.incoming(n);
 const hpBeforeDamage=Math.max(0,p.hp);
 if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
 p.hp-=n*(1-p.armor);

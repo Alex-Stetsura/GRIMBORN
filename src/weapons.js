@@ -25,7 +25,8 @@ function castCue(kind,target,animate=true,options={}){
  GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,baseKind:options.baseKind});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
-function shoot(e,fire=false){
+function shoot(e,fire=false){return HeroBuilds.basic(e,fire,shootNative);}
+function shootNative(e,fire=false,nativeDamage=p.damage,extraPierce=0){
 if(!fire&&hero===7){
  // Both hands really launch a projectile, sharing one attack budget.
  const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti;
@@ -33,7 +34,7 @@ if(!fire&&hero===7){
   const offset={x:p.x-Math.sin(angle)*hand*8,y:p.y+Math.cos(angle)*hand*8};
   const origin=LocationGeometry.blocked(map,offset.x,offset.y,1)?p:offset;
   const a=aimAngle(e,origin)+(i-(count-1)/2)*.17;
-  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,life:1.4,damage:p.damage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
+  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,life:1.4,damage:nativeDamage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
  }
  castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
 }
@@ -43,7 +44,7 @@ if(!fire&&(hero===8||hero===9)){
   if(target.dead||ghostPhased(target)||dist(p,target)>radius)continue;
   const a=Math.atan2(target.y-p.y,target.x-p.x)-angle;
   if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>halfArc||LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))continue;
-  hit(target,p.damage*(hero===8?1:.86)*(target.big?.90:1),kind);
+  hit(target,nativeDamage*(hero===8?1:.86)*(target.big?.90:1),kind);
  }
  castCue(kind,e,true,{baseKind:kind,angle,radius});return;
 }
@@ -56,7 +57,7 @@ if(isMeleeHero(hero)&&!fire){
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
   return distance<=radius&&Math.abs(delta)<=halfArc;
  });
- for(const target of targets){hit(target,p.damage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
+ for(const target of targets){hit(target,nativeDamage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
  castCue("melee",e,true,{angle});return;
 }
 let angle=aimAngle(e);
@@ -66,7 +67,7 @@ for(let i=0;i<count;i++){
  let a=angle+(i-(count-1)/2)*.17;
  const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
  const castKind=!fire&&count>1?"multishot":kind;
- addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life:1.4,fire,damage:p.damage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:p.evoMulti?2:1,hitTargets:[],kind});
+ addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life:1.4,fire,damage:nativeDamage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:(p.evoMulti?2:1)+extraPierce,hitTargets:[],kind});
 }
 const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
 castCue(!fire&&count>1?"multishot":baseKind,e,true,{baseKind,evolution:fire?p.evoFire:p.evoMulti,angle});
@@ -350,7 +351,7 @@ function shootLeinadWeb(){
   const a=heading+i*Math.PI*2/LEINAD_WEB.count;
   addShot({x:origin.x,y:origin.y,originX:origin.x,originY:origin.y,vx:Math.cos(a)*LEINAD_WEB.speed,vy:Math.sin(a)*LEINAD_WEB.speed,life:LEINAD_WEB.radius/LEINAD_WEB.speed,damage:p.damage*.38,pierce:1,hitTargets:[],webHits,webIndex:i,kind:"leinadWeb",castKind:"leinadWeb",evolution:false});
  }
- p.leinadWebCD=LEINAD_WEB.cooldown;
+ p.leinadWebCD=HeroBuilds.webCooldown(LEINAD_WEB.cooldown);
  castCue("leinadWeb",target,false,{baseKind:"leinadWeb",origin,angle:heading,radius:LEINAD_WEB.radius,evolution:false});return true;
 }
 function updateWeapons(dt){

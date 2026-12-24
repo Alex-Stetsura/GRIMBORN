@@ -11,3 +11,12 @@ r("save.gold-=200;store();saveGameSettings()");assert.equal(JSON.parse(a.storage
 assert.equal(a.storage.get("cb03"),originalSave);assert.equal(a.storage.get("cb_settings"),originalSettings);
 assert(a.storage.has("grimborn_test1_qa_settings_v1"));
 console.log("PASS QA starts with 100000 gold on fresh QA save, all eight maps, isolated storage");
+assert(r("typeof EliteEnemies!=='undefined'&&typeof HeroBuilds!=='undefined'&&typeof ChapterMastery!=='undefined'"));
+r("hero=0;map=1;main();characterProgression();ChapterMasteryUI.open(0,1)");
+assert.match(a.get("panel").innerHTML,/ОСВОЕНИЕ ЗЕМЕЛЬ/);
+const before=r("save.gold");assert(r("ChapterMastery.buy(0,1,'damage')"));assert.equal(r("save.gold"),before-r("ChapterMastery.price(1,0)"));
+r("main();openHeroBuilds()");assert.match(a.get("panel").innerHTML,/АРХЕТИПЫ/);
+assert.equal(r("HeroBuilds.list(0).length"),3);
+r("main();start();time=140;EliteEnemies.update()");assert(r("state==='play'"));
+assert.equal(a.storage.get("cb03"),originalSave);
+console.log("PASS isolated experimental mastery, build selection and elite scheduler; normal save unchanged");

@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
-const T=require("../src/coop-transport.js");
+const T=require("../src/coop-transport.js"),A=require("../src/coop-arena.js");
 const onPage=new Map(),onDoc=new Map(),elements=new Map(),handlers=new Map();
-const ids=["host","join","accept","incoming","outgoing","field","tick","status","leave","step","output","copyInfo","arenaInfo","outgoingLabel","incomingLabel","copy","up","left","down","right"];
+const ids=["host","join","practice","accept","incoming","outgoing","field","tick","status","leave","step","output","copyInfo","arenaInfo","outgoingLabel","incomingLabel","copy","up","left","down","right","hostBar","guestBar","hostHP","guestHP","waveState","goal","combatNotice"];
 const ctx=new Proxy({createRadialGradient(){return {addColorStop(){}}}},{get(target,k){return target[k]??(()=>{});}});
 for(const id of ids){
  const events={};
@@ -27,7 +27,7 @@ class Lobby{
 }
 const win={addEventListener:(event,fn)=>onPage.set(event,fn)};
 vm.runInNewContext(fs.readFileSync(require.resolve("../src/coop-ui.js"),"utf8"),{
- GrimbornCoop:{...T,Lobby},document,window:win,navigator:{clipboard:{writeText:async()=>{}}}
+ GrimbornCoop:{...T,Lobby},GrimbornCoopArena:A,document,window:win,navigator:{clipboard:{writeText:async()=>{}}},setInterval,clearInterval
 });
 const get=id=>elements.get(id);
 (async()=>{
@@ -42,5 +42,19 @@ const get=id=>elements.get(id);
  await get("incoming").fire("input");await get("accept").fire("click");assert.equal(get("outgoing").value,"GB1.answer");
  assert.equal(get("output").hidden,false);assert.equal(get("leave").disabled,false);
  await get("copy").fire("click");assert.equal(get("copyInfo").textContent,"Код скопирован.");
- console.log("Coop page DOM double: entry point host/join/answer/copy/ready/direction/cancel PASS");
+ await get("leave").fire("click");
+ await get("practice").fire("click");
+ assert.match(get("status").textContent,/Локальная тренировка/);
+ assert.equal(get("right").disabled,false);
+ assert.equal(client.role,null,"practice does not create RTC session");
+ assert.equal(get("hostBar").value,100);
+ onPage.get("keydown")({code:"KeyD",preventDefault(){}});
+ await new Promise(resolve=>setTimeout(resolve,130));
+ onPage.get("keyup")({code:"KeyD"});
+ assert.match(get("tick").textContent,/Кадр [1-9]/);
+ assert.match(get("waveState").textContent,/Волна 1/);
+ await get("leave").fire("click");
+ assert.equal(get("right").disabled,true);
+ assert.equal(get("goal").textContent,"Убито 0/48");
+ console.log("Coop page DOM double: entry point host/join/answer/copy/ready/direction/cancel + offline local practice/HUD PASS");
 })().catch(err=>{console.error(err);process.exitCode=1;});
