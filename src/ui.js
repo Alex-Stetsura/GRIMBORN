@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.5.1 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.0 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -136,8 +136,8 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · тест связи</b><small>Лобби-лаборатория, не совместный бой</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.5.1 TEST2</small></footer>
+ <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.0 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -217,10 +217,11 @@ function atlasMarkers(active){
  if(active){
   const trial=trialMapMarker();if(trial)points.push(trial);
   const rare=encounterEventMarker();if(rare)points.push(rare);
+  points.push(...sideQuestMarkers());
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
-  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});
+  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge||e.questBoss?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});
   for(const s of bossSouls)points.push({x:s.x,y:s.y,color:s.color,symbol:"♦",name:"Душа босса",track:false});
   // The blood trail remains a clue until the player reaches its vicinity.
   if(!morbiusEncounterDone&&!save.morbiusHero&&dist(p,morbiusPoint)<650)
@@ -578,6 +579,7 @@ function finish(win){
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish()))return;
 const trialReward=settleChallenge(win);
 cancelEncounterOnFinish();
+sideQuestCancel();
 soundtrack.pause();
 
 state="over";
@@ -608,7 +610,7 @@ const summaryHtml=`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
-${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?" · НОВЫЙ ГЕРОЙ: "+trialReward:""}<br>${trialStatus()}</p>`:""}
+${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
 ${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
 ${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</p>`:""}
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
@@ -722,6 +724,7 @@ function pauseGraphics(value){
 }
 
 function resume(){
+if(state==="sideQuest"&&(sideQuest?.phase==="offer"||sideSecret?.phase==="offer"))return;
 if(state==="curse"&&pendingBossSoul||state==="encounter"&&randomEncounter?.phase==="offer")return;
 Atlas.full=false;
 soundtrack.resume();

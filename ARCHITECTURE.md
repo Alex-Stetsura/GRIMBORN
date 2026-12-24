@@ -288,3 +288,9 @@ A single reusable PCM sound bank models fourteen distinct material responses rat
 ## TEST2 0.5.1
 - Адресная компенсация слабых классов (Ведьма, Заклинатель, Арахнид) только на сложности Странник: +0.18 HP/s базовой регенерации, явно отображается в меню. 6 пар одинаковых seed показали уменьшение потерь здоровья/увеличение времени выживания; число побед не выросло. Средний и высокий уровни, другие герои и скорости неизменны.
 - GB1: отсутствие пригодного LAN ICE-кандидата диагностируется до выдачи кода или принятия legacy-кода; раздельные дедлайны ручного обмена и действительной попытки связи. При реальном облачном тесте 0.5.0 оба SDP не имели кандидатов, поэтому соединение двух физических устройств остаётся непроверенным.
+
+## TEST2 0.6.0 — optional replayability and shared test arena
+- Side quests: data-driven side-quest-rules, independent run-local discovered sites, voluntary local UI, owner-scoped actual enemy deaths and exact one-shot rewards. Independent of old rare event RNG and no challenge/guardian interference. A quest mini-boss uses a registered BossTypes adapter and tagged enemies rather than pretending to be a scheduled wave. Site positions deterministic; no persistence rewards that unlock maps.
+- Expanded challenges: four new deadlines/owner-scoped objectives, final guardian eligibility, grant-once collection seals and two single-slot relics; no alteration to old hero rewards.
+- LightAtlas: one 128x128 alpha mask and bounded LRU colour textures, max 33 textures plus the existing 55-light pool; draw scaled gradients instead of constructing two per light per frame. Low/medium caps and lighting toggles preserved. Pure graphics no RNG or sim mutation.
+- Co-op combat-1: separate host-authority arena, bounded inputs and snapshots, 3 waves, auto-attacks and revive, offline practice adapter. No ordinary save access and no claim native phone/LAN verified; see COOP-PROTOCOL.md.

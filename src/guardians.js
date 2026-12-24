@@ -1,6 +1,8 @@
 // Final guardian encounter and one equipment slot. Permanent unlocks are
 // independent of combat state; run relic state is held on the player.
 const RelicDefinitions=Object.freeze({
+ executionHourglass:{name:"Часы палача",symbol:"⌛",color:"#c8ae77",trial:"swiftWaves",description:"Основная атака на 5% быстрее (интервал ×0,95). Занимает единственный слот реликвии."},
+ huntersShard:{name:"Осколок охотника",symbol:"◆",color:"#a6bf9a",trial:"hunterCount",description:"+12 к радиусу сбора опыта. Занимает единственный слот реликвии."},
  ancientHeart:{name:"Сердце древнего древа",symbol:"❧",color:"#80d599",map:"Лес проклятых",description:"Один раз спасает от смертельного удара, восстанавливает 28% HP, но уменьшает максимум здоровья на 15%."},
  fallenSeal:{name:"Печать глубин",symbol:"♜",color:"#d4b8ff",map:"Пещера",description:"После каждого убитого босса следующий рывок создаёт ударную волну радиусом 112, наносящую 2,4× урона. Заряды не складываются."},
  ashenCrown:{name:"Кровавая корона",symbol:"♛",color:"#e67279",map:"Кровавая деревня",description:"Каждые 3 минуты на 6 секунд окружает героя кровавым ореолом радиусом 94; враги получают 0,38× урона каждые 0,5 с."},
@@ -14,7 +16,7 @@ save.relics=Object.fromEntries(Object.keys(RelicDefinitions).map(id=>[id,save.re
 save.equippedRelic=save.relics[save.equippedRelic]?save.equippedRelic:null;
 let guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};
 function resetGuardians(){guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};}
-function initializeRunRelic(player){const id=save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0,nightBuffUntil:0,nightRelicReadyAt:0,nightKills:0,nightBursting:false};}
+function initializeRunRelic(player){const id=save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0,nightBuffUntil:0,nightRelicReadyAt:0,nightKills:0,nightBursting:false};if(id==="executionHourglass")player.rate*=.95;else if(id==="huntersShard")player.magnet+=12;}
 function equipRelic(id){
  if(state!=="relics"||!(id===null||save.relics[id]===true))return false;
  save.equippedRelic=id;store();openRelics();return true;
@@ -22,7 +24,7 @@ function equipRelic(id){
 function openRelics(){
  if(!["menu","relics"].includes(state))return;
  state="relics";
- panel(`<h2>РЕЛИКВИИ ХРАНИТЕЛЕЙ</h2><p>Одна реликвия на весь забег. Открываются навсегда после первой победы над финальным хранителем карты на 30-й минуте.</p><button class="full ${!save.equippedRelic?"selected":""}" onclick="equipRelic(null)">БЕЗ РЕЛИКВИИ</button>${Object.entries(RelicDefinitions).map(([id,d])=>`<button class="full ${save.equippedRelic===id?"selected":""}" ${save.relics[id]?`onclick="equipRelic('${id}')"`:"disabled"}><b style="color:${d.color}">${d.symbol} ${d.name}</b><small>${d.description}<br>${save.relics[id]?(save.equippedRelic===id?"ЭКИПИРОВАНО":"ДОСТУПНА"):"🔒 Победи хранителя · "+d.map}</small></button>`).join("")}<button class="title-start" onclick="main()">В МЕНЮ</button>`);
+ panel(`<h2>РЕЛИКВИИ ИСПЫТАНИЙ И ХРАНИТЕЛЕЙ</h2><p>Одна реликвия на весь забег. Открываются навсегда после победы над финальным хранителем или завершения соответствующего испытания.</p><button class="full ${!save.equippedRelic?"selected":""}" onclick="equipRelic(null)">БЕЗ РЕЛИКВИИ</button>${Object.entries(RelicDefinitions).map(([id,d])=>`<button class="full ${save.equippedRelic===id?"selected":""}" ${save.relics[id]?`onclick="equipRelic('${id}')"`:"disabled"}><b style="color:${d.color}">${d.symbol} ${d.name}</b><small>${d.description}<br>${save.relics[id]?(save.equippedRelic===id?"ЭКИПИРОВАНО":"ДОСТУПНА"):d.trial?"🔒 Обет · "+ChallengeDefinitions[d.trial].title:"🔒 Победи хранителя · "+d.map}</small></button>`).join("")}<button class="title-start" onclick="main()">В МЕНЮ</button>`);
 }
 function spawnFinalGuardian(){
  if(guardianRun.spawned||morbiusFight||state!=="play")return null;
@@ -119,6 +121,7 @@ function updateRunRelic(){
 }
 function relicStatus(){
  const r=p.relic;if(!r?.id)return "";const d=RelicDefinitions[r.id];
+ if(d.trial)return d.symbol+" "+(r.id==="executionHourglass"?"СКОРОСТЬ АТАКИ":"СБОР ОПЫТА");
  if(["bogLantern","cinderStandard","silentBell","graveCrown","firstEmber"].includes(r.id)){const label=r.id==="bogLantern"?"ЗАЩИТА":r.id==="cinderStandard"?(time<r.nightBuffUntil?Math.ceil(r.nightBuffUntil-time)+"с":"ЖДЁТ БОССА"):r.id==="firstEmber"?(r.nightKills||0)+"/50":time<(r.nightRelicReadyAt||0)?Math.ceil(r.nightRelicReadyAt-time)+"с":"ГОТОВО";return d.symbol+" "+label;}
  return d.symbol+" "+(r.id==="ancientHeart"?(r.used?"ИСТРАЧЕНО":"ГОТОВО"):r.id==="fallenSeal"?(r.charged?"РЫВОК ГОТОВ":"ЖДЁТ БОССА"):(time<r.auraUntil?"ОРЕОЛ":Math.max(0,Math.ceil(r.nextAt-time))+"с"));
 }

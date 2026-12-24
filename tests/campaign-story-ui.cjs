@@ -5,7 +5,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  r("enterOpening()");
  let html=a.get("panel").innerHTML;
  for(const name of ["Лес проклятых","Пещера","Кровавая деревня","Мёртвые топи","Пепельная крепость","Собор Безмолвия","Некрополь королей","Трон Бездны"])assert(html.includes(name));
- assert.match(html,/Кооператив · тест связи/);assert.match(html,/coop\.html/);assert.match(html,/startStoryRun/);
+ assert.match(html,/Кооператив · боевая арена/);assert.match(html,/coop\.html/);assert.match(html,/startStoryRun/);
  r("openCampaignMaps()");html=a.get("panel").innerHTML;
  assert.equal((html.match(/class="campaign-route-card /g)||[]).length,8);
  assert.match(html,/I · ПРОКЛЯТЫЕ ЗЕМЛИ/);assert.match(html,/III · ПОСЛЕДНИЙ ОГОНЬ/);

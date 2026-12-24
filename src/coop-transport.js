@@ -4,12 +4,12 @@
  * This module is deliberately decoupled from the campaign save and simulation.
  */
 (function(root,factory){
- const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.GrimbornCoop=api;
-})(typeof globalThis==="object"?globalThis:this,function(){
+ const api=factory(typeof module==="object"&&module.exports?require("./coop-arena.js"):root.GrimbornCoopArena);if(typeof module==="object"&&module.exports)module.exports=api;else root.GrimbornCoop=api;
+})(typeof globalThis==="object"?globalThis:this,function(A){
  "use strict";
- const VERSION=1, PREFIX="GB1.", MAX_CODE=24000, MAX_SDP=15000, MAX_PACKET=768;
- const SIZE=Object.freeze({width:640,height:400,radius:14});
- const TICK_HZ=30, INPUT_HZ=10, SNAP_HZ=10;
+ const VERSION=1, SCENE="combat-1", PREFIX="GB1.", MAX_CODE=24000, MAX_SDP=15000, MAX_PACKET=4096;
+ const {SIZE,TICK_HZ,makeWorld,moveOk,stepWorld,Authority,worldOk}=A;
+ const INPUT_HZ=10, SNAP_HZ=10;
  const CONNECT_TIMEOUT_MS=25000, REPLY_TIMEOUT_MS=120000;
  const NO_LOCAL_CANDIDATE="Браузер не предоставил ни одного доступного локального сетевого кандидата ICE. Откройте игру в Safari или Chrome на двух устройствах в одной Wi-Fi сети, проверьте доступ к локальной сети и создайте новую комнату. Прямое соединение может быть недоступно.";
  const NO_REMOTE_CANDIDATE="В полученном коде нет ни одного доступного локального сетевого кандидата ICE. Попросите другого игрока обновить страницу и создать новый код в той же Wi-Fi сети.";
@@ -47,7 +47,7 @@
  function encodeCode(type,session,sdp){
   if(!["offer","answer"].includes(type)||!validSession(session)||!validSDP(sdp))throw Error("Некорректное приглашение.");
   if(!hasUsableCandidate(sdp))throw Error(NO_LOCAL_CANDIDATE);
-  const code=PREFIX+write64(JSON.stringify({version:VERSION,type,session,sdp}));
+  const code=PREFIX+write64(JSON.stringify({version:VERSION,scene:SCENE,type,session,sdp}));
   if(code.length>MAX_CODE)throw Error("Код слишком длинный.");
   return code;
  }
@@ -55,30 +55,29 @@
   if(typeof raw!=="string"||raw.length>MAX_CODE+100)throw Error("Код слишком длинный.");
   const code=raw.trim();if(code.length>MAX_CODE||!code.startsWith(PREFIX)||!/^[A-Za-z0-9_-]+$/.test(code.slice(PREFIX.length)))throw Error("Это не код GRIMBORN.");
   let data;try{data=JSON.parse(read64(code.slice(PREFIX.length)));}catch(e){throw Error("Повреждён код приглашения.");}
-  if(!exact(data,["version","type","session","sdp"])||data.version!==VERSION||data.type!==expected||!validSession(data.session)||!validSDP(data.sdp))throw Error("Код другого типа или версии игры.");
+  if(!exact(data,["version","scene","type","session","sdp"])||data.version!==VERSION||data.scene!==SCENE||data.type!==expected||!validSession(data.session)||!validSDP(data.sdp))throw Error("Код другого типа или версии арены. Обновите игру на обоих устройствах.");
   if(session!==undefined&&data.session!==session)throw Error("Этот ответ относится к другой комнате.");
   if(!hasUsableCandidate(data.sdp))throw Error(NO_REMOTE_CANDIDATE);
-  return {version:VERSION,type:data.type,session:data.session,sdp:data.sdp};
+  return {version:VERSION,scene:SCENE,type:data.type,session:data.session,sdp:data.sdp};
  }
  function newSession(){
   if(!globalThis.crypto?.getRandomValues)throw Error("Нужен современный браузер с безопасным подключением (HTTPS).");
   const bytes=new Uint8Array(16);globalThis.crypto.getRandomValues(bytes);
   return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
  }
- const seqOk=n=>int(n,1,0x7fffffff),tickOk=n=>int(n,0,0x7fffffff);
- const pointOk=p=>exact(p,["x","y"])&&int(p.x,SIZE.radius,SIZE.width-SIZE.radius)&&int(p.y,SIZE.radius,SIZE.height-SIZE.radius);
- const moveOk=v=>exact(v,["x","y"])&&int(v.x,-1,1)&&int(v.y,-1,1);
+ const seqOk=n=>int(n,1,0x7fffffff);
+ const noInput=()=>({x:0,y:0});
  function validPacket(p,role,session){
   // Local host only accepts guest intentions; local guest only accepts host snapshots.
-  if(!p||typeof p!=="object"||p.version!==VERSION||p.session!==session||!validSession(session)||!seqOk(p.seq))return false;
-  const common=["version","session","type","seq"];
+  if(!p||typeof p!=="object"||p.version!==VERSION||p.scene!==SCENE||p.session!==session||!validSession(session)||!seqOk(p.seq))return false;
+  const common=["version","scene","session","type","seq"];
   if(role==="host"){
    if(p.type==="hello")return exact(p,common);
    return p.type==="input"&&exact(p,[...common,"move"])&&moveOk(p.move);
   }
   if(role==="guest"){
    if(p.type==="welcome")return exact(p,common);
-   return p.type==="snapshot"&&exact(p,[...common,"tick","host","guest"])&&tickOk(p.tick)&&pointOk(p.host)&&pointOk(p.guest);
+   return p.type==="snapshot"&&exact(p,[...common,"world"])&&worldOk(p.world);
   }
   return false;
  }
@@ -86,23 +85,6 @@
   if(typeof raw!=="string"||raw.length>MAX_PACKET||raw.length<10)return null;
   let p;try{p=JSON.parse(raw);}catch(e){return null;}
   return validPacket(p,role,session)?p:null;
- }
- const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
- function move(point,input){
-  const step=input.x&&input.y?4:6;
-  return {x:clamp(point.x+input.x*step,SIZE.radius,SIZE.width-SIZE.radius),
-   y:clamp(point.y+input.y*step,SIZE.radius,SIZE.height-SIZE.radius)};
- }
- function makeWorld(){return {tick:0,host:{x:220,y:200},guest:{x:420,y:200}};}
- function stepWorld(world,host,guest){
-  if(!moveOk(host)||!moveOk(guest))throw Error("Invalid input.");
-  return {tick:world.tick+1,host:move(world.host,host),guest:move(world.guest,guest)};
- }
- const noInput=()=>({x:0,y:0});
- class Authority {
-  constructor(){this.world=makeWorld();this.remote=noInput();this.lastRemote=-Infinity;}
-  receive(input){if(!moveOk(input))return false;this.remote={x:input.x,y:input.y};this.lastRemote=this.world.tick;return true;}
-  step(local){const remote=this.world.tick-this.lastRemote<18?this.remote:noInput();this.world=stepWorld(this.world,local,remote);return this.world;}
  }
  // Manual signaling: both candidates collected before sharing, no signaling service or STUN/TURN.
  function gather(pc,ms=12000){
@@ -157,10 +139,10 @@
    pc.onconnectionstatechange=watch;pc.oniceconnectionstatechange=watch;
    pc.ondatachannel=e=>{
     if(this.epoch!==epoch)return;
-    if(role!=="guest"||this.channel||e.channel.label!=="grimborn-coop-v1"){e.channel.close();return;}
+    if(role!=="guest"||this.channel||e.channel.label!=="grimborn-coop-arena-v1"){e.channel.close();return;}
     this.bind(e.channel,epoch);
    };
-   if(role==="host"){this.authority=new Authority();this.bind(pc.createDataChannel("grimborn-coop-v1",{ordered:true}),epoch);}
+   if(role==="host"){this.authority=new Authority();this.bind(pc.createDataChannel("grimborn-coop-arena-v1",{ordered:true}),epoch);}
    return epoch;
   }
   async host(){
@@ -218,7 +200,7 @@
   send(type,extra={}){
    const ch=this.channel;
    if(!ch||ch.readyState!=="open"||ch.bufferedAmount>16384||this.sendSeq>=0x7ffffffe)return false;
-   const packet=JSON.stringify({version:VERSION,session:this.session,type,seq:this.sendSeq+1,...extra});
+   const packet=JSON.stringify({version:VERSION,scene:SCENE,session:this.session,type,seq:this.sendSeq+1,...extra});
    if(packet.length>MAX_PACKET)return false;
    try{ch.send(packet);this.sendSeq++;return true;}catch{return false;}
   }
@@ -242,21 +224,27 @@
     if(this.ready)return;
     this.recvSeq=p.seq;this.setReady();return;
    }
-   if(!this.ready||p.tick<=this.lastSnapshot)return;
-   this.recvSeq=p.seq;this.lastSnapshot=p.tick;this.onSnapshot({tick:p.tick,host:p.host,guest:p.guest});
+   if(!this.ready||p.world.tick<=this.lastSnapshot)return;
+   this.recvSeq=p.seq;this.lastSnapshot=p.world.tick;this.onSnapshot(p.world);
+   if(p.world.phase==="won"||p.world.phase==="lost"){clearInterval(this.timer);this.timer=null;this.local=noInput();}
   }
   setReady(){
    if(this.ready)return;this.ready=true;clearTimeout(this.timeout);this.timeout=null;this.timeoutPhase=null;
    this.status("Связь установлена · "+(this.role==="host"?"Хост":"Гость"));this.onReady(true);
    const epoch=this.epoch;
    if(this.role==="host"){
-    const publish=()=>{const {tick,host,guest}=this.authority.world;this.send("snapshot",{tick,host,guest});this.onSnapshot({tick,host,guest});};
+    const publish=()=>{const world=this.authority.world;const sent=this.send("snapshot",{world});this.onSnapshot(world);return sent;};
+    let terminalTries=0;
     publish();
     // Fixed step only. Wall clock stalls do not create an unbounded replay backlog.
     this.timer=setInterval(()=>{
      if(this.epoch!==epoch||!this.ready)return;
      const w=this.authority.step(this.local);
-     if(w.tick%Math.round(TICK_HZ/SNAP_HZ)===0)publish();
+     if(w.phase==="won"||w.phase==="lost"){
+      // A temporarily backpressured channel must not silently lose the terminal result.
+      if(publish()){clearInterval(this.timer);this.timer=null;}
+      else if(++terminalTries>=90)this.close("Не удалось передать финальный результат арены.");
+     }else if(w.tick%Math.round(TICK_HZ/SNAP_HZ)===0)publish();
      else this.onSnapshot(w);
     },1000/TICK_HZ);
    }else{
@@ -269,5 +257,5 @@
    const input={x,y};if(moveOk(input))this.local=input;
   }
  }
- return Object.freeze({VERSION,MAX_CODE,MAX_PACKET,SIZE,TICK_HZ,INPUT_HZ,SNAP_HZ,CONNECT_TIMEOUT_MS,REPLY_TIMEOUT_MS,hasUsableCandidate,encodeCode,decodeCode,decodePacket,validPacket,makeWorld,stepWorld,Authority,Lobby});
+ return Object.freeze({VERSION,SCENE,MAX_CODE,MAX_PACKET,SIZE,TICK_HZ,INPUT_HZ,SNAP_HZ,CONNECT_TIMEOUT_MS,REPLY_TIMEOUT_MS,hasUsableCandidate,encodeCode,decodeCode,decodePacket,validPacket,makeWorld,stepWorld,Authority,Lobby});
 });

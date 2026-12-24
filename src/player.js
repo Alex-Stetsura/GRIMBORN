@@ -56,7 +56,7 @@ const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.
 applyClassRanks(p);
 initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
-time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();
+time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();
 soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;

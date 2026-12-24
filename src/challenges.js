@@ -2,14 +2,25 @@
 const ChallengeDefinitions=Object.freeze({
  dash:{title:"Сотня шагов сквозь смерть",description:"Соверши 100 рывков и победи финального хранителя.",hero:4,reward:"Берсерк",symbol:"⚒",target:100},
  solo:{title:"Оружие последнего воина",description:"Победи всех девять боссов и финального хранителя без дополнительных оружий. Основная атака и её улучшения разрешены.",hero:5,reward:"Проклятый рыцарь",symbol:"♜",target:9},
- noheal:{title:"Обет истекающей крови",description:"Победи финального хранителя без восстановления HP и воскрешений. Максимум HP и броню повышать можно.",hero:6,reward:"Ведьма",symbol:"☾",target:1}
+ noheal:{title:"Обет истекающей крови",description:"Победи финального хранителя без восстановления HP и воскрешений. Максимум HP и броню повышать можно.",hero:6,reward:"Ведьма",symbol:"☾",target:1},
+ swiftWaves:{title:"Хронометр палача",description:"Убей первых трёх волновых боссов до начала следующей волны каждого (06:00, 09:00, 12:00), затем победи хранителя.",relic:"executionHourglass",reward:"Часы палача",symbol:"⌛",target:3},
+ hunterCount:{title:"Кровь ста пятидесяти",description:"Убей 150 обычных врагов до 10:00. Боссы и призванные сюжетными событиями враги не считаются. Затем победи хранителя.",relic:"huntersShard",reward:"Осколок охотника",symbol:"◆",target:150,deadline:600},
+ forge:{title:"Кузница двух стихий",description:"Открой две разные эволюции оружия в одном забеге до 20:00 и победи хранителя.",seal:"forgeSeal",reward:"Печать кузницы",symbol:"✦",target:2,deadline:1200},
+ brink:{title:"На грани могилы",description:"До 15:00 проживи суммарно 45 секунд с HP ниже 35% (не в паузе, не в меню), затем победи хранителя.",seal:"brinkSeal",reward:"Печать стойкости",symbol:"☠",target:45,deadline:900}
 });
 save.challengeUnlocked=save.challengeUnlocked===true;
-save.challengeHeroes=Object.fromEntries(Object.values(ChallengeDefinitions).map(d=>[d.hero,save.challengeHeroes?.[d.hero]===true]));
+save.challengeHeroes=Object.fromEntries(Object.values(ChallengeDefinitions).filter(d=>Number.isInteger(d.hero)).map(d=>[d.hero,save.challengeHeroes?.[d.hero]===true]));
+save.trialSeals=Object.fromEntries(Object.values(ChallengeDefinitions).filter(d=>d.seal).map(d=>[d.seal,save.trialSeals?.[d.seal]===true]));
 let chosenChallenge=null,challengeDiscovery=null;
+function trialRewardOwned(d){return d.hero!=null?save.challengeHeroes[d.hero]===true:d.relic?save.relics[d.relic]===true:save.trialSeals[d.seal]===true;}
+function extendedTrial(id){const d=ChallengeDefinitions[id];return !!(d?.relic||d?.seal);}
+function trialRewardLabel(d){return d.hero!=null?"ГЕРОЙ":d.relic?"РЕЛИКВИЯ":"КОЛЛЕКЦИОННАЯ ПЕЧАТЬ";}
+function trialJournal(){
+ return '<div class="title-kicker">КОЛЛЕКЦИЯ ПЕЧАТЕЙ</div>'+Object.values(ChallengeDefinitions).filter(d=>d.seal).map(d=>`<p><b>${save.trialSeals[d.seal]?"✓":"🔒"} ${d.symbol} ${d.reward}</b><br><small>${d.title} · коллекционная, без боевого бонуса</small></p>`).join("");
+}
 function challengeAvailable(id){return save.challengeUnlocked&&Object.hasOwn(ChallengeDefinitions,id);}
 function trialBegin(id,cinematic=true){
- if(state!=="challenges"||!challengeAvailable(id))return false;
+ if(state!=="challenges"||!challengeAvailable(id)||extendedTrial(id)&&!CampaignProgress.isUnlocked(map))return false;
  chosenChallenge=id;level=Math.max(1,level);start({cinematic});return true;
 }
 function startNormalRun(cinematic=true){chosenChallenge=null;start({cinematic});}
@@ -17,13 +28,14 @@ function openChallenges(){
  if(!["menu","challenges"].includes(state))return;
  state="challenges";
  panel(`<div class="title-kicker">Обитель Обетов</div><h2>ИСПЫТАНИЯ</h2>${save.challengeUnlocked?
- '<p>Отдельные забеги с первой минуты. Сложность Воин или Кошмар. Победи хранителя, выполнив условие. Награда за первое прохождение — новый игровой герой.</p>'+Object.entries(ChallengeDefinitions).map(([id,d])=>`<button class="full" onclick="trialBegin('${id}')"><b>${d.symbol} ${d.title}</b><small>${d.description}<br>${save.challengeHeroes[d.hero]?"✓ ГЕРОЙ ОТКРЫТ":"НАГРАДА · "+d.reward}</small></button>`).join("") :
+ '<p>Отдельные забеги с первой минуты. Сложность Воин или Кошмар. Победи хранителя, выполнив условие. Награды первого прохождения: герои, реликвии и коллекционные печати.</p>'+Object.entries(ChallengeDefinitions).map(([id,d])=>`<button class="full" onclick="trialBegin('${id}')"><b>${d.symbol} ${d.title}</b><small>${d.description}<br>${trialRewardOwned(d)?"✓ "+trialRewardLabel(d)+" ПОЛУЧЕНА":trialRewardLabel(d)+" · "+d.reward}</small></button>`).join("")+trialJournal() :
  '<p>🔒 На сложности «Кошмар» найди знак вопроса далеко на востоке, победи Судью Обетов и открой режим навсегда.</p>'}
  <button class="title-start" onclick="main()">В МЕНЮ</button>`);
 }
 function initializeChallenge(player){
  const id=challengeAvailable(chosenChallenge)?chosenChallenge:null;
- player.challenge=id?{id,ownerId:"solo",dashes:0,bossWaves:[],failed:false,completed:false,reward:null}:null;
+ player.challenge=id?{id,ownerId:player.ownerId||"solo",dashes:0,bossWaves:[],failed:false,completed:false,reward:null,
+  difficulty:level,map,ordinaryKills:0,killSeen:new WeakSet(),waveTimes:{},synergies:new Set(),lowSeconds:0,lastTrialAt:0}:null;
  challengeDiscovery=level===2&&!save.challengeUnlocked&&!id?{...LocationGeometry.clearing(map,17000,0,130),enemy:null,defeated:false}:null;
  // Central health gate: apply to all healing sources (including encounter or
  // mod grants). It exists only for this player/run; damage remains unchanged.
@@ -44,6 +56,16 @@ function challengeExtraWeapon(){
  ids.delete("multi");return [...ids].some(id=>Number(p[id])>0);
 }
 function challengeUpdate(){
+ const r=p.challenge;
+ if(r&&extendedTrial(r.id)&&state==="play"){
+  const now=time,dt=Math.max(0,Math.min(.1,now-r.lastTrialAt));r.lastTrialAt=now;
+  if(r.map!==map||r.difficulty!==level||level<1)r.failed=true;
+  if(r.id==="brink"&&!r.failed&&now<=900&&p.hp>0&&p.max>0&&p.hp/p.max<.35)r.lowSeconds=Math.min(45,r.lowSeconds+dt);
+  if(r.id==="hunterCount"&&now>600&&r.ordinaryKills<150)r.failed=true;
+  if(r.id==="forge"&&now>1200&&r.synergies.size<2)r.failed=true;
+  if(r.id==="brink"&&now>900&&r.lowSeconds<45-1e-6)r.failed=true;
+  if(r.id==="swiftWaves")for(let i=1;i<=3;i++)if(now>(i+1)*180&&r.waveTimes[i]===undefined)r.failed=true;
+ }
  if(challengeSolo()&&challengeExtraWeapon())p.challenge.failed=true;
  const q=challengeDiscovery;
  if(q&&!q.enemy&&!q.defeated&&!morbiusFight&&!encounterActive()&&dist(p,q)<75)spawnTrialJudge(q);
@@ -51,19 +73,48 @@ function challengeUpdate(){
 function trialStatus(){
  const r=p.challenge;if(!r)return "";
  if(r.failed)return "✕ ИСПЫТАНИЕ ПРОВАЛЕНО";
+ if(r.id==="swiftWaves")return "⌛ В СРОК "+Object.keys(r.waveTimes).length+"/3";
+ if(r.id==="hunterCount")return "◆ ОХОТА "+r.ordinaryKills+"/150 · ДО 10:00";
+ if(r.id==="forge")return "✦ ЭВОЛЮЦИИ "+r.synergies.size+"/2 · ДО 20:00";
+ if(r.id==="brink")return "☠ НА ГРАНИ "+Math.min(45,Math.floor(r.lowSeconds+1e-6))+"/45с · ДО 15:00";
  if(r.id==="dash")return "⚒ РЫВКИ "+Math.min(r.dashes,100)+"/100";
  return r.id==="solo"?"♜ БОССЫ "+r.bossWaves.length+"/9 · ОДНО ОРУЖИЕ":"☾ ЛЕЧЕНИЕ ЗАПРЕЩЕНО";
 }
 function settleChallenge(win){
  const r=p.challenge;if(!r||r.completed||!win||!guardianRun.defeated||r.failed)return null;
  if(r.id==="dash"&&r.dashes<100||r.id==="solo"&&(challengeExtraWeapon()||r.bossWaves.length<9))return null;
- const d=ChallengeDefinitions[r.id];r.completed=true;
- if(!save.challengeHeroes[d.hero]){save.challengeHeroes[d.hero]=true;r.reward=d.reward;store();}
+ const d=ChallengeDefinitions[r.id];if(!d)return null;
+ if(extendedTrial(r.id)){
+  if(time<1800||r.map!==map||r.difficulty!==level||level<1||!CampaignProgress.isUnlocked(map))return null;
+  if(r.id==="swiftWaves"&&![1,2,3].every(w=>r.waveTimes[w]>=w*180&&r.waveTimes[w]<=(w+1)*180))return null;
+  if(r.id==="hunterCount"&&r.ordinaryKills<150||r.id==="forge"&&r.synergies.size<2||r.id==="brink"&&r.lowSeconds<45-1e-6)return null;
+ }
+ r.completed=true;
+ if(!trialRewardOwned(d)){
+  if(d.hero!=null)save.challengeHeroes[d.hero]=true;
+  else if(d.relic)save.relics[d.relic]=true;
+  else if(d.seal)save.trialSeals[d.seal]=true;
+  r.reward=d.reward;store();
+  if(d.relic)GameEvents.emit("relic:unlocked",{id:d.relic,map,trial:r.id,ownerId:r.ownerId});
+ }
  return r.reward;
 }
 GameEvents.on("player:dash",()=>{const r=p.challenge;if(r?.id==="dash")r.dashes=Math.min(100,r.dashes+1);});
 function challengeCanFinish(){return !challengeSolo()||p.challenge.failed||p.challenge.bossWaves.length>=9;}
 GameEvents.on("enemy:death",e=>{const r=p.challenge;if(r?.id==="solo"&&e.big&&!e.trialJudge&&!e.finalGuardian&&!e.morbiusBoss&&!e.encounterId&&e.wave>=1&&e.wave<=9&&!r.bossWaves.includes(e.wave))r.bossWaves.push(e.wave);});
+// New trial counters use gameplay events only. No UI, wall time or cumulative save
+// statistics can progress them; owner and actual death/ability provenance are checked.
+GameEvents.on("enemy:death",e=>{
+ const r=p.challenge;if(!r||!extendedTrial(r.id)||r.failed||r.completed||state!=="play"||e?.killOwnerId!==r.ownerId||!e.dead)return;
+ if(r.id==="hunterCount"&&time<=600&&!e.big&&!e.miniBoss&&!e.trialJudge&&!e.finalGuardian&&!e.morbiusBoss&&!e.encounterId&&!r.killSeen.has(e)){
+  r.killSeen.add(e);r.ordinaryKills=Math.min(150,r.ordinaryKills+1);
+ }
+ if(r.id==="swiftWaves"&&e.big&&!e.miniBoss&&!e.trialJudge&&!e.finalGuardian&&!e.morbiusBoss&&!e.encounterId&&Number.isInteger(e.wave)&&e.wave>=1&&e.wave<=3&&time>=e.wave*180&&time<=(e.wave+1)*180&&r.waveTimes[e.wave]===undefined)r.waveTimes[e.wave]=time;
+});
+GameEvents.on("run:synergy",v=>{
+ const r=p.challenge;
+ if(r?.id==="forge"&&!r.failed&&!r.completed&&state==="play"&&v?.ownerId===r.ownerId&&time<=1200&&allRunSynergies[v.id]&&isWeaponEvolved(v.id,p))r.synergies.add(v.id);
+});
 function trialMapMarker(){
  const q=challengeDiscovery;
  return q&&!q.enemy&&!q.defeated?{x:q.x,y:q.y,color:"#c4a4ff",symbol:"?",name:"Обитель Обетов",track:true}:null;
