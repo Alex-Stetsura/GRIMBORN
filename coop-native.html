@@ -14,7 +14,7 @@
   <h2>Создать совместный забег</h2>
   <div class="maps"><button type="button" class="map selected" data-map="0"><span>♣</span><b>Лес проклятых</b><small>Нечисть и древний хранитель</small></button><button type="button" class="map" data-map="1"><span>◆</span><b>Пещера</b><small>Кристаллы и каменные твари</small></button></div>
   <label for="difficulty">Сложность</label><select id="difficulty"><option value="0">Странник</option><option value="1">Воин</option><option value="2">Кошмар</option></select>
-  <button type="button" class="primary" id="create" disabled>Создать комнату</button>
+  <label for="graphics">Графика на телефоне</label><select id="graphics"><option value="medium" selected>Оригинальная · рекомендуемая</option><option value="low">Экономия · лёгкие эффекты</option><option value="high">Детальная · максимум эффектов</option></select><button type="button" class="primary" id="create" disabled>Создать комнату</button>
  </section>
  <section class="panel">
   <h2>Присоединиться к другу</h2><form id="joinForm"><label for="code">Код из 6 символов</label><div class="join"><input id="code" maxlength="6" placeholder="ABC234" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="primary" type="submit" id="join" disabled>Войти</button></div></form>
@@ -33,6 +33,7 @@
   <div class="runHud"><span id="mapLabel">Лес</span><span id="timerLabel">00:00</span><span id="waveLabel">Волна 1</span><span id="killsLabel">☠ 0</span></div>
   <div class="xp"><progress id="xpBar" value="0" max="1"></progress><span id="levelLabel">Ур. 1</span></div>
   <div id="distanceLabel" class="distance">Держитесь вместе</div>
+  <div id="netInfo" class="net-info">Соединение…</div>
  </div>
  <div id="notice" class="notice" aria-live="polite"></div>
  <div id="upgradePanel" class="upgrade" hidden><h2>Новый уровень</h2><div id="upgradeChoices"></div></div>
@@ -57,5 +58,6 @@
 <script src="/graphics.js"></script>
 <script src="/terrain.js"></script>
 <script src="/src/coop-native-visuals.js"></script>
+<script src="/src/coop-native-rtc.js"></script>
 <script src="/src/coop-native-ui.js"></script>
 </body></html>

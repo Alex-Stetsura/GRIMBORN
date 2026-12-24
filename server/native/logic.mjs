@@ -1,5 +1,5 @@
 const VERSION="room-2", CODE=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/, ALPHABET="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-const MAX_ROOMS=12, WAIT=900000, ACTIVE=30000, LIFE=1500000, START=3000;
+const MAX_ROOMS=12, WAIT=900000, ACTIVE=30000, LIFE=1500000, START=3000, NEGOTIATE=12000, MAX_SDP=16000;
 const zero={x:0,y:0,dash:false,upgrade:-1};
 const exact=(v,ks)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===ks.length&&ks.every(k=>Object.hasOwn(v,k));
 const response=(n,b)=>new Response(JSON.stringify(b),{status:n,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
@@ -8,11 +8,49 @@ const token=()=>{const a=crypto.getRandomValues(new Uint8Array(24));return btoa(
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,"0")).join("");
 const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>ALPHABET[n&31]).join("");
 const makeRole=now=>({seen:now,seq:-1,input:zero,inputAt:0,rateAt:now,rateCount:0});
-const phase=(r,now)=>!r.guest?"waiting":now<r.startAt?"ready":"active";
-const state=(r,now)=>({code:r.code,status:phase(r,now),startsInMs:r.startAt===null?null:Math.max(0,r.startAt-now),world:r.world});
+// All mode transitions are committed through the existing revision CAS. A
+// room that has begun relay never transitions to direct (or vice versa).
+const transport=r=>r.rtc?.mode||"relay";
+const phase=(r,now)=>!r.guest?"waiting":transport(r)==="negotiating"||now<r.startAt?"ready":"active";
+const state=(r,now)=>({code:r.code,status:phase(r,now),startsInMs:r.startAt===null?null:Math.max(0,r.startAt-now),world:r.world,transport:transport(r),deadlineInMs:r.rtc?.deadline?Math.max(0,r.rtc.deadline-now):null});
+function selectMode(r,mode,now){
+ if(transport(r)!=="negotiating")return false;
+ r.rtc={mode};
+ if(r.guest){r.startAt=now+START;r.tickAt=r.startAt;}
+ return true;
+}
+function expireNegotiation(r,now){return transport(r)==="negotiating"&&r.guest&&now>=r.rtc.deadline&&selectMode(r,"relay",now);}
+function signalState(r,now,isHost){
+ const d=state(r,now);
+ // Peer SDP always remains scoped to the room's authenticated other role;
+ // cleared on mode commitment, not sent by general sync endpoints.
+ if(transport(r)==="negotiating"){
+  if(isHost&&r.rtc.answer)d.answer=r.rtc.answer;
+  if(!isHost&&r.rtc.offer)d.offer=r.rtc.offer;
+ }
+ return d;
+}
+function validSdp(sdp,type){
+ if(typeof sdp!=="string"||sdp.length<30||sdp.length>MAX_SDP||!sdp.endsWith("\n")||/[^\x09\x0a\x0d\x20-\x7e]/.test(sdp))return false;
+ const lines=sdp.trim().split(/\r?\n/),media=lines.filter(x=>x.startsWith("m="));
+ if(lines.length>256||lines[0]!=="v=0"||media.length!==1||!/^m=application [1-9]\d{0,4} UDP\/DTLS\/SCTP webrtc-datachannel$/.test(media[0]))return false;
+ const count=re=>lines.filter(x=>re.test(x)).length;
+ if(count(/^a=fingerprint:sha-256 (?:[0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}$/)!==1||count(/^a=ice-ufrag:[!-~]{4,256}$/)!==1||count(/^a=ice-pwd:[!-~]{22,256}$/)!==1)return false;
+ const setup=lines.find(x=>x.startsWith("a=setup:"));
+ if(type==="offer"?setup!=="a=setup:actpass":setup!=="a=setup:active"&&setup!=="a=setup:passive")return false;
+ const candidates=lines.filter(x=>x.startsWith("a=candidate:"));if(!candidates.length||candidates.length>24)return false;
+ // Only locally gathered host candidates are accepted, including obfuscated
+ // mDNS host names. No STUN/TURN/srflx/relay or media candidates.
+ return candidates.every(line=>{
+  const a=/^a=candidate:[A-Za-z0-9+\/._-]{1,64} 1 (udp|tcp) (\d{1,10}) (\S{1,128}) (\d{1,5}) typ host(?: [^\r\n]*)?$/i.exec(line);if(!a)return false;
+  const ip=a[3].toLowerCase();
+  if(+a[2]<1||+a[2]>4294967295||+a[4]<1||+a[4]>65535||["0.0.0.0","::","0:0:0:0:0:0:0:0"].includes(ip))return false;
+  return (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)&&ip.split(".").every(n=>+n<=255))||(/^[a-f0-9:.]+$/.test(ip)&&ip.includes(":"))||/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.local\.?$/.test(ip);
+ });
+}
 const expire=r=>Math.min(r.created+LIFE,r.guest?Math.min(r.host.seen,r.guest.seen)+ACTIVE:r.created+WAIT);
 function advance(r,now){
- if(!r.guest||now<r.startAt||["won","lost"].includes(r.world.phase))return;
+ if(transport(r)!=="relay"||!r.guest||now<r.startAt||["won","lost"].includes(r.world.phase))return;
  const quantum=1000/A.TICK_HZ,elapsed=Math.max(0,now-r.tickAt),steps=Math.min(6,Math.floor(elapsed/quantum));
  for(let i=0;i<steps;i++){
   const at=r.tickAt+(i+1)*quantum;
@@ -22,9 +60,9 @@ function advance(r,now){
  }
  if(steps>0)r.tickAt=elapsed>6*quantum?now:r.tickAt+steps*quantum;
 }
-async function body(req){
+async function body(req,max=512){
  const reader=req.body?.getReader();if(!reader)throw Object.assign(Error("Требуется JSON."),{status:400});let bytes=0,parts=[];
- for(;;){const {value,done}=await reader.read();if(done)break;bytes+=value.length;if(bytes>512){await reader.cancel();throw Object.assign(Error("Слишком большой запрос."),{status:413});}parts.push(value);}
+ for(;;){const {value,done}=await reader.read();if(done)break;bytes+=value.length;if(bytes>max){await reader.cancel();throw Object.assign(Error("Слишком большой запрос."),{status:413});}parts.push(value);}
  const arr=new Uint8Array(bytes);let offset=0;for(const p of parts){arr.set(p,offset);offset+=p.length;}
  try{return JSON.parse(new TextDecoder().decode(arr));}catch{throw Object.assign(Error("Некорректный JSON."),{status:400});}
 }
@@ -53,26 +91,28 @@ async function route(req,env){
  if(!String(req.headers.get("content-type")||"").startsWith("application/json"))return fail(415,"Требуется JSON.");
  const origin=req.headers.get("origin");if(origin&&origin!==url.origin)return fail(403,"Недопустимый источник.");
  if(!db)return fail(503,"Хранилище комнат недоступно.");
- const b=await body(req);
+ const b=await body(req,p==="/api/room/signal"?MAX_SDP+4096:512);
  if(p==="/api/room/create"||p==="/api/room/join"){
   if(!await limit(db,now))return fail(429,"Слишком много попыток. Попробуйте через минуту.");
   await cleanup(db,now);
   if(p.endsWith("/create")){
-   if(!exact(b,["version","map","hero","difficulty"])||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
+   if(!(exact(b,["version","map","hero","difficulty"])||exact(b,["version","map","hero","difficulty","rtc"])&&typeof b.rtc==="boolean")||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
    const t=token(),h=await hash(t);
-   for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty)};
+   for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty),rtc:b.rtc?{mode:"negotiating",deadline:null,offer:null,answer:null,hostReady:false,guestReady:false}:{mode:"relay"}};
     const result=await db.prepare("INSERT OR IGNORE INTO native_rooms(code,host_token,guest_token,rev,expires_at,data) SELECT ?,?,NULL,0,?,? WHERE (SELECT COUNT(*) FROM native_rooms)< ?").bind(code,h,expire(r),JSON.stringify(r),MAX_ROOMS).run();
     if(result.meta.changes===1)return response(201,{token:t,role:"host",...state(r,now)});
    }
    return fail(503,"Все комнаты заняты. Попробуйте позже.");
   }
-  if(!exact(b,["version","code","hero"])||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
+  if(!(exact(b,["version","code","hero"])||exact(b,["version","code","hero","rtc"])&&typeof b.rtc==="boolean")||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
   const t=token(),h=await hash(t);
   for(let tries=0;tries<5;tries++){
    const row=await db.prepare("SELECT * FROM native_rooms WHERE code=? AND expires_at>?").bind(b.code,now).first();
    if(!row)return fail(404,"Комната не найдена или закрыта.");
    if(row.guest_token)return fail(409,"В комнате уже два игрока.");
-   const r=JSON.parse(row.data);r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;r.startAt=now+START;r.tickAt=r.startAt;
+   const r=JSON.parse(row.data);r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;
+   if(transport(r)==="negotiating"&&b.rtc){r.rtc.deadline=now+NEGOTIATE;r.startAt=null;r.tickAt=now;}
+   else{r.rtc={mode:"relay"};r.startAt=now+START;r.tickAt=r.startAt;}
    if(await update(db,row,r,h))return response(200,{token:t,role:"guest",...state(r,now)});
   }
   return fail(409,"Повторите вход.");
@@ -84,11 +124,45 @@ async function route(req,env){
   const row=await byToken(db,h,Date.now());if(!row)return fail(401,"Комната закрыта.");
   await db.prepare("DELETE FROM native_rooms WHERE code=? AND (host_token=? OR guest_token=?)").bind(row.code,h,h).run();return response(200,{ok:true});
  }
+ if(p==="/api/room/signal"){
+  const action=b?.action,description=action==="offer"||action==="answer";
+  if(!exact(b,description?["version","action","sdp"]:["version","action"])||b.version!==VERSION||!["poll","offer","answer","ready","fail"].includes(action))return fail(400,"Некорректный сетевой запрос.");
+  if(description&&!validSdp(b.sdp,action))return fail(400,"Некорректное прямое подключение.");
+  for(let tries=0;tries<6;tries++){
+   const tickNow=Date.now(),row=await byToken(db,h,tickNow);if(!row)return fail(401,"Комната закрыта. Войдите заново.");
+   const isHost=row.host_token===h,r=JSON.parse(row.data),me=isHost?r.host:r.guest;
+   const expired=expireNegotiation(r,tickNow);
+   // Modes already committed: ignore tardy negotiation mutations, heartbeat
+   // occasionally so direct sessions aren't removed by the relay's expiry.
+   if(transport(r)!=="negotiating"&&!expired&&tickNow-me.seen<1500)return response(200,signalState(r,tickNow,isHost));
+   if(transport(r)==="negotiating"){
+    if(action==="offer"&&!isHost||action==="answer"&&isHost)return fail(403,"Неправильная роль подключения.");
+    if(action==="offer"){if(r.rtc.offer&&r.rtc.offer!==b.sdp)return fail(409,"Приглашение уже создано.");r.rtc.offer=b.sdp;}
+    else if(action==="answer"){if(!r.rtc.offer||!r.guest)return fail(409,"Дождитесь приглашения.");if(r.rtc.answer&&r.rtc.answer!==b.sdp)return fail(409,"Ответ уже создан.");r.rtc.answer=b.sdp;}
+    else if(action==="ready"){
+     if(!r.guest||!r.rtc.offer||!r.rtc.answer)return fail(409,"Дождитесь соединения.");
+     r.rtc[isHost?"hostReady":"guestReady"]=true;
+     if(r.rtc.hostReady&&r.rtc.guestReady)selectMode(r,"direct",tickNow);
+    }else if(action==="fail")selectMode(r,"relay",tickNow);
+    // Polls stay read-only within the heartbeat interval: much less D1 traffic.
+    if(action==="poll"&&tickNow-me.seen<1500)return response(200,signalState(r,tickNow,isHost));
+   }
+   me.seen=tickNow;
+   if(await update(db,row,r))return response(200,signalState(r,tickNow,isHost));
+  }
+  const row=await byToken(db,h,Date.now());return row?response(409,{error:"Повторите сетевой запрос."}):fail(401,"Комната закрыта.");
+ }
  if(p!=="/api/room/sync")return fail(404,"Не найдено.");
  if(!exact(b,["version","seq","input"])||b.version!==VERSION||!Number.isSafeInteger(b.seq)||b.seq<0||b.seq>0x7fffffff||!A.moveOk(b.input))return fail(400,"Некорректное управление.");
  for(let tries=0;tries<5;tries++){
   const tickNow=Date.now(),row=await byToken(db,h,tickNow);if(!row)return fail(401,"Комната закрыта. Войдите заново.");
   const r=JSON.parse(row.data),me=row.host_token===h?r.host:r.guest;
+  const expired=expireNegotiation(r,tickNow);
+  if(transport(r)==="direct")return response(200,state(r,tickNow));
+  if(transport(r)==="negotiating"){
+   if(tickNow-me.seen<1500)return response(200,state(r,tickNow));me.seen=tickNow;
+   if(await update(db,row,r))return response(200,state(r,tickNow));continue;
+  }
   advance(r,tickNow);
   if(tickNow-me.rateAt>=1000){me.rateAt=tickNow;me.rateCount=0;}
   if(++me.rateCount>20)return fail(429,"Слишком частые запросы.");

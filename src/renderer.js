@@ -376,13 +376,14 @@ const WeaponVisuals=(()=>{
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
   const a=v.angle??Math.atan2(p.dy||0,p.dx||0);
-  if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;}
+  if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;if(v.evolution&&typeof DragonCompanion!=="undefined")return;}
   // Orbit blades are continually drawn; their contact uses the impact cue.
   if(v.kind==="blades")return;
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0));
  });
  GameEvents.on("weapon:impact",v=>{
   if(!v)return;
+  if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
  });
@@ -481,8 +482,8 @@ const WeaponVisuals=(()=>{
     }else if(e.kind==="multishot"){
      for(let i=-1;i<=1;i++)line(6,0,17+t*8,i*(4+7*t),e.evo?"#fff0c1":"#dfc894",i===0?2:1);
     }else if(e.kind==="dragon"){
-     weaponPolygon(c,"#7852a8",5,-3,13,-4,20,0,13,4,5,3);
-     weaponPolygon(c,"#f7bdf2",7,-1,15,-1,18,0,15,1,7,1);if(e.evo){line(4,0,24,-8,"#e66c9f",2.3);line(4,0,24,8,"#f1a4c6",2.3);}
+     weaponPolygon(c,"#9b4931",5,-3,13,-4,20,0,13,4,5,3);
+     weaponPolygon(c,"#ffe0a6",7,-1,15,-1,18,0,15,1,7,1);if(e.evo){line(4,0,24,-8,"#e66c9f",2.3);line(4,0,24,8,"#f1a4c6",2.3);}
     }else{
      const color=e.kind==="ice"?"#b6efff":e.kind==="poison"?"#bdd872":e.kind==="spear"?"#efe4c8":e.kind==="arrow"?"#eac56c":e.kind==="fire"?"#ff9855":e.kind==="bat"?"#cf6683":"#ba9bff";
      line(4,0,12+t*9,0,color,1.6);line(7,-3,13+t*6,-5,color);line(7,3,13+t*6,5,color);
@@ -522,9 +523,9 @@ const WeaponVisuals=(()=>{
     c.lineWidth=3.4;c.strokeStyle="#dfbd79";c.beginPath();c.moveTo(-8,-5);c.quadraticCurveTo(7,-8,15+12*t,5);c.stroke();
     weaponPolygon(c,"#fff2c5",-2,-4,4,0,0,6,-3,1);
    }else if(e.kind==="dragon"){
-    // Violet flame collapses into three drifting smoky plumes.
-    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+e.born*.7,r=3+15*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.65-t*8,3+4*t,i===1?"#b779e8":"#59435c");}
-    weaponPolygon(c,"#f6bbec",x-3,y-9,x+1,y-14,x+5,y-9,x+1,y-5);
+    // Smouldering ember collapses into three drifting smoky plumes.
+    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+e.born*.7,r=3+15*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.65-t*8,3+4*t,i===1?"#d18049":"#594039");}
+    weaponPolygon(c,"#ffe0a6",x-3,y-9,x+1,y-14,x+5,y-9,x+1,y-5);
    }else if(e.kind==="fire"){
     const col=e.evo?"#e6bbff":"#ff8b47",r=5+23*t;
     weaponEllipse(x,y-9,r,r*.72,col,2);
@@ -570,65 +571,147 @@ const WeaponVisuals=(()=>{
  return Object.freeze({draw,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
-// Native-resolution cached pixel dragon. 6 wing/tail states × open/closed
-// jaws: no per-frame offscreen gradients, and no oversized blurred sprite.
+// Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
+// wing/jaw poses enter the cache. No RNG and no gameplay state mutation.
 const dragonFrames=new Map();
-function dragonFrame(frame,attack){
- const key=frame+(attack?6:0);
+const dragonSizes=[12,15,19,24,29,44];
+function dragonFrame(frame,attack,rank=1,evolved=false){
+ const stage=evolved?6:Math.max(1,Math.min(5,Math.round(rank)||1));
+ frame=((Math.floor(frame)%6)+6)%6;
+ const key=(stage-1)*12+frame+(attack?6:0);
  if(dragonFrames.has(key))return dragonFrames.get(key);
- const cv=document.createElement("canvas");cv.width=24;cv.height=24;
+ const cv=document.createElement("canvas"),size=dragonSizes[stage-1];cv.width=cv.height=size;
  const q=cv.getContext("2d");q.imageSmoothingEnabled=false;
- const out="#18212b",edge="#32404b",scale="#75848a",shine="#b7c1bc",belly="#b9a784",membrane="#4b5766",vein="#8a999d";
- const spread=[10,8,5,4,6,9][frame],tip=12-spread,lower=12+spread;
- const poly=(color,...pts)=>weaponPolygon(q,color,...pts);
- const px=(color,x,y,w=1,h=1)=>{q.fillStyle=color;q.fillRect(x,y,w,h);};
- // Forked tail curves with wingbeat; tapered dark tip and dorsal plates.
- const tailY=[12,13,14,13,12,11][frame];
- poly(out,10,11,7,12,4,tailY,1,tailY-1,2,tailY+1,0,tailY+3,5,tailY+3,9,15,12,14);
- poly(edge,10,12,7,13,4,tailY+1,2,tailY+2,6,tailY+2,10,14);
- px(shine,6,tailY+1);px(vein,8,13);
- // Twin leathery wings, scalloped edges and segmented bone struts.
+ q.scale(size/48,size/48);q.translate(24,24);
+ const s=(stage-1)/5,elder=stage===6;
+ const P=elder?{ink:"#151017",dark:"#47232a",body:"#935244",lit:"#bd825c",shine:"#f8c58a",bone:"#dec4a3",wing:"#78363e",wingLit:"#a65b57"}
+ :{ink:"#13171a",dark:stage<3?"#455044":"#343739",
+ body:["#80917a","#758779","#718772","#667e80","#7d8161"][stage-1],
+ lit:["#adb49b","#a9ae92","#a0b096","#9aafb0","#b1a67d"][stage-1],
+ shine:"#d2c49c",bone:"#c5ae89",
+ wing:["#655765","#655461","#635365","#4d5a6e","#68594a"][stage-1],
+ wingLit:["#968084","#8f737e","#9c788c","#8090a1","#a28b68"][stage-1]};
+ const poly=(col,...pts)=>weaponPolygon(q,col,...pts);
+ const line=(col,width,...pts)=>{q.strokeStyle=col;q.lineWidth=width;q.beginPath();q.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)q.lineTo(pts[i],pts[i+1]);q.stroke();};
+ const px=(col,x,y,w=1,h=1)=>{q.fillStyle=col;q.fillRect(x,y,w,h);};
+ const wing=[21,16,10,7,13,19][frame]*(.8+.2*s),tail=[-2,-1,1,3,2,0][frame];
+ // Long, serpentine tail with a hooked end; younger hatchlings have a compact curl.
+ const t=-16-5*s;
+ poly(P.ink,-7,-3,-12,-2,t,1,t-3,tail+4,t-1,tail+9,t+4,tail+8,t+3,tail+4,t+2,tail+6,t-1,tail+5,t+1,3,-8,3);
+ line(P.body,2.4,-9,0,t+1,1,t-1,tail+4,t+1,tail+7,t+3,tail+6);
+ if(stage>=3){for(let i=0;i<3;i++){const x=-10-i*3;poly(P.bone,x,-1,x-1,-4,x-2,0);}}
+ // Two articulated bat wings: shoulder, elbow, raised thumb and three
+ // scalloped finger membranes. A little asymmetry makes the flap three-dimensional.
  for(const side of [-1,1]){
-  const y=12+side*spread,mid=12+side*Math.floor(spread*.58);
-  poly(out,10,12,8,y,15,y-side,17,mid,14,mid+side*2,16,12,12,15);
-  poly(membrane,10,12,9,y-side*2,14,y,15,mid,13,mid+side,13,13);
-  poly(edge,11,12,10,y-side*2,13,mid,14,12);
-  q.strokeStyle=vein;q.lineWidth=1;q.beginPath();q.moveTo(11,12);q.lineTo(9,y-side*2);q.moveTo(12,12);q.lineTo(14,y);q.stroke();
-  px(shine,10,mid);
+  const h=wing*(side<0?.93:1),root=side*2,tip=side*h,elbow=side*h*.56,trailing=side*h*.74;
+  poly(P.ink,-5,root,1,elbow,7,tip,8,tip-side*3,1,trailing,-6,side*h*.92,-7,side*h*.54,-16,side*h*.65,-12,side*h*.30,-14,side*3,-5,root);
+  poly(P.wing,-4,root,2,elbow,6,tip-side*2,0,trailing,-6,side*h*.78,-7,side*h*.47,-14,side*h*.57,-10,side*h*.28);
+  poly(P.wingLit,-3,root,2,elbow,6,tip-side*2,-1,trailing,-3,elbow);
+  line(P.dark,1.3,-4,root,2,elbow,6,tip-side*2);
+  line(P.bone,stage>=4?1.15:.8,-4,root,2,elbow,6,tip-side*2);
+  line(P.dark,1.1,2,elbow,-6,side*h*.77);
+  line(P.dark,1.1,2,elbow,-14,side*h*.57);
+  if(stage>=4){poly(P.bone,6,tip-side*2,9,tip,8,tip-side*4);line(P.wingLit,.75,-8,side*h*.35,-5,side*h*.49);}
  }
- // Claws and body silhouette.
- px(out,9,16,2,3);px(out,14,16,2,3);px(belly,9,18,2,1);px(belly,15,18,1,1);
- poly(out,7,12,9,9,14,8,17,10,19,13,17,17,11,18,8,16);
- poly(scale,9,11,13,9,16,10,17,13,15,16,10,16,8,14);
- poly(belly,10,14,16,13,15,16,10,16);
- px(shine,10,11,2,1);px(shine,12,10,2,1);px(edge,11,13,2,1);px(edge,13,14,2,1);
- // Neck, horned head, brow, eye and individual teeth.
- poly(out,15,10,17,7,18,5,20,7,22,6,22,9,24,10,24,15,20,16,17,14);
- poly(scale,17,9,18,7,20,8,21,8,22,10,23,11,22,13,19,14,17,12);
- px(shine,18,8);px(belly,18,5);px(belly,21,6);
- px("#e9bb60",20,10,2,1);px("#1a2227",21,10);px(edge,23,11);
+ // Four folded legs; dark wrists and ivory talons.
+ for(const side of [-1,1]){
+  poly(P.ink,-9,side*2,-9,side*7,-5,side*10,-3,side*8,-5,side*5,-3,side*2);
+  poly(P.body,-8,side*3,-8,side*6,-5,side*8,-4,side*6,-5,side*3);
+  poly(P.ink,1,side*3,4,side*8,9,side*6,7,side*4,5,side*2);
+  poly(P.lit,2,side*3,4,side*6,7,side*5,5,side*3);
+  if(stage>=2){px(P.bone,-5,side*9-(side<0?1:0),2,1);px(P.bone,7,side*6-(side<0?1:0),2,1);}
+ }
+ // Broad chest and armoured tapered rump, ventral plates and dorsal ridges.
+ const thick=stage===1?4:5+s*2;
+ poly(P.ink,-11,-1,-8,-thick,0,-thick-1,6,-5,9,0,6,5,0,thick+1,-8,thick);
+ poly(P.dark,-9,-1,-7,-thick+1,1,-thick,6,-3,7,1,4,4,-4,thick-1,-8,3);
+ poly(P.body,-8,-2,-4,-thick+1,1,-thick+1,6,-3,4,1,-2,2,-7,1);
+ poly(P.lit,-6,-2,-3,-thick+2,0,-thick+2,2,-2,-1,0);
+ poly(P.lit,-5,3,-1,3,4,2,3,4,-2,thick-1);
+ if(stage>=2){for(let i=0;i<3;i++){px(P.dark,-6+3*i,2,1,2);px(P.shine,-5+i*3,-3,1,1);}}
+ if(stage>=3){for(let i=0;i<(elder?5:3);i++){const x=-8+i*3;poly(P.bone,x,-thick+2,x+1,-thick-2-(elder?1:0),x+2,-thick+1);}}
+ // Distinct S-shaped neck, wedge-shaped scaled skull, separated muzzle.
+ // The hatchling has a rounded head; old dragons have longer snouts, horns and cheek fins.
+ const n=9+3*s,m=18+3*s;
+ poly(P.ink,3,-4,6,-6,n,-6,n+3,-5,m-2,-4,m+1,-2,m+1,1,m-1,4,n+2,5,n-1,2,6,4,4,1);
+ poly(P.body,5,-3,7,-5,n,-4,n+3,-3,m-2,-3,m,-1,m-1,2,n+2,3,n,1,7,1,5,0);
+ poly(P.lit,8,-4,n+2,-3,m-2,-2,n+3,0,n,0,7,-1);
+ // Cheek fin, brow horn, split jaws with bright internal embers.
+ if(stage>=2)poly(P.ink,n-1,-4,n-5,-9,n-6,-6,n-3,-2);
+ if(stage>=3){poly(P.bone,n-1,-4,n-5,-9,n-5,-6,n-3,-3);poly(P.bone,n-1,3,n-5,8,n-4,4);}
+ if(elder){poly(P.ink,n+1,-4,n-2,-12,n-5,-13,n-2,-7,n-3,-4);poly(P.bone,n,-5,n-3,-11,n-5,-13,n-3,-7);poly(P.bone,n+1,4,n-2,10,n-2,5);px(P.shine,n+2,-2,2,1);}
+ px("#e5b448",n+2,-2,2,1);px(P.ink,n+3,-2);
+ px(P.dark,m-2,-1,1,1);
  if(attack){
-  poly(out,18,12,23,12,23,16,20,16,18,14);
-  px("#b779e8",21,13,2,1);px("#f7bdf2",22,13);
-  px("#e7dcc1",20,13);px("#e7dcc1",22,15);
- }else{px(out,20,13,3,1);px(belly,20,14,2,1);}
- // Little back spines remain readable despite the companion size.
- px(shine,11,8);px(shine,13,7);px(scale,14,8);
+  poly(P.ink,n+2,1,m,0,m+2,5,m,7,n+2,5,n+1,3);
+  poly("#822e2e",n+3,1,m,1,m,4,n+3,4);
+  px("#ef9e57",m-2,2,2,1);px("#fff1c8",m-1,2,1,1);
+  poly(P.bone,m-1,1,m-2,3,m-3,1);
+  poly(P.body,n+3,5,m,5,m-1,6,n+3,5);
+ }else line(P.ink,1.3,n+3,2,m,1);
  dragonFrames.set(key,cv);return cv;
 }
-function drawDragonSprite(x,y,t){
- const attack=WeaponVisuals.dragonAttacking();
- const a=attack?WeaponVisuals.dragonAngle():Math.atan2(Math.cos(t*1.8)*25,-Math.sin(t*1.8)*35);
- const frame=Math.floor(t*13)%6,cv=dragonFrame(frame,attack);
+function drawDragonSprite(v,t){
+ if(!v)return;
+ const x=X(v.x),gy=Y(v.y),altitude=Number.isFinite(v.altitude)?v.altitude:12;
+ const y=gy-altitude,attack=!!v.attack;
+ const evolved=!!v.evolved,rank=Math.max(1,Math.min(5,v.rank||1));
+ const angle=Number.isFinite(v.angle)?v.angle:0;
+ const frame=Math.floor(t*(v.phase==="breath"?9:rank===1?16:12))%6;
+ const cv=dragonFrame(frame,attack,rank,evolved),size=cv.width;
+ const a=screenAngle(angle);
+ if(evolved&&Number.isFinite(v.targetX)&&Number.isFinite(v.targetY)){
+  const tx=X(v.targetX),ty=Y(v.targetY),r=Math.max(0,v.radius||0),p=clamp(v.progress||0,0,1);
+  if(r>0&&(v.phase==="outbound"||v.phase==="breath")){
+   // Exact impact footprint: the ring is an advance warning; later the
+   // same disc fills with low coals and flame tongues as actual breath runs.
+   c.save();c.globalAlpha=v.phase==="outbound"?.36:.74;
+   weaponEllipse(tx,ty,r,r*.72,"#d28a55",1.3);
+   c.globalAlpha=v.phase==="outbound"?.08:.18;
+   weaponEllipse(tx,ty,r,r*.72,"#b35736",1,true);c.restore();
+   if(v.phase==="breath"){
+    c.save();
+    const count=window.gameSettings?.graphics==="low"?8:16;
+    for(let i=0;i<count;i++){
+     const th=i*2.39996323,rr=r*.90*Math.sqrt((i+.5)/count);
+     const fx=tx+Math.cos(th)*rr,fy=ty+Math.sin(th)*rr*.72;
+     const born=(i%7)/12,life=clamp((p-born)*4,0,1),h=(4+12*Math.sin(Math.PI*life))*Math.sin(life*Math.PI*.85);
+     if(life<=0)continue;
+     c.globalAlpha=.72*(1-p*.4);
+     weaponPolygon(c,"#a44730",fx-3,fy,fx+3,fy,fx+2,fy-h*.6,fx-1,fy-h,fx-2,fy-h*.45);
+     weaponPolygon(c,"#ed9a50",fx-1,fy-1,fx+2,fy-1,fx,fy-h*.66);
+     if(h>7)rect(fx,fy-h-2,1,1,"#eec8a0");
+    }
+    c.restore();
+   }
+  }
+  if(v.phase==="breath"){
+   // Direction and origin follow actual flight; sweeping jet fans out
+   // toward the real locked impact center, never a cosmetic extra attack.
+   const mx=x+Math.cos(a)*size*.38,my=y+Math.sin(a)*size*.38;
+   const theta=Math.atan2(ty-my,tx-mx),spread=Math.min(19,r*.36);
+   const length=Math.hypot(tx-mx,ty-my),edge=spread*(.7+.3*Math.sin(p*7));
+   c.save();c.translate(mx,my);c.rotate(theta);
+   c.globalAlpha=.78;
+   // Ragged, overlapping tongues rather than a straight energy beam.
+   // Widening and turbulence are deterministic and follow sweep progress.
+   for(let j=0;j<7;j++){
+    const u=j/7,z=length*u,end=length*Math.min(1.05,u+.36);
+    const w=2+edge*(u*.75+.18),bend=Math.sin(p*15+j*2.7)*w*.45;
+    weaponPolygon(c,"#753427",z,bend-w*.65,(z+end)*.5,bend-w,end,bend-w*.3,end+2,bend+w*.3,(z+end)*.5,bend+w,z,bend+w*.4);
+    weaponPolygon(c,"#cb5831",z,bend-w*.35,(z+end)*.5,bend-w*.75,end,bend,end-4,bend+w*.5,(z+end)*.5,bend+w*.42);
+    weaponPolygon(c,"#ffb05d",z+1,bend-w*.22,(z+end)*.5,bend-w*.47,end-3,bend,(z+end)*.5,bend+w*.30);
+    if(j<4){weaponPolygon(c,"#ffdfa1",z+1,bend-.5,(z+end)*.5,bend-w*.21,end-7,bend,(z+end)*.5,bend+w*.18);}
+   }
+   c.restore();glow(tx,ty,Math.min(42,r*.7),"#bd6037");
+  }
+ }
+ // The ground shadow stays at the simulated position while altitude rises.
+ weaponEllipse(x,gy,Math.max(3,size*.29),Math.max(1.5,size*.105),"#0d0b12a6",1,true);
  c.save();c.imageSmoothingEnabled=false;
- // A tiny moving shadow below the flying companion is separate from the
- // projectile-aligned mouth position.
- weaponEllipse(x,y+11,8,3,"#090d166b",1,true);
- c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*1.3));
- c.rotate(screenAngle(a));c.drawImage(cv,-12,-12,24,24);
- if(attack){circle(11,0,2,"#f0aef2");}
- c.restore();
- if(attack)glow(x,y,17,"#b779e8");
+ c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*.65));
+ c.rotate(a);c.drawImage(cv,-size/2,-size/2,size,size);c.restore();
+ if(attack&&!evolved)glow(x+Math.cos(a)*size*.36,y+Math.sin(a)*size*.36,Math.max(7,size*.53),"#b36a3c");
 }
 
 function drawPoisonPool(pool){
@@ -703,11 +786,11 @@ function drawWeaponProjectile(b){
   weaponPolygon(c,"#8be2f1",-7,-3,1,-6,9,-2,3,1,2,6,-5,3);
   weaponPolygon(c,"#e0fcff",1,-6,9,-2,3,1,-1,-2);line(3,1,2,6,"#d1f6ff");
  }else if(kind==="dragon"){
-  col=evo?"#ec6c99":"#b978e5";light=evo?28:19;if(evo){line(-27,-3,0,-3,"#e67daa",2.3);line(-24,4,0,4,"#b45fcb",2.3);}
+  col=evo?"#ef9355":"#c87946";light=evo?28:19;if(evo){line(-27,-3,0,-3,"#e67daa",2.3);line(-24,4,0,4,"#b45fcb",2.3);}
   for(let i=0;i<4;i++)circle(-6-i*5,Math.sin(anim*13+i)*2,2.1+i*.7,"#61476788");
-  weaponPolygon(c,"#563454",-12,-3,1,-5,7,0,1,5,-10,3,-4,0);
-  weaponPolygon(c,"#b376db",-8,-2,1,-4,6,0,1,4,-8,2,-2,0);
-  weaponPolygon(c,"#f7c7ec",-2,-1,5,0,-2,1,0,0);
+  weaponPolygon(c,"#763f2b",-12,-3,1,-5,7,0,1,5,-10,3,-4,0);
+  weaponPolygon(c,"#d48043",-8,-2,1,-4,6,0,1,4,-8,2,-2,0);
+  weaponPolygon(c,"#fff0be",-2,-1,5,0,-2,1,0,0);
  }else if(kind==="raven"){
   col=evo?"#c2afc6":"#88828e";light=0;const flap=Math.sin(anim*20+b.x*.07)*5;
   weaponPolygon(c,"#25242e",9,0,2,-3,-9,-3-flap,-14,-8-flap,-10,0,-12,7+flap,-4,4+flap,2,3);
@@ -992,9 +1075,8 @@ for(const b of enemyShots){
   circle(0,0,6,"#e17b43");circle(0,0,3,"#ffe0a0");c.restore();glow(x,y,19,"#ed8848");
  }
 }
-if(p.dragon){
- const a=time*1.8,wx=p.x+Math.cos(a)*35,wy=p.y+Math.sin(a)*25;
- drawDragonSprite(X(wx),Y(wy)-12,time);
+if(p.dragon&&typeof DragonCompanion!=="undefined"){
+ const view=DragonCompanion.view();if(view)drawDragonSprite(view,time);
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();

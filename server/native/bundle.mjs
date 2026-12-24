@@ -7,7 +7,7 @@ const src=fs.readFileSync(path.join(srcRoot,'src/coop-native-engine.js'),'utf8')
 const opener='})(typeof globalThis==="object"?globalThis:this,function(G){';
 if(!src.includes(opener)||!src.trimEnd().endsWith('});'))throw Error('native engine source changed');
 const engine='const A=(function(G){'+src.split(opener)[1].trimEnd().slice(0,-3)+'})(LocationGeometry);\n';
-const specs=['coop-native.html','src/coop-native.css','src/coop-native-ui.js','src/coop-native-engine.js','src/coop-native-render-globals.js','src/events.js','src/location-geometry.js','src/location-visuals.js','src/map-enemy-visuals.js','src/guardian-visuals.js','src/weather.js','src/visual-polish.js','src/light-atlas.js','src/renderer.js','graphics.js','terrain.js','src/coop-native-visuals.js'];
+const specs=['coop-native.html','src/coop-native.css','src/coop-native-ui.js','src/coop-native-rtc.js','src/coop-native-engine.js','src/coop-native-render-globals.js','src/events.js','src/location-geometry.js','src/location-visuals.js','src/map-enemy-visuals.js','src/guardian-visuals.js','src/weather.js','src/visual-polish.js','src/light-atlas.js','src/renderer.js','graphics.js','terrain.js','src/coop-native-visuals.js'];
 const mime=f=>f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".css")?"text/css; charset=utf-8":"text/javascript; charset=utf-8";
 const assets=Object.fromEntries(specs.map(f=>['/'+f,[mime(f),fs.readFileSync(path.join(srcRoot,f),'utf8')]]));
 const logic=fs.readFileSync(new URL('./logic.mjs',import.meta.url),'utf8');

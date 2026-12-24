@@ -15,7 +15,7 @@ window.GrimbornCoopVisuals=(()=>{
  const caches=new WeakMap();
  function canvasState(canvas){
   let s=caches.get(canvas);
-  if(!s){s={camera:null,poses:[{},{}],enemies:new Map(),corpses:[],lastTick:-1,map:-1,dark:document.createElement("canvas"),lastZoom:0};caches.set(canvas,s);}
+  if(!s){s={camera:null,poses:[{},{}],enemies:new Map(),corpses:[],lastTick:-1,map:-1,dark:document.createElement("canvas"),background:document.createElement("canvas"),lastZoom:0,bgBuilds:0,backingResizes:0,frames:0,ms:0};caches.set(canvas,s);}
   return s;
  }
  function snapshotEnemy(s,e,worldTick){
@@ -77,8 +77,8 @@ window.GrimbornCoopVisuals=(()=>{
  }
  function drawEnemy(cache,e,world,mapId){
   const x=X(e.x),y=Y(e.y);if(!visible(x,y,e.big?160:65))return;
-  const native=snapshotEnemy(cache,e,world.tick);
-  p={...world.host,x:cache.camera.x,y:cache.camera.y};
+  const native=cache.enemies.get(e.id??`${e.type}:${e.x}:${e.y}`)||e;
+  p.x=cache.camera.x;p.y=cache.camera.y;
   const isFinal=!!(e.finalGuardian||e.guardianId);
   if(native.warn>0&&native.specialZones?.length)bossSpecialShape(native,.8);
   else if(native.specialActive>0&&native.specialZones?.length)bossSpecialShape(native,.85,true);
@@ -105,7 +105,7 @@ window.GrimbornCoopVisuals=(()=>{
   else if(e.hp<e.max)bar(x,y-43,e.hp,e.max,22,"#cc6055");
  }
  function drawHero(cache,h,i,role,world){
-  const x=X(h.x),y=Y(h.y);hero=cap(h.hero|0,0,9);
+  const x=X(h.x),y=Y(h.y);if(!visible(x,y,74))return;hero=cap(h.hero|0,0,9);
   const local=(role==="guest"?i===1:i===0);
   if(h.hp<=0){
    const sprite=GraphicsPacks.heroSprite(hero,0,0,-1);
@@ -119,10 +119,9 @@ window.GrimbornCoopVisuals=(()=>{
   c.save();c.globalAlpha=1;c.strokeStyle=local?"#f1d596":"#a0b7dc";c.globalAlpha=.9;c.lineWidth=1.5;
   c.beginPath();c.ellipse(x,y+3,17,7,0,0,Math.PI*2);c.stroke();c.restore();
   GraphicsPacks.actor(x,y,-1,colors[hero],1);
-  glow(x,y-12,local?69:58,local?"#d4b77a":"#9dadd5");
+
   if(h.inv>0){c.save();c.strokeStyle="#d8cda8";c.globalAlpha=.65;c.beginPath();c.ellipse(x,y-8,20,16,0,0,Math.PI*2);c.stroke();c.restore();}
-  bar(x,y-45,h.hp,h.max,30,local?"#bba46d":"#9fa9d8");
-  label(x,y-50,local?"ВЫ":"СОЮЗНИК",local?"#ffe3a2":"#d7e3ff",9);
+
  }
  function drawTether(world,opts){
   const a=world.host,b=world.guest,max=num(opts.tether,num(world.tether,300)),delta=dist(a,b);
@@ -130,50 +129,12 @@ window.GrimbornCoopVisuals=(()=>{
   c.save();c.strokeStyle="#d8bc87";c.lineWidth=1;c.globalAlpha=cap((delta/max-.72)*1.5,.15,.65);c.setLineDash([3,5]);c.beginPath();c.moveTo(X(a.x),Y(a.y)+5);c.lineTo(X(b.x),Y(b.y)+5);c.stroke();c.restore();
   label((X(a.x)+X(b.x))/2,(Y(a.y)+Y(b.y))/2+18,"ДЕРЖИТЕСЬ ВМЕСТЕ","#d8bc87",8);
  }
- function draw(canvas,w,role="host",opts={}){
-  if(!canvas||!w?.host||!w?.guest)return false;
-  const cache=canvasState(canvas),bounds=canvas.getBoundingClientRect?.(),cssW=Math.max(150,num(opts.width,bounds?.width||canvas.width||390)),cssH=Math.max(120,num(opts.height,bounds?.height||canvas.height||420));
-  // Original game pixels are large at close range. At maximum co-op
-  // spacing zoom out just enough to keep both heroes and their health visible.
-  const dx=Math.abs(w.host.x-w.guest.x),dy=Math.abs(w.host.y-w.guest.y)*.72;
-  const zoom=cap(Math.min(2,cssW/Math.max(200,dx+104),cssH/Math.max(160,dy+132)),.70,2);
-  const logicalW=Math.max(160,Math.ceil(cssW/zoom)),logicalH=Math.max(130,Math.ceil(cssH/zoom));
-  const renderKey=`${w.tick}:${w.map}:${role}:${logicalW}:${logicalH}:${opts.graphics||"medium"}`;
-  if(cache.renderKey===renderKey)return true;cache.renderKey=renderKey;
-  if(canvas.width!==logicalW||canvas.height!==logicalH){canvas.width=logicalW;canvas.height=logicalH;}
-  W=logicalW;H=logicalH;c=canvas.getContext("2d");if(!c)return false;
-  if(cache.dark.width!==W||cache.dark.height!==H){cache.dark.width=W;cache.dark.height=H;}
-  dark=cache.dark;d=dark.getContext("2d");
-  c.imageSmoothingEnabled=false;canvas.style&&(canvas.style.imageRendering="pixelated");
-  map=w.map===1?1:0;time=num(w.tick)/30;
-  // Animation time is synchronized with authoritative ticks (no timer or RNG).
-  anim=time;state="play";lights.length=0;
-  if(cache.map!==map||w.tick<cache.lastTick){cache.map=map;cache.enemies.clear();cache.poses=[{},{}];cache.corpses=[];cache.camera=null;WeatherState.reset(map,0x743ab1+map);}
-  const mx=(w.host.x+w.guest.x)/2,my=(w.host.y+w.guest.y)/2;
-  cache.camera={x:mx,y:my};p={x:mx,y:my,hp:1,max:1};
-  window.gameSettings.graphics=opts.graphics||"medium";
-  // Exact original terrain chunks and landmark footprints.
-  world();VisualPolish.ground();
-  for(const h of w.hazards||[])hazard(h);
-  for(const g of w.gems||[]){if(!g.used)VisualPolish.gem(g,X(g.x),Y(g.y));}
-  drawTether(w,opts);
-  // Remember disappearance of dead enemies only when consecutive snapshots
-  // arrive. No fake damage, XP or kill simulation client-side.
-  const incomingEnemies=new Set();
-  for(const e of w.enemies||[]){if(e.dead||e.hp<=0)continue;const key=e.id??`${e.type}:${e.x}:${e.y}`;incomingEnemies.add(key);snapshotEnemy(cache,e,w.tick);}
-  if(w.tick!==cache.lastTick){
-   for(const [key,e] of cache.enemies)if(!incomingEnemies.has(key)){if(visible(X(e.x),Y(e.y),60))cache.corpses.push({...e,born:anim});cache.enemies.delete(key);}
-  }
-  cache.corpses=cache.corpses.filter(e=>anim-e.born<.55).slice(-20);
-  for(const e of cache.corpses){const x=X(e.x),y=Y(e.y),age=anim-e.born;if(!visible(x,y,50))continue;
-   c.save();c.globalAlpha=cap(1-age/.55,0,.8);c.fillStyle="#542b32";c.beginPath();c.ellipse(x,y,10+age*7,4+age*2,0,0,Math.PI*2);c.fill();if(e.type<7){const sprite=GraphicsPacks.deathSprite(e.type,!!e.big,e.phase||1);if(sprite)c.drawImage(sprite,x-13,y-17,26,22);}else if((e.type>=13&&e.type<=18)||e.type===20){drawCaveCreature({...e,attackAnim:0},x,y+.6*age,cap(1-age/.55,0,.8),true);}else if(e.type===8||e.type===9){drawMapCreature({...e,attackAnim:0},x,y,false,cap(1-age/.55,0,.8),true);}c.restore();
-  }
-  const actors=[...(w.enemies||[]).filter(e=>!e.dead&&e.hp>0).map(e=>({e,y:e.y})),{h:w.host,i:0,y:w.host.y},{h:w.guest,i:1,y:w.guest.y}].sort((a,b)=>a.y-b.y);
-  for(const a of actors){if(a.e)drawEnemy(cache,a.e,w,map);else drawHero(cache,a.h,a.i,role,w);}
-  p={...w.host,x:mx,y:my};
-  // Original projectile branches, including original bat/arrow/hex/dual
-  // caster silhouettes and actual directions (the server supplies path).
-  for(const b of w.shots||[]){if(!visible(X(b.x),Y(b.y),70))continue;
+ // Cache original weapon draw branches as small canonical canvases. Motion,
+ // collision and shot heading remain the server's; only expensive repeated
+ // native path construction is eliminated. Web shots retain their full native
+ // origin trail instead of a stamped projectile.
+ const shotArt=new Map();
+ function paintProjectile(b){
    if(b.owner===-1){
     const x=X(b.x),y=Y(b.y)-10;c.save();c.translate(x,y);c.rotate(Math.atan2(num(b.vy)*.72,num(b.vx,1)));
     if(b.kind==="enemy-arrow"){
@@ -188,12 +149,139 @@ window.GrimbornCoopVisuals=(()=>{
     }
    }else drawWeaponProjectile({...b,kind:b.kind||"magic",vx:num(b.vx,1),vy:num(b.vy)});
   }
+ function cachedProjectile(b){
+  if(b.kind==="leinadWeb"){paintProjectile(b);return;}
+  const phase=Math.floor(time*8)%2;
+  const variation=b.kind==="ashasArc"?num(b.hand,1)<0?-1:1:0;
+  const key=`${b.owner===-1?"enemy":"hero"}:${b.kind||"magic"}:${+!!b.evolution}:${b.castKind||""}:${variation}:${phase}`;
+  let sprite=shotArt.get(key);
+  if(!sprite){
+   sprite=document.createElement("canvas");sprite.width=sprite.height=96;
+   const oldC=c,oldW=W,oldH=H,oldP=p,oldAnim=anim;
+   c=sprite.getContext("2d");W=H=96;p={x:0,y:0};anim=phase*.095;c.imageSmoothingEnabled=false;
+   paintProjectile({...b,x:0,y:0,vx:1,vy:0,originX:0,originY:0});
+   c=oldC;W=oldW;H=oldH;p=oldP;anim=oldAnim;
+   shotArt.set(key,sprite);if(shotArt.size>64)shotArt.delete(shotArt.keys().next().value);
+  }
+  const x=X(b.x),y=Y(b.y)-(b.owner===-1?10:12);
+  c.save();c.translate(x,y);
+  if(b.kind!=="bat")c.rotate(Math.atan2(num(b.vy)*.72,num(b.vx,1)));
+  c.drawImage(sprite,-48,-(b.owner===-1?38:36));c.restore();
+ }
+ // The original campaign uses half CSS resolution on phones, one third
+ // on desktop. Keep the same world units per pixel regardless of distance.
+ // The camera follows your hero and the partner indicator handles offscreen
+ // movement instead of drawing an ever larger scene.
+ // Native terrain, sprites and geometry are drawn exactly once into a
+ // sliding local cache. Preserve static light sources for the normal dynamic
+ // light pass; no opaque dirt tint or omitted map structures.
+ function background(cache,x,y,quality){
+  const margin=48,bg=cache.background;
+  if(cache.bgMap!==map||cache.bgQuality!==quality||cache.bgW!==W||cache.bgH!==H||Math.abs(x-cache.bgX)>margin-3||Math.abs((y-cache.bgY)*.72)>margin-3){
+   const oldC=c,oldW=W,oldH=H,oldP=p,oldParticles=window.gameSettings.particles,oldLights=lights;
+   bg.width=W+margin*2;bg.height=H+margin*2;
+   W=bg.width;H=bg.height;c=bg.getContext("2d");c.imageSmoothingEnabled=false;p={x,y,hp:1,max:1};lights=[];
+   window.gameSettings.particles=false;
+   world();
+   cache.bgLights=lights.map(l=>({...l,x:l.x-W/2+x,y:(l.y-H/2)/.72+y}));
+   c=oldC;W=oldW;H=oldH;p=oldP;lights=oldLights;window.gameSettings.particles=oldParticles;
+   cache.bgMap=map;cache.bgQuality=quality;cache.bgW=W;cache.bgH=H;cache.bgX=x;cache.bgY=y;cache.bgBuilds++;
+  }
+  c.drawImage(bg,Math.round(margin+x-cache.bgX),Math.round(margin+(y-cache.bgY)*.72),W,H,0,0,W,H);
+  for(const l of cache.bgLights||[])glow(X(l.x),Y(l.y),l.r,l.color);
+ }
+ // The original light atlas masks are smoothly filtered; compose them
+ // at half the already-native pixel size then scale the soft mask up. Same
+ // ambient/tint and radius, fewer alpha pixels. Colored accents remain
+ // full resolution and no hard-edged or flat darkness overlays are added.
+ function nativeLighting(){
+  const dw=Math.ceil(W/2),dh=Math.ceil(H/2);
+  if(dark.width!==dw||dark.height!==dh){dark.width=dw;dark.height=dh;d=dark.getContext("2d");}
+  d.setTransform(dw/W,0,0,dh/H,0,0);
+  d.globalCompositeOperation="source-over";d.clearRect(0,0,W,H);
+  const sky=VisualPolish.ambient(WeatherState.ambient(time,map));
+  d.fillStyle="rgba("+sky.r+","+sky.g+","+sky.b+","+sky.a+")";d.fillRect(0,0,W,H);
+  d.globalCompositeOperation="destination-out";d.imageSmoothingEnabled=true;
+  for(const l of lights)LightAtlas.draw(d,l,true);
+  c.imageSmoothingEnabled=true;c.drawImage(dark,0,0,W,H);
+  c.globalCompositeOperation="lighter";
+  for(const l of lights)LightAtlas.draw(c,l,false);
+  c.globalCompositeOperation="source-over";c.imageSmoothingEnabled=false;
+ }
+ function drawPartner(world,role){
+  const me=role==="guest"?world.guest:world.host,mate=role==="guest"?world.host:world.guest;
+  const x=X(mate.x),y=Y(mate.y)-12,margin=16;
+  if(x>=margin&&x<=W-margin&&y>=margin&&y<=H-margin)return;
+  const dx=x-W/2,dy=y-H/2,scale=Math.min((W/2-margin)/Math.max(1,Math.abs(dx)),(H/2-margin)/Math.max(1,Math.abs(dy)));
+  const px=W/2+dx*scale,py=H/2+dy*scale,a=Math.atan2(dy,dx);
+  c.save();c.translate(px,py);c.rotate(a);c.fillStyle="#a9bedb";c.strokeStyle="#202030";c.lineWidth=1.2;
+  c.beginPath();c.moveTo(6,0);c.lineTo(-5,-5);c.lineTo(-2,0);c.lineTo(-5,5);c.closePath();c.fill();c.stroke();c.restore();
+  label(cap(px,22,W-22),cap(py+13,11,H-5),Math.round(dist(me,mate))+" м","#d7e3ff",7);
+ }
+ function draw(canvas,w,role="host",opts={}){
+  if(!canvas||!w?.host||!w?.guest)return false;
+  const started=typeof performance!=="undefined"?performance.now():Date.now();
+  const cache=canvasState(canvas),bounds=canvas.getBoundingClientRect?.(),cssW=Math.max(150,num(opts.width,bounds?.width||canvas.width||390)),cssH=Math.max(120,num(opts.height,bounds?.height||canvas.height||420));
+  const quality=opts.graphics||"medium",fast=quality!=="high";
+  const scale=Math.min(cssW,cssH)<600?2:3;
+  const bw=Math.ceil(cssW/scale),bh=Math.ceil(cssH/scale);
+  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;cache.backingResizes++;}
+  W=bw;H=bh;cache.lastZoom=scale;c=canvas.getContext("2d");if(!c)return false;
+  c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;canvas.style&&(canvas.style.imageRendering="pixelated");
+  dark=cache.dark;d=dark.getContext("2d");
+  map=w.map===1?1:0;time=num(w.tick)/30;anim=num(w.renderTime,time);state="play";lights.length=0;
+  if(cache.map!==map||w.tick<cache.lastTick){cache.map=map;cache.enemies.clear();cache.poses=[{},{}];cache.corpses=[];cache.camera=null;cache.bgKey=null;WeatherState.reset(map,0x743ab1+map);}
+  const me=role==="guest"?w.guest:w.host,mate=role==="guest"?w.host:w.guest;
+  const mx=me.x,my=me.y;
+  cache.camera={x:mx,y:my};p={x:mx,y:my,hp:1,max:1};
+  window.gameSettings.graphics=quality;
+  window.gameSettings.lighting=true;window.gameSettings.particles=quality!=="low";
+  // Exact original solo light, plus a partner's light only when nearby.
+  background(cache,mx,my,quality);
+  if(window.gameSettings.particles!==false){
+   const count=quality==="medium"?12:22;
+   for(let i=0;i<count;i++){
+    const x=(hash(i,19)*W+Math.sin(anim*.6+i)*12+W)%W,y=((hash(i,51)*H-anim*(3+i%6))%H+H)%H;
+    c.save();c.globalAlpha=.12+Math.abs(Math.sin(anim*1.4+i))*.25;
+    rect(x,y,map===1?2:1,1,map===1?"#8099a1":i%3===0?"#b0946d":"#84937e");c.restore();
+   }
+  }
+  VisualPolish.ground();
+  glow(W/2,H/2-10,95,"#ffdda5");
+  glow(X(mate.x),Y(mate.y)-10,95,"#ffdda5");
+  WeatherState.draw(time,map,"ground");
+  for(const h of w.hazards||[])hazard(h);
+  for(const g of w.gems||[]){if(!g.used)VisualPolish.gem(g,X(g.x),Y(g.y));}
+  drawTether(w,opts);
+  // Remember disappearance of dead enemies only when consecutive snapshots
+  // arrive. No fake damage, XP or kill simulation client-side.
+  const incomingEnemies=new Set();
+  for(const e of w.enemies||[]){if(e.dead||e.hp<=0)continue;const key=e.id??`${e.type}:${e.x}:${e.y}`;incomingEnemies.add(key);snapshotEnemy(cache,e,w.tick);}
+  if(w.tick!==cache.lastTick){
+   for(const [key,e] of cache.enemies)if(!incomingEnemies.has(key)){if(visible(X(e.x),Y(e.y),60))cache.corpses.push({...e,born:anim});cache.enemies.delete(key);}
+  }
+  cache.corpses=cache.corpses.filter(e=>anim-e.born<.55).slice(-20);
+  for(const e of cache.corpses){const x=X(e.x),y=Y(e.y),age=anim-e.born;if(!visible(x,y,50))continue;
+   c.save();c.globalAlpha=cap(1-age/.55,0,.8);c.fillStyle="#542b32";c.beginPath();c.ellipse(x,y,10+age*7,4+age*2,0,0,Math.PI*2);c.fill();if(e.type<7){const sprite=GraphicsPacks.deathSprite(e.type,!!e.big,e.phase||1);if(sprite)c.drawImage(sprite,x-13,y-17,26,22);}else if((e.type>=13&&e.type<=18)||e.type===20){drawCaveCreature({...e,attackAnim:0},x,y+.6*age,cap(1-age/.55,0,.8),true);}else if(e.type===8||e.type===9){drawMapCreature({...e,attackAnim:0},x,y,false,cap(1-age/.55,0,.8),true);}c.restore();
+  }
+  const actors=[...(w.enemies||[]).filter(e=>!e.dead&&e.hp>0&&visible(X(e.x),Y(e.y),e.big?160:65)).map(e=>({e,y:e.y})),{h:w.host,i:0,y:w.host.y},{h:w.guest,i:1,y:w.guest.y}].sort((a,b)=>a.y-b.y);
+  for(const a of actors){if(a.e)drawEnemy(cache,a.e,w,map);else drawHero(cache,a.h,a.i,role,w);}
+  p={...w.host,x:mx,y:my};
+  // Actual native sprite/weapon imagery with bounded cached paths on mobile.
+  for(const b of w.shots||[]){if(!visible(X(b.x),Y(b.y),70))continue;if(fast)cachedProjectile(b);else paintProjectile(b);}
   // Original light atlas, the same reusable textures as SOLO.
-  if(d&&window.gameSettings.lighting!==false){glow(W/2,H/2,Math.max(W,H)*.38,map===0?"#746f54":"#546d78");lighting();}
-  WeatherState.draw(time,map,"air");
+  nativeLighting();
+  if(quality!=="low")WeatherState.draw(time,map,"air");
+  for(const [h,i] of [[w.host,0],[w.guest,1]]){
+   const local=role==="guest"?i===1:i===0,x=X(h.x),y=Y(h.y);
+   if(h.hp<=0||!visible(x,y,25))continue;
+   bar(x,y-45,h.hp,h.max,30,local?"#bba46d":"#9fa9d8");
+   label(x,y-50,local?"ВЫ":"СОЮЗНИК",local?"#ffe3a2":"#d7e3ff",9);
+  }
+  drawPartner(w,role);
   // HUD elements drawn over dim lighting for phone readability.
-  cache.lastTick=w.tick;return true;
+  cache.lastTick=w.tick;cache.frames++;cache.ms= (typeof performance!=="undefined"?performance.now():Date.now())-started;return true;
  }
  function heroIcon(canvas,id){if(!canvas||!Number.isInteger(id)||id<0||id>9)return false;const ctx=canvas.getContext("2d");if(!ctx)return false;const sprite=GraphicsPacks.heroSprite(id,0,0,-1),size=Math.round(Math.min(canvas.width,canvas.height)*.91);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,Math.round((canvas.width-size)/2),Math.round((canvas.height-size)/2),size,size);return true;}
- return Object.freeze({draw,heroIcon,reset(canvas){caches.delete(canvas);},heroNames:names,heroColors:colors});
+ return Object.freeze({draw,heroIcon,reset(canvas){caches.delete(canvas);},stats(canvas){const q=caches.get(canvas);return q?{frames:q.frames,ms:q.ms,backgroundBuilds:q.bgBuilds,backingResizes:q.backingResizes,pixels:canvas.width*canvas.height,zoom:q.lastZoom}:null;},heroNames:names,heroColors:colors});
 })();
