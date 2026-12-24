@@ -27,10 +27,10 @@ function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 // Production Gothic forest plate. Keep it separate from other biomes; loading
 // is asynchronous, and the original renderer remains an immediate fallback.
-const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null};
+const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null};
 window.ForestBitmapArt=forestArt;
 if(typeof Image==="function"){
- for(const name of ["ground","props","props-depth","ground-depth"]){
+ for(const name of ["ground","props","props-depth","ground-depth","bridge-ew"]){
   const img=new Image();
   img.onload=()=>{forestArt[name]=img;if(name.startsWith("ground"))window.clearTerrainCache?.();};
   img.src="assets/realforest/"+name+".webp";

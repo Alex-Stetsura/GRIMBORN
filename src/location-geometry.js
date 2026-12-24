@@ -20,6 +20,10 @@ const LocationGeometry=(()=>{
    add("tree",213,245+j,38,34);add("tree",558,234-j,40,36);
    add("tree",248+j,544,42,38);add("tree",565,561+j,36,32);
    add("fallenLog",492,390+j,68,24);
+   // Rails run horizontally along the deck's north/south edges and extend
+   // onto firm banks. The bridge keeps its full 130-unit clear opening.
+   add("bridgeRail",333+j,325,134,10);
+   add("bridgeRail",333+j,465,134,10);
   }else if(mapId===1){
    // Speleothem curtains make an organic corridor within an open chamber.
    // The pass is genuinely open, wide enough for a full boss footprint.

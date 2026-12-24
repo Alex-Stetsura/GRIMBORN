@@ -82,12 +82,20 @@ const LocationVisuals=(()=>{
    if(abyss){rect(0,0,w,h,dark);for(let j=0;j<Math.ceil(w/17);j++)block(j*17,1,Math.min(16,w-j*17),h-2,rn(j,3));
     line([[1,2],[w-1,2]],lite,2);line([[1,h-2],[w-1,h-2]],accent,1.3);
    }else{
+    if(kind==="bridge"){
+     rect(0,0,w,h,wood[4]);
+     for(let j=0;j<Math.ceil(w/8);j++){const xx=j*8;board(xx,0,Math.min(7.5,w-xx),h,rn(j,7));}
+     for(const yy of [-4,h]){
+      line([[0,yy],[w,yy]],wood[4],5);line([[0,yy-2],[w,yy-2]],wood[2],2);
+      for(const xx of [2,w-2])bevel(xx-2,yy-5,4,8,wood[1],wood[3]);
+     }
+    }else{
     rect(-3,0,w+6,h,wood[4]);
     for(let j=0;j<Math.ceil(h/7);j++){const v=j*7;board(-1,v,w+2,Math.min(6.6,h-v),rn(j,7));
      rect(1,v+2,1.2,1.2,wood[3]);rect(w-3,v+2,1.2,1.2,wood[3]);
     }
     for(const v of [3,h-4]){line([[-5,v+1],[w+4,v+1]],wood[4],3.7);line([[-5,v],[w+4,v]],wood[2],2);
-     for(const x of [-1,w*.5,w+1]){bevel(x-2,v-5,4,8,wood[1],wood[3]);rect(x-1,v-5,2,1.5,wood[3]);}}
+     for(const x of [-1,w*.5,w+1]){bevel(x-2,v-5,4,8,wood[1],wood[3]);rect(x-1,v-5,2,1.5,wood[3]);}}}
    }
   }else if(kind==="tree"||kind==="deadRoot"){
    shadow();const tx=cx,fy=h-4,baseY=fy;
@@ -298,10 +306,33 @@ const LocationVisuals=(()=>{
  // The bitmap plate uses pre-cropped fixed cells (256x256), preserving the
  // collision footprint and grounding tree trunks on the original positions.
  function forestBitmap(o,x,y,w,h){
-  const img=window.ForestBitmapArt?.props;if(!img||!img.width||o.map!==0)return false;
+  if(o.map!==0)return false;const img=window.ForestBitmapArt?.props;
   const s=256;
+  // River runs north/south. A single real east-west deck now spans X,
+  // with the north/south handrails placed against the solid adjacent stream.
+  // Never draw rails over the open east and west approaches.
+  const horizontal=window.ForestBitmapArt?.["bridge-ew"];
+  if(o.kind==="bridge"){
+   if(!horizontal?.width){
+    // Immediate correctly oriented deck; no old vertical sprite.
+    c.save();c.fillStyle="#40342c";c.fillRect(x-40,y,w+80,h);
+    for(let i=0;i<w+80;i+=7){c.fillStyle=i%14===0?"#625344":"#54473a";c.fillRect(x-40+i,y,6,h);}
+    for(const yy of [y-4,y+h]){c.fillStyle="#302c2a";c.fillRect(x-40,yy,w+80,5);c.fillStyle="#7b6e59";c.fillRect(x-40,yy,w+80,1);}
+    c.restore();return true;
+   }
+   c.save();c.imageSmoothingEnabled=true;
+   // Map the open plank part exactly onto the collision opening. Both
+   // opaque handrail strips sit on the adjacent north/south stream cells.
+   const sw=horizontal.width,sh=horizontal.height,top=Math.round(sh*.28),bottom=Math.round(sh*.64);
+   const left=x-40,width=w+80;
+   c.drawImage(horizontal,0,top,sw,bottom-top,left,y,width,h);
+   c.drawImage(horizontal,0,0,sw,top,left,y-14,width,14);
+   c.drawImage(horizontal,0,bottom,sw,sh-bottom,left,y+h,width,15);
+   c.restore();return true;
+  }
+  if(!img?.width)return false;
   const depth=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-depth"]:null;
-  if(depth?.width&&["tree","fallenLog","bridge"].includes(o.kind)){
+  if(depth?.width&&["tree","fallenLog"].includes(o.kind)){
    const src=o.kind==="tree"?o.variant%2:o.kind==="fallenLog"?2:4;
    const sw=o.kind==="tree"?w*2.7:o.kind==="fallenLog"?w+12:w+13;
    const sh=o.kind==="tree"?w*2.8:o.kind==="fallenLog"?w*.82:h+9;
@@ -336,6 +367,7 @@ const LocationVisuals=(()=>{
   return false;
  }
  function draw(o){
+  if(o.kind==="bridgeRail")return; // represented by the bridge bitmap itself
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
   if(forestBitmap(o,x,y,w,h))return;
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
@@ -356,7 +388,8 @@ const LocationVisuals=(()=>{
   const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
   // Foot-depth sorting avoids a high object covering a nearer bridge edge.
   visible.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
-  for(const o of visible){if(isDepth()&&tall.has(o.kind)){castShadow(o);foreground.push(o);}else draw(o);}
+  if(map===0)for(const o of visible)if(o.kind==="stream")draw(o);
+  for(const o of visible){if(map===0&&o.kind==="stream")continue;if(isDepth()&&tall.has(o.kind)){castShadow(o);foreground.push(o);}else draw(o);}
  }
  return Object.freeze({world,draw,drawUntil,finish,isDepth,cacheSize:()=>atlas.size,clearCache:()=>atlas.clear()});
 })();
