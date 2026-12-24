@@ -162,14 +162,14 @@ async function route(req,env){
   const row=await byToken(db,h,Date.now());return row?response(409,{error:"Повторите сетевой запрос."}):fail(401,"Комната закрыта.");
  }
  if(p==="/api/room/campaign"){
-  if(!exact(b,["version","seq","input","frame"])||b.version!==VERSION||!Number.isSafeInteger(b.seq)||b.seq<0||b.seq>0x7fffffff)return fail(400,"Некорректный пакет.");
+  if(!(exact(b,["version","seq","input","frame"])||exact(b,["version","seq","input","frame","after"])&&Number.isSafeInteger(b.after)&&b.after>=-1)||b.version!==VERSION||!Number.isSafeInteger(b.seq)||b.seq<0||b.seq>0x7fffffff)return fail(400,"Некорректный пакет.");
   let row=await byToken(db,h,Date.now());if(!row)return fail(401,"Комната закрыта.");
   let r=JSON.parse(row.data),isHost=row.host_token===h,me=isHost?r.host:r.guest;
   if(!r.campaign||transport(r)==="direct")return fail(409,"Другой режим комнаты.");
   const clock=Date.now();
   // Independent mailbox: the host publishes its simulation; guest can only
   // publish bounded intents. No request advances or slows any game clock.
-  if(isHost){if(b.input!==null||b.frame!==null&&!campaignFrameOk(b.frame,r.world))return fail(400,"Некорректное состояние игры.");}
+  if(isHost){if(b.input!==null||b.frame!==null&&!campaignFrameOk(globalThis.CoopStream.unpack(b.frame),r.world))return fail(400,"Некорректное состояние игры.");}
   else if(b.frame!==null||!campaignInputOk(b.input))return fail(400,"Некорректное управление.");
   // Heartbeat uses room revision only infrequently. Frames and input don't
   // contend with one another or with negotiation for the same JSON row.
@@ -182,8 +182,12 @@ async function route(req,env){
   }else if(!isHost){
    await db.prepare("INSERT INTO native_campaign_frames(code,guest_seq,guest_input,guest_input_at) VALUES(?,?,?,?) ON CONFLICT(code) DO UPDATE SET guest_seq=excluded.guest_seq,guest_input=excluded.guest_input,guest_input_at=excluded.guest_input_at WHERE excluded.guest_seq>native_campaign_frames.guest_seq").bind(r.code,b.seq,JSON.stringify(b.input),clock).run();
   }
-  const msg=isHost?await db.prepare("SELECT guest_input,guest_input_at FROM native_campaign_frames WHERE code=?").bind(r.code).first():await db.prepare("SELECT host_frame FROM native_campaign_frames WHERE code=?").bind(r.code).first();
-  return response(200,{...state(r,clock),...(isHost?{input:msg?.guest_input&&clock-msg.guest_input_at<850?JSON.parse(msg.guest_input):null,inputAge:msg?.guest_input_at?clock-msg.guest_input_at:0}:{frame:msg?.host_frame?JSON.parse(msg.host_frame):null})});
+  const msg=isHost?await db.prepare("SELECT guest_seq,guest_input,guest_input_at FROM native_campaign_frames WHERE code=?").bind(r.code).first():await db.prepare("SELECT host_seq,host_frame FROM native_campaign_frames WHERE code=?").bind(r.code).first();
+  const meta=state(r,clock),hasAfter=Number.isSafeInteger(b.after);
+  if(isHost)return response(200,{...meta,input:msg?.guest_input&&clock-msg.guest_input_at<850?JSON.parse(msg.guest_input):null,inputAge:msg?.guest_input_at?clock-msg.guest_input_at:0,inputSeq:msg?.guest_seq??-1});
+  const fresh=msg?.host_frame&&(!hasAfter||msg.host_seq>b.after);
+  const packet=fresh?JSON.parse(msg.host_frame):null;
+  return response(200,{...meta,frame:hasAfter?packet:globalThis.CoopStream.unpack(packet),frameSeq:msg?.host_seq??-1});
  }
  if(p!=="/api/room/sync")return fail(404,"Не найдено.");
  if(!exact(b,["version","seq","input"])||b.version!==VERSION||!Number.isSafeInteger(b.seq)||b.seq<0||b.seq>0x7fffffff||!A.moveOk(b.input))return fail(400,"Некорректное управление.");

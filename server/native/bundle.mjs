@@ -13,5 +13,6 @@ for(const name of ["campaign.html","settings.js"])if(!specs.includes(name))specs
 const mime=f=>f.endsWith(".svg")?"image/svg+xml":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".css")?"text/css; charset=utf-8":"text/javascript; charset=utf-8";
 const assets=Object.fromEntries(specs.map(f=>['/'+f,[mime(f),fs.readFileSync(path.join(srcRoot,f),'utf8')]]));
 const logic=fs.readFileSync(new URL('./logic.mjs',import.meta.url),'utf8');
-fs.writeFileSync(out,geo+'\n'+engine+'const ASSETS='+JSON.stringify(assets)+';\n'+logic);
+const stream=fs.readFileSync(path.join(srcRoot,'src/coop-stream.js'),'utf8');
+fs.writeFileSync(out,geo+'\n'+engine+'\n'+stream+'\n'+'const ASSETS='+JSON.stringify(assets)+';\n'+logic);
 console.log('Native room worker',out,fs.statSync(out).size,'bytes');

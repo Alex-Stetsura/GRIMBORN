@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {pathToFileURL} from "node:url";
 import fs from "node:fs";
+import * as streamModule from "../../src/coop-stream.js";const stream=streamModule.default??globalThis.CoopStream;
 const worker=(await import(pathToFileURL(process.argv[2]||"/tmp/grimborn-campaign-worker.mjs").href)).default;
 const db=new DatabaseSync(":memory:");for(const f of ["0001_native_rooms.sql","0002_campaign_frames.sql"])db.exec(fs.readFileSync(new URL(f,import.meta.url),"utf8"));
 class D1{prepare(sql){return {bind:(...args)=>this.prepareBound(sql,args),...this.prepareBound(sql,[])}}prepareBound(sql,args){const stmt=db.prepare(sql);return {first:async()=>stmt.get(...args)??null,run:async()=>({meta:{changes:Number(stmt.run(...args).changes)}})}}}
@@ -21,5 +22,14 @@ await api("campaign",{seq:2,input,frame},g.token,400);await api("campaign",{seq:
 await api("campaign",{seq:2,input:null,frame:{...frame,map:0}},h.token,400);
 await api("sync",{seq:2,input:{x:1,y:0,dash:false,upgrade:-1}},h.token,409);
 b=await api("campaign",{seq:3,input,frame:null},g.token);assert.equal(b.frame.t,15.5);
-await api("leave",{},h.token);await api("campaign",{seq:4,input,frame:null},g.token,401);
+const compact=stream.pack({...frame,id:12,t:17});
+await api("campaign",{seq:5,input:null,frame:compact,after:-1},h.token);
+await api("campaign",{seq:4,input:null,frame:{...frame,id:10,t:14},after:-1},h.token);
+b=await api("campaign",{seq:5,input,frame:null,after:-1},g.token);assert.equal(stream.unpack(b.frame).t,17);assert.equal(b.frameSeq,5);
+const duplicate=await api("campaign",{seq:6,input,frame:null,after:5},g.token);assert.equal(duplicate.frame,null);
+await api("campaign",{seq:4,input:{...input,x:-1},frame:null,after:5},g.token);
+a=await api("campaign",{seq:6,input:null,frame:null,after:-1},h.token);assert.equal(a.input.x,.5);assert.equal(a.inputSeq,6);
+const oldGuest=await api("campaign",{seq:7,input,frame:null},g.token);assert.equal(oldGuest.frame.t,17);assert.equal(oldGuest.frame.packed,undefined);
+
+await api("leave",{},h.token);await api("campaign",{seq:8,input,frame:null},g.token,401);
 console.log("PASS campaign assets, authenticated room, independent frame and input mailboxes, original simulation not ticked on HTTP, peer isolation");

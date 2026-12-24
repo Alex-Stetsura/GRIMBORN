@@ -7,6 +7,7 @@ const CampaignCoop=(()=>{
  let active=false,role=null,token=null,code="",mode="relay",generation=0,netTimer,session,remoteInput={x:0,y:0,dash:0,ult:0,choice:-1,choiceId:0},remoteAt=0,dashSeq=0,ultSeq=0,lastDash=0,lastUlt=0,choice=-1,choiceId=0,netSeq=0,host=null,guest=null,ownerId="host",selection=null,selectionSerial=0,result=null,chosenHero=0,chosenMap=0,chosenLevel=0,lastFrame=null,previous=null,receivedAt=0,lastFrameSeq=-1,frameSeq=0,frameAt=0,localPrediction=null,localOverlay=false,bootTimer=null,remoteAttack=-1,guestView=null,guestRenderArena=null,prevWeatherSeed=0,weatherSeed=0,netLatency=0,netRate=0,netLast=0,guestPose=null,guestLocalAttack=-1,lastGuestCue=-1;
  const empty=()=>({shots:[],poisonPools:[],zones:[],dragon:null});
  let contexts={host:empty(),guest:empty()},lastChoiceMenu="";
+ const timeline=new CoopStream.Timeline();let pump=null,lastMailboxSeq=-1,lastInputSeq=-1,predHistory=[],predCorrection={x:0,y:0},lastHudAt=0,lastVisualAttack=-1000,nextVisualAttack=0,ingestedId=-1,lastPauseKey="",lastGuestRenderAt=0;
  const clean=(v,depth=0)=>{
   if(v===null||typeof v==="boolean")return v;
   if(typeof v==="number")return Number.isFinite(v)?Math.round(v*100)/100:null;
@@ -122,8 +123,8 @@ const CampaignCoop=(()=>{
  }
  function participants(){return pair().map(([id,v])=>({id,x:v.x,y:v.y,maxHp:v.max,alive:v.hp>0}));}
  function finish(win){
-  if(result)return;result=win?"win":"loss";state="over";release();soundtrack.pause();
-  panel('<h2>'+(win?"ПОБЕДА":"ОБА ГЕРОЯ ПАЛИ")+'</h2><p>Время '+clock(time)+' · убийств '+kills+'</p><p>Сетевой тест, сохранения одиночной игры не изменены.</p><button class="full" onclick="CampaignCoop.leave()">В ЛОББИ</button>');
+  if(result)return;result=win?"win":host?.hp<=0&&guest?.hp<=0?"loss":"exit";state="over";release();soundtrack.pause();
+  panel('<h2>'+(win?"ПОБЕДА":result==="exit"?"ЗАБЕГ ЗАВЕРШЁН":"ОБА ГЕРОЯ ПАЛИ")+'</h2><p>Время '+clock(time)+' · убийств '+kills+'</p><p>Сетевой тест, сохранения одиночной игры не изменены.</p><button class="full" onclick="CampaignCoop.leave()">В ЛОББИ</button>');
  }
  function setup(d){
   if(active)return;role=d.role||role;map=d.world.map;level=d.world.difficulty;hero=d.world.host.hero;
@@ -159,40 +160,63 @@ const CampaignCoop=(()=>{
  }
  function frameOk(f){return !!f&&f.v===1&&Number.isSafeInteger(f.id)&&f.id>=0&&Number.isFinite(f.t)&&f.t>=0&&f.t<7200&&[0,1].includes(f.map)&&[0,1,2].includes(f.level)&&[f.host,f.guest].every(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&Number.isFinite(v.hp)&&Number.isFinite(v.max)&&Number.isInteger(v.heroId)&&v.heroId>=0&&v.heroId<10)&&["enemies","shots","enemyShots","gems","fx","poison","zones","acid","cave","night","souls"].every(k=>Array.isArray(f[k])&&f[k].length<=350);}
  function acceptFrame(f){
-  if(!frameOk(f)||f.id<=lastFrameSeq||f.map!==map)return;
-  previous=lastFrame;lastFrame=f;lastFrameSeq=f.id;const now=performance.now();if(netLast)netRate=netRate*.8+(1000/Math.max(1,now-netLast))*.2;netLast=now;receivedAt=now;
+  f=CoopStream.unpack(f);if(!frameOk(f)||f.id<=lastFrameSeq||f.map!==map)return;
+  previous=lastFrame;lastFrame=f;lastFrameSeq=f.id;const now=performance.now();timeline.push(f,now);if(netLast)netRate=netRate*.8+(1000/Math.max(1,now-netLast))*.2;netLast=now;receivedAt=now;
   if(f.weather!==prevWeatherSeed){WeatherState.reset(map,f.weather);prevWeatherSeed=f.weather;}
-  if(!localPrediction)localPrediction={x:f.guest.x,y:f.guest.y,dx:f.guest.dx,dy:f.guest.dy,dash:0};
+  if(!localPrediction){localPrediction={x:f.guest.x,y:f.guest.y,dx:f.guest.dx,dy:f.guest.dy,dash:0};predHistory=[];}
+  else if(f.state==="play"&&!localOverlay&&f.guest.hp>0){
+   // Correct against position predicted when the authoritative sample was
+   // generated, not the current, newer camera position. Do not rubber-band
+   // continuously toward an old packet while the joystick is moving.
+   const lag=mode==="direct"?25:clamp(netLatency*.5+55,65,330),sampleAt=now-lag;
+   let h=predHistory[0];for(const q of predHistory){if(q.at>sampleAt)break;h=q;}
+   if(h){const ex=f.guest.x-h.x,ey=f.guest.y-h.y,d=Math.hypot(ex,ey);if(d>110){localPrediction.x=f.guest.x;localPrediction.y=f.guest.y;predHistory=[];predCorrection={x:0,y:0};}else{const k=Math.min(1,38/Math.max(1,d));predCorrection={x:ex*k,y:ey*k};}}
+  }else if(f.guest.hp<=0){localPrediction.x=f.guest.x;localPrediction.y=f.guest.y;predCorrection={x:0,y:0};}
+
   if(f.select?.guest&&f.select.id!==choiceId&&!localOverlay){choice=-1;choiceId=f.select.id;panel(choicesHtml(f.select.guest,"УРОВЕНЬ "+f.guest.lv));}
   else if(f.select&&!f.select.guest&&!localOverlay&&lastChoiceMenu!=="waiting-"+f.select.id){lastChoiceMenu="waiting-"+f.select.id;panel('<h2>Ожидание напарника</h2><p>Напарник выбирает улучшение.</p>');}
   else if(!f.select&&!localOverlay&&f.state==="play"){$("menu").classList.add("hidden");choice=-1;lastChoiceMenu="";}
-  if(f.result&&!result){result=f.result;state="over";panel('<h2>'+(result==="win"?"ПОБЕДА":"ОБА ГЕРОЯ ПАЛИ")+'</h2><p>Время '+clock(f.t)+' · убийств '+f.kills+'</p><button class="full" onclick="CampaignCoop.leave()">В ЛОББИ</button>');}
-  else if(!localOverlay&&!f.select&&f.state!=="play"&&f.state!=="over"){$("menu").classList.remove("hidden");panel('<h2>Пауза у ведущего</h2><p>Забег продолжится автоматически.</p>');}
- }
- function lerpRows(latest,old,elapsed,project=false){
-  if(!old?.length)return latest.map(v=>({...v,x:v.x+(project?(v.vx||0)*elapsed:0),y:v.y+(project?(v.vy||0)*elapsed:0)}));
-  const index=new Map(old.map(v=>[v._id,v])),dt=Math.max(.035,lastFrame.t-previous.t),phase=Math.min(1,elapsed/Math.max(.055,Math.min(.3,dt))),lead=Math.max(0,Math.min(.52,elapsed-dt));
-  return latest.filter(v=>!project||v.life>lead).map(v=>{const a=index.get(v._id),vx=project?(v.vx||0):a?(v.x-a.x)/dt:0,vy=project?(v.vy||0):a?(v.y-a.y)/dt:0;const l=project?lead:Math.min(lead,40/(Math.hypot(vx,vy)||1));return {...v,x:a?a.x+(v.x-a.x)*phase+vx*l:v.x+vx*l,y:a?a.y+(v.y-a.y)*phase+vy*l:v.y+vy*l};});
+  if(f.result&&!result){result=f.result;state="over";panel('<h2>'+(result==="win"?"ПОБЕДА":result==="exit"?"ЗАБЕГ ЗАВЕРШЁН":"ОБА ГЕРОЯ ПАЛИ")+'</h2><p>Время '+clock(f.t)+' · убийств '+f.kills+'</p><button class="full" onclick="CampaignCoop.leave()">В ЛОББИ</button>');}
+  else if(!localOverlay&&!f.select&&f.state!=="play"&&f.state!=="over"&&lastPauseKey!==f.state){lastPauseKey=f.state;$("menu").classList.remove("hidden");panel('<h2>Пауза у ведущего</h2><p>Забег продолжится автоматически.</p>');}if(f.state==="play")lastPauseKey="";
  }
  function guestFrame(dt){
   if(!lastFrame||role!=="guest"||result)return;
-  const f=lastFrame,elapsed=Math.max(0,(performance.now()-receivedAt)/1000),adv=f.state==="play"?Math.min(elapsed,.55):0;
-  time=f.t+adv;kills=f.kills;host={...f.host};if(previous){const d=Math.max(.035,f.t-previous.t),u=Math.min(1,adv/d),extra=Math.max(0,Math.min(.4,adv-d)),vx=(f.host.x-previous.host.x)/d,vy=(f.host.y-previous.host.y)/d;host.x=previous.host.x+(f.host.x-previous.host.x)*u+vx*extra;host.y=previous.host.y+(f.host.y-previous.host.y)*u+vy*extra;}guest={...f.guest};p=guest;hero=p.heroId;state=f.state==="play"&&!localOverlay?"play":f.select?"upgrade":"pause";
-  const l=localPrediction,r=localInput(),norm=Math.hypot(r.x,r.y)||1;
-  if(f.state==="play"&&!localOverlay&&guest.hp>0){const x=l.x,y=l.y;const dx=r.x/norm,dy=r.y/norm;if(Math.abs(dx)+Math.abs(dy)>.02){l.dx=dx;l.dy=dy;}
-   const goalX=f.guest.x+(r.x?dx:0)*Math.min(.24,elapsed+netLatency/2000)*guest.speed,goalY=f.guest.y+(r.y?dy:0)*Math.min(.24,elapsed+netLatency/2000)*guest.speed;
-   if(Math.hypot(l.x-f.guest.x,l.y-f.guest.y)>Math.max(78,guest.speed*.85)){l.x=f.guest.x;l.y=f.guest.y;}
-   LocationGeometry.move(map,l,(goalX-l.x)*Math.min(1,dt*6),(goalY-l.y)*Math.min(1,dt*6),12);
-   l.dash=Math.max(0,l.dash-dt);const mult=l.dash>0?4:1;LocationGeometry.move(map,l,(l.dash>0?l.dx:dx)*guest.speed*dt*mult,(l.dash>0?l.dy:dy)*guest.speed*dt*mult,12);clampPath(l,x,y,host);
-   if(f.arena?.active&&Math.hypot(l.x-f.arena.x,l.y-f.arena.y)>f.arena.radius-12){l.x=x;l.y=y;}
+  const f=lastFrame,now=performance.now();dt=lastGuestRenderAt?clamp((now-lastGuestRenderAt)/1000,0,.12):dt;lastGuestRenderAt=now;const sample=timeline.sample(now,dt,mode);if(!sample)return dt;
+  time=sample.t;kills=f.kills;
+  host={...f.host,...timeline.actor(sample.a.frame.host,sample.b.frame.host,sample)};guest={...f.guest};p=guest;hero=p.heroId;state=f.state==="play"&&!localOverlay?"play":f.select?"upgrade":"pause";
+  const l=localPrediction,r=localInput(),norm=Math.max(1,Math.hypot(r.x,r.y));
+  if(f.state==="play"&&!localOverlay&&guest.hp>0){
+   const x=l.x,y=l.y,dx=r.x/norm,dy=r.y/norm,moving=Math.abs(dx)+Math.abs(dy)>.02;if(moving){l.dx=dx/(Math.hypot(dx,dy)||1);l.dy=dy/(Math.hypot(dx,dy)||1);}
+   // Spend the bounded reconciliation error gradually; input integration
+   // is independent of packet arrival rate and never waits on the server.
+   const portion=Math.min(1,dt*7);let cx=predCorrection.x*portion,cy=predCorrection.y*portion;
+   predCorrection.x-=cx;predCorrection.y-=cy;LocationGeometry.move(map,l,cx,cy,12);
+   l.dash=Math.max(0,l.dash-dt);const mult=l.dash>0?4:1,slow=map===1&&f.t<(f.guest.caveWebUntil||0)&&l.dash<=0?.7:1;
+   LocationGeometry.move(map,l,(l.dash>0?l.dx:dx)*guest.speed*dt*mult*slow,(l.dash>0?l.dy:dy)*guest.speed*dt*mult*slow,12);
+   // Partner+tether bounds use the newest authoritative teammate, not an
+   // older interpolated image. Do not project through walls.
+   clampPath(l,x,y,f.host);if(f.arena?.active&&Math.hypot(l.x-f.arena.x,l.y-f.arena.y)>f.arena.radius-12){l.x=x;l.y=y;}
+   if(!moving&&l.dash<=0&&Math.hypot(l.x-f.guest.x,l.y-f.guest.y)<2){l.x=f.guest.x;l.y=f.guest.y;}
+   if(!predHistory.length||now-predHistory.at(-1).at>=24){predHistory.push({at:now,x:l.x,y:l.y});while(predHistory.length>48||predHistory[0].at<now-1000)predHistory.shift();}
   }else if(guest.hp<=0){l.x=guest.x;l.y=guest.y;}
   p.x=l.x;p.y=l.y;p.dx=l.dx;p.dy=l.dy;p.burst=Math.max(p.burst||0,l.dash||0);
-  if(f.guest.attackAt!==lastGuestCue&&f.guest.attackAt>=f.t-.8){lastGuestCue=f.guest.attackAt;GameEvents.emit("player:shoot",{angle:f.guest.attackAngle});}
-  enemies=lerpRows(f.enemies,previous?.enemies,adv);const lookup=new Map(enemies.map(e=>[e._id,e]));for(const e of enemies){e.immortalBy=lookup.get(e._ward)||null;e.shieldTarget=lookup.get(e._shield)||null;e.caveHealTarget=lookup.get(e._heal)||null;}randomEncounter=f.encounter||null;encounterFlight=f.encounterFlight||null;sideQuest=f.sideQuest||null;sideSecret=f.sideSecret||null;shots=lerpRows(f.shots,previous?.shots,adv,true);enemyShots=lerpRows(f.enemyShots,previous?.enemyShots,adv,true);gems=f.gems;fx=f.fx.map(v=>({...v,x:v.x+(v.vx||0)*adv,y:v.y+(v.vy||0)*adv,life:v.life-adv})).filter(v=>v.life>0);poisonPools=f.poison;weaponZones=f.zones;
-  AcidTrails.splice(0,AcidTrails.length,...f.acid);CaveHazards.splice(0,CaveHazards.length,...f.cave);NightHazards.splice(0,NightHazards.length,...f.night);bossSouls.splice(0,bossSouls.length,...f.souls);portal=f.portal;altar=f.altar;guestRenderArena=f.arena;guestView=f.dragons;
-  $("stats").textContent="LV "+p.lv+"  ♥ "+Math.ceil(Math.max(0,p.hp))+"  ☠ "+kills;
-  $("hp").style.width=clamp(p.hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";$("timer").textContent=clock(time);$("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
-  $("boss").textContent=enemies.filter(e=>e.big).map(e=>(e.bossTitle||"БОСС")+" · "+Math.ceil(e.hp/e.max*100)+"%").join("\n");refreshHeroUltimateUI();
+  // Cached identity maps built on packet receipt; no new per-enemy objects
+  // or copying hazard arrays at 60 FPS. Projectiles advance by native vx/vy.
+  enemies=timeline.renderList("enemies",sample);shots=timeline.renderList("shots",sample,true);enemyShots=timeline.renderList("enemyShots",sample,true);fx=timeline.renderList("fx",sample,true);
+  const localEnemies=timeline.cache.get("enemies");for(const e of enemies){e.immortalBy=localEnemies?.get(e._ward)||null;e.shieldTarget=localEnemies?.get(e._shield)||null;e.caveHealTarget=localEnemies?.get(e._heal)||null;}
+  if(ingestedId!==f.id){ingestedId=f.id;randomEncounter=f.encounter||null;encounterFlight=f.encounterFlight||null;sideQuest=f.sideQuest||null;sideSecret=f.sideSecret||null;gems=f.gems;poisonPools=f.poison;weaponZones=f.zones;
+   AcidTrails.splice(0,AcidTrails.length,...f.acid);CaveHazards.splice(0,CaveHazards.length,...f.cave);NightHazards.splice(0,NightHazards.length,...f.night);bossSouls.splice(0,bossSouls.length,...f.souls);portal=f.portal;altar=f.altar;guestRenderArena=f.arena;guestView=f.dragons;
+  }
+  // Local attack pose anticipation only: real projectiles, hits, HP, XP,
+  // cooldowns and kills still come exclusively from the host.
+  if(f.guest.attackAt!==lastGuestCue&&f.guest.attackAt>=f.t-.8){lastGuestCue=f.guest.attackAt;if(now-lastVisualAttack>150){GameEvents.emit("player:shoot",{angle:f.guest.attackAngle});lastVisualAttack=now;}nextVisualAttack=now+Math.max(100,p.rate*1000-Math.max(0,(f.t-f.guest.attackAt)*1000));}
+  if(state==="play"&&guest.hp>0&&now>=nextVisualAttack&&now-receivedAt<800&&!heroUltimateLocksBasic()){
+   const target=autoTarget(p,[],isMeleeHero(hero)?hero===0?124:p.range:p.range);if(target){GameEvents.emit("player:shoot",{angle:aimAngle(target)});lastVisualAttack=now;nextVisualAttack=now+Math.max(120,p.rate*1000);}
+  }
+  if(now-lastHudAt>100){lastHudAt=now;$("stats").textContent="LV "+p.lv+"  ♥ "+Math.ceil(Math.max(0,p.hp))+"  ☠ "+kills;
+   $("hp").style.width=clamp(p.hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";$("timer").textContent=clock(time);$("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
+   $("boss").textContent=enemies.filter(e=>e.big).map(e=>(e.bossTitle||"БОСС")+" · "+Math.ceil(e.hp/e.max*100)+"%").join("\n");refreshHeroUltimateUI();}
+  return dt;
  }
  function drawPartner(){
   if(!active)return;const mate=role==="guest"?host:guest;if(!mate)return;
@@ -209,6 +233,7 @@ const CampaignCoop=(()=>{
   c.fillStyle="#21191b";c.fillRect(x-13,y-43,26,3);c.fillStyle="#9fbe94";c.fillRect(x-13,y-43,26*clamp(mate.hp/mate.max,0,1),3);c.restore();
  }
  function render(){
+  pump?.pulse(performance.now());
   if(role==="host"){checkChoice();const oldS=shots,oldP=poisonPools,oldZ=weaponZones;shots=[...shots,...contexts.guest.shots];poisonPools=[...poisonPools,...contexts.guest.poisonPools];weaponZones=[...weaponZones,...contexts.guest.zones];try{window.CampaignCoopBaseRender();}finally{shots=oldS;poisonPools=oldP;weaponZones=oldZ;}}
   else window.CampaignCoopBaseRender();
   updateNetworkLabel();
@@ -220,22 +245,22 @@ const CampaignCoop=(()=>{
   return {x:Math.round(x/n*100)/100,y:Math.round(y/n*100)/100,dash:dashSeq,ult:ultSeq,choice,choiceId};
  }
  function inputOk(i){return i&&["x","y"].every(k=>typeof i[k]==="number"&&Math.abs(i[k])<=1)&&["dash","ult","choiceId"].every(k=>Number.isSafeInteger(i[k])&&i[k]>=0&&i[k]<=1000000)&&Number.isInteger(i.choice)&&i.choice>=-1&&i.choice<=2;}
- function receiveInput(i,age=0){if(inputOk(i)){remoteInput=i;remoteAt=performance.now()-Math.min(850,Math.max(0,age||0));}}
+ function receiveInput(i,age=0,seq=null){if(inputOk(i)&&(seq===null||seq>lastInputSeq)){if(seq!==null)lastInputSeq=seq;remoteInput=i;remoteAt=performance.now()-Math.min(850,Math.max(0,age||0));}}
  function requestDash(){if(state==="play"&&p.dash<=.07){dashSeq++;if(localPrediction)localPrediction.dash=.17;GameEvents.emit("player:dash",{hero});}}
  function requestUltimate(){if(state==="play"&&p.ultimateReady)ultSeq++;}
  function updateNetworkLabel(){
   const el=$("coopLink");if(!el||!active)return;const mate=role==="host"?guest:host;if(!mate)return;
   const now=performance.now();if(now-(updateNetworkLabel.at||0)<180)return;updateNetworkLabel.at=now;
   const peer=role==="host"?remoteAt:receivedAt,delay=peer?now-peer:0;
-  el.textContent="Дуэт · "+(mode==="direct"?"прямая связь":"сервер")+" · "+Math.ceil(Math.max(0,mate.hp))+"/"+Math.ceil(mate.max)+" HP · "+Math.round(dist(p,mate))+"/"+LIMIT+(mode==="relay"?" · "+netLatency+"мс":"")+(delay>1400?" · сигнал задержан":mate.hp<=0?" · помощь "+Math.floor((mate.revive||0)/2.5*100)+"%":"");
+  el.textContent="Дуэт · "+(mode==="direct"?"прямая связь":"сервер")+" · "+Math.ceil(Math.max(0,mate.hp))+"/"+Math.ceil(mate.max)+" HP · "+Math.round(dist(p,mate))+"/"+LIMIT+(mode==="relay"?" · "+netLatency+"мс":"")+(role==="guest"?" · "+netRate.toFixed(1)+"/с":"")+(delay>1400?" · сигнал задержан":mate.hp<=0?" · помощь "+Math.floor((mate.revive||0)/2.5*100)+"%":"");
  }
  async function api(path,body,auth=token){
-  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),6000),began=performance.now();
-  try{const r=await fetch("/api/room/"+path,{method:"POST",headers:{"Content-Type":"application/json",...(auth?{Authorization:"Bearer "+auth}:{})},body:JSON.stringify({version:VERSION,...body}),cache:"no-store",signal:ctrl.signal});const d=await r.json();netLatency=Math.round(performance.now()-began);if(!r.ok)throw Object.assign(Error(d.error||"Ошибка сервера"),{fatal:r.status===401});return d;}finally{clearTimeout(timeout);}
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),path==="campaign"&&active?2000:6000),began=performance.now();
+  try{const r=await fetch("/api/room/"+path,{method:"POST",headers:{"Content-Type":"application/json",...(auth?{Authorization:"Bearer "+auth}:{})},body:JSON.stringify({version:VERSION,...body}),cache:"no-store",signal:ctrl.signal});const d=await r.json();const ms=Math.round(performance.now()-began);netLatency=netLatency?Math.round(netLatency*.7+ms*.3):ms;if(!r.ok)throw Object.assign(Error(d.error||"Ошибка сервера"),{fatal:r.status===401});return d;}finally{clearTimeout(timeout);}
  }
  function lobbyMessage(s){const el=$("coopStatus");if(el)el.textContent=s;}
  function openLobby(message="Выберите героя и создайте комнату"){
-  active=false;state="menu";soundtrack.pause();
+  active=false;state="menu";soundtrack.pause();$("coopLink").textContent="";
   panel('<h2>GRIMBORN · ДУЭТ</h2><p>Оригинальная кампания · 2 игрока · TEST1</p><p>Тот же движок, автоатаки, оружие, боссы каждые 3 минуты и Хранитель на 30-й минуте.</p><label>Герой <select id="coopHero">'+heroes.map((h,i)=>'<option value="'+i+'">'+esc(h[0])+'</option>').join("")+'</select></label><p><label>Карта <select id="coopMap"><option value="0">Лес проклятых</option><option value="1">Пещера</option></select></label></p><p><label>Сложность <select id="coopDifficulty"><option value="0">Странник</option><option value="1">Воин</option><option value="2">Кошмар</option></select></label></p><button class="full start" onclick="CampaignCoop.connect(&quot;host&quot;)">СОЗДАТЬ КОМНАТУ</button><input id="coopCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Код из 6 символов"><button class="full" onclick="CampaignCoop.connect(&quot;guest&quot;)">ВОЙТИ ПО КОДУ</button><p id="coopStatus">'+esc(message)+'</p><p><a href="/coop-native.html">Прежняя тестовая арена</a></p>');
  }
  function waiting(d){if(active)return;panel('<h2>КОД КОМНАТЫ</h2><p class="coop-roomcode">'+esc(d.code)+'</p><p id="coopStatus">'+(d.status==="waiting"?"Ожидаем второго игрока…":"Подключаем игроков…")+'</p><button class="full" onclick="CampaignCoop.leave()">ОТМЕНА</button>');}
@@ -253,7 +278,7 @@ const CampaignCoop=(()=>{
   constructor(o){super(o);this.campaignSeq=0;this.pieces=null;}
   sendCampaign(v){
    if(this.closed||this.dc?.readyState!=="open"||(this.dc.bufferedAmount||0)>24000)return false;
-   try{const raw=JSON.stringify(v),seq=++this.campaignSeq,count=Math.ceil(raw.length/12000);if(raw.length>MAX_FRAME+1024||count>17)return false;
+   try{const raw=JSON.stringify(role==="host"?CoopStream.pack(v):v),seq=++this.campaignSeq,count=Math.ceil(raw.length/12000);if(raw.length>MAX_FRAME+1024||count>17)return false;
     for(let i=0;i<count;i++)this.dc.send(JSON.stringify({seq,i,count,data:raw.slice(i*12000,(i+1)*12000)}));return true;}catch{return false;}
   }
   receive(raw){
@@ -261,7 +286,7 @@ const CampaignCoop=(()=>{
    if(!q||!Number.isSafeInteger(q.seq)||q.seq<=0||!Number.isInteger(q.i)||!Number.isInteger(q.count)||q.count<1||q.count>17||q.i<0||q.i>=q.count||typeof q.data!=="string"||q.data.length>12000)return;
    if(!this.pieces||q.seq>this.pieces.seq)this.pieces={seq:q.seq,count:q.count,parts:new Map()};const s=this.pieces;if(s.seq!==q.seq||s.count!==q.count)return;s.parts.set(q.i,q.data);if(s.parts.size!==q.count)return;
    let v;try{v=JSON.parse(Array.from({length:s.count},(_,i)=>s.parts.get(i)).join(""));}catch{return;}this.lastReceive=performance.now();
-   if(role==="host")receiveInput(v);else if(active)acceptFrame(v);
+   if(role==="host")receiveInput(v,0,s.seq);else if(active)acceptFrame(v);
   }
   hostFrame(){if(active&&role==="host"&&performance.now()-(this.sentAt||0)>=80){const f=snapshot();if(f&&this.sendCampaign(f))this.sentAt=performance.now();}}
   guestFrame(){if(active&&role==="guest")this.sendCampaign(localInput());}
@@ -276,17 +301,25 @@ const CampaignCoop=(()=>{
    else{mode="relay";onRoom(d);poll(gen);}
   }catch(e){if(gen===generation){token=null;openLobby(e.message||"Не удалось войти");}}
  }
+ async function relayRound(gen){
+  if(gen!==generation||!token)return;
+  const seq=++netSeq;
+  try{
+   const body={seq,input:role==="guest"?localInput():null,frame:active&&role==="host"?CoopStream.pack(snapshot()):null,after:role==="guest"?lastMailboxSeq:-1};
+   const d=await api("campaign",body);if(gen!==generation)return;
+   if(!active)onRoom(d);else if(role==="host"&&d.input)receiveInput(d.input,d.inputAge,d.inputSeq??null);
+   else if(role==="guest"&&d.frame){if(Number.isInteger(d.frameSeq))lastMailboxSeq=Math.max(lastMailboxSeq,d.frameSeq);acceptFrame(d.frame);}
+  }catch(e){if(gen!==generation)return;if(e.fatal){leave(e.message);return;}lobbyMessage("Связь восстанавливается…");}
+ }
  async function poll(gen){
   if(gen!==generation||!token)return;
-  try{
-   const body={seq:++netSeq,input:role==="guest"?localInput():null,frame:active&&role==="host"?snapshot():null};const d=await api("campaign",body);
-   if(gen!==generation)return;if(!active)onRoom(d);else if(role==="host"&&d.input)receiveInput(d.input,d.inputAge);else if(role==="guest"&&d.frame)acceptFrame(d.frame);
-  }catch(e){if(gen!==generation)return;if(e.fatal){leave(e.message);return;}lobbyMessage("Связь восстанавливается…");}
-  if(gen===generation&&token)netTimer=setTimeout(()=>poll(gen),active?45:350);
+  if(active){if(!pump){pump=new CoopStream.Pump(()=>relayRound(gen),{interval:100,cap:3});pump.startManual();}return;}
+  await relayRound(gen);
+  if(gen===generation&&token)netTimer=setTimeout(()=>poll(gen),active?0:300);
  }
  function leave(message="Вы вышли из комнаты"){
-  const old=token;token=null;++generation;clearTimeout(netTimer);clearTimeout(bootTimer);bootTimer=null;session?.close();session=null;
-  active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;release();
+  const old=token;token=null;++generation;clearTimeout(netTimer);pump?.stop();pump=null;clearTimeout(bootTimer);bootTimer=null;session?.close();session=null;
+  active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;timeline.reset();lastMailboxSeq=lastInputSeq=-1;predHistory=[];predCorrection={x:0,y:0};lastHudAt=lastVisualAttack=nextVisualAttack=0;ingestedId=-1;netRate=netLast=netLatency=0;lastGuestCue=-1;lastGuestRenderAt=0;lastPauseKey=lastChoiceMenu="";release();
   if(old)api("leave",{},old).catch(()=>{});openLobby(message);
  }
  function openGuestPause(){
@@ -294,7 +327,7 @@ const CampaignCoop=(()=>{
  }
  return Object.freeze({get active(){return active;},guestActive:()=>active&&role==="guest",remoteContext:()=>active&&role==="host"&&ownerId==="guest",openLobby,connect,leave,pick,openGuestPause,requestDash,requestUltimate,stepPlayers,guestAcid,guestSpore,caveRock,stepUltimates,stepWeapons,stepShots,enemyStep,enemyShot,bladeHits,bossZone,collectGem,levelUp,checkDeaths,participants,constrain,closestDistance,finish,guestFrame,drawPartner,render,renderArena,
   // Test hooks stay on the test-only entry point; no server commands.
-  stamp,testStart(d){role=d.role||"host";setup(d);},testInput:receiveInput,testFrame:snapshot,testAccept:acceptFrame,testPlayers:()=>({host,guest}),testContexts:()=>contexts,testChoose:applyChoice});
+  stamp,testStart(d){role=d.role||"host";setup(d);},testInput:receiveInput,testFrame:snapshot,testAccept:acceptFrame,testPlayers:()=>({host,guest}),testContexts:()=>contexts,testChoose:applyChoice,testTimeline:()=>timeline});
 })();
 window.CampaignCoop=CampaignCoop;
 window.CampaignCoopBaseRender=render;
