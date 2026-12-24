@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  </div>
  <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>Отдельная экспериментальная сетевая версия · вход по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
