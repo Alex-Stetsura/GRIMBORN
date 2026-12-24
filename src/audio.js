@@ -4,7 +4,7 @@ const soundtrack = (() => {
  let ctx=null, master=null, effects=null, noiseBuffer=null, buses=[], active=0, timer=null, mode="ambient", step=0;
  let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0, runClock=0;
  const TRACK_SECONDS=120, MUSIC_GAIN=1.15;
- let unlockBuffer=null;
+ let unlockBuffer=null,needsRecovery=false;
  // Individual melodies, harmonic journeys, meters, tempos and instrumental colours.
  // MIDI roots: D minor, C minor, etc.; motifs are semitone intervals relative to each chord.
  const themes=[
@@ -820,6 +820,10 @@ const soundtrack = (() => {
  }
  function resetScene(){lastX=lastY=null;stepTravel=0;lastStepBeat=null;stepClock=0;ambientTick=0;enemyVoiceCD=1.1;cueSpecies=0;enemyPositions=new WeakMap();}
  function updateScene(dt){
+  // Defensive transport reconciliation: story/cinematic overlays pause the
+  // transport. If control returns to a real run without the resume signal,
+  // recover the existing score/effects once, respecting saved mute settings.
+  if(state==="play"&&!playing)resume();
   if(playing&&state==="play"&&mode!=="menu"){
    // Use authoritative gameplay clock (not wall time, so pauses and bosses cannot shift playlist).
    runClock=typeof time==="number"?Math.max(0,time):runClock+Math.max(0,dt);
@@ -902,14 +906,17 @@ const soundtrack = (() => {
  function contextChanged(){
   if(!ctx)return;
   if(ctx.state&&ctx.state!=="running"){
-   clearInterval(timer);timer=null;
+   clearInterval(timer);timer=null;needsRecovery=true;
    return;
   }
-  if(playing&&enabled&&timer===null){
+  if(playing){
    const now=ctx.currentTime;
-   // A theme might have advanced while WebKit suspended the audio clock.
-   buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.08);});
-   schedule();
+   if(needsRecovery){syncSavedSettings();effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(effectsEnabled?.85:0,now,.035);needsRecovery=false;}
+   if(enabled&&timer===null){
+    // A theme might have advanced while WebKit suspended the audio clock.
+    buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.08);});
+    schedule();
+   }
   }
  }
  function wakeContext(){
@@ -921,7 +928,12 @@ const soundtrack = (() => {
  // Start a silent one-frame source directly inside the real gesture, then resume.
  // A pending autoplay resume must NEVER prevent subsequent genuine gesture attempts.
  function unlockAudio(){
-  if(!playing||(!enabled&&!effectsEnabled))return;
+  // The actual tap that closes a paused dialogue can be the only trusted
+  // activation Safari provides. Prime that gesture even while transport is
+  // paused; priming alone does not start music or effects.
+  syncSavedSettings();
+  if(!enabled&&!effectsEnabled)return;
+  if(typeof state!=="undefined"&&state==="play"&&!playing)resume();
   init();if(!ctx)return;
   if(ctx.state&&ctx.state!=="running"){
    try{
@@ -931,7 +943,7 @@ const soundtrack = (() => {
      source.connect(ctx.destination);source.onended=()=>source.disconnect?.();source.start(0);
     }
    }catch(e){}
-   wakeContext();
+   needsRecovery=true;wakeContext();
   }else contextChanged();
  }
  if(typeof addEventListener==="function"){

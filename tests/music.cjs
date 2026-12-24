@@ -63,5 +63,18 @@ for(const f of ["events.js","audio.js"])run(fs.readFileSync(path.join(base,f),"u
  assert.equal(intervals.size,0,"muted music does not restart on tap");
  run("gameSettings.music=true;soundtrack.setEnabled(true)");
  run("soundtrack.start('ambient');time=0;soundtrack.updateScene(0)");assert.equal(current().index,0);
+ // iOS: opening/intro audio already worked, then context is interrupted
+ // while a story overlay has paused transport. The close-button real tap
+ // must prime AudioContext even though playing is still false in capture.
+ run('state="story";soundtrack.pause()');ac.interrupt();
+ assert.equal(intervals.size,0);ac.unlocked=true;unlocks.click();
+ await Promise.resolve();await Promise.resolve();
+ assert.equal(ac.state,"running","actual story-close tap primes context");
+ assert.equal(intervals.size,0,"paused story stays silent");
+ run('state="play";soundtrack.resume()');assert.equal(intervals.size,1);
+ run('state="story";soundtrack.pause();state="play";soundtrack.updateScene(0)');
+ assert.equal(intervals.size,1,"play-state reconciliation recovers missed resume");
+ run('gameSettings.music=false;soundtrack.setEnabled(false);state="story";soundtrack.pause();state="play";soundtrack.updateScene(0)');
+ assert.equal(intervals.size,0,"recovery honors explicit mute");
  console.log("Title autoplay gesture, 15 unique authored phrases, exact 120 gameplay-second boundaries, crossfades, pause/mute/boss continuity, new run reset PASS");
 })().catch(err=>{console.error(err);process.exitCode=1;});
