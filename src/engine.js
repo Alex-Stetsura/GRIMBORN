@@ -64,7 +64,7 @@ g.used=true;
 if(soulCache&&dist(p,soulCache)<23){
  const recovered=Economy.recover();toast("КАМЕНЬ ДУШИ: ВОЗВРАЩЕНО "+recovered+" ЗОЛОТА");
 }
-if(!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&!sideQuestActive()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
+if(!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&!sideQuestActive()&&!RouteChoices.active()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
 if(altar&&!altar.used&&dist(p,altar)<25){
 altar.used=true;
 p.hp=p.max;
@@ -114,7 +114,7 @@ $("timer").textContent=clock(time);
 const bossHud=activeBosses().map(e=>
  "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
- ((e.warn>0||e.mWarn>0)&&e.specialName?" ⚠":"")
+ ((e.warn>0||e.mWarn>0)&&e.specialName?(e.morbiusBoss?" ⚠ "+e.specialName:" ⚠"):"")
 ).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 

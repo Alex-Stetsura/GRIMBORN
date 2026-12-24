@@ -1,0 +1,60 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),root=path.resolve(__dirname,"..");
+const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+for(const viewport of [[320,568],[390,844],[844,390],[1024,768]]){
+ const app=load(root,viewport),r=app.run;
+ r('save.mapChart=false;save.morbiusHero=false;save.gold=200;map=0;main();shop()');
+ assert.match(app.get("panel").innerHTML,/алый След крови/);
+ r("start();atlasTravel();pause();pauseTab('map')");
+ assert.equal(r("MorbiusTrail.atlasPoints().length"),0);
+ assert(r("!atlasMarkers(true).some(a=>a.bloodTrail)&&!Atlas.full"));
+ assert.doesNotMatch(app.get("panel").innerHTML,/<canvas id="fullMap"/);
+ // Real shop purchase and existing save key; no extra progress or money granted.
+ r("main();shop();purchaseItem('mapChart')");
+ assert(r("save.mapChart&&save.gold===110"));
+ assert.equal(JSON.parse(app.storage.get("cb03")).mapChart,true);
+ r("main();start();atlasTravel()");
+ assert(r("MorbiusTrail.atlasPoints()===MorbiusTrail.points&&MorbiusTrail.points.length===20"));
+ assert(r("atlasMarkers(true).filter(a=>a.bloodTrail).length===1"));
+ assert(r("atlasMarkers(true).find(a=>a.bloodTrail).track&&atlasMarkers(true).find(a=>a.bloodTrail).x===MorbiusTrail.points[0].x"));
+ r("openWorldMap()");assert(r("state==='play'&&!Atlas.full"));
+ r("pause();pauseTab('map')");
+ assert.match(app.get("panel").innerHTML,/СЛЕД КРОВИ.*До следующей метки/);
+ assert.doesNotMatch(app.get("panel").innerHTML,/Морбиус/);
+ let ops=JSON.parse(app.capture(()=>r("drawAtlas('fullMap',100,true)")));
+ assert(ops.some(a=>a[0]==="fillText"&&a[1]==="СЛЕД"),"distant direction marker in local purchased atlas");
+ r("atlasZoom(true)");
+ ops=JSON.parse(app.capture(()=>r("drawAtlas('fullMap',100,true)")));
+ const red=ops.findIndex(a=>a[0]==="set"&&a[1]==="strokeStyle"&&a[2]==="#c84e626e");
+ assert(red>=0&&ops.slice(red).filter(a=>a[0]==="lineTo").length>=19);
+ assert(ops.some(a=>a[0]==="fillText"&&a[1]==="След крови"),"overview includes exact trail and its marker");
+ r("resume();p.x=MorbiusTrail.points[5].x;p.y=MorbiusTrail.points[5].y;Atlas.reset();atlasTravel()");
+ assert(r("MorbiusTrail.lead(p)===MorbiusTrail.points[6]"),"lead advances along the actual trail");
+ const stains=JSON.parse(app.capture(()=>r("MorbiusTrail.drawWorld()")));
+ const stainX=stains.findIndex(a=>a[0]==="set"&&a[1]==="fillStyle"&&a[2]==="#2a171c");
+ assert(stainX>=0&&stains.slice(stainX).some(a=>a[0]==="ellipse"&&a[1]===r("Math.round(W/2)")&&a[2]===r("Math.round(H/2)")),"world stain is at exact coordinate");
+ r("save.mapChart=false");
+ assert.equal(r("MorbiusTrail.atlasPoints().length"),0);
+ assert(app.capture(()=>r("MorbiusTrail.drawWorld()")).includes("#2a171c"),"physical clue is discoverable without paying; atlas is not");
+ r("save.mapChart=true;morbiusFight=true");
+ assert(r("!MorbiusTrail.active()&&MorbiusTrail.atlasPoints().length===0&&!atlasMarkers(true).some(a=>a.bloodTrail)"));
+ r("morbiusFight=false;morbiusEncounterDone=true");
+ assert(r("!MorbiusTrail.active()&&!MorbiusTrail.atlasPoints().length"));
+ r("morbiusEncounterDone=false;save.morbiusHero=true");
+ assert(r("!MorbiusTrail.active()&&!MorbiusTrail.atlasPoints().length"));
+ r("save.morbiusHero=false;morbiusEncounterDone=false;map=3");
+ assert(r("!MorbiusTrail.active()&&!MorbiusTrail.atlasPoints().length"));
+ r("map=0;p.x=0;p.y=0");
+ assert.equal(app.capture(()=>r("MorbiusTrail.drawWorld()")),"[]","no wasted blood render away from clue");
+ console.log("PASS atlas purchase, direction, overview route, genuine ground clue and visibility gates",viewport.join("x"));
+}
+const a=load(root),r=a.run;
+assert(r("dist(MorbiusTrail.points.at(-1),morbiusPoint)<48"),"last stain reliably reaches the actual duel trigger");
+for(let m=0;m<3;m++){
+ assert(r(`MorbiusTrail.points.every(q=>!LocationGeometry.blocked(${m},q.x,q.y,12))`));
+ assert(r(`MorbiusTrail.points.every((q,i,route)=>!i||!LocationGeometry.firstBlock(${m},route[i-1].x,route[i-1].y,q.x-route[i-1].x,q.y-route[i-1].y,12))`),"continuous route can be walked in map "+m);
+}
+assert(!/id="(?:mapHud|miniMap|mapOpen)"/.test(fs.readFileSync(path.join(root,"index.html"),"utf8")));
+const qa=fs.readFileSync(path.join(root,"tests/playtest-fixture.js"),"utf8");
+assert.match(qa,/if\(window\.__qaStore instanceof Map\)/);assert.match(qa,/bloodTrail\(id,area\)/);
+console.log("PASS walkable world trail to secret trigger on original three maps; pause-only and QA isolation");

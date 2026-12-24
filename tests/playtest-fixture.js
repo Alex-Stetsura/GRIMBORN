@@ -223,6 +223,13 @@ if(window.__qaStore instanceof Map){
     toast("ДУША БОССА · подойди, чтобы принять или отказаться");
    },500);
   },
+  bloodTrail(id,area){
+   // Isolated QA only; resume the real run to see the same stains on the ground.
+   this.scene(id===3?2:id,Math.min(2,area|0),0);save.mapChart=true;save.morbiusHero=false;morbiusEncounterDone=false;
+   spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
+   const q=MorbiusTrail.points[0];p.x=q.x+36;p.y=q.y-24;
+   Atlas.reset();atlasTravel();pause();pauseTab("map");
+  },
   morbius(id,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;morbiusEncounterDone=false;p.x=morbiusPoint.x;p.y=morbiusPoint.y;startMorbiusEncounter();this.phase(phase);
   },

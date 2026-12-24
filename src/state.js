@@ -240,7 +240,7 @@ function heroUnlocked(id){return Number.isInteger(id)&&id>=0&&id<heroes.length&&
 function isMeleeHero(id){return id===0||id===4||id===5||id===8||id===9;}
 const lockedHeroes=["Морбиус","Берсерк","Проклятый рыцарь","Ведьма","Паладин","Дуэлянт","Шаман","Кровопийца","Стрелок","Монах","Повелительница теней","Изгнанник"];
 const morbiusPoint={x:-17000,y:0};
-const morbiusArenaRadius=170;
+const morbiusArenaRadius=230;
 let morbiusFight=false,morbiusEncounterDone=false;
 
 const diff=[

@@ -28,7 +28,7 @@ function grimoireBossPages(){
   const gift=BossGiftDefinitions[id];pages.push({title:d.title,requirements:"Спецприёмы: "+d.names.join(" · "),description:gift?gift.name+" — "+gift.bonus+"; проклятие: "+gift.curse:""});
  }
  const morbius=BossGiftDefinitions[7];
- pages.push({title:"МОРБИУС",requirements:"Кровавый бросок · Веер крови · Вампирский вихрь",description:morbius.name+" — "+morbius.bonus+"; проклятие: "+morbius.curse});
+ pages.push({title:"МОРБИУС",requirements:"Кровавый бросок · Веер крови · Печати багряной луны · Рой из склепа · Крылья ночи · Пульс кровавой луны",description:morbius.name+" — "+morbius.bonus+"; проклятие: "+morbius.curse});
  return pages;
 }
 function grimoirePageCard(q){return `<div class="pause-build-card" style="margin:6px 0"><b>${q.title}</b><small style="color:#e6c690">${q.requirements}</small><small>${q.description}</small></div>`;}

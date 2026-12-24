@@ -122,67 +122,134 @@ function resumeRecurringBosses(){
  }
  spawnCD=.1;refreshBossPointer();
 }
+// Morbius is a native three-act duel. Every timed danger uses the same
+// world-space primitive for warning, activation and collision; no hidden aim.
+// Phase rotations are intentionally short and deterministic so they are learnable.
+const MorbiusDuel=Object.freeze({
+ phases:Object.freeze([
+  Object.freeze({name:"ВЛАДЫКА КРОВИ",color:"#e5a0ae",patterns:Object.freeze([0,1]),rest:1.55,gap:56,wind:1.18}),
+  Object.freeze({name:"ПРОКЛЯТАЯ СТАЯ",color:"#f384c7",patterns:Object.freeze([2,3]),rest:1.25,gap:68,wind:1.22}),
+  Object.freeze({name:"ИСТИННЫЙ ОБЛИК",color:"#ff526b",patterns:Object.freeze([4,5,0]),rest:1.05,gap:62,wind:1.14})
+ ]),
+ attacks:Object.freeze([
+  Object.freeze({name:"Кровавый бросок",tip:"Покинь полосу",damage:25}),
+  Object.freeze({name:"Веер крови",tip:"Уйди между струями",damage:19}),
+  Object.freeze({name:"Печати багряной луны",tip:"Покинь круги",damage:27}),
+  Object.freeze({name:"Рой из склепа",tip:"Займи свободный сектор",damage:24}),
+  Object.freeze({name:"Крылья ночи",tip:"Уйди за спину",damage:31}),
+  Object.freeze({name:"Пульс кровавой луны",tip:"Уходи в просветы между кольцами",damage:33})
+ ])
+});
 function startMorbiusEncounter(){
  if(morbiusFight||morbiusEncounterDone)return;morbiusFight=true;suspendedRecurringBosses=activeBosses().filter(e=>!e.morbiusBoss);enemies=[];clearProjectiles();poisonPools=[];boss=null;
  const buildPower=1+Math.max(0,p.lv-1)*.035+Math.max(0,p.fire+p.bolt+p.blades+p.multi-4)*.07+(p.spear+p.poison+p.ice+p.gust+p.dragon)*.04+(p.evoFire?.12:0)+(p.evoBolt?.12:0)+(p.evoBlades?.12:0)+(p.evoMulti?.12:0);
+ // Keep the existing scaling and unlock requirements; movement is no faster
+ // between difficulties and attacks create a real recovery window to punish.
  const base=(1900+p.damage*46+p.max*3.2)*diff[level][1]*buildPower;
- const e={x:morbiusPoint.x+38,y:morbiusPoint.y,hp:base,max:base,type:7,big:true,morbiusBoss:true,bossKind:"morbius",bossTitle:"МОРБИУС",wave:0,phase:1,speed:90,damage:(18+p.max*.025+p.damage*.08)*diff[level][2],dead:false,hit:0,bladeCD:0,mAttackCD:1.4,mWarn:0,mWarnMax:0,mAnim:0,mPattern:0,mMove:0,mNextPattern:0};
- enemies.push(e);boss=e;spawnCD=999;soundtrack.setMode("boss");toast("☠ МОРБИУС ПРОСНУЛСЯ · ДУЭЛЬ НАЧАЛАСЬ");GameEvents.emit("boss:spawn",e);
+ const e={x:morbiusPoint.x+38,y:morbiusPoint.y,hp:base,max:base,type:7,big:true,morbiusBoss:true,bossKind:"morbius",bossTitle:"МОРБИУС",wave:0,phase:1,speed:90,damage:(18+p.max*.025+p.damage*.08)*diff[level][2],dead:false,hit:0,bladeCD:0,mAttackCD:1.45,mWarn:0,mWarnMax:0,mAnim:0,mPattern:0,mMove:0,mNextPattern:0,mActive:0,mElapsed:0,mTransition:1.2,mZones:[],mRecovery:0};
+ enemies.push(e);boss=e;spawnCD=999;soundtrack.setMode("boss");toast("☠ МОРБИУС · ДУЭЛЬ КРОВИ");GameEvents.emit("boss:spawn",e);
 }
-// Morbius's patterns also use fixed wind-ups rather than re-aiming at the
-// player when the warning expires. The dash collision uses its swept path.
+// Positive exit of a ray intersecting the circular arena. The radius is
+// the actual boss center bound (or projectile distance if explicitly given).
+function morbiusRayLimit(x,y,a,r=morbiusArenaRadius-35){
+ const dx=x-morbiusPoint.x,dy=y-morbiusPoint.y,dot=dx*Math.cos(a)+dy*Math.sin(a);
+ return Math.max(0,-dot+Math.sqrt(Math.max(0,dot*dot+r*r-dx*dx-dy*dy)));
+}
 function morbiusBeginWarning(e,angle){
- const patterns=e.phase===1?[0,1]:e.phase===2?[1,0]:[2,1,0];
- e.mPattern=patterns[e.mNextPattern++%patterns.length];
- e.mWarnMax=e.phase===3?.85:e.phase===2?.90:1;
- e.mWarn=e.mWarnMax;e.mDashAngle=angle;
- e.mOriginX=e.x;e.mOriginY=e.y;e.mAimX=p.x;e.mAimY=p.y;
- e.mDashLength=e.speed*(e.phase===3?3.4:2.7)*.28;e.mDashWidth=28;
- e.mFanCount=e.phase===1?3:5;e.mFanSpacing=e.phase===1?.24:e.phase===2?.18:.22;
- e.specialName=["Кровавый бросок","Веер крови","Вампирский вихрь"][e.mPattern];
- e.specialColor="#ff365f";GameEvents.emit("boss:warn",e);
+ const profile=MorbiusDuel.phases[e.phase-1],patterns=profile.patterns;
+ e.mPattern=patterns[e.mNextPattern++%patterns.length];const attack=MorbiusDuel.attacks[e.mPattern];
+ e.mWarnMax=profile.wind+(e.mPattern===5?.12:0);e.mWarn=e.mWarnMax;
+ e.mDashAngle=angle;e.mOriginX=e.x;e.mOriginY=e.y;e.mAimX=p.x;e.mAimY=p.y;e.mRecovery=0;e.mActive=0;e.mElapsed=0;e.mMove=0;
+ e.specialName=attack.name;e.specialColor=profile.color;e.mTip=attack.tip;
+ e.mDamage=attack.damage*diff[level][2]*(e.mPattern===0&&e.phase===3?1.13:1);
+ const z=e.mZones=[],ox=e.x,oy=e.y,tx=p.x,ty=p.y,A=morbiusPoint,R=morbiusArenaRadius;
+ const disc=(x,y,r,t,d=.20)=>z.push({shape:"disc",x,y,r,t,d});
+ const strip=(x,y,a,len,w,t,d=.14)=>{if(len>1)z.push({shape:"strip",x,y,a,len,w,t,d});};
+ const sector=(x,y,a,r,w,arc,t,d=.20)=>z.push({shape:"sector",x,y,a,r,w,arc,t,d});
+ if(e.mPattern===0){
+  // Visible long charge: each swept segment strikes in sequence. Actual
+  // sprite traverses exactly the displayed path and halts at the last segment.
+  let a=angle;
+  if(morbiusRayLimit(ox,oy,a)<32)a=Math.atan2(A.y-oy,A.x-ox);
+  e.mDashAngle=a;e.mDashLength=Math.min(e.phase===3?218:178,morbiusRayLimit(ox,oy,a));e.mDashWidth=22;
+  const n=7,step=e.mDashLength/n;e.mDashTime=.56;
+  for(let i=0;i<n;i++)strip(ox+Math.cos(a)*step*i,oy+Math.sin(a)*step*i,a,step+Math.min(3,e.mDashLength-step*(i+1)),e.mDashWidth,i*e.mDashTime/n,e.mDashTime/n+.06);
+ }else if(e.mPattern===1){
+  // Three separated blood jets, expanding along precisely marked trajectories.
+  const count=3;for(let i=0;i<count;i++){
+   const a=angle+(i-1)*.38,len=Math.min(R*1.65,morbiusRayLimit(ox,oy,a,R)),step=len/7;
+   for(let j=0;j<7;j++)strip(ox+Math.cos(a)*step*j,oy+Math.sin(a)*step*j,a,step,10,j*.093,.13);
+  }
+ }else if(e.mPattern===2){
+  // One locked target seal, then a staggered triangle. Spacing leaves lanes.
+  disc(tx,ty,33,0,.24);
+  for(let i=0;i<3;i++){const a=angle+.52+i*Math.PI*2/3,px=tx+Math.cos(a)*79,py=ty+Math.sin(a)*79;if(Math.hypot(px-A.x,py-A.y)<R+24)disc(px,py,29,.28+i*.15,.21);}
+ }else if(e.mPattern===3){
+  // Bat flock sweeps two parallel, offset corridors, then crosses them.
+  // Corridors pass through the arena center but never cover its full width.
+  for(let i=0;i<3;i++){
+   const a=angle+(i===2?Math.PI/2:0),offset=i===0?-49:i===1?49:0,xx=A.x-Math.sin(a)*offset,yy=A.y+Math.cos(a)*offset;
+   const len=2*Math.sqrt(Math.max(0,R*R-offset*offset)),sx=xx-Math.cos(a)*len/2,sy=yy-Math.sin(a)*len/2;
+   for(let j=0;j<6;j++)strip(sx+Math.cos(a)*len*j/6,sy+Math.sin(a)*len*j/6,a,len/6,19,i*.24+j*.075,.13);
+  }
+ }else if(e.mPattern===4){
+  // The wings fan out and tear forward in three concentric sweeps.
+  // Back and sides stay safe; no instantaneous 360-degree hit.
+  for(let i=0;i<5;i++)sector(ox,oy,angle,35+i*28,29,1.10,i*.105,.19);
+ }else{
+  // An arena-centered expanding lunar pulse; alternate bands leave permanent
+  // safe gaps. Even at low movement speed the warning + stagger allows escape.
+  const bands=[{r:48,w:22},{r:112,w:25},{r:176,w:28}];
+  for(let i=0;i<bands.length;i++){const q=bands[i];sector(A.x,A.y,0,q.r,q.w,Math.PI,i*.27,.21);}
+ }
+ if(!z.length)disc(ox,oy,22,0,.18);
+ e.mDuration=Math.max(...z.map(q=>q.t+q.d));e.mHit=false;e.mAnim=0;
+ // Common geometry aliases allow analytics and tooling to inspect the duel;
+ // generic recurring boss logic never runs for Morbius.
+ e.specialZones=z;e.specialElapsed=0;e.specialDuration=e.mDuration;e.specialDamage=e.mDamage;
+ GameEvents.emit("boss:warn",e);
+}
+function advanceMorbiusAttack(e,dt){
+ const from=e.mElapsed,to=Math.min(e.mDuration,from+Math.max(0,dt));
+ for(const q of e.mZones){
+  if(q.t>to||q.t+q.d<from)continue;
+  if(!q.fired){q.fired=true;const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
+  if(!e.mHit&&insideBossZone(q,p.x,p.y)){
+   e.mHit=true;takeDamage(e.mDamage,{sourceType:e.type,sourceTitle:e.bossTitle+" · "+e.specialName,sourceBig:true,x:e.mOriginX,y:e.mOriginY,kind:"boss-special"});
+  }
+ }
+ if(e.mPattern===0){
+  const f=Math.min(1,to/(e.mDashTime||.56));e.x=e.mOriginX+Math.cos(e.mDashAngle)*e.mDashLength*f;e.y=e.mOriginY+Math.sin(e.mDashAngle)*e.mDashLength*f;
+  e.mMove=Math.max(0,e.mDashTime-to);
+ }
+ e.mElapsed=to;e.specialElapsed=to;e.mActive=Math.max(0,e.mDuration-to);e.mAnim=e.mActive;
+ if(e.mActive===0){e.mMove=0;e.mRecovery=MorbiusDuel.phases[e.phase-1].rest*.62;e.mAttackCD=MorbiusDuel.phases[e.phase-1].rest*.38;}
 }
 function morbiusFinishWarning(e){
- e.mWarn=0;e.mAnim=.48;GameEvents.emit("boss:attack",e);
- if(e.mPattern===0){
-  e.mMove=.28;e.mDashHit=false;particle(e.x,e.y,"#d92e59",24);
- }else if(e.mPattern===1){
-  for(let i=0;i<e.mFanCount;i++){const a=e.mDashAngle+(i-(e.mFanCount-1)/2)*e.mFanSpacing;addEnemyShot({x:e.x,y:e.y,vx:Math.cos(a)*190,vy:Math.sin(a)*190,life:2.5,damage:(e.phase===3?17:12)*diff[level][2],sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,sourceX:e.x,sourceY:e.y,kind:"ranged"});}
- }else{
-  const dx=p.x-e.mOriginX,dy=p.y-e.mOriginY,len=Math.hypot(dx,dy);
-  if(len<145){takeDamage((e.phase===3?35:25)*diff[level][2],{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.mOriginX,y:e.mOriginY,kind:"boss-special"});if(len>.01){LocationGeometry.move(map,p,-dx/len*45,-dy/len*45,12);}}
-  for(let i=0;i<8;i++)particle(e.mOriginX+Math.cos(i*Math.PI/4)*112,e.mOriginY+Math.sin(i*Math.PI/4)*112,"#a82a50",4);
- }
- e.mAttackCD=e.phase===1?2.45:e.phase===2?1.85:1.35;
+ e.mWarn=0;e.mElapsed=0;e.mActive=e.mDuration;e.mAnim=e.mDuration;e.mMove=e.mPattern===0?e.mDashTime:0;
+ GameEvents.emit("boss:attack",e);advanceMorbiusAttack(e,0);
 }
 function updateMorbiusBoss(e,dt,n){
  if(e.dead||e.frozen>0)return;
  const nextPhase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
  if(nextPhase!==e.phase){
-  e.phase=nextPhase;e.mAttackCD=.75;e.mWarn=0;e.mMove=0;e.mNextPattern=0;
+  e.phase=nextPhase;e.mAttackCD=.95;e.mWarn=0;e.mMove=0;e.mNextPattern=0;e.mActive=0;e.mAnim=0;e.mRecovery=0;e.mTransition=1.2;e.mZones=[];e.specialZones=[];
   GameEvents.emit("boss:phase",e);
-  toast(nextPhase===2?"МОРБИУС · ВТОРАЯ КРОВЬ":"МОРБИУС · ИСТИННЫЙ ОБЛИК");particle(e.x,e.y,nextPhase===3?"#ff3159":"#a94b92",35);
+  toast("МОРБИУС · "+MorbiusDuel.phases[e.phase-1].name);particle(e.x,e.y,MorbiusDuel.phases[e.phase-1].color,35);
  }
- const dx=p.x-e.x,dy=p.y-e.y,angle=Math.atan2(dy,dx);
- e.mAnim=Math.max(0,(e.mAnim||0)-dt);
+ e.mTransition=Math.max(0,(e.mTransition||0)-dt);
  if(e.mWarn>0){
-  e.mWarn-=dt;if(e.mWarn<=0)morbiusFinishWarning(e);return;
+  const overflow=Math.max(0,dt-e.mWarn);e.mWarn=Math.max(0,e.mWarn-dt);if(e.mWarn===0){morbiusFinishWarning(e);if(overflow>0)advanceMorbiusAttack(e,overflow);}return;
  }
- if(e.mMove>0){
-  const speed=e.phase===3?e.speed*3.4:e.speed*2.7;
-  const step=Math.min(dt,e.mMove)*speed,ox=e.x,oy=e.y,cos=Math.cos(e.mDashAngle),sin=Math.sin(e.mDashAngle);
-  e.x+=cos*step;e.y+=sin*step;e.mMove=Math.max(0,e.mMove-dt);
-  const along=Math.max(0,Math.min(step,(p.x-ox)*cos+(p.y-oy)*sin));
-  if(!e.mDashHit&&Math.hypot(p.x-(ox+along*cos),p.y-(oy+along*sin))<e.mDashWidth){
-   e.mDashHit=true;takeDamage((e.phase===3?34:24)*diff[level][2],{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:ox,y:oy,kind:"boss-special"});
-  }
-  return;
- }
+ if(e.mActive>0){advanceMorbiusAttack(e,dt);return;}
+ // Telegraph and recovery lock the boss in place: melee has genuine openings.
+ if(e.mRecovery>0){e.mRecovery=Math.max(0,e.mRecovery-dt);return;}
+ const dx=p.x-e.x,dy=p.y-e.y,angle=Math.atan2(dy,dx);
  e.mAttackCD-=dt;
  if(e.mAttackCD<=0){morbiusBeginWarning(e,angle);return;}
- const gap=e.phase===1?82:e.phase===2?105:125;
- if(n>gap){e.x+=dx/(n||1)*e.speed*dt;e.y+=dy/(n||1)*e.speed*dt;}
- else if(n<gap-18){e.x-=dx/(n||1)*e.speed*.55*dt;e.y-=dy/(n||1)*e.speed*.55*dt;}
+ const gap=MorbiusDuel.phases[e.phase-1].gap;
+ if(n>gap){e.x+=dx/(n||1)*Math.min(e.speed*.77*dt,n-gap);e.y+=dy/(n||1)*Math.min(e.speed*.77*dt,n-gap);}
+ else if(n<gap-22){e.x-=dx/(n||1)*e.speed*.34*dt;e.y-=dy/(n||1)*e.speed*.34*dt;}
 }
 function updateMorbiusWithBounds(e,dt,n){
  updateMorbiusBoss(e,dt,n);const bx=e.x-morbiusPoint.x,by=e.y-morbiusPoint.y,bd=Math.hypot(bx,by)||1,limit=morbiusArenaRadius-35;

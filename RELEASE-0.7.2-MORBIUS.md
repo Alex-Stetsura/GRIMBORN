@@ -1,0 +1,5 @@
+# GRIMBORN 0.7.2 TEST2 — Blood Duel
+* Morbius: native three-phase isolated fight, six named attack patterns: Blood Rush, Blood Fan, Crimson Moon Seals, Crypt Swarm, Night Wings, and Blood Moon Pulse. Fixed spatial telegraphs with timed activations and matching hit tests, physical dodge lanes, phase cancellation, recovery, boss and player bounds. Larger rune-lined arena (radius 230), current sprite/phase effects, unique in-world attacks. Existing contextual enemy isolation, hero unlock, cursed gift and save retained.
+* A real 20-stain world route in the original three maps leads to the hidden encounter. Purchased pause atlas shows directional marker, distance and full-route overview; does not expose a boss icon before discovery. Inactive after completion/unlock.
+* All 0.7.1 promoted systems retained; original saves/normal progression unchanged.
+* Automated gameplay and native Canvas warnings tested at mobile viewports. QA buttons "След крови · QA" and "Морбиус" with phase selector. Physical phones not tested.

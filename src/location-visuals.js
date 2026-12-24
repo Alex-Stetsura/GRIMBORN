@@ -172,6 +172,7 @@ const LocationVisuals=(()=>{
  }
  // Draw at world-ground pass before actors; hitbox footprint stays readable.
  function world(){const left=p.x-W/2-100,right=p.x+W/2+100,top=p.y-H/.72/2-150,bottom=p.y+H/.72/2+150;
+  MorbiusTrail.drawWorld();
   const visible=LocationGeometry.query(map,left,top,right,bottom,false);for(const o of visible)draw(o);
  }
  return Object.freeze({world,draw});

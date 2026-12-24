@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.7.1 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.7.2 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -141,7 +141,7 @@ function main(showDifficulty=false){
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.7.1 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.7.2 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -163,7 +163,7 @@ function heroSelect(){
 }
 function shop(){
  const items=[
-  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта доступна в меню паузы: пройденный путь и метки найденных объектов.",price:Economy.prices.mapChart,owned:save.mapChart},
+  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта в меню паузы: пройденный путь, метки объектов и алый След крови.",price:Economy.prices.mapChart,owned:save.mapChart},
   {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:Economy.prices.bestiary,owned:save.bestiary},
   {id:"purse",name:"Кошель",desc:"Потери при смерти: 20% → 15% → 10% → 5%. До 3 рангов.",price:Economy.pursePrices[save.purse]??0,owned:save.purse>=3,level:save.purse},
   {id:"soulStone",name:"Камень души",desc:"Постоянный. Хранит одну потерю золота при гибели: вернись в ту же землю к месту гибели. Новый тайник не заменяет старый.",price:Economy.prices.soulStone,owned:save.soulStone},
@@ -227,9 +227,10 @@ function atlasMarkers(active){
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
   for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge||e.questBoss?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});
   for(const s of bossSouls)points.push({x:s.x,y:s.y,color:s.color,symbol:"♦",name:"Душа босса",track:false});
-  // The blood trail remains a clue until the player reaches its vicinity.
-  if(!morbiusEncounterDone&&!save.morbiusHero&&dist(p,morbiusPoint)<650)
-   points.push({x:morbiusPoint.x,y:morbiusPoint.y,color:"#dba3bb",symbol:"?",name:"След крови",track:false});
+  // The purchase reveals the genuine clue and an edge marker at any distance,
+  // but does not name or mark the hidden boss himself.
+  const trail=MorbiusTrail.lead(p);
+  if(trail)points.push({x:trail.x,y:trail.y,color:MorbiusTrail.color,symbol:"♦",name:"След крови",track:true,bloodTrail:true});
  }else if(save.pendingSoul&&save.pendingSoul.map===map){
   points.push({x:save.pendingSoul.x,y:save.pendingSoul.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
  }
@@ -248,12 +249,14 @@ function drawAtlas(canvasId,now,large){
  const w=element.width||(large?420:160),h=element.height||(large?285:116);
  const active=Atlas.active&&state!=="menu"&&state!=="heroes"&&state!=="progression";
  const points=atlasMarkers(active);
+ const bloodTrail=active?MorbiusTrail.atlasPoints():[];
  const player=active?p:{x:0,y:0};
  let cx=active?Atlas.cx:0,cy=active?Atlas.cy:0;
  let scale=(large?Math.min(w,h)/1150:Math.min(w,h)/1050);
  if(large&&Atlas.overview){
   let xMin=player.x-450,xMax=player.x+450,yMin=player.y-450,yMax=player.y+450;
   for(const a of Atlas.trail){xMin=Math.min(xMin,a.x-150);xMax=Math.max(xMax,a.x+150);yMin=Math.min(yMin,a.y-150);yMax=Math.max(yMax,a.y+150);}
+  for(const a of bloodTrail){xMin=Math.min(xMin,a.x-150);xMax=Math.max(xMax,a.x+150);yMin=Math.min(yMin,a.y-150);yMax=Math.max(yMax,a.y+150);}
   for(const a of points){xMin=Math.min(xMin,a.x-120);xMax=Math.max(xMax,a.x+120);yMin=Math.min(yMin,a.y-120);yMax=Math.max(yMax,a.y+120);}
   cx=(xMin+xMax)/2;cy=(yMin+yMax)/2;
   scale=Math.min((w-26)/(xMax-xMin),(h-26)/(yMax-yMin));
@@ -286,6 +289,7 @@ function drawAtlas(canvasId,now,large){
    ctx.fillRect(ox,oy,Math.max(1,o.w*scale),Math.max(1,o.h*scale));
   }
  }
+ MorbiusTrail.drawAtlas(ctx,bloodTrail,X,Y,visible,large);
  // Nearby enemies only; unexplored offscreen mobs remain hidden.
  if(active){ctx.fillStyle="#a95c57b9";let counted=0;
   for(const e of enemies){if(counted>=45)break;if(e.dead||e.big||dist(e,p)>240)continue;
@@ -300,13 +304,18 @@ function drawAtlas(canvasId,now,large){
   let x=X(a.x),y=Y(a.y),edge=false;
   if(!visible(x,y,-14)){
    if(!a.track)continue;
-   const dx=x-w/2,dy=y-h/2;
-   const k=Math.min((w/2-14)/Math.max(Math.abs(dx),.001),(h/2-14)/Math.max(Math.abs(dy),.001));
+   const dx=x-w/2,dy=y-h/2,edgePad=a.bloodTrail?26:14;
+   const k=Math.min((w/2-edgePad)/Math.max(Math.abs(dx),.001),(h/2-edgePad)/Math.max(Math.abs(dy),.001));
    x=w/2+dx*k;y=h/2+dy*k;edge=true;
   }
   ctx.fillStyle="#0a1018";ctx.beginPath();ctx.arc(x,y,large?10:7,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle=a.color;ctx.globalAlpha=.5+pulse*.5;ctx.beginPath();ctx.arc(x,y,(large?10:7)+pulse*2,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
-  ctx.fillStyle=a.color;ctx.font=(large?14:11)+"px Georgia";ctx.fillText(a.symbol,x,y+.5);
+  ctx.fillStyle=a.color;ctx.font=(large?14:11)+"px Georgia";
+  if(a.bloodTrail){
+   // A blood drop is distinct from the ordinary red cross (enemy).
+   ctx.beginPath();ctx.moveTo(x,y-6);ctx.quadraticCurveTo(x+7,y+1,x+4,y+5);ctx.quadraticCurveTo(x,y+8,x-4,y+5);ctx.quadraticCurveTo(x-7,y+1,x,y-6);ctx.fill();
+   if(edge&&large){ctx.font="bold 10px Georgia";ctx.fillText("СЛЕД",clamp(x,30,w-30),y<h-28?y+18:y-18);}
+  }else ctx.fillText(a.symbol,x,y+.5);
   if(large&&!edge){ctx.font="11px Georgia";ctx.fillText(a.name,clamp(x,60,w-60),y<h-28?y+18:y-18);}
  }
  if(active){
@@ -332,11 +341,14 @@ function worldMap(){
  if(!Atlas.active)atlasRecordPosition();
  Atlas.overview=false;
  const title=(CampaignProgress.maps[map]?.name||"АТЛАС ЗЕМЕЛЬ").toUpperCase();
+ const blood=MorbiusTrail.lead(p),clue=blood?
+  'СЛЕД КРОВИ · Алые капли отмечают настоящий след. Метка на краю указывает направление; «Весь маршрут» показывает цепочку целиком. До следующей метки: '+Math.round(dist(p,blood))+' ед.':
+  save.morbiusHero?"Тайна Следа крови раскрыта.":morbiusFight?"След крови привёл к дуэли.":"В этих землях нет открытого Следа крови.";
  panel(`<div class="title-kicker">Атлас проклятых земель</div><h2>${title}</h2>
  <div class="atlas"><div class="atlas-frame"><canvas id="fullMap" width="420" height="285"></canvas></div>
  <div class="atlas-toolbar"><button id="mapLocal" class="selected" onclick="atlasZoom(false)">ВБЛИЗИ</button><button id="mapOverview" onclick="atlasZoom(true)">ВЕСЬ МАРШРУТ</button></div>
- <div class="atlas-legend"><span><b style="color:#f4d18a">➤</b>Герой / путь</span><span><b style="color:#efc46d">✦</b>Алтарь</span><span><b style="color:#c080ee">◎</b>Портал</span><span><b style="color:#7fd7e6">◇</b>Камень души</span><span><b style="color:#df7767">✕</b>Ближайшая угроза</span><span><b style="color:#dba3bb">?</b>Тайна</span></div>
- <div class="atlas-status">${!save.morbiusHero?"СЛЕД КРОВИ · Скрытая тайна находится далеко на западе; точная метка появится рядом с ней.":"Тайна Следа крови раскрыта."}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
+ <div class="atlas-legend"><span><b style="color:#f4d18a">➤</b>Герой / путь</span><span><b style="color:#efc46d">✦</b>Алтарь</span><span><b style="color:#c080ee">◎</b>Портал</span><span><b style="color:#7fd7e6">◇</b>Камень души</span><span><b style="color:#df7767">✕</b>Ближайшая угроза</span><span><b style="color:#dba3bb">?</b>Тайна</span>${blood?'<span><b style="color:#eb7a88">♦</b>След крови</span>':''}</div>
+ <div class="atlas-status">${clue}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
  <button class="full start" onclick="resume()">ВЕРНУТЬСЯ В ИГРУ</button><button class="full" onclick="pauseTab(&quot;game&quot;)">К ПАУЗЕ</button>`);
  drawAtlas("fullMap",performance.now(),true);
 }
