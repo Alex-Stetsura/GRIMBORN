@@ -1,0 +1,6 @@
+const assert=require("node:assert/strict"),fs=require("fs"),path=require("path");
+const root=path.resolve(__dirname,".."),baseline=process.argv[2]||path.resolve(root,"../grimborn-096-gothic-sync-stage");
+if(!fs.existsSync(baseline)){console.log("SKIP baseline checkout unavailable");process.exit(0);}
+const code=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0],load=new Function("require","__dirname",code+";return load;")(require,__dirname);
+function run(dir,id){const a=load(dir),r=a.run;a.resetSeed();r(`hero=${id};save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};level=1;map=0;start();gameSettings.particles=false;p.need=1e9;p.hp=p.max=100000;p.crit=.08;p.fire=2;p.bolt=2;p.multi=2;p.blades=2;`);for(let i=0;i<600;i++)r(`keys={KeyD:${i%80<35},KeyW:${i%80>=35&&i%80<55}};update(.035);anim+=.035`);return r("JSON.stringify({p,save,time,gold,kills,state,shots:shots.length,enemies:enemies.map(e=>({type:e.type,x:e.x,y:e.y,hp:e.hp,dead:e.dead})),gems})");}
+for(const id of [0,2,9]){assert.equal(run(root,id),run(baseline,id),"No Archanit art/mechanics side effects on hero "+id);console.log("PASS matched seeded 21-second trace hero",id);}

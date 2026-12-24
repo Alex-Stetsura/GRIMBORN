@@ -5,7 +5,7 @@ const a=load(root),r=a.run;
 r("save.ranger.damage=0;save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};main()");
 const ids=JSON.parse(r("JSON.stringify(heroes.map((_,i)=>HeroBuilds.list(i).map(d=>d.id)))"));
 assert.equal(ids.length,10);assert(ids.every(x=>x.length===3&&x[0]==="default"));assert.equal(new Set(ids.flat().filter(x=>x!=="default")).size,20);
-function start(h,id,tier=0){r(`main();hero=${h};level=${tier};openHeroBuilds();selectHeroBuild('${id}');main();start();p.crit=0;p.cool=999;p.need=1e9;spawnCD=999;nextBoss=999;enemies=Array.from({length:6},(_,i)=>({x:p.x+[50,65,75,-40,35,155][i],y:p.y+[0,20,-20,0,-12,0][i],type:0,hp:5000,max:5000,dead:false,big:false,speed:0,damage:0,bladeCD:0}));`);}
+function start(h,id,tier=0){r(`main();hero=${h};level=${tier};openHeroBuilds();selectHeroBuild('${id}');main();start();if(hero===8)p.archanit.stage=2;p.crit=0;p.cool=999;p.need=1e9;spawnCD=999;nextBoss=999;enemies=Array.from({length:6},(_,i)=>({x:p.x+[50,65,75,-40,35,155][i],y:p.y+[0,20,-20,0,-12,0][i],type:0,hp:5000,max:5000,dead:false,big:false,speed:0,damage:0,bladeCD:0}));`);}
 for(let h=0;h<10;h++){
  for(const id of ids[h]){
   for(const tier of [0,1,2]){

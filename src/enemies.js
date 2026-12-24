@@ -225,7 +225,8 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  const eventGoal=encounterMobGoal(e);
- if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
+ if(window.HeraldShouts?.flee(e,dt)){}
+ else if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
  else if(definition?.move)definition.move(e,dt,n,vx,vy);
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
@@ -237,7 +238,7 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
 }
 
 if(e.type===9)trackAcidTrail(e,dt);
-if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+if(!window.HeraldShouts?.fear(e)&&!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
 }

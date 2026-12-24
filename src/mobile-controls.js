@@ -66,6 +66,7 @@ const MobileControls=(()=>{
    xx=clamp(xx,r+7,b.width-r-7);yy=clamp(yy,r+7,b.height-r-7);
    // Free joystick cannot cover a dash, ultimate, or pause button.
    for(const id of ids.slice(1)){const t=l[id];if(Math.hypot(xx-t.x,yy-t.y)<r+t.size/2+8)return null;}
+   if(window.HeraldShouts?.blocksStick(xx+b.left,yy+b.top,r))return null;
   }
   // The visible ring is inset at edges, but a floating joystick measures from
   // the actual first touch: there is no surprise motion from the visual clamp.

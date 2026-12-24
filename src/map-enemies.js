@@ -18,10 +18,10 @@ function moveTroll(e,dt,n,vx,vy){
   e.slamWarn=Math.max(0,e.slamWarn-dt);
   if(e.slamWarn===0){e.slamCD=3.6;e.attackAnim=.4;e.attackKind="troll-slam";e.attackTX=e.slamX;e.attackTY=e.slamY;
    GameEvents.emit("enemy:attack",e);
-   if(Math.hypot(p.x-e.slamX,p.y-e.slamY)<34&&!LocationGeometry.firstBlock(map,e.slamX,e.slamY,p.x-e.slamX,p.y-e.slamY,0))takeDamage(e.damage*1.35,e);}
+   if(!LocationGeometry.firstBlock(map,e.x,e.y,e.slamX-e.x,e.slamY-e.y,0)&&Math.hypot(p.x-e.slamX,p.y-e.slamY)<34&&!LocationGeometry.firstBlock(map,e.slamX,e.slamY,p.x-e.slamX,p.y-e.slamY,0))takeDamage(e.damage*1.35,e);}
   return;
  }
- if(e.slamCD<=0&&n<85){e.slamX=p.x;e.slamY=p.y;e.slamWarn=e.slamWarnMax=.9;e.attackAnim=.9;return;}
+ if(e.slamCD<=0&&n<85&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){e.slamX=p.x;e.slamY=p.y;e.slamWarn=e.slamWarnMax=.9;e.attackAnim=.9;return;}
  localMove(e,dt,n,vx,vy);
 }
 function trackAcidTrail(e,dt){

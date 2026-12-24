@@ -332,6 +332,26 @@ const LocationVisuals=(()=>{
   }
   if(!img?.width)return false;
   const depth=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-depth"]:null;
+  const wild=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-wild"]:null;
+  if(wild?.width&&["tree","fallenLog"].includes(o.kind)){
+   // Existing solid footprint becomes the root or pier of a much larger
+   // silhouette. No new solid object or changes to navigation.
+   const cell=256,n=hash(Math.floor(o.x/70),Math.floor(o.y/70),o.variant+52);
+   const quadrant=(Math.floor(((o.x%800+800)%800)/400)+(Math.floor(((o.y%800+800)%800)/400)*2));
+   const phase=Math.floor(hash(Math.floor(o.x/800),Math.floor(o.y/800),953)*5);
+   const index=(quadrant+phase)%4;
+   const id=o.kind==="fallenLog"?(n>.48?5:2):(index<2?index:2+(phase+index)%3);
+   const sw=o.kind==="fallenLog"?w+16:w*(id===2?1.86:id===3?1.65:id===4?1.7:3);
+   const sh=o.kind==="fallenLog"?w*.94:w*(id===3?3.4:id===4?1.8:id===2?2.55:3.3);
+   c.save();c.imageSmoothingEnabled=true;
+   // Only existing fallen logs may turn into a fallen statue; do not
+   // transform them into the tall arch sprite on the non-statue roll.
+   if(o.kind==="fallenLog"&&id!==5){c.restore();/* old fallen log texture */ }
+   else {
+    c.drawImage(wild,id%3*cell,Math.floor(id/3)*cell,cell,cell,x+(w-sw)/2,y+h-sh+3,sw,sh);
+    c.restore();return true;
+   }
+  }
   if(depth?.width&&["tree","fallenLog"].includes(o.kind)){
    const src=o.kind==="tree"?o.variant%2:o.kind==="fallenLog"?2:4;
    const sw=o.kind==="tree"?w*2.7:o.kind==="fallenLog"?w+12:w+13;
@@ -376,14 +396,54 @@ const LocationVisuals=(()=>{
  let foreground=[],nextForeground=0;
  function isDepth(){return window.gameSettings?.worldStyle!=="painted";}
  // One cheap grounded cast shadow per tall landmark, no light-dependent filters.
+ let shadowPlate=null;
  function castShadow(o){
   const x=X(o.x),y=Y(o.y+o.h),w=o.w,h=Math.max(8,Math.min(26,o.h*.35));
+  if(o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width){
+   // Static soft contact bitmap. Shadow bearing drifts slowly through day,
+   // but rendering only performs one transform/blit per existing solid prop.
+   if(!shadowPlate){
+    shadowPlate=document.createElement("canvas");shadowPlate.width=shadowPlate.height=96;
+    const g=shadowPlate.getContext("2d"),v=g.createRadialGradient(48,48,1,48,48,46);
+    v.addColorStop(0,"#080b09a0");v.addColorStop(.42,"#080b096d");v.addColorStop(1,"#080b0900");
+    g.fillStyle=v;g.fillRect(0,0,96,96);
+   }
+   const phase=typeof time==="number"?Math.sin(time*.008):0;
+   c.save();c.translate(x+w*.5,y-h*.28);c.rotate(-.30+phase*.28);
+   c.drawImage(shadowPlate,-w*.76,-h*.86,w*2.6,h*2.25);c.restore();return;
+  }
   c.save();c.fillStyle="#11161955";c.beginPath();c.moveTo(x+w*.07,y-h*.45);c.lineTo(x+w*.85,y-h*.45);c.lineTo(x+w*1.35,y+h*.6);c.lineTo(x+w*.38,y+h*.8);c.closePath();c.fill();c.restore();
  }
- function drawUntil(depth){while(nextForeground<foreground.length&&foreground[nextForeground].y+foreground[nextForeground].h<=depth){const o=foreground[nextForeground++];c.save();if(o.y+o.h>p.y&&Math.abs(o.x+o.w/2-p.x)<o.w*.8&&o.y-p.y<115)c.globalAlpha=.24;draw(o);c.restore();}}
+ // Sparse low relief plates and walkable terraces. These deliberately sit
+ // beneath actors, telegraphs and pickups; they are ground, not obstacles.
+ // Anchor every patch to a deterministic 180px lattice, avoid solid
+ // collision footprints and keep the open bridge approach untouched.
+ function forestRelief(){
+  const im=window.ForestBitmapArt?.["props-wild"];if(!im?.width||map!==0||!isDepth())return;
+  const q=window.gameSettings?.graphics||"high",step=q==="low"?240:180,cell=256;
+  const l=Math.floor((p.x-W/2-80)/step),r=Math.ceil((p.x+W/2+80)/step);
+  const t=Math.floor((p.y-H/.72/2-90)/step),b=Math.ceil((p.y+H/.72/2+90)/step);
+  c.save();c.imageSmoothingEnabled=true;
+  for(let i=l;i<=r;i++)for(let j=t;j<=b;j++){
+   const h=hash(i,j,907);if(h>(q==="low"?.56:.70))continue;
+   const wx=i*step+35+hash(i,j,908)*(step-70),wy=j*step+35+hash(i,j,909)*(step-70);
+   if(LocationGeometry.blocked(0,wx,wy,34))continue;
+   const around=LocationGeometry.query(0,wx-95,wy-70,wx+95,wy+70,false);
+   if(around.some(o=>o.kind==="bridge"||o.kind==="stream"))continue;
+   const road=Math.sin(wx*.004)*85+Math.sin(wx*.011)*24+95,dist=Math.abs(wy-road-Math.round((wy-road)/420)*420);
+   if(dist<45)continue;
+   const k=hash(i,j,910),id=k<.25?8:k<.57?6:7,ww=id===7?48:78+hash(i,j,911)*30,hh=id===7?38:ww*.76;
+   c.globalAlpha=id===7?.86:.95;
+   c.drawImage(im,id%3*cell,Math.floor(id/3)*cell,cell,cell,X(wx)-ww/2,Y(wy)-hh*.67,ww,hh);
+  }
+  c.restore();
+ }
+ function drawUntil(depth){while(nextForeground<foreground.length&&foreground[nextForeground].y+foreground[nextForeground].h<=depth){const o=foreground[nextForeground++];c.save();const wild=o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width;
+  if(o.y+o.h>p.y&&Math.abs(o.x+o.w/2-p.x)<o.w*(wild?1.38:.8)&&o.y-p.y<(wild?150:115))c.globalAlpha=.24;draw(o);c.restore();}}
  function finish(){drawUntil(Infinity);foreground=[];nextForeground=0;}
  function world(){
   foreground=[];nextForeground=0;
+  forestRelief();
   if(typeof MorbiusTrail!=="undefined")MorbiusTrail.drawWorld();
   const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
   // Foot-depth sorting avoids a high object covering a nearer bridge edge.

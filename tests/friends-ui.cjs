@@ -3,7 +3,7 @@ const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").spli
 for(const viewport of [[320,568],[390,844],[1024,768]]){
  const a=new Function("require","__dirname",harness+";return load;")(require,__dirname)(root,viewport),r=a.run;
  r("enterOpening();heroSelect()");
- const names=["Заклинатель","Арахнид","Глашатай"],classKeys=["ashas","leinad","chapaevsk"],details=["Двуручная магия","Паучий гибрид","круговой крик-эхо"];
+ const names=["Заклинатель","Арханит","Глашатай"],classKeys=["ashas","leinad","chapaevsk"],details=["Двуручная магия","Паучий гибрид","страх, уязвимость и яростный крик"];
  assert.equal(r("heroes.length"),10);
  for(let n=0;n<3;n++){
   const id=n+7,name=names[n],key=classKeys[n];
@@ -35,5 +35,5 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  }
 }
 const qa=fs.readFileSync(path.join(root,"tests/playtest.html"),"utf8");
-assert.match(qa,/<option value="7">Заклинатель<\/option><option value="8">Арахнид<\/option><option value="9">Глашатай<\/option>/);
+assert.match(qa,/<option value="7">Заклинатель<\/option><option value="8">Арханит<\/option><option value="9">Глашатай<\/option>/);
 console.log("PASS all 3 friend heroes selectable, no duplicate portraits, accurate main/hero/progression menus, actual class purchase and run, QA selector, 3 viewports");

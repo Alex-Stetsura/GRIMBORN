@@ -22,7 +22,7 @@ function start(options={}){
 resetRunIntroduction();
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
 
-if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
+if(window.HeroRoster?.enabled(hero)===false||!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
 GameEvents.emit("run:beforeStart");
 resetBossGifts();resetGuardians();
 if(!options.cinematic)soundtrack.start("ambient");
@@ -56,7 +56,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
 ChapterMastery.apply(p,hero,map);
-initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);
+initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);window.Archanit?.init(p,hero);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();RouteChoices.reset();EliteEnemies.reset();
 soulCache=!chosenChallenge?Economy.cacheFor(map):null;
@@ -93,7 +93,8 @@ n=CursedVows.incoming(HeroBuilds.incoming(n));
 const hpBeforeDamage=Math.max(0,p.hp);
 if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
 const acceptedDamage=n*(1-p.armor);
-const traitDamage=window.ClassTraits?.mitigate(p,acceptedDamage,source,time,level,enemies)??acceptedDamage;
+const beforeMutationDamage=window.ClassTraits?.mitigate(p,acceptedDamage,source,time,level,enemies)??acceptedDamage;
+const traitDamage=window.Archanit?.mitigate(p,beforeMutationDamage)??beforeMutationDamage;
 p.hp-=traitDamage;
 if(p.hp<hpBeforeDamage)p.woundUntil=Math.max(p.woundUntil||0,time+sustainProfile().regenDelay);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
@@ -114,7 +115,7 @@ if(state!=="play"||p.dash>0)return;
 p.dash=runDashCooldown();
 p.inv=.32;
 p.burst=.17;
-window.ClassTraits?.dash(p,time,enemies);
+window.ClassTraits?.dash(p,time,enemies);window.Archanit?.dash(p);
 GameEvents.emit("player:dash",{hero});
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#83cce4",12);
 }

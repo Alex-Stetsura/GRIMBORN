@@ -9,7 +9,12 @@ const ChallengeDefinitions=Object.freeze({
  brink:{title:"На грани могилы",description:"До 15:00 проживи суммарно 45 секунд с HP ниже 35% (не в паузе, не в меню), затем победи хранителя.",seal:"brinkSeal",reward:"Печать стойкости",symbol:"☠",target:45,deadline:900}
 });
 save.challengeUnlocked=save.challengeUnlocked===true;
-save.challengeHeroes=Object.fromEntries(Object.values(ChallengeDefinitions).filter(d=>Number.isInteger(d.hero)).map(d=>[d.hero,save.challengeHeroes?.[d.hero]===true]));
+{
+ const old=save.challengeHeroes&&typeof save.challengeHeroes==="object"&&!Array.isArray(save.challengeHeroes)?save.challengeHeroes:{};
+ const flags=Object.fromEntries(Object.entries(old).filter(([id])=>/^(0|[1-9]\d*)$/.test(id)&&Number.isSafeInteger(Number(id))).map(([id,value])=>[id,value===true]));
+ for(const d of Object.values(ChallengeDefinitions))if(Number.isInteger(d.hero)&&!Object.hasOwn(flags,d.hero))flags[d.hero]=false;
+ save.challengeHeroes=flags;
+}
 save.trialSeals=Object.fromEntries(Object.values(ChallengeDefinitions).filter(d=>d.seal).map(d=>[d.seal,save.trialSeals?.[d.seal]===true]));
 let chosenChallenge=null,challengeDiscovery=null;
 function trialRewardOwned(d){return d.hero!=null?save.challengeHeroes[d.hero]===true:d.relic?save.relics[d.relic]===true:save.trialSeals[d.seal]===true;}

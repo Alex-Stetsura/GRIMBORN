@@ -27,46 +27,90 @@ function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 // Production Gothic forest plate. Keep it separate from other biomes; loading
 // is asynchronous, and the original renderer remains an immediate fallback.
-const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null};
+const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null,"ground-wild":null,"props-wild":null};
 window.ForestBitmapArt=forestArt;
 if(typeof Image==="function"){
- for(const name of ["ground","props","props-depth","ground-depth","bridge-ew"]){
+ for(const name of ["ground","props","props-depth","ground-depth","bridge-ew","ground-wild","props-wild"]){
   const img=new Image();
   img.onload=()=>{forestArt[name]=img;if(name.startsWith("ground"))window.clearTerrainCache?.();};
   img.src="assets/realforest/"+name+".webp";
  }
 }
+// A single world-space blend field governs every sample, including tile
+// boundaries. 8px lattice points align across positive and negative chunks.
+const smooth01=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+function forestBlendWeight(id,x,y){
+ if(id===2||id===3){
+  const [period,salt,threshold]=id===2?[252,31,.38]:[216,61,.44];
+  const field=noise(x,y,period,salt)*.82+noise(x,y,59,salt+2)*.18;
+  return smooth01((field-threshold)/.36)*(id===2?.86:.80);
+ }
+ const edge=(noise(x,y,64,87)-.5)*12,dist=Math.abs(roadOffset(x,y,0))-edge;
+ // Soft outer worn stone transition, plus a clearly readable central
+ // cobblestone route without any hard stencil boundaries.
+ return id===4?smooth01((68-dist)/32)*.65:smooth01((40-dist)/23)*.90;
+}
+let forestBlendCanvas=null,forestMaskCanvas=null;
 function forestPlate(g,cx,cy){
  const depth=window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width;
  const im=depth?forestArt["ground-depth"]:forestArt.ground;if(!im||!im.width)return false;
+ const wild=depth&&forestArt["ground-wild"]?.width?forestArt["ground-wild"]:null;
  const ox=cx*SIZE,oy=cy*SIZE,cell=im.width/2;
  // Atlas contains 4 seamlessly prepared materials. Blit at a consistent
  // world scale with wrap; no per-frame filters or procedural pixel painting.
- function layer(id,alpha=1){
-  const sx=(id%2)*cell,sy=Math.floor(id/2)*cell;
-  const px=320,py=id===1?238:276;
+ function layer(id,alpha=1,texture=im,target=g){
+  const cell=texture.width/2,sx=(id%2)*cell,sy=Math.floor(id/2)*cell;
+  const g=target;
+  const px=texture===wild?(id===3?178:id===2?218:id===1?250:260):320,py=texture===wild?Math.round(px*.79):(id===1?238:276);
   g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
   const startX=Math.floor(ox/px),startY=Math.floor(oy/py);
   for(let j=startY;j*py<oy+SIZE;j++)for(let i=startX;i*px<ox+SIZE;i++){
    const fx=Math.abs(i%2),fy=Math.abs(j%2);
    g.save();g.translate(i*px-ox+fx*px,j*py-oy+fy*py);g.scale(fx?-1:1,fy?-1:1);
-   g.drawImage(im,sx,sy,cell,cell,0,0,px,py);g.restore();
+   g.drawImage(texture,sx,sy,cell,cell,0,0,px,py);g.restore();
   }
   g.globalAlpha=1;
  }
  layer(0);
+ if(wild){
+  // Coherent macro-scale terrain changes follow world coordinates, not
+  // screen or chunk seams. Every layer is softly blended into the base on
+  // the same globally aligned mask lattice, including the road edges.
+  layer(0,1,wild);
+  forestBlendCanvas ||= document.createElement("canvas");
+  forestMaskCanvas ||= document.createElement("canvas");
+  if(forestBlendCanvas.width!==SIZE){forestBlendCanvas.width=forestBlendCanvas.height=SIZE;}
+  if(forestMaskCanvas.width!==17){forestMaskCanvas.width=forestMaskCanvas.height=17;}
+  const bg=forestBlendCanvas.getContext("2d"),mg=forestMaskCanvas.getContext("2d");
+  let pixels;try{pixels=mg.createImageData?.(17,17)}catch{}
+  if(pixels?.data){
+   for(const [id,texture,weightId] of [[2,wild,2],[3,wild,3],[3,im,4],[1,wild,1]]){
+    bg.clearRect(0,0,SIZE,SIZE);bg.globalCompositeOperation="source-over";layer(id,1,texture,bg);
+    for(let j=0;j<17;j++)for(let i=0;i<17;i++){
+     const wx=ox+i*8,wy=oy+j*8,k=(j*17+i)*4;
+     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=Math.round(forestBlendWeight(weightId,wx,wy)*255);
+    }
+    mg.putImageData(pixels,0,0);
+    bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
+    bg.drawImage(forestMaskCanvas,-4,-4,SIZE+8,SIZE+8);bg.globalCompositeOperation="source-over";
+    g.drawImage(forestBlendCanvas,0,0,SIZE,SIZE);
+   }
+   return true;
+  }
+ }
  // Broad worn road, in world coordinates. Clip to a coherent path and retain
  // natural soft edge by an intermediate transition material.
  function road(width,id,alpha){
   g.save();g.beginPath();for(let x=-8;x<=136;x+=8){
    const wx=ox+x,center=roadCenter(wx,0),dy=center+Math.round((oy+64-center)/420)*420-oy;
-   x===-8?g.moveTo(x,dy-width):g.lineTo(x,dy-width);
+   const taper=wild?(noise(wx,Math.round((oy+dy)/32)*32,46,87)-.5)*15:0;
+   x===-8?g.moveTo(x,dy-width-taper):g.lineTo(x,dy-width-taper);
   }
   for(let x=136;x>=-8;x-=8){
    const wx=ox+x,center=roadCenter(wx,0),dy=center+Math.round((oy+64-center)/420)*420-oy;
-   g.lineTo(x,dy+width);
+   const taper=wild?(noise(wx,Math.round((oy+dy)/32)*32,53,88)-.5)*15:0;g.lineTo(x,dy+width+taper);
   }
-  g.closePath();g.clip();layer(id,alpha);g.restore();
+  g.closePath();g.clip();layer(id,alpha,wild&&id===1?wild:im);g.restore();
  }
  if(depth){road(40,3,.77);road(23,1,.89);}else{road(64,3,.60);road(42,1,.76);}
  return true;
@@ -82,7 +126,7 @@ function createChunk(cx,cy,area,quality){
   // Hybrid atlas already contains physically shaded relief. Add a few low-profile
   // coherent foreground chips, rather than baking a second fully procedural
   // terrain layer underneath an almost opaque texture. Keep cold tile cost small.
-  if(window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width){
+  if(window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width&&!forestArt["ground-wild"]?.width){
    for(let i=0;i<(quality==="low"?3:6);i++){
     const x=seed(cx*17+i,cy,147)*SIZE,y=seed(cx,cy*19+i,149)*SIZE;
     if(Math.abs(roadOffset(cx*SIZE+x,cy*SIZE+y,0))<28)continue;

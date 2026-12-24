@@ -31,9 +31,12 @@ if(!morbiusFight){
 }
 updateGuardianClock();GuardianArena.tick();updateRunRelic();
 if(completeGuardianVictory())return;
+window.HeraldShouts?.tick();
 updateHeroUltimate(dt);
 if(completeGuardianVictory())return;
 updateWeapons(dt);
+if(completeGuardianVictory())return;
+window.Archanit?.update(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
@@ -117,11 +120,12 @@ const bossHud=activeBosses().map(e=>
  "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?(e.morbiusBoss?" ⚠ "+e.specialName:" ⚠"):"")
-).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
+).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[],window.Archanit?.hud(p)?[Archanit.hud(p)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
 refreshHeroUltimateUI();
+window.HeraldShouts?.updateUI();
 
 $("skills").textContent=
 "🔥 "+p.fire+(p.evoFire?"★":"")+" ⚡ "+p.bolt+(p.evoBolt?"★":"")+" 🌀 "+p.blades+(p.evoBlades?"★":"")+" 🏹 "+p.multi+(p.evoMulti?"★":"");
@@ -138,6 +142,7 @@ last=now;
 const speedFactor=save.clock?2:1;
 if(state==="intro"){anim+=dt;updateRunIntroduction(dt);}else{if(state==="play"||state==="menu")anim+=dt*speedFactor;update(dt*speedFactor);}
 refreshAtlas(now);
+if(state!=="play")window.HeraldShouts?.updateUI();
 
 if(state==="play"){
 for(let f of fx){

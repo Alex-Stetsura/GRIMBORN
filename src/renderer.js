@@ -1034,6 +1034,7 @@ lights.length=0;
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 VisualPolish.ground();
+window.ArchanitArt?.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 drawFuneralCamp();
@@ -1123,6 +1124,7 @@ else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
+window.HeraldShouts?.drawMark(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
 FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
@@ -1176,6 +1178,8 @@ if(p.dragon&&typeof DragonCompanion!=="undefined"){
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();
+window.ArchanitArt?.actors();
+window.HeraldShouts?.draw();
 
 if(!useDepth)depthHero();
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");

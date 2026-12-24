@@ -53,6 +53,7 @@ const focused=e.target;
 if(focused?.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(focused?.tagName)||focused?.closest?.("[contenteditable=true]"))return;
 if(window.MobileControls?.active())return;
 if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefault();skipRunIntroduction();return;}
+if(window.HeraldShouts?.keyboard(e))return;
 keys[e.code]=true;
 
 if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}

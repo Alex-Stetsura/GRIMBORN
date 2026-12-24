@@ -37,6 +37,24 @@ if(window.__qaStore instanceof Map){
     Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,9));Object.assign(e,{type:0,hp:500,max:500,speed:2,damage:0.1,ghostPhaseCD:999,pursuitCD:999});}
    toast("ТЕСТ АТАКИ · "+heroes[id][0]);
   },
+  archanitDemo(form=0){
+   form=Math.max(0,Math.min(3,Number(form)|0));this.scene(8,sceneArea,0);
+   p.hp=p.max=2000;p.need=1e8;p.cool=0;p.crit=0;spawnCD=99999;nextBoss=99999;
+   // QA-only actual kills at each time gate. No forced mutation flag or real-save reward.
+   for(let stage=1;stage<=form;stage++){
+    time=Archanit.RULES.timeGoals[stage];
+    for(let i=Archanit.RULES.killGoals[stage-1];i<Archanit.RULES.killGoals[stage];i++){
+     hit({type:0,x:p.x,y:p.y,hp:1,max:1},1e6,"leinadClaw");
+    }Archanit.update(.035);
+   }
+   gems=[];clearEffects();
+   for(let i=0;i<8;i++){spawn();const e=enemies.at(-1),a=i*Math.PI/4;Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(a)*67,p.y+Math.sin(a)*67,9));Object.assign(e,{type:0,hp:500,max:500,speed:2,damage:.1,ghostPhaseCD:999,pursuitCD:999});}
+   toast("QA · "+Archanit.FORMS[form]+" · автоатака, движение, рывок");
+  },
+  heraldDemo(){
+   this.ultimateDemo(9);
+   toast("QA · ГЛАШАТАЙ · три кнопки криков / 1 2 3 · рёв готов");
+  },
   ultimateDemo(id){
    this.run(id);save.morbius=true;spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
    for(let i=0;i<14;i++){spawn();const e=enemies.at(-1),a=i*Math.PI*2/14,r=id===0?65+(i%3)*15:75+(i%3)*26;

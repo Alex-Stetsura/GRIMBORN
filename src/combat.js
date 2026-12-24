@@ -49,7 +49,7 @@ damage*=(crit?p.critPower:1)*encounterModifier("damage")*nightPlayerDamageFactor
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
 if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.05;else if(d<65)damage*=1+(p.closeOath||0)*.05;}
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
-damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage));
+damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage))*(window.HeraldShouts?.incoming(e)||1);
 const enemyHpBefore=Math.max(0,e.hp);
 const reaction=ElementReactions.accepted(e,damage,kind,effect);
 if(reaction)damage+=reaction.bonus;

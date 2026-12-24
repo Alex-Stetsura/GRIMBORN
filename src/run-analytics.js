@@ -12,7 +12,7 @@ const RunAnalytics=(()=>{
   fire:"Огненные сферы",lightning:"Молния",blades:"Вращающиеся клинки",multishot:"Мультивыстрел",
   spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон",
   raven:"Чёрные вороны",graveChain:"Могильная цепь",funeralLantern:"Погребальный фонарь",chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
-  hex:"Проклятие ведьмы",ashasArc:"Двуручная магия Заклинателя",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар"
+  hex:"Проклятие ведьмы",ashasArc:"Двуручная магия Заклинателя",leinadClaw:"Когти Арханита",leinadWeb:"Паутина Арханита",archanitVenom:"Яд Арханита",archanitBrood:"Паучий выводок",archanitPounce:"Прыжок Арханита","herald:terror":"Крик ужаса","herald:rupture":"Крик разрушения","herald:rage":"Крик ярости","herald:apocalypse":"Апокалиптический рёв",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар"
  };
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь"};

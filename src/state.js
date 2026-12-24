@@ -186,7 +186,7 @@ Object.assign(permanentClassDefinitions,{
   damage:{name:"ДВОЙНАЯ МАГИЯ",symbol:"✧",summary:"Урон · Ритм каста · Скорость снарядов",nodes:[["damage","СИЛА ДВУХ РУК","+10% урона",8,(p,r)=>p.damage*=PermanentCombat.factor(10,r)],["rate","ДВОЙНОЙ РИТМ","−8% интервала атаки",8,(p,r)=>p.rate*=PermanentCombat.factor(8,r,true)],["projectile","ПОТОК МАНЫ","+7% скорости снарядов",6,(p,r)=>p.projectileSpeed*=1.07**r]]},
   health:{name:"МАНТИЯ",symbol:"♥",summary:"HP · Реген · Движение",nodes:[["hp","ЖИЗНЕННАЯ МАНТИЯ","+14 HP",8,(p,r)=>{p.max+=14*r;p.hp+=14*r;}],["regen","ТИХАЯ МАНА","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","ВОЗДУШНЫЙ ШАГ","Плавное ускорение · до +15%",8,(p,r)=>{}]]},
   armor:{name:"ОБЕРЕГ",symbol:"⛨",summary:"Броня · Крит · Дальность",nodes:[["armor","ПЛЕТЕНИЕ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["crit","ТОЧНЫЙ КАСТ","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)],["range","ДАЛЬНИЙ ВЗОР","+6 дальности",5,(p,r)=>p.range+=6*r]]}}},
- leinad:{hero:8,name:"Арахнид",symbol:"✣",branches:{
+ leinad:{hero:8,name:"Арханит",symbol:"✣",branches:{
   damage:{name:"КОГТИ",symbol:"⚔",summary:"Урон · Ритм · Крит",nodes:[["damage","ОСТРЫЕ КОГТИ","+10% урона",8,(p,r)=>p.damage*=PermanentCombat.factor(10,r)],["rate","БЫСТРЫЙ РАЗМАХ","−8% интервала атаки",8,(p,r)=>p.rate*=PermanentCombat.factor(8,r,true)],["crit","УКУС","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)]]},
   health:{name:"ЗВЕРИНАЯ ЛОВКОСТЬ",symbol:"♥",summary:"HP · Реген · Скорость",nodes:[["hp","КРЕПКИЙ ПАНЦИРЬ","+16 HP",8,(p,r)=>{p.max+=16*r;p.hp+=16*r;}],["regen","ЛИНЬКА","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","ЧЕТЫРЕ ЛАПЫ","Плавное ускорение · до +15%",8,(p,r)=>{}]]},
   armor:{name:"ПАНЦИРЬ",symbol:"⛨",summary:"Броня · Рывок · Дальность",nodes:[["armor","ХИТИН","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["dash","ПРЫЖОК","−0.12 с рывка",6,(p,r)=>p.classDashCD=3-.12*r],["range","ДЛИННЫЕ КОГТИ","+4 дальности",5,(p,r)=>p.range+=4*r]]}}},
@@ -250,10 +250,10 @@ const heroes=[
 ["Проклятый рыцарь",190,25,70,.63,"#588b72"],
 ["Ведьма",105,26,82,.50,"#9264bf"],
 ["Заклинатель",105,26,79,.60,"#518fc2"],
-["Арахнид",140,19,92,.45,"#688d59"],
+["Арханит",140,19,92,.45,"#688d59"],
 ["Глашатай",145,23,76,.80,"#aa855c"]
 ];
-function heroUnlocked(id){return Number.isInteger(id)&&id>=0&&id<heroes.length&&(id<3||id>=7&&id<=9||(id===3?!!save.morbiusHero:save.challengeHeroes?.[id]===true));}
+function heroUnlocked(id){return window.HeroRoster?.enabled(id)!==false&&Number.isInteger(id)&&id>=0&&id<heroes.length&&(id<3||id>=7&&id<=9||(id===3?!!save.morbiusHero:save.challengeHeroes?.[id]===true));}
 function isMeleeHero(id){return id===0||id===4||id===5||id===8||id===9;}
 const lockedHeroes=["Морбиус","Берсерк","Проклятый рыцарь","Ведьма","Паладин","Дуэлянт","Шаман","Кровопийца","Стрелок","Монах","Повелительница теней","Изгнанник"];
 const morbiusPoint={x:-17000,y:0};

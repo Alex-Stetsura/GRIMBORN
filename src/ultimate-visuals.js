@@ -41,7 +41,7 @@ function drawUltimateArrowZone(z,def){
  c.restore();glow(x,y-7,25,def.color);
 }
 function drawHeroUltimateVisuals(){
- const u=p.ultimateState;if(!u)return;
+ const u=p.ultimateState;if(!u||u.hero===9&&window.HeraldShouts)return;
  const def=HeroUltimateDefs[u.hero];if(!def)return;const x=X(p.x),y=Y(p.y),t=time-u.started;
  c.save();
  if(u.kind==="berserk"){

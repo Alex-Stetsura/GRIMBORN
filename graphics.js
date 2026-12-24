@@ -1246,6 +1246,7 @@ function friendHeroModel(r,poly,l,kind,dir,frame,stage){
  }
 }
 function directionalHero(kind,dir,frame,stage){
+ if(kind===8&&window.ArchanitArt){const form=state==="play"&&hero===8?(window.Archanit?.stage(p)||0):0;const real=window.ArchanitArt.sprite(form,dir,frame,stage);if(real)return real;}
  if(window.HeroArtV2){const model=window.HeroArtV2.sprite(kind,dir,frame,stage);if(model)return model;}
  return artAsset("hero:"+kind+":"+dir+":"+frame+":"+stage,48,({r:pr,poly:pp,l:pl})=>{
   const t=heroThemes[kind],side=dir===1||dir===3,back=dir===2,step=steps[frame],other=steps[(frame+3)%6],bob=frame===2||frame===5?1:0,strike=stage===1||stage===2;
@@ -1714,7 +1715,7 @@ function dashTrail(d,scale){
    for(const sign of [-1,1]){c.globalAlpha=fade*.72;c.strokeStyle=sign<0?"#c3a5ec":"#98c9f8";c.lineWidth=1.5;c.beginPath();c.moveTo(0,sign*8);c.quadraticCurveTo(-9,-sign*(4+7*t),-22-9*t,sign*12);c.stroke();}
   }else if(d.kind===8){
    // Feral low quadrupedal rush with four alternating ground scuffs.
-   c.globalAlpha=fade*.32;c.drawImage(directionalHero(8,dir,q.frame,-1),-19,-26,38,28);
+   const dim=window.Archanit?.size(p)||41;c.globalAlpha=fade*.32;c.drawImage(directionalHero(8,dir,q.frame,-1),-dim/2,-dim+3,dim,dim);
    c.globalAlpha=fade*.68;c.fillStyle=color[1];for(let j=0;j<4;j++)c.fillRect((j%2?7:-7)+Math.sin(q.frame+j)*2,Math.floor(j/2)*4-2,3,2);
   }else if(d.kind===9){
    // Human sprint leaves rippled air rings, not magical weapons.
@@ -1766,7 +1767,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
    c.globalAlpha=.55*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-14,8,7,0,0,Math.PI*2);c.stroke();
   }else if(d.kind===8){
    // Every burst frame remains on the human's four limbs.
-   c.scale(1+(1-recovery)*.14,1-(1-recovery)*.12);c.drawImage(directionalHero(8,dir,f,-1),-20,-29,40,33);
+   const dim=window.Archanit?.size(p)||41;c.scale(1+(1-recovery)*.14,1-(1-recovery)*.12);c.drawImage(directionalHero(8,dir,f,1),-dim/2,-dim+3-(p.burst>0?Math.sin((1-recovery)*Math.PI)*6:0),dim,dim);
   }else if(d.kind===9){
    c.rotate((1-recovery)*d.dx*.20);c.drawImage(directionalHero(9,dir,f,-1),-18,-33,36,36);
    c.globalAlpha=.6*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-23,10,7,0,0,Math.PI*2);c.stroke();
@@ -1816,8 +1817,8 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&(hero===0||hero===2)&&artDensity>1;
- const displayed=type===-1?(hero===8?41:36):e?.big?48:34;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&(hero===0||hero===2||hero===8)&&artDensity>1;
+ const displayed=type===-1?(hero===8?(window.Archanit?.size(p)||41):36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
  c.restore();}
  if(type===-1){
@@ -2021,6 +2022,15 @@ function drawWorldOverlay(){
    // Tiny ground details remain walkable and cannot be mistaken for barriers.
    if(["deadwood","ashTree","arch","pillar","statue","obsidian","spikes","tomb"].includes(kind))continue;
    if(LocationGeometry.blocked(map,wx,wy,5))continue;
+   const wild=b===0&&window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-wild"]:null;
+   if(wild?.width){
+    // Relief plates are rendered by LocationVisuals, using larger coherent
+    // clusters. No tiny repetitive false upright graves in open combat space.
+    if(kind!=="fern"&&kind!=="stone"&&kind!=="roots")continue;
+    const id=kind==="fern"?7:6,size=kind==="fern"?26:20;
+    c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.72;
+    c.drawImage(wild,id%3*256,Math.floor(id/3)*256,256,256,x-size/2,y-size*.5,size,size*.62);c.restore();continue;
+   }
    const photo=b===0?window.ForestBitmapArt?.props:null;
    if(photo?.width){
     // Ground scraps and half-sunken slabs only; upright scenery is collidable

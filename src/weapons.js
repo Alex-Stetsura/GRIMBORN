@@ -341,7 +341,7 @@ registerWeapon("funeralLantern",{
 // No upgrade slot or extra RNG; each enemy can be struck once per burst.
 const LEINAD_WEB=Object.freeze({cooldown:2.5,radius:160,trigger:164,speed:210,count:8,slow:.75,slowSeconds:1.10});
 function shootLeinadWeb(){
- if(hero!==8||state!=="play"||(p.leinadWebCD||0)>0)return false;
+ if(hero!==8||state!=="play"||(p.leinadWebCD||0)>0||window.Archanit?.allowWeb(p)===false)return false;
  const target=enemies.find(e=>!e.dead&&!ghostPhased(e)&&!(e.immortalBy&&!e.immortalBy.dead)&&dist(p,e)<=LEINAD_WEB.trigger&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0));
  if(!target)return false;
  const heading=Math.atan2(p.dy??0,p.dx??1),dx=-Math.cos(heading)*12,dy=-Math.sin(heading)*12;
@@ -368,7 +368,7 @@ let target=autoTarget();
 const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
-p.cool=p.rate;
+p.cool=p.rate*(window.Archanit?.rate(p)??1);
 }
 
 if(target?.dead)target=autoTarget();

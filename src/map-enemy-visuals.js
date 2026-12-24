@@ -59,7 +59,13 @@ function drawMapHazards(){
 }
 function drawMapMobWarning(e){
  if(e.type!==8||e.big||!e.slamWarn)return;
- const x=X(e.slamX),y=Y(e.slamY);c.save();c.fillStyle="#d6b76a";c.strokeStyle="#f1ca7e";c.globalAlpha=.24;c.beginPath();c.ellipse(x,y,34,24.48,0,0,Math.PI*2);c.fill();c.globalAlpha=.85;c.setLineDash([4,3]);c.stroke();c.setLineDash([]);c.restore();
+ const x=X(e.slamX),y=Y(e.slamY),phase=clamp(1-e.slamWarn/(e.slamWarnMax||.9),0,1);
+ // Exact world hit radius remains visible; the progress arc shows time
+ // until impact, and the border remains readable even under enemy sprites.
+ c.save();c.fillStyle="#a94a26";c.strokeStyle="#ffe2a1";c.globalAlpha=.18+phase*.17;c.beginPath();c.ellipse(x,y,34,24.48,0,0,Math.PI*2);c.fill();
+ c.globalAlpha=.93;c.lineWidth=1.5;c.setLineDash([4,3]);c.stroke();c.setLineDash([]);
+ c.strokeStyle="#ffab61";c.lineWidth=2;c.beginPath();c.ellipse(x,y,34,24.48,0,-Math.PI/2,-Math.PI/2+Math.PI*2*phase);c.stroke();
+ c.restore();
 }
 function drawNewGuardianHazard(q,kind,col,f){
  c.save();c.fillStyle=col;c.strokeStyle="#ffe9d0";c.lineWidth=1.5;
