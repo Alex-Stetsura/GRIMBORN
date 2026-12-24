@@ -53,9 +53,9 @@ for(const id of all){
 }
 function equip(id,evo=true){setup();run(`p.${id}=5;`);if(evo)assert(run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`));}
 function cast(id,target=dummy(65,0)){run(`enemies=[${target}];weaponDefinitions.get("${id}").fire(enemies[0]);`);}
-// Dual spear and dragon breath, returning disk re-hits on its second journey.
+// Dual spear, evolved dragon dive and returning disk re-hits on its second journey.
 equip('spear');cast('spear');assert(run('shots.length===2&&shots.every(b=>b.evolution&&b.pierce>7)'));
-equip('dragon');cast('dragon');assert(run('shots.length===2&&shots.every(b=>b.evolution&&b.pierce===2)'));
+equip('dragon');cast('dragon');assert(run('shots.length===0&&DragonCompanion.view().phase==="outbound"&&enemies[0].hp===5000'));run('DragonCompanion.update(.5)');assert(run('DragonCompanion.view().phase==="breath"&&enemies[0].hp<5000'));
 equip('chakram');cast('chakram');assert(run('shots.length===2&&shots.every(b=>b.evolution)'));run('shots[0].hitTargets.push(enemies[0]);shots[0].x=110;shots[0].life=.75;weaponDefinitions.get("chakram").updateProjectile(shots[0],.02)');assert(run('shots[0].returning&&shots[0].hitTargets.length===0&&shots[0].vx<0'));
 // Evolved poison pool persists longer; frost impact splashes a secondary target.
 equip('poison');cast('poison');run('shots[0].x=enemies[0].x;shots[0].y=enemies[0].y;updatePlayerShots(0)');assert(run('poisonPools.length===1&&poisonPools[0].evolution&&poisonPools[0].life>6&&poisonPools[0].radius>70'));
@@ -93,7 +93,7 @@ run('p.inv=0;takeDamage(10)');assert(run('p.hp<oldHp'));
 run('p.shadowStep=4;dash()');assert(run('p.dash<=2.01&&p.dash>=1.2'));
 // Evolved animation paths emit different draw commands with the real renderer.
 for(const id of ['spear','poison','ice','gust','dragon',...newWeapons]){
- function compare(evolution){setup();run(`p.${id}=5;`);if(evolution)run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`);cast(id,dummy(id==='boneShield'?35:65,0));return app.capture(()=>run('anim+=.12;drawRunWeaponZones();for(const b of shots)drawWeaponProjectile(b);WeaponVisuals.draw();'));}
+ function compare(evolution){setup();run(`p.${id}=5;`);if(evolution)run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`);cast(id,dummy(id==='boneShield'?35:65,0));return app.capture(()=>run('anim+=.12;drawRunWeaponZones();for(const b of shots)drawWeaponProjectile(b);if(p.dragon&&DragonCompanion.view())drawDragonSprite(DragonCompanion.view(),time);WeaponVisuals.draw();'));}
  const base=compare(false),advanced=compare(true);assert(base.length>2,`draw ${id}`);assert(advanced.length>2,`draw evolved ${id}`);assert.notEqual(base,advanced,'evolved drawing changes '+id);
 }
 setup();assert(run('Object.keys(weaponSynergies).every(id=>!p[weaponSynergies[id].flag])&&runPassiveDefinitions.every(d=>p[d.id]===0)'));

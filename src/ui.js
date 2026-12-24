@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.1 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.2 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -112,6 +112,7 @@ function openCampaignMaps(){
 }
 function main(showDifficulty=false){
  state="menu";
+ DragonCompanion.reset();
  resetRunIntroduction();
  chosenChallenge=null;challengeDiscovery=null;
  Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
@@ -138,7 +139,7 @@ function main(showDifficulty=false){
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.1 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.2 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -483,7 +484,7 @@ let options=[
 ["Выплеск яда","+1 уровень ядовитого выброса",()=>p.poison++,p.poison<5,{category:"weapon",id:"poison"}],
 ["Ледяная глыба","+1 уровень замораживающей атаки",()=>p.ice++,p.ice<5,{category:"weapon",id:"ice"}],
 ["Порыв воздуха","+1 уровень отталкивающей волны",()=>p.gust++,p.gust<5,{category:"weapon",id:"gust"}],
-["Маленький дракон","+1 уровень драконьего плевка",()=>p.dragon++,p.dragon<5,{category:"weapon",id:"dragon"}],
+["Маленький дракон","Дракон растёт, урон плевка увеличивается, пауза между атаками уменьшается",()=>p.dragon++,p.dragon<5,{category:"weapon",id:"dragon"}],
 ["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
 ["Лёгкая поступь","+"+(sustainProfile().speedAdd*100).toFixed(1).replace(/\.0$/,"")+"% скорости движения"+(level>0?" · "+(p.runSpeedRank||0)+"/"+sustainProfile().speedRanks+" за забег":""),()=>buyRunSpeed(),runSpeedAvailable()],
 ["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
@@ -584,6 +585,7 @@ sideQuestCancel();
 soundtrack.pause();
 
 state="over";
+DragonCompanion.reset();
 release();
 
 const lossRate=Math.max(.05,.30-save.purse*.08);
@@ -661,7 +663,7 @@ const weapons=[
 ["Выплеск яда",p.poison,p.evoPoison,"Ядовитая область с периодическим уроном","poison"],
 ["Ледяная глыба",p.ice,p.evoIce,"Замораживает поражённых врагов","ice"],
 ["Порыв воздуха",p.gust,p.evoGust,"Отбрасывает врагов от героя","gust"],
-["Маленький дракон",p.dragon,p.evoDragon,"Спутник плюётся серыми сгустками","dragon"],
+["Маленький дракон",p.dragon,p.evoDragon,p.evoDragon?"Вылетает, выжигает область и возвращается":"Растущий спутник плюётся серыми сгустками","dragon"],
  ...Array.from(weaponDefinitions,([id,def])=>def.upgrade?[def.upgrade.name,p[id]||0,isWeaponEvolved(id),def.upgrade.description,id]:null).filter(Boolean)
 ];
 const passives=[

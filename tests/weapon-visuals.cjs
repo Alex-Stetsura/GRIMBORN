@@ -41,16 +41,28 @@ const multi=app.capture(()=>app.run('drawWeaponProjectile('+JSON.stringify({...b
 const single=app.capture(()=>app.run('drawWeaponProjectile('+JSON.stringify({...base,kind:'arrow',evolution:false})+')'));
 assert.notEqual(multi,single,'multishot trail is distinct');
 
-const idle=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(0,false)'));
-const attack=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(0,true)'));
-assert.notEqual(idle,attack,'dragon jaw attack pose is distinct');
-const wingsUp=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(0,false)'));
-const wingsDown=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(3,false)'));
-assert.notEqual(wingsUp,wingsDown,'dragon wing poses are distinct');
-app.run('for(let frame=0;frame<6;frame++){dragonFrame(frame,false);dragonFrame(frame,true)}');
-assert.equal(app.run('dragonFrames.size'),12);
-assert.equal(app.run('dragonFrame(3,false).width'),24);
-assert.equal(app.run('dragonFrame(3,false).height'),24);
+const drakeSizes=[12,15,19,24,29,44];
+const models=[];
+for(let rank=1;rank<=6;rank++){
+ const args=rank===6?"5,true":rank+",false";
+ const idle=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(0,false,'+args+')'));
+ const attack=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(0,true,'+args+')'));
+ assert.notEqual(idle,attack,'dragon jaw attack pose is distinct at rank '+rank);
+ const wingsDown=app.capture(()=>app.run('dragonFrames.clear();dragonFrame(3,false,'+args+')'));
+ assert.notEqual(idle,wingsDown,'dragon wing poses are distinct at rank '+rank);
+ assert.equal(app.run('dragonFrame(0,false,'+args+').width'),drakeSizes[rank-1]);
+ assert.equal(app.run('dragonFrame(0,false,'+args+').height'),drakeSizes[rank-1]);
+ models.push(idle);
+}
+assert.equal(new Set(models).size,6,'all six silhouettes differ');
+app.run('dragonFrames.clear();for(let rank=1;rank<=6;rank++)for(let frame=0;frame<6;frame++){dragonFrame(frame,false,rank,rank===6);dragonFrame(frame,true,rank,rank===6)}');
+assert.equal(app.run('dragonFrames.size'),72);
+app.run('for(let i=0;i<1000;i++)dragonFrame(i,true,100,true)');
+assert.equal(app.run('dragonFrames.size'),72,'cache remains bounded');
+const phaseDraws=['orbit','outbound','breath','return'].map(phase=>app.capture(()=>app.run('drawDragonSprite({x:0,y:0,angle:0,rank:5,evolved:true,phase:"'+phase+'",progress:.5,targetX:40,targetY:40,radius:36,attack:1,altitude:26},3)')));
+assert.notEqual(phaseDraws[0],phaseDraws[1],'outbound telegraphs real impact');
+assert.notEqual(phaseDraws[1],phaseDraws[2],'breath adds flame');
+assert.equal(phaseDraws[0],phaseDraws[3],'same actual position/height/pose renders identically outside attack');
 app.run('GameEvents.emit("weapon:cast",{kind:"dragon",angle:1.6,origin:{x:p.x+5,y:p.y+6},target:{x:p.x+50,y:p.y}})');
 assert(app.run('WeaponVisuals.dragonAttacking()'));
 assert.equal(app.run('WeaponVisuals.dragonAngle()'),1.6);
@@ -80,4 +92,4 @@ assert.equal(app.run('JSON.stringify({p,enemies,shots,poisonPools,time,level})')
 app.run('GameEvents.emit("weapon:cast",{kind:"gust",origin:{x:0,y:0},radius:90,angle:0});WeaponVisuals.draw()');
 assert(app.run('WeaponVisuals.active>0'));
 app.run('start()');assert.equal(app.run('WeaponVisuals.active'),0);
-console.log("PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, 24px dragon 12-frame cache and breath cue, bounded effects and zero gameplay mutation");
+console.log("PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, six-stage 12–44px dragon 72-frame cache and breath cue, bounded effects and zero gameplay mutation");

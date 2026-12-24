@@ -140,6 +140,15 @@ if(window.__qaStore instanceof Map){
     e.x=p.x+Math.cos(a)*r;e.y=p.y+Math.sin(a)*r;
    }
   },
+  dragonDemo(id,rank){
+   rank=Math.max(1,Math.min(6,rank|0));
+   this.weapon(id,rank===6?"evoDragon":"dragon");
+   if(rank!==6)p.dragon=rank;
+   p.need=1e8;p.dragonCD=0;
+   // Durable clustered real enemies make the fire sweep visible over repeated casts.
+   for(let i=0;i<enemies.length;i++){const e=enemies[i],angle=i*Math.PI*2/enemies.length;Object.assign(e,LocationGeometry.free(map,p.x+85+Math.cos(angle)*33,p.y+Math.sin(angle)*30,11));e.hp=e.max=15000;e.speed=4;e.damage=1;}
+   toast(rank===6?"ПОЖИРАТЕЛЬ ДУШ · ЭВОЛЮЦИЯ":"ДРАКОН · УРОВЕНЬ "+rank);
+  },
   synergy(id,weapon){
    const alias={lightning:"bolt",multishot:"multi",evoFire:"fire",evoBolt:"bolt",evoBlades:"blades",evoMulti:"multi"};
    const evolutionEntry=Object.entries(weaponSynergies).find(([key,evo])=>evo.flag===weapon);
