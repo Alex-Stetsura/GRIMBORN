@@ -8,7 +8,7 @@ const CampaignCoop=(()=>{
  let connecting=false,pendingConnection=null,preferredDirect=false,lastJoinCode="";
  const empty=()=>({shots:[],poisonPools:[],zones:[],dragon:null});
  let contexts={host:empty(),guest:empty()},lastChoiceMenu="";
- const timeline=new CoopStream.Timeline();let pump=null,mailboxSocket=null,mailboxTried=false,lastMailboxSeq=-1,lastInputSeq=-1,predHistory=[],predCorrection={x:0,y:0},lastHudAt=0,lastVisualAttack=-1000,nextVisualAttack=0,ingestedId=-1,lastPauseKey="",lastGuestRenderAt=0,directPath="",directLatency=0;
+ const timeline=new CoopStream.Timeline(),motion=new CoopStream.MotionHistory();let pump=null,mailboxSocket=null,mailboxTried=false,lastMailboxSeq=-1,lastInputSeq=-1,inputChannel="relay",appliedInputSeq=-1,appliedInputTime=0,appliedInputChannel="",predCorrection={x:0,y:0},lastHudAt=0,lastVisualAttack=-1000,nextVisualAttack=0,ingestedId=-1,lastPauseKey="",lastGuestRenderAt=0,directPath="",directLatency=0;
  const clean=(v,depth=0)=>{
   if(v===null||typeof v==="boolean")return v;
   if(typeof v==="number")return Number.isFinite(v)?Math.round(v*100)/100:null;
@@ -46,6 +46,16 @@ const CampaignCoop=(()=>{
   let lo=0,hi=1;for(let i=0;i<16;i++){const t=(lo+hi)/2;if(Math.hypot(ox+(tx-ox)*t-mate.x,oy+(ty-oy)*t-mate.y)<=LIMIT)lo=t;else hi=t;}
   v.x=ox+(tx-ox)*lo;v.y=oy+(ty-oy)*lo;
  }
+ function clipCircle(v,ox,oy,center,limit){
+  const n=Math.hypot(v.x-center.x,v.y-center.y);if(n<=limit)return;
+  // If a fresh authoritative bound moved around the prediction, permit only
+  // inward movement; otherwise binary clip the real legal movement segment.
+  const old=Math.hypot(ox-center.x,oy-center.y);
+  if(old>limit){if(n>=old){v.x=ox;v.y=oy;}return;}
+  const tx=v.x,ty=v.y;let lo=0,hi=1;
+  for(let i=0;i<16;i++){const t=(lo+hi)/2;if(Math.hypot(ox+(tx-ox)*t-center.x,oy+(ty-oy)*t-center.y)<=limit)lo=t;else hi=t;}
+  v.x=ox+(tx-ox)*lo;v.y=oy+(ty-oy)*lo;
+ }
  function constrain(v,ox,oy){if(active&&role==="host")clampPath(v,ox,oy,other(v));}
  function closestDistance(e){return Math.min(...pair().map(([,v])=>dist(e,v)));}
  function enemyStep(e,fn){let target=live().sort((a,b)=>dist(a[1],e)-dist(b[1],e))[0];if(!target)return;return context(target[0],fn);}
@@ -70,6 +80,7 @@ const CampaignCoop=(()=>{
   const x=guest.x,y=guest.y;
   if(guest.hp>0)context("guest",()=>{
    const r=performance.now()-remoteAt<850?remoteInput:{...remoteInput,x:0,y:0};
+   if(lastInputSeq!==appliedInputSeq||inputChannel!==appliedInputChannel){appliedInputSeq=lastInputSeq;appliedInputTime=time-dt;appliedInputChannel=inputChannel;}
    mx=r.x;my=r.y;const n=Math.hypot(mx,my);if(n>.05){p.dx=mx/n;p.dy=my/n;}
    if(r.dash>lastDash){lastDash=r.dash;dash();}
    if(r.ult>lastUlt){lastUlt=r.ult;ultimate();}
@@ -149,7 +160,8 @@ const CampaignCoop=(()=>{
   if(!active||role!=="host")return null;
   const now=performance.now();if(!force&&lastFrame&&now-frameAt<(mode==="direct"?42:75))return lastFrame;frameAt=now;
   const he=clean(host),ge=clean(guest),hostDragon=context("host",()=>DragonCompanion.view()),guestDragon=context("guest",()=>DragonCompanion.view());
-  const frame={v:1,id:++frameSeq,t:Math.round(time*100)/100,map,level,state,result,host:he,guest:ge,kills,
+  const frame={v:1,id:++frameSeq,t:Math.round(time*1000)/1000,map,level,state,result,host:he,guest:ge,kills,
+   moveAck:appliedInputSeq>=0?[appliedInputChannel,appliedInputSeq,Math.round(Math.max(0,time-appliedInputTime)*1000)/1000]:null,
    enemies:enemies.filter(e=>!e.dead).slice(0,145).map(e=>({...clean(e),_id:id(e),_ward:e.immortalBy&&!e.immortalBy.dead?id(e.immortalBy):null,_shield:e.shieldTarget&&!e.shieldTarget.dead?id(e.shieldTarget):null,_heal:e.caveHealTarget&&!e.caveHealTarget.dead?id(e.caveHealTarget):null})),shots:rows([...shots,...contexts.guest.shots],250),enemyShots:rows(enemyShots,150),gems:rows(gems,350),
    fx:rows(fx,140),poison:rows([...poisonPools,...contexts.guest.poisonPools],35),zones:rows([...weaponZones,...contexts.guest.zones],32),
    acid:rows(AcidTrails,40),cave:rows(CaveHazards,60),night:rows(NightHazards,60),souls:rows(bossSouls,20),encounter:clean(randomEncounter),encounterFlight:clean(encounterFlight),sideQuest:clean(sideQuest),sideSecret:clean(sideSecret),portal:clean(portal),altar:clean(altar),arena:GuardianArena.snapshot(),weather:weatherSeed,dragons:[clean(hostDragon),clean(guestDragon)],select:selection?{id:selection.id,host:!!selection.host,guest:selection.guest?.map(o=>[o[0],o[1]])||null}:null};
@@ -164,15 +176,21 @@ const CampaignCoop=(()=>{
   f=CoopStream.unpack(f);if(!frameOk(f)||f.id<=lastFrameSeq||f.map!==map)return;
   previous=lastFrame;lastFrame=f;lastFrameSeq=f.id;const now=performance.now();timeline.push(f,now);if(netLast)netRate=netRate*.8+(1000/Math.max(1,now-netLast))*.2;netLast=now;receivedAt=now;
   if(f.weather!==prevWeatherSeed){WeatherState.reset(map,f.weather);prevWeatherSeed=f.weather;}
-  if(!localPrediction){localPrediction={x:f.guest.x,y:f.guest.y,dx:f.guest.dx,dy:f.guest.dy,dash:0};predHistory=[];}
-  else if(f.state==="play"&&!localOverlay&&f.guest.hp>0){
-   // Correct against position predicted when the authoritative sample was
-   // generated, not the current, newer camera position. Do not rubber-band
-   // continuously toward an old packet while the joystick is moving.
-   const lag=mode==="direct"?clamp(directLatency*.5+16,16,120):clamp(netLatency*.5+55,65,330),sampleAt=now-lag;
-   let h=predHistory[0];for(const q of predHistory){if(q.at>sampleAt)break;h=q;}
-   if(h){const ex=f.guest.x-h.x,ey=f.guest.y-h.y,d=Math.hypot(ex,ey);if(d>110){localPrediction.x=f.guest.x;localPrediction.y=f.guest.y;predHistory=[];predCorrection={x:0,y:0};}else{const k=Math.min(1,38/Math.max(1,d));predCorrection={x:ex*k,y:ey*k};}}
-  }else if(f.guest.hp<=0){localPrediction.x=f.guest.x;localPrediction.y=f.guest.y;predCorrection={x:0,y:0};}
+  const resumeSnap=previous&&(previous.state!=="play"||previous.guest.hp<=0||!!previous.arena?.active!==!!f.arena?.active);
+  const resetPrediction=()=>{localPrediction={x:f.guest.x,y:f.guest.y,dx:f.guest.dx||1,dy:f.guest.dy||0,dash:Math.max(0,f.guest.burst||0),cooldown:Math.max(0,f.guest.dash||0)};motion.reset();motion.record(now,localPrediction);predCorrection={x:0,y:0};};
+  if(!localPrediction||resumeSnap||f.guest.hp<=0||f.state!=="play"||localOverlay)resetPrediction();
+  else{
+   const lag=mode==="direct"?clamp(directLatency*.5+16,16,120):clamp(netLatency*.5+55,65,330);
+   const err=motion.error(f,now,lag,timeline.pace);
+   if(err){
+    const d=Math.hypot(err.x,err.y);
+    // Only a teleport/desync merits a snap; ordinary drift is visually
+    // reconciled across frames, with a small dead zone and a maximum speed.
+    if(d>110)resetPrediction();
+    else if(d>1.3){const k=Math.min(1,38/d);predCorrection={x:err.x*k,y:err.y*k};}
+    else predCorrection={x:0,y:0};
+   }
+  }
 
   if(f.select?.guest&&f.select.id!==choiceId&&!localOverlay){choice=-1;choiceId=f.select.id;panel(choicesHtml(f.select.guest,"УРОВЕНЬ "+f.guest.lv));}
   else if(f.select&&!f.select.guest&&!localOverlay&&lastChoiceMenu!=="waiting-"+f.select.id){lastChoiceMenu="waiting-"+f.select.id;panel('<h2>Ожидание напарника</h2><p>Напарник выбирает улучшение.</p>');}
@@ -182,25 +200,42 @@ const CampaignCoop=(()=>{
  }
  function guestFrame(dt){
   if(!lastFrame||role!=="guest"||result)return;
-  const f=lastFrame,now=performance.now();dt=lastGuestRenderAt?clamp((now-lastGuestRenderAt)/1000,0,.12):dt;lastGuestRenderAt=now;const sample=timeline.sample(now,dt,mode);if(!sample)return dt;
+  const f=lastFrame,now=performance.now(),elapsed=lastGuestRenderAt?clamp((now-lastGuestRenderAt)/1000,0,.12):Math.max(0,dt);lastGuestRenderAt=now;
+  // Match the native host's capped 45 ms steps and estimated simulation pace.
+  // Never integrate a 120 ms jump after a background/GC/render stall.
+  const pace=clamp(timeline.pace,.35,1.06),step=Math.min(.045,elapsed*pace),wallDt=Math.min(.045,elapsed),sample=timeline.sample(now,step/pace,mode);if(!sample)return wallDt;
   time=sample.t;kills=f.kills;
   host={...f.host,...timeline.actor(sample.a.frame.host,sample.b.frame.host,sample)};guest={...f.guest};p=guest;hero=p.heroId;state=f.state==="play"&&!localOverlay?"play":f.select?"upgrade":"pause";
   const l=localPrediction,r=localInput(),norm=Math.max(1,Math.hypot(r.x,r.y));
   if(f.state==="play"&&!localOverlay&&guest.hp>0){
-   const x=l.x,y=l.y,dx=r.x/norm,dy=r.y/norm,moving=Math.abs(dx)+Math.abs(dy)>.02;if(moving){l.dx=dx/(Math.hypot(dx,dy)||1);l.dy=dy/(Math.hypot(dx,dy)||1);}
-   // Spend the bounded reconciliation error gradually; input integration
-   // is independent of packet arrival rate and never waits on the server.
-   const portion=Math.min(1,dt*7);let cx=predCorrection.x*portion,cy=predCorrection.y*portion;
-   predCorrection.x-=cx;predCorrection.y-=cy;LocationGeometry.move(map,l,cx,cy,12);
-   l.dash=Math.max(0,l.dash-dt);const mult=l.dash>0?4:1,slow=map===1&&f.t<(f.guest.caveWebUntil||0)&&l.dash<=0?.7:1;
-   LocationGeometry.move(map,l,(l.dash>0?l.dx:dx)*guest.speed*dt*mult*slow,(l.dash>0?l.dy:dy)*guest.speed*dt*mult*slow,12);
-   // Partner+tether bounds use the newest authoritative teammate, not an
-   // older interpolated image. Do not project through walls.
-   clampPath(l,x,y,f.host);if(f.arena?.active&&Math.hypot(l.x-f.arena.x,l.y-f.arena.y)>f.arena.radius-12){l.x=x;l.y=y;}
-   if(!moving&&l.dash<=0&&Math.hypot(l.x-f.guest.x,l.y-f.guest.y)<2){l.x=f.guest.x;l.y=f.guest.y;}
-   if(!predHistory.length||now-predHistory.at(-1).at>=24){predHistory.push({at:now,x:l.x,y:l.y});while(predHistory.length>48||predHistory[0].at<now-1000)predHistory.shift();}
+   const dx=r.x/norm,dy=r.y/norm,moving=Math.abs(dx)+Math.abs(dy)>.02;if(moving){l.dx=dx/(Math.hypot(dx,dy)||1);l.dy=dy/(Math.hypot(dx,dy)||1);}
+   // Use a recent, bounded host trajectory for the tether instead of its
+   // last 80+ ms old position. The host still decides actual collisions.
+   const latest=timeline.latest,prior=timeline.items.at(-2),age=Math.min(.12,Math.max(0,(now-latest.arrival)/1000))*pace;
+   const mate={...f.host};
+   if(prior&&f.host.hp>0){const t=f.t-prior.frame.t;if(t>.005){const vx=(f.host.x-prior.frame.host.x)/t,vy=(f.host.y-prior.frame.host.y)/t;
+    if(Math.hypot(vx,vy)<500)LocationGeometry.move(map,mate,vx*age,vy*age,12);}}
+   const bound=(x,y)=>{clipCircle(l,x,y,mate,LIMIT);if(f.arena?.active)clipCircle(l,x,y,f.arena,f.arena.radius-12);};
+   l.dash=Math.max(0,l.dash-step);l.cooldown=Math.max(0,l.cooldown-step);
+   // Apply legal movement first, then a speed-limited correction. When an
+   // apparent error opposes current intent, cap the correction so the camera
+   // never reverses/stops in the open merely because a late packet arrived.
+   const dash=l.dash>0,mult=dash?4:1,slow=map===1&&f.t<(f.guest.caveWebUntil||0)&&!dash?.7:1;
+   const vx=(dash?l.dx:dx)*guest.speed*step*mult*slow*CursedVows.movement(guest),vy=(dash?l.dy:dy)*guest.speed*step*mult*slow*CursedVows.movement(guest);
+   let x=l.x,y=l.y;LocationGeometry.move(map,l,vx,vy,12);bound(x,y);
+   const movedX=l.x-x,movedY=l.y-y,walked=Math.hypot(movedX,movedY);
+   const d=Math.hypot(predCorrection.x,predCorrection.y),maxAdjust=guest.speed*step*(moving||dash?.45:.8),portion=Math.min(1,step*8,maxAdjust/Math.max(.001,d));
+   let cx=predCorrection.x*portion,cy=predCorrection.y*portion;
+   if(walked>.001){
+    const ux=movedX/walked,uy=movedY/walked,dot=cx*ux+cy*uy;
+    if(dot<-.45*walked){cx+=ux*(-.45*walked-dot);cy+=uy*(-.45*walked-dot);}
+   }
+   x=l.x;y=l.y;LocationGeometry.move(map,l,cx,cy,12);bound(x,y);
+   const adjX=l.x-x,adjY=l.y-y;motion.corrected(adjX,adjY);
+   predCorrection.x-=adjX;predCorrection.y-=adjY;
+   motion.record(now,l);
   }else if(guest.hp<=0){l.x=guest.x;l.y=guest.y;}
-  p.x=l.x;p.y=l.y;p.dx=l.dx;p.dy=l.dy;p.burst=Math.max(p.burst||0,l.dash||0);
+  p.x=l.x;p.y=l.y;p.dx=l.dx;p.dy=l.dy;p.dash=Math.max(p.dash||0,l.cooldown||0);p.burst=Math.max(p.burst||0,l.dash||0);
   // Cached identity maps built on packet receipt; no new per-enemy objects
   // or copying hazard arrays at 60 FPS. Projectiles advance by native vx/vy.
   enemies=timeline.renderList("enemies",sample);shots=timeline.renderList("shots",sample,true);enemyShots=timeline.renderList("enemyShots",sample,true);fx=timeline.renderList("fx",sample,true);
@@ -217,7 +252,7 @@ const CampaignCoop=(()=>{
   if(now-lastHudAt>100){lastHudAt=now;$("stats").textContent="LV "+p.lv+"  ♥ "+Math.ceil(Math.max(0,p.hp))+"  ☠ "+kills;
    $("hp").style.width=clamp(p.hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";$("timer").textContent=clock(time);$("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
    $("boss").textContent=enemies.filter(e=>e.big).map(e=>(e.bossTitle||"БОСС")+" · "+Math.ceil(e.hp/e.max*100)+"%").join("\n");refreshHeroUltimateUI();}
-  return dt;
+  return wallDt;
  }
  function drawPartner(){
   if(!active)return;const mate=role==="guest"?host:guest;if(!mate)return;
@@ -246,8 +281,8 @@ const CampaignCoop=(()=>{
   return {x:Math.round(x/n*100)/100,y:Math.round(y/n*100)/100,dash:dashSeq,ult:ultSeq,choice,choiceId};
  }
  function inputOk(i){return i&&["x","y"].every(k=>typeof i[k]==="number"&&Math.abs(i[k])<=1)&&["dash","ult","choiceId"].every(k=>Number.isSafeInteger(i[k])&&i[k]>=0&&i[k]<=1000000)&&Number.isInteger(i.choice)&&i.choice>=-1&&i.choice<=2;}
- function receiveInput(i,age=0,seq=null){if(inputOk(i)&&(seq===null||seq>lastInputSeq)){if(seq!==null)lastInputSeq=seq;remoteInput=i;remoteAt=performance.now()-Math.min(850,Math.max(0,age||0));}}
- function requestDash(){if(state==="play"&&p.dash<=.07){dashSeq++;if(localPrediction)localPrediction.dash=.17;GameEvents.emit("player:dash",{hero});}}
+ function receiveInput(i,age=0,seq=null,channel="relay"){if(inputOk(i)&&(seq===null||channel!==inputChannel||seq>lastInputSeq)){if(seq!==null){lastInputSeq=seq;inputChannel=channel;}remoteInput=i;remoteAt=performance.now()-Math.min(850,Math.max(0,age||0));}}
+ function requestDash(){if(state==="play"&&p.dash<=.07&&(!localPrediction||localPrediction.cooldown<=.07)){dashSeq++;if(localPrediction){localPrediction.dx=p.dx;localPrediction.dy=p.dy;localPrediction.dash=.17;localPrediction.cooldown=runDashCooldown(p,level);}GameEvents.emit("player:dash",{hero});}}
  function requestUltimate(){if(state==="play"&&p.ultimateReady)ultSeq++;}
  function updateNetworkLabel(){
   const el=$("coopLink");if(!el||!active)return;const mate=role==="host"?guest:host;if(!mate)return;
@@ -284,14 +319,14 @@ const CampaignCoop=(()=>{
   sendCampaign(v){
    if(this.closed||this.dc?.readyState!=="open"||(this.dc.bufferedAmount||0)>24000)return false;
    try{const raw=JSON.stringify(role==="host"?CoopStream.pack(v):v),seq=++this.campaignSeq,count=Math.ceil(raw.length/12000);if(raw.length>MAX_FRAME+1024||count>17)return false;
-    for(let i=0;i<count;i++)this.dc.send(JSON.stringify({seq,i,count,data:raw.slice(i*12000,(i+1)*12000)}));return true;}catch{return false;}
+    for(let i=0;i<count;i++)this.dc.send(JSON.stringify({seq,i,count,data:raw.slice(i*12000,(i+1)*12000)}));if(role==="guest")motion.sent("direct",seq,performance.now());return true;}catch{return false;}
   }
   receive(raw){
-   if(typeof raw!=="string"||raw.length>48000)return;let q;try{q=JSON.parse(raw);}catch{return;}
+   if(this.closed||typeof raw!=="string"||raw.length>48000)return;let q;try{q=JSON.parse(raw);}catch{return;}
    if(!q||!Number.isSafeInteger(q.seq)||q.seq<=0||!Number.isInteger(q.i)||!Number.isInteger(q.count)||q.count<1||q.count>17||q.i<0||q.i>=q.count||typeof q.data!=="string"||q.data.length>12000)return;
    if(!this.pieces||q.seq>this.pieces.seq)this.pieces={seq:q.seq,count:q.count,parts:new Map()};const s=this.pieces;if(s.seq!==q.seq||s.count!==q.count)return;s.parts.set(q.i,q.data);if(s.parts.size!==q.count)return;
    let v;try{v=JSON.parse(Array.from({length:s.count},(_,i)=>s.parts.get(i)).join(""));}catch{return;}this.lastReceive=performance.now();
-   if(role==="host")receiveInput(v,0,s.seq);else if(active)acceptFrame(v);
+   if(role==="host")receiveInput(v,0,s.seq,"direct");else if(active)acceptFrame(v);
   }
   hostFrame(){if(active&&role==="host"&&performance.now()-(this.sentAt||0)>=42){const f=snapshot();if(f&&this.sendCampaign(f))this.sentAt=performance.now();}}
   guestFrame(){if(active&&role==="guest")this.sendCampaign(localInput());}
@@ -322,7 +357,7 @@ const CampaignCoop=(()=>{
   }catch(e){if(gen===generation){if(e.status)pendingConnection=null;if(token){leave(e.message||"Не удалось войти");}else openLobby(e.name==="AbortError"?"Сервер не ответил. Нажмите вход ещё раз с тем же кодом.":e.message||"Не удалось войти");}}
   finally{if(gen===generation){connecting=false;lockLobby(false);}}
  }
- function relayBody(){return {seq:++netSeq,input:role==="guest"?localInput():null,frame:active&&role==="host"?CoopStream.pack(snapshot()):null,after:role==="guest"?lastMailboxSeq:-1};}
+ function relayBody(){const seq=++netSeq;if(role==="guest")motion.sent("relay",seq,performance.now());return {seq,input:role==="guest"?localInput():null,frame:active&&role==="host"?CoopStream.pack(snapshot()):null,after:role==="guest"?lastMailboxSeq:-1};}
  function acceptRelay(d){
   if(!active)onRoom(d);else if(role==="host"&&d.input)receiveInput(d.input,d.inputAge,d.inputSeq??null);
   else if(role==="guest"&&d.frame){if(Number.isInteger(d.frameSeq))lastMailboxSeq=Math.max(lastMailboxSeq,d.frameSeq);acceptFrame(d.frame);}
@@ -332,7 +367,7 @@ const CampaignCoop=(()=>{
   if(!mailboxTried&&window.CoopMailboxSocket&&window.WebSocket){
    mailboxTried=true;
    const url=(location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/room/campaign-ws";
-   mailboxSocket=new CoopMailboxSocket.Session({url,token,onReady:()=>{if(gen===generation)mode="websocket";},onPacket:(d,latency)=>{if(gen!==generation)return;netLatency=netLatency?Math.round(netLatency*.7+latency*.3):Math.round(latency);acceptRelay(d);},onFallback:()=>{if(gen!==generation)return;mailboxSocket=null;mode="relay";startFallback(gen);}});
+   mailboxSocket=new CoopMailboxSocket.Session({url,token,interval:role==="guest"?50:80,onReady:()=>{if(gen===generation)mode="websocket";},onPacket:(d,latency)=>{if(gen!==generation)return;netLatency=netLatency?Math.round(netLatency*.7+latency*.3):Math.round(latency);acceptRelay(d);},onFallback:()=>{if(gen!==generation)return;mailboxSocket=null;mode="relay";startFallback(gen);}});
    mailboxSocket.start();return;
   }
   if(!pump){pump=new CoopStream.Pump(()=>relayRound(gen),{interval:100,cap:3});pump.startManual();}
@@ -351,15 +386,15 @@ const CampaignCoop=(()=>{
  }
  function leave(message="Вы вышли из комнаты"){
   const old=token;token=null;connecting=false;pendingConnection=null;lastJoinCode="";++generation;clearTimeout(netTimer);pump?.stop();pump=null;mailboxSocket?.close();mailboxSocket=null;mailboxTried=false;clearTimeout(bootTimer);bootTimer=null;session?.close();session=null;
-  active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;timeline.reset();lastMailboxSeq=lastInputSeq=-1;predHistory=[];predCorrection={x:0,y:0};lastHudAt=lastVisualAttack=nextVisualAttack=0;ingestedId=-1;netRate=netLast=netLatency=0;lastGuestCue=-1;lastGuestRenderAt=0;directPath="";directLatency=0;lastPauseKey=lastChoiceMenu="";release();
+  active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;timeline.reset();lastMailboxSeq=lastInputSeq=appliedInputSeq=-1;inputChannel="relay";appliedInputChannel="";appliedInputTime=0;motion.reset();predCorrection={x:0,y:0};lastHudAt=lastVisualAttack=nextVisualAttack=0;ingestedId=-1;netRate=netLast=netLatency=0;lastGuestCue=-1;lastGuestRenderAt=0;directPath="";directLatency=0;lastPauseKey=lastChoiceMenu="";release();
   if(old)api("leave",{},old).catch(()=>{});openLobby(message);
  }
  function openGuestPause(){
-  if(localOverlay){localOverlay=false;$("menu").classList.add("hidden");return;}localOverlay=true;release();panel('<h2>ПАУЗА МЕНЮ</h2><p>Ведущий и мир продолжают игру.</p><button class="full" onclick="CampaignCoop.openGuestPause()">ПРОДОЛЖИТЬ</button><button class="full" onclick="CampaignCoop.leave()">ВЫЙТИ ИЗ КОМНАТЫ</button>');
+  if(localOverlay){localOverlay=false;$("menu").classList.add("hidden");return;}localOverlay=true;release();predCorrection={x:0,y:0};panel('<h2>ПАУЗА МЕНЮ</h2><p>Ведущий и мир продолжают игру.</p><button class="full" onclick="CampaignCoop.openGuestPause()">ПРОДОЛЖИТЬ</button><button class="full" onclick="CampaignCoop.leave()">ВЫЙТИ ИЗ КОМНАТЫ</button>');
  }
  return Object.freeze({get active(){return active;},guestActive:()=>active&&role==="guest",remoteContext:()=>active&&role==="host"&&ownerId==="guest",openLobby,connect,copyCode,leave,pick,openGuestPause,requestDash,requestUltimate,stepPlayers,guestAcid,guestSpore,caveRock,stepUltimates,stepWeapons,stepShots,enemyStep,enemyShot,bladeHits,bossZone,collectGem,levelUp,checkDeaths,participants,constrain,closestDistance,finish,guestFrame,drawPartner,render,renderArena,
   // Test hooks stay on the test-only entry point; no server commands.
-  stamp,testStart(d){role=d.role||"host";setup(d);},testInput:receiveInput,testFrame:snapshot,testAccept:acceptFrame,testPlayers:()=>({host,guest}),testContexts:()=>contexts,testChoose:applyChoice,testTimeline:()=>timeline});
+  stamp,testStart(d){role=d.role||"host";setup(d);},testInput:receiveInput,testIntent(seq,channel="relay"){motion.sent(channel,seq,performance.now());return localInput();},testMotion:()=>({prediction:localPrediction,correction:predCorrection,pace:timeline.pace}),testFrame:snapshot,testAccept:acceptFrame,testPlayers:()=>({host,guest}),testContexts:()=>contexts,testChoose:applyChoice,testTimeline:()=>timeline});
 })();
 window.CampaignCoop=CampaignCoop;
 window.CampaignCoopBaseRender=render;

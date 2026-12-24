@@ -8,11 +8,12 @@ keys={};
 canvas.addEventListener("pointerdown",e=>{
 if(state!=="play"||stick)return;
 stick={x:e.clientX,y:e.clientY,id:e.pointerId};
-canvas.setPointerCapture(e.pointerId);
+try{canvas.setPointerCapture(e.pointerId);}catch{}
 });
 
 canvas.addEventListener("pointermove",e=>{
 if(!stick||stick.id!==e.pointerId)return;
+if(e.cancelable)e.preventDefault();
 
 let dx=e.clientX-stick.x;
 let dy=e.clientY-stick.y;
@@ -32,6 +33,9 @@ if(stick&&stick.id===e.pointerId)release();
 canvas.addEventListener("pointerup",end);
 canvas.addEventListener("pointercancel",end);
 canvas.addEventListener("lostpointercapture",end);
+addEventListener("pointerup",end);
+addEventListener("pointercancel",end);
+addEventListener("blur",()=>{release();});
 
 $("dash").addEventListener("pointerdown",e=>{
 e.preventDefault();

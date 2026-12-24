@@ -31,7 +31,7 @@
  }
  class Timeline{
   constructor(){this.reset();}
-  reset(){this.items=[];this.clock=null;this.lastAt=0;this.mean=.12;this.jitter=.025;this.latest=null;this.cache=new Map();}
+  reset(){this.items=[];this.clock=null;this.lastAt=0;this.mean=.12;this.jitter=.025;this.pace=1;this.paceStart=-Infinity;this.latest=null;this.cache=new Map();}
   push(frame,arrival){
    if(!frame||this.latest&&frame.id<=this.latest.frame.id)return false;
    const prev=this.latest;if(prev&&frame.t+1e-4<prev.frame.t)this.reset();
@@ -39,6 +39,13 @@
     const d=clamp(frame.t-prev.frame.t,.015,1),gap=clamp((arrival-prev.arrival)/1000,.015,1.5);
     this.mean=.88*this.mean+.12*d;this.jitter=.85*this.jitter+.15*Math.abs(gap-d);
    }
+   // Estimate sustained host simulation pace across a broad window, not
+   // individual arrival gaps (which contain jitter and mailbox batching).
+   if(frame.state==="play"&&prev?.frame.state==="play"){
+    const anchor=this.items.find(q=>q.frame.state==="play"&&q.arrival>=this.paceStart&&arrival-q.arrival>=550&&arrival-q.arrival<=1400);
+    if(anchor){const ratio=(frame.t-anchor.frame.t)*1000/(arrival-anchor.arrival);
+     this.pace=.86*this.pace+.14*clamp(ratio,.35,1.10);}
+   }else{this.pace=1;this.paceStart=arrival;}
    const indexes={};for(const k of columns)indexes[k]=new Map((frame[k]||[]).map(o=>[o._id,o]));
    const item={frame,arrival,indexes};if(this.items.length&&Math.abs(this.items.at(-1).frame.t-frame.t)<.0001)this.items.pop();
    this.items.push(item);while(this.items.length>24)this.items.shift();this.latest=item;if(this.clock===null)this.clock=frame.t;
@@ -49,12 +56,12 @@
    if(!this.latest)return null;
    const f=this.latest.frame;
    if(f.state!=="play"||this.items.length===1){this.clock=f.t;return {a:this.latest,b:this.latest,u:1,extra:0,t:f.t};}
-   const age=clamp((now-this.latest.arrival)/1000,0,.7),target=f.t+age-this.delay(mode);
+   const age=clamp((now-this.latest.arrival)/1000,0,.7),target=f.t+age*this.pace-this.delay(mode);
    const max=f.t+.55;
    // The clock NEVER rewinds on an ordinary late packet. Catch up gradually.
    if(this.clock===null)this.clock=f.t;
    let rate=clamp(1+(target-this.clock)*3,.72,1.22);
-   this.clock=Math.max(this.clock,Math.min(max,this.clock+Math.max(0,dt)*rate));
+   this.clock=Math.max(this.clock,Math.min(max,this.clock+Math.max(0,dt)*rate*this.pace));
    if(this.clock>max)this.clock=max; // only an explicit reset/pause can move time backwards
    let b=this.items.find(s=>s.frame.t>=this.clock),a;
    if(b){const i=this.items.indexOf(b);a=this.items[Math.max(0,i-1)];}
@@ -85,6 +92,46 @@
    return out;
   }
  }
+ // Motion history is sampled in the local render clock. A host ACK includes
+ // the exact used input sequence and elapsed host simulation time since that
+ // input was applied. No clock synchronization or guessed per-packet RTT
+ // alignment is required. Track corrections separately to avoid charging an
+ // already-spent error again when the next packet samples older history.
+ class MotionHistory{
+  constructor(){this.reset();}
+  reset(){this.items=[];this.sends=new Map();this.cx=0;this.cy=0;}
+  record(at,p){
+   const q={at,x:p.x,y:p.y,cx:this.cx,cy:this.cy},prev=this.items.at(-1);
+   if(prev&&at<=prev.at){if(at===prev.at)this.items[this.items.length-1]=q;return;}
+   this.items.push(q);while(this.items.length>160||this.items[0].at<at-2400)this.items.shift();
+  }
+  corrected(x,y){this.cx+=x;this.cy+=y;}
+  sent(channel,seq,at){
+   if(!Number.isSafeInteger(seq)||seq<0)return;
+   this.sends.set(channel+":"+seq,at);
+   while(this.sends.size>100||this.sends.values().next().value<at-2500)this.sends.delete(this.sends.keys().next().value);
+  }
+  at(at){
+   if(!this.items.length||at<this.items[0].at-20)return null;
+   let a=this.items[0],b=null;
+   for(const q of this.items){if(q.at>=at){b=q;break;}a=q;}
+   if(!b||b===a)return a;
+   const f=clamp((at-a.at)/(b.at-a.at),0,1),v=k=>a[k]+(b[k]-a[k])*f;
+   return {at,x:v("x"),y:v("y"),cx:v("cx"),cy:v("cy")};
+  }
+  error(frame,now,legacyLag,pace){
+   // Legacy peers lack a motion ACK. Retain the safe interpolation fallback
+   // (deduct already-spent correction there too).
+   const ack=frame.moveAck;
+   let at=now-legacyLag,precise=false;
+   if(Array.isArray(ack)&&["direct","relay"].includes(ack[0])&&Number.isSafeInteger(ack[1])&&Number.isFinite(ack[2])&&ack[2]>=0&&ack[2]<=.85){
+    const sent=this.sends.get(ack[0]+":"+ack[1]);
+    if(sent!==undefined){at=Math.min(now,sent+ack[2]*1000/clamp(pace,.35,1.1));precise=true;}
+   }
+   const q=this.at(at);if(!q)return null;
+   return {x:frame.guest.x-q.x-(this.cx-q.cx),y:frame.guest.y-q.y-(this.cy-q.cy),precise,at};
+  }
+ }
  // Bounded concurrent HTTP flights: a slow response cannot delay subsequent
  // input or snapshot publication. The server and consumer reject stale seq.
  class Pump{
@@ -96,5 +143,5 @@
   start(){if(this.running)return;this.running=true;this.manual=false;const g=++this.generation;this.next=-Infinity;const tick=()=>{if(!this.running||g!==this.generation)return;this.pulse(Date.now());this.timer=this.sleep(tick,this.interval);};tick();}
   stop(){this.running=false;++this.generation;if(!this.manual)this.cancel(this.timer);this.inflight=0;}
  }
- return Object.freeze({pack,unpack,Timeline,Pump,columns});
+ return Object.freeze({pack,unpack,Timeline,MotionHistory,Pump,columns});
 });

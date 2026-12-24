@@ -1,0 +1,7 @@
+# Network guest motion, TEST1
+- Local guest now predicts against the authoritative applied input sequence and host game time; no packet-arrival guessed rewind. Accumulated correction ledger prevents charging old corrections repeatedly.
+- Host simulation clock pace is estimated across a broad window; guest prediction integrates no step over 45ms and keeps render cadence independent of packet arrival.
+- Bounded correction, dead zone, actual collision geometry, safe tether / arena clipping, and local dash cooldown. Host retains authority; no stat, damage, gameplay speed, or map changes.
+- WebSocket guest input cadence 50ms instead of 80ms, host frame cadence unchanged. Input capture and release preserve single-touch ownership, cancel and blur.
+- Deterministic production-entry VM with 38–110ms one-way jitter, drops, reorder, 64ms browser stalls and reversals: 8 local reverse steps -> 0; longest motion hold 5 frames -> 0; mean forward step 1.35 -> 1.32 world units; peak positional error 20.94 -> 20.16; mean positional error 3.93 -> 4.94 (small visual smoothing trade-off); settled error 0.99. Host 147 held-direction frames: no wrong-way steps, zero holds, native speed-step variance 0.00000.
+- Tests: campaign-motion, campaign-coop, campaign-stream, mailbox-socket, campaign-solo-parity and code-input. Collision/tether/dash and input pointer ownership covered. Physical phones not tested.

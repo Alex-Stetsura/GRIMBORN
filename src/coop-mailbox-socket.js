@@ -3,8 +3,8 @@
 (function(root,factory){const v=factory();if(typeof module==="object"&&module.exports)module.exports=v;else root.CoopMailboxSocket=v;})(typeof globalThis==="object"?globalThis:this,function(){
  const PROTOCOL="grimborn-mailbox-v1";
  class Session{
-  constructor({token,url,Socket=globalThis.WebSocket,now=()=>performance.now(),onReady=()=>{},onPacket=()=>{},onFallback=()=>{}}){
-   this.token=token;this.url=url;this.Socket=Socket;this.now=now;this.onReady=onReady;this.onPacket=onPacket;this.onFallback=onFallback;this.closed=false;this.ready=false;this.awaiting=new Map();this.lastAck=-1;this.next=0;
+  constructor({token,url,Socket=globalThis.WebSocket,interval=80,now=()=>performance.now(),onReady=()=>{},onPacket=()=>{},onFallback=()=>{}}){
+   this.interval=Math.max(48,Math.min(150,interval));this.token=token;this.url=url;this.Socket=Socket;this.now=now;this.onReady=onReady;this.onPacket=onPacket;this.onFallback=onFallback;this.closed=false;this.ready=false;this.awaiting=new Map();this.lastAck=-1;this.next=0;
   }
   start(){
    this.began=this.lastMessage=this.now();
@@ -33,7 +33,7 @@
    // Backpressure: avoid materializing a new host snapshot when network already
    // holds a frame; two outstanding messages bound the worst-case backlog.
    if((this.ws.bufferedAmount||0)>24000)return;
-   this.next=now+80;
+   this.next=now+this.interval;
    try{const b=makeBody();if(!b)return;const raw=JSON.stringify(b);if(raw.length>239000){this.fail();return;}this.awaiting.set(b.seq,now);this.ws.send(raw);}catch{this.fail();}
   }
   fail(){if(this.closed)return;this.close();this.onFallback();}
