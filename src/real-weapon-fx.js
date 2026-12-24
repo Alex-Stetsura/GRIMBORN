@@ -108,7 +108,7 @@
   c.restore();return true;
  }
  // Native painted alpha atlases. Read-only visuals; no simulation RNG or state.
- const painted=new Map(),paintedSpecs={dragon:[4,3,160],flame:[3,2,160],chain:[3,2,128],raven:[4,2,128]};
+ const painted=new Map(),paintedSpecs={dragon:[4,3,160],flame:[3,2,160],chain:[3,2,128],raven:[4,2,128],spear:[3,2,128],poison:[3,3,128],gust:[3,2,160]};
  const assetBase=typeof document!=="undefined"&&document.currentScript?.src?new URL("weapon-raster/",document.currentScript.src).href:"src/weapon-raster/";
  if(typeof Image!=="undefined")for(const [name,[cols,rows,n]] of Object.entries(paintedSpecs)){
   const im=new Image();im.decoding="async";im.onload=()=>{if(im.naturalWidth===cols*n&&im.naturalHeight===rows*n)painted.set(name,im);};im.src=assetBase+name+".webp";
@@ -171,7 +171,67 @@
   if(e.stage==="cast"){if(window.gameSettings?.particles===false)return true;c.save();c.globalAlpha=(1-t)*.50;card(c,"raven",7,x-16,y-22,32);c.restore();return true;}
   c.save();c.globalAlpha=(1-t)*.82;const s=25+24*t;card(c,"raven",t<.55?6:7,x-s/2,y-s*.70,s);c.restore();return true;
  }
+ // Forest material overhaul II: all cards follow real projectile vectors,
+ // real collision impacts, existing pool lifetime and actual gust radius.
+ function spearProjectile(c,b,x,y,t,evo){
+  if(!painted.has("spear"))return false;
+  const a=Math.atan2(b.vy*.72,b.vx),s=evo?45:39;
+  c.save();c.translate(x,y);c.rotate(a);c.imageSmoothingEnabled=true;
+  if(spend()&&window.gameSettings?.particles!==false){c.globalAlpha=.42;card(c,"spear",2,-s*.95,-s*.22,s*.95,s*.44);}
+  c.globalAlpha=1;card(c,"spear",evo?1:0,-s/2,-s/2,s);c.restore();return true;
+ }
+ function spearCue(c,e,x,y,t){
+  if(!painted.has("spear")||!spend())return false;
+  const a=Math.atan2(Math.sin(e.angle||0)*.72,Math.cos(e.angle||0)),s=(e.evo?29:23)*(1+t*.48);
+  c.save();c.translate(x,y-5);c.rotate(a);c.globalAlpha=(1-t)*.92;
+  // Cast wake is narrow and unobtrusive; impact sparks lie at accepted hit.
+  if(e.stage==="cast")card(c,"spear",2,-5,-s*.32,s,s*.64);
+  else card(c,"spear",t<.22?3:t<.60?4:5,-s/2,-s/2,s);
+  c.restore();return true;
+ }
+ function poisonProjectile(c,b,x,y,t,evo){
+  if(!painted.has("poison"))return false;
+  const a=Math.atan2(b.vy*.72,b.vx),s=evo?28:24;
+  c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=1;c.imageSmoothingEnabled=true;
+  card(c,"poison",evo?1:0,-s/2,-s/2,s);
+  if(spend()&&window.gameSettings?.particles!==false){c.globalAlpha=.48;card(c,"poison",2,-s*.95,-s*.27,s*.6);}
+  c.restore();return true;
+ }
+ function poisonCue(c,e,x,y,t){
+  if(!painted.has("poison")||!spend())return false;
+  c.save();c.globalAlpha=(1-t)*.86;const s=(e.evo?31:26)*(1+t*.5);
+  if(e.stage==="cast"){const a=Math.atan2(Math.sin(e.angle||0)*.72,Math.cos(e.angle||0));c.translate(x,y-8);c.rotate(a);card(c,"poison",2,4,-s*.28,s*.8,s*.56);}
+  else card(c,"poison",t>.65?5:e.evo?4:3,x-s/2,y-s*.72,s);
+  c.restore();return true;
+ }
+ function poisonPool(c,x,y,r,evo,t,life){
+  if(!painted.has("poison"))return false;
+  const faded=sat(life/.85),f=life<.7?8:evo?7:6;
+  c.save();c.globalAlpha=faded*.86;c.imageSmoothingEnabled=true;
+  // Painted puddle remains within the exact gameplay ellipse.
+  card(c,"poison",f,x-r,y-r*.72,2*r,1.44*r);
+  c.globalAlpha=faded*.31;c.strokeStyle=evo?"#9ea47f":"#879d57";c.lineWidth=.9;c.beginPath();c.ellipse(x,y,r,r*.72,0,0,TAU);c.stroke();
+  if(spend()&&window.gameSettings?.particles!==false){const n=[2,4,6][quality()];for(let i=0;i<n;i++){const a=i*2.399963,rr=r*.72*Math.sqrt((i+.5)/n),ph=(t*.85+i*.21)%1,x0=x+Math.cos(a)*rr,y0=y+Math.sin(a)*rr*.72,sz=8+ph*8;
+   c.globalAlpha=faded*.42*Math.sin(ph*PI);card(c,"poison",5,x0-sz/2,y0-sz/2-ph*5,sz,sz);}}
+  c.restore();return true;
+ }
+ function gustCue(c,e,x,y,t){
+  if(!painted.has("gust")||!spend(e.stage==="cast"?2:1))return false;
+  c.save();c.imageSmoothingEnabled=true;
+  if(e.stage==="cast"){
+   const r=e.radius||72,rr=r*(.45+.55*Math.min(1,t*1.35)),f=(e.evo?3:0)+(t<.22?0:t<.64?1:2);
+   // Exact radius stays legible while the wind cloud blooms within it.
+   c.globalAlpha=(1-t)*.29;c.strokeStyle="#b4bbc1";c.lineWidth=.9;c.beginPath();c.ellipse(x,y,r,r*.72,0,0,TAU);c.stroke();
+   c.globalAlpha=(1-t)*.93;c.translate(x,y);c.scale(1,.72);c.rotate(t*.22);
+   card(c,"gust",f,-rr,-rr,rr*2);c.restore();return true;
+  }
+  const s=20+t*17;c.globalAlpha=(1-t)*.62;card(c,"gust",e.evo?5:2,x-s/2,y-s*.78,s,s*.78);
+  c.restore();return true;
+ }
  function cue(c,e,x,y,t){
+  if(e.kind==="spear")return spearCue(c,e,x,y,t);
+  if(e.kind==="poison")return poisonCue(c,e,x,y,t);
+  if(e.kind==="gust")return gustCue(c,e,x,y,t);
   if(e.kind==="graveChain")return graveChain(c,e,x,y,t);
   if(e.kind==="raven")return ravenCue(c,e,x,y,t);
   if(e.kind==="ice")return spend(e.radius?2:1)?frost(c,e,x,y,t):false;
@@ -179,5 +239,5 @@
   return false;
  }
  function zone(c,x,y,z,t){if(z.kind==="vortexEcho")return spend(2)?vortex(c,{radius:z.radius,evo:true},x,y,t,true):false;return false;}
- window.RealWeaponFX=Object.freeze({beginFrame,cue,zone,dragon,projectile(c,b,x,y,kind,e,t){return kind==="raven"?ravenProjectile(c,b,x,y,t,e):false;},paintedLoaded:()=>Array.from(painted.keys()),lightning:bolt,trail(c,b,x,y,kind,e,t){if(kind==="ice"&&spend())iceTrail(c,b,x,y,e,t);},get cacheSize(){return cache.size;}});
+ window.RealWeaponFX=Object.freeze({beginFrame,cue,zone,dragon,projectile(c,b,x,y,kind,e,t){return kind==="raven"?ravenProjectile(c,b,x,y,t,e):kind==="spear"?spearProjectile(c,b,x,y,t,e):kind==="poison"?poisonProjectile(c,b,x,y,t,e):false;},poisonPool,paintedLoaded:()=>Array.from(painted.keys()),lightning:bolt,trail(c,b,x,y,kind,e,t){if(kind==="ice"&&spend())iceTrail(c,b,x,y,e,t);},get cacheSize(){return cache.size;}});
 })();

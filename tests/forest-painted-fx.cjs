@@ -9,7 +9,7 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
  h=h.replace("function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}","function canvasEl(id){const cv=createCanvas(1,1),stub=el(id);for(const [k,v] of Object.entries(stub))if(!['width','height','getContext'].includes(k))cv[k]=v;return cv;}function get(id){if(!elements.has(id))elements.set(id,['game','gcCanvas','storySceneCanvas'].includes(id)?canvasEl(id):el(id));return elements.get(id);}");
  h=h.replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?canvasEl('new'):el('new')").replace('document:doc,console:', 'document:doc,Image:NativeImage,console:');
  const load=new Function('require','__dirname','createCanvas','NativeImage',h+';return load;')(require,__dirname,createCanvas,NativeImage);
- const a=load(root,[390,844]),r=a.run;assert.equal(r('window.RealWeaponFX.paintedLoaded().length'),4);
+ const a=load(root,[390,844]),r=a.run;assert(r('["dragon","flame","chain","raven"] .every(n=>window.RealWeaponFX.paintedLoaded().includes(n))'));
  const sheet=createCanvas(390*3,500),g=sheet.getContext('2d');
  function equip(run,id,evo=true){run(`hero=2;level=0;map=0;start();p.x=350;p.y=350;p.damage=30;p.crit=0;p.cool=1e9;p.need=1e9;p.range=350;spawnCD=99999;nextBoss=99999;enemies=[];anim=3;`);
  run(`p.${id}=5;`);if(evo)assert(run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`));}

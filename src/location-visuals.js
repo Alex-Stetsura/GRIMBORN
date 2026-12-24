@@ -303,6 +303,44 @@ const LocationVisuals=(()=>{
   }
   function rnSafe(j){return hash(j,k,10);}
  }
+ // New regional atlas: each towering object uses an existing solid tree
+ // or fallen-log footprint. Static props are pre-scaled to a small bounded
+ // cache, never image-filtered per frame.
+ const REGION_PROP_BOUNDS=[[1,3,254,253],[9,2,238,254],[1,96,254,160],[30,2,196,254],[10,2,236,254],[1,92,254,164],[34,2,187,254],[23,2,209,254],[8,2,239,254]];
+ const regionSprites=new Map(),REGION_SPRITE_LIMIT=48;
+ let regionSource=null;
+ function regionSprite(id,w,h){
+  const source=window.ForestBitmapArt?.["props-regions"];
+  if(!source?.width)return null;
+  if(regionSource!==source){regionSource=source;regionSprites.clear();}
+  const scale=window.gameSettings?.graphics==="low"?1:2,dw=Math.max(2,Math.round(w/2)*2),dh=Math.max(2,Math.round(h/2)*2);
+  const key=id+":"+dw+":"+dh+":"+scale;
+  if(regionSprites.has(key)){const hit=regionSprites.get(key);regionSprites.delete(key);regionSprites.set(key,hit);return hit;}
+  const cv=document.createElement("canvas");cv.width=dw*scale;cv.height=dh*scale;
+  const g=cv.getContext("2d"),b=REGION_PROP_BOUNDS[id];g.imageSmoothingEnabled=true;
+  g.drawImage(source,id%3*256+b[0],Math.floor(id/3)*256+b[1],b[2],b[3],0,0,cv.width,cv.height);regionSprites.set(key,cv);
+  while(regionSprites.size>REGION_SPRITE_LIMIT)regionSprites.delete(regionSprites.keys().next().value);
+  return cv;
+ }
+ function regionDraw(id,x,y,w,h,foot=1){
+  const tile=regionSprite(id,w,h);if(!tile)return false;
+  c.save();c.imageSmoothingEnabled=true;c.drawImage(tile,x-w/2,y-h*foot,w,h);c.restore();return true;
+ }
+ function forestDistrict(o,x,y,w,h){
+  if(window.gameSettings?.worldStyle==="painted"||!window.ForestBitmapArt?.["props-regions"]?.width||!window.ForestRegions)return false;
+  const region=window.ForestRegions.id(o.x+o.w/2,o.y+o.h/2);
+  if(o.kind==="tree"){
+   const quadrant=Math.floor(((o.x%800+800)%800)/400)+Math.floor(((o.y%800+800)%800)/400)*2;
+   const shift=Math.floor(hash(Math.floor(o.x/800),Math.floor(o.y/800),601)*4);
+   const v=(quadrant+shift)%4,id=region===0?[0,0,1,1][v]:region===1?[3,4,4,3][v]:region===2?[6,7,7,1][v]:[8,1,0,8][v];
+   const ratios=[[3.4,3.55],[2.5,3.6],[1.5,1.3],[1.45,3.0],[1.60,3.12],[1.5,.9],[1.55,3.2],[1.45,2.7],[1.55,1.95]][id];
+   const ww=w*ratios[0],hh=w*ratios[1];
+   return regionDraw(id,x+w/2,y+h+3,ww,hh,1);
+  }
+  if(o.kind==="fallenLog"&&region===1)return regionDraw(5,x+w/2,y+h+2,w+8,w*.60,1);
+  if(o.kind==="fallenLog"&&region===3)return regionDraw(8,x+w/2,y+h+2,w+5,w*.66,1);
+  return false;
+ }
  // The bitmap plate uses pre-cropped fixed cells (256x256), preserving the
  // collision footprint and grounding tree trunks on the original positions.
  function forestBitmap(o,x,y,w,h){
@@ -311,7 +349,9 @@ const LocationVisuals=(()=>{
   // River runs north/south. A single real east-west deck now spans X,
   // with the north/south handrails placed against the solid adjacent stream.
   // Never draw rails over the open east and west approaches.
-  const horizontal=window.ForestBitmapArt?.["bridge-ew"];
+  const ravine=window.gameSettings?.worldStyle!=="painted"&&window.ForestRegions?.id(o.x+o.w/2,o.y+o.h/2)===3;
+  const stone=ravine&&window.ForestBitmapArt?.["bridge-stone"]?.width?window.ForestBitmapArt["bridge-stone"]:null;
+  const horizontal=stone||window.ForestBitmapArt?.["bridge-ew"];
   if(o.kind==="bridge"){
    if(!horizontal?.width){
     // Immediate correctly oriented deck; no old vertical sprite.
@@ -323,13 +363,27 @@ const LocationVisuals=(()=>{
    c.save();c.imageSmoothingEnabled=true;
    // Map the open plank part exactly onto the collision opening. Both
    // opaque handrail strips sit on the adjacent north/south stream cells.
-   const sw=horizontal.width,sh=horizontal.height,top=Math.round(sh*.28),bottom=Math.round(sh*.64);
+   const sw=horizontal.width,sh=horizontal.height,top=Math.round(sh*(stone?.25:.28)),bottom=Math.round(sh*(stone?.54:.64));
    const left=x-40,width=w+80;
-   c.drawImage(horizontal,0,top,sw,bottom-top,left,y,width,h);
+   if(stone){
+    // Native stone paving should not be vertically stretched like timber.
+    // Repeat the actual deck texels in mirror strips at a constant scale;
+    // rail slices still occupy the exact existing north/south boundaries.
+    const deckTop=Math.round(sh*.28),deckBottom=Math.round(sh*.51),deckH=deckBottom-deckTop;
+    const strip=Math.max(8,deckH*width/sw);
+    for(let i=0,yy=0;yy<h;i++,yy+=strip){
+     const length=Math.min(strip,h-yy),sourceH=deckH*length/strip;
+     c.save();
+     if(i%2){c.translate(left,y+yy+length);c.scale(1,-1);c.drawImage(horizontal,0,deckBottom-sourceH,sw,sourceH,0,0,width,length);}
+     else c.drawImage(horizontal,0,deckTop,sw,sourceH,left,y+yy,width,length);
+     c.restore();
+    }
+   }else c.drawImage(horizontal,0,top,sw,bottom-top,left,y,width,h);
    c.drawImage(horizontal,0,0,sw,top,left,y-14,width,14);
    c.drawImage(horizontal,0,bottom,sw,sh-bottom,left,y+h,width,15);
    c.restore();return true;
   }
+  if(forestDistrict(o,x,y,w,h))return true;
   if(!img?.width)return false;
   const depth=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-depth"]:null;
   const wild=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-wild"]:null;
@@ -375,6 +429,20 @@ const LocationVisuals=(()=>{
    c.drawImage(img,256+6,512+80,234,118,x-5,y,w+10,h);c.restore();return true;
   }
   if(o.kind==="stream"){
+   const brook=ravine?window.ForestBitmapArt?.["ravine-stream"]:null;
+   if(brook?.width){
+    // Two halves of a single rocky channel align to the unchanged stream
+    // rectangles. The image's centre is hidden by the 130-unit crossing.
+    const bottom=((o.y%800+800)%800)>400,half=brook.height/2;
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.imageSmoothingEnabled=true;
+    c.drawImage(brook,0,bottom?half:0,brook.width,half,x,y,w,h);
+    // Tiny flowing glints only, no filters, gradients or particles arrays.
+    if(window.gameSettings?.graphics!=="low"&&window.gameSettings?.particles!==false)for(let i=0;i<3;i++){
+     const phase=(anim*.36+i*.31+o.variant*.08)%1,xx=x+w*(.36+i*.09),yy=y+3+phase*(h-6);
+     c.globalAlpha=.10+.12*Math.sin(phase*Math.PI);c.strokeStyle="#bdced0";c.lineWidth=.65;c.beginPath();c.moveTo(xx-3,yy);c.lineTo(xx+3,yy+1);c.stroke();
+    }
+    c.restore();return true;
+   }
    const ground=window.gameSettings?.worldStyle!=="painted"&&window.ForestBitmapArt?.["ground-depth"]?.width?window.ForestBitmapArt["ground-depth"]:window.ForestBitmapArt?.ground;if(!ground||!ground.width)return false;
    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.imageSmoothingEnabled=true;
    // Painted surface fills exactly actual blocked stream. Stone banks align
@@ -382,6 +450,14 @@ const LocationVisuals=(()=>{
    const cell=ground.width/2;c.drawImage(ground,0,cell,cell,cell,x,y,w,h);
    const stones=Math.max(2,Math.round(h/23));
    for(let j=0;j<stones;j++){const v=window.gameSettings?.worldStyle!=="painted"?Math.sin(j*12.23+o.variant)*4:0;sprite(8,x-9+v,y+j*h/stones,24+v,24-v);sprite(3,x+w-15-v,y+j*h/stones,24-v,24+v);}
+   if(ravine&&window.ForestBitmapArt?.["props-regions"]?.width){
+    // True narrow ravine rim: crag facets and stone contact stay within
+    // blocked water, leaving the full bridge deck and entrances clear.
+    for(let j=0;j<Math.ceil(h/34);j++){
+     const yy=y+j*34+24,rw=21+hash(o.variant,j,822)*6;
+     regionDraw(8,x+4,yy,rw,31,.85);regionDraw(8,x+w-4,yy+11,rw,29,.85);
+    }
+   }
    c.restore();return true;
   }
   return false;
@@ -498,6 +574,11 @@ const LocationVisuals=(()=>{
    const road=Math.sin(wx*.004)*85+Math.sin(wx*.011)*24+95,dist=Math.abs(wy-road-Math.round((wy-road)/420)*420);
    if(dist<45)continue;
    const k=hash(i,j,910),id=k<.25?8:k<.57?6:7,ww=id===7?48:78+hash(i,j,911)*30,hh=id===7?38:ww*.76;
+   const district=window.ForestBitmapArt?.["props-regions"]?.width?window.ForestRegions?.id(wx,wy):null;
+   if(district===0&&k>.24){c.globalAlpha=.88;regionDraw(2,X(wx),Y(wy),58,37,.62);continue;}
+   if(district===1&&k>.18){c.globalAlpha=.88;regionDraw(5,X(wx),Y(wy),72,30,.57);continue;}
+   if(district===2&&k>.20&&window.ForestLandmarks?.groundGrave(X(wx),Y(wy),62,28))continue;
+   if(district===3&&k>.40){c.globalAlpha=.87;regionDraw(5,X(wx),Y(wy),54,24,.54);continue;}
    c.globalAlpha=id===7?.86:.95;
    c.drawImage(im,id%3*cell,Math.floor(id/3)*cell,cell,cell,X(wx)-ww/2,Y(wy)-hh*.67,ww,hh);
   }
@@ -520,12 +601,30 @@ const LocationVisuals=(()=>{
   }
   c.restore();
  }
+ function regionalGroundAccents(visible){
+  if(map!==0||!isDepth()||!window.ForestBitmapArt?.["props-regions"]?.width)return;
+  for(const o of visible){
+   if(o.kind!=="tree")continue;
+   const region=window.ForestRegions.id(o.x+o.w/2,o.y+o.h/2);
+   if(region!==1&&region!==2)continue;
+   // Low broken grave slabs or collapsed paving around an existing solid
+   // monument. Draw beneath actors, outside paths and all blockers.
+   for(const side of [-1,1]){
+    const wx=o.x+o.w/2+side*(o.w*.8+15),wy=o.y+o.h+12+(side===1?10:0);
+    if(LocationGeometry.blocked(0,wx,wy,5))continue;
+    if(LocationGeometry.query(0,wx-24,wy-18,wx+24,wy+18,false).some(q=>q.kind==="bridge"||q.kind==="stream"))continue;
+    const x=X(wx),y=Y(wy);if(x<-45||x>W+45||y<-40||y>H+40)continue;
+    if(region===2)window.ForestLandmarks?.groundGrave(x,y,38,19);
+    else regionDraw(5,x,y,40,20,.55);
+   }
+  }
+ }
  function drawUntil(depth){while(nextForeground<foreground.length&&foreground[nextForeground].y+foreground[nextForeground].h<=depth){const o=foreground[nextForeground++];c.save();const wild=o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width;
   const cave=o.map===1&&window.CaveBitmapArt?.props?.width;
   // Cave walls are substantially wider than tree trunks. Only fade an
   // actually overlapping silhouette; a hero in the open passage must
   // still see both intact walls on its sides.
-  if(o.y+o.h>p.y&&(cave?(p.x>=o.x-5&&p.x<=o.x+o.w+5&&o.y-p.y<105):(Math.abs(o.x+o.w/2-p.x)<o.w*(wild?1.38:.8)&&o.y-p.y<(wild?150:115))))c.globalAlpha=.24;draw(o);c.restore();}}
+  if(o.y+o.h>p.y&&(cave?(p.x>=o.x-5&&p.x<=o.x+o.w+5&&o.y-p.y<105):(Math.abs(o.x+o.w/2-p.x)<o.w*(wild?(window.ForestBitmapArt?.["props-regions"]?.width?1.65:1.38):.8)&&o.y-p.y<(wild?160:115))))c.globalAlpha=.24;draw(o);c.restore();}}
  function finish(){drawUntil(Infinity);foreground=[];nextForeground=0;}
  function world(){
   foreground=[];nextForeground=0;
@@ -534,6 +633,7 @@ const LocationVisuals=(()=>{
   const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
   // Foot-depth sorting avoids a high object covering a nearer bridge edge.
   visible.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
+  regionalGroundAccents(visible);
   if(map===0)for(const o of visible)if(o.kind==="stream")draw(o);
   for(const o of visible){if(map===0&&o.kind==="stream")continue;if(isDepth()&&tall.has(o.kind)){castShadow(o);foreground.push(o);}else draw(o);}
  }
@@ -555,5 +655,5 @@ const LocationVisuals=(()=>{
   }
   return true;
  }
- return Object.freeze({world,draw,drawUntil,finish,isDepth,caveFog,caveCacheSize:()=>caveSprites.size,cacheSize:()=>atlas.size,clearCache:()=>{atlas.clear();caveSprites.clear();}});
+ return Object.freeze({world,draw,drawUntil,finish,isDepth,caveFog,caveCacheSize:()=>caveSprites.size,regionCacheSize:()=>regionSprites.size,cacheSize:()=>atlas.size,clearCache:()=>{atlas.clear();caveSprites.clear();regionSprites.clear();}});
 })();

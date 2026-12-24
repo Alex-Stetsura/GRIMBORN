@@ -35,7 +35,10 @@ function drawMorbiusScene(){
 }
 // Telegraphs use locked combat coordinates, flattened consistently with the game's camera.
 function dangerColor(e){return e.specialColor||"#ff514d";}
-function bossSpecialShape(e,alpha,impact=false){
+function forestReadableBossWarning(e){
+ return map===0&&e.big&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.morbiusBoss&&!e.questBoss&&!e.trialJudge&&e.warn>0;
+}
+function bossSpecialShape(e,alpha,impact=false,layer="both"){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
  if(!zones.length)return;
  const elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
@@ -56,8 +59,13 @@ function bossSpecialShape(e,alpha,impact=false){
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
   c.fillStyle=col;c.strokeStyle=col;c.lineWidth=active?3:1.35;
-  c.globalAlpha=active?.48*fade:alpha*(impact?.12:.16+progress*.10);shape(q);c.fill();
-  c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
+  c.globalAlpha=active?.48*fade:alpha*(impact?.12:.16+progress*.10);shape(q);
+  if(layer!=="outline")c.fill();
+  if(layer!=="fill"){
+   c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);
+   if(layer==="outline"){c.globalAlpha=.72+.18*progress;c.lineWidth=1.5;}
+   c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
+  }
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
   if(e.questBoss){drawSideQuestImpact(q,e,f);}
@@ -791,6 +799,7 @@ function drawDragonSprite(v,t){
 function drawPoisonPool(pool){
  const x=X(pool.x),y=Y(pool.y),r=pool.radius;
  if(!weaponVisible(x,y,r+12))return;
+ if(window.RealWeaponFX?.poisonPool(c,x,y,r,!!pool.evolution,anim,pool.life))return;
  if(window.WeaponArtV2){window.WeaponArtV2.pool(c,x,y,r,!!pool.evolution,anim,pool.life);return;}
  c.save();c.globalAlpha=Math.min(.56,pool.life*.22);
  weaponEllipse(x,y,r,r*.72,"#273b25",1,true);
@@ -1087,7 +1096,7 @@ drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
-if(!e.morbiusBoss&&e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
+if(!e.morbiusBoss&&e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18),false,forestReadableBossWarning(e)?"fill":"both");}
 else if(!e.morbiusBoss&&e.big&&e.specialActive>0){bossSpecialShape(e,.85,true);}
 if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)){
  const t=ghostPhased(e)?1-(e.ghostPhase/.36):1-(e.ghostPhaseWarn/.24);
@@ -1213,6 +1222,10 @@ VisualPolish.spark(f,x,y);
 
 c.globalAlpha=1;
 WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
+// Forest recurring warning boundaries remain readable above lighting, fog
+// and combat effects. The ground fill stays in place. Same locked geometry,
+// duration and collision; only the outline's layer/contrast changes.
+if(map===0)for(const e of renderEnemies)if(!e.dead&&forestReadableBossWarning(e))bossSpecialShape(e,1,false,"outline");
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.

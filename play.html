@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.6 · TEST1 QA · HERO EXP</title>
+<title>GRIMBORN 0.8.7 · TEST1 QA · HERO EXP</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -6364,6 +6364,11 @@ function soulCache(x,y){
  draw("props",3,x,y,32,21,.90);ring(x,y,16,"#c49aff",.70+.14*Math.sin(anim*4),"◇",30);
  if(typeof glow==="function")glow(x,y-10,32,"#b68bff");return true;
 }
+function groundGrave(x,y,w,h){
+ if(!ready())return false;
+ // Low slab deliberately beneath actors, no new collision.
+ return draw("props",8,x,y,w,h,.55);
+}
 function traveler(x,y,stride){
  if(!ready()||!images.scenes?.width)return false;
  const bob=Math.sin(stride)*1.25;draw("scenes",3,x,y+bob,18,37,.9);return true;
@@ -6435,7 +6440,7 @@ function eventProp(k,x,y,col){
  if(k==="portal")return portal(x,y);
  return false;
 }
-window.ForestLandmarks=Object.freeze({ready,camp,altar,soulCache,traveler,site,challenge,portal,morbiusScene,morbiusArena,trail,guardianPost,routeMark,eventProp,fire,stats:()=>({ready:ready(),assets:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,!!v?.width])),size:cache.size,limit:LIMIT})});
+window.ForestLandmarks=Object.freeze({ready,camp,altar,soulCache,groundGrave,traveler,site,challenge,portal,morbiusScene,morbiusArena,trail,guardianPost,routeMark,eventProp,fire,stats:()=>({ready:ready(),assets:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,!!v?.width])),size:cache.size,limit:LIMIT})});
 })();
 
 </script>
@@ -7691,7 +7696,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.6 TEST1 QA · HERO EXP</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.7 TEST1 QA · HERO EXP</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7782,7 +7787,7 @@ function main(showDifficulty=false){
  </div>
  <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>Отдельная экспериментальная сетевая версия · вход по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.6 TEST1 QA · HERO EXP</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.7 TEST1 QA · HERO EXP</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -8582,7 +8587,10 @@ function drawMorbiusScene(){
 }
 // Telegraphs use locked combat coordinates, flattened consistently with the game's camera.
 function dangerColor(e){return e.specialColor||"#ff514d";}
-function bossSpecialShape(e,alpha,impact=false){
+function forestReadableBossWarning(e){
+ return map===0&&e.big&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.morbiusBoss&&!e.questBoss&&!e.trialJudge&&e.warn>0;
+}
+function bossSpecialShape(e,alpha,impact=false,layer="both"){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
  if(!zones.length)return;
  const elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
@@ -8603,8 +8611,13 @@ function bossSpecialShape(e,alpha,impact=false){
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
   c.fillStyle=col;c.strokeStyle=col;c.lineWidth=active?3:1.35;
-  c.globalAlpha=active?.48*fade:alpha*(impact?.12:.16+progress*.10);shape(q);c.fill();
-  c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
+  c.globalAlpha=active?.48*fade:alpha*(impact?.12:.16+progress*.10);shape(q);
+  if(layer!=="outline")c.fill();
+  if(layer!=="fill"){
+   c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);
+   if(layer==="outline"){c.globalAlpha=.72+.18*progress;c.lineWidth=1.5;}
+   c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
+  }
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
   if(e.questBoss){drawSideQuestImpact(q,e,f);}
@@ -9338,6 +9351,7 @@ function drawDragonSprite(v,t){
 function drawPoisonPool(pool){
  const x=X(pool.x),y=Y(pool.y),r=pool.radius;
  if(!weaponVisible(x,y,r+12))return;
+ if(window.RealWeaponFX?.poisonPool(c,x,y,r,!!pool.evolution,anim,pool.life))return;
  if(window.WeaponArtV2){window.WeaponArtV2.pool(c,x,y,r,!!pool.evolution,anim,pool.life);return;}
  c.save();c.globalAlpha=Math.min(.56,pool.life*.22);
  weaponEllipse(x,y,r,r*.72,"#273b25",1,true);
@@ -9634,7 +9648,7 @@ drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
-if(!e.morbiusBoss&&e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
+if(!e.morbiusBoss&&e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18),false,forestReadableBossWarning(e)?"fill":"both");}
 else if(!e.morbiusBoss&&e.big&&e.specialActive>0){bossSpecialShape(e,.85,true);}
 if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)){
  const t=ghostPhased(e)?1-(e.ghostPhase/.36):1-(e.ghostPhaseWarn/.24);
@@ -9760,6 +9774,10 @@ VisualPolish.spark(f,x,y);
 
 c.globalAlpha=1;
 WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
+// Forest recurring warning boundaries remain readable above lighting, fog
+// and combat effects. The ground fill stays in place. Same locked geometry,
+// duration and collision; only the outline's layer/contrast changes.
+if(map===0)for(const e of renderEnemies)if(!e.dead&&forestReadableBossWarning(e))bossSpecialShape(e,1,false,"outline");
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.
@@ -10363,7 +10381,7 @@ root.WeaponArtV2=Object.freeze({projectile,cue,dragonAsset,projectileAsset,iconA
   c.restore();return true;
  }
  // Native painted alpha atlases. Read-only visuals; no simulation RNG or state.
- const painted=new Map(),paintedSpecs={dragon:[4,3,160],flame:[3,2,160],chain:[3,2,128],raven:[4,2,128]};
+ const painted=new Map(),paintedSpecs={dragon:[4,3,160],flame:[3,2,160],chain:[3,2,128],raven:[4,2,128],spear:[3,2,128],poison:[3,3,128],gust:[3,2,160]};
  const assetBase=typeof document!=="undefined"&&document.currentScript?.src?new URL("weapon-raster/",document.currentScript.src).href:"src/weapon-raster/";
  if(typeof Image!=="undefined")for(const [name,[cols,rows,n]] of Object.entries(paintedSpecs)){
   const im=new Image();im.decoding="async";im.onload=()=>{if(im.naturalWidth===cols*n&&im.naturalHeight===rows*n)painted.set(name,im);};im.src=assetBase+name+".webp";
@@ -10426,7 +10444,67 @@ root.WeaponArtV2=Object.freeze({projectile,cue,dragonAsset,projectileAsset,iconA
   if(e.stage==="cast"){if(window.gameSettings?.particles===false)return true;c.save();c.globalAlpha=(1-t)*.50;card(c,"raven",7,x-16,y-22,32);c.restore();return true;}
   c.save();c.globalAlpha=(1-t)*.82;const s=25+24*t;card(c,"raven",t<.55?6:7,x-s/2,y-s*.70,s);c.restore();return true;
  }
+ // Forest material overhaul II: all cards follow real projectile vectors,
+ // real collision impacts, existing pool lifetime and actual gust radius.
+ function spearProjectile(c,b,x,y,t,evo){
+  if(!painted.has("spear"))return false;
+  const a=Math.atan2(b.vy*.72,b.vx),s=evo?45:39;
+  c.save();c.translate(x,y);c.rotate(a);c.imageSmoothingEnabled=true;
+  if(spend()&&window.gameSettings?.particles!==false){c.globalAlpha=.42;card(c,"spear",2,-s*.95,-s*.22,s*.95,s*.44);}
+  c.globalAlpha=1;card(c,"spear",evo?1:0,-s/2,-s/2,s);c.restore();return true;
+ }
+ function spearCue(c,e,x,y,t){
+  if(!painted.has("spear")||!spend())return false;
+  const a=Math.atan2(Math.sin(e.angle||0)*.72,Math.cos(e.angle||0)),s=(e.evo?29:23)*(1+t*.48);
+  c.save();c.translate(x,y-5);c.rotate(a);c.globalAlpha=(1-t)*.92;
+  // Cast wake is narrow and unobtrusive; impact sparks lie at accepted hit.
+  if(e.stage==="cast")card(c,"spear",2,-5,-s*.32,s,s*.64);
+  else card(c,"spear",t<.22?3:t<.60?4:5,-s/2,-s/2,s);
+  c.restore();return true;
+ }
+ function poisonProjectile(c,b,x,y,t,evo){
+  if(!painted.has("poison"))return false;
+  const a=Math.atan2(b.vy*.72,b.vx),s=evo?28:24;
+  c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=1;c.imageSmoothingEnabled=true;
+  card(c,"poison",evo?1:0,-s/2,-s/2,s);
+  if(spend()&&window.gameSettings?.particles!==false){c.globalAlpha=.48;card(c,"poison",2,-s*.95,-s*.27,s*.6);}
+  c.restore();return true;
+ }
+ function poisonCue(c,e,x,y,t){
+  if(!painted.has("poison")||!spend())return false;
+  c.save();c.globalAlpha=(1-t)*.86;const s=(e.evo?31:26)*(1+t*.5);
+  if(e.stage==="cast"){const a=Math.atan2(Math.sin(e.angle||0)*.72,Math.cos(e.angle||0));c.translate(x,y-8);c.rotate(a);card(c,"poison",2,4,-s*.28,s*.8,s*.56);}
+  else card(c,"poison",t>.65?5:e.evo?4:3,x-s/2,y-s*.72,s);
+  c.restore();return true;
+ }
+ function poisonPool(c,x,y,r,evo,t,life){
+  if(!painted.has("poison"))return false;
+  const faded=sat(life/.85),f=life<.7?8:evo?7:6;
+  c.save();c.globalAlpha=faded*.86;c.imageSmoothingEnabled=true;
+  // Painted puddle remains within the exact gameplay ellipse.
+  card(c,"poison",f,x-r,y-r*.72,2*r,1.44*r);
+  c.globalAlpha=faded*.31;c.strokeStyle=evo?"#9ea47f":"#879d57";c.lineWidth=.9;c.beginPath();c.ellipse(x,y,r,r*.72,0,0,TAU);c.stroke();
+  if(spend()&&window.gameSettings?.particles!==false){const n=[2,4,6][quality()];for(let i=0;i<n;i++){const a=i*2.399963,rr=r*.72*Math.sqrt((i+.5)/n),ph=(t*.85+i*.21)%1,x0=x+Math.cos(a)*rr,y0=y+Math.sin(a)*rr*.72,sz=8+ph*8;
+   c.globalAlpha=faded*.42*Math.sin(ph*PI);card(c,"poison",5,x0-sz/2,y0-sz/2-ph*5,sz,sz);}}
+  c.restore();return true;
+ }
+ function gustCue(c,e,x,y,t){
+  if(!painted.has("gust")||!spend(e.stage==="cast"?2:1))return false;
+  c.save();c.imageSmoothingEnabled=true;
+  if(e.stage==="cast"){
+   const r=e.radius||72,rr=r*(.45+.55*Math.min(1,t*1.35)),f=(e.evo?3:0)+(t<.22?0:t<.64?1:2);
+   // Exact radius stays legible while the wind cloud blooms within it.
+   c.globalAlpha=(1-t)*.29;c.strokeStyle="#b4bbc1";c.lineWidth=.9;c.beginPath();c.ellipse(x,y,r,r*.72,0,0,TAU);c.stroke();
+   c.globalAlpha=(1-t)*.93;c.translate(x,y);c.scale(1,.72);c.rotate(t*.22);
+   card(c,"gust",f,-rr,-rr,rr*2);c.restore();return true;
+  }
+  const s=20+t*17;c.globalAlpha=(1-t)*.62;card(c,"gust",e.evo?5:2,x-s/2,y-s*.78,s,s*.78);
+  c.restore();return true;
+ }
  function cue(c,e,x,y,t){
+  if(e.kind==="spear")return spearCue(c,e,x,y,t);
+  if(e.kind==="poison")return poisonCue(c,e,x,y,t);
+  if(e.kind==="gust")return gustCue(c,e,x,y,t);
   if(e.kind==="graveChain")return graveChain(c,e,x,y,t);
   if(e.kind==="raven")return ravenCue(c,e,x,y,t);
   if(e.kind==="ice")return spend(e.radius?2:1)?frost(c,e,x,y,t):false;
@@ -10434,7 +10512,7 @@ root.WeaponArtV2=Object.freeze({projectile,cue,dragonAsset,projectileAsset,iconA
   return false;
  }
  function zone(c,x,y,z,t){if(z.kind==="vortexEcho")return spend(2)?vortex(c,{radius:z.radius,evo:true},x,y,t,true):false;return false;}
- window.RealWeaponFX=Object.freeze({beginFrame,cue,zone,dragon,projectile(c,b,x,y,kind,e,t){return kind==="raven"?ravenProjectile(c,b,x,y,t,e):false;},paintedLoaded:()=>Array.from(painted.keys()),lightning:bolt,trail(c,b,x,y,kind,e,t){if(kind==="ice"&&spend())iceTrail(c,b,x,y,e,t);},get cacheSize(){return cache.size;}});
+ window.RealWeaponFX=Object.freeze({beginFrame,cue,zone,dragon,projectile(c,b,x,y,kind,e,t){return kind==="raven"?ravenProjectile(c,b,x,y,t,e):kind==="spear"?spearProjectile(c,b,x,y,t,e):kind==="poison"?poisonProjectile(c,b,x,y,t,e):false;},poisonPool,paintedLoaded:()=>Array.from(painted.keys()),lightning:bolt,trail(c,b,x,y,kind,e,t){if(kind==="ice"&&spend())iceTrail(c,b,x,y,e,t);},get cacheSize(){return cache.size;}});
 })();
 
 </script>
@@ -12403,6 +12481,44 @@ const LocationVisuals=(()=>{
   }
   function rnSafe(j){return hash(j,k,10);}
  }
+ // New regional atlas: each towering object uses an existing solid tree
+ // or fallen-log footprint. Static props are pre-scaled to a small bounded
+ // cache, never image-filtered per frame.
+ const REGION_PROP_BOUNDS=[[1,3,254,253],[9,2,238,254],[1,96,254,160],[30,2,196,254],[10,2,236,254],[1,92,254,164],[34,2,187,254],[23,2,209,254],[8,2,239,254]];
+ const regionSprites=new Map(),REGION_SPRITE_LIMIT=48;
+ let regionSource=null;
+ function regionSprite(id,w,h){
+  const source=window.ForestBitmapArt?.["props-regions"];
+  if(!source?.width)return null;
+  if(regionSource!==source){regionSource=source;regionSprites.clear();}
+  const scale=window.gameSettings?.graphics==="low"?1:2,dw=Math.max(2,Math.round(w/2)*2),dh=Math.max(2,Math.round(h/2)*2);
+  const key=id+":"+dw+":"+dh+":"+scale;
+  if(regionSprites.has(key)){const hit=regionSprites.get(key);regionSprites.delete(key);regionSprites.set(key,hit);return hit;}
+  const cv=document.createElement("canvas");cv.width=dw*scale;cv.height=dh*scale;
+  const g=cv.getContext("2d"),b=REGION_PROP_BOUNDS[id];g.imageSmoothingEnabled=true;
+  g.drawImage(source,id%3*256+b[0],Math.floor(id/3)*256+b[1],b[2],b[3],0,0,cv.width,cv.height);regionSprites.set(key,cv);
+  while(regionSprites.size>REGION_SPRITE_LIMIT)regionSprites.delete(regionSprites.keys().next().value);
+  return cv;
+ }
+ function regionDraw(id,x,y,w,h,foot=1){
+  const tile=regionSprite(id,w,h);if(!tile)return false;
+  c.save();c.imageSmoothingEnabled=true;c.drawImage(tile,x-w/2,y-h*foot,w,h);c.restore();return true;
+ }
+ function forestDistrict(o,x,y,w,h){
+  if(window.gameSettings?.worldStyle==="painted"||!window.ForestBitmapArt?.["props-regions"]?.width||!window.ForestRegions)return false;
+  const region=window.ForestRegions.id(o.x+o.w/2,o.y+o.h/2);
+  if(o.kind==="tree"){
+   const quadrant=Math.floor(((o.x%800+800)%800)/400)+Math.floor(((o.y%800+800)%800)/400)*2;
+   const shift=Math.floor(hash(Math.floor(o.x/800),Math.floor(o.y/800),601)*4);
+   const v=(quadrant+shift)%4,id=region===0?[0,0,1,1][v]:region===1?[3,4,4,3][v]:region===2?[6,7,7,1][v]:[8,1,0,8][v];
+   const ratios=[[3.4,3.55],[2.5,3.6],[1.5,1.3],[1.45,3.0],[1.60,3.12],[1.5,.9],[1.55,3.2],[1.45,2.7],[1.55,1.95]][id];
+   const ww=w*ratios[0],hh=w*ratios[1];
+   return regionDraw(id,x+w/2,y+h+3,ww,hh,1);
+  }
+  if(o.kind==="fallenLog"&&region===1)return regionDraw(5,x+w/2,y+h+2,w+8,w*.60,1);
+  if(o.kind==="fallenLog"&&region===3)return regionDraw(8,x+w/2,y+h+2,w+5,w*.66,1);
+  return false;
+ }
  // The bitmap plate uses pre-cropped fixed cells (256x256), preserving the
  // collision footprint and grounding tree trunks on the original positions.
  function forestBitmap(o,x,y,w,h){
@@ -12411,7 +12527,9 @@ const LocationVisuals=(()=>{
   // River runs north/south. A single real east-west deck now spans X,
   // with the north/south handrails placed against the solid adjacent stream.
   // Never draw rails over the open east and west approaches.
-  const horizontal=window.ForestBitmapArt?.["bridge-ew"];
+  const ravine=window.gameSettings?.worldStyle!=="painted"&&window.ForestRegions?.id(o.x+o.w/2,o.y+o.h/2)===3;
+  const stone=ravine&&window.ForestBitmapArt?.["bridge-stone"]?.width?window.ForestBitmapArt["bridge-stone"]:null;
+  const horizontal=stone||window.ForestBitmapArt?.["bridge-ew"];
   if(o.kind==="bridge"){
    if(!horizontal?.width){
     // Immediate correctly oriented deck; no old vertical sprite.
@@ -12423,13 +12541,27 @@ const LocationVisuals=(()=>{
    c.save();c.imageSmoothingEnabled=true;
    // Map the open plank part exactly onto the collision opening. Both
    // opaque handrail strips sit on the adjacent north/south stream cells.
-   const sw=horizontal.width,sh=horizontal.height,top=Math.round(sh*.28),bottom=Math.round(sh*.64);
+   const sw=horizontal.width,sh=horizontal.height,top=Math.round(sh*(stone?.25:.28)),bottom=Math.round(sh*(stone?.54:.64));
    const left=x-40,width=w+80;
-   c.drawImage(horizontal,0,top,sw,bottom-top,left,y,width,h);
+   if(stone){
+    // Native stone paving should not be vertically stretched like timber.
+    // Repeat the actual deck texels in mirror strips at a constant scale;
+    // rail slices still occupy the exact existing north/south boundaries.
+    const deckTop=Math.round(sh*.28),deckBottom=Math.round(sh*.51),deckH=deckBottom-deckTop;
+    const strip=Math.max(8,deckH*width/sw);
+    for(let i=0,yy=0;yy<h;i++,yy+=strip){
+     const length=Math.min(strip,h-yy),sourceH=deckH*length/strip;
+     c.save();
+     if(i%2){c.translate(left,y+yy+length);c.scale(1,-1);c.drawImage(horizontal,0,deckBottom-sourceH,sw,sourceH,0,0,width,length);}
+     else c.drawImage(horizontal,0,deckTop,sw,sourceH,left,y+yy,width,length);
+     c.restore();
+    }
+   }else c.drawImage(horizontal,0,top,sw,bottom-top,left,y,width,h);
    c.drawImage(horizontal,0,0,sw,top,left,y-14,width,14);
    c.drawImage(horizontal,0,bottom,sw,sh-bottom,left,y+h,width,15);
    c.restore();return true;
   }
+  if(forestDistrict(o,x,y,w,h))return true;
   if(!img?.width)return false;
   const depth=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-depth"]:null;
   const wild=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-wild"]:null;
@@ -12475,6 +12607,20 @@ const LocationVisuals=(()=>{
    c.drawImage(img,256+6,512+80,234,118,x-5,y,w+10,h);c.restore();return true;
   }
   if(o.kind==="stream"){
+   const brook=ravine?window.ForestBitmapArt?.["ravine-stream"]:null;
+   if(brook?.width){
+    // Two halves of a single rocky channel align to the unchanged stream
+    // rectangles. The image's centre is hidden by the 130-unit crossing.
+    const bottom=((o.y%800+800)%800)>400,half=brook.height/2;
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.imageSmoothingEnabled=true;
+    c.drawImage(brook,0,bottom?half:0,brook.width,half,x,y,w,h);
+    // Tiny flowing glints only, no filters, gradients or particles arrays.
+    if(window.gameSettings?.graphics!=="low"&&window.gameSettings?.particles!==false)for(let i=0;i<3;i++){
+     const phase=(anim*.36+i*.31+o.variant*.08)%1,xx=x+w*(.36+i*.09),yy=y+3+phase*(h-6);
+     c.globalAlpha=.10+.12*Math.sin(phase*Math.PI);c.strokeStyle="#bdced0";c.lineWidth=.65;c.beginPath();c.moveTo(xx-3,yy);c.lineTo(xx+3,yy+1);c.stroke();
+    }
+    c.restore();return true;
+   }
    const ground=window.gameSettings?.worldStyle!=="painted"&&window.ForestBitmapArt?.["ground-depth"]?.width?window.ForestBitmapArt["ground-depth"]:window.ForestBitmapArt?.ground;if(!ground||!ground.width)return false;
    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.imageSmoothingEnabled=true;
    // Painted surface fills exactly actual blocked stream. Stone banks align
@@ -12482,6 +12628,14 @@ const LocationVisuals=(()=>{
    const cell=ground.width/2;c.drawImage(ground,0,cell,cell,cell,x,y,w,h);
    const stones=Math.max(2,Math.round(h/23));
    for(let j=0;j<stones;j++){const v=window.gameSettings?.worldStyle!=="painted"?Math.sin(j*12.23+o.variant)*4:0;sprite(8,x-9+v,y+j*h/stones,24+v,24-v);sprite(3,x+w-15-v,y+j*h/stones,24-v,24+v);}
+   if(ravine&&window.ForestBitmapArt?.["props-regions"]?.width){
+    // True narrow ravine rim: crag facets and stone contact stay within
+    // blocked water, leaving the full bridge deck and entrances clear.
+    for(let j=0;j<Math.ceil(h/34);j++){
+     const yy=y+j*34+24,rw=21+hash(o.variant,j,822)*6;
+     regionDraw(8,x+4,yy,rw,31,.85);regionDraw(8,x+w-4,yy+11,rw,29,.85);
+    }
+   }
    c.restore();return true;
   }
   return false;
@@ -12598,6 +12752,11 @@ const LocationVisuals=(()=>{
    const road=Math.sin(wx*.004)*85+Math.sin(wx*.011)*24+95,dist=Math.abs(wy-road-Math.round((wy-road)/420)*420);
    if(dist<45)continue;
    const k=hash(i,j,910),id=k<.25?8:k<.57?6:7,ww=id===7?48:78+hash(i,j,911)*30,hh=id===7?38:ww*.76;
+   const district=window.ForestBitmapArt?.["props-regions"]?.width?window.ForestRegions?.id(wx,wy):null;
+   if(district===0&&k>.24){c.globalAlpha=.88;regionDraw(2,X(wx),Y(wy),58,37,.62);continue;}
+   if(district===1&&k>.18){c.globalAlpha=.88;regionDraw(5,X(wx),Y(wy),72,30,.57);continue;}
+   if(district===2&&k>.20&&window.ForestLandmarks?.groundGrave(X(wx),Y(wy),62,28))continue;
+   if(district===3&&k>.40){c.globalAlpha=.87;regionDraw(5,X(wx),Y(wy),54,24,.54);continue;}
    c.globalAlpha=id===7?.86:.95;
    c.drawImage(im,id%3*cell,Math.floor(id/3)*cell,cell,cell,X(wx)-ww/2,Y(wy)-hh*.67,ww,hh);
   }
@@ -12620,12 +12779,30 @@ const LocationVisuals=(()=>{
   }
   c.restore();
  }
+ function regionalGroundAccents(visible){
+  if(map!==0||!isDepth()||!window.ForestBitmapArt?.["props-regions"]?.width)return;
+  for(const o of visible){
+   if(o.kind!=="tree")continue;
+   const region=window.ForestRegions.id(o.x+o.w/2,o.y+o.h/2);
+   if(region!==1&&region!==2)continue;
+   // Low broken grave slabs or collapsed paving around an existing solid
+   // monument. Draw beneath actors, outside paths and all blockers.
+   for(const side of [-1,1]){
+    const wx=o.x+o.w/2+side*(o.w*.8+15),wy=o.y+o.h+12+(side===1?10:0);
+    if(LocationGeometry.blocked(0,wx,wy,5))continue;
+    if(LocationGeometry.query(0,wx-24,wy-18,wx+24,wy+18,false).some(q=>q.kind==="bridge"||q.kind==="stream"))continue;
+    const x=X(wx),y=Y(wy);if(x<-45||x>W+45||y<-40||y>H+40)continue;
+    if(region===2)window.ForestLandmarks?.groundGrave(x,y,38,19);
+    else regionDraw(5,x,y,40,20,.55);
+   }
+  }
+ }
  function drawUntil(depth){while(nextForeground<foreground.length&&foreground[nextForeground].y+foreground[nextForeground].h<=depth){const o=foreground[nextForeground++];c.save();const wild=o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width;
   const cave=o.map===1&&window.CaveBitmapArt?.props?.width;
   // Cave walls are substantially wider than tree trunks. Only fade an
   // actually overlapping silhouette; a hero in the open passage must
   // still see both intact walls on its sides.
-  if(o.y+o.h>p.y&&(cave?(p.x>=o.x-5&&p.x<=o.x+o.w+5&&o.y-p.y<105):(Math.abs(o.x+o.w/2-p.x)<o.w*(wild?1.38:.8)&&o.y-p.y<(wild?150:115))))c.globalAlpha=.24;draw(o);c.restore();}}
+  if(o.y+o.h>p.y&&(cave?(p.x>=o.x-5&&p.x<=o.x+o.w+5&&o.y-p.y<105):(Math.abs(o.x+o.w/2-p.x)<o.w*(wild?(window.ForestBitmapArt?.["props-regions"]?.width?1.65:1.38):.8)&&o.y-p.y<(wild?160:115))))c.globalAlpha=.24;draw(o);c.restore();}}
  function finish(){drawUntil(Infinity);foreground=[];nextForeground=0;}
  function world(){
   foreground=[];nextForeground=0;
@@ -12634,6 +12811,7 @@ const LocationVisuals=(()=>{
   const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
   // Foot-depth sorting avoids a high object covering a nearer bridge edge.
   visible.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
+  regionalGroundAccents(visible);
   if(map===0)for(const o of visible)if(o.kind==="stream")draw(o);
   for(const o of visible){if(map===0&&o.kind==="stream")continue;if(isDepth()&&tall.has(o.kind)){castShadow(o);foreground.push(o);}else draw(o);}
  }
@@ -12655,7 +12833,7 @@ const LocationVisuals=(()=>{
   }
   return true;
  }
- return Object.freeze({world,draw,drawUntil,finish,isDepth,caveFog,caveCacheSize:()=>caveSprites.size,cacheSize:()=>atlas.size,clearCache:()=>{atlas.clear();caveSprites.clear();}});
+ return Object.freeze({world,draw,drawUntil,finish,isDepth,caveFog,caveCacheSize:()=>caveSprites.size,regionCacheSize:()=>regionSprites.size,cacheSize:()=>atlas.size,clearCache:()=>{atlas.clear();caveSprites.clear();regionSprites.clear();}});
 })();
 
 </script>
@@ -16479,10 +16657,10 @@ function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 // Production Gothic forest plate. Keep it separate from other biomes; loading
 // is asynchronous, and the original renderer remains an immediate fallback.
-const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null,"ground-wild":null,"props-wild":null};
+const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null,"ground-wild":null,"props-wild":null,"ground-regions":null,"props-regions":null,"bridge-stone":null,"ravine-stream":null};
 window.ForestBitmapArt=forestArt;
 if(typeof Image==="function"){
- for(const name of ["ground","props","props-depth","ground-depth","bridge-ew","ground-wild","props-wild"]){
+ for(const name of ["ground","props","props-depth","ground-depth","bridge-ew","ground-wild","props-wild","ground-regions","props-regions","bridge-stone","ravine-stream"]){
   const img=new Image();
   img.onload=()=>{forestArt[name]=img;if(name.startsWith("ground"))window.clearTerrainCache?.();};
   img.src="assets/realforest/"+name+".webp";
@@ -16502,6 +16680,32 @@ if(typeof Image==="function"){
 // A single world-space blend field governs every sample, including tile
 // boundaries. 8px lattice points align across positive and negative chunks.
 const smooth01=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+// A repeating deterministic regional field, evaluated only in world units.
+// The four broad districts interleave across the infinite original forest:
+// ancient wood around the real spawn, east ruins, southern cemetery,
+// western ravine. Soft bands are 500+ world units wide, never square tiles.
+const REGION_NAMES=Object.freeze(["Древний лес","Готические руины","Старое кладбище","Скалистый овраг"]);
+const REGION_CENTRES=Object.freeze([[0,0],[2150,-1050],[750,2450],[-2150,650]].map(Object.freeze));
+const REGION_PERIOD=6400,REGION_BLEND=560;
+function regionDistance(x,y,i){
+ const q=REGION_CENTRES[i],dx=x-q[0],dy=y-q[1];
+ return Math.hypot(dx-Math.round(dx/REGION_PERIOD)*REGION_PERIOD,dy-Math.round(dy/REGION_PERIOD)*REGION_PERIOD);
+}
+function regionWarp(x,y){
+ return [(noise(x,y,920,173)-.5)*310,(noise(x,y,830,174)-.5)*310];
+}
+function forestRegionWeights(x,y){
+ const warp=regionWarp(x,y);x+=warp[0];y+=warp[1];
+ const d=REGION_CENTRES.map((_,i)=>regionDistance(x,y,i)),min=Math.min(...d);
+ const weights=d.map(v=>smooth01(1-(v-min)/REGION_BLEND)),total=weights.reduce((a,b)=>a+b,0);
+ return weights.map(w=>w/total);
+}
+function forestRegionId(x,y){
+ const warp=regionWarp(x,y);x+=warp[0];y+=warp[1];let id=0,best=Infinity;
+ for(let i=0;i<4;i++){const d=regionDistance(x,y,i);if(d<best){best=d;id=i;}}
+ return id;
+}
+window.ForestRegions=Object.freeze({id:forestRegionId,weights:forestRegionWeights,names:REGION_NAMES,centres:REGION_CENTRES,period:REGION_PERIOD});
 function forestBlendWeight(id,x,y){
  if(id===2||id===3){
   const [period,salt,threshold]=id===2?[252,31,.38]:[216,61,.44];
@@ -16518,13 +16722,14 @@ function forestPlate(g,cx,cy){
  const depth=window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width;
  const im=depth?forestArt["ground-depth"]:forestArt.ground;if(!im||!im.width)return false;
  const wild=depth&&forestArt["ground-wild"]?.width?forestArt["ground-wild"]:null;
+ const regional=depth&&forestArt["ground-regions"]?.width?forestArt["ground-regions"]:null;
  const ox=cx*SIZE,oy=cy*SIZE,cell=im.width/2;
  // Atlas contains 4 seamlessly prepared materials. Blit at a consistent
  // world scale with wrap; no per-frame filters or procedural pixel painting.
  function layer(id,alpha=1,texture=im,target=g){
   const cell=texture.width/2,sx=(id%2)*cell,sy=Math.floor(id/2)*cell;
   const g=target;
-  const px=texture===wild?(id===3?178:id===2?218:id===1?250:260):320,py=texture===wild?Math.round(px*.79):(id===1?238:276);
+  const px=texture===regional?[236,250,230,260][id]:texture===wild?(id===3?178:id===2?218:id===1?250:260):320,py=texture===regional||texture===wild?Math.round(px*.79):(id===1?238:276);
   g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
   const startX=Math.floor(ox/px),startY=Math.floor(oy/py);
   for(let j=startY;j*py<oy+SIZE;j++)for(let i=startX;i*px<ox+SIZE;i++){
@@ -16536,9 +16741,9 @@ function forestPlate(g,cx,cy){
  }
  layer(0);
  if(wild){
-  // Coherent macro-scale terrain changes follow world coordinates, not
-  // screen or chunk seams. Every layer is softly blended into the base on
-  // the same globally aligned mask lattice, including the road edges.
+  // Every regional material and road edge follows the same world lattice.
+  // Bake only visible chunks. The base atlas switches cleanly in sector
+  // interiors; only transitional chunks need multiple texture composites.
   layer(0,1,wild);
   forestBlendCanvas ||= document.createElement("canvas");
   forestMaskCanvas ||= document.createElement("canvas");
@@ -16547,20 +16752,44 @@ function forestPlate(g,cx,cy){
   const bg=forestBlendCanvas.getContext("2d"),mg=forestMaskCanvas.getContext("2d");
   let pixels;try{pixels=mg.createImageData?.(17,17)}catch{}
   if(pixels?.data){
-   for(const [id,texture,weightId] of [[2,wild,2],[3,wild,3],[3,im,4],[1,wild,1]]){
-    let any=false;
+   function masked(id,texture,alphaAt){
+    let any=false,all=true;
     for(let j=0;j<17;j++)for(let i=0;i<17;i++){
-     const wx=ox+i*8,wy=oy+j*8,k=(j*17+i)*4,a=Math.round(forestBlendWeight(weightId,wx,wy)*255);
-     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=a;any=any||a!==0;
+     const a=Math.round(Math.max(0,Math.min(1,alphaAt(i,j)))*255),k=(j*17+i)*4;
+     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=a;any=any||a!==0;all=all&&a===255;
     }
-    // A completely transparent overlay cannot change a single output pixel.
-    // Avoid the atlas crop, three canvas compositing passes and mask upload.
-    if(!any)continue;
+    if(!any)return;
+    if(all){layer(id,1,texture,g);return;}
     bg.clearRect(0,0,SIZE,SIZE);bg.globalCompositeOperation="source-over";layer(id,1,texture,bg);
-    mg.putImageData(pixels,0,0);
-    bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
+    mg.putImageData(pixels,0,0);bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
     bg.drawImage(forestMaskCanvas,-4,-4,SIZE+8,SIZE+8);bg.globalCompositeOperation="source-over";
     g.drawImage(forestBlendCanvas,0,0,SIZE,SIZE);
+   }
+   if(regional){
+    // A region transition is several times wider than a 128px chunk.
+    // Probe centre and all four corners first; only boundary chunks need
+    // the complete mask lattice. No expensive weight loop in stable interiors.
+    const probes=[[0,0],[SIZE,0],[0,SIZE],[SIZE,SIZE],[SIZE/2,SIZE/2]].map(([x,y])=>forestRegionWeights(ox+x,(oy+y)/.72));
+    const first=probes[0].findIndex(v=>v>.999);
+    if(first>=0&&probes.every(v=>v[first]>.999)){layer(first,1,regional);}
+    else{
+     const samples=[];
+     for(let j=0;j<17;j++)for(let i=0;i<17;i++)samples.push(forestRegionWeights(ox+i*8,(oy+j*8)/.72));
+     // Exact normalized alpha-over mixing, not rectangular district tiles.
+     layer(0,1,regional);
+     for(let id=1;id<4;id++)masked(id,regional,(i,j)=>{
+      const sample=samples[j*17+i],sum=sample.slice(0,id+1).reduce((a,b)=>a+b,0);
+      return sum>0?sample[id]/sum:0;
+     });
+    }
+    // Preserve local variation without washing the four landscape themes
+    // into the same all-over floor. Existing meandering road is retained.
+    masked(2,wild,(i,j)=>forestBlendWeight(2,ox+i*8,oy+j*8)*.21);
+    masked(3,wild,(i,j)=>forestBlendWeight(3,ox+i*8,oy+j*8)*.16);
+    masked(3,im,(i,j)=>forestBlendWeight(4,ox+i*8,oy+j*8)*.68);
+    masked(1,wild,(i,j)=>forestBlendWeight(1,ox+i*8,oy+j*8)*.82);
+   }else{
+    for(const [id,texture,weightId] of [[2,wild,2],[3,wild,3],[3,im,4],[1,wild,1]])masked(id,texture,(i,j)=>forestBlendWeight(weightId,ox+i*8,oy+j*8));
    }
    return true;
   }

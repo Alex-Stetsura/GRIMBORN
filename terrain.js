@@ -27,10 +27,10 @@ function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 // Production Gothic forest plate. Keep it separate from other biomes; loading
 // is asynchronous, and the original renderer remains an immediate fallback.
-const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null,"ground-wild":null,"props-wild":null};
+const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null,"bridge-ew":null,"ground-wild":null,"props-wild":null,"ground-regions":null,"props-regions":null,"bridge-stone":null,"ravine-stream":null};
 window.ForestBitmapArt=forestArt;
 if(typeof Image==="function"){
- for(const name of ["ground","props","props-depth","ground-depth","bridge-ew","ground-wild","props-wild"]){
+ for(const name of ["ground","props","props-depth","ground-depth","bridge-ew","ground-wild","props-wild","ground-regions","props-regions","bridge-stone","ravine-stream"]){
   const img=new Image();
   img.onload=()=>{forestArt[name]=img;if(name.startsWith("ground"))window.clearTerrainCache?.();};
   img.src="assets/realforest/"+name+".webp";
@@ -50,6 +50,32 @@ if(typeof Image==="function"){
 // A single world-space blend field governs every sample, including tile
 // boundaries. 8px lattice points align across positive and negative chunks.
 const smooth01=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+// A repeating deterministic regional field, evaluated only in world units.
+// The four broad districts interleave across the infinite original forest:
+// ancient wood around the real spawn, east ruins, southern cemetery,
+// western ravine. Soft bands are 500+ world units wide, never square tiles.
+const REGION_NAMES=Object.freeze(["Древний лес","Готические руины","Старое кладбище","Скалистый овраг"]);
+const REGION_CENTRES=Object.freeze([[0,0],[2150,-1050],[750,2450],[-2150,650]].map(Object.freeze));
+const REGION_PERIOD=6400,REGION_BLEND=560;
+function regionDistance(x,y,i){
+ const q=REGION_CENTRES[i],dx=x-q[0],dy=y-q[1];
+ return Math.hypot(dx-Math.round(dx/REGION_PERIOD)*REGION_PERIOD,dy-Math.round(dy/REGION_PERIOD)*REGION_PERIOD);
+}
+function regionWarp(x,y){
+ return [(noise(x,y,920,173)-.5)*310,(noise(x,y,830,174)-.5)*310];
+}
+function forestRegionWeights(x,y){
+ const warp=regionWarp(x,y);x+=warp[0];y+=warp[1];
+ const d=REGION_CENTRES.map((_,i)=>regionDistance(x,y,i)),min=Math.min(...d);
+ const weights=d.map(v=>smooth01(1-(v-min)/REGION_BLEND)),total=weights.reduce((a,b)=>a+b,0);
+ return weights.map(w=>w/total);
+}
+function forestRegionId(x,y){
+ const warp=regionWarp(x,y);x+=warp[0];y+=warp[1];let id=0,best=Infinity;
+ for(let i=0;i<4;i++){const d=regionDistance(x,y,i);if(d<best){best=d;id=i;}}
+ return id;
+}
+window.ForestRegions=Object.freeze({id:forestRegionId,weights:forestRegionWeights,names:REGION_NAMES,centres:REGION_CENTRES,period:REGION_PERIOD});
 function forestBlendWeight(id,x,y){
  if(id===2||id===3){
   const [period,salt,threshold]=id===2?[252,31,.38]:[216,61,.44];
@@ -66,13 +92,14 @@ function forestPlate(g,cx,cy){
  const depth=window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width;
  const im=depth?forestArt["ground-depth"]:forestArt.ground;if(!im||!im.width)return false;
  const wild=depth&&forestArt["ground-wild"]?.width?forestArt["ground-wild"]:null;
+ const regional=depth&&forestArt["ground-regions"]?.width?forestArt["ground-regions"]:null;
  const ox=cx*SIZE,oy=cy*SIZE,cell=im.width/2;
  // Atlas contains 4 seamlessly prepared materials. Blit at a consistent
  // world scale with wrap; no per-frame filters or procedural pixel painting.
  function layer(id,alpha=1,texture=im,target=g){
   const cell=texture.width/2,sx=(id%2)*cell,sy=Math.floor(id/2)*cell;
   const g=target;
-  const px=texture===wild?(id===3?178:id===2?218:id===1?250:260):320,py=texture===wild?Math.round(px*.79):(id===1?238:276);
+  const px=texture===regional?[236,250,230,260][id]:texture===wild?(id===3?178:id===2?218:id===1?250:260):320,py=texture===regional||texture===wild?Math.round(px*.79):(id===1?238:276);
   g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
   const startX=Math.floor(ox/px),startY=Math.floor(oy/py);
   for(let j=startY;j*py<oy+SIZE;j++)for(let i=startX;i*px<ox+SIZE;i++){
@@ -84,9 +111,9 @@ function forestPlate(g,cx,cy){
  }
  layer(0);
  if(wild){
-  // Coherent macro-scale terrain changes follow world coordinates, not
-  // screen or chunk seams. Every layer is softly blended into the base on
-  // the same globally aligned mask lattice, including the road edges.
+  // Every regional material and road edge follows the same world lattice.
+  // Bake only visible chunks. The base atlas switches cleanly in sector
+  // interiors; only transitional chunks need multiple texture composites.
   layer(0,1,wild);
   forestBlendCanvas ||= document.createElement("canvas");
   forestMaskCanvas ||= document.createElement("canvas");
@@ -95,20 +122,44 @@ function forestPlate(g,cx,cy){
   const bg=forestBlendCanvas.getContext("2d"),mg=forestMaskCanvas.getContext("2d");
   let pixels;try{pixels=mg.createImageData?.(17,17)}catch{}
   if(pixels?.data){
-   for(const [id,texture,weightId] of [[2,wild,2],[3,wild,3],[3,im,4],[1,wild,1]]){
-    let any=false;
+   function masked(id,texture,alphaAt){
+    let any=false,all=true;
     for(let j=0;j<17;j++)for(let i=0;i<17;i++){
-     const wx=ox+i*8,wy=oy+j*8,k=(j*17+i)*4,a=Math.round(forestBlendWeight(weightId,wx,wy)*255);
-     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=a;any=any||a!==0;
+     const a=Math.round(Math.max(0,Math.min(1,alphaAt(i,j)))*255),k=(j*17+i)*4;
+     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=a;any=any||a!==0;all=all&&a===255;
     }
-    // A completely transparent overlay cannot change a single output pixel.
-    // Avoid the atlas crop, three canvas compositing passes and mask upload.
-    if(!any)continue;
+    if(!any)return;
+    if(all){layer(id,1,texture,g);return;}
     bg.clearRect(0,0,SIZE,SIZE);bg.globalCompositeOperation="source-over";layer(id,1,texture,bg);
-    mg.putImageData(pixels,0,0);
-    bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
+    mg.putImageData(pixels,0,0);bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
     bg.drawImage(forestMaskCanvas,-4,-4,SIZE+8,SIZE+8);bg.globalCompositeOperation="source-over";
     g.drawImage(forestBlendCanvas,0,0,SIZE,SIZE);
+   }
+   if(regional){
+    // A region transition is several times wider than a 128px chunk.
+    // Probe centre and all four corners first; only boundary chunks need
+    // the complete mask lattice. No expensive weight loop in stable interiors.
+    const probes=[[0,0],[SIZE,0],[0,SIZE],[SIZE,SIZE],[SIZE/2,SIZE/2]].map(([x,y])=>forestRegionWeights(ox+x,(oy+y)/.72));
+    const first=probes[0].findIndex(v=>v>.999);
+    if(first>=0&&probes.every(v=>v[first]>.999)){layer(first,1,regional);}
+    else{
+     const samples=[];
+     for(let j=0;j<17;j++)for(let i=0;i<17;i++)samples.push(forestRegionWeights(ox+i*8,(oy+j*8)/.72));
+     // Exact normalized alpha-over mixing, not rectangular district tiles.
+     layer(0,1,regional);
+     for(let id=1;id<4;id++)masked(id,regional,(i,j)=>{
+      const sample=samples[j*17+i],sum=sample.slice(0,id+1).reduce((a,b)=>a+b,0);
+      return sum>0?sample[id]/sum:0;
+     });
+    }
+    // Preserve local variation without washing the four landscape themes
+    // into the same all-over floor. Existing meandering road is retained.
+    masked(2,wild,(i,j)=>forestBlendWeight(2,ox+i*8,oy+j*8)*.21);
+    masked(3,wild,(i,j)=>forestBlendWeight(3,ox+i*8,oy+j*8)*.16);
+    masked(3,im,(i,j)=>forestBlendWeight(4,ox+i*8,oy+j*8)*.68);
+    masked(1,wild,(i,j)=>forestBlendWeight(1,ox+i*8,oy+j*8)*.82);
+   }else{
+    for(const [id,texture,weightId] of [[2,wild,2],[3,wild,3],[3,im,4],[1,wild,1]])masked(id,texture,(i,j)=>forestBlendWeight(weightId,ox+i*8,oy+j*8));
    }
    return true;
   }

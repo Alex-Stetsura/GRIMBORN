@@ -63,6 +63,11 @@ function soulCache(x,y){
  draw("props",3,x,y,32,21,.90);ring(x,y,16,"#c49aff",.70+.14*Math.sin(anim*4),"◇",30);
  if(typeof glow==="function")glow(x,y-10,32,"#b68bff");return true;
 }
+function groundGrave(x,y,w,h){
+ if(!ready())return false;
+ // Low slab deliberately beneath actors, no new collision.
+ return draw("props",8,x,y,w,h,.55);
+}
 function traveler(x,y,stride){
  if(!ready()||!images.scenes?.width)return false;
  const bob=Math.sin(stride)*1.25;draw("scenes",3,x,y+bob,18,37,.9);return true;
@@ -134,5 +139,5 @@ function eventProp(k,x,y,col){
  if(k==="portal")return portal(x,y);
  return false;
 }
-window.ForestLandmarks=Object.freeze({ready,camp,altar,soulCache,traveler,site,challenge,portal,morbiusScene,morbiusArena,trail,guardianPost,routeMark,eventProp,fire,stats:()=>({ready:ready(),assets:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,!!v?.width])),size:cache.size,limit:LIMIT})});
+window.ForestLandmarks=Object.freeze({ready,camp,altar,soulCache,groundGrave,traveler,site,challenge,portal,morbiusScene,morbiusArena,trail,guardianPost,routeMark,eventProp,fire,stats:()=>({ready:ready(),assets:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,!!v?.width])),size:cache.size,limit:LIMIT})});
 })();
