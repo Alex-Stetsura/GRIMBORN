@@ -15,7 +15,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
   for(let i=0;i<lines.length;i++){
    const [key,line]=lines[i];assert.equal(r("GuardianCinematic.dialogueDetails.speaker"),key);
    assert(a.get("panel").innerHTML.includes('data-speaker-icon="'+key+'"'));
-   assert(a.get("panel").innerHTML.includes('storySceneCanvas'));
+   assert(a.get("panel").innerHTML.includes('storySceneCanvas'));if(i>0)assert(a.get("panel").innerHTML.includes("story-film continued"));
    r("GuardianCinematic.updateDialogue(2000);GuardianCinematic.updateDialogue(6000)");
    assert.equal(a.get("storyTyped").textContent,line);
    assert.equal(r("GuardianCinematic.dialogueDetails.cam"),r("GuardianCinematic.dialogueDetails.target"));

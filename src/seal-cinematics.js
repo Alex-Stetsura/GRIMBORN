@@ -188,7 +188,7 @@ const GuardianCinematic=(()=>{
   g.restore();
  }
  function paintConversation(g,q,w,h,t,u){
-  const d=q.theme,base=h*.39,focus=q.cam,zoom=q.zoom;
+  const d=q.theme,base=h*.39,focus=q.cam,zoom=q.zoom*Math.max(1,Math.sqrt(w/h));
   background(g,d,w,h,t);
   // Widen the stage beyond the camera viewport to keep edges filled while
   // panning. A separate foreground plane gives the tracking shot parallax.
@@ -222,7 +222,7 @@ const GuardianCinematic=(()=>{
   g.restore();
   // Edge foliage / floating ash is in screen space, slower than the camera.
   for(let i=0;i<19;i++){const x=((i*43-focus*.28+t*3)%w+w)%w,y=(i*67%Math.max(1,Math.floor(h)));G(g,x,y,1+i%2,1,d.color+"32");}
-  if(u<.25)G(g,0,0,w,h,"rgba(4,5,9,"+(.3*(1-u*4))+")");
+  if(q.index===0&&t<.25)G(g,0,0,w,h,"rgba(4,5,9,"+(.3*(1-u*4))+")");
  }
  function updateDialogue(now){
   const q=conversation;if(!q||active)return false;
@@ -231,7 +231,7 @@ const GuardianCinematic=(()=>{
   const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   const t=Math.max(0,(now-q.start)/1000),age=Math.max(0,(now-q.lineStart)/1000),u=reduced?1:smooth(age/.85);
   q.cam=lerp(q.fromCam,q.target,u);q.zoom=lerp(q.fromZoom,q.targetZoom,u);
-  const w=360,h=Math.max(280,Math.min(800,Math.round(360*H/Math.max(1,W))));
+  const aspect=Math.max(.35,Math.min(3,W/Math.max(1,H))),w=Math.round(360*Math.max(1,aspect)),h=Math.round(360/Math.min(1,aspect));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
   paintConversation(cv.getContext("2d"),q,w,h,reduced?2:t,u);
   const el=$("storyTyped"),n=reduced?q.text.length:Math.min(q.text.length,Math.max(1,Math.floor(age*58)));

@@ -50,3 +50,5 @@
 .story-game-return{animation:story-game-return .38s ease-out}
 @media(max-height:500px){.story-film-bottom{max-height:64%;padding:6px;gap:3px}.story-film .story-speaker .gc-portrait{height:36px;flex-basis:36px}.story-film .story-line{min-height:0;font-size:13px}.story-film-heading h2{font-size:13px}.story-film .story-pause-note{display:none}}
 @media(prefers-reduced-motion:reduce){.story-film,.story-film-bottom,.story-game-return{animation:none!important}}
+
+.story-film.continued,.story-film.continued .story-film-bottom{animation:none}

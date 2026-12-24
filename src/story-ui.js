@@ -6,8 +6,10 @@ const StoryUI=(()=>{
  function readLine(){
   const q=active,scene=q&&CampaignStory.scene(q.id);if(!scene)return;
   const [speaker,text]=scene.lines[q.index],voice=CampaignStory.voices[speaker],last=q.index===scene.lines.length-1,choices=scene.choice&&last&&!CampaignStory.ending();
+  const continued=GuardianCinematic.dialogueDetails?.id===scene.id;
+  const previousCanvas=continued?$("storySceneCanvas"):null;
   const bar=scene.lines.map((_,i)=>'<i class="'+(i<=q.index?'read':'')+'"></i>').join("");
-  panel(`<section class="story-dialog story-film" role="dialog" aria-modal="true" aria-label="${esc(scene.title)}">
+  panel(`<section class="story-dialog story-film${continued?" continued":""}" role="dialog" aria-modal="true" aria-label="${esc(scene.title)}">
    <canvas id="storySceneCanvas" aria-hidden="true" width="360" height="300"></canvas><div class="story-film-shade" aria-hidden="true"></div><div class="story-film-heading"><div class="story-dialog-top"><span>ЛЕТОПИСЬ · ${scene.map===null?"КОСТЁР":"ГЛАВА "+(scene.map+1)}</span><button onclick="StoryUI.skip()" class="story-skip">ПРОПУСТИТЬ</button></div>
    <h2>${esc(scene.title)}</h2></div><div class="story-film-bottom"><div class="story-dots" aria-hidden="true">${bar}</div>
    <div class="story-speaker" style="--voice-color:${voice.color}">${StoryPortraits.markup(speaker,hero)}<div><b>${esc(voice.name)}</b><small>${esc(voice.tone)}</small></div></div>
@@ -16,6 +18,7 @@ const StoryUI=(()=>{
    <div class="story-controls"><button onclick="StoryUI.prev()" ${q.index===0?"disabled":""} aria-label="Предыдущая реплика">‹ НАЗАД</button><span>${q.index+1}/${scene.lines.length}</span><button class="story-next" onclick="StoryUI.next()">${choices?"РЕШИТЬ ПОЗЖЕ":last?"ЗАКРЫТЬ":"ДАЛЕЕ"} ›</button></div>
    <small class="story-pause-note">${q.prior==="play"?"В одиночной игре время и здоровье не изменяются, пока ты читаешь.":"Летопись сохраняет открытые сцены, их можно перечитать."}</small></div>
   </section>`);
+  if(previousCanvas)$("storySceneCanvas")?.replaceWith?.(previousCanvas);
   GuardianCinematic.dialogue(scene,speaker,q.index,text,hero);
   GameEvents.emit("story:line",{ownerId:"solo",speaker,sceneId:q.id,index:q.index});
  }
