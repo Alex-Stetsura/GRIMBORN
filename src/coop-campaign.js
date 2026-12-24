@@ -267,7 +267,8 @@ const CampaignCoop=(()=>{
   $("coopCode").addEventListener?.("input",e=>{e.target.value=normalizeCode(e.target.value).slice(0,6);});
 
  }
- function waiting(d){if(active)return;panel('<h2>КОД КОМНАТЫ</h2><p class="coop-roomcode">'+esc(d.code)+'</p><p id="coopStatus">'+(d.status==="waiting"?"Ожидаем второго игрока…":d.transport==="negotiating"?"Проверяем прямую связь"+(d.deadlineInMs?" · "+Math.ceil(d.deadlineInMs/1000)+" с":"")+"…":"Подключаем игроков…")+'</p><button class="full" onclick="CampaignCoop.leave()">ОТМЕНА</button>');}
+ function waiting(d){if(active)return;panel('<h2>КОД КОМНАТЫ</h2><p class="coop-roomcode" style="user-select:all;-webkit-user-select:all">'+esc(d.code)+'</p><button class="full" onclick="CampaignCoop.copyCode()">СКОПИРОВАТЬ КОД</button><p id="coopStatus">'+(d.status==="waiting"?"Ожидаем второго игрока…":d.transport==="negotiating"?"Проверяем прямую связь"+(d.deadlineInMs?" · "+Math.ceil(d.deadlineInMs/1000)+" с":"")+"…":"Подключаем игроков…")+'</p><button class="full" onclick="CampaignCoop.leave()">ОТМЕНА</button>');}
+ async function copyCode(){try{await navigator.clipboard.writeText(code);lobbyMessage("Код скопирован. Отправьте напарнику.");}catch{lobbyMessage("Выделите код и скопируйте вручную.");}}
  function onRoom(d){
   if(d.status==="waiting"){waiting(d);return;}
   if(active)return;
@@ -356,7 +357,7 @@ const CampaignCoop=(()=>{
  function openGuestPause(){
   if(localOverlay){localOverlay=false;$("menu").classList.add("hidden");return;}localOverlay=true;release();panel('<h2>ПАУЗА МЕНЮ</h2><p>Ведущий и мир продолжают игру.</p><button class="full" onclick="CampaignCoop.openGuestPause()">ПРОДОЛЖИТЬ</button><button class="full" onclick="CampaignCoop.leave()">ВЫЙТИ ИЗ КОМНАТЫ</button>');
  }
- return Object.freeze({get active(){return active;},guestActive:()=>active&&role==="guest",remoteContext:()=>active&&role==="host"&&ownerId==="guest",openLobby,connect,leave,pick,openGuestPause,requestDash,requestUltimate,stepPlayers,guestAcid,guestSpore,caveRock,stepUltimates,stepWeapons,stepShots,enemyStep,enemyShot,bladeHits,bossZone,collectGem,levelUp,checkDeaths,participants,constrain,closestDistance,finish,guestFrame,drawPartner,render,renderArena,
+ return Object.freeze({get active(){return active;},guestActive:()=>active&&role==="guest",remoteContext:()=>active&&role==="host"&&ownerId==="guest",openLobby,connect,copyCode,leave,pick,openGuestPause,requestDash,requestUltimate,stepPlayers,guestAcid,guestSpore,caveRock,stepUltimates,stepWeapons,stepShots,enemyStep,enemyShot,bladeHits,bossZone,collectGem,levelUp,checkDeaths,participants,constrain,closestDistance,finish,guestFrame,drawPartner,render,renderArena,
   // Test hooks stay on the test-only entry point; no server commands.
   stamp,testStart(d){role=d.role||"host";setup(d);},testInput:receiveInput,testFrame:snapshot,testAccept:acceptFrame,testPlayers:()=>({host,guest}),testContexts:()=>contexts,testChoose:applyChoice,testTimeline:()=>timeline});
 })();

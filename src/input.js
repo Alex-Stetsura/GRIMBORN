@@ -41,12 +41,15 @@ dash();
 $("pause").onclick=pause;
 
 addEventListener("keydown",e=>{
+// Text and selection controls belong to the browser, never the combat hotkeys.
+const focused=e.target;
+if(focused?.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(focused?.tagName)||focused?.closest?.("[contenteditable=true]"))return;
 if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefault();skipRunIntroduction();return;}
 keys[e.code]=true;
 
-if(e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
-if(e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
-if(e.code==="Space"){
+if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
+if(state==="play"&&e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
+if(state==="play"&&e.code==="Space"){
 e.preventDefault();
 dash();
 }
