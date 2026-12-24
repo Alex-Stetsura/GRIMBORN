@@ -147,6 +147,9 @@ recycleExpired(fx,effectPool);
 if(fx.length>250){const excess=fx.splice(0,fx.length-250);for(const f of excess)effectPool.release(f);}
 }
 
+if(GuardianCinematic.active){GuardianCinematic.update(now);requestAnimationFrame(loop);return;}
+if(state==="story"&&GuardianCinematic.dialogueActive){GuardianCinematic.updateDialogue(now);requestAnimationFrame(loop);return;}
+
 c.save();
 
 if(screenShake>0.1&&
@@ -171,7 +174,6 @@ render();
 
 c.restore();
 
-GuardianCinematic.update(now);
 requestAnimationFrame(loop);
 }
 

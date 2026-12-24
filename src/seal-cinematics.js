@@ -58,6 +58,7 @@ const GuardianCinematic=(()=>{
   {name:"Последняя печать",symbol:"◎",color:"#cf9ae2",bg:"#29233a",soil:"#342c47",prop:"#785a8e",read:"«Ответ остаётся за тем, кого возвращал огонь»",gate:null,form:7}
  ].map(Object.freeze);
  const DURATION=8.6,STORY_DURATION=3.7,WV=220,HV=300;
+ let conversation=null;
  let active=null,shown=new WeakSet(),seenScenes=new Set(),lastInlineKey="",inlineT=0;
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u,smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
  const root=()=>$("guardianCinematic");
@@ -102,6 +103,7 @@ const GuardianCinematic=(()=>{
   try{c.clearRect(0,0,W,H);c.translate(ox,oy);c.scale(scale,scale);c.globalAlpha=1;
    drawFinalGuardian({...e,dead:false,hit:0,warn:0,specialActive:0,attackAnim:0,phase:e.phase||3},72,125);
    g.drawImage(canvas,ox,oy,w,w,0,0,144,144);
+   if(g.getImageData&&g.putImageData)g.putImageData(g.getImageData(0,0,144,144),0,0);
   }finally{c.restore();c.clearRect(0,0,W,H);c.drawImage(backup,0,0);lights.length=0;lights.push(...savedLights);}
   return out;
  }
@@ -153,6 +155,89 @@ const GuardianCinematic=(()=>{
   if(npc){const x=w*.71,bob=Math.sin(t*2)*1.3;g.save();g.globalAlpha=.9;g.drawImage(npc,x-24,base-54+bob,48,54);g.restore();glow(g,x,base-28,35,d.color,.18);}
   if(q.kind==="ending"){const u=smooth((t-.4)/2.3);seal(g,d,w*.53,h*.36,8+u*12,t);for(let i=0;i<12;i++){const a=i*Math.PI/6;stroke(g,[[w*.53+Math.cos(a)*22,h*.36+Math.sin(a)*22],[w*.53+Math.cos(a)*(26+u*17),h*.36+Math.sin(a)*(26+u*17)]],d.color+"80");}}
  }
+ // The same native stage follows every authored line, independent of the
+ // live world. Actors stand physically on the scene; camera movement is
+ // time-based and never advances the campaign or any battle clock.
+ function dialogue(scene,speaker,index,text,id){
+  const keep=conversation?.id===scene.id,cast=[...new Set(scene.lines.map(v=>v[0]).filter(v=>v!=="hero"))];
+  if(!keep)conversation={id:scene.id,kind:scene.kind,map:scene.map??0,theme:THEMES[scene.map??0]||THEMES[0],hero:id,cast,start:null,clock:null,cam:180,zoom:1,fromCam:180,fromZoom:1};
+  const q=conversation;
+  q.speaker=speaker;q.index=index;q.text=text;q.lineStart=null;q.fromCam=q.cam;q.fromZoom=q.zoom;q.target=speaker==="hero"?113:247+(cast.indexOf(speaker)-(.5*(cast.length-1)))*57;
+  q.targetZoom=1.66;
+  if(!active)updateDialogue(performance.now());
+ }
+ function endDialogue(){
+  if(!conversation)return;conversation=null;
+  if(typeof canvas!=="undefined"){canvas.classList.remove("story-game-return");void canvas.offsetWidth;canvas.classList.add("story-game-return");}
+ }
+ function npcActor(g,key,x,y,t,talking,d){
+  const pic=StoryPortraits.sprite(key);if(!pic)return;
+  const spectral=["echo","king","regent","child"].includes(key),col=CampaignStory.voices[key]?.color||d.color;
+  const bob=spectral?Math.sin(t*2.7+x*.07)*3:Math.sin(t*2+x*.05)*.5;
+  g.save();g.globalAlpha=spectral?.83:1;
+  g.fillStyle="#03050ba0";g.beginPath();g.ellipse(x,y+3,14,4,0,0,Math.PI*2);g.fill();
+  g.translate(x,y+bob);
+  if(spectral)glow(g,0,-29,37,col,talking?.38:.19);
+  shape(g,[[-11,-22],[-13,-2],[-7,1],[0,-3],[7,1],[13,-2],[11,-22]],"#171a23");
+  shape(g,[[-10,-21],[-11,-4],[-5,0],[0,-5],[5,0],[11,-4],[10,-21]],col+"55");
+  for(let i=0;i<3;i++)stroke(g,[[-8+i*7,-19],[-9+i*8,-5]],col+"65");
+  if(!spectral){G(g,-9,-3,7,5,"#251e20");G(g,2,-3,7,5,"#251e20");}
+  g.drawImage(pic,-25,-57,50,45);
+  if(talking){const a=Math.sin(t*5)*3;stroke(g,[[-10,-26],[-16,-16-a],[-20,-22-a]],col,2);G(g,-21,-24-a,3,3,col);}
+  if(spectral)for(let i=0;i<7;i++){const py=-6-((t*8+i*7)%34);G(g,Math.sin(i*9+t)*17,py,1,2,col+"80");}
+  g.restore();
+ }
+ function paintConversation(g,q,w,h,t,u){
+  const d=q.theme,base=h*.39,focus=q.cam,zoom=q.zoom;
+  background(g,d,w,h,t);
+  // Widen the stage beyond the camera viewport to keep edges filled while
+  // panning. A separate foreground plane gives the tracking shot parallax.
+  g.save();g.translate(w*.5,base);g.scale(zoom,zoom);g.translate(-focus,-base);
+  const stageW=540;g.save();g.translate(-90,base-h*.62);background(g,d,stageW,h,t);g.restore();
+  // Tall location-specific silhouettes frame the actors, plus a weathered
+  // floor plane instead of the flat circular guardian arena.
+  g.save();g.globalAlpha=.48;
+  for(let i=0;i<7;i++){
+   const x=-70+i*81,top=base-155-(i*13%36);
+   if(d.form===0){stroke(g,[[x-9,base],[x+5,base-56],[x-4,top]],"#090e16",11);stroke(g,[[x+2,base-87],[x-30,base-122],[x-48,top+10]],d.prop,4);stroke(g,[[x,base-102],[x+27,base-137],[x+40,top]],d.prop,4);}
+   else if(d.form===1){shape(g,[[x-24,base-5],[x-32,base-58],[x-5,top],[x+13,base-105],[x+23,base]],d.prop);stroke(g,[[x-22,base-21],[x-4,top+9],[x+3,base-87]],d.color+"55",2);}
+   else if(d.form===2){G(g,x-21,base-94,42,90,d.soil);shape(g,[[x-27,base-93],[x+1,top+23],[x+28,base-93]],"#17101b");G(g,x-9,base-68,7,17,d.color+"55");G(g,x+5,base-68,7,17,d.color+"55");}
+   else if(d.form===3){for(let j=0;j<5;j++)stroke(g,[[x+j*5,base],[x+j*5+Math.sin(j)*10,base-85-j*8],[x+j*5+9,top+22]],d.prop,3);}
+   else if(d.form===4||d.form===6){G(g,x-10,top,20,base-top,d.prop);G(g,x-15,top,30,8,d.soil);G(g,x-15,base-8,30,8,d.soil);for(let j=1;j<5;j++)G(g,x-10,top+j*25,20,1,"#0e1016");}
+   else if(d.form===5){G(g,x-14,top+18,28,base-top-18,d.prop);shape(g,[[x-11,base-44],[x-11,top+42],[x,top+17],[x+11,top+42],[x+11,base-44]],"#10111d");stroke(g,[[x,top+25],[x,base-47]],d.color+"75",2);}
+   else {shape(g,[[x-22,base-8],[x-29,base-90],[x-3,top],[x+16,base-99],[x+23,base]],d.prop);stroke(g,[[x-12,base-10],[x-3,top+15],[x+4,base-86]],d.color+"66",1);}
+  }
+  g.restore();
+  for(let j=0;j<22;j++){const x=-100+(j*57%560),y=base+5+j%5*7;stroke(g,[[x,y],[x+8,y+1],[x+13,y+4]],"#0c101b80",1);}
+  glow(g,180,base-34,87,d.color,.12);
+  const hx=113,heroTalking=q.speaker==="hero",rise=q.kind==="death"?smooth(t/1.3):1;
+  if(q.kind==="death"||q.kind==="arrival"&&q.map===0){
+   const fx=174,fy=base;glow(g,fx,fy-13,44,"#eab16d",.65);
+   for(let j=0;j<5;j++){const a=j*7+t*4,xx=fx+(j-2)*4,hh=12+Math.sin(a)*5;shape(g,[[xx-5,fy],[xx-2,fy-hh*.5],[xx,fy-hh],[xx+4,fy]],j%2?"#f4cb86":"#a95d39");}
+  }else if(q.kind==="clear"||q.kind==="ending"){
+   seal(g,d,180,base-10,9,t);
+  }
+  drawHero(g,q.hero,hx,base,1.44,heroTalking?Math.floor(t*4)%6:0,1,-1,(1-rise)*-1.24+(heroTalking?Math.sin(t*4)*.025:0));
+  q.cast.forEach((key,i)=>npcActor(g,key,247+(i-(q.cast.length-1)*.5)*57,base,t,q.speaker===key,d));
+  g.restore();
+  // Edge foliage / floating ash is in screen space, slower than the camera.
+  for(let i=0;i<19;i++){const x=((i*43-focus*.28+t*3)%w+w)%w,y=(i*67%Math.max(1,Math.floor(h)));G(g,x,y,1+i%2,1,d.color+"32");}
+  if(u<.25)G(g,0,0,w,h,"rgba(4,5,9,"+(.3*(1-u*4))+")");
+ }
+ function updateDialogue(now){
+  const q=conversation;if(!q||active)return false;
+  const cv=$("storySceneCanvas");if(!cv)return false;
+  if(q.start===null)q.start=now;if(q.lineStart===null)q.lineStart=now;
+  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const t=Math.max(0,(now-q.start)/1000),age=Math.max(0,(now-q.lineStart)/1000),u=reduced?1:smooth(age/.85);
+  q.cam=lerp(q.fromCam,q.target,u);q.zoom=lerp(q.fromZoom,q.targetZoom,u);
+  const w=360,h=Math.max(280,Math.min(800,Math.round(360*H/Math.max(1,W))));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  paintConversation(cv.getContext("2d"),q,w,h,reduced?2:t,u);
+  const el=$("storyTyped"),n=reduced?q.text.length:Math.min(q.text.length,Math.max(1,Math.floor(age*58)));
+  if(el&&el.textContent!==q.text.slice(0,n))el.textContent=q.text.slice(0,n);
+  return true;
+ }
  function show(q){
   if(active)return false;const el=root();if(!el)return false;
   active=q;el.style.setProperty?.("--scene-color",q.theme.color);el.classList.remove("hidden");el.setAttribute?.("aria-hidden","false");$("menu").setAttribute?.("inert","");
@@ -195,8 +280,8 @@ const GuardianCinematic=(()=>{
   const d=THEMES[scene.map??0]||THEMES[0],q={theme:d,hero,kind:scene.kind,speaker};
   paintStory(cv.getContext("2d"),q,1.7+index*.17,220,104);lastInlineKey=scene.id+":"+index;inlineT=0;
  }
- GameEvents.on("run:beforeStart",()=>{skip();});
+ GameEvents.on("run:beforeStart",()=>{skip();endDialogue();});
  // Escape/Enter skip the topmost cinematic only; underlying dialogue stays open.
  addEventListener("keydown",ev=>{if(!active)return;if(["Escape","Enter","Space","ArrowRight","ArrowLeft"].includes(ev.code)){ev.preventDefault();ev.stopImmediatePropagation?.();skip();}},true);
- return Object.freeze({play,story,skip,update,inline,theme:m=>THEMES[m]||null,get active(){return active?.kind||null;},get details(){return active?{kind:active.kind,map:active.map,hero:active.hero,stage:active.stage}:null;}});
+ return Object.freeze({play,story,skip,update,inline,dialogue,updateDialogue,endDialogue,get dialogueActive(){return !!conversation;},get dialogueDetails(){return conversation?{id:conversation.id,speaker:conversation.speaker,index:conversation.index,cam:conversation.cam,target:conversation.target,zoom:conversation.zoom,cast:[...conversation.cast]}:null;},theme:m=>THEMES[m]||null,get active(){return active?.kind||null;},get details(){return active?{kind:active.kind,map:active.map,hero:active.hero,stage:active.stage}:null;}});
 })();

@@ -7,17 +7,16 @@ const StoryUI=(()=>{
   const q=active,scene=q&&CampaignStory.scene(q.id);if(!scene)return;
   const [speaker,text]=scene.lines[q.index],voice=CampaignStory.voices[speaker],last=q.index===scene.lines.length-1,choices=scene.choice&&last&&!CampaignStory.ending();
   const bar=scene.lines.map((_,i)=>'<i class="'+(i<=q.index?'read':'')+'"></i>').join("");
-  panel(`<section class="story-dialog" role="dialog" aria-modal="true" aria-label="${esc(scene.title)}">
-   <div class="story-dialog-top"><span>ЛЕТОПИСЬ · ${scene.map===null?"КОСТЁР":"ГЛАВА "+(scene.map+1)}</span><button onclick="StoryUI.skip()" class="story-skip">ПРОПУСТИТЬ</button></div>
-   <div class="story-dots" aria-hidden="true">${bar}</div><h2>${esc(scene.title)}</h2>
-   <div class="story-vignette" aria-hidden="true"><canvas id="storyVignetteCanvas" width="220" height="104"></canvas></div>
+  panel(`<section class="story-dialog story-film" role="dialog" aria-modal="true" aria-label="${esc(scene.title)}">
+   <canvas id="storySceneCanvas" aria-hidden="true" width="360" height="300"></canvas><div class="story-film-shade" aria-hidden="true"></div><div class="story-film-heading"><div class="story-dialog-top"><span>ЛЕТОПИСЬ · ${scene.map===null?"КОСТЁР":"ГЛАВА "+(scene.map+1)}</span><button onclick="StoryUI.skip()" class="story-skip">ПРОПУСТИТЬ</button></div>
+   <h2>${esc(scene.title)}</h2></div><div class="story-film-bottom"><div class="story-dots" aria-hidden="true">${bar}</div>
    <div class="story-speaker" style="--voice-color:${voice.color}">${StoryPortraits.markup(speaker,hero)}<div><b>${esc(voice.name)}</b><small>${esc(voice.tone)}</small></div></div>
-   <div class="story-line" aria-live="polite">${esc(text)}</div>
+   <div class="story-line" aria-live="polite"><span class="story-sr-only">${esc(text)}</span><span id="storyTyped" aria-hidden="true">${esc(text)}</span></div>
    ${choices?`<div class="story-choice"><div class="story-caption">ФИНАЛ · РЕШЕНИЕ НЕ МЕНЯЕТ ХАРАКТЕРИСТИКИ И НЕ ЗАКРЫВАЕТ ПОВТОРНЫЕ ЗАБЕГИ</div>${Object.entries(CampaignStory.endings).map(([id,e])=>`<button onclick="StoryUI.choose('${id}')"><b>${esc(e.title)}</b><small>${esc(e.summary)}</small></button>`).join("")}</div>`:""}
    <div class="story-controls"><button onclick="StoryUI.prev()" ${q.index===0?"disabled":""} aria-label="Предыдущая реплика">‹ НАЗАД</button><span>${q.index+1}/${scene.lines.length}</span><button class="story-next" onclick="StoryUI.next()">${choices?"РЕШИТЬ ПОЗЖЕ":last?"ЗАКРЫТЬ":"ДАЛЕЕ"} ›</button></div>
-   <small class="story-pause-note">${q.prior==="play"?"В одиночной игре время и здоровье не изменяются, пока ты читаешь.":"Летопись сохраняет открытые сцены, их можно перечитать."}</small>
+   <small class="story-pause-note">${q.prior==="play"?"В одиночной игре время и здоровье не изменяются, пока ты читаешь.":"Летопись сохраняет открытые сцены, их можно перечитать."}</small></div>
   </section>`);
-  GuardianCinematic.inline(scene,speaker,q.index);
+  GuardianCinematic.dialogue(scene,speaker,q.index,text,hero);
   GameEvents.emit("story:line",{ownerId:"solo",speaker,sceneId:q.id,index:q.index});
  }
  function present(id,reason="journal"){
@@ -28,11 +27,11 @@ const StoryUI=(()=>{
   active={id,index:0,prior,journal:reason==="journal",reason};
   state="story";release();
   if(prior==="play")soundtrack.pause();
-  readLine();GuardianCinematic.story(scene,{reason});return true;
+  readLine();return true;
  }
  function close(){
   if(!active)return;
-  const q=active;active=null;GuardianCinematic.skip();state=q.prior;release();
+  const q=active;active=null;GuardianCinematic.skip();GuardianCinematic.endDialogue();state=q.prior;release();
   if(q.prior==="play"){resume();return;}
   if(q.journal){openJournal(q.prior);return;}
   if(q.prior==="over"){backRunSummary();return;}
@@ -49,7 +48,7 @@ const StoryUI=(()=>{
  function skip(){if(active){CampaignStory.complete(active.id);close();}}
  function choose(id){
   if(!active||active.id!=="m7-clear"||!CampaignStory.choose(id))return false;
-  CampaignStory.complete(active.id);active.id="ending-"+id;active.index=0;readLine();GuardianCinematic.story(CampaignStory.scene(active.id),{reason:"ending"});return true;
+  CampaignStory.complete(active.id);active.id="ending-"+id;active.index=0;readLine();return true;
  }
  function openJournal(from=state){
   if(!["menu","pause","over"].includes(from)||state!==from)return false;

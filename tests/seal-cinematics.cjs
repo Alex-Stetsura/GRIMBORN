@@ -29,20 +29,20 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  }
  // Actual first narrative scenes and first death, plus explicit ending choice.
  r("main();map=0;CampaignStory.requestJourney();start();");
- assert.equal(r("StoryUI.active"),"m0-arrival");assert.equal(r("GuardianCinematic.active"),"arrival");
- assert.match(a.get("panel").innerHTML,/data-speaker-icon="keeper"/);assert.match(a.get("panel").innerHTML,/storyVignetteCanvas/);
- r("GuardianCinematic.update(1000);GuardianCinematic.update(4700)");assert.equal(r("GuardianCinematic.active"),null);assert.equal(r("StoryUI.active"),"m0-arrival");
+ assert.equal(r("StoryUI.active"),"m0-arrival");assert.equal(r("GuardianCinematic.active"),null);assert(r("GuardianCinematic.dialogueActive"));
+ assert.match(a.get("panel").innerHTML,/data-speaker-icon="keeper"/);assert.match(a.get("panel").innerHTML,/storySceneCanvas/);
+ r("GuardianCinematic.updateDialogue(1000);GuardianCinematic.updateDialogue(4700)");assert.equal(r("GuardianCinematic.active"),null);assert.equal(r("StoryUI.active"),"m0-arrival");
  r("StoryUI.next()");assert.match(a.get("panel").innerHTML,/data-speaker-icon="hero"/);assert.match(a.get("panel").innerHTML,/data-icon="hero-/);
- r("StoryUI.skip();p.hp=0;finish(false)");assert.equal(r("StoryUI.active"),"first-death");assert.equal(r("GuardianCinematic.active"),"death");
+ r("StoryUI.skip();p.hp=0;finish(false)");assert.equal(r("StoryUI.active"),"first-death");assert(r("GuardianCinematic.dialogueActive"));
  r("GuardianCinematic.skip();StoryUI.skip();main();");
  // Per-speaker custom icon identities are stable and available on all scenes.
  for(const id of ["keeper","hero","scribe","warden","child","echo","king","regent"])assert(r("StoryPortraits.markup('"+id+"').includes('data-speaker-icon=')"));
  for(let i=1;i<8;i++){
   r("CampaignStory.emitScene('m"+i+"-arrival','solo','arrival')");
-  assert.equal(r("GuardianCinematic.active"),"arrival");r("GuardianCinematic.skip();StoryUI.skip();");
+  assert.equal(r("GuardianCinematic.active"),null);assert(r("GuardianCinematic.dialogueActive"));r("GuardianCinematic.skip();StoryUI.skip();");
  }
  r("openStoryJournal();StoryUI.read('m7-clear');StoryUI.next();StoryUI.next()");
- assert(r("StoryUI.choose('keep')"));assert.equal(r("GuardianCinematic.active"),"ending");assert(r("save.story.ending==='keep'"));
+ assert(r("StoryUI.choose('keep')"));assert(r("GuardianCinematic.dialogueActive"));assert(r("save.story.ending==='keep'"));
  r("GuardianCinematic.skip();StoryUI.skip();StoryUI.backJournal()");
  assert.equal(r("GuardianCinematic.active"),null);
 }

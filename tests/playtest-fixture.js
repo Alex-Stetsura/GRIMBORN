@@ -109,8 +109,15 @@ if(window.__qaStore instanceof Map){
    this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=0;spawnCD=99999;nextBoss=99999;
    const q=secret?sideSecret:sideQuest;if(!q)return;Object.assign(p,LocationGeometry.free(map,q.x-12,q.y,12));sideQuestInteraction();
   },
-  storyDemo(id,area){
-   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;save.campaign.unlocked[sceneArea]=true;if(sceneArea===1)save.forest=true;if(sceneArea===2)save.ashlands=true;map=sceneArea;delete save.story.seen["m"+sceneArea+"-arrival"];main();startStoryRun();
+  storyDemo(id,area,kind="arrival"){
+   if(StoryUI.active)StoryUI.skip();
+   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;save.campaign.unlocked[sceneArea]=true;if(sceneArea===1)save.forest=true;if(sceneArea===2)save.ashlands=true;map=sceneArea;
+   const sid=kind==="death"?"first-death":kind.startsWith("ending-")?kind:"m"+sceneArea+"-"+kind;
+   delete save.story.seen[sid];main();
+   if(kind==="arrival"){startStoryRun();return;}
+   if(kind==="clear"){save.campaign.cleared[sceneArea]=true;save.story.cleared[sceneArea]=true;}
+   if(kind.startsWith("ending-"))save.story.ending=kind.slice(7);
+   CampaignStory.emitScene(sid,"solo","qa");
   },
   caveDemo(id,type){
    this.scene(id,1,sceneLevel);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
