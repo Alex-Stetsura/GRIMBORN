@@ -1,0 +1,29 @@
+/* Living story tableaux and the guardian seal sequence; separate from gameplay. */
+#guardianCinematic{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080910;touch-action:manipulation;isolation:isolate}
+#guardianCinematic.hidden{display:none!important}
+#guardianCinematic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;background:#080910}
+#guardianCinematic:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 25%,#06070a35 57%,#050609ac 100%);box-shadow:inset 0 0 40px #030307b0}
+.gc-top,.gc-bottom{z-index:2;position:absolute;left:0;right:0;text-align:center;padding:clamp(16px,5vw,36px);max-width:680px;margin:auto}
+.gc-top{top:max(14px,env(safe-area-inset-top));padding-bottom:0}
+.gc-kicker{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.23em;color:var(--scene-color,#d9bc85);text-shadow:0 2px 6px #000}
+.gc-kicker:before,.gc-kicker:after{content:"";height:1px;flex:0 1 36px;background:var(--scene-color,#d9bc85);opacity:.5}
+.gc-title{font:700 clamp(18px,5vw,30px)/1.20 Georgia,serif;color:#f7e6cb;text-transform:uppercase;letter-spacing:.10em;margin:8px 0 0;text-shadow:0 3px 8px #000;overflow-wrap:anywhere}
+.gc-bottom{bottom:max(12px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:9px;padding-top:0}
+.gc-caption{width:min(490px,100%);padding:11px 15px;border:1px solid #b9a17c50;border-radius:7px;background:linear-gradient(180deg,#0d0d17dc,#090911e9);box-shadow:0 8px 28px #0008}
+.gc-caption b{color:var(--scene-color,#d6b36a);font:700 12px Georgia,serif;letter-spacing:.13em;text-transform:uppercase}
+.gc-caption p{font:clamp(13px,3.8vw,16px)/1.4 Georgia,serif;color:#f1e4d1;margin:7px 0;min-height:44px}
+.gc-route{font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.07em;color:#d4cbba;min-height:16px}
+.gc-bottom button{width:min(220px,74vw);min-height:44px;border:1px solid #ad9360;border-radius:3px;background:#1f1b20;color:#efdcad;font-size:11px;letter-spacing:.15em}
+.gc-progress{height:3px;width:min(180px,60%);background:#342f2c;border-radius:4px;overflow:hidden}
+.gc-progress i{height:100%;width:0;display:block;background:var(--scene-color,#d6b36a);transition:none}
+.gc-portrait{display:grid;place-items:center;flex:0 0 58px;height:58px;position:relative;background:radial-gradient(ellipse at bottom,#363039,#12131c 72%);border:1px solid var(--voice-color,#bda78a);border-radius:8px;overflow:hidden;box-shadow:inset 0 0 15px #ffffff12}
+.gc-portrait img{width:96%;height:96%;object-fit:contain;image-rendering:pixelated}
+.gc-portrait .game-icon{width:100%;height:100%;max-width:none;box-shadow:none;background:none;border:0;border-radius:0}
+.gc-portrait svg{width:100%;height:100%;shape-rendering:crispEdges}
+.gc-portrait .gc-name-sigil{position:absolute;bottom:2px;right:4px;font:700 11px Georgia,serif;color:var(--voice-color,#dbc99e);text-shadow:0 1px 3px #000}
+.story-speaker .gc-portrait{flex-basis:58px}
+.story-vignette{height:clamp(62px,17vw,90px);overflow:hidden;border:1px solid #b9a17c55;border-radius:5px;background:#0d0e16;display:grid;place-items:center;position:relative}
+.story-vignette canvas{position:static;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.story-vignette:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 24px #08080ec8;background:linear-gradient(90deg,#090b10a0,transparent 30%,transparent 72%,#090b10a0)}
+@media(max-height:500px){.gc-top{top:max(4px,env(safe-area-inset-top));padding-top:2px}.gc-title{font-size:15px}.gc-bottom{bottom:max(3px,env(safe-area-inset-bottom));gap:4px}.gc-caption{padding:5px 10px}.gc-caption p{font-size:13px;margin:3px 0;min-height:0}.gc-kicker{font-size:9px}.gc-bottom button{min-height:44px}}
+@media(max-width:360px){.gc-title{font-size:17px}.gc-portrait{flex-basis:47px;height:47px}.story-speaker .gc-portrait{flex-basis:47px}}

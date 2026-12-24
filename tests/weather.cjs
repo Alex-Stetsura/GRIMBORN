@@ -36,9 +36,9 @@ assert.equal(A.ambient(0,1).a,.73);A.reset(0,120);assert.equal(A.ambient(0,1).a,
 assert.equal(A.preview(0,"storm",0),false,"preview is unavailable outside QA");
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const load=new Function("require","__dirname",harness+";return load;")(require,__dirname),app=load(root),r=app.run;
-// A pending soul may choose a different map; schedule must follow final map.
+// A pending soul no longer overrides the chosen map; schedule follows selection.
 r("map=0;save.pendingSoul={map:2,x:0,y:0,gold:1};start();");
-assert.equal(r("map"),2);assert.equal(r("WeatherState.plan.map"),2);
+assert.equal(r("map"),0);assert.equal(r("WeatherState.plan.map"),0);assert.equal(r("soulCache"),null);
 r("save.pendingSoul=null;window.__qaStore=new Map();map=0;start();");
 const renderKind=(kind,map=0)=>{r(`map=${map};start();WeatherState.preview(map,"${kind}",time);`);return app.capture(()=>r("WeatherState.draw(time,map)"));};
 assert(new Set(["rain","drizzle","fog","storm","dawn","dusk"].map(k=>renderKind(k))).size>=5);

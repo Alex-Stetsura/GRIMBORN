@@ -8,8 +8,7 @@ if(level===2&&time>=1500&&!portal&&!portalMode){portal={x:p.x+Math.cos(Math.atan
 const currentMinute=Math.floor(time/60);
 if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
-const goldPerRun=[100,150,200][level]||100;
-gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*Math.max(0,Math.min(dt,1800-(time-dt)))/1800;
+Economy.tick(time-dt,time);
 if(time>=600)award(9);
 if(completeGuardianVictory())return;
 
@@ -26,7 +25,7 @@ spawnCD=Math.max(time>=1800?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 // The clock is independent of boss deaths. An isolated secret duel
 // defers scheduled waves, which resume immediately outside the arena.
 if(!morbiusFight){
- while(time>=nextBoss&&nextBoss<1800){spawn(true);nextBoss+=180;}
+ while(time>=nextBoss&&nextBoss<1800){spawn(true);if(boss?.big&&!boss.finalGuardian)boss.economyWave=Math.round(nextBoss/180);nextBoss+=180;}
 }
 updateGuardianClock();updateRunRelic();
 if(completeGuardianVictory())return;
@@ -62,15 +61,14 @@ g.used=true;
 }
 
 if(soulCache&&dist(p,soulCache)<23){
- const recovered=Math.max(0,Math.floor(soulCache.gold));save.gold+=recovered;
- save.pendingSoul=null;soulCache=null;store();toast("КАМЕНЬ ДУШИ: ВОЗВРАЩЕНО "+recovered+" ЗОЛОТА");
+ const recovered=Economy.recover();toast("КАМЕНЬ ДУШИ: ВОЗВРАЩЕНО "+recovered+" ЗОЛОТА");
 }
 if(!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&!sideQuestActive()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
 if(altar&&!altar.used&&dist(p,altar)<25){
 altar.used=true;
 p.hp=p.max;
 p.damage*=1.15;
-gold+=20*(save.midas?1.4:1)*(portalMode?2:1);
+Economy.grant(Economy.altar);
 award(4);
 particle(altar.x,altar.y,"#c481ff",30);
 altar=null;
@@ -173,6 +171,7 @@ render();
 
 c.restore();
 
+GuardianCinematic.update(now);
 requestAnimationFrame(loop);
 }
 

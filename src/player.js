@@ -27,17 +27,17 @@ GameEvents.emit("run:beforeStart");
 resetBossGifts();resetGuardians();
 if(!options.cinematic)soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
-if(save.pendingSoul&&!chosenChallenge&&CampaignProgress.valid(Number(save.pendingSoul.map)))map=Number(save.pendingSoul.map);
+
 if(map>=3)morbiusEncounterDone=true;
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
 const rg=hero===2?save.ranger:{};
 p={
-x:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.y)||0:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
-damage:h[2]*(1+save.damage*.05)*Math.pow(1.12,rg.damage||0),
-speed:h[3]*(1+save.speed*.03)*Math.pow(1.08,rg.speed||0),
-rate:h[4]*Math.pow(.9,rg.rate||0),cool:0,
+x:0,y:0,hp:hp+(rg.hp||0)*20,max:hp+(rg.hp||0)*20,
+damage:h[2]*(1+save.damage*.05)*PermanentCombat.factor(12,rg.damage||0),
+speed:h[3]*PermanentSpeed.multiplier(save.speed,PermanentSpeed.rankFor(hero)),
+rate:h[4]*PermanentCombat.factor(10,rg.rate||0,true),cool:0,
 lv:1,xp:0,need:6,
 inv:0,dash:0,burst:0,woundUntil:0,runRegenRank:0,runSpeedRank:0,
 dx:1,dy:0,
@@ -57,7 +57,7 @@ applyClassRanks(p);
 initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();
-soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
+soulCache=!chosenChallenge?Economy.cacheFor(map):null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
 $("portalEnter").classList.add("hidden");
@@ -66,7 +66,7 @@ release();
 state="play";
 if(!options.cinematic)GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
-if(!options.cinematic)toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");
+if(!options.cinematic)toast(soulCache?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");
 refreshHeroUltimateUI();
 if(options.cinematic)beginRunIntroduction();
 }

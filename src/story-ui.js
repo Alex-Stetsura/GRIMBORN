@@ -10,12 +10,14 @@ const StoryUI=(()=>{
   panel(`<section class="story-dialog" role="dialog" aria-modal="true" aria-label="${esc(scene.title)}">
    <div class="story-dialog-top"><span>ЛЕТОПИСЬ · ${scene.map===null?"КОСТЁР":"ГЛАВА "+(scene.map+1)}</span><button onclick="StoryUI.skip()" class="story-skip">ПРОПУСТИТЬ</button></div>
    <div class="story-dots" aria-hidden="true">${bar}</div><h2>${esc(scene.title)}</h2>
-   <div class="story-speaker" style="--voice-color:${voice.color}"><div class="story-sigil" aria-hidden="true">${voice.sign}</div><div><b>${esc(voice.name)}</b><small>${esc(voice.tone)}</small></div></div>
+   <div class="story-vignette" aria-hidden="true"><canvas id="storyVignetteCanvas" width="220" height="104"></canvas></div>
+   <div class="story-speaker" style="--voice-color:${voice.color}">${StoryPortraits.markup(speaker,hero)}<div><b>${esc(voice.name)}</b><small>${esc(voice.tone)}</small></div></div>
    <div class="story-line" aria-live="polite">${esc(text)}</div>
    ${choices?`<div class="story-choice"><div class="story-caption">ФИНАЛ · РЕШЕНИЕ НЕ МЕНЯЕТ ХАРАКТЕРИСТИКИ И НЕ ЗАКРЫВАЕТ ПОВТОРНЫЕ ЗАБЕГИ</div>${Object.entries(CampaignStory.endings).map(([id,e])=>`<button onclick="StoryUI.choose('${id}')"><b>${esc(e.title)}</b><small>${esc(e.summary)}</small></button>`).join("")}</div>`:""}
    <div class="story-controls"><button onclick="StoryUI.prev()" ${q.index===0?"disabled":""} aria-label="Предыдущая реплика">‹ НАЗАД</button><span>${q.index+1}/${scene.lines.length}</span><button class="story-next" onclick="StoryUI.next()">${choices?"РЕШИТЬ ПОЗЖЕ":last?"ЗАКРЫТЬ":"ДАЛЕЕ"} ›</button></div>
    <small class="story-pause-note">${q.prior==="play"?"В одиночной игре время и здоровье не изменяются, пока ты читаешь.":"Летопись сохраняет открытые сцены, их можно перечитать."}</small>
   </section>`);
+  GuardianCinematic.inline(scene,speaker,q.index);
   GameEvents.emit("story:line",{ownerId:"solo",speaker,sceneId:q.id,index:q.index});
  }
  function present(id,reason="journal"){
@@ -26,11 +28,11 @@ const StoryUI=(()=>{
   active={id,index:0,prior,journal:reason==="journal",reason};
   state="story";release();
   if(prior==="play")soundtrack.pause();
-  readLine();return true;
+  readLine();GuardianCinematic.story(scene,{reason});return true;
  }
  function close(){
   if(!active)return;
-  const q=active;active=null;state=q.prior;release();
+  const q=active;active=null;GuardianCinematic.skip();state=q.prior;release();
   if(q.prior==="play"){resume();return;}
   if(q.journal){openJournal(q.prior);return;}
   if(q.prior==="over"){backRunSummary();return;}
@@ -47,7 +49,7 @@ const StoryUI=(()=>{
  function skip(){if(active){CampaignStory.complete(active.id);close();}}
  function choose(id){
   if(!active||active.id!=="m7-clear"||!CampaignStory.choose(id))return false;
-  CampaignStory.complete(active.id);active.id="ending-"+id;active.index=0;readLine();return true;
+  CampaignStory.complete(active.id);active.id="ending-"+id;active.index=0;readLine();GuardianCinematic.story(CampaignStory.scene(active.id),{reason:"ending"});return true;
  }
  function openJournal(from=state){
   if(!["menu","pause","over"].includes(from)||state!==from)return false;
@@ -69,7 +71,7 @@ const StoryUI=(()=>{
   present(request.sceneId,request.reason);
  });
  addEventListener("keydown",event=>{
-  if(!active||state!=="story")return;
+  if(GuardianCinematic.active||!active||state!=="story")return;
   if(event.code==="Escape"){event.preventDefault();event.stopImmediatePropagation?.();skip();}
   else if(event.code==="ArrowRight"||event.code==="ArrowLeft"){event.preventDefault();event.stopImmediatePropagation?.();if(event.code==="ArrowRight")next();else prev();}
  },true);

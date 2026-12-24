@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.2 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.3 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -104,10 +104,10 @@ function buyCampaignMap(id){
 function openCampaignMaps(){
  if(state!=="menu")return;
  const blocks=[[0,1,2],[3,4,5],[6,7]],titles=["I · ПРОКЛЯТЫЕ ЗЕМЛИ","II · ДОЛГ КОРОЛЯ","III · ПОСЛЕДНИЙ ОГОНЬ"];
- panel(`<section class="campaign-route"><div class="title-kicker">Восемь земель · одна печать</div><h2>ПУТЬ ПРОКЛЯТОГО</h2><p>Открывай новые земли по сюжету или возвращайся в уже доступные. Победы и покупки сохраняются между забегами.</p>
+ panel(`<section class="campaign-route"><div class="title-kicker">Восемь земель · печати Хранителей</div><h2>ПУТЬ ПРОКЛЯТОГО</h2><p>Каждая печать финального Хранителя открывает следующую землю бесплатно. Все открытые земли и победы сохраняются.</p>
  ${blocks.map((group,j)=>`<div class="campaign-route-group"><h3>${titles[j]}</h3>${group.map(id=>{
  const d=CampaignProgress.maps[id],unlocked=CampaignProgress.isUnlocked(id),purchasable=CampaignProgress.canPurchase(id);
- return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p><small>${campaignMapStatus(id)}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${id===1?"ЗАКРЫТА":(purchasable?"ОТКРЫТЬ ":"🔒 ")+CampaignProgress.unlockCost(id)+" ◈"}</button>`}</article>`;
+ return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p><small>${campaignMapStatus(id)} · Золото ×${Economy.format(Economy.maps[id])}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${purchasable?"ОТКРЫТЬ ПО ПЕЧАТИ":"НУЖНА ПЕЧАТЬ"}</button>`}</article>`;
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false){
@@ -131,6 +131,7 @@ function main(showDifficulty=false){
  <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
  <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button></div>`).join("")}</div>
+ <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ ${Math.floor(Economy.amount(Economy.fullVictory(level),map,save.midas,false))} ◈ (все 9 боссов + Хранитель)</small>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
@@ -139,7 +140,7 @@ function main(showDifficulty=false){
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.2 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.3 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -161,27 +162,27 @@ function heroSelect(){
 }
 function shop(){
  const items=[
-  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта доступна в меню паузы: пройденный путь и метки найденных объектов.",price:180,owned:save.mapChart},
-  {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:220,owned:save.bestiary},
-  {id:"purse",name:"Кошель",desc:"Снижает потери золота при смерти. До 3 уровней.",price:150+save.purse*100,owned:save.purse>=3,level:save.purse},
-  {id:"soulStone",name:"Камень души",desc:"Сохраняет потерянное золото: вернись к месту гибели и подбери его.",price:320,owned:save.soulStone||!!save.pendingSoul},
-  {id:"midas",name:"Мидас",desc:"Увеличивает весь заработок золота в 1,4 раза.",price:420,owned:save.midas},
-  {id:"clock",name:"Часы",desc:"Ускоряют игровой процесс и ход игрового времени в 2 раза.",price:520,owned:save.clock},
-  {id:"morbius",name:"Свиток Морбиуса",desc:"Открывает уникальную ультимативную способность каждого героя. Заряд: 100 побеждённых врагов. Убийства самой ультой не заряжают новую.",price:650,owned:save.morbius},
+  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта доступна в меню паузы: пройденный путь и метки найденных объектов.",price:Economy.prices.mapChart,owned:save.mapChart},
+  {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:Economy.prices.bestiary,owned:save.bestiary},
+  {id:"purse",name:"Кошель",desc:"Потери при смерти: 20% → 15% → 10% → 5%. До 3 рангов.",price:Economy.pursePrices[save.purse]??0,owned:save.purse>=3,level:save.purse},
+  {id:"soulStone",name:"Камень души",desc:"Постоянный. Хранит одну потерю золота при гибели: вернись в ту же землю к месту гибели. Новый тайник не заменяет старый.",price:Economy.prices.soulStone,owned:save.soulStone},
+  {id:"midas",name:"Мидас",desc:"Увеличивает всё новое полученное золото на 25%.",price:Economy.prices.midas,owned:save.midas},
+  {id:"clock",name:"Часы",desc:"Ускоряют игровой процесс и ход игрового времени в 2 раза.",price:Economy.prices.clock,owned:save.clock},
+  {id:"morbius",name:"Свиток Морбиуса",desc:"Открывает уникальную ультимативную способность каждого героя. Заряд: 100 побеждённых врагов. Убийства самой ультой не заряжают новую.",price:Economy.prices.morbius,owned:save.morbius},
   ...grimoireShopItems(),
   ...RunShop.items()
  ];
  panel(`<div class="title-kicker">Торговец у проклятого алтаря</div><h2>МАГАЗИН</h2><p class="gold">🪙 ${save.gold} золота</p>
- ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Камень уже хранит потерянное золото":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
+ ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Тайник: "+save.pendingSoul.gold+" золота · "+CampaignProgress.maps[save.pendingSoul.map].name+"":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
  <button class="full" onclick="openGrimoires()">ОТКРЫТЬ ГРИМУАРЫ</button>
  <div class="section-label">Постоянные улучшения</div>
- ${[["damage","Урон +5%"],["health","Здоровье +10"],["speed","Скорость +3%"]].map(([id,name])=>{const price=60+save[id]*50;return `<button class="full" ${save.gold<price||save[id]>=10?"disabled":""} onclick="buy('${id}')">${name} · ${save[id]}/10 <small>${save[id]>=10?"Максимум":price+" золота"}</small></button>`;}).join("")}
+ ${[["damage","Урон +5%"],["health","Здоровье +10"],["speed","Скорость · "+PermanentSpeed.info(save.speed,true)]].map(([id,name])=>{const price=60+save[id]*50;return `<button class="full" ${save.gold<price||save[id]>=10?"disabled":""} onclick="buy('${id}')">${name} · ${save[id]}/10 <small>${save[id]>=10?"Максимум":price+" золота"}</small></button>`;}).join("")}
  <button class="full" onclick="main()">НАЗАД</button>`);
 }
 function purchaseItem(id){
  if(Object.hasOwn(GrimoireDefinitions,id))return purchaseGrimoire(id);
  if(Object.hasOwn(RunShop.defs,id)){if(RunShop.purchase(id))shop();return;}
- const prices={mapChart:180,bestiary:220,purse:150+save.purse*100,soulStone:320,midas:420,clock:520,morbius:650};
+ const prices={mapChart:Economy.prices.mapChart,bestiary:Economy.prices.bestiary,purse:Economy.pursePrices[save.purse],soulStone:Economy.prices.soulStone,midas:Economy.prices.midas,clock:Economy.prices.clock,morbius:Economy.prices.morbius};
  const price=prices[id];if(!price||save.gold<price)return;
  if((id==="mapChart"&&save.mapChart)||(id==="bestiary"&&save.bestiary)||(id==="purse"&&save.purse>=3)||(id==="soulStone"&&(save.soulStone||save.pendingSoul))||(["midas","clock","morbius"].includes(id)&&save[id]))return;
  save.gold-=price;if(id==="purse")save.purse++;else save[id]=true;
@@ -415,7 +416,7 @@ function classPermanentBranch(id,key){
  const b=def.branches[key],ranks=save.classRanks[id];
  panel(`<div class="hero-select-screen"><div class="title-kicker">${def.name} · ${b.name}</div><h2>${b.name}</h2><p class="gold">🪙 ${save.gold} золота</p><p>Эффекты указаны за один приобретённый ранг.</p>${b.nodes.map(([node,name,desc,max])=>{
   const rank=ranks[node],price=classUpgradePrice(rank),done=rank>=max;
-  return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyClassUpgrade('${id}','${key}','${node}')"><b>${name}</b><small>${desc} · Ранг ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;
+  return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyClassUpgrade('${id}','${key}','${node}')"><b>${name}</b><small>${node==="speed"?PermanentSpeed.info(rank):["damage","rate"].includes(node)?PermanentCombat.info(def.hero,node,rank):desc} · Ранг ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;
  }).join("")}<button class="title-start" onclick="classPermanentMenu('${id}')">НАЗАД К ВЕТКАМ</button></div>`);
 }
 function buyClassUpgrade(id,key,node){
@@ -437,7 +438,7 @@ const HuntressBranches={
   ["revives","ПОСЛЕДНЯЯ СТРЕЛА","+1 воскрешение (максимум 3)",3],
   ["hp","ЛЕСНАЯ СТОЙКОСТЬ","+20 максимального HP",8],
   ["regen","ЦЕЛЕБНЫЕ ТРАВЫ","+0,6 HP/с регенерации",7],
-  ["speed","БЕСШУМНЫЙ СЛЕД","+8% скорости движения",8]]},
+  ["speed","БЕСШУМНЫЙ СЛЕД","Плавное ускорение · до +15%",8]]},
  armor:{name:"ЛЕСНАЯ ЗАЩИТА",symbol:"⛨",summary:"Кожаный доспех · Уклонение · Ответная стрела",nodes:[
   ["armor","КЛЁПАНАЯ КОЖА","+6 п.п. поглощения урона",8],
   ["dodge","УСКОЛЬЗАЮЩАЯ ТЕНЬ","+5 п.п. уклонения",7],
@@ -453,7 +454,7 @@ function rangerPermanentMenu(){
 function rangerPermanentBranch(k){
  if(!Object.hasOwn(HuntressBranches,k))return;
  state="progression";const b=HuntressBranches[k];
- panel(`<div class="hero-select-screen"><div class="title-kicker">Охотница · ${b.name}</div><h2>${b.name}</h2><p class="gold">🪙 ${save.gold} золота</p><p>Эффекты указаны за один приобретённый ранг.</p>${b.nodes.map(([id,name,desc,max])=>{const rank=save.ranger[id]||0,price=classUpgradePrice(rank),done=rank>=max;return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyRangerUpgrade('${id}',${max},'${k}')"><b>${name}</b><small>${desc} · Ранг ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;}).join("")}<button class="title-start" onclick="rangerPermanentMenu()">НАЗАД К ВЕТКАМ</button></div>`);
+ panel(`<div class="hero-select-screen"><div class="title-kicker">Охотница · ${b.name}</div><h2>${b.name}</h2><p class="gold">🪙 ${save.gold} золота</p><p>Эффекты указаны за один приобретённый ранг.</p>${b.nodes.map(([id,name,desc,max])=>{const rank=save.ranger[id]||0,price=classUpgradePrice(rank),done=rank>=max;return `<button class="full" ${done||save.gold<price?"disabled":""} onclick="buyRangerUpgrade('${id}',${max},'${k}')"><b>${name}</b><small>${id==="speed"?PermanentSpeed.info(rank):["damage","rate"].includes(id)?PermanentCombat.info(2,id,rank):desc} · Ранг ${rank}/${max}</small><small>${done?"МАКСИМУМ":price+" золота"}</small></button>`;}).join("")}<button class="title-start" onclick="rangerPermanentMenu()">НАЗАД К ВЕТКАМ</button></div>`);
 }
 function buyRangerUpgrade(id,max,k){
  if(state!=="progression"||!Object.hasOwn(HuntressBranches,k))return;
@@ -578,7 +579,7 @@ ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
 function victory(){return completeGuardianVictory();}
 
 function finish(win){
-if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish()))return;
+if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
 const trialReward=settleChallenge(win);
 cancelEncounterOnFinish();
 sideQuestCancel();
@@ -588,10 +589,10 @@ state="over";
 DragonCompanion.reset();
 release();
 
-const lossRate=Math.max(.05,.30-save.purse*.08);
-let earned=Math.floor(gold*(win?1:1-lossRate));
-const lost=Math.max(0,Math.floor(gold)-earned);
-if(!win&&lost>0&&save.soulStone&&!save.pendingSoul){save.pendingSoul={x:p.x,y:p.y,map,gold:lost};save.soulStone=false;}
+const {earned,lost}=Economy.payout(gold,win);
+const cached=Economy.rememberLoss(lost,!win&&p.hp<=0);
+const firstSeal=win&&!CampaignProgress.isCleared(map);
+const opened=win&&map<7&&!CampaignProgress.isUnlocked(map+1);
 if(win&&map===1&&level===2){save.ruinsClears=(Number(save.ruinsClears)||0)+1;}
 if(win)CampaignProgress.recordClear(map);
 save.gold+=earned;
@@ -614,10 +615,11 @@ const summaryHtml=`
 </p>
 <p class="gold">+${earned} золота</p>
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
+${opened?`<p class="gold">✦ ПЕЧАТЬ ХРАНИТЕЛЯ · ОТКРЫТА ЗЕМЛЯ: ${CampaignProgress.maps[map+1].name}</p>`:""}
 ${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
 ${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</p>`:""}
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
-${!win&&save.pendingSoul?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Начни забег, чтобы вернуться к месту гибели и забрать его.</p>`:""}
+${cached?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Вернись к тайнику в этой земле.</p>`:!win&&save.pendingSoul?`<p>Предыдущий тайник (${save.pendingSoul.gold} золота) сохранён; новый тайник не создан.</p>`:""}
 ${reportPlayer?`<div class="report-result-mini"><div><span>Нанесено</span><b>${RunReportUI.number(reportPlayer.damage)} HP</b></div><div><span>Получено</span><b>${RunReportUI.number(reportPlayer.incoming)} HP</b></div></div><button class="full report-open" onclick="showRunAnalytics()">✧ РАЗБОР ЗАБЕГА · ГРАФИКИ И БОССЫ</button>`:""}
 <button class="full start" onclick="retryStoryRun()">
 ЕЩЁ РАЗ
@@ -628,7 +630,7 @@ ${win&&map<CampaignProgress.maps.length-1?`<button class="full" onclick="main();
 `;
 RunAnalytics.setSummary(summaryHtml);
 panel(summaryHtml);
-if(win)CampaignStory.victory({map,ownerId:"solo"});
+if(win){if(firstSeal)GuardianCinematic.play({map,hero,guardian:guardianRun.enemy});CampaignStory.victory({map,ownerId:"solo"});}
 else if(p.hp<=0)CampaignStory.fallen({map,ownerId:"solo"});
 }
 
@@ -700,10 +702,10 @@ const labels=[["music","Музыка"],["sfx","Звуковые эффекты"]
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
 ${labels.map(([key,label])=>`<button class="full" onclick="pauseSetting('${key}')">${label}: <span class="gold">${gameSettings[key]?"ВКЛ":"ВЫКЛ"}</span></button>`).join("")}</div>`;
 }else if(tab==="exit"){
-const loss=Math.round(Math.max(.05,.30-save.purse*.08)*100);
+const loss=Math.round(Economy.lossRate()*100);
 content=`<h2>ПОКИНУТЬ ЗАБЕГ?</h2><p>Бой будет завершён. Ты потеряешь ${loss}% добытого золота согласно уровню кошеля.</p><button class="full start" onclick="pauseTab('game')">ОСТАТЬСЯ</button><button class="full pause-exit" onclick="finish(false)">ПОКИНУТЬ ЗАБЕГ</button>`;
 }else{
-const loss=Math.round(Math.max(.05,.30-save.purse*.08)*100);
+const loss=Math.round(Economy.lossRate()*100);
 content=`<h2>ТРЕК ЗАБЕГА</h2><p>${heroes[hero][0]} · ${diff[level][0]}</p>
 <div class="pause-overview"><div><b>${clock(time)}</b><span>ВРЕМЯ</span></div><div><b>${p.lv}</b><span>УРОВЕНЬ</span></div><div><b>${kills}</b><span>УБИЙСТВ</span></div><div><b>${Math.ceil(p.hp)}/${Math.ceil(p.max)}</b><span>ЗДОРОВЬЕ</span></div><div><b>${Math.floor(gold)}</b><span>ЗОЛОТО</span></div><div><b>${Math.max(0,Math.ceil(p.need-p.xp))}</b><span>ДО УРОВНЯ</span></div></div>
 ${RunShop.pauseItems()}

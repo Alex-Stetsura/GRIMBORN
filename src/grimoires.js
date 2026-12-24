@@ -1,8 +1,8 @@
 // Permanent information-only books. Ownership is independent of combat,
 // archetype and run state; content reads the actual runtime rule registries.
 const GrimoireDefinitions=Object.freeze({
- grimoireSynergy:Object.freeze({name:"Гримуар синергий",price:280,symbol:"✧",desc:"Все эволюции оружия: точные условия, уровни и эффекты. Только знания, без усиления."}),
- grimoireBosses:Object.freeze({name:"Гримуар проклятий",price:340,symbol:"♛",desc:"Атаки боссов, проклятые дары и реликвии хранителей. Только знания, без усиления."})
+ grimoireSynergy:Object.freeze({name:"Гримуар синергий",price:Economy.prices.grimoireSynergy,symbol:"✧",desc:"Все эволюции оружия: точные условия, уровни и эффекты. Только знания, без усиления."}),
+ grimoireBosses:Object.freeze({name:"Гримуар проклятий",price:Economy.prices.grimoireBosses,symbol:"♛",desc:"Атаки боссов, проклятые дары и реликвии хранителей. Только знания, без усиления."})
 });
 for(const id of Object.keys(GrimoireDefinitions))save[id]=save[id]===true;
 function grimoireShopItems(){return Object.entries(GrimoireDefinitions).map(([id,d])=>({id,...d,owned:save[id]}));}

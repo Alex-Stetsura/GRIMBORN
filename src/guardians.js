@@ -72,7 +72,7 @@ function completeGuardianVictory(){
 GameEvents.on("enemy:death",e=>{
  if(e===guardianRun.enemy&&e.finalGuardian)guardianRun.mainDefeated=true;
  if(guardianRun.mainDefeated&&!guardianRun.defeated&&(!guardianRun.arm||guardianRun.arm.dead)){
-  guardianRun.defeated=true;
+  guardianRun.defeated=true;Economy.guardianReward();
   const g=guardianRun.enemy,id=g.guardianProfile.relic;
   if(!save.relics[id]){save.relics[id]=true;guardianRun.unlocked=id;store();GameEvents.emit("relic:unlocked",{id,map:g.guardianMap});}
  }

@@ -88,7 +88,7 @@ kills++;
 save.kills++;
 save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 
-// Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
+// Золото времени и награды запланированных боссов ведёт Economy.
 
 gems.push({x:e.x,y:e.y,
 value:(e.miniBoss?14:e.big?balanceProfile().bossXP:e.type===3?3:[2,8,13,17,18].includes(e.type)?2:1)*(e.encounterXp||1)});
@@ -103,9 +103,8 @@ if(e.miniBoss){refreshBossPointer();toast("☠ МИНИ-БОСС ПОВЕРЖЕ�
 if(e.big&&!e.miniBoss){
  p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().bossHeal);
  refreshBossPointer();
- if(!save.forest){save.forest=true;toast("✦ ОТКРЫТА ПЕЩЕРА");}
  store();
- if(!e.finalGuardian)toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));
+ if(!e.finalGuardian){const bounty=Economy.waveReward(e);toast("☠ БОСС ПОВЕРЖЕН"+(bounty?" · +"+Economy.format(bounty)+" ◈":"")+" · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));}
 }
 GameEvents.emit("enemy:death",e);
 }

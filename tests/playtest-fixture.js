@@ -5,7 +5,7 @@ if(window.__qaStore instanceof Map){
  save.forest=true;save.ashlands=true;
  if(save.campaign)save.campaign.unlocked.fill(true);
  window.GrimbornQA=Object.freeze({
-  run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
+  run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;save.campaign.unlocked[sceneArea]=true;if(sceneArea===1)save.forest=true;if(sceneArea===2)save.ashlands=true;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(7,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
   weatherDemo(id,kind){
@@ -110,7 +110,7 @@ if(window.__qaStore instanceof Map){
    const q=secret?sideSecret:sideQuest;if(!q)return;Object.assign(p,LocationGeometry.free(map,q.x-12,q.y,12));sideQuestInteraction();
   },
   storyDemo(id,area){
-   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;map=sceneArea;main();startStoryRun();
+   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;save.campaign.unlocked[sceneArea]=true;if(sceneArea===1)save.forest=true;if(sceneArea===2)save.ashlands=true;map=sceneArea;delete save.story.seen["m"+sceneArea+"-arrival"];main();startStoryRun();
   },
   caveDemo(id,type){
    this.scene(id,1,sceneLevel);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
@@ -184,7 +184,8 @@ if(window.__qaStore instanceof Map){
    update(.03);if(guardianRun.enemy){boss=guardianRun.enemy;Object.assign(boss,LocationGeometry.free(map,p.x+100,p.y,24));this.phase(phase);}
   },
   guardianVictory(id){
-   this.guardian(id,1);p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
+   this.guardian(id,1);save.campaign.cleared[map]=false;save.story.cleared[map]=false;delete save.story.seen["m"+map+"-clear"];if(map<7){save.campaign.unlocked[map+1]=false;if(map===0)save.forest=false;if(map===1)save.ashlands=false;}
+   p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
    setTimeout(()=>{if(sceneSerial===token&&state==="play"&&e&&!e.dead){hit(e,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},750);
   },
   cursedGift(id,wave){

@@ -1,9 +1,9 @@
 // Permanent shop unlocks; charges belong only to the current run's player.
 const RunShop=(()=>{
  const defs=Object.freeze({
-  fateDice:Object.freeze({name:"Кости судьбы",symbol:"⚄",price:360,desc:"Один раз за забег обновляют весь выбор улучшений при получении уровня."}),
-  collectorBell:Object.freeze({name:"Колокол сборщика",symbol:"♧",price:420,desc:"Один раз за забег притягивает уже выпавший опыт на 4 с. Радиус 280 / 230 / 180 по сложности."}),
-  blackFlask:Object.freeze({name:"Чёрная фляга",symbol:"♜",price:480,desc:"Один раз за забег восстанавливает 18% / 12% / 6% максимального HP. В обете без лечения недоступна."})
+  fateDice:Object.freeze({name:"Кости судьбы",symbol:"⚄",price:Economy.prices.fateDice,desc:"Один раз за забег обновляют весь выбор улучшений при получении уровня."}),
+  collectorBell:Object.freeze({name:"Колокол сборщика",symbol:"♧",price:Economy.prices.collectorBell,desc:"Один раз за забег притягивает уже выпавший опыт на 4 с. Радиус 280 / 230 / 180 по сложности."}),
+  blackFlask:Object.freeze({name:"Чёрная фляга",symbol:"♜",price:Economy.prices.blackFlask,desc:"Один раз за забег восстанавливает 18% / 12% / 6% максимального HP. В обете без лечения недоступна."})
  });
  save.shopTools=Object.fromEntries(Object.keys(defs).map(id=>[id,save.shopTools?.[id]===true]));
  const own=id=>Object.hasOwn(defs,id)&&save.shopTools[id]===true;

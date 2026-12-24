@@ -1,7 +1,7 @@
 // Run-local expedition sites. Pure rules above, one explicit solo participant
 // adapter here; a future authoritative host owns decisions and reward grants.
 let sideQuest=null,sideSecret=null,sideQuestSerial=0;
-const SIDE_QUEST_REWARD=Object.freeze({gold:7,xp:16,secretGold:4,secretXP:8});
+const SIDE_QUEST_REWARD=Object.freeze({gold:35,xp:16,secretGold:20,secretXP:8});
 function sideQuestParticipants(){return [{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
 function sideQuestActive(){return sideQuest?.phase==="active";}
 function sideQuestReset(){
@@ -24,13 +24,13 @@ function sideQuestInteraction(){
  if(!q)return false;
  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
  const secret=q===sideSecret,d=q.def;
- panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(secret?"4 золота · 8 XP":"7 золота · 16 XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
+ panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
  return true;
 }
 function sideQuestGrant(q){
  if(q.rewarded)return false;
- q.rewarded=true;const secret=q===sideSecret;gold+=secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold;p.xp+=secret?SIDE_QUEST_REWARD.secretXP:SIDE_QUEST_REWARD.xp;
- particle(q.x,q.y,q.def.color,16);toast("✦ "+(secret?q.def.secret:q.def.name)+" · +"+(secret?4:7)+" золота");GameEvents.emit("sidequest:complete",{id:q.def.id,secret,ownerId:"solo",map});return true;
+ q.rewarded=true;const secret=q===sideSecret;const gain=Economy.grant(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold);p.xp+=secret?SIDE_QUEST_REWARD.secretXP:SIDE_QUEST_REWARD.xp;
+ particle(q.x,q.y,q.def.color,16);toast("✦ "+(secret?q.def.secret:q.def.name)+" · +"+Economy.format(gain)+" золота");GameEvents.emit("sidequest:complete",{id:q.def.id,secret,ownerId:"solo",map});return true;
 }
 function resolveSideQuest(id,accept){
  if(state!=="sideQuest"||typeof accept!=="boolean")return false;
