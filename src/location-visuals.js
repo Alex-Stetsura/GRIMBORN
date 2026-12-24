@@ -295,8 +295,38 @@ const LocationVisuals=(()=>{
   }
   function rnSafe(j){return hash(j,k,10);}
  }
+ // The bitmap plate uses pre-cropped fixed cells (256x256), preserving the
+ // collision footprint and grounding tree trunks on the original positions.
+ function forestBitmap(o,x,y,w,h){
+  const img=window.ForestBitmapArt?.props;if(!img||!img.width||o.map!==0)return false;
+  const s=256;
+  const sprite=(id,dx,dy,dw,dh)=>{c.save();c.imageSmoothingEnabled=true;c.drawImage(img,id%3*s,Math.floor(id/3)*s,s,s,dx,dy,dw,dh);c.restore();};
+  if(o.kind==="tree"){
+   const width=w*2.7,height=w*3.2;
+   sprite(o.variant%2,x+w/2-width/2,y+h-height+3,width,height);return true;
+  }
+  if(o.kind==="fallenLog"){sprite(2,x-6,y+h/2-w*.39,w+12,w*.78);return true;}
+  if(o.kind==="bridge"){
+   // Normalize actual opaque bridge bounds instead of stretching its
+   // generous transparent atlas margin across the legal crossing.
+   c.save();c.imageSmoothingEnabled=true;
+   c.drawImage(img,256+6,512+80,234,118,x-5,y,w+10,h);c.restore();return true;
+  }
+  if(o.kind==="stream"){
+   const ground=window.ForestBitmapArt?.ground;if(!ground||!ground.width)return false;
+   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.imageSmoothingEnabled=true;
+   // Painted surface fills exactly actual blocked stream. Stone banks align
+   // along edges, leaving the collision boundaries apparent.
+   c.drawImage(ground,0,256,256,256,x,y,w,h);
+   const stones=Math.max(2,Math.round(h/23));
+   for(let j=0;j<stones;j++){sprite(8,x-9,y+j*h/stones,24,24);sprite(3,x+w-15,y+j*h/stones,24,24);}
+   c.restore();return true;
+  }
+  return false;
+ }
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(forestBitmap(o,x,y,w,h))return;
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
  function world(){

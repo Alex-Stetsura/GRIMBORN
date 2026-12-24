@@ -1,0 +1,19 @@
+# TEST1 · 0.8.2 — Real Gothic vertical slice (Forest)
+First incremental visual proof; **not** the complete 8-map art reset. Only TEST1. Gameplay/simulation, colliders, damage, existing saves and public co-op remain unchanged; 0.8.1 mechanics retained. Source modules remain canonical; `node scripts/build-preview.cjs` regenerates standalone `play.html` to avoid individual CDN script failures. The QA stand runs the exact standalone preview with isolated saves.
+
+## Actually replaced
+- Forest base ground/road/rubble/river and tree/ruin/grave/bridge props: two generated painted texture atlases (around 310 KB); same physical objects and collision bounds.
+- Barbarian & Huntress: 24 ImageGen-painted source poses, four actual views each, real idle/run/attack artwork with bounded pose reuse and transform animation; menu icons match. Other eight heroes retain earlier assets.
+- Skeleton swordsman, wraith, archer, forest shaman: 4 transparent 512x512 WebP atlases, 16 illustrated poses per type, left mirrors right; walk/prepare/strike and death. Other enemies retain prior assets.
+- Bone Marshal and Ancient Tree guardian: 6 individually painted poses each (front, side mirrored, rear, windup, attack, death). Idle gait/phase cues are transforms, not yet complete new phase and walk-cycle sheets.
+- Heavenly Hammer: genuine alpha painted weapon asset, accelerates overhead downward into fixed landing, four real painted dust/impact frames crossfade over existing strike; ballistic shards, ground fracture, brief impact and separately timed evolved pressure front. Untouched weapon damage/zone radius/timing .42s + .20s. One slam per zone, not one hammer per enemy.
+- Ice, lightning and black hole: layered crystals, shatter, branching exact endpoint lightning, vortex with textured core and debris; deterministic pass budget and old fallback.
+- Sharp layered art density: retains identical logical game/input coordinates and low-res lighting, high 2x/medium 1.5x/low 1x backing; two consecutive <42 FPS samples reduce resolution, 8 >=55 samples recover up to chosen setting; 700k main buffer cap; map 0 baked high-detail textures if backing is high and bounded atlas. This is a strategy, not proof of actual iPhone FPS.
+
+## Testing
+Targeted native Canvas used actual engine and 10 decoded WebP bitmap resources, one 390x844 raster of actual scene, hero atlas, guardian and hammer phases. No simulation RNG or state mutation in renderer. Tested all 147 location cells and geometry, normal regression mobile and desktop, class mechanics, hero atlas, real painted boss/mob, FX, actual hammer damage and evolution phases, adaptive density. Actual iPhone stress and subjective approval still outstanding.
+
+## Next art iterations
+Keep palette/material/lighting consistent with approved 12-enemy & 6-effect concept sheets. Improve small-scale readability and avoid oversized opacity. Complete remaining Forest species and recurring bosses, more weapons (fire/dragon, chain/raven etc.), then Cave, Blood Village, Swamp, Fortress, Cathedral, Necropolis, Abyss; each thematic location should have real textures/props, every hero and boss authentic new pose assets, active UI icons/status, all additional effects. No untested merge to TEST2 or MAIN. Ensure a fresh production build and actual playability before each pinned link.
+
+120-enemy warmed native Canvas synthetic stress at phone viewport: high backing 390x844 median 15.9–16.5 ms, p95 69.7–94.5 ms, low 195x422 median 14.8 ms, p95 16.2 ms. Cold/high samples initially ran much slower; reduced mobile light cap and composited colored lights once at logical resolution. Remaining spikes are a real optimization target; this is not physical phone FPS. Actual performance depends on first-load assets, device, and scene. Adaptive backing automatically reduces density after sustained low measured FPS.

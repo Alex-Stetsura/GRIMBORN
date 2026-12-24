@@ -25,9 +25,59 @@ function noise(x,y,period,s){
 // for swamp, and material paving (not a collision grid) on architectural maps.
 function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===1?Math.sin(x*.001)*25:a===2?Math.sin(x*.006)*20:0);}
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
+// Production Gothic forest plate. Keep it separate from other biomes; loading
+// is asynchronous, and the original renderer remains an immediate fallback.
+const forestArt={ground:null,props:null};
+window.ForestBitmapArt=forestArt;
+if(typeof Image==="function"){
+ for(const name of ["ground","props"]){
+  const img=new Image();
+  img.onload=()=>{forestArt[name]=img;if(name==="ground")window.clearTerrainCache?.();};
+  img.src="assets/realforest/"+name+".webp";
+ }
+}
+function forestPlate(g,cx,cy){
+ const im=forestArt.ground;if(!im||!im.width)return false;
+ const ox=cx*SIZE,oy=cy*SIZE,cell=256;
+ // Atlas contains 4 seamlessly prepared materials. Blit at a consistent
+ // world scale with wrap; no per-frame filters or procedural pixel painting.
+ function layer(id,alpha=1){
+  const sx=(id%2)*cell,sy=Math.floor(id/2)*cell;
+  const px=320,py=id===1?238:276;
+  g.globalAlpha=alpha;g.imageSmoothingEnabled=true;
+  const startX=Math.floor(ox/px),startY=Math.floor(oy/py);
+  for(let j=startY;j*py<oy+SIZE;j++)for(let i=startX;i*px<ox+SIZE;i++){
+   const fx=Math.abs(i%2),fy=Math.abs(j%2);
+   g.save();g.translate(i*px-ox+fx*px,j*py-oy+fy*py);g.scale(fx?-1:1,fy?-1:1);
+   g.drawImage(im,sx,sy,cell,cell,0,0,px,py);g.restore();
+  }
+  g.globalAlpha=1;
+ }
+ layer(0);
+ // Broad worn road, in world coordinates. Clip to a coherent path and retain
+ // natural soft edge by an intermediate transition material.
+ function road(width,id,alpha){
+  g.save();g.beginPath();for(let x=-8;x<=136;x+=8){
+   const wx=ox+x,center=roadCenter(wx,0),dy=center+Math.round((oy+64-center)/420)*420-oy;
+   x===-8?g.moveTo(x,dy-width):g.lineTo(x,dy-width);
+  }
+  for(let x=136;x>=-8;x-=8){
+   const wx=ox+x,center=roadCenter(wx,0),dy=center+Math.round((oy+64-center)/420)*420-oy;
+   g.lineTo(x,dy+width);
+  }
+  g.closePath();g.clip();layer(id,alpha);g.restore();
+ }
+ road(64,3,.60);road(42,1,.76);
+ return true;
+}
 function createChunk(cx,cy,area,quality){
- const tile=document.createElement("canvas");tile.width=tile.height=SIZE;
+ const tile=document.createElement("canvas");
+ // Real texture chunks use 2× texels on high; 1× fallback conserves memory.
+ const density=area===0&&forestArt.ground?.width&&quality!=="low"&&typeof artDensity==="number"&&artDensity>1.01?2:1;
+ tile.width=tile.height=SIZE*density;
  const g=tile.getContext("2d");g.imageSmoothingEnabled=false;
+ if(density>1)g.scale(density,density);
+ if(area===0&&forestPlate(g,cx,cy))return tile;
  const a=BIOMES[area]?area:0,P=BIOMES[a],ox=cx*SIZE,oy=cy*SIZE,q=quality==="low"?1:quality==="medium"?2:3;
  const r=(x,y,w,h,col)=>{if(w<=0||h<=0)return;g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),Math.max(1,Math.floor(w)),Math.max(1,Math.floor(h)));};
  const rnd=(i,s)=>seed(cx*327+i,cy*573+s,a+42);
@@ -188,13 +238,14 @@ function createChunk(cx,cy,area,quality){
  }
  return tile;
 }
+function terrainDensityKey(area,quality){return area===0&&forestArt.ground?.width&&quality!=="low"&&typeof artDensity==="number"&&artDensity>1.01?"2":"1";}
 function getChunk(x,y,area,quality,viewportNeed=0){
- const key=x+":"+y+":"+area+":"+quality;
+ const key=x+":"+y+":"+area+":"+quality+":"+terrainDensityKey(area,quality);
  if(cache.has(key)){const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit;}
  const tile=createChunk(x,y,area,quality);cache.set(key,tile);
  // Mobile retains 54–90 tiles; wide desktop viewports retain enough for a
  // whole frame, avoiding perpetual eviction of visible chunks.
- const limit=Math.max(quality==="low"?54:quality==="medium"?72:90,Math.min(230,viewportNeed+16));
+ const full=terrainDensityKey(area,quality)==="2";const limit=full?Math.max(28,Math.min(96,viewportNeed+10)):Math.max(quality==="low"?54:quality==="medium"?72:90,Math.min(230,viewportNeed+16));
  while(cache.size>limit)cache.delete(cache.keys().next().value);
  return tile;
 }
@@ -202,11 +253,11 @@ function drawTerrain(){
  const quality=window.gameSettings?.graphics||"high",area=typeof map==="number"?map:0;
  const left=Math.floor((p.x-W/2)/SIZE),right=Math.floor((p.x+W/2)/SIZE),top=Math.floor((p.y*.72-H/2)/SIZE),bottom=Math.floor((p.y*.72+H/2)/SIZE);
  const need=(right-left+1)*(bottom-top+1);
- c.save();c.imageSmoothingEnabled=false;
+ c.save();c.imageSmoothingEnabled=terrainDensityKey(area,quality)==="2";
  let cold=0;
  for(let x=left;x<=right;x++)for(let y=top;y<=bottom;y++){
-  if(!cache.has(x+":"+y+":"+area+":"+quality))cold++;
-  const tile=getChunk(x,y,area,quality,need);c.drawImage(tile,Math.round(W/2+x*SIZE-p.x),Math.round(H/2+y*SIZE-p.y*.72));
+  if(!cache.has(x+":"+y+":"+area+":"+quality+":"+terrainDensityKey(area,quality)))cold++;
+  const tile=getChunk(x,y,area,quality,need);c.drawImage(tile,Math.round(W/2+x*SIZE-p.x),Math.round(H/2+y*SIZE-p.y*.72),SIZE,SIZE);
  }
  c.restore();
  // Scroll-ahead atlas: one imminent tile every third frame. A moving
@@ -222,7 +273,7 @@ function drawTerrain(){
  if(dy>.025&&(bottom+1)*SIZE-(y+H/2)<82)for(let j=left;j<=right;j++)candidates.push([j,bottom+1]);
  else if(dy<-.025&&(y-H/2)-top*SIZE<82)for(let j=left;j<=right;j++)candidates.push([j,top-1]);
  if(candidates.length){
-  const wanted=candidates.find(([a,b])=>!cache.has(a+":"+b+":"+area+":"+quality));if(wanted)getChunk(wanted[0],wanted[1],area,quality,need);
+  const wanted=candidates.find(([a,b])=>!cache.has(a+":"+b+":"+area+":"+quality+":"+terrainDensityKey(area,quality)));if(wanted)getChunk(wanted[0],wanted[1],area,quality,need);
  }
 }
 window.drawTerrain=drawTerrain;

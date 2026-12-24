@@ -130,14 +130,14 @@ function glow(x,y,r,color){
 
  let quality=window.gameSettings?.graphics||"high";
 
- let maxLights=55;
+ let maxLights=Math.min(innerWidth,innerHeight)<600?24:40;
 
  if(quality==="low"){
-  maxLights=12;
+  maxLights=10;
  }
 
  if(quality==="medium"){
-  maxLights=28;
+  maxLights=Math.min(innerWidth,innerHeight)<600?18:28;
  }
 
  if(x+r<0||x-r>W||y+r<0||y-r>H)return;
@@ -324,6 +324,7 @@ glow(x+11,y-3,
  LocationVisuals.world();
 }
 
+let lightingTint=null;
 function lighting(){
 d.globalCompositeOperation="source-over";
 d.clearRect(0,0,W,H);
@@ -336,13 +337,19 @@ const dSmooth=d.imageSmoothingEnabled;d.imageSmoothingEnabled=true;
 for(const l of lights)LightAtlas.draw(d,l,true);
 d.imageSmoothingEnabled=dSmooth;
 
-c.drawImage(dark,0,0);
-c.globalCompositeOperation="lighter";
 const cSmooth=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
-for(const l of lights)LightAtlas.draw(c,l,false);
-c.imageSmoothingEnabled=cSmooth;
-
-c.globalCompositeOperation="source-over";
+c.drawImage(dark,0,0,W,H);
+// Composite coloured glows once at logical resolution. Rendering dozens
+// of translucent gradients into the high backing buffer is expensive on
+// high-density phone screens; this preserves coverage, edges and cap.
+if(!lightingTint)lightingTint=document.createElement("canvas");
+if(lightingTint.width!==W||lightingTint.height!==H){lightingTint.width=W;lightingTint.height=H;}
+const lc=lightingTint.getContext("2d");lc.globalCompositeOperation="source-over";lc.clearRect(0,0,W,H);
+lc.globalCompositeOperation="lighter";lc.imageSmoothingEnabled=true;
+for(const l of lights)LightAtlas.draw(lc,l,false);
+lc.globalCompositeOperation="source-over";
+c.globalCompositeOperation="lighter";c.drawImage(lightingTint,0,0,W,H);
+c.globalCompositeOperation="source-over";c.imageSmoothingEnabled=cSmooth;
 }
 
 // Weapon visuals: pure drawing. Event positions are copied and no visual
@@ -365,8 +372,8 @@ const WeaponVisuals=(()=>{
  function add(kind,x,y,angle,evo,stage,radius){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
-  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
-  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&kind!=="hammer"&&stage!=="cast")return;
+  const life=kind==="hammer"?(stage==="slam"?.88:stage==="shock"?.58:.19):["gust","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
@@ -380,10 +387,12 @@ const WeaponVisuals=(()=>{
   if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;if(v.evolution&&typeof DragonCompanion!=="undefined")return;}
   // Orbit blades are continually drawn; their contact uses the impact cue.
   if(v.kind==="blades")return;
+  if(v.kind==="hammer"){if(v.phase==="slam"||v.phase==="shock")add(v.kind,x,y,a,v.evolution,v.phase,v.radius);return;}
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0));
  });
  GameEvents.on("weapon:impact",v=>{
   if(!v)return;
+  if(v.kind==="hammer")return; // one world impact, not one hammer per enemy
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
@@ -397,7 +406,7 @@ const WeaponVisuals=(()=>{
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
-   if(window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
+   if(window.RealWeaponFX?.cue(c,e,x,y,t)||window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
    if(e.kind==="leinadWeb"&&e.stage==="cast"){
     // Spawn silk from the exact rear abdomen coordinates sent by combat.
     // The mesh expands only as far as the real projectiles have travelled;
@@ -766,6 +775,7 @@ function drawWeaponProjectile(b){
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
  const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
+ window.RealWeaponFX?.trail(c,b,x,y,kind,evo,anim);
  if(window.WeaponArtV2?.projectile(c,b,x,y,kind,evo,multi,anim))return;
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
@@ -851,7 +861,7 @@ function drawWeaponProjectile(b){
 
 function drawRunWeaponZones(){
  for(const z of weaponZones){const x=X(z.x),y=Y(z.y),r=z.radius;if(!weaponVisible(x,y,r+18))continue;c.save();
-  if(window.WeaponArtV2?.zone(c,x,y,z,anim)){c.restore();continue;}
+  if(window.RealWeaponFX?.zone(c,x,y,z,anim)||window.WeaponArtV2?.zone(c,x,y,z,anim)){c.restore();continue;}
   if(z.kind==="runeMine"){
    const col=z.evolution?"#f4ce81":"#82d9b1";c.globalAlpha=z.arm>0?.50:.82+.12*Math.sin(anim*6);
    weaponEllipse(x,y,r,r*.72,col,1.2);weaponEllipse(x,y,13,9,col,1.6);weaponPolygon(c,"#243a35",x,y-8,x+8,y,x,y+8,x-8,y);line(x-5,y,x+5,y,col,1.3);line(x,y-5,x,y+5,col,1.3);
@@ -904,6 +914,7 @@ function drawLightningEffect(f){
  const dx=x2-x,dy=y2-y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
  const segments=window.gameSettings?.graphics==="low"?4:7;
  const evo=!!(f.evolution??p.evoBolt);
+ if(window.RealWeaponFX?.lightning(c,x,y,x2,y2,f,evo,anim))return;
  if(window.WeaponArtV2){window.WeaponArtV2.lightning(c,x,y,x2,y2,f,evo,anim);return;}
  let px=x,py=y;
  for(let i=1;i<=segments;i++){
@@ -958,6 +969,7 @@ function drawBossSoul(s){
  c.restore();glow(x,cy,34,s.color);
 }
 function render(){
+ window.RealWeaponFX?.beginFrame();
 lights.length=0;
 
 glow(W/2,H/2-10,95,"#ffdda5");

@@ -22,7 +22,7 @@ function autoTarget(origin=p,used=[],range=p.range){
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
  const origin=options.origin||{x:p.x,y:p.y};
- GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,baseKind:options.baseKind});
+ GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,baseKind:options.baseKind,phase:options.phase});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 function shoot(e,fire=false){return HeroBuilds.basic(e,fire,shootNative);}
@@ -187,10 +187,10 @@ registerWeapon("dragon",{targetRequired:false,fire(){DragonCompanion.fire();}});
 let weaponZones=[];
 GameEvents.on("run:beforeStart",()=>{weaponZones.length=0;});
 function placeWeaponZone(zone){if(weaponZones.length>=16)weaponZones.shift();weaponZones.push(zone);}
-function zoneHit(kind,x,y,radius,damage,evolution=isWeaponEvolved(kind)){
+function zoneHit(kind,x,y,radius,damage,evolution=isWeaponEvolved(kind),phase){
  // Snapshot the targets; killing a shield caster or boss mustn't invalidate iteration.
  for(const e of enemies.slice())if(!e.dead&&Math.hypot(e.x-x,e.y-y)<=radius+(e.big?8:0))hit(e,damage,kind,{evolution});
- castCue(kind,null,false,{origin:{x,y},radius,angle:0,evolution});
+ castCue(kind,null,false,{origin:{x,y},radius,angle:0,evolution,phase});
 }
 function updateWeaponZones(dt){
  p.boneWard=Math.max(0,(p.boneWard||0)-dt);
@@ -204,10 +204,10 @@ function updateWeaponZones(dt){
     zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);continue;
    }
   }else if(z.kind==="hammer"&&z.arm<=0){
-   zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);
+   zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution,"slam");
    if(z.evolution){z.kind="hammerShock";z.arm=.20;z.life=.32;z.radius*=1.35;z.damage*=.52;}
    else continue;
-  }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true);continue;}
+  }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true,"shock");continue;}
   else if(z.kind==="funeralLantern"&&z.arm<=0&&z.pulses>0){
    const targets=enemies.filter(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius+(e.big?8:0));
    targets.sort((a,b)=>Math.hypot(a.x-z.x,a.y-z.y)-Math.hypot(b.x-z.x,b.y-z.y));
@@ -262,7 +262,7 @@ registerWeapon("hammer",{
  maxLevel:5,upgrade:{name:"Небесный молот",description:"Отмечает ближайшего врага; через 0,42 с тяжёлый удар поражает зону; уровень усиливает урон и радиус"},targetRequired:true,
  fire(target){const r=p.hammer,evo=isWeaponEvolved("hammer"),radius=weaponRadius((47+r*6)*(evo?1.14:1));
   placeWeaponZone({kind:"hammer",x:target.x,y:target.y,arm:.42,life:.65,damage:p.damage*(1.13+r*.20),radius,evolution:evo});
-  p.hammerCD=Math.max(2.5,4.35-r*.23);castCue("hammer",target,false,{origin:{x:target.x,y:target.y},radius,evolution:evo});
+  p.hammerCD=Math.max(2.5,4.35-r*.23);castCue("hammer",target,false,{origin:{x:target.x,y:target.y},radius,evolution:evo,phase:"windup"});
  }
 });
 function vortexPulse(x,y,radius,damage,force,evo){

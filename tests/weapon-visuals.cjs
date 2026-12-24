@@ -94,3 +94,22 @@ app.run('GameEvents.emit("weapon:cast",{kind:"gust",origin:{x:0,y:0},radius:90,a
 assert(app.run('WeaponVisuals.active>0'));
 app.run('start()');assert.equal(app.run('WeaponVisuals.active'),0);
 console.log("PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, six-stage 12–44px dragon 72-frame cache and breath cue, bounded effects and zero gameplay mutation");
+// Hammer fidelity: single head-first falling model, one area impact for a crowd,
+// then the independent evolved wave. No per-target duplicate hammer render.
+app.run('start();anim=1;gameSettings.particles=true;gameSettings.graphics="high";p.hammer=5;p.giantRank=3;evolveRunWeapon("hammer");enemies=[];for(let i=0;i<4;i++){spawn();Object.assign(enemies.at(-1),{x:50+i,y:30,hp:5000,max:5000,armor:0,speed:0,damage:0});}weaponDefinitions.get("hammer").fire(enemies[0]);');
+assert.equal(app.run('WeaponVisuals.active'),0,'windup zone draws just one hammer, no duplicate cast model');
+const initial=app.capture(()=>app.run('drawRunWeaponZones()'));
+app.run('updateWeaponZones(.32);anim+=.32');
+const near=app.capture(()=>app.run('drawRunWeaponZones()'));
+assert.notEqual(initial,near,'head accelerating toward fixed ground');
+assert.equal(app.run('enemies.every(e=>e.hp===5000)'),true);
+app.run('updateWeaponZones(.11);anim+=.11');
+assert.equal(app.run('WeaponVisuals.active'),1,'one world slam event, even with four enemies');
+assert.equal(app.run('weaponZones[0].kind'),'hammerShock');
+assert.equal(app.run('enemies.every(e=>e.hp<5000)'),true);
+const slam=app.capture(()=>app.run('WeaponVisuals.draw()'));
+app.run('updateWeaponZones(.21);anim+=.21');
+assert.equal(app.run('WeaponVisuals.active'),2,'second evolved wave has independent phase');
+const wave=app.capture(()=>app.run('WeaponVisuals.draw()'));
+assert.notEqual(slam,wave);assert.equal(app.run('weaponZones.length'),0);
+console.log("PASS hammer real 0.42s windup, accelerated downward head, single area slam and distinct evolved shock, correct damage timing and no duplicate per-target visuals");

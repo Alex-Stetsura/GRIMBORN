@@ -317,19 +317,55 @@ const BossArtV2=(()=>{
  }
  function sizeFor(e){const key=pickKey(e),phase=e.phase||1;return e.finalGuardian?key==="forest"?125:key==="abyss"||key==="cathedral"?137:116:e.morbiusBoss?phase===3?110:92:e.type===12?75:e.trialJudge?107:e.miniBoss?92:e.type>=21?106:96;}
  function labelHeight(e){return pickKey(e)?Math.ceil(sizeFor(e)*106/SIZE)+8:0;}
+ // Genuine high-detail painted atlas. Six independently illustrated poses each;
+ // predecoded once, one drawImage per boss. Network/image failure keeps the
+ // previous complete directional models usable. Gameplay/telegraphs untouched.
+ const painted=Object.create(null),paintedFiles={"forest":"forest","0":"marshal"},TILE=192;
+ if(typeof Image!=="undefined")for(const [id,file] of Object.entries(paintedFiles)){
+  const im=new Image();im.decoding="async";im.src="assets/bosses/"+file+".webp";painted[id]=im;
+ }
+ function paintedReady(key){const im=painted[String(key)];return !!(im&&im.complete&&im.naturalWidth===TILE*6&&im.naturalHeight===TILE);}
+ function paintedPose(q,dead=false){
+  if(dead)return 5;
+  if(q.dir===2)return 2;
+  if(q.action===1)return 3;
+  if(q.action===2)return 4;
+  return q.dir===1||q.dir===3?1:0;
+ }
+ function drawPainted(key,e,q,x,y,size,dead=false){
+  if(!paintedReady(key))return false;
+  const tile=paintedPose(q,dead),flip=q.dir===3,phase=e.phase||1,walking=!q.action&&!dead;
+  // Anchor at the old ground point. A small visual gait and breathing motion
+  // never alters attack radii, collider, enemy position or camera transform.
+  const n=walking?gait[q.frame||0]:0;
+  const charge=q.action===1?Math.max(0,Math.min(1,1-(e.warn||0)/(e.warnMax||1))):0;
+  const strike=q.action===2?Math.max(0,Math.min(1,(e.specialElapsed||0)/(e.specialDuration||.45))):0;
+  const pulse=q.action===2?Math.exp(-strike*5):0,lean=dead?0:q.action===1?-.02-charge*.04:q.action===2?.07*pulse:n*.006;
+  const breath=walking?Math.sin(anim*3)*.008:0,bob=dead?0:Math.abs(n)*.24+charge*.9+pulse*1.6;
+  c.save();c.translate(x,y-bob);c.scale((flip?-1:1)*(1+pulse*.035),1+breath+charge*.023-pulse*.025);c.rotate(lean);
+  c.imageSmoothingEnabled=true;if("imageSmoothingQuality" in c)c.imageSmoothingQuality="high";
+  c.drawImage(painted[key],tile*TILE,0,TILE,TILE,-size*.5,-size*182/TILE,size,size);
+  c.restore();
+  // Phase readability remains on existing HUD. Restrained embers distinguish
+  // the more dangerous body state without inventing misleading hit geometry.
+  if(!dead&&phase>1){c.save();c.globalAlpha*=phase===3?.65:.35;c.fillStyle=key==="forest"?"#c5aa6e":"#c88a5f";
+   for(let j=0;j<(phase===3?5:3);j++){const a=j*2.399+anim*.45;const xx=x+Math.sin(a)*size*.19,yy=y-size*(.38+j*.048)-Math.sin(anim*3+j)*2;c.fillRect(xx,yy,1.3,1.3);}c.restore();}
+  return true;
+ }
  function draw(e,x,y){
-  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),v=sprite(key,phase,q.dir,globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.action,!!e.armDetached);
+  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key);
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
-  c.globalAlpha=e.hit>0?a*.77:a;const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
+  c.globalAlpha=e.hit>0?a*.77:a;if(drawPainted(key,e,q,x,y,size)){c.restore();return true;}const v=sprite(key,phase,q.dir,globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.action,!!e.armDetached);const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
   return true;
  }
  function death(s,t,x,y){
   const key=pickKey(s);if(!key)return false;
-  const kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=s.finalGuardian?112:87;
+  const kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),size=s.finalGuardian?112:87;
   c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);
-  if(t<.86){c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.imageSmoothingEnabled=false;c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
+  if(t<.86&&paintedReady(key)){drawPainted(key,s,{dir:0,frame:0,action:0},0,Math.min(3,t*4),size,true);}
+  else if(t<.86){const v=sprite(key,s.phase||1,0,0,0,!!s.armDetached);c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.imageSmoothingEnabled=false;c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,paintedReady,paintedPose,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
 })();

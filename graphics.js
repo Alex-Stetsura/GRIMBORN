@@ -1734,7 +1734,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
  if(!active&&(d.end<0||after>.14))return false;
  const age=Math.max(0,anim-d.born),f=Math.floor(age*36)%6,dir=d.direction;
  const recovery=active?0:Math.min(1,after/.14);
- c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=false;
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=(d.kind===0||d.kind===2)&&artDensity>1;
  const color=dashPalette[d.kind]||dashPalette[0];
  if(d.kind===3){
   // The hero really becomes a large bat for every frame of actual burst;
@@ -1816,7 +1816,7 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=false;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&(hero===0||hero===2)&&artDensity>1;
  const displayed=type===-1?(hero===8?41:36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
  c.restore();}
@@ -2021,6 +2021,15 @@ function drawWorldOverlay(){
    // Tiny ground details remain walkable and cannot be mistaken for barriers.
    if(["deadwood","ashTree","arch","pillar","statue","obsidian","spikes","tomb"].includes(kind))continue;
    if(LocationGeometry.blocked(map,wx,wy,5))continue;
+   const photo=b===0?window.ForestBitmapArt?.props:null;
+   if(photo?.width){
+    // Ground scraps and half-sunken slabs only; upright scenery is collidable
+    // and is drawn by the environment module.
+    if(kind!=="stone"&&kind!=="grave"&&kind!=="roots")continue;
+    const size=kind==="grave"?30:kind==="roots"?23:22,id=kind==="grave"?5:kind==="roots"?2:3;
+    c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.84;
+    c.drawImage(photo,id%3*256,Math.floor(id/3)*256,256,256,Math.round(x-size/2),Math.round(y-size+3),size,size);c.restore();continue;
+   }
    const asset=decorSprite(kind,variant);
    c.save();c.globalAlpha=.73;
    const size=kind==="fern"||kind==="stone"||kind==="rubble"||kind==="cinders"?24:29;

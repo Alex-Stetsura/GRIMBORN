@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict"),path=require("node:path"),fs=require("node:fs");
+const root=path.resolve(__dirname,".."),h=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0],load=new Function("require","__dirname",h+";return load")(require,__dirname);
+const a=load(root,[390,844]),r=a.run;
+assert.equal(r("W"),195);assert.equal(r("H"),422);
+assert.equal(r("canvas.width"),390);assert.equal(r("canvas.height"),844);
+r("start()");const initial=r("JSON.stringify({p,enemies,W,H})");
+r("sampleArtDensity(30);sampleArtDensity(30)");assert.equal(r("artDensity"),1.5);
+r("sampleArtDensity(30);sampleArtDensity(30)");assert.equal(r("artDensity"),1);
+r("for(let i=0;i<8;i++)sampleArtDensity(60)");assert.equal(r("artDensity"),1.5);
+r("for(let i=0;i<8;i++)sampleArtDensity(60)");assert.equal(r("artDensity"),2);
+assert.equal(r("JSON.stringify({p,enemies,W,H})"),initial);
+r("gameSettings.graphics='low';resetArtDensity()");assert.equal(r("canvas.width"),195);
+r("gameSettings.graphics='medium';resetArtDensity()");assert.equal(r("canvas.width"),293);
+assert.equal(r("dark.width"),195);assert.equal(r("dark.height"),422);
+console.log("PASS art density 2×/1.5×/1×, two low samples down and eight healthy up, logical viewport/p/enemies unchanged, original low-res light buffer");

@@ -6,14 +6,30 @@ const dark=document.createElement("canvas");
 const d=dark.getContext("2d");
 
 let W,H;
-
+// Logical view and input coordinates never change when visual density changes.
+// Only main canvas is sharper; darkness and terrain caches retain logical size.
+let artDensity=1,artLowSamples=0,artHighSamples=0;
+function desiredArtDensity(){const q=window.gameSettings?.graphics;return q==="high"?2:q==="medium"?1.5:1;}
+function applyArtDensity(next){
+ const cap=Math.sqrt(700000/Math.max(1,W*H));artDensity=Math.max(1,Math.min(next,cap));
+ const bw=Math.ceil(W*artDensity),bh=Math.ceil(H*artDensity);
+ if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
+ c.setTransform?.(bw/W,0,0,bh/H,0,0);c.imageSmoothingEnabled=artDensity!==1;
+ if(canvas.style)canvas.style.imageRendering=artDensity>1?"auto":"pixelated";
+}
+function resetArtDensity(){artLowSamples=artHighSamples=0;applyArtDensity(desiredArtDensity());}
+function sampleArtDensity(fps){
+ if(state!=="play"||window.CampaignCoop?.active)return;
+ if(fps<42){artLowSamples++;artHighSamples=0;}
+ else if(fps>=55){artHighSamples++;artLowSamples=0;}
+ else {artLowSamples=artHighSamples=0;}
+ if(artLowSamples>=2&&artDensity>1.01){applyArtDensity(artDensity>1.51?1.5:1);artLowSamples=0;}
+ if(artHighSamples>=8&&artDensity+.05<desiredArtDensity()){applyArtDensity(Math.min(desiredArtDensity(),artDensity+.5));artHighSamples=0;}
+}
 function resize(){
-let s=Math.min(innerWidth,innerHeight)<600?2:3;
-W=Math.ceil(innerWidth/s);
-H=Math.ceil(innerHeight/s);
-canvas.width=dark.width=W;
-canvas.height=dark.height=H;
-c.imageSmoothingEnabled=false;
+ let s=Math.min(innerWidth,innerHeight)<600?2:3;
+ W=Math.ceil(innerWidth/s);H=Math.ceil(innerHeight/s);
+ dark.width=W;dark.height=H;resetArtDensity();
 }
 resize();
 addEventListener("resize",resize);

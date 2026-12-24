@@ -263,6 +263,99 @@ function fragments(c,x,y,p,t,seed,style="steel",e=false,n=8){
  }
 }
 function drawRelic(c,kind,x,y,size,e,a=0){const sprite=atlas("gear:"+kind+":"+e,q=>gear(q,kind,e));c.save();c.translate(x,y);c.rotate(a);c.imageSmoothingEnabled=true;c.drawImage(sprite,-size/2,-size/2,size,size);c.restore();}
+// Heavy impact: visual timing follows actual weapon zone arm/discharge.
+let realHammer=null,realSlam=null;
+if(typeof root.Image==="function"){realHammer=new root.Image();realHammer.src="assets/real-art/heavenly-hammer.webp";realSlam=new root.Image();realSlam.src="assets/real-art/hammer-slam.webp";}
+function hammerSprite(c,x,y,size,e,angle){
+ c.save();c.translate(x,y);c.rotate(angle);c.imageSmoothingEnabled=true;
+ if(realHammer?.complete&&realHammer.naturalWidth>0){
+  const w=size*realHammer.naturalWidth/realHammer.naturalHeight;
+  c.drawImage(realHammer,-w/2,-size/2,w,size);
+ }else{
+  const sprite=atlas("gear:hammer:"+e,q=>gear(q,"hammer",e));
+  c.drawImage(sprite,-size/2,-size/2,size,size);
+ }
+ c.restore();
+}
+function dustDisc(c,x,y,rx,ry,alpha,hot=false){
+ c.save();c.globalAlpha*=alpha;c.translate(x,y);c.scale(1,ry/Math.max(1,rx));
+ const g=c.createRadialGradient(0,0,0,0,0,Math.max(1,rx));
+ g.addColorStop(0,hot?"rgba(255,215,155,.90)":"rgba(161,136,104,.45)");
+ g.addColorStop(.38,hot?"rgba(209,132,73,.55)":"rgba(125,110,94,.32)");
+ g.addColorStop(1,"rgba(51,40,33,0)");oval(c,0,0,rx,rx,g);c.restore();
+}
+function hammerWindup(c,x,y,r,z){
+ const e=!!z.evolution,shock=z.kind==="hammerShock";
+ const u=1-clamp(z.arm/(shock?.20:.42),0,1);
+ c.save();
+ // shadow tells the exact landing point; no second model attached to target.
+ c.globalAlpha=.16+.18*u;
+ dustDisc(c,x,y,r,r*.72,.45,false);
+ for(let i=0;i<8;i++){const a=i*TAU/8;c.beginPath();c.ellipse(x,y,r,r*.72,0,a,a+.43);c.lineWidth=.85;c.strokeStyle=e?"#c3a778":"#9d8269";c.stroke();}
+ if(shock){c.globalAlpha=.24+.36*u;oval(c,x,y,r*(.5+.45*u),r*(.5+.45*u)*.72,"#dfb67c",true,2);c.restore();return;}
+ const size=e?78:62,height=(e?182:145)*(1-u*u),tilt=Math.PI+.29*(1-u)*Math.sin(u*2.7+.3);
+ c.globalAlpha=.30+.42*u;oval(c,x,y,13+14*u,5+5*u,"#181514");
+ // Head moves downward in accelerating time; tapered wake implies weight,
+ // never a static hammer hovering above the marked monster.
+ if(u>.16){
+  const trail=10+40*u*u;
+  c.globalAlpha=.24;
+  poly(c,[x-9,y-height-trail,x+8,y-height-trail*.75,x+11,y-height+3,x-12,y-height+3],"#b1aa97");
+  c.globalAlpha=.12;poly(c,[x-19,y-height-trail*.85,x+17,y-height-trail*.85,x+13,y-height+1,x-13,y-height+1],"#d8cbb1");
+ }
+ c.globalAlpha=.88+.12*u;
+ hammerSprite(c,x,y-height-size*.30,size,e,tilt);
+ c.restore();
+}
+function hammerImpact(c,e,x,y,t){
+ const r=e.radius||55,shock=e.stage==="shock",evo=e.evo;
+ const q=quality(),painted=realSlam?.complete&&realSlam.naturalWidth===512,n=q===0?4:q===1?8:12;
+ const pulse=Math.min(1,t*(shock?1.8:1.55)),rr=r*Math.max(.06,pulse);
+ c.save();
+ // soft, fast core flash; dust travels outward and fades, not a static ring.
+ if(!shock&&t<.22)dustDisc(c,x,y,r*(.33+.65*t/.22),r*.48,Math.pow(1-t/.22,2),true);
+ dustDisc(c,x,y,rr*1.03,Math.max(1,rr*.6),.42*(1-t),false);
+ // irregular ground fracture has several branching edges and a hot lip.
+ if(!shock){
+  c.globalAlpha*=Math.max(0,1-t*.7)*(painted?.54:1);
+  for(let i=0;i<(q===0?4:8);i++){
+   const a=i*TAU/(q===0?4:8)+.24*Math.sin(i*17),d=r*(.45+.53*Math.abs(Math.sin(i*1.9+1)))*Math.min(1,.17+t*4);
+   const p=[x,y,x+Math.cos(a+.13)*d*.36,y+Math.sin(a+.13)*d*.26,x+Math.cos(a-.10)*d*.67,y+Math.sin(a-.10)*d*.48,x+Math.cos(a)*d,y+Math.sin(a)*d*.72];
+   line(c,p,"#231b17",painted?1.6:3.3);line(c,p,"#a48059",painted?.35:.7);
+   const j=4;line(c,[p[j],p[j+1],p[j]+Math.cos(a+.7)*d*.23,p[j+1]+Math.sin(a+.7)*d*.16],"#79664f",.9);
+  }
+  // briefly visible embedded hammer head, immediately dissolving after slam.
+  if(t<.19){c.save();c.globalAlpha*=1-t/.19;hammerSprite(c,x,y-(evo?78:62)*.30,evo?78:62,evo,Math.PI);c.restore();}
+ }
+ // Four genuine, independently illustrated impact stages; crossfade avoids
+ // wooden snap and keeps the centre readable. Scale by actual zone radius.
+ if(painted){
+  const pos=shock?1+2*t:Math.min(3,t*3.65),i=Math.floor(pos),mix=pos-i;
+  const size=r*(shock?1.82+ .36*t:1.55+.67*Math.min(1,t*3));
+  const frame=(f,a)=>{if(a<=.01)return;c.save();c.globalAlpha*=a;c.imageSmoothingEnabled=true;
+   c.drawImage(realSlam,(f%2)*256,Math.floor(f/2)*256,256,256,x-size/2,y-size*.43,size,size*.84);c.restore();};
+  c.save();c.globalAlpha*=shock?.82:1;frame(i,1-mix);frame(Math.min(3,i+1),mix);c.restore();
+ }
+ // Broken secondary pressure front on evolved strike or asset fallback.
+ c.save();c.globalAlpha*=Math.max(0,1-t*.85)*(painted?(shock?.46:.12):1);
+ for(let i=0;i<(q===0?5:12);i++){
+  const a=i*TAU/(q===0?5:12)+.045*Math.sin(i*6);
+  c.beginPath();c.ellipse(x,y,Math.max(1,rr),Math.max(1,rr*.72),0,a,a+.26+.13*Math.sin(i*8));c.strokeStyle=evo?"#f5d6a5":"#d7ad80";c.lineWidth=(shock?3.7:2.9)*(1-t)+.4;c.stroke();
+  c.beginPath();c.ellipse(x,y,Math.max(1,rr*.87),Math.max(1,rr*.62),0,a+.13,a+.36);c.strokeStyle="#8b6a48";c.lineWidth=1.2;c.stroke();
+ }
+ c.restore();
+ // ballistic shards accelerate outward, lift and fall. Capped deterministic count.
+ if(root.gameSettings?.particles!==false)for(let i=0;i<n;i++){
+  const a=i*2.39996323+Math.sin(i*9.7)*.28,d=r*(.24+.73*((i%5+1)/6))*Math.min(1,t*1.75);
+  const sx=x+Math.cos(a)*d,sy=y+Math.sin(a)*d*.72;
+  const h=(8+(i%4)*6)*4*t*(1-t),s=(2+(i%5)*.62)*(1-.30*t),ang=a+t*(i%2?7:-5);
+  c.save();c.translate(sx,sy-h);c.rotate(ang);
+  poly(c,[-s*.9,-s*.4,s*.25,-s*.9,s*.95,s*.2,s*.3,s,-s*.65,s*.55],"#776657","#302a23",.6);
+  line(c,[-s*.9,-s*.4,s*.25,-s*.9,s*.95,s*.2],"#baaa8e",.6);c.restore();
+  if(q>0&&i%3===0){c.save();c.globalAlpha*=.35*(1-t);line(c,[sx-5*Math.cos(a),sy-h-6,sx,sy-h],evo?"#f4cb90":"#d5a072",1.3);c.restore();}
+ }
+ c.restore();
+}
 function slash(c,x,y,a,r,p,t,count=1){
  c.save();c.translate(x,y);c.scale(1,.72);c.rotate(a);for(let i=0;i<count;i++){
  const rad=r*(.72+.28*t)-i*4,b=-.9+t*.20+i*.1,angle=1.0+t*.15;
@@ -287,11 +380,12 @@ function cue(c,e,x,y,t){
  if(kind==="melee"||kind==="blades"){
   slash(c,x,y-8,a,cast?29:19,p,t,e.evo?2:1);if(!cast)fragments(c,x,y-8,p,t,2,"steel");return true;
  }
+ if(kind==="hammer"){if(e.stage==="slam"||e.stage==="shock")hammerImpact(c,e,x,y,t);return true;}
  if(areaKinds.has(kind)){
   if(kind==="vortex"){const rr=r*(1-.5*t);oval(c,x,y,rr*.28,rr*.19,p[0]);for(let i=0;i<4;i++){const a0=a+i*PI/2+t*3;c.beginPath();c.ellipse(x,y,rr,rr*.72,0,a0,a0+.82);c.strokeStyle=p[i%2+1];c.lineWidth=e.evo?3.2:1.8;c.stroke();c.beginPath();c.ellipse(x,y,rr*.70,rr*.5,0,a0+.25,a0+.90);c.strokeStyle=p[2];c.lineWidth=1;c.stroke();}return true;}
   if(kind==="funeralLantern"){groundedRing(c,x,y,r,P.brass,t,"runes",e.evo);fragments(c,x,y,P.flame,t,a,"ember",e.evo);return true;}
   groundedRing(c,x,y,r,p,t,kind==="runeMine"||kind==="dawnWard"||kind==="boneShield"?"runes":"ripple",e.evo);
-  if(kind==="hammer"){if(cast)drawRelic(c,"hammer",x,y-11-28*(1-t),32,e.evo);if(!cast){for(let i=0;i<6;i++){const u=i*TAU/6+t*.1,rr=r*t;line(c,[x,y,x+Math.cos(u)*rr*.48,y+Math.sin(u)*rr*.36,x+Math.cos(u+.14)*rr*.7,y+Math.sin(u+.14)*rr*.5],p[1],1.45);}fragments(c,x,y,p,t,a,"steel");}}
+
   if(kind==="boneShield")for(let i=0;i<4;i++){const u=i*PI/2+a;drawRelic(c,"bone",x+Math.cos(u)*r*t,y+Math.sin(u)*r*t*.72-3,15,e.evo);}
   if(kind==="gust"||kind==="chapaEcho")for(let i=0;i<6;i++){const u=i*PI/3+t*.3,rr=r*(.42+.58*t);line(c,[x+Math.cos(u)*(rr-7),y+Math.sin(u)*(rr-7)*.72,x+Math.cos(u)*rr,y+Math.sin(u)*rr*.72],p[2],1);}
   return true;
@@ -328,7 +422,7 @@ function pool(c,x,y,r,e,t,life){
 }
 function zone(c,x,y,z,t){const r=z.radius,e=!!z.evolution,k=z.kind,p=material(k,e);
  if(k==="vortexEcho"){groundedRing(c,x,y,r,P.void,1,"ripple",true);return true;}
- if(k==="hammer"||k==="hammerShock"){const progress=1-clamp(z.arm/.42,0,1);groundedRing(c,x,y,r,p,1,"ripple",e);if(k==="hammer")drawRelic(c,"hammer",x,y-10-35*(1-progress),42,e);return true;}
+ if(k==="hammer"||k==="hammerShock"){hammerWindup(c,x,y,r,z);return true;}
  if(k==="runeMine"){groundedRing(c,x,y,r,P.poison,1,"runes",e);drawRelic(c,"mine",x,y-2,27,e,t*.15);return true;}
  if(k==="funeralLantern"){groundedRing(c,x,y,r,P.brass,1,"runes",e);drawRelic(c,"lantern",x,y-16,38,e);return true;}
  return false;
