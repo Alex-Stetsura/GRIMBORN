@@ -77,18 +77,45 @@
   onReady:ready=>{
    controls.forEach(b=>b.disabled=!ready);
    if(!ready){keys.clear();pointers.clear();world=A.makeWorld();}
-   else{$("step").hidden=true;$("arenaInfo").textContent="Сеть подключена. Вы управляете "+(activeRole==="host"?"Стражем (ближний бой).":"Заклинателем (дальний бой).");}
+   else{$("step").hidden=true;$("output").hidden=true;$("arenaInfo").textContent="Сеть подключена. Вы управляете "+(activeRole==="host"?"Стражем (ближний бой).":"Заклинателем (дальний бой).");}
    if(!ready)$("arenaInfo").textContent="Соединитесь с напарником или начните локальную тренировку.";
    render();
   },
   onSnapshot:snapshot=>{world=snapshot;render();}
  });
- function setBusy(v){busy=v;host.disabled=v||!!activeRole;join.disabled=v||!!activeRole;practice.disabled=v||!!activeRole;accept.disabled=v||!incoming.value.trim();}
+ function setBusy(v){busy=v;$("paste").disabled=v;host.disabled=v||!!activeRole;join.disabled=v||!!activeRole;practice.disabled=v||!!activeRole;accept.disabled=v||!incoming.value.trim();}
  function resetForm(){
   uiEpoch++;activeRole=null;busy=false;clearInterval(practiceTimer);practiceTimer=null;practiceInput={x:0,y:0};client.close();incoming.value=outgoing.value="";$("copyInfo").textContent="";
   $("step").hidden=$("output").hidden=true;$("leave").disabled=true;setBusy(false);render();
  }
- function showOutput(code,label){$("outgoingLabel").textContent=label;outgoing.value=code;$("output").hidden=false;}
+ function inviteLink(code){
+  const u=new URL(window.location.href);u.hash="join="+encodeURIComponent(code);return u.href;
+ }
+ function showOutput(code,label){
+  $("outgoingLabel").textContent=label;outgoing.value=code;$("output").hidden=false;
+  $("copy").textContent=activeRole==="host"?"Скопировать ссылку":"Скопировать ответ";
+  $("share").textContent=activeRole==="host"?"Отправить приглашение":"Отправить ответ";
+  $("copyInfo").textContent=activeRole==="host"?"Отправьте ссылку другу. Он сможет открыть комнату без ручного ввода приглашения.":"Скопируйте или отправьте ответ хосту. У вас 15 минут; не закрывайте страницу.";
+ }
+ function codeFromInput(value){
+  const raw=value.trim();
+  if(raw.startsWith("GB1."))return raw;
+  try{
+   const u=new URL(raw);
+   const v=new URLSearchParams(u.hash.slice(1)).get("join");
+   if(v&&v.startsWith("GB1.")&&v.length<=GrimbornCoop.MAX_CODE)return v;
+  }catch{}
+  return raw;
+ }
+ function importInvite(){
+  const raw=new URLSearchParams(window.location.hash.slice(1)).get("join");
+  if(!raw||!raw.startsWith("GB1.")||raw.length>GrimbornCoop.MAX_CODE)return;
+  // Do not store or navigate with the code: strip the local fragment after reading it.
+  try{window.history.replaceState(null,"",window.location.pathname+window.location.search);}catch{}
+  startJoin();incoming.value=raw;setBusy(false);
+  $("status").textContent="Приглашение получено. Нажмите «Создать ответ» и отправьте его хосту.";
+  $("step")?.scrollIntoView?.({behavior:"auto",block:"center"});
+ }
  async function startHost(){
   if(busy||activeRole)return;
   const epoch=++uiEpoch;activeRole="host";
@@ -99,6 +126,7 @@
    activeRole="host";$("leave").disabled=false;
    showOutput(code,"1. Отправьте приглашение гостю");
    $("step").hidden=false;$("incomingLabel").textContent="2. Вставьте ответ гостя";accept.textContent="Подключить гостя";
+   $("output")?.scrollIntoView?.({behavior:"auto",block:"nearest"});
   }catch(error){if(epoch===uiEpoch){activeRole=null;$("status").textContent=error.message||"Не удалось создать комнату.";}}
   finally{if(epoch===uiEpoch)setBusy(false);}
  }
@@ -106,11 +134,11 @@
   if(busy||activeRole)return;
   activeRole="guest";uiEpoch++;$("step").hidden=false;$("leave").disabled=false;
   $("incomingLabel").textContent="1. Вставьте приглашение хоста";accept.textContent="Создать ответ";
-  $("status").textContent="Вставьте приглашение от хоста.";setBusy(false);
+  $("status").textContent="Вставьте код или ссылку-приглашение от хоста.";setBusy(false);
  }
  async function submit(){
   if(busy||!incoming.value.trim()||!activeRole)return;
-  const epoch=uiEpoch,role=activeRole,value=incoming.value;
+  const epoch=uiEpoch,role=activeRole,value=codeFromInput(incoming.value);
   setBusy(true);
   try{
    if(role==="host"){await client.accept(value);if(epoch===uiEpoch)$("step").hidden=true;}
@@ -132,11 +160,40 @@
   },1000/A.TICK_HZ);
  }
  host.addEventListener("click",startHost);join.addEventListener("click",startJoin);practice.addEventListener("click",startPractice);accept.addEventListener("click",submit);incoming.addEventListener("input",()=>setBusy(busy));$("leave").addEventListener("click",resetForm);
- $("copy").addEventListener("click",async()=>{
-  let copied=false;
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(outgoing.value);copied=true;}}catch{}
-  if(!copied){outgoing.focus();outgoing.select();outgoing.setSelectionRange(0,outgoing.value.length);try{copied=document.execCommand("copy");}catch{}}
-  $("copyInfo").textContent=copied?"Код скопирован.":"Код выделен. Скопируйте его вручную.";
+ function outgoingText(){return activeRole==="host"?inviteLink(codeFromInput(outgoing.value)):outgoing.value;}
+ async function copyOutgoing(){
+  if(!outgoing.value)return false;
+  const value=outgoingText();let copied=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true;}}catch{}
+  if(!copied){
+   // Keep the text visible for long-press copy even if the browser blocks clipboard access.
+   outgoing.value=value;outgoing.focus();outgoing.select();outgoing.setSelectionRange(0,outgoing.value.length);
+   try{copied=document.execCommand("copy");}catch{}
+  }
+  $("copyInfo").textContent=copied?(activeRole==="host"?"Ссылка скопирована. Отправьте её другу.":"Ответ скопирован. Передайте его хосту."):"Текст выделен. Скопируйте его вручную.";
+  return copied;
+ }
+ $("copy").addEventListener("click",copyOutgoing);
+ $("share").addEventListener("click",async()=>{
+  if(!outgoing.value)return;
+  try{
+   if(navigator.share){
+    const value=outgoingText();
+    await navigator.share(activeRole==="host"?{title:"GRIMBORN · Приглашение",url:value}:{title:"GRIMBORN · Ответ",text:value});
+    $("copyInfo").textContent="Передайте код только своему напарнику.";return;
+   }
+  }catch(e){if(e?.name==="AbortError")return;}
+  await copyOutgoing();
+ });
+ $("paste").addEventListener("click",async()=>{
+  if(busy)return;
+  try{
+   if(!navigator.clipboard?.readText)throw Error();
+   const value=await navigator.clipboard.readText();if(!value.trim())throw Error();
+   incoming.value=codeFromInput(value).slice(0,GrimbornCoop.MAX_CODE+100);setBusy(false);
+  }catch{
+   incoming.focus();$("status").textContent="Нажмите и удерживайте поле, затем выберите «Вставить».";
+  }
  });
  const mapping={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};
  function updateInput(){
@@ -163,4 +220,5 @@
  window.addEventListener("blur",resetInput);document.addEventListener("visibilitychange",()=>{if(document.hidden)resetInput();});
  window.addEventListener("pagehide",()=>{clearInterval(practiceTimer);practiceTimer=null;client.close();});
  render();
+ importInvite();
 })();

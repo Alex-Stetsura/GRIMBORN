@@ -15,7 +15,7 @@ function runRegenAvailable(player=p){return level===0?player.regen<2.5:(player.r
 function buyRunRegen(player=p){if(!runRegenAvailable(player))return false;player.runRegenRank=(player.runRegenRank||0)+1;player.regen+=sustainProfile().regenAdd;return true;}
 function runSpeedAvailable(player=p){return player.speed<150&&(level===0||(player.runSpeedRank||0)<sustainProfile().speedRanks);}
 function buyRunSpeed(player=p){if(!runSpeedAvailable(player))return false;player.runSpeedRank=(player.runSpeedRank||0)+1;player.speed*=1+sustainProfile().speedAdd;return true;}
-function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);return Math.max(1.2,(player.classDashCD??3)+rule.dashPenalty-(player.shadowStep||0)*rule.dashRank);}
+function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);return CursedVows.dash(Math.max(1.2,(player.classDashCD??3)+rule.dashPenalty-(player.shadowStep||0)*rule.dashRank),player);}
 function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier],rule=sustainProfile(tier);return Math.max(0,(bp.leechBase+Math.min(bp.leechMax,player.leech*bp.leechFactor))*rule.leechBaseScale+(player.classLeechRecovery||0));}
 
 function start(options={}){
@@ -56,7 +56,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
 ChapterMastery.apply(p,hero,map);
-initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);
+initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();EliteEnemies.reset();
 soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
@@ -89,7 +89,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 
 n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source);
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
-n=HeroBuilds.incoming(n);
+n=CursedVows.incoming(HeroBuilds.incoming(n));
 const hpBeforeDamage=Math.max(0,p.hp);
 if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
 p.hp-=n*(1-p.armor);
@@ -144,7 +144,7 @@ dy=p.dy*4;
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
-const webFactor=caveSlowFactor()*nightSlowFactor();
+const webFactor=caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
 LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.

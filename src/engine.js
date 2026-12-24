@@ -56,7 +56,7 @@ g.y+=(p.y-g.y)*f;
 }
 
 if(n<11){
-p.xp+=g.value*bp.xpScale*(1+p.xpBonus)*encounterModifier("xp");
+p.xp+=CursedVows.gemXP(g.value*bp.xpScale*(1+p.xpBonus)*encounterModifier("xp"));
 g.used=true;
 }
 }

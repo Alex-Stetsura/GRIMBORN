@@ -1,4 +1,5 @@
 const assert=require("node:assert/strict"),C=require("../src/coop-transport.js"),A=require("../src/coop-arena.js");
+assert.equal(C.CONNECT_TIMEOUT_MS,90000);assert.equal(C.REPLY_TIMEOUT_MS,900000);
 const sid="0123456789abcdef0123456789abcdef",other="1123456789abcdef0123456789abcdef";
 const sdp=["v=0","o=- 12345 2 IN IP4 127.0.0.1","s=-","t=0 0","m=application 9 UDP/DTLS/SCTP webrtc-datachannel","c=IN IP4 0.0.0.0","a=ice-ufrag:Test","a=ice-pwd:1234567890123456789012","a=fingerprint:sha-256 "+Array(32).fill("12").join(":"),"a=sctp-port:5000","a=candidate:841107084 1 udp 2122260223 192.168.1.23 58744 typ host generation 0 network-cost 999",""].join("\r\n");
 assert.deepEqual(C.decodeCode(C.encodeCode("offer",sid,sdp),"offer"),{version:1,scene:C.SCENE,type:"offer",session:sid,sdp});
@@ -130,13 +131,13 @@ class MockRTC{
  await waitingHost.accept(C.encodeCode("answer",waitingHost.session,sdp));
  assert.equal(waitingHost.timeoutPhase,"connect");
  await new Promise(resolve=>setTimeout(resolve,70));
- assert.equal(waitingHost.role,null);assert.match(status,/Связь не установлена за 25 секунд/);
+ assert.equal(waitingHost.role,null);assert.match(status,/Связь не установлена за 90 секунд/);
  // Guest reply waiting is distinct from transport negotiation/handshake.
  const waitingGuest=new C.Lobby({RTC:SilentRTC,replyTimeoutMs:30,onStatus:s=>status=s});
  await waitingGuest.join(C.encodeCode("offer",sid,sdp));
  assert.equal(waitingGuest.timeoutPhase,"reply");
  await new Promise(resolve=>setTimeout(resolve,70));
- assert.equal(waitingGuest.role,null);assert.match(status,/Ответ не подтвердился за 2 минуты/);
+ assert.equal(waitingGuest.role,null);assert.match(status,/Ответ не подтвердился за 15 минут/);
  // When the channel opens without hello/welcome, the short handshake timer applies.
  const hungGuest=new C.Lobby({RTC:SilentRTC,connectTimeoutMs:30,replyTimeoutMs:1000,onStatus:s=>status=s});
  await hungGuest.join(C.encodeCode("offer",sid,sdp));
@@ -144,6 +145,6 @@ class MockRTC{
  hungGuest.bind(open,hungGuest.epoch);
  assert.equal(hungGuest.timeoutPhase,"connect");assert(!hungGuest.ready);
  await new Promise(resolve=>setTimeout(resolve,70));
- assert.equal(hungGuest.role,null);assert.match(status,/Связь не установлена за 25 секунд/);
+ assert.equal(hungGuest.role,null);assert.match(status,/Связь не установлена за 90 секунд/);
  console.log("Coop ICE: host/mDNS/IPv6 candidates, no candidate rejects local/legacy remote code, separate reply/attempt/handshake timeout PASS");
 })().catch(err=>{console.error(err);process.exitCode=1;});

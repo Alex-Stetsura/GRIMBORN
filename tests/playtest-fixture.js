@@ -71,6 +71,7 @@ if(window.__qaStore instanceof Map){
    if(challenge==="brink")for(let i=0;i<12;i++){time+=.1;challengeUpdate();}
    time=1800;nextBoss=1800;spawnFinalGuardian();if(guardianRun.enemy){hit(guardianRun.enemy,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},
   buildDemo(id){this.run(id);main();openHeroBuilds();},
+  vowDemo(id,area,difficulty){sceneSerial++;sceneArea=Math.max(0,Math.min(7,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();openCursedVows();},
   masteryDemo(id,area){this.scene(id,area,sceneLevel);main();characterProgression();ChapterMasteryUI.open(id,Math.max(1,area|0));},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
