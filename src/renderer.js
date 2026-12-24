@@ -1,11 +1,29 @@
 // GRIMBORN | renderer
 function drawMorbiusArena(){
- const x=X(morbiusPoint.x),y=Y(morbiusPoint.y),rx=morbiusArenaRadius,ry=morbiusArenaRadius*.72;
- c.save();c.beginPath();c.ellipse(x,y,rx+12,ry+12,0,0,Math.PI*2);c.strokeStyle="#100f16";c.lineWidth=42;c.stroke();
- c.beginPath();c.ellipse(x,y-8,rx,ry,0,0,Math.PI*2);c.strokeStyle="#3a3940";c.lineWidth=34;c.stroke();
- c.beginPath();c.ellipse(x,y-10,rx-2,ry-2,0,0,Math.PI*2);c.strokeStyle="#77716b";c.lineWidth=5;c.stroke();
- c.beginPath();c.ellipse(x,y+7,rx-5,ry-5,0,0,Math.PI*2);c.strokeStyle="#17151d";c.lineWidth=7;c.stroke();
- for(let i=0;i<32;i++){const a=i*Math.PI*2/32,px=x+Math.cos(a)*rx,py=y-8+Math.sin(a)*ry;c.save();c.translate(px,py);c.rotate(a);c.strokeStyle="#24232b";c.lineWidth=3;c.beginPath();c.moveTo(-7,-17);c.lineTo(-7,16);c.moveTo(7,-17);c.lineTo(7,16);c.stroke();c.fillStyle="#514e55";c.fillRect(-10,-19,20,5);c.restore();}
+ const x=X(morbiusPoint.x),y=Y(morbiusPoint.y),rx=morbiusArenaRadius,ry=rx*.72,phase=boss?.phase||1,col=MorbiusDuel.phases[phase-1].color;
+ c.save();
+ // Crypt pavement, circular stone boundary and eight raised gothic lanterns.
+ c.fillStyle="#221d28";c.globalAlpha=.88;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();
+ c.globalAlpha=.68;c.strokeStyle="#49313c";c.lineWidth=1.5;
+ for(let j=1;j<=4;j++){c.beginPath();c.ellipse(x,y,rx*j/5,ry*j/5,0,0,Math.PI*2);c.stroke();}
+ for(let j=0;j<12;j++){const a=j*Math.PI/6;c.beginPath();c.moveTo(x+Math.cos(a)*rx*.18,y+Math.sin(a)*ry*.18);c.lineTo(x+Math.cos(a)*rx*.83,y+Math.sin(a)*ry*.83);c.stroke();}
+ c.globalAlpha=.42;c.strokeStyle="#78545e";c.lineWidth=2;
+ c.beginPath();for(let j=0;j<8;j++){const a=j*Math.PI/4;const tx=x+Math.cos(a)*rx*.54,ty=y+Math.sin(a)*ry*.54;if(j===0)c.moveTo(tx,ty);else c.lineTo(tx,ty);}c.closePath();c.stroke();
+ c.globalAlpha=1;c.beginPath();c.ellipse(x,y,rx+7,ry+5,0,0,Math.PI*2);c.strokeStyle="#100f16";c.lineWidth=45;c.stroke();
+ c.beginPath();c.ellipse(x,y-8,rx,ry,0,0,Math.PI*2);c.strokeStyle="#403643";c.lineWidth=31;c.stroke();
+ c.beginPath();c.ellipse(x,y-12,rx,ry,0,0,Math.PI*2);c.strokeStyle="#80737a";c.lineWidth=5;c.stroke();
+ c.beginPath();c.ellipse(x,y+5,rx-6,ry-4,0,0,Math.PI*2);c.strokeStyle="#1c171f";c.lineWidth=7;c.stroke();
+ for(let i=0;i<36;i++){const a=i*Math.PI*2/36,px=x+Math.cos(a)*rx,py=y-8+Math.sin(a)*ry;if(px<-45||px>W+45||py<-60||py>H+55)continue;c.save();c.translate(px,py);c.rotate(a);c.strokeStyle="#29252d";c.lineWidth=3;c.beginPath();c.moveTo(0,-15);c.lineTo(0,15);c.stroke();c.restore();}
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,px=x+Math.cos(a)*rx,py=y+Math.sin(a)*ry;
+  if(px<-55||px>W+55||py<-80||py>H+55)continue;
+  c.fillStyle="#151119";c.fillRect(px-9,py-36,18,40);c.fillStyle="#54424d";c.fillRect(px-7,py-34,14,34);c.fillStyle="#30242e";c.fillRect(px-4,py-31,8,26);c.fillStyle="#9f7983";c.fillRect(px-11,py-38,22,4);c.fillStyle="#3b2b36";c.fillRect(px-9,py-42,18,4);
+  // Flickering flame, detail stays bounded on mobile. Stone pillars are all
+  // outside the playable footprint, not hidden obstacles.
+  c.globalAlpha=.88+.08*Math.sin(anim*5+i);c.fillStyle=col;c.beginPath();c.moveTo(px,py-49-2*Math.sin(anim*7+i));c.lineTo(px+4,py-42);c.lineTo(px,py-39);c.lineTo(px-4,py-42);c.closePath();c.fill();c.globalAlpha=1;glow(px,py-40,25,col);
+ }
+ // Inner boundary corresponds to the player's center limit. Thin warm stone
+ // edging is intentionally different from red active danger indicators.
+ c.strokeStyle="#c7a6a0";c.globalAlpha=.56;c.lineWidth=1;c.setLineDash([6,7]);c.beginPath();c.ellipse(x,y,rx-28,(rx-28)*.72,0,0,Math.PI*2);c.stroke();c.setLineDash([]);
  c.restore();
 }
 function drawMorbiusScene(){
@@ -68,36 +86,78 @@ function bossSpecialShape(e,alpha,impact=false){
  c.restore();
 }
 function vampireSpecialShape(e,alpha,impact=false){
- const ox=Number.isFinite(e.mOriginX)?e.mOriginX:e.x,oy=Number.isFinite(e.mOriginY)?e.mOriginY:e.y,
- dx=Number.isFinite(e.mDashAngle)?e.mDashAngle:Math.atan2(p.y-e.y,p.x-e.x);
- const col=e.phase===3?"#ff3e73":e.phase===2?"#ed7291":"#cd4d73";
- c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=impact?3:1.75;c.setLineDash(impact?[]:[5,4]);
- if(e.mPattern===0){
-  const len=e.mDashLength||80,w=e.mDashWidth||28,nx=-Math.sin(dx)*w,ny=Math.cos(dx)*w,tx=ox+Math.cos(dx)*len,ty=oy+Math.sin(dx)*len;
-  c.beginPath();c.moveTo(ox+nx,oy+ny);c.lineTo(tx+nx,ty+ny);c.arc(tx,ty,w,dx+Math.PI/2,dx-Math.PI/2,true);c.lineTo(ox-nx,oy-ny);c.arc(ox,oy,w,dx-Math.PI/2,dx+Math.PI/2,true);c.closePath();
-  c.globalAlpha=alpha*.25;c.fill();c.globalAlpha=alpha;c.stroke();
- }else if(e.mPattern===1){
-  const count=e.mFanCount||3,spacing=e.mFanSpacing||.24;
-  c.globalAlpha=alpha;for(let i=0;i<count;i++){const a=dx+(i-(count-1)/2)*spacing;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+Math.cos(a)*475,oy+Math.sin(a)*475);c.stroke();}
- }else{
-  c.beginPath();c.arc(ox,oy,145,0,Math.PI*2);c.globalAlpha=alpha*.25;c.fill();c.globalAlpha=alpha;c.stroke();
-  const t=impact?1-(e.mAnim||0)/.48:1-(e.mWarn||0)/(e.mWarnMax||1);
-  c.setLineDash([]);c.lineWidth=impact?4:1.5;
-  for(let j=0;j<5;j++){c.beginPath();for(let i=0;i<=24;i++){const f=i/24,r=(impact?145*(1-t*.75):145)*f,a=j*Math.PI*2/5+f*2.7-t*6;const x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r;if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();}
-  if(impact){c.fillStyle="#ffd0db";for(let j=0;j<8;j++){const a=j*Math.PI/4+t*4,r=130*(1-t),x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r;c.beginPath();c.moveTo(x,y-5);c.lineTo(x+4,y);c.lineTo(x,y+5);c.lineTo(x-4,y);c.closePath();c.fill();}}
+ const zones=e.mZones||[],col=e.specialColor||"#ff526b",elapsed=e.mElapsed||0,progress=1-clamp(e.mWarn/(e.mWarnMax||1),0,1);
+ if(!zones.length)return;
+ c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+ function path(q){
+  c.beginPath();
+  if(q.shape==="disc")c.arc(q.x,q.y,q.r,0,Math.PI*2);
+  else if(q.shape==="strip"){
+   const co=Math.cos(q.a),si=Math.sin(q.a),nx=-si*q.w,ny=co*q.w,tx=q.x+co*q.len,ty=q.y+si*q.len;
+   c.moveTo(q.x+nx,q.y+ny);c.lineTo(tx+nx,ty+ny);c.lineTo(tx-nx,ty-ny);c.lineTo(q.x-nx,q.y-ny);c.closePath();
+  }else{
+   const inner=Math.max(0,q.r-q.w);c.arc(q.x,q.y,q.r,q.a-q.arc,q.a+q.arc);
+   if(inner)c.arc(q.x,q.y,inner,q.a+q.arc,q.a-q.arc,true);else c.lineTo(q.x,q.y);c.closePath();
+  }
+ }
+ for(const q of zones){
+  if(impact&&elapsed>q.t+q.d)continue;
+  const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d,f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=1-f*.62;
+  // Danger color and stroke are independent of particle settings.
+  c.fillStyle=col;c.strokeStyle=active?"#ffe7df":col;c.lineWidth=active?2.8:1.55;c.setLineDash(active?[]:[4,3]);
+  c.globalAlpha=active?.54*fade:alpha*(impact?.12:.17+progress*.18);path(q);c.fill();
+  c.globalAlpha=active?.95*fade:alpha*(impact?.52:.83);path(q);c.stroke();
+  c.setLineDash([]);
+  if(!active)continue;
+  c.globalAlpha=.88*fade;c.strokeStyle="#ffe5d7";c.fillStyle="#ffd6d5";c.lineWidth=1.7;
+  if(q.shape==="disc"){
+   // Blooming blood seal; no art outside the actual impact circle.
+   const rr=q.r*(.28+f*.62);c.beginPath();c.arc(q.x,q.y,rr,0,Math.PI*2);c.stroke();
+   for(let j=0;j<6;j++){const a=j*Math.PI/3;c.beginPath();c.moveTo(q.x+Math.cos(a)*rr*.3,q.y+Math.sin(a)*rr*.3);c.lineTo(q.x+Math.cos(a+.18)*rr,q.y+Math.sin(a+.18)*rr);c.stroke();}
+  }else if(q.shape==="strip"){
+   c.save();c.translate(q.x+Math.cos(q.a)*q.len*.5,q.y+Math.sin(q.a)*q.len*.5);c.rotate(q.a);
+   if(e.mPattern===3&&window.drawMorbiusBat){
+    // A small fluttering flock rides each active lane segment.
+    const count=window.gameSettings?.graphics==="low"?1:2;
+    for(let i=0;i<count;i++){c.save();c.translate((i-.5)*Math.min(14,q.len*.24),i?6:-5);c.scale(.53,.53);window.drawMorbiusBat(Math.floor(anim*16+i*2),true);c.restore();}
+   }else{
+    for(let j=-1;j<=1;j++){c.beginPath();c.moveTo(-q.len*.42,j*q.w*.46);c.lineTo(q.len*.42,j*q.w*.18);c.stroke();}
+   }c.restore();
+  }else{
+   const r=q.r-q.w*.45;c.beginPath();c.arc(q.x,q.y,r,q.a-q.arc,q.a+q.arc);c.stroke();
+   for(let j=0;j<(q.arc===Math.PI?8:4);j++){const a=q.a-q.arc+(j+.5)*2*q.arc/(q.arc===Math.PI?8:4);c.beginPath();c.moveTo(q.x+Math.cos(a)*(q.r-q.w*.86),q.y+Math.sin(a)*(q.r-q.w*.86));c.lineTo(q.x+Math.cos(a)*q.r,q.y+Math.sin(a)*q.r);c.stroke();}
+  }
  }
  c.restore();
 }
 function drawMorbiusBoss(e,x,y){
- const phase=e.phase||1;
- if(e.mWarn>0)vampireSpecialShape(e,.58+.28*Math.sin(anim*18));
- if(e.mMove>0){c.save();for(let i=1;i<=5;i++){const a=e.mDashAngle,px=x-Math.cos(a)*i*11,py=y-Math.sin(a)*i*8;c.globalAlpha=(6-i)*.075;c.fillStyle="#e93565";c.beginPath();c.ellipse(px,py-19,25-i,22-i,0,0,Math.PI*2);c.fill();}c.restore();}
- if(e.mWarn<=0&&e.mAnim>0)vampireSpecialShape(e,Math.min(.6,e.mAnim*1.25),true);
- // Directional cached vampire art; beam/warning and health remain unchanged.
+ const phase=e.phase||1,col=MorbiusDuel.phases[phase-1].color;
+ if(e.mWarn>0)vampireSpecialShape(e,.85);
+ else if(e.mActive>0)vampireSpecialShape(e,.85,true);
+ if(e.mMove>0){c.save();for(let i=1;i<=5;i++){const a=e.mDashAngle,px=x-Math.cos(a)*i*11,py=y-Math.sin(a)*i*8;c.globalAlpha=(6-i)*.075;c.fillStyle=col;c.beginPath();c.ellipse(px,py-19,25-i,22-i,0,0,Math.PI*2);c.fill();}c.restore();}
+ // Existing atlas model is genuinely distinct in the final, winged phase.
+ // Phase II communicates transformation with circling decorative bats.
+ if(phase===2&&window.drawMorbiusBat){c.save();c.globalAlpha=.78;for(let i=0;i<3;i++){const a=anim*2+i*Math.PI*2/3;c.save();c.translate(x+Math.cos(a)*34,y-40+Math.sin(a)*13);c.rotate(Math.sin(a)*.35);c.scale(.55,.55);window.drawMorbiusBat(Math.floor(anim*12+i),false);c.restore();}c.restore();}
  window.drawMorbiusBossSprite(e,x,y);
  glow(x,y-27,phase===3?54:34,phase===3?"#d52c59":"#9d3b70");
- for(let i=0;i<3;i++){const part=clamp(e.hp/e.max*3-i,0,1);rect(x-25+i*17,y-62,15,4,"#24131d");rect(x-25+i*17,y-62,15*part,4,phase===3?"#ff3159":phase===2?"#d65a84":"#a95b9a");}
-
+ if(e.mTransition>0){c.save();c.globalAlpha=.6*e.mTransition/1.2;c.strokeStyle="#f1dcd5";c.lineWidth=2;const r=18+(1-e.mTransition/1.2)*57;c.beginPath();c.ellipse(x,y,r,r*.72,0,0,Math.PI*2);c.stroke();c.restore();}
+ const dy=Math.max(phase===3?105:90,typeof BossArtV2!=="undefined"?BossArtV2.labelHeight(e):0);
+ for(let i=0;i<3;i++){const part=clamp(e.hp/e.max*3-i,0,1);rect(x-34+i*23,y-dy,21,4,"#24131d");rect(x-34+i*23,y-dy,21*part,4,col);}
+ // Compact boss status is always readable on a phone. The warning fill
+ // is elapsed cast time; recovery has its own subdued, non-danger color.
+ if(e.mWarn>0||e.mRecovery>0||e.mTransition>0){
+  const warning=e.mWarn>0,transition=!warning&&e.mTransition>0;
+  const name=warning?e.specialName:transition?MorbiusDuel.phases[phase-1].name:"ОТКРЫТ ДЛЯ АТАКИ";
+  const tip=warning?e.mTip:transition?"ФАЗА "+phase:"";
+  c.save();c.textAlign="center";c.font="bold 9px monospace";
+  const ww=Math.max(122,name.length*5.7+14,tip.length*5.1+14);
+  c.fillStyle="#120d16";c.globalAlpha=.94;c.fillRect(x-ww/2,y-dy-29,ww,25);
+  c.strokeStyle=warning?col:"#877c70";c.lineWidth=1;c.strokeRect(x-ww/2,y-dy-29,ww,25);
+  c.globalAlpha=1;c.fillStyle=warning?"#fbe3d7":"#d6c9ac";c.fillText(name,x,y-dy-18);
+  if(tip){c.font="8px monospace";c.fillStyle="#cab6ac";c.fillText(tip,x,y-dy-8);}
+  if(warning){c.fillStyle=col;c.fillRect(x-ww/2,y-dy-5,ww*(1-e.mWarn/e.mWarnMax),2);}
+  c.restore();
+ }
 }
 function rect(x,y,w,h,color){
 c.fillStyle=color;
@@ -396,6 +456,7 @@ const WeaponVisuals=(()=>{
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
+   if(window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
    if(e.kind==="leinadWeb"&&e.stage==="cast"){
     // Spawn silk from the exact rear abdomen coordinates sent by combat.
     // The mesh expands only as far as the real projectiles have travelled;
@@ -658,7 +719,7 @@ function drawDragonSprite(v,t){
  const evolved=!!v.evolved,rank=Math.max(1,Math.min(5,v.rank||1));
  const angle=Number.isFinite(v.angle)?v.angle:0;
  const frame=Math.floor(t*(v.phase==="breath"?9:rank===1?16:12))%6;
- const cv=dragonFrame(frame,attack,rank,evolved),size=cv.width;
+ const art=window.WeaponArtV2,cv=art?art.dragonAsset(rank,evolved,frame,attack):dragonFrame(frame,attack,rank,evolved),size=dragonSizes[evolved?5:rank-1];
  const a=screenAngle(angle);
  if(evolved&&Number.isFinite(v.targetX)&&Number.isFinite(v.targetY)){
   const tx=X(v.targetX),ty=Y(v.targetY),r=Math.max(0,v.radius||0),p=clamp(v.progress||0,0,1);
@@ -708,7 +769,7 @@ function drawDragonSprite(v,t){
  }
  // The ground shadow stays at the simulated position while altitude rises.
  weaponEllipse(x,gy,Math.max(3,size*.29),Math.max(1.5,size*.105),"#0d0b12a6",1,true);
- c.save();c.imageSmoothingEnabled=false;
+ c.save();c.imageSmoothingEnabled=!!art;
  c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*.65));
  c.rotate(a);c.drawImage(cv,-size/2,-size/2,size,size);c.restore();
  if(attack&&!evolved)glow(x+Math.cos(a)*size*.36,y+Math.sin(a)*size*.36,Math.max(7,size*.53),"#b36a3c");
@@ -717,6 +778,7 @@ function drawDragonSprite(v,t){
 function drawPoisonPool(pool){
  const x=X(pool.x),y=Y(pool.y),r=pool.radius;
  if(!weaponVisible(x,y,r+12))return;
+ if(window.WeaponArtV2){window.WeaponArtV2.pool(c,x,y,r,!!pool.evolution,anim,pool.life);return;}
  c.save();c.globalAlpha=Math.min(.56,pool.life*.22);
  weaponEllipse(x,y,r,r*.72,"#273b25",1,true);
  weaponEllipse(x,y,r*.82,r*.58,pool.evolution?"#415b7a":"#618b43",1,true);
@@ -763,6 +825,7 @@ function drawWeaponProjectile(b){
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
  const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
+ if(window.WeaponArtV2?.projectile(c,b,x,y,kind,evo,multi,anim))return;
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
  if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
@@ -847,6 +910,7 @@ function drawWeaponProjectile(b){
 
 function drawRunWeaponZones(){
  for(const z of weaponZones){const x=X(z.x),y=Y(z.y),r=z.radius;if(!weaponVisible(x,y,r+18))continue;c.save();
+  if(window.WeaponArtV2?.zone(c,x,y,z,anim)){c.restore();continue;}
   if(z.kind==="runeMine"){
    const col=z.evolution?"#f4ce81":"#82d9b1";c.globalAlpha=z.arm>0?.50:.82+.12*Math.sin(anim*6);
    weaponEllipse(x,y,r,r*.72,col,1.2);weaponEllipse(x,y,13,9,col,1.6);weaponPolygon(c,"#243a35",x,y-8,x+8,y,x,y+8,x-8,y);line(x-5,y,x+5,y,col,1.3);line(x,y-5,x,y+5,col,1.3);
@@ -879,6 +943,7 @@ function drawOrbitingBlades(){
   c.strokeStyle=evo?"#ccabc877":"#e0e9e45c";c.lineWidth=evo?2:1;
   c.beginPath();c.ellipse(px,py,r,r*.72,0,a-.36,a);c.stroke();
   c.translate(x,y-7);c.rotate(screenAngle(a+Math.PI/2));
+  if(window.WeaponArtV2){window.WeaponArtV2.drawRelic(c,"dagger",0,0,evo?30:25,evo);c.restore();continue;}
   if(evo){
    weaponPolygon(c,"#3d263f",-8,-4,9,-5,13,0,9,3,1,4,4,0,-8,0);
    weaponPolygon(c,"#cf94d3",-6,-3,9,-4,12,0,8,2,3,2,6,-1,-6,-1);
@@ -898,6 +963,7 @@ function drawLightningEffect(f){
  const dx=x2-x,dy=y2-y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
  const segments=window.gameSettings?.graphics==="low"?4:7;
  const evo=!!(f.evolution??p.evoBolt);
+ if(window.WeaponArtV2){window.WeaponArtV2.lightning(c,x,y,x2,y2,f,evo,anim);return;}
  let px=x,py=y;
  for(let i=1;i<=segments;i++){
   const t=i/segments,off=i===segments?0:Math.sin(i*17.73+f.x*.06+f.y*.04+Math.floor(anim*35))*Math.min(8,len*.12);
@@ -957,9 +1023,11 @@ glow(W/2,H/2-10,95,"#ffdda5");
 world();
 VisualPolish.ground();
 WeatherState.draw(time,map,"ground");
+const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 drawFuneralCamp();
 drawRandomEncounter();
 drawSideQuestSites();
+RouteChoices.draw();
 drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
@@ -969,7 +1037,11 @@ drawMapHazards();
 drawCaveHazards();
 if(typeof NightVisuals!=="undefined")NightVisuals.hazards();
 for(const s of bossSouls)drawBossSoul(s);
-if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
+if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
+ if(sx<10||sx>W-10||sy<18||sy>H-25){const dx=sx-W/2,dy=sy-H/2,k=Math.min((W/2-13)/Math.max(1,Math.abs(dx)),(H/2-28)/Math.max(1,Math.abs(dy))),ax=W/2+dx*k,ay=H/2+dy*k;
+  c.save();c.translate(ax,ay);c.rotate(Math.atan2(dy,dx));c.fillStyle="#c49aff";c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-1,0);c.lineTo(-4,4);c.closePath();c.fill();c.restore();
+ }else{glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
+}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
 if(altar&&!altar.used){
@@ -988,10 +1060,13 @@ let x=X(g.x),y=Y(g.y);
 VisualPolish.gem(g,x,y);
 }
 
+EliteEnemies.drawLoot();
+if(typeof StoryConsequences!=="undefined")StoryConsequences.draw();
 for(let e of enemies){
 if(e.dead)continue;
 
 let x=X(e.x),y=Y(e.y);
+EliteEnemies.drawWarning(e);
 drawMapMobWarning(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
@@ -1017,7 +1092,9 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(e.trialJudge)drawTrialJudge(e,x,y);
+if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
+else if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(typeof MobArtV2!=="undefined"&&MobArtV2.draw(e,x,y)){}
 else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
 else if(e.finalGuardian)drawFinalGuardian(e,x,y);
 else if((e.type>=13&&e.type<=18)||e.type===20)drawCaveCreature(e,x,y);
@@ -1027,6 +1104,8 @@ else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
+EliteEnemies.drawEnemy(e,x,y);
+FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
@@ -1035,15 +1114,17 @@ if(e.type===5)glow(x,y-14,22,"#ff9b48");
 if(e.type===6)glow(x,y-15,28,"#8c79e8");
 if(e.big&&!e.morbiusBoss&&!e.finalGuardian)glow(x,y-30,55,"#ff3535");
 if(e.frozen>0)drawFrozenArmor(e,x,y);
+ElementReactions.drawStatus(e,x,y);
 if(e.big&&!e.morbiusBoss){
- const phase=e.phase||1,col=dangerColor(e),labelLift=typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
+ const phase=e.phase||1,col=dangerColor(e),labelLift=typeof BossArtV2!=="undefined"&&BossArtV2.pickKey(e)?Math.max(0,BossArtV2.labelHeight(e)-84):typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
  if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104-labelLift,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95-labelLift);c.restore();}
  if(e.specialActive>0){const progress=clamp(e.specialElapsed/(e.specialDuration||1),0,1);c.save();c.globalAlpha=Math.min(.7,e.attackAnim*2);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(x,y-12,16+progress*27,6+progress*9,0,0,Math.PI*2);c.stroke();c.restore();}
  for(let j=0;j<3;j++){rect(x-24+j*17,y-89-labelLift,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89-labelLift,15,3,col);}
 }
 if(e.hp<e.max&&!e.morbiusBoss){
-rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),20,2,"#361e29");
-rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),
+const hpHeight=typeof BossArtV2!=="undefined"&&BossArtV2.pickKey(e)?BossArtV2.labelHeight(e):e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34;
+rect(x-10,y-hpHeight,20,2,"#361e29");
+rect(x-10,y-hpHeight,
 20*e.hp/e.max,2,"#e9534e");
 }
 }
@@ -1083,6 +1164,8 @@ if(!drawIntroductionHero())actor(W/2,H/2,
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
 
 c.globalAlpha=1;
+window.ClassTraits?.draw(p,c,W/2,H/2,time);
+FinalArenaVisuals.overlay(finalArena);
 
 if(window.gameSettings?.lighting!==false){
  lighting();
@@ -1103,7 +1186,7 @@ VisualPolish.spark(f,x,y);
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();HeroBuilds.draw();
+WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.
@@ -1120,7 +1203,7 @@ c.fillStyle=g;
 c.fillRect(x-80,y-80,160,160);
 }
 
-if(stick && window.gameSettings?.joystick!==false){
+if(stick && window.gameSettings?.joystick!==false&&!window.MobileControls?.usesDom()){
 let x=stick.x*W/innerWidth;
 let y=stick.y*H/innerHeight;
 

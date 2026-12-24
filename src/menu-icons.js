@@ -51,11 +51,18 @@ const MenuIcons=(()=>{
  };
  // The actual graphics pack is authoritative. Cache serialization by canvas
  // identity so the menu follows a new pack/model without stale artwork.
- const heroImageCache=new WeakMap();
+ const heroImageCache=new WeakMap(),relicImageCache=new WeakMap();
  const named={"Сила":"strength","Живучесть":"heart","Магнит":"magnet","Регенерация":"regen","Броня":"armor","Вампиризм":"leech","Точность":"crit","Ярость":"fury","Жадность":"xp","Ускоренные снаряды":"projectiles","Охотничий инстинкт":"range","Смертельный удар":"critPower","Закалка":"stamina","Лёгкая поступь":"speed","Тяжёлые удары":"hammerHit","Притяжение":"pull"};
  function tile(kind,id,entry,evolved=false){
-  const [col,drawing]=entry;
-  return '<span class="game-icon '+kind+(evolved?' icon-evolved':'')+'" data-icon="'+id+'" style="--icon-accent:'+col+'"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="'+col+'" opacity=".09" d="M16 0 32 16 16 32 0 16Z"/><g stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g>'+(evolved?'<path fill="#f8d78e" stroke="#271b2b" stroke-width=".7" d="m26 0 2 4 4 1-3 3 1 5-4-3-4 3 1-5-3-3 4-1Z"/>':'')+'</svg></span>';
+  const [col,fallback]=entry;
+  let drawing=fallback;
+  // The actual weapon atlas drives inventory art; fallback is the legacy SVG
+  // for low-level test harnesses or before optional visual pack registration.
+  if(kind==="weapon-icon"&&window.WeaponArtV2?.iconAsset&&weapon[id]){
+   const sprite=window.WeaponArtV2.iconAsset(id,evolved);
+   if(sprite&&typeof sprite.toDataURL==="function"){let uri=relicImageCache.get(sprite);if(!uri){uri=sprite.toDataURL("image/png");relicImageCache.set(sprite,uri);}drawing='<image x="1" y="1" width="30" height="30" href="'+uri+'" preserveAspectRatio="xMidYMid meet"/>';}
+  }
+  return '<span class="game-icon '+kind+(evolved?' icon-evolved':'')+'" data-icon="'+id+'" style="--icon-accent:'+col+'"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="'+col+'" opacity=".12" d="M5 1h22l4 4v22l-4 4H5l-4-4V5Z"/><path d="M5 1h22l4 4v22l-4 4H5l-4-4V5Z" fill="none" stroke="'+col+'" opacity=".35" stroke-width=".55"/><path fill="none" stroke="#15151b" opacity=".8" d="M3 9V5L5 3h4m14 0h4l2 2v4M3 23v4l2 2h4m14 0h4l2-2v-4"/><g stroke-linecap="round" stroke-linejoin="round" stroke="#171820" stroke-width=".4" paint-order="stroke fill">'+drawing+'</g>'+(evolved?'<path fill="#f8d78e" stroke="#271b2b" stroke-width=".7" d="m26 0 2 4 4 1-3 3 1 5-4-3-4 3 1-5-3-3 4-1Z"/>':'')+'</svg></span>';
  }
  function hero(id){
   if(Number.isInteger(id)&&id>=0&&id<heroes.length){

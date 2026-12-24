@@ -108,6 +108,7 @@ function drawAncientTree(e,x,y){
 
 // Final guardian art is intentionally separate from recurring boss sprites.
 function drawFinalGuardian(e,x,y){
+ if(typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y))return;
  if(e.guardianId==="forest"){drawAncientTree(e,x,y);return;}
  if(e.guardianId==="cave"||e.guardianId==="village"){drawMapCreature(e,x,y,true);return;}
  const phase=e.phase||1,t=anim*4,wind=e.warn>0?1-e.warn/(e.warnMax||1):0,hit=e.specialActive>0?Math.sin((e.specialElapsed||0)*13):0;

@@ -38,6 +38,7 @@ function toggleSetting(key) {
  gameSettings[key] = !gameSettings[key];
  if(key==="sfx")window.soundtrack?.setEffectsEnabled?.(gameSettings.sfx);
  saveGameSettings();
+ window.MobileControls?.visibility();
  openSettings();
 }
 
@@ -68,6 +69,7 @@ function openSettings() {
  <p>Общая громкость: ${Math.round((gameSettings.musicVolume ?? 0.28)*100)}%</p>
  <input type="range" min="0" max="1" step="0.05" value="${gameSettings.musicVolume ?? 0.28}" oninput="changeMusicVolume(this.value)" style="width:100%;accent-color:#c5a36a">
 
+ <button id="mobileMainSettings" class="full" onclick="MobileControls.open()">✥ УПРАВЛЕНИЕ · НАСТРОИТЬ КНОПКИ</button>
  <p>Качество графики</p>
 
  <div class="row">

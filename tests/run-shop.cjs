@@ -2,8 +2,8 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const app=new Function("require","__dirname",harness+";return load;")(require,__dirname)(root,[390,844]),r=app.run;
 r("save.gold=2000;enterOpening();shop()");assert.match(app.get("panel").innerHTML,/Кости судьбы/);
-assert(r("RunShop.purchase('fateDice')&&RunShop.purchase('collectorBell')&&RunShop.purchase('blackFlask')"));assert.equal(r("save.gold"),740);assert(!r("RunShop.purchase('blackFlask')||RunShop.purchase('__proto__')"));
+assert(r("RunShop.purchase('fateDice')&&RunShop.purchase('collectorBell')&&RunShop.purchase('blackFlask')"));assert.equal(r("save.gold"),1200);assert(!r("RunShop.purchase('blackFlask')||RunShop.purchase('__proto__')"));
 r("start();upgrade()");assert(r("RunShop.canReroll()"));assert.match(app.get("panel").innerHTML,/КОСТИ СУДЬБЫ/);assert(r("RunShop.reroll()"));assert(!r("RunShop.reroll()"));assert.equal(r("p.shop.dice"),0);r("resume();pause();p.hp=p.max*.5;level=2");const before=r("p.hp"),max=r("p.max");assert(r("RunShop.activate('blackFlask')"));assert(Math.abs(r("p.hp")-(before+max*.06))<.001);r("pause()");assert(!r("RunShop.activate('blackFlask')"));
 r("gems=[]");assert(!r("RunShop.activate('collectorBell')"));r("gems.push({x:p.x+120,y:p.y,value:2})");assert(r("RunShop.activate('collectorBell')"));assert.equal(r("RunShop.magnet()"),180);r("time+=4.01");assert.equal(r("RunShop.magnet()"),r("p.magnet"));r("pause()");assert(!r("RunShop.activate('collectorBell')"));r("start();pause();p.challenge={id:'noheal'};p.hp=p.max*.5");assert.equal(r("p.shop.flask"),1);assert(!r("RunShop.activate('blackFlask')"));
-assert.equal(r("save.gold"),740);assert(r("save.shopTools.fateDice&&save.shopTools.collectorBell&&save.shopTools.blackFlask"));
+assert.equal(r("save.gold"),1200);assert(r("save.shopTools.fateDice&&save.shopTools.collectorBell&&save.shopTools.blackFlask"));
 console.log("Permanent utility purchases: costs, no repeat purchases, once-per-run reroll, finite XP magnet, difficulty-scaled flask and no-heal oath, reset PASS");

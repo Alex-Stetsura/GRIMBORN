@@ -1,26 +1,26 @@
 // GRIMBORN | rare run-local encounters. One 3% roll at start, never per frame.
 const RANDOM_ENCOUNTER_CHANCE=.03;
 const RandomEncounterDefs=Object.freeze([
- {id:"refugees",name:"Лагерь беженцев",icon:"⚑",color:"#c8ae77",art:"camp",mode:"defend",duration:52,count:20,hp:145,desc:"Отрази несколько волн с разных сторон. Враги ломятся к беженцам. Береги здоровье лагеря.",reward:"5 золота и 25 XP",gold:5,xp:25},
- {id:"knight",name:"Раненый рыцарь",icon:"⛨",color:"#9eb1c8",art:"knight",mode:"defend",duration:40,count:12,hp:88,desc:"Отбей нападение на раненого рыцаря.",reward:"4 золота и −25% входящего урона на 90 с",gold:4,perk:"armor"},
- {id:"child",name:"Заблудший ребёнок",icon:"✦",color:"#d4b68f",art:"child",mode:"escort",duration:52,count:14,hp:92,desc:"Держись рядом, пока ребёнок идёт к укрытию. Отбивай атакующих.",reward:"8 золота и 25 XP",gold:8,xp:25},
- {id:"chapel",name:"Осада часовни",icon:"†",color:"#e6c997",art:"chapel",mode:"siege",duration:30,count:24,hp:145,desc:"Удержи двери часовни 30 секунд. Нападающие постоянно прибывают.",reward:"12 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)",gold:12,perk:"weapon"},
- {id:"merchant",name:"Проклятый купец",icon:"⚖",color:"#c492bd",art:"merchant",mode:"choice",desc:"Купец отдаст случайное благословение за 3 золота.",reward:"Случайное благословение на 90 с и 5 золота",gold:5,perk:"blessing",cost:3},
- {id:"prisoner",name:"Пленный некромант",icon:"⛓",color:"#a698ce",art:"prisoner",mode:"choice",desc:"Снять оковы или уничтожить пленника? Он явно знает запретные тайны.",reward:"Освободить: +20% опыта на 120 с и 5 золота. Изгнать: 8 золота после победы над духами.",gold:5,perk:"wisdom"},
- {id:"wagon",name:"Горящий обоз",icon:"✺",color:"#f39055",art:"wagon",mode:"collect",duration:30,count:12,desc:"Собери три ящика припасов до того, как пламя поглотит обоз. Удерживайся у каждого ящика 1,3 с.",reward:"9 золота и +25 к максимуму HP с восстановлением 25 HP",gold:9,perk:"health"},
- {id:"altar",name:"Чёрный алтарь",icon:"◈",color:"#b681d9",art:"altar",mode:"choice",desc:"Отдай 20% максимума HP (останется не менее 1 HP), чтобы получить силу.",reward:"5 золота и +35% урона на 120 с",gold:5,perk:"fury"},
- {id:"smith",name:"Странствующий кузнец",icon:"⚒",color:"#e3a771",art:"smith",mode:"choice",desc:"Кузнец предлагает закалить твоё оружие в огне.",reward:"4 золота и случайное улучшение основного оружия до конца забега",gold:4,perk:"forge"},
- {id:"hunt",name:"Охота на чудовище",icon:"☠",color:"#d97c69",art:"tracks",mode:"hunt",duration:65,count:7,desc:"Победи элитное чудовище и его свиту. Уклоняйся от отмеченных атак.",reward:"12 золота и 35 XP",gold:12,xp:35},
- {id:"grave",name:"Могила без имени",icon:"♰",color:"#adc4bd",art:"grave",mode:"choice",desc:"Прикоснись к надгробию: духи могут напасть, а могут благословить тебя.",reward:"6 золота и благословение на 90 с, после изгнания духов — дополнительно 20 XP",gold:6,perk:"blessing"},
- {id:"rain",name:"Кровавый дождь",icon:"✥",color:"#c75566",art:"rain",mode:"rain",duration:45,count:34,desc:"Переживи 45 секунд. Усиленные мобы атакуют волнами; кровавые удары отмечаются красными кругами. Уходи из них!",reward:"10 золота и 40 XP сверху",gold:10,xp:40},
- {id:"seal",name:"Разорванная печать",icon:"✧",color:"#8cbbdc",art:"seal",mode:"collect",duration:38,count:16,desc:"Закрой три руны под натиском тварей: удерживайся возле каждой 1,3 с.",reward:"10 золота и +20% урона на 90 с",gold:10,perk:"furySmall"},
- {id:"eater",name:"Пожиратель душ",icon:"◇",color:"#6bd2c8",art:"soul",mode:"eater",duration:55,count:6,desc:"Существо крадёт кристаллы опыта. Убей пожирателя и его охрану, верни добычу.",reward:"8 золота, украденный XP и ещё 30 XP",gold:8,xp:30},
- {id:"saint",name:"Ложный святой",icon:"☩",color:"#d1ae80",art:"saint",mode:"hunt",duration:65,count:8,desc:"Прими помощь святого. Его личина спадёт: сразись с мини-боссом и его культистами.",reward:"15 золота и случайное усиление оружия",gold:15,perk:"weapon"},
- {id:"relic",name:"Проклятая реликвия",icon:"◆",color:"#b99ae1",art:"relic",mode:"choice",desc:"Взять проклятую реликвию? Эффект известен заранее.",reward:"7 золота, +30% урона и +12% входящего урона до конца забега",gold:7,perk:"relic"},
- {id:"well",name:"Колодец забвения",icon:"◎",color:"#82a9c5",art:"well",mode:"choice",desc:"Обменяй один ранг выбранной пассивки на случайную другую. Эволюции не будут разрушены.",reward:"6 золота и новый ранг пассивки; если нечего обменивать — бесплатное усиление",gold:6,perk:"well"},
- {id:"fire",name:"Последний костёр",icon:"♨",color:"#efad68",art:"fire",mode:"rest",duration:15,count:0,desc:"Останься у костра 15 секунд. В круге ты защищён и постепенно лечишься.",reward:"6 золота, +15% максимума HP к окончанию отдыха и восстановление",gold:6,perk:"rest"},
- {id:"caravan",name:"Караван мертвецов",icon:"▣",color:"#b39871",art:"caravan",mode:"caravan",duration:52,count:14,desc:"Перехвати движущийся караван, уничтожь охрану и коснись сундука.",reward:"15 золота и 30 XP",gold:15,xp:30},
- {id:"dungeon",name:"Зов подземелья",icon:"◉",color:"#c085e2",art:"portal",mode:"arena",duration:72,count:18,desc:"Войди через портал в замкнутую арену и уничтожь три волны врагов, входящих с разных сторон.",reward:"18 золота и случайное усиление оружия",gold:18,perk:"weapon"}
+ {id:"refugees",name:"Лагерь беженцев",icon:"⚑",color:"#c8ae77",art:"camp",mode:"defend",duration:52,count:20,hp:145,desc:"Отрази несколько волн с разных сторон. Враги ломятся к беженцам. Береги здоровье лагеря.",reward:"45 золота и 25 XP",gold:45,xp:25},
+ {id:"knight",name:"Раненый рыцарь",icon:"⛨",color:"#9eb1c8",art:"knight",mode:"defend",duration:40,count:12,hp:88,desc:"Отбей нападение на раненого рыцаря.",reward:"35 золота и −25% входящего урона на 90 с",gold:35,perk:"armor"},
+ {id:"child",name:"Заблудший ребёнок",icon:"✦",color:"#d4b68f",art:"child",mode:"escort",duration:52,count:14,hp:92,desc:"Держись рядом, пока ребёнок идёт к укрытию. Отбивай атакующих.",reward:"45 золота и 25 XP",gold:45,xp:25},
+ {id:"chapel",name:"Осада часовни",icon:"†",color:"#e6c997",art:"chapel",mode:"siege",duration:30,count:24,hp:145,desc:"Удержи двери часовни 30 секунд. Нападающие постоянно прибывают.",reward:"60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)",gold:60,perk:"weapon"},
+ {id:"merchant",name:"Проклятый купец",icon:"⚖",color:"#c492bd",art:"merchant",mode:"choice",desc:"Купец отдаст случайное благословение за 3 золота.",reward:"Случайное благословение на 90 с и 25 золота",gold:25,perk:"blessing",cost:3},
+ {id:"prisoner",name:"Пленный некромант",icon:"⛓",color:"#a698ce",art:"prisoner",mode:"choice",desc:"Снять оковы или уничтожить пленника? Он явно знает запретные тайны.",reward:"Освободить: +20% опыта на 120 с и 30 золота. Изгнать: 45 золота после победы над духами.",gold:30,perk:"wisdom"},
+ {id:"wagon",name:"Горящий обоз",icon:"✺",color:"#f39055",art:"wagon",mode:"collect",duration:30,count:12,desc:"Собери три ящика припасов до того, как пламя поглотит обоз. Удерживайся у каждого ящика 1,3 с.",reward:"45 золота и +25 к максимуму HP с восстановлением 25 HP",gold:45,perk:"health"},
+ {id:"altar",name:"Чёрный алтарь",icon:"◈",color:"#b681d9",art:"altar",mode:"choice",desc:"Отдай 20% максимума HP (останется не менее 1 HP), чтобы получить силу.",reward:"35 золота и +35% урона на 120 с",gold:35,perk:"fury"},
+ {id:"smith",name:"Странствующий кузнец",icon:"⚒",color:"#e3a771",art:"smith",mode:"choice",desc:"Кузнец предлагает закалить твоё оружие в огне.",reward:"25 золота и случайное улучшение основного оружия до конца забега",gold:25,perk:"forge"},
+ {id:"hunt",name:"Охота на чудовище",icon:"☠",color:"#d97c69",art:"tracks",mode:"hunt",duration:65,count:7,desc:"Победи элитное чудовище и его свиту. Уклоняйся от отмеченных атак.",reward:"60 золота и 35 XP",gold:60,xp:35},
+ {id:"grave",name:"Могила без имени",icon:"♰",color:"#adc4bd",art:"grave",mode:"choice",desc:"Прикоснись к надгробию: духи могут напасть, а могут благословить тебя.",reward:"30 золота и благословение на 90 с, после изгнания духов — дополнительно 20 XP",gold:30,perk:"blessing"},
+ {id:"rain",name:"Кровавый дождь",icon:"✥",color:"#c75566",art:"rain",mode:"rain",duration:45,count:34,desc:"Переживи 45 секунд. Усиленные мобы атакуют волнами; кровавые удары отмечаются красными кругами. Уходи из них!",reward:"55 золота и 40 XP сверху",gold:55,xp:40},
+ {id:"seal",name:"Разорванная печать",icon:"✧",color:"#8cbbdc",art:"seal",mode:"collect",duration:38,count:16,desc:"Закрой три руны под натиском тварей: удерживайся возле каждой 1,3 с.",reward:"45 золота и +20% урона на 90 с",gold:45,perk:"furySmall"},
+ {id:"eater",name:"Пожиратель душ",icon:"◇",color:"#6bd2c8",art:"soul",mode:"eater",duration:55,count:6,desc:"Существо крадёт кристаллы опыта. Убей пожирателя и его охрану, верни добычу.",reward:"45 золота, украденный XP и ещё 30 XP",gold:45,xp:30},
+ {id:"saint",name:"Ложный святой",icon:"☩",color:"#d1ae80",art:"saint",mode:"hunt",duration:65,count:8,desc:"Прими помощь святого. Его личина спадёт: сразись с мини-боссом и его культистами.",reward:"60 золота и случайное усиление оружия",gold:60,perk:"weapon"},
+ {id:"relic",name:"Проклятая реликвия",icon:"◆",color:"#b99ae1",art:"relic",mode:"choice",desc:"Взять проклятую реликвию? Эффект известен заранее.",reward:"35 золота, +30% урона и +12% входящего урона до конца забега",gold:35,perk:"relic"},
+ {id:"well",name:"Колодец забвения",icon:"◎",color:"#82a9c5",art:"well",mode:"choice",desc:"Обменяй один ранг выбранной пассивки на случайную другую. Эволюции не будут разрушены.",reward:"25 золота и новый ранг пассивки; если нечего обменивать — бесплатное усиление",gold:25,perk:"well"},
+ {id:"fire",name:"Последний костёр",icon:"♨",color:"#efad68",art:"fire",mode:"rest",duration:15,count:0,desc:"Останься у костра 15 секунд. В круге ты защищён и постепенно лечишься.",reward:"25 золота, +15% максимума HP к окончанию отдыха и восстановление",gold:25,perk:"rest"},
+ {id:"caravan",name:"Караван мертвецов",icon:"▣",color:"#b39871",art:"caravan",mode:"caravan",duration:52,count:14,desc:"Перехвати движущийся караван, уничтожь охрану и коснись сундука.",reward:"60 золота и 30 XP",gold:60,xp:30},
+ {id:"dungeon",name:"Зов подземелья",icon:"◉",color:"#c085e2",art:"portal",mode:"arena",duration:72,count:18,desc:"Войди через портал в замкнутую арену и уничтожь три волны врагов, входящих с разных сторон.",reward:"70 золота и случайное усиление оружия",gold:70,perk:"weapon"}
 ].map(Object.freeze));
 let randomEncounter=null, encounterPlan=null, encounterSerial=0, encounterBuffs=[], encounterFlight=null;
 // Solo adapter boundary: the future authoritative host provides the same
@@ -73,7 +73,7 @@ function encounterOffer(e){
   if(choices.length)options=choices.map(d=>'<button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;well:'+d.id+'&quot;)">ОБМЕНЯТЬ: '+d.name+'</button>').join("");
  }
  const preview=encounterProfile(e),threat=preview.count>0?'<p class="gold">Угроза: до '+preview.count+' нападающих · '+e.def.duration+' с</p>':"";
- panel('<div class="curse-card" style="--soul-color:'+e.def.color+'"><div class="curse-sigil">'+e.def.icon+'</div><div class="eyebrow">РЕДКОЕ СОБЫТИЕ</div><h2>'+e.def.name+'</h2><p>'+e.def.desc+'</p>'+threat+'<div class="curse-good"><b>НАГРАДА</b><span>'+e.def.reward+'</span></div>'+options+'<button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;decline&quot;)">ПРОЙТИ МИМО</button></div>');
+ panel('<div class="curse-card" style="--soul-color:'+e.def.color+'"><div class="curse-sigil">'+e.def.icon+'</div><div class="eyebrow">РЕДКОЕ СОБЫТИЕ</div><h2>'+e.def.name+'</h2><p>'+e.def.desc+'</p>'+threat+'<div class="curse-good"><b>НАГРАДА</b><span>'+e.def.reward.replace(/(\d+) золота/g,(_,n)=>Economy.format(Economy.amount(Number(n)))+' золота')+'</span></div>'+options+'<button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;decline&quot;)">ПРОЙТИ МИМО</button></div>');
 }
 function encounterWellChoices(){
  const d=runPassiveDefinitions;
@@ -94,7 +94,7 @@ function encounterBlessing(){const a=encounterPick([["damage",1.25,"Урон +25
 function randomEncounterReward(e){
  if(e.rewarded)return false;e.rewarded=true;
  const def=e.def;let bonus="",amount=e.goldOverride??def.gold,extraXP=(def.xp||0)+(e.extraXP||0)+e.stolen;
- gold+=amount; p.xp+=extraXP;
+ amount=Economy.grant(amount); p.xp+=extraXP;
  switch(e.perkOverride??def.perk){
   case "armor":encounterBuff("incoming",.75,90,"Доспех рыцаря");bonus="Броня · 90 с";break;
   case "blessing":bonus=encounterBlessing();break;
@@ -136,7 +136,7 @@ function resolveRandomEncounter(id,answer){
  e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
  if(def.id==="merchant")gold-=3;
  if(def.id==="altar"){const hpBeforeCost=p.hp;p.hp=Math.max(1,p.hp-p.max*.20);GameEvents.emit("player:hp-cost",{ownerId:"solo",hero,kind:"altar",appliedDamage:Math.max(0,hpBeforeCost-p.hp),hpAfter:p.hp,maxHp:p.max});}
- if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=8;e.perkOverride="none";}
+ if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=45;e.perkOverride="none";}
  if(def.id==="grave"&&encounterRandom()<.50){e.mode="hunt";e.count=12;e.extraXP=20;}
  if(def.id==="well"&&e.swap&&!encounterWellChoices().some(d=>d.id===e.swap)){e.phase="offer";return false;}
  if(e.mode==="choice"){finishRandomEncounter(true);resume();return true;}

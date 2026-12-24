@@ -83,7 +83,7 @@ assert.equal(persisted.ranger.unknownRangerField,11);
 const reloaded=load(persisted);
 assert.equal(reloaded.run('save.classRanks.barbarian.damage'),8);
 reloaded.run('hero=0;start()');
-close(reloaded.player().damage,25*Math.pow(1.12,8));
+close(reloaded.player().damage,25*Math.pow(1.12,4)*1.11*1.10*1.09*1.08);
 reloaded.run('hero=1;start()');
 close(reloaded.player().damage,33); // No transfer across classes.
 reloaded.run('hero=2;start()');
@@ -121,7 +121,7 @@ assert.equal(all.run('save.gold'),95800);
 const getPlayer=(hero,level=0)=>{all.run(`hero=${hero};level=${level};start()`);return all.player();};
 let p=getPlayer(0);
 close(p.damage,25*1.12);close(p.rate,.60*.9);close(p.crit,.13);close(p.critPower,2.15);
-close(p.max,195);close(p.hp,195);close(p.regen,all.run("balanceProfile().regen")+.4);close(p.speed,72*1.05);close(p.armor,.16);
+close(p.max,195);close(p.hp,195);close(p.regen,all.run("balanceProfile().regen")+.4);close(p.speed,72*1.028);close(p.armor,.16);
 close(p.classInvTime,.04);close(p.classDashCD,2.85);
 all.run('p.inv=0;takeDamage(50)');
 close(all.player().hp,195-50*(1-.16));close(all.player().inv,all.run("balanceProfile().inv")+.04);
@@ -135,7 +135,7 @@ close(all.player().xp,2.12*all.run("balanceProfile().xpScale"));
 
 p=getPlayer(3,1);
 close(p.damage,26.4);close(p.rate,.48*.92);close(p.critPower,2.12);close(p.leech,.13);
-close(p.classLeechHitLimit,3.2);close(p.classLeechRecovery,.12);close(p.max,146);close(p.regen,all.run("balanceProfile().regen")+.3);close(p.speed,84.8);close(p.armor,.05);close(p.classInvTime,.04);close(p.classDashCD,2.85);
+close(p.classLeechHitLimit,3.2);close(p.classLeechRecovery,.12);close(p.max,146);close(p.regen,all.run("balanceProfile().regen")+.3);close(p.speed,80*1.028);close(p.armor,.05);close(p.classInvTime,.04);close(p.classDashCD,2.85);
 all.run('p.hp=10;p.crit=0;p.leechBudget=100;hit({x:0,y:0,type:0,hp:999,max:999,dead:false},100,"normal")');
 close(all.player().hp,13.2);
 p=getPlayer(3,0);

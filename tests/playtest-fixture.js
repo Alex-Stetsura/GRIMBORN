@@ -5,7 +5,7 @@ if(window.__qaStore instanceof Map){
  save.forest=true;save.ashlands=true;
  if(save.campaign)save.campaign.unlocked.fill(true);
  window.GrimbornQA=Object.freeze({
-  run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
+  run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;save.campaign.unlocked[sceneArea]=true;if(sceneArea===1)save.forest=true;if(sceneArea===2)save.ashlands=true;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(7,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   encounter(id,index){this.run(id);gold=30;/* Real HP, normal levels and ordinary spawn pressure. */if(index===16)p.ritualRank=2;forceRandomEncounter(index);},
   weatherDemo(id,kind){
@@ -105,12 +105,38 @@ if(window.__qaStore instanceof Map){
    if(enemies.length)enemies[0].hp=70;
    toast("ЧЕТЫРЕ ВИДА · "+CampaignProgress.maps[map].name+" · HP 2000 ДЛЯ ТЕСТА");
   },
+  elementDemo(id,kind){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;p.crit=0;spawnCD=99999;nextBoss=99999;encounterPlan=null;
+   const token=sceneSerial,pos=Array.from({length:16},(_,i)=>({x:p.x+45*Math.cos(i*Math.PI/8),y:p.y+45*Math.sin(i*Math.PI/8)})).find(q=>!LocationGeometry.firstBlock(map,p.x,p.y,q.x-p.x,q.y-p.y,0));
+   if(!pos)return;spawn();const e=enemies.at(-1);Object.assign(e,{...pos,type:0,hp:5000,max:5000,speed:0,damage:0});
+   function once(n){if(sceneSerial!==token||state!=="play"||e.dead)return;
+    if(kind==="shatter"){p.ice=1;p.hammer=1;weaponDefinitions.get("ice").fire(e);p.iceCD=p.hammerCD=999;setTimeout(()=>{if(sceneSerial===token&&state==="play"){weaponDefinitions.get("hammer").fire(e);p.hammerCD=999;}},650);}
+    else{p.poison=1;p.fire=1;weaponDefinitions.get("poison").fire(e);p.poisonCD=p.fireCD=999;setTimeout(()=>{if(sceneSerial===token&&state==="play"){shootNative(e,true);p.fireCD=999;}},650);}
+    if(n>1)setTimeout(()=>once(n-1),2500);
+   }once(3);toast(kind==="shatter"?"ЛЁД + МОЛОТ · РЕАКЦИЯ":"ЯД + ОГОНЬ · РЕАКЦИЯ");
+  },
+  storyChoiceDemo(id,chapter){
+   if(save.storyConsequences?.choices)delete save.storyConsequences.choices[chapter===1?"edric":"leya"];
+   this.storyDemo(id,chapter,"arrival");
+  },
+  controlsDemo(id){this.run(id);pause();pauseTab("settings");MobileControls.open();},
+  routeDemo(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;encounterPlan=null;
+   const q=RouteChoices.current;if(!q)return;Object.assign(p,q.fork);RouteChoices.update();
+  },
   sideQuestDemo(id,secret){
    this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=0;spawnCD=99999;nextBoss=99999;
    const q=secret?sideSecret:sideQuest;if(!q)return;Object.assign(p,LocationGeometry.free(map,q.x-12,q.y,12));sideQuestInteraction();
   },
-  storyDemo(id,area){
-   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;map=sceneArea;main();startStoryRun();
+  storyDemo(id,area,kind="arrival"){
+   if(StoryUI.active)StoryUI.skip();
+   sceneArea=Math.max(0,Math.min(7,area|0));hero=id;save.campaign.unlocked[sceneArea]=true;if(sceneArea===1)save.forest=true;if(sceneArea===2)save.ashlands=true;map=sceneArea;
+   const sid=kind==="death"?"first-death":kind.startsWith("ending-")?kind:"m"+sceneArea+"-"+kind;
+   delete save.story.seen[sid];main();
+   if(kind==="arrival"){startStoryRun();return;}
+   if(kind==="clear"){save.campaign.cleared[sceneArea]=true;save.story.cleared[sceneArea]=true;}
+   if(kind.startsWith("ending-"))save.story.ending=kind.slice(7);
+   CampaignStory.emitScene(sid,"solo","qa");
   },
   caveDemo(id,type){
    this.scene(id,1,sceneLevel);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;
@@ -184,7 +210,8 @@ if(window.__qaStore instanceof Map){
    update(.03);if(guardianRun.enemy){boss=guardianRun.enemy;Object.assign(boss,LocationGeometry.free(map,p.x+100,p.y,24));this.phase(phase);}
   },
   guardianVictory(id){
-   this.guardian(id,1);p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
+   this.guardian(id,1);save.campaign.cleared[map]=false;save.story.cleared[map]=false;delete save.story.seen["m"+map+"-clear"];if(map<7){save.campaign.unlocked[map+1]=false;if(map===0)save.forest=false;if(map===1)save.ashlands=false;}
+   p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
    setTimeout(()=>{if(sceneSerial===token&&state==="play"&&e&&!e.dead){hit(e,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},750);
   },
   cursedGift(id,wave){
@@ -195,6 +222,13 @@ if(window.__qaStore instanceof Map){
     hit(e,1e9,"normal");
     toast("ДУША БОССА · подойди, чтобы принять или отказаться");
    },500);
+  },
+  bloodTrail(id,area){
+   // Isolated QA only; resume the real run to see the same stains on the ground.
+   this.scene(id===3?2:id,Math.min(2,area|0),0);save.mapChart=true;save.morbiusHero=false;morbiusEncounterDone=false;
+   spawnCD=99999;nextBoss=99999;p.cool=999;p.need=1e8;
+   const q=MorbiusTrail.points[0];p.x=q.x+36;p.y=q.y-24;
+   Atlas.reset();atlasTravel();pause();pauseTab("map");
   },
   morbius(id,phase){
    this.run(id);p.hp=p.max=2000;p.need=1e8;morbiusEncounterDone=false;p.x=morbiusPoint.x;p.y=morbiusPoint.y;startMorbiusEncounter();this.phase(phase);

@@ -59,6 +59,7 @@ app.run('dragonFrames.clear();for(let rank=1;rank<=6;rank++)for(let frame=0;fram
 assert.equal(app.run('dragonFrames.size'),72);
 app.run('for(let i=0;i<1000;i++)dragonFrame(i,true,100,true)');
 assert.equal(app.run('dragonFrames.size'),72,'cache remains bounded');
+app.run('if(window.WeaponArtV2)for(let rank=1;rank<=6;rank++)for(let frame=0;frame<6;frame++){window.WeaponArtV2.dragonAsset(rank,rank===6,frame,false);window.WeaponArtV2.dragonAsset(rank,rank===6,frame,true)}');
 const phaseDraws=['orbit','outbound','breath','return'].map(phase=>app.capture(()=>app.run('drawDragonSprite({x:0,y:0,angle:0,rank:5,evolved:true,phase:"'+phase+'",progress:.5,targetX:40,targetY:40,radius:36,attack:1,altitude:26},3)')));
 assert.notEqual(phaseDraws[0],phaseDraws[1],'outbound telegraphs real impact');
 assert.notEqual(phaseDraws[1],phaseDraws[2],'breath adds flame');

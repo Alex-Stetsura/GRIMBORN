@@ -111,7 +111,7 @@ const EnemyTypes = (()=>{
    e.shootWarn-=dt;
    if(e.shootWarn<=0){
     const dx=(e.shotTX??p.x)-e.x,dy=(e.shotTY??p.y)-e.y,len=Math.hypot(dx,dy)||1;
-    addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2],sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
+    addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2]*GuardianArena.damageFactor(e),sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
     e.shootCD=bp.arrowGap*(e.big?1:(e.archerCadence??1));e.attackAnim=.32;e.attackKind="ranged";e.attackTX=e.x+dx;e.attackTY=e.y+dy;GameEvents.emit("enemy:attack",e);
    }
   }else if(e.shootCD<=0&&n<440){

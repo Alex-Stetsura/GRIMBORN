@@ -120,7 +120,7 @@ function trialMapMarker(){
  return q&&!q.enemy&&!q.defeated?{x:q.x,y:q.y,color:"#c4a4ff",symbol:"?",name:"Обитель Обетов",track:true}:null;
 }
 function spawnTrialJudge(q){
- if(q.enemy||q.defeated||state!=="play")return;
+ if(q.enemy||q.defeated||guardianRun.spawned||state!=="play")return;
  const hp=Math.round(3600+Math.min(4500,p.lv*150)+Math.min(3500,time*4));
  const pos=LocationGeometry.free(map,q.x+45,q.y,24);
  const e={...pos,type:3,big:true,trialJudge:true,bossKind:"trialJudge",bossTitle:"СУДЬЯ ОБЕТОВ",wave:0,phase:1,hp,max:hp,speed:57,damage:24,dead:false,hit:0,bladeCD:0,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:"#baaddb",serial:0};

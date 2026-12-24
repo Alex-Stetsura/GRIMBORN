@@ -283,6 +283,7 @@ const RunReportUI=(()=>{
    <div class="report-stats">${statsCard("Нанесено",number(rec.damage)+" HP","gold")}${statsCard("Получено",number(rec.incoming)+" HP","hurt")}${statsCard("В среднем урона/с",report.duration>0?(rec.damage/report.duration).toFixed(1):"0")}${statsCard("Боссы",report.bosses.filter(b=>b.defeatedAt!==null).length+"/"+report.bosses.length)}</div>
    ${best&&best.damage>0?`<div class="report-highlight"><span>ГЛАВНОЕ ОРУЖИЕ</span><b>${esc(best.name)}</b><small>${ratio(best.damage,rec.damage).toLocaleString("ru-RU")}% общего урона</small></div>`:""}
    <div class="report-tabs">${labels.map(([id,text])=>`<button class="${id===tab?"selected":""}" onclick="showRunAnalytics('${id}')">${text}</button>`).join("")}</div>${content}
+   ${report.outcome==="dead"&&window.DeathReview?.getReport()?'<button class="full death-open" onclick="showDeathReview()">☠ РАЗБОР СМЕРТИ · 10 СЕКУНД</button>':""}
    <button class="full start" onclick="backRunSummary()">НАЗАД К ИТОГУ</button></div>`;
  }
  return Object.freeze({render,number});
