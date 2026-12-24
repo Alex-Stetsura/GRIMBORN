@@ -10,7 +10,7 @@
  const VERSION=1, SCENE="combat-1", PREFIX="GB1.", MAX_CODE=24000, MAX_SDP=15000, MAX_PACKET=4096;
  const {SIZE,TICK_HZ,makeWorld,moveOk,stepWorld,Authority,worldOk}=A;
  const INPUT_HZ=10, SNAP_HZ=10;
- const CONNECT_TIMEOUT_MS=25000, REPLY_TIMEOUT_MS=120000;
+ const CONNECT_TIMEOUT_MS=90000, REPLY_TIMEOUT_MS=900000;
  const NO_LOCAL_CANDIDATE="Браузер не предоставил ни одного доступного локального сетевого кандидата ICE. Откройте игру в Safari или Chrome на двух устройствах в одной Wi-Fi сети, проверьте доступ к локальной сети и создайте новую комнату. Прямое соединение может быть недоступно.";
  const NO_REMOTE_CANDIDATE="В полученном коде нет ни одного доступного локального сетевого кандидата ICE. Попросите другого игрока обновить страницу и создать новый код в той же Wi-Fi сети.";
  const SESSION=/^[0-9a-f]{32}$/;
@@ -161,7 +161,7 @@
     if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
     await gather(pc);if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
     const answer=encodeCode("answer",code.session,pc.localDescription.sdp);
-    if(!this.ready)this.status("Ответ готов. Передайте его хосту.");this.armTimeout(epoch,"reply");return answer;
+    if(!this.ready)this.status("Ответ готов. Передайте его хосту в течение 15 минут; не закрывайте эту вкладку.");this.armTimeout(epoch,"reply");return answer;
    }catch(e){if(this.epoch===epoch)this.close(e.message||"Не удалось принять приглашение.");throw e;}
   }
   async accept(raw){
@@ -171,7 +171,7 @@
    try{
     await this.pc.setRemoteDescription({type:"answer",sdp:code.sdp});
     if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
-    if(!this.ready)this.status("Ожидание подключения · до 25 секунд…");
+    if(!this.ready)this.status("Ожидание подключения · до 90 секунд…");
    }catch(e){if(this.epoch===epoch)this.close(e.message||"Не удалось принять ответ.");throw e;}
   }
   armTimeout(epoch,phase){
@@ -182,7 +182,7 @@
    const connecting=phase==="connect";
    this.timeout=setTimeout(()=>{
     if(this.epoch!==epoch||this.ready)return;
-    this.close(connecting?"Связь не установлена за 25 секунд. Проверьте, что оба устройства в одной Wi-Fi сети, откройте игру в Safari или Chrome и создайте новые коды. Прямое соединение может быть недоступно.":"Ответ не подтвердился за 2 минуты. Передайте новый код хосту и повторите попытку.");
+    this.close(connecting?"Связь не установлена за 90 секунд. Проверьте, что оба устройства в одной Wi-Fi сети, откройте игру в Safari или Chrome и создайте новые коды. Прямое соединение может быть недоступно.":"Ответ не подтвердился за 15 минут. Передайте новый код хосту и повторите попытку.");
    },connecting?this.connectTimeoutMs:this.replyTimeoutMs);
   }
   bind(channel,epoch){
