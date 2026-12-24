@@ -1782,6 +1782,8 @@ function drawDashPlayer(d,sprite,x,y,scale){
  }
  c.restore();return true;
 }
+// Frame-local physical hero stencil for the renderer’s additive light pass.
+window.physicalHeroTintMask=null;
 function drawActor(x,y,type,color,scale=1,e){
  let sprite, bob=0, direction=1, sx=scale, sy=scale;
  if(type===-1){
@@ -1825,9 +1827,11 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&([0,1,2,3,8,9].includes(hero))&&artDensity>1;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);const realHero=type===-1&&[0,1,2,3,8,9].includes(hero);c.imageSmoothingEnabled=realHero;if(realHero)c.imageSmoothingQuality="high";
  const displayed=type===-1?(hero===8?(window.Archanit?.size(p)||41):36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
+ // Keep exact lit sprite geometry; do not mask dash, spectral or hit fades.
+ if(realHero&&p.inv<=0&&c.globalAlpha===1&&sprite)window.physicalHeroTintMask={sprite,x:Math.round(x),y:Math.round(y+bob),sx:direction*sx,sy,displayed};
  c.restore();}
  if(type===-1){
   // A small brass facing chevron shows the exact (including diagonal) attack heading.

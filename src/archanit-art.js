@@ -13,7 +13,7 @@ function base(form,dir,pose){
  const pair=DATA[key],pal=decode(pair[0]),packed=decode(pair[1]),im=g.createImageData(N,N),px=im?.data;if(!px||px.length!==N*N*4)return null;
  let i=0,j=0;function emit(k){const q=k*4;px[j++]=pal[q];px[j++]=pal[q+1];px[j++]=pal[q+2];px[j++]=pal[q+3];}
  while(i<packed.length&&j<px.length){const n=packed[i++];if(n>=128){const q=packed[i++];for(let z=0;z<n-127&&j<px.length;z++)emit(q);}else for(let z=0;z<n+1&&i<packed.length&&j<px.length;z++)emit(packed[i++]);}
- if(j!==px.length)return null;/* Opaque physical chitin/skin, preserve all softer alpha edges. */for(let a=3;a<px.length;a+=4)if(px[a]>=248)px[a]=255;g.putImageData(im,0,0);raw.set(key,cv);return cv;
+ if(j!==px.length)return null;/* Opaque physical chitin/skin, preserve all softer alpha edges. */for(let a=3;a<px.length;a+=4)if(px[a]>=248)px[a]=255;window.HeroArtV2?.gradePhysicalPose(px,N,8);g.putImageData(im,0,0);raw.set(key,cv);return cv;
 }
 function sprite(form,dir,frame,attack){
  form=Math.max(0,Math.min(3,Number(form)|0));dir=((Number(dir)|0)%4+4)%4;frame=((Number(frame)|0)%6+6)%6;attack=Math.max(-1,Math.min(4,Number(attack)|0));

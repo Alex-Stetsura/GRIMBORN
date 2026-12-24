@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMVEIL 0.1.1 · TEST QA</title>
+<title>GRIMVEIL 0.1.2 · TEST QA</title>
 <link rel="preload" as="image" href="assets/branding/grimveil-opening.webp">
+<meta name="theme-color" content="#141514">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GRIMVEIL TEST">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/branding/grimveil-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -387,7 +393,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script data-module="src/game-edition.js">
 // GRIMVEIL branch identity. Only the test branch changes this edition config.
 const GameEdition=Object.freeze({
- brand:"GRIMVEIL",version:"0.1.1",channel:"TEST",qa:true,
+ brand:"GRIMVEIL",version:"0.1.2",channel:"TEST",qa:true,
  saveKey:"grimveil_test_save_v1",settingsKey:"grimveil_test_settings_v1",controlsKey:"grimveil_test_controls_v1",
 });
 
@@ -690,7 +696,7 @@ let soulCache=null;
 </script>
 <script data-module="src/hero-roster.js">
 // Canonical roster metadata. Numeric IDs are a save/network ABI, not array positions to recycle.
-// During this migration the old roster remains live; drafts have NO runtime stats,
+// Six retained classes are live in GRIMVEIL; legacy classes are archived. Drafts have NO runtime stats,
 // combat implementation or reward grant. No setter, URL flag, QA gold or save flag
 // can activate a draft. Promotion requires a deliberate release + real code wiring.
 const HeroRoster=(()=>{
@@ -726,11 +732,11 @@ const HeroRoster=(()=>{
   return {ready:missing.length===0,missing};
  }
  // Production hard gate remains false. Even a fabricated save with every draft
- // unlock true cannot select drafts or replace the legacy IDs. Future code
+ // unlock true cannot select drafts or archived legacy IDs. Future code
  // must explicitly implement each class and its unlock proof before changing it.
  const release=Object.freeze({newRoster:false,manifest:Object.freeze({})});
  const promoted=()=>release.newRoster===true&&promotionReport(release.manifest).ready;
- const enabled=id=>{const d=get(id);return !!d&&(d.group==="keep"||d.group==="legacy"&&!promoted()||d.group==="draft"&&promoted());};
+ const enabled=id=>{const d=get(id);return !!d&&(d.group==="keep"||d.group==="draft"&&promoted());};
  const liveIds=()=>definitions.filter(d=>enabled(d.id)).map(d=>d.id);
  const targetIds=()=>[...keep,...draft].map(d=>d.id);
  const draftIds=()=>draft.map(d=>d.id);
@@ -7779,7 +7785,7 @@ function main(showDifficulty=false){
  panel(`<div class="dashboard-screen gv-dashboard gv-home">
  <header class="dashboard-head gv-home-head"><div class="dashboard-brand"><b aria-hidden="true">†</b><div><h1>${GameEdition.brand}</h1><small>ПУТЬ СКВОЗЬ ТЬМУ</small></div></div></header>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}" aria-label="Выбрать локацию"><span class="gv-chapter-tag">ЛОКАЦИЯ</span><span class="expedition-copy"><small>ВЫБРАННАЯ ЗЕМЛЯ</small><b>${location.name}</b></span><span class="gv-chapter-link">ИЗМЕНИТЬ ›</span></button>
- <button class="dashboard-hero" onclick="heroSelect()" aria-label="Выбрать героя"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><small class="gv-kicker">ИЗБРАННИК</small><b>${h[0]}</b><small>${info[2]}</small></span><i>›</i></button>
+ <button class="dashboard-hero" onclick="heroSelect()" aria-label="Выбрать героя"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><small class="gv-kicker">АВАНТЮРИСТ</small><b>${h[0]}</b><small>${info[2]}</small></span><i>›</i></button>
  <div class="dashboard-label">СЛОЖНОСТЬ</div>
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}"><span>${["Ⅰ","Ⅱ","Ⅲ"][i]}</span><b>${d[0]}</b></button></div>`).join("")}</div>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
@@ -7799,7 +7805,7 @@ function heroSelect(){
  const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Двуручная магия · два магических снаряда","Паучий гибрид · четыре мутации, яд и выводок","Глашатай · страх, уязвимость и яростный крик"];
  const roster=HeroRoster.cards().filter(d=>d.group!=="draft");
  const cards=roster.map(d=>({name:d.name,desc:d.group==="draft"?d.concept:heroUnlocked(d.id)?descriptions[d.id]||MainHeroInfo[d.id]?.[2]||"Герой":d.id===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(t=>t.hero===d.id)?"Награда · "+Object.values(ChallengeDefinitions).find(t=>t.hero===d.id).title:"Герой пока недоступен",index:d.id,open:heroUnlocked(d.id),draft:d.group==="draft"}));
- panel('<div class="hero-select-screen gv-screen gv-hero-roster">'+gvHead("Избранники","ГЕРОИ","main()")+'<div class="gv-hero-feature">'+MenuIcons.hero(hero)+'<div><span class="gv-kicker">ТЕКУЩИЙ ГЕРОЙ</span><h3>'+heroes[hero][0]+'</h3><p>'+(descriptions[hero]||MainHeroInfo[hero]?.[2]||"Герой")+'</p><small>♥ '+heroes[hero][1]+' HP　⚔ '+heroes[hero][2]+'</small></div></div><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen gv-screen gv-hero-roster">'+gvHead("Авантюристы","ГЕРОИ","main()")+'<div class="gv-hero-feature">'+MenuIcons.hero(hero)+'<div><span class="gv-kicker">ТЕКУЩИЙ ГЕРОЙ</span><h3>'+heroes[hero][0]+'</h3><p>'+(descriptions[hero]||MainHeroInfo[hero]?.[2]||"Герой")+'</p><small>♥ '+heroes[hero][1]+' HP　⚔ '+heroes[hero][2]+'</small></div></div><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -8967,6 +8973,11 @@ if(lightingTint.width!==W||lightingTint.height!==H){lightingTint.width=W;lightin
 const lc=lightingTint.getContext("2d");lc.globalCompositeOperation="source-over";lc.clearRect(0,0,W,H);
 lc.globalCompositeOperation="lighter";lc.imageSmoothingEnabled=true;
 for(const l of lights)LightAtlas.draw(lc,l,false);
+// Additive world light can wash a tiny physical character into grey/pink.
+// Retain the ambient shadow pass and part of the coloured cast on the body;
+// attenuate only the exact alpha silhouette in the tint layer. Every other
+// ground/prop pixel and genuine translucent combat state is untouched.
+if(window.physicalHeroTintMask){const m=window.physicalHeroTintMask;lc.save();lc.globalCompositeOperation="destination-out";lc.globalAlpha=.78;lc.translate(m.x,m.y);lc.scale(m.sx,m.sy);lc.drawImage(m.sprite,-m.displayed/2,-m.displayed+3,m.displayed,m.displayed);lc.restore();}
 lc.globalCompositeOperation="source-over";
 c.globalCompositeOperation="lighter";c.drawImage(lightingTint,0,0,W,H);
 c.globalCompositeOperation="source-over";c.imageSmoothingEnabled=cSmooth;
@@ -9593,6 +9604,7 @@ function drawBossSoul(s){
  c.restore();glow(x,cy,34,s.color);
 }
 function render(){
+ window.physicalHeroTintMask=null;
  window.RealWeaponFX?.beginFrame();
 lights.length=0;
 
@@ -14429,6 +14441,42 @@ function decode64(s){
  for(let i=0;i<s.length;i++){const v=BASE64.indexOf(s[i]);if(v<0)break;bits=(bits<<6)|v;n+=6;if(n>=8){n-=8;out[j++]=(bits>>n)&255;}}
  return out.subarray(0,j);
 }
+// Grade the actual physical material pixels once, before atlas caching.
+// Keep alpha unchanged: soft contour antialiasing and combat-state opacity
+// are independent of colour. An alpha-aware unsharp mask avoids whitening
+// the silhouette or leaking the transparent background into the body.
+const materialKey={
+ 0:[24,10,-5], // leather, skin and aged copper
+ 1:[12,5,21],  // violet cloth, bone and tarnished gold
+ 2:[13,21,-4], // olive linen, hide and copper
+ 3:[22,1,7],   // dark crimson and iron
+ 8:[11,17,-2], // warm skin against green-brown chitin
+ 9:[19,13,1]   // weathered wool and warm skin
+};
+function gradePhysicalPose(data,n,kind){
+ const tint=materialKey[kind];if(!tint)return;
+ const lum=new Float32Array(n*n);
+ for(let i=0;i<lum.length;i++){const j=i*4;lum[i]=data[j]*.2126+data[j+1]*.7152+data[j+2]*.0722;}
+ for(let i=0;i<lum.length;i++){
+  const j=i*4,a=data[j+3];if(!a)continue;
+  const y=lum[i],x=i%n,py=Math.floor(i/n),bright=y/255;
+  let sum=0,count=0;
+  for(const k of [x>0?i-1:-1,x<n-1?i+1:-1,py>0?i-n:-1,py<n-1?i+n:-1]){
+   if(k<0||data[k*4+3]<180)continue;sum+=lum[k];count++;
+  }
+  const detail=count?Math.max(-15,Math.min(19,(y-sum/count)*.48)):0;
+  // Lift readable material midtones while protecting near-black occlusion
+  // and existing highlights. A subtle upper-key light is painted into the
+  // character, never a halo, vignette or a change to the forest itself.
+  const key=(.72+.28*(1-py/n))*Math.sin(Math.PI*bright);
+  const target=y+30*key+detail;
+  const chroma=1.36;
+  for(let k=0;k<3;k++){
+   const v=target+(data[j+k]-y)*chroma+tint[k]*key*.53;
+   data[j+k]=Math.max(0,Math.min(255,Math.round(v)));
+  }
+ }
+}
 function getRealPose(kind,dir,pose){
  const key=kind+":"+dir+":"+pose;
  if(realPoses.has(key))return realPoses.get(key);
@@ -14449,7 +14497,7 @@ function getRealPose(kind,dir,pose){
  // alpha plateau (249–252). Correct only those pixels, retaining every
  // soft/transparent edge. Invulnerability is still a render-state effect.
  for(let a=3;a<rgba.length;a+=4)if(rgba[a]>=248)rgba[a]=255;
- g.putImageData(img,0,0);realPoses.set(key,cv);return cv;
+ gradePhysicalPose(rgba,96,kind);g.putImageData(img,0,0);realPoses.set(key,cv);return cv;
 }
 function getBatPose(evolved,pose){
  const key=(evolved?3:0)+pose;if(batRaw.has(key))return batRaw.get(key);
@@ -14516,7 +14564,7 @@ function sprite(kind,dir,frame,stage){
  cache.set(key,c);while(cache.size>CAP)cache.delete(cache.keys().next().value);
  return c;
 }
-window.HeroArtV2=Object.freeze({sprite,batSprite,stats:()=>({entries:cache.size,limit:CAP,size:SIZE,realPoseEntries:realPoses.size,realPoseLimit:60,realHeroIds:[0,1,2,3,9],batRaw:batRaw.size,batFrames:batCache.size,batRawLimit:6,batFrameLimit:24})});
+window.HeroArtV2=Object.freeze({sprite,batSprite,gradePhysicalPose,stats:()=>({entries:cache.size,limit:CAP,size:SIZE,realPoseEntries:realPoses.size,realPoseLimit:60,realHeroIds:[0,1,2,3,9],batRaw:batRaw.size,batFrames:batCache.size,batRawLimit:6,batFrameLimit:24})});
 })();
 
 </script>
@@ -14536,7 +14584,7 @@ function base(form,dir,pose){
  const pair=DATA[key],pal=decode(pair[0]),packed=decode(pair[1]),im=g.createImageData(N,N),px=im?.data;if(!px||px.length!==N*N*4)return null;
  let i=0,j=0;function emit(k){const q=k*4;px[j++]=pal[q];px[j++]=pal[q+1];px[j++]=pal[q+2];px[j++]=pal[q+3];}
  while(i<packed.length&&j<px.length){const n=packed[i++];if(n>=128){const q=packed[i++];for(let z=0;z<n-127&&j<px.length;z++)emit(q);}else for(let z=0;z<n+1&&i<packed.length&&j<px.length;z++)emit(packed[i++]);}
- if(j!==px.length)return null;/* Opaque physical chitin/skin, preserve all softer alpha edges. */for(let a=3;a<px.length;a+=4)if(px[a]>=248)px[a]=255;g.putImageData(im,0,0);raw.set(key,cv);return cv;
+ if(j!==px.length)return null;/* Opaque physical chitin/skin, preserve all softer alpha edges. */for(let a=3;a<px.length;a+=4)if(px[a]>=248)px[a]=255;window.HeroArtV2?.gradePhysicalPose(px,N,8);g.putImageData(im,0,0);raw.set(key,cv);return cv;
 }
 function sprite(form,dir,frame,attack){
  form=Math.max(0,Math.min(3,Number(form)|0));dir=((Number(dir)|0)%4+4)%4;frame=((Number(frame)|0)%6+6)%6;attack=Math.max(-1,Math.min(4,Number(attack)|0));
@@ -16367,6 +16415,8 @@ function drawDashPlayer(d,sprite,x,y,scale){
  }
  c.restore();return true;
 }
+// Frame-local physical hero stencil for the renderer’s additive light pass.
+window.physicalHeroTintMask=null;
 function drawActor(x,y,type,color,scale=1,e){
  let sprite, bob=0, direction=1, sx=scale, sy=scale;
  if(type===-1){
@@ -16410,9 +16460,11 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&([0,1,2,3,8,9].includes(hero))&&artDensity>1;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);const realHero=type===-1&&[0,1,2,3,8,9].includes(hero);c.imageSmoothingEnabled=realHero;if(realHero)c.imageSmoothingQuality="high";
  const displayed=type===-1?(hero===8?(window.Archanit?.size(p)||41):36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
+ // Keep exact lit sprite geometry; do not mask dash, spectral or hit fades.
+ if(realHero&&p.inv<=0&&c.globalAlpha===1&&sprite)window.physicalHeroTintMask={sprite,x:Math.round(x),y:Math.round(y+bob),sx:direction*sx,sy,displayed};
  c.restore();}
  if(type===-1){
   // A small brass facing chevron shows the exact (including diagonal) attack heading.

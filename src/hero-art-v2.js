@@ -472,6 +472,42 @@ function decode64(s){
  for(let i=0;i<s.length;i++){const v=BASE64.indexOf(s[i]);if(v<0)break;bits=(bits<<6)|v;n+=6;if(n>=8){n-=8;out[j++]=(bits>>n)&255;}}
  return out.subarray(0,j);
 }
+// Grade the actual physical material pixels once, before atlas caching.
+// Keep alpha unchanged: soft contour antialiasing and combat-state opacity
+// are independent of colour. An alpha-aware unsharp mask avoids whitening
+// the silhouette or leaking the transparent background into the body.
+const materialKey={
+ 0:[24,10,-5], // leather, skin and aged copper
+ 1:[12,5,21],  // violet cloth, bone and tarnished gold
+ 2:[13,21,-4], // olive linen, hide and copper
+ 3:[22,1,7],   // dark crimson and iron
+ 8:[11,17,-2], // warm skin against green-brown chitin
+ 9:[19,13,1]   // weathered wool and warm skin
+};
+function gradePhysicalPose(data,n,kind){
+ const tint=materialKey[kind];if(!tint)return;
+ const lum=new Float32Array(n*n);
+ for(let i=0;i<lum.length;i++){const j=i*4;lum[i]=data[j]*.2126+data[j+1]*.7152+data[j+2]*.0722;}
+ for(let i=0;i<lum.length;i++){
+  const j=i*4,a=data[j+3];if(!a)continue;
+  const y=lum[i],x=i%n,py=Math.floor(i/n),bright=y/255;
+  let sum=0,count=0;
+  for(const k of [x>0?i-1:-1,x<n-1?i+1:-1,py>0?i-n:-1,py<n-1?i+n:-1]){
+   if(k<0||data[k*4+3]<180)continue;sum+=lum[k];count++;
+  }
+  const detail=count?Math.max(-15,Math.min(19,(y-sum/count)*.48)):0;
+  // Lift readable material midtones while protecting near-black occlusion
+  // and existing highlights. A subtle upper-key light is painted into the
+  // character, never a halo, vignette or a change to the forest itself.
+  const key=(.72+.28*(1-py/n))*Math.sin(Math.PI*bright);
+  const target=y+30*key+detail;
+  const chroma=1.36;
+  for(let k=0;k<3;k++){
+   const v=target+(data[j+k]-y)*chroma+tint[k]*key*.53;
+   data[j+k]=Math.max(0,Math.min(255,Math.round(v)));
+  }
+ }
+}
 function getRealPose(kind,dir,pose){
  const key=kind+":"+dir+":"+pose;
  if(realPoses.has(key))return realPoses.get(key);
@@ -492,7 +528,7 @@ function getRealPose(kind,dir,pose){
  // alpha plateau (249–252). Correct only those pixels, retaining every
  // soft/transparent edge. Invulnerability is still a render-state effect.
  for(let a=3;a<rgba.length;a+=4)if(rgba[a]>=248)rgba[a]=255;
- g.putImageData(img,0,0);realPoses.set(key,cv);return cv;
+ gradePhysicalPose(rgba,96,kind);g.putImageData(img,0,0);realPoses.set(key,cv);return cv;
 }
 function getBatPose(evolved,pose){
  const key=(evolved?3:0)+pose;if(batRaw.has(key))return batRaw.get(key);
@@ -559,5 +595,5 @@ function sprite(kind,dir,frame,stage){
  cache.set(key,c);while(cache.size>CAP)cache.delete(cache.keys().next().value);
  return c;
 }
-window.HeroArtV2=Object.freeze({sprite,batSprite,stats:()=>({entries:cache.size,limit:CAP,size:SIZE,realPoseEntries:realPoses.size,realPoseLimit:60,realHeroIds:[0,1,2,3,9],batRaw:batRaw.size,batFrames:batCache.size,batRawLimit:6,batFrameLimit:24})});
+window.HeroArtV2=Object.freeze({sprite,batSprite,gradePhysicalPose,stats:()=>({entries:cache.size,limit:CAP,size:SIZE,realPoseEntries:realPoses.size,realPoseLimit:60,realHeroIds:[0,1,2,3,9],batRaw:batRaw.size,batFrames:batCache.size,batRawLimit:6,batFrameLimit:24})});
 })();

@@ -416,6 +416,11 @@ if(lightingTint.width!==W||lightingTint.height!==H){lightingTint.width=W;lightin
 const lc=lightingTint.getContext("2d");lc.globalCompositeOperation="source-over";lc.clearRect(0,0,W,H);
 lc.globalCompositeOperation="lighter";lc.imageSmoothingEnabled=true;
 for(const l of lights)LightAtlas.draw(lc,l,false);
+// Additive world light can wash a tiny physical character into grey/pink.
+// Retain the ambient shadow pass and part of the coloured cast on the body;
+// attenuate only the exact alpha silhouette in the tint layer. Every other
+// ground/prop pixel and genuine translucent combat state is untouched.
+if(window.physicalHeroTintMask){const m=window.physicalHeroTintMask;lc.save();lc.globalCompositeOperation="destination-out";lc.globalAlpha=.78;lc.translate(m.x,m.y);lc.scale(m.sx,m.sy);lc.drawImage(m.sprite,-m.displayed/2,-m.displayed+3,m.displayed,m.displayed);lc.restore();}
 lc.globalCompositeOperation="source-over";
 c.globalCompositeOperation="lighter";c.drawImage(lightingTint,0,0,W,H);
 c.globalCompositeOperation="source-over";c.imageSmoothingEnabled=cSmooth;
@@ -1042,6 +1047,7 @@ function drawBossSoul(s){
  c.restore();glow(x,cy,34,s.color);
 }
 function render(){
+ window.physicalHeroTintMask=null;
  window.RealWeaponFX?.beginFrame();
 lights.length=0;
 

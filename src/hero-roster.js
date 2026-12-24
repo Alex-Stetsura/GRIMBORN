@@ -1,5 +1,5 @@
 // Canonical roster metadata. Numeric IDs are a save/network ABI, not array positions to recycle.
-// During this migration the old roster remains live; drafts have NO runtime stats,
+// Six retained classes are live in GRIMVEIL; legacy classes are archived. Drafts have NO runtime stats,
 // combat implementation or reward grant. No setter, URL flag, QA gold or save flag
 // can activate a draft. Promotion requires a deliberate release + real code wiring.
 const HeroRoster=(()=>{
@@ -35,11 +35,11 @@ const HeroRoster=(()=>{
   return {ready:missing.length===0,missing};
  }
  // Production hard gate remains false. Even a fabricated save with every draft
- // unlock true cannot select drafts or replace the legacy IDs. Future code
+ // unlock true cannot select drafts or archived legacy IDs. Future code
  // must explicitly implement each class and its unlock proof before changing it.
  const release=Object.freeze({newRoster:false,manifest:Object.freeze({})});
  const promoted=()=>release.newRoster===true&&promotionReport(release.manifest).ready;
- const enabled=id=>{const d=get(id);return !!d&&(d.group==="keep"||d.group==="legacy"&&!promoted()||d.group==="draft"&&promoted());};
+ const enabled=id=>{const d=get(id);return !!d&&(d.group==="keep"||d.group==="draft"&&promoted());};
  const liveIds=()=>definitions.filter(d=>enabled(d.id)).map(d=>d.id);
  const targetIds=()=>[...keep,...draft].map(d=>d.id);
  const draftIds=()=>draft.map(d=>d.id);

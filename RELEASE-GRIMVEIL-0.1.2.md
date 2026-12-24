@@ -1,0 +1,7 @@
+# GRIMVEIL TEST 0.1.2 — six adventurers and clearer models
+Base 70f9049142ec1dcb5b86ef6b2f7ecc5987fb5134.
+- Six current playable/locked-by-existing-unlock adventurers: Barbarian, Necromancer, Huntress, Morbius (secret unlock unchanged), Archanit, Herald. Four legacy classes archived from selection and start gate, full code/numeric IDs/ranks/unlocks preserved. Future drafts remain hidden/disabled until proven mechanics. Main label Adventurer / Adventurers.
+- Enhance existing six hero art at decode with class-specific material contrast, chroma and alpha-aware sharpening. Live local hero stencil reduces excess light overlay on solid hero only, no global world/lighting or intentional alpha changes. Native paired body luminance +17–21 sRGB, chroma +3.8–14.4, edge/alpha parity; exact menu icon uses same art. No original sound generation.
+- Actual index and standalone exact six roster + archived selection guard, legacy save retained, Morbius unlock required; native 390x844 comparison, compact UI/edition and full mechanics regression pass.
+- MAIN and original GRIMBORN untouched. New classes are separate prototypes, not in this release. No phone FPS claim.
+- iPhone Home Screen support: standalone web app manifest, native 180px Apple touch icon plus 192/512 PNG icons and theme metadata. Install in Safari through Share > Add to Home Screen; private account access remains unchanged, offline access and standalone storage sharing not promised.
