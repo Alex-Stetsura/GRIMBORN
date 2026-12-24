@@ -11,8 +11,8 @@ const RunAnalytics=(()=>{
   melee:"Секира варвара",magic:"Тёмная магия",arrow:"Стрелы охотницы",bat:"Летучие мыши",
   fire:"Огненные сферы",lightning:"Молния",blades:"Вращающиеся клинки",multishot:"Мультивыстрел",
   spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон",
-  chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
-  hex:"Проклятие ведьмы",ashasArc:"Двуручная магия Ашаса",leinadClaw:"Когти Лэинада",chapaEcho:"Эхо Чапаевска",rangerReflect:"Ответный удар охотницы",normal:"Основной удар"
+  raven:"Чёрные вороны",graveChain:"Могильная цепь",funeralLantern:"Погребальный фонарь",chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
+  hex:"Проклятие ведьмы",ashasArc:"Двуручная магия Заклинателя",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар"
  };
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь"};
@@ -276,7 +276,7 @@ const RunReportUI=(()=>{
   const rec=report.players.find(r=>r.ownerId===report.ownerId);if(!rec)return "";
   const labels=[["damage","УРОН"],["timeline","ГРАФИКИ"],["bosses","БОССЫ"],["skills","СИНЕРГИИ"]];
   if(!labels.some(([id])=>id===tab))tab="damage";
-  const heroName=heroes[report.hero]?.[0]||"Герой",mapName=["Лес проклятых","Пещера","Кровавая деревня"][report.map]||"Локация";
+  const heroName=heroes[report.hero]?.[0]||"Герой",mapName=(typeof CampaignProgress!=="undefined"&&CampaignProgress.maps[report.map]?.name)||"Локация";
   const best=rec.byWeapon[0];
   const content=tab==="timeline"?tabTimeline(report,rec):tab==="bosses"?tabBosses(report):tab==="skills"?tabSkills(rec):tabDamage(rec);
   return `<div class="run-report"><div class="title-kicker">ХРОНИКА ТВОИХ СРАЖЕНИЙ</div><h2>РАЗБОР ЗАБЕГА</h2><p class="report-subtitle">${esc(heroName)} · ${esc(mapName)} · ${esc(diff[report.difficulty]?.[0]||"")}<br>${stamp(report.duration)} · ${number(report.level)} уровень · ${report.outcome==="win"?"ПОБЕДА":report.outcome==="dead"?"ГИБЕЛЬ":"ЗАБЕГ ЗАВЕРШЁН"}</p>

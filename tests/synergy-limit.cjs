@@ -3,8 +3,8 @@ const root=path.resolve(__dirname,".."),h=fs.readFileSync(path.join(__dirname,"r
 const load=new Function("require","__dirname",h+";return load;")(require,__dirname);
 const a=load(root),r=a.run;
 r("hero=2;start();function fullBuild(){for(const [id,d] of Object.entries(weaponSynergies)){p[id]=5;p[d.passive]=Math.max(p[d.passive],d.rank);}for(const [id,d] of Object.entries(LegacyWeaponSynergies)){p[id]=d.max;p[d.stat]=Math.max(p[d.stat],d.rank);} } fullBuild();");
-assert.equal(r("Object.keys(allRunSynergies).length"),15);
-assert.equal(r("getRunUpgradeOptions().filter(o=>o[4]?.category==='evolution').length"),15);
+assert.equal(r("Object.keys(allRunSynergies).length"),18);
+assert.equal(r("getRunUpgradeOptions().filter(o=>o[4]?.category==='evolution').length"),18);
 r("for(const id of ['fire','bolt','blades','spear'])if(!evolveRunWeapon(id))throw Error(id);");
 assert.equal(r("evolutionCount()"),4);
 r("let stale=getRunUpgradeOptions().find(o=>o[4]?.id==='poison'&&o[4].category==='evolution');evolveRunWeapon('multi')");
@@ -20,4 +20,4 @@ r("resume();start()");assert.equal(r("evolutionCount()"),0);assert(r("Object.val
 r("const aPlayer={},bPlayer={};initializeEvolutionSlots(aPlayer);initializeEvolutionSlots(bPlayer);for(const d of Object.values(allRunSynergies))aPlayer[d.flag]=true;bPlayer.evoFire=true;");
 assert.equal(r("evolutionCount(aPlayer)"),5);assert.equal(r("evolutionCount(bPlayer)"),1);
 r("hero=0;start();fullBuild()");assert(!r("canEvolveWeapon('multi')"));assert(r("canEvolveWeapon('fire')"));
-console.log("15 combined legacy/new evolutions, true max 5, stale action/direct write rejection, ordinary upgrades remain, arsenal, per-player slots and next-run reset PASS");
+console.log("18 combined legacy/new evolutions, true max 5, stale action/direct write rejection, ordinary upgrades remain, arsenal, per-player slots and next-run reset PASS");

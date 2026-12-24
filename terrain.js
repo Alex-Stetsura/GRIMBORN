@@ -13,6 +13,7 @@ function seed(x,y,s=0){let n=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.
 function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===1?Math.sin(x*.001)*25:a===2?Math.sin(x*.006)*20:0);}
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 function createChunk(cx,cy,area,quality){
+ if(area>=3&&area<=7)return createNightChunk(cx,cy,area,quality);
  const tile=document.createElement("canvas");tile.width=tile.height=SIZE;
  const g=tile.getContext("2d");g.imageSmoothingEnabled=false;
  const a=BIOMES[area]?area:0,P=BIOMES[a],ox=cx*SIZE,oy=cy*SIZE,q=quality==="low"?1:quality==="medium"?2:3;
@@ -96,6 +97,36 @@ function createChunk(cx,cy,area,quality){
    if(q>1)r(x+7,y-1,3,1,P.roadLight);
   }
  }
+ return tile;
+}
+// New biomes have their own tile grammar, not village recolors.
+function createNightChunk(cx,cy,a,quality){
+ const tile=document.createElement("canvas");tile.width=tile.height=SIZE;const g=tile.getContext("2d");g.imageSmoothingEnabled=false;
+ const q=quality==="low"?1:quality==="medium"?2:3,ox=cx*SIZE,oy=cy*SIZE;
+ const P=[
+  ["#25332d","#293a30","#182923","#39463a","#4a5542","#203a38"],
+  ["#322c2c","#3c3330","#211e24","#4d4038","#625043","#7b5037"],
+  ["#262933","#2e303c","#1c2028","#41434a","#575762","#514353"],
+  ["#302e2d","#3a3731","#211f23","#4b473d","#615846","#514b36"],
+  ["#252333","#302a3c","#151521","#3a3149","#51415d","#604263"]
+ ][a-3];
+ const r=(x,y,w,h,col)=>{if(w<=0||h<=0)return;g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),Math.floor(w),Math.floor(h));};
+ const rnd=(i,k)=>seed(cx*537+i,cy*331+k,a+71);
+ const line=(x,y,xx,yy,col,w=1)=>{const n=Math.max(Math.abs(xx-x),Math.abs(yy-y),1);for(let i=0;i<=n;i+=2)r(x+(xx-x)*i/n,y+(yy-y)*i/n,w,w,col);};
+ r(0,0,SIZE,SIZE,P[0]);for(let y=0;y<SIZE;y+=8)for(let x=0;x<SIZE;x+=8)if(seed((ox+x)/8,(oy+y)/8,a)>.46)r(x,y,8,8,P[1]);
+ if(a===3){
+  for(let i=0;i<20*q;i++){let x=rnd(i,1)*128,y=rnd(i,2)*128,w=7+rnd(i,3)*27,h=3+rnd(i,4)*10;r(x,y,w,h,P[2]);r(x+3,y-2,w*.65,h+3,P[5]);r(x+4,y+h*.35,w*.4,1,P[3]);if(rnd(i,5)>.5){line(x+1,y+h,x-3,y-3,P[4]);line(x+5,y+h,x+10,y-4,P[3]);}}
+ }else{
+  // Flagstones: direction/size and ornament differ by biome.
+  const tw=a===4?24:a===5?32:a===6?40:32,th=a===4?14:a===5?28:a===6?20:32;
+  for(let wy=Math.floor(oy/th)*th;wy<oy+SIZE;wy+=th){const row=Math.floor(wy/th),shift=(a===4||a===6)?(row%2)*tw/2:0;
+   for(let wx=Math.floor((ox-shift)/tw)*tw+shift;wx<ox+SIZE;wx+=tw){const x=wx-ox,y=wy-oy,f=seed(wx,wy,a);r(x,y,tw-1,th-1,f>.52?P[1]:P[0]);r(x,y,tw-1,1,P[3]);r(x,y+th-2,tw-1,1,P[2]);if(a===5){line(x+2,y+2,x+tw-4,y+th-4,P[3]);line(x+tw-4,y+2,x+2,y+th-4,P[3]);if(f>.8)r(x+tw/2-2,y+th/2-2,4,4,P[5]);}
+    if(a===6&&f>.6){r(x+4,y+4,tw-8,1,P[4]);r(x+6,y+7,2,6,P[3]);r(x+tw-8,y+7,2,6,P[3]);}
+    if(a===7){line(x,y+2,x+tw/2,y+th/2,P[2],2);line(x+tw/2,y+th/2,x+tw-2,y+th-3,P[5]);}
+   }}
+  for(let i=0;i<14*q;i++){let x=rnd(i,10)*128,y=rnd(i,11)*128;line(x,y,x+8+rnd(i,12)*12,y+5,P[2]);line(x+8,y+5,x+15,y+2,P[2]);if(a===4&&rnd(i,13)>.60)r(x+5,y+5,3,2,P[5]);}
+ }
+ for(let i=0;i<28*q;i++){let x=rnd(i,20)*128,y=rnd(i,21)*128;const n=rnd(i,22);if(a===3){r(x,y,2,1,P[4]);r(x+3,y+1,1,2,P[3]);}else if(a===4){r(x,y,4,2,P[2]);r(x+2,y-1,2,1,n>.75?P[5]:P[3]);}else if(a===5){r(x,y,2,2,P[3]);if(n>.9)r(x+2,y+1,2,1,P[5]);}else if(a===6){r(x,y,3,1,P[4]);r(x+1,y-1,1,3,P[3]);}else{r(x,y,2,1,P[5]);if(n>.85)r(x+1,y-1,1,2,P[4]);}}
  return tile;
 }
 function getChunk(x,y,area,quality){

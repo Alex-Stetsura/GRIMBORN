@@ -13,7 +13,7 @@ for(let h=7;h<=9;h++)for(let d=0;d<4;d++){
  all.push(idle);
 }
 assert.equal(new Set(all).size,12,"distinct original faces and four directional views");
-r("if(heroes.length===7)heroes.push(['Ашас',100,24,80,.5,'#8fc5ee'],['Лэинад',120,23,100,.42,'#e1e4d5'],['Чапаевск',130,24,83,.5,'#85bac8']);hero=0;start();");
+r("if(heroes.length===7)heroes.push(['Заклинатель',100,24,80,.5,'#8fc5ee'],['Арахнид',120,23,100,.42,'#e1e4d5'],['Глашатай',130,24,83,.5,'#85bac8']);hero=0;start();");
 for(let h=7;h<=9;h++){
  // Isolate live rendering from the independently developed unlock/hero stats patch.
  r(`hero=${h};anim=1;time=1;GameEvents.emit('run:beforeStart');p.dx=1;p.dy=0;p.burst=.17;p.dash=3;GameEvents.emit('player:dash',{hero});`);
@@ -35,4 +35,4 @@ for(const [kind,radius] of [["ashasArc",240],["leinadClaw",98],["chapaEcho",108]
 assert.equal(new Set(effects).size,3);
 assert(effects[1].includes('"arc",0,0,98,-1.12,1.12'));
 assert(effects[2].includes('"ellipse",')&&effects[2].includes(',108,77.75999999999999'));
-console.log("PASS Test1 friend models: 3×4 cardinal views, walk and attack stages, actual GraphicPacks portraits, distinct dash rendering, paired projectiles and exact cone/echo cast shapes, unchanged gameplay state.");
+console.log("PASS T2 friend models: 3×4 cardinal views, walk and attack stages, actual GraphicPacks portraits, distinct dash rendering, paired projectiles and exact cone/echo cast shapes, unchanged gameplay state.");

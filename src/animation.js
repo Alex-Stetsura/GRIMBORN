@@ -1,7 +1,7 @@
 // GRIMBORN | animation
 const AnimationState=(()=>{
 const attackDurations=[.31,.24,.21,.27,.19,.33,.28,.29,.21,.35];
-let dashFX=null;
+let dashFX=null,webBorn=-1,webDirection=1;
 let corpses=[],stains=[],attackTimer=0,attackStart=-1,attackDuration=.24,
     attackDX=1,attackDY=0,facing=1,direction=1,dx=1,dy=0,lastPlayerX=0,lastPlayerY=0,moving=false;
 function normalizeFacing(){
@@ -10,7 +10,7 @@ function normalizeFacing(){
  facing=dx<0?-1:1;
  direction=Math.abs(dx)>=Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);
 }
-GameEvents.on("run:beforeStart",()=>{dashFX=null;corpses=[];stains=[];attackFX=[];attackTimer=0;attackStart=-1;attackDX=dx=1;attackDY=dy=0;facing=direction=1;lastPlayerX=0;lastPlayerY=0;moving=false;});
+GameEvents.on("run:beforeStart",()=>{dashFX=null;webBorn=-1;webDirection=1;corpses=[];stains=[];attackFX=[];attackTimer=0;attackStart=-1;attackDX=dx=1;attackDY=dy=0;facing=direction=1;lastPlayerX=0;lastPlayerY=0;moving=false;});
 // A dash animation samples real travelled positions, never predicts or moves
 // the character. Trails are world-space and bounded even on slow devices.
 GameEvents.on("player:dash",event=>{
@@ -42,6 +42,12 @@ GameEvents.on("player:shoot",target=>{
   const n=Math.hypot(target.x-p.x,target.y-p.y);attackDX=(target.x-p.x)/n;attackDY=(target.y-p.y)/n;
  }else{attackDX=dx;attackDY=dy;}
  attackDuration=attackDurations[hero]||.24;attackStart=anim;attackTimer=anim+attackDuration;
+});
+// A separate short spinneret release never replaces basic claw timing.
+GameEvents.on("weapon:cast",v=>{
+ if(hero!==8||v?.kind!=="leinadWeb")return;
+ webBorn=anim;const angle=Number.isFinite(v.angle)?v.angle:Math.atan2(p.dy||0,p.dx||1),wx=Math.cos(angle),wy=Math.sin(angle);
+ webDirection=Math.abs(wx)>=Math.abs(wy)?(wx>=0?1:3):(wy>=0?0:2);
 });
 const deathDurations=[1.05,1.35,1.1,1.25,1.45,1.15,1.4,1.7,1.35,1.0,1.2,1.15,1.3,1.2,1.35,1.1,1.28,1.45,1.32,1.15,1.50];
 const deathPalette=["#c5bfaa","#8eced7","#da582f","#9a9eaa","#a5704e","#d5b278","#bc98f1","#d44768"];
@@ -280,6 +286,7 @@ function drawUniqueDeath(s){
  const t=clamp((anim-s.born)/s.duration,0,1);
  const x=X(s.x),y=Y(s.y);
  if(x<-100||x>W+100||y<-100||y>H+100)return;
+ if(typeof NightVisuals!=="undefined"&&NightVisuals.death(s,t,x,y))return;
  if(((s.type>=13&&s.type<=18)||s.type===20)&&typeof caveCreatureSprite==="function"){drawCaveDeath(s,t,x,y);return;}
  if(s.type>=8&&s.type<=12&&typeof drawMapCreature==="function"){drawMapDeath(s,t,x,y);return;}
  const sprite=GraphicsPacks.deathSprite(s.type,s.big,s.phase);
@@ -468,7 +475,7 @@ function drawEnemyAttacks(){
 GameEvents.on("enemy:death",enemy=>{
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;
@@ -486,5 +493,5 @@ function drawDeaths(){
  for(const s of stains){const x=X(s.x),y=Y(s.y);if(x<-30||x>W+30||y<-30||y>H+30)continue;drawUniqueRemains(s);}
  for(const s of corpses)drawUniqueDeath(s);
 }
-return Object.freeze({get dashVisual(){return dashFX;},get attackTimer(){return attackTimer;},get attackProgress(){return attackStart<0||anim>=attackTimer?-1:(anim-attackStart)/attackDuration;},get attackDX(){return attackDX;},get attackDY(){return attackDY;},get facing(){return facing;},get direction(){return attackStart>=0&&anim<attackTimer?(Math.abs(attackDX)>=Math.abs(attackDY)?(attackDX>=0?1:3):(attackDY>=0?0:2)):direction;},get dx(){return attackStart>=0&&anim<attackTimer?attackDX:dx;},get dy(){return attackStart>=0&&anim<attackTimer?attackDY:dy;},get moving(){return moving;},updateMovement,drawDeaths,drawEnemyAttacks});
+return Object.freeze({get webVisual(){return webBorn>=0&&anim-webBorn<.20?webDirection:-1;},get dashVisual(){return dashFX;},get attackTimer(){return attackTimer;},get attackProgress(){return attackStart<0||anim>=attackTimer?-1:(anim-attackStart)/attackDuration;},get attackDX(){return attackDX;},get attackDY(){return attackDY;},get facing(){return facing;},get direction(){return attackStart>=0&&anim<attackTimer?(Math.abs(attackDX)>=Math.abs(attackDY)?(attackDX>=0?1:3):(attackDY>=0?0:2)):direction;},get dx(){return attackStart>=0&&anim<attackTimer?attackDX:dx;},get dy(){return attackStart>=0&&anim<attackTimer?attackDY:dy;},get moving(){return moving;},updateMovement,drawDeaths,drawEnemyAttacks});
 })();

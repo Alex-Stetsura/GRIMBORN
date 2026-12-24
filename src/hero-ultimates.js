@@ -12,7 +12,7 @@ const HeroUltimateDefs=Object.freeze([
  {id:"rampage",name:"Кровавый натиск",short:"НАТИСК",symbol:"⚔",color:"#fb684b",duration:4,radius:118,interval:.55,description:"Семь волн двойных секир вокруг героя; урон сильнее при низком здоровье."},
  {id:"bastion",name:"Могильный бастион",short:"БАСТИОН",symbol:"⛨",color:"#92ddba",duration:4,radius:146,interval:1,description:"Четыре ударные волны и 40% дополнительного снижения входящего урона на 4 с."},
  {id:"coven",name:"Лунный шабаш",short:"ШАБАШ",symbol:"☽",color:"#ce85ff",duration:4.2,radius:72,interval:1,description:"Четыре проклятия на земле вокруг ближайших врагов; каждый круг взрывается после короткого предвестника."},
- {id:"ashasStorm",name:"Двойная буря",short:"БУРЯ",symbol:"✧",color:"#79caff",duration:3.2,radius:145,interval:.8,description:"Четыре двойных магических импульса вокруг Ашаса."},
+ {id:"ashasStorm",name:"Двойная буря",short:"БУРЯ",symbol:"✧",color:"#79caff",duration:3.2,radius:145,interval:.8,description:"Четыре двойных магических импульса вокруг Заклинателя."},
  {id:"leinadPounce",name:"Паучий натиск",short:"НАТИСК",symbol:"✣",color:"#91bd75",duration:2.6,radius:120,interval:.52,description:"Пять стремительных атак когтями в сторону ближайшей цели."},
  {id:"chapaRoar",name:"Великий отзвук",short:"ОТЗВУК",symbol:"♪",color:"#e5c084",duration:3.1,radius:175,interval:1,description:"Четыре мощных крика, поражающих всех врагов вокруг."}
 ].map(Object.freeze));

@@ -3,13 +3,18 @@
 const RelicDefinitions=Object.freeze({
  ancientHeart:{name:"Сердце древнего древа",symbol:"❧",color:"#80d599",map:"Лес проклятых",description:"Один раз спасает от смертельного удара, восстанавливает 28% HP, но уменьшает максимум здоровья на 15%."},
  fallenSeal:{name:"Печать глубин",symbol:"♜",color:"#d4b8ff",map:"Пещера",description:"После каждого убитого босса следующий рывок создаёт ударную волну радиусом 112, наносящую 2,4× урона. Заряды не складываются."},
- ashenCrown:{name:"Кровавая корона",symbol:"♛",color:"#e67279",map:"Кровавая деревня",description:"Каждые 3 минуты на 6 секунд окружает героя кровавым ореолом радиусом 94; враги получают 0,38× урона каждые 0,5 с."}
+ ashenCrown:{name:"Кровавая корона",symbol:"♛",color:"#e67279",map:"Кровавая деревня",description:"Каждые 3 минуты на 6 секунд окружает героя кровавым ореолом радиусом 94; враги получают 0,38× урона каждые 0,5 с."},
+ bogLantern:{name:"Фонарь утопших",symbol:"◈",color:"#95c98b",map:"Мёртвые топи",description:"На 30% снижает урон от кислотных следов, спор, болотных и тлеющих опасных зон, кровавого дождя."},
+ cinderStandard:{name:"Знамя углей",symbol:"⚑",color:"#efad71",map:"Пепельная крепость",description:"После победы над боссом +18% ко всему наносимому урону на 12 секунд. Эффект не суммируется."},
+ silentBell:{name:"Колокол безмолвия",symbol:"✧",color:"#c6b5ec",map:"Собор Безмолвия",description:"Поглощает один удар, восстанавливается 60 секунд."},
+ graveCrown:{name:"Венец гробниц",symbol:"♛",color:"#d8c29a",map:"Некрополь королей",description:"Раз в 30 секунд рывок замедляет обычных врагов в радиусе 100 на 35% на 2 секунды. Боссы не замедляются."},
+ firstEmber:{name:"Первый уголь",symbol:"✺",color:"#ce98ed",map:"Трон Бездны",description:"Каждые 50 убийств создаёт взрыв радиусом 120, наносящий 1,2× текущего урона. Сам взрыв не заряжает новый."}
 });
 save.relics=Object.fromEntries(Object.keys(RelicDefinitions).map(id=>[id,save.relics?.[id]===true]));
 save.equippedRelic=save.relics[save.equippedRelic]?save.equippedRelic:null;
 let guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};
 function resetGuardians(){guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};}
-function initializeRunRelic(player){const id=save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0};}
+function initializeRunRelic(player){const id=save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0,nightBuffUntil:0,nightRelicReadyAt:0,nightKills:0,nightBursting:false};}
 function equipRelic(id){
  if(state!=="relics"||!(id===null||save.relics[id]===true))return false;
  save.equippedRelic=id;store();openRelics();return true;
@@ -71,6 +76,30 @@ GameEvents.on("enemy:death",e=>{
  }
  if(e===guardianRun.enemy&&!guardianRun.defeated)toast("☠ СТАРОСТА ПОВЕРЖЕН · ДОБЕЙ ОТОРВАННУЮ РУКУ");
  if(e.big&&!e.miniBoss&&p.relic?.id==="fallenSeal"){p.relic.charged=true;}
+ const r=p.relic;if(e.big&&!e.miniBoss&&r?.id==="cinderStandard"){r.nightBuffUntil=time+12;nightRelicCue(r);}
+ if(r?.id==="firstEmber"&&!r.nightBursting){
+  r.nightKills=(r.nightKills||0)+1;
+  if(r.nightKills>=50){r.nightKills=0;r.nightBursting=true;r.shockX=p.x;r.shockY=p.y;r.shockUntil=time+.5;
+   for(const target of enemies.slice())if(!target.dead&&!ghostPhased(target)&&dist(p,target)<=120&&!LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))hit(target,p.damage*1.2,"fire",{analyticsKind:"relic:firstEmber"});
+   r.nightBursting=false;nightRelicCue(r);}
+ }
+
+});
+function nightRelicCue(r){GameEvents.emit("relic:activation",{id:r.id,x:p.x,y:p.y});particle(p.x,p.y,RelicDefinitions[r.id].color,12);toast(RelicDefinitions[r.id].name.toUpperCase()+" · ГОТОВО");}
+function nightRelicDamageFactor(){return p.relic?.id==="cinderStandard"&&time<p.relic.nightBuffUntil?1.18:1;}
+function nightRelicIncomingFactor(source){
+ const k=source?.kind;
+ if(p.relic?.id==="bogLantern"&&["acid","cave-spore","night-venom","night-ember","night-scarab","blood-rain"].includes(k)){GameEvents.emit("relic:activation",{id:"bogLantern",x:p.x,y:p.y});return .70;}return 1;
+}
+function nightRelicGuard(){
+ const r=p.relic;if(r?.id!=="silentBell"||time<(r.nightRelicReadyAt||0))return false;
+ r.nightRelicReadyAt=time+60;p.inv=Math.max(.35,p.inv||0);nightRelicCue(r);GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"silentBell"});return true;
+}
+GameEvents.on("player:dash",()=>{
+ const r=p.relic;if(r?.id!=="graveCrown"||time<(r.nightRelicReadyAt||0))return;
+ r.nightRelicReadyAt=time+30;r.shockX=p.x;r.shockY=p.y;r.shockUntil=time+.5;
+ for(const e of enemies)if(!e.dead&&!e.big&&!ghostPhased(e)&&dist(p,e)<=100&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0))e.relicSlowUntil=Math.max(e.relicSlowUntil||0,time+2);
+ nightRelicCue(r);
 });
 function relicLethalSave(){
  const r=p.relic;if(challengeNoHeal()||p.hp>0||r?.id!=="ancientHeart"||r.used)return false;
@@ -90,6 +119,7 @@ function updateRunRelic(){
 }
 function relicStatus(){
  const r=p.relic;if(!r?.id)return "";const d=RelicDefinitions[r.id];
+ if(["bogLantern","cinderStandard","silentBell","graveCrown","firstEmber"].includes(r.id)){const label=r.id==="bogLantern"?"ЗАЩИТА":r.id==="cinderStandard"?(time<r.nightBuffUntil?Math.ceil(r.nightBuffUntil-time)+"с":"ЖДЁТ БОССА"):r.id==="firstEmber"?(r.nightKills||0)+"/50":time<(r.nightRelicReadyAt||0)?Math.ceil(r.nightRelicReadyAt-time)+"с":"ГОТОВО";return d.symbol+" "+label;}
  return d.symbol+" "+(r.id==="ancientHeart"?(r.used?"ИСТРАЧЕНО":"ГОТОВО"):r.id==="fallenSeal"?(r.charged?"РЫВОК ГОТОВ":"ЖДЁТ БОССА"):(time<r.auraUntil?"ОРЕОЛ":Math.max(0,Math.ceil(r.nextAt-time))+"с"));
 }
 function relicArsenal(){const r=p.relic,d=r?.id&&RelicDefinitions[r.id];return d?`<div class="pause-build-section">РЕЛИКВИЯ</div><div class="pause-build-card" style="border-color:${d.color}"><b>${d.symbol} ${d.name}</b><small>${d.description}<br>${relicStatus()}</small></div>`:"";}

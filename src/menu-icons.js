@@ -3,6 +3,9 @@
 // One immutable set of tiles reused by upgrades, hero cards and the arsenal.
 const MenuIcons=(()=>{
  const weapon={
+ raven:['#b9a2c0','<path fill="#8d819c" d="M2 5 12 10 16 15 20 9 30 3 26 15 21 21 19 29 15 25 12 22 6 19Z"/><path fill="#d0bead" d="m18 13 9 2-8 3Z"/><circle cx="19" cy="12" r="1.5" fill="#d18d68"/>'],
+ graveChain:['#c3b4a0','<g stroke="#c3b4a0" stroke-width="3" fill="none"><ellipse cx="9" cy="9" rx="6" ry="4" transform="rotate(45 9 9)"/><ellipse cx="16" cy="16" rx="6" ry="4" transform="rotate(45 16 16)"/><ellipse cx="23" cy="23" rx="6" ry="4" transform="rotate(45 23 23)"/></g>'],
+ funeralLantern:['#d8bd89','<path fill="#7b6e54" d="M8 7h16l4 4-2 16H6L4 11Z"/><path fill="#e0b56d" d="M10 12h12v11H10Z"/><path stroke="#40362a" stroke-width="2" d="M16 12v11M8 7Q16-2 24 7"/><path fill="#fff0b2" d="m16 13 3 5-3 3-3-3Z"/>'],
  fire:['#e78447','<path fill="#9e3736" d="M4 23 5 15 13 13 12 6 19 9 23 3 26 12 29 18 26 27 16 30 8 28Z"/><path fill="#f3a252" d="m9 23 3-8 5-2 2 4 4-7 3 9-3 6-7 3Z"/><path fill="#ffe2a0" d="m15 24 2-7 5 3-2 5Z"/>'],
  bolt:['#91dbe7','<path fill="#4267a1" d="M18 2 4 18 14 19 8 30 27 13 18 12 25 3Z"/><path fill="#bbf5ff" d="M18 4 7 17 17 16 12 25 24 14 15 14 22 4Z"/><path stroke="#79aaca" d="M5 7 2 13m26 7-5 5" fill="none"/>'],
  blades:['#b8b6c8','<path fill="#aeb4bb" d="M6 5q16-2 19 10L18 9 11 11 7 19 2 13Z"/><path fill="#c6ced1" d="M26 27Q10 29 7 17l7 6 7-2 4-8 5 6Z"/><path fill="#c3a36a" d="m14 13 5 1-1 5-5-1Z"/>'],
@@ -20,6 +23,9 @@ const MenuIcons=(()=>{
  voidBeam:['#c5a6ed','<path fill="#513b74" d="m2 25 7-8 11-8 8-7 2 8-7 8-13 9Z"/><path fill="#b592f1" d="m3 24 25-22-5 13-11 11Z"/><path fill="#f6dbff" d="m10 20 17-16-9 15Z"/><path stroke="#9f75cd" d="M3 9l8-5m13 24 6-6" fill="none"/>']
  };
  const passive={
+ farHunt:['#a7a5bc','<path fill="#675e78" d="M1 16 16 5 31 16 16 27Z"/><circle fill="#c6a9bc" cx="16" cy="16" r="7"/><circle fill="#302b3e" cx="16" cy="16" r="3"/>'],
+ closeOath:['#b9b1a0','<path fill="#80796d" d="M6 4 25 11 22 22 13 29 5 20Z"/><path stroke="#dfc99e" stroke-width="3" d="m8 22 14-14m-12 2 11 11"/>'],
+ crowdGuard:['#d3bf91','<path fill="#af9262" d="M7 25V10l4-3 4 4 3-3 6 2 2 15Z"/><path fill="#ede0aa" d="M15 8 19 1 21 8 17 11Z"/><path stroke="#f8d895" stroke-width="2" d="M11 12v9m9-7v8"/>'],
  strength:['#d6ae77','<path fill="#b39a70" d="m5 17 7-4 3-7 4 1 1 5 5 1 3 7-5 7H11l-5-4Z"/><path fill="#f2d6a0" d="m7 18 7-3 2-7 2 6 6 1 2 5-5 3H12Z"/>'],
  heart:['#e98b83','<path fill="#a74450" d="M16 29 4 18 2 10 7 5 13 5 16 9 20 5 26 5 30 11 27 19Z"/><path fill="#f5a6a2" d="m6 11 4-3 5 4-4 3-1 5Z"/>'],
  magnet:['#b9b3dd','<path fill="none" stroke="#ad805c" stroke-width="7" d="M7 7v12q9 14 18 0V7"/><path stroke="#d7d0cf" stroke-width="7" d="M7 4v7m18-7v7"/>'],

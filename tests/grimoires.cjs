@@ -10,7 +10,7 @@ r('save.gold=1000;let previous=JSON.stringify(save);shop()');assert(r('purchaseI
 assert.equal(r("save.gold"),720);assert.equal(r('purchaseItem("grimoireSynergy")'),false);
 assert(r('purchaseItem("grimoireBosses")'));assert.equal(r("save.gold"),380);
 assert(r('(()=>{let b=JSON.parse(previous),now={...save};delete b.gold;delete now.gold;delete b.grimoireSynergy;delete b.grimoireBosses;delete now.grimoireSynergy;delete now.grimoireBosses;return JSON.stringify(b)===JSON.stringify(now)})()'));
-const persisted=JSON.parse(a.storage.get("grimborn_test1_qa_save_v1"));assert.equal(persisted.gold,380);assert.equal(persisted.grimoireSynergy,true);assert.equal(persisted.grimoireBosses,true);
+const persisted=JSON.parse(a.storage.get("cb03"));assert.equal(persisted.gold,380);assert.equal(persisted.grimoireSynergy,true);assert.equal(persisted.grimoireBosses,true);
 r('openGrimoires("grimoireSynergy")');const syn=a.get("panel").innerHTML;
 assert.match(syn,/До 5 эволюций/);assert.equal(r('grimoireSynergyPages().length'),Object.keys(JSON.parse(r('JSON.stringify(allRunSynergies)'))).length);
 for(const q of JSON.parse(r('JSON.stringify(grimoireSynergyPages())'))){assert(syn.includes(q.title));assert(syn.includes(q.requirements));assert(syn.includes(q.description));}

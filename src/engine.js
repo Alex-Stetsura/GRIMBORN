@@ -36,7 +36,7 @@ updateWeapons(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
-updateMapEnemyHazards(dt);updateCaveHazards(dt);
+updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);
 if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
@@ -49,7 +49,7 @@ if(state!=="play")return;
 for(let g of gems){
 let n=dist(p,g);
 
-if(n<p.magnet){
+if(n<RunShop.magnet()){
 let f=Math.min(1,dt*10);
 g.x+=(p.x-g.x)*f;
 g.y+=(p.y-g.y)*f;

@@ -1182,6 +1182,15 @@ function friendHeroModel(r,poly,l,kind,dir,frame,stage){
   // Human neck/face and hairstyle remain exactly the recognizable portrait.
   R(headX-3,headY+11,6,4,skinD);humanHead(headX,headY-(release?(stage===1?1:2):0),false);
   if(release){for(const xx of [side?43:6,side?38:40]){L(xx-2,34,xx-5,37,vein,1);L(xx+1,35,xx-2,39,"#d7c9c4",1);}}
+  // Only the web-specific event uses this stage: raised abdomen and pale
+  // paired spinnerets at the rear (not the human mouth or front claws).
+  if(stage===4){
+   const wx=side?6:24,wy=side?22:back?35:10;
+   diamond(wx,wy,4,"#423747");diamond(wx,wy,3,"#a897b5");
+   if(side){R(wx-4,wy-1,4,2,"#eee4d8");L(wx-3,wy,1,wy-3,"#e8ddd7");L(wx-3,wy+1,1,wy+4,"#c9bbc9");}
+   else{R(wx-3,wy-1,6,2,"#eee4d8");const sign=back?1:-1;L(wx-2,wy,wx-5,wy+sign*5,"#dbd0d5");L(wx+2,wy,wx+5,wy+sign*5,"#dbd0d5");}
+   diamond(wx,wy,1,"#fff4df");
+  }
  }else{
   const cx=side?25:24,ash=kind===7,shirt=ash?"#393449":"#637581",shirtD=ash?"#242332":"#394850",edge=ash?"#9c8baf":"#a6ac9c",pants=ash?"#35323e":"#4d443e",trim=ash?"#b59a6b":"#b99b6f";
   // A sorcerer's long rune-embroidered mantle or a mounted wandering
@@ -1771,10 +1780,11 @@ function drawActor(x,y,type,color,scale=1,e){
  let sprite, bob=0, direction=1, sx=scale, sy=scale;
  if(type===-1){
   const moving=AnimationState.moving, progress=AnimationState.attackProgress;
-  const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):-1;
+  const web=hero===8?AnimationState.webVisual:-1;
+  const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
-  sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,AnimationState.direction,frame,stage);
+  sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage);
   if(moving){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff");
   if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72");
@@ -1995,6 +2005,7 @@ function decorSprite(kind,variant){
  });
 }
 function drawWorldOverlay(){
+ if(map>=3)return;
  AnimationState.updateMovement();
  const b=map===1?1:map===2?2:0,types=biomeDecor[b],quality=window.gameSettings?.graphics||"high",step=quality==="low"?100:quality==="medium"?88:78;
  const density=quality==="low"?.44:quality==="medium"?.60:.72;

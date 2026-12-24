@@ -1,0 +1,2 @@
+build,hero,seed,map,difficulty,meta_profile,gold_cost,focus,night_aware,seconds,outcome,bosses_killed,bosses_spawned,kills,notes
+release,Охотница,12345678,7,1,"Huntress ranks6 (8 nodes), speed/revive2",6870,True,True,1864.12,win,10,10,10671,"visible hazard-aware input, gifts accepted"

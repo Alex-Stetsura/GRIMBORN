@@ -11,6 +11,16 @@ const BossGiftDefinitions=Object.freeze({
  9:{name:"Кислотная эссенция",symbol:"◈",color:"#a4e15c",bonus:"+25% радиуса зон",curse:"−20% максимума HP",apply(){p.curseArea=(p.curseArea||1)*1.25;p.max*=.80;p.hp=Math.min(p.hp,p.max);}},
  10:{name:"Кровавый обет",symbol:"✥",color:"#d16a64",bonus:"+22% текущего урона",curse:"−20% регенерации",apply(){p.damage*=1.22;p.regen*=.80;}},
  11:{name:"Голод мёртвых",symbol:"☾",color:"#b48c91",bonus:"−12% перезарядки основной атаки",curse:"+15% входящего урона",apply(){p.rate*=.88;p.curseIncoming=(p.curseIncoming||1)*1.15;}},
+ 21:{name:"Дыхание трясины",symbol:"❧",color:"#82a681",bonus:"+15% максимума HP",curse:"−10% скорости",apply(){p.max*=1.15;p.hp*=1.15;p.speed*=.90;}},
+ 22:{name:"Мёртвые корни",symbol:"◈",color:"#75ae69",bonus:"+20% радиуса зон",curse:"−12% радиуса сбора",apply(){p.curseArea=(p.curseArea||1)*1.20;p.magnet*=.88;}},
+ 25:{name:"Железо крепости",symbol:"⬟",color:"#d19b76",bonus:"+10 п.п. брони (до 70%)",curse:"−12% текущей регенерации",apply(){p.armor=Math.max(p.armor,Math.min(.70,p.armor+.10));p.regen*=.88;}},
+ 26:{name:"Осадный наряд",symbol:"➶",color:"#d7bb85",bonus:"+25% скорости основных снарядов, огня и копья",curse:"+10% основного интервала атаки",apply(){p.projectileSpeed*=1.25;p.rate*=1.10;}},
+ 29:{name:"Молитва без голоса",symbol:"✧",color:"#aca8d8",bonus:"+15 п.п. опыта",curse:"−10% максимума HP",apply(){p.xpBonus+=.15;p.max*=.90;p.hp=Math.min(p.hp,p.max);}},
+ 30:{name:"Крыло хора",symbol:"☾",color:"#a7c7da",bonus:"+15% скорости",curse:"+12% получаемого урона",apply(){p.speed*=1.15;p.curseIncoming=(p.curseIncoming||1)*1.12;}},
+ 33:{name:"Ключ саркофага",symbol:"♛",color:"#b9a784",bonus:"+18% урона",curse:"−15% регенерации",apply(){p.damage*=1.18;p.regen*=.85;}},
+ 34:{name:"Колесо царя",symbol:"✥",color:"#d5cab3",bonus:"−10% интервала основной атаки",curse:"−15% максимума HP",apply(){p.rate*=.90;p.max*=.85;p.hp=Math.min(p.hp,p.max);}},
+ 37:{name:"Осколок бездны",symbol:"◈",color:"#a995dd",bonus:"+18% урона",curse:"+12% перезарядки дополнительного оружия",apply(){p.damage*=1.18;p.curseCooldown=(p.curseCooldown||1)*1.12;}},
+ 38:{name:"Слеза ока",symbol:"☾",color:"#c4a4ff",bonus:"+10 п.п. критического шанса (до 80%)",curse:"−20% радиуса сбора",apply(){p.crit=Math.max(p.crit,Math.min(.80,p.crit+.10));p.magnet*=.80;}},
  7:{name:"Кровь Морбиуса",symbol:"☾",color:"#f46690",bonus:"+2 п.п. вампиризма и +0,25 HP/с к лимиту лечения",curse:"−35% текущего шанса критического удара",apply(){p.leech+=.02;p.classLeechRecovery=(p.classLeechRecovery||0)+.25;p.crit*=.65;}}
 });
 const bossSouls=[],activeBossGifts=new Map();

@@ -3,9 +3,12 @@
 // class ranks and their unique bonuses remain effective on every difficulty.
 const SustainBalance=Object.freeze([
  {regenAdd:.22,regenRanks:Infinity,regenWounded:1,regenDelay:0,leechBaseScale:1,dashPenalty:0,dashRank:.25,speedAdd:.08,speedRanks:Infinity},
- {regenAdd:.14,regenRanks:4,regenWounded:.65,regenDelay:3,leechBaseScale:.60,dashPenalty:.30,dashRank:.18,speedAdd:.05,speedRanks:5},
+ {regenAdd:.16,regenRanks:4,regenWounded:.80,regenDelay:2.4,leechBaseScale:.70,dashPenalty:.30,dashRank:.18,speedAdd:.05,speedRanks:5},
  {regenAdd:.08,regenRanks:3,regenWounded:.42,regenDelay:5,leechBaseScale:.34,dashPenalty:.65,dashRank:.12,speedAdd:.035,speedRanks:4}
 ].map(Object.freeze));
+// Innate recovery for fragile ranged heroes; not a purchased rank.
+// Wanderer-only survivability allowance for the three fragile specialist classes.
+function heroInnateRegen(id,tier=level){return id===1?.12:id===2?.10:tier===0&&[6,7,8].includes(id)?.18:0;}
 function sustainProfile(tier=level){return SustainBalance[Math.max(0,Math.min(2,tier|0))];}
 function effectiveRegen(player=p,tier=level,at=time){const rule=sustainProfile(tier);return Math.max(0,player.regen||0)*(at<(player?.woundUntil||0)?rule.regenWounded:1);}
 function runRegenAvailable(player=p){return level===0?player.regen<2.5:(player.runRegenRank||0)<sustainProfile().regenRanks;}
@@ -24,7 +27,8 @@ GameEvents.emit("run:beforeStart");
 resetBossGifts();resetGuardians();
 if(!options.cinematic)soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
-if(save.pendingSoul&&!chosenChallenge)map=Number(save.pendingSoul.map)||0;
+if(save.pendingSoul&&!chosenChallenge&&CampaignProgress.valid(Number(save.pendingSoul.map)))map=Number(save.pendingSoul.map);
+if(map>=3)morbiusEncounterDone=true;
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
@@ -39,7 +43,7 @@ inv:0,dash:0,burst:0,woundUntil:0,runRegenRank:0,runSpeedRank:0,
 dx:1,dy:0,
 multi:1,blades:0,bolt:0,
 boltCD:0,fire:0,fireCD:0,
-regen:(rg.regen||0)*.6+balanceProfile().regen,armor:Math.min(.55,(hero===0?.10:hero===5?.16:hero===4?.04:0)+(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
+regen:(rg.regen||0)*.6+balanceProfile().regen+heroInnateRegen(hero),armor:Math.min(.55,(hero===0?.10:hero===5?.16:hero===4?.04:0)+(rg.armor||0)*.06),crit:Math.min(.65,.08+(rg.crit||0)*.07),rangerRevives:rg.revives||0,rangerReviveUsed:0,rangerDodge:Math.min(.35,(rg.dodge||0)*.05),rangerReflect:Math.min(.3,(rg.reflect||0)*.05),rangerDamageRank:rg.damage||0,rangerRateRank:rg.rate||0,rangerCritRank:rg.crit||0,rangerHpRank:rg.hp||0,rangerRegenRank:rg.regen||0,rangerSpeedRank:rg.speed||0,rangerArmorRank:rg.armor||0,rangerDodgeRank:rg.dodge||0,rangerReflectRank:rg.reflect||0,
 magnet:48,leech:hero===3?.12:0,leechBudget:0,
 xpBonus:0,projectileSpeed:195,range:hero===0?125:hero===4?104:hero===5?138:hero===8?98:hero===9?108:240,critPower:2,
 evoFire:false,evoBolt:false,evoBlades:false,evoMulti:false,
@@ -62,7 +66,7 @@ release();
 state="play";
 if(!options.cinematic)GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
-if(!options.cinematic)toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":["Лес проклятых","Пещера","Кровавая деревня"][map]||"Лес проклятых");
+if(!options.cinematic)toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");
 refreshHeroUltimateUI();
 if(options.cinematic)beginRunIntroduction();
 }
@@ -73,6 +77,7 @@ if(p.wardRank>0&&p.wardCD<=0){
  p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
 }
+if(nightRelicGuard())return;
 if(hero===2&&p.rangerDodge>0&&Math.random()<p.rangerDodge){particle(p.x,p.y,"#a8e8d0",10);toast("УКЛОНЕНИЕ");p.inv=.18;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dodge"});return;}
 if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=nearest();if(target)hit(target,n*.8,"melee",{analyticsKind:"rangerReflect"});particle(p.x,p.y,"#d8e6c2",12);toast("ОТРАЖЕНИЕ");p.inv=.35;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"reflect"});return;}
 
@@ -80,8 +85,10 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
  screenShake=Math.min(5,1+n*.08);
 }
 
+n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source);
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
 const hpBeforeDamage=Math.max(0,p.hp);
+if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
 p.hp-=n*(1-p.armor);
 if(p.hp<hpBeforeDamage)p.woundUntil=Math.max(p.woundUntil||0,time+sustainProfile().regenDelay);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
@@ -134,7 +141,7 @@ dy=p.dy*4;
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
-const webFactor=caveSlowFactor();
+const webFactor=caveSlowFactor()*nightSlowFactor();
 LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.

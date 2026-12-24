@@ -3,13 +3,16 @@ const GuardianRules=(()=>{
  const profiles=Object.freeze([
   Object.freeze({id:"forest",relic:"ancientHeart",title:"ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",type:0,kind:"guardianForest",color:"#80d599",hp:16400,speed:53,contact:22,damage:29,names:["Корни древних","Жатва терний","Гнев веков"]}),
   Object.freeze({id:"cave",relic:"fallenSeal",title:"ДРЕВНИЙ ТРОЛЛЬ ГРОТА",type:8,kind:"guardianCave",color:"#a7d078",hp:18100,speed:56,contact:24,damage:31,names:["Падающие сталактиты","Разлом пещеры","Обрушение свода"]}),
-  Object.freeze({id:"village",relic:"ashenCrown",title:"КРОВАВЫЙ СТАРОСТА",type:10,kind:"guardianVillage",color:"#d96866",hp:19900,speed:59,contact:26,damage:33,names:["Размах двух рук","Однорукая ярость","Кровавый пир"]})
+  Object.freeze({id:"village",relic:"ashenCrown",title:"КРОВАВЫЙ СТАРОСТА",type:10,kind:"guardianVillage",color:"#d96866",hp:19900,speed:59,contact:26,damage:33,names:["Размах двух рук","Однорукая ярость","Кровавый пир"]}),
+  ...NightRules.guardians.map(Object.freeze)
  ]);
  function profile(map,difficulty=0,partySize=1){
   const base=profiles[map]||profiles[0],tier=Math.max(0,Math.min(2,difficulty|0)),party=Math.max(1,Math.min(4,partySize|0));
   return {...base,hp:Math.round(base.hp*[1,1.25,1.55][tier]*(1+(party-1)*.70)),contact:base.contact*[.85,1.22,1.85][tier],damage:base.damage*[.8,1.18,1.68][tier]};
  }
  function attack(kind,phase,origin,target,serial=0){
+  if(Object.values(NightRules.defs).some(d=>d.kind===kind)){const zones=NightRules.attack(kind,phase,origin,target,serial);if(phase>1)zones.push({shape:"disc",x:target.x,y:target.y,r:22+phase*2,t:.73,d:.25});return zones;}
+  if(kind.startsWith("guardian")&&["guardianSwamp","guardianFortress","guardianCathedral","guardianNecropolis","guardianAbyss"].includes(kind))return NightRules.attack(kind,phase,origin,target,serial);
   const z=[],a=Math.atan2(target.y-origin.y,target.x-origin.x),ox=origin.x,oy=origin.y,tx=target.x,ty=target.y;
   function disc(x,y,r,t,d=.24){z.push({shape:"disc",x,y,r,t,d});}
   function strip(x,y,angle,len,w,t,d=.20){z.push({shape:"strip",x,y,a:angle,len,w,t,d});}
