@@ -46,14 +46,20 @@ const MobArtV2=(()=>{
  };
  // Genuine painted sprite atlas files. The loader never blocks the game loop.
  // Each atlas is 4x4 at 128px per cell, with poses south/east/north/death.
- const RASTER_CELL=128,raster=new Map(),paintedTypes={0:'skeleton',1:'wraith',5:'archer',6:'shaman'};
+ const RASTER_CELL=128,raster=new Map(),paintedTypes={0:'skeleton',1:'wraith',2:'demon',3:'fallen-knight',4:'root-martyr',5:'archer',6:'shaman'},fullDirections=new Set([2,3,4]);
  const assetBase=typeof document!=='undefined'&&document.currentScript?.src?new URL('mobs-raster/',document.currentScript.src).href:'src/mobs-raster/';
  if(typeof Image!=='undefined')for(const [id,name] of Object.entries(paintedTypes)){
-  const im=new Image();im.decoding='async';im.onload=()=>{if(im.naturalWidth===512&&im.naturalHeight===512)raster.set(+id,im);};
+  const im=new Image();im.decoding='async';im.onload=()=>{if(im.naturalWidth===(fullDirections.has(+id)?640:512)&&im.naturalHeight===512)raster.set(+id,im);};
   im.src=assetBase+name+'.webp';
  }
  function rasterFrame(type,dir,frame,attack,death=-1,idle=false){
   const im=raster.get(type);if(!im)return null;
+  if(fullDirections.has(type)){
+   // 5x4 bitmap atlas: independent S/E/N/W rows, stride A/B, warning,
+   // strike, and collapsed corpse. First quarter of death eases down from strike.
+   const row=dir%4,col=death>=0?(death<.22?3:4):attack===1?2:attack===2?3:frame<3?0:1;
+   return {im,sx:col*RASTER_CELL,sy:row*RASTER_CELL,flip:false};
+  }
   let row=dir===3?1:dir,col=attack===1?2:attack===2?3:frame<3?0:1;
   if(idle&&attack===0&&death<0&&dir!==2){row=3;col=dir===0?0:1;}
   if(death>=0){row=3;col=death<.42?2:3;}
@@ -214,17 +220,18 @@ const MobArtV2=(()=>{
   if(m)dir=card(dx,dy);if(attack){const tx=e.nightTX??e.caveTX??e.attackTX??e.shotTX??e.pursuitTX??p.x,ty=e.nightTY??e.caveTY??e.attackTY??e.shotTY??e.pursuitTY??p.y;dir=card(tx-e.x,ty-e.y);}
   const gait=(old?.gait??0)+(m?Math.min(18,Math.hypot(dx,dy)):0),frame=e.frozen>0?0:flying.has(e.type)?Math.floor(anim*(e.type===14?10:7)+(e.flankLane||0))%6:m?Math.floor(gait/4)%6:attack?Math.floor(anim*10)%6:0;
   poses.set(e,{x:e.x,y:e.y,dir,gait});return {dir,frame,attack,idle:!m&&!flying.has(e.type)};}
+ function deathDirection(e){return poses.get(e)?.dir??card(p.x-e.x,p.y-e.y);}
  function displaySize(type){return type>=21?59:type>=13?44:type===8?44:type>=9?41:39;}
- function draw(e,x,y){if(!owns(e))return false;const q=pose(e),size=displaySize(e.type),air=flying.has(e.type)?-3-Math.sin(anim*(e.type===2?9:4)+(e.flankLane||0))*2:0,f=rasterFrame(e.type,q.dir,q.frame,q.attack,-1,q.idle),cv=f?null:sprite(e.type,q.dir,window.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.attack);
+ function draw(e,x,y){if(!owns(e))return false;const q=pose(e),size=displaySize(e.type),air=flying.has(e.type)?-3-Math.sin(anim*(e.type===2?9:4)+(e.flankLane||0))*2:0,f=rasterFrame(e.type,q.dir,q.frame,fullDirections.has(e.type)&&q.attack===2&&e.attackKind==="contact"&&e.attackAnim>0&&e.attackAnim<.10?1:q.attack,-1,q.idle),cv=f?null:sprite(e.type,q.dir,window.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.attack);
   c.save();const a=c.globalAlpha;c.globalAlpha=a*.65;c.fillStyle='#100c16';c.beginPath();c.ellipse(x,y+1,size*.26,Math.max(2.5,size*.079),0,0,Math.PI*2);c.fill();c.globalAlpha=a;c.imageSmoothingEnabled=true;c.imageSmoothingQuality=window.gameSettings?.graphics==='low'?'low':'medium';if(f)rasterDraw(c,f,Math.round(x-size/2),Math.round(y-size+3+air),size);else c.drawImage(cv,Math.round(x-size/2),Math.round(y-size+3+air),size,size);c.restore();
   if(e.type===6&&e.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){c.save();c.globalAlpha*=.34+.1*Math.sin(anim*7);c.strokeStyle='#a48ae8';c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(X(e.shieldTarget.x),Y(e.shieldTarget.y)-10);c.stroke();c.restore();}return true;}
- function drawDeath(e,t,x,y){if(!owns(e))return false;const [kind,shadow,mid,hi,accent]=defs[e.type],size=displaySize(e.type),f=rasterFrame(e.type,0,0,0,t),body=f?null:sprite(e.type,0,0,0),dir=((e.seed||e.type)%2)?1:-1,air=flying.has(e.type),blob=beasts.has(e.type),solid=rock.has(e.type),k=clamp(t,0,1),n=window.gameSettings?.particles===false?3:7;
+ function drawDeath(e,t,x,y){if(!owns(e))return false;const [kind,shadow,mid,hi,accent]=defs[e.type],size=displaySize(e.type),f=rasterFrame(e.type,e.artFacing??0,0,0,t),body=f?null:sprite(e.type,0,0,0),dir=((e.seed||e.type)%2)?1:-1,air=flying.has(e.type),blob=beasts.has(e.type),solid=rock.has(e.type),k=clamp(t,0,1),n=window.gameSettings?.particles===false?3:7;
   c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-k)*3.6);
-  if(f){rasterDraw(c,f,-size/2,-size+3,size);}else if(k<.84){c.save();c.translate(dir*k*(solid?8:5),air?-k*9:blob?k*3:k*8);c.rotate(dir*k*(solid?1.1:air?.21:blob?.36:.87));c.scale(1+blob*k*.32,Math.max(.12,1-k*(blob?.97:air?.57:.7)));c.drawImage(body,-size/2,-size+3,size,size);c.restore();}
+  if(f){if(fullDirections.has(e.type)&&k<.22){const t0=k/.22;c.save();c.translate(0,-size*.12*t0);c.rotate(dir*t0*.15);c.scale(1,1-t0*.25);rasterDraw(c,f,-size/2,-size+3,size);c.restore();}else rasterDraw(c,f,-size/2,-size+3,size);}else if(k<.84){c.save();c.translate(dir*k*(solid?8:5),air?-k*9:blob?k*3:k*8);c.rotate(dir*k*(solid?1.1:air?.21:blob?.36:.87));c.scale(1+blob*k*.32,Math.max(.12,1-k*(blob?.97:air?.57:.7)));c.drawImage(body,-size/2,-size+3,size,size);c.restore();}
   for(let i=0;i<n;i++){const a=i*2.399+e.type*.71,rad=(5+i*3.4)*k,xx=Math.cos(a)*rad,yy=Math.sin(a)*rad*.52-Math.sin(k*Math.PI)*(solid?9:air?17:11);c.fillStyle=i%3===0?accent:i%3===1?mid:hi;c.fillRect(Math.round(xx),Math.round(yy-(1-k)*13),solid?3:blob?2.8:1.8,solid?2.8:air?4:2);}
   // Type-specific death material: vertebrae, drifting ribbons, ash, chitin,
   // crystal fragments, dried mud or cloth strips, without changing damage.
   c.strokeStyle=shadow;c.lineWidth=1.1;for(let j=0;j<2+(e.type%3);j++){const a=e.type*.3+j*2.1,rr=k*(10+j*3);c.beginPath();c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr*.5);c.lineTo(Math.cos(a)*(rr+4),Math.sin(a)*(rr+4)*.5+(air?-k*7:blob?2:0));c.stroke();}
   c.restore();return true;}
- return Object.freeze({ids:IDs,defs,owns,sprite,draw,drawDeath,displaySize,cacheSize:()=>cache.size,rasterLoaded:()=>Array.from(raster.keys()),rasterFrame});
+ return Object.freeze({ids:IDs,defs,owns,sprite,draw,drawDeath,displaySize,cacheSize:()=>cache.size,deathDirection,rasterLoaded:()=>Array.from(raster.keys()),rasterFrame});
 })();

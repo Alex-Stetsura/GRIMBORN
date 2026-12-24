@@ -1211,7 +1211,7 @@ WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.
-if(map===1&&window.gameSettings?.fog!==false)
+if(map===1&&window.gameSettings?.fog!==false&&!LocationVisuals.caveFog())
 for(let i=0;i<5;i++){
 let x=(i*87+anim*5)%(W+160)-80;
 let y=(i*71+Math.cos(anim*.25+i)*14)%H;

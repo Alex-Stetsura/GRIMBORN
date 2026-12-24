@@ -386,10 +386,75 @@ const LocationVisuals=(()=>{
   }
   return false;
  }
+ // Genuine cave raster props align to the *unchanged* geometry. Wide
+ // walls stop exactly at the cave pass; narrow curtains repeat along
+ // their existing solid footprint. No new solid silhouette in the gap.
+ function caveBitmap(o,x,y,w,h){
+  const im=window.CaveBitmapArt?.props;
+  if(o.map!==1||!im?.width||window.gameSettings?.worldStyle==="painted")return false;
+  const cell=256;
+  // Atlas cells have bottom-centred sprites. Crop the known transparent
+  // top margins so the physical footprint and visible contact point agree.
+  function sprite(id,dx,dy,dw,dh){
+   const tile=caveSprite(id,dw,dh);
+   if(tile)c.drawImage(tile,dx,dy,dw,dh);
+  }
+  c.save();c.imageSmoothingEnabled=true;
+  if(o.kind==="caveWall"){
+   if(o.h>o.w*2){
+    // Full 120-unit vertical curtain; both end contacts remain visible.
+    const n=Math.max(2,Math.round(h/32));
+    for(let i=0;i<n;i++){
+     const hh=h/n,base=y+(i+1)*hh;
+     sprite(4,x,base-hh-23,w,hh+23);
+    }
+   }else{
+    const left=((o.x%800+800)%800)<400;
+    const flip=hash(Math.floor(o.x/800),Math.floor(o.y/800),126)>.5;
+    const id=left!==flip?3:0,sh=h+(id===3?45:32);
+    sprite(id,x,y+h-sh,w,sh);
+   }
+  }else if(o.kind==="stalagmite"){
+   const sh=68+o.variant*4;sprite(1,x-3,y+h-sh,w+6,sh);
+  }else if(o.kind==="crystalClump"){
+   const sh=59+o.variant*5;sprite(2,x-3,y+h-sh,w+6,sh);
+   if(window.gameSettings?.graphics!=="low"&&window.gameSettings?.lighting!==false&&typeof glow==="function")
+    glow(x+w*.48,y+h*.40,19+Math.sin(anim*1.6+o.variant)*2,"#527c8b");
+  }else if(o.kind==="dripPool"){
+   sprite(5,x,y,w,h);
+  }else if(o.kind==="minersLantern"){
+   sprite(6,x-3,y+h-24,w+6,24);
+   if(window.gameSettings?.graphics!=="low"&&window.gameSettings?.lighting!==false&&typeof glow==="function")
+    glow(x+w*.5,y+h-10,23+Math.sin(anim*4+o.variant)*2,"#c18e55");
+  }else if(o.kind!=="cavePass"){c.restore();return false;}
+  c.restore();return true;
+ }
+ // Cell bounds are normalized to the exact alpha content in the atlas.
+ const CAVE_PROP_BOUNDS=[[1,121,254,135],[9,2,237,254],[1,29,254,227],[1,94,254,162],[39,2,178,254],[1,129,254,127],[1,2,254,254],[1,112,254,144],[1,114,254,142]];
+ const caveSprites=new Map(),CAVE_SPRITE_LIMIT=48;
+ let caveSpriteSource=null;
+ function caveSprite(id,w,h){
+  const source=window.CaveBitmapArt?.props;
+  if(!source?.width)return null;
+  if(source!==caveSpriteSource){caveSprites.clear();caveSpriteSource=source;}
+  // Quantize only raster bake dimensions, not position/visible footprint.
+  // High/medium atlas is pre-downscaled at 2x; low uses 1x.
+  const scale=window.gameSettings?.graphics==="low"?1:2;
+  const dw=Math.max(2,Math.round(w/2)*2),dh=Math.max(2,Math.round(h/2)*2);
+  const key=id+":"+dw+":"+dh+":"+scale;
+  if(caveSprites.has(key)){const hit=caveSprites.get(key);caveSprites.delete(key);caveSprites.set(key,hit);return hit;}
+  const cv=document.createElement("canvas");cv.width=dw*scale;cv.height=dh*scale;
+  const g=cv.getContext("2d"),b=CAVE_PROP_BOUNDS[id];g.imageSmoothingEnabled=true;
+  g.drawImage(source,id%3*256+b[0],Math.floor(id/3)*256+b[1],b[2],b[3],0,0,cv.width,cv.height);
+  caveSprites.set(key,cv);
+  while(caveSprites.size>CAVE_SPRITE_LIMIT)caveSprites.delete(caveSprites.keys().next().value);
+  return cv;
+ }
+
  function draw(o){
   if(o.kind==="bridgeRail")return; // represented by the bridge bitmap itself
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
-  if(forestBitmap(o,x,y,w,h))return;
+  if(forestBitmap(o,x,y,w,h)||caveBitmap(o,x,y,w,h))return;
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
  const tall=new Set(["tree","caveWall","stalagmite","crystalClump","plagueHouse","villageWell","villageFence","deadRoot","bogMonolith","fortWall","fortTower","fortBanner","cathedralWall","cathedralPillar","cryptWall","burialObelisk","abyssColumn","voidObelisk"]);
@@ -399,7 +464,7 @@ const LocationVisuals=(()=>{
  let shadowPlate=null;
  function castShadow(o){
   const x=X(o.x),y=Y(o.y+o.h),w=o.w,h=Math.max(8,Math.min(26,o.h*.35));
-  if(o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width){
+  if(o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width||o.map===1&&window.CaveBitmapArt?.props?.width){
    // Static soft contact bitmap. Shadow bearing drifts slowly through day,
    // but rendering only performs one transform/blit per existing solid prop.
    if(!shadowPlate){
@@ -408,7 +473,7 @@ const LocationVisuals=(()=>{
     v.addColorStop(0,"#080b09a0");v.addColorStop(.42,"#080b096d");v.addColorStop(1,"#080b0900");
     g.fillStyle=v;g.fillRect(0,0,96,96);
    }
-   const phase=typeof time==="number"?Math.sin(time*.008):0;
+   const phase=o.map===0&&typeof time==="number"?Math.sin(time*.008):0;
    c.save();c.translate(x+w*.5,y-h*.28);c.rotate(-.30+phase*.28);
    c.drawImage(shadowPlate,-w*.76,-h*.86,w*2.6,h*2.25);c.restore();return;
   }
@@ -438,12 +503,33 @@ const LocationVisuals=(()=>{
   }
   c.restore();
  }
+ function caveRelief(){
+  const im=window.CaveBitmapArt?.props;if(!im?.width||map!==1||!isDepth())return;
+  const quality=window.gameSettings?.graphics||"high",step=quality==="low"?230:164,cell=256;
+  const l=Math.floor((p.x-W/2-60)/step),r=Math.ceil((p.x+W/2+60)/step);
+  const t=Math.floor((p.y-H/.72/2-60)/step),b=Math.ceil((p.y+H/.72/2+60)/step);
+  c.save();c.imageSmoothingEnabled=true;
+  for(let i=l;i<=r;i++)for(let j=t;j<=b;j++){
+   if(hash(i,j,615)>(quality==="low"?.44:.65))continue;
+   const wx=i*step+30+hash(i,j,616)*(step-60),wy=j*step+30+hash(i,j,617)*(step-60);
+   if(LocationGeometry.blocked(1,wx,wy,36))continue;
+   const nx=wx-400;if(Math.abs(nx-Math.round(nx/800)*800)<90)continue;
+   const id=hash(i,j,618)<.46?7:8,ww=48+Math.floor(hash(i,j,619)*3)*8,hh=ww*.48;
+   c.globalAlpha=.73;
+   const tile=caveSprite(id,ww,hh);if(tile)c.drawImage(tile,X(wx)-ww/2,Y(wy)-hh*.5,ww,hh);
+  }
+  c.restore();
+ }
  function drawUntil(depth){while(nextForeground<foreground.length&&foreground[nextForeground].y+foreground[nextForeground].h<=depth){const o=foreground[nextForeground++];c.save();const wild=o.map===0&&window.ForestBitmapArt?.["props-wild"]?.width;
-  if(o.y+o.h>p.y&&Math.abs(o.x+o.w/2-p.x)<o.w*(wild?1.38:.8)&&o.y-p.y<(wild?150:115))c.globalAlpha=.24;draw(o);c.restore();}}
+  const cave=o.map===1&&window.CaveBitmapArt?.props?.width;
+  // Cave walls are substantially wider than tree trunks. Only fade an
+  // actually overlapping silhouette; a hero in the open passage must
+  // still see both intact walls on its sides.
+  if(o.y+o.h>p.y&&(cave?(p.x>=o.x-5&&p.x<=o.x+o.w+5&&o.y-p.y<105):(Math.abs(o.x+o.w/2-p.x)<o.w*(wild?1.38:.8)&&o.y-p.y<(wild?150:115))))c.globalAlpha=.24;draw(o);c.restore();}}
  function finish(){drawUntil(Infinity);foreground=[];nextForeground=0;}
  function world(){
   foreground=[];nextForeground=0;
-  forestRelief();
+  forestRelief();caveRelief();
   if(typeof MorbiusTrail!=="undefined")MorbiusTrail.drawWorld();
   const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
   // Foot-depth sorting avoids a high object covering a nearer bridge edge.
@@ -451,5 +537,23 @@ const LocationVisuals=(()=>{
   if(map===0)for(const o of visible)if(o.kind==="stream")draw(o);
   for(const o of visible){if(map===0&&o.kind==="stream")continue;if(isDepth()&&tall.has(o.kind)){castShadow(o);foreground.push(o);}else draw(o);}
  }
- return Object.freeze({world,draw,drawUntil,finish,isDepth,cacheSize:()=>atlas.size,clearCache:()=>atlas.clear()});
+ // Preserve the familiar slow cavern mist, pre-bake its radial mask
+ // once instead of allocating five gradients on every rendered frame.
+ let caveMist=null;
+ function caveFog(){
+  if(map!==1||!isDepth()||!window.CaveBitmapArt?.ground?.width)return false;
+  if(window.gameSettings?.fog===false)return true;
+  if(!caveMist){
+   caveMist=document.createElement("canvas");caveMist.width=caveMist.height=128;
+   const g=caveMist.getContext("2d"),v=g.createRadialGradient(64,64,0,64,64,64);
+   v.addColorStop(0,"#acbccc13");v.addColorStop(1,"#acbccc00");g.fillStyle=v;g.fillRect(0,0,128,128);
+  }
+  const n=window.gameSettings?.graphics==="low"?3:5;
+  for(let i=0;i<n;i++){
+   const x=(i*87+anim*5)%(W+160)-80,y=(i*71+Math.cos(anim*.25+i)*14)%H;
+   c.drawImage(caveMist,x-80,y-80,160,160);
+  }
+  return true;
+ }
+ return Object.freeze({world,draw,drawUntil,finish,isDepth,caveFog,caveCacheSize:()=>caveSprites.size,cacheSize:()=>atlas.size,clearCache:()=>{atlas.clear();caveSprites.clear();}});
 })();

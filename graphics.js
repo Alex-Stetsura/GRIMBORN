@@ -2022,6 +2022,8 @@ function drawWorldOverlay(){
    // Tiny ground details remain walkable and cannot be mistaken for barriers.
    if(["deadwood","ashTree","arch","pillar","statue","obsidian","spikes","tomb"].includes(kind))continue;
    if(LocationGeometry.blocked(map,wx,wy,5))continue;
+   const cave=b===1&&window.gameSettings?.worldStyle!=="painted"?window.CaveBitmapArt?.props:null;
+   if(cave?.width)continue; // cached ground relief is owned by LocationVisuals
    const wild=b===0&&window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-wild"]:null;
    if(wild?.width){
     // Relief plates are rendered by LocationVisuals, using larger coherent

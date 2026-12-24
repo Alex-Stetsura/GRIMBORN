@@ -22,7 +22,8 @@ const VisualPolish=(()=>{
   if(window.gameSettings?.graphics==="low")return sky;
   const hue=[[2,4,0],[0,2,6],[9,0,0],[0,9,3],[8,3,0],[4,2,9],[7,5,0],[5,0,11]][map]||[0,0,0];
   const forestRelief=map===0&&window.gameSettings?.worldStyle!=="painted"&&window.ForestBitmapArt?.["ground-wild"]?.width;
-  return {r:Math.min(255,sky.r+hue[0]),g:Math.min(255,sky.g+hue[1]),b:Math.min(255,sky.b+hue[2]),a:Math.max(forestRelief?.35:.38,sky.a-(forestRelief?.19:map>=3?.15:.13))};
+  const caveRelief=map===1&&window.gameSettings?.worldStyle!=="painted"&&window.CaveBitmapArt?.ground?.width;
+  return {r:Math.min(255,sky.r+hue[0]),g:Math.min(255,sky.g+hue[1]),b:Math.min(255,sky.b+hue[2]),a:Math.max(forestRelief?.35:caveRelief?.34:.38,sky.a-(forestRelief?.19:caveRelief?.23:map>=3?.15:.13))};
  }
  function gem(g,x,y){
   if(x<-10||x>W+10||y<-10||y>H+10)return;

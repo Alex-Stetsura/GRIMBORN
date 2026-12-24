@@ -36,6 +36,17 @@ if(typeof Image==="function"){
   img.src="assets/realforest/"+name+".webp";
  }
 }
+// The second biome has its own raster atlas. It is preloaded without
+// blocking the existing fallback, and only its own ready state is used.
+const caveArt={ground:null,props:null};
+window.CaveBitmapArt=caveArt;
+if(typeof Image==="function"){
+ for(const name of ["ground","props"]){
+  const img=new Image();
+  img.onload=()=>{caveArt[name]=img;if(name==="ground")window.clearTerrainCache?.();};
+  img.src="assets/realcave/"+name+".webp";
+ }
+}
 // A single world-space blend field governs every sample, including tile
 // boundaries. 8px lattice points align across positive and negative chunks.
 const smooth01=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
@@ -115,13 +126,64 @@ function forestPlate(g,cx,cy){
  if(depth){road(40,3,.77);road(23,1,.89);}else{road(64,3,.60);road(42,1,.76);}
  return true;
 }
+// Cave rock variation is defined in global projected coordinates. Damp
+// rock, slate ribs and paths blend softly at 8-unit samples, aligned
+// across both positive and negative chunks.
+function caveBlendWeight(id,x,y){
+ if(id===2||id===3){
+  const period=id===2?190:270,salt=id===2?192:219;
+  const field=noise(x,y,period,salt)*.77+noise(x,y,47,salt+2)*.23;
+  return smooth01((field-(id===2?.41:.36))/.34)*(id===2?.70:.86);
+ }
+ // The actual cave gap is an opening centred at x=400+800n. Keep this
+ // walking strip legible, regardless of scenery and without collision.
+ const nx=x-400,center=nx-Math.round(nx/800)*800;
+ const yLocal=((y%576)+576)%576;
+ const bend=Math.sin((yLocal-265)*Math.PI*2/576)*17,dist=Math.abs(center-bend);
+ return smooth01((82-dist)/43)*.84;
+}
+let caveBlendCanvas=null,caveMaskCanvas=null;
+function cavePlate(g,cx,cy){
+ const im=caveArt.ground;if(!im?.width||window.gameSettings?.worldStyle==="painted")return false;
+ const ox=cx*SIZE,oy=cy*SIZE,cell=im.width/2;
+ function layer(target,id){
+  const px=[236,225,182,242][id],py=Math.round(px*.79),sx=(id%2)*cell,sy=Math.floor(id/2)*cell;
+  target.imageSmoothingEnabled=true;
+  const i0=Math.floor(ox/px),j0=Math.floor(oy/py);
+  for(let j=j0;j*py<oy+SIZE;j++)for(let i=i0;i*px<ox+SIZE;i++){
+   const fx=Math.abs(i%2),fy=Math.abs(j%2);
+   target.save();target.translate(i*px-ox+fx*px,j*py-oy+fy*py);target.scale(fx?-1:1,fy?-1:1);
+   target.drawImage(im,sx,sy,cell,cell,0,0,px,py);target.restore();
+  }
+ }
+ layer(g,0);
+ caveBlendCanvas ||= document.createElement("canvas");
+ caveMaskCanvas ||= document.createElement("canvas");
+ if(caveBlendCanvas.width!==SIZE)caveBlendCanvas.width=caveBlendCanvas.height=SIZE;
+ if(caveMaskCanvas.width!==17)caveMaskCanvas.width=caveMaskCanvas.height=17;
+ const bg=caveBlendCanvas.getContext("2d"),mg=caveMaskCanvas.getContext("2d");
+ let pixels;try{pixels=mg.createImageData?.(17,17)}catch{}
+ if(pixels?.data)for(const id of [3,2,1]){
+  bg.clearRect(0,0,SIZE,SIZE);bg.globalCompositeOperation="source-over";layer(bg,id);
+  for(let j=0;j<17;j++)for(let i=0;i<17;i++){
+   const k=(j*17+i)*4;
+   pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;
+   pixels.data[k+3]=Math.round(caveBlendWeight(id,ox+i*8,oy+j*8)*255);
+  }
+  mg.putImageData(pixels,0,0);bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
+  bg.drawImage(caveMaskCanvas,-4,-4,SIZE+8,SIZE+8);bg.globalCompositeOperation="source-over";
+  g.drawImage(caveBlendCanvas,0,0,SIZE,SIZE);
+ }
+ return true;
+}
 function createChunk(cx,cy,area,quality){
  const tile=document.createElement("canvas");
  // Real texture chunks use 2× texels on high; 1× fallback conserves memory.
- const density=area===0&&forestArt.ground?.width&&quality==="high"&&typeof artDensity==="number"&&artDensity>1.01?2:1;
+ const density=terrainDensityKey(area,quality)==="2"?2:1;
  tile.width=tile.height=SIZE*density;
  const g=tile.getContext("2d");g.imageSmoothingEnabled=false;
  if(density>1)g.scale(density,density);
+ if(area===1&&cavePlate(g,cx,cy))return tile;
  if(area===0&&forestPlate(g,cx,cy)){
   // Hybrid atlas already contains physically shaded relief. Add a few low-profile
   // coherent foreground chips, rather than baking a second fully procedural
@@ -297,7 +359,10 @@ function createChunk(cx,cy,area,quality){
  }
  return tile;
 }
-function terrainDensityKey(area,quality){return area===0&&forestArt.ground?.width&&quality==="high"&&typeof artDensity==="number"&&artDensity>1.01?"2":"1";}
+function terrainDensityKey(area,quality){
+ const raster=area===0&&forestArt.ground?.width||area===1&&caveArt.ground?.width&&window.gameSettings?.worldStyle!=="painted";
+ return raster&&quality==="high"&&typeof artDensity==="number"&&artDensity>1.01?"2":"1";
+}
 function getChunk(x,y,area,quality,viewportNeed=0){
  const key=x+":"+y+":"+area+":"+quality+":"+terrainDensityKey(area,quality);
  if(cache.has(key)){const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit;}
