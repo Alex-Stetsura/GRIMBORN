@@ -16,7 +16,7 @@ const CursedVows=(()=>{
  }
  function initialize(player,land=map,tier=level){
   const d=get(next);next="none"; // don't silently carry a vow into the next attempt
-  if(d.id==="none"||player.challenge)return;
+  if(d.id==="none"||player.challenge||window.CampaignCoop?.active)return;
   player.cursedVow={id:d.id,map:land,difficulty:tier};
   if(d.damage)player.damage*=d.damage;
  }
@@ -40,7 +40,7 @@ const CursedVows=(()=>{
  function record(id,land=map){return records()[id]?.[land]||0;}
  function settle(win){
   const v=p?.cursedVow;
-  if(!win||!v||!known(v.id)||v.id==="none"||p.challenge||p.ownerId&&p.ownerId!=="solo"||
+  if(window.CampaignCoop?.active||!win||!v||!known(v.id)||v.id==="none"||p.challenge||p.ownerId&&p.ownerId!=="solo"||
    v.map!==map||v.difficulty!==level||time<1800||
    !guardianRun.defeated||!guardianRun.enemy?.dead||!guardianRun.enemy.finalGuardian||
    guardianRun.enemy.guardianMap!==map||guardianRun.enemy.killOwnerId!=="solo"||
@@ -55,7 +55,7 @@ function openCursedVows(){
  if(!["menu","vow-menu"].includes(state))return false;
  state="vow-menu";
  const land=CampaignProgress.maps[map];
- panel(`<section class="vow-screen"><div class="title-kicker">Эксперимент · добровольный договор</div><h2>КЛЯТВЫ ПРОКЛЯТЫХ</h2><p>Одна клятва действует только в следующем обычном забеге. За силу придётся платить. Испытания всегда остаются без клятв. Победа над хранителем записывает лучшую сложность, но не даёт дополнительного золота или характеристик.</p>
+ panel(`<section class="vow-screen"><div class="title-kicker">Добровольный договор</div><h2>КЛЯТВЫ ПРОКЛЯТЫХ</h2><p>Одна клятва действует только в следующем обычном забеге. За силу придётся платить. Испытания всегда остаются без клятв. Победа над хранителем записывает лучшую сложность, но не даёт дополнительного золота или характеристик.</p>
  <div class="vow-land">ЛЕТОПИСЬ · ${land.name}</div>
  ${Object.values(CursedVows.defs).map(d=>{const selected=CursedVows.selected().id===d.id,rank=CursedVows.record(d.id);return `<button class="vow-card ${selected?"selected":""}" style="--vow-color:${d.color}" onclick="selectCursedVow('${d.id}')"><span class="vow-symbol">${d.symbol}</span><span class="vow-copy"><b>${d.name}</b><small class="vow-gain">${d.bonus}</small><small class="vow-price">${d.price}</small>${d.id==="none"?"":`<em>${rank?"✓ Победа · "+diff[rank-1][0]:"Ещё не пройдено в этой земле"}</em>`}</span><strong>${selected?"✓":"›"}</strong></button>`;}).join("")}
  <button class="full start" onclick="main()">ПРИНЯТЬ ВЫБОР · В МЕНЮ</button></section>`);return true;

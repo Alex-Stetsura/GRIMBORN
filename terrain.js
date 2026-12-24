@@ -27,18 +27,19 @@ function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 // Production Gothic forest plate. Keep it separate from other biomes; loading
 // is asynchronous, and the original renderer remains an immediate fallback.
-const forestArt={ground:null,props:null};
+const forestArt={ground:null,props:null,"props-depth":null,"ground-depth":null};
 window.ForestBitmapArt=forestArt;
 if(typeof Image==="function"){
- for(const name of ["ground","props"]){
+ for(const name of ["ground","props","props-depth","ground-depth"]){
   const img=new Image();
-  img.onload=()=>{forestArt[name]=img;if(name==="ground")window.clearTerrainCache?.();};
+  img.onload=()=>{forestArt[name]=img;if(name.startsWith("ground"))window.clearTerrainCache?.();};
   img.src="assets/realforest/"+name+".webp";
  }
 }
 function forestPlate(g,cx,cy){
- const im=forestArt.ground;if(!im||!im.width)return false;
- const ox=cx*SIZE,oy=cy*SIZE,cell=256;
+ const depth=window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width;
+ const im=depth?forestArt["ground-depth"]:forestArt.ground;if(!im||!im.width)return false;
+ const ox=cx*SIZE,oy=cy*SIZE,cell=im.width/2;
  // Atlas contains 4 seamlessly prepared materials. Blit at a consistent
  // world scale with wrap; no per-frame filters or procedural pixel painting.
  function layer(id,alpha=1){
@@ -67,17 +68,31 @@ function forestPlate(g,cx,cy){
   }
   g.closePath();g.clip();layer(id,alpha);g.restore();
  }
- road(64,3,.60);road(42,1,.76);
+ if(depth){road(40,3,.77);road(23,1,.89);}else{road(64,3,.60);road(42,1,.76);}
  return true;
 }
 function createChunk(cx,cy,area,quality){
  const tile=document.createElement("canvas");
  // Real texture chunks use 2× texels on high; 1× fallback conserves memory.
- const density=area===0&&forestArt.ground?.width&&quality!=="low"&&typeof artDensity==="number"&&artDensity>1.01?2:1;
+ const density=area===0&&forestArt.ground?.width&&quality==="high"&&typeof artDensity==="number"&&artDensity>1.01?2:1;
  tile.width=tile.height=SIZE*density;
  const g=tile.getContext("2d");g.imageSmoothingEnabled=false;
  if(density>1)g.scale(density,density);
- if(area===0&&forestPlate(g,cx,cy))return tile;
+ if(area===0&&forestPlate(g,cx,cy)){
+  // Hybrid atlas already contains physically shaded relief. Add a few low-profile
+  // coherent foreground chips, rather than baking a second fully procedural
+  // terrain layer underneath an almost opaque texture. Keep cold tile cost small.
+  if(window.gameSettings?.worldStyle!=="painted"&&forestArt["ground-depth"]?.width){
+   for(let i=0;i<(quality==="low"?3:6);i++){
+    const x=seed(cx*17+i,cy,147)*SIZE,y=seed(cx,cy*19+i,149)*SIZE;
+    if(Math.abs(roadOffset(cx*SIZE+x,cy*SIZE+y,0))<28)continue;
+    const ww=1.5+seed(cx+i,cy,151)*2.5;
+    g.fillStyle="#141b16a0";g.beginPath();g.ellipse(x+1,y+1,ww+1,ww*.45,0,0,Math.PI*2);g.fill();
+    g.fillStyle="#686b5060";g.beginPath();g.ellipse(x,y-1,ww,ww*.35,-.3,0,Math.PI*2);g.fill();
+   }
+  }
+  return tile;
+ }
  const a=BIOMES[area]?area:0,P=BIOMES[a],ox=cx*SIZE,oy=cy*SIZE,q=quality==="low"?1:quality==="medium"?2:3;
  const r=(x,y,w,h,col)=>{if(w<=0||h<=0)return;g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),Math.max(1,Math.floor(w)),Math.max(1,Math.floor(h)));};
  const rnd=(i,s)=>seed(cx*327+i,cy*573+s,a+42);
@@ -103,7 +118,7 @@ function createChunk(cx,cy,area,quality){
   if(hasPixels){for(let j=y;j<y+step;j++){let off=(j*SIZE+x)*4;for(let i=0;i<step;i++){pixels.data[off++]=col[0];pixels.data[off++]=col[1];pixels.data[off++]=col[2];pixels.data[off++]=255;}}}
   else r(x,y,step,step,"rgb("+col.join(",")+")");
  }
- if(hasPixels)g.putImageData(pixels,0,0);
+ if(hasPixels){if(density===1)g.putImageData(pixels,0,0);else {const raw=document.createElement("canvas");raw.width=raw.height=SIZE;raw.getContext("2d").putImageData(pixels,0,0);g.drawImage(raw,0,0,SIZE,SIZE);}}
 
  // Worn irregular stones with chips, weathered side facets and upper-left rim.
  function rock(x,y,w,h,n){
@@ -238,7 +253,7 @@ function createChunk(cx,cy,area,quality){
  }
  return tile;
 }
-function terrainDensityKey(area,quality){return area===0&&forestArt.ground?.width&&quality!=="low"&&typeof artDensity==="number"&&artDensity>1.01?"2":"1";}
+function terrainDensityKey(area,quality){return area===0&&forestArt.ground?.width&&quality==="high"&&typeof artDensity==="number"&&artDensity>1.01?"2":"1";}
 function getChunk(x,y,area,quality,viewportNeed=0){
  const key=x+":"+y+":"+area+":"+quality+":"+terrainDensityKey(area,quality);
  if(cache.has(key)){const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit;}
@@ -277,6 +292,7 @@ function drawTerrain(){
  }
 }
 window.drawTerrain=drawTerrain;
+window.setWorldArtStyle=style=>{if(!["depth","painted"].includes(style))return false;window.gameSettings.worldStyle=style;window.clearTerrainCache();return true;};
 window.clearTerrainCache=()=>{cache.clear();lastCamera=null;renderSerial=0;};
 window.terrainLoaded=true;
 console.log("GRIMBORN — NOCTURNE TERRAIN LOADED");

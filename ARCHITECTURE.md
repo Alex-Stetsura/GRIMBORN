@@ -294,9 +294,3 @@ A single reusable PCM sound bank models fourteen distinct material responses rat
 - Expanded challenges: four new deadlines/owner-scoped objectives, final guardian eligibility, grant-once collection seals and two single-slot relics; no alteration to old hero rewards.
 - LightAtlas: one 128x128 alpha mask and bounded LRU colour textures, max 33 textures plus the existing 55-light pool; draw scaled gradients instead of constructing two per light per frame. Low/medium caps and lighting toggles preserved. Pure graphics no RNG or sim mutation.
 - Co-op combat-1: separate host-authority arena, bounded inputs and snapshots, 3 waves, auto-attacks and revive, offline practice adapter. No ordinary save access and no claim native phone/LAN verified; see COOP-PROTOCOL.md.
-
-## TEST1 0.6.0 EXP (не переносить QA и эксперимент в T2 без проверки)
-- ChapterMastery: per-hero, per-land fixed local ranks plus bounded average inheritance. Old class deltas blend 75% on later maps, forest exact. Current chapter cost and caps validated at purchase; old save ranks untouched. New map power warrants user testing after migration.
-- HeroBuilds: explicit opt-in native-attack tradeoffs, run-local selection, default neutral, legal trial gate, bounded visual cues; no new evolution slots or global power boost.
-- EliteEnemies: independent clock tickets, no spawn RNG consumption, cap1 enemy/loot, rank/affix telegraphs and locked actual damage, single pickup choice. No extra gold and no support/boss upgrades.
-- This branch changes only the QA storage keys and unlock defaults separately from clean source. Never merge its QA bootstrap into TEST2.

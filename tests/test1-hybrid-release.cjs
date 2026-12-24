@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),root=path.resolve(__dirname,"..");
+const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0].replace("ctx.window=ctx;","ctx.__actualTest1=true;ctx.window=ctx;");
+function make(seed){const code=harness.replace(/ storage\.set\('cb03'[^\n]*\n storage\.set\('cb_settings'[^\n]*\n/,Object.entries(seed).map(([k,v])=>` storage.set(${JSON.stringify(k)},${JSON.stringify(JSON.stringify(v))});`).join("\n")+"\n");return new Function("require","__dirname",code+";return load")(require,__dirname)(root,[390,844]);}
+const old={gold:77,ranger:{damage:2},morbiusHero:true,customField:123,campaign:{unlocked:[true,true],cleared:[true,false]}};
+const normal={gold:999,customField:456,forest:false},normalSettings={music:false};
+let a=make({cb03:normal,cb_settings:normalSettings});
+assert.equal(a.run("save.gold"),100000);assert(a.run("CampaignProgress.maps.every(m=>CampaignProgress.isUnlocked(m.id))"));assert(a.run("CampaignProgress.maps.every(m=>!CampaignProgress.isCleared(m.id))"));
+a.run("store();saveGameSettings()");assert.deepEqual(JSON.parse(a.storage.get("cb03")),normal);assert.deepEqual(JSON.parse(a.storage.get("cb_settings")),normalSettings);
+let b=make({cb03:normal,cb_settings:normalSettings,grimborn_test1_qa_save_v1:old,grimborn_test1_qa_settings_v1:{music:false}});assert.equal(b.run("save.gold"),77);assert(b.run("heroUnlocked(3)&&save.ranger.damage===2&&save.customField===123&&CampaignProgress.maps.every(m=>CampaignProgress.isUnlocked(m.id))"));b.run("store();saveGameSettings()");assert.deepEqual(JSON.parse(b.storage.get("cb03")),normal);assert.deepEqual(JSON.parse(b.storage.get("cb_settings")),normalSettings);assert(b.run("!gameSettings.music"));assert.equal(JSON.parse(b.storage.get("grimborn_test1_qa_save_v1")).gold,77);
+b.run("enterOpening();openSettings()");assert.match(b.get("panel").innerHTML,/Объёмный/);b.run("changeWorldStyle('painted')");assert.equal(b.run("gameSettings.worldStyle"),"painted");b.run("changeWorldStyle('depth')");assert.equal(b.run("gameSettings.worldStyle"),"depth");assert.deepEqual(JSON.parse(b.storage.get("cb03")),normal);
+console.log("PASS TEST1 isolated QA profile, persistent old progress, all maps no fake clears, clean main save/settings, style toggle");

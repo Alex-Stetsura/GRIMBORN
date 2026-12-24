@@ -1,9 +1,0 @@
-#options>button{width:100%;margin-bottom:1rem}
-#joinForm{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:end}
-#joinForm label{grid-column:1/-1;color:#d4c199;font-size:.8rem}
-#code{background:#17141b;border:1px solid #6b5b40;border-radius:8px;color:#f1dfba;font:700 1.4rem system-ui;letter-spacing:.18em;text-transform:uppercase;padding:.7rem;min-width:0;width:100%;outline-offset:3px}
-.room-code{text-align:center;border:1px solid #806c44;border-radius:12px;padding:1rem;background:linear-gradient(180deg,#302821,#151318);display:grid;gap:.5rem}
-.room-code span,.room-code small{color:#cbb995;font-size:.75rem}
-.room-code strong{font:800 clamp(1.7rem,8vw,3rem) system-ui;letter-spacing:.15em;color:#e8bd70}
-.room-role{text-align:center;margin:1rem 0;color:#e2c99e;font-weight:600}.panel [hidden]{display:none!important}
-#field{touch-action:none}.dpad button{touch-action:none;user-select:none;min-height:44px}

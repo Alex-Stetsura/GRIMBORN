@@ -17,7 +17,7 @@ const HeroUltimateDefs=Object.freeze([
  {id:"chapaRoar",name:"Великий отзвук",short:"ОТЗВУК",symbol:"♪",color:"#e5c084",duration:3.1,radius:175,interval:1,description:"Четыре мощных крика, поражающих всех врагов вокруг."}
 ].map(Object.freeze));
 function heroUltimateDef(){return HeroUltimateDefs[hero]||HeroUltimateDefs[0];}
-function ultimateOwner(){return window.CampaignCoop?.active?(p.ownerId||"host"):"solo";} // Local adapter; a future server supplies the actual owner ID.
+function ultimateOwner(){return "solo";} // Local adapter; a future server supplies the actual owner ID.
 function heroUltimateActive(){return p.ultimateState||null;}
 function heroUltimateLocksBasic(){return ["berserk","rampage"].includes(p.ultimateState?.kind)&&time<p.ultimateState.ends;}
 function creditHeroUltimateKill(enemy){
@@ -40,7 +40,6 @@ function ultimateTargets(origin,radius,except=[]){
  .sort((a,b)=>dist(a,origin)-dist(b,origin));
 }
 function ultimate(){
- if(window.CampaignCoop?.guestActive()){CampaignCoop.requestUltimate();return false;}
  if(state!=="play"||!save.morbius||!p.ultimateReady||p.ultimateState)return false;
  const def=heroUltimateDef(),owner=ultimateOwner();
  p.ultimateCharge=0;p.ultimateReady=false;

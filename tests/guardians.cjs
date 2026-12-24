@@ -33,7 +33,7 @@ for(let m=0;m<3;m++){
  if(m===2){assert(r('state==="play"&&guardianRun.arm&&!guardianRun.arm.dead&&!guardianRun.defeated'));r('hit(guardianRun.arm,1e9);completeGuardianVictory()');}
  assert.equal(r('state'),'over');assert.match(app.get('panel').innerHTML,/ПОБЕДА/);assert.match(app.get('panel').innerHTML,/НОВАЯ РЕЛИКВИЯ/);
  assert.equal(r('Object.values(save.relics).filter(Boolean).length'),m+1);
- assert(r('gold===priorGoldG&&!bossSouls.some(s=>s.id===guardianRun.enemy.id)'));
+ assert(r('Math.abs(gold-priorGoldG-Economy.amount(Economy.guardian[level])-Economy.amount(Economy.boss[level]))<1e-8&&!bossSouls.some(s=>s.id===guardianRun.enemy.id)'));
  r('var persistedGoldG=save.gold;finish(true)');assert(r('save.gold===persistedGoldG'));
 }
 assert.equal(titles.size,3);assert.equal(art.size,3);assert.equal(zones.size,9);

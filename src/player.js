@@ -18,18 +18,27 @@ function buyRunSpeed(player=p){if(!runSpeedAvailable(player))return false;player
 function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);return CursedVows.dash(Math.max(1.2,(player.classDashCD??3)+rule.dashPenalty-(player.shadowStep||0)*rule.dashRank),player);}
 function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier],rule=sustainProfile(tier);return Math.max(0,(bp.leechBase+Math.min(bp.leechMax,player.leech*bp.leechFactor))*rule.leechBaseScale+(player.classLeechRecovery||0));}
 
-// Also used for the second network hero; no world resets.
-function createRunPlayer(){
+function start(options={}){
+resetRunIntroduction();
+if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
+
+if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
+GameEvents.emit("run:beforeStart");
+resetBossGifts();resetGuardians();
+if(!options.cinematic)soundtrack.start("ambient");
+morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
+
+if(map>=3)morbiusEncounterDone=true;
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
 const rg=hero===2?save.ranger:{};
 const legacy=(value,base=0)=>ChapterMastery.legacyBlend(value,base,map);
 p={
-x:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.x)||0:0,y:save.pendingSoul&&!chosenChallenge?Number(save.pendingSoul.y)||0:0,hp:hp+legacy((rg.hp||0)*20),max:hp+legacy((rg.hp||0)*20),
-damage:h[2]*(1+save.damage*.05)*legacy(Math.pow(1.12,rg.damage||0),1),
-speed:h[3]*(1+save.speed*.03)*legacy(Math.pow(1.08,rg.speed||0),1),
-rate:h[4]*legacy(Math.pow(.9,rg.rate||0),1),cool:0,
+x:0,y:0,hp:hp+legacy((rg.hp||0)*20),max:hp+legacy((rg.hp||0)*20),
+damage:h[2]*(1+save.damage*.05)*legacy(PermanentCombat.factor(12,rg.damage||0),1),
+speed:h[3]*legacy(PermanentSpeed.multiplier(save.speed,PermanentSpeed.rankFor(hero)),PermanentSpeed.multiplier(save.speed,0)),
+rate:h[4]*legacy(PermanentCombat.factor(10,rg.rate||0,true),1),cool:0,
 lv:1,xp:0,need:6,
 inv:0,dash:0,burst:0,woundUntil:0,runRegenRank:0,runSpeedRank:0,
 dx:1,dy:0,
@@ -48,24 +57,9 @@ const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.
 ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
 ChapterMastery.apply(p,hero,map);
 initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);
-return p;
-}
-
-function start(options={}){
-resetRunIntroduction();
-if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
-
-if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
-GameEvents.emit("run:beforeStart");
-resetBossGifts();resetGuardians();
-if(!options.cinematic)soundtrack.start("ambient");
-morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
-if(save.pendingSoul&&!chosenChallenge&&CampaignProgress.valid(Number(save.pendingSoul.map)))map=Number(save.pendingSoul.map);
-if(map>=3)morbiusEncounterDone=true;
-createRunPlayer();
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
-time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();EliteEnemies.reset();
-soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
+time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();RouteChoices.reset();EliteEnemies.reset();
+soulCache=!chosenChallenge?Economy.cacheFor(map):null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
 $("portalEnter").classList.add("hidden");
@@ -74,13 +68,13 @@ release();
 state="play";
 if(!options.cinematic)GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
-if(!options.cinematic)toast(save.pendingSoul?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");
+if(!options.cinematic)toast(soulCache?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");
 refreshHeroUltimateUI();
 if(options.cinematic)beginRunIntroduction();
 }
 
 function takeDamage(n,source=null){
-if(p.inv>0||encounterSafeZone()||window.CampaignCoop?.active&&p.hp<=0)return;
+if(p.inv>0||encounterSafeZone())return;
 if(p.wardRank>0&&p.wardCD<=0){
  window.DeathReview?.defended("dawnWard",source,n);p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
@@ -108,7 +102,7 @@ const sourceType=source?.sourceType??enemy?.type??-1;
 const kind=source?.kind||enemy?.attackKind||(enemy?.big?"boss":"contact");
 const big=!!(source?.sourceBig??enemy?.big);
 const sourceX=source?.sourceX??source?.x??p.x,sourceY=source?.sourceY??source?.y??p.y;
-GameEvents.emit("player:hurt",{ownerId:"solo",hero,sourceType,sourceTitle:source?.sourceTitle||enemy?.bossTitle,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:traitDamage,traitAbsorbed:acceptedDamage-traitDamage,appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),hpAfter:Math.max(0,p.hp),maxHp:p.max});
+GameEvents.emit("player:hurt",{ownerId:"solo",hero,sourceType,sourceTitle:source?.sourceTitle||enemy?.bossTitle,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:traitDamage,appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),hpAfter:Math.max(0,p.hp),maxHp:p.max});
 window.DeathReview?.damage({source,kind,hpBefore:hpBeforeDamage,hpAfter:Math.max(0,p.hp),damage:traitDamage,traitAbsorbed:acceptedDamage-traitDamage,appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),armorAbsorbed:n*p.armor});
 if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sourceY,tx:p.x,ty:p.y,kind,big});
 particle(p.x,p.y,"#bc304b",12);
@@ -116,7 +110,6 @@ relicLethalSave();
 }
 
 function dash(){
-if(window.CampaignCoop?.guestActive()){CampaignCoop.requestDash();return;}
 if(state!=="play"||p.dash>0)return;
 p.dash=runDashCooldown();
 p.inv=.32;
@@ -156,15 +149,14 @@ particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
 const webFactor=caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
-const oldX=p.x,oldY=p.y;
+const traitOldX=p.x,traitOldY=p.y,oldX=p.x,oldY=p.y;
 LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
 GuardianArena.constrain(p,oldX,oldY);
-window.CampaignCoop?.constrain(p,oldX,oldY);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
 
-window.ClassTraits?.tick(p,time,dt,Math.hypot(p.x-oldX,p.y-oldY)>.05||length>.05||p.burst>0);
+window.ClassTraits?.tick(p,time,dt,Math.hypot(p.x-traitOldX,p.y-traitOldY)>.05||length>.05||p.burst>0);
 p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt);
 {
  const recovery=leechRecoveryRate();

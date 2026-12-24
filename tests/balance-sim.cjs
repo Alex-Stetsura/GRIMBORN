@@ -15,7 +15,7 @@
  * BALANCE_GIFTS=accept chooses and seeks cursed boss gifts; default declines every offer.
  * BALANCE_TRIAL=dash/solo/noheal starts a real challenge; no extra rewards assumed.
  * BALANCE_META=0..6 equips ranger permanent ranks only (test hypothesis).
- * BALANCE_PROFILE=budget/strong or budgetSustain/strongSustain equip four nodes (660/1640 gold).
+ * BALANCE_PROFILE=budget/strong or budgetSustain/strongSustain equip four nodes (660/1640 gold); fullRanger equips entire Huntress and general ranks (hero 2 only).
  * Class prices are 50 + 35 * previous ranks, independently of hero.
  * BALANCE_SUSTAIN=1 prioritizes regeneration, lifesteal and shadow step.
  * BALANCE_PORTAL=1 seeks the Nightmare portal (when visible).
@@ -28,9 +28,9 @@ const output=process.argv[3]||'/tmp/grimborn-balance-results.json';
 const trials=Math.max(1,Math.min(50,Number(process.argv[4])||5));
 const viewport=[390,844];
 const metaRanks=Math.max(0,Math.min(6,Number(process.env.BALANCE_META)||0)),sustainPolicy=process.env.BALANCE_SUSTAIN==="1",seekPortal=process.env.BALANCE_PORTAL==="1";
-const metaProfile=process.env.BALANCE_PROFILE||"",metaProfileRanks=metaProfile==="budget"?{damage:2,rate:2,hp:3,armor:2}:metaProfile==="strong"?{damage:4,rate:4,hp:4,armor:4}:metaProfile==="budgetSustain"?{damage:3,regen:2,hp:2,armor:2}:metaProfile==="strongSustain"?{damage:4,regen:4,hp:4,armor:4}:null;
+const metaProfile=process.env.BALANCE_PROFILE||"",metaProfileRanks=metaProfile==="budget"?{damage:2,rate:2,hp:3,armor:2}:metaProfile==="strong"?{damage:4,rate:4,hp:4,armor:4}:metaProfile==="budgetSustain"?{damage:3,regen:2,hp:2,armor:2}:metaProfile==="strongSustain"?{damage:4,regen:4,hp:4,armor:4}:metaProfile==="fullRanger"?{damage:8,rate:8,crit:8,revives:3,hp:8,regen:7,speed:8,armor:8,dodge:7,reflect:6}:null;
 if(metaProfile&&!metaProfileRanks)throw Error("Invalid BALANCE_PROFILE");
-const metaProfilePrice=Object.values(metaProfileRanks||{}).reduce((sum,r)=>sum+50*r+35*r*(r-1)/2,0);
+const metaProfilePrice=Object.values(metaProfileRanks||{}).reduce((sum,r)=>sum+50*r+35*r*(r-1)/2,metaProfile==="fullRanger"?8550:0);
 const focusPolicy=process.env.BALANCE_FOCUS==="1",nightAware=process.env.BALANCE_NIGHT_AWARE==="1";
 const requestedBuild=process.env.BALANCE_BUILD||"default";
 const autoPolicy=process.env.BALANCE_AUTO==="1";
@@ -44,6 +44,7 @@ const mapId=Number(process.env.BALANCE_MAP??0);
 const seedOffset=Number(process.env.BALANCE_SEED_OFFSET??0);
 if(!Number.isInteger(mapId)||mapId<0||mapId>7||!Number.isInteger(seedOffset)||seedOffset<0)throw Error("Invalid map or seed offset");
 const selectedHeroes=process.env.BALANCE_HERO===undefined?[0,1,2,3]:[Number(process.env.BALANCE_HERO)];
+if(metaProfile==="fullRanger"&&(selectedHeroes.length!==1||selectedHeroes[0]!==2))throw Error("fullRanger requires BALANCE_HERO=2");
 if(selectedHeroes.some(h=>!Number.isInteger(h)||h<0||h>9))throw Error('Invalid BALANCE_HERO');
 function load(hero,seed){
  const elements=new Map(),storage=new Map(),frames=[];
@@ -52,7 +53,7 @@ function load(hero,seed){
  function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener(){},hidden:false};
  storage.set('cb03',JSON.stringify({gold:0,forest:false,ashlands:false}));
- if(hero===3||hero>3||mapId>0||scrollUnlocked||trialMode||metaRanks||metaProfileRanks)storage.set('cb03',JSON.stringify({gold:0,morbiusHero:hero===3,forest:mapId>0,ashlands:mapId>=2,campaign:{unlocked:Array.from({length:8},(_,i)=>i<=mapId)},morbius:scrollUnlocked,challengeUnlocked:!!trialMode,challengeHeroes:hero>3?{[hero]:true}:{},...(metaProfileRanks?(hero===2?{ranger:metaProfileRanks}:{classRanks:{[{0:"barbarian",1:"necromancer",3:"morbius",4:"berserker",5:"cursedKnight",6:"witch",7:"ashas",8:"leinad",9:"chapaevsk"}[hero]]:metaProfileRanks}}):{}),...(metaRanks&&hero===2?{ranger:{damage:metaRanks,rate:metaRanks,crit:metaRanks,hp:metaRanks,regen:metaRanks,speed:Math.min(2,metaRanks),armor:metaRanks,dodge:metaRanks,reflect:metaRanks,revives:Math.min(2,metaRanks)}}:{})}));
+ if(hero===3||hero>3||mapId>0||scrollUnlocked||trialMode||metaRanks||metaProfileRanks)storage.set('cb03',JSON.stringify({gold:0,morbiusHero:hero===3,forest:mapId>0,ashlands:mapId>=2,campaign:{unlocked:Array.from({length:8},(_,i)=>i<=mapId)},morbius:scrollUnlocked,challengeUnlocked:!!trialMode,challengeHeroes:hero>3?{[hero]:true}:{},...(metaProfile==="fullRanger"?{damage:10,health:10,speed:10}:{}),...(metaProfileRanks?(hero===2?{ranger:metaProfileRanks}:{classRanks:{[{0:"barbarian",1:"necromancer",3:"morbius",4:"berserker",5:"cursedKnight",6:"witch",7:"ashas",8:"leinad",9:"chapaevsk"}[hero]]:metaProfileRanks}}):{}),...(metaRanks&&hero===2?{ranger:{damage:metaRanks,rate:metaRanks,crit:metaRanks,hp:metaRanks,regen:metaRanks,speed:Math.min(2,metaRanks),armor:metaRanks,dodge:metaRanks,reflect:metaRanks,revives:Math.min(2,metaRanks)}}:{})}));
  storage.set('cb_settings',JSON.stringify({music:false,fps:false}));
  const ctx=vm.createContext({crypto:{getRandomValues(a){a[0]=0xffffffff;return a;}},document:doc,console:{log(){},warn(){}},innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener(){},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
  ctx.window=ctx;ctx.globalThis=ctx;

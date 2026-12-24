@@ -1,4 +1,4 @@
-// TEST1 only: bounded 10-second, run-local observations. No RNG, timers,
+// Solo only: bounded 10-second, run-local observations. No RNG, timers,
 // gameplay mutation, saved telemetry, fabricated damage or inferred kills.
 const DeathReview=(()=>{
  const WINDOW=10,SAMPLE_DT=.125,MAX_SAMPLES=88,MAX_EVENTS=160,MAX_NEAR=6;

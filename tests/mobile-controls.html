@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GRIMBORN · Управление на телефоне</title><style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0b0c14;color:#e3c991;font:14px system-ui}body{display:flex;flex-direction:column}header{padding:9px 10px 6px;background:#1a1923;border-bottom:1px solid #6c5735;display:flex;gap:8px;align-items:center;flex-wrap:wrap}button{background:#26222b;border:1px solid #92754a;color:#eed8ad;padding:9px 10px;border-radius:4px;min-height:44px;font:inherit}iframe{flex:1;width:100%;min-height:0;border:none;display:block}small{color:#aaa29a;font-size:11px}
+</style></head><body><header><b>ПРОВЕРКА УПРАВЛЕНИЯ</b><button id="edit" disabled>Настроить</button><button id="ready" disabled>Подготовить ульту</button><small id="note">Загрузка…</small></header><iframe id="gameFrame" title="GRIMBORN · Реальное управление" allow="autoplay"></iframe>
+<script>
+(async()=>{
+ const $q=id=>document.getElementById(id),frame=$q("gameFrame");
+ try{
+ const source=new URL("../index.html",location.href),response=await fetch(source,{cache:"no-store"});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ let html=await response.text(),base=new URL("../",location.href).href;
+ const init='window.__qaStore=new Map();Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__qaStore.get(k)??null,setItem:(k,v)=>window.__qaStore.set(k,String(v)),removeItem:k=>window.__qaStore.delete(k)}});';
+ html=html.replace(/<head>/i,'<head><base href="'+base.replace(/"/g,"&quot;")+'"><script>'+init+'<\/script>');
+ html=html.replace(/<\/body>/i,'<script>window.mobileQA={edit(){if(state==="play")pause();if(state==="pause"){pauseTab("settings");MobileControls.open();}},ready(){p.ultimateReady=true;refreshHeroUltimateUI();}};enterOpening();save.morbius=true;start();if(state==="intro")skipRunIntroduction();p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;window.mobileQA.ready();window.mobileQA.edit();<\/script></body>');
+ frame.addEventListener("load",()=>{
+ const qa=frame.contentWindow.mobileQA;
+ if(!qa){$q("note").textContent="Ошибка загрузки игры";return;}
+ for(const id of ["edit","ready"]){$q(id).disabled=false;$q(id).onclick=()=>qa[id]();}
+ $q("note").textContent="Сейвы изолированы. Сохрани, продолжи забег и проверь движение + рывок + ульту.";
+ },{once:true});
+ frame.srcdoc=html;
+ }catch(e){$q("note").textContent="Ошибка: "+e.message;}
+})();
+</script></body></html>

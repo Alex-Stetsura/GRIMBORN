@@ -125,7 +125,7 @@ function updateCaveHazards(dt){
    const ox=q.x,oy=q.y,dx=q.vx*dt,dy=q.vy*dt,hit=LocationGeometry.firstBlock(map,ox,oy,dx,dy,q.radius);
    if(hit){const f=Math.max(0,hit.t-.001);q.x+=dx*f;q.y+=dy*f;if(q.bounces<=0)q.life=0;else{q.bounces--;const o=hit.o,ex=Math.min(Math.abs(q.x-o.x+q.radius),Math.abs(q.x-o.x-o.w-q.radius)),ey=Math.min(Math.abs(q.y-o.y+q.radius),Math.abs(q.y-o.y-o.h-q.radius));if(ex<ey)q.vx=-q.vx;else q.vy=-q.vy;}}
    else{q.x+=dx;q.y+=dy;}
-   if(window.CampaignCoop?.active){CampaignCoop.caveRock(q,ox,oy);}else if(cavePointSegment(p.x,p.y,ox,oy,q.x,q.y)<q.radius+4){takeDamage(q.damage,{sourceType:13,x:q.x,y:q.y,kind:"cave-rock"});q.life=0;}
+   if(cavePointSegment(p.x,p.y,ox,oy,q.x,q.y)<q.radius+4){takeDamage(q.damage,{sourceType:13,x:q.x,y:q.y,kind:"cave-rock"});q.life=0;}
   }else if(dist(p,q)<q.radius&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){
    if(q.kind==="web")p.caveWebUntil=Math.max(p.caveWebUntil||0,time+.38);
    else if(!spore||q.damage>spore.damage)spore=q;
@@ -133,7 +133,6 @@ function updateCaveHazards(dt){
   if(q.life>0)CaveHazards[write++]=q;
  }
  CaveHazards.length=write;
- window.CampaignCoop?.guestSpore(dt);
  if(spore&&caveSporeCD<=0&&p.inv<=0){caveSporeCD=.65;takeDamage(spore.damage,{sourceType:18,x:spore.x,y:spore.y,kind:"cave-spore"});}
 }
 // A single rare support unit heals only ordinary cave allies. The channel

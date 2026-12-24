@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,"..");
 const code=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const {load}=new Function("require","__dirname",code+";return {load};")(require,__dirname);
 const app=load(root),r=app.run;
-function fresh(id,level=0){r(`hero=${id};start();hero=${id};level=${level};createRunPlayer();time=10;enemies=[];p.inv=0;p.wardRank=0;p.rangerDodge=0;p.rangerReflect=0;p.armor=0;p.hp=p.max=200;p.crit=0;p.x=p.y=0;p.dx=1;p.dy=0;state="play"`);}
+function fresh(id,level=0){r(`save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};hero=${id};level=${level};start();time=10;enemies=[];p.inv=0;p.wardRank=0;p.rangerDodge=0;p.rangerReflect=0;p.armor=0;p.hp=p.max=200;p.crit=0;p.x=p.y=0;p.dx=1;p.dy=0;state="play"`);}
 function ready(id){
  switch(id){
  case 0:case 1:r(`for(let i=0;i<${id===0?4:8};i++)ClassTraits.kill(p,{x:10,y:0},time)`);break;

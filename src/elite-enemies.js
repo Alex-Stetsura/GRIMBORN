@@ -8,7 +8,7 @@ const EliteAffixes=Object.freeze([
 const EliteEnemies=(()=>{
  let nextAt=140,serial=0,loot=null;
  function reset(){nextAt=140;serial=0;loot=null;}
- function eligible(e){return !e.big&&!e.dead&&!e.encounterId&&![6,20,24,28,32,36,40].includes(e.type);}
+ function eligible(e){return !e.big&&!e.dead&&!e.encounterId&&!e.storyConsequence&&![6,20,24,28,32,36,40].includes(e.type);}
  function empower(e,index,rank){
   if(!eligible(e)||e.elite)return false;
   const def=EliteAffixes[index];if(!def)return false;
@@ -21,7 +21,7 @@ const EliteEnemies=(()=>{
   // No catch-up elite swarm after a long isolation.
   const ticket=Math.floor((time-nextAt)/160)+1;
   nextAt+=ticket*160;serial+=ticket;
-  if(time>=1800||morbiusFight||encounterActive()||loot||!eligible(e)||enemies.some(o=>!o.dead&&o.elite))return;
+  if(window.CampaignCoop?.active||time>=1800||morbiusFight||encounterActive()||(typeof RouteChoices!=="undefined"&&RouteChoices.active())||loot||!eligible(e)||enemies.some(o=>!o.dead&&o.elite))return;
   if(empower(e,(serial-1+map)%3,time>=900?2:1)){
    toast("✦ ЭЛИТА · "+EliteAffixes[e.elite.index].name);
    GameEvents.emit("elite:spawn",{enemy:e,rank:e.elite.rank,affix:EliteAffixes[e.elite.index].kind});
@@ -29,7 +29,7 @@ const EliteEnemies=(()=>{
  }
  function mitigation(e,damage){return e.elite&&e.elite.wardUntil>time?damage*(e.elite.rank===2?.55:.65):damage;}
  function tick(e,dt){
-  const q=e.elite;if(!q||e.dead)return;
+  const q=e.elite;if(!q||e.dead||morbiusFight||window.CampaignCoop?.active)return;
   if(e.frozen>0){q.warning=null;return;}
   const def=EliteAffixes[q.index];
   if(q.warning){
@@ -57,7 +57,7 @@ const EliteEnemies=(()=>{
   GameEvents.emit("elite:warning",{enemy:e,kind:def.kind,warning:w});
  }
  function death(e){
-  if(!e.elite||loot||morbiusFight)return;
+  if(!e.elite||loot||morbiusFight||window.CampaignCoop?.active)return;
   const at=LocationGeometry.free(map,e.x,e.y,12),ang=Math.atan2(p.y-at.y,p.x-at.x)+Math.PI/2;
   const options=[{kind:"xp",...LocationGeometry.free(map,at.x+Math.cos(ang)*22,at.y+Math.sin(ang)*22,8)}];
   if(!challengeNoHeal())options.push({kind:"heal",...LocationGeometry.free(map,at.x-Math.cos(ang)*22,at.y-Math.sin(ang)*22,8)});
@@ -70,7 +70,7 @@ const EliteEnemies=(()=>{
   toast("✦ ТРОФЕЙ ЭЛИТЫ · "+(options.length===1?"ОПЫТ":"ВЫБЕРИ ОПЫТ ИЛИ ЛЕЧЕНИЕ"));
  }
  function update(){
-  if(!loot||morbiusFight)return;
+  if(!loot||morbiusFight||window.CampaignCoop?.active)return;
   if(time>=loot.until){loot=null;return;}
   if(time<loot.availableAt||state!=="play")return;
   const choice=loot.options.filter(o=>o.kind!=="heal"||!challengeNoHeal()).sort((a,b)=>dist(p,a)-dist(p,b))[0];
@@ -108,7 +108,7 @@ const EliteEnemies=(()=>{
   c.restore();
  }
  function drawLoot(){
-  if(!loot||morbiusFight)return;
+  if(!loot||morbiusFight||window.CampaignCoop?.active)return;
   c.save();c.textAlign="center";c.font="bold 9px monospace";
   for(const o of loot.options){const x=X(o.x),y=Y(o.y),col=o.kind==="xp"?"#e8c273":"#8cddaf";if(x<-30||x>W+30||y<-30||y>H+30)continue;
    weaponEllipse(x,y+3,11,7,col,1.4);c.fillStyle=col;c.beginPath();c.moveTo(x,y-13+Math.sin(anim*4)*2);c.lineTo(x+6,y-5);c.lineTo(x,y+1);c.lineTo(x-6,y-5);c.closePath();c.fill();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.2a · test1 QA · EXP</title>
+<title>GRIMBORN 0.8.3 · TEST1 QA · hybrid</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -341,29 +341,10 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 #dash:active,#ultimate:active{scale:.95;transition:scale .10s}
 @media(prefers-reduced-motion:reduce){#dash:active,#ultimate:active{scale:1;transition:none}}
 #sideQuestInteract{position:fixed;left:50%;bottom:max(167px,calc(env(safe-area-inset-bottom) + 160px));transform:translateX(-50%);z-index:4;width:min(230px,75vw);min-height:44px;padding:10px;border:1px solid #c0a376;background:linear-gradient(145deg,#544932,#24232f);color:#f1dfbf;box-shadow:0 0 15px #ae955b55;touch-action:none}
-/* Chapter mastery: scrollable geography and readable rank ladders. */
-#panel:has(.chapter-mastery-screen){touch-action:pan-x pan-y}
-.mastery-open{border-color:#ad8c52!important;background:linear-gradient(135deg,#3b3028,#1b1b25)!important}
-.chapter-mastery-screen{display:grid;gap:12px;text-align:left}.chapter-mastery-screen>h2{text-align:center}.chapter-mastery-screen>.title-kicker{text-align:center}
-.mastery-hero{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #625445;border-radius:8px;background:#141720}.mastery-hero>div{flex:1;min-width:0;display:grid;gap:3px}.mastery-hero b{color:#edd3a2;font:700 16px Georgia,serif}.mastery-hero small{font-size:10px;color:#ada9a6}.mastery-hero strong{white-space:nowrap;color:#e6c27a;font-size:12px}
-.mastery-land-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px;touch-action:pan-x}.mastery-land-strip button{flex:0 0 94px;display:grid;gap:3px;place-items:center;min-height:63px;font-size:9px;padding:5px!important}.mastery-land-strip button span{font-size:19px;color:#cbb587}.mastery-land-strip b{line-height:1.15}.mastery-land-strip small{margin:0;font-size:9px}
-.mastery-chapter{display:grid;gap:4px;padding:10px 12px;border:1px solid #8e7554;border-radius:9px;background:linear-gradient(145deg,#382c2a,#181a25);color:#e0c18c}.mastery-chapter>span{font-size:10px;letter-spacing:.13em}.mastery-chapter h3{font:700 22px Georgia,serif;color:#f1d39c}.mastery-chapter b{font-size:12px}.mastery-chapter small{font-size:11px;color:#b9afac}
-.mastery-note{font-size:11px;line-height:1.45;color:#b7b1b0;margin:0}
-.mastery-node{display:grid;gap:8px;padding:11px;border:1px solid #554b42;border-radius:8px;background:#141721}.mastery-node-head{display:flex;align-items:center;gap:9px}.mastery-node-head>span{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;border:1px solid var(--mastery-accent);color:var(--mastery-accent);font-size:20px}.mastery-node-head>div{flex:1;min-width:0}.mastery-node-head h4{font-size:13px;color:var(--mastery-accent)}.mastery-node-head small{font-size:10px;color:#b7aeac}.mastery-node-head strong{font:700 14px Georgia,serif;color:#d9c199}
-.mastery-node-ranks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.mastery-node-ranks i{display:grid;place-items:center;min-height:26px;border-radius:3px;border:1px solid #43424a;color:#a49ea2;font-style:normal;font-size:10px}.mastery-node-ranks i.owned{border-color:var(--mastery-accent);color:#f3dcc3;background:#4b3b32}
-.mastery-node-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:9px;color:#aaa5a4}.mastery-node-info span{display:grid;gap:3px}.mastery-node-info b{font-size:11px;color:var(--mastery-accent)}.mastery-node button{min-height:44px;margin:0!important;border-color:var(--mastery-accent)}
-
-.vow-screen{display:grid;gap:8px}.vow-screen h2,.vow-screen p{margin:0}.vow-screen p{font-size:12px;line-height:1.5}.vow-land{color:#d8b67e;font-size:10px;letter-spacing:.13em;text-align:left}.vow-card{display:flex;align-items:center;text-align:left;gap:10px;padding:12px!important;margin:0!important;border-color:#554951!important;border-radius:7px;min-height:84px;background:linear-gradient(125deg,#2c2531,#14141d)!important}.vow-card.selected{border-color:var(--vow-color)!important;box-shadow:inset 3px 0 var(--vow-color)}.vow-symbol{font-size:23px;color:var(--vow-color);min-width:30px;text-align:center}.vow-copy{display:grid;gap:4px;flex:1;min-width:0}.vow-copy b{font:700 15px Georgia,serif;color:#f1ddba}.vow-copy small{font-size:11px;line-height:1.3;margin:0!important}.vow-copy .vow-gain{color:#b4d7ae!important}.vow-copy .vow-price{color:#e2a5a1!important}.vow-copy em{font-size:10px;color:#c5b9ab;font-style:normal}.vow-card strong{color:var(--vow-color);font-size:18px}.vow-active{border:1px solid var(--vow-color);color:var(--vow-color);padding:9px 11px;text-align:left;border-radius:5px;margin:6px 0}.vow-active b,.vow-active small{display:block}.vow-active small{font-size:11px;color:#cfbfc0;margin-top:3px}
-
-.death-open{border-color:#b56053!important;color:#ffd9c6!important;background:linear-gradient(135deg,#472421,#24232a)!important;font-size:12px!important;min-height:48px}
-.death-review{display:grid;gap:10px;text-align:left}.death-review h2,.death-review>.title-kicker,.death-review>.death-caption{text-align:center;margin:0}.death-review h2{color:#f3d9b7}
-.death-caption{font-size:11px!important;line-height:1.45;color:#c0b9ab!important;margin:4px 0}.death-verdict{background:radial-gradient(ellipse at 90% 15%,#74343060,transparent 55%),linear-gradient(135deg,#402424,#1d1b25);padding:16px;border:1px solid #aa6257;border-radius:8px;display:grid;gap:5px}
-.death-verdict small{font-size:11px;letter-spacing:.13em;color:#e3a299}.death-verdict b{font:700 clamp(18px,5vw,25px)/1.2 Georgia,serif;color:#fce0c7}.death-verdict span{font-size:12px;color:#ceb7ab}.death-verdict strong{font:700 22px Georgia,serif;color:#ff9b87}
-.death-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.death-stats>div{border:1px solid #665346;background:#201e26;padding:9px 5px;text-align:center;border-radius:5px;display:grid;gap:5px}.death-stats small{font-size:9px;color:#b9ab9d;line-height:1.15}.death-stats b{font:700 17px Georgia,serif;color:#f1d29e}
-.death-card{border:1px solid #584c47;border-radius:7px;padding:10px;background:#11141c}.death-card h3{margin:0 0 7px!important;font:700 11px Georgia,serif;letter-spacing:.07em;color:#e1c49b}.death-hp-chart,.death-replay-svg{width:100%;display:block;max-height:160px;background:#101817;border:1px solid #71634455;border-radius:5px}.death-hp-chart{max-height:100px}.death-axis{display:flex;justify-content:space-between;font-size:9px;color:#bfb5a4;margin:5px 0;gap:4px}.death-axis b{color:#e9cfa2;white-space:nowrap}.death-review input[type=range]{width:100%;height:35px;margin:2px 0}.death-detail{font-size:11px;line-height:1.5;color:#d4cabc;display:grid;gap:4px}.death-detail b{color:#f2d6ac}.death-detail small{color:#bcaa9e}
-.death-review .death-event{width:100%;min-height:56px;display:flex;align-items:center;text-align:left;gap:8px;margin:4px 0;padding:7px 6px!important;background:#201c25!important;border:1px solid #5b4441!important;border-radius:5px;letter-spacing:0;font:inherit}.death-event .death-icon{display:grid;place-items:center;min-width:28px;height:28px;background:#673e3960;border:1px solid #9a5c4d80;border-radius:6px;color:#f0b2a1;font-size:17px}.death-event-copy{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.death-event-copy small{color:#c4a69e;font-size:9px}.death-event-copy b{font-size:12px;color:#f0d7b8}.death-event-copy>span{font-size:10px;color:#bfb1a5}.death-event>strong{font-size:11px;color:#f39782;white-space:nowrap}.death-review .death-fatal{border-color:#e0806b!important;background:#452a2a!important}.death-review .death-defense,.death-review .death-other{border-color:#635e4a!important}.death-defense .death-icon,.death-other .death-icon{background:#52706040;color:#b5d9bb;border-color:#7f9e79}.death-defense>strong{color:#b4d7b8}.death-review .death-event:focus-visible{outline:2px solid #e8c984;outline-offset:2px}
-@media(min-width:650px){#panel:has(.death-review){width:min(590px,100%)}}
 </style>
+<link rel="stylesheet" href="src/trait-systems.css?v=hybrid-083">
+<link rel="stylesheet" href="src/seal-cinematics.css?v=hybrid-083">
+<link rel="stylesheet" href="src/mobile-controls.css?v=hybrid-083">
 <link rel="stylesheet" href="src/visual-refresh.css?v=art015">
 </head>
 <body>
@@ -377,6 +358,8 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <div id="boss"></div>
 </div>
 
+<div id="mobileSafe" aria-hidden="true"></div>
+<div id="mobileStick" aria-hidden="true"><i id="mobileStickKnob"></i></div>
 <button id="dash">РЫВОК</button>
 <button id="ultimate" class="hidden" onclick="ultimate()">УЛЬТА</button>
 <button id="portalEnter" class="hidden" onclick="enterPortal()">ВОЙТИ В ПОРТАЛ · ×2 ЗОЛОТА</button>
@@ -391,73 +374,87 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 </div>
 
 
-<script src="src/state.js?v=real-gothic-082"></script>
-<script src="src/campaign-progress.js?v=real-gothic-082"></script>
-<script src="src/events.js?v=real-gothic-082"></script>
-<script src="src/run-shop.js?v=real-gothic-082"></script>
-<script src="src/run-analytics.js?v=real-gothic-082"></script>
-<script src="src/death-review.js?v=real-gothic-082"></script>
-<script src="src/performance.js?v=real-gothic-082"></script>
+<section id="guardianCinematic" class="hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Сюжетная катсцена">
+ <canvas id="gcCanvas" width="220" height="300" aria-hidden="true"></canvas>
+ <div class="gc-top"><div id="gcKicker" class="gc-kicker"></div><h2 id="gcTitle" class="gc-title"></h2></div>
+ <div class="gc-bottom"><div class="gc-caption"><b id="gcCaptionTitle"></b><p id="gcCaptionText" aria-live="polite"></p><div id="gcRoute" class="gc-route"></div></div><div class="gc-progress" aria-hidden="true"><i id="gcProgress"></i></div><button id="gcSkip" onclick="GuardianCinematic.skip()" aria-label="Пропустить катсцену">ПРОПУСТИТЬ ›</button></div>
+</section>
+
+<script src="src/state.js?v=hybrid-083"></script>
+<script src="src/campaign-progress.js?v=hybrid-083"></script>
+<script src="src/events.js?v=hybrid-083"></script>
+<script src="src/economy.js?v=hybrid-083"></script>
+<script src="src/run-shop.js?v=hybrid-083"></script>
+<script src="src/death-review.js?v=hybrid-083"></script>
+<script src="src/run-analytics.js?v=hybrid-083"></script>
+<script src="src/performance.js?v=hybrid-083"></script>
 <script src="src/audio.js?v=audio-081a"></script>
-<script src="src/location-geometry.js?v=real-gothic-082"></script>
-<script src="src/enemy-config.js?v=real-gothic-082"></script>
-<script src="src/bosses.js?v=real-gothic-082"></script>
-<script src="src/elite-enemies.js?v=real-gothic-082"></script>
-<script src="src/enemies.js?v=real-gothic-082"></script>
-<script src="src/combat.js?v=real-gothic-082"></script>
-<script src="src/hero-builds.js?v=real-gothic-082"></script>
-<script src="src/dragon-companion.js?v=real-gothic-082"></script>
-<script src="src/weapons.js?v=real-gothic-082"></script>
-<script src="src/cursed-gifts.js?v=real-gothic-082"></script>
-<script src="src/encounter-rules.js?v=real-gothic-082"></script>
-<script src="src/random-encounters.js?v=real-gothic-082"></script>
-<script src="src/side-quest-rules.js?v=real-gothic-082"></script>
-<script src="src/side-quests.js?v=real-gothic-082"></script>
-<script src="src/night-rules.js?v=real-gothic-082"></script>
-<script src="src/guardian-rules.js?v=real-gothic-082"></script>
-<script src="src/guardian-arena.js?v=real-gothic-082"></script>
-<script src="src/final-arena-visuals.js?v=real-gothic-082"></script>
-<script src="src/guardians.js?v=real-gothic-082"></script>
-<script src="src/hero-ultimates.js?v=real-gothic-082"></script>
-<script src="src/challenges.js?v=real-gothic-082"></script>
-<script src="src/map-enemies.js?v=real-gothic-082"></script>
-<script src="src/cave-enemies.js?v=real-gothic-082"></script>
-<script src="src/night-enemies.js?v=real-gothic-082"></script>
-<script src="src/weather.js?v=real-gothic-082"></script>
-<script src="src/run-intro.js?v=real-gothic-082"></script>
-<script src="src/chapter-mastery.js?v=real-gothic-082"></script>
-<script src="src/cursed-vows.js?v=real-gothic-082"></script>
-<script src="src/class-traits.js?v=real-gothic-082"></script>
-<script src="src/player.js?v=real-gothic-082"></script>
-<script src="src/world.js?v=real-gothic-082"></script>
-<script src="src/grimoires.js?v=real-gothic-082"></script>
-<script src="src/menu-icons.js?v=real-gothic-082"></script>
-<script src="src/story.js?v=real-gothic-082"></script>
-<script src="src/story-ui.js?v=real-gothic-082"></script>
-<script src="src/chapter-mastery-ui.js?v=real-gothic-082"></script>
-<script src="src/ui.js?v=real-gothic-082"></script>
-<script src="src/visual-polish.js?v=real-gothic-082"></script>
-<script src="src/light-atlas.js?v=real-gothic-082"></script>
-<script src="src/side-quest-visuals.js?v=real-gothic-082"></script>
-<script src="src/real-weapon-fx.js?v=real-fx-088"></script>
-<script src="src/renderer.js?v=real-gothic-082"></script>
-<script src="src/weapon-art-v2.js?v=real-gothic-082"></script>
-<script src="src/challenge-visuals.js?v=real-gothic-082"></script>
-<script src="src/boss-art-v2.js?v=real-gothic-082"></script>
-<script src="src/guardian-visuals.js?v=real-gothic-082"></script>
-<script src="src/map-enemy-visuals.js?v=real-gothic-082"></script>
-<script src="src/night-visuals.js?v=real-gothic-082"></script>
-<script src="src/mob-art-v2.js?v=real-gothic-082"></script>
-<script src="src/location-visuals.js?v=real-gothic-082"></script>
-<script src="src/encounter-visuals.js?v=real-gothic-082"></script>
-<script src="src/ultimate-visuals.js?v=real-gothic-082"></script>
-<script src="src/animation.js?v=real-gothic-082"></script>
-<script src="src/input.js?v=real-gothic-082"></script>
-<script src="settings.js?v=real-gothic-082"></script>
-<script src="src/hero-art-v2.js?v=real-gothic-082"></script>
-<script src="graphics.js?v=real-gothic-082"></script>
-<script src="terrain.js?v=real-gothic-082"></script>
-<script src="src/nocturne-prewarm.js?v=real-gothic-082"></script>
-<script src="src/engine.js?v=real-gothic-082"></script>
+<script src="src/location-geometry.js?v=hybrid-083"></script>
+<script src="src/morbius-trail.js?v=hybrid-083"></script>
+<script src="src/enemy-config.js?v=hybrid-083"></script>
+<script src="src/bosses.js?v=hybrid-083"></script>
+<script src="src/elite-enemies.js?v=hybrid-083"></script>
+<script src="src/enemies.js?v=hybrid-083"></script>
+<script src="src/element-reactions.js?v=hybrid-083"></script>
+<script src="src/combat.js?v=hybrid-083"></script>
+<script src="src/hero-builds.js?v=hybrid-083"></script>
+<script src="src/dragon-companion.js?v=hybrid-083"></script>
+<script src="src/weapons.js?v=hybrid-083"></script>
+<script src="src/cursed-gifts.js?v=hybrid-083"></script>
+<script src="src/encounter-rules.js?v=hybrid-083"></script>
+<script src="src/random-encounters.js?v=hybrid-083"></script>
+<script src="src/side-quest-rules.js?v=hybrid-083"></script>
+<script src="src/side-quests.js?v=hybrid-083"></script>
+<script src="src/route-choice.js?v=hybrid-083"></script>
+<script src="src/night-rules.js?v=hybrid-083"></script>
+<script src="src/guardian-rules.js?v=hybrid-083"></script>
+<script src="src/guardian-arena.js?v=hybrid-083"></script>
+<script src="src/guardians.js?v=hybrid-083"></script>
+<script src="src/hero-ultimates.js?v=hybrid-083"></script>
+<script src="src/challenges.js?v=hybrid-083"></script>
+<script src="src/map-enemies.js?v=hybrid-083"></script>
+<script src="src/cave-enemies.js?v=hybrid-083"></script>
+<script src="src/night-enemies.js?v=hybrid-083"></script>
+<script src="src/weather.js?v=hybrid-083"></script>
+<script src="src/run-intro.js?v=hybrid-083"></script>
+<script src="src/chapter-mastery.js?v=hybrid-083"></script>
+<script src="src/cursed-vows.js?v=hybrid-083"></script>
+<script src="src/class-traits.js?v=hybrid-083"></script>
+<script src="src/player.js?v=hybrid-083"></script>
+<script src="src/world.js?v=hybrid-083"></script>
+<script src="src/grimoires.js?v=hybrid-083"></script>
+<script src="src/menu-icons.js?v=hybrid-083"></script>
+<script src="src/story.js?v=hybrid-083"></script>
+<script src="src/story-consequences.js?v=hybrid-083"></script>
+<script src="src/story-ui.js?v=hybrid-083"></script>
+<script src="src/chapter-mastery-ui.js?v=hybrid-083"></script>
+<script src="src/ui.js?v=hybrid-083"></script>
+<script src="src/visual-polish.js?v=hybrid-083"></script>
+<script src="src/light-atlas.js?v=hybrid-083"></script>
+<script src="src/side-quest-visuals.js?v=hybrid-083"></script>
+<script src="src/renderer.js?v=hybrid-083"></script>
+<script src="src/weapon-art-v2.js?v=hybrid-083"></script>
+<script src="src/real-weapon-fx.js?v=hybrid-083"></script>
+<script src="src/challenge-visuals.js?v=hybrid-083"></script>
+<script src="src/boss-art-v2.js?v=hybrid-083"></script>
+<script src="src/guardian-visuals.js?v=hybrid-083"></script>
+<script src="src/final-arena-visuals.js?v=hybrid-083"></script>
+<script src="src/map-enemy-visuals.js?v=hybrid-083"></script>
+<script src="src/night-visuals.js?v=hybrid-083"></script>
+<script src="src/mob-art-v2.js?v=hybrid-083"></script>
+<script src="src/location-visuals.js?v=hybrid-083"></script>
+<script src="src/encounter-visuals.js?v=hybrid-083"></script>
+<script src="src/ultimate-visuals.js?v=hybrid-083"></script>
+<script src="src/animation.js?v=hybrid-083"></script>
+<script src="src/mobile-controls.js?v=hybrid-083"></script>
+<script src="src/input.js?v=hybrid-083"></script>
+<script src="settings.js?v=hybrid-083"></script>
+<script>MobileControls.init();</script>
+<script src="src/hero-art-v2.js?v=hybrid-083"></script>
+<script src="graphics.js?v=hybrid-083"></script>
+<script src="terrain.js?v=hybrid-083"></script>
+<script src="src/seal-cinematics.js?v=hybrid-083"></script>
+<script src="src/nocturne-prewarm.js?v=hybrid-083"></script>
+<script src="src/engine.js?v=hybrid-083"></script>
 </body>
 </html>

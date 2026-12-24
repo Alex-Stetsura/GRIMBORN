@@ -300,6 +300,17 @@ const LocationVisuals=(()=>{
  function forestBitmap(o,x,y,w,h){
   const img=window.ForestBitmapArt?.props;if(!img||!img.width||o.map!==0)return false;
   const s=256;
+  const depth=window.gameSettings?.worldStyle!=="painted"?window.ForestBitmapArt?.["props-depth"]:null;
+  if(depth?.width&&["tree","fallenLog","bridge"].includes(o.kind)){
+   const src=o.kind==="tree"?o.variant%2:o.kind==="fallenLog"?2:4;
+   const sw=o.kind==="tree"?w*2.7:o.kind==="fallenLog"?w+12:w+13;
+   const sh=o.kind==="tree"?w*2.8:o.kind==="fallenLog"?w*.82:h+9;
+   const dx=x+(w-sw)/2,dy=o.kind==="tree"?y+h-sh+4:o.kind==="fallenLog"?y+h/2-sh*.72:y-5;
+   c.save();c.imageSmoothingEnabled=true;
+   if(src===4)c.drawImage(depth,256+22,256,212,256,dx,dy,sw,sh);
+   else c.drawImage(depth,src%3*s,Math.floor(src/3)*s,s,s,dx,dy,sw,sh);
+   c.restore();return true;
+  }
   const sprite=(id,dx,dy,dw,dh)=>{c.save();c.imageSmoothingEnabled=true;c.drawImage(img,id%3*s,Math.floor(id/3)*s,s,s,dx,dy,dw,dh);c.restore();};
   if(o.kind==="tree"){
    const width=w*2.7,height=w*3.2;
@@ -313,13 +324,13 @@ const LocationVisuals=(()=>{
    c.drawImage(img,256+6,512+80,234,118,x-5,y,w+10,h);c.restore();return true;
   }
   if(o.kind==="stream"){
-   const ground=window.ForestBitmapArt?.ground;if(!ground||!ground.width)return false;
+   const ground=window.gameSettings?.worldStyle!=="painted"&&window.ForestBitmapArt?.["ground-depth"]?.width?window.ForestBitmapArt["ground-depth"]:window.ForestBitmapArt?.ground;if(!ground||!ground.width)return false;
    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.imageSmoothingEnabled=true;
    // Painted surface fills exactly actual blocked stream. Stone banks align
    // along edges, leaving the collision boundaries apparent.
-   c.drawImage(ground,0,256,256,256,x,y,w,h);
+   const cell=ground.width/2;c.drawImage(ground,0,cell,cell,cell,x,y,w,h);
    const stones=Math.max(2,Math.round(h/23));
-   for(let j=0;j<stones;j++){sprite(8,x-9,y+j*h/stones,24,24);sprite(3,x+w-15,y+j*h/stones,24,24);}
+   for(let j=0;j<stones;j++){const v=window.gameSettings?.worldStyle!=="painted"?Math.sin(j*12.23+o.variant)*4:0;sprite(8,x-9+v,y+j*h/stones,24+v,24-v);sprite(3,x+w-15-v,y+j*h/stones,24-v,24+v);}
    c.restore();return true;
   }
   return false;
@@ -329,11 +340,23 @@ const LocationVisuals=(()=>{
   if(forestBitmap(o,x,y,w,h))return;
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
+ const tall=new Set(["tree","caveWall","stalagmite","crystalClump","plagueHouse","villageWell","villageFence","deadRoot","bogMonolith","fortWall","fortTower","fortBanner","cathedralWall","cathedralPillar","cryptWall","burialObelisk","abyssColumn","voidObelisk"]);
+ let foreground=[],nextForeground=0;
+ function isDepth(){return window.gameSettings?.worldStyle!=="painted";}
+ // One cheap grounded cast shadow per tall landmark, no light-dependent filters.
+ function castShadow(o){
+  const x=X(o.x),y=Y(o.y+o.h),w=o.w,h=Math.max(8,Math.min(26,o.h*.35));
+  c.save();c.fillStyle="#11161955";c.beginPath();c.moveTo(x+w*.07,y-h*.45);c.lineTo(x+w*.85,y-h*.45);c.lineTo(x+w*1.35,y+h*.6);c.lineTo(x+w*.38,y+h*.8);c.closePath();c.fill();c.restore();
+ }
+ function drawUntil(depth){while(nextForeground<foreground.length&&foreground[nextForeground].y+foreground[nextForeground].h<=depth){const o=foreground[nextForeground++];c.save();if(o.y+o.h>p.y&&Math.abs(o.x+o.w/2-p.x)<o.w*.8&&o.y-p.y<115)c.globalAlpha=.24;draw(o);c.restore();}}
+ function finish(){drawUntil(Infinity);foreground=[];nextForeground=0;}
  function world(){
+  foreground=[];nextForeground=0;
+  if(typeof MorbiusTrail!=="undefined")MorbiusTrail.drawWorld();
   const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
   // Foot-depth sorting avoids a high object covering a nearer bridge edge.
   visible.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
-  for(const o of visible)draw(o);
+  for(const o of visible){if(isDepth()&&tall.has(o.kind)){castShadow(o);foreground.push(o);}else draw(o);}
  }
- return Object.freeze({world,draw,cacheSize:()=>atlas.size,clearCache:()=>atlas.clear()});
+ return Object.freeze({world,draw,drawUntil,finish,isDepth,cacheSize:()=>atlas.size,clearCache:()=>atlas.clear()});
 })();

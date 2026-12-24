@@ -6,7 +6,7 @@ const a=load(root),r=a.run;
 r("save.morbius=false;save.gold=1000;shop()");assert(a.get("panel").innerHTML.includes("100 побеждённых врагов"));
 r("start()");assert.equal(a.get("ultimate").classList.contains("hidden"),true);assert.equal(r("ultimate()"),false);
 r("let kill=()=>{const e={x:p.x+8,y:p.y,type:0,hp:1,max:1,dead:false};hit(e,2);return e;};kill();");assert.equal(r("p.ultimateCharge"),0);
-r("main();purchaseItem('morbius')");assert.equal(r("save.gold"),350);assert(r("save.morbius"));r("purchaseItem('morbius')");assert.equal(r("save.gold"),350);
+r("main();purchaseItem('morbius')");assert.equal(r("save.gold"),500);assert(r("save.morbius"));r("purchaseItem('morbius')");assert.equal(r("save.gold"),500);
 assert(JSON.parse(a.storage.get("cb03")).morbius);
 for(let id=0;id<4;id++){
  const b=load(root),r=b.run;

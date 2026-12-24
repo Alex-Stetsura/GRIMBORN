@@ -1,0 +1,7 @@
+sample,hero,map,difficulty,seed,metaGold,time,result,bosses,startingSpeed,finalSpeed,earned,minAliveHpRatio
+econ-meta0-varvar,Варвар,0,0,12345678,0,1874.08,WIN,10,72,72,428,0.479
+econ-meta0-huntress,Охотница,0,0,12345678,0,983.72,DEATH,4,91,91,149,0.064
+econ-budget-varvar,Варвар,0,1,12345678,660,1341.8,DEATH,5,72,72,312,0.072
+econ-budget-huntress,Охотница,0,1,12345678,660,1019.52,DEATH,4,91,91,199,0.038
+econ-full-forest,Охотница,0,2,12345678,20080,1841.16,WIN,10,113.75,113.75,695,0.956
+econ-full-abyss,Охотница,7,2,12345678,20080,1840.52,WIN,10,113.75,113.75,1440,0.843

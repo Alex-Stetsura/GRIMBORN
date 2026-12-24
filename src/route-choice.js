@@ -1,0 +1,117 @@
+// TEST3 — optional physical expeditions; run-local, solo-authoritative reward.
+const RouteChoices=(()=>{
+ const defs=Object.freeze([
+  ["Старая застава","Кровавая просека","Тропа угольщиков","#c4ac80",[0,2,3]],
+  ["Развилка штольни","Провал кристаллов","Забытая выработка","#a7d8d1",[8,13,17]],
+  ["Двор могильщика","Чумной переулок","Тропа за оградой","#d3a08d",[10,10,11]],
+  ["Затонувший знак","Топкая дамба","Каменная насыпь","#a6c38a",[21,22,23]],
+  ["Сломанный штандарт","Двор легиона","Галерея дозорных","#dfb38b",[25,26,27]],
+  ["Ветхий аналой","Аллея витражей","Боковой неф","#bfb2df",[29,30,31]],
+  ["Поминальный камень","Проход саркофагов","Путь факельщиков","#cbbd91",[33,34,35]],
+  ["Разбитая печать","Край разлома","Путь пустых рун","#cbabed",[37,38,39]]
+ ].map(d=>Object.freeze({name:d[0],risk:d[1],safe:d[2],color:d[3],types:Object.freeze(d[4])})));
+ let route=null;
+ const radius=18, dist2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ function layout(mapId){
+  // Deterministically search a genuinely clear fork, both branches and landing.
+  // Never create a wall or change an existing obstacle. Paths are optional.
+  const shapes={risk:[[42,36],[152,42],[270,0]],safe:[[0,-50],[0,-148],[135,-172],[270,-112],[270,0]]};
+  for(let ring=0;ring<7;ring++)for(let j=0;j<20;j++){
+   const a=mapId*2.399963+j*Math.PI/10+.7;
+   const o={x:Math.round(Math.cos(a)*(850+ring*220)),y:Math.round(Math.sin(a)*(850+ring*220))};
+   const point=([x,y])=>({x:Math.round(o.x+x*Math.cos(a)-y*Math.sin(a)),y:Math.round(o.y+x*Math.sin(a)+y*Math.cos(a))});
+   const risk=shapes.risk.map(point),safe=shapes.safe.map(point);
+   const clear=path=>[o,...path].every((v,k,pts)=>!LocationGeometry.blocked(mapId,v.x,v.y,22)&&(!k||!LocationGeometry.firstBlock(mapId,pts[k-1].x,pts[k-1].y,v.x-pts[k-1].x,v.y-pts[k-1].y,15)));
+   if(clear(risk)&&clear(safe))return {fork:o,risk,safe};
+  }
+  return null;
+ }
+ function reset(){
+  const def=defs[map],paths=def&&layout(map);
+  route=paths&&!chosenChallenge?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
+ }
+ function busy(){return !!(morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||sideQuestActive()||guardianRun?.spawned||p.challenge||portalMode||time>=1730);}
+ function cancel(){
+  if(!route||!["choice","active"].includes(route.phase))return false;
+  for(const e of route.targets)if(!e.dead)retireEnemy(e);
+  route.phase="failed";return true;
+ }
+ function spawn(q){
+  if(enemies.length>126)return false;
+  const center=q.risk[1],base=q.def.types;
+  for(let j=0;j<base.length;j++){
+   const type=base[j],d=EnemyTypes.get(type);if(!d)continue;
+   const a=j*2.094+.4,position=LocationGeometry.free(map,center.x+Math.cos(a)*70,center.y+Math.sin(a)*70,16),stats=d.stats(time);
+   const hp=stats[0]*diff[level][1]*mapThreat()*(1+time/balanceProfile().hpClock)*1.6;
+   const e={...position,routeMob:true,type,big:false,hp,max:hp,speed:enemyMovementSpeed(type,false,stats),damage:stats[2]*diff[level][2]*balanceProfile().damageStart*1.15,hit:0,bladeCD:0,dead:false,warn:0,attack:0,attackAnim:0,shootCD:1.6,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:j};
+   d.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
+  }
+  q.spawned=true;return q.targets.length===base.length;
+ }
+ function finish(){
+  const q=route;
+  if(!q||q.phase!=="active"||q.rewarded||q.index!==q[q.selected].length)return false;
+  if(dist2(p,q[q.selected].at(-1))>=radius)return false;
+  if(q.selected==="risk"&&(!q.spawned||!q.targets.every(e=>e.routeKilled)))return false;
+  q.rewarded=true;q.phase="done";
+  const gain=Economy.grant(q.selected==="risk"?28:6);p.xp+=q.selected==="risk"?14:4;
+  particle(q.risk.at(-1).x,q.risk.at(-1).y,q.def.color,15);
+  toast("ПУТЬ ПРОЙДЕН · +"+Economy.format(gain)+" золота");
+  GameEvents.emit("route:complete",{ownerId:q.ownerId,map:q.map,path:q.selected,gold:gain});return true;
+ }
+ function update(){
+  const q=route;if(!q||state!=="play"||q.map!==map)return;
+  if(!["waiting","choice","active"].includes(q.phase))return;
+  if(q.phase==="waiting"){if(!busy()&&dist2(p,q.fork)<27){q.phase="choice";toast("РАЗВИЛКА · выбери тропу ногами");}return;}
+  if(busy()||p.hp<=0){cancel();return;}
+  if(q.phase==="choice"){
+   if(dist2(p,q.fork)>125){q.phase="waiting";return;}
+   const chosen=["risk","safe"].find(k=>dist2(p,q[k][0])<radius);
+   if(chosen){
+    q.selected=chosen;q.phase="active";q.index=1;q.deadline=time+75;
+    toast(chosen==="risk"?"ОПАСНЫЙ ПУТЬ · одолей засаду":"ОБХОД · следуй за знаками");if(chosen==="risk"&&!spawn(q)){cancel();toast("Развилка закрыта · слишком много врагов");}
+   }return;
+  }
+  if(time>q.deadline||dist2(p,q.fork)>515){cancel();toast("ПУТЬ ОСТАВЛЕН");return;}
+  if(q.selected==="risk"&&q.targets.some(e=>e.dead&&!e.routeKilled)){cancel();toast("ПУТЬ ОСТАВЛЕН");return;}
+  const path=q[q.selected];
+  if(q.index<path.length&&dist2(p,path[q.index])<radius){q.index++;particle(p.x,p.y,q.def.color,5);}
+  finish();
+ }
+ GameEvents.on("enemy:death",e=>{if(route?.targets.includes(e)&&e.killOwnerId===route.ownerId)e.routeKilled=true;});
+ const status=()=>{
+  const q=route;if(!q)return "";
+  if(q.phase==="choice")return "↔ КРАСНЫЙ: +"+Economy.format(Economy.amount(28))+" ◈ · ЗЕЛЁНЫЙ: +"+Economy.format(Economy.amount(6))+" ◈";
+  if(q.phase!=="active")return "";
+  return "↔ "+(q.selected==="risk"?q.def.risk+" · "+q.targets.filter(e=>e.routeKilled).length+"/"+q.targets.length:q.def.safe)+" · "+q.index+"/"+q[q.selected].length+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с";
+ };
+ function markers(){
+  const q=route;if(!q||!["waiting","choice","active"].includes(q.phase))return [];
+  if(q.phase==="waiting")return [{...q.fork,color:q.def.color,symbol:"↔",name:q.def.name,track:true}];
+  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.def[k],track:true}));
+  const n=q[q.selected][Math.min(q.index,q[q.selected].length-1)];
+  return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.def[q.selected],track:true}];
+ }
+ function draw(){
+  const q=route;if(!q||!["waiting","choice","active"].includes(q.phase))return;
+  const col=k=>k==="risk"?"#dc8b76":"#91c7ac";
+  function mark(a,color,label){
+   const x=X(a.x),y=Y(a.y);if(x<-100||x>W+100||y<-70||y>H+70)return;
+   c.save();c.globalAlpha=.88;c.strokeStyle=color;c.lineWidth=2;
+   c.beginPath();c.ellipse(x,y,16,8,0,0,Math.PI*2);c.stroke();
+   rect(x-3,y-23,6,23,"#403937");rect(x-9,y-27,18,8,color);
+   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";c.fillText(label,x,y-33);c.restore();
+  }
+  if(q.phase==="waiting"){mark(q.fork,q.def.color,q.def.name+" · ↔");return;}
+  for(const k of q.phase==="choice"?["risk","safe"]:[q.selected]){
+   const path=[q.fork,...q[k]];
+   for(let i=1;i<path.length;i++){
+    const a=path[i-1],b=path[i],n=Math.ceil(dist2(a,b)/14);
+    for(let j=0;j<n;j++){const h=j/n,x=X(a.x+(b.x-a.x)*h),y=Y(a.y+(b.y-a.y)*h);if(x>=0&&x<W&&y>=0&&y<H)rect(x-1,y-1,3,2,col(k));}
+   }
+   if(q.phase==="choice")mark(q[k][0],col(k),q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
+   else{const i=Math.min(q.index,q[k].length-1);mark(q[k][i],col(k),i===q[k].length-1?"ВЫХОД":"ПУТЬ "+(i+1));}
+  }
+ }
+ return Object.freeze({defs,layout,reset,update,cancel,active:()=>route?.phase==="active",status,markers,draw,get current(){return route;}});
+})();

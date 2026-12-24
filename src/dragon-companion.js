@@ -64,5 +64,5 @@ const DragonCompanion=(()=>{
   return true;
  }
  GameEvents.on("run:beforeStart",reset);
- return Object.freeze({view,update,fire,reset,exchange(next){const old={flight,flash,aim};flight=next?.flight||null;flash=next?.flash||0;aim=next?.aim||0;return old;}});
+ return Object.freeze({view,update,fire,reset});
 })();

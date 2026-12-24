@@ -1,0 +1,2 @@
+# TEST2 0.6.1 · Герой выбирает путь
+Approved promotion from TEST1: 20 archetypes, 2 alternative styles for each of the 10 heroes, with the original style available and selected by default. Per-hero choice in the main menu; only the chosen ordinary run is affected. Trials force the original style. No QA save, unlocks, money, chapter mastery, or elite-affix experiment in TEST2. Core co-op connection hotfix remains intact, including 15-minute answer transfer and 90-second negotiation. Main branch unchanged.

@@ -23,7 +23,7 @@ r("ChapterMasteryUI.back(0);main();hero=0;map=0;save.classRanks.barbarian.damage
 const baseline=r("p.damage"),hpBase=r("p.max"),armorBase=r("p.armor");
 r("save.classRanks.barbarian.damage=8;save.classRanks.barbarian.hp=8;start()");
 const forestD=r("p.damage"),forestHp=r("p.max");
-approx(forestD,baseline*1.12**8);
+approx(forestD,baseline*r("PermanentCombat.factor(12,8)"));
 approx(forestHp,hpBase+160);assert.equal(r("classUpgradePrice(0)"),50);
 r("map=1;start()");
 approx(r("p.damage"),(baseline+.75*(forestD-baseline))*(1+.0375));

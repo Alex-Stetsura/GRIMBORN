@@ -52,3 +52,13 @@ assert(r('guardianRun.arm&&!guardianRun.arm.dead&&GuardianArena.active()&&!Guard
 r('hit(guardianRun.arm,1e9);');
 assert(r('guardianRun.defeated&&!GuardianArena.active()'));
 console.log("PASS portal gating, retained nightmare portal state, secret duel blocked, Village arena remains until detached arm defeat");
+// Confirm aura is wired through the actual timed attack and ranged cast paths,
+// not just the exported factor. Guardian reward/settlement are covered by
+// unchanged T2 economy and seal-cinematics suites.
+r('main();map=0;level=0;start();time=1799;spawn(true);var actualBoss=boss;time=1800;spawnFinalGuardian();time=1950;var g=guardianRun.enemy;actualBoss.x=g.x+40;actualBoss.y=g.y;actualBoss.specialKind="test";actualBoss.specialZones=[{shape:"disc",x:p.x,y:p.y,r:100,t:0,d:1}];actualBoss.specialDuration=1;actualBoss.specialElapsed=0;actualBoss.specialDamage=40;actualBoss.specialHit=false;p.hp=p.max=1e6;p.inv=0;var prevHP=p.hp;advanceRecurringSpecial(actualBoss,.1)');
+assert(r('Math.abs(prevHP-p.hp-50*(1-p.armor))<1e-5'));
+r('actualBoss.type=5;actualBoss.shootWarn=.01;actualBoss.shootCD=0;actualBoss.shotTX=p.x;actualBoss.shotTY=p.y;var shotCount=enemyShots.length;EnemyTypes.get(5).move(actualBoss,.02,80,0,1);');
+assert(r('enemyShots.length===shotCount+1&&Math.abs(enemyShots.at(-1).damage-7*diff[level][2]*1.25)<1e-8'));
+r('actualBoss.x=g.x+400;actualBoss.y=g.y;actualBoss.shootWarn=.01;EnemyTypes.get(5).move(actualBoss,.02,80,0,1)');
+assert(r('Math.abs(enemyShots.at(-1).damage-7*diff[level][2])<1e-8'));
+console.log("PASS actual attack zone and archer cast damage +25% only inside active aura");

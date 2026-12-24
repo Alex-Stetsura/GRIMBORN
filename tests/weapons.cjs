@@ -93,11 +93,11 @@ run('p.inv=0;takeDamage(10)');assert(run('p.hp<oldHp'));
 run('p.shadowStep=4;dash()');assert(run('p.dash<=2.01&&p.dash>=1.2'));
 // Evolved animation paths emit different draw commands with the real renderer.
 for(const id of ['spear','poison','ice','gust','dragon',...newWeapons]){
- function compare(evolution){setup();run(`p.${id}=5;`);if(evolution)run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`);cast(id,dummy(id==='boneShield'?35:65,0));return app.capture(()=>run('anim+=.12;drawRunWeaponZones();for(const b of shots)drawWeaponProjectile(b);if(DragonCompanion.view())drawDragonSprite(DragonCompanion.view(),time);WeaponVisuals.draw();'));}
+ function compare(evolution){setup();run(`p.${id}=5;`);if(evolution)run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`);cast(id,dummy(id==='boneShield'?35:65,0));return app.capture(()=>run('anim+=.12;drawRunWeaponZones();for(const b of shots)drawWeaponProjectile(b);if(p.dragon&&DragonCompanion.view())drawDragonSprite(DragonCompanion.view(),time);WeaponVisuals.draw();'));}
  const base=compare(false),advanced=compare(true);assert(base.length>2,`draw ${id}`);assert(advanced.length>2,`draw evolved ${id}`);assert.notEqual(base,advanced,'evolved drawing changes '+id);
 }
 setup();assert(run('Object.keys(weaponSynergies).every(id=>!p[weaponSynergies[id].flag])&&runPassiveDefinitions.every(d=>p[d.id]===0)'));
-assert.equal(run('JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")||JSON.stringify(save)).gold'),JSON.parse(saveBefore).gold); // run ranks never alter permanent gold/save
+assert.equal(run('JSON.parse(localStorage.getItem("cb03")).gold'),JSON.parse(saveBefore).gold); // run ranks never alter permanent gold/save
 console.log('Expanded arsenal: 9 new weapons, 9 passives, 14 evolutions, legal caps/prerequisites, focused picker, defense and synergy partner slots, actual impact/return/pull/block/delay mechanics, distinct evolved draw commands, run reset/save safety PASS');
 // The public development stand executes the real menu and real upgrade chooser.
 // A normal game does not expose fixture methods; the isolated store is required.

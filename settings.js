@@ -2,6 +2,7 @@
 
 const gameSettings = {
  graphics: "high",
+ worldStyle:"depth",
  damageNumbers: true,
  fog: true,
  lighting: true,
@@ -39,6 +40,7 @@ function toggleSetting(key) {
  gameSettings[key] = !gameSettings[key];
  if(key==="sfx")window.soundtrack?.setEffectsEnabled?.(gameSettings.sfx);
  saveGameSettings();
+ window.MobileControls?.visibility();
  openSettings();
 }
 
@@ -62,6 +64,8 @@ function changeMusicVolume(value) {
  window.soundtrack?.setVolume(gameSettings.musicVolume);
 }
 
+function worldStyleButtons(){return `<p>Стиль мира (TEST1)</p><div class="row"><button class="${gameSettings.worldStyle!=="painted"?"selected":""}" onclick="changeWorldStyle('depth')">Объёмный</button><button class="${gameSettings.worldStyle==="painted"?"selected":""}" onclick="changeWorldStyle('painted')">Живописный</button></div>`;}
+function changeWorldStyle(style){if(!window.setWorldArtStyle?.(style))return;saveGameSettings();if(state==="pause")pauseTab("settings");else openSettings();}
 function openSettings() {
  panel(`
  <h2>НАСТРОЙКИ</h2>
@@ -70,6 +74,7 @@ function openSettings() {
  <p>Общая громкость: ${Math.round((gameSettings.musicVolume ?? 0.28)*100)}%</p>
  <input type="range" min="0" max="1" step="0.05" value="${gameSettings.musicVolume ?? 0.28}" oninput="changeMusicVolume(this.value)" style="width:100%;accent-color:#c5a36a">
 
+ <button id="mobileMainSettings" class="full" onclick="MobileControls.open()">✥ УПРАВЛЕНИЕ · НАСТРОИТЬ КНОПКИ</button>
  <p>Качество графики</p>
 
  <div class="row">
@@ -94,6 +99,7 @@ function openSettings() {
 
  </div>
 
+ ${worldStyleButtons()}
  ${settingButton("damageNumbers","Цифры урона")}
  ${settingButton("fog","Туман")}
  ${settingButton("lighting","Освещение")}

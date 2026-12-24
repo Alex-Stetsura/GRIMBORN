@@ -51,9 +51,11 @@ if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
 damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage));
 const enemyHpBefore=Math.max(0,e.hp);
+const reaction=ElementReactions.accepted(e,damage,kind,effect);
+if(reaction)damage+=reaction.bonus;
 e.hp-=damage;
 if(kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
-GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
+GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
 if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
@@ -64,7 +66,7 @@ let healed=Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBe
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
 }
 const beforeLeech=p.hp;
-if(!window.CampaignCoop?.active||p.hp>0)p.hp=Math.min(p.max,p.hp+healed);
+p.hp=Math.min(p.max,p.hp+healed);
 if(p.hp>beforeLeech&&!challengeNoHeal())window.ClassTraits?.leech(p,p.hp-beforeLeech,time);
 
 if(fx.length<180){
@@ -77,9 +79,9 @@ vx:0,vy:-24,life:.45
 }
 
 if(e.hp<=0){
-e.dead=true;e.killOwnerId=window.CampaignCoop?.active?(p.ownerId||"host"):(effect?.ownerId||"solo");e.killedByUltimate=!!effect?.ultimate;
-if(e.killOwnerId==="solo")window.ClassTraits?.kill(p,e,time);
-if(e.trialJudge){GameEvents.emit("enemy:death",e);return;}
+e.dead=true;e.killOwnerId=effect?.ownerId||"solo";e.killedByUltimate=!!effect?.ultimate;
+if(e.killOwnerId==="solo"&&!e.storyConsequence)window.ClassTraits?.kill(p,e,time);
+if(e.trialJudge||e.storyConsequence){GameEvents.emit("enemy:death",e);return;}
 if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }
 if(e.type===6){
@@ -92,7 +94,7 @@ kills++;
 save.kills++;
 save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
 
-// Золото начисляется равномерно по времени забега, чтобы награда соответствовала балансу сложности.
+// Золото времени и награды запланированных боссов ведёт Economy.
 
 gems.push({x:e.x,y:e.y,
 value:(e.miniBoss?14:e.big?balanceProfile().bossXP:e.type===3?3:[2,8,13,17,18].includes(e.type)?2:1)*(e.encounterXp||1)});
@@ -107,9 +109,8 @@ if(e.miniBoss){refreshBossPointer();toast("☠ МИНИ-БОСС ПОВЕРЖЕ�
 if(e.big&&!e.miniBoss){
  p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().bossHeal);
  refreshBossPointer();
- if(!save.forest){save.forest=true;toast("✦ ОТКРЫТА ПЕЩЕРА");}
  store();
- if(!e.finalGuardian)toast("☠ БОСС ПОВЕРЖЕН · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));
+ if(!e.finalGuardian){const bounty=Economy.waveReward(e);toast("☠ БОСС ПОВЕРЖЕН"+(bounty?" · +"+Economy.format(bounty)+" ◈":"")+" · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));}
 }
 GameEvents.emit("enemy:death",e);
 }
@@ -118,7 +119,6 @@ GameEvents.emit("enemy:death",e);
 function updateEnemyShots(dt){
 for(let b of enemyShots){
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
- if(window.CampaignCoop?.active){CampaignCoop.enemyShot(b);continue;}
  if(b.life>0&&interceptBoneShot(b))continue;
  if(dist(b,p)<13){
   takeDamage(b.damage,b);
