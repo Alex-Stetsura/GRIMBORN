@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.5.0 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.5.1 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -123,7 +123,7 @@ function main(showDifficulty=false){
  const location=CampaignProgress.maps[map],cleared=CampaignProgress.maps.filter(d=>CampaignProgress.isCleared(d.id)).length;
  panel(`<div class="dashboard-screen">
  <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
- <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
+ <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
  <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
  <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
@@ -137,7 +137,7 @@ function main(showDifficulty=false){
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · тест связи</b><small>Лобби-лаборатория, не совместный бой</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.5.0 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.5.1 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));

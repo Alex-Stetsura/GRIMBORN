@@ -7,7 +7,8 @@ const SustainBalance=Object.freeze([
  {regenAdd:.08,regenRanks:3,regenWounded:.42,regenDelay:5,leechBaseScale:.34,dashPenalty:.65,dashRank:.12,speedAdd:.035,speedRanks:4}
 ].map(Object.freeze));
 // Innate recovery for fragile ranged heroes; not a purchased rank.
-function heroInnateRegen(id){return id===1?.12:id===2?.10:0;}
+// Wanderer-only survivability allowance for the three fragile specialist classes.
+function heroInnateRegen(id,tier=level){return id===1?.12:id===2?.10:tier===0&&[6,7,8].includes(id)?.18:0;}
 function sustainProfile(tier=level){return SustainBalance[Math.max(0,Math.min(2,tier|0))];}
 function effectiveRegen(player=p,tier=level,at=time){const rule=sustainProfile(tier);return Math.max(0,player.regen||0)*(at<(player?.woundUntil||0)?rule.regenWounded:1);}
 function runRegenAvailable(player=p){return level===0?player.regen<2.5:(player.runRegenRank||0)<sustainProfile().regenRanks;}

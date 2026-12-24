@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict"),C=require("../src/coop-transport.js");
 const sid="0123456789abcdef0123456789abcdef",other="1123456789abcdef0123456789abcdef";
-const sdp=["v=0","o=- 12345 2 IN IP4 127.0.0.1","s=-","t=0 0","m=application 9 UDP/DTLS/SCTP webrtc-datachannel","c=IN IP4 0.0.0.0","a=ice-ufrag:Test","a=ice-pwd:1234567890123456789012","a=fingerprint:sha-256 "+Array(32).fill("12").join(":"),"a=sctp-port:5000",""].join("\r\n");
+const sdp=["v=0","o=- 12345 2 IN IP4 127.0.0.1","s=-","t=0 0","m=application 9 UDP/DTLS/SCTP webrtc-datachannel","c=IN IP4 0.0.0.0","a=ice-ufrag:Test","a=ice-pwd:1234567890123456789012","a=fingerprint:sha-256 "+Array(32).fill("12").join(":"),"a=sctp-port:5000","a=candidate:841107084 1 udp 2122260223 192.168.1.23 58744 typ host generation 0 network-cost 999",""].join("\r\n");
 assert.deepEqual(C.decodeCode(C.encodeCode("offer",sid,sdp),"offer"),{version:1,type:"offer",session:sid,sdp});
 const answer=C.encodeCode("answer",sid,sdp);
 assert.equal(C.decodeCode(answer,"answer",sid).sdp,sdp);
@@ -9,6 +9,18 @@ assert.throws(()=>C.decodeCode(answer,"offer"));
 assert.throws(()=>C.decodeCode("GB1."+"X".repeat(24001),"offer"));
 assert.throws(()=>C.encodeCode("offer",sid,sdp+"m=audio 9 UDP/TLS/RTP/SAVPF 0\r\n"));
 assert.throws(()=>C.encodeCode("offer",sid,"fake"));
+const noCandidate=sdp.replace(/^a=candidate:.*\r\n/m,"");
+assert(C.hasUsableCandidate(sdp));
+assert(!C.hasUsableCandidate(noCandidate));
+assert(C.hasUsableCandidate(sdp.replace("192.168.1.23","385da6ab-57a9-4e8d-a3d3-0123456789ab.local")));
+assert(C.hasUsableCandidate(sdp.replace("192.168.1.23","fe80::ace2")));
+assert(!C.hasUsableCandidate(sdp.replace("192.168.1.23","0.0.0.0")));
+assert(!C.hasUsableCandidate(sdp.replace("58744","0")));
+assert(!C.hasUsableCandidate(sdp.replace("typ host","typ relay")));
+assert.throws(()=>C.encodeCode("offer",sid,noCandidate),/локального сетевого кандидата ICE/);
+function legacyCode(type,session,description){return "GB1."+Buffer.from(JSON.stringify({version:1,type,session,sdp:description}),"ascii").toString("base64url")}
+assert.throws(()=>C.decodeCode(legacyCode("offer",sid,noCandidate),"offer"),/В полученном коде нет/);
+assert.throws(()=>C.decodeCode(legacyCode("answer",sid,noCandidate),"answer",sid),/В полученном коде нет/);
 const p=(type,extra={})=>({version:1,session:sid,type,seq:1,...extra});
 const packet=(obj,role)=>C.decodePacket(JSON.stringify(obj),role,sid);
 assert(packet(p("hello"),"host"));assert(packet(p("welcome"),"guest"));
@@ -72,4 +84,42 @@ class MockRTC{
   h.close();assert(!g.ready&&!h.ready);
   console.log("Coop paired transport double: invite/answer + actual Lobby handshake, client intents, host snapshots and disconnect PASS");
  }finally{h.close();g.close();}
+ // A completed ICE gather can expose zero candidates: no unusable code must be presented.
+ class EmptyRTC extends MockRTC{
+  async createOffer(){return {type:"offer",sdp:noCandidate};}
+  async createAnswer(){return {type:"answer",sdp:noCandidate};}
+ }
+ let error;
+ const emptyHost=new C.Lobby({RTC:EmptyRTC,onStatus:s=>error=s});
+ await assert.rejects(()=>emptyHost.host(),/локального сетевого кандидата ICE/);
+ assert.equal(emptyHost.role,null);assert.match(error,/браузер не предоставил/i);
+ const emptyGuest=new C.Lobby({RTC:EmptyRTC,onStatus:s=>error=s});
+ await assert.rejects(()=>emptyGuest.join(C.encodeCode("offer",sid,sdp)),/локального сетевого кандидата ICE/);
+ assert.equal(emptyGuest.role,null);assert.match(error,/браузер не предоставил/i);
+ // A genuinely attempted connection with candidates still cannot wait indefinitely.
+ class SilentRTC extends MockRTC{
+  async setRemoteDescription(desc){this.remoteDescription=desc;this.signalingState="stable";}
+ }
+ let status;
+ const waitingHost=new C.Lobby({RTC:SilentRTC,connectTimeoutMs:30,onStatus:s=>status=s});
+ await waitingHost.host();
+ await waitingHost.accept(C.encodeCode("answer",waitingHost.session,sdp));
+ assert.equal(waitingHost.timeoutPhase,"connect");
+ await new Promise(resolve=>setTimeout(resolve,70));
+ assert.equal(waitingHost.role,null);assert.match(status,/Связь не установлена за 25 секунд/);
+ // Guest reply waiting is distinct from transport negotiation/handshake.
+ const waitingGuest=new C.Lobby({RTC:SilentRTC,replyTimeoutMs:30,onStatus:s=>status=s});
+ await waitingGuest.join(C.encodeCode("offer",sid,sdp));
+ assert.equal(waitingGuest.timeoutPhase,"reply");
+ await new Promise(resolve=>setTimeout(resolve,70));
+ assert.equal(waitingGuest.role,null);assert.match(status,/Ответ не подтвердился за 2 минуты/);
+ // When the channel opens without hello/welcome, the short handshake timer applies.
+ const hungGuest=new C.Lobby({RTC:SilentRTC,connectTimeoutMs:30,replyTimeoutMs:1000,onStatus:s=>status=s});
+ await hungGuest.join(C.encodeCode("offer",sid,sdp));
+ const open={label:"grimborn-coop-v1",readyState:"open",bufferedAmount:0,send(){},close(){}};
+ hungGuest.bind(open,hungGuest.epoch);
+ assert.equal(hungGuest.timeoutPhase,"connect");assert(!hungGuest.ready);
+ await new Promise(resolve=>setTimeout(resolve,70));
+ assert.equal(hungGuest.role,null);assert.match(status,/Связь не установлена за 25 секунд/);
+ console.log("Coop ICE: host/mDNS/IPv6 candidates, no candidate rejects local/legacy remote code, separate reply/attempt/handshake timeout PASS");
 })().catch(err=>{console.error(err);process.exitCode=1;});

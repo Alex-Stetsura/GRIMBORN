@@ -10,6 +10,9 @@
  const VERSION=1, PREFIX="GB1.", MAX_CODE=24000, MAX_SDP=15000, MAX_PACKET=768;
  const SIZE=Object.freeze({width:640,height:400,radius:14});
  const TICK_HZ=30, INPUT_HZ=10, SNAP_HZ=10;
+ const CONNECT_TIMEOUT_MS=25000, REPLY_TIMEOUT_MS=120000;
+ const NO_LOCAL_CANDIDATE="Браузер не предоставил ни одного доступного локального сетевого кандидата ICE. Откройте игру в Safari или Chrome на двух устройствах в одной Wi-Fi сети, проверьте доступ к локальной сети и создайте новую комнату. Прямое соединение может быть недоступно.";
+ const NO_REMOTE_CANDIDATE="В полученном коде нет ни одного доступного локального сетевого кандидата ICE. Попросите другого игрока обновить страницу и создать новый код в той же Wi-Fi сети.";
  const SESSION=/^[0-9a-f]{32}$/;
  const validSession=s=>typeof s==="string"&&SESSION.test(s);
  const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -26,8 +29,24 @@
    lines.some(x=>/^a=ice-ufrag:[!-~]{4,256}$/.test(x))&&
    lines.some(x=>/^a=ice-pwd:[!-~]{22,256}$/.test(x));
  }
+ // Host candidates are the only candidates expected in this serverless LAN-only prototype.
+ // This detects their absence or obviously unusable address/port; actual reachability is left to ICE.
+ function hasUsableCandidate(sdp){
+  if(typeof sdp!=="string")return false;
+  return sdp.split(/\r?\n/).some(line=>{
+   const m=/^a=candidate:\S+\s+1\s+(udp|tcp)\s+(\d+)\s+(\S+)\s+(\d+)\s+typ\s+host(?:\s|$)/i.exec(line);
+   if(!m||!int(Number(m[2]),1,0xffffffff)||!int(Number(m[4]),1,65535))return false;
+   const addr=m[3].toLowerCase();
+   // IPv4/IPv6 or mDNS host names are all valid ICE candidate addresses.
+   if(addr==="0.0.0.0"||addr==="::"||addr==="0:0:0:0:0:0:0:0")return false;
+   return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(addr)&&addr.split(".").every(n=>int(Number(n),0,255))||
+     /^[0-9a-f:.]+$/.test(addr)&&addr.includes(":")||
+     /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.local\.?$/.test(addr);
+  });
+ }
  function encodeCode(type,session,sdp){
   if(!["offer","answer"].includes(type)||!validSession(session)||!validSDP(sdp))throw Error("Некорректное приглашение.");
+  if(!hasUsableCandidate(sdp))throw Error(NO_LOCAL_CANDIDATE);
   const code=PREFIX+write64(JSON.stringify({version:VERSION,type,session,sdp}));
   if(code.length>MAX_CODE)throw Error("Код слишком длинный.");
   return code;
@@ -38,6 +57,7 @@
   let data;try{data=JSON.parse(read64(code.slice(PREFIX.length)));}catch(e){throw Error("Повреждён код приглашения.");}
   if(!exact(data,["version","type","session","sdp"])||data.version!==VERSION||data.type!==expected||!validSession(data.session)||!validSDP(data.sdp))throw Error("Код другого типа или версии игры.");
   if(session!==undefined&&data.session!==session)throw Error("Этот ответ относится к другой комнате.");
+  if(!hasUsableCandidate(data.sdp))throw Error(NO_REMOTE_CANDIDATE);
   return {version:VERSION,type:data.type,session:data.session,sdp:data.sdp};
  }
  function newSession(){
@@ -99,15 +119,18 @@
  class Lobby {
   constructor(options={}){
    this.RTC=options.RTC||globalThis.RTCPeerConnection;
+   // Defaults are production bounds; injectable smaller limits permit fast deterministic unit tests.
+   this.connectTimeoutMs=int(options.connectTimeoutMs,10,CONNECT_TIMEOUT_MS)?options.connectTimeoutMs:CONNECT_TIMEOUT_MS;
+   this.replyTimeoutMs=int(options.replyTimeoutMs,10,REPLY_TIMEOUT_MS)?options.replyTimeoutMs:REPLY_TIMEOUT_MS;
    this.onStatus=options.onStatus||(()=>{});this.onReady=options.onReady||(()=>{});this.onSnapshot=options.onSnapshot||(()=>{});
    this.pc=null;this.channel=null;this.session=null;this.role=null;this.ready=false;
    this.sendSeq=0;this.recvSeq=0;this.lastSnapshot=-1;this.lastError=0;this.lastInputAt=0;this.lastInputSeq=0;
-   this.authority=null;this.stopped=true;this.helloSent=false;this.epoch=0;this.timeout=null;this.local=noInput();this.timer=null;
+   this.authority=null;this.stopped=true;this.closeReason=null;this.helloSent=false;this.epoch=0;this.timeout=null;this.timeoutPhase=null;this.local=noInput();this.timer=null;
   }
   status(text){this.onStatus(text);}
   close(message="Разъединено."){
-   this.epoch++;this.stopped=true;this.ready=false;this.local=noInput();
-   clearTimeout(this.timeout);clearInterval(this.timer);this.timer=this.timeout=null;
+   this.epoch++;this.stopped=true;this.closeReason=message;this.ready=false;this.local=noInput();
+   clearTimeout(this.timeout);clearInterval(this.timer);this.timer=this.timeout=null;this.timeoutPhase=null;
    const dc=this.channel,pc=this.pc;this.channel=this.pc=null;
    if(dc){dc.onopen=dc.onmessage=dc.onclose=dc.onerror=null;try{dc.close();}catch{}}
    if(pc){pc.onconnectionstatechange=pc.oniceconnectionstatechange=pc.ondatachannel=null;try{pc.close();}catch{}}
@@ -126,7 +149,10 @@
     const state=pc.connectionState,ice=pc.iceConnectionState;
     if(state==="failed"||ice==="failed"||state==="closed")this.close("Соединение не установлено. Проверьте Wi‑Fi и создайте новую комнату.");
     else if(state==="disconnected"||ice==="disconnected"){this.local=noInput();this.status("Связь прервана. Ожидание восстановления…");}
-    else if(this.ready&&(state==="connected"||ice==="connected"||ice==="completed"))this.status("Связь установлена · "+(role==="host"?"Хост":"Гость"));
+    else if(state==="connected"||ice==="connected"||ice==="completed"){
+     if(this.ready)this.status("Связь установлена · "+(role==="host"?"Хост":"Гость"));
+     else this.armTimeout(epoch,"connect");
+    }
    };
    pc.onconnectionstatechange=watch;pc.oniceconnectionstatechange=watch;
    pc.ondatachannel=e=>{
@@ -140,45 +166,54 @@
   async host(){
    const session=newSession(),epoch=this.create("host",session),pc=this.pc;
    try{
-    await pc.setLocalDescription(await pc.createOffer());if(this.epoch!==epoch)throw Error("Комната закрыта.");
-    await gather(pc);if(this.epoch!==epoch)throw Error("Комната закрыта.");
+    await pc.setLocalDescription(await pc.createOffer());if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
+    await gather(pc);if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
     const code=encodeCode("offer",session,pc.localDescription.sdp);
     this.status("Приглашение готово. Отправьте его гостю и вставьте полученный ответ.");return code;
-   }catch(e){if(this.epoch===epoch)this.close("Не удалось создать приглашение.");throw e;}
+   }catch(e){if(this.epoch===epoch)this.close(e.message||"Не удалось создать приглашение.");throw e;}
   }
   async join(raw){
    const code=decodeCode(raw,"offer"),epoch=this.create("guest",code.session),pc=this.pc;
    try{
     await pc.setRemoteDescription({type:"offer",sdp:code.sdp});await pc.setLocalDescription(await pc.createAnswer());
-    if(this.epoch!==epoch)throw Error("Комната закрыта.");
-    await gather(pc);if(this.epoch!==epoch)throw Error("Комната закрыта.");
+    if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
+    await gather(pc);if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
     const answer=encodeCode("answer",code.session,pc.localDescription.sdp);
-    if(!this.ready)this.status("Ответ готов. Передайте его хосту.");this.armTimeout(epoch);return answer;
-   }catch(e){if(this.epoch===epoch)this.close("Не удалось принять приглашение.");throw e;}
+    if(!this.ready)this.status("Ответ готов. Передайте его хосту.");this.armTimeout(epoch,"reply");return answer;
+   }catch(e){if(this.epoch===epoch)this.close(e.message||"Не удалось принять приглашение.");throw e;}
   }
   async accept(raw){
    if(this.role!=="host"||!this.pc||this.stopped||this.pc.signalingState!=="have-local-offer")throw Error("Сначала создайте новую комнату.");
    const code=decodeCode(raw,"answer",this.session),epoch=this.epoch;
+   this.armTimeout(epoch,"connect");
    try{
     await this.pc.setRemoteDescription({type:"answer",sdp:code.sdp});
-    if(this.epoch!==epoch)throw Error("Комната закрыта.");
-    if(!this.ready)this.status("Ожидание подключения…");this.armTimeout(epoch);
-   }catch(e){if(this.epoch===epoch)this.close("Не удалось принять ответ.");throw e;}
+    if(this.epoch!==epoch)throw Error(this.closeReason||"Комната закрыта.");
+    if(!this.ready)this.status("Ожидание подключения · до 25 секунд…");
+   }catch(e){if(this.epoch===epoch)this.close(e.message||"Не удалось принять ответ.");throw e;}
   }
-  armTimeout(epoch){
+  armTimeout(epoch,phase){
    if(this.ready||this.epoch!==epoch)return;
-   clearTimeout(this.timeout);this.timeout=setTimeout(()=>{if(this.epoch===epoch&&!this.ready)this.close("Не удалось соединиться за 2 минуты. Проверьте Wi‑Fi и новые коды.");},120000);
+   // An open/attempted connection cannot extend the already running handshake deadline.
+   if(this.timeout!==null&&(this.timeoutPhase==="connect"||this.timeoutPhase===phase))return;
+   clearTimeout(this.timeout);this.timeoutPhase=phase;
+   const connecting=phase==="connect";
+   this.timeout=setTimeout(()=>{
+    if(this.epoch!==epoch||this.ready)return;
+    this.close(connecting?"Связь не установлена за 25 секунд. Проверьте, что оба устройства в одной Wi-Fi сети, откройте игру в Safari или Chrome и создайте новые коды. Прямое соединение может быть недоступно.":"Ответ не подтвердился за 2 минуты. Передайте новый код хосту и повторите попытку.");
+   },connecting?this.connectTimeoutMs:this.replyTimeoutMs);
   }
   bind(channel,epoch){
    this.channel=channel;
    channel.onopen=()=>{
     if(this.epoch!==epoch||this.stopped)return;
+    this.armTimeout(epoch,"connect");
     if(this.role==="guest"&&!this.helloSent)this.helloSent=this.send("hello");
    };
    channel.onmessage=e=>{if(this.epoch===epoch&&!this.stopped)this.receive(e.data);};
    channel.onerror=()=>{if(this.epoch===epoch)this.close("Ошибка канала связи. Попробуйте новую комнату.");};
    channel.onclose=()=>{if(this.epoch===epoch)this.close("Другой игрок отключился.");};
-   if(channel.readyState==="open"&&this.role==="guest"&&!this.helloSent)this.helloSent=this.send("hello");
+   if(channel.readyState==="open")channel.onopen();
   }
   send(type,extra={}){
    const ch=this.channel;
@@ -211,7 +246,7 @@
    this.recvSeq=p.seq;this.lastSnapshot=p.tick;this.onSnapshot({tick:p.tick,host:p.host,guest:p.guest});
   }
   setReady(){
-   if(this.ready)return;this.ready=true;clearTimeout(this.timeout);this.timeout=null;
+   if(this.ready)return;this.ready=true;clearTimeout(this.timeout);this.timeout=null;this.timeoutPhase=null;
    this.status("Связь установлена · "+(this.role==="host"?"Хост":"Гость"));this.onReady(true);
    const epoch=this.epoch;
    if(this.role==="host"){
@@ -234,5 +269,5 @@
    const input={x,y};if(moveOk(input))this.local=input;
   }
  }
- return Object.freeze({VERSION,MAX_CODE,MAX_PACKET,SIZE,TICK_HZ,INPUT_HZ,SNAP_HZ,encodeCode,decodeCode,decodePacket,validPacket,makeWorld,stepWorld,Authority,Lobby});
+ return Object.freeze({VERSION,MAX_CODE,MAX_PACKET,SIZE,TICK_HZ,INPUT_HZ,SNAP_HZ,CONNECT_TIMEOUT_MS,REPLY_TIMEOUT_MS,hasUsableCandidate,encodeCode,decodeCode,decodePacket,validPacket,makeWorld,stepWorld,Authority,Lobby});
 });
