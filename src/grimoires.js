@@ -34,7 +34,7 @@ function grimoireBossPages(){
 function grimoirePageCard(q){return `<div class="pause-build-card" style="margin:6px 0"><b>${q.title}</b><small style="color:#e6c690">${q.requirements}</small><small>${q.description}</small></div>`;}
 function grimoireContent(id){
  if(!Object.hasOwn(GrimoireDefinitions,id)||!save[id])return "";
- if(id==="grimoireSynergy")return `<h2>ГРИМУАР СИНЕРГИЙ</h2><p>До ${MAX_RUN_EVOLUTIONS} эволюций за один забег. Выполни условия и выбери эволюцию в меню уровня, когда она выпадет.</p>${grimoireSynergyPages().map(grimoirePageCard).join("")}`;
+ if(id==="grimoireSynergy")return `<h2>ГРИМУАР СИНЕРГИЙ</h2><p>До ${MAX_RUN_EVOLUTIONS} эволюций за один забег. Выполни условия и выбери эволюцию в меню уровня, когда она выпадет.</p>${grimoireSynergyPages().map(grimoirePageCard).join("")}<div class="section-label">СТИХИЙНЫЕ РЕАКЦИИ · БЕЗ ЭВОЛЮЦИИ</div><p>Комбинируй реальные попадания по одной цели. Иконка под врагом отмечает лёд или яд.</p>${ElementReactions.pages().map(grimoirePageCard).join("")}`;
  const relics=GuardianRules.profiles.map(g=>{const d=RelicDefinitions[g.relic];return grimoirePageCard({title:g.title,requirements:"Фазы: "+g.names.join(" · "),description:d.name+" — "+d.description});}).join("");
  return `<h2>ГРИМУАР ПРОКЛЯТИЙ</h2><p>Души боссов предлагают добровольный дар и проклятие. Каждый дар можно принять до ${BOSS_GIFT_LIMIT} раз за забег. Отказ не штрафуется. Финальные хранители дарят постоянную реликвию только при первой победе.</p><div class="section-label">БОССЫ И ПРОКЛЯТЫЕ ДАРЫ</div>${grimoireBossPages().map(grimoirePageCard).join("")}<div class="section-label">ФИНАЛЬНЫЕ ХРАНИТЕЛИ · 30:00</div>${relics}`;
 }

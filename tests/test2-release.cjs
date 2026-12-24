@@ -5,16 +5,17 @@ function make(storage){
  assert.notEqual(code,harness,"test seed replacement");
  return new Function("require","__dirname",code+";return load;")(require,__dirname)(root,[390,844]);
 }
-const fresh=make({grimborn_test1_qa_save_v1:{gold:100000,forest:true,ashlands:true},grimborn_test1_qa_settings_v1:{music:false}}),r=fresh.run;
+const fresh=make({grimborn_test1_qa_save_v1:{gold:100000,forest:true,ashlands:true},grimborn_test1_qa_settings_v1:{music:false},grimborn_test3_exp_save_v1:{gold:90000,forest:true},grimborn_test3_exp_settings_v1:{music:false}}),r=fresh.run;
 r("enterOpening()");
 assert.equal(r("save.gold"),0);assert(r("!save.forest&&!save.ashlands"));
 assert(r("[7,8,9].every(heroUnlocked)"));
 assert(r("[3,4,5,6].every(id=>!heroUnlocked(id))"));
-assert.match(fresh.get("panel").innerHTML,/0\.6\.4 TEST2/);
+assert.match(fresh.get("panel").innerHTML,/0\.7\.1 TEST2/);
 assert.match(fresh.get("panel").innerHTML,/🔒 Печать Хранителя: Лес проклятых/);assert.match(fresh.get("panel").innerHTML,/🔒 Печать Хранителя: Пещера/);
 r("store();saveGameSettings()");assert(fresh.storage.has("cb03")&&fresh.storage.has("cb_settings"));
 assert.equal(JSON.parse(fresh.storage.get("grimborn_test1_qa_save_v1")).gold,100000);
 assert.equal(JSON.parse(fresh.storage.get("grimborn_test1_qa_settings_v1")).music,false);
+assert.equal(JSON.parse(fresh.storage.get("grimborn_test3_exp_save_v1")).gold,90000);
 const prior={gold:342,forest:true,ashlands:false,customField:123,ranger:{damage:2},morbiusHero:true,challengeHeroes:{4:true},classRanks:{barbarian:{damage:3},ashas:{damage:2},leinad:{armor:1},chapaevsk:{rate:2}}};
 const resumed=make({cb03:prior,cb_settings:{music:false}}),run=resumed.run;
 assert.equal(run("save.gold"),342);assert(run("save.forest&&!save.ashlands"));
@@ -24,4 +25,4 @@ assert.equal(run("gameSettings.music"),false);
 run("store()");assert.equal(JSON.parse(resumed.storage.get("cb03")).classRanks.ashas.damage,2);
 const stand=fs.readFileSync(path.join(root,"tests/playtest.html"),"utf8");
 assert.match(stand,/window\.__qaStore=new Map\(\[\["cb03"/);assert.match(stand,/\["cb_settings"/);assert.match(stand,/Object\.defineProperty\(window,"localStorage"/);assert.doesNotMatch(stand,/grimborn_test1_qa_/);
-console.log("PASS T2 0.6.4 normal fresh progress, locked maps, 3 open friends, test1 save untouched, existing money and ranks preserved, QA in-memory only");
+console.log("PASS T2 0.7.1 normal fresh progress, locked maps, 3 open friends, test1 save untouched, existing money and ranks preserved, QA in-memory only");
