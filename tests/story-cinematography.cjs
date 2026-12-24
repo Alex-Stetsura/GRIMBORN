@@ -11,7 +11,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
   assert.equal(r("GuardianCinematic.active"),null);
   assert(a.get("panel").classList.contains("story-film-mode"));
   const lines=JSON.parse(r("JSON.stringify(CampaignStory.scene("+JSON.stringify(id)+").lines)"));
-  const durable=JSON.stringify(JSON.parse(a.storage.get("cb03")));
+  const durable=JSON.stringify(JSON.parse(a.storage.get("grimborn_test3_exp_save_v1")));
   for(let i=0;i<lines.length;i++){
    const [key,line]=lines[i];assert.equal(r("GuardianCinematic.dialogueDetails.speaker"),key);
    assert(a.get("panel").innerHTML.includes('data-speaker-icon="'+key+'"'));
@@ -22,7 +22,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
    assert.equal(r("GuardianCinematic.dialogueDetails.zoom"),1.66);
    if(i+1<lines.length)r("StoryUI.next()");
   }
-  assert.equal(JSON.stringify(JSON.parse(a.storage.get("cb03"))),durable);
+  assert.equal(JSON.stringify(JSON.parse(a.storage.get("grimborn_test3_exp_save_v1"))),durable);
   r("StoryUI.skip()");assert(!r("GuardianCinematic.dialogueActive"));assert.equal(r("state"),"menu");
  }
  r("main();map=0;delete save.story.seen['m0-arrival'];startStoryRun();skipRunIntroduction()");

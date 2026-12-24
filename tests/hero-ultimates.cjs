@@ -7,7 +7,7 @@ r("save.morbius=false;save.gold=1000;shop()");assert(a.get("panel").innerHTML.in
 r("start()");assert.equal(a.get("ultimate").classList.contains("hidden"),true);assert.equal(r("ultimate()"),false);
 r("let kill=()=>{const e={x:p.x+8,y:p.y,type:0,hp:1,max:1,dead:false};hit(e,2);return e;};kill();");assert.equal(r("p.ultimateCharge"),0);
 r("main();purchaseItem('morbius')");assert.equal(r("save.gold"),500);assert(r("save.morbius"));r("purchaseItem('morbius')");assert.equal(r("save.gold"),500);
-assert(JSON.parse(a.storage.get("cb03")).morbius);
+assert(JSON.parse(a.storage.get("grimborn_test3_exp_save_v1")).morbius);
 for(let id=0;id<4;id++){
  const b=load(root),r=b.run;
  r(`save.morbius=true;save.morbiusHero=true;hero=${id};start();spawnCD=999999;nextBoss=999999;p.need=1e9;p.cool=999;p.crit=0;let killsByAbility=0,stages=[],starts=0;GameEvents.on("enemy:death",e=>{if(e.killedByUltimate)killsByAbility++});GameEvents.on("player:ultimate",()=>starts++);GameEvents.on("player:ultimate-step",x=>stages.push(x.stage));`);

@@ -44,7 +44,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  html=a.get("panel").innerHTML;for(const choice of ["Разбить Печать","Хранить добровольный огонь","Принять власть Бездны"])assert(html.includes(choice));
  r("StoryUI.choose('keep')");assert.equal(r("CampaignStory.ending()"),"keep");assert.equal(r("StoryUI.active"),"ending-keep");assert(!r("CampaignStory.choose('take')"));
  r("StoryUI.skip();StoryUI.backJournal()");assert.equal(r("state"),"menu");
- const stored=JSON.parse(a.storage.get("cb03"));assert.equal(stored.story.ending,"keep");assert(stored.story.seen["ending-keep"]);
+ const stored=JSON.parse(a.storage.get("grimborn_test3_exp_save_v1"));assert.equal(stored.story.ending,"keep");assert(stored.story.seen["ending-keep"]);
  assert.equal(r("CampaignStory.chapters.length"),8);assert(r("CampaignStory.chapters.every((v,i)=>CampaignStory.scene('m'+i+'-arrival').lines.length>=4&&CampaignStory.scene('m'+i+'-clear').lines.length>=3)"));
 }
 console.log("PASS real index dashboard 8 maps/3 acts, story arrival/skip, solo pause no damage/time, peer-safe event, journal, first actual guardian/defeat, return and final choices, durable story and 3 viewports");

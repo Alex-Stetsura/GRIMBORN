@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.4 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.7.0 TEST3 · EXP</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -141,7 +141,7 @@ function main(showDifficulty=false){
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.4 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.7.0 TEST3 · EXP</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -221,7 +221,7 @@ function atlasMarkers(active){
  if(active){
   const trial=trialMapMarker();if(trial)points.push(trial);
   const rare=encounterEventMarker();if(rare)points.push(rare);
-  points.push(...sideQuestMarkers());
+  points.push(...sideQuestMarkers(),...RouteChoices.markers());
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
@@ -583,7 +583,7 @@ function finish(win){
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
 const trialReward=settleChallenge(win);
 cancelEncounterOnFinish();
-sideQuestCancel();
+sideQuestCancel();RouteChoices.cancel();
 soundtrack.pause();
 
 state="over";
@@ -700,7 +700,7 @@ content=`
 <div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${relicArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
-content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
+content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><button id="mobilePauseSettings" class="full" onclick="MobileControls.open()">✥ УПРАВЛЕНИЕ · НАСТРОИТЬ КНОПКИ</button><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
 ${labels.map(([key,label])=>`<button class="full" onclick="pauseSetting('${key}')">${label}: <span class="gold">${gameSettings[key]?"ВКЛ":"ВЫКЛ"}</span></button>`).join("")}</div>`;
 }else if(tab==="exit"){
 const loss=Math.round(Economy.lossRate()*100);
@@ -719,7 +719,7 @@ panel(tabs+content);
 
 function pauseSetting(key){
  if(state!=="pause"||!(key in gameSettings))return;
- gameSettings[key]=!gameSettings[key];saveGameSettings();
+ gameSettings[key]=!gameSettings[key];saveGameSettings();window.MobileControls?.visibility();
  if(key==="music")window.soundtrack?.setEnabled(gameSettings.music);
  if(key==="sfx")window.soundtrack?.setEffectsEnabled?.(gameSettings.sfx);
  pauseTab("settings");

@@ -51,8 +51,10 @@ if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
 damage=nightEnemyProtection(e,damage);
 const enemyHpBefore=Math.max(0,e.hp);
+const reaction=ElementReactions.accepted(e,damage,kind,effect);
+if(reaction)damage+=reaction.bonus;
 e.hp-=damage;
-GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
+GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
 if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
@@ -75,7 +77,7 @@ vx:0,vy:-24,life:.45
 
 if(e.hp<=0){
 e.dead=true;e.killOwnerId=effect?.ownerId||"solo";e.killedByUltimate=!!effect?.ultimate;
-if(e.trialJudge){GameEvents.emit("enemy:death",e);return;}
+if(e.trialJudge||e.storyConsequence){GameEvents.emit("enemy:death",e);return;}
 if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }
 if(e.type===6){

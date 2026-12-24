@@ -10,7 +10,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
   assert(r("guardianRun.defeated"));assert(r("completeGuardianVictory()"));
   assert.equal(r("GuardianCinematic.active"),"seal");
   assert(r("save.campaign.cleared["+i+"]"));assert(r("save.story.cleared["+i+"]"));
-  const durable=JSON.parse(a.storage.get("cb03"));
+  const durable=JSON.parse(a.storage.get("grimborn_test3_exp_save_v1"));
   assert(durable.campaign.cleared[i]);assert(durable.story.cleared[i]);assert(durable.gold>0);
   assert(!r("GuardianCinematic.play({map,hero,guardian:guardianRun.enemy})"),"a second event cannot replay the scene");
   const gs=r("JSON.stringify({gold:save.gold,kills,time,pHP:p.hp,cleared:save.campaign.cleared})");

@@ -16,7 +16,7 @@ for(let i=1;i<=3;i++){
 }
 assert.equal(attacks.size,3);assert.equal(art.size,3);
 r("let beforeTrialGold=save.gold; hit(boss,1e9);");assert(r("save.challengeUnlocked&&challengeDiscovery.defeated&&save.gold===beforeTrialGold&&!boss"));
-assert.equal(JSON.parse(a.storage.get("cb03")).challengeUnlocked,true);
+assert.equal(JSON.parse(a.storage.get("grimborn_test3_exp_save_v1")).challengeUnlocked,true);
 r("main();openChallenges()");assert.match(a.get("panel").innerHTML,/Берсерк/);assert.match(a.get("panel").innerHTML,/Ведьма/);
 r('trialBegin("dash",false)');assert(r("state==='play'&&p.challenge.id==='dash'&&p.challenge.dashes===0&&time===0&&!challengeDiscovery"));
 r("dash();dash()");assert.equal(r("p.challenge.dashes"),1);
@@ -38,7 +38,7 @@ r("p.hp-=10;p.leech=.5;p.leechBudget=100;let healBeforeTrial=p.hp;let healTest={
 assert(r("p.hp===healBeforeTrial"));
 r("time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()");assert(r("p.challenge.completed&&save.challengeHeroes[6]"));
 r("main();startNormalRun(false);p.hp-=10;let normalHPTrial=p.hp;p.hp+=5");assert(r("!p.challenge&&p.hp===normalHPTrial+5"));
-assert.deepEqual(JSON.parse(a.storage.get('cb03')).challengeHeroes,{"4":true,"5":true,"6":true});
+assert.deepEqual(JSON.parse(a.storage.get('grimborn_test3_exp_save_v1')).challengeHeroes,{"4":true,"5":true,"6":true});
 console.log("PASS: unlock gates, map marker, judge attack/model phases, 99/100 dash, main-weapon restriction, no-heal, reward persistence, reset");
 const qa=load(root);qa.run('window.__qaStore=new Map()');qa.run(fs.readFileSync(path.join(root,"tests/playtest-fixture.js"),"utf8"));
 qa.run('GrimbornQA.trialJudge(0)');assert(qa.run('boss?.trialJudge&&level===2&&!save.challengeUnlocked'));

@@ -34,7 +34,7 @@ kills:0,best:0,awards:[],forest:false
 
 try{
 Object.assign(save,
-JSON.parse(localStorage.getItem("cb03")||"{}"));
+JSON.parse(localStorage.getItem("grimborn_test3_exp_save_v1")||"{}"));
 }catch(e){}
 save.speed=clamp(Math.floor(Number(save.speed)||0),0,10);
 save.ranger=Object.assign({
@@ -220,7 +220,7 @@ save.morbiusHero=!!save.morbiusHero;
 
 function store(){
 try{
-localStorage.setItem("cb03",JSON.stringify(save));
+localStorage.setItem("grimborn_test3_exp_save_v1",JSON.stringify(save));
 }catch(e){}
 }
 

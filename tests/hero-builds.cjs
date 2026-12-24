@@ -41,7 +41,7 @@ for(const [h,id,act] of [[0,"axebreaker","shoot(enemies[0])"],[1,"bonechain","sh
  start(h,id);r(act);const draw=a.capture(()=>r("HeroBuilds.draw()"));assert(draw.length>2,id+" rendered");drawn.push(draw);
 }
 assert.equal(new Set(drawn).size,drawn.length);
-start(0,"axebreaker");assert.equal(r("HeroBuilds.active().id"),"axebreaker");assert.equal(JSON.parse(a.storage.get("cb03")).heroBuilds["0"],"axebreaker");
+start(0,"axebreaker");assert.equal(r("HeroBuilds.active().id"),"axebreaker");assert.equal(JSON.parse(a.storage.get("grimborn_test3_exp_save_v1")).heroBuilds["0"],"axebreaker");
 r("main();hero=1;openHeroBuilds()");assert.equal(r("HeroBuilds.choose(1,'axebreaker')"),false);
 r("main();hero=0;save.challengeUnlocked=true;chosenChallenge='solo';start()");assert.equal(r("HeroBuilds.active().id"),"default");assert(r("p.challenge.id==='solo'"));
 r("chosenChallenge=null;main();hero=6;save.challengeHeroes[6]=false");assert.equal(r("HeroBuilds.choose(6,'witchbrew')"),false);

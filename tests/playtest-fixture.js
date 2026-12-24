@@ -105,6 +105,25 @@ if(window.__qaStore instanceof Map){
    if(enemies.length)enemies[0].hp=70;
    toast("ЧЕТЫРЕ ВИДА · "+CampaignProgress.maps[map].name+" · HP 2000 ДЛЯ ТЕСТА");
   },
+  elementDemo(id,kind){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;p.crit=0;spawnCD=99999;nextBoss=99999;encounterPlan=null;
+   const token=sceneSerial,pos=Array.from({length:16},(_,i)=>({x:p.x+45*Math.cos(i*Math.PI/8),y:p.y+45*Math.sin(i*Math.PI/8)})).find(q=>!LocationGeometry.firstBlock(map,p.x,p.y,q.x-p.x,q.y-p.y,0));
+   if(!pos)return;spawn();const e=enemies.at(-1);Object.assign(e,{...pos,type:0,hp:5000,max:5000,speed:0,damage:0});
+   function once(n){if(sceneSerial!==token||state!=="play"||e.dead)return;
+    if(kind==="shatter"){p.ice=1;p.hammer=1;weaponDefinitions.get("ice").fire(e);p.iceCD=p.hammerCD=999;setTimeout(()=>{if(sceneSerial===token&&state==="play"){weaponDefinitions.get("hammer").fire(e);p.hammerCD=999;}},650);}
+    else{p.poison=1;p.fire=1;weaponDefinitions.get("poison").fire(e);p.poisonCD=p.fireCD=999;setTimeout(()=>{if(sceneSerial===token&&state==="play"){shootNative(e,true);p.fireCD=999;}},650);}
+    if(n>1)setTimeout(()=>once(n-1),2500);
+   }once(3);toast(kind==="shatter"?"ЛЁД + МОЛОТ · РЕАКЦИЯ":"ЯД + ОГОНЬ · РЕАКЦИЯ");
+  },
+  storyChoiceDemo(id,chapter){
+   if(save.storyConsequences?.choices)delete save.storyConsequences.choices[chapter===1?"edric":"leya"];
+   this.storyDemo(id,chapter,"arrival");
+  },
+  controlsDemo(id){this.run(id);pause();pauseTab("settings");MobileControls.open();},
+  routeDemo(id){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=99999;encounterPlan=null;
+   const q=RouteChoices.current;if(!q)return;Object.assign(p,q.fork);RouteChoices.update();
+  },
   sideQuestDemo(id,secret){
    this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=0;spawnCD=99999;nextBoss=99999;
    const q=secret?sideSecret:sideQuest;if(!q)return;Object.assign(p,LocationGeometry.free(map,q.x-12,q.y,12));sideQuestInteraction();

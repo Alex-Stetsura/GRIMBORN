@@ -960,6 +960,7 @@ WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
 drawSideQuestSites();
+RouteChoices.draw();
 drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
@@ -992,6 +993,7 @@ let x=X(g.x),y=Y(g.y);
 VisualPolish.gem(g,x,y);
 }
 
+if(typeof StoryConsequences!=="undefined")StoryConsequences.draw();
 for(let e of enemies){
 if(e.dead)continue;
 
@@ -1039,6 +1041,7 @@ if(e.type===5)glow(x,y-14,22,"#ff9b48");
 if(e.type===6)glow(x,y-15,28,"#8c79e8");
 if(e.big&&!e.morbiusBoss&&!e.finalGuardian)glow(x,y-30,55,"#ff3535");
 if(e.frozen>0)drawFrozenArmor(e,x,y);
+ElementReactions.drawStatus(e,x,y);
 if(e.big&&!e.morbiusBoss){
  const phase=e.phase||1,col=dangerColor(e),labelLift=typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
  if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104-labelLift,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95-labelLift);c.restore();}
@@ -1107,7 +1110,7 @@ VisualPolish.spark(f,x,y);
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();HeroBuilds.draw();
+WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.
@@ -1124,7 +1127,7 @@ c.fillStyle=g;
 c.fillRect(x-80,y-80,160,160);
 }
 
-if(stick && window.gameSettings?.joystick!==false){
+if(stick && window.gameSettings?.joystick!==false&&!window.MobileControls?.usesDom()){
 let x=stick.x*W/innerWidth;
 let y=stick.y*H/innerHeight;
 

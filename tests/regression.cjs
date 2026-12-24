@@ -17,8 +17,8 @@ function load(dir, viewport=[390,844]){
  function el(id){const classes=new Set();const handlers={};return {id,width:0,height:0,style:{},handlers,innerHTML:'',textContent:'',classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,b){if(b===undefined)b=!classes.has(x);b?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},getContext:()=>canvasContext(),addEventListener(k,f){handlers[k]=f},setPointerCapture(){},appendChild(){},remove(){},setAttribute(){},getAttribute(){return null},querySelector(){return null},querySelectorAll(){return []},getBoundingClientRect(){return {width:160,height:130,left:0,top:0}},focus(){}}}
  function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener:listen,hidden:false};
- storage.set('cb03',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
- storage.set('cb_settings',JSON.stringify({music:false,fps:true}));
+ storage.set('grimborn_test3_exp_save_v1',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
+ storage.set('grimborn_test3_exp_settings_v1',JSON.stringify({music:false,fps:true}));
  let seed=12345678,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  let math=Object.create(Math);math.random=rand;
  const ctx=vm.createContext({crypto:{getRandomValues(a){a[0]=0xffffffff;return a;}},document:doc,console:{log(){},warn(){}},Math:math,innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener:listen,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
@@ -47,7 +47,7 @@ function menuTest(app){
  get('dash').handlers.pointerdown({preventDefault(){}});assert(run('p.dash')>0);
  run('pause()');assert.equal(run('state'),'pause');run('resume()');assert.equal(run('state'),'play');
  run('openWorldMap()');assert.equal(run('state'),'play');run('pause();pauseTab("map")');assert.equal(run('state'),'pause');assert.match(get('panel').innerHTML,/КАРТА|Карта|ЛЕС ПРОКЛЯТЫХ|СЛЕД КРОВИ/);run('resume()');
- run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,937);assert.equal(save.customField,123);
+ run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('grimborn_test3_exp_save_v1'));assert.equal(save.gold,937);assert.equal(save.customField,123);
 }
 const snapshot='JSON.stringify({p,enemies:enemies.map(({bossKind,immortalBy,shieldTarget,...e})=>({...e,immortalBy:immortalBy?enemies.indexOf(immortalBy):null,shieldTarget:shieldTarget?enemies.indexOf(shieldTarget):null})),shots:shots.map(({hitTargets,...b})=>({...b,hitTargets:hitTargets.map(e=>enemies.indexOf(e))})),enemyShots,gems,poisonPools,time,kills,gold,save,spawnCD,nextBoss,state})';
 function trace(app,heroId){

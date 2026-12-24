@@ -35,7 +35,7 @@ start("brink");r("p.hp=p.max*.34;for(let i=0;i<200;i++){time+=.1;challengeUpdate
 assert(r("p.challenge.lowSeconds<20.2")); // pause/wall advance cannot add 100s
 r("p.hp=p.max*.4;for(let i=0;i<100;i++){time+=.1;challengeUpdate()}");assert(r("p.challenge.lowSeconds<20.2"));
 r("p.hp=p.max*.34;for(let i=0;i<251;i++){time+=.1;challengeUpdate()}");assert(r("p.challenge.lowSeconds>=45-1e-6"));finish();assert(r("save.trialSeals.brinkSeal&&p.challenge.completed"));
-const saved=JSON.parse(a.storage.get('cb03'));assert(saved.challengeHeroes['4']);assert(saved.relics.executionHourglass&&saved.relics.huntersShard);assert(saved.trialSeals.forgeSeal&&saved.trialSeals.brinkSeal);
+const saved=JSON.parse(a.storage.get('grimborn_test3_exp_save_v1'));assert(saved.challengeHeroes['4']);assert(saved.relics.executionHourglass&&saved.relics.huntersShard);assert(saved.trialSeals.forgeSeal&&saved.trialSeals.brinkSeal);
 r("main();openChallenges()");assert.match(a.get("panel").innerHTML,/ПОЛУЧЕНА/);assert.match(a.get("panel").innerHTML,/Печать стойкости/);
 r("main();startNormalRun(false)");assert(r("!p.challenge"));
 console.log("Expanded trials: four independent real objectives, owner/eligibility/deadline guards, two one-slot relics, two persistent seals, legacy hero save, reset PASS");

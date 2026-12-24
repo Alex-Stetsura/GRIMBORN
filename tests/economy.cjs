@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),root=path.resolve(__dirname,"..");
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 function make(save={gold:0}){
- const source=harness.replace(/ storage\.set\('cb03'[^\n]*\n storage\.set\('cb_settings'[^\n]*\n/,` storage.set('cb03',${JSON.stringify(JSON.stringify(save))});\n storage.set('cb_settings','{"music":false}');\n`);
+ const source=harness.replace(/ storage\.set\('grimborn_test3_exp_save_v1'[^\n]*\n storage\.set\('grimborn_test3_exp_settings_v1'[^\n]*\n/,` storage.set('grimborn_test3_exp_save_v1',${JSON.stringify(JSON.stringify(save))});\n storage.set('grimborn_test3_exp_settings_v1','{"music":false}');\n`);
  return new Function("require","__dirname",source+";return load;")(require,__dirname)(root,[390,844]);
 }
 const almost=(a,b)=>assert(Math.abs(a-b)<1e-7,`${a} != ${b}`);
