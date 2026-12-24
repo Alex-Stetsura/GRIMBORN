@@ -1099,6 +1099,7 @@ if(!drawIntroductionHero())actor(W/2,H/2,
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
 
 c.globalAlpha=1;
+window.ClassTraits?.draw(p,c,W/2,H/2,time);
 FinalArenaVisuals.overlay(finalArena);
 
 if(window.gameSettings?.lighting!==false){

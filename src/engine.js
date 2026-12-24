@@ -120,7 +120,7 @@ const bossHud=activeBosses().map(e=>
  "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?" ⚠":"")
-).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[]).join("\n");
+).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";

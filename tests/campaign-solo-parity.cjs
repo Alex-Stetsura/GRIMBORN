@@ -31,7 +31,10 @@ function load(dir, viewport=[390,844]){
 const baseline=process.env.GRIMBORN_BASELINE||path.resolve(root,'../grimborn-067-dragon-integration');
 if(!fs.existsSync(path.join(baseline,'index.html'))){console.log('SKIP explicit GRIMBORN_BASELINE required for matched solo trace');process.exit(0);}
 const runCase=(dir,heroId,mapId)=>{
- const a=load(dir);a.resetSeed();a.run(`hero=${heroId};map=${mapId};save.morbiusHero=true;start();p.hp=p.max=1e6;p.need=1e9;p.bolt=2;p.ice=2;p.dragon=2;p.blades=2;p.fire=2;time=175;nextBoss=180`);
+ const a=load(dir);
+ // This traces the common co-op/solo engine, with the TEST1 solo-only
+ // trait experiment disabled in this isolated VM. class-traits.cjs tests it.
+ a.run("window.ClassTraits=undefined");a.resetSeed();a.run(`hero=${heroId};map=${mapId};save.morbiusHero=true;start();p.hp=p.max=1e6;p.need=1e9;p.bolt=2;p.ice=2;p.dragon=2;p.blades=2;p.fire=2;time=175;nextBoss=180`);
  for(let i=0;i<1800;i++)a.run(`keys={KeyD:${i%240<70},KeyW:${i%240>=70&&i%240<140}};update(.035);fx=fx.filter(f=>f.life>0);for(let f of fx)f.life-=.035;anim+=.035`);
  return JSON.parse(a.run('JSON.stringify({time,kills,hero,map,hp:p.hp,x:p.x,y:p.y,damage:p.damage,level:p.lv,enemies:enemies.map(e=>[e.x,e.y,e.hp,e.type,e.big]),shots:shots.map(b=>[b.x,b.y,b.damage,b.kind])})'));
 };

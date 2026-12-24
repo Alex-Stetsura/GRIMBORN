@@ -47,7 +47,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
 ChapterMastery.apply(p,hero,map);
-initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);
+initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);
 return p;
 }
 
@@ -98,7 +98,9 @@ n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="
 n=CursedVows.incoming(HeroBuilds.incoming(n));
 const hpBeforeDamage=Math.max(0,p.hp);
 if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
-p.hp-=n*(1-p.armor);
+const acceptedDamage=n*(1-p.armor);
+const traitDamage=window.ClassTraits?.mitigate(p,acceptedDamage,source,time,level,enemies)??acceptedDamage;
+p.hp-=traitDamage;
 if(p.hp<hpBeforeDamage)p.woundUntil=Math.max(p.woundUntil||0,time+sustainProfile().regenDelay);
 p.inv=balanceProfile().inv+(p.classInvTime||0);
 const enemy=source?.type!==undefined?source:null;
@@ -106,8 +108,8 @@ const sourceType=source?.sourceType??enemy?.type??-1;
 const kind=source?.kind||enemy?.attackKind||(enemy?.big?"boss":"contact");
 const big=!!(source?.sourceBig??enemy?.big);
 const sourceX=source?.sourceX??source?.x??p.x,sourceY=source?.sourceY??source?.y??p.y;
-GameEvents.emit("player:hurt",{ownerId:"solo",hero,sourceType,sourceTitle:source?.sourceTitle||enemy?.bossTitle,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:n*(1-p.armor),appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),hpAfter:Math.max(0,p.hp),maxHp:p.max});
-window.DeathReview?.damage({source,kind,hpBefore:hpBeforeDamage,hpAfter:Math.max(0,p.hp),damage:n*(1-p.armor),appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),armorAbsorbed:n*p.armor});
+GameEvents.emit("player:hurt",{ownerId:"solo",hero,sourceType,sourceTitle:source?.sourceTitle||enemy?.bossTitle,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:traitDamage,traitAbsorbed:acceptedDamage-traitDamage,appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),hpAfter:Math.max(0,p.hp),maxHp:p.max});
+window.DeathReview?.damage({source,kind,hpBefore:hpBeforeDamage,hpAfter:Math.max(0,p.hp),damage:traitDamage,traitAbsorbed:acceptedDamage-traitDamage,appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),armorAbsorbed:n*p.armor});
 if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sourceY,tx:p.x,ty:p.y,kind,big});
 particle(p.x,p.y,"#bc304b",12);
 relicLethalSave();
@@ -119,6 +121,7 @@ if(state!=="play"||p.dash>0)return;
 p.dash=runDashCooldown();
 p.inv=.32;
 p.burst=.17;
+window.ClassTraits?.dash(p,time,enemies);
 GameEvents.emit("player:dash",{hero});
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#83cce4",12);
 }
@@ -161,6 +164,7 @@ boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
 
+window.ClassTraits?.tick(p,time,dt,Math.hypot(p.x-oldX,p.y-oldY)>.05||length>.05||p.burst>0);
 p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt);
 {
  const recovery=leechRecoveryRate();

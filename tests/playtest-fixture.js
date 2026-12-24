@@ -34,6 +34,21 @@ if(window.__qaStore instanceof Map){
    for(let i=0;i<16;i++){spawn();const e=enemies.at(-1),angle=e.flankWorldAngle??i*Math.PI/4,d=110+(i%2)*30;Object.assign(e,LocationGeometry.free(0,p.x+Math.cos(angle)*d,p.y+Math.sin(angle)*d,11));}
    toast("КОШМАР · ОБХОД МОСТА И ОКРУЖЕНИЕ · HP 2000 ДЛЯ ТЕСТА");
   },
+  traitDemo(id){
+   this.scene(id,sceneArea,0);if(!window.ClassTraits)return;
+   spawnCD=nextBoss=99999;p.need=1e8;p.cool=999;p.max=p.hp=200;p.armor=0;p.crit=0;p.wardRank=0;p.rangerDodge=p.rangerReflect=0;p.inv=0;p.dx=1;p.dy=0;release();
+   const token=sceneSerial,mark=()=>({type:0,x:p.x+45,y:p.y,hp:500,max:500,speed:0,damage:0,dead:false});
+   if(id===0||id===1){for(let j=0;j<(id===0?4:8);j++){const e=mark();e.hp=e.max=1;hit(e,10,"normal");}}
+   if(id===2){enemies.push(mark());dash();p.burst=p.inv=0;}
+   if(id===3){p.hp=180;p.leech=1;p.leechBudget=100;for(let j=0;j<20;j++)hit(mark(),10,"bat");}
+   if(id===4)p.hp=65;
+   if(id===6){for(let j=0;j<4;j++)hit(mark(),10,"hex");}
+   if(id===7){for(let j=0;j<5;j++)castCue("ashasArc",null,false);}
+   if(id===8)castCue("leinadWeb",null,false);
+   if(id===9){for(let j=0;j<3;j++){const e=mark();e.y+=j*12;enemies.push(e);}}
+   toast("ВРОЖДЁННАЯ · "+ClassTraits.hud(p,time));
+   setTimeout(()=>{if(token!==sceneSerial||state!=="play")return;p.inv=0;const before=p.hp;takeDamage(36,{sourceType:0,kind:"contact",x:p.x+50,y:p.y});toast("УДАР 36 HP · ПОТЕРЯНО "+Math.round(before-p.hp)+" HP");},600);
+  },
   friendDemo(id){
    this.scene(id,sceneArea,0);p.hp=p.max=2000;p.need=1e8;p.cool=0;p.crit=0;spawnCD=99999;nextBoss=99999;
    // Real enemy entities with deliberately high HP and low speed to show each ordinary auto-attack.

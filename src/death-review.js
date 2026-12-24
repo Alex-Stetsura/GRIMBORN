@@ -46,7 +46,7 @@ const DeathReview=(()=>{
  function damage(data){
   if(!allowed()||!(data.appliedDamage>0))return;
   const s=sourceInfo(data.source,data.kind);
-  push("hurt",{...s,hpBefore:n(data.hpBefore),hp:n(data.hpAfter),amount:n(data.appliedDamage),armor:n(data.armorAbsorbed),resolved:n(data.damage),lethal:data.hpBefore>0&&data.hpAfter<=0});
+  push("hurt",{...s,hpBefore:n(data.hpBefore),hp:n(data.hpAfter),amount:n(data.appliedDamage),armor:n(data.armorAbsorbed),trait:n(data.traitAbsorbed),resolved:n(data.damage),lethal:data.hpBefore>0&&data.hpAfter<=0});
  }
  function defended(kind,source,raw){
   if(!allowed())return;
@@ -114,7 +114,7 @@ const DeathReview=(()=>{
  }
  function detail(e){
   if(!e)return '<p class="death-caption">Перемещай ползунок или выбери эпизод ниже.</p>';
-  if(e.type==="hurt")return `<div class="death-detail"><b>${esc(e.title)} · ${esc(e.attack)}</b><div>${esc(e.tip)}</div>${e.armor>0?`<small>Броня уменьшила расчётный удар на ${labelNum(e.armor)} HP.</small>`:""}${e.resolved>e.amount+.005?`<small>Из ${labelNum(e.resolved)} HP рассчитанного урона фактически снято ${labelNum(e.amount)} HP; лишний урон не считается.</small>`:""}</div>`;
+  if(e.type==="hurt")return `<div class="death-detail"><b>${esc(e.title)} · ${esc(e.attack)}</b><div>${esc(e.tip)}</div>${e.armor>0?`<small>Броня уменьшила расчётный удар на ${labelNum(e.armor)} HP.</small>`:""}${e.trait>0?`<small>Врождённая защита уменьшила удар ещё на ${labelNum(e.trait)} HP.</small>`:""}${e.resolved>e.amount+.005?`<small>Из ${labelNum(e.resolved)} HP рассчитанного урона фактически снято ${labelNum(e.amount)} HP; лишний урон не считается.</small>`:""}</div>`;
   if(e.type==="defended")return `<div class="death-detail"><b>${esc(e.defense)} сработал(а)</b><div>Этот удар не отнял HP; потенциальный урон не добавлен в потери.</div></div>`;
   if(e.type==="revive")return `<div class="death-detail"><b>${esc(e.revival)}</b><div>Герой выжил; этот эпизод не был окончательной гибелью.</div></div>`;
   return '<p class="death-caption">Отмечено фактическое действие, а не попадание врага.</p>';
