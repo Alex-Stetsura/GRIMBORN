@@ -1,0 +1,18 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,".."),harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+const a=load(root),r=a.run;
+r('main();map=0;level=2;start();p.hp=p.max=1e8;p.need=1e9;spawnCD=999999;let stream=LocationGeometry.cell(0,1,1).blocks.find(q=>q.kind==="stream");let ground,fly;spawn(true);ground=boss;spawn(true);fly=boss;');
+assert(r('!enemyFlies(ground)&&enemyFlies(fly)'));
+r('p.x=stream.x+stream.w+65;p.y=stream.y+stream.h/2;for(const e of [ground,fly]){e.x=stream.x-35;e.y=p.y;e.attack=999;e.warn=0;e.specialActive=0;}let crossed=false,groundBlocked=false,speedExceeded=false;for(let i=0;i<180;i++){let old=enemies.map(e=>({x:e.x,y:e.y}));updateEnemies(.04);crossed||=LocationGeometry.blocked(0,fly.x,fly.y,24);groundBlocked||=LocationGeometry.blocked(0,ground.x,ground.y,24);for(let j=0;j<enemies.length;j++)speedExceeded||=dist(enemies[j],old[j])>enemies[j].speed*.04+.0001;}');
+assert(r('crossed&&!groundBlocked&&!speedExceeded'));
+assert(r('fly.x>stream.x+stream.w&&ground.x>stream.x+stream.w'));
+r('main();map=0;level=2;start();let sectorSet=new Set();for(let i=0;i<8;i++){spawn();let e=enemies.at(-1),angle=Math.atan2(e.y-p.y,e.x-p.x);sectorSet.add((Math.round(angle/(Math.PI/4))+8)%8);}');
+assert(r('sectorSet.size>=7'));
+r('main();map=0;level=2;start();p.x=100;p.y=0;p.hp=p.max=1e8;spawn(true);let b1=boss;spawn(true);let b2=boss;Object.assign(b1,{x:0,y:0,attack:999,flankWorldAngle:Math.PI/2});Object.assign(b2,{x:0,y:0,attack:999,flankWorldAngle:-Math.PI/2});let sepMax=0,fast=false;for(let i=0;i<65;i++){const old=enemies.map(e=>({x:e.x,y:e.y}));updateEnemies(.04);sepMax=Math.max(sepMax,dist(b1,b2));for(let j=0;j<enemies.length;j++)fast||=dist(enemies[j],old[j])>enemies[j].speed*.04+.0001;}');
+assert(r('sepMax>20&&!fast'));
+r('main();map=0;level=2;start();p.x=0;p.y=0;p.hp=p.max=1e8;let flanks=[];for(let i=0;i<8;i++){const q={x:-120,y:0,type:0,speed:48,flankLane:i,flankWorldAngle:i*Math.PI/4,hp:100,max:100,dead:false,hit:0,bladeCD:0};flanks.push(q);}enemies=flanks;rebuildMeleeGrid();for(let i=0;i<50;i++)updateEnemies(.04);');
+assert(r('flanks.some(e=>e.y>15)&&flanks.some(e=>e.y< -15)'));
+r('main();start();p.hp=p.max=1e8;morbiusEncounterDone=false;p.x=morbiusPoint.x;p.y=morbiusPoint.y;startMorbiusEncounter();let vampire=boss;vampire.x=morbiusPoint.x+morbiusArenaRadius-36;vampire.y=morbiusPoint.y;vampire.mMove=.28;vampire.mDashAngle=0;vampire.mDashHit=false;updateEnemies(.04);');
+assert(r('dist(vampire,morbiusPoint)<=morbiusArenaRadius-35+.00001'));
+console.log("PASS flying boss crosses river, ground boss physically detours, each respects speed, 8-sector spawn, overlapping boss separation, opposed flanks and Morbius arena bound");

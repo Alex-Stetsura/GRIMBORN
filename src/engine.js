@@ -3,23 +3,24 @@ function update(dt){
 if(state!=="play")return;
 
 time+=dt;
-if(level===2&&time>=1500&&!portal&&!portalMode){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
+if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
+if(level===2&&time>=1500&&!portal&&!portalMode){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
 const currentMinute=Math.floor(time/60);
-if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
+if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
-if(save.morbius&&!p.ultimateReady){p.ultimateCharge=(p.ultimateCharge||0)+dt;if(p.ultimateCharge>=120){p.ultimateCharge=120;p.ultimateReady=true;toast("СВИТОК МОРБИУСА ЗАРЯЖЕН");}}
 const goldPerRun=[100,150,200][level]||100;
-gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*dt/1800;
+gold+=goldPerRun*(save.midas?1.4:1)*(portalMode?2:1)*Math.max(0,Math.min(dt,1800-(time-dt)))/1800;
 if(time>=600)award(9);
-if(time>=1800){finish(true);return;}
+if(completeGuardianVictory())return;
 
 updatePlayer(dt);
+challengeUpdate();
 atlasTravel();
 spawnCD-=dt;
 const bp=balanceProfile();
 if(!morbiusFight&&spawnCD<=0&&enemies.length<Math.min(130,Math.floor(bp.capStart+time/bp.capRamp))){
 spawn();
-spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
+spawnCD=Math.max(time>=1800?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 }
 
 // The clock is independent of boss deaths. An isolated secret duel
@@ -27,20 +28,28 @@ spawnCD=Math.max(bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 if(!morbiusFight){
  while(time>=nextBoss&&nextBoss<1800){spawn(true);nextBoss+=180;}
 }
+updateGuardianClock();updateRunRelic();
+if(completeGuardianVictory())return;
+updateHeroUltimate(dt);
+if(completeGuardianVictory())return;
 updateWeapons(dt);
+if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
+updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);
+if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
 if(state!=="play")return;
 updatePlayerShots(dt);
+if(completeGuardianVictory())return;
 
 if(state!=="play")return;
 
 for(let g of gems){
 let n=dist(p,g);
 
-if(n<p.magnet){
+if(n<RunShop.magnet()){
 let f=Math.min(1,dt*10);
 g.x+=(p.x-g.x)*f;
 g.y+=(p.y-g.y)*f;
@@ -56,7 +65,7 @@ if(soulCache&&dist(p,soulCache)<23){
  const recovered=Math.max(0,Math.floor(soulCache.gold));save.gold+=recovered;
  save.pendingSoul=null;soulCache=null;store();toast("КАМЕНЬ ДУШИ: ВОЗВРАЩЕНО "+recovered+" ЗОЛОТА");
 }
-if(!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
+if(!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&!sideQuestActive()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
 if(altar&&!altar.used&&dist(p,altar)<25){
 altar.used=true;
 p.hp=p.max;
@@ -74,7 +83,8 @@ gems=gems.filter(g=>!g.used&&dist(p,g)<900);
 
 if(gems.length>350)gems.shift();
 
-if(p.hp<=0){if(hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);}else{finish(false);return;}}
+relicLethalSave();
+if(p.hp<=0){if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});}else{finish(false);return;}}
 
 if(p.xp>=p.need){
 p.xp-=p.need;
@@ -87,11 +97,12 @@ if(p.lv>=10)award(3);
 upgrade();
 }
 if(state==="play")updateBossSouls();
-if(state==="play")updateRandomEncounter(dt);
+if(state==="play")sideQuestUpdate(dt);
+if(state==="play"&&!sideQuestActive())updateRandomEncounter(dt);
 
 $("stats").textContent=
 "LV "+p.lv+"  ♥ "+Math.ceil(p.hp)+
-"  ☠ "+kills+"  🪙 "+Math.floor(gold)+(portalMode?"  ⛧ ПОРТАЛ ×2":"")+(bossGiftCount()?"  ✧ "+bossGiftCount():"");
+"  ☠ "+kills+"  🪙 "+Math.floor(gold)+(level>0&&time<(p.woundUntil||0)?"  · РАНЕН":"")+(portalMode?"  ⛧ ПОРТАЛ ×2":"")+(bossGiftCount()?"  ✧ "+bossGiftCount():"");
 
 $("hp").style.width=clamp(p.hp/p.max*100,0,100)+"%";
 $("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
@@ -101,15 +112,14 @@ $("timer").textContent=clock(time);
 // All bosses are represented, even when off-screen. A compact, short
 // label leaves room for the playfield on narrow phones.
 const bossHud=activeBosses().map(e=>
- "☠ "+(e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
+ "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?" ⚠":"")
-).concat(encounterStatus()?[encounterStatus()]:[]).join("\n");
+).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
-$("ultimate").classList.toggle("hidden",!save.morbius);
-if(save.morbius)$("ultimate").textContent=p.ultimateReady?"МОРБИУС ✓":"МОРБИУС "+Math.max(0,Math.ceil(120-(p.ultimateCharge||0)))+"с";
+refreshHeroUltimateUI();
 
 $("skills").textContent=
 "🔥 "+p.fire+(p.evoFire?"★":"")+" ⚡ "+p.bolt+(p.evoBolt?"★":"")+" 🌀 "+p.blades+(p.evoBlades?"★":"")+" 🏹 "+p.multi+(p.evoMulti?"★":"");
@@ -124,8 +134,7 @@ let dt=Math.min(.045,(now-last)/1000);
 last=now;
 
 const speedFactor=save.clock?2:1;
-if(state==="play"||state==="menu")anim+=dt*speedFactor;
-update(dt*speedFactor);
+if(state==="intro"){anim+=dt;updateRunIntroduction(dt);}else{if(state==="play"||state==="menu")anim+=dt*speedFactor;update(dt*speedFactor);}
 refreshAtlas(now);
 
 if(state==="play"){
@@ -167,5 +176,6 @@ c.restore();
 requestAnimationFrame(loop);
 }
 
-main();
+showOpening();
+soundtrack.startMenu?.();
 requestAnimationFrame(loop);

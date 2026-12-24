@@ -25,16 +25,39 @@ function castCue(kind,target,animate=true,options={}){
  GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,baseKind:options.baseKind});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
-function shoot(e,fire=false){
-if(hero===0&&!fire){
- const angle=aimAngle(e),radius=124,halfArc=1.31;
+function shoot(e,fire=false){return HeroBuilds.basic(e,fire,shootNative);}
+function shootNative(e,fire=false,nativeDamage=p.damage,extraPierce=0){
+if(!fire&&hero===7){
+ // Both hands really launch a projectile, sharing one attack budget.
+ const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti;
+ for(let i=0;i<count;i++)for(const hand of [-1,1]){
+  const offset={x:p.x-Math.sin(angle)*hand*8,y:p.y+Math.cos(angle)*hand*8};
+  const origin=LocationGeometry.blocked(map,offset.x,offset.y,1)?p:offset;
+  const a=aimAngle(e,origin)+(i-(count-1)/2)*.17;
+  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,life:1.4,damage:nativeDamage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
+ }
+ castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
+}
+if(!fire&&(hero===8||hero===9)){
+ const angle=aimAngle(e),radius=p.range,kind=hero===8?"leinadClaw":"chapaEcho",halfArc=hero===8?1.12:Math.PI;
+ for(const target of enemies.slice()){
+  if(target.dead||ghostPhased(target)||dist(p,target)>radius)continue;
+  const a=Math.atan2(target.y-p.y,target.x-p.x)-angle;
+  if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>halfArc||LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))continue;
+  hit(target,nativeDamage*(hero===8?1:.86)*(target.big?.90:1),kind);
+ }
+ castCue(kind,e,true,{baseKind:kind,angle,radius});return;
+}
+if(isMeleeHero(hero)&&!fire){
+ const angle=aimAngle(e),radius=hero===0?124:p.range,halfArc=hero===4?1.12:hero===5?1.50:1.31;
+ const frenzy=hero===4?1+(.25+(p.frenzyBonus||0))*clamp(1-p.hp/p.max,0,1):1;
  const targets=enemies.filter(o=>{
   if(o.dead||ghostPhased(o))return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
   return distance<=radius&&Math.abs(delta)<=halfArc;
  });
- for(const target of targets){hit(target,p.damage*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,"#d8a45c",4);}
+ for(const target of targets){hit(target,nativeDamage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
  castCue("melee",e,true,{angle});return;
 }
 let angle=aimAngle(e);
@@ -42,11 +65,11 @@ let count=fire?p.fire:p.multi;
 
 for(let i=0;i<count;i++){
  let a=angle+(i-(count-1)/2)*.17;
- const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":"magic";
+ const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
  const castKind=!fire&&count>1?"multishot":kind;
- addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life:1.4,fire,damage:p.damage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:p.evoMulti?2:1,hitTargets:[],kind});
+ addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life:1.4,fire,damage:nativeDamage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:(p.evoMulti?2:1)+extraPierce,hitTargets:[],kind});
 }
-const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":"magic";
+const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
 castCue(!fire&&count>1?"multishot":baseKind,e,true,{baseKind,evolution:fire?p.evoFire:p.evoMulti,angle});
 }
 
@@ -83,23 +106,58 @@ const weaponSynergies={
  poison:{flag:"evoPoison",passive:"areaRank",rank:3,name:"Чумной котёл",description:"Разросшееся облако сильнее отравляет и намного дольше остаётся"},
  ice:{flag:"evoIce",passive:"giantRank",rank:3,name:"Хрустальный ледник",description:"Ледяной снаряд разбивается с замораживающей волной по группе врагов"},
  gust:{flag:"evoGust",passive:"areaRank",rank:3,name:"Ураган",description:"Расширенная воздушная волна наносит больше урона и отбрасывает дальше"},
- dragon:{flag:"evoDragon",passive:"execution",rank:3,name:"Пожиратель душ",description:"Дракон выпускает две пронзающие тёмные струи"},
+ dragon:{flag:"evoDragon",passive:"execution",rank:3,name:"Пожиратель душ",description:"Дракон вылетает к врагу, после короткого предупреждения выжигает область (до 5 целей) и возвращается"},
  chakram:{flag:"evoChakram",passive:"ritualRank",rank:3,name:"Луна жнеца",description:"Два диска возвращаются разными путями и режут больше целей"},
  runeMine:{flag:"evoRuneMine",passive:"areaRank",rank:3,name:"Руническая засада",description:"Две разросшиеся ловушки возникают по обе стороны героя"},
  hammer:{flag:"evoHammer",passive:"giantRank",rank:3,name:"Молот титанов",description:"За сильным ударом проходит отдельная мощная ударная волна"},
  vortex:{flag:"evoVortex",passive:"execution",rank:3,name:"Чёрная дыра",description:"Печать сильнее стягивает врагов и повторно затягивает их второй волной"},
  boneShield:{flag:"evoBoneShield",passive:"wardRank",rank:2,name:"Цитадель костей",description:"Щит дольше защищает, поглощает пять снарядов и отвечает костяными осколками"},
+ raven:{flag:"evoRaven",passive:"farHunt",rank:3,name:"Погребальная стая",description:"Больше воронов; каждый получает ещё одну атаку по новой цели"},
+ graveChain:{flag:"evoGraveChain",passive:"closeOath",rank:3,name:"Цепи заточения",description:"Больше связанных врагов; повторный удар по каждой цели"},
+ funeralLantern:{flag:"evoFuneralLantern",passive:"crowdGuard",rank:3,name:"Вечное бдение",description:"Больше времени горения, широкий круг и пятая волна"},
  voidBeam:{flag:"evoVoidBeam",passive:"shadowStep",rank:3,name:"Разлом бездны",description:"Два пересекающихся широких луча поражают больше целей"}
 };
-function isWeaponEvolved(id){return !!(weaponSynergies[id]&&p[weaponSynergies[id].flag]);}
-function canEvolveWeapon(id){const evo=weaponSynergies[id],def=weaponDefinitions.get(id);return !!(evo&&def&&!p[evo.flag]&&p[id]>=(def.maxLevel??5)&&p[evo.passive]>=evo.rank);}
-function evolveRunWeapon(id){if(!canEvolveWeapon(id))return false;p[weaponSynergies[id].flag]=true;return true;}
+// Four original evolutions remain prerequisites based on ordinary stats.
+// All eighteen share one per-player, run-only ledger.
+const MAX_RUN_EVOLUTIONS=5;
+const LegacyWeaponSynergies=Object.freeze({
+ fire:{flag:"evoFire",max:5,stat:"critPower",rank:2.5,name:"Адское пламя",description:"Огненные сферы взрываются сильнее и наносят больше урона"},
+ bolt:{flag:"evoBolt",max:6,stat:"range",rank:265,name:"Грозовой разряд",description:"Молния поражает больше целей и прыгает дальше"},
+ blades:{flag:"evoBlades",max:7,stat:"armor",rank:.14,name:"Клинки жнеца",description:"Клинки расширяют орбиту и наносят больше урона"},
+ multi:{flag:"evoMulti",max:6,stat:"projectileSpeed",rank:224,heroRestricted:0,name:"Тайная очередь",description:"Снаряды наносят больше урона и пробивают дополнительную цель"}
+});
+const allRunSynergies=Object.freeze({...LegacyWeaponSynergies,...weaponSynergies});
+const evolutionLedgers=new WeakMap();
+function initializeEvolutionSlots(player){
+ if(evolutionLedgers.has(player))return;
+ const claimed=new Set();evolutionLedgers.set(player,claimed);
+ for(const [id,d] of Object.entries(allRunSynergies)){
+  // True is monotonic for this run, including old/QA flag writes. An
+  // equipped synergy can't be un-evolved to buy a sixth. Fresh players get
+  // an entirely new ledger, so teammates have independent slots.
+  Object.defineProperty(player,d.flag,{enumerable:true,configurable:false,get:()=>claimed.has(id),
+   set:val=>{if(val===true&&(claimed.has(id)||claimed.size<MAX_RUN_EVOLUTIONS))claimed.add(id);}});
+ }
+}
+function evolutionCount(player=p){return evolutionLedgers.get(player)?.size??Object.values(allRunSynergies).filter(e=>player[e.flag]).length;}
+function isWeaponEvolved(id,player=p){return !!(allRunSynergies[id]&&player[allRunSynergies[id].flag]);}
+function canEvolveWeapon(id,player=p,heroId=hero){
+ const evo=allRunSynergies[id];if(!evo||player[evo.flag]||evolutionCount(player)>=MAX_RUN_EVOLUTIONS)return false;
+ const legacy=LegacyWeaponSynergies[id];
+ if(legacy)return legacy.heroRestricted!==heroId&&!(id==="multi"&&isMeleeHero(heroId))&&player[id]>=legacy.max&&player[legacy.stat]>=legacy.rank;
+ const def=weaponDefinitions.get(id);
+ return !!(def&&player[id]>=(def.maxLevel??5)&&player[evo.passive]>=evo.rank);
+}
+function evolveRunWeapon(id,player=p,heroId=hero){if(!canEvolveWeapon(id,player,heroId))return false;player[allRunSynergies[id].flag]=true;const evolved=isWeaponEvolved(id,player);if(evolved)GameEvents.emit("run:synergy",{id,hero:heroId,ownerId:player.ownerId||"solo"});return evolved;}
 const runPassiveDefinitions=[
  {id:"ritualRank",name:"Ритм ритуала",max:4,description:"−5% перезарядки дополнительных оружий за уровень",status:n=>"−"+(n*5)+"%"},
  {id:"giantRank",name:"Убийца великанов",max:4,description:"+8% урона по боссам за уровень",status:n=>"+"+(n*8)+"%"},
  {id:"wardRank",name:"Страж рассвета",max:3,description:"Поглощает один удар, восстанавливается; следующий уровень ускоряет восстановление",status:n=>"щит раз в "+(22-2*n)+" с"},
- {id:"shadowStep",name:"Шаг тени",max:4,description:"−0,25 с перезарядки рывка за уровень",status:n=>"−"+(n*.25).toFixed(2)+" с"},
+ {id:"shadowStep",name:"Шаг тени",max:4,get description(){return "−"+sustainProfile().dashRank.toFixed(2)+" с перезарядки рывка за уровень"},status:n=>"−"+(n*sustainProfile().dashRank).toFixed(2)+" с"},
  {id:"execution",name:"Кровавая метка",max:4,description:"Добивает обычных врагов с остатком HP ≤2,5% за уровень; боссы не подвержены",status:n=>(n*2.5)+"% HP"},
+ {id:"farHunt",name:"Зоркий ворон",max:4,description:"+5% урона врагам на расстоянии свыше 135 за ранг",status:n=>"+"+(n*5)+"% вдали"},
+ {id:"closeOath",name:"Обет железа",max:4,description:"+5% урона врагам ближе 65 за ранг",status:n=>"+"+(n*5)+"% вблизи"},
+ {id:"crowdGuard",name:"Погребальный воск",max:4,description:"−3% входящего урона за ранг, когда ≥3 живых обычных врага в радиусе 65",status:n=>"−"+(n*3)+"% в толпе"},
  {id:"areaRank",name:"Кристалл эха",max:4,description:"+6% радиуса взрывов, облаков и зон за уровень",status:n=>"+"+(n*6)+"%"}
 ];
 function specialCooldown(seconds){return seconds*(1-(p.ritualRank||0)*.05)*(p.curseCooldown||1);}
@@ -110,7 +168,7 @@ function initializeRegisteredWeapons(player){
   if(!(id+"CD" in player))player[id+"CD"]=0;
  }
  for(const def of runPassiveDefinitions)player[def.id]=0;
- for(const evo of Object.values(weaponSynergies))player[evo.flag]=false;
+ initializeEvolutionSlots(player);
  player.wardCD=0;player.boneWard=0;player.boneCharges=0;player.boneRadius=0;
  weaponZones.length=0;
 }
@@ -123,8 +181,8 @@ registerWeapon("spear",{targetRequired:true,fire(target){
 }});
 registerWeapon("poison",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("poison");addShot({x:p.x,y:p.y,vx:Math.cos(a)*175,vy:Math.sin(a)*175,life:1.15,damage:p.damage*.48*(1+p.poison*.12),pierce:1,hitTargets:[],kind:"poison",evolution:evo});p.poisonCD=Math.max(1.7,4.2-p.poison*.3);castCue("poison",target,true,{evolution:evo});}});
 registerWeapon("ice",{targetRequired:true,fire(target){const a=aimAngle(target),evo=isWeaponEvolved("ice");addShot({x:p.x,y:p.y,vx:Math.cos(a)*145,vy:Math.sin(a)*145,life:1.35,damage:p.damage*.72*(1+p.ice*.12),pierce:1,hitTargets:[],kind:"ice",evolution:evo});p.iceCD=Math.max(1.4,3.8-p.ice*.28);castCue("ice",target,true,{evolution:evo});}});
-registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});e.x+=vx/n*(52+p.gust*8)*(evo?1.35:1);e.y+=vy/n*(52+p.gust*8)*(evo?1.35:1);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
-registerWeapon("dragon",{targetRequired:false,fire(){const dragonTarget=autoTarget();if(dragonTarget){const orbit=time*1.8,origin={x:p.x+Math.cos(orbit)*35,y:p.y+Math.sin(orbit)*25};const a=aimAngle(dragonTarget,origin),evo=isWeaponEvolved("dragon");for(const offset of evo?[-.10,.10]:[0]){const angle=a+offset;addShot({x:origin.x,y:origin.y,vx:Math.cos(angle)*210,vy:Math.sin(angle)*210,life:1.5,damage:p.damage*.65*(1+p.dragon*.18)*(evo?1.12:1),pierce:evo?2:1,hitTargets:[],kind:"dragon",evolution:evo});}p.dragonCD=Math.max(.8,2.8-p.dragon*.22);castCue("dragon",dragonTarget,false,{origin,angle:a,evolution:evo});}}});
+registerWeapon("gust",{targetRequired:true,fire(target){const evo=isWeaponEvolved("gust"),radius=weaponRadius((72+p.gust*9)*(evo?1.28:1));for(const e of enemies){if(e.dead||ghostPhased(e))continue;const vx=e.x-p.x,vy=e.y-p.y,n=Math.hypot(vx,vy)||1;if(n<radius){hit(e,p.damage*.22*(1+p.gust*.1)*(evo?1.35:1),"gust",{evolution:evo});LocationGeometry.move(map,e,vx/n*(52+p.gust*8)*(evo?1.35:1),vy/n*(52+p.gust*8)*(evo?1.35:1),e.big?24:11);particle(e.x,e.y,"#a9c7d2",3);}}p.gustCD=Math.max(1.2,3.5-p.gust*.22);castCue("gust",target,true,{radius,evolution:evo});}});
+registerWeapon("dragon",{targetRequired:false,fire(){DragonCompanion.fire();}});
 // Expanded arsenal. Separate active zones are bounded and reset when a run starts.
 const weaponZones=[];
 GameEvents.on("run:beforeStart",()=>{weaponZones.length=0;});
@@ -150,6 +208,17 @@ function updateWeaponZones(dt){
    if(z.evolution){z.kind="hammerShock";z.arm=.20;z.life=.32;z.radius*=1.35;z.damage*=.52;}
    else continue;
   }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true);continue;}
+  else if(z.kind==="funeralLantern"&&z.arm<=0&&z.pulses>0){
+   const targets=enemies.filter(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius+(e.big?8:0));
+   targets.sort((a,b)=>Math.hypot(a.x-z.x,a.y-z.y)-Math.hypot(b.x-z.x,b.y-z.y));
+   for(const e of targets.slice(0,z.maxHits))hit(e,z.damage,z.kind,{evolution:z.evolution});
+   castCue(z.kind,null,false,{origin:{x:z.x,y:z.y},radius:z.radius,evolution:z.evolution});
+   z.pulses--;z.arm=.64;if(!z.pulses)continue;
+  }
+  else if(z.kind==="graveChain"&&z.arm<=0){
+   const e=z.target;if(e&&!e.dead&&!ghostPhased(e)&&dist(e,p)<=160){hit(e,z.damage,"graveChain",{evolution:true});castCue("graveChain",e,false,{radius:dist(p,e),evolution:true});}
+   continue;
+  }
   else if(z.kind==="vortexEcho"&&z.arm<=0){vortexPulse(z.x,z.y,z.radius,z.damage,26,true);continue;}
 
   if(z.life>0)weaponZones[write++]=z;
@@ -159,7 +228,9 @@ function updateWeaponZones(dt){
 function interceptBoneShot(b){
  if(b.life<=0||p.boneWard<=0||p.boneCharges<=0||Math.hypot(b.x-p.x,b.y-p.y)>p.boneRadius)return false;
  p.boneCharges--;b.life=0;
+ GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"boneShield"});
  const evo=isWeaponEvolved("boneShield");
+ if(evo)GameEvents.emit("analytics:synergy-used",{id:"boneShield",ownerId:"solo",hero});
  soundtrack.playSfx("boneShield",false,{evolution:evo});GameEvents.emit("weapon:impact",{kind:"boneShield",x:b.x,y:b.y,evolution:evo,origin:{x:p.x,y:p.y}});
  if(evo){const target=autoTarget({x:b.x,y:b.y},[],90);if(target){hit(target,p.damage*.75,"boneShield",{evolution:true});castCue("boneShield",target,false,{origin:{x:b.x,y:b.y},evolution:true,radius:20});}}
  particle(b.x,b.y,"#e9dfc5",4);return true;
@@ -198,7 +269,7 @@ function vortexPulse(x,y,radius,damage,force,evo){
  for(const e of enemies.slice()){
   if(e.dead||ghostPhased(e))continue;const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d>radius)continue;
   hit(e,damage,"vortex",{evolution:evo});
-  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);e.x+=dx/d*move;e.y+=dy/d*move;}
+  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);LocationGeometry.move(map,e,dx/d*move,dy/d*move,11);}
  }
  castCue("vortex",null,false,{origin:{x,y},radius,evolution:evo});
 }
@@ -232,17 +303,70 @@ registerWeapon("voidBeam",{
   p.voidBeamCD=Math.max(2.15,3.65-r*.23);
  }
 });
+// Night arsenal: bounded target counts, shared cooldown/event/evolution systems.
+registerWeapon("raven",{
+ maxLevel:5,upgrade:{name:"Чёрные вороны",description:"Стая выбирает разные цели, вороны находят их в полёте; уровень повышает урон и размер стаи"},
+ targetRequired:true,fire(target){const r=p.raven,evo=isWeaponEvolved("raven"),used=[],count=1+Math.floor((r+1)/2)+(evo?1:0);
+  for(let i=0;i<count;i++){const e=autoTarget(p,used,Math.max(240,p.range));if(!e)break;used.push(e);const a=aimAngle(e)+((i%2)*2-1)*.18;
+   addShot({x:p.x,y:p.y,vx:Math.cos(a)*225,vy:Math.sin(a)*225,life:1.55,damage:p.damage*(.64+r*.15),pierce:evo?2:1,hitTargets:[],kind:"raven",ravenTarget:e,evolution:evo});
+  }
+  p.ravenCD=Math.max(2.25,3.8-r*.23);castCue("raven",target,false,{evolution:evo});
+ },updateProjectile(b){
+  if(!b.ravenTarget||b.ravenTarget.dead||ghostPhased(b.ravenTarget)||b.hitTargets.includes(b.ravenTarget))b.ravenTarget=autoTarget(b,b.hitTargets,160);
+  const e=b.ravenTarget;if(e){const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy)||1;b.vx=dx/d*235;b.vy=dy/d*235;}
+ }
+});
+registerWeapon("graveChain",{
+ maxLevel:5,upgrade:{name:"Могильная цепь",description:"Бьёт ближайших врагов на короткой дистанции и ненадолго замедляет обычных врагов. Уровень усиливает цепь"},
+ targetRequired:true,fire(){const r=p.graveChain,evo=isWeaponEvolved("graveChain"),reach=105+r*5,used=[];
+  for(let i=0;i<2+Math.floor(r/2)+(evo?1:0);i++){const e=autoTarget(p,used,reach);if(!e)break;used.push(e);
+   if(LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0))continue;
+   hit(e,p.damage*(.90+r*.18),"graveChain",{evolution:evo});
+   if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead))e.chainSlowUntil=Math.max(e.chainSlowUntil||0,time+1.1);
+   castCue("graveChain",e,false,{radius:dist(p,e),evolution:evo});
+   if(evo&&!e.dead)placeWeaponZone({kind:"graveChain",target:e,x:e.x,y:e.y,radius:12,arm:.42,life:.6,damage:p.damage*.48,evolution:true});
+  }
+  if(used.length)p.graveChainCD=Math.max(2.4,3.8-r*.22);
+ }
+});
+registerWeapon("funeralLantern",{
+ maxLevel:5,upgrade:{name:"Погребальный фонарь",description:"Ставит тлеющий фонарь на земле рядом с врагом: четыре волны ранят ограниченное число целей; уровень усиливает горение"},
+ targetRequired:true,fire(target){const r=p.funeralLantern,evo=isWeaponEvolved("funeralLantern"),radius=weaponRadius((38+r*4)*(evo?1.18:1));
+  placeWeaponZone({kind:"funeralLantern",x:target.x,y:target.y,arm:.30,life:evo?3.4:2.7,pulses:evo?5:4,maxHits:3+r,damage:p.damage*(.25+r*.06),radius,evolution:evo});
+  castCue("funeralLantern",null,false,{origin:{x:target.x,y:target.y},radius,evolution:evo});
+  p.funeralLanternCD=Math.max(3.2,5-r*.24);
+ }
+});
+// Leinad's second native attack: one radial burst from the rear abdomen.
+// No upgrade slot or extra RNG; each enemy can be struck once per burst.
+const LEINAD_WEB=Object.freeze({cooldown:2.5,radius:160,trigger:164,speed:210,count:8,slow:.75,slowSeconds:1.10});
+function shootLeinadWeb(){
+ if(hero!==8||state!=="play"||(p.leinadWebCD||0)>0)return false;
+ const target=enemies.find(e=>!e.dead&&!ghostPhased(e)&&!(e.immortalBy&&!e.immortalBy.dead)&&dist(p,e)<=LEINAD_WEB.trigger&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0));
+ if(!target)return false;
+ const heading=Math.atan2(p.dy??0,p.dx??1),dx=-Math.cos(heading)*12,dy=-Math.sin(heading)*12;
+ const obstacle=LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,1),f=obstacle?Math.max(0,obstacle.t-.002):1;
+ const origin={x:p.x+dx*f,y:p.y+dy*f},webHits=new Set();
+ for(let i=0;i<LEINAD_WEB.count;i++){
+  const a=heading+i*Math.PI*2/LEINAD_WEB.count;
+  addShot({x:origin.x,y:origin.y,originX:origin.x,originY:origin.y,vx:Math.cos(a)*LEINAD_WEB.speed,vy:Math.sin(a)*LEINAD_WEB.speed,life:LEINAD_WEB.radius/LEINAD_WEB.speed,damage:p.damage*.38,pierce:1,hitTargets:[],webHits,webIndex:i,kind:"leinadWeb",castKind:"leinadWeb",evolution:false});
+ }
+ p.leinadWebCD=HeroBuilds.webCooldown(LEINAD_WEB.cooldown);
+ castCue("leinadWeb",target,false,{baseKind:"leinadWeb",origin,angle:heading,radius:LEINAD_WEB.radius,evolution:false});return true;
+}
 function updateWeapons(dt){
+DragonCompanion.update(dt);
 
 p.cool-=dt;
+if(hero===8){p.leinadWebCD=Math.max(0,(p.leinadWebCD||0)-dt);shootLeinadWeb();}
 p.fireCD-=dt;
 p.boltCD-=dt;
 // Cooldowns for active weapon definitions, in original order.
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=hero===0?autoTarget(p,[],124):target;
-if(basicTarget&&p.cool<=0){
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range):target;
+if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;
 }

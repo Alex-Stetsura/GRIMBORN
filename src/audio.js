@@ -1,96 +1,115 @@
-// GRIMBORN | audio
-/* Six distinct procedural dark-fantasy compositions with smooth transitions. */
+/* Fifteen original 120-second dark-fantasy cues, plus the title lament.
+ * The score follows simulation time; audio synthesis itself follows the audio clock. */
 const soundtrack = (() => {
- let ctx=null, master=null, effects=null, noiseBuffer=null, buses=[], active=0, timer=null, transitionTimer=null, mode="ambient", step=0;
- let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0;
+ let ctx=null, master=null, effects=null, noiseBuffer=null, buses=[], active=0, timer=null, mode="ambient", step=0;
+ let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0, runClock=0;
+ const TRACK_SECONDS=120, MUSIC_GAIN=1.15;
+ let unlockBuffer=null;
+ // Individual melodies, harmonic journeys, meters, tempos and instrumental colours.
+ // MIDI roots: D minor, C minor, etc.; motifs are semitone intervals relative to each chord.
  const themes=[
-  {name:"Ashen Keep",roots:[55,65.41,73.42,61.74,55,49,58.27,65.41],scale:[1,1.19,1.5,1.34,1.12,1.5,1.78,1.34],pulse:1450,colour:0,bass:"triangle",lead:"sine",motif:[0,2,4,2,5,4,2,1],rhythm:2},
-  {name:"Sunken Cathedral",roots:[49,58.27,65.41,73.42,55,65.41,58.27,49],scale:[1,1.2,1.5,1.26,1.12,1.5,1.68,1.26],pulse:1650,colour:1,bass:"sine",lead:"triangle",motif:[0,3,5,4,2,5,3,1],rhythm:3},
-  {name:"The Hollow March",roots:[65.41,73.42,82.41,73.42,61.74,65.41,55,61.74],scale:[1,1.12,1.34,1.5,1.34,1.12,1.5,1.78],pulse:1250,colour:2,bass:"sawtooth",lead:"sine",motif:[0,1,3,5,3,1,4,2],rhythm:1},
-  {name:"Forgotten Throne",roots:[55,61.74,73.42,82.41,73.42,65.41,58.27,55],scale:[1,1.26,1.5,1.78,1.5,1.34,1.12,1.26],pulse:1750,colour:3,bass:"triangle",lead:"sawtooth",motif:[0,4,2,6,5,3,1,4],rhythm:4},
-  {name:"The Black Reliquary",roots:[46.25,55,61.74,69.3,58.27,51.91,46.25,41.2],scale:[1,1.2,1.42,1.5,1.78,1.5,1.34,1.12],pulse:1350,colour:4,bass:"sawtooth",lead:"triangle",motif:[0,5,2,4,7,4,2,1],rhythm:2},
-  {name:"Crown of Cinders",roots:[58.27,69.3,77.78,87.31,73.42,65.41,58.27,51.91],scale:[1,1.25,1.5,1.68,1.34,1.12,1.5,1.78],pulse:1500,colour:5,bass:"sine",lead:"sawtooth",motif:[0,3,6,4,1,5,2,7],rhythm:1}
+  {name:"Ashen Keep",roots:[38,38,34,41,38,36,33,38],harmony:[0,0,1,1,0,0,2,0],motif:[7,10,3,null,2,0,-2,null],beat:.92,meter:4,colour:0,drum:0},
+  {name:"Sunken Cathedral",roots:[36,39,32,34,36,41,31,36],harmony:[0,1,1,2,0,0,2,0],motif:[12,7,null,3,14,10,null,0],beat:1.04,meter:3,colour:1,drum:0},
+  {name:"The Hollow March",roots:[40,40,36,38,40,43,35,40],harmony:[0,2,1,1,0,0,2,0],motif:[0,7,3,0,-2,3,1,0],beat:.72,meter:4,colour:2,drum:2},
+  {name:"Forgotten Throne",roots:[33,36,38,34,33,41,35,33],harmony:[0,1,0,1,0,1,2,0],motif:[3,null,7,10,12,null,8,7],beat:.84,meter:6,colour:3,drum:1},
+  {name:"Black Reliquary",roots:[34,34,31,32,29,34,33,34],harmony:[3,0,3,1,0,0,2,3],motif:[1,null,-5,6,null,1,-1,0],beat:1.13,meter:5,colour:4,drum:1},
+  {name:"Crown of Cinders",roots:[37,40,33,35,37,42,36,37],harmony:[0,1,1,2,0,0,3,0],motif:[7,3,0,3,10,7,1,0],beat:.68,meter:4,colour:2,drum:2},
+  {name:"The Widow's Crypt",roots:[35,38,31,33,35,40,34,35],harmony:[0,1,1,0,0,0,3,0],motif:[15,14,12,null,7,5,3,null],beat:.96,meter:3,colour:0,drum:0},
+  {name:"Beneath the Hollow Earth",roots:[31,32,31,37,34,32,30,31],harmony:[0,3,0,3,0,0,2,0],motif:[-5,0,null,1,6,null,-2,0],beat:1.08,meter:5,colour:4,drum:1},
+  {name:"Choir of the Forsaken",roots:[39,36,34,31,39,41,34,39],harmony:[0,1,0,1,0,0,2,0],motif:[7,null,12,10,7,3,null,2],beat:.88,meter:4,colour:3,drum:0},
+  {name:"Blood on the Altar",roots:[42,42,38,40,35,37,41,42],harmony:[0,3,1,0,0,0,2,0],motif:[0,3,7,6,3,1,0,-2],beat:.62,meter:6,colour:2,drum:3},
+  {name:"Bell of Mourning",roots:[37,33,40,35,37,42,32,37],harmony:[0,1,0,2,0,0,3,0],motif:[12,null,null,7,3,null,8,7],beat:1.18,meter:4,colour:1,drum:0},
+  {name:"Wolves in the Mist",roots:[40,35,38,36,40,41,39,40],harmony:[0,0,1,1,0,3,2,0],motif:[5,7,0,null,3,0,1,-2],beat:.71,meter:5,colour:0,drum:2},
+  {name:"The Last Ossuary",roots:[32,35,30,27,32,38,31,32],harmony:[0,1,0,0,3,3,2,0],motif:[6,0,-5,null,1,6,3,null],beat:.89,meter:3,colour:4,drum:1},
+  {name:"Night of the Fallen",roots:[38,41,36,34,38,43,37,38],harmony:[0,1,0,1,0,0,2,0],motif:[0,7,10,14,12,10,7,3],beat:.65,meter:4,colour:3,drum:3},
+  {name:"Requiem at the Black Gate",roots:[36,32,39,34,36,41,31,36],harmony:[0,1,1,2,0,0,3,0],motif:[12,10,7,3,2,0,-5,null],beat:1.1,meter:6,colour:1,drum:2}
  ];
+ const titleTheme={name:"Grimborn — A Deathless Lament",roots:[33,33,36,38,34,33,31,33],harmony:[0,0,1,0,1,0,2,0],motif:[12,7,3,null,10,7,2,0],beat:1.16,meter:4,colour:3,drum:0};
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ let instruments={};
  function init(){
   if(ctx)return;
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   try{ctx=new AC();}catch(e){return;}
   master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);
   effects=ctx.createGain();effects.gain.value=.85;
-  // One shared compressor keeps simultaneous impacts intelligible without clipping.
   if(typeof ctx.createDynamicsCompressor==="function"){
-   const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-12;compressor.knee.value=16;
-   compressor.ratio.value=5;compressor.attack.value=.004;compressor.release.value=.13;
+   const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-14;compressor.knee.value=18;
+   compressor.ratio.value=5;compressor.attack.value=.004;compressor.release.value=.15;
    effects.connect(compressor);compressor.connect(master);
   }else effects.connect(master);
   buses=[ctx.createGain(),ctx.createGain()];
-  buses.forEach((b,i)=>{b.gain.value=i===0?0.62:0;b.connect(master);});
+  buses.forEach((b,i)=>{b.gain.value=i===0?MUSIC_GAIN:0;b.connect(master);});
+  if(ctx.createPeriodicWave){
+   // Harmonic profiles deliberately avoid square-wave chip tones.
+   for(const [name,partials] of Object.entries({
+    cello:[0,1,.46,.20,.14,.08,.05,.025],choir:[0,1,.14,.38,.07,.17,.025,.065],
+    organ:[0,1,.06,.22,.025,.055,.01],bell:[0,1,.07,.25,.13,.09,.04,.025,.03],
+    reed:[0,1,.31,.44,.12,.17,.05,.07],skin:[0,1,.45,.27,.12,.07]
+   }))instruments[name]=ctx.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
+  }
+  // Recover the beat clock after iOS interruption/backgrounding, not just resume().
+  if(typeof ctx.addEventListener==="function")ctx.addEventListener("statechange",contextChanged);
  }
- function note(bus,freq,dur,type,level,at,cutoff){
+ function timbre(o,patch){if(instruments[patch]&&o.setPeriodicWave)o.setPeriodicWave(instruments[patch]);else o.type=patch==="cello"||patch==="reed"||patch==="skin"?"triangle":"sine";}
+ function note(bus,midi,dur,patch,level,at,cutoff,attack=.35){
   const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-  o.type=type;o.frequency.setValueAtTime(freq,at);f.type="lowpass";f.frequency.value=cutoff;
-  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(level,at+.55);
-  g.gain.setTargetAtTime(.0001,at+dur*.58,.85);o.connect(f);f.connect(g);g.connect(buses[bus]);
-  o.start(at);o.stop(at+dur);
+  timbre(o,patch);const freq=hz(midi);o.frequency.setValueAtTime(freq,at);
+  if(patch==="cello"||patch==="choir")o.frequency.linearRampToValueAtTime(freq*1.003,at+dur*.65);
+  f.type="lowpass";f.frequency.value=cutoff;f.Q.value=.55;
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(level,at+Math.min(attack,dur*.32));
+  g.gain.setValueAtTime(level*.72,at+dur*.65);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  o.connect(f);f.connect(g);g.connect(buses[bus]);o.start(at);o.stop(at+dur+.01);
+ }
+ function warDrum(bus,at,heavy){
+  const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();timbre(o,"skin");
+  o.frequency.setValueAtTime(heavy?84:132,at);o.frequency.exponentialRampToValueAtTime(heavy?43:67,at+.20);
+  f.type="lowpass";f.frequency.value=heavy?440:780;
+  envelope(g.gain,at,heavy?.105:.055,heavy?.46:.30);
+  o.connect(f);f.connect(g);g.connect(buses[bus]);o.start(at);o.stop(at+.48);
  }
  function hit(){
-  if(!ctx||!enabled||!playing)return;
-  const theme=themes[themeIndex],i=step%8,bar=Math.floor(step/4),root=theme.roots[bar%theme.roots.length],t=ctx.currentTime,b=active;
-  // Driving percussion layer: kick on the downbeat, snare on the backbeat, tight hats between.
-  const kick=ctx.createOscillator(),kg=ctx.createGain();kick.type="sine";kick.frequency.setValueAtTime(112,t);kick.frequency.exponentialRampToValueAtTime(43,t+.13);kg.gain.setValueAtTime(.0001,t);kg.gain.exponentialRampToValueAtTime(.105,t+.008);kg.gain.exponentialRampToValueAtTime(.0001,t+.19);kick.connect(kg);kg.connect(buses[b]);kick.start(t);kick.stop(t+.2);
-  if(i%2===1){const sn=ctx.createOscillator(),sg=ctx.createGain(),sf=ctx.createBiquadFilter();sn.type="triangle";sn.frequency.value=185;sf.type="highpass";sf.frequency.value=850;sg.gain.setValueAtTime(.0001,t);sg.gain.exponentialRampToValueAtTime(.035,t+.008);sg.gain.exponentialRampToValueAtTime(.0001,t+.11);sn.connect(sf);sf.connect(sg);sg.connect(buses[b]);sn.start(t);sn.stop(t+.12);}
-  if(i%2===0){const hat=ctx.createOscillator(),hg=ctx.createGain(),hf=ctx.createBiquadFilter();hat.type="square";hat.frequency.value=7600;hf.type="highpass";hf.frequency.value=6200;hg.gain.setValueAtTime(.0001,t);hg.gain.exponentialRampToValueAtTime(.009,t+.003);hg.gain.exponentialRampToValueAtTime(.0001,t+.045);hat.connect(hf);hf.connect(hg);hg.connect(buses[b]);hat.start(t);hat.stop(t+.05);}
-  const degree=theme.motif[i],tone=theme.scale[degree%theme.scale.length];
-  // Six arrangements with deliberately different rhythm, register and harmonic density.
-  if(theme.colour===0){
-   // Ashen Keep: slow, solemn organ-like chords.
-   note(b,root*.5,4.8,"sine",.075,t,260);
-   if(i%2===0){note(b,root,3.8,"triangle",.034,t+.12,520);note(b,root*1.5,3.4,"sine",.025,t+.18,900);}
-   if(i===0||i===4)note(b,root*2,4.2,"triangle",.021,t+.42,1450);
-   if(i===6)note(b,root*tone,2.4,"sine",.018,t+.25,1100);
-  }else if(theme.colour===1){
-   // Sunken Cathedral: bright, sparse bell-like arpeggios over a soft drone.
-   note(b,root*.5,4.2,"sine",.044,t,330);
-   note(b,root*tone*2,2.1,"sine",.043,t+.08,3000);
-   if(i%2===1)note(b,root*3*theme.scale[(degree+2)%8],1.7,"triangle",.027,t+.28,3600);
-   if(i===0||i===3||i===6)note(b,root*4,2.8,"sine",.022,t+.5,4200);
-  }else if(theme.colour===2){
-   // The Hollow March: driving, clipped low pulses and a hard rhythmic accent.
-   note(b,root*.5,1.05,"sawtooth",.064,t,210);
-   if(i%2===0)note(b,root,0.8,"square",.032,t+.06,620);
-   if(i%4===0)note(b,root*2,1.0,"square",.026,t+.18,1150);
-   if(i===2||i===6)note(b,root*1.5,1.1,"sawtooth",.022,t+.12,850);
-   note(b,root*tone,1.25,"triangle",.018,t+.35,1300);
-  }else if(theme.colour===3){
-   // Forgotten Throne: wide sustained cinematic pads and a slow high counterline.
-   note(b,root*.5,6.2,"sawtooth",.036,t,520);
-   note(b,root*.75,5.6,"triangle",.032,t+.15,780);
-   if(i===0||i===4)note(b,root*1.5,5.0,"sine",.028,t+.3,1250);
-   if(i%2===0)note(b,root*tone*2,3.2,"triangle",.021,t+.55,2200);
-  }else if(theme.colour===4){
-   // The Black Reliquary: sub-bass dread, irregular knocks and dissonant upper notes.
-   note(b,root*.25,3.4,"sawtooth",.085,t,150);
-   if(i===0||i===3||i===7)note(b,root*.5,1.15,"square",.038,t+.08,260);
-   if(i===2||i===6)note(b,root*1.42,2.2,"sawtooth",.025,t+.22,700);
-   if(i===4)note(b,root*2.1,1.6,"triangle",.021,t+.1,1250);
-  }else{
-   // Crown of Cinders: quicker, rising arpeggio with bright metallic upper voices.
-   note(b,root*.5,2.4,"triangle",.042,t,420);
-   note(b,root*tone*2,1.45,"sawtooth",.031,t+.04,2100);
-   note(b,root*theme.scale[(degree+2)%8]*3,1.25,"triangle",.028,t+.24,3400);
-   if(i%2===0)note(b,root*4,1.15,"sine",.023,t+.42,4200);
-   if(i===7)note(b,root,2.2,"sawtooth",.026,t+.1,850);
+  if(!ctx||!enabled||!playing||(ctx.state&&ctx.state!=="running"))return;
+  const menu=mode==="menu",q=menu?titleTheme:themes[themeIndex],i=step%q.meter,bar=Math.floor(step/q.meter),section=menu?Math.floor(bar/8)%4:Math.min(3,Math.floor((runClock%TRACK_SECONDS)/30));
+  const root=q.roots[bar%8],kind=q.harmony[bar%8],third=kind===1?4:kind===2?5:3,fifth=kind===3?6:7,t=ctx.currentTime,b=active,beat=q.beat;
+  const layers=[["cello","reed"],["organ","bell"],["cello","reed"],["choir","cello"],["reed","organ"]][q.colour];
+  const down=i===0;
+  // Four sections progressively add counter-melody, rhythmic pressure, then a sparse cadence.
+  if(down){
+   note(b,root-12,beat*q.meter+1,"organ",.053,t,300,.4);
+   note(b,root,beat*q.meter+1,layers[0],.042,t+.03,790,.48);
+   note(b,root+third,beat*q.meter+.6,layers[0],.032,t+.09,1100,.55);
+   if(q.colour!==4||section>0)note(b,root+fifth,beat*q.meter+.4,q.colour===3?"choir":"cello",.029,t+.12,950,.6);
   }
-  if(mode==="boss"){
-   note(b,root*.25,1.9,"sawtooth",.07,t,190);
-   if(i%2===0)note(b,root*1.5,1.5,"square",.035,t+.12,900);
-   if(i%4===0)note(b,root*2,2.0,"triangle",.028,t+.28,1500);
+  const pos=(step+(section===2?2:0))%q.motif.length,interval=q.motif[pos];
+  if(interval!==null&&(section!==3||i%2===0)){
+   const octave=q.colour===1?12:0,lead=layers[1];
+   note(b,root+interval+octave,beat*(q.colour===1?1.9:1.35),lead,.037,t+.045,q.colour===1?1900:1300,lead==="bell"?.035:.22);
+  }
+  if(section>=1&&section<3&&(i===1||i===q.meter-1)){
+   note(b,root+12+(i===1?fifth:third),beat*2.15,"choir",.024,t+.16,1500,.4);
+  }
+  if(!menu){
+   const drum=q.drum+(mode==="boss"?1:0);
+   if(drum&&(down||(drum>=2&&i===q.meter-2)||(drum>=3&&section!==0&&i===1)))warDrum(b,t,down);
+   if(mode==="boss"&&i===1)note(b,root-5,beat*2.4,"reed",.052,t,530,.27);
   }
   step++;
  }
- // The music is unchanged; effects are short, procedural cues on a dedicated bus.
+ // Distinct material effects use a dedicated bus; no music-derived voices overlap combat cues.
  // No sound path uses gameplay Math.random() or allocates a noise PCM buffer per hit.
  const impact={
+  raven:{a:497,b:84,w:"triangle",level:.20,dur:.15,filter:2300,n:.18,nf:1620},
+  graveChain:{a:1370,b:310,w:"triangle",level:.24,dur:.24,filter:2900,n:.20,nf:2170},
+  funeralLantern:{a:96,b:41,w:"sawtooth",level:.21,dur:.30,filter:760,n:.20,nf:580},
+  ashasArc:{a:495,b:157,w:"sine",level:.20,dur:.23,filter:2800,n:.11,nf:1240},
+  leinadWeb:{a:332,b:66,w:"triangle",level:.18,dur:.19,filter:1150,n:.19,nf:930},
+  leinadClaw:{a:860,b:83,w:"triangle",level:.23,dur:.14,filter:3200,n:.24,nf:2450},
+  chapaEcho:{a:112,b:37,w:"triangle",level:.19,dur:.22,filter:680,n:.17,nf:420},
+  ashasStorm:{a:700,b:86,w:"sawtooth",level:.20,dur:.28,filter:1600,n:.14,nf:900},
+  leinadPounce:{a:385,b:46,w:"square",level:.25,dur:.24,filter:1250,n:.18,nf:1510},
+  chapaRoar:{a:74,b:30,w:"triangle",level:.25,dur:.32,filter:450,n:.2,nf:370},
+  hex:{a:940,b:95,w:"sawtooth",level:.12,dur:.22,filter:1800,n:.08,nf:1300},
   normal:{a:520,b:115,w:"triangle",level:.20,dur:.13,filter:2100,n:.11,nf:1900},
   melee:{a:260,b:62,w:"triangle",level:.23,dur:.14,filter:1300,n:.16,nf:2150},
   magic:{a:830,b:165,w:"triangle",level:.20,dur:.24,filter:2700,n:.11,nf:1600},
@@ -116,6 +135,12 @@ const soundtrack = (() => {
  };
  // A cast is a different sound from a hit; these signatures belong to each weapon.
  const cast={
+  raven:[220,81,"sawtooth",.14,.20,970,.11,950],
+  graveChain:[1570,390,"triangle",.13,.19,3400,.13,2500],
+  funeralLantern:[110,58,"sawtooth",.12,.25,660,.17,700],
+  ashasArc:[275,788,"sine",.14,.20,2100,.07,1450],
+  leinadWeb:[215,435,"square",.10,.19,920,.15,1140], // tensioning silk and abrupt release
+  leinadClaw:[430,102,"square",.13,.16,2200,.15,2780],
   melee:[185,70,"triangle",.16,.16,980,.18,2200],       // heavy axe and displaced air
   magic:[190,710,"sine",.16,.22,1800,.035,900],        // rising violet spell
   arrow:[760,290,"triangle",.14,.095,2100,.055,3600],  // plucked bowstring and hiss
@@ -137,6 +162,7 @@ const soundtrack = (() => {
   voidBeam:[175,990,"sawtooth",.17,.23,3100,.15,4300] // rising void laser
  };
  const extraEvolution={
+  raven:[180,45,"sawtooth",.18,.27,970],graveChain:[2090,490,"triangle",.19,.25,3400],funeralLantern:[55,29,"sawtooth",.22,.34,480],
   spear:[2580,920,"triangle",.14,.18,6900],poison:[140,42,"sine",.18,.27,580],ice:[3350,1420,"sine",.16,.24,7200],gust:[250,45,"triangle",.18,.28,780],dragon:[110,310,"sawtooth",.17,.24,1350],
   chakram:[2850,620,"sine",.13,.23,7100],runeMine:[740,196,"square",.15,.24,2300],hammer:[72,28,"sawtooth",.21,.38,440],vortex:[620,38,"triangle",.18,.34,1350],boneShield:[1580,410,"triangle",.16,.22,4600],voidBeam:[320,2450,"square",.16,.22,6200]
  };
@@ -190,9 +216,15 @@ const soundtrack = (() => {
   [130,48,"triangle",.10,.08,570,.09,770], // barbarian: heavy boots
   [230,98,"sine",.045,.085,750,.07,1700], // necromancer: robe and soft leather
   [410,155,"triangle",.055,.055,1700,.065,2900], // ranger: quick, crisp tread
-  [570,280,"sine",.045,.105,1850,.075,1120] // Morbius: cloak flutter
+  [570,280,"sine",.045,.105,1850,.075,1120], // Morbius: cloak flutter
+  [170,62,"triangle",.085,.06,800,.12,1200],
+  [90,33,"square",.075,.12,420,.10,900],
+  [410,220,"sine",.04,.105,1400,.04,1800],
+  [185,90,"sine",.06,.12,760,.09,1150], // Ashas: robe, leather
+  [680,112,"triangle",.047,.048,1800,.08,2500], // Leinad: four hard feet
+  [146,65,"triangle",.09,.085,690,.095,910] // Chapaevsk: unarmoured boots
  ];
- const stride=[23,33,25,30],heroWalkFPS=[9,7,11,8];
+ const stride=[23,33,25,30,21,34,27,30,17,25],heroWalkFPS=[9,7,11,8,12,7,8,8,13,9];
  const stepEnemy=[
   [320,120,"triangle",.05,.065,1900,.055,2600],
   [470,225,"sine",.04,.12,1250,.05,940],
@@ -203,10 +235,97 @@ const soundtrack = (() => {
   [320,500,"sine",.035,.13,1550,.045,1300],
   [95,42,"sine",.08,.13,420,.07,920]
  ];
+ // The deep cavern bestiary has its own material palette, not aliases of surface mobs.
+ // Columns: low voice, locomotion, warning, attack, confirmed hit, death.
+ const caveSounds=[
+  [ // stone thrower: grinding stone, gravel tread, winding rumble, rock release, crush, rubble
+   [57,88,"sawtooth",.13,.37,460,.13,540],[78,36,"triangle",.09,.12,380,.1,1050],
+   [45,135,"triangle",.16,.33,570,.09,750],[148,48,"square",.16,.24,820,.20,940],
+   [52,22,"triangle",.25,.25,290,.24,1100],[105,23,"sawtooth",.23,.37,530,.27,1650]],
+  [ // gargoyle: rasping call, leather wings, screech, dive, talons, broken wings
+   [710,205,"square",.075,.28,1750,.10,1850],[165,70,"sine",.05,.17,850,.15,820],
+   [360,1640,"triangle",.13,.32,3000,.085,2700],[1710,210,"sawtooth",.12,.22,3000,.16,2200],
+   [1260,104,"triangle",.18,.19,3400,.19,3400],[890,55,"square",.14,.36,1650,.18,2200]],
+  [ // spider: mandible ticks, scuttle, silk tension, sticky web, whip, chitin collapse
+   [1820,490,"triangle",.065,.085,4200,.11,4100],[1980,620,"square",.035,.04,3000,.065,4600],
+   [450,2000,"sine",.09,.26,4300,.06,3000],[2460,480,"sine",.13,.15,4500,.13,1850],
+   [550,132,"square",.16,.16,1650,.20,2100],[2550,190,"triangle",.16,.13,5400,.21,3900]],
+  [ // blind hunter: echolocation, dragging pad, sonar lock, rushing howl, bite, last call
+   [1280,920,"sine",.09,.12,2100,.035,900],[210,45,"triangle",.065,.13,650,.11,620],
+   [1100,2150,"sine",.14,.10,3800,.025,2450],[265,74,"sawtooth",.19,.28,1150,.14,790],
+   [385,51,"square",.19,.24,920,.19,670],[690,37,"triangle",.19,.38,1150,.14,800]],
+  [ // crystal guardian: singing facets, glass clicks, resonant charge, beam, fracture, shatter
+   [880,1320,"sine",.083,.34,4100,.045,3600],[3250,1100,"sine",.04,.10,5500,.045,4300],
+   [630,1890,"sine",.17,.38,4800,.055,3600],[415,2300,"square",.16,.30,4200,.08,4500],
+   [1940,530,"triangle",.19,.21,4900,.11,5700],[3800,760,"sine",.18,.31,7100,.19,5700]],
+  [ // fungus: wet bubbling breath, squelch, expanding sac, puff, spore burn, deflation
+   [94,165,"sine",.11,.29,430,.13,680],[92,47,"sine",.075,.12,520,.12,1300],
+   [72,245,"sine",.14,.35,730,.10,620],[185,42,"triangle",.15,.28,880,.21,1200],
+   [185,83,"sine",.18,.22,490,.22,900],[165,25,"sine",.17,.43,380,.23,850]]
+ ];
+ function caveCue(now,id,part,gain,priority){
+  const n=id-13,profile=caveSounds[n][part];
+  signature(now,profile,gain,1,priority);
+  if(part===1){ // movement: second flap, tick, or droplet, never a new sound loop
+   if(n===1)hiss(now+.085,.08*gain,1150,.085,"bandpass",priority);
+   else if(n===2)sweep(now+.045,1720,510,"triangle",.045*gain,.04,4200,priority);
+   else if(n===5)sweep(now+.065,145,65,"sine",.06*gain,.065,520,priority);
+   return;
+  }
+  if(part===0&&n===3)sweep(now+.12,1500,1100,"sine",.06*gain,.08,3000,priority);
+  if(part===2){
+   if(n===3)sweep(now+.14,2160,2420,"sine",.10*gain,.09,4200,priority);
+   else if(n===4)sweep(now+.10,945,2835,"sine",.07*gain,.25,6100,priority);
+   return;
+  }
+  if(part<3)return;
+  // Character-specific material accents after the cast, landed blow, or death.
+  const death=part===5,impact=part===4;
+  if(n===0){hiss(now+.10,.16*gain,death?2100:730,.14,"bandpass",priority);if(death)sweep(now+.22,65,21,"triangle",.16*gain,.20,350,priority);}
+  else if(n===1){hiss(now+.06,.14*gain,death?1700:2500,.16,"highpass",priority);if(death)sweep(now+.18,460,74,"triangle",.09*gain,.18,1200,priority);}
+  else if(n===2){sweep(now+.065,death?1940:impact?710:990,death?510:280,"square",.10*gain,.075,3200,priority);if(death)sweep(now+.145,1020,220,"triangle",.08*gain,.08,3200,priority);}
+  else if(n===3){sweep(now+.075,death?1360:impact?185:220,death?120:43,"sawtooth",.10*gain,.19,1500,priority);}
+  else if(n===4){sweep(now+.075,death?5240:impact?2870:1060,death?1250:impact?720:3180,"sine",.12*gain,.23,7300,priority);if(death)sweep(now+.19,2650,860,"triangle",.08*gain,.22,5500,priority);}
+  else{hiss(now+.10,.16*gain,death?530:1100,.22,"lowpass",priority);sweep(now+.085,death?102:impact?68:150,35,"sine",.08*gain,.14,540,priority);}
+ }
+ // The fungal shaman's sounds follow the ritual: low minor chant, dry staff
+ // strike on release, then a clearly separate rising healing resonance at the ally.
+ // All sounds are one-shots, so an interrupted ritual never leaves a loop playing.
+ const healerSounds=[
+  [196,147,"triangle",.12,.36,580,.09,750], // throaty antiphonal chant
+  [330,85,"triangle",.07,.10,1150,.075,1600], // staff tap, soft robe
+  [147,175,"sine",.14,.72,1000,.065,550], // preparing magic
+  [417,123,"triangle",.17,.23,1550,.10,1800], // completed wand strike
+  [262,392,"sine",.17,.42,2600,.055,1000], // restoring flesh, successful heal
+  [247,36,"sawtooth",.18,.44,510,.17,850] // breath falls away into mycelium
+ ];
+ function healerCue(now,part,gain,priority){
+  signature(now,healerSounds[part],gain,1,priority);
+  if(part===0)sweep(now+.14,294,220,"sine",.07*gain,.29,950,priority);
+  else if(part===1)sweep(now+.055,125,75,"sine",.045*gain,.09,470,priority);
+  else if(part===2){
+   sweep(now+.18,220,294,"triangle",.075*gain,.48,1450,priority);
+   sweep(now+.56,349,440,"sine",.10*gain,.31,2500,priority);
+  }else if(part===3)sweep(now+.065,740,196,"triangle",.09*gain,.15,1950,priority);
+  else if(part===4){
+   sweep(now+.09,392,523,"sine",.12*gain,.33,3700,priority);
+   sweep(now+.20,523,659,"sine",.085*gain,.25,4100,priority);
+  }else if(part===5){
+   sweep(now+.09,311,55,"triangle",.10*gain,.32,1150,priority);
+   hiss(now+.19,.14*gain,520,.23,"lowpass",priority);
+  }
+ }
+ function confirmedHeal(payload){
+  const source=payload?.source,target=payload?.target;
+  if(source?.type!==20||!Number.isFinite(payload.amount)||payload.amount<=0||!target)return;
+  const gain=sceneGain(target);if(gain<.08)return;
+  const now=beginCue("healer:heal",.20,2);
+  if(now!==null)healerCue(now,4,gain,2);
+ }
  const voiceEnds=[], cueTimes=new Map();
  let cueWindowStart=-1000,cueCount=0,noiseCursor=0;
  let lastX=null,lastY=null,stepTravel=0,lastStepBeat=null,stepClock=0,ambientTick=0,enemyVoiceCD=0,cueSpecies=0;
- const nearby=new Array(8),nearDistance=new Float64Array(8),nearMoving=new Uint8Array(8);
+ const nearby=new Array(41),nearDistance=new Float64Array(41),nearMoving=new Uint8Array(41);
  let enemyPositions=new WeakMap();
  function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
@@ -229,25 +348,102 @@ const soundtrack = (() => {
   g.setValueAtTime(.0001,at);g.exponentialRampToValueAtTime(Math.max(.0002,level),at+Math.min(.008,dur*.22));
   g.exponentialRampToValueAtTime(.0001,at+dur);
  }
- function sweep(at,a,b,w,level,dur,filter,priority=false){
-  if(level<=0||!reserveVoice(at+dur+.016,priority))return;
-  const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-  o.type=w;o.frequency.setValueAtTime(Math.max(28,a),at);o.frequency.exponentialRampToValueAtTime(Math.max(28,b),at+dur);
-  f.type="lowpass";f.frequency.setValueAtTime(filter,at);envelope(g.gain,at,level,dur);
-  o.connect(f);f.connect(g);g.connect(effects);o.start(at);o.stop(at+dur+.016);
- }
+ // The combat Foley atlas is synthesized once, not streamed from oscillator
+ // glissandos. Each material uses a different damped inharmonic resonance and
+ // noise envelope. One mono PCM buffer; no allocations/synthesis per hit.
+ const FOLEY_SLOT=.88,FOLEY_BASE=.64;
+ const foleyMaterials=[
+  // name       modal frequencies (Hz)         decay  noise  drive  attack
+  ["mass",      [49,81,138],                    .044, .72, .62,.002],
+  ["stone",     [103,207,371,639],               .061, .85, .44,.002],
+  ["steel",     [243,611,1037,1741],             .110, .59, .66,.001],
+  ["bone",      [187,429,813],                   .040, .89, .48,.001],
+  ["leather",   [70,159,286],                    .050, .82, .42,.005],
+  ["cloth",     [86,191],                        .065, .94, .18,.018],
+  ["wet",       [62,121,247],                    .065, .76, .50,.004],
+  ["glass",     [389,769,1307,2077],             .092, .76, .49,.001],
+  ["fire",      [39,73,137],                     .095, .93, .26,.010],
+  ["thunder",   [38,67,113,193],                 .120, .82, .55,.002],
+  ["wind",      [57,139,223],                    .120, .96, .18,.026],
+  ["arcane",    [62,93,147,213],                 .165, .62, .43,.025],
+  ["growl",     [70,111,179,311],                .100, .70, .52,.015],
+  ["silk",      [125,287,493],                   .044, .91, .30,.007]
+ ];
+ const materialIndex=Object.fromEntries(foleyMaterials.map((m,i)=>[m[0],i]));
+ const weaponFoley={
+  raven:"bone",graveChain:"steel",funeralLantern:"fire",
+  normal:"mass",melee:"steel",magic:"arcane",arrow:"bone",bat:"cloth",fire:"fire",
+  spear:"steel",poison:"wet",ice:"glass",gust:"wind",dragon:"growl",lightning:"thunder",
+  blades:"steel",multishot:"bone",chakram:"steel",runeMine:"stone",hammer:"mass",
+  vortex:"wind",boneShield:"bone",voidBeam:"arcane",dawnWard:"stone",morbius:"wet",hex:"arcane",
+  ashasArc:"arcane",ashasStorm:"thunder",leinadClaw:"bone",leinadPounce:"mass",
+  leinadWeb:"silk",chapaEcho:"mass",chapaRoar:"thunder"
+ };
  function getNoiseBuffer(){
   if(noiseBuffer)return noiseBuffer;
-  const rate=ctx.sampleRate||44100,n=Math.ceil(rate*.62);
+  const rate=Math.min(22050,ctx.sampleRate||44100),n=Math.ceil(rate*(FOLEY_BASE+FOLEY_SLOT*foleyMaterials.length));
   noiseBuffer=ctx.createBuffer(1,n,rate);const data=noiseBuffer.getChannelData(0);
-  let seed=0x9e3779b9;for(let i=0;i<n;i++){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;data[i]=((seed>>>0)/4294967296)*2-1;}
+  let seed=0x9e3779b9;const noise=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return ((seed>>>0)/4294967296)*2-1;};
+  for(let i=0;i<Math.floor(rate*FOLEY_BASE);i++)data[i]=noise();
+  for(let k=0;k<foleyMaterials.length;k++){
+   const [name,modes,decay,noiseMix,drive,attack]=foleyMaterials[k];
+   const start=Math.floor(rate*(FOLEY_BASE+k*FOLEY_SLOT)),end=Math.min(n,start+Math.floor(rate*FOLEY_SLOT));
+   // Damped fixed-frequency resonators (no sliding notes) evaluated recursively.
+   const coefficients=modes.map(f=>2*Math.cos(2*Math.PI*f/rate)*Math.exp(-1/(rate*decay)));
+   const modalWeights=modes.map((f,m)=>Math.sin(2*Math.PI*f/rate)/(m+1));
+   const r2=Math.exp(-2/(rate*decay)),prev=modes.map(()=>1),prior=modes.map(()=>0);
+   let slow=0,fast=0,wet=0,peak=.001;
+   for(let p=start;p<end;p++){
+    const t=(p-start)/rate,w=noise();slow+=.022*(w-slow);fast+=.23*(w-fast);
+    let modal=0;
+    for(let m=0;m<modes.length;m++){
+     const next=coefficients[m]*prev[m]-r2*prior[m];prior[m]=prev[m];prev[m]=next;
+     modal+=next*modalWeights[m];
+    }
+    const a=1-Math.exp(-t/attack),tail=Math.exp(-t/(decay*1.6));
+    let texture=name==="mass"||name==="thunder"||name==="wet"?slow*3.2+fast*.4:
+       name==="cloth"||name==="wind"||name==="arcane"?fast*.65+slow*1.7:
+       name==="fire"?fast*1.8+w*.32:fast*.88+(w-fast)*.64;
+    if(name==="wet"){wet+=.035*(w-wet);texture+=wet*1.9*Math.exp(-t/.09);}
+    if(name==="bone"||name==="stone"||name==="silk")texture*=1+Math.exp(-Math.pow((t-.026)/.010,2))*.75;
+    if(name==="steel"||name==="glass")texture*=.65+.35*Math.exp(-t/.02);
+    const v=(modal*drive+texture*noiseMix*tail)*a*Math.min(1,(end-p)/(rate*.025));
+    data[p]=v;peak=Math.max(peak,Math.abs(v));
+   }
+   for(let p=start;p<end;p++)data[p]=data[p]*.83/peak;
+  }
   return noiseBuffer;
+ }
+ function foley(at,material,level,dur,filter,identity=1,priority=false){
+  if(level<=0)return;const length=Math.min(FOLEY_SLOT-.025,Math.max(.038,dur));
+  if(!reserveVoice(at+length+.016,priority))return;
+  const src=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+  src.buffer=getNoiseBuffer();
+  const id=materialIndex[material]??0,rate=.86+Math.abs(identity%1)*.28;
+  if(src.playbackRate)src.playbackRate.value=rate;
+  f.type="lowpass";f.frequency.value=Math.min(3900,Math.max(260,filter));f.Q.value=.55;
+  // Preserve the recorded-like transient; fade only the end of short crops.
+  g.gain.setValueAtTime(Math.max(.0002,level*.93),at);
+  g.gain.setValueAtTime(Math.max(.0002,level*.75),at+length*.58);
+  g.gain.exponentialRampToValueAtTime(.0001,at+length);
+  src.connect(f);f.connect(g);g.connect(effects);
+  const offset=FOLEY_BASE+FOLEY_SLOT*id+.002;
+  src.start(at,offset,Math.min(length*rate,FOLEY_SLOT-.012));src.stop(at+length+.012);
+ }
+ function sweep(at,a,b,w,level,dur,filter,priority=false){
+  // Compatibility with authored cue timing: these parameters now select Foley
+  // material, stable playback texture and bandwidth, never a laser-like pitch glide.
+  const material=w==="square"?(a>550?"bone":a<190?"stone":"leather"):
+    w==="sawtooth"?(a<160?"growl":a>650?"steel":"fire"):
+    w==="triangle"?(a<185?"mass":a>1000?"steel":"bone"):
+    a>1500?"glass":a<190?"wet":a>450?"arcane":"wind";
+  foley(at,material,level,dur,filter*.64,(a*13+b*7)/997,priority);
  }
  function hiss(at,level,filter,dur,band="bandpass",priority=false){
   if(level<=0||!reserveVoice(at+dur+.016,priority))return;
   const buffer=getNoiseBuffer(),src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-  src.buffer=buffer;f.type=band;f.frequency.setValueAtTime(filter,at);f.Q.value=1.05;
-  envelope(g.gain,at,level,dur);src.connect(f);f.connect(g);g.connect(effects);
+  src.buffer=buffer;f.type=band;f.frequency.setValueAtTime(Math.max(190,filter*.78),at);f.Q.value=.82;
+  envelope(g.gain,at,level*1.12,dur);src.connect(f);f.connect(g);g.connect(effects);
   // Start at varying points of the same prebuilt PCM so hits don't sound cloned.
   const offset=(noiseCursor++%9)*.018;
   src.start(at,offset);src.stop(at+dur+.012);
@@ -257,13 +453,47 @@ const soundtrack = (() => {
   sweep(at,a*pitch,b*pitch,w,level*gain,dur,filter,priority);
   if(n)hiss(at+.003,n*gain,nf,Math.min(.21,dur*.82),"bandpass",priority);
  }
+ // A fictional human shout: a voiced reed source through parallel vowel formants.
+ // No voice sample, no imitation of any real person. Repeated attenuated sources
+ // model a stone-room echo; reserve each repeat against the shared mobile voice budget.
+ function shoutVoice(at,base,gain,dur,priority){
+  if(!reserveVoice(at+dur+.02,priority))return;
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type="sawtooth";
+  const f=base;
+  o.frequency.setValueAtTime(f*.91,at);
+  o.frequency.exponentialRampToValueAtTime(f*1.22,at+dur*.18);
+  o.frequency.exponentialRampToValueAtTime(f,at+dur*.49);
+  o.frequency.exponentialRampToValueAtTime(f*.64,at+dur);
+  for(const [center,q,level] of [[750,3.8,.85],[1180,5,.54],[2350,8,.22]]){
+   const resonator=ctx.createBiquadFilter(),mix=ctx.createGain();resonator.type="bandpass";resonator.frequency.value=center;resonator.Q.value=q;
+   mix.gain.value=level;o.connect(resonator);resonator.connect(mix);mix.connect(g);
+  }
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(gain,at+dur*.13);
+  g.gain.exponentialRampToValueAtTime(gain*.72,at+dur*.44);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  g.connect(effects);o.start(at);o.stop(at+dur+.016);
+ }
+ function echoShout(now,ultimate=false){
+  const base=ultimate?116:154,dur=ultimate?.58:.34;
+  shoutVoice(now,base,ultimate?.26:.20,dur,true);
+  hiss(now+.012,.11,950,.15,"bandpass",true);
+  shoutVoice(now+.19,base*.96,.10,dur*.82,true);
+  shoutVoice(now+.37,base*.89,.043,dur*.72,true);
+  if(ultimate)shoutVoice(now+.61,base*.82,.023,.34,true);
+ }
  function playSfx(kind="normal",critical=false,options={}){
   const now=beginCue("impact:"+kind,.068,false);if(now===null)return;
   const q=impact[kind]||impact.normal,boost=(critical?1.12:1)*(options?.evolution?1.08:1);
-  sweep(now,q.a,q.b,q.w,q.level*boost,q.dur,q.filter);
+  foley(now,weaponFoley[kind]||"mass",q.level*boost,q.dur,q.filter*.75,(q.a*13+q.b*7)/997);
   hiss(now+.002,q.n*boost,q.nf,Math.min(.15,q.dur*.65));
   // Secondary texture supplies the unmistakable material/elemental accent.
-  if(kind==="poison"){sweep(now+.075,760,230,"sine",.13*boost,.11,1250);}
+  if(kind==="raven"){foley(now+.035,"cloth",.09*boost,.13,1500,.21);hiss(now+.07,.11*boost,1250,.09,"bandpass");}
+  else if(kind==="graveChain"){foley(now+.055,"steel",.14*boost,.14,2200,.68);foley(now+.115,"steel",.08*boost,.13,1750,.19);}
+  else if(kind==="funeralLantern"){foley(now+.065,"wet",.10*boost,.16,770,.85);hiss(now+.12,.10*boost,420,.15,"lowpass");}
+  else if(kind==="ashasArc")sweep(now+.046,710,195,"sine",.10*boost,.16,1600);
+  else if(kind==="leinadClaw")hiss(now+.042,.13*boost,1760,.09,"bandpass");
+  else if(kind==="leinadWeb"){hiss(now+.038,.17*boost,620,.13,"lowpass");sweep(now+.066,126,56,"sine",.08*boost,.15,480);}
+  else if(kind==="chapaEcho"||kind==="chapaRoar")sweep(now+.05,96,29,"sine",.14*boost,.18,380);
+  else if(kind==="poison"){sweep(now+.075,760,230,"sine",.13*boost,.11,1250);}
   else if(kind==="ice"){sweep(now+.025,2850,720,"sine",.16*boost,.16,7600);}
   else if(kind==="lightning"){sweep(now+.022,3100,190,"sawtooth",.16*boost,.12,6800);}
   else if(kind==="magic"){sweep(now+.045,520,1040,"sine",.09*boost,.16,3400);}
@@ -291,10 +521,18 @@ const soundtrack = (() => {
   }
  }
  function playCast(payload={}){
-  const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat"}[payload.hero]||"magic");
+  const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat",7:"ashasArc",8:"leinadClaw",9:"chapaEcho"}[payload.hero]||"magic");
   const now=beginCue("cast:"+kind,.085,true);if(now===null)return;
   const evolved=!!payload.evolution;
-  signature(now,cast[kind]||cast.magic,evolved?1.12:1,1,true);
+  if(kind==="chapaEcho"||kind==="chapaRoar"){echoShout(now,kind==="chapaRoar");return;}
+  signature(now,cast[kind]||cast.magic,evolved?1.12:1,kind==="melee"&&payload.hero===4?1.3:kind==="melee"&&payload.hero===5?.72:kind==="hex"?.82:1,true);
+  if(kind==="raven"){foley(now+.030,"cloth",.14,.14,1400,.42,true);foley(now+.13,"growl",.10,.14,1300,.75,true);}
+  else if(kind==="graveChain"){foley(now+.05,"steel",.14,.14,2200,.72,true);foley(now+.105,"steel",.09,.12,1950,.31,true);}
+  else if(kind==="funeralLantern"){foley(now+.08,"fire",.14,.22,720,.26,true);hiss(now+.17,.075,440,.17,"lowpass",true);}
+  else if(kind==="ashasArc")sweep(now+.075,341,940,"triangle",.10,.19,2200,true);
+  else if(kind==="leinadWeb"){hiss(now+.055,.16,1580,.105,"bandpass",true);sweep(now+.068,412,97,"triangle",.09,.12,1180,true);}
+  else if(kind==="leinadClaw"){hiss(now+.035,.12,2200,.10,"highpass",true);sweep(now+.060,166,45,"sawtooth",.08,.12,640,true);}
+  if(kind==="hex")sweep(now+.075,880,190,"triangle",.1,.22,2200,true);
   if(kind==="melee")hiss(now+.035,.09,3800,.06,"highpass",true);
   else if(kind==="magic")sweep(now+.04,330,1320,"sine",.06,.17,2800,true);
   else if(kind==="bat")sweep(now+.075,1440,1840,"sine",.065,.08,4400,true);
@@ -327,7 +565,74 @@ const soundtrack = (() => {
   }
  }
  function sceneGain(e){if(!e||!p)return 0;const dx=e.x-p.x,dy=e.y-p.y,n=dx*dx+dy*dy;return Number.isFinite(n)?Math.max(0,1-Math.sqrt(n)/470):.8;}
- function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&n<8?n:4;}
+ // The five additional biomes each have their own bestiary material palette.
+ // Voice, movement, warning, swing/cast, landed hit, death, optional support.
+ // Each row chooses a primary and secondary material, cadence, and spectral weight.
+ const newMobFoley=[
+  // swamp: drowned, bog stalker, toad, witch
+  [["wet","wet","growl","wet","mass","wet","arcane"],"cloth",.09,780],
+  [["growl","leather","silk","bone","bone","growl","silk"],"wet",.045,1500],
+  [["growl","wet","wet","mass","wet","mass","wet"],"wet",.12,560],
+  [["arcane","cloth","wind","fire","wet","arcane","fire"],"wind",.16,1350],
+  // fortress: legionary, crossbowman, smith, standard bearer
+  [["leather","steel","steel","steel","mass","steel","steel"],"bone",.066,1950],
+  [["cloth","leather","silk","bone","steel","bone","bone"],"steel",.036,2450],
+  [["growl","mass","stone","mass","stone","mass","stone"],"steel",.13,1120],
+  [["leather","steel","cloth","cloth","mass","steel","cloth"],"growl",.105,1320],
+  // cathedral: monk, gargoyle, cantor, censer healer
+  [["arcane","cloth","arcane","leather","mass","cloth","arcane"],"stone",.14,960],
+  [["growl","cloth","stone","steel","stone","stone","stone"],"wind",.085,1780],
+  [["arcane","leather","glass","arcane","arcane","glass","arcane"],"glass",.18,1900],
+  [["wind","cloth","fire","fire","fire","cloth","arcane"],"fire",.17,870],
+  // necropolis: guardian, chariot, scarab, shield priest
+  [["bone","stone","bone","steel","stone","bone","stone"],"steel",.075,1730],
+  [["stone","steel","mass","mass","mass","stone","mass"],"bone",.11,1000],
+  [["silk","bone","silk","bone","bone","silk","silk"],"bone",.027,2850],
+  [["arcane","cloth","stone","arcane","glass","bone","glass"],"stone",.15,1070],
+  // abyss: knight, eye, shadow, herald
+  [["growl","steel","thunder","steel","steel","mass","steel"],"thunder",.10,1420],
+  [["wet","wind","arcane","thunder","arcane","wet","arcane"],"glass",.20,1240],
+  [["wind","cloth","wind","silk","growl","wind","wind"],"cloth",.055,1040],
+  [["growl","mass","arcane","arcane","thunder","growl","thunder"],"fire",.19,820]
+ ];
+ function regionalCue(now,id,part,gain,priority){
+  const n=id-21,q=newMobFoley[n];if(!q)return;
+  const [parts,accent,cadence,filter]=q;
+  const durations=[.27,.09,.31,.18,.17,.34,.29];
+  const levels=[.115,.075,.15,.19,.22,.21,.16];
+  const d=durations[part]+(n%4)*.009;
+  const identity=(n+1)*.139+(part+1)*.083;
+  foley(now,parts[part],levels[part]*gain,d,filter*(part===4?1.18:1),identity,priority);
+  const accentAt=now+cadence*(part===1?.44:part===2?1.32:1);
+  foley(accentAt,accent,levels[part]*gain*(part===1?.45:.60),Math.max(.06,d*.68),filter*.78,identity+.39,priority);
+  // A falling corpse, actual blow and support effect get a short, distinct material tail.
+  if(part===4||part===5||part===6)foley(now+cadence+.06,part===5?"mass":part===6?"arcane":"leather",levels[part]*gain*.54,d*.7,filter*.58,identity+.57,priority);
+ }
+ const regionalGuardians=[
+  ["wet","mass","growl",830,.13], // swamp: submerged giant uprooting from mud
+  ["steel","stone","thunder",1700,.085], // fortress: plated siege weight
+  ["glass","arcane","stone",2200,.19], // cathedral: broken bell and sacred resonance
+  ["bone","stone","mass",1180,.11], // necropolis: ancient stone and bone collapse
+  ["thunder","growl","wind",720,.17] // abyss: deep pressure and void wind
+ ];
+ function regionGuardianCue(now,biome,event,gain,phase=1,pattern=0){
+  const q=regionalGuardians[biome-3];if(!q)return;
+  const [voice,blow,tail,filter,cadence]=q;
+  const part=({spawn:0,phase:1,warn:2,attack:3,death:4,hit:5}[event]??3);
+  const material=[voice,tail,voice,blow,blow,blow][part],id=biome*.17+phase*.13+pattern*.11+part*.19;
+  foley(now,material,.22*gain,.29+part*.016,filter,id,2);
+  foley(now+cadence,part===2?tail:voice,.15*gain,.24,filter*.71,id+.29,2);
+  foley(now+cadence+.12,part===4?"mass":part===2?voice:tail,.14*gain,.26,filter*.62,id+.54,2);
+ }
+ function regionalSupport(payload,event){
+  const source=payload?.source||payload?.enemy,target=payload?.target;
+  if(![24,28,32,36,40].includes(source?.type)||!target)return;
+  if(event==="heal"&&(!Number.isFinite(payload.amount)||payload.amount<=0))return;
+  const gain=sceneGain(target);if(gain<.08)return;
+  const now=beginCue("regional:support:"+source.type,.22,2);
+  if(now!==null)regionalCue(now,source.type,6,gain,2);
+ }
+ function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||(n>=20&&n<=40))?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
  function playDeath(e,id,gain,now){
   // Raise death transients above ambient footsteps, without changing the master volume.
   const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
@@ -360,8 +665,45 @@ const soundtrack = (() => {
  }
  function mobCue(e,event){
   if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08&&!e.big)return;
+  if(e.finalGuardian&&e.guardianMap>=3&&e.guardianMap<=7&&event==="death"){
+   const now=beginCue("regional:guardian:death:"+e.guardianMap,.25,2);if(now!==null)regionGuardianCue(now,e.guardianMap,"death",Math.max(.35,gain),e.phase||1,e.specialType||0);
+   return;
+  }
+  if(id>=21){
+   const warning=event==="attack"&&(/(?:-warn|-warning)$/.test(String(e.attackKind||"")));
+   const part=event==="death"?5:event==="attack"?warning?2:3:0;
+   const priority=part===5||warning?2:part===3;
+   const now=beginCue("regional:"+part+":"+id,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)regionalCue(now,id,part,part===5?Math.min(1,gain+.26):part===0?gain*.62:gain*.94,priority);
+   return;
+  }
+  if(id===20){
+   const part=event==="death"?5:event==="attack"?e.attackKind==="cave-heal-warn"?2:e.attackKind==="cave-heal"?3:-1:0;
+   if(part<0)return;
+   const priority=part===5||part===2?2:part===3;
+   const now=beginCue("healer:"+part,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)healerCue(now,part,part===5?Math.min(1,gain+.26):part===0?gain*.58:gain*.94,priority);
+   return;
+  }
+  if(id>=13){
+   const warning=event==="attack"&&String(e.attackKind||"").endsWith("-warn");
+   const part=event==="death"?5:event==="attack"?warning?2:3:0;
+   const priority=part===5||warning?2:part===3;
+   const now=beginCue("cave:"+part+":"+id,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)caveCue(now,id,part,part===5?Math.min(1,gain+.26):part===0?gain*.58:gain*.94,priority);
+   return;
+  }
   const priority=event==="death"?2:event==="attack";
   const now=beginCue("mob:"+event+":"+id,event==="attack"?.19:event==="death"?.22:1.75,priority);if(now===null)return;
+  if(e.type>=8&&e.type<=12&&(event==="attack"||event==="death")){
+   const dying=event==="death",gain2=gain*(dying?.9:.75);
+   if(e.type===8){sweep(now,dying?108:82,dying?27:51,"triangle",.20*gain2,.27,580,2);hiss(now+.04,.12*gain2,760,.17,"lowpass",2);}
+   else if(e.type===9){sweep(now,dying?590:380,dying?62:850,"sine",.14*gain2,.23,1450,2);hiss(now+.05,.16*gain2,1820,.19,"bandpass",2);}
+   else if(e.type===10){sweep(now,dying?142:190,dying?33:72,"sawtooth",.13*gain2,.28,780,2);hiss(now,.09*gain2,930,.17,"lowpass",2);}
+   else if(e.type===11){sweep(now,dying?920:340,dying?84:1320,"triangle",.12*gain2,.22,2850,2);hiss(now+.06,.13*gain2,2400,.12,"highpass",2);}
+   else{sweep(now,dying?300:180,dying?45:68,"square",.10*gain2,.14,1500,2);sweep(now+.075,94,34,"sine",.16*gain2,.21,500,2);}
+   return;
+  }
   if(event==="attack"){
    if(id===1&&e.attackKind==="pursuit-warning"){sweep(now,270,920,"sine",.12*gain,.25,2300,true);hiss(now+.06,.10*gain,2200,.19,"highpass",true);return;}
    if(id===1&&e.attackKind==="pursuit"){sweep(now,1250,180,"triangle",.16*gain,.25,3000,true);hiss(now,.13*gain,1400,.19,"lowpass",true);return;}
@@ -379,9 +721,18 @@ const soundtrack = (() => {
   else signature(now,speciesVoice[id],gain*.49);
  }
  function bossCue(e,event){
-  if(!e)return;const id=species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
+  if(!e)return;const id=species(e)>=13?4:species(e),phase=Math.max(1,Math.min(3,e.phase||1)),pattern=Number(e.morbiusBoss?e.mPattern:e.specialType)||0;
   const now=beginCue("boss:"+event,event==="warn"?.20:.13,2);if(now===null)return;
   const gain=Math.max(.35,sceneGain(e));
+  if(e.trialJudge){const warn=event==="warn";sweep(now,144+phase*24,warn?810:65,"triangle",.20*gain,.38,1200,2);sweep(now+.11,560,warn?1120:210,"sine",.14*gain,.32,2500,2);hiss(now+.06,.18*gain,900,.20,"bandpass",2);return;}
+  if(e.finalGuardian){
+   const biome=e.guardianMap||0,weight=gain*(.88+phase*.06),warn=event==="warn";
+   if(biome>=3&&biome<=7){regionGuardianCue(now,biome,event,weight,phase,pattern);return;}
+   if(biome===0){sweep(now,72,178,"triangle",.19*weight,.42,750,2);hiss(now+.08,.28*weight,680,.12,"lowpass",2);sweep(now+.18,warn?133:400,warn?560:110,"sine",.12*weight,.23,1200,2);}
+   else if(biome===1){sweep(now,1350,warn?2600:450,"triangle",.13*weight,.30,4200,2);sweep(now+.10,210,65,"sawtooth",.17*weight,.31,900,2);}
+   else{sweep(now,64,warn?250:29,"sawtooth",.24*weight,.43,640,2);hiss(now+.03,.35*weight,1100,.22,"lowpass",2);sweep(now+.16,340,warn?850:75,"triangle",.15*weight,.30,1300,2);}
+   return;
+  }
   if(event==="spawn"||event==="phase"){
    signature(now,speciesVoice[id],gain*1.1,.75+phase*.10,2);
    sweep(now+.12,78+phase*13,174+phase*47,"sawtooth",.12*gain,.29,980,2);
@@ -400,9 +751,19 @@ const soundtrack = (() => {
  const heroPain=[[245,66,"triangle",.18,.17,900,.07,920],[380,102,"sine",.16,.23,1200,.04,1400],[520,185,"triangle",.13,.14,1800,.05,1850],[145,44,"sawtooth",.16,.20,620,.05,710]];
  function confirmedDamage(payload,now,id){
   const source=Number.isInteger(payload?.sourceType)?payload.sourceType:payload?.enemy?.type;
+  // Ranged boss hazards retain their title/source type even without an enemy object.
+  const guardianBiome=payload?.enemy?.finalGuardian?payload.enemy.guardianMap:
+   (payload?.guardianMap??payload?.sourceGuardianMap??({
+    "УТОНУВШИЙ ПАТРИАРХ":3,"ПЕПЕЛЬНЫЙ МАРШАЛ":4,"АРХИЕПИСКОП БЕЗМОЛВИЯ":5,"ЦАРЬ САРКОФАГОВ":6,"ВЛАДЫКА ТРОНА БЕЗДНЫ":7
+   }[payload?.sourceTitle])??(payload?.big&&payload?.kind==="boss-special"?({21:3,25:4,31:5,33:6,38:7})[source]:undefined));
+  if(guardianBiome>=3&&guardianBiome<=7){regionGuardianCue(now,guardianBiome,"hit",1,payload?.enemy?.phase||1,payload?.enemy?.specialType||0);return;}
+  if(source>=21&&source<=40){regionalCue(now,source,4,payload?.big?1.12:1,2);return;}
+  if(source>=13&&source<=18){caveCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
   const kind=payload?.kind,weight=payload?.big?1.12:1;
-  signature(now,inflicted[source],weight,1,2);
+  const q=inflicted[source],material=["bone","wind","growl","steel","stone","bone","glass","wet"][source];
+  foley(now,material,q[3]*weight,q[4],q[5],(q[0]*13+q[1]*7)/997,2);
+  hiss(now+.003,q[6]*weight,q[7],Math.min(.18,q[4]),"bandpass",2);
   if(source===0)sweep(now+.04,590,160,"triangle",.11,.075,2200,2);
   else if(source===1)sweep(now+.05,390,950,"sine",.10,.18,1900,2);
   else if(source===2)hiss(now+.045,.19,570,.17,"lowpass",2);
@@ -418,15 +779,52 @@ const soundtrack = (() => {
  function heroCue(payload,event){
   const id=payload?.hero??hero;
   const now=beginCue("hero:"+event,event==="hurt"?.20:.13,event==="hurt"?2:true);if(now===null)return;
-  if(event==="dash")signature(now,cast.gust,.72,1.1+id*.16,true);
-  else if(event==="hurt")confirmedDamage(payload,now,id);
-  else if(event==="ultimate"){
-   signature(now,[84,220,"sawtooth",.20,.44,1150,.17,930],1,1,true);
-   sweep(now+.10,500,1300,"sine",.11,.30,2850,true);
+  if(event==="dash"){
+   if(id===7){signature(now,cast.ashasArc,.62,.75,true);sweep(now+.11,270,99,"sine",.08,.16,900,true);}
+   else if(id===8){signature(now,stepHero[8],1.2,.72,true);signature(now+.065,stepHero[8],.85,1.15,true);hiss(now+.10,.12,1500,.12,"bandpass",true);}
+   else if(id===9){signature(now,stepHero[9],1.2,1.05,true);hiss(now+.07,.11,650,.17,"lowpass",true);}
+   else signature(now,cast.gust,.72,1.1+id*.16,true);
   }
+  else if(event==="hurt"){
+   confirmedDamage(payload,now,id);
+   // Preserve mob hit provenance, adding a quiet character-specific reaction.
+   if(id===7)sweep(now+.065,315,122,"triangle",.09,.13,1020,2);
+   else if(id===8)hiss(now+.046,.13,1860,.13,"bandpass",2);
+   else if(id===9)shoutVoice(now+.038,107,.11,.21,2);
+  }
+  else if(event==="ultimate"){
+   if(id===7){sweep(now,210,840,"sine",.17,.46,2000,true);sweep(now+.16,325,1010,"triangle",.13,.31,2500,true);hiss(now+.24,.15,1800,.17,"bandpass",true);}
+   else if(id===8){sweep(now,187,45,"sawtooth",.24,.32,720,true);hiss(now+.07,.23,2500,.16,"bandpass",true);sweep(now+.18,530,88,"triangle",.14,.19,1700,true);}
+   else if(id===9)echoShout(now,true);
+   else if(id===0){sweep(now,150,45,"sawtooth",.24,.38,720,true);hiss(now+.06,.26,1220,.18,"lowpass",true);sweep(now+.18,870,190,"triangle",.13,.26,3200,true);}
+   else if(id===1){sweep(now,58,98,"sine",.22,.55,850,true);sweep(now+.09,260,660,"triangle",.13,.5,1900,true);sweep(now+.22,390,780,"sine",.11,.4,2300,true);}
+   else if(id===2){sweep(now,680,1560,"triangle",.13,.18,4300,true);hiss(now+.12,.30,3900,.14,"highpass",true);sweep(now+.20,1480,380,"sine",.10,.25,4000,true);}
+   else if(id===4){sweep(now,200,45,"square",.16,.35,930,true);hiss(now+.06,.22,4000,.12,"highpass",true);}
+   else if(id===5){sweep(now,96,55,"triangle",.21,.43,650,true);sweep(now+.11,650,210,"sine",.10,.4,1800,true);}
+   else if(id===6){sweep(now,320,880,"sine",.15,.42,2800,true);sweep(now+.18,1240,210,"triangle",.12,.46,3200,true);}
+   else{sweep(now,120,40,"sawtooth",.20,.45,870,true);sweep(now+.05,1650,520,"sine",.12,.28,2900,true);hiss(now+.12,.37,1250,.12,"lowpass",true);}
+  }
+ }
+ function ultimateStep(v){
+  const id=v?.hero??0,now=beginCue("ult:step:"+id,.20,true);if(now===null)return;
+  if(id===7){sweep(now,610,142,"sine",.13,.17,1700,true);sweep(now+.075,810,220,"triangle",.082,.16,2000,true);}
+  else if(id===8){sweep(now,204,49,"triangle",.17,.19,770,true);hiss(now+.05,.14,2200,.105,"bandpass",true);}
+  else if(id===9){sweep(now,88,30,"triangle",.20,.23,410,true);hiss(now+.035,.13,560,.18,"lowpass",true);}
+  else if(id===0){hiss(now,.12,1450,.12,"bandpass",true);sweep(now+.015,420,145,"triangle",.10,.13,2100,true);}
+  else if(id===1){sweep(now,410,135,"triangle",.10,.14,1500,true);sweep(now+.04,820,460,"sine",.06,.14,2200,true);}
+  else if(id===2){hiss(now,.11,v.stage==="arrow-hit"?3000:6000,.10,"highpass",true);sweep(now,1250,440,"triangle",.10,.11,3000,true);}
+  else if(id===4){hiss(now,.10,3900,.12,"highpass",true);hiss(now+.075,.10,2600,.10,"highpass",true);}
+  else if(id===5){sweep(now,150,45,"triangle",.16,.20,550,true);sweep(now+.06,900,175,"triangle",.10,.15,2100,true);}
+  else if(id===6){sweep(now,v.stage==="hex-mark"?440:1050,v.stage==="hex-mark"?980:120,"sine",.10,.22,2300,true);}
+  else{sweep(now,1400,430,"sine",.10,.16,2800,true);hiss(now+.02,.13,1100,.065,"lowpass",true);}
  }
  function resetScene(){lastX=lastY=null;stepTravel=0;lastStepBeat=null;stepClock=0;ambientTick=0;enemyVoiceCD=1.1;cueSpecies=0;enemyPositions=new WeakMap();}
  function updateScene(dt){
+  if(playing&&state==="play"&&mode!=="menu"){
+   // Use authoritative gameplay clock (not wall time, so pauses and bosses cannot shift playlist).
+   runClock=typeof time==="number"?Math.max(0,time):runClock+Math.max(0,dt);
+   selectTheme(Math.min(themes.length-1,Math.floor(runClock/TRACK_SECONDS)));
+  }
   if(!allowed()||state!=="play"){lastX=lastY=null;stepTravel=0;lastStepBeat=null;return;}
   stepClock+=dt;
   const visualTime=typeof anim==="number"?anim:stepClock,beat=Math.floor(visualTime*(heroWalkFPS[hero]||9)/3);
@@ -438,7 +836,7 @@ const soundtrack = (() => {
     // Footfalls share the six-frame walk cycle: one for each three-frame stride.
     if(lastStepBeat!==null&&lastStepBeat!==beat&&stepTravel>2){
      const now=beginCue("hero:step",.12,false);
-     if(now!==null){signature(now,stepHero[hero]||stepHero[0],1,(beat%2)?.95:1.05);stepTravel=0;}
+     if(now!==null){signature(now,stepHero[hero]||stepHero[0],1,(beat%2)?.95:1.05);if(hero===8)signature(now+.055,stepHero[8],.65,1.26);stepTravel=0;}
     }
    }else stepTravel=0;
   }
@@ -458,7 +856,7 @@ const soundtrack = (() => {
    const id=(cueSpecies+offset)%nearby.length,e=nearby[id];if(!e)continue;
    cueSpecies=(id+1)%nearby.length;
    const gain=Math.max(.1,1-Math.sqrt(nearDistance[id])/220);
-   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null)signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}
+   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null){if(id>=21)regionalCue(now,id,1,gain*.65,false);else if(id===20)healerCue(now,1,gain*.65,false);else if(id>=13)caveCue(now,id,1,gain*.65,false);else signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}}
    if(enemyVoiceCD<=0){mobCue(e,"voice");enemyVoiceCD=1.6;}
    break;
   }
@@ -467,23 +865,33 @@ const soundtrack = (() => {
  GameEvents.on("player:dash",v=>heroCue(v,"dash"));
  GameEvents.on("player:hurt",v=>heroCue(v,"hurt"));
  GameEvents.on("player:ultimate",v=>heroCue(v,"ultimate"));
+ GameEvents.on("player:ultimate-step",ultimateStep);
+ GameEvents.on("relic:activation",v=>{const now=beginCue("relic:"+v.id,.18,true);if(now===null)return;
+  if(v.id==="ancientHeart"){sweep(now,290,730,"sine",.14,.42,1900,true);}
+  else if(v.id==="fallenSeal"){sweep(now,600,92,"triangle",.16,.22,1800,true);}
+  else{sweep(now,92,42,"sawtooth",.18,.27,900,true);hiss(now+.04,.20,1600,.12,"lowpass",true);}
+ });
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
+ GameEvents.on("enemy:heal",v=>{confirmedHeal(v);regionalSupport(v,"heal");});
+ for(const event of ["buff","shield","debuff","support"])GameEvents.on("enemy:"+event,v=>regionalSupport(v,event));
  for(const event of ["spawn","phase","warn","attack"])GameEvents.on("boss:"+event,e=>bossCue(e,event));
- function schedule(){clearInterval(timer);hit();timer=setInterval(hit,mode==="boss"?1250:themes[themeIndex].pulse);}
- function planTransition(){clearTimeout(transitionTimer);if(!playing||mode==="boss")return;
-  transitionTimer=setTimeout(()=>{if(!playing||mode==="boss")return;crossfadeTheme();},65000);
+ function schedule(){
+  clearInterval(timer);timer=null;
+  if(!ctx||!enabled||!playing||(ctx.state&&ctx.state!=="running"))return;
+  hit();timer=setInterval(hit,Math.round((mode==="menu"?titleTheme:themes[themeIndex]).beat*1000));
  }
- function crossfadeTheme(){
-  if(!ctx||!playing||!enabled)return;
-  const next=1-active,old=active,now=ctx.currentTime;
-  themeIndex=(themeIndex+1)%themes.length;step=0;active=next;
+ function selectTheme(index){
+  if(index===themeIndex)return;
+  themeIndex=index;step=0;
+  if(!ctx||!playing||!enabled||(ctx.state&&ctx.state!=="running"))return;
+  const next=1-active,old=active,now=ctx.currentTime;active=next;
   buses[next].gain.cancelScheduledValues(now);buses[old].gain.cancelScheduledValues(now);
   buses[next].gain.setValueAtTime(Math.max(.0001,buses[next].gain.value),now);
-  buses[next].gain.linearRampToValueAtTime(.62,now+12);
-  buses[old].gain.setValueAtTime(buses[old].gain.value,now);buses[old].gain.linearRampToValueAtTime(0,now+12);
-  schedule();planTransition();
+  buses[next].gain.linearRampToValueAtTime(MUSIC_GAIN,now+3.5);
+  buses[old].gain.setValueAtTime(buses[old].gain.value,now);buses[old].gain.linearRampToValueAtTime(0,now+3.5);
+  schedule();
  }
  function syncSavedSettings(){
   if(typeof window.gameSettings?.music==="boolean")enabled=window.gameSettings.music;
@@ -491,9 +899,48 @@ const soundtrack = (() => {
   const v=Number(window.gameSettings?.musicVolume);if(Number.isFinite(v))volume=Math.max(0,Math.min(1,v));
   if(master&&ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);
  }
- function wakeContext(){if(ctx?.resume){try{const result=ctx.resume();if(result?.catch)result.catch(()=>{});}catch(e){}}}
+ function contextChanged(){
+  if(!ctx)return;
+  if(ctx.state&&ctx.state!=="running"){
+   clearInterval(timer);timer=null;
+   return;
+  }
+  if(playing&&enabled&&timer===null){
+   const now=ctx.currentTime;
+   // A theme might have advanced while WebKit suspended the audio clock.
+   buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.08);});
+   schedule();
+  }
+ }
+ function wakeContext(){
+  if(ctx?.resume&&ctx.state!=="running"){
+   try{const result=ctx.resume();if(result?.then)result.then(contextChanged).catch(()=>{});}catch(e){}
+  }
+ }
+ // Touch activation happens on release in Safari; pointerdown alone is insufficient.
+ // Start a silent one-frame source directly inside the real gesture, then resume.
+ // A pending autoplay resume must NEVER prevent subsequent genuine gesture attempts.
+ function unlockAudio(){
+  if(!playing||(!enabled&&!effectsEnabled))return;
+  init();if(!ctx)return;
+  if(ctx.state&&ctx.state!=="running"){
+   try{
+    if(ctx.createBuffer&&ctx.createBufferSource){
+     unlockBuffer=unlockBuffer||ctx.createBuffer(1,1,ctx.sampleRate||44100);
+     const source=ctx.createBufferSource();source.buffer=unlockBuffer;
+     source.connect(ctx.destination);source.onended=()=>source.disconnect?.();source.start(0);
+    }
+   }catch(e){}
+   wakeContext();
+  }else contextChanged();
+ }
+ if(typeof addEventListener==="function"){
+  for(const event of ["pointerdown","pointerup","touchend","click","keydown"])
+   addEventListener(event,unlockAudio,{capture:true,passive:true});
+ }
+
  function silenceMusic(){
-  clearInterval(timer);clearTimeout(transitionTimer);
+  clearInterval(timer);timer=null;
   if(!ctx)return;const now=ctx.currentTime;
   buses.forEach(b=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(0,now,.11);});
  }
@@ -505,22 +952,42 @@ const soundtrack = (() => {
  function unmuteMusic(){
   if(!ctx||!enabled||!playing)return;
   wakeContext();const now=ctx.currentTime;
-  buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?.62:0,now,.7);});
-  schedule();if(mode!=="boss")planTransition();
+  buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.7);});
+  schedule();
  }
  function start(next){
-  syncSavedSettings();init();resetScene();mode=next||"ambient";themeIndex=(themeIndex+1)%themes.length;playing=true;step=0;active=0;
+  syncSavedSettings();init();resetScene();mode=next||"ambient";themeIndex=0;runClock=0;playing=true;step=0;active=0;
   if(!ctx)return;wakeContext();const now=ctx.currentTime;cueTimes.clear();cueWindowStart=-1000;cueCount=0;
-  buses[0].gain.setValueAtTime(enabled?.62:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
-  if(enabled){schedule();if(mode!=="boss")planTransition();}else silenceMusic();
+  buses.forEach(b=>b.gain.cancelScheduledValues(now));
+  buses[0].gain.setValueAtTime(enabled?MUSIC_GAIN:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
+  if(enabled)schedule();else silenceMusic();
   if(!effectsEnabled)silenceEffects();
  }
- function setMode(next){if(mode===next)return;mode=next;if(ctx&&playing&&enabled){schedule();if(mode==="boss")clearTimeout(transitionTimer);else planTransition();}}
+ function funeralCue(stage,area){
+  syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
+  const now=ctx.currentTime;effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(.85,now,.018);
+  if(stage==="embers"){hiss(now,.18,460+area*150,.32,"lowpass",true);sweep(now,72,48,"sine",.11,.36,550,true);}
+  if(stage==="flare"){hiss(now,.24,1000+area*350,.46,"bandpass",true);sweep(now,105,260+area*60,"triangle",.13,.40,1250,true);}
+  if(stage==="rise"){hiss(now,.15,2600,.36,"bandpass",true);sweep(now+.05,130,285,"sine",.15,.42,1100,true);sweep(now+.18,390+area*40,185,"triangle",.075,.25,1800,true);}
+ }
+ function startMenu(){if(playing&&mode==="menu")return;start("menu");}
+ function menuCue(primary=false){
+  syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
+  if(ctx.state&&ctx.state!=="running")return;
+  const now=ctx.currentTime;if((cueTimes.get("menu")??-10)+.065>now)return;
+  cueTimes.set("menu",now);effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(.85,now,.018);
+  // A soft metallic click and a deeper confirmation chime, never a combat sound.
+  sweep(now,primary?305:780,primary?590:430,"triangle",primary?.10:.08,.085,1800,true);
+  if(primary)sweep(now+.06,610,915,"sine",.055,.18,2200,true);
+ }
+ function setMode(next){if(mode!==next)mode=next;}
  function pause(){playing=false;resetScene();silenceMusic();silenceEffects();}
  function resume(){syncSavedSettings();playing=true;resetScene();init();if(enabled)unmuteMusic();else silenceMusic();if(effectsEnabled)unmuteEffects();else silenceEffects();}
  function setEnabled(v){enabled=!!v;if(!enabled)silenceMusic();else if(playing){init();unmuteMusic();}}
  function setEffectsEnabled(v){effectsEnabled=!!v;resetScene();if(!effectsEnabled)silenceEffects();else if(playing){init();unmuteEffects();}}
  function setVolume(v){v=Number(v);if(!Number.isFinite(v))return;volume=Math.max(0,Math.min(1,v));if(ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}
- return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene};
+ return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene,startMenu,menuCue,funeralCue,unlock:unlockAudio,
+  // Read-only metadata is useful for regression and future soundtrack credits.
+  nowPlaying:()=>({name:mode==="menu"?titleTheme.name:themes[themeIndex].name,index:mode==="menu"?-1:themeIndex,count:themes.length,elapsed:runClock,mode,secondsPerTrack:TRACK_SECONDS})};
 })();
 window.soundtrack=soundtrack;

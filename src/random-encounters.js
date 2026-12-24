@@ -33,9 +33,20 @@ function encounterRandom(){
  if(globalThis.crypto?.getRandomValues){globalThis.crypto.getRandomValues(a);return a[0]/4294967296;}
  return Math.random();
 }
-function rollEncounterPlan(rng=encounterRandom){
+// Preserve the original twenty choices on the first three lands; later
+// chapters have thematic pools, still one 3% chance over the entire run.
+const LateEncounterPools=Object.freeze({
+ 3:Object.freeze([0,2,4,7,9,10,12,13,16,17]),
+ 4:Object.freeze([0,1,6,8,9,12,17,18]),
+ 5:Object.freeze([3,5,7,10,12,13,14,15,19]),
+ 6:Object.freeze([5,7,10,12,13,15,16,18,19]),
+ 7:Object.freeze([7,9,12,13,15,16,17,19])
+});
+function rollEncounterPlan(rng=encounterRandom,area=map){
  if(rng()>=RANDOM_ENCOUNTER_CHANCE)return null;
- return {index:Math.min(RandomEncounterDefs.length-1,Math.floor(rng()*RandomEncounterDefs.length)),at:75+Math.floor(rng()*1320)};
+ const pool=LateEncounterPools[area],count=pool?.length||RandomEncounterDefs.length;
+ const pick=Math.min(count-1,Math.floor(rng()*count));
+ return {index:pool?pool[pick]:pick,at:75+Math.floor(rng()*1320)};
 }
 function resetRandomEncounter(){randomEncounter=null;encounterFlight=null;encounterBuffs=[];encounterPlan=rollEncounterPlan();}
 function encounterActive(){return randomEncounter?.phase==="active";}
@@ -44,6 +55,7 @@ function encounterBuff(type,factor,seconds,label){encounterBuffs.push({type,fact
 function encounterPick(list){return list[Math.floor(encounterRandom()*list.length)];}
 function placeRandomEncounter(index,x,y){
  const def=RandomEncounterDefs[index];if(!def)return false;
+ const pos=LocationGeometry.clearing(map,x,y,def.mode==="arena"?155:def.mode==="collect"?115:40);x=pos.x;y=pos.y;
  randomEncounter={id:++encounterSerial,index,def,x,y,phase:"waiting",born:time,near:false,targets:[],points:[],hp:def.hp||100,maxHp:def.hp||100,spawned:0,defeated:0,stolen:0,hazards:[],hazardSerial:0};
  encounterPlan=null;return true;
 }
@@ -68,6 +80,7 @@ function encounterWellChoices(){
  return d.filter(o=>p[o.id]>0&&!Object.values(weaponSynergies).some(s=>s.passive===o.id&&p[s.flag]&&p[o.id]<=s.rank)&&d.some(t=>t.id!==o.id&&p[t.id]<t.max));
 }
 function encounterUpgradeWeapon(){
+ if(challengeSolo()){p.damage*=1.20;return "+20% урона основного оружия";}
  const builtins=[["fire",5],["bolt",6],["blades",7],["spear",5],["poison",5],["ice",5],["gust",5],["dragon",5]];
  if(hero!==0)builtins.push(["multi",6]);
  for(const [id,d] of weaponDefinitions)if(!builtins.some(a=>a[0]===id))builtins.push([id,d.maxLevel??5]);
@@ -122,7 +135,7 @@ function resolveRandomEncounter(id,answer){
  }else if(def.id!=="prisoner"&&answer!=="accept")return false;
  e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
  if(def.id==="merchant")gold-=3;
- if(def.id==="altar")p.hp=Math.max(1,p.hp-p.max*.20);
+ if(def.id==="altar"){const hpBeforeCost=p.hp;p.hp=Math.max(1,p.hp-p.max*.20);GameEvents.emit("player:hp-cost",{ownerId:"solo",hero,kind:"altar",appliedDamage:Math.max(0,hpBeforeCost-p.hp),hpAfter:p.hp,maxHp:p.max});}
  if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=8;e.perkOverride="none";}
  if(def.id==="grave"&&encounterRandom()<.50){e.mode="hunt";e.count=12;e.extraXP=20;}
  if(def.id==="well"&&e.swap&&!encounterWellChoices().some(d=>d.id===e.swap)){e.phase="offer";return false;}
@@ -130,9 +143,9 @@ function resolveRandomEncounter(id,answer){
  e.profile=encounterProfile(e,e.count??def.count??0);e.count=e.profile.count;
  e.maxHp*=e.profile.objectiveHP;e.hp=e.maxHp;e.nextHazard=time+2.2;
  if(e.mode==="rain")e.spawnAt=time+.25;
- if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({x:e.x+Math.cos(a)*e.profile.collectRadius,y:e.y+Math.sin(a)*e.profile.collectRadius,done:false,hold:0});}
- if(e.mode==="escort"){e.destination={x:e.x+210,y:e.y-110};}
- if(e.mode==="caravan"){e.destination={x:e.x+170,y:e.y+65};}
+ if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({...LocationGeometry.free(map,e.x+Math.cos(a)*e.profile.collectRadius,e.y+Math.sin(a)*e.profile.collectRadius,15),done:false,hold:0});}
+ if(e.mode==="escort"){e.destination=LocationGeometry.free(map,e.x+210,e.y-110,16);}
+ if(e.mode==="caravan"){e.destination=LocationGeometry.free(map,e.x+170,e.y+65,16);}
  if(e.mode==="arena"){p.x=e.x;p.y=e.y;e.arenaRadius=132;clearProjectiles();}
  resume();return true;
 }
@@ -143,10 +156,15 @@ function spawnEncounterMob(e,type,elite=false){
  const radius=elite?38:e.mode==="arena"?106:86+(e.spawned%3)*16;
  const hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat()*(elite?e.profile.eliteHp:e.profile.mobHp);
  const mob={x:origin.x+Math.cos(a)*radius,y:origin.y+Math.sin(a)*radius,hp,max:hp,type,speed:enemyMovementSpeed(type,false,values),damage:values[2]*diff[level][2]*bp.damageStart*(elite?e.profile.eliteDamage:e.profile.mobDamage),hit:0,bladeCD:0,dead:false,big:false,attack:0,warn:0,attackAnim:0,shootCD:1.6,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:(mobFlankSerial++)%8,encounterId:e.id,encounterElite:elite,encounterXp:e.mode==="rain"?2:1,encounterRaid:e.spawned%3!==2};
- def.init?.(mob,{big:false,time,level,map});enemies.push(mob);e.targets.push(mob);e.spawned++;GameEvents.emit("enemy:spawn",mob);return true;
+ Object.assign(mob,LocationGeometry.free(map,mob.x,mob.y,11));def.init?.(mob,{big:false,time,level,map});enemies.push(mob);e.targets.push(mob);e.spawned++;GameEvents.emit("enemy:spawn",mob);return true;
 }
 function encounterSpawnType(e){
  const special=e.def.id==="hunt"||e.def.id==="saint"||e.def.id==="eater";
+ if(map>=3&&map<=7){
+  const first=21+(map-3)*4;
+  // No support invulnerability/stacking inside a timed encounter wave.
+  return {type:first+(special&&e.spawned===0?2:(e.spawned+e.index)%3),elite:special&&e.spawned===0};
+ }
  if(special&&e.spawned===0)return {type:e.def.id==="eater"?1:e.def.id==="saint"?3:2,elite:true};
  if(e.def.id==="grave"||e.def.id==="prisoner")return {type:1,elite:false};
  // A mix of fast ghosts, resilient knights and ordinary melee. No ranged
@@ -198,7 +216,7 @@ function updateRandomEncounter(dt){
  if(e.mode==="rain"){e.x=p.x;e.y=p.y;}
  if(e.mode==="escort"||e.mode==="caravan"){
   const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70;
-  if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);e.x+=(e.destination.x-e.x)/d*step;e.y+=(e.destination.y-e.y)/d*step;}
+  if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);LocationGeometry.steer(map,e,(e.destination.x-e.x)/d*step,(e.destination.y-e.y)/d*step,16);}
  }
  if(e.mode==="arena"){
   if(e.spawned<total&&e.defeated>=e.spawned&&time>=e.spawnAt){spawnEncounterWave(e,total);e.spawnAt=time+2.2;}

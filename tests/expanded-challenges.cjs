@@ -1,0 +1,46 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,".."),harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+const a=load(root),r=a.run;
+const start=id=>r(`main();map=0;level=0;openChallenges();trialBegin('${id}',false)`);
+const finish=()=>r("time=1800;nextBoss=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);completeGuardianVictory()");
+r("enterOpening();save.challengeUnlocked=true;save.challengeHeroes[4]=true;openChallenges()");
+assert.match(a.get("panel").innerHTML,/Хронометр палача/);assert.match(a.get("panel").innerHTML,/КОЛЛЕКЦИЯ ПЕЧАТЕЙ/);
+assert.equal(r("map=7;trialBegin('forge',false)"),false,"locked map not eligible");
+start("swiftWaves");assert(r("level===1&&p.challenge.ownerId==='solo'&&time===0"));
+r("time=170;spawn(true);hit(boss,1e9);time=361;challengeUpdate()");
+assert(r("p.challenge.failed&&!save.relics.executionHourglass"));finish();assert(r("!p.challenge.completed&&!save.relics.executionHourglass"));
+start("swiftWaves");
+r("for(let i=1;i<=3;i++){time=i*180+30;spawn(true);hit(boss,1e9);challengeUpdate()}");
+assert(r("Object.keys(p.challenge.waveTimes).length===3&&!p.challenge.failed"));
+finish();assert(r("p.challenge.completed&&save.relics.executionHourglass"));
+assert.match(a.get("panel").innerHTML,/НАГРАДА: Часы палача/);assert.doesNotMatch(a.get("panel").innerHTML,/НОВЫЙ ГЕРОЙ: Часы/);
+r("main();openRelics()");assert.match(a.get("panel").innerHTML,/Часы палача/);
+r("equipRelic('executionHourglass');main();hero=0;startNormalRun(false)");assert(r("p.relic.id==='executionHourglass'&&Math.abs(p.rate-heroes[0][4]*.95)<1e-8"));
+r("main();openRelics();equipRelic(null);main();startNormalRun(false)");assert(r("p.relic.id===null&&p.rate===heroes[0][4]"));
+start("hunterCount");
+r("time=100;let huntMob={x:0,y:0,type:0,hp:1,max:1};hit(huntMob,1e9,'normal',{ownerId:'another'});GameEvents.emit('enemy:death',huntMob)");
+assert(r("p.challenge.ordinaryKills===0"));
+r("for(let i=0;i<149;i++){hit({x:0,y:0,type:0,hp:1,max:1},1e9)};time=601;challengeUpdate()");
+assert(r("p.challenge.ordinaryKills===149&&p.challenge.failed"));finish();assert(r("!save.relics.huntersShard"));
+start("hunterCount");
+r("time=599;for(let i=0;i<150;i++){hit({x:0,y:0,type:0,hp:1,max:1},1e9)};challengeUpdate()");
+assert(r("p.challenge.ordinaryKills===150&&!p.challenge.failed"));finish();assert(r("save.relics.huntersShard&&p.challenge.completed"));
+r("main();openRelics();equipRelic('huntersShard');main();hero=0;startNormalRun(false)");assert(r("p.relic.id==='huntersShard'&&p.magnet===60&&p.rate===heroes[0][4]"));
+start("forge");
+r("time=100;GameEvents.emit('run:synergy',{id:'spear',ownerId:'solo'});GameEvents.emit('run:synergy',{id:'ice',ownerId:'other'})");assert(r("p.challenge.synergies.size===0"));
+r("p.spear=5;p.ritualRank=3;evolveRunWeapon('spear');evolveRunWeapon('spear');p.ice=5;p.giantRank=3;evolveRunWeapon('ice')");assert(r("p.challenge.synergies.size===2"));
+finish();assert(r("save.trialSeals.forgeSeal&&p.challenge.completed"));
+start("brink");r("p.hp=p.max*.34;for(let i=0;i<200;i++){time+=.1;challengeUpdate()};state='pause';time+=100;challengeUpdate();state='play';challengeUpdate()");
+assert(r("p.challenge.lowSeconds<20.2")); // pause/wall advance cannot add 100s
+r("p.hp=p.max*.4;for(let i=0;i<100;i++){time+=.1;challengeUpdate()}");assert(r("p.challenge.lowSeconds<20.2"));
+r("p.hp=p.max*.34;for(let i=0;i<251;i++){time+=.1;challengeUpdate()}");assert(r("p.challenge.lowSeconds>=45-1e-6"));finish();assert(r("save.trialSeals.brinkSeal&&p.challenge.completed"));
+const saved=JSON.parse(a.storage.get('cb03'));assert(saved.challengeHeroes['4']);assert(saved.relics.executionHourglass&&saved.relics.huntersShard);assert(saved.trialSeals.forgeSeal&&saved.trialSeals.brinkSeal);
+r("main();openChallenges()");assert.match(a.get("panel").innerHTML,/ПОЛУЧЕНА/);assert.match(a.get("panel").innerHTML,/Печать стойкости/);
+r("main();startNormalRun(false)");assert(r("!p.challenge"));
+console.log("Expanded trials: four independent real objectives, owner/eligibility/deadline guards, two one-slot relics, two persistent seals, legacy hero save, reset PASS");
+const qa=load(root);qa.run('window.__qaStore=new Map()');qa.run(fs.readFileSync(path.join(root,"tests/playtest-fixture.js"),"utf8"));
+for(const [id,reward] of [['swiftWaves','executionHourglass'],['hunterCount','huntersShard'],['forge','forgeSeal'],['brink','brinkSeal']]){
+ qa.run(`GrimbornQA.trialVictory(0,'${id}')`);assert(qa.run(`p.challenge.completed&&(save.relics['${reward}']||save.trialSeals['${reward}'])`),'QA demonstrates real completion '+id);
+}
+console.log("Four QA victory scenes use real reward path (isolated save) PASS");

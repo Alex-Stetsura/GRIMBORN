@@ -18,6 +18,8 @@ toast("🏆 "+awards[i]);
 function panel(html){
 const panelEl=$("panel");
 panelEl.classList.toggle("title-mode",html.includes("class=\"title-screen\""));
+panelEl.classList.toggle("opening-mode",html.includes("class=\"opening-screen\""));
+panelEl.classList.toggle("dashboard-mode",html.includes("class=\"dashboard-screen\""));
 panelEl.innerHTML=html;
 Atlas.full=html.includes('id="fullMap"');
 Atlas.lastFrame=-Infinity;
@@ -25,84 +27,137 @@ panelEl.scrollTop=0;
 $("menu").classList.remove("hidden");
 }
 
+$( "menu" ).addEventListener("click",event=>{const b=event.target?.closest?.("button");if(b&&!b.disabled)soundtrack.menuCue?.(b.classList.contains("opening-screen")||b.classList.contains("dashboard-start"));},true);
 function clock(t){
 return String(Math.floor(t/60)).padStart(2,"0")
 +":"+String(Math.floor(t%60)).padStart(2,"0");
 }
 
-function main(){
-state="menu";
-Atlas.reset();
-enemies=[];clearProjectiles();gems=[];clearEffects();
-resetBossEncounter();resetBossGifts();bossSpawnCount=0;altar=null;
-p={x:0,y:0,inv:0};
-
-const heroInfo=[
- ["Владыка секиры","Ближний бой · широкие размашистые удары","Сокрушает группы врагов тяжёлыми взмахами. 10% врождённой брони."],
- ["Повелитель праха","Тёмная магия · высокий урон","Хрупок, но карает врагов запретными силами."],
- ["Охотница","Скорость · ловкость","Быстро меняет позицию и избегает окружения."],
- ["Морбиус","Вампир · стремительные атаки и похищение жизни","Питается кровью врагов и обращает их силу против них."]
+const MainHeroInfo=[
+ ["⚒","Размашистая секира","Ближний бой · 10% брони"],
+ ["✧","Тёмная магия","Дальний бой · высокий урон"],
+ ["➶","Ловкость и стрелы","Дальний бой · высокая скорость"],
+ ["☠","Летучие мыши","Вампиризм · быстрые атаки"],
+ ["⚔","Две секиры","Ярость при низком HP"],
+ ["⛨","Проклятый клинок","Щит · широкие взмахи"],
+ ["☽","Проклятие","Магический взрыв по области"],
+ ["✧","Двуручная магия","Два магических снаряда · дальний бой"],
+ ["◇","Когти и паутина","Паучий гибрид · когти и круговой залп паутины"],
+ ["◎","Крик-эхо","Круговая звуковая атака · ближний бой"]
 ];
-panel(`
-<div class="title-screen">
- <div class="title-kicker">Хроники проклятых земель</div>
- <div class="title-emblem"><span>†</span></div>
- <h1>GRIMBORN</h1>
- <div class="title-subtitle">Выживание начинается здесь</div>
- <div class="title-rule"></div>
- <div class="title-meta">
-  <span>◈ ${save.gold} золота</span>
-  <span>✦ ${save.awards.length}/10 трофеев</span>
- </div>
- <div class="title-section">Избранный воин</div>
- <div class="hero-current"><span class="hero-current-symbol">${["⚒","✧","➶","☠"][hero]}</span><div><b>${heroes[hero][0]}</b><small>${heroInfo[hero][1]}</small></div><button onclick="heroSelect()">СМЕНИТЬ ГЕРОЯ</button></div>
- <div class="title-traits"><strong>${heroInfo[hero][0]}:</strong> ${heroInfo[hero][2]} <span style="color:#817b76">·</span> HP ${heroes[hero][1]} <span style="color:#817b76">·</span> Урон ${heroes[hero][2]}</div>
- <div class="title-section">Уровень угрозы</div>
- <div class="title-difficulties">
- ${diff.map((v,i)=>`
- <button class="title-diff ${level===i?"selected":""}" onclick="level=${i};main()">
-  <b>${v[0]}</b>
-  <small>${["Милосердный путь","Суровое испытание","На грани гибели"][i]}</small>
- </button>`).join("")}
- </div>
- <div class="title-section">Земли за завесой</div>
- <div class="title-maps">
- <button class="title-map ${map===0?"selected":""}" onclick="map=0;main()">
-  <b>Лес проклятых</b><small>Доступная область</small>
- </button>
- <button class="title-map ${map===1?"selected":""}" ${save.forest?"":"disabled"} onclick="map=1;main()">
-  <b>${save.forest?"Забытые руины":"Закрытая область"}</b><small>${save.forest?"Земля древнего зла":"Одержите победу над боссом"}</small>
- </button>
- <button class="title-map ${map===2?"selected":""}" ${save.ashlands?"":"disabled"} onclick="map=2;main()">
-  <b>${save.ashlands?"Пепельные пустоши":"Закрытая область"}</b><small>${save.ashlands?"Новая земля за завесой":"Требуется 1400 золота"}</small>
- </button>
- </div>
- ${!save.ashlands?'<button class="full" onclick="unlockAshlands()" '+(save.gold>=1400?'':'disabled')+'>ОТКРЫТЬ ПЕПЕЛЬНЫЕ ПУСТОШИ · 1400 ЗОЛОТА</button>':''}
- <div class="title-primary"><button class="title-start" onclick="start()">ВОЙТИ ВО ТЬМУ　➤</button></div>
- <div class="title-nav-label">ТВОЙ ПУТЬ · СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
- <div class="title-secondary">
-  <button onclick="characterProgression()"><b>✦ Прокачка персонажей</b><small>Постоянные навыки</small></button>
-  <button onclick="shop()"><b>⚒ Магазин</b><small>Предметы и усиления</small></button>
-  <button onclick="book()"><b>♜ Достижения</b><small>${save.awards.length}/10 трофеев</small></button>
-  <button onclick="bestiary()"><b>☠ Бестиарий</b><small>${save.bestiary?"Летопись врагов":"Не куплен"}</small></button>
-  <button onclick="openSettings()"><b>⚙ Настройки</b><small>Звук и графика</small></button>
- </div>
- <div class="title-bottom">РЕКОРД · ${clock(save.best)}　 /　 УБИЙСТВ · ${save.kills}<br>ВЕРСИЯ 0.4.3 · TEST2</div>
-</div>
-`);
+let openingEntered=false;
+function showOpening(){
+ state="lobby";
+ panel(`<button class="opening-screen" onclick="enterOpening()" aria-label="Начать игру — открыть главное меню">
+ <span class="opening-art"></span><span class="opening-fog"></span><span class="opening-embers">${Array.from({length:16},(_,i)=>`<i style="--x:${(i*53+7)%100}%;--delay:-${(i*1.7)%9}s;--duration:${5+(i%5)}s"></i>`).join("")}</span>
+ <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
+ <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
+ <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.2 TEST2</small></span>
+ </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
-function unlockAshlands(){
- if(save.ashlands)return;
- if(save.gold<1400){toast("Нужно 1400 золота");return;}
- save.gold-=1400;save.ashlands=true;store();toast("✦ ПЕПЕЛЬНЫЕ ПУСТОШИ ОТКРЫТЫ");main();
+function playOpeningMusic(){
+ if(state!=="lobby")return;
+ if(!gameSettings.music){gameSettings.music=true;saveGameSettings();soundtrack.setEnabled(true);}
+ soundtrack.startMenu?.();soundtrack.unlock?.();
 }
+addEventListener("keydown",event=>{if(state==="lobby"&&!event.target?.classList?.contains("opening-music")&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
+function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();}
+// Derived from live balance data, not duplicated magic numbers. Only high
+// tiers show restrictions; permanent ranks remain independently effective.
+function difficultyDebuffs(tier){
+ if(tier===0)return [];
+ const s=sustainProfile(tier),b=DifficultyBalance[tier],easy=DifficultyBalance[0],fmt=n=>Number(n.toFixed(2)).toLocaleString("ru-RU"),pct=n=>fmt(n*100)+"%";
+ return [
+  ["Реген / ранг","+"+fmt(s.regenAdd)+" HP/с · до "+s.regenRanks],
+  ["После ранения","−"+pct(1-s.regenWounded)+" на "+s.regenDelay+" с"],
+  ["Вампиризм","×"+fmt(s.leechBaseScale)+" лимит"],
+  ["Рывок",fmt(3+s.dashPenalty)+" с · −"+fmt(s.dashRank)+" с/ранг тени"],
+  ["Скорость / ранг","+"+pct(s.speedAdd)+" · до "+s.speedRanks],
+  ["Лечение ур./босс",pct(b.levelHeal)+" / "+pct(b.bossHeal)],
+  ["Опыт","−"+Math.round((1-b.xpScale/easy.xpScale)*100)+"%"],
+  ["Враги · старт","+"+Math.round((diff[tier][1]/diff[0][1]-1)*100)+"% HP · +"+Math.round((diff[tier][2]*b.damageStart/(diff[0][2]*easy.damageStart)-1)*100)+"% урон"]
+ ];
+}
+function renderDifficultyDebuffs(tier){
+ const rows=difficultyDebuffs(tier);
+ return rows.length?'<div class="difficulty-debuffs" aria-label="Ограничения '+diff[tier][0]+'"><div class="debuff-caption">ОГРАНИЧЕНИЯ</div>'+rows.map(([label,value])=>'<div class="debuff-line"><span>'+label+'</span><b>'+value+'</b></div>').join("")+'</div>':"";
+}
+function selectDifficulty(tier){
+ if(!Number.isInteger(tier)||!diff[tier]||state!=="menu")return;
+ level=tier;main(true);
+}
+const CampaignMapColors=["#314b40","#324a60","#60383d","#435a45","#694438","#564459","#524b52","#4b354f"];
+function campaignMapStatus(id){
+ if(CampaignProgress.isUnlocked(id))return map===id?"ВЫБРАНА":CampaignProgress.isCleared(id)?"✓ ПРОЙДЕНА":"ДОСТУПНА";
+ return "🔒 "+CampaignProgress.lockReason(id);
+}
+function selectCampaignMap(id){
+ if(!CampaignProgress.valid(id)||state!=="menu")return false;
+ if(!CampaignProgress.isUnlocked(id)){openCampaignMaps();return false;}
+ map=id;main();return true;
+}
+function buyCampaignMap(id){
+ if(state!=="menu"||!CampaignProgress.purchase(id))return false;
+ map=id;toast("✦ НОВАЯ ЗЕМЛЯ · "+CampaignProgress.maps[id].name);main();return true;
+}
+function openCampaignMaps(){
+ if(state!=="menu")return;
+ const blocks=[[0,1,2],[3,4,5],[6,7]],titles=["I · ПРОКЛЯТЫЕ ЗЕМЛИ","II · ДОЛГ КОРОЛЯ","III · ПОСЛЕДНИЙ ОГОНЬ"];
+ panel(`<section class="campaign-route"><div class="title-kicker">Восемь земель · одна печать</div><h2>ПУТЬ ПРОКЛЯТОГО</h2><p>Открывай новые земли по сюжету или возвращайся в уже доступные. Победы и покупки сохраняются между забегами.</p>
+ ${blocks.map((group,j)=>`<div class="campaign-route-group"><h3>${titles[j]}</h3>${group.map(id=>{
+ const d=CampaignProgress.maps[id],unlocked=CampaignProgress.isUnlocked(id),purchasable=CampaignProgress.canPurchase(id);
+ return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p><small>${campaignMapStatus(id)}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${id===1?"ЗАКРЫТА":(purchasable?"ОТКРЫТЬ ":"🔒 ")+CampaignProgress.unlockCost(id)+" ◈"}</button>`}</article>`;
+ }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
+}
+function main(showDifficulty=false){
+ state="menu";
+ DragonCompanion.reset();
+ resetRunIntroduction();
+ chosenChallenge=null;challengeDiscovery=null;
+ Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
+ resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();resetCaveHazards();bossSpawnCount=0;altar=null;
+ p={x:0,y:0,inv:0};
+ if(openingEntered)soundtrack.startMenu?.();
+ const info=MainHeroInfo[hero]||MainHeroInfo[0],h=heroes[hero]||heroes[0];
+ if(!CampaignProgress.isUnlocked(map))map=0;
+ const location=CampaignProgress.maps[map],cleared=CampaignProgress.maps.filter(d=>CampaignProgress.isCleared(d.id)).length;
+ panel(`<div class="dashboard-screen">
+ <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
+ <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
+ <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
+ <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
+ <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
+ <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
+ <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
+ <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button></div>`).join("")}</div>
+ ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
+ <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
+ <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
+ <div class="dashboard-nav">
+ <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
+ <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
+ </div>
+ <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.2 TEST2</small></footer>
+ </div>`);
+ const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
+ if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
+}
+function unlockAshlands(){return buyCampaignMap(2);}
+
+function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();return true;}
 function heroSelect(){
  state="heroes";
- const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость"];
- const symbols=["⚒","✧","➶"];
- let cards=heroes.slice(0,3).map((v,i)=>({name:v[0],desc:descriptions[i],symbol:symbols[i],index:i,open:true}));
- lockedHeroes.forEach((name,i)=>{const hidden=name==="Морбиус";cards.push({name,desc:hidden?(save.morbiusHero?"Вампир · похищение жизни":"Скрытый вампир · найдите на карте и победите"):"Герой пока недоступен",symbol:hidden?"☠":"🔒",index:i+3,open:hidden&&save.morbiusHero});});
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Три воина готовы вступить в бой. Морбиус скрывается за тайной первой метки на карте.</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="hero='+v.index+';heroSelect()"':'disabled')+'><span class="hero-card-symbol">'+v.symbol+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Двуручная магия · два магических снаряда","Паучий гибрид · когти и круговой залп паутины","Человеческий герой · круговой крик-эхо"];
+ const names=new Set(heroes.map(v=>v[0]));
+ let cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
+ // Placeholder IDs must begin after the actual hero list. Never render an
+ // unlocked hero portrait on a locked placeholder, or duplicate its name.
+ lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
+ const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Заклинатель, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
+
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p><button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -112,15 +167,20 @@ function shop(){
   {id:"soulStone",name:"Камень души",desc:"Сохраняет потерянное золото: вернись к месту гибели и подбери его.",price:320,owned:save.soulStone||!!save.pendingSoul},
   {id:"midas",name:"Мидас",desc:"Увеличивает весь заработок золота в 1,4 раза.",price:420,owned:save.midas},
   {id:"clock",name:"Часы",desc:"Ускоряют игровой процесс и ход игрового времени в 2 раза.",price:520,owned:save.clock},
-  {id:"morbius",name:"Свиток Морбиуса",desc:"Ультимативная способность с зарядом раз в 2 минуты.",price:650,owned:save.morbius}
+  {id:"morbius",name:"Свиток Морбиуса",desc:"Открывает уникальную ультимативную способность каждого героя. Заряд: 100 побеждённых врагов. Убийства самой ультой не заряжают новую.",price:650,owned:save.morbius},
+  ...grimoireShopItems(),
+  ...RunShop.items()
  ];
  panel(`<div class="title-kicker">Торговец у проклятого алтаря</div><h2>МАГАЗИН</h2><p class="gold">🪙 ${save.gold} золота</p>
  ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Камень уже хранит потерянное золото":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
+ <button class="full" onclick="openGrimoires()">ОТКРЫТЬ ГРИМУАРЫ</button>
  <div class="section-label">Постоянные улучшения</div>
  ${[["damage","Урон +5%"],["health","Здоровье +10"],["speed","Скорость +3%"]].map(([id,name])=>{const price=60+save[id]*50;return `<button class="full" ${save.gold<price||save[id]>=10?"disabled":""} onclick="buy('${id}')">${name} · ${save[id]}/10 <small>${save[id]>=10?"Максимум":price+" золота"}</small></button>`;}).join("")}
  <button class="full" onclick="main()">НАЗАД</button>`);
 }
 function purchaseItem(id){
+ if(Object.hasOwn(GrimoireDefinitions,id))return purchaseGrimoire(id);
+ if(Object.hasOwn(RunShop.defs,id)){if(RunShop.purchase(id))shop();return;}
  const prices={mapChart:180,bestiary:220,purse:150+save.purse*100,soulStone:320,midas:420,clock:520,morbius:650};
  const price=prices[id];if(!price||save.gold<price)return;
  if((id==="mapChart"&&save.mapChart)||(id==="bestiary"&&save.bestiary)||(id==="purse"&&save.purse>=3)||(id==="soulStone"&&(save.soulStone||save.pendingSoul))||(["midas","clock","morbius"].includes(id)&&save[id]))return;
@@ -157,11 +217,13 @@ function atlasRecordPosition(){
 function atlasMarkers(active){
  const points=[];
  if(active){
+  const trial=trialMapMarker();if(trial)points.push(trial);
   const rare=encounterEventMarker();if(rare)points.push(rare);
+  points.push(...sideQuestMarkers());
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
-  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:"#df7767",symbol:"✕",name:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:false});
+  for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge||e.questBoss?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});
   for(const s of bossSouls)points.push({x:s.x,y:s.y,color:s.color,symbol:"♦",name:"Душа босса",track:false});
   // The blood trail remains a clue until the player reaches its vicinity.
   if(!morbiusEncounterDone&&!save.morbiusHero&&dist(p,morbiusPoint)<650)
@@ -197,7 +259,7 @@ function drawAtlas(canvasId,now,large){
  const X=x=>w/2+(x-cx)*scale,Y=y=>h/2+(y-cy)*scale;
  const visible=(x,y,pad=0)=>x>=-pad&&x<=w+pad&&y>=-pad&&y<=h+pad;
  ctx.clearRect(0,0,w,h);
- ctx.fillStyle=map===2?"#1a181e":map===1?"#171b24":"#111c1b";ctx.fillRect(0,0,w,h);
+ ctx.fillStyle=map===2?"#201518":map===1?"#141c23":map>=3?CampaignMapColors[map]:"#111c1b";ctx.fillRect(0,0,w,h);
  // Old cartographic paper grain, always tied to world coordinates, not the player.
  const step=Math.max(100,Math.ceil(25/scale/100)*100);
  const x0=Math.floor((cx-w/2/scale)/step)*step,y0=Math.floor((cy-h/2/scale)/step)*step;
@@ -213,6 +275,14 @@ function drawAtlas(canvasId,now,large){
   for(let i=1;i<Atlas.trail.length;i++){const a=Atlas.trail[i];ctx.lineTo(X(a.x),Y(a.y));}
   ctx.lineTo(X(player.x),Y(player.y));ctx.stroke();
   ctx.strokeStyle="#d6b36a9c";ctx.lineWidth=large?1.5:1.2;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+ }
+ // Survey only nearby physical objects, not unexplored regions or secrets.
+ if(active){
+  for(const o of LocationGeometry.query(map,player.x-400,player.y-400,player.x+400,player.y+400,false)){
+   const ox=X(o.x),oy=Y(o.y);if(!visible(ox,oy,30))continue;
+   ctx.fillStyle=o.solid?o.kind==="stream"?"#49737b9c":o.kind==="plagueHouse"||o.kind==="villageFence"?"#a56d7099":o.kind==="caveWall"||o.kind==="stalagmite"?"#667887a6":o.kind==="crystalClump"?"#7582939c":"#a6a39781":o.kind==="villageLane"?"#a589759c":o.kind==="cavePass"?"#b6ad829c":o.kind==="dripPool"?"#507d829c":"#c3a8759c";
+   ctx.fillRect(ox,oy,Math.max(1,o.w*scale),Math.max(1,o.h*scale));
+  }
  }
  // Nearby enemies only; unexplored offscreen mobs remain hidden.
  if(active){ctx.fillStyle="#a95c57b9";let counted=0;
@@ -259,7 +329,7 @@ function worldMap(){
  if(!save.mapChart){toast("Сначала купи карту в магазине");return;}
  if(!Atlas.active)atlasRecordPosition();
  Atlas.overview=false;
- const title=["ЛЕС ПРОКЛЯТЫХ","ЗАБЫТЫЕ РУИНЫ","ПЕПЕЛЬНЫЕ ПУСТОШИ"][map]||"АТЛАС ЗЕМЕЛЬ";
+ const title=(CampaignProgress.maps[map]?.name||"АТЛАС ЗЕМЕЛЬ").toUpperCase();
  panel(`<div class="title-kicker">Атлас проклятых земель</div><h2>${title}</h2>
  <div class="atlas"><div class="atlas-frame"><canvas id="fullMap" width="420" height="285"></canvas></div>
  <div class="atlas-toolbar"><button id="mapLocal" class="selected" onclick="atlasZoom(false)">ВБЛИЗИ</button><button id="mapOverview" onclick="atlasZoom(true)">ВЕСЬ МАРШРУТ</button></div>
@@ -274,10 +344,14 @@ function openWorldMap(){
 }
 function bestiary(){
  if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
- const names=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега"];
- const total=names.reduce((n,_,i)=>n+(Number(save.bestiaryKills[i])||0),0);
+ const entries=[...["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"].map((name,id)=>[id,name]),...Object.entries(MapEnemyNames).map(([id,name])=>[Number(id),name])];
+ const caveNotes={13:"Бросает камни, которые катятся и рикошетят от породы.",14:"Меняет маршрут полёта и внезапно пикирует после предупреждения.",15:"Оставляет липкую паутину, замедляющую передвижение.",16:"Выслеживает движение и бросается на зафиксированный источник шума.",17:"Использует преломляющиеся кристаллические лучи.",18:"Оставляет ограниченные облака токсичных спор.",20:"Редкий целитель проводит ритуал восстановления раненого союзника."};
+ Object.assign(caveNotes,{21:"Грязевой рывок по зафиксированной траектории.",22:"Ставит трясинную ловушку, замедляющую героя.",23:"Три плевка яда оставляют опасные зоны.",24:"Накладывает оберег на союзников.",25:"Предупреждает о щитовом наскоке.",26:"Даёт осадный залп по линии.",27:"Последовательно разжигает перед собой угли.",28:"Воодушевляет соседних врагов.",29:"Вызывает ряд ударов по земле.",30:"Каменное пике с резким разворотом.",31:"Выпускает веер осколков.",32:"Лечит раненого союзника.",33:"Закрывает проход ударом плиты.",34:"Разгоняет костяную колесницу.",35:"Создаёт опасный рой скарабеев.",36:"Накладывает щит на союзника.",37:"Создаёт ломаный разлом.",38:"Ведёт взглядом Бездны по фиксированным направлениям.",39:"Натиск тени с ударом в конце.",40:"Проклятие уменьшает наносимый героем урон."});
+ const total=entries.reduce((n,[id])=>n+(Number(save.bestiaryKills[id])||0),0);
+ const groups=[["ЛЕС ПРОКЛЯТЫХ",id=>id<8],["ПЕЩЕРА",id=>id===8||id===9||id>=13&&id<=18||id===20],["КРОВАВАЯ ДЕРЕВНЯ",id=>id>=10&&id<=12],...CampaignProgress.maps.slice(3).map(d=>[d.name.toUpperCase(),id=>id>=21+(d.id-3)*4&&id<25+(d.id-3)*4])];
  panel(`<div class="title-kicker">Полевые записи охотника</div><h2>БЕСТИАРИЙ</h2><p class="gold">Всего повержено: ${total}</p>
- ${names.map((name,i)=>`<div style="display:flex;justify-content:space-between;gap:12px;text-align:left;padding:10px;border:1px solid #383542;background:#0d0f18;margin:5px 0"><span>${name}</span><b class="gold">${Number(save.bestiaryKills[i])||0}</b></div>`).join("")}
+ ${groups.map(([label,filter])=>`<div class="section-label">${label}</div>${entries.filter(([id])=>filter(id)).map(([id,name])=>{const killed=Number(save.bestiaryKills[id])||0;return '<div class="bestiary-entry"><div><span>'+name+'</span>'+(caveNotes[id]&&killed?'<small>'+caveNotes[id]+'</small>':"")+'</div><b class="gold">'+killed+'</b></div>';}).join("")}`).join("")}
+
  <button class="full" onclick="main()">НАЗАД</button>`);
 }
 
@@ -308,12 +382,22 @@ function characterProgression(){
   ["barbarian",0,"⚒","Варвар","Ярость · Стойкость · Железная кожа"],
   ["necromancer",1,"✧","Некромант","Тёмная магия · Знание душ · Покров теней"],
   ["ranger",2,"➶","Охотница","Меткость · Тропа охоты · Лесная защита"],
-  ["morbius",3,"☠","Морбиус","Ночная охота · Кровавый обет · Тёмный покров"]
+  ["morbius",3,"☠","Морбиус","Ночная охота · Кровавый обет · Тёмный покров"],
+  ["berserker",4,"⚔","Берсерк","Бешенство · Выносливость · Неукротимость"],
+  ["cursedKnight",5,"⛨","Проклятый рыцарь","Клинок могил · Бессмертный обет · Щит проклятых"],
+  ["witch",6,"☽","Ведьма","Ведьмин ритуал · Алхимия · Печать луны"]
  ];
+ const represented=new Set(cards.map(card=>card[1]));
+ for(const [id,def] of Object.entries(permanentClassDefinitions)){
+  if(represented.has(def.hero))continue;
+  cards.push([id,def.hero,def.symbol,def.name,Object.values(def.branches).map(branch=>branch.name).join(" · ")]);
+  represented.add(def.hero);
+ }
+ cards.sort((a,b)=>a[1]-b[1]);
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cards.map(([id,n,symbol,name,desc])=>{
   const unlocked=id==="ranger"||classProgressionUnlocked(getClassProgression(id));
   const handler=id==="ranger"?"rangerPermanentMenu()":`classPermanentMenu('${id}')`;
-  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${symbol}</span><b>${name}</b><small>${unlocked?desc:"Победи Морбиуса, чтобы открыть его навыки"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
+  return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${MenuIcons.hero(n)}</span><b>${name}</b><small>${unlocked?desc:n===3?"Победи Морбиуса, чтобы открыть его навыки":Object.values(ChallengeDefinitions).some(d=>d.hero===n)?"Пройди обет · "+Object.values(ChallengeDefinitions).find(d=>d.hero===n).title:"Герой пока недоступен"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
  }).join("")}</div><p class="gold">🪙 ${save.gold} золота</p><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
 }
 function classPermanentMenu(id){
@@ -385,11 +469,11 @@ let options=[
 ["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5,{category:"weapon",id:"fire"}],
 ["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6,{category:"weapon",id:"bolt"}],
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7,{category:"weapon",id:"blades"}],
-["Мультивыстрел","+1 снаряд",()=>p.multi++,hero!==0&&p.multi<6,{category:"weapon",id:"multi"}],
+["Мультивыстрел","+1 снаряд",()=>p.multi++,!isMeleeHero(hero)&&p.multi<6,{category:"weapon",id:"multi"}],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
-["Регенерация","+0.22 HP/сек",()=>p.regen+=.22,p.regen<2.5],
+["Регенерация","+"+sustainProfile().regenAdd.toFixed(2)+" HP/сек"+(level>0?" · "+(p.runRegenRank||0)+"/"+sustainProfile().regenRanks+" за забег":""),()=>buyRunRegen(),runRegenAvailable()],
 ["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
-["Вампиризм","+1% лечения от урона",()=>p.leech+=.01,p.leech<.05],
+["Вампиризм","+1% лечения от урона"+(level>0?" · лимит восстановления ниже на этой сложности":""),()=>p.leech+=.01,p.leech<.05],
 ["Точность","+8% критического шанса",()=>p.crit+=.08,p.crit<.72],
 ["Ярость","Атака быстрее на 14%",()=>p.rate*=.86,p.rate>.12],
 ["Жадность","+20% получаемого опыта",()=>p.xpBonus+=.2,p.xpBonus<1.01],
@@ -400,21 +484,16 @@ let options=[
 ["Выплеск яда","+1 уровень ядовитого выброса",()=>p.poison++,p.poison<5,{category:"weapon",id:"poison"}],
 ["Ледяная глыба","+1 уровень замораживающей атаки",()=>p.ice++,p.ice<5,{category:"weapon",id:"ice"}],
 ["Порыв воздуха","+1 уровень отталкивающей волны",()=>p.gust++,p.gust<5,{category:"weapon",id:"gust"}],
-["Маленький дракон","+1 уровень драконьего плевка",()=>p.dragon++,p.dragon<5,{category:"weapon",id:"dragon"}],
+["Маленький дракон","Дракон растёт, урон плевка увеличивается, пауза между атаками уменьшается",()=>p.dragon++,p.dragon<5,{category:"weapon",id:"dragon"}],
 ["Закалка","+20 к максимуму здоровья и лечение",()=>{p.max+=20;p.hp=Math.min(p.max,p.hp+20);},p.max<300],
-["Лёгкая поступь","+8% скорости движения",()=>p.speed*=1.08,p.speed<150],
+["Лёгкая поступь","+"+(sustainProfile().speedAdd*100).toFixed(1).replace(/\.0$/,"")+"% скорости движения"+(level>0?" · "+(p.runSpeedRank||0)+"/"+sustainProfile().speedRanks+" за забег":""),()=>buyRunSpeed(),runSpeedAvailable()],
 ["Тяжёлые удары","+12% базового урона",()=>p.damage*=1.12],
 ["Притяжение","+35 радиуса сбора опыта",()=>p.magnet+=35,p.magnet<300]
 ].filter(o=>o[3]!==false);
 
-if(p.fire>=5&&p.critPower>=2.5&&!p.evoFire)
-options.push(["Эволюция: Адское пламя","Огненные сферы взрываются сильнее и наносят больше урона",()=>p.evoFire=true]);
-if(p.bolt>=6&&p.range>=265&&!p.evoBolt)
-options.push(["Эволюция: Грозовой разряд","Молния поражает больше целей и прыгает дальше",()=>p.evoBolt=true]);
-if(p.blades>=7&&p.armor>=.14&&!p.evoBlades)
-options.push(["Эволюция: Клинки жнеца","Клинки расширяют орбиту и наносят больше урона",()=>p.evoBlades=true]);
-if(hero!==0&&p.multi>=6&&p.projectileSpeed>=224&&!p.evoMulti)
-options.push(["Эволюция: Тайная очередь","Снаряды наносят больше урона и пробивают дополнительную цель",()=>p.evoMulti=true]);
+for(const [id,evo] of Object.entries(LegacyWeaponSynergies)){
+ if(canEvolveWeapon(id))options.push(["Эволюция: "+evo.name,evo.description,()=>evolveRunWeapon(id),true,{category:"evolution",id}]);
+}
 
 for(const [id,def] of weaponDefinitions){
  if(def.upgrade && p[id]<(def.maxLevel??5))options.push([def.upgrade.name,def.upgrade.description,()=>p[id]++,true,{category:"weapon",id}]);
@@ -425,10 +504,10 @@ for(const [id,evo] of Object.entries(weaponSynergies)){
 for(const def of runPassiveDefinitions){
  if(p[def.id]<def.max)options.push([def.name,def.description,()=>p[def.id]++,true,{category:"passive",id:def.id}]);
 }
-return options;
+return challengeRunOptions(options);
 }
 function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
- const pool=opts.slice(),choices=[];
+ const pool=challengeRunOptions(opts).filter(o=>o[4]?.category!=="evolution"||canEvolveWeapon(o[4].id)),choices=[];
  const take=(predicate)=>{
   const matching=pool.filter(predicate);if(!matching.length)return false;
   const selected=matching[Math.floor(Math.random()*matching.length)];choices.push(selected);pool.splice(pool.indexOf(selected),1);return true;
@@ -450,11 +529,13 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
  }
  if(choices.length<3){
   const partner=[];
+  if(evolutionCount()<MAX_RUN_EVOLUTIONS){
   for(const [id,evo] of Object.entries(weaponSynergies))if(!p[evo.flag]&&p[id]>=3&&p[evo.passive]<evo.rank)partner.push({id:evo.passive,priority:p[id]>=5?2:1,rank:p[id]});
   if(!p.evoFire&&p.fire>=3&&p.critPower<2.5)partner.push({name:"Смертельный удар",priority:p.fire>=5?2:1,rank:p.fire});
   if(!p.evoBolt&&p.bolt>=3&&p.range<265)partner.push({name:"Охотничий инстинкт",priority:p.bolt>=6?2:1,rank:p.bolt});
   if(!p.evoBlades&&p.blades>=3&&p.armor<.14)partner.push({name:"Броня",priority:p.blades>=7?2:1,rank:p.blades});
-  if(hero!==0&&!p.evoMulti&&p.multi>=3&&p.projectileSpeed<224)partner.push({name:"Ускоренные снаряды",priority:p.multi>=6?2:1,rank:p.multi});
+  if(!isMeleeHero(hero)&&!p.evoMulti&&p.multi>=3&&p.projectileSpeed<224)partner.push({name:"Ускоренные снаряды",priority:p.multi>=6?2:1,rank:p.multi});
+  }
   partner.sort((a,b)=>b.priority-a.priority||b.rank-a.rank);
   const defense=new Set(["Живучесть","Закалка","Регенерация","Броня","Страж рассвета","Шаг тени","Лёгкая поступь","Вампиризм"]);
   // Roughly a third of levels provide a survival option, another third explicitly
@@ -476,47 +557,35 @@ release();
 const choices=rollRunUpgradeChoices();
 window.selectSkill=i=>{
 if(state!=="upgrade"||!choices[i])return;
+if(choices[i][4]?.category==="evolution"&&!canEvolveWeapon(choices[i][4].id)){upgrade();return;}
 choices[i][2]();
 resume();
 };
 
 panel(`
 <h2>УРОВЕНЬ ${p.lv}</h2>
-<p>Выбери благословение</p>
+<p>Выбери благословение · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
+${RunShop.canReroll()?'<button class="full" onclick="RunShop.reroll()">⚄ КОСТИ СУДЬБЫ · ОБНОВИТЬ ВЫБОР (1/1)</button>':""}
 
 ${choices.map((o,i)=>`
-<button class="full" onclick="selectSkill(${i})">
-${o[0]}
-<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${o[1]}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small>
+<button class="full upgrade-option ${o[4]?.category==="evolution"?"upgrade-evolved":""}" onclick="selectSkill(${i})">
+${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
+<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${o[1]}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
 </button>`).join("")}
 `);
 }
 
-function victory(){
-soundtrack.setMode("ambient");
-state="victory";
-release();
-
-panel(`
-<h2>БОСС ПОВЕРЖЕН!</h2>
-<p>🏆 ${diff[level][0]}</p>
-<p>Открыта карта «Проклятые руины»</p>
-<p class="gold">Добыча: ${Math.floor(gold)}</p>
-<button class="full start" onclick="resume()">
-∞ ПРОДОЛЖИТЬ
-</button>
-<button class="full" onclick="finish(true)">
-Забрать добычу
-</button>
-`);
-}
+function victory(){return completeGuardianVictory();}
 
 function finish(win){
-if(state==="over")return;
+if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish()))return;
+const trialReward=settleChallenge(win);
 cancelEncounterOnFinish();
+sideQuestCancel();
 soundtrack.pause();
 
 state="over";
+DragonCompanion.reset();
 release();
 
 const lossRate=Math.max(.05,.30-save.purse*.08);
@@ -524,6 +593,7 @@ let earned=Math.floor(gold*(win?1:1-lossRate));
 const lost=Math.max(0,Math.floor(gold)-earned);
 if(!win&&lost>0&&save.soulStone&&!save.pendingSoul){save.pendingSoul={x:p.x,y:p.y,map,gold:lost};save.soulStone=false;}
 if(win&&map===1&&level===2){save.ruinsClears=(Number(save.ruinsClears)||0)+1;}
+if(win)CampaignProgress.recordClear(map);
 save.gold+=earned;
 save.best=Math.max(save.best,Math.floor(time));
 
@@ -531,8 +601,10 @@ if(win&&time>=1800)award(5+level);
 if(save.gold>=1000)award(8);
 
 store();
+const report=RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:earned,duration:time,hp:p.hp,maxHp:p.max,outcome:win?"win":p.hp<=0?"dead":"exit",player:p});
+const reportPlayer=report?.players.find(r=>r.ownerId==="solo");
 
-panel(`
+const summaryHtml=`
 <h2>${win?"ПОБЕДА":"ТЫ ПАЛ"}</h2>
 <p>
 Воскрешения: ${hero===2?p.rangerReviveUsed+"/"+p.rangerRevives:"—"}<br>
@@ -541,14 +613,23 @@ panel(`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
-${win&&map===1&&level===2?`<p>Победа в Забытых руинах засчитана.</p>`:""}
+${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
+${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
+${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</p>`:""}
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
 ${!win&&save.pendingSoul?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Начни забег, чтобы вернуться к месту гибели и забрать его.</p>`:""}
-<button class="full start" onclick="start()">
+${reportPlayer?`<div class="report-result-mini"><div><span>Нанесено</span><b>${RunReportUI.number(reportPlayer.damage)} HP</b></div><div><span>Получено</span><b>${RunReportUI.number(reportPlayer.incoming)} HP</b></div></div><button class="full report-open" onclick="showRunAnalytics()">✧ РАЗБОР ЗАБЕГА · ГРАФИКИ И БОССЫ</button>`:""}
+<button class="full start" onclick="retryStoryRun()">
 ЕЩЁ РАЗ
 </button>
+${win&&map<CampaignProgress.maps.length-1?`<button class="full" onclick="main();openCampaignMaps()">➤ СЛЕДУЮЩАЯ ГЛАВА · ${CampaignProgress.maps[map+1].name}</button>`:""}
+<button class="full" onclick="openStoryJournal()">✧ ЛЕТОПИСЬ</button>
 <button class="full" onclick="main()">В МЕНЮ</button>
-`);
+`;
+RunAnalytics.setSummary(summaryHtml);
+panel(summaryHtml);
+if(win)CampaignStory.victory({map,ownerId:"solo"});
+else if(p.hp<=0)CampaignStory.fallen({map,ownerId:"solo"});
 }
 
 function pause(){
@@ -562,8 +643,9 @@ pauseTab("game");
 function pauseTab(tab){
 if(state!=="pause")return;
 if(tab==="map"){openWorldMap();return;}
+if(tab==="story"){openStoryJournal();return;}
 const tabs=`
-<div class="pause-head"><div class="eyebrow">ПАУЗА · ${clock(time)}</div><button onclick="resume()">▶ ПРОДОЛЖИТЬ</button></div>
+<div class="pause-head"><div class="eyebrow">ПАУЗА · ${clock(time)}${p.challenge?" · "+trialStatus():""}</div><button onclick="resume()">▶ ПРОДОЛЖИТЬ</button></div>
 <div class="pause-tabs">
 <button class="${tab==="game"?"selected":""}" onclick="pauseTab('game')">ИГРА</button>
 <button class="${tab==="build"?"selected":""}" onclick="pauseTab('build')">АРСЕНАЛ</button>
@@ -576,12 +658,12 @@ const weapons=[
 ["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды","fire"],
 ["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам","bolt"],
 ["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя","blades"],
-["Мультивыстрел",hero===0?0:p.multi,p.evoMulti,"Количество обычных снарядов","multi"],
+["Мультивыстрел",isMeleeHero(hero)?0:p.multi,p.evoMulti,"Количество обычных снарядов","multi"],
 ["Метательное копьё",p.spear,p.evoSpear,"Пробивает несколько целей","spear"],
 ["Выплеск яда",p.poison,p.evoPoison,"Ядовитая область с периодическим уроном","poison"],
 ["Ледяная глыба",p.ice,p.evoIce,"Замораживает поражённых врагов","ice"],
 ["Порыв воздуха",p.gust,p.evoGust,"Отбрасывает врагов от героя","gust"],
-["Маленький дракон",p.dragon,p.evoDragon,"Спутник плюётся серыми сгустками","dragon"],
+["Маленький дракон",p.dragon,p.evoDragon,p.evoDragon?"Вылетает, выжигает область и возвращается":"Растущий спутник плюётся серыми сгустками","dragon"],
  ...Array.from(weaponDefinitions,([id,def])=>def.upgrade?[def.upgrade.name,p[id]||0,isWeaponEvolved(id),def.upgrade.description,id]:null).filter(Boolean)
 ];
 const passives=[
@@ -589,9 +671,9 @@ const passives=[
 ["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
 ["Скорость движения",Math.round(p.speed)],
 ["Максимальное здоровье",Math.round(p.max)],
-["Регенерация",p.regen.toFixed(1)+" HP/с"],
+["Регенерация",effectiveRegen().toFixed(2)+" HP/с"+(effectiveRegen()<p.regen?" · ранение":"")],
 ["Броня",Math.round(p.armor*100)+"%"],
-["Вампиризм",Math.round(p.leech*100)+"%"],
+["Вампиризм",Math.round(p.leech*100)+"% · до "+leechRecoveryRate().toFixed(2)+" HP/с"],
 ["Критический шанс",Math.round(p.crit*100)+"%"],["Воскрешения",p.rangerRevives||0],["Уклонение",Math.round((p.rangerDodge||0)*100)+"%"],["Отражение",Math.round((p.rangerReflect||0)*100)+"%"],
 ["Критический урон",p.critPower.toFixed(2)+"×"],
 ["Радиус сбора",Math.round(p.magnet)],
@@ -600,18 +682,19 @@ const passives=[
  ...runPassiveDefinitions.filter(def=>p[def.id]>0).map(def=>[def.name,def.status(p[def.id])+" · ур. "+p[def.id]])
 ];
 function comboInfo(w){
- const id=w[4],evo=weaponSynergies[id];if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":""}`;}
+ const id=w[4],evo=weaponSynergies[id];const capped=evolutionCount()>=MAX_RUN_EVOLUTIONS&&!w[2]?" · Лимит 5/5":"";if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":capped}`;}
  const old={fire:["Адское пламя",5,"Критический урон 2,5×",p.critPower>=2.5],bolt:["Грозовой разряд",6,"Дальность 265",p.range>=265],blades:["Клинки жнеца",7,"Броня 14%",p.armor>=.14],multi:["Тайная очередь",6,"Скорость снарядов 224",p.projectileSpeed>=224]}[id];
- return old?(w[2]?"★ "+old[0]:"Синергия: "+old[0]+" · оружие "+(w[1]||0)+"/"+old[1]+" + "+old[2]+(w[1]>=old[1]&&old[3]?" · Готово!":"")):"";
+ return old?(w[2]?"★ "+old[0]:"Синергия: "+old[0]+" · оружие "+(w[1]||0)+"/"+old[1]+" + "+old[2]+(canEvolveWeapon(id)?" · Готово!":capped)):"";
 }
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
-<div class="pause-build-section">ОРУЖИЕ</div>
+<button class="full" onclick="openGrimoires()">✧ ГРИМУАРЫ · СПРАВОЧНИКИ</button>
+<div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
-<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b>${w[0]}</b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
+<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2])}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
-<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${encounterArsenal()}`;
+<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${relicArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
@@ -623,7 +706,9 @@ content=`<h2>ПОКИНУТЬ ЗАБЕГ?</h2><p>Бой будет заверш�
 const loss=Math.round(Math.max(.05,.30-save.purse*.08)*100);
 content=`<h2>ТРЕК ЗАБЕГА</h2><p>${heroes[hero][0]} · ${diff[level][0]}</p>
 <div class="pause-overview"><div><b>${clock(time)}</b><span>ВРЕМЯ</span></div><div><b>${p.lv}</b><span>УРОВЕНЬ</span></div><div><b>${kills}</b><span>УБИЙСТВ</span></div><div><b>${Math.ceil(p.hp)}/${Math.ceil(p.max)}</b><span>ЗДОРОВЬЕ</span></div><div><b>${Math.floor(gold)}</b><span>ЗОЛОТО</span></div><div><b>${Math.max(0,Math.ceil(p.need-p.xp))}</b><span>ДО УРОВНЯ</span></div></div>
+${RunShop.pauseItems()}
 <button class="full start" onclick="resume()">ПРОДОЛЖИТЬ ЗАБЕГ</button>
+<button class="full" onclick="pauseTab('story')">✧ ЛЕТОПИСЬ</button>
 <button class="full pause-exit" onclick="pauseTab('exit')">Покинуть забег (−${loss}%)</button>`;
 }
 panel(tabs+content);
@@ -642,6 +727,7 @@ function pauseGraphics(value){
 }
 
 function resume(){
+if(state==="sideQuest"&&(sideQuest?.phase==="offer"||sideSecret?.phase==="offer"))return;
 if(state==="curse"&&pendingBossSoul||state==="encounter"&&randomEncounter?.phase==="offer")return;
 Atlas.full=false;
 soundtrack.resume();

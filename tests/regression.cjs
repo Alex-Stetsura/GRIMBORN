@@ -43,7 +43,7 @@ function menuTest(app){
  get('dash').handlers.pointerdown({preventDefault(){}});assert(run('p.dash')>0);
  run('pause()');assert.equal(run('state'),'pause');run('resume()');assert.equal(run('state'),'play');
  run('openWorldMap()');assert.equal(run('state'),'play');run('pause();pauseTab("map")');assert.equal(run('state'),'pause');assert.match(get('panel').innerHTML,/КАРТА|Карта|ЛЕС ПРОКЛЯТЫХ|СЛЕД КРОВИ/);run('resume()');
- run('gold=100;finish(true)');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,877);assert.equal(save.customField,123);
+ run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,877);assert.equal(save.customField,123);
 }
 const snapshot='JSON.stringify({p,enemies:enemies.map(({bossKind,immortalBy,shieldTarget,...e})=>({...e,immortalBy:immortalBy?enemies.indexOf(immortalBy):null,shieldTarget:shieldTarget?enemies.indexOf(shieldTarget):null})),shots:shots.map(({hitTargets,...b})=>({...b,hitTargets:hitTargets.map(e=>enemies.indexOf(e))})),enemyShots,gems,poisonPools,time,kills,gold,save,spawnCD,nextBoss,state})';
 function trace(app,heroId){
@@ -78,7 +78,7 @@ const a=load(root);a.run('start();p.crit=0;let soundKinds=[];soundtrack.playSfx=
 assert.equal(a.run('soundKinds.join(",")'),'ice,poison,lightning');assert.equal(a.run('observedDeaths'),1);
 a.run('addShot({x:1,y:2,life:0,kind:"fire",hitTargets:[e]});let oldShot=shots[0];recycleExpired(shots,shotPool);addShot({x:5,y:2,life:1,hitTargets:[]});');
 assert(a.run('shots[0]===oldShot&&shots[0].kind===undefined&&shots[0].hitTargets.length===0'));
-a.run('EnemyTypes.register(8,{stats:t=>[33,20,7],spawnChance:1,init:e=>e.custom=true});start();spawn()');assert(a.run('enemies[0].type===8&&enemies[0].custom'));
+a.run('EnemyTypes.register(19,{stats:t=>[33,20,7],spawnChance:1,init:e=>e.custom=true});start();spawn()');assert(a.run('enemies[0].type===19&&enemies[0].custom'));
 a.run('BossTypes.register("custom",e=>e.customBoss=true);let customBoss={bossKind:"custom"};BossTypes.update(customBoss,.01,1)');assert(a.run('customBoss.customBoss'));
 a.run('registerWeapon("testWeapon",{initialLevel:1,targetRequired:false,fire:()=>p.testWeaponCD=9});start();updateWeapons(.01)');assert.equal(a.run('p.testWeaponCD'),9);
 console.log('Single-loop, event routing, projectile reuse, enemy/boss/weapon extension PASS');
@@ -148,7 +148,7 @@ assert(tuning.run('mapThreat()>1&&boss.hp>midBoss.hp'));
 for(const tier of [0,1,2])for(const h of [0,1,2,3])for(const m of [0,1,2]){
  tuning.run(`hero=${h};level=${tier};map=${m};start();p.speed=180;portalMode=true;time=1250;for(let i=0;i<20;i++)spawn();bossSpawnCount=4;spawn(true)`);
  assert(tuning.run('enemies.every(e=>e.speed===enemyMovementSpeed(e.type,e.big,EnemyTypes.get(e.type).stats(time)))'));
- assert(tuning.run('boss.speed===easyBoss.speed'));
+ assert(tuning.run('boss.speed===enemyMovementSpeed(boss.type,true,EnemyTypes.get(boss.type).stats(0))'));
 }
 tuning.run('hero=0;level=0;map=0;start();p.speed=50;startMorbiusEncounter();var duelSpeed=boss.speed;main();hero=2;level=2;start();p.speed=180;startMorbiusEncounter();');
 assert(tuning.run('boss.speed===duelSpeed&&duelSpeed===90'));
@@ -240,7 +240,7 @@ console.log('Species-specific actual hits, projectile provenance/reset, cast ori
 // remain intact; future ones are earned only through a full successful run.
 const victories=load(root);
 victories.run('level=0;start();spawn(true);hit(boss,1e9,"normal");');assert(victories.run('!save.awards.includes(5)'));
-victories.run('time=1800;finish(true)');assert(victories.run('save.awards.includes(5)'));
+victories.run('time=1800;finish(true)');assert(victories.run('state==="play"&&!save.awards.includes(5)'));victories.run('spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');assert(victories.run('save.awards.includes(5)'));
 console.log('Full-run victory trophy (not boss kill) PASS');
 // A normal ghost fades before a brief, strictly bounded intangible window.
 // Direct attacks, targeting, projectiles, and status effects all respect it.

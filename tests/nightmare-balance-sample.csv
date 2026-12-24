@@ -1,0 +1,13 @@
+build,difficulty,meta_ranks,sustain_priority,seek_portal,entered_portal,scroll,seed,seconds,outcome,bosses_killed,bosses_spawned,remaining_hp,last_level
+0.4.7,2,0,True,True,False,False,12345678,605.24,death,2,3,-6.85,20
+0.4.7,2,0,True,True,False,False,12450407,1108.6,death,2,6,-14.85,19
+0.4.8,2,0,True,True,False,False,12345678,374.4,death,0,2,-19.97,12
+0.4.8,2,0,True,True,False,False,12450407,295,death,1,1,-4.15,15
+0.4.8,1,0,True,True,False,False,12345678,1859.04,death,2,10,-5.35,18
+0.4.8,1,0,True,True,False,False,12450407,295.28,death,0,1,-5.69,14
+0.4.8,0,0,True,True,False,False,12345678,1353.68,death,4,7,-0.65,32
+0.4.8,0,0,True,True,False,False,12450407,1449.44,death,4,8,-2.68,31
+0.4.8,2,3,True,True,True,False,12345678,2400,timeout,4,10,167.45,27
+0.4.8,2,3,True,True,False,False,12450407,1221.64,death,4,6,-21.49,29
+0.4.8,2,4,False,False,False,False,12345678,1211.6,death,4,6,-1.24,34
+0.4.8,2,6,False,False,False,True,12345678,1882.52,win,10,10,178.11,40

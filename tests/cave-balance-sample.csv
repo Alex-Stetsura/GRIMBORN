@@ -1,0 +1,14 @@
+build,hero,difficulty,meta_ranks,scroll,seed,seconds,outcome,bosses_killed,bosses_spawned,remaining_hp,last_level
+0.4.8,Варвар,0,0,False,12345678,362.24,death,1,2,-5.06,14
+0.4.8,Охотница,0,0,False,12345678,81.08,death,0,0,-2.41,6
+0.4.9-six-mobs,Варвар,0,0,False,12345678,1838.28,win,10,10,227.75,39
+0.4.9-six-mobs,Охотница,0,0,False,12345678,689.72,death,2,3,-0.59,21
+0.4.9-six-mobs,Охотница,1,0,False,12345678,254.44,death,1,1,-1.98,14
+0.4.9-six-mobs,Охотница,2,0,False,12345678,115.68,death,0,0,-5.85,6
+0.4.9-six-mobs,Охотница,2,6,True,12345678,1918.36,win,10,10,211.97,38
+0.4.9-with-healer,Варвар,0,0,False,12345678,1876.48,win,10,10,188.56,40
+0.4.9-with-healer,Охотница,0,0,False,12345678,1084,death,3,6,-4.35,25
+0.4.9-with-healer,Охотница,2,6,True,12345678,1852.68,win,10,10,211.97,38
+0.4.9-final-irregular-flight,Варвар,0,0,False,12345678,793.36,death,4,4,-4.42,28
+0.4.9-final-irregular-flight,Охотница,0,0,False,12345678,524.84,death,2,2,-0.94,18
+0.4.9-final-irregular-flight,Охотница,2,6,True,12345678,1842.04,win,10,10,211.97,37

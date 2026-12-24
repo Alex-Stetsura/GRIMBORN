@@ -96,8 +96,66 @@ const permanentClassDefinitions={
    ["inv","РАСТВОРЕНИЕ ВО МРАКЕ","+0.04 с неуязвимости после урона",6,(p,r)=>p.classInvTime=.04*r],
    ["dash","КРЫЛЬЯ НОЧИ","−0.15 с к перезарядке рывка",6,(p,r)=>p.classDashCD=3-.15*r]
   ]}
+ }},
+ berserker:{hero:4,symbol:"⚔",name:"Берсерк",branches:{
+  damage:{name:"БЕШЕНСТВО",symbol:"⚔",summary:"Урон · Ритм · Ярость",nodes:[
+   ["damage","ДВОЙНАЯ СЕКИРА","+10% урона",8,(p,r)=>p.damage*=1.1**r],
+   ["rate","БУЙСТВО","−8% интервала",8,(p,r)=>p.rate*=.92**r],
+   ["frenzy","КРОВАВЫЙ ГНЕВ","+5 п.п. предельной ярости",5,(p,r)=>p.frenzyBonus=.05*r]]},
+  health:{name:"ВЫНОСЛИВОСТЬ",symbol:"♥",summary:"HP · Регенерация · Скорость",nodes:[
+   ["hp","ЖИВУЧЕСТЬ","+14 HP",8,(p,r)=>{p.max+=14*r;p.hp+=14*r;}],
+   ["regen","ВТОРОЕ ДЫХАНИЕ","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],
+   ["speed","ПОГОНЯ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"НЕУКРОТИМОСТЬ",symbol:"⛨",summary:"Броня · Рывок · Крит",nodes:[
+   ["armor","РУНЫ КРОВИ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],
+   ["dash","НАТИСК","−0.15 с рывка",6,(p,r)=>p.classDashCD=3-.15*r],
+   ["crit","ЯРОСТНЫЕ УДАРЫ","+4 п.п. крита",6,(p,r)=>p.crit=Math.min(.65,p.crit+.04*r)]]}
+ }},
+ cursedKnight:{hero:5,symbol:"⛨",name:"Проклятый рыцарь",branches:{
+  damage:{name:"КЛИНОК МОГИЛ",symbol:"⚔",summary:"Урон · Скорость атаки · Дальность",nodes:[
+   ["damage","ЧЁРНАЯ СТАЛЬ","+10% урона",8,(p,r)=>p.damage*=1.1**r],
+   ["rate","ТЯЖЁЛЫЙ ВЗМАХ","−8% интервала",8,(p,r)=>p.rate*=.92**r],
+   ["range","ДЛИННЫЙ КЛИНОК","+4 дальности",5,(p,r)=>p.range+=4*r]]},
+  health:{name:"БЕССМЕРТНЫЙ ОБЕТ",symbol:"♥",summary:"HP · Регенерация · Движение",nodes:[
+   ["hp","МОГИЛЬНАЯ ПЛОТЬ","+18 HP",8,(p,r)=>{p.max+=18*r;p.hp+=18*r;}],
+   ["regen","ВОЗРОЖДЕНИЕ","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],
+   ["speed","СТАЛЬНЫЕ ШАГИ","+4% скорости",8,(p,r)=>p.speed*=1.04**r]]},
+  armor:{name:"ЩИТ ПРОКЛЯТЫХ",symbol:"⛨",summary:"Броня · Защита · Рывок",nodes:[
+   ["armor","ЛАТЫ МОГИЛ","+5 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.05*r)],
+   ["inv","НЕПРЕКЛОННОСТЬ","+0.04 с неуязвимости",6,(p,r)=>p.classInvTime=.04*r],
+   ["dash","ЩИТОВОЙ УДАР","−0.15 с рывка",6,(p,r)=>p.classDashCD=3-.15*r]]}
+ }},
+ witch:{hero:6,symbol:"☽",name:"Ведьма",branches:{
+  damage:{name:"ВЕДЬМИН РИТУАЛ",symbol:"✧",summary:"Урон · Скорость каста · Взрыв",nodes:[
+   ["damage","ПРОКЛЯТИЕ","+10% урона",8,(p,r)=>p.damage*=1.1**r],
+   ["rate","ШЁПОТ","−8% интервала",8,(p,r)=>p.rate*=.92**r],
+   ["splash","ВЕДЬМИН КРУГ","+3 радиуса взрыва",5,(p,r)=>p.hexRadius=30+3*r]]},
+  health:{name:"АЛХИМИЯ",symbol:"♥",summary:"HP · Регенерация · Скорость",nodes:[
+   ["hp","ЭЛИКСИР","+12 HP",8,(p,r)=>{p.max+=12*r;p.hp+=12*r;}],
+   ["regen","ЗЕЛЬЕ ЖИЗНИ","+0.35 HP/с",7,(p,r)=>p.regen+=.35*r],
+   ["speed","ВЕТЕР НОЧИ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"ПЕЧАТЬ ЛУНЫ",symbol:"⛨",summary:"Броня · Опыт · Дальность",nodes:[
+   ["armor","ОБЕРЕГ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],
+   ["xp","ТАЙНОЕ ЗНАНИЕ","+5% опыта",6,(p,r)=>p.xpBonus+=.05*r],
+   ["range","ВЗОР ЛУНЫ","+6 дальности",5,(p,r)=>p.range+=6*r]]}
  }}
 };
+// Friends: independent permanent ranks, using the existing node
+// pricing and caps. Each tree changes only its own player's run stats.
+Object.assign(permanentClassDefinitions,{
+ ashas:{hero:7,name:"Заклинатель",symbol:"✧",branches:{
+  damage:{name:"ДВОЙНАЯ МАГИЯ",symbol:"✧",summary:"Урон · Ритм каста · Скорость снарядов",nodes:[["damage","СИЛА ДВУХ РУК","+10% урона",8,(p,r)=>p.damage*=1.1**r],["rate","ДВОЙНОЙ РИТМ","−8% интервала атаки",8,(p,r)=>p.rate*=.92**r],["projectile","ПОТОК МАНЫ","+7% скорости снарядов",6,(p,r)=>p.projectileSpeed*=1.07**r]]},
+  health:{name:"МАНТИЯ",symbol:"♥",summary:"HP · Реген · Движение",nodes:[["hp","ЖИЗНЕННАЯ МАНТИЯ","+14 HP",8,(p,r)=>{p.max+=14*r;p.hp+=14*r;}],["regen","ТИХАЯ МАНА","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","ВОЗДУШНЫЙ ШАГ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"ОБЕРЕГ",symbol:"⛨",summary:"Броня · Крит · Дальность",nodes:[["armor","ПЛЕТЕНИЕ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["crit","ТОЧНЫЙ КАСТ","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)],["range","ДАЛЬНИЙ ВЗОР","+6 дальности",5,(p,r)=>p.range+=6*r]]}}},
+ leinad:{hero:8,name:"Арахнид",symbol:"✣",branches:{
+  damage:{name:"КОГТИ",symbol:"⚔",summary:"Урон · Ритм · Крит",nodes:[["damage","ОСТРЫЕ КОГТИ","+10% урона",8,(p,r)=>p.damage*=1.1**r],["rate","БЫСТРЫЙ РАЗМАХ","−8% интервала атаки",8,(p,r)=>p.rate*=.92**r],["crit","УКУС","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)]]},
+  health:{name:"ЗВЕРИНАЯ ЛОВКОСТЬ",symbol:"♥",summary:"HP · Реген · Скорость",nodes:[["hp","КРЕПКИЙ ПАНЦИРЬ","+16 HP",8,(p,r)=>{p.max+=16*r;p.hp+=16*r;}],["regen","ЛИНЬКА","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","ЧЕТЫРЕ ЛАПЫ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"ПАНЦИРЬ",symbol:"⛨",summary:"Броня · Рывок · Дальность",nodes:[["armor","ХИТИН","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["dash","ПРЫЖОК","−0.12 с рывка",6,(p,r)=>p.classDashCD=3-.12*r],["range","ДЛИННЫЕ КОГТИ","+4 дальности",5,(p,r)=>p.range+=4*r]]}}},
+ chapaevsk:{hero:9,name:"Глашатай",symbol:"♪",branches:{
+  damage:{name:"ГОЛОС",symbol:"♪",summary:"Урон · Ритм · Крит",nodes:[["damage","МОЩНЫЙ КРИК","+10% урона",8,(p,r)=>p.damage*=1.1**r],["rate","ДЫХАНИЕ","−8% интервала атаки",8,(p,r)=>p.rate*=.92**r],["crit","РЕЗОНАНС","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)]]},
+  health:{name:"ВЫНОСЛИВОСТЬ",symbol:"♥",summary:"HP · Реген · Скорость",nodes:[["hp","КРЕПКИЕ ЛЁГКИЕ","+16 HP",8,(p,r)=>{p.max+=16*r;p.hp+=16*r;}],["regen","ВОССТАНОВЛЕНИЕ","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","БЫСТРЫЙ ШАГ","+5% скорости",8,(p,r)=>p.speed*=1.05**r]]},
+  armor:{name:"ОТЗВУК",symbol:"⛨",summary:"Броня · Рывок · Радиус",nodes:[["armor","ЗВУКОВОЙ ПОКРОВ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["dash","ПЕРЕХОД","−0.12 с рывка",6,(p,r)=>p.classDashCD=3-.12*r],["range","ДАЛЬНЕЕ ЭХО","+4 радиуса",5,(p,r)=>p.range+=4*r]]}}}
+});
 const classRankRecord=value=>value&&typeof value==="object"&&!Array.isArray(value)?value:{};
 const normalizedClassRank=(value,max)=>{
  const n=typeof value==="number"||typeof value==="string"?Number(value):0;
@@ -112,7 +170,7 @@ for(const [id,def] of Object.entries(permanentClassDefinitions)){
 function getClassProgression(id){
  return Object.hasOwn(permanentClassDefinitions,id)?permanentClassDefinitions[id]:null;
 }
-function classProgressionUnlocked(def){return !!def&&(def.hero!==3||save.morbiusHero);}
+function classProgressionUnlocked(def){return !!def&&heroUnlocked(def.hero);}
 function classUpgradePrice(rank){return 50+rank*35;}
 function applyClassRanks(player){
  const id=Object.keys(permanentClassDefinitions).find(key=>permanentClassDefinitions[key].hero===hero);
@@ -141,10 +199,18 @@ localStorage.setItem("cb03",JSON.stringify(save));
 
 const heroes=[
 ["Варвар",175,25,72,.60,"#a45b35"],
-["Некромант",100,30,78,.52,"#884db2"],
-["Охотница",110,16,91,.31,"#42845e"],
-["Морбиус",132,24,80,.48,"#9d3e62"]
+["Некромант",110,33,78,.50,"#884db2"],
+["Охотница",125,20,91,.31,"#42845e"],
+["Морбиус",132,24,80,.48,"#9d3e62"],
+["Берсерк",145,22,82,.43,"#d56b35"],
+["Проклятый рыцарь",190,25,70,.63,"#588b72"],
+["Ведьма",105,26,82,.50,"#9264bf"],
+["Заклинатель",105,26,79,.60,"#518fc2"],
+["Арахнид",140,19,92,.45,"#688d59"],
+["Глашатай",145,23,76,.80,"#aa855c"]
 ];
+function heroUnlocked(id){return Number.isInteger(id)&&id>=0&&id<heroes.length&&(id<3||id>=7&&id<=9||(id===3?!!save.morbiusHero:save.challengeHeroes?.[id]===true));}
+function isMeleeHero(id){return id===0||id===4||id===5||id===8||id===9;}
 const lockedHeroes=["Морбиус","Берсерк","Проклятый рыцарь","Ведьма","Паладин","Дуэлянт","Шаман","Кровопийца","Стрелок","Монах","Повелительница теней","Изгнанник"];
 const morbiusPoint={x:-17000,y:0};
 const morbiusArenaRadius=170;

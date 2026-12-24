@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>GRIMBORN · Лаборатория связи</title>
+<link rel="stylesheet" href="src/coop.css?v=3">
+</head>
+<body>
+<main>
+<header>
+ <a href="index.html" class="back">‹ В GRIMBORN</a>
+ <span class="badge">ПРОТОТИП КООПЕРАТИВА</span>
+ <div class="sigil" aria-hidden="true">✦</div>
+ <h1>Связь через тьму</h1>
+ <p>Экспериментальная общая боевая арена.<br>Отдельна от кампании и сохранений.</p>
+</header>
+<section class="panel" aria-labelledby="roomHeading">
+ <h2 id="roomHeading">Комната · 2 игрока</h2>
+ <p class="hint">Откройте эту страницу на двух устройствах в одной сети Wi‑Fi. 1. Создайте комнату. 2. Отправьте ссылку напарнику. 3. Вставьте его ответ. Сохраняйте открытую вкладку комнаты.</p>
+ <div class="role-grid"><button id="host" type="button" class="gold">Создать комнату</button><button id="join" type="button">Присоединиться</button><button id="practice" type="button">Локальная тренировка · с ИИ</button></div>
+ <div id="step" hidden>
+  <label for="incoming" id="incomingLabel">Входящий код</label>
+  <textarea id="incoming" maxlength="24100" rows="3" placeholder="GB1.…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="action-grid"><button id="paste" type="button">Вставить из буфера</button><button id="accept" type="button" class="gold" disabled>Принять</button></div>
+ </div>
+ <div id="output" hidden>
+  <label for="outgoing" id="outgoingLabel">Исходящий код</label>
+  <textarea id="outgoing" maxlength="24000" rows="3" readonly spellcheck="false" wrap="off"></textarea>
+  <div class="action-grid"><button id="copy" type="button">Скопировать код</button><button id="share" type="button" class="gold">Поделиться</button></div>
+  <p id="copyInfo" class="hint" role="status"></p>
+ </div>
+ <div class="status-row"><span id="status" role="status" aria-live="polite">Выберите роль.</span><button id="leave" type="button" disabled>Сбросить</button></div>
+ <details><summary>Как это работает и что ещё не готово</summary><p>Можно отправить ссылку-приглашение через любое приложение; напарник откроет её и создаст ответ без копирования длинного приглашения. Ответ вставьте в исходную вкладку хоста. Не закрывайте обе вкладки. Коды содержат технические сетевые данные — передавайте их только знакомому. Соединение шифруется WebRTC, нет сервера сигнализации, сторонних STUN/TURN или доступа к микрофону и камере. Если браузер не предоставляет локальных сетевых кандидатов ICE, код не создаётся. Попробуйте Safari или Chrome на двух устройствах в одной сети Wi‑Fi; не каждая сеть или браузер разрешает прямое соединение. После обмена кодами хост ждёт подключения не более 90 секунд. У гостя есть 15 минут, чтобы передать ответ. Bluetooth не поддерживается. Это мини-арена с двумя героями и общей симуляцией боя, без локаций кампании, наград и доступа к сохранениям. Локальная тренировка использует напарника с ИИ и никак не проверяет сеть. Оба сетевых клиента должны использовать одну и ту же версию арены.</p></details>
+</section>
+<section class="panel arena" aria-labelledby="arenaHeading" id="arena">
+ <h2 id="arenaHeading">Склеп двух клятв</h2>
+ <p class="hint" id="arenaInfo">Соединитесь с напарником или начните локальную тренировку.</p>
+ <div class="combat-hud">
+  <div class="vital"><span><i class="gold-dot"></i> Страж <b id="hostHP">100/100</b></span><progress id="hostBar" max="100" value="100" aria-label="Здоровье стража"></progress></div>
+  <div class="vital"><span><i class="violet-dot"></i> Заклинатель <b id="guestHP">100/100</b></span><progress id="guestBar" max="100" value="100" aria-label="Здоровье заклинателя"></progress></div>
+ </div>
+ <div class="combat-status"><strong id="waveState">Волна 1/3</strong><span id="goal">Убито 0/48</span></div>
+ <canvas id="field" width="640" height="400" aria-label="Общая боевая арена со стражем, заклинателем и монстрами"></canvas>
+ <div class="legend"><span><i class="gold-dot"></i> Хост / Страж</span><span><i class="violet-dot"></i> Гость / Заклинатель</span><span id="tick">Ожидание</span></div>
+ <div id="combatNotice" role="status" aria-live="polite" class="combat-notice">Уничтожьте три волны и держитесь вместе.</div>
+ <div id="dpad" class="dpad" aria-label="Движение героя">
+  <button type="button" id="up" data-x="0" data-y="-1" aria-label="Вверх" disabled>▲</button>
+  <button type="button" id="left" data-x="-1" data-y="0" aria-label="Влево" disabled>◀</button>
+  <button type="button" id="down" data-x="0" data-y="1" aria-label="Вниз" disabled>▼</button>
+  <button type="button" id="right" data-x="1" data-y="0" aria-label="Вправо" disabled>▶</button>
+ </div>
+ <p class="hint">Удерживайте стрелки или WASD. Атаки автоматические. Если напарник пал, стойте рядом 2,5 секунды для возрождения. Сетевой хост считает позиции, здоровье, врагов и урон.</p>
+</section>
+<footer>Лаборатория GB1 · боевая арена v1 · одиночный GRIMBORN не изменён.</footer>
+</main>
+<script src="src/coop-arena.js?v=1"></script><script src="src/coop-transport.js?v=4"></script><script src="src/coop-ui.js?v=3"></script>
+</body></html>

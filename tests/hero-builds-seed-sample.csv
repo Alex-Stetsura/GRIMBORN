@@ -1,0 +1,9 @@
+hero,build,seed,difficulty,meta_gold,seconds,win,kills,level,bosses_killed,bosses_spawned,min_hp_ratio
+Варвар,axebreaker,12345678,0,0,1905.68,True,9274,42,10,10,0.452
+Варвар,default,12345678,0,0,1883.24,True,9241,41,10,10,0.489
+Охотница,default,12450407,0,0,911.04,False,2808,28,3,5,0.017
+Охотница,eagleeye,12450407,0,0,1621.24,False,5489,32,4,9,0.065
+Охотница,eagleeye,12345678,1,0,450.8,False,994,19,1,2,0.062
+Арахнид,default,12450407,0,0,1879.2,True,9227,42,10,10,0.608
+Арахнид,silkweaver,12450407,0,0,1288.96,False,5094,31,4,7,0.031
+Арахнид,spiderhunter,12345678,2,0,299.88,False,688,17,1,1,0.027

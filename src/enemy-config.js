@@ -27,8 +27,8 @@ const EnemyTypes = (()=>{
   if(e.pursuitDash>0){
    const elapsed=Math.min(Pursuit.duration,(e.pursuitElapsed||0)+dt);
    const fromX=e.x,fromY=e.y,f=elapsed/Pursuit.duration;
-   e.x=e.pursuitOX+(e.pursuitTX-e.pursuitOX)*f;
-   e.y=e.pursuitOY+(e.pursuitTY-e.pursuitOY)*f;
+   const tx=e.pursuitOX+(e.pursuitTX-e.pursuitOX)*f,ty=e.pursuitOY+(e.pursuitTY-e.pursuitOY)*f;
+   LocationGeometry.move(map,e,tx-e.x,ty-e.y,11);
    e.pursuitElapsed=elapsed;e.pursuitDash=Math.max(0,Pursuit.duration-elapsed);
    const dx=e.x-fromX,dy=e.y-fromY;
    const hitAt=clamp(((p.x-fromX)*dx+(p.y-fromY)*dy)/(dx*dx+dy*dy||1),0,1);
@@ -59,7 +59,9 @@ const EnemyTypes = (()=>{
    const lead=Math.min(Pursuit.maxLead,p.speed*Pursuit.lead);
    const angle=Math.atan2(p.y+(p.dy||0)*lead-e.y,p.x+(p.dx||0)*lead-e.x);
    e.pursuitAngle=angle;e.pursuitOX=e.x;e.pursuitOY=e.y;
-   e.pursuitTX=e.x+Math.cos(angle)*Pursuit.length;e.pursuitTY=e.y+Math.sin(angle)*Pursuit.length;
+   const vx=Math.cos(angle)*Pursuit.length,vy=Math.sin(angle)*Pursuit.length;
+   const obstacle=LocationGeometry.firstBlock(map,e.x,e.y,vx,vy,11),travel=obstacle?Math.max(0,obstacle.t-.001):1;
+   e.pursuitTX=e.x+vx*travel;e.pursuitTY=e.y+vy*travel;
    e.pursuitWarn=e.pursuitWarnMax=Pursuit.warn;
    e.attackAnim=Pursuit.warn;e.attackKind="pursuit-warning";e.attackTX=e.pursuitTX;e.attackTY=e.pursuitTY;
    GameEvents.emit("enemy:attack",e);
@@ -109,7 +111,7 @@ const EnemyTypes = (()=>{
    e.shootWarn-=dt;
    if(e.shootWarn<=0){
     const dx=(e.shotTX??p.x)-e.x,dy=(e.shotTY??p.y)-e.y,len=Math.hypot(dx,dy)||1;
-    addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2],sourceType:e.type,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
+    addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2],sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
     e.shootCD=bp.arrowGap*(e.big?1:(e.archerCadence??1));e.attackAnim=.32;e.attackKind="ranged";e.attackTX=e.x+dx;e.attackTY=e.y+dy;GameEvents.emit("enemy:attack",e);
    }
   }else if(e.shootCD<=0&&n<440){

@@ -29,8 +29,8 @@ function load(dir, viewport=[390,844]){
 const app=load(root),run=app.run;
 function setup(){run(`hero=2;level=0;map=0;start();p.crit=0;p.damage=30;p.cool=999;p.need=1e9;spawnCD=999;nextBoss=999;enemies=[];`);}
 function dummy(x,y,big=false){return `{x:${x},y:${y},hp:5000,max:5000,type:0,dead:false,big:${big},speed:0,damage:0,inv:0,hit:0,attackAnim:0}`;}
-const newWeapons=['chakram','runeMine','hammer','vortex','boneShield','voidBeam'];
-const passiveIds=['ritualRank','giantRank','wardRank','shadowStep','execution','areaRank'];
+const newWeapons=['chakram','runeMine','hammer','vortex','boneShield','voidBeam','raven','graveChain','funeralLantern'];
+const passiveIds=['ritualRank','giantRank','wardRank','shadowStep','execution','areaRank','farHunt','closeOath','crowdGuard'];
 setup();const saveBefore=run('JSON.stringify(save)');
 for(const id of [...newWeapons,...passiveIds])assert.equal(run(`p.${id}`),0,id+' resets to zero');
 for(const id of newWeapons)assert(run(`getRunUpgradeOptions().some(o=>o[4]?.id==="${id}")`));
@@ -42,7 +42,7 @@ run('p.chakram=4;p.lv=3');for(let i=0;i<20;i++){
 }
 run('p.lv=4;p.ritualRank=0');assert(run('rollRunUpgradeChoices().some(o=>o[4]?.id==="ritualRank")'));
 // Every new synergy requires both weapon max level and its particular passive threshold.
-const all=JSON.parse(run('JSON.stringify(Object.keys(weaponSynergies))'));assert.equal(all.length,11);
+const all=JSON.parse(run('JSON.stringify(Object.keys(weaponSynergies))'));assert.equal(all.length,14);
 for(const id of all){
  setup();assert(run(`(()=>{const e=weaponSynergies.${id};p.${id}=4;p[e.passive]=e.rank;return !canEvolveWeapon("${id}");})()`));
  assert(run(`(()=>{const e=weaponSynergies.${id};p.${id}=5;p[e.passive]=e.rank-1;return !canEvolveWeapon("${id}");})()`));
@@ -53,9 +53,9 @@ for(const id of all){
 }
 function equip(id,evo=true){setup();run(`p.${id}=5;`);if(evo)assert(run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`));}
 function cast(id,target=dummy(65,0)){run(`enemies=[${target}];weaponDefinitions.get("${id}").fire(enemies[0]);`);}
-// Dual spear and dragon breath, returning disk re-hits on its second journey.
+// Dual spear, evolved dragon dive and returning disk re-hits on its second journey.
 equip('spear');cast('spear');assert(run('shots.length===2&&shots.every(b=>b.evolution&&b.pierce>7)'));
-equip('dragon');cast('dragon');assert(run('shots.length===2&&shots.every(b=>b.evolution&&b.pierce===2)'));
+equip('dragon');cast('dragon');assert(run('shots.length===0&&DragonCompanion.view().phase==="outbound"&&enemies[0].hp===5000'));run('DragonCompanion.update(.5)');assert(run('DragonCompanion.view().phase==="breath"&&enemies[0].hp<5000'));
 equip('chakram');cast('chakram');assert(run('shots.length===2&&shots.every(b=>b.evolution)'));run('shots[0].hitTargets.push(enemies[0]);shots[0].x=110;shots[0].life=.75;weaponDefinitions.get("chakram").updateProjectile(shots[0],.02)');assert(run('shots[0].returning&&shots[0].hitTargets.length===0&&shots[0].vx<0'));
 // Evolved poison pool persists longer; frost impact splashes a secondary target.
 equip('poison');cast('poison');run('shots[0].x=enemies[0].x;shots[0].y=enemies[0].y;updatePlayerShots(0)');assert(run('poisonPools.length===1&&poisonPools[0].evolution&&poisonPools[0].life>6&&poisonPools[0].radius>70'));
@@ -70,6 +70,20 @@ equip('vortex');run(`enemies=[${dummy(70,0)},${dummy(100,0)},${dummy(95,0,true)}
 // Bone fortress intercepts and retaliates. Void beam emits both evolved lines and deals damage.
 equip('boneShield');cast('boneShield',dummy(25,0));assert(run('p.boneWard>2&&p.boneCharges===5'));run('let projectile={x:p.x+5,y:p.y,life:1};let prev=enemies[0].hp;interceptBoneShot(projectile)');assert(run('projectile.life===0&&p.boneCharges===4&&enemies[0].hp<prev'));
 equip('voidBeam');run('let castCount=0;GameEvents.on("weapon:cast",e=>{if(e.kind==="voidBeam"&&e.evolution)castCount++;});');cast('voidBeam');assert(run('enemies[0].hp<5000&&castCount===2'));
+// New arsenal: actual projectiles, chain slowing, delayed bounded lantern pulses.
+equip('raven');run(`enemies=[${dummy(70,0)},${dummy(75,30)},${dummy(80,-30)},${dummy(110,40)},${dummy(120,-40)}];weaponDefinitions.get("raven").fire(enemies[0]);`);
+assert(run('shots.length===5&&new Set(shots.map(b=>b.ravenTarget)).size===5&&shots.every(b=>b.pierce===2)'));
+run('for(let i=0;i<60;i++)updatePlayerShots(.02)');assert(run('enemies.filter(e=>e.hp<5000).length>=4'));
+equip('graveChain');run(`enemies=[${dummy(40,0)},${dummy(54,0,true)},${dummy(90,0)},${dummy(109,0)}];weaponDefinitions.get("graveChain").fire(enemies[0]);`);
+assert(run('enemies.every(e=>e.hp<5000)&&enemies[0].chainSlowUntil>time&&!enemies[1].chainSlowUntil&&weaponZones.length===4'));
+const chainHp=run('enemies[0].hp');run('updateWeaponZones(.43)');assert(run('enemies[0].hp')<chainHp);
+equip('funeralLantern');run('enemies=Array.from({length:10},(_,i)=>({x:70+i,y:0,hp:5000,max:5000,type:0,dead:false,big:false,speed:0,damage:0,inv:0,hit:0,attackAnim:0}));weaponDefinitions.get("funeralLantern").fire(enemies[0]);');
+assert(run('weaponZones[0].pulses===5&&weaponZones[0].maxHits===8'));run('updateWeaponZones(.2)');assert(run('enemies.every(e=>e.hp===5000)'));
+run('updateWeaponZones(.11)');assert(run('enemies.filter(e=>e.hp<5000).length===8'));
+const lanternHp=run('enemies[0].hp');run('updateWeaponZones(.65)');assert(run('enemies[0].hp')<lanternHp);
+setup();run('p.farHunt=3;p.closeOath=2;enemies=[{x:150,y:0,hp:100,max:100},{x:40,y:0,hp:100,max:100},{x:90,y:0,hp:100,max:100}];for(const e of enemies)hit(e,10)');
+assert.equal(run('enemies[0].hp'),88.5);assert.equal(run('enemies[1].hp'),89);assert.equal(run('enemies[2].hp'),90);
+setup();run(`p.crowdGuard=4;enemies=[${dummy(20,0)},${dummy(30,0)},${dummy(10,0)}];p.armor=0;let waxHp=p.hp;takeDamage(20);`);assert(Math.abs(run('waxHp-p.hp')-17.6)<1e-8);
 // New passives apply their underlying actual modifiers and reset on new run.
 setup();run('p.ritualRank=4;p.areaRank=4');assert.equal(run('specialCooldown(5)'),4);assert.equal(run('weaponRadius(100)'),124);
 run('p.giantRank=4;enemies=[{x:0,y:0,hp:100,max:100,big:true,dead:false}];hit(enemies[0],10)');assert.equal(run('enemies[0].hp'),86.8);
@@ -79,12 +93,12 @@ run('p.inv=0;takeDamage(10)');assert(run('p.hp<oldHp'));
 run('p.shadowStep=4;dash()');assert(run('p.dash<=2.01&&p.dash>=1.2'));
 // Evolved animation paths emit different draw commands with the real renderer.
 for(const id of ['spear','poison','ice','gust','dragon',...newWeapons]){
- function compare(evolution){setup();run(`p.${id}=5;`);if(evolution)run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`);cast(id,dummy(id==='boneShield'?35:65,0));return app.capture(()=>run('anim+=.12;drawRunWeaponZones();for(const b of shots)drawWeaponProjectile(b);WeaponVisuals.draw();'));}
+ function compare(evolution){setup();run(`p.${id}=5;`);if(evolution)run(`p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank;evolveRunWeapon("${id}")`);cast(id,dummy(id==='boneShield'?35:65,0));return app.capture(()=>run('anim+=.12;drawRunWeaponZones();for(const b of shots)drawWeaponProjectile(b);if(p.dragon&&DragonCompanion.view())drawDragonSprite(DragonCompanion.view(),time);WeaponVisuals.draw();'));}
  const base=compare(false),advanced=compare(true);assert(base.length>2,`draw ${id}`);assert(advanced.length>2,`draw evolved ${id}`);assert.notEqual(base,advanced,'evolved drawing changes '+id);
 }
 setup();assert(run('Object.keys(weaponSynergies).every(id=>!p[weaponSynergies[id].flag])&&runPassiveDefinitions.every(d=>p[d.id]===0)'));
 assert.equal(run('JSON.parse(localStorage.getItem("cb03")).gold'),JSON.parse(saveBefore).gold); // run ranks never alter permanent gold/save
-console.log('Expanded arsenal: 6 new weapons, 6 passives, 11 evolutions, legal caps/prerequisites, focused picker, defense and synergy partner slots, actual impact/return/pull/block/delay mechanics, distinct evolved draw commands, run reset/save safety PASS');
+console.log('Expanded arsenal: 9 new weapons, 9 passives, 14 evolutions, legal caps/prerequisites, focused picker, defense and synergy partner slots, actual impact/return/pull/block/delay mechanics, distinct evolved draw commands, run reset/save safety PASS');
 // The public development stand executes the real menu and real upgrade chooser.
 // A normal game does not expose fixture methods; the isolated store is required.
 const fixture=fs.readFileSync(path.join(root,'tests','playtest-fixture.js'),'utf8');
@@ -95,12 +109,12 @@ run('GrimbornQA.progression(3)');assert(run('state==="progression"'));assert.mat
 for(const key of all){
  run(`GrimbornQA.synergy(2,"${key}")`);assert.equal(run('state'),'upgrade');
  assert(run(`canEvolveWeapon("${key}")`));const title=run(`weaponSynergies.${key}.name`);
- const html=app.get('panel').innerHTML;const options=[...html.matchAll(/onclick="selectSkill\((\d+)\)">\s*([^<]+)/g)];
+ const html=app.get('panel').innerHTML;const options=[...html.matchAll(/onclick="selectSkill\((\d+)\)">[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>/g)];
  const index=options.find(m=>m[2].trim()==='Эволюция: '+title)?.[1];assert.notEqual(index,undefined,title+' appears');
  run(`window.selectSkill(${index})`);assert(run(`state==="play"&&isWeaponEvolved("${key}")`));
 }
 run('GrimbornQA.dashDemo(3)');assert(run('hero===3&&p.burst>0&&state==="play"'));
-console.log('Public fixture: isolated guard, maps/difficulty, dash, class menu and 11 real upgrade choices PASS');
+console.log('Public fixture: isolated guard, maps/difficulty, dash, class menu and 14 real upgrade choices PASS');
 
 // Ghost pursuit telegraph and afterimages share the simulated locked path;
 // they draw without touching enemy/player states or consuming gameplay RNG.

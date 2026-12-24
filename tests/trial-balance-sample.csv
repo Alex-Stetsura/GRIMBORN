@@ -1,0 +1,6 @@
+trial,hero,seed,difficulty,seconds,win,completed,dashes,bosses_killed,bosses_spawned,hp_remaining
+dash,Варвар,12345678,1,1893.88,True,True,216,10,10,179.52
+solo,Некромант,12345678,1,1224.08,False,False,131,4,6,-8.85
+noheal,Варвар,12345678,1,1862.16,True,True,158,10,10,50.24
+solo,Варвар,12345678,1,1863.12,True,True,294,10,10,206.1
+solo,Охотница,12345678,1,1570.28,False,False,185,5,8,-9.94

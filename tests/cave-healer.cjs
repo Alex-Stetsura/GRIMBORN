@@ -1,0 +1,23 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,".."),harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+const a=load(root),r=a.run;
+assert(r('Array.from({length:1000},(_,i)=>caveMobType((i+.5)/1000,419)).every(t=>t!==20)'));
+assert.equal(r('Array.from({length:1000},(_,i)=>caveMobType((i+.5)/1000,420)).filter(t=>t===20).length'),25);
+r('map=0;start();spawn(false,20)');assert(r('enemies.length===0'));
+r('map=2;spawn(false,20)');assert(r('enemies.length===0'));
+r('main();map=1;start();time=500;spawn(false,20);spawn(false,20);');assert(r('enemies.length===1&&enemies[0].type===20&&capCaveSpawn(20)===8'));
+r('let healer=enemies[0];Object.assign(healer,{x:0,y:0,caveHealCD:0,hp:1});p.x=100;p.y=0;p.hp=100;let ally={type:8,x:35,y:0,hp:20,max:100,dead:false,big:false};let ally2={type:9,x:45,y:0,hp:40,max:100,dead:false,big:false};let giant={type:8,x:30,y:0,hp:1,max:999,big:true,dead:false};enemies=[healer,ally,ally2,giant];let healed=[],attacks=[];GameEvents.on("enemy:heal",e=>healed.push(e));GameEvents.on("enemy:attack",e=>attacks.push(e.attackKind));moveCaveHealer(healer,.04,100,1,0);');
+assert(r('healer.caveHealTarget===ally&&healer.caveHealWarn===1.15&&attacks.at(-1)==="cave-heal-warn"&&healed.length===0'));
+r('ally.x=40;tickCaveHealer(healer,.5)');assert(r('healer.caveHealTX===40&&ally.hp===20&&healed.length===0'));
+r('tickCaveHealer(healer,.66)');assert(r('ally.hp===40&&ally2.hp===40&&giant.hp===1&&healer.hp===1&&p.hp===100&&healer.caveHealCD===6&&healed.length===1&&healed[0].enemy===healer&&healed[0].amount===20&&attacks.at(-1)==="cave-heal"'));
+r('tickCaveHealer(healer,.1)');assert(r('healed.length===1&&healer.caveHealFX>0'));
+r('healer.caveHealCD=0;moveCaveHealer(healer,.04,100,1,0)');assert(r('healer.caveHealTarget===ally2')); // first ally has anti-stack lock
+r('ally2.x=500;tickCaveHealer(healer,1.2)');assert(r('healer.caveHealWarn===0&&healer.caveHealTarget===null&&healed.length===1&&ally2.hp===40'));
+r('ally2.x=45;healer.caveHealCD=0;moveCaveHealer(healer,.04,100,1,0);ally2.dead=true;GameEvents.emit("enemy:death",ally2)');assert(r('!healer.caveHealWarn&&healer.caveHealTarget===null&&healed.length===1'));
+r('ally2.dead=false;healer.caveHealCD=0;moveCaveHealer(healer,.04,100,1,0);healer.frozen=2;tickCaveHealer(healer,1.2)');assert(r('!healer.caveHealWarn&&healed.length===1'));
+r('healer.frozen=0;healer.caveHealCD=0;ally2.hp=10;ally2.max=1000;moveCaveHealer(healer,.04,100,1,0);tickCaveHealer(healer,1.2)');assert(r('ally2.hp===90&&healed.at(-1).amount===80'));
+r('time+=6;ally2.hp=10;healer.caveHealCD=0;moveCaveHealer(healer,.04,100,1,0);healer.dead=true;GameEvents.emit("enemy:death",healer);tickCaveHealer(healer,2)');
+assert(r('healer.caveHealWarn===0&&ally2.hp===10&&healed.length===2'));
+r('main();map=1;level=0;start();time=600;for(let i=0;i<200;i++)spawn();');assert(r('enemies.filter(e=>e.type===20).length<=1'));
+console.log("PASS late rare healer (2.5%, cap 1), cave-only forced spawn, real locked channel, only wounded ordinary allies, 20%/80 cap, six-second cooldown, no stacking, range/death/freeze interruption, no player or boss healing");

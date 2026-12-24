@@ -35,6 +35,7 @@ function load(initial={},directory=root){
   vm.runInContext(src?fs.readFileSync(path.join(directory,src[1].split('?')[0]),'utf8'):m[2],ctx,{filename:src?src[1]:'inline.js'});
  }
  const run=code=>vm.runInContext(code,ctx);
+ if(run("state")==="lobby")run("enterOpening()");
  const panel=()=>get('panel').innerHTML;
  function click(handler){
   const button=Array.from(panel().matchAll(/<button\b([^>]*)>/g),m=>m[1]).find(attrs=>attrs.includes('onclick="'+handler+'"'));
@@ -84,10 +85,10 @@ assert.equal(reloaded.run('save.classRanks.barbarian.damage'),8);
 reloaded.run('hero=0;start()');
 close(reloaded.player().damage,25*Math.pow(1.12,8));
 reloaded.run('hero=1;start()');
-close(reloaded.player().damage,30); // No transfer across classes.
+close(reloaded.player().damage,33); // No transfer across classes.
 reloaded.run('hero=2;start()');
-close(reloaded.player().damage,16*Math.pow(1.12,2));
-assert.equal(reloaded.player().max,170); // Old ranger HP ranks untouched.
+close(reloaded.player().damage,20*Math.pow(1.12,2));
+assert.equal(reloaded.player().max,185); // Old ranger HP ranks untouched.
 
 const migrated=load({gold:101,classRanks:{
  barbarian:{damage:"3.9",armor:-3,crit:999,customFuture:17},futureHero:{special:2},
@@ -104,11 +105,11 @@ assert.equal(migrated.run('save.gold'),101);
 
 // Every node is purchased once through its actual HTML button, then the
 // runtime's player fields are checked against explicit expected values.
-const all=load({gold:100000,morbiusHero:true});
+const all=load({gold:100000,morbiusHero:true,challengeHeroes:{4:true,5:true,6:true}});
 const classes=all.run('JSON.stringify(Object.entries(permanentClassDefinitions).map(([id,d])=>({id,hero:d.hero,branches:Object.entries(d.branches).map(([b,v])=>({b,nodes:v.nodes.map(n=>n[0])}))})))');
 for(const def of JSON.parse(classes)){
  assert.equal(def.branches.length,3);
- assert.equal(def.branches.reduce((sum,b)=>sum+b.nodes.length,0),10);
+ assert.equal(def.branches.reduce((sum,b)=>sum+b.nodes.length,0),def.hero>=4?9:10);
  all.run('main()');all.click('characterProgression()');all.click(`classPermanentMenu('${def.id}')`);
  for(const branch of def.branches){
   all.click(`classPermanentBranch('${def.id}','${branch.b}')`);
@@ -116,7 +117,7 @@ for(const def of JSON.parse(classes)){
   all.click(`classPermanentMenu('${def.id}')`);
  }
 }
-assert.equal(all.run('save.gold'),98500);
+assert.equal(all.run('save.gold'),95800);
 const getPlayer=(hero,level=0)=>{all.run(`hero=${hero};level=${level};start()`);return all.player();};
 let p=getPlayer(0);
 close(p.damage,25*1.12);close(p.rate,.60*.9);close(p.crit,.13);close(p.critPower,2.15);
@@ -127,8 +128,8 @@ close(all.player().hp,195-50*(1-.16));close(all.player().inv,all.run("balancePro
 all.run('p.dash=0;dash()');close(all.player().dash,2.85);
 
 p=getPlayer(1);
-close(p.damage,33);close(p.rate,.52*.92);close(p.range,246);close(p.projectileSpeed,195*1.08);
-close(p.xpBonus,.06);close(p.magnet,60);close(p.crit,.13);close(p.max,112);close(p.regen,all.run("balanceProfile().regen")+.35);close(p.armor,.04);
+close(p.damage,36.3);close(p.rate,.50*.92);close(p.range,246);close(p.projectileSpeed,195*1.08);
+close(p.xpBonus,.06);close(p.magnet,60);close(p.crit,.13);close(p.max,122);close(p.regen,all.run("balanceProfile().regen")+.35+.12);close(p.armor,.04);
 all.run('p.need=999;spawnCD=999;nextBoss=999;gems=[{x:p.x,y:p.y,value:2}];update(.01)');
 close(all.player().xp,2.12*all.run("balanceProfile().xpScale"));
 
@@ -148,21 +149,21 @@ assert.doesNotMatch(ranger.panel(),/Следопыт/);ranger.click("rangerPerma
 ranger.click("buyRangerUpgrade('damage',8,'damage')");
 assert.equal(ranger.run('save.ranger.damage'),3);assert.equal(ranger.run('save.gold'),780);
 ranger.run('hero=2;start()');
-close(ranger.player().damage,16*Math.pow(1.12,3));
+close(ranger.player().damage,20*Math.pow(1.12,3));
 assert.equal(ranger.player().rangerRevives,1);
 
 const baseline=process.env.GRIMBORN_PROGRESSION_BASELINE;
 const noRanks={morbiusHero:true};
 const original=baseline?load(noRanks,baseline):null;
 const changed=load(noRanks);
-const base=[{hp:175,damage:25,speed:72,rate:.60,range:125,leech:0},{hp:100,damage:30,speed:78,rate:.52,range:240,leech:0},
- {hp:110,damage:16,speed:91,rate:.31,range:240,leech:0},{hp:132,damage:24,speed:80,rate:.48,range:240,leech:.12}];
+const base=[{hp:175,damage:25,speed:72,rate:.60,range:125,leech:0},{hp:110,damage:33,speed:78,rate:.50,range:240,leech:0},
+ {hp:125,damage:20,speed:91,rate:.31,range:240,leech:0},{hp:132,damage:24,speed:80,rate:.48,range:240,leech:.12}];
 for(let h=0;h<4;h++)for(let level=0;level<3;level++){
  const init=`hero=${h};level=${level};start()`;
  changed.run(init);
  const player=changed.player();
  for(const [key,value] of Object.entries(base[h]))close(player[key],value);
- close(player.regen,changed.run("balanceProfile().regen"));close(player.armor,h===0?.10:0);
+ close(player.regen,changed.run("balanceProfile().regen+heroInnateRegen(hero)"));close(player.armor,h===0?.10:0);
  if(original){original.run(init);assert.deepEqual(player,original.player());}
 }
-console.log('PASS: all 30 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));
+console.log('PASS: all 84 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties'+(original?' (entire player object matches baseline)':''));

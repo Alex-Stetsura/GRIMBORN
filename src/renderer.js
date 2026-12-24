@@ -40,7 +40,12 @@ function bossSpecialShape(e,alpha,impact=false){
   c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
-  if(kind==="bones"){
+  if(e.questBoss){drawSideQuestImpact(q,e,f);}
+  else if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
+  else if(typeof NightVisuals!=="undefined"&&NightVisuals.guardianBurst(q,e,col,f)){}
+  else if(e.guardianProfile&&kind!=="guardianForest"){drawNewGuardianHazard(q,kind,col,f);}
+  else if(e.finalGuardian){drawGuardianHazard(q,kind,col,f);}
+  else if(kind==="bones"){
    // Ivory blades erupt from the ground, black roots remain inside the ring.
    for(let j=-1;j<=1;j++){const x=q.x+j*8,y=q.y+Math.abs(j)*4,h=(14+10*(1-Math.abs(j)))*Math.sin(Math.PI*(.17+.75*f));c.fillStyle="#3b2b21";c.beginPath();c.moveTo(x-6,y+5);c.lineTo(x+7,y+5);c.lineTo(x+2,y-h);c.closePath();c.fill();c.fillStyle="#e9dcc0";c.beginPath();c.moveTo(x-4,y);c.lineTo(x+4,y);c.lineTo(x+1,y-h);c.closePath();c.fill();}
   }else if(kind==="spirits"){
@@ -137,7 +142,7 @@ function glow(x,y,r,color){
  if(x+r<0||x-r>W||y+r<0||y-r>H)return;
 
  if(lights.length<maxLights){
-  lights.push({x,y,r,color});
+  LightAtlas.collect(lights,x,y,r,color);
  }
 
 }
@@ -315,40 +320,26 @@ glow(x+11,y-3,
 }
 }
  GraphicsPacks.world();
+ LocationVisuals.world();
 }
 
 function lighting(){
 d.globalCompositeOperation="source-over";
 d.clearRect(0,0,W,H);
-d.fillStyle="rgba(5,7,19,.73)";
+const sky=VisualPolish.ambient(WeatherState.ambient(time,map));
+d.fillStyle="rgba("+sky.r+","+sky.g+","+sky.b+","+sky.a+")";
 d.fillRect(0,0,W,H);
 
 d.globalCompositeOperation="destination-out";
-
-for(let l of lights){
-let g=d.createRadialGradient(
-l.x,l.y,0,l.x,l.y,l.r);
-
-g.addColorStop(0,"#000");
-g.addColorStop(1,"#0000");
-
-d.fillStyle=g;
-d.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
-}
+const dSmooth=d.imageSmoothingEnabled;d.imageSmoothingEnabled=true;
+for(const l of lights)LightAtlas.draw(d,l,true);
+d.imageSmoothingEnabled=dSmooth;
 
 c.drawImage(dark,0,0);
 c.globalCompositeOperation="lighter";
-
-for(let l of lights){
-let g=c.createRadialGradient(
-l.x,l.y,0,l.x,l.y,l.r);
-
-g.addColorStop(0,l.color+"32");
-g.addColorStop(1,l.color+"00");
-
-c.fillStyle=g;
-c.fillRect(l.x-l.r,l.y-l.r,l.r*2,l.r*2);
-}
+const cSmooth=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
+for(const l of lights)LightAtlas.draw(c,l,false);
+c.imageSmoothingEnabled=cSmooth;
 
 c.globalCompositeOperation="source-over";
 }
@@ -369,12 +360,12 @@ function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
- const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard"]);
+ const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb","raven","graveChain","funeralLantern"]);
  function add(kind,x,y,angle,evo,stage,radius){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
-  if(window.gameSettings?.particles===false&&kind!=="gust"&&stage!=="cast")return;
-  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard"].includes(kind)?.50:kind==="poison"?.65:kind==="ice"?.48:stage==="cast"?.19:.29;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
+  const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
  }
@@ -385,13 +376,14 @@ const WeaponVisuals=(()=>{
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
   const a=v.angle??Math.atan2(p.dy||0,p.dx||0);
-  if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;}
+  if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;if(v.evolution&&typeof DragonCompanion!=="undefined")return;}
   // Orbit blades are continually drawn; their contact uses the impact cue.
   if(v.kind==="blades")return;
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0));
  });
  GameEvents.on("weapon:impact",v=>{
   if(!v)return;
+  if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
  });
@@ -404,7 +396,41 @@ const WeaponVisuals=(()=>{
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
-   if(e.kind==="gust"&&e.stage==="cast"){
+   if(e.kind==="leinadWeb"&&e.stage==="cast"){
+    // Spawn silk from the exact rear abdomen coordinates sent by combat.
+    // The mesh expands only as far as the real projectiles have travelled;
+    // light bridging threads are decorative, not a solid damage disk.
+    const r=e.radius||160,rr=Math.min(r,age*210),sy=y-12,col="#dcd3dc";
+    c.globalAlpha=fade*.40;c.strokeStyle=col;c.lineWidth=.9;
+    if(rr>1){c.beginPath();for(let j=0;j<8;j++){
+     const a=e.angle+j*Math.PI/4,b=a+Math.PI/4,px=x+Math.cos(a)*rr,py=sy+Math.sin(a)*rr*.72;
+     c.moveTo(x,sy);c.lineTo(px,py);
+     c.moveTo(x+Math.cos(a)*rr*.44,sy+Math.sin(a)*rr*.44*.72);c.quadraticCurveTo(x+Math.cos((a+b)/2)*rr*.37,sy+Math.sin((a+b)/2)*rr*.37*.72,x+Math.cos(b)*rr*.44,sy+Math.sin(b)*rr*.44*.72);
+    }c.stroke();}
+    c.globalAlpha=fade*.88;weaponEllipse(x,sy,3+3*t,2+2*t,"#eee3e1",1.3);
+   }else if(e.kind==="graveChain"&&e.stage==="cast"){
+    const r=e.radius||100;for(let i=0;i<Math.max(1,Math.floor(r/9));i++){const d=(i+.5)*9,xx=x+Math.cos(e.angle)*d,yy=y+Math.sin(e.angle)*d*.72-12;c.save();c.translate(xx,yy);c.rotate(screenAngle(e.angle));weaponEllipse(0,0,5,i%2?2:3,e.evo?"#ead2a2":"#a2a19a",1.7);c.restore();}
+   }else if(e.kind==="funeralLantern"){
+    const r=(e.radius||24)*(.25+.75*t);weaponEllipse(x,y,r,r*.72,e.evo?"#efb77d":"#a2a078",2);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.3;circle(x+Math.cos(a)*r,y+Math.sin(a)*r*.72-3,1.5+fade,e.evo?"#e8c688":"#c7a969");}
+   }else if(e.kind==="raven"){
+    for(let j=0;j<4;j++){const a=e.angle+j*Math.PI/2+t,rr=5+16*t;weaponPolygon(c,"#a3a2ad",x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,x+Math.cos(a+.2)*(rr+7),y+Math.sin(a+.2)*(rr+7)*.72,x+Math.cos(a-.3)*(rr+4),y+Math.sin(a-.3)*(rr+4)*.72);}
+   }else if(e.kind==="chapaEcho"&&e.stage==="cast"){
+    // The shouted echo has an actual full-circle world radius, never a projectile.
+    const r=e.radius||108;weaponEllipse(x,y,r,r*.72,"#93b7c8",1.3);
+    for(let i=0;i<3;i++){const rr=r*Math.max(.08,Math.min(1,t*1.35-i*.19));weaponEllipse(x,y,rr,rr*.72,i===0?"#dbedf0":"#8fbac9",i===0?2.3:1.6);}
+    if(window.gameSettings?.particles!==false)for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.3,rr=r*t;line(x+Math.cos(a)*(rr-5),y+Math.sin(a)*(rr-5)*.72,x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,"#bfdbdf",1);}
+   }else if(e.kind==="leinadClaw"&&e.stage==="cast"){
+    // Exact 1.12-radian half cone in world coords, compressed by isometric Y.
+    const r=e.radius||98;c.save();c.translate(x,y);c.scale(1,.72);c.rotate(e.angle);
+    c.strokeStyle="#c1c9bb";c.lineWidth=1.4;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-1.12,1.12);c.closePath();c.stroke();
+    for(let j=0;j<3;j++){const a=(j-1)*.52,rr=r*(.45+.55*t);c.strokeStyle=j%2?"#a8b8b2":"#f2dfbf";c.lineWidth=2;c.beginPath();c.arc(0,0,rr,a-.18,a+.24);c.stroke();}
+    c.restore();
+   }else if(e.kind==="ashasArc"&&e.stage==="cast"){
+    // Actual dual hand origins are +/-8 perpendicular to the shot angle.
+    const a=screenAngle(e.angle),nx=-Math.sin(e.angle)*8,ny=Math.cos(e.angle)*8*.72;
+    for(const sign of [-1,1]){const xx=x+sign*nx,yy=y-12+sign*ny,col=sign<0?"#be9df1":"#93c4fa";weaponEllipse(xx,yy,5+t*4,4+t*3,col,1.5);line(xx,yy,xx+Math.cos(a)*(7+t*14),yy+Math.sin(a)*(7+t*14),col,2);}
+   }else if(e.kind==="gust"&&e.stage==="cast"){
     // The true gust is a circular world-space knockback, expanded into two
     // wind fronts at the actual radius (elliptical isometric projection).
     const r=(e.radius||72)*(.32+.68*t);
@@ -447,13 +473,17 @@ const WeaponVisuals=(()=>{
     c.translate(x,y-12);c.rotate(screenAngle(e.angle));
     if(e.kind==="melee"){
      c.strokeStyle="#ecb65c";c.lineWidth=2;c.beginPath();c.arc(0,0,23+10*t,-1.05,1.05);c.stroke();
+    }else if(e.kind==="hex"){
+     const z=8+t*15;weaponEllipse(z,0,6+t*3,5+t*2,"#b6d59c",1.3);
+     weaponPolygon(c,"#d4b8e4",z-2,-4,z+5,0,z-2,4,z-5,0);
+     line(z-9,-3,z-3,0,"#a87fc1",1);line(z-9,3,z-3,0,"#a87fc1",1);
     }else if(e.kind==="lightning"){
      for(let k=0;k<4;k++){const a=k*Math.PI/2+t*1.7;line(7,0,7+Math.cos(a)*(8+t*4),Math.sin(a)*(8+t*4),"#a7edff",1.3);}
     }else if(e.kind==="multishot"){
      for(let i=-1;i<=1;i++)line(6,0,17+t*8,i*(4+7*t),e.evo?"#fff0c1":"#dfc894",i===0?2:1);
     }else if(e.kind==="dragon"){
-     weaponPolygon(c,"#7852a8",5,-3,13,-4,20,0,13,4,5,3);
-     weaponPolygon(c,"#f7bdf2",7,-1,15,-1,18,0,15,1,7,1);if(e.evo){line(4,0,24,-8,"#e66c9f",2.3);line(4,0,24,8,"#f1a4c6",2.3);}
+     weaponPolygon(c,"#9b4931",5,-3,13,-4,20,0,13,4,5,3);
+     weaponPolygon(c,"#ffe0a6",7,-1,15,-1,18,0,15,1,7,1);if(e.evo){line(4,0,24,-8,"#e66c9f",2.3);line(4,0,24,8,"#f1a4c6",2.3);}
     }else{
      const color=e.kind==="ice"?"#b6efff":e.kind==="poison"?"#bdd872":e.kind==="spear"?"#efe4c8":e.kind==="arrow"?"#eac56c":e.kind==="fire"?"#ff9855":e.kind==="bat"?"#cf6683":"#ba9bff";
      line(4,0,12+t*9,0,color,1.6);line(7,-3,13+t*6,-5,color);line(7,3,13+t*6,5,color);
@@ -493,9 +523,9 @@ const WeaponVisuals=(()=>{
     c.lineWidth=3.4;c.strokeStyle="#dfbd79";c.beginPath();c.moveTo(-8,-5);c.quadraticCurveTo(7,-8,15+12*t,5);c.stroke();
     weaponPolygon(c,"#fff2c5",-2,-4,4,0,0,6,-3,1);
    }else if(e.kind==="dragon"){
-    // Violet flame collapses into three drifting smoky plumes.
-    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+e.born*.7,r=3+15*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.65-t*8,3+4*t,i===1?"#b779e8":"#59435c");}
-    weaponPolygon(c,"#f6bbec",x-3,y-9,x+1,y-14,x+5,y-9,x+1,y-5);
+    // Smouldering ember collapses into three drifting smoky plumes.
+    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+e.born*.7,r=3+15*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.65-t*8,3+4*t,i===1?"#d18049":"#594039");}
+    weaponPolygon(c,"#ffe0a6",x-3,y-9,x+1,y-14,x+5,y-9,x+1,y-5);
    }else if(e.kind==="fire"){
     const col=e.evo?"#e6bbff":"#ff8b47",r=5+23*t;
     weaponEllipse(x,y-9,r,r*.72,col,2);
@@ -510,6 +540,20 @@ const WeaponVisuals=(()=>{
     }
    }else if(e.kind==="gust"){
     weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
+   }else if(e.kind==="ashasArc"){
+    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ccb2fa":"#b3dcf9",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
+   }else if(e.kind==="leinadWeb"){
+    // Confirmed collision only: a web net expands across the hit creature.
+    drawLeinadWebMesh(x,y-9,5+8*t,fade*.9);
+   }else if(e.kind==="leinadClaw"){
+    c.translate(x,y-9);c.rotate(screenAngle(e.angle));for(let j=0;j<3;j++)line(-8,-7+j*5,7,1+j*5,"#ecd5b8",2);
+   }else if(e.kind==="chapaEcho"){
+    const rr=5+t*13;weaponEllipse(x,y-9,rr,rr*.72,"#d6eced",1.6);weaponEllipse(x,y-9,rr*.6,rr*.44,"#86b4c7",1.2);
+   }else if(e.kind==="hex"){
+    const rr=(e.radius||28)*(.35+.65*t);
+    weaponEllipse(x,y,rr,rr*.72,"#96c09c",1.8);
+    weaponEllipse(x,y,rr*.7,rr*.5,"#ad82c4",1.3);
+    for(let i=0;i<5;i++){const a=i*Math.PI*2/5+t*.8,xx=x+Math.cos(a)*rr*.74,yy=y+Math.sin(a)*rr*.52;weaponPolygon(c,"#d2dba1",xx-3,yy,xx,yy-3,xx+3,yy,xx,yy+3);}
    }else if(e.kind==="bat"){
     // Blood droplets arc down as the spectral bat dissolves.
     for(let i=0;i<4;i++){const a=i*Math.PI/2+.5,r=4+9*t;circle(x+Math.cos(a)*r,y-9+Math.sin(a)*r*.8+t*t*8,2,"#b84c72");}
@@ -527,65 +571,147 @@ const WeaponVisuals=(()=>{
  return Object.freeze({draw,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
-// Native-resolution cached pixel dragon. 6 wing/tail states × open/closed
-// jaws: no per-frame offscreen gradients, and no oversized blurred sprite.
+// Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
+// wing/jaw poses enter the cache. No RNG and no gameplay state mutation.
 const dragonFrames=new Map();
-function dragonFrame(frame,attack){
- const key=frame+(attack?6:0);
+const dragonSizes=[12,15,19,24,29,44];
+function dragonFrame(frame,attack,rank=1,evolved=false){
+ const stage=evolved?6:Math.max(1,Math.min(5,Math.round(rank)||1));
+ frame=((Math.floor(frame)%6)+6)%6;
+ const key=(stage-1)*12+frame+(attack?6:0);
  if(dragonFrames.has(key))return dragonFrames.get(key);
- const cv=document.createElement("canvas");cv.width=24;cv.height=24;
+ const cv=document.createElement("canvas"),size=dragonSizes[stage-1];cv.width=cv.height=size;
  const q=cv.getContext("2d");q.imageSmoothingEnabled=false;
- const out="#18212b",edge="#32404b",scale="#75848a",shine="#b7c1bc",belly="#b9a784",membrane="#4b5766",vein="#8a999d";
- const spread=[10,8,5,4,6,9][frame],tip=12-spread,lower=12+spread;
- const poly=(color,...pts)=>weaponPolygon(q,color,...pts);
- const px=(color,x,y,w=1,h=1)=>{q.fillStyle=color;q.fillRect(x,y,w,h);};
- // Forked tail curves with wingbeat; tapered dark tip and dorsal plates.
- const tailY=[12,13,14,13,12,11][frame];
- poly(out,10,11,7,12,4,tailY,1,tailY-1,2,tailY+1,0,tailY+3,5,tailY+3,9,15,12,14);
- poly(edge,10,12,7,13,4,tailY+1,2,tailY+2,6,tailY+2,10,14);
- px(shine,6,tailY+1);px(vein,8,13);
- // Twin leathery wings, scalloped edges and segmented bone struts.
+ q.scale(size/48,size/48);q.translate(24,24);
+ const s=(stage-1)/5,elder=stage===6;
+ const P=elder?{ink:"#151017",dark:"#47232a",body:"#935244",lit:"#bd825c",shine:"#f8c58a",bone:"#dec4a3",wing:"#78363e",wingLit:"#a65b57"}
+ :{ink:"#13171a",dark:stage<3?"#455044":"#343739",
+ body:["#80917a","#758779","#718772","#667e80","#7d8161"][stage-1],
+ lit:["#adb49b","#a9ae92","#a0b096","#9aafb0","#b1a67d"][stage-1],
+ shine:"#d2c49c",bone:"#c5ae89",
+ wing:["#655765","#655461","#635365","#4d5a6e","#68594a"][stage-1],
+ wingLit:["#968084","#8f737e","#9c788c","#8090a1","#a28b68"][stage-1]};
+ const poly=(col,...pts)=>weaponPolygon(q,col,...pts);
+ const line=(col,width,...pts)=>{q.strokeStyle=col;q.lineWidth=width;q.beginPath();q.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)q.lineTo(pts[i],pts[i+1]);q.stroke();};
+ const px=(col,x,y,w=1,h=1)=>{q.fillStyle=col;q.fillRect(x,y,w,h);};
+ const wing=[21,16,10,7,13,19][frame]*(.8+.2*s),tail=[-2,-1,1,3,2,0][frame];
+ // Long, serpentine tail with a hooked end; younger hatchlings have a compact curl.
+ const t=-16-5*s;
+ poly(P.ink,-7,-3,-12,-2,t,1,t-3,tail+4,t-1,tail+9,t+4,tail+8,t+3,tail+4,t+2,tail+6,t-1,tail+5,t+1,3,-8,3);
+ line(P.body,2.4,-9,0,t+1,1,t-1,tail+4,t+1,tail+7,t+3,tail+6);
+ if(stage>=3){for(let i=0;i<3;i++){const x=-10-i*3;poly(P.bone,x,-1,x-1,-4,x-2,0);}}
+ // Two articulated bat wings: shoulder, elbow, raised thumb and three
+ // scalloped finger membranes. A little asymmetry makes the flap three-dimensional.
  for(const side of [-1,1]){
-  const y=12+side*spread,mid=12+side*Math.floor(spread*.58);
-  poly(out,10,12,8,y,15,y-side,17,mid,14,mid+side*2,16,12,12,15);
-  poly(membrane,10,12,9,y-side*2,14,y,15,mid,13,mid+side,13,13);
-  poly(edge,11,12,10,y-side*2,13,mid,14,12);
-  q.strokeStyle=vein;q.lineWidth=1;q.beginPath();q.moveTo(11,12);q.lineTo(9,y-side*2);q.moveTo(12,12);q.lineTo(14,y);q.stroke();
-  px(shine,10,mid);
+  const h=wing*(side<0?.93:1),root=side*2,tip=side*h,elbow=side*h*.56,trailing=side*h*.74;
+  poly(P.ink,-5,root,1,elbow,7,tip,8,tip-side*3,1,trailing,-6,side*h*.92,-7,side*h*.54,-16,side*h*.65,-12,side*h*.30,-14,side*3,-5,root);
+  poly(P.wing,-4,root,2,elbow,6,tip-side*2,0,trailing,-6,side*h*.78,-7,side*h*.47,-14,side*h*.57,-10,side*h*.28);
+  poly(P.wingLit,-3,root,2,elbow,6,tip-side*2,-1,trailing,-3,elbow);
+  line(P.dark,1.3,-4,root,2,elbow,6,tip-side*2);
+  line(P.bone,stage>=4?1.15:.8,-4,root,2,elbow,6,tip-side*2);
+  line(P.dark,1.1,2,elbow,-6,side*h*.77);
+  line(P.dark,1.1,2,elbow,-14,side*h*.57);
+  if(stage>=4){poly(P.bone,6,tip-side*2,9,tip,8,tip-side*4);line(P.wingLit,.75,-8,side*h*.35,-5,side*h*.49);}
  }
- // Claws and body silhouette.
- px(out,9,16,2,3);px(out,14,16,2,3);px(belly,9,18,2,1);px(belly,15,18,1,1);
- poly(out,7,12,9,9,14,8,17,10,19,13,17,17,11,18,8,16);
- poly(scale,9,11,13,9,16,10,17,13,15,16,10,16,8,14);
- poly(belly,10,14,16,13,15,16,10,16);
- px(shine,10,11,2,1);px(shine,12,10,2,1);px(edge,11,13,2,1);px(edge,13,14,2,1);
- // Neck, horned head, brow, eye and individual teeth.
- poly(out,15,10,17,7,18,5,20,7,22,6,22,9,24,10,24,15,20,16,17,14);
- poly(scale,17,9,18,7,20,8,21,8,22,10,23,11,22,13,19,14,17,12);
- px(shine,18,8);px(belly,18,5);px(belly,21,6);
- px("#e9bb60",20,10,2,1);px("#1a2227",21,10);px(edge,23,11);
+ // Four folded legs; dark wrists and ivory talons.
+ for(const side of [-1,1]){
+  poly(P.ink,-9,side*2,-9,side*7,-5,side*10,-3,side*8,-5,side*5,-3,side*2);
+  poly(P.body,-8,side*3,-8,side*6,-5,side*8,-4,side*6,-5,side*3);
+  poly(P.ink,1,side*3,4,side*8,9,side*6,7,side*4,5,side*2);
+  poly(P.lit,2,side*3,4,side*6,7,side*5,5,side*3);
+  if(stage>=2){px(P.bone,-5,side*9-(side<0?1:0),2,1);px(P.bone,7,side*6-(side<0?1:0),2,1);}
+ }
+ // Broad chest and armoured tapered rump, ventral plates and dorsal ridges.
+ const thick=stage===1?4:5+s*2;
+ poly(P.ink,-11,-1,-8,-thick,0,-thick-1,6,-5,9,0,6,5,0,thick+1,-8,thick);
+ poly(P.dark,-9,-1,-7,-thick+1,1,-thick,6,-3,7,1,4,4,-4,thick-1,-8,3);
+ poly(P.body,-8,-2,-4,-thick+1,1,-thick+1,6,-3,4,1,-2,2,-7,1);
+ poly(P.lit,-6,-2,-3,-thick+2,0,-thick+2,2,-2,-1,0);
+ poly(P.lit,-5,3,-1,3,4,2,3,4,-2,thick-1);
+ if(stage>=2){for(let i=0;i<3;i++){px(P.dark,-6+3*i,2,1,2);px(P.shine,-5+i*3,-3,1,1);}}
+ if(stage>=3){for(let i=0;i<(elder?5:3);i++){const x=-8+i*3;poly(P.bone,x,-thick+2,x+1,-thick-2-(elder?1:0),x+2,-thick+1);}}
+ // Distinct S-shaped neck, wedge-shaped scaled skull, separated muzzle.
+ // The hatchling has a rounded head; old dragons have longer snouts, horns and cheek fins.
+ const n=9+3*s,m=18+3*s;
+ poly(P.ink,3,-4,6,-6,n,-6,n+3,-5,m-2,-4,m+1,-2,m+1,1,m-1,4,n+2,5,n-1,2,6,4,4,1);
+ poly(P.body,5,-3,7,-5,n,-4,n+3,-3,m-2,-3,m,-1,m-1,2,n+2,3,n,1,7,1,5,0);
+ poly(P.lit,8,-4,n+2,-3,m-2,-2,n+3,0,n,0,7,-1);
+ // Cheek fin, brow horn, split jaws with bright internal embers.
+ if(stage>=2)poly(P.ink,n-1,-4,n-5,-9,n-6,-6,n-3,-2);
+ if(stage>=3){poly(P.bone,n-1,-4,n-5,-9,n-5,-6,n-3,-3);poly(P.bone,n-1,3,n-5,8,n-4,4);}
+ if(elder){poly(P.ink,n+1,-4,n-2,-12,n-5,-13,n-2,-7,n-3,-4);poly(P.bone,n,-5,n-3,-11,n-5,-13,n-3,-7);poly(P.bone,n+1,4,n-2,10,n-2,5);px(P.shine,n+2,-2,2,1);}
+ px("#e5b448",n+2,-2,2,1);px(P.ink,n+3,-2);
+ px(P.dark,m-2,-1,1,1);
  if(attack){
-  poly(out,18,12,23,12,23,16,20,16,18,14);
-  px("#b779e8",21,13,2,1);px("#f7bdf2",22,13);
-  px("#e7dcc1",20,13);px("#e7dcc1",22,15);
- }else{px(out,20,13,3,1);px(belly,20,14,2,1);}
- // Little back spines remain readable despite the companion size.
- px(shine,11,8);px(shine,13,7);px(scale,14,8);
+  poly(P.ink,n+2,1,m,0,m+2,5,m,7,n+2,5,n+1,3);
+  poly("#822e2e",n+3,1,m,1,m,4,n+3,4);
+  px("#ef9e57",m-2,2,2,1);px("#fff1c8",m-1,2,1,1);
+  poly(P.bone,m-1,1,m-2,3,m-3,1);
+  poly(P.body,n+3,5,m,5,m-1,6,n+3,5);
+ }else line(P.ink,1.3,n+3,2,m,1);
  dragonFrames.set(key,cv);return cv;
 }
-function drawDragonSprite(x,y,t){
- const attack=WeaponVisuals.dragonAttacking();
- const a=attack?WeaponVisuals.dragonAngle():Math.atan2(Math.cos(t*1.8)*25,-Math.sin(t*1.8)*35);
- const frame=Math.floor(t*13)%6,cv=dragonFrame(frame,attack);
+function drawDragonSprite(v,t){
+ if(!v)return;
+ const x=X(v.x),gy=Y(v.y),altitude=Number.isFinite(v.altitude)?v.altitude:12;
+ const y=gy-altitude,attack=!!v.attack;
+ const evolved=!!v.evolved,rank=Math.max(1,Math.min(5,v.rank||1));
+ const angle=Number.isFinite(v.angle)?v.angle:0;
+ const frame=Math.floor(t*(v.phase==="breath"?9:rank===1?16:12))%6;
+ const cv=dragonFrame(frame,attack,rank,evolved),size=cv.width;
+ const a=screenAngle(angle);
+ if(evolved&&Number.isFinite(v.targetX)&&Number.isFinite(v.targetY)){
+  const tx=X(v.targetX),ty=Y(v.targetY),r=Math.max(0,v.radius||0),p=clamp(v.progress||0,0,1);
+  if(r>0&&(v.phase==="outbound"||v.phase==="breath")){
+   // Exact impact footprint: the ring is an advance warning; later the
+   // same disc fills with low coals and flame tongues as actual breath runs.
+   c.save();c.globalAlpha=v.phase==="outbound"?.36:.74;
+   weaponEllipse(tx,ty,r,r*.72,"#d28a55",1.3);
+   c.globalAlpha=v.phase==="outbound"?.08:.18;
+   weaponEllipse(tx,ty,r,r*.72,"#b35736",1,true);c.restore();
+   if(v.phase==="breath"){
+    c.save();
+    const count=window.gameSettings?.graphics==="low"?8:16;
+    for(let i=0;i<count;i++){
+     const th=i*2.39996323,rr=r*.90*Math.sqrt((i+.5)/count);
+     const fx=tx+Math.cos(th)*rr,fy=ty+Math.sin(th)*rr*.72;
+     const born=(i%7)/12,life=clamp((p-born)*4,0,1),h=(4+12*Math.sin(Math.PI*life))*Math.sin(life*Math.PI*.85);
+     if(life<=0)continue;
+     c.globalAlpha=.72*(1-p*.4);
+     weaponPolygon(c,"#a44730",fx-3,fy,fx+3,fy,fx+2,fy-h*.6,fx-1,fy-h,fx-2,fy-h*.45);
+     weaponPolygon(c,"#ed9a50",fx-1,fy-1,fx+2,fy-1,fx,fy-h*.66);
+     if(h>7)rect(fx,fy-h-2,1,1,"#eec8a0");
+    }
+    c.restore();
+   }
+  }
+  if(v.phase==="breath"){
+   // Direction and origin follow actual flight; sweeping jet fans out
+   // toward the real locked impact center, never a cosmetic extra attack.
+   const mx=x+Math.cos(a)*size*.38,my=y+Math.sin(a)*size*.38;
+   const theta=Math.atan2(ty-my,tx-mx),spread=Math.min(19,r*.36);
+   const length=Math.hypot(tx-mx,ty-my),edge=spread*(.7+.3*Math.sin(p*7));
+   c.save();c.translate(mx,my);c.rotate(theta);
+   c.globalAlpha=.78;
+   // Ragged, overlapping tongues rather than a straight energy beam.
+   // Widening and turbulence are deterministic and follow sweep progress.
+   for(let j=0;j<7;j++){
+    const u=j/7,z=length*u,end=length*Math.min(1.05,u+.36);
+    const w=2+edge*(u*.75+.18),bend=Math.sin(p*15+j*2.7)*w*.45;
+    weaponPolygon(c,"#753427",z,bend-w*.65,(z+end)*.5,bend-w,end,bend-w*.3,end+2,bend+w*.3,(z+end)*.5,bend+w,z,bend+w*.4);
+    weaponPolygon(c,"#cb5831",z,bend-w*.35,(z+end)*.5,bend-w*.75,end,bend,end-4,bend+w*.5,(z+end)*.5,bend+w*.42);
+    weaponPolygon(c,"#ffb05d",z+1,bend-w*.22,(z+end)*.5,bend-w*.47,end-3,bend,(z+end)*.5,bend+w*.30);
+    if(j<4){weaponPolygon(c,"#ffdfa1",z+1,bend-.5,(z+end)*.5,bend-w*.21,end-7,bend,(z+end)*.5,bend+w*.18);}
+   }
+   c.restore();glow(tx,ty,Math.min(42,r*.7),"#bd6037");
+  }
+ }
+ // The ground shadow stays at the simulated position while altitude rises.
+ weaponEllipse(x,gy,Math.max(3,size*.29),Math.max(1.5,size*.105),"#0d0b12a6",1,true);
  c.save();c.imageSmoothingEnabled=false;
- // A tiny moving shadow below the flying companion is separate from the
- // projectile-aligned mouth position.
- weaponEllipse(x,y+11,8,3,"#090d166b",1,true);
- c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*1.3));
- c.rotate(screenAngle(a));c.drawImage(cv,-12,-12,24,24);
- if(attack){circle(11,0,2,"#f0aef2");}
- c.restore();
- if(attack)glow(x,y,17,"#b779e8");
+ c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*.65));
+ c.rotate(a);c.drawImage(cv,-size/2,-size/2,size,size);c.restore();
+ if(attack&&!evolved)glow(x+Math.cos(a)*size*.36,y+Math.sin(a)*size*.36,Math.max(7,size*.53),"#b36a3c");
 }
 
 function drawPoisonPool(pool){
@@ -614,14 +740,29 @@ function drawFrozenArmor(e,x,y){
  c.restore();
 }
 
+// Small transparent mesh, shared by actual impact and existing slowdown state.
+function drawLeinadWebMesh(x,y,r,alpha=.72){
+ c.save();c.globalAlpha*=alpha;c.strokeStyle="#e5d9d4";c.lineWidth=1;c.beginPath();
+ for(let j=0;j<6;j++){const a=j*Math.PI/3,b=a+Math.PI/3;const ax=x+Math.cos(a)*r,ay=y+Math.sin(a)*r*.76;
+  c.moveTo(x,y);c.lineTo(ax,ay);
+  for(const z of [.48,1]){c.moveTo(x+Math.cos(a)*r*z,y+Math.sin(a)*r*z*.76);c.quadraticCurveTo(x+Math.cos((a+b)/2)*r*z*.80,y+Math.sin((a+b)/2)*r*z*.62,x+Math.cos(b)*r*z,y+Math.sin(b)*r*z*.76);}
+ }c.stroke();c.restore();
+}
 function drawWeaponProjectile(b){
  const x=X(b.x),y=Y(b.y)-12;
- if(!weaponVisible(x,y))return;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
+ if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
+ if(kind==="leinadWeb"){
+  // A real projectile trails a thin filament from its exact immutable
+  // spinneret origin, while a compact moving knot makes the hit readable.
+  const ox=Number.isFinite(b.originX)?X(b.originX):x,oy=Number.isFinite(b.originY)?Y(b.originY)-12:y;
+  c.save();c.globalAlpha=.55;c.strokeStyle="#e5dbdf";c.lineWidth=1.1;c.beginPath();c.moveTo(ox,oy);c.quadraticCurveTo((ox+x)/2,(oy+y)/2+2*Math.sin(anim*9+(b.webIndex||0)),x,y);c.stroke();c.restore();
+  drawLeinadWebMesh(x,y,4.5,.9);return;
+ }
  const multi=b.castKind==="multishot"||b.kind==="multishot";
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
- const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat")?p.evoMulti:false));
+ const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
  if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
@@ -645,11 +786,16 @@ function drawWeaponProjectile(b){
   weaponPolygon(c,"#8be2f1",-7,-3,1,-6,9,-2,3,1,2,6,-5,3);
   weaponPolygon(c,"#e0fcff",1,-6,9,-2,3,1,-1,-2);line(3,1,2,6,"#d1f6ff");
  }else if(kind==="dragon"){
-  col=evo?"#ec6c99":"#b978e5";light=evo?28:19;if(evo){line(-27,-3,0,-3,"#e67daa",2.3);line(-24,4,0,4,"#b45fcb",2.3);}
+  col=evo?"#ef9355":"#c87946";light=evo?28:19;if(evo){line(-27,-3,0,-3,"#e67daa",2.3);line(-24,4,0,4,"#b45fcb",2.3);}
   for(let i=0;i<4;i++)circle(-6-i*5,Math.sin(anim*13+i)*2,2.1+i*.7,"#61476788");
-  weaponPolygon(c,"#563454",-12,-3,1,-5,7,0,1,5,-10,3,-4,0);
-  weaponPolygon(c,"#b376db",-8,-2,1,-4,6,0,1,4,-8,2,-2,0);
-  weaponPolygon(c,"#f7c7ec",-2,-1,5,0,-2,1,0,0);
+  weaponPolygon(c,"#763f2b",-12,-3,1,-5,7,0,1,5,-10,3,-4,0);
+  weaponPolygon(c,"#d48043",-8,-2,1,-4,6,0,1,4,-8,2,-2,0);
+  weaponPolygon(c,"#fff0be",-2,-1,5,0,-2,1,0,0);
+ }else if(kind==="raven"){
+  col=evo?"#c2afc6":"#88828e";light=0;const flap=Math.sin(anim*20+b.x*.07)*5;
+  weaponPolygon(c,"#25242e",9,0,2,-3,-9,-3-flap,-14,-8-flap,-10,0,-12,7+flap,-4,4+flap,2,3);
+  weaponPolygon(c,col,-6,-2-flap,-10,-6-flap,-8,0,-10,5+flap,-4,3);
+  weaponPolygon(c,"#af9c73",8,-1,12,0,8,2);circle(6,-1.5,1.1,evo?"#f5c485":"#be625a");
  }else if(kind==="chakram"){
   col=evo?"#ffe0a2":"#aac5e0";light=evo?24:16;c.rotate(anim*(b.returning?-16:16));
   c.strokeStyle=col;c.lineWidth=3.6;c.beginPath();c.arc(0,0,evo?9:7,0,Math.PI*1.65);c.stroke();
@@ -668,6 +814,22 @@ function drawWeaponProjectile(b){
   line(-12,0,9,0,"#705136",2.5);line(-12,0,9,0,"#e8c779",1.4);
   weaponPolygon(c,"#914c49",-14,-4,-7,-1,-10,0,-7,1,-14,4,-11,0);
   weaponPolygon(c,evo?"#fff4c0":"#f5e8ca",14,0,6,-3,7,0,6,3);
+ }else if(kind==="ashasArc"){
+  // Two cyan / violet hand-cast bolts with unique paired crystal silhouette.
+  const violet=(b.hand??1)<0;col=violet?"#bba1f1":"#91c7fa";light=evo?26:18;
+  line(-16,-2,-6,-2,violet?"#a38adb":"#7fa7da",1.4);line(-16,2,-6,2,violet?"#a38adb":"#7fa7da",1.4);
+  weaponPolygon(c,"#37425f",-7,0,-2,-5,7,-2,11,0,7,2,-2,5);
+  weaponPolygon(c,col,-5,0,-1,-3,6,-1,9,0,6,1,-1,3);
+  weaponPolygon(c,"#eef5ff",-1,-2,6,0,-1,2);if(evo)weaponEllipse(1,0,11,7,col,1.2);
+ }else if(kind==="hex"){
+  // A green-violet rotating hex seal with a solid faceted moonstone core.
+  col=evo?"#d3e6a3":"#9dcb9c";light=evo?27:21;
+  for(let i=0;i<3;i++){const yy=Math.sin(anim*12+i*2)*4;line(-7-i*5,yy,-12-i*5,yy+2,"#9f78bf88",1.4);}
+  c.strokeStyle="#b488c9";c.lineWidth=1.6;c.beginPath();c.arc(0,0,evo?10:8,anim*9,anim*9+Math.PI*1.7);c.stroke();
+  weaponPolygon(c,"#273c38",-7,0,-3,-5,4,-6,8,0,3,6,-3,5);
+  weaponPolygon(c,col,-5,0,-2,-4,4,-4,6,0,2,4,-2,3);
+  weaponPolygon(c,"#e8f4c8",-1,-3,4,-2,3,2,-1,1);
+  if(evo)weaponEllipse(0,0,12,8,"#e2bcf0",1.2);
  }else if(kind==="bat"){
   col=evo?"#c96d9d":"#a95678";light=21;
   // Cached six-frame hand-drawn bat (broad wings, two pointed ears, tiny torso).
@@ -689,6 +851,10 @@ function drawRunWeaponZones(){
    const col=z.evolution?"#f4ce81":"#82d9b1";c.globalAlpha=z.arm>0?.50:.82+.12*Math.sin(anim*6);
    weaponEllipse(x,y,r,r*.72,col,1.2);weaponEllipse(x,y,13,9,col,1.6);weaponPolygon(c,"#243a35",x,y-8,x+8,y,x,y+8,x-8,y);line(x-5,y,x+5,y,col,1.3);line(x,y-5,x,y+5,col,1.3);
    if(z.evolution)weaponEllipse(x,y,r*.78,r*.56,"#fff1c6",1.5);
+  }else if(z.kind==="funeralLantern"){
+   const col=z.evolution?"#e1ba7f":"#b3a16f";c.globalAlpha=.78;weaponEllipse(x,y,r,r*.72,col,1.4);
+   rect(x-6,y-19,12,15,"#393630");rect(x-4,y-17,8,11,col);rect(x-1,y-17,2,11,"#403328");rect(x-7,y-20,14,2,"#8a8064");
+   circle(x,y-11,2.4+Math.sin(anim*13)*.6,"#fff0af");weaponEllipse(x,y-23,4,3,"#a79b79",1.5);
   }else if(z.kind==="hammer"||z.kind==="hammerShock"){
    const col=z.evolution?"#f8db9b":"#bb8d63",progress=1-Math.min(1,z.arm/.42);c.globalAlpha=.6+.3*progress;
    weaponEllipse(x,y,r,r*.72,col,2.3);line(x-r,y,x+r,y,col,1);line(x,y-r*.72,x,y+r*.72,col,1);
@@ -785,14 +951,23 @@ function drawBossSoul(s){
  c.restore();glow(x,cy,34,s.color);
 }
 function render(){
-lights=[];
+lights.length=0;
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+VisualPolish.ground();
+WeatherState.draw(time,map,"ground");
+drawFuneralCamp();
 drawRandomEncounter();
+drawSideQuestSites();
+drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
 if(morbiusFight)drawMorbiusArena();
+drawRelicVisuals();
+drawMapHazards();
+drawCaveHazards();
+if(typeof NightVisuals!=="undefined")NightVisuals.hazards();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
@@ -810,14 +985,17 @@ glow(x,y-15,48,"#e8b94f");
 for(let g of gems){
 let x=X(g.x),y=Y(g.y);
 
-rect(x-2,y-3,5,5,"#2484a4");
-rect(x-1,y-5,3,5,"#8afcff");
+VisualPolish.gem(g,x,y);
 }
 
 for(let e of enemies){
 if(e.dead)continue;
 
 let x=X(e.x),y=Y(e.y);
+drawMapMobWarning(e);
+drawCaveWarning(e);
+drawCaveHealerChannel(e);
+if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
@@ -839,30 +1017,39 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
+if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
+else if(e.finalGuardian)drawFinalGuardian(e,x,y);
+else if((e.type>=13&&e.type<=18)||e.type===20)drawCaveCreature(e,x,y);
+else if(e.type>=8&&e.type<=12)drawMapCreature(e,x,y);
+else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
+drawSideQuestBoss(e,x,y);
+if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
+if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
 if(e.type===5)glow(x,y-14,22,"#ff9b48");
 if(e.type===6)glow(x,y-15,28,"#8c79e8");
-if(e.big&&!e.morbiusBoss)glow(x,y-30,55,"#ff3535");
+if(e.big&&!e.morbiusBoss&&!e.finalGuardian)glow(x,y-30,55,"#ff3535");
 if(e.frozen>0)drawFrozenArmor(e,x,y);
 if(e.big&&!e.morbiusBoss){
- const phase=e.phase||1,col=dangerColor(e);
- if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95);c.restore();}
+ const phase=e.phase||1,col=dangerColor(e),labelLift=typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
+ if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104-labelLift,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95-labelLift);c.restore();}
  if(e.specialActive>0){const progress=clamp(e.specialElapsed/(e.specialDuration||1),0,1);c.save();c.globalAlpha=Math.min(.7,e.attackAnim*2);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(x,y-12,16+progress*27,6+progress*9,0,0,Math.PI*2);c.stroke();c.restore();}
- for(let j=0;j<3;j++){rect(x-24+j*17,y-89,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89,15,3,col);}
+ for(let j=0;j<3;j++){rect(x-24+j*17,y-89-labelLift,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89-labelLift,15,3,col);}
 }
 if(e.hp<e.max&&!e.morbiusBoss){
-rect(x-10,y-(e.big?84:34),20,2,"#361e29");
-rect(x-10,y-(e.big?84:34),
+rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),20,2,"#361e29");
+rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),
 20*e.hp/e.max,2,"#e9534e");
 }
 }
 
 AnimationState.drawEnemyAttacks?.();
+drawCaveHealEffects();
 drawRunWeaponZones();
 for(const pool of poisonPools)drawPoisonPool(pool);
 for(const b of shots)drawWeaponProjectile(b);
@@ -883,15 +1070,15 @@ for(const b of enemyShots){
   circle(0,0,6,"#e17b43");circle(0,0,3,"#ffe0a0");c.restore();glow(x,y,19,"#ed8848");
  }
 }
-if(p.dragon){
- const a=time*1.8,wx=p.x+Math.cos(a)*35,wy=p.y+Math.sin(a)*25;
- drawDragonSprite(X(wx),Y(wy)-12,time);
+if(p.dragon&&typeof DragonCompanion!=="undefined"){
+ const view=DragonCompanion.view();if(view)drawDragonSprite(view,time);
 }
 drawOrbitingBlades();
+drawHeroUltimateVisuals();
 
 if(p.inv>0)c.globalAlpha=.6;
 
-actor(W/2,H/2,
+if(!drawIntroductionHero())actor(W/2,H/2,
 -1,heroes[hero][5]);
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
 
@@ -900,6 +1087,7 @@ c.globalAlpha=1;
 if(window.gameSettings?.lighting!==false){
  lighting();
 }
+WeatherState.draw(time,map,"air");
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);
@@ -908,21 +1096,18 @@ c.globalAlpha=Math.min(1,f.life*5);
 if(f.bolt){
 drawLightningEffect(f);
 }else if(f.text){
- if(window.gameSettings?.damageNumbers===false)continue;
-c.fillStyle=f.color;
-c.font="bold 8px monospace";
-c.fillText(f.text,x,y);
+ VisualPolish.damageText(f,x,y);
 }else{
-rect(x,y,2,2,f.color);
+VisualPolish.spark(f,x,y);
 }
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();
+WeaponVisuals.draw();HeroBuilds.draw();
 
-// Туман.
-// Туман.
-if(window.gameSettings?.fog!==false)
+// The cave keeps its original underground ambience. Outdoor fog now follows
+// the run schedule and is drawn under combat effects.
+if(map===1&&window.gameSettings?.fog!==false)
 for(let i=0;i<5;i++){
 let x=(i*87+anim*5)%(W+160)-80;
 let y=(i*71+Math.cos(anim*.25+i)*14)%H;
