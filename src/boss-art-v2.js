@@ -308,9 +308,10 @@ const BossArtV2=(()=>{
  const cardinal=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
  function pose(e,key){
   const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind);
-  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0,active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
+  const rangedWarning=key==="5"&&e.shootWarn>0,rangedActive=key==="5"&&e.attackKind==="ranged"&&e.attackAnim>0;
+  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||rangedWarning,active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
-  const angle=e.morbiusBoss?e.mDashAngle:e.specialAngle;
+  const angle=e.morbiusBoss?e.mDashAngle:(rangedWarning||rangedActive)&&!(e.warn>0||e.specialActive>0)?Math.atan2((e.shotTY??p.y)-e.y,(e.shotTX??p.x)-e.x):e.specialAngle;
   if((warning||active)&&Number.isFinite(angle))dir=cardinal(Math.cos(angle),Math.sin(angle));
   const frame=e.frozen>0?0:air?Math.floor(anim*(kind==="demon"||kind==="bishop"||kind==="vampire"&&e.phase===3?9:5))%6:d>.025?Math.floor(gaitAt/6)%6:0;
   const q={x:e.x,y:e.y,dir,gait:gaitAt,frame,action:warning?1:active?2:0,air};poses.set(e,q);return q;
@@ -320,11 +321,34 @@ const BossArtV2=(()=>{
  // Genuine high-detail painted atlas. Six independently illustrated poses each;
  // predecoded once, one drawImage per boss. Network/image failure keeps the
  // previous complete directional models usable. Gameplay/telegraphs untouched.
- const painted=Object.create(null),paintedFiles={"forest":"forest","0":"marshal"},TILE=192;
- if(typeof Image!=="undefined")for(const [id,file] of Object.entries(paintedFiles)){
-  const im=new Image();im.decoding="async";im.src="assets/bosses/"+file+".webp";painted[id]=im;
+ // The original two six-frame atlases are eagerly requested exactly as before.
+ // New Forest recurring bosses use independent cardinal views, two full-body
+ // posing frames per direction, attack anticipation/release, rage and death.
+ // They load on spawn (and on first draw for preview); at most seven decoded
+ // images are retained. The complete previous 112px atlas remains the fallback.
+ const painted=Object.create(null),paintedFiles={"forest":"forest","0":"marshal"},forestPainted={"1":"abbot","2":"executioner","3":"fallen-marshal","5":"crimson-archer","6":"seal-mage"},TILE=192;
+ function loadPainted(key){
+  key=String(key);if(painted[key])return painted[key];
+  const file=paintedFiles[key]||forestPainted[key];if(!file||typeof Image==="undefined")return null;
+  const im=new Image();im.decoding="async";im.src="assets/bosses/"+file+".webp";painted[key]=im;return im;
  }
- function paintedReady(key){const im=painted[String(key)];return !!(im&&im.complete&&im.naturalWidth===TILE*6&&im.naturalHeight===TILE);}
+ for(const id of Object.keys(paintedFiles))loadPainted(id);
+ if(typeof GameEvents!=="undefined")GameEvents.on("boss:spawn",e=>{const key=pickKey(e);if(forestPainted[key])loadPainted(key);});
+ function paintedReady(key){
+  const im=loadPainted(key),modern=!!forestPainted[key];
+  return !!(im&&im.complete&&im.naturalWidth===TILE*(modern?4:6)&&im.naturalHeight===TILE*(modern?3:1));
+ }
+ function forestPose(q,phase=1,dead=false){
+  if(dead)return 11;
+  // Rear attack remains genuinely rear-facing and animates the open stance;
+  // other attack poses are painted forward, with the left strike mirrored.
+  if(q.action&&q.dir===2)return 6;
+  if(q.action===1)return 8;
+  if(q.action===2)return 9;
+  const alternate=q.frame>0&&q.frame<4;
+  if(phase===3&&q.dir===0&&!alternate)return 10;
+  return q.dir+(alternate?4:0);
+ }
  function paintedPose(q,dead=false){
   if(dead)return 5;
   if(q.dir===2)return 2;
@@ -334,21 +358,21 @@ const BossArtV2=(()=>{
  }
  function drawPainted(key,e,q,x,y,size,dead=false){
   if(!paintedReady(key))return false;
-  const tile=paintedPose(q,dead),flip=q.dir===3,phase=e.phase||1,walking=!q.action&&!dead;
+  const modern=!!forestPainted[key],phase=e.phase||1,tile=modern?forestPose(q,phase,dead):paintedPose(q,dead),flip=q.dir===3&&(!modern||!!q.action),walking=!q.action&&!dead;
   // Anchor at the old ground point. A small visual gait and breathing motion
   // never alters attack radii, collider, enemy position or camera transform.
   const n=walking?gait[q.frame||0]:0;
   const charge=q.action===1?Math.max(0,Math.min(1,1-(e.warn||0)/(e.warnMax||1))):0;
   const strike=q.action===2?Math.max(0,Math.min(1,(e.specialElapsed||0)/(e.specialDuration||.45))):0;
   const pulse=q.action===2?Math.exp(-strike*5):0,lean=dead?0:q.action===1?-.02-charge*.04:q.action===2?.07*pulse:n*.006;
-  const breath=walking?Math.sin(anim*3)*.008:0,bob=dead?0:Math.abs(n)*.24+charge*.9+pulse*1.6;
+  const breath=walking?Math.sin(anim*3)*.008:0,bob=dead?0:Math.abs(n)*.24+charge*.9+pulse*1.6+(modern&&q.air?4+Math.sin(anim*4+q.dir*.5)*2:0);
   c.save();c.translate(x,y-bob);c.scale((flip?-1:1)*(1+pulse*.035),1+breath+charge*.023-pulse*.025);c.rotate(lean);
   c.imageSmoothingEnabled=true;if("imageSmoothingQuality" in c)c.imageSmoothingQuality="high";
-  c.drawImage(painted[key],tile*TILE,0,TILE,TILE,-size*.5,-size*182/TILE,size,size);
+  c.drawImage(painted[key],(modern?tile%4:tile)*TILE,modern?Math.floor(tile/4)*TILE:0,TILE,TILE,-size*.5,-size*182/TILE,size,size);
   c.restore();
   // Phase readability remains on existing HUD. Restrained embers distinguish
   // the more dangerous body state without inventing misleading hit geometry.
-  if(!dead&&phase>1){c.save();c.globalAlpha*=phase===3?.65:.35;c.fillStyle=key==="forest"?"#c5aa6e":"#c88a5f";
+  if(!dead&&phase>1){c.save();c.globalAlpha*=phase===3?.65:.35;c.fillStyle=key==="forest"?"#c5aa6e":modern?specs[key][4]:"#c88a5f";
    for(let j=0;j<(phase===3?5:3);j++){const a=j*2.399+anim*.45;const xx=x+Math.sin(a)*size*.19,yy=y-size*(.38+j*.048)-Math.sin(anim*3+j)*2;c.fillRect(xx,yy,1.3,1.3);}c.restore();}
   return true;
  }
@@ -367,5 +391,5 @@ const BossArtV2=(()=>{
   else if(t<.86){const v=sprite(key,s.phase||1,0,0,0,!!s.armDetached);c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.imageSmoothingEnabled=false;c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,paintedReady,paintedPose,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,paintedReady,paintedPose,forestPose,paintedCount:()=>Object.keys(painted).length,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
 })();

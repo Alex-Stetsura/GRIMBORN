@@ -1572,6 +1572,7 @@ function detailedBossSprite(type,phase,frame,action,dir=0){
 // Morbius projectiles are readable in flight: wide bat wings, pointed ears,
 // compact torso and a short scalloped membrane. No trailing body/tail.
 function morbiusBatSprite(frame,evolved){
+ const raster=window.HeroArtV2?.batSprite(frame,evolved,false);if(raster)return raster;
  return artAsset("bat:"+frame+":"+evolved,40,({r,poly,l})=>{
   const lift=[-4,-1,3,6,4,0][frame],spread=[0,1,2,3,2,1][frame];
   const deep=evolved?"#603454":"#352738",lit=evolved?"#b76d97":"#73506d",vein=evolved?"#d18fa6":"#805063";
@@ -1594,7 +1595,7 @@ function morbiusBatSprite(frame,evolved){
 }
 window.drawMorbiusBat=(frame,evo)=>{
  const sprite=morbiusBatSprite(((frame%6)+6)%6,!!evo),size=evo?36:31;
- c.imageSmoothingEnabled=false;c.drawImage(sprite,-size/2,-size/2,size,size);
+ c.imageSmoothingEnabled=!!window.HeroArtV2?.batSprite;c.drawImage(sprite,-size/2,-size/2,size,size);
 };
 const enemyPhases=new WeakMap();
 function enemyFrame(e,speed){
@@ -1657,7 +1658,9 @@ function drawAttackFx(kind,x,y,scale){
   // Visible mouth-origin pressure wave; the exact radius is drawn by cast event.
   for(let j=0;j<3;j++){const xx=8+j*6+progress*9;c.strokeStyle=j===0?"#d1e7e8":"#8fbac9";c.lineWidth=1.4;c.beginPath();c.moveTo(xx-3,-5-j*2);c.quadraticCurveTo(xx+3,0,xx-3,5+j*2);c.stroke();}
  }else{
-  c.strokeStyle="#e35a7e";c.lineWidth=1.2;for(let i=0;i<3;i++){const u=12+progress*18+i*5,v=(i-1)*6;c.beginPath();c.moveTo(u-5,v-3);c.quadraticCurveTo(u,v-8,u+3,v);c.quadraticCurveTo(u+6,v-8,u+11,v-3);c.stroke();}
+  // Actual raster bat projectiles/cast cues carry the wing silhouettes.
+  // Just two close-to-hand dark blood wisps, not a second fake flying flock.
+  c.strokeStyle="#8d454f";c.lineWidth=.85;for(const sign of [-1,1]){const u=8+progress*8,v=sign*3;c.beginPath();c.moveTo(3,v);c.quadraticCurveTo(u-4,v+sign*3,u,v);c.stroke();}
  }
  c.restore();
 }
@@ -1735,7 +1738,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
  if(!active&&(d.end<0||after>.14))return false;
  const age=Math.max(0,anim-d.born),f=Math.floor(age*36)%6,dir=d.direction;
  const recovery=active?0:Math.min(1,after/.14);
- c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=(d.kind===0||d.kind===2)&&artDensity>1;
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=([0,1,2,3,8,9].includes(d.kind))&&artDensity>1;
  const color=dashPalette[d.kind]||dashPalette[0];
  if(d.kind===3){
   // The hero really becomes a large bat for every frame of actual burst;
@@ -1753,7 +1756,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
    c.scale(1+(1-recovery)*.12,1-(1-recovery)*.08);
    c.drawImage(directionalHero(0,dir,(f%3)+1,1),-18,-33,36,36);
   }else if(d.kind===1){
-   c.globalAlpha=.58+.42*recovery;c.drawImage(directionalHero(1,dir,f,1),-18,-35,36,36);
+   c.globalAlpha=.58+.42*recovery;c.drawImage(directionalHero(1,dir,f,4),-18,-35,36,36);
    c.globalAlpha=.32*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1;for(let j=0;j<3;j++){c.beginPath();c.moveTo(-12+j*4,-30);c.lineTo(-6+j*4,-7);c.stroke();}
   }else if(d.kind===4){
    c.rotate((1-recovery)*d.dx*.27);c.scale(1+(1-recovery)*.13,1-(1-recovery)*.12);c.drawImage(directionalHero(4,dir,f,1+f%2),-19,-33,38,36);
@@ -1769,7 +1772,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
    // Every burst frame remains on the human's four limbs.
    const dim=window.Archanit?.size(p)||41;c.scale(1+(1-recovery)*.14,1-(1-recovery)*.12);c.drawImage(directionalHero(8,dir,f,1),-dim/2,-dim+3-(p.burst>0?Math.sin((1-recovery)*Math.PI)*6:0),dim,dim);
   }else if(d.kind===9){
-   c.rotate((1-recovery)*d.dx*.20);c.drawImage(directionalHero(9,dir,f,-1),-18,-33,36,36);
+   c.rotate((1-recovery)*d.dx*.20);c.drawImage(directionalHero(9,dir,f,4),-18,-33,36,36);
    c.globalAlpha=.6*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-23,10,7,0,0,Math.PI*2);c.stroke();
   }else{
    c.scale(1+(1-recovery)*.09,1-(1-recovery)*.07);
@@ -1784,7 +1787,12 @@ function drawActor(x,y,type,color,scale=1,e){
  if(type===-1){
   const moving=AnimationState.moving, progress=AnimationState.attackProgress;
   const web=hero===8?AnimationState.webVisual:-1;
-  const stage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):web>=0?4:-1;
+  const nativeStage=progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):web>=0?4:-1;
+  // Herald's manually committed shout/ultimate has its own longer windup
+  // than the basic auto-echo. The actual engine's visual state drives his
+  // human shouting pose throughout the release, without altering timing.
+  const shout=hero===9&&state==="play"?window.HeraldShouts?.visualState():null;
+  const stage=shout?(shout.wind?(time-shout.at>(shout.end-shout.at)*.5?1:0):time-shout.born<.4?2:3):nativeStage;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage);
@@ -1817,7 +1825,7 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&(hero===0||hero===2||hero===8)&&artDensity>1;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&([0,1,2,3,8,9].includes(hero))&&artDensity>1;
  const displayed=type===-1?(hero===8?(window.Archanit?.size(p)||41):36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
  c.restore();}

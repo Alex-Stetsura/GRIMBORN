@@ -61,6 +61,7 @@ const FinalArenaVisuals=(()=>{
  // Individual pieces leave wide breaks: only the luminous barrier binds the
  // hero. There is deliberately no closed opaque stone fence drawn here.
  function landmark(kind,x,y,t,i,phase,raised){
+  if(kind===0&&globalThis.ForestLandmarks?.guardianPost(x,y,t.magic,phase,raised))return;
   c.save();c.translate(Math.round(x),Math.round(y));
   if(!raised){
    c.globalAlpha=.72;ell(t.ink,0,3,14,5);

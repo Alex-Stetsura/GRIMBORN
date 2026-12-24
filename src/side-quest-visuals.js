@@ -5,6 +5,7 @@ function drawSideQuestSites(){
   if(!q||!["waiting","offer","active"].includes(q.phase))return;
   const x=X(q.x),y=Y(q.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
   const col=q.def.color,pulse=.65+.22*Math.sin(anim*4),r=(x,y,w,h,c)=>rect(x,y,w,h,c);
+  if(window.ForestLandmarks?.site(q,secret,x,y,col,pulse))return;
   c.save();c.translate(x,y);c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();
   if(secret){
    // A different cache vessel per biome, unmarked until the clue is discovered.

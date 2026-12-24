@@ -33,6 +33,7 @@ const MorbiusTrail=(()=>{
   c.save();
   for(const q of points){
    const x=X(q.x),y=Y(q.y);if(x<-24||x>W+24||y<-24||y>H+24)continue;
+   if(window.ForestLandmarks?.trail(q,x,y))continue;
    const r=q.size,a=(q.i%5-2)*.34;
    // Old dried edges and dark red pools. The strokes align to the trail
    // coordinates, including when the same stains are visible on the atlas.

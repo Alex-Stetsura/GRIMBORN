@@ -107,11 +107,77 @@
   c.globalAlpha=alpha*.7;for(let i=0;i<5;i++){const a=rnd(i,seed+17)*TAU,d=5+rnd(i,seed+2)*12;path(c,[x2,y2,x2+Math.cos(a)*d*.4,y2+Math.sin(a)*d*.4,x2+Math.cos(a+.12)*d,y2+Math.sin(a+.12)*d],"#d8eaff",.75);}
   c.restore();return true;
  }
+ // Native painted alpha atlases. Read-only visuals; no simulation RNG or state.
+ const painted=new Map(),paintedSpecs={dragon:[4,3,160],flame:[3,2,160],chain:[3,2,128],raven:[4,2,128]};
+ const assetBase=typeof document!=="undefined"&&document.currentScript?.src?new URL("weapon-raster/",document.currentScript.src).href:"src/weapon-raster/";
+ if(typeof Image!=="undefined")for(const [name,[cols,rows,n]] of Object.entries(paintedSpecs)){
+  const im=new Image();im.decoding="async";im.onload=()=>{if(im.naturalWidth===cols*n&&im.naturalHeight===rows*n)painted.set(name,im);};im.src=assetBase+name+".webp";
+ }
+ function card(c,name,frame,x,y,w,h=w){const im=painted.get(name);if(!im)return false;const [cols,,n]=paintedSpecs[name];c.drawImage(im,(frame%cols)*n,Math.floor(frame/cols)*n,n,n,x,y,w,h);return true;}
+ function dir(a){return Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?(Math.cos(a)>=0?1:3):(Math.sin(a)>=0?0:2);}
+ function dragon(c,v,x,y,gy,size,t,tx,ty){
+  if(!v.evolved||!painted.has("dragon")||!painted.has("flame"))return false;
+  const r=Math.max(0,v.radius||0),p=sat(v.progress||0),d=dir(v.angle),frame=Math.floor(t*(v.phase==="breath"?9:12))%4,bodySize=size*1.52;
+  const a=Math.atan2(Math.sin(v.angle)*.72,Math.cos(v.angle));
+  // True locked world-space ellipse. Decorative flame atlas remains inside it.
+  if(r>0&&(v.phase==="outbound"||v.phase==="breath")){
+   c.save();c.globalAlpha=.6;c.strokeStyle="#c78e5d";c.lineWidth=1.1;c.beginPath();c.ellipse(tx,ty,r,r*.72,0,0,TAU);c.stroke();
+   if(v.phase==="breath"){
+    const f=p<.27?3:p<.72?4:5;c.globalAlpha=.92*(1-p*.40);card(c,"flame",f,tx-r,ty-r*.72,r*2,r*1.44);
+    // Real fire stream connects airborne familiar to exact locked ground center.
+    const mx=x+Math.cos(a)*bodySize*.21,my=y+Math.sin(a)*bodySize*.12,len=Math.max(9,Math.hypot(tx-mx,ty-my)),heading=Math.atan2(ty-my,tx-mx);
+    c.save();c.translate(mx,my);c.rotate(heading-PI/2);c.globalAlpha=.95;const w=Math.min(r*.84,len+20);
+    card(c,"flame",p<.22?0:p<.82?1:2,-w/2,-5,w,len+9);c.restore();
+    // Optional bounded, deterministic embers over the exact damage disk.
+    if(spend(2)&&window.gameSettings?.particles!==false)for(let i=0;i<[4,7,10][quality()];i++){const ang=i*2.399963,rr=r*.82*Math.sqrt((i+.5)/10),x0=tx+Math.cos(ang)*rr,y0=ty+Math.sin(ang)*rr*.72,ph=(p*2.5+i*.163)%1;c.globalAlpha=(1-ph)*.72;c.fillStyle=i%3?"#d88d4b":"#ffe1a3";c.fillRect(x0+Math.sin(ang)*ph*5,y0-ph*(7+i%4*4),1.2,1.8);}
+   }
+   c.restore();
+  }
+  c.save();c.globalAlpha=.46;c.fillStyle="#100b0e";c.beginPath();c.ellipse(x,gy,bodySize*.29,bodySize*.085,0,0,TAU);c.fill();c.restore();
+  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality=quality()===0?"low":"medium";c.translate(x,y+Math.sin(t*11)*.65);
+  if(d===3)c.scale(-1,1);
+  // Flapping poses are real painted frames; orientation follows view angle.
+  card(c,"dragon",(d===3?1:d)*4+frame,-bodySize/2,-bodySize/2,bodySize);c.restore();return true;
+ }
+ function graveChain(c,e,x,y,t){
+  if(!painted.has("chain"))return false;
+  if(e.stage!=="cast"){
+   if(!spend())return false;
+   c.save();c.globalAlpha=(1-t)*.9;const s=25+18*t;card(c,"chain",t<.23?3:t<.60?4:5,x-s/2,y-s*.72,s);c.restore();return true;
+  }
+  // Existing cast angle and reach are the true hit ray. Render linked iron
+  // with tiny downward sag (not a wider damage shape) and a physical hook.
+  if(!spend())return false;
+  const reach=e.radius||100,a=e.angle||0,dx=Math.cos(a)*reach,dy=Math.sin(a)*reach*.72,span=Math.hypot(dx,dy),theta=Math.atan2(dy,dx);
+  const links=Math.max(2,Math.min([9,13,16][quality()],Math.ceil(span/8))),spacing=span/links;
+  c.save();c.translate(x,y-8);c.rotate(theta);c.globalAlpha=.93*(1-t*.54);
+  for(let i=0;i<links;i++){const u=(i+.5)/links,k=Math.sin(u*PI)*Math.sin(t*PI)*4,sz=Math.max(9,spacing*1.75);card(c,"chain",i%2,(i+.5)*spacing-sz/2,k-sz/2,sz);}
+  const endSize=14+4*Math.sin(t*PI);card(c,"chain",2,span-endSize*.75,-endSize/2,endSize);
+  if(e.evo&&window.gameSettings?.particles!==false){c.globalAlpha=(1-t)*.48;c.strokeStyle="#9175a7";c.lineWidth=1;c.beginPath();for(let i=0;i<=links;i++){const u=i/links,k=Math.sin(u*PI)*Math.sin(t*PI)*4+(i%2?2:-2);if(!i)c.moveTo(0,k);else c.lineTo(u*span,k);}c.stroke();}
+  c.restore();return true;
+ }
+ function ravenProjectile(c,b,x,y,t,evo){
+  if(!painted.has("raven"))return false;
+  const speedAngle=Math.atan2(b.vy*.72,b.vx),dist=b.ravenTarget?Math.hypot(b.ravenTarget.x-b.x,b.ravenTarget.y-b.y):Infinity;
+  const f=dist<35?4:b.hitTargets?.length&&Math.sin(t*15)>.45?5:((Math.floor(t*15+(b.x+b.y)*.002)%4)+4)%4;
+  const size=evo?36:31,alt=dist<35?3:6+Math.sin(t*12+(b.x+b.y)*.02)*1.5;
+  c.save();c.translate(x,y-alt);const left=Math.cos(speedAngle)<0;c.rotate(left?speedAngle-PI:speedAngle);if(left)c.scale(-1,1);c.imageSmoothingEnabled=true;card(c,"raven",f,-size/2,-size/2,size);
+  if(spend()&&window.gameSettings?.particles!==false){c.globalAlpha=.30;card(c,"raven",7,-size*.95,-size*.35,size*.66);}
+  c.restore();return true;
+ }
+ function ravenCue(c,e,x,y,t){
+  if(!painted.has("raven")||!spend())return false;
+  // No cosmetic flock with phantom hitboxes: actual homing bullets carry birds.
+  if(e.stage==="cast"){if(window.gameSettings?.particles===false)return true;c.save();c.globalAlpha=(1-t)*.50;card(c,"raven",7,x-16,y-22,32);c.restore();return true;}
+  c.save();c.globalAlpha=(1-t)*.82;const s=25+24*t;card(c,"raven",t<.55?6:7,x-s/2,y-s*.70,s);c.restore();return true;
+ }
  function cue(c,e,x,y,t){
+  if(e.kind==="graveChain")return graveChain(c,e,x,y,t);
+  if(e.kind==="raven")return ravenCue(c,e,x,y,t);
   if(e.kind==="ice")return spend(e.radius?2:1)?frost(c,e,x,y,t):false;
   if(e.kind==="vortex"){if(e.stage==="cast")return spend(2)?vortex(c,e,x,y,t):false;return false;}
   return false;
  }
  function zone(c,x,y,z,t){if(z.kind==="vortexEcho")return spend(2)?vortex(c,{radius:z.radius,evo:true},x,y,t,true):false;return false;}
- window.RealWeaponFX=Object.freeze({beginFrame,cue,zone,lightning:bolt,trail(c,b,x,y,kind,e,t){if(kind==="ice"&&spend())iceTrail(c,b,x,y,e,t);},get cacheSize(){return cache.size;}});
+ window.RealWeaponFX=Object.freeze({beginFrame,cue,zone,dragon,projectile(c,b,x,y,kind,e,t){return kind==="raven"?ravenProjectile(c,b,x,y,t,e):false;},paintedLoaded:()=>Array.from(painted.keys()),lightning:bolt,trail(c,b,x,y,kind,e,t){if(kind==="ice"&&spend())iceTrail(c,b,x,y,e,t);},get cacheSize(){return cache.size;}});
 })();

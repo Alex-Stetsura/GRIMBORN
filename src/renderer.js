@@ -1,6 +1,7 @@
 // GRIMBORN | renderer
 function drawMorbiusArena(){
  const x=X(morbiusPoint.x),y=Y(morbiusPoint.y),rx=morbiusArenaRadius,ry=rx*.72,phase=boss?.phase||1,col=MorbiusDuel.phases[phase-1].color;
+ if(window.ForestLandmarks?.morbiusArena(x,y,rx,ry,col))return;
  c.save();
  // Crypt pavement, circular stone boundary and eight raised gothic lanterns.
  c.fillStyle="#221d28";c.globalAlpha=.88;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();
@@ -28,6 +29,7 @@ function drawMorbiusArena(){
 }
 function drawMorbiusScene(){
  const x=X(morbiusPoint.x),y=Y(morbiusPoint.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
+ if(window.ForestLandmarks?.morbiusScene(x,y))return;
  c.save();c.globalAlpha=.95;c.fillStyle="#120d15";c.beginPath();c.ellipse(x-9,y+8,17,5,-.15,0,Math.PI*2);c.fill();
  rect(x-22,y+4,25,5,"#33252b");rect(x-17,y+1,17,4,"#604044");rect(x+1,y-31,20,29,"#17121d");rect(x+3,y-28,16,24,"#4a263c");rect(x+5,y-37,13,12,"#211722");rect(x+7,y-35,9,7,"#b17b73");rect(x+8,y-32,3,2,"#f04c63");rect(x+14,y-32,3,2,"#f04c63");rect(x+1,y-17,7,13,"#251823");rect(x+16,y-17,8,12,"#251823");rect(x+3,y-4,9,3,"#17121d");rect(x+15,y-4,9,3,"#17121d");c.restore();glow(x+12,y-27,34,"#a93c6b");
 }
@@ -728,7 +730,9 @@ function drawDragonSprite(v,t){
  const evolved=!!v.evolved,rank=Math.max(1,Math.min(5,v.rank||1));
  const angle=Number.isFinite(v.angle)?v.angle:0;
  const frame=Math.floor(t*(v.phase==="breath"?9:rank===1?16:12))%6;
- const art=window.WeaponArtV2,cv=art?art.dragonAsset(rank,evolved,frame,attack):dragonFrame(frame,attack,rank,evolved),size=dragonSizes[evolved?5:rank-1];
+ const size=dragonSizes[evolved?5:rank-1];
+ if(window.RealWeaponFX?.dragon(c,v,x,y,gy,size,t,X(v.targetX),Y(v.targetY)))return;
+ const art=window.WeaponArtV2,cv=art?art.dragonAsset(rank,evolved,frame,attack):dragonFrame(frame,attack,rank,evolved);
  const a=screenAngle(angle);
  if(evolved&&Number.isFinite(v.targetX)&&Number.isFinite(v.targetY)){
   const tx=X(v.targetX),ty=Y(v.targetY),r=Math.max(0,v.radius||0),p=clamp(v.progress||0,0,1);
@@ -834,6 +838,7 @@ function drawWeaponProjectile(b){
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
  const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
+ if(window.RealWeaponFX?.projectile(c,b,x,y,kind,evo,anim))return;
  window.RealWeaponFX?.trail(c,b,x,y,kind,evo,anim);
  if(window.WeaponArtV2?.projectile(c,b,x,y,kind,evo,multi,anim))return;
  let col="#a78be2",light=16;
@@ -1053,19 +1058,19 @@ for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
  if(sx<10||sx>W-10||sy<18||sy>H-25){const dx=sx-W/2,dy=sy-H/2,k=Math.min((W/2-13)/Math.max(1,Math.abs(dx)),(H/2-28)/Math.max(1,Math.abs(dy))),ax=W/2+dx*k,ay=H/2+dy*k;
   c.save();c.translate(ax,ay);c.rotate(Math.atan2(dy,dx));c.fillStyle="#c49aff";c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-1,0);c.lineTo(-4,4);c.closePath();c.fill();c.restore();
- }else{glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
+ }else if(!window.ForestLandmarks?.soulCache(sx,sy)){glow(sx,sy-10,32,"#b68bff");rect(sx-8,sy-5,16,10,"#5b3b76");rect(sx-5,sy-9,10,5,"#c49aff");rect(sx-2,sy-12,4,4,"#f0d8ff");}
 }
-if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
+if(portal){const px=X(portal.x),py=Y(portal.y);if(!window.ForestLandmarks?.portal(px,py)){c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
 if(altar&&!altar.used){
 let x=X(altar.x),y=Y(altar.y);
-
+if(!window.ForestLandmarks?.altar(x,y)){
 rect(x-10,y-5,20,6,"#75603a");
 rect(x-7,y-12,14,8,"#b58a43");
 rect(x-4,y-22,8,9,"#f2c66d");
 rect(x-2,y-19,4,4,"#fff0b0");
 glow(x,y-15,48,"#e8b94f");
-}
+}}
 
 for(let g of gems){
 let x=X(g.x),y=Y(g.y);

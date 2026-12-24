@@ -99,7 +99,7 @@ const RouteChoices=(()=>{
    const x=X(a.x),y=Y(a.y);if(x<-100||x>W+100||y<-70||y>H+70)return;
    c.save();c.globalAlpha=.88;c.strokeStyle=color;c.lineWidth=2;
    c.beginPath();c.ellipse(x,y,16,8,0,0,Math.PI*2);c.stroke();
-   rect(x-3,y-23,6,23,"#403937");rect(x-9,y-27,18,8,color);
+   if(!window.ForestLandmarks?.routeMark(x,y,color)){rect(x-3,y-23,6,23,"#403937");rect(x-9,y-27,18,8,color);}
    c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";c.fillText(label,x,y-33);c.restore();
   }
   if(q.phase==="waiting"){mark(q.fork,q.def.color,q.def.name+" · ↔");return;}

@@ -5,16 +5,16 @@ const ctx=vm.createContext({window:{},document:{createElement:t=>{assert.equal(t
 ctx.Math=Math; // Ensure native Math non-enumerable methods are available.
 vm.runInContext(src,ctx);
 const art=ctx.window.HeroArtV2,hash=c=>crypto.createHash("sha256").update(c.toBuffer("image/png")).digest("hex");
-const sheet=native.createCanvas(768,584),g=sheet.getContext("2d");
+const sheet=native.createCanvas(768,1406),g=sheet.getContext("2d");
 g.fillStyle="#282b2b";g.fillRect(0,0,sheet.width,sheet.height);
 g.fillStyle="#d0bc93";g.font="bold 20px sans-serif";g.fillText("GRIMBORN / REALISTIC HERO ATLAS",14,24);
 const dirs=["South","East","North","West"];
-for(let k=0;k<2;k++){
- const kind=[0,2][k];
+for(let k=0;k<5;k++){
+ const kind=[0,1,2,3,9][k];
  for(let d=0;d<4;d++){
   const x=d*192,y=36+k*274;
   g.fillStyle="#343938";g.fillRect(x+4,y,184,266);
-  g.fillStyle="#d4c8b3";g.font="13px sans-serif";g.fillText((kind===0?"Barbarian":"Huntress")+" / "+dirs[d],x+11,y+17);
+  g.fillStyle="#d4c8b3";g.font="13px sans-serif";g.fillText(({0:"Barbarian",1:"Necromancer",2:"Huntress",3:"Morbius",9:"Herald"}[kind])+" / "+dirs[d],x+11,y+17);
   let distinct=new Set();
   for(let f=0;f<6;f++){
    const a=art.sprite(kind,d,f,-1);distinct.add(hash(a));
@@ -33,9 +33,9 @@ for(let k=0;k<2;k++){
   g.drawImage(a,x+148,y+224,36,36); // exact world-space footprint
  }
 }
-assert.deepEqual(Array.from(art.stats().realHeroIds),[0,2]);
-assert.equal(art.stats().realPoseEntries,24);
+assert.deepEqual(Array.from(art.stats().realHeroIds),[0,1,2,3,9]);
+assert.equal(art.stats().realPoseEntries,60);
 assert(art.stats().realPoseEntries<=art.stats().realPoseLimit);
 assert(art.stats().entries<=art.stats().limit);
 if(process.env.PREVIEW_REAL_HEROES)fs.writeFileSync(process.env.PREVIEW_REAL_HEROES,sheet.toBuffer("image/png"));
-console.log("PASS generated raster pixels for 2 heroes, 24 alpha source poses, four actual views each, attack/gait transforms, exact pose cache, world draw 36px; no async source loading");
+console.log("PASS generated raster pixels for 5 heroes, 60 alpha source poses, four actual views each, attack/gait transforms, exact pose cache, world draw 36px; no async source loading");

@@ -45,6 +45,7 @@ function drawFuneralCamp(){
  const site=funeralCamp;if(!site)return;const x=X(site.x),y=Y(site.y),q=runIntroduction;
  if(x<-100||x>W+100||y<-100||y>H+100)return;
  const def=FuneralSites[site.map],flame=q?clamp((q.elapsed-.48)*2.1,0,1):1,phase=anim*9;
+ if(window.ForestLandmarks?.camp(site,x,y,flame))return;
  c.save();c.translate(x,y);
  c.fillStyle="#101319";c.beginPath();c.ellipse(0,2,27,17,0,0,Math.PI*2);c.fill();
  if(site.map===0){

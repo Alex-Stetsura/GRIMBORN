@@ -7,7 +7,7 @@ function Image(){const im=images.shift();assert(im);Object.defineProperty(im,"sr
 const nativeDraw=g.drawImage.bind(g);g.drawImage=function(...args){if(args[0] instanceof NativeImage)sourceDraws++;return nativeDraw(...args);};
 const ctx=vm.createContext({Image,document:{createElement(){vectorCanvases++;return createCanvas(112,112)}},c:g,anim:0,p:{x:0,y:100},Math:Object.assign(Object.create(Math),{random(){throw new Error("Graphics RNG")}})});
 vm.runInContext(fs.readFileSync(path.join(root,"src/boss-art-v2.js"),"utf8")+";globalThis.B=BossArtV2",ctx);const B=ctx.B;
-assert(B.paintedReady("forest"));assert(B.paintedReady(0));assert(!B.paintedReady("1"));assert.equal(B.paintedPose({dir:2,action:2}),2);
+assert(B.paintedReady("forest"));assert(B.paintedReady(0));assert(!B.paintedReady("4"));assert.equal(B.paintedPose({dir:2,action:2}),2);
 g.fillStyle="#1a1b1b";g.fillRect(0,0,out.width,out.height);g.fillStyle="#e1d6b8";g.font="13px sans-serif";
 for(let row=0;row<2;row++){
  const key=row===0?"forest":"0",model=row===0?{type:0,finalGuardian:true,guardianId:"forest",big:true}:{type:0,big:true};

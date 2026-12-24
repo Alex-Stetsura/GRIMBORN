@@ -138,7 +138,9 @@ function gear(c,kind,e){
  }
 }
 const projectileKinds=new Set(["spear","poison","ice","dragon","raven","chakram","fire","arrow","ashasArc","hex","bat","magic"]);
-function projectileAsset(kind,e,frame=0,hand=1){return atlas("p:"+kind+":"+e+":"+frame+":"+hand,c=>{
+function projectileAsset(kind,e,frame=0,hand=1){
+ if(kind==="bat"){const raster=window.HeroArtV2?.batSprite(frame,e,true);if(raster)return raster;}
+ return atlas("p:"+kind+":"+e+":"+frame+":"+hand,c=>{
  if(kind==="spear"||kind==="arrow")blade(c,e,kind);
  else if(kind==="poison")flask(c,e);
  else if(kind==="ice"){faceted(c,P.ice,"ice",e);if(e){for(let i=0;i<4;i++){const a=i*PI/2;poly(c,[Math.cos(a)*20,Math.sin(a)*16,Math.cos(a+.18)*12,Math.sin(a+.18)*10,Math.cos(a-.18)*12,Math.sin(a-.18)*10],P.ice[3],P.ice[1],.8);}}}
@@ -167,7 +169,10 @@ function projectile(c,b,x,y,kind,e,multi,t){
  c.save();c.translate(x,y);c.rotate(travel);
  // Short interrupted traces, cheap path batches, no full-width overexposure.
  const len=kind==="spear"?28:kind==="arrow"?22:kind==="chakram"?15:12;
- if(kind==="raven"||kind==="bat"){
+ if(kind==="bat"){
+  // Organic winged body, no long missile-like trail: a small dark dust trace.
+  c.globalAlpha=.18;oval(c,-9,0,4,1.3,p[1]);c.globalAlpha=1;
+ }else if(kind==="raven"){
   c.globalAlpha=.35;poly(c,[-3,0,-15,-3,-22,0,-15,2],p[1]);c.globalAlpha=1;
  }else if(kind==="fire"||kind==="dragon"){
   const n=quality()===0?2:4;for(let i=0;i<n;i++){let fx=-5-i*4,fy=Math.sin(t*14+i*1.6)*2.1;oval(c,fx,fy,2+i*.5,1.2+i*.35,i%2?p[1]:p[0]);}

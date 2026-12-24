@@ -2,6 +2,7 @@
 function drawChallengeSite(){
  const q=challengeDiscovery;if(!q||q.defeated||q.enemy)return;
  const x=X(q.x),y=Y(q.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
+ if(window.ForestLandmarks?.challenge(x,y))return;
  c.save();c.translate(x,y);
  c.fillStyle="#221d2a";c.beginPath();c.ellipse(0,0,37,22,0,0,Math.PI*2);c.fill();
  c.strokeStyle="#69558b";c.lineWidth=2;c.beginPath();c.ellipse(0,0,29,17,0,0,Math.PI*2);c.stroke();

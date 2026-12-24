@@ -96,11 +96,15 @@ function forestPlate(g,cx,cy){
   let pixels;try{pixels=mg.createImageData?.(17,17)}catch{}
   if(pixels?.data){
    for(const [id,texture,weightId] of [[2,wild,2],[3,wild,3],[3,im,4],[1,wild,1]]){
-    bg.clearRect(0,0,SIZE,SIZE);bg.globalCompositeOperation="source-over";layer(id,1,texture,bg);
+    let any=false;
     for(let j=0;j<17;j++)for(let i=0;i<17;i++){
-     const wx=ox+i*8,wy=oy+j*8,k=(j*17+i)*4;
-     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=Math.round(forestBlendWeight(weightId,wx,wy)*255);
+     const wx=ox+i*8,wy=oy+j*8,k=(j*17+i)*4,a=Math.round(forestBlendWeight(weightId,wx,wy)*255);
+     pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255;pixels.data[k+3]=a;any=any||a!==0;
     }
+    // A completely transparent overlay cannot change a single output pixel.
+    // Avoid the atlas crop, three canvas compositing passes and mask upload.
+    if(!any)continue;
+    bg.clearRect(0,0,SIZE,SIZE);bg.globalCompositeOperation="source-over";layer(id,1,texture,bg);
     mg.putImageData(pixels,0,0);
     bg.globalCompositeOperation="destination-in";bg.imageSmoothingEnabled=true;
     bg.drawImage(forestMaskCanvas,-4,-4,SIZE+8,SIZE+8);bg.globalCompositeOperation="source-over";

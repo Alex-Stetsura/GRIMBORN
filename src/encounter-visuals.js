@@ -1,5 +1,6 @@
 // Dark Atlas event props, rendered in world-space without gameplay RNG.
 function encounterPerson(x,y,color,kind="traveler",stride=0){
+ if(kind==="traveler"&&window.ForestLandmarks?.traveler(x,y,stride))return;
  const f=Math.round(Math.sin(stride)*2),small=kind==="child",h=small?19:28;
  rect(x-7,y-2,14,4,"#15151b");
  rect(x-5,y-8+(f>0?f:0),4,8-f,"#34303b");rect(x+1,y-8+(f<0?-f:0),4,8+f,"#34303b");
@@ -25,10 +26,10 @@ function drawRandomEncounter(){
  if(active&&["arena","rest","siege","rain"].includes(e.mode)){
   const r=e.mode==="arena"?e.arenaRadius:e.mode==="rest"?45:e.mode==="rain"?130:85;
   c.globalAlpha=.13;weaponEllipse(x,y,r,r*.72,col,1,true);c.globalAlpha=.65;weaponEllipse(x,y,r,r*.72,col,2);
-  if(e.mode==="arena")for(let i=0;i<24;i++){const a=i*Math.PI/12;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.72;rect(px-7,py-15,14,17,"#463957");rect(px-6,py-15,12,4,"#ad8abe");rect(px-2,py-6,4,4,"#c8a9e3");}
+  if(e.mode==="arena")for(let i=0;i<24;i++){const a=i*Math.PI/12;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.72;if(window.ForestLandmarks?.guardianPost(px,py,col,.5,true))continue;rect(px-7,py-15,14,17,"#463957");rect(px-6,py-15,12,4,"#ad8abe");rect(px-2,py-6,4,4,"#c8a9e3");}
  }
  c.globalAlpha=.73+.2*Math.sin(t);weaponEllipse(x,y,23,10,col,1.5);c.globalAlpha=1;
- switch(k){
+ if(!window.ForestLandmarks?.eventProp(k,x,y,col))switch(k){
  case "camp":encounterTent(x-25,y-7,"#8a6c58");encounterTent(x+24,y+2,"#716858");encounterFlame(x,y+8,"#e0a266",.75);encounterPerson(x-15,y+9,"#aa886c");encounterPerson(x+11,y-4,"#b69c85");break;
  case "knight":encounterPerson(x,y,col,"knight");rect(x-14,y-4,22,2,"#8d7871");rect(x-14,y-5,3,4,"#b38b62");break;
  case "child":encounterPerson(x,y,col,"child",active?t*4:0);if(active&&e.destination){const dx=X(e.destination.x),dy=Y(e.destination.y);encounterTent(dx,dy,"#9f9779");encounterRune(dx,dy+2,col);c.setLineDash([3,5]);line(x,y,dx,dy,col,1);c.setLineDash([]);}break;
@@ -52,8 +53,8 @@ function drawRandomEncounter(){
  }
  if(active)for(const q of e.points){if(q.done)continue;const qx=X(q.x),qy=Y(q.y);if(e.def.id==="wagon")encounterChest(qx,qy,col);else encounterRune(qx,qy,col);if(q.hold>0){rect(qx-14,qy+11,28,3,"#342631");rect(qx-14,qy+11,28*clamp(q.hold/e.profile.collectHold,0,1),3,col);}glow(qx,qy-5,25,col);}
  if(!active||e.mode==="defend"||e.mode==="siege"||e.mode==="escort"){
-  const yy=y-(k==="chapel"?90:k==="portal"?58:51);c.font="bold 11px sans-serif";c.textAlign="center";const label=e.def.icon+" "+e.def.name;c.fillStyle="#15131ddd";c.fillRect(x-79,yy-12,158,17);c.fillStyle=col;c.fillText(label,x,yy);
-  if(active){rect(x-26,yy+7,52,4,"#3b2633");rect(x-26,yy+7,52*clamp(e.hp/e.maxHp,0,1),4,"#9ad398");}
+  const yy=y-(k==="chapel"?90:k==="portal"?58:51);c.font="bold 11px sans-serif";c.textAlign="center";const label=e.def.icon+" "+e.def.name,tx=window.ForestLandmarks?.ready()?clamp(x,Math.min(W/2,80),Math.max(W/2,W-80)):x;c.fillStyle="#15131ddd";c.fillRect(tx-79,yy-12,158,17);c.fillStyle=col;c.fillText(label,tx,yy);
+  if(active){rect(tx-26,yy+7,52,4,"#3b2633");rect(tx-26,yy+7,52*clamp(e.hp/e.maxHp,0,1),4,"#9ad398");}
  }
  if(active&&e.mode==="rain")for(const h of e.hazards){const hx=X(h.x),hy=Y(h.y),ratio=h.hit?1:clamp((time-h.warnAt)/(h.strikeAt-h.warnAt),0,1);c.save();c.globalAlpha=h.hit?.42:.10+ratio*.12;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#d84757",1,true);c.globalAlpha=h.hit?.9:.75;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#ff7b82",2);weaponEllipse(hx,hy,h.radius*ratio,h.radius*.72*ratio,"#ff9b9a",1.3);if(h.hit){line(hx-11,hy-45,hx,hy+2,"#f78a88",2);line(hx+9,hy-39,hx,hy+2,"#a22439",3);glow(hx,hy,34,"#e85e6c");}c.restore();}
  c.restore();glow(x,y-15,25,col);
