@@ -307,7 +307,7 @@ const BossArtV2=(()=>{
  }
  const cardinal=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
  function pose(e,key){
-  const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind);
+  const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind)&&!(e.morbiusBoss&&(e.phase||1)===1);
   const rangedWarning=key==="5"&&e.shootWarn>0,rangedActive=key==="5"&&e.attackKind==="ranged"&&e.attackAnim>0;
   const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||rangedWarning,active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
@@ -376,20 +376,63 @@ const BossArtV2=(()=>{
    for(let j=0;j<(phase===3?5:3);j++){const a=j*2.399+anim*.45;const xx=x+Math.sin(a)*size*.19,yy=y-size*(.38+j*.048)-Math.sin(anim*3+j)*2;c.fillRect(xx,yy,1.3,1.3);}c.restore();}
   return true;
  }
+ // Morbius is a separate three-atlas set. Loading is restricted to the
+ // secret duel; total decoded data is three fixed 768×576 RGBA images.
+ // All attack timing, telegraph geometry, movement/HP and lore are untouched.
+ const morbiusPainted=Object.create(null);
+ function loadMorbius(phase){
+  phase=Math.max(1,Math.min(3,phase|0));if(morbiusPainted[phase])return morbiusPainted[phase];
+  if(typeof Image==="undefined")return null;
+  const im=new Image();im.decoding="async";im.src="assets/bosses/morbius-p"+phase+".webp";morbiusPainted[phase]=im;return im;
+ }
+ if(typeof GameEvents!=="undefined")GameEvents.on("boss:spawn",e=>{if(e.morbiusBoss)for(let phase=1;phase<=3;phase++)loadMorbius(phase);});
+ function morbiusReady(phase){const im=loadMorbius(phase);return !!(im&&im.complete&&im.naturalWidth===768&&im.naturalHeight===576);}
+ function morbiusPose(q,e,dead=false){
+  if(dead)return 11;
+  // Actual charge movement uses a direction-specific lunging stride rather
+  // than the stationary attack pose. Rear aim never snaps to face front.
+  if(e.mMove>0&&e.mPattern===0)return q.dir+4;
+  if(q.action&&q.dir===2)return 6;
+  if(q.action===1)return 8;
+  if(q.action===2)return 9;
+  if(e.mRecovery>0)return q.dir===2?2:10;
+  if(e.mTransition>0&&(e.phase||1)>1)return q.dir+4;
+  return q.dir+(q.frame>0&&q.frame<4?4:0);
+ }
+ function drawMorbiusPainted(e,q,x,y,size,dead=false){
+  const phase=e.phase||1;if(!morbiusReady(phase))return false;
+  const tile=morbiusPose(q,e,dead),flip=q.dir===3&&(tile===8||tile===9||tile===10),walk=!q.action&&!dead;
+  const charge=q.action===1?Math.max(0,Math.min(1,1-(e.mWarn||0)/(e.mWarnMax||1))):0;
+  const release=q.action===2?Math.max(0,Math.min(1,(e.mElapsed||0)/(e.mDuration||.45))):0;
+  const recoil=q.action===2?Math.exp(-release*5):0,step=walk?gait[q.frame||0]:0;
+  const floating=!dead&&phase>1&&!(e.mRecovery>0),bob=dead?0:Math.abs(step)*.2+charge+recoil*1.1+(floating?phase===3?5+Math.sin(anim*6)*2.1:3+Math.sin(anim*4)*1.3:0);
+  const transition=!dead&&phase>1&&e.mTransition>0?Math.min(1,e.mTransition/.9):0;
+  c.save();c.translate(x,y-bob);c.scale((flip?-1:1)*(1+recoil*.035+transition*.035),1+charge*.02-recoil*.02+transition*.045);
+  c.rotate(dead?0:q.action===1?-.02-charge*.035:q.action===2?.06*recoil:step*.005);
+  c.imageSmoothingEnabled=true;if("imageSmoothingQuality" in c)c.imageSmoothingQuality="high";
+  c.drawImage(morbiusPainted[phase],tile%4*TILE,Math.floor(tile/4)*TILE,TILE,TILE,-size*.5,-size*182/TILE,size,size);
+  c.restore();
+  // Small shadow-red phase sparks never exceed the established body anchor
+  // and do not impersonate a danger region. Existing ground warnings stay.
+  if(transition){c.save();c.globalAlpha*=transition*.58;c.fillStyle=phase===3?"#c67a72":"#b58a99";
+   for(let i=0;i<6;i++){const a=i*2.399+anim*.8;c.fillRect(x+Math.sin(a)*size*.23,y-size*(.38+i*.055)-Math.sin(anim*4+i)*3,1.8,1.8);}c.restore();}
+  return true;
+ }
  function draw(e,x,y){
   const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key);
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
-  c.globalAlpha=e.hit>0?a*.77:a;if(drawPainted(key,e,q,x,y,size)){c.restore();return true;}const v=sprite(key,phase,q.dir,globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.action,!!e.armDetached);const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
+  c.globalAlpha=e.hit>0?a*.77:a;if(e.morbiusBoss&&drawMorbiusPainted(e,q,x,y,size)){c.restore();return true;}if(drawPainted(key,e,q,x,y,size)){c.restore();return true;}const v=sprite(key,phase,q.dir,globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.action,!!e.armDetached);const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
   return true;
  }
  function death(s,t,x,y){
   const key=pickKey(s);if(!key)return false;
   const kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),size=s.finalGuardian?112:87;
   c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);
-  if(t<.86&&paintedReady(key)){drawPainted(key,s,{dir:0,frame:0,action:0},0,Math.min(3,t*4),size,true);}
+  if(t<.86&&s.morbiusBoss&&morbiusReady(s.phase||1)){drawMorbiusPainted(s,{dir:0,frame:0,action:0},0,Math.min(3,t*4),s.phase===3?110:92,true);}
+  else if(t<.86&&paintedReady(key)){drawPainted(key,s,{dir:0,frame:0,action:0},0,Math.min(3,t*4),size,true);}
   else if(t<.86){const v=sprite(key,s.phase||1,0,0,0,!!s.armDetached);c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.imageSmoothingEnabled=false;c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,paintedReady,paintedPose,forestPose,paintedCount:()=>Object.keys(painted).length,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,paintedReady,paintedPose,forestPose,morbiusReady,morbiusPose,morbiusCount:()=>Object.keys(morbiusPainted).length,paintedCount:()=>Object.keys(painted).length,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
 })();

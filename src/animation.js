@@ -477,7 +477,7 @@ function drawEnemyAttacks(){
 GameEvents.on("enemy:death",enemy=>{
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,artFacing:typeof MobArtV2!=="undefined"?MobArtV2.deathDirection(enemy):0},DEATH_CAP);
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,morbiusBoss:!!enemy.morbiusBoss,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,artFacing:typeof MobArtV2!=="undefined"?MobArtV2.deathDirection(enemy):0},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;
