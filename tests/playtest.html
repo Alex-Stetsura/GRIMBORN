@@ -21,7 +21,7 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
 (async()=>{
  const $q=id=>document.getElementById(id),frame=$q("gameFrame"),status=$q("status");
  try{
- const source=new URL("../index.html",location.href),response=await fetch(source,{cache:"no-store"});
+ const source=new URL("../play.html",location.href),response=await fetch(source,{cache:"no-store"});
  if(!response.ok)throw Error("HTTP "+response.status);
  let html=await response.text();
  if(!html.includes("src/engine.js"))throw Error("Не найдена актуальная игра");
