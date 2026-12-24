@@ -91,6 +91,7 @@ if(type===5&&!big)e.archerCadence=.95+.20*clamp((e.shootCD-1.2)/.9,0,1);
 if(big){if(map===0||!(map>=3?initNightBoss(e,bossSpawnCount):initMapRecurringBoss(e,bossSpawnCount))){e.bossKind=definition.bossKind||"martyr";if(e.bossKind==="martyr")initRecurringBoss(e,bossSpawnCount);}}
  if(!big){e.flankLane=(mobFlankSerial++)%8;e.flankWorldAngle=a;}else e.flankWorldAngle=a;
  definition.init?.(e,{big,time,level,map});
+ if(!big&&forcedType===null)EliteEnemies.onSpawn(e);
  enemies.push(e);
 
 if(type===6){
@@ -218,6 +219,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
+EliteEnemies.tick(e,dt);
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
@@ -229,8 +231,9 @@ if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
  if(!lockedMovement){let stepX=e.x-oldX,stepY=e.y-oldY;e.x=oldX;e.y=oldY;
  if(!e.big){const slow=Math.min(time<Math.max(e.chainSlowUntil||0,e.webSlowUntil||0)?LEINAD_WEB.slow:1,time<(e.relicSlowUntil||0)?.65:1);stepX*=slow;stepY*=slow;}
- if(e.big){const step=separateBossStep(e,stepX,stepY,dt,n);stepX=step.dx;stepY=step.dy;}
- if(stepX||stepY){if(enemyFlies(e)){e.x+=stepX;e.y+=stepY;}else LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11,level>0?((e.flankLane??e.wave??0)%2?1:-1):0);}}
+ if(e.big){const step=separateBossStep(e,stepX,stepY,dt,n);stepX=step.dx*GuardianArena.speedFactor(e);stepY=step.dy*GuardianArena.speedFactor(e);}
+ if(stepX||stepY){if(enemyFlies(e)){e.x+=stepX;e.y+=stepY;}else LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11,level>0?((e.flankLane??e.wave??0)%2?1:-1):0);}
+ if(GuardianArena.boundBoss(e))GuardianArena.constrain(e,oldX,oldY,24,enemyFlies(e));}
 }
 
 if(e.type===9)trackAcidTrail(e,dt);
@@ -239,7 +242,7 @@ if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&
  takeDamage(e.damage,e);
 }
 
-if(e.big&&!e.dead){const ox=e.x,oy=e.y;BossTypes.update(e,dt,n);const dx=e.x-ox,dy=e.y-oy;e.x=ox;e.y=oy;if(dx||dy){if(enemyFlies(e)){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,24);}}
+if(e.big&&!e.dead){const ox=e.x,oy=e.y;BossTypes.update(e,dt,n);const dx=e.x-ox,dy=e.y-oy;e.x=ox;e.y=oy;if(dx||dy){if(enemyFlies(e)){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,24);}if(GuardianArena.boundBoss(e))GuardianArena.constrain(e,ox,oy,24,enemyFlies(e));}
 
 updateBladeHits(e,size);
 

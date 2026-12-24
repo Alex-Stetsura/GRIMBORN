@@ -1,0 +1,23 @@
+/* Warm only near-term art while the menu is idle. No RNG, simulation writes,
+   audio, network or blocking full-atlas baking. Gameplay remains lazy. */
+window.NocturnePrewarm=(()=>{
+ let generation=0,signature="";
+ const early=[[0,1,2],[8,9,13],[10,11,0],[21,22,23],[25,26,27],[29,30,31],[33,34,35],[37,38,39]];
+ function menu(heroId,mapId){
+  if(!window.HeroArtV2||typeof MobArtV2==="undefined")return;
+  const key=heroId+":"+mapId;if(key===signature)return;signature=key;const g=++generation,jobs=[];
+  for(let d=0;d<4;d++)for(let f=0;f<6;f++)jobs.push(()=>window.HeroArtV2.sprite(heroId,d,f,-1));
+  for(const type of early[mapId]||early[0])for(let dir=0;dir<4;dir++)for(const frame of [0,2,4])jobs.push(()=>MobArtV2.sprite(type,dir,frame,0));
+  const tick=deadline=>{
+   if(g!==generation)return;
+   if(!["menu","lobby","heroes"].includes(state)){signature="";return;}
+   if(document.hidden){signature="";return;}
+   const begin=performance.now();let n=0;
+   while(jobs.length&&n<1&&(!deadline||deadline.didTimeout||deadline.timeRemaining()>1)&&performance.now()-begin<6){jobs.shift()();n++;}
+   if(jobs.length)schedule();
+  };
+  const schedule=()=>{if(typeof window.requestIdleCallback==="function")window.requestIdleCallback(tick,{timeout:120});else setTimeout(()=>tick(null),60);};
+  schedule();
+ }
+ return Object.freeze({menu});
+})();

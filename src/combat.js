@@ -49,11 +49,12 @@ damage*=(crit?p.critPower:1)*encounterModifier("damage")*nightPlayerDamageFactor
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
 if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.05;else if(d<65)damage*=1+(p.closeOath||0)*.05;}
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
-damage=nightEnemyProtection(e,damage);
+damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage));
 const enemyHpBefore=Math.max(0,e.hp);
 const reaction=ElementReactions.accepted(e,damage,kind,effect);
 if(reaction)damage+=reaction.bonus;
 e.hp-=damage;
+if(kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
 GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
 if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
@@ -64,7 +65,9 @@ let healed=Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBe
  healed=Math.min(healed,p.leechBudget||0);
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
 }
+const beforeLeech=p.hp;
 p.hp=Math.min(p.max,p.hp+healed);
+if(p.hp>beforeLeech&&!challengeNoHeal())window.ClassTraits?.leech(p,p.hp-beforeLeech,time);
 
 if(fx.length<180){
 addEffect({
@@ -77,6 +80,7 @@ vx:0,vy:-24,life:.45
 
 if(e.hp<=0){
 e.dead=true;e.killOwnerId=effect?.ownerId||"solo";e.killedByUltimate=!!effect?.ultimate;
+if(e.killOwnerId==="solo"&&!e.storyConsequence)window.ClassTraits?.kill(p,e,time);
 if(e.trialJudge||e.storyConsequence){GameEvents.emit("enemy:death",e);return;}
 if(e.morbiusBoss){save.morbiusHero=true;morbiusEncounterDone=true;morbiusFight=false;enemies=enemies.filter(o=>o!==e);clearEnemyShots();resumeRecurringBosses();if(!save.awards.includes(4))save.awards.push(4);store();toast("☠ МОРБИУС ПОВЕРЖЕН · ВАМПИР ОТКРЫТ");GameEvents.emit("enemy:death",e);return;
 }

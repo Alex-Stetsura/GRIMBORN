@@ -13,7 +13,7 @@ const VisualPolish=(()=>{
    if(!tc)return;
    tc.fillStyle=a[1];tc.globalAlpha=a[0];tc.fillRect(0,0,W,H);tc.globalAlpha=1;
    const g=tc.createRadialGradient(W/2,H*.49,Math.min(W,H)*.25,W/2,H*.49,r);
-   g.addColorStop(0,"#00000000");g.addColorStop(.55,"#00000005");g.addColorStop(1,"#07070d55");
+   g.addColorStop(0,"#00000000");g.addColorStop(.55,"#00000005");g.addColorStop(1,"#07070d43");
    tc.fillStyle=g;tc.fillRect(0,0,W,H);cacheKey=key;
   }
   c.drawImage(tint,0,0);
@@ -21,7 +21,7 @@ const VisualPolish=(()=>{
  function ambient(sky){
   if(window.gameSettings?.graphics==="low")return sky;
   const hue=[[2,4,0],[0,2,6],[9,0,0],[0,9,3],[8,3,0],[4,2,9],[7,5,0],[5,0,11]][map]||[0,0,0];
-  return {r:Math.min(255,sky.r+hue[0]),g:Math.min(255,sky.g+hue[1]),b:Math.min(255,sky.b+hue[2]),a:Math.max(.41,sky.a-.025)};
+  return {r:Math.min(255,sky.r+hue[0]),g:Math.min(255,sky.g+hue[1]),b:Math.min(255,sky.b+hue[2]),a:Math.max(.38,sky.a-(map>=3?.15:.13))};
  }
  function gem(g,x,y){
   if(x<-10||x>W+10||y<-10||y>H+10)return;

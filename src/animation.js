@@ -286,6 +286,8 @@ function drawUniqueDeath(s){
  const t=clamp((anim-s.born)/s.duration,0,1);
  const x=X(s.x),y=Y(s.y);
  if(x<-100||x>W+100||y<-100||y>H+100)return;
+ if(typeof BossArtV2!=="undefined"&&BossArtV2.death(s,t,x,y))return;
+ if(typeof MobArtV2!=="undefined"&&MobArtV2.drawDeath(s,t,x,y))return;
  if(typeof NightVisuals!=="undefined"&&NightVisuals.death(s,t,x,y))return;
  if(((s.type>=13&&s.type<=18)||s.type===20)&&typeof caveCreatureSprite==="function"){drawCaveDeath(s,t,x,y);return;}
  if(s.type>=8&&s.type<=12&&typeof drawMapCreature==="function"){drawMapDeath(s,t,x,y);return;}

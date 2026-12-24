@@ -77,7 +77,7 @@ function advanceRecurringSpecial(e,dt){
  for(const q of e.specialZones){
   if(q.t>to||q.t+q.d<from)continue;
   if(!q.fired){q.fired=true;const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
-  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special"});}
+  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
  }
  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
  // Actual shield movement is cosmetic-position consistent with its strip.
@@ -141,7 +141,7 @@ const MorbiusDuel=Object.freeze({
  ])
 });
 function startMorbiusEncounter(){
- if(morbiusFight||morbiusEncounterDone)return;morbiusFight=true;suspendedRecurringBosses=activeBosses().filter(e=>!e.morbiusBoss);enemies=[];clearProjectiles();poisonPools=[];boss=null;
+ if(morbiusFight||morbiusEncounterDone||(typeof guardianRun!=="undefined"&&guardianRun.spawned))return;morbiusFight=true;suspendedRecurringBosses=activeBosses().filter(e=>!e.morbiusBoss);enemies=[];clearProjectiles();poisonPools=[];boss=null;
  const buildPower=1+Math.max(0,p.lv-1)*.035+Math.max(0,p.fire+p.bolt+p.blades+p.multi-4)*.07+(p.spear+p.poison+p.ice+p.gust+p.dragon)*.04+(p.evoFire?.12:0)+(p.evoBolt?.12:0)+(p.evoBlades?.12:0)+(p.evoMulti?.12:0);
  // Keep the existing scaling and unlock requirements; movement is no faster
  // between difficulties and attacks create a real recovery window to punish.

@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.7.2 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -112,6 +112,7 @@ function openCampaignMaps(){
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false){
+ window.NocturnePrewarm?.menu(hero,map);
  state="menu";
  DragonCompanion.reset();
  resetRunIntroduction();
@@ -126,6 +127,7 @@ function main(showDifficulty=false){
  panel(`<div class="dashboard-screen">
  <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
  <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
+ <button class="full" onclick="openCursedVows()"><b>Клятва: ${CursedVows.selected().name}</b><small>Добровольный договор · цена за силу ›</small></button>
  <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
  <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
@@ -140,8 +142,9 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
+ <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>Отдельная экспериментальная сетевая версия · вход по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.7.2 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -150,6 +153,7 @@ function unlockAshlands(){return buyCampaignMap(2);}
 
 function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();return true;}
 function heroSelect(){
+ window.NocturnePrewarm?.menu(hero,map);
  state="heroes";
  const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Двуручная магия · два магических снаряда","Паучий гибрид · когти и круговой залп паутины","Человеческий герой · круговой крик-эхо"];
  const names=new Set(heroes.map(v=>v[0]));
@@ -159,7 +163,7 @@ function heroSelect(){
  lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
  const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Заклинатель, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
 
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p><button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -421,7 +425,7 @@ function classPermanentMenu(id){
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · ${def.name}</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${Object.entries(def.branches).map(([key,b])=>{
   const acquired=b.nodes.reduce((sum,[node])=>sum+ranks[node],0),max=b.nodes.reduce((sum,[,,,cap])=>sum+cap,0);
   return `<button class="hero-card" onclick="classPermanentBranch('${id}','${key}')"><span class="hero-card-symbol">${b.symbol}</span><b>${b.name}</b><small>${b.summary}</small><em>${acquired}/${max} РАНГОВ</em></button>`;
- }).join("")}</div><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
+ }).join("")}</div><button class="full mastery-open" onclick="openChapterMastery(${def.hero})">✧ ОСВОЕНИЕ ЗЕМЕЛЬ · РАНГИ 9–64<small>Три новых узла на каждой следующей карте</small></button><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
 }
 function classPermanentBranch(id,key){
  if(state!=="progression")return;
@@ -462,7 +466,7 @@ function rangerPermanentMenu(){
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · Охотница</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${Object.entries(HuntressBranches).map(([key,b])=>{
   const acquired=b.nodes.reduce((sum,[id])=>sum+(save.ranger[id]||0),0),max=b.nodes.reduce((sum,[,,,cap])=>sum+cap,0);
   return `<button class="hero-card" onclick="rangerPermanentBranch('${key}')"><span class="hero-card-symbol">${b.symbol}</span><b>${b.name}</b><small>${b.summary}</small><em>${acquired}/${max} РАНГОВ</em></button>`;
- }).join("")}</div><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
+ }).join("")}</div><button class="full mastery-open" onclick="openChapterMastery(2)">✧ ОСВОЕНИЕ ЗЕМЕЛЬ · РАНГИ 9–64<small>Три новых узла на каждой следующей карте</small></button><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
 }
 function rangerPermanentBranch(k){
  if(!Object.hasOwn(HuntressBranches,k))return;
@@ -593,12 +597,16 @@ function victory(){return completeGuardianVictory();}
 
 function finish(win){
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
+const deathOutcome=win?"win":p.hp<=0?"dead":"exit";
+const deathReport=window.DeathReview?.finish(deathOutcome);
 const trialReward=settleChallenge(win);
+const vowRecord=CursedVows.settle(win);
 cancelEncounterOnFinish();
 sideQuestCancel();RouteChoices.cancel();
 soundtrack.pause();
 
 state="over";
+GuardianArena.reset();
 DragonCompanion.reset();
 release();
 
@@ -619,7 +627,7 @@ const report=RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level
 const reportPlayer=report?.players.find(r=>r.ownerId==="solo");
 
 const summaryHtml=`
-<h2>${win?"ПОБЕДА":"ТЫ ПАЛ"}</h2>
+<h2>${win?"ПОБЕДА":deathOutcome==="dead"?"ТЫ ПАЛ":"ЗАБЕГ ЗАВЕРШЁН"}</h2>
 <p>
 Воскрешения: ${hero===2?p.rangerReviveUsed+"/"+p.rangerRevives:"—"}<br>
 Время: ${clock(time)}<br>
@@ -634,6 +642,9 @@ ${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</
 ${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
 ${cached?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Вернись к тайнику в этой земле.</p>`:!win&&save.pendingSoul?`<p>Предыдущий тайник (${save.pendingSoul.gold} золота) сохранён; новый тайник не создан.</p>`:""}
 ${reportPlayer?`<div class="report-result-mini"><div><span>Нанесено</span><b>${RunReportUI.number(reportPlayer.damage)} HP</b></div><div><span>Получено</span><b>${RunReportUI.number(reportPlayer.incoming)} HP</b></div></div><button class="full report-open" onclick="showRunAnalytics()">✧ РАЗБОР ЗАБЕГА · ГРАФИКИ И БОССЫ</button>`:""}
+${deathReport?'<button class="full death-open" onclick="showDeathReview()">☠ РАЗБОР СМЕРТИ · ПОСЛЕДНИЕ 10 СЕКУНД</button>':""}
+${activeVowCard()}
+${vowRecord?'<p class="gold">✦ КЛЯТВА ЗАПИСАНА В ЛЕТОПИСЬ · НОВЫЙ РЕКОРД</p>':""}
 <button class="full start" onclick="retryStoryRun()">
 ЕЩЁ РАЗ
 </button>
@@ -684,7 +695,7 @@ const weapons=[
 const passives=[
 ["Урон",Math.round(p.damage)],
 ["Скорость атаки",(1/p.rate).toFixed(2)+"×"],
-["Скорость движения",Math.round(p.speed)],
+["Скорость движения",Math.round(p.speed*CursedVows.movement())],
 ["Максимальное здоровье",Math.round(p.max)],
 ["Регенерация",effectiveRegen().toFixed(2)+" HP/с"+(effectiveRegen()<p.regen?" · ранение":"")],
 ["Броня",Math.round(p.armor*100)+"%"],
@@ -693,7 +704,7 @@ const passives=[
 ["Критический урон",p.critPower.toFixed(2)+"×"],
 ["Радиус сбора",Math.round(p.magnet)],
 ["Дальность атаки",Math.round(p.range)],
-["Бонус опыта",Math.round(p.xpBonus*100)+"%"],
+["Бонус опыта",Math.round((CursedVows.gemXP(1+p.xpBonus)-1)*100)+"%"],
  ...runPassiveDefinitions.filter(def=>p[def.id]>0).map(def=>[def.name,def.status(p[def.id])+" · ур. "+p[def.id]])
 ];
 function comboInfo(w){
@@ -721,6 +732,7 @@ content=`<h2>ПОКИНУТЬ ЗАБЕГ?</h2><p>Бой будет заверш�
 const loss=Math.round(Economy.lossRate()*100);
 content=`<h2>ТРЕК ЗАБЕГА</h2><p>${heroes[hero][0]} · ${diff[level][0]}</p>
 <div class="pause-overview"><div><b>${clock(time)}</b><span>ВРЕМЯ</span></div><div><b>${p.lv}</b><span>УРОВЕНЬ</span></div><div><b>${kills}</b><span>УБИЙСТВ</span></div><div><b>${Math.ceil(p.hp)}/${Math.ceil(p.max)}</b><span>ЗДОРОВЬЕ</span></div><div><b>${Math.floor(gold)}</b><span>ЗОЛОТО</span></div><div><b>${Math.max(0,Math.ceil(p.need-p.xp))}</b><span>ДО УРОВНЯ</span></div></div>
+${activeVowCard()}
 ${RunShop.pauseItems()}
 <button class="full start" onclick="resume()">ПРОДОЛЖИТЬ ЗАБЕГ</button>
 <button class="full" onclick="pauseTab('story')">✧ ЛЕТОПИСЬ</button>

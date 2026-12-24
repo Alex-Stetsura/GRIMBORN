@@ -1,179 +1,310 @@
-// GRIMBORN | sparse landscape landmarks. World-space bounds are the exact
-// same deterministic objects used for collision by the simulation.
+// GRIMBORN | NOCTURNE LANDMARK ATLAS
+// Pure render-only landmarks. Collision footprints are untouched, all visual
+// bounds come from the original immutable LocationGeometry records.
+// Each static prop is painted once into a bounded atlas; only water, candles,
+// rune glints and flame lighting receive a tiny per-frame overlay.
 const LocationVisuals=(()=>{
- function box(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
- function path(points,col){c.fillStyle=col;c.beginPath();c.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)c.lineTo(points[i][0],points[i][1]);c.closePath();c.fill();}
- function stroke(x,y,xx,yy,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
- function draw(o){
-  const x=X(o.x),y=Y(o.y),w=X(o.x+o.w)-x,h=Y(o.y+o.h)-y,k=o.variant;
-  if(o.map>=3){drawNight(o,x,y,w,h,k);return;}
-  if(o.kind==="stream"){
-   // Steep banks and rippling black water; bridge occupies an open gap.
-   box(x,y,w,h,"#171f25");box(x,y,5,h,"#38403e");box(x+w-5,y,5,h,"#333c39");
-   box(x+6,y,w-12,h,"#26373c");for(let j=0;j<5;j++){const v=((anim*7+j*h/5+k*11)%h+h)%h;stroke(x+10+k,y+v,x+w-9,y+v+1,"#425356");}
-   for(let j=0;j<4;j++){const v=(j+.5)*h/4;box(x-2,y+v,5,4,"#67705b");box(x+w-3,y+v+9,4,3,"#545c4b");}
-  }else if(o.kind==="bridge"){
-   box(x-8,y,w+16,h,"#30271f");for(let yy=y;yy<y+h;yy+=7){box(x-7,yy,w+14,6,"#5a4434");box(x-5,yy,w+10,1,"#8c6c4a");}
-   for(const xx of [x-7,x+w+4]){box(xx,y,3,h,"#352b22");for(let yy=y;yy<y+h;yy+=22){box(xx-1,yy-5,5,11,"#796044");box(xx,yy-5,3,2,"#b09264");}}
-  }else if(o.kind==="tree"){
-   box(x,y+h-4,w,6,"#20241f");const cx=x+w*.5,cy=y+h*.6;
-   path([[cx-12,cy+3],[cx-5,cy-26],[cx-10,cy-49],[cx,cy-42],[cx+6,cy-59],[cx+11,cy-43],[cx+7,cy-13],[cx+13,cy+5]],"#352e2a");
-   stroke(cx,cy-44,cx-3,cy+4,"#827052",4);stroke(cx-3,cy-25,cx-21,cy-43,"#5f4e3b",5);stroke(cx+4,cy-30,cx+22,cy-49,"#655440",5);
-   path([[cx-25,cy-53],[cx-13,cy-66],[cx+1,cy-72],[cx+20,cy-62],[cx+27,cy-50],[cx+14,cy-44],[cx-9,cy-42]],"#28392d");
-   path([[cx-22,cy-54],[cx-13,cy-64],[cx-2,cy-67],[cx+15,cy-59],[cx+19,cy-52],[cx+2,cy-49]],"#3a4b35");stroke(cx-11,cy-62,cx+4,cy-66,"#59634a",2);
-   stroke(cx-3,cy+2,x+2,y+h,"#66513b",3);stroke(cx+3,cy+2,x+w-2,y+h,"#66513b",3);
-  }else if(o.kind==="fallenLog"){
-   box(x,y+3,w,h-3,"#282722");box(x,y-4,w,h+4,"#514334");box(x+4,y-4,w-8,3,"#746048");for(let j=0;j<4;j++)stroke(x+9,y+j*3,x+w-10,y+j*3+2,"#3d362c",1);
-   box(x+w-7,y-3,7,h+2,"#827054");box(x+w-5,y+1,3,h-6,"#584936");
-  }else if(o.kind==="caveWall"){
-   // An irregular cave-rock mass with overlapping strata; every dark base
-   // rectangle is solid and the worn passage between masses is open.
-   box(x,y,w,h,"#171f25");box(x,y+h-4,w,4,"#28373c");
-   const n=Math.max(2,Math.ceil(w/29));
-   for(let j=0;j<n;j++){
-    const a=x+j*w/n,ww=w/n+2,b=y+(j%3)*3,top=28+(j*13+k*7)%27;
-    path([[a,b+h-2],[a-1,b-top*.35],[a+ww*.18,b-top],[a+ww*.52,b-top-4],[a+ww*.92,b-top*.7],[a+ww,b+4],[a+ww,b+h-2]],"#1b252c");
-    path([[a+2,b+1],[a+ww*.2,b-top+3],[a+ww*.52,b-top-1],[a+ww*.89,b-top*.7+2],[a+ww-2,b+6],[a+ww*.5,b+11]],"#34434a");
-    path([[a+ww*.2,b-top+3],[a+ww*.52,b-top-1],[a+ww*.69,b-top*.65],[a+ww*.48,b-8],[a+4,b+1]],"#4c6066");
-    path([[a+ww*.55,b-top*.62],[a+ww*.88,b-top*.68],[a+ww-2,b+6],[a+ww*.7,b+h-6],[a+ww*.52,b+4]],"#29383e");
-    stroke(a+4,b+4,a+ww-4,b+8,"#202d32",2);
-    stroke(a+ww*.2,b-top+4,a+ww*.48,b-top+2,"#718283",1);
-    stroke(a+ww*.45,b+13,a+ww*.7,b+h-6,"#3d5152",1);
-    if((j+k)%3===0){stroke(a+ww*.4,b-6,a+ww*.47,b+8,"#68847d",1);box(a+ww*.47,b+9,4,2,"#42645e");}
-   }
-   for(let j=0;j<4;j++){const xx=x+(j+.3)*w/4;box(xx,y+h-6-j%2,7,3,"#2a3a3f");box(xx+2,y+h-7-j%2,4,1,"#526668");}
-  }else if(o.kind==="cavePass"){
-   // Tamped earth, mineral shelf and damp glints mark a navigable tunnel.
-   box(x,y,w,h,"#344146");for(let j=0;j<7;j++){const xx=x+j*w/7;box(xx+2,y+h*.35,w/7-4,2,"#48565a");box(xx+6,y+h*.7,6,2,"#25353a");}
-   stroke(x,y+3,x+w,y+3,"#2b363b");stroke(x,y+h-2,x+w,y+h-2,"#2a343a");
-  }else if(o.kind==="stalagmite"||o.kind==="crystalClump"){
-   const crystal=o.kind==="crystalClump";box(x,y+h-3,w,4,"#202b30");
-   const n=crystal?4:3;
-   for(let j=0;j<n;j++){
-    const a=x+(j+.5)*w/n,b=y+h-(j%2)*5,d=w/n*.65,t=20+(j*11+k*5)%24;
-    path([[a-d-2,b],[a-d,b-t*.35],[a+2,b-t-3],[a+d,b-t*.55],[a+d+2,b]],"#1b282e");
-    path([[a-d,b-2],[a-d+2,b-t*.35],[a+2,b-t],[a+d-2,b-t*.55],[a+d,b-2]],crystal?"#405e68":"#41535a");
-    path([[a-d,b-2],[a-d+2,b-t*.35],[a+2,b-t],[a+1,b-5]],crystal?"#86a5a9":"#697a7a");
-    stroke(a+2,b-t+2,a+1,b-4,crystal?"#a1c3bd":"#879393");
-    if(crystal)stroke(a+1,b-4,a+d-1,b-t*.54,"#6e9a98",1);
-   }
-  }else if(o.kind==="dripPool"){
-   path([[x,y+h*.45],[x+w*.15,y+h*.17],[x+w*.55,y],[x+w*.94,y+h*.32],[x+w,y+h*.65],[x+w*.62,y+h],[x+w*.12,y+h*.85]],"#182e33");
-   path([[x+5,y+h*.46],[x+w*.2,y+h*.22],[x+w*.55,y+3],[x+w*.9,y+h*.35],[x+w-6,y+h*.65],[x+w*.6,y+h-4],[x+w*.16,y+h*.8]],"#2c474c");
-   const t=(anim*5+k*3)%14;stroke(x+w*.25,y+h*.42+t*.3,x+w*.68,y+h*.42+t*.3,"#5a7c7d");stroke(x+w*.35,y+h*.68,x+w*.51,y+h*.68,"#405e65");
-  }else if(o.kind==="minersLantern"||o.kind==="villageCandle"){
-   const xx=x+w/2,yy=y+h;box(xx-4,yy-2,8,2,"#46392d");box(xx-3,yy-13,6,11,"#705b43");
-   box(xx-2,yy-11,4,8,o.kind==="minersLantern"?"#d3a66c":"#a83f4d");
-   box(xx-1,yy-10-Math.round(Math.sin(anim*8+k)),2,5,o.kind==="minersLantern"?"#efd393":"#e9857f");
-   box(xx-4,yy-13,8,2,"#aa8e69");box(xx-2,yy-16,4,3,"#564639");
-  }else if(o.kind==="plagueHouse"){
-   // Infected medieval house, boarded front door and shuttered windows.
-   // Fixed world footprint; roofs and eaves don't create additional barriers.
-   const wallH=28+(k%2)*5,roofH=39+(k%2)*8,roofY=y-wallH,front=y+h;
-   box(x-3,y-2,w+6,h+5,"#20161c");
-   box(x,y-wallH,w,h+wallH,"#3a292c");box(x+3,y-wallH+4,w-6,h+wallH-8,"#514044");
-   for(let j=0;j<4;j++){const xx=x+8+j*(w-16)/3;box(xx-2,y-wallH,5,h+wallH-3,"#2d2428");box(xx,y-wallH+4,2,h+wallH-10,"#6d5350");}
-   box(x,y+h-5,w,5,"#2c2025");box(x+4,y+h-7,w-8,2,"#69504d");
-   const doorX=x+w*.48;
-   box(doorX-12,front-32,24,32,"#221820");box(doorX-10,front-29,20,27,"#4d3636");
-   for(let j=0;j<4;j++)stroke(doorX-8+j*4,front-27,doorX-8+j*4,front-3,"#302328");
-   stroke(doorX-12,front-20,doorX+12,front-8,"#6f5750",4);stroke(doorX+12,front-20,doorX-12,front-8,"#6f5750",3);
-   for(const wx of [x+w*.23,x+w*.77]){
-    box(wx-11,front-35,22,17,"#302128");box(wx-8,front-33,16,13,"#17151c");box(wx-7,front-32,14,11,"#63333c");
-    stroke(wx-8,front-32,wx+8,front-22,"#755650",3);stroke(wx-8,front-23,wx+8,front-32,"#755650",3);
-    box(wx-10,front-37,20,3,"#6e5553");box(wx-11,front-18,22,3,"#3a2a2a");
-   }
-   // Steep timber roof with hand-laid dark blood-brown shingles.
-   const peak=y-wallH-roofH,mid=x+w*.50;
-   path([[x-8,roofY+14],[mid,peak-2],[x+w+8,roofY+14],[x+w+8,roofY+h*.28],[mid,peak+h*.20],[x-8,roofY+h*.28]],"#21171c");
-   path([[x-5,roofY+13],[mid,peak+1],[mid,peak+h*.20],[x-5,roofY+h*.28]],k%2?"#51383b":"#4d3138");
-   path([[mid,peak+1],[x+w+5,roofY+13],[x+w+5,roofY+h*.28],[mid,peak+h*.20]],"#39282f");
-   for(let j=1;j<=6;j++){
-    const a=j/7,xx=x-5+(mid-x+5)*a,yy=roofY+13+(peak-roofY-12)*a;
-    stroke(xx,yy,xx,yy+h*.21,"#2f2228",1);stroke(xx+1,yy+1,xx+1,yy+h*.18,"#69484b",1);
-    const rx=x+w+5-(x+w+5-mid)*a;stroke(rx,yy,rx,yy+h*.21,"#271e25",1);
-   }
-   stroke(x-7,roofY+12,mid,peak+1,"#6f5350",3);stroke(mid,peak+1,x+w+7,roofY+12,"#4c373c",3);
-   stroke(x-5,roofY+h*.28,mid,peak+h*.20,"#65474b",2);
-   const cx=x+w*.75,cy=roofY-11;box(cx,cy-12,14,26,"#49383a");box(cx-2,cy-14,18,4,"#695151");box(cx+2,cy-14,10,2,"#241c25");
-   // Infected red-black growth creeps along lower boards, not a damage zone.
-   for(let j=0;j<5;j++){const xx=x+4+j*9,yy=front-3-j%3*3;stroke(xx,yy,xx+3,yy-11-j*3,"#6b313c",2);stroke(xx+2,yy-8,xx+8,yy-13,"#853d48");box(xx-1,yy-2,4,2,"#903d4b");}
-   for(let j=0;j<4;j++){const xx=x+w-6-j*11;stroke(xx,front-2,xx-2,front-13-j*2,"#66303b",2);}
-  }else if(o.kind==="villageLane"){
-   // Walkable street: crooked cobbles and muddy wagon tracks.
-   box(x,y,w,h,"#433438");
-   for(let yy=y;yy<y+h;yy+=9)for(let xx=x+((Math.floor((yy-y)/9)%2)*8);xx<x+w;xx+=17){
-    box(xx,yy,Math.min(16,x+w-xx),8,"#34282d");box(xx+1,yy+1,Math.min(14,x+w-xx),6,"#5c4a4b");
-    box(xx+2,yy+1,Math.min(11,x+w-xx),1,"#75605d");
-   }
-   stroke(x+8,y+3,x+8,y+h-5,"#33242a",3);stroke(x+w-8,y+3,x+w-8,y+h-5,"#33242a",3);
-  }else if(o.kind==="villageWell"){
-   const cx=x+w/2,cy=y+h*.55;path([[x,cy],[x+w*.12,y+4],[x+w*.5,y],[x+w*.92,y+4],[x+w,cy],[x+w*.88,y+h],[x+w*.12,y+h]],"#34272c");
-   path([[x+3,cy],[x+w*.15,y+6],[cx,y+2],[x+w*.86,y+6],[x+w-3,cy],[x+w*.82,y+h-4],[x+w*.16,y+h-4]],"#665254");
-   path([[x+8,cy-1],[x+w*.24,y+9],[cx,y+7],[x+w*.75,y+9],[x+w-8,cy-1],[cx,y+h-10]],"#241c24");
-   stroke(cx-11,y+2,cx-11,y-20,"#7a594c",4);stroke(cx+11,y+2,cx+11,y-20,"#7a594c",4);stroke(cx-14,y-20,cx+14,y-20,"#8d6a53",4);stroke(cx,y-19,cx,y+3,"#9c7d61");
-  }else if(o.kind==="brokenCart"){
-   box(x,y+4,w,h-3,"#2a2025");box(x+2,y-3,w-4,h,"#503b35");box(x+4,y-3,w-8,2,"#8a6c58");
-   for(let j=0;j<5;j++){stroke(x+4,y+j*4,x+w-3,y+j*4,"#31272b");}
-   for(const wx of [x+8,x+w-8]){box(wx-5,y+h-8,10,11,"#2b2026");box(wx-3,y+h-6,6,7,"#725648");stroke(wx,y+h-6,wx,y+h+1,"#32292c");}
-   stroke(x+w-2,y+h*.4,x+w+12,y+h*.4+6,"#795b48",3);
-  }else if(o.kind==="villageFence"){
-   box(x,y+h-3,w,3,"#322429");for(let j=0;j<Math.ceil(w/10);j++){const xx=x+j*10,hh=8+(j*7+k*3)%11;box(xx,y- hh,4,h+hh,"#46352e");box(xx,y-hh,2,h+hh-2,"#826151");}
-   stroke(x,y+1,x+w,y+1,"#695045",3);stroke(x,y+h*.55,x+w,y+h*.55,"#503b36",2);
-  }else if(o.kind==="bloodStain"){
-   path([[x,y+h*.4],[x+w*.25,y],[x+w*.52,y+h*.13],[x+w*.75,y+h*.1],[x+w,y+h*.55],[x+w*.65,y+h],[x+w*.25,y+h*.8]],"#4d202c");
-   path([[x+5,y+h*.45],[x+w*.35,y+4],[x+w*.7,y+h*.3],[x+w-6,y+h*.6],[x+w*.54,y+h-4]],"#713241");box(x+w*.32,y+h*.35,7,1,"#a04c54");
-  }
-
+ const atlas=new Map(),MAX=116,PAD=34,HEAD=104,FOOT=18;
+ const D="#191a1c";
+ const stone=[
+  ["#364039","#596056","#777d6b","#282f2a","#4e583e"],
+  ["#3b4b55","#647780","#94a1a1","#27343d","#456460"],
+  ["#514147","#765d5e","#aa8b7b","#302931","#6b3b40"],
+  ["#3b4a3c","#596d53","#839477","#29352c","#637250"],
+  ["#504746","#77685f","#a08d79","#302c2e","#94714e"],
+  ["#454652","#686a7c","#999baa","#292b36","#776d86"],
+  ["#4c4438","#766a55","#ab9976","#2c2926","#998356"],
+  ["#40354e","#665376","#a58ab4","#211a30","#6e5580"]
+ ];
+ function hash(x,y,k){let n=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul(k|0,144269);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
+ function painter(g){
+  const poly=(ps,col,outline=null,sw=1)=>{g.beginPath();g.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)g.lineTo(ps[i][0],ps[i][1]);g.closePath();g.fillStyle=col;g.fill();if(outline){g.strokeStyle=outline;g.lineWidth=sw;g.lineJoin="round";g.stroke();}};
+  const line=(ps,col,w=1)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)g.lineTo(ps[i][0],ps[i][1]);g.stroke();};
+  const rect=(x,y,w,h,col)=>{if(w<=0||h<=0)return;g.fillStyle=col;g.fillRect(x,y,w,h);};
+  const ellipse=(x,y,rx,ry,col,rot=0)=>{if(rx<=0||ry<=0)return;g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,rot,0,Math.PI*2);g.fill();};
+  return {poly,line,rect,ellipse};
  }
- // New biomes use the exact solid footprints from LocationGeometry.
- function drawNight(o,x,y,w,h,k){
-  const kind=o.kind,xx=x+w/2,yy=y+h,shadow="#15141b";
-  if(kind==="bogPool"||kind==="abyssRift"){
-   const abyss=kind==="abyssRift",dark=abyss?"#120d21":"#15282a",rim=abyss?"#5c4064":"#485642",mid=abyss?"#36273f":"#293f3b";
-   box(x,y,w,h,shadow);box(x+3,y+3,w-6,h-6,dark);
-   for(let j=0;j<Math.ceil(w/14);j++){const a=x+j*14,ww=Math.min(14,x+w-a);box(a,y+(j%3)*2,ww,3,rim);box(a,yy-5-j%3,ww,3,mid);stroke(a+3,y+6,a+ww-2,y+11,mid);}
-   if(abyss){for(let j=0;j<5;j++){const a=x+(j+.5)*w/5;stroke(a,y+3,a-5,y+h*.43,"#704c78");stroke(a-5,y+h*.43,a+4,yy-5,"#402e57");}}
-   else{for(let j=0;j<7;j++){const a=x+(j+.5)*w/7,b=y+5+((anim*6+j*11)%(Math.max(3,h-10)));stroke(a-4,b,a+5,b+1,"#425f55");}}
-  }else if(kind==="bogCrossing"||kind==="abyssBridge"){
-   box(x,y,w,h,kind==="bogCrossing"?"#433c2e":"#302a3d");
-   for(let j=0;j<Math.ceil(w/9);j++)box(x+j*9,y+3,Math.min(7,w-j*9),h-6,kind==="bogCrossing"?"#6a5741":"#55455f");
-   for(const b of [y+2,yy-4])stroke(x,b,x+w,b,"#776450",2);
-  }else if(kind==="deadRoot"){
-   box(x,yy-5,w,5,"#242b27");stroke(xx,yy-5,xx-2,y-46,"#40382b",10);stroke(xx-2,y-46,xx-13,y-70,"#79614b",5);stroke(xx-1,y-31,xx+20,y-52,"#68513c",5);stroke(xx-1,y-17,xx-21,y-33,"#594c37",4);
-   for(let j=0;j<4;j++)stroke(xx,yy-10,x+j*w/3,yy,"#64513c",3);
+ function paint(g,o,w,h){
+  const {poly,line,rect,ellipse}=painter(g),k=o.variant||0,kind=o.kind,m=o.map||0,P=stone[m]||stone[0],cx=w/2,yy=h;
+  const [mid,lite,bright,dark,accent]=P;
+  const rn=(a,b)=>hash(a,k*37+b,m*13+2);
+  const wood=["#35291f","#614a32","#8a6e4a","#ac9062","#211e1d"];
+  function shadow(){poly([[-1,-1],[w,0],[w+7,yy+3],[w+2,yy+8],[7,yy+6],[-4,yy]],"#15171a8c");}
+  function bevel(x,y,ww,hh,face=mid,highlight=lite){
+   rect(x,y,ww,hh,dark);poly([[x+1,y+1],[x+ww-1,y+1],[x+ww-2,y+hh-2],[x+1,y+hh-1]],face);
+   line([[x+1,y+hh-2],[x+1,y+1],[x+ww-2,y+1]],highlight,.8);line([[x+ww-2,y+2],[x+ww-1,y+hh-2],[x+1,y+hh-1]],dark,.9);
+  }
+  function block(x,y,ww,hh,n){
+   const notch=n>.45?2:0;
+   poly([[x,y+1],[x+ww-notch,y],[x+ww,y+hh-2],[x+ww-notch-1,y+hh],[x+1,y+hh]],n>.55?mid:lite,dark,.8);
+   line([[x+1,y+hh-2],[x+1,y+1],[x+ww-notch,y+1]],n>.6?lite:bright,.6);
+   if(n>.2)line([[x+ww*.25,y+hh*.44],[x+ww*.57,y+hh*.38],[x+ww*.71,y+hh*.53]],mid,.55);
+  }
+  function masonry(x,y,ww,hh,bw=27,bh=12){
+   rect(x,y,ww,hh,dark);
+   for(let j=0;j<Math.ceil(hh/bh);j++)for(let i=-1;i<Math.ceil(ww/bw);i++){
+    const a=Math.max(0,i*bw+(j%2)*bw*.5),b=Math.min(ww,(i+1)*bw+(j%2)*bw*.5);if(b<=a)continue;
+    block(x+a,y+j*bh,b-a-.8,Math.min(bh-.8,hh-j*bh),rn(i+50,j+40));
+   }
+  }
+  function pointed(x,y,ww,hh,face=dark,trim=lite){
+   const ps=[[x,y+hh],[x,y+hh*.43],[x+ww*.14,y+hh*.22],[x+ww*.5,y],[x+ww*.86,y+hh*.22],[x+ww,y+hh*.43],[x+ww,y+hh]];
+   poly(ps,trim,dark,1);poly(ps.map(([a,b])=>[x+ww/2+(a-x-ww/2)*.73,y+hh+(b-y-hh)*.82]),face);
+  }
+  function branch(ps,w0){
+   line(ps,wood[4],w0+2.4);line(ps,wood[1],w0);line(ps.map(([x,y])=>[x-1.0,y-.8]),wood[2],Math.max(.7,w0*.22));
+   for(let j=1;j<ps.length;j++)line([[ps[j][0]-2,ps[j][1]+3],[ps[j][0]-1,ps[j][1]+9]],wood[0],.85);
+  }
+  function board(x,y,ww,hh,n,vertical=false){
+   bevel(x,y,ww,hh,n>.52?wood[1]:wood[0],wood[2]);
+   if(vertical){line([[x+ww*.35,y+2],[x+ww*.4,y+hh*.6],[x+ww*.3,y+hh-2]],wood[2],.55);line([[x+ww*.8,y+5],[x+ww*.74,y+hh-3]],wood[4],.7);}
+   else{line([[x+3,y+hh*.35],[x+ww*.46,y+hh*.44],[x+ww-3,y+hh*.27]],wood[2],.62);line([[x+ww*.14,y+hh*.77],[x+ww*.76,y+hh*.72]],wood[4],.5);}
+  }
+  function lantern(x,y,small=false){
+   const z=small?.8:1;ellipse(x,y+1,6*z,2*z,"#161517bb");
+   rect(x-5*z,y-3*z,10*z,3*z,wood[1]);rect(x-4*z,y-16*z,8*z,12*z,"#302a25");poly([[x-6*z,y-16*z],[x,y-22*z],[x+6*z,y-16*z]],wood[2],wood[4],.8);
+   rect(x-2*z,y-14*z,4*z,9*z,"#b77b45");rect(x-1*z,y-12*z,2*z,6*z,"#e7b770");rect(x-4*z,y-4*z,8*z,2*z,wood[3]);
+  }
+  if(kind==="stream"){
+   // Water is deep all across the solid rectangle: a strong bank rim
+   // remains visible even at the edge of a dimly lit screen.
+   rect(0,0,w,h,"#26352e");rect(4,0,w-8,h,"#1f353b");rect(10,0,w-20,h,"#293f46");
+   for(let j=0;j<Math.ceil(h/9);j++){
+    const v=j*9,off=rn(j,9)*3;poly([[0,v],[4+off,v-2],[7+off,v+3],[6,v+8],[0,v+9]],j%3===0?lite:mid);
+    poly([[w,v],[w-4-off,v-2],[w-7-off,v+3],[w-6,v+8],[w,v+9]],j%2?dark:mid);
+    line([[3,v+2],[5+off,v+4],[4,v+7]],accent,.65);
+    line([[w-10,v+3],[w-15,v+4]],"#476268",.7);
+   }
+   for(let j=0;j<5;j++)line([[12,3+j*h/5],[w*.48,4+j*h/5],[w-9,3+j*h/5]],"#41565b88",.8);
+  }else if(kind==="bridge"||kind==="bogCrossing"||kind==="abyssBridge"){
+   const abyss=kind==="abyssBridge";
+   shadow();
+   if(abyss){rect(0,0,w,h,dark);for(let j=0;j<Math.ceil(w/17);j++)block(j*17,1,Math.min(16,w-j*17),h-2,rn(j,3));
+    line([[1,2],[w-1,2]],lite,2);line([[1,h-2],[w-1,h-2]],accent,1.3);
+   }else{
+    rect(-3,0,w+6,h,wood[4]);
+    for(let j=0;j<Math.ceil(h/7);j++){const v=j*7;board(-1,v,w+2,Math.min(6.6,h-v),rn(j,7));
+     rect(1,v+2,1.2,1.2,wood[3]);rect(w-3,v+2,1.2,1.2,wood[3]);
+    }
+    for(const v of [3,h-4]){line([[-5,v+1],[w+4,v+1]],wood[4],3.7);line([[-5,v],[w+4,v]],wood[2],2);
+     for(const x of [-1,w*.5,w+1]){bevel(x-2,v-5,4,8,wood[1],wood[3]);rect(x-1,v-5,2,1.5,wood[3]);}}
+   }
+  }else if(kind==="tree"||kind==="deadRoot"){
+   shadow();const tx=cx,fy=h-4,baseY=fy;
+   // Root collar is inside the solid foot; tall branch art is only overhead.
+   for(let j=0;j<6;j++){const a=j*Math.PI/3,px=tx+Math.cos(a)*w*.45,py=baseY+Math.sin(a)*h*.27;branch([[tx,baseY-11],[tx+Math.cos(a)*w*.19,baseY-1],[px,py]],3.4);}
+   poly([[tx-8,baseY+1],[tx-6,baseY-19],[tx-4,baseY-43],[tx-9,baseY-65],[tx,baseY-79],[tx+5,baseY-50],[tx+9,baseY-19],[tx+11,baseY+1]],wood[1],wood[4],1.6);
+   poly([[tx-5,baseY-1],[tx-4,baseY-23],[tx-2,baseY-47],[tx-7,baseY-62],[tx,baseY-70],[tx+2,baseY-38],[tx+5,baseY-19],[tx+4,baseY-2]],wood[2]);
+   line([[tx+4,baseY-2],[tx+2,baseY-25],[tx+4,baseY-39],[tx-1,baseY-54]],wood[0],2.2);
+   for(let j=0;j<5;j++){const b=baseY-8-j*9;line([[tx-4,b],[tx-1,b-5],[tx-3,b-10]],wood[4],1);}
+   branch([[tx-2,baseY-36],[tx-16,baseY-49],[tx-28,baseY-54],[tx-32,baseY-65]],7);
+   branch([[tx+3,baseY-45],[tx+16,baseY-58],[tx+29,baseY-69],[tx+28,baseY-80]],6);
+   branch([[tx,baseY-62],[tx-13,baseY-76],[tx-18,baseY-88]],4);
+   branch([[tx+15,baseY-56],[tx+21,baseY-48],[tx+31,baseY-51]],3);
+   if(kind==="tree"){
+    // Fractured foliage masses, each painted as overlapping dark clusters.
+    for(let j=0;j<15;j++){
+     const x=tx+(rn(j,12)-.5)*57,y=baseY-62-rn(j,13)*24,rad=7+rn(j,14)*8;
+     const pts=Array.from({length:8},(_,i)=>{let a=i*Math.PI/4,b=rad*(.8+rn(i+j,15)*.3);return [x+Math.cos(a)*b,y+Math.sin(a)*b*.67]});
+     poly(pts,"#27362b");poly(pts.map(([xx,b])=>[x+(xx-x)*.84,y-2+(b-y)*.77]),j%3===0?"#465a3b":"#344833");
+     if(j%2===0)line([[x-rad*.33,y-rad*.23],[x,y-rad*.4],[x+rad*.27,y-rad*.3]],"#697856",.8);
+    }
+    for(let j=0;j<9;j++){const x=tx-6+rn(j,22)*12,y=baseY-2-rn(j,23)*18;rect(x,y,2,2,j%2?"#65734c":"#3f553a");}
+   }else{
+    for(let j=0;j<3;j++)branch([[tx-15+j*11,baseY-55-j*6],[tx-20+j*17,baseY-68-j*9],[tx-21+j*19,baseY-72-j*11]],2.2);
+    for(let j=0;j<6;j++){const x=tx-6+rn(j,22)*12,y=baseY-2-rn(j,23)*18;line([[x,y],[x+2,y-3]],accent,1.2);}
+   }
+  }else if(kind==="fallenLog"||kind==="brokenCart"||kind==="siegeDebris"||kind==="brokenPew"){
+   shadow();
+   if(kind==="fallenLog"){
+    const ry=h*.46;
+    poly([[0,2],[w-6,-3],[w+1,h*.3],[w,h-3],[3,h-1],[0,h*.55]],wood[1],wood[4],2);
+    for(let j=0;j<5;j++){const y=2+j*h*.16;line([[2,y],[w*.36,y+rn(j,4)*2],[w*.73,y-1],[w-5,y+.5]],j%2?wood[0]:wood[2],1.3);}
+    ellipse(w-3,h*.46,6,ry,wood[3]);ellipse(w-3,h*.46,4.7,ry*.76,wood[1]);ellipse(w-3,h*.46,3.8,ry*.62,wood[2]);ellipse(w-3,h*.46,2.1,ry*.31,wood[0]);
+    branch([[w*.4,2],[w*.43,-4],[w*.54,-11]],3.5);
+   }else{
+    rect(2,2,w-4,h-1,wood[4]);
+    for(let j=0;j<Math.ceil(h/7);j++)board(2,j*7-2,w-4,Math.min(7,h-j*7+2),rn(j,3));
+    for(const x of [3,w-7]){board(x,-5,4,h+4,rn(x,5),true);}
+    if(kind==="brokenPew"){for(const x of [2,w-7]){board(x,-17,5,h+13,.6,true);poly([[x-2,-17],[x+7,-17],[x+7,-13],[x,-12]],wood[3]);}line([[0,-16],[w*.4,-16],[w*.5,-12],[w-2,-14]],wood[2],3);}
+    else{for(const x of [10,w-10]){ellipse(x,h-2,8,9,wood[4]);ellipse(x,h-2,6,7,wood[2]);ellipse(x,h-2,4,5,dark);for(let j=0;j<4;j++){const a=j*Math.PI/2+.5;line([[x,h-2],[x+5*Math.cos(a),h-2+6*Math.sin(a)]],wood[2],1.2);}ellipse(x,h-2,1.4,1.5,bright);}
+      branch([[w-2,h*.2],[w+6,h*.4],[w+14,h*.35]],3.5);}
+   }
+  }else if(kind==="caveWall"||kind==="stalagmite"||kind==="crystalClump"){
+   shadow();const crystal=kind==="crystalClump",wall=kind==="caveWall";
+   const n=wall?Math.max(3,Math.ceil(w/24)):4;
+   if(wall)rect(1,1,w-2,h-1,dark);
+   for(let i=0;i<n;i++){
+    const x=(i+.5)*w/n,y=h-2-(i%2)*3,ww=w/n*.66,ht=(wall?30:24)+rn(i,7)*(wall?32:22),lean=(rn(i,9)-.5)*9;
+    const ps=[[x-ww,y],[x-ww*.97,y-ht*.53],[x+lean-ww*.25,y-ht],[x+lean+ww*.27,y-ht-(crystal?5:0)],[x+ww,y-ht*.52],[x+ww,y]];
+    poly(ps,dark,"#19262e",1.3);
+    poly([[x-ww+1,y-2],[x-ww*.89,y-ht*.52],[x+lean-ww*.25,y-ht+2],[x+lean+ww*.27,y-ht-1],[x+ww*.1,y-ht*.28]],crystal?"#6a8b94":lite);
+    poly([[x+lean+ww*.27,y-ht-1],[x+ww*.87,y-ht*.51],[x+ww-1,y-1],[x+ww*.1,y-ht*.28]],crystal?"#324e62":mid);
+    poly([[x-ww+1,y-2],[x+ww*.1,y-ht*.28],[x+ww-1,y-1]],crystal?"#416272":dark);
+    line([[x-ww*.86,y-ht*.52],[x+lean-ww*.25,y-ht+2],[x+lean+ww*.27,y-ht-1]],crystal?"#b0d0ce":bright,1);
+    line([[x+lean+ww*.27,y-ht+2],[x+ww*.1,y-ht*.28],[x+ww*.16,y-4]],crystal?"#91b5bd":lite,.8);
+    if(wall){for(let j=0;j<3;j++){const b=y-ht*.63+j*ht*.2;line([[x-ww*.74,b],[x-ww*.24,b+3],[x+ww*.42,b-1],[x+ww*.65,b+2]],dark,1.2);line([[x-ww*.65,b-1],[x-ww*.24,b+1]],mid,.65);}}
+    if(crystal&&i%2===0)line([[x+lean-1,y-ht+5],[x+ww*.08,y-ht*.4]],"#d0ddd1",.9);
+   }
+  }else if(kind==="cavePass"||kind==="villageLane"||kind==="fortGate"||kind==="cathedralAisle"||kind==="cryptPass"){
+   // Navigable thresholds never acquire walls, steps or false pits.
+   rect(0,0,w,h,kind==="cavePass"?"#3e4a4b":dark);
+   if(kind==="cavePass"){for(let j=0;j<Math.ceil(w/14);j++){let x=j*14;line([[x,h*.3],[x+7,h*.31],[x+12,h*.33]],lite,.8);line([[x+2,h*.65],[x+9,h*.62]],dark,1.1);}}
+   else{for(let j=0;j<Math.ceil(h/9);j++)for(let i=-1;i<Math.ceil(w/18);i++){const x=Math.max(0,i*18+(j%2)*9),end=Math.min(w,(i+1)*18+(j%2)*9);if(end>x)block(x,j*9,end-x-.4,Math.min(8.7,h-j*9),rn(i,j));}}
+   line([[0,1.5],[w,1.5]],lite,1.2);line([[0,h-2],[w,h-2]],mid,1.5);
+   if(kind==="cathedralAisle"){line([[0,h*.5],[w,h*.5]],accent,.8);for(let j=0;j<Math.ceil(w/24);j++){let x=j*24+7;poly([[x,h*.5-3],[x+4,h*.5],[x,h*.5+3],[x-4,h*.5]],bright);}}
+  }else if(kind==="dripPool"||kind==="bogPool"||kind==="abyssRift"){
+   const abyss=kind==="abyssRift",solid=kind!=="dripPool";
+   if(solid){rect(0,0,w,h,abyss?"#342942":"#2a382c");}
+   const edge=abyss?"#796080":kind==="bogPool"?"#667356":"#526c70",interior=abyss?"#181323":kind==="bogPool"?"#253d32":"#253e48";
+   const ps=[[0,h*.3],[w*.08,0],[w*.35,2],[w*.57,0],[w*.88,4],[w,h*.33],[w-2,h*.75],[w*.85,h],[w*.46,h-2],[w*.13,h],[0,h*.72]];
+   poly(ps,dark);poly(ps.map(([a,b])=>[cx+(a-cx)*.95,h*.5+(b-h*.5)*.88]),edge);
+   poly(ps.map(([a,b])=>[cx+(a-cx)*.88,h*.5+(b-h*.5)*.75]),interior);
+   for(let j=0;j<Math.ceil(w/14);j++){let x=j*14+4;line([[x,ySafe(h*.09)],[Math.min(w-1,x+6),h*.17],[Math.min(w-1,x+10),h*.12]],mid,.8);}
+   if(abyss){
+    for(let j=0;j<6;j++){const x=w*(j+.5)/6,ys=2+rn(j,7)*h*.3;line([[x,ys],[x+rn(j,11)*6-3,h*.5],[x-5,h-2]],"#4c355c",1.1);}
+   }else for(let j=0;j<5;j++){const x=w*(j+.4)/5,y=5+rn(j,9)*Math.max(3,h-10);line([[x,y],[x+5,y+.6],[x+9,y]],"#5b79704c",.7);}
   }else if(kind==="bogReeds"){
-   for(let j=0;j<11;j++){const a=x+(j+.5)*w/11,b=y+h*(.2+.65*((j*7)%11)/10);stroke(a,b,a+(j%3-1)*3,b-10-j%4*3,"#637052",2);box(a-1,b-12-j%4*3,3,5,"#85705a");}
+   for(let j=0;j<13;j++){const x=(j+.5)*w/13,y=h*(.25+.64*rn(j,7)),len=9+rn(j,11)*16;line([[x,y],[x-2,y-len*.5],[x+2,y-len]],"#67794d",1.1);line([[x,y-len*.3],[x+6,y-len*.6]],"#98a274",.8);ellipse(x+2,y-len,1.8,3.5,"#92785a");}
+  }else if(kind==="minersLantern"||kind==="villageCandle"||kind==="cathedralCandle"){
+   const n=kind==="cathedralCandle"?3:1;
+   for(let j=0;j<n;j++)if(kind==="minersLantern")lantern(cx,yy,false);else{const x=(j+.5)*w/n,y=yy-(j%2)*4;ellipse(x,y,4,2,dark);bevel(x-2,y-11,4,11,"#ab8c5f","#c4ac75");rect(x-1,y-13,2,2,"#292421");}
+  }else if(kind==="plagueHouse"){
+   shadow();const wallH=42+(k%2)*5,roofH=37+(k%2)*8,front=h,roofY=-wallH,peak=roofY-roofH;
+   // Lower foundation, worn plaster between timber beams, shadowed gable.
+   masonry(0,h-10,w,10,16,6);
+   rect(0,-wallH,w,h+wallH-8,"#3e3030");rect(4,-wallH+3,w-8,h+wallH-12,"#5b4545");
+   poly([[0,roofY],[cx,peak],[w,roofY]],"#604847","#2c242a",1.5);
+   for(let j=0;j<Math.ceil(w/28);j++){const x=j*28+6;board(x-3,-wallH+1,6,h+wallH-8,.6,true);line([[x,-wallH+6],[Math.min(w-3,x+22),h-12]],wood[0],3.5);}
+   for(let j=0;j<5;j++){const x=8+rn(j,7)*(w-16),y=-wallH+9+rn(j,8)*(h+wallH-24);line([[x,y],[x+4,y-4],[x+6,y-2]],"#382d30",.9);}
+   board(0,h-13,w,6,.8);
+   const doorX=w*.48,doorW=Math.min(27,w*.27);
+   pointed(doorX-doorW/2,h-45,doorW,36,"#261d24",wood[2]);
+   for(let j=0;j<4;j++)board(doorX-doorW*.35+j*doorW*.18,h-34,doorW*.17,23,.4,true);
+   line([[doorX-doorW*.42,h-32],[doorX+doorW*.42,h-14]],wood[3],2.6);
+   line([[doorX+doorW*.4,h-32],[doorX-doorW*.4,h-14]],wood[0],2.5);
+   for(const x of [w*.2,w*.78]){
+    pointed(x-10,h-39,20,20,"#211c24","#897366");
+    line([[x-8,h-31],[x+9,h-22]],wood[2],2.4);line([[x+8,h-32],[x-9,h-23]],wood[0],2.7);
+   }
+   // Steep shingled gable. Every slate course follows the slope; darker
+   // far plane and chipped ridge give depth at actual mobile game scale.
+   const ps=[[-7,roofY+9],[cx,peak],[w+7,roofY+9],[w+7,roofY+29],[cx,peak+24],[-7,roofY+29]];
+   poly(ps,"#2b2329","#201a20",2);
+   poly([[-5,roofY+8],[cx,peak+1],[cx,peak+23],[-5,roofY+27]],"#63484a");
+   poly([[cx,peak+1],[w+5,roofY+8],[w+5,roofY+27],[cx,peak+23]],"#43333c");
+   for(let j=0;j<Math.ceil((cx+5)/9);j++){
+    const a=j*9/(cx+5),x=-5+(cx+5)*a,y=roofY+8+(peak+1-roofY-8)*a,x2=w+5-(w+5-cx)*a;
+    for(let t=0;t<3;t++){line([[x,y+t*6],[Math.min(cx,x+8),y+t*6-4]],t%2?"#3d292d":"#896263",1);line([[x2,y+t*6],[Math.max(cx,x2-8),y+t*6-4]],"#2c2630",1);}
+   }
+   line([[-7,roofY+8],[cx,peak+1],[w+7,roofY+8]],"#927467",2.5);
+   line([[-6,roofY+27],[cx,peak+23],[w+6,roofY+27]],"#3a282d",2.6);
+   const chimX=w*.73; masonry(chimX,roofY-17,14,24,7,6);bevel(chimX-2,roofY-18,18,4,mid,lite);rect(chimX+2,roofY-17,10,1.7,dark);
+   for(let j=0;j<7;j++){const x=9+rn(j,31)*(w-18),y=h-4;line([[x,y],[x+4,y-9],[x+1,y-18]],"#6b3341",1.8);line([[x+4,y-9],[x+10,y-13]],"#884151",.8);}
+  }else if(kind==="villageWell"){
+   shadow();const cy=h*.42,rx=w/2,ry=h*.38;
+   ellipse(cx,cy+4,rx,ry,dark);ellipse(cx,cy,rx-2,ry-1,lite);ellipse(cx,cy-1,rx-8,ry-5,"#201e25");
+   for(let j=0;j<11;j++){const a=j*Math.PI*2/11,x=cx+Math.cos(a)*(rx-4),y=cy+Math.sin(a)*(ry-3);line([[x,y],[x+3*Math.cos(a),y+3*Math.sin(a)]],dark,1);}
+   line([[cx-12,cy-2],[cx-12,cy-30]],wood[0],5);line([[cx+12,cy-2],[cx+12,cy-30]],wood[1],5);
+   line([[cx-14,cy-30],[cx+14,cy-30]],wood[2],4);line([[cx,cy-29],[cx,cy-5]],wood[3],1);
+  }else if(kind==="villageFence"){
+   shadow();for(let j=0;j<Math.ceil(w/10);j++){const x=j*10,hh=12+rn(j,6)*8;poly([[x,yy-2],[x,ySafe(-hh+2)],[x+2,-hh],[x+5,-hh+2],[x+5,yy-1]],wood[1],wood[4],.9);line([[x+1,-hh+4],[x+1,yy-3]],wood[2],1);}
+   line([[1,0],[w-1,0]],wood[4],4.6);line([[1,-.8],[w-1,-.8]],wood[2],2.2);line([[1,h*.48],[w-1,h*.48]],wood[1],3.5);
+  }else if(kind==="bloodStain"){
+   puddleArt();
   }else if(["fortWall","cathedralWall","cryptWall"].includes(kind)){
-   const stone=kind==="fortWall"?"#56463d":kind==="cathedralWall"?"#4c4a59":"#534b3e",lite=kind==="fortWall"?"#806955":kind==="cathedralWall"?"#77758a":"#7d7058",top=y-26;
-   box(x,y,w,h,shadow);box(x,top,w,h+26,stone);box(x,top,w,4,lite);for(let b=top+5;b<yy-4;b+=9)for(let a=x+((Math.floor((b-top)/9)%2)*9);a<x+w;a+=18){box(a,b,Math.min(17,x+w-a),1,"#2c2930");box(a,b+1,1,7,lite);}
-   box(x,yy-5,w,5,"#2b2830");for(let j=0;j<Math.ceil(w/29);j++){const a=x+j*29,ww=Math.min(19,x+w-a);if(kind==="fortWall"){box(a,top-12,ww,15,stone);box(a,top-12,ww,2,lite);}else if(kind==="cathedralWall"){path([[a,top],[a+ww*.5,top-17],[a+ww,top]],lite);box(a+ww*.3,top+8,ww*.4,16,"#29233d");}else{box(a+2,top+7,ww-4,9,"#302a29");box(a+ww/2,top+8,1,7,lite);}}
-  }else if(["fortGate","cathedralAisle","cryptPass"].includes(kind)){
-   box(x,y,w,h,"#38353c");for(let j=0;j<Math.ceil(w/19);j++){const a=x+j*19;box(a,y+2,Math.min(18,x+w-a),h-4,"#4d4650");stroke(a,y+2,a,yy-3,"#29282d");}stroke(x,y+3,x+w,y+3,"#706758",2);stroke(x,yy-3,x+w,yy-3,"#615b55",2);
-  }else if(kind==="fortTower"||kind==="cathedralPillar"||kind==="abyssColumn"||kind==="bogMonolith"||kind==="burialObelisk"||kind==="voidObelisk"){
-   const abyss=kind==="abyssColumn"||kind==="voidObelisk",stone=abyss?"#51415e":kind==="bogMonolith"?"#465a4a":kind==="cathedralPillar"?"#5c596b":"#635749",lite=abyss?"#836b96":kind==="bogMonolith"?"#83937a":"#95846e",height=kind==="fortTower"?65:kind==="cathedralPillar"?77:53,top=y-height;
-   box(x,yy-6,w,6,shadow);path([[x,yy-5],[x+4,top+10],[xx,top],[x+w-4,top+10],[x+w,yy-5]],shadow);
-   path([[x+3,yy-7],[x+7,top+12],[xx,top+3],[xx,yy-7]],stone);path([[xx,top+3],[x+w-7,top+12],[x+w-3,yy-7],[xx,yy-7]],"#36323e");
-   stroke(xx,top+6,xx,yy-10,lite,2);box(x+3,yy-9,w-6,4,stone);
-   for(let j=0;j<5;j++){const b=top+16+j*11;stroke(x+9,b,xx-3,b+2,lite);}
-   if(abyss){for(let j=0;j<4;j++){const a=xx-7+j*4,b=top+28+j%2*8;stroke(a,b,a+5,b+8,"#a887bd",2);}}
-   if(kind==="fortTower"){box(x,top-12,w,13,stone);for(let j=0;j<4;j++)box(x+j*w/4,top-20,w/8,9,lite);box(xx-4,top+22,8,17,"#29252c");}
-  }else if(kind==="siegeDebris"||kind==="brokenPew"){
-   box(x,yy-5,w,5,shadow);box(x,y-4,w,h+2,"#4a3831");box(x+3,y-5,w-6,3,"#927456");for(let j=0;j<5;j++)stroke(x+3,y+j*h/5,x+w-5,y+j*h/5,"#392e2a",2);if(kind==="siegeDebris"){for(const a of [x+8,x+w-10]){box(a-7,yy-20,14,18,shadow);box(a-4,yy-16,8,10,"#78644e");stroke(a,yy-19,a,yy-1,"#72604e",2);}}else for(const a of [x+2,x+w-5])box(a,y-15,4,h+12,"#8d7259");
+   shadow();const top=kind==="cathedralWall"?-36:-27;
+   masonry(0,top,w,h-top,kind==="cryptWall"?25:20,kind==="cathedralWall"?13:11);
+   bevel(0,top-5,w,5,mid,lite);bevel(0,h-5,w,5,mid,lite);
+   if(kind==="fortWall"){
+    for(let j=0;j<Math.ceil(w/31);j++){const x=j*31,ww=Math.min(17,w-x);if(ww>0){masonry(x,top-15,ww,15,12,8);bevel(x,top-16,ww,4,mid,lite);}}
+    for(let j=0;j<Math.ceil(w/43);j++){const a=j*43+15;if(a>w-8)continue;pointed(a-3,top+14,6,22,"#221f23",mid);line([[a-4,top+33],[a+5,top+33]],bright,.7);}
+   }else if(kind==="cathedralWall"){
+    for(let j=0;j<Math.ceil(w/29);j++){const x=j*29+6,ww=Math.min(19,w-x);if(ww<8)continue;pointed(x,top-18,ww,43,"#242632",lite);
+     line([[x+ww*.5,top-11],[x+ww*.5,top+24]],bright,1);line([[x+3,top+13],[x+ww-3,top+13]],mid,2);
+     poly([[x+ww*.5,top+2],[x+ww*.5+3,top+8],[x+ww*.5,top+14],[x+ww*.5-3,top+8]],accent);}
+   }else{
+    for(let j=0;j<Math.ceil(w/37);j++){const x=j*37+6,ww=Math.min(27,w-x);if(ww<10)continue;bevel(x,top+7,ww,22,mid,lite);rect(x+3,top+10,ww-6,16,dark);
+      for(let z=0;z<3;z++){const a=x+6+z*6;line([[a,top+14],[a+3,top+17],[a,top+20]],bright,.8);}line([[x+3,top+24],[x+ww-3,top+24]],accent,1.1);}
+   }
+  }else if(["fortTower","cathedralPillar","abyssColumn","bogMonolith","burialObelisk","voidObelisk"].includes(kind)){
+   shadow();const tower=kind==="fortTower",pillar=kind==="cathedralPillar",abyss=kind==="abyssColumn"||kind==="voidObelisk",ht=tower?70:pillar?83:58,top=h-ht,b=w*.26;
+   if(tower){
+    masonry(1,top,w-2,h-top,24,12);poly([[w-8,top],[w,top+5],[w,h-2],[w-8,h-2]],dark);bevel(-2,top-5,w+4,7,mid,lite);
+    for(let j=0;j<4;j++){const x=j*w/4;bevel(x-1,top-16,w/7,12,mid,lite);}
+    pointed(cx-6,top+11,12,26,"#242124",lite);line([[cx-6,top+37],[cx+6,top+37]],bright,1);
+   }else{
+    const widths=pillar?[b,b,b,b]:[b*.8,b*1.1,b*1.2,b];
+    poly([[cx-b-5,yy-3],[cx-b,top+6],[cx,top-2],[cx+b,top+6],[cx+b+5,yy-3]],dark);
+    poly([[cx-b-2,yy-5],[cx-b+2,top+6],[cx,top+1],[cx,yy-5]],lite,mid,.6);
+    poly([[cx,top+1],[cx+b-2,top+6],[cx+b+2,yy-5],[cx,yy-5]],mid,dark,.6);
+    line([[cx+1,top+3],[cx,yy-6]],bright,1.2);line([[cx-b+5,top+12],[cx-b+2,yy-8]],mid,1.2);
+    if(pillar){for(let j=0;j<4;j++)line([[cx-b+2+j*4,top+9],[cx-b-1+j*5,yy-7]],j%2?dark:lite,1.3);bevel(cx-b-5,top-4,2*b+10,7,mid,bright);bevel(cx-b-7,yy-9,2*b+14,5,mid,lite);}
+    else if(abyss){for(let j=0;j<6;j++){const a=cx-6+(j%2)*7,y=top+11+j*7;line([[a,y],[a+4,y+3],[a,y+6]],accent,1.15);line([[a,y],[a+2,y+2]],bright,.75);}}
+    else{for(let j=0;j<5;j++){const y=top+13+j*8;line([[cx-6,y],[cx-3,y-2],[cx,y+2]],accent,.9);line([[cx+2,y],[cx+6,y]],dark,.8);}}
+    bevel(cx-b-6,yy-5,2*b+12,5,mid,lite);
+   }
   }else if(kind==="sarcophagus"){
-   box(x,yy-4,w,4,shadow);path([[x,y+5],[x+w*.15,y-16],[x+w*.85,y-16],[x+w,y+5],[x+w,yy-5],[x,yy-5]],"#4b4239");path([[x+4,y+3],[x+w*.18,y-12],[x+w*.82,y-12],[x+w-4,y+3],[x+w-4,yy-10],[x+4,yy-10]],"#776955");box(x+4,y+4,w-8,3,"#9d876b");box(xx-7,y+6,14,h-22,"#55493d");stroke(xx,y+8,xx,yy-13,"#af9a79",2);stroke(xx-8,y+12,xx+8,y+12,"#af9a79",2);
+   shadow();const x=2,y=-13;poly([[x,3],[x+w*.15,y],[x+w*.85,y],[w-2,3],[w-2,h-4],[x,h-4]],dark);
+   poly([[x+2,2],[x+w*.15,y+2],[x+w*.82,y+2],[w-4,3],[w-4,h-10],[x+2,h-10]],lite,mid,1.4);
+   line([[x+3,2],[x+w*.15,y+3],[x+w*.82,y+3]],bright,1.1);
+   poly([[cx-7,0],[cx-9,7],[cx-11,15],[cx-7,h-14],[cx+7,h-14],[cx+11,15],[cx+9,7],[cx+7,0]],mid,dark,.9);
+   ellipse(cx,2,4,4,accent);line([[cx,7],[cx,h-17]],bright,1);line([[cx-8,10],[cx+8,10]],bright,1);
+   line([[2,h-9],[w-3,h-9]],bright,.8);
   }else if(kind==="fortBanner"){
-   stroke(xx,yy,xx,y-57,"#79624b",3);box(xx-13,y-54,26,3,"#8e7359");path([[xx-11,y-51],[xx+11,y-51],[xx+9,y-22],[xx,y-28],[xx-9,y-22]],"#753739");box(xx-2,y-46,4,17,"#c0a475");box(xx-6,y-41,12,3,"#c0a475");
-  }else if(kind==="cathedralCandle"){
-   for(let j=0;j<3;j++){const a=x+j*w/3,b=yy-j%2*4;box(a,b-12,4,12,"#a8926b");box(a+1,b-16-Math.round(Math.sin(anim*6+j)),2,5,"#f1cb85");}
+   branch([[cx,yy],[cx,yy-58]],3.3);line([[cx-13,yy-56],[cx+13,yy-56]],wood[2],3);
+   poly([[cx-11,yy-54],[cx+11,yy-54],[cx+10,yy-24],[cx+3,yy-26],[cx,yy-20],[cx-4,yy-26],[cx-10,yy-25]],"#642f34","#32242a",1);
+   poly([[cx-9,yy-52],[cx-2,yy-51],[cx-2,yy-29],[cx-8,yy-28]],"#963f3d");
+   line([[cx,yy-48],[cx,yy-32]],"#ba9c73",1.5);line([[cx-5,yy-42],[cx+5,yy-42]],"#ba9c73",1.5);
   }else if(kind==="graveSeal"||kind==="voidRune"){
-   c.save();c.strokeStyle=kind==="graveSeal"?"#776e53":"#725382";c.lineWidth=2;c.beginPath();c.ellipse(xx,y+h/2,w/2,h/2,0,0,Math.PI*2);c.stroke();c.beginPath();c.ellipse(xx,y+h/2,w*.36,h*.36,0,0,Math.PI*2);c.stroke();c.restore();for(let j=0;j<6;j++){const a=j*Math.PI/3,b=j*Math.PI/3+.55;stroke(xx+Math.cos(a)*w*.36,y+h/2+Math.sin(a)*h*.36,xx+Math.cos(b)*w*.27,y+h/2+Math.sin(b)*h*.27,"#72647b");}
+   ellipse(cx,h/2,w*.48,h*.46,dark);ellipse(cx,h/2,w*.44,h*.40,mid);ellipse(cx,h/2,w*.36,h*.33,dark);
+   const ps=Array.from({length:8},(_,i)=>[cx+Math.cos(i*Math.PI/4)*w*.32,h/2+Math.sin(i*Math.PI/4)*h*.30]);line([...ps,ps[0]],accent,1.2);
+   for(let j=0;j<8;j++){const a=j*Math.PI/4,x=cx+Math.cos(a)*w*.27,y=h/2+Math.sin(a)*h*.25;line([[x-2,y-3],[x+3,y],[x-2,y+3]],bright,.9);}
+   poly([[cx,h*.3],[cx+w*.12,h*.5],[cx,h*.7],[cx-w*.12,h*.5]],accent,dark,1);
+  }
+  function ySafe(y){return y;}
+  function puddleArt(){
+   poly([[1,h*.4],[w*.15,h*.12],[w*.45,2],[w*.72,h*.18],[w-1,h*.47],[w*.8,h*.82],[w*.45,h-1],[w*.12,h*.83]],"#482331");
+   poly([[4,h*.43],[w*.22,h*.2],[w*.5,4],[w*.75,h*.28],[w-5,h*.53],[w*.58,h-5],[w*.22,h*.77]],"#67323e");
+   line([[w*.2,h*.42],[w*.4,h*.32],[w*.56,h*.37]],"#995158",.9);
   }
  }
- // Draw at world-ground pass before actors; hitbox footprint stays readable.
- function world(){const left=p.x-W/2-100,right=p.x+W/2+100,top=p.y-H/.72/2-150,bottom=p.y+H/.72/2+150;
-  MorbiusTrail.drawWorld();
-  const visible=LocationGeometry.query(map,left,top,right,bottom,false);for(const o of visible)draw(o);
+ function get(o,w,h){
+  const key=o.map+":"+o.kind+":"+o.variant+":"+w+":"+h;
+  if(atlas.has(key)){const hit=atlas.get(key);atlas.delete(key);atlas.set(key,hit);return hit;}
+  const cv=document.createElement("canvas");cv.width=w+PAD*2;cv.height=h+HEAD+FOOT;
+  const g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.translate(PAD,HEAD);paint(g,o,w,h);atlas.set(key,cv);
+  while(atlas.size>MAX)atlas.delete(atlas.keys().next().value);return cv;
  }
- return Object.freeze({world,draw});
+ function live(o,x,y,w,h){
+  const kind=o.kind,q=window.gameSettings?.graphics||"high",k=o.variant||0;
+  if(kind==="stream"||kind==="dripPool"||kind==="bogPool"){
+   const {line}=painter(c),n=q==="low"?2:4;
+   c.save();c.globalAlpha=.5;
+   for(let j=0;j<n;j++){const b=y+4+((anim*6+j*(h-8)/n+k*7)%(Math.max(3,h-8))),xx=x+w*(.23+rnSafe(j)*.25);
+    line([[xx,b],[Math.min(x+w-4,xx+w*.25),b+.7]],kind==="stream"?"#78908c":"#789078",.72);}
+   c.restore();
+  }else if(kind==="minersLantern"||kind==="villageCandle"||kind==="cathedralCandle"){
+   const n=kind==="cathedralCandle"?3:1;
+   for(let j=0;j<n;j++){const xx=x+(j+.5)*w/n,yy=y+h-(j%2)*4-(kind==="minersLantern"?12:13),b=2+Math.sin(anim*9+j+k)*2;
+    const {poly}=painter(c);poly([[xx,yy-4-b],[xx+2.5,yy+1],[xx,yy+3],[xx-2,yy]],kind==="villageCandle"?"#e58b71":"#ffc57d");
+    if(q!=="low"&&window.gameSettings?.lighting!==false&&typeof glow==="function"&&j===0)glow(xx,yy,25,kind==="villageCandle"?"#b85c50":"#d6a25c");
+   }
+  }else if(kind==="crystalClump"||kind==="voidRune"||kind==="voidObelisk"){
+   if(q!=="low"&&window.gameSettings?.lighting!==false&&typeof glow==="function")glow(x+w*.5,y+h*.45,19+Math.sin(anim*2+k)*2,kind==="crystalClump"?"#699aa1":"#79609c");
+  }
+  function rnSafe(j){return hash(j,k,10);}
+ }
+ function draw(o){
+  const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
+ }
+ function world(){
+  if(typeof MorbiusTrail!=="undefined")MorbiusTrail.drawWorld();
+  const visible=LocationGeometry.query(map,p.x-W/2-100,p.y-H/.72/2-150,p.x+W/2+100,p.y+H/.72/2+150,false);
+  // Foot-depth sorting avoids a high object covering a nearer bridge edge.
+  visible.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
+  for(const o of visible)draw(o);
+ }
+ return Object.freeze({world,draw,cacheSize:()=>atlas.size,clearCache:()=>atlas.clear()});
 })();

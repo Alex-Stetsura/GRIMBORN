@@ -3,8 +3,9 @@ function update(dt){
 if(state!=="play")return;
 
 time+=dt;
+window.DeathReview?.sample();
 if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
-if(level===2&&time>=1500&&!portal&&!portalMode){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
+if(level===2&&time>=1500&&!portal&&!portalMode&&!guardianRun.spawned){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
 const currentMinute=Math.floor(time/60);
 if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
@@ -28,7 +29,7 @@ spawnCD=Math.max(time>=1800?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 if(!morbiusFight){
  while(time>=nextBoss&&nextBoss<1800){spawn(true);if(boss?.big&&!boss.finalGuardian)boss.economyWave=Math.round(nextBoss/180);nextBoss+=180;}
 }
-updateGuardianClock();updateRunRelic();
+updateGuardianClock();GuardianArena.tick();updateRunRelic();
 if(completeGuardianVictory())return;
 updateHeroUltimate(dt);
 if(completeGuardianVictory())return;
@@ -56,7 +57,7 @@ g.y+=(p.y-g.y)*f;
 }
 
 if(n<11){
-p.xp+=g.value*bp.xpScale*(1+p.xpBonus)*encounterModifier("xp");
+p.xp+=CursedVows.gemXP(g.value*bp.xpScale*(1+p.xpBonus)*encounterModifier("xp"));
 g.used=true;
 }
 }
@@ -64,7 +65,7 @@ g.used=true;
 if(soulCache&&dist(p,soulCache)<23){
  const recovered=Economy.recover();toast("КАМЕНЬ ДУШИ: ВОЗВРАЩЕНО "+recovered+" ЗОЛОТА");
 }
-if(!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&!sideQuestActive()&&!RouteChoices.active()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
+if(!guardianRun.spawned&&!morbiusEncounterDone&&!morbiusFight&&!encounterActive()&&!sideQuestActive()&&!RouteChoices.active()&&dist(p,morbiusPoint)<48)startMorbiusEncounter();
 if(altar&&!altar.used&&dist(p,altar)<25){
 altar.used=true;
 p.hp=p.max;
@@ -98,6 +99,7 @@ upgrade();
 if(state==="play")updateBossSouls();
 if(state==="play")sideQuestUpdate(dt);
 if(state==="play")RouteChoices.update();
+if(state==="play")EliteEnemies.update();
 if(state==="play"&&!sideQuestActive()&&!RouteChoices.active())updateRandomEncounter(dt);
 
 $("stats").textContent=
@@ -115,7 +117,7 @@ const bossHud=activeBosses().map(e=>
  "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?(e.morbiusBoss?" ⚠ "+e.specialName:" ⚠"):"")
-).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[]).join("\n");
+).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";

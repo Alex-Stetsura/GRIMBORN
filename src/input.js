@@ -10,11 +10,12 @@ if(state!=="play"||stick)return;
 const control=window.MobileControls?.start(e.clientX,e.clientY);
 if(window.MobileControls&&!control)return;
 stick={x:control?.x??e.clientX,y:control?.y??e.clientY,id:e.pointerId};
-canvas.setPointerCapture(e.pointerId);
+try{canvas.setPointerCapture(e.pointerId);}catch{}
 });
 
 canvas.addEventListener("pointermove",e=>{
 if(!stick||stick.id!==e.pointerId)return;
+if(e.cancelable)e.preventDefault();
 
 let dx=e.clientX-stick.x;
 let dy=e.clientY-stick.y;
@@ -34,6 +35,9 @@ if(stick&&stick.id===e.pointerId){stick=null;mx=my=0;window.MobileControls?.end(
 canvas.addEventListener("pointerup",end);
 canvas.addEventListener("pointercancel",end);
 canvas.addEventListener("lostpointercapture",end);
+addEventListener("pointerup",end);
+addEventListener("pointercancel",end);
+addEventListener("blur",()=>{release();});
 
 $("dash").addEventListener("pointerdown",e=>{
 e.preventDefault();
@@ -45,13 +49,15 @@ $("ultimate").onclick=e=>{if(e.detail===0)ultimate();};
 $("pause").onclick=pause;
 
 addEventListener("keydown",e=>{
+const focused=e.target;
+if(focused?.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(focused?.tagName)||focused?.closest?.("[contenteditable=true]"))return;
 if(window.MobileControls?.active())return;
 if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefault();skipRunIntroduction();return;}
 keys[e.code]=true;
 
-if(e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
-if(e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
-if(e.code==="Space"){
+if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
+if(state==="play"&&e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
+if(state==="play"&&e.code==="Space"){
 e.preventDefault();
 dash();
 }

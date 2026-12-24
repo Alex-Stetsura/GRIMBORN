@@ -21,7 +21,7 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
 (async()=>{
  const $q=id=>document.getElementById(id),frame=$q("gameFrame"),status=$q("status");
  try{
- const source=new URL("../index.html",location.href),response=await fetch(source,{cache:"no-store"});
+ const source=new URL("../play.html",location.href),response=await fetch(source,{cache:"no-store"});
  if(!response.ok)throw Error("HTTP "+response.status);
  let html=await response.text();
  if(!html.includes("src/engine.js"))throw Error("Не найдена актуальная игра");
@@ -30,7 +30,7 @@ iframe{flex:1;width:100%;min-height:0;border:none;display:block;background:#0b0c
  const base=new URL("../",location.href).href;
  const init='window.__qaStore=new Map([["cb03",JSON.stringify({gold:5000,mapChart:true,bestiary:true,morbius:true,morbiusHero:true,forest:true,ashlands:true,campaign:{unlocked:[true,true,true,true,true,true,true,true],cleared:[true,true,true,true,true,true,true,false]}})],["cb_settings",JSON.stringify({music:true,sfx:true,fps:true,musicVolume:.24})]]);Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>window.__qaStore.get(k)??null,setItem:(k,v)=>window.__qaStore.set(k,String(v)),removeItem:k=>window.__qaStore.delete(k),clear:()=>window.__qaStore.clear()}});';
  html=html.replace(/<head>/i,'<head><base href="'+base.replace(/"/g,"&quot;")+'"><script>'+init+'<\/script>');
- html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-072"><\/script></body>');
+ html=html.replace(/<\/body>/i,'<script src="tests/playtest-fixture.js?v=test2-081"><\/script></body>');
  frame.addEventListener("load",()=>{
   if(!frame.contentWindow.GrimbornQA){status.textContent="Не удалось загрузить стенд";return;}
   status.textContent="Готов к проверке";
