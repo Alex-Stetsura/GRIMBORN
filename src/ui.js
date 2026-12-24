@@ -141,13 +141,14 @@ function main(showDifficulty=false){
  if(!CampaignProgress.isUnlocked(map))map=0;
  const location=CampaignProgress.maps[map];
  panel(`<div class="dashboard-screen gv-dashboard gv-home">
- <header class="dashboard-head gv-home-head"><div class="dashboard-brand"><b aria-hidden="true">†</b><div><h1>${GameEdition.brand}</h1><small>ПУТЬ СКВОЗЬ ТЬМУ</small></div></div></header>
+ <header class="dashboard-head gv-home-head"><div class="dashboard-brand"><b aria-hidden="true">†</b><div><h1>${GameEdition.brand}</h1><small>ПУТЬ СКВОЗЬ ТЬМУ · TEST DOT</small></div></div></header>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}" aria-label="Выбрать локацию"><span class="gv-chapter-tag">ЛОКАЦИЯ</span><span class="expedition-copy"><small>ВЫБРАННАЯ ЗЕМЛЯ</small><b>${location.name}</b></span><span class="gv-chapter-link">ИЗМЕНИТЬ ›</span></button>
  <button class="dashboard-hero" onclick="heroSelect()" aria-label="Выбрать героя"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><small class="gv-kicker">АВАНТЮРИСТ</small><b>${h[0]}</b><small>${info[2]}</small></span><i>›</i></button>
  <div class="dashboard-label">СЛОЖНОСТЬ</div>
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}"><span>${["Ⅰ","Ⅱ","Ⅲ"][i]}</span><b>${d[0]}</b></button></div>`).join("")}</div>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>${gvGlyph("sword")}</span><b>ИГРАТЬ</b><i>›</i></button></div>
+ <button class="gv-home-settings field-journal-link" onclick="FieldJournal.open()"><span>${gvGlyph("book")}</span><b>ПОЛЕВОЙ ЖУРНАЛ</b><i>›</i></button>
  <button class="gv-home-settings" onclick="openSettings()"><span>${gvGlyph("settings")}</span><b>НАСТРОЙКИ</b><i>›</i></button>
  </div>`);
 
@@ -603,6 +604,7 @@ function victory(){return completeGuardianVictory();}
 function finish(win){
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
 const deathOutcome=win?"win":p.hp<=0?"dead":"exit";
+window.FieldJournal?.settle(deathOutcome);
 const deathReport=window.DeathReview?.finish(deathOutcome);
 const trialReward=settleChallenge(win);
 const vowRecord=CursedVows.settle(win);

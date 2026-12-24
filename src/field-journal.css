@@ -1,0 +1,19 @@
+/* TEST DOT · journal; native HTML controls, no new animation loop. */
+#panel .field-journal-link{min-height:44px}
+.field-journal .field-section{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:#d9bd82;border-bottom:1px solid #62543b;padding:7px 0 4px;font-size:12px;letter-spacing:.07em}
+.field-journal .field-section small{color:#b0a797;letter-spacing:0;font-size:11px;text-align:right}
+.field-journal-best{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.field-journal-best li{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 7px;background:#282c25;border:1px solid #494336;font-size:11px;min-height:34px}
+.field-journal-best li span{overflow-wrap:anywhere;color:#cbc3b1}
+.field-journal-best li b{color:#e8c686;font-variant-numeric:tabular-nums;white-space:nowrap}
+.field-journal-entry{border:1px solid #4d4738;background:#2c2d26;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:10px 11px;align-items:center}
+.field-journal-entry div>b{display:block;color:#e5d7b4;font-size:14px}
+.field-journal-entry div>small{display:block;color:#b9b09c;font-size:11px;margin-top:3px}
+.field-outcome{font-size:11px;border:1px solid #736849;padding:5px;color:#d6c6a4}
+.field-outcome.win{color:#a7d8a1;border-color:#58754e}
+.field-outcome.dead{color:#f2b4a9;border-color:#90594e}
+.field-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:7px;border-top:1px solid #504838}
+.field-stats span{font-size:11px;color:#b2aa95;overflow-wrap:anywhere}
+.field-stats span b{display:block;color:#e2d4b8;font-size:13px;font-variant-numeric:tabular-nums}
+.field-journal-empty,.field-journal-note{color:#bfb5a1;font-size:12px;text-align:left;padding:8px 0}
+@media(max-width:350px){.field-journal-best{grid-template-columns:1fr}}

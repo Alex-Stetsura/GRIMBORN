@@ -1,5 +1,5 @@
 // GRIMVEIL branch identity. Only the test branch changes this edition config.
 const GameEdition=Object.freeze({
- brand:"GRIMVEIL",version:"0.1.2",channel:"TEST",qa:true,
- saveKey:"grimveil_test_save_v1",settingsKey:"grimveil_test_settings_v1",controlsKey:"grimveil_test_controls_v1",
+ brand:"GRIMVEIL",version:"0.1.3-dot.1",channel:"TEST DOT",qa:true,
+ saveKey:"grimveil_dot_save_v1",settingsKey:"grimveil_dot_settings_v1",controlsKey:"grimveil_dot_controls_v1",
 });

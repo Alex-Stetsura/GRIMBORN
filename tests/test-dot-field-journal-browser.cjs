@@ -1,0 +1,24 @@
+const assert=require("node:assert/strict"),fs=require("fs"),path=require("path"),http=require("http"),{chromium}=require("playwright"),root=path.join(__dirname,"..");
+const types={".html":"text/html",".js":"application/javascript",".css":"text/css",".webp":"image/webp",".png":"image/png",".webmanifest":"application/manifest+json"};
+const server=http.createServer((req,res)=>{const u=new URL(req.url,"http://127.0.0.1"),f=path.resolve(root,"."+u.pathname);if(!f.startsWith(path.resolve(root)+path.sep)||!fs.existsSync(f)){res.writeHead(404);res.end();return;}res.setHeader("Content-Type",types[path.extname(f)]||"application/octet-stream");res.end(fs.readFileSync(f));});
+(async()=>{await new Promise(r=>server.listen(0,"127.0.0.1",r));let browser;
+try{for(const [w,h] of [[390,844],[844,390]])for(const entry of ["index.html","play.html"]){
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||"/tmp/chromium",headless:true,args:["--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--single-process"]});
+ const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:true,hasTouch:true}),page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+ await page.addInitScript(()=>{localStorage.setItem("grimveil_test_save_v1",JSON.stringify({gold:987654}));localStorage.setItem("grimveil_dot_settings_v1",JSON.stringify({music:false,sfx:false,particles:false}));});
+ await page.goto("http://127.0.0.1:"+server.address().port+"/"+entry,{waitUntil:"load"});
+ await page.waitForFunction(()=>typeof FieldJournal!=="undefined"&&typeof enterOpening==="function");
+ await page.locator("button.opening-screen").click();
+ const journal=page.locator("button.field-journal-link");await journal.click();assert.match(await page.locator(".field-journal-empty").innerText(),/Пока ни одного/);
+ await page.locator("button.gv-back").click();await page.screenshot({path:path.join(root,"journal-main-"+w+"-"+entry+".png")});
+ await page.locator("button.dashboard-start").click();
+ await page.evaluate(()=>{for(let i=0;i<8&&state!=="play";i++){if(state==="story")StoryUI.skip();if(state==="intro")skipRunIntroduction();}});
+ assert.equal(await page.evaluate(()=>state),"play");
+ await page.evaluate(()=>{p.inv=1e6;p.cool=1e6;update(.05);for(const q of enemies.slice())if(!q.dead)hit(q,1e6,"arrow",{ownerId:"solo"});update(1.05);pause();pauseTab("exit");});
+ await page.locator("button.pause-exit").click();await page.getByRole("button",{name:"В МЕНЮ",exact:true}).click();
+ await journal.click();assert.equal(await page.locator(".field-journal-entry").count(),1);assert.match(await page.locator(".field-journal-entry").innerText(),/Выход/);
+ await page.screenshot({path:path.join(root,"journal-result-"+w+"-"+entry+".png")});
+ const result=await page.evaluate(()=>({journal:FieldJournal.snapshot(),legacy:localStorage.getItem("grimveil_test_save_v1"),current:GameEdition.saveKey,qa:GameEdition.qa}));
+ assert.equal(result.journal.recent.length,1);assert(result.journal.recent[0].kills>0);assert.equal(result.current,"grimveil_dot_save_v1");assert(result.qa);assert.equal(JSON.parse(result.legacy).gold,987654);
+ await page.reload({waitUntil:"load"});await page.locator("button.opening-screen").click();await journal.click();assert.equal(await page.locator(".field-journal-entry").count(),1);assert.equal(errors.length,0,errors.join("\n"));console.log("PASS actual Chromium click-through, settled run, reload, old TEST save untouched",entry,w,h);await browser.close();browser=null;
+ }}finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
