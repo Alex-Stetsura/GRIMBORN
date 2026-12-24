@@ -15,7 +15,7 @@ const types=[8,9,10,11,12];
 for(const detail of ["low","medium","high"]){
  const deathSigs=types.map(type=>signature(type,"enemy:death",.42,detail,false));
  assert.equal(new Set(deathSigs).size,5);
- for(let i=0;i<deathSigs.length;i++){const sig=deathSigs[i];assert(sig.length>300);if(types[i]===8)assert(sig.includes('"drawImage"'),"goblin death uses its own cached model");else assert(!sig.includes('"drawImage"'),"new creature death must use its own model");}
+ for(let i=0;i<deathSigs.length;i++){const sig=deathSigs[i];assert(sig.length>300);assert(sig.includes('"drawImage"'),types[i]===12?"boss death uses its own new boss atlas":"ordinary creature death uses its own new cached model");}
 }
 for(const type of types){
  assert.equal(new Set([.05,.26,.54,.8].map(t=>signature(type,"enemy:death",t))).size,4);

@@ -48,12 +48,13 @@ const MainHeroInfo=[
 let openingEntered=false;
 function showOpening(){
  state="lobby";
+ window.NocturnePrewarm?.menu(hero,map);
  panel(`<button class="opening-screen" onclick="enterOpening()" aria-label="Начать игру — открыть главное меню">
  <span class="opening-art"></span><span class="opening-fog"></span><span class="opening-embers">${Array.from({length:16},(_,i)=>`<i style="--x:${(i*53+7)%100}%;--delay:-${(i*1.7)%9}s;--duration:${5+(i%5)}s"></i>`).join("")}</span>
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.11 TEST1 QA · EXP</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.0 TEST1 QA · ART</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -142,8 +143,9 @@ function main(showDifficulty=false){
  </div>
  <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>TEST1 · оригинальный движок · онлайн по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.11 TEST1 QA · EXP</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.0 TEST1 QA · ART</small></footer>
  </div>`);
+ window.NocturnePrewarm?.menu(hero,map);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
 }

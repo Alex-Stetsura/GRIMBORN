@@ -1246,6 +1246,7 @@ function friendHeroModel(r,poly,l,kind,dir,frame,stage){
  }
 }
 function directionalHero(kind,dir,frame,stage){
+ if(window.HeroArtV2){const model=window.HeroArtV2.sprite(kind,dir,frame,stage);if(model)return model;}
  return artAsset("hero:"+kind+":"+dir+":"+frame+":"+stage,48,({r:pr,poly:pp,l:pl})=>{
   const t=heroThemes[kind],side=dir===1||dir===3,back=dir===2,step=steps[frame],other=steps[(frame+3)%6],bob=frame===2||frame===5?1:0,strike=stage===1||stage===2;
   const r=(x,y,w,h,col)=>pr(dir===3?48-x-w:x,y,w,h,col);
@@ -1616,6 +1617,7 @@ function bossPose(e,type){
  return q;
 }
 window.drawMorbiusBossSprite=(e,x,y)=>{
+ if(typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y))return;
  const q=bossPose(e,7),phase=e.phase||1,action=e.mWarn>0?1:e.mAnim>0?2:0,
   sprite=detailedBossSprite(7,phase,q.frame,action,q.dir),bob=-5+Math.sin(anim*(phase===3?7:4))*3;
  drawShadow(x,y,2);c.save();c.imageSmoothingEnabled=false;

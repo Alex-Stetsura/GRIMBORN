@@ -96,7 +96,8 @@ function drawMorbiusBoss(e,x,y){
  // Directional cached vampire art; beam/warning and health remain unchanged.
  window.drawMorbiusBossSprite(e,x,y);
  glow(x,y-27,phase===3?54:34,phase===3?"#d52c59":"#9d3b70");
- for(let i=0;i<3;i++){const part=clamp(e.hp/e.max*3-i,0,1);rect(x-25+i*17,y-62,15,4,"#24131d");rect(x-25+i*17,y-62,15*part,4,phase===3?"#ff3159":phase===2?"#d65a84":"#a95b9a");}
+ const labelHeight=typeof BossArtV2!=="undefined"?BossArtV2.labelHeight(e):62;
+ for(let i=0;i<3;i++){const part=clamp(e.hp/e.max*3-i,0,1);rect(x-25+i*17,y-labelHeight,15,4,"#24131d");rect(x-25+i*17,y-labelHeight,15*part,4,phase===3?"#ff3159":phase===2?"#d65a84":"#a95b9a");}
 
 }
 function rect(x,y,w,h,color){
@@ -396,6 +397,7 @@ const WeaponVisuals=(()=>{
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
+   if(window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
    if(e.kind==="leinadWeb"&&e.stage==="cast"){
     // Spawn silk from the exact rear abdomen coordinates sent by combat.
     // The mesh expands only as far as the real projectiles have travelled;
@@ -658,7 +660,7 @@ function drawDragonSprite(v,t){
  const evolved=!!v.evolved,rank=Math.max(1,Math.min(5,v.rank||1));
  const angle=Number.isFinite(v.angle)?v.angle:0;
  const frame=Math.floor(t*(v.phase==="breath"?9:rank===1?16:12))%6;
- const cv=dragonFrame(frame,attack,rank,evolved),size=cv.width;
+ const art=window.WeaponArtV2,cv=art?art.dragonAsset(rank,evolved,frame,attack):dragonFrame(frame,attack,rank,evolved),size=dragonSizes[evolved?5:rank-1];
  const a=screenAngle(angle);
  if(evolved&&Number.isFinite(v.targetX)&&Number.isFinite(v.targetY)){
   const tx=X(v.targetX),ty=Y(v.targetY),r=Math.max(0,v.radius||0),p=clamp(v.progress||0,0,1);
@@ -708,7 +710,7 @@ function drawDragonSprite(v,t){
  }
  // The ground shadow stays at the simulated position while altitude rises.
  weaponEllipse(x,gy,Math.max(3,size*.29),Math.max(1.5,size*.105),"#0d0b12a6",1,true);
- c.save();c.imageSmoothingEnabled=false;
+ c.save();c.imageSmoothingEnabled=!!art;
  c.translate(Math.round(x),Math.round(y+Math.sin(t*11)*.65));
  c.rotate(a);c.drawImage(cv,-size/2,-size/2,size,size);c.restore();
  if(attack&&!evolved)glow(x+Math.cos(a)*size*.36,y+Math.sin(a)*size*.36,Math.max(7,size*.53),"#b36a3c");
@@ -717,6 +719,7 @@ function drawDragonSprite(v,t){
 function drawPoisonPool(pool){
  const x=X(pool.x),y=Y(pool.y),r=pool.radius;
  if(!weaponVisible(x,y,r+12))return;
+ if(window.WeaponArtV2){window.WeaponArtV2.pool(c,x,y,r,!!pool.evolution,anim,pool.life);return;}
  c.save();c.globalAlpha=Math.min(.56,pool.life*.22);
  weaponEllipse(x,y,r,r*.72,"#273b25",1,true);
  weaponEllipse(x,y,r*.82,r*.58,pool.evolution?"#415b7a":"#618b43",1,true);
@@ -763,6 +766,7 @@ function drawWeaponProjectile(b){
  const custom=weaponDefinitions.get(kind)?.drawProjectile;
  if(custom){custom(b,x,y);return;}
  const evo=!!(b.evolution??(kind==="fire"?p.evoFire:(kind==="arrow"||kind==="magic"||kind==="bat"||kind==="hex"||kind==="ashasArc")?p.evoMulti:false));
+ if(window.WeaponArtV2?.projectile(c,b,x,y,kind,evo,multi,anim))return;
  let col="#a78be2",light=16;
  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
  if(multi){line(-19,2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);line(-19,-2,-7,0,evo?"#f8e4ae99":"#b9a17f80",1);}
@@ -847,6 +851,7 @@ function drawWeaponProjectile(b){
 
 function drawRunWeaponZones(){
  for(const z of weaponZones){const x=X(z.x),y=Y(z.y),r=z.radius;if(!weaponVisible(x,y,r+18))continue;c.save();
+  if(window.WeaponArtV2?.zone(c,x,y,z,anim)){c.restore();continue;}
   if(z.kind==="runeMine"){
    const col=z.evolution?"#f4ce81":"#82d9b1";c.globalAlpha=z.arm>0?.50:.82+.12*Math.sin(anim*6);
    weaponEllipse(x,y,r,r*.72,col,1.2);weaponEllipse(x,y,13,9,col,1.6);weaponPolygon(c,"#243a35",x,y-8,x+8,y,x,y+8,x-8,y);line(x-5,y,x+5,y,col,1.3);line(x,y-5,x,y+5,col,1.3);
@@ -879,6 +884,7 @@ function drawOrbitingBlades(){
   c.strokeStyle=evo?"#ccabc877":"#e0e9e45c";c.lineWidth=evo?2:1;
   c.beginPath();c.ellipse(px,py,r,r*.72,0,a-.36,a);c.stroke();
   c.translate(x,y-7);c.rotate(screenAngle(a+Math.PI/2));
+  if(window.WeaponArtV2){window.WeaponArtV2.drawRelic(c,"dagger",0,0,evo?30:25,evo);c.restore();continue;}
   if(evo){
    weaponPolygon(c,"#3d263f",-8,-4,9,-5,13,0,9,3,1,4,4,0,-8,0);
    weaponPolygon(c,"#cf94d3",-6,-3,9,-4,12,0,8,2,3,2,6,-1,-6,-1);
@@ -898,6 +904,7 @@ function drawLightningEffect(f){
  const dx=x2-x,dy=y2-y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
  const segments=window.gameSettings?.graphics==="low"?4:7;
  const evo=!!(f.evolution??p.evoBolt);
+ if(window.WeaponArtV2){window.WeaponArtV2.lightning(c,x,y,x2,y2,f,evo,anim);return;}
  let px=x,py=y;
  for(let i=1;i<=segments;i++){
   const t=i/segments,off=i===segments?0:Math.sin(i*17.73+f.x*.06+f.y*.04+Math.floor(anim*35))*Math.min(8,len*.12);
@@ -1020,7 +1027,9 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(e.trialJudge)drawTrialJudge(e,x,y);
+if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
+else if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(typeof MobArtV2!=="undefined"&&MobArtV2.draw(e,x,y)){}
 else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
 else if(e.finalGuardian)drawFinalGuardian(e,x,y);
 else if((e.type>=13&&e.type<=18)||e.type===20)drawCaveCreature(e,x,y);
@@ -1041,14 +1050,15 @@ if(e.type===6)glow(x,y-15,28,"#8c79e8");
 if(e.big&&!e.morbiusBoss&&!e.finalGuardian)glow(x,y-30,55,"#ff3535");
 if(e.frozen>0)drawFrozenArmor(e,x,y);
 if(e.big&&!e.morbiusBoss){
- const phase=e.phase||1,col=dangerColor(e),labelLift=typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
+ const phase=e.phase||1,col=dangerColor(e),labelLift=typeof BossArtV2!=="undefined"&&BossArtV2.pickKey(e)?Math.max(0,BossArtV2.labelHeight(e)-84):typeof NightVisuals!=="undefined"&&e.finalGuardian&&NightVisuals.guardianTypes[e.guardianId]?40:e.finalGuardian?20:0;
  if(e.warn>0){c.save();c.font="bold 8px monospace";c.textAlign="center";c.fillStyle="#1b1520";c.fillRect(x-48,y-104-labelLift,96,12);c.fillStyle=col;c.fillText(e.specialName||"УГРОЗА",x,y-95-labelLift);c.restore();}
  if(e.specialActive>0){const progress=clamp(e.specialElapsed/(e.specialDuration||1),0,1);c.save();c.globalAlpha=Math.min(.7,e.attackAnim*2);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(x,y-12,16+progress*27,6+progress*9,0,0,Math.PI*2);c.stroke();c.restore();}
  for(let j=0;j<3;j++){rect(x-24+j*17,y-89-labelLift,15,3,"#251b26");if(j<phase)rect(x-24+j*17,y-89-labelLift,15,3,col);}
 }
 if(e.hp<e.max&&!e.morbiusBoss){
-rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),20,2,"#361e29");
-rect(x-10,y-(e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34),
+const hpHeight=typeof BossArtV2!=="undefined"&&BossArtV2.pickKey(e)?BossArtV2.labelHeight(e):e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34;
+rect(x-10,y-hpHeight,20,2,"#361e29");
+rect(x-10,y-hpHeight,
 20*e.hp/e.max,2,"#e9534e");
 }
 }

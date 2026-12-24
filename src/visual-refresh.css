@@ -1,0 +1,85 @@
+/* GRIMBORN | Ash & Iron — readable mobile RPG UI, finite CSS effects.
+   The game canvas continues rendering at its native scale. No per-frame blur,
+   remote fonts, glowing neon, or extra layout during combat. */
+:root{--iron:#232729;--ink:#131719;--deep:#0b0e11;--paper:#e8ddc8;--brass:#b39b6c;--antique:#715b40;--mute:#a29d91;--blood:#9d4141;--engrave:#faf0d310}
+#menu{background:radial-gradient(ellipse at 50% 12%,#3a382d80,transparent 58%),linear-gradient(180deg,#0b0e11f0,#0a0c10fc)}
+#panel:not(.opening-mode){color:var(--paper);border-color:#6d624e;background:linear-gradient(143deg,#27292b 0%,#181b1e 19%,#131719 66%,#1d1919 100%);box-shadow:0 12px 48px #000b,inset 0 0 0 1px #e3cda012,inset 0 0 0 5px #090a0d40;border-radius:10px}
+#panel:not(.opening-mode) h2{color:#e9d8b7;letter-spacing:.08em;text-shadow:0 2px #0a0b0d;font-size:clamp(19px,5.6vw,27px);font-weight:600;line-height:1.15}
+#panel:not(.opening-mode) button{font-weight:650;border-color:#514b3d;background:linear-gradient(155deg,#303336,#1d2022 60%,#15191b);color:#e0d7c7;box-shadow:inset 0 1px #f4dfac10,0 2px 6px #0004;transition:background .12s,border-color .12s,transform .12s}
+#panel:not(.opening-mode) button:active:not(:disabled){transform:translateY(1px);border-color:#c3a470;background:linear-gradient(155deg,#514535,#302d27)}
+#panel:not(.opening-mode) button:focus-visible,#panel:not(.opening-mode) a:focus-visible{outline:2px solid #e7c883;outline-offset:3px}
+#panel:not(.opening-mode) button.selected,#panel:not(.opening-mode) button[aria-pressed=true]{border-color:#cbb080;background:linear-gradient(145deg,#4a4131,#282b29);box-shadow:inset 0 -2px #bda06b,0 2px 8px #0006}
+#panel button:disabled{opacity:.55}
+#panel .title-kicker{font-size:10px;color:#c5ab7e;letter-spacing:.18em}
+#panel .title-kicker:before,#panel .title-kicker:after{width:26px}
+#panel:not(.opening-mode) small{color:#b4ad9e;line-height:1.25}
+#panel.dashboard-mode{padding:clamp(11px,3vw,20px);width:min(540px,100%);overflow-y:auto;scrollbar-color:#78674d #141719}
+.dashboard-screen{gap:9px}
+.dashboard-head{align-items:center;padding:1px 0 6px;border-bottom:1px solid #a68b5833}
+.dashboard-brand>b{border-radius:8px;transform:rotate(0deg);width:38px;height:38px;background:linear-gradient(145deg,#4c3a28,#232623);border:1px solid #9a8057;box-shadow:inset 0 0 0 2px #17191d}
+.dashboard-brand h1{font-size:clamp(25px,6.6vw,37px);letter-spacing:.07em;color:#e9d6ad;line-height:1}
+.dashboard-brand small{color:#aaa090;font-size:9px;letter-spacing:.12em}
+.dashboard-gold{border-color:#67543e;background:#121518;color:#e9ca85;font-size:14px}
+#panel .dashboard-hero{min-height:77px;gap:12px;padding:8px 10px!important;align-items:center;border-color:#8b7651;background:linear-gradient(108deg,#332b25,#252827 45%,#151b1b)!important}
+.dashboard-hero .dashboard-icon{flex:0 0 57px;height:57px}
+.dashboard-hero .dashboard-icon .game-icon{height:56px;width:56px;border-radius:4px}
+.dashboard-hero b{font-size:19px;color:#eddfbb}
+.dashboard-hero small{font-size:11px;color:#cbc0ad}
+.dashboard-screen>.full{margin:0;min-height:42px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 11px}
+.dashboard-screen>.full b{font-size:11px;font-weight:650;color:#d9c7a6}
+.dashboard-screen>.full small{font-size:9px;text-align:right}
+.dashboard-label{font-size:10px;letter-spacing:.14em;color:#d0ba8e;margin-top:3px}
+.dashboard-label small{font-size:10px;color:#c1b6a2}
+.dashboard-expedition{min-height:97px;border-color:#b19463!important;border-radius:8px}
+.dashboard-expedition .expedition-emblem{background:linear-gradient(145deg,#333d36d9,#141d20dc);border-color:#b19463;box-shadow:inset 0 0 0 2px #11161555;color:#e8d2a4}
+.expedition-copy small,.expedition-copy em{color:#e3ddcf}
+.dashboard-map-strip .dash-map{background:linear-gradient(150deg,var(--map-color),#15191b 85%)!important;min-height:69px;border-radius:6px;border-color:#77705c;box-shadow:inset 0 0 0 1px #17191b}
+.dashboard-map-strip .dash-map.selected{border-color:#dfc184!important;box-shadow:inset 0 -3px #c4a368,0 0 7px #c4a36835!important}
+.dash-map b{font-weight:600;font-size:10px;color:#eee0c6}
+.dash-map small{font-size:8px!important;color:#c5b9a2!important}
+.dashboard-difficulty button{min-height:44px;font-size:11px;letter-spacing:.02em}
+.dashboard-actions .dashboard-start{background:linear-gradient(110deg,#5b4b30 0%,#827043 41%,#53472e 87%)!important;color:#ffefc9!important;border-color:#e3bf73!important;box-shadow:inset 0 1px #ffe0aa5a,0 3px 14px #0008;min-height:59px}
+.dashboard-start b{font-size:14px;letter-spacing:.065em}
+.dashboard-start small{font-size:9px;color:#e9dbc0!important}
+.dashboard-nav button{min-height:56px;padding:7px 3px!important;gap:3px}
+.dashboard-nav button span{font-size:19px;color:#d9ba84}
+.dashboard-nav button b{font-size:11px;color:#e3dbcf}
+#panel .dashboard-coop{background:linear-gradient(105deg,#30292b,#1b2020);border-color:#6f5c52;color:#e5d7c3}
+.dashboard-footer{color:#b1a99a}.dashboard-footer small{color:#b9a17c}
+.hero-card:not(.locked),.item-card,.upgrade-option,.pause-build-card{border-color:#645844}
+.hero-card-symbol .game-icon,.game-icon{background:radial-gradient(circle at center,#3c3930,#161a1c 75%);box-shadow:inset 0 0 0 1px #17191c}
+.pause-head{background:#1b201ff5;border-bottom:1px solid #66543b}
+.pause-tabs button{min-height:46px;color:#dcd4c3}
+.pause-overview div,.atlas-status{background:#15191a;border-color:#5f5544}
+.atlas-frame{border-color:#a69166}
+#stats{background:#121719e8;border-color:#987e5460;backdrop-filter:none;color:#f0e2c7;font-variant-numeric:tabular-nums}
+.bar{background:#161b1f;border-color:#988f8255;box-shadow:0 2px 4px #000b;border-radius:4px}
+#hp{background:linear-gradient(90deg,#752d33,#b95048 65%,#df8970);border-radius:3px;box-shadow:none}
+#xp{background:linear-gradient(90deg,#2c6269,#6babb0);border-radius:3px}
+#timer{font-variant-numeric:tabular-nums;color:#eddbb6}
+#dash,#pause{background:radial-gradient(circle at 35% 20%,#54534b,#262b2c 60%,#171c1e);border-color:#b0a089;color:#eee2c9;box-shadow:0 3px 8px #0008,inset 0 0 0 2px #151b1b}
+#toast{background:#191d1ef2;border-color:#b39765;color:#f0d9ae}
+.opening-art{background-image:linear-gradient(180deg,#070a0d15 0%,transparent 42%,#0a0b10d4 76%,#090b0ffb),url("lobby-art-v2.webp"),url("lobby-art.svg");background-position:center 42%;background-size:cover;filter:none;animation:opening-breathe 24s ease-in-out alternate infinite}
+.opening-fog{opacity:.22}
+.opening-title{bottom:20%;gap:12px}
+.opening-title strong{letter-spacing:.11em;font-size:clamp(36px,11vw,86px);color:#eedcbb;text-shadow:0 1px #785738,0 4px 14px #050506}
+.opening-title small{color:#e0d4c1;font-size:11px;letter-spacing:.2em}
+.opening-mark{background:#141719a0;border-color:#e0c596;color:#f2d9a2}
+.opening-enter{bottom:11%;border:1px solid #bc9a67;border-radius:5px;background:#141719dd;color:#f5e1b5;box-shadow:inset 0 0 0 2px #30291f;min-height:48px}
+.opening-footer{color:#b9b0a4;font-size:9px}
+@media(max-width:360px){.dashboard-nav button b{font-size:9.5px}.dashboard-start b{font-size:12px}.dashboard-expedition{min-height:88px}.opening-title strong{letter-spacing:.06em}.dashboard-screen>.full small{font-size:8px}}
+@media(max-height:500px) and (orientation:landscape){.opening-title{bottom:24%}.opening-mark{width:36px;height:36px;font-size:24px}.opening-footer{bottom:5px}.opening-music{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.opening-art,.opening-fog,.opening-enter,.opening-embers i,#panel button{animation:none!important;transition:none!important}}
+/* Distinct painted campaign vignettes are compressed fixed thumbnails. */
+.art-0,.map-0{--chapter-landscape:url("chapter-art-0.webp")}
+.art-1,.map-1{--chapter-landscape:url("chapter-art-1.webp")}
+.art-2,.map-2{--chapter-landscape:url("chapter-art-2.webp")}
+.art-3,.map-3{--chapter-landscape:url("chapter-art-3.webp")}
+.art-4,.map-4{--chapter-landscape:url("chapter-art-4.webp")}
+.art-5,.map-5{--chapter-landscape:url("chapter-art-5.webp")}
+.art-6,.map-6{--chapter-landscape:url("chapter-art-6.webp")}
+.art-7,.map-7{--chapter-landscape:url("chapter-art-7.webp")}
+#panel .dashboard-expedition,.campaign-art{background-image:linear-gradient(90deg,#131919de,#181a1ad0 43%,#0d101244),var(--chapter-landscape)!important;background-size:cover!important;background-position:center 55%!important}
+.dashboard-expedition:before,.dashboard-expedition:after,.campaign-art:before,.campaign-art:after{display:none!important}
+#panel .dashboard-map-strip .dash-map{background-image:linear-gradient(180deg,#13171b5e,#13171bc9 85%),var(--chapter-landscape)!important;background-size:cover!important;background-position:center!important}
+#panel .dashboard-map-strip .dash-map span{filter:drop-shadow(0 1px 3px #000)}

@@ -43,7 +43,7 @@ function menuTest(app){
  get('dash').handlers.pointerdown({preventDefault(){}});assert(run('p.dash')>0);
  run('pause()');assert.equal(run('state'),'pause');run('resume()');assert.equal(run('state'),'play');
  run('openWorldMap()');assert.equal(run('state'),'play');run('pause();pauseTab("map")');assert.equal(run('state'),'pause');assert.match(get('panel').innerHTML,/КАРТА|Карта|ЛЕС ПРОКЛЯТЫХ|СЛЕД КРОВИ/);run('resume()');
- run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,877);assert.equal(save.customField,123);
+ const before=run('save.gold'),normal=app.storage.get('cb03');run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('grimborn_test1_qa_save_v1'));assert.equal(save.gold,before+100);assert.equal(app.storage.get('cb03'),normal);assert.equal(JSON.parse(normal).customField,123);
 }
 const snapshot='JSON.stringify({p,enemies:enemies.map(({bossKind,immortalBy,shieldTarget,...e})=>({...e,immortalBy:immortalBy?enemies.indexOf(immortalBy):null,shieldTarget:shieldTarget?enemies.indexOf(shieldTarget):null})),shots:shots.map(({hitTargets,...b})=>({...b,hitTargets:hitTargets.map(e=>enemies.indexOf(e))})),enemyShots,gems,poisonPools,time,kills,gold,save,spawnCD,nextBoss,state})';
 function trace(app,heroId){
