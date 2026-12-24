@@ -15,11 +15,11 @@ const HeroRoster=(()=>{
   {id:7,key:"ashas",name:"Заклинатель",group:"legacy",signature:"dualShots",unlock:"starter"},
   {id:8,key:"leinad",name:"Арханит",group:"keep",signature:"mutationVenomBrood",unlock:"starter"},
   {id:9,key:"chapaevsk",name:"Глашатай",group:"keep",signature:"activeShoutControl",unlock:"starter"},
-  {id:10,key:"puppeteer",name:"Кукловод",group:"draft",signature:"puppetThreads",unlock:"puppetTrial",concept:"Управление марионетками через нити · смена позиций, а не армия призраков"},
-  {id:11,key:"cursedSmith",name:"Проклятый кузнец",group:"draft",signature:"forgeTempering",unlock:"forgeTrial",concept:"Закалка ударами · управление температурой и перегревом"},
-  {id:12,key:"chronomancer",name:"Хрономант",group:"draft",signature:"timeDebt",unlock:"timeTrial",concept:"Долг времени · локальные временные метки, не замедление всего игрового цикла"},
-  {id:13,key:"demonologist",name:"Демонолог",group:"draft",signature:"pactSigils",unlock:"pactTrial",concept:"Одержимость и договоры · гасить или раскрывать печати, не призыв павших"},
-  {id:14,key:"godEater",name:"Пожиратель богов",group:"draft",signature:"guardianEssence",unlock:"godTrial",concept:"Поглощение ограниченных осколков Хранителей · выбор силы, не бесконечный вампиризм"}
+  {id:10,key:"puppeteer",name:"Кукловод",group:"draft",signature:"puppetThreads",unlock:"puppetTrial",concept:"Призрачные нити · подчинение до трёх элитных монстров и их собственные способности"},
+  {id:11,key:"cursedSmith",name:"Проклятый кузнец",group:"draft",signature:"forgeTempering",unlock:"forgeTrial",concept:"Кузница гибридного оружия · уникальные и секретные рецепты"},
+  {id:12,key:"chronomancer",name:"Хрономант",group:"draft",signature:"timeDebt",unlock:"timeTrial",concept:"Остановка врагов и снарядов · накопленный урон и отмотка смертельного удара"},
+  {id:13,key:"demonologist",name:"Демонолог",group:"draft",signature:"pactSigils",unlock:"pactTrial",concept:"Добровольные сделки с демонами · сила ценой здоровья, защиты или лечения"},
+  {id:14,key:"godEater",name:"Пожиратель богов",group:"draft",signature:"guardianEssence",unlock:"godTrial",concept:"Перенимает способности побеждённых боссов · сочетает их силу и облик"}
  ].map(Object.freeze);
  const byId=new Map(definitions.map(d=>[d.id,d]));
  const get=id=>Number.isSafeInteger(id)?byId.get(id)||null:null;
