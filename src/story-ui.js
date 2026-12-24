@@ -65,10 +65,10 @@ const StoryUI=(()=>{
   if(!["menu","pause","over"].includes(from)||state!==from)return false;
   journalFrom=from;
   const cleared=CampaignStory.chapters.filter((_,i)=>CampaignStory.isCleared(i)).length;
-  panel(`<section class="story-journal"><div class="story-journal-head"><span class="story-kicker">ПАМЯТЬ ПРОКЛЯТОГО</span><h2>ЛЕТОПИСЬ</h2><p>История хранится отдельно от боевой прокачки. Повторные забеги и возвращения у костра не ограничены.</p><div class="story-progress"><b>${cleared} / 8 глав</b><div><i style="width:${cleared/8*100}%"></i></div></div></div>
+  panel(`<section class="story-journal gv-screen">${gvHead("Память проклятого","ЛЕТОПИСЬ","StoryUI.backJournal()")}<div class="story-journal-head"><p>История хранится отдельно от боевой прокачки. Повторные забеги и возвращения у костра не ограничены.</p><div class="story-progress"><b>${cleared} / 8 глав</b><div><i style="width:${cleared/8*100}%"></i></div></div></div>
    ${CampaignStory.chapters.map((chapter,i)=>{
     const a=CampaignStory.available("m"+i+"-arrival"),won=CampaignStory.isCleared(i),isRead=CampaignStory.isSeen("m"+i+"-arrival");
-    return `<article class="story-journal-card ${a?"":"story-journal-locked"}"><div class="story-journal-title"><b>${esc(chapter.name)}</b><span>${won?"✓ ПРОЙДЕНО":a?"ОТКРЫТА":"🔒 ЗАКРЫТА"}</span></div><h3>${esc(chapter.title)}</h3><p>${a?esc(chapter.goal):"Открой эту землю, чтобы прочитать её главу."}</p>${won?`<aside>${esc(chapter.clue)}</aside>`:""}
+    return `<article class="story-journal-card ${a?"":"story-journal-locked"}"><div class="gv-journal-art art-${i}"><span>ГЛАВА ${i+1}</span></div><div class="story-journal-title"><b>${esc(chapter.name)}</b><span>${won?"✓ ПРОЙДЕНО":a?"ОТКРЫТА":"🔒 ЗАКРЫТА"}</span></div><h3>${esc(chapter.title)}</h3><p>${a?esc(chapter.goal):"Открой эту землю, чтобы прочитать её главу."}</p>${won?`<aside>${esc(chapter.clue)}</aside>`:""}
      <div class="story-journal-links"><button onclick="StoryUI.read('m${i}-arrival')" ${a?"":"disabled"}>${isRead?"ПЕРЕЧИТАТЬ":"НАЧАЛО"}</button><button onclick="StoryUI.read('m${i}-clear')" ${won?"":"disabled"}>${i===7&&!CampaignStory.ending()?"ВЫБОР ФИНАЛА":"СВИДЕТЕЛЬСТВО"}</button></div></article>`;
    }).join("")}
    ${CampaignStory.isSeen("first-death")?'<button class="full" onclick="StoryUI.read(\'first-death\')">✧ ПЕРВОЕ ВОЗВРАЩЕНИЕ У КОСТРА</button>':""}

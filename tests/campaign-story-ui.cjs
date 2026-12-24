@@ -4,11 +4,13 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  const a=new Function("require","__dirname",h+";return load;")(require,__dirname)(root,viewport),r=a.run;
  r("enterOpening()");
  let html=a.get("panel").innerHTML;
- for(const name of ["Лес проклятых","Пещера","Кровавая деревня","Мёртвые топи","Пепельная крепость","Собор Безмолвия","Некрополь королей","Трон Бездны"])assert(html.includes(name));
- assert.match(html,/Кооператив · боевая арена/);assert.match(html,/coop\.html/);assert.match(html,/startStoryRun/);
+ assert.match(html,/GRIMVEIL/);assert.match(html,/Лес проклятых/);assert.match(html,/startStoryRun/);
+ assert.doesNotMatch(html,/coop\.html|dashboard-gold|dashboard-map-strip|openHeroBuilds|openCursedVows|characterProgression|shop\(\)|openRelics|openChallenges|openGrimoires|openStoryJournal|bestiary\(\)|book\(\)/);
+ assert.equal((html.match(/<button\b/g)||[]).length,7,"compact home only hero, selected land, three difficulties, play, settings");
  r("openCampaignMaps()");html=a.get("panel").innerHTML;
+ for(const name of ["Лес проклятых","Пещера","Кровавая деревня","Мёртвые топи","Пепельная крепость","Собор Безмолвия","Некрополь королей","Трон Бездны"])assert(html.includes(name));
  assert.equal((html.match(/class="campaign-route-card /g)||[]).length,8);
- assert.match(html,/I · ПРОКЛЯТЫЕ ЗЕМЛИ/);assert.match(html,/III · ПОСЛЕДНИЙ ОГОНЬ/);
+ assert.match(html,/ЛОКАЦИИ/);assert.doesNotMatch(html,/gv-balance|Золото ×/);
  const money=r("save.gold");r("buyCampaignMap(7)");assert.equal(r("save.gold"),money);assert(!r("CampaignProgress.isUnlocked(7)"));
  r("selectCampaignMap(0);startStoryRun()");assert.equal(r("state"),"intro");
  r("skipRunIntroduction()");assert.equal(r("state"),"story");assert.equal(r("StoryUI.active"),"m0-arrival");
@@ -47,4 +49,4 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  const stored=JSON.parse(a.storage.get("cb03"));assert.equal(stored.story.ending,"keep");assert(stored.story.seen["ending-keep"]);
  assert.equal(r("CampaignStory.chapters.length"),8);assert(r("CampaignStory.chapters.every((v,i)=>CampaignStory.scene('m'+i+'-arrival').lines.length>=4&&CampaignStory.scene('m'+i+'-clear').lines.length>=3)"));
 }
-console.log("PASS real index dashboard 8 maps/3 acts, story arrival/skip, solo pause no damage/time, peer-safe event, journal, first actual guardian/defeat, return and final choices, durable story and 3 viewports");
+console.log("PASS real index dashboard 8 selectable map cards, story arrival/skip, solo pause no damage/time, peer-safe event, journal, first actual guardian/defeat, return and final choices, durable story and 3 viewports");

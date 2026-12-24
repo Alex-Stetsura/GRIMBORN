@@ -1113,7 +1113,14 @@ if(e.immortalBy&&!e.immortalBy.dead){
 }
 }
 let heroBodyDrawn=false;
-function depthHero(){if(heroBodyDrawn)return;heroBodyDrawn=true;if(p.inv>0)c.globalAlpha=.6;if(!drawIntroductionHero())actor(W/2,H/2,-1,heroes[hero][5]);c.globalAlpha=1;}
+function depthHero(){
+ if(heroBodyDrawn)return;heroBodyDrawn=true;
+ // Normal body is always opaque even if an earlier ground/prop/warning
+ // pass left opacity behind; genuine damage/dash invulnerability remains.
+ c.save();c.globalAlpha=p.inv>0?.6:1;
+ if(!drawIntroductionHero())actor(W/2,H/2,-1,heroes[hero][5]);
+ c.restore();c.globalAlpha=1;
+}
 const useDepth=LocationVisuals.isDepth();
 const renderEnemies=useDepth?enemies.slice().sort((a,b)=>a.y-b.y):enemies;
 for(let e of renderEnemies){

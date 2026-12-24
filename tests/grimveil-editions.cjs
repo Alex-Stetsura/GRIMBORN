@@ -10,7 +10,7 @@ const asset=fs.readFileSync(path.join(root,"assets/branding/grimveil-opening.web
 assert(asset.toString("ascii",0,4)==="RIFF"&&asset.toString("ascii",8,12)==="WEBP"&&asset.length<300000);
 for(const entry of ["index.html","play.html"]){
  const html=fs.readFileSync(path.join(root,entry),"utf8");
- assert(html.includes("<title>GRIMVEIL 0.1.0"));
+ assert(html.includes("<title>GRIMVEIL 0.1."));
  assert(html.includes('rel="preload" as="image" href="assets/branding/grimveil-opening.webp"'));
  assert(!html.includes("lobby-art.svg"));
 

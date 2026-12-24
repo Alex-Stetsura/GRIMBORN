@@ -11,6 +11,7 @@ const StoryPortraits=(()=>{
   regent:{cloth:"#3e293c",mid:"#8f5b78",skin:"#aa8795",hair:"#38263f",mark:"#ef9ba5",shape:6}
  },atlas=new Map();
  function sprite(key){
+  if(key==="keeper"){const real=window.StoryKeeperArt?.portrait();if(real)return real;}
   if(atlas.has(key))return atlas.get(key);
   const d=defs[key];if(!d)return null;const v=document.createElement("canvas");v.width=v.height=48;const g=v.getContext("2d");
   const P=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
@@ -41,7 +42,7 @@ const StoryPortraits=(()=>{
  function markup(key,id=hero){
   const voice=CampaignStory.voices[key];let art="";
   if(key==="hero")art=MenuIcons.hero(id);
-  else {const v=sprite(key),url=v?.toDataURL?.("image/png");art=url?'<img src="'+url+'" alt="" aria-hidden="true" draggable="false">':'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="'+(defs[key]?.cloth||"#34313d")+'" d="M5 48V33L17 25V12L24 5L31 12V25L43 33V48Z"/><path fill="'+(defs[key]?.skin||"#c4a78b")+'" d="M18 14H30V27H18Z"/><path fill="#130f18" d="M19 18H22V20H19ZM26 18H29V20H26Z"/></svg>';}
+  else {const v=sprite(key),url=(key==="keeper"?window.StoryKeeperArt?.portraitURL():"")||v?.toDataURL?.("image/png");art=url?'<img src="'+url+'" alt="" aria-hidden="true" draggable="false">':'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="'+(defs[key]?.cloth||"#34313d")+'" d="M5 48V33L17 25V12L24 5L31 12V25L43 33V48Z"/><path fill="'+(defs[key]?.skin||"#c4a78b")+'" d="M18 14H30V27H18Z"/><path fill="#130f18" d="M19 18H22V20H19ZM26 18H29V20H26Z"/></svg>';}
   return '<span class="gc-portrait" data-speaker-icon="'+key+'" aria-hidden="true">'+art+'<span class="gc-name-sigil">'+(voice?.sign||"†")+'</span></span>';
  }
  return Object.freeze({sprite,markup});
@@ -108,7 +109,15 @@ const GuardianCinematic=(()=>{
   return out;
  }
  function drawHero(g,id,x,y,scale,frame=0,dir=1,stage=-1,lean=0){
-  const spr=GraphicsPacks.heroSprite(id,dir,frame,stage);g.save();g.fillStyle="#0a0c12a0";g.beginPath();g.ellipse(x,y-1,12*scale,3.5*scale,0,0,Math.PI*2);g.fill();g.translate(x,y);g.rotate(lean);if(spr)g.drawImage(spr,-20*scale,-37*scale,40*scale,40*scale);g.restore();
+  const spr=GraphicsPacks.heroSprite(id,dir,frame,stage);
+  g.save();
+  // A physical, living hero never inherits the fading opacity of a nearby
+  // spectral NPC, ember, guardian collapse or background layer.
+  g.globalAlpha=1;g.globalCompositeOperation="source-over";
+  g.fillStyle="#0a0c12a0";g.beginPath();g.ellipse(x,y-1,12*scale,3.5*scale,0,0,Math.PI*2);g.fill();
+  g.translate(x,y);g.rotate(lean);
+  if(spr){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(spr,-20*scale,-37*scale,40*scale,40*scale);}
+  g.restore();
  }
  function seal(g,d,x,y,r,t){
   glow(g,x,y,r*3.1,d.color,.55);
@@ -151,7 +160,8 @@ const GuardianCinematic=(()=>{
   background(g,d,w,h,t);
   if(q.kind==="death"){const rise=smooth((t-.4)/1.8);drawHero(g,q.hero,w*.43,base,1.25,0,0,-1,-1.3*(1-rise));glow(g,w*.56,base-9,24,"#eab16d",.6);for(let i=0;i<4;i++){const x=w*.56+(i-1.5)*4,hh=8+Math.sin(t*7+i)*3;shape(g,[[x-4,base],[x,base-hh],[x+4,base]],i%2?"#f4cb86":"#a95d39");}}
   else drawHero(g,q.hero,heroX,base,1.15,t<1.6?Math.floor(t*8)%6:0,1);
-  const npc=StoryPortraits.sprite(speaker);
+  const realKeeper=speaker==="keeper"&&window.StoryKeeperArt?.drawActor(g,w*.71,base,t,true,63);
+  const npc=realKeeper?null:StoryPortraits.sprite(speaker);
   if(npc){const x=w*.71,bob=Math.sin(t*2)*1.3;g.save();g.globalAlpha=.9;g.drawImage(npc,x-24,base-54+bob,48,54);g.restore();glow(g,x,base-28,35,d.color,.18);}
   if(q.kind==="ending"){const u=smooth((t-.4)/2.3);seal(g,d,w*.53,h*.36,8+u*12,t);for(let i=0;i<12;i++){const a=i*Math.PI/6;stroke(g,[[w*.53+Math.cos(a)*22,h*.36+Math.sin(a)*22],[w*.53+Math.cos(a)*(26+u*17),h*.36+Math.sin(a)*(26+u*17)]],d.color+"80");}}
  }
@@ -171,6 +181,7 @@ const GuardianCinematic=(()=>{
   if(typeof canvas!=="undefined"){canvas.classList.remove("story-game-return");void canvas.offsetWidth;canvas.classList.add("story-game-return");}
  }
  function npcActor(g,key,x,y,t,talking,d){
+  if(key==="keeper"&&window.StoryKeeperArt?.drawActor(g,x,y,t,talking,67))return;
   const pic=StoryPortraits.sprite(key);if(!pic)return;
   const spectral=["echo","king","regent","child"].includes(key),col=CampaignStory.voices[key]?.color||d.color;
   const bob=spectral?Math.sin(t*2.7+x*.07)*3:Math.sin(t*2+x*.05)*.5;
@@ -188,11 +199,17 @@ const GuardianCinematic=(()=>{
   g.restore();
  }
  function paintConversation(g,q,w,h,t,u){
+  // The dialog owns its own scene canvas; reset compositing at the start of
+  // each frame, retaining local spectral/fade alphas inside their save().
+  g.globalAlpha=1;g.globalCompositeOperation="source-over";
   const d=q.theme,base=h*.39,focus=q.cam,zoom=q.zoom*Math.max(1,Math.sqrt(w/h));
-  background(g,d,w,h,t);
+  const realCamp=q.map===0&&q.cast.includes("keeper")&&(q.kind==="arrival"||q.kind==="death")&&window.StoryKeeperArt?.campReady();
+  if(realCamp){g.fillStyle="#111313";g.fillRect(0,0,w,h);}else background(g,d,w,h,t);
   // Widen the stage beyond the camera viewport to keep edges filled while
   // panning. A separate foreground plane gives the tracking shot parallax.
   g.save();g.translate(w*.5,base);g.scale(zoom,zoom);g.translate(-focus,-base);
+  if(realCamp){window.StoryKeeperArt.drawCamp(g,base);glow(g,174,base-12,31,"#eab16d",.12+.025*Math.sin(t*8));}
+  else{
   const stageW=540;g.save();g.translate(-90,base-h*.62);background(g,d,stageW,h,t);g.restore();
   // Tall location-specific silhouettes frame the actors, plus a weathered
   // floor plane instead of the flat circular guardian arena.
@@ -210,14 +227,19 @@ const GuardianCinematic=(()=>{
   g.restore();
   for(let j=0;j<22;j++){const x=-100+(j*57%560),y=base+5+j%5*7;stroke(g,[[x,y],[x+8,y+1],[x+13,y+4]],"#0c101b80",1);}
   glow(g,180,base-34,87,d.color,.12);
-  const hx=113,heroTalking=q.speaker==="hero",rise=q.kind==="death"?smooth(t/1.3):1;
-  if(q.kind==="death"||q.kind==="arrival"&&q.map===0){
+  }
+  const hx=113,rise=q.kind==="death"?smooth(t/1.3):1;
+  if(!realCamp&&(q.kind==="death"||q.kind==="arrival"&&q.map===0)){
    const fx=174,fy=base;glow(g,fx,fy-13,44,"#eab16d",.65);
    for(let j=0;j<5;j++){const a=j*7+t*4,xx=fx+(j-2)*4,hh=12+Math.sin(a)*5;shape(g,[[xx-5,fy],[xx-2,fy-hh*.5],[xx,fy-hh],[xx+4,fy]],j%2?"#f4cb86":"#a95d39");}
   }else if(q.kind==="clear"||q.kind==="ending"){
    seal(g,d,180,base-10,9,t);
   }
-  drawHero(g,q.hero,hx,base,1.44,heroTalking?Math.floor(t*4)%6:0,1,-1,(1-rise)*-1.24+(heroTalking?Math.sin(t*4)*.025:0));
+  if(q.cast.includes("keeper")&&window.StoryKeeperArt?.actor(false))g.imageSmoothingEnabled=true;
+  // Talking is not locomotion. Both participants have a fixed stage
+  // position, so keep the hero's actual standing sprite and planted feet.
+  // The death vignette still keeps its original intentional rise.
+  drawHero(g,q.hero,hx,base,1.44,0,1,-1,(1-rise)*-1.24);
   q.cast.forEach((key,i)=>npcActor(g,key,247+(i-(q.cast.length-1)*.5)*57,base,t,q.speaker===key,d));
   g.restore();
   // Edge foliage / floating ash is in screen space, slower than the camera.
@@ -233,6 +255,7 @@ const GuardianCinematic=(()=>{
   q.cam=lerp(q.fromCam,q.target,u);q.zoom=lerp(q.fromZoom,q.targetZoom,u);
   const aspect=Math.max(.35,Math.min(3,W/Math.max(1,H))),w=Math.round(360*Math.max(1,aspect)),h=Math.round(360/Math.min(1,aspect));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  if(cv.style)cv.style.imageRendering=q.cast.includes("keeper")&&window.StoryKeeperArt?.actor(false)?"auto":"pixelated";
   paintConversation(cv.getContext("2d"),q,w,h,reduced?2:t,u);
   const el=$("storyTyped"),n=reduced?q.text.length:Math.min(q.text.length,Math.max(1,Math.floor(age*58)));
   if(el&&el.textContent!==q.text.slice(0,n))el.textContent=q.text.slice(0,n);

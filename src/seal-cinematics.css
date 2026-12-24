@@ -18,6 +18,7 @@
 .gc-progress i{height:100%;width:0;display:block;background:var(--scene-color,#d6b36a);transition:none}
 .gc-portrait{display:grid;place-items:center;flex:0 0 58px;height:58px;position:relative;background:radial-gradient(ellipse at bottom,#363039,#12131c 72%);border:1px solid var(--voice-color,#bda78a);border-radius:8px;overflow:hidden;box-shadow:inset 0 0 15px #ffffff12}
 .gc-portrait img{width:96%;height:96%;object-fit:contain;image-rendering:pixelated}
+.gc-portrait[data-speaker-icon="keeper"] img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
 .gc-portrait .game-icon{width:100%;height:100%;max-width:none;box-shadow:none;background:none;border:0;border-radius:0}
 .gc-portrait svg{width:100%;height:100%;shape-rendering:crispEdges}
 .gc-portrait .gc-name-sigil{position:absolute;bottom:2px;right:4px;font:700 11px Georgia,serif;color:var(--voice-color,#dbc99e);text-shadow:0 1px 3px #000}

@@ -102,13 +102,28 @@ function buyCampaignMap(id){
  if(state!=="menu"||!CampaignProgress.purchase(id))return false;
  map=id;toast("✦ НОВАЯ ЗЕМЛЯ · "+CampaignProgress.maps[id].name);main();return true;
 }
+// Consistent visual language for the GRIMVEIL folio. All actions keep
+// their original handlers; these helpers only produce presentation.
+function gvGlyph(id){
+ const paths={hero:"M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM5 21v-3a7 7 0 0 1 14 0v3M4 21h16",upgrade:"M12 3v18M6 9l6-6 6 6M6 15l6-6 6 6",relic:"M12 2 21 9l-3 10H6L3 9 12 2ZM12 2v17M3 9h18",shop:"M3 10h18l-2 11H5L3 10ZM8 10V6a4 4 0 0 1 8 0v4",trophy:"M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4M12 15v4M8 21h8",beast:"M4 5l4 2 4-4 4 4 4-2v9l-3 6H7l-3-6V5ZM8 12h1m6 0h1M10 17h4",book:"M3 4h7l2 2 2-2h7v16h-7l-2-2-2 2H3V4ZM12 6v12",settings:"M12 2l2 3 4 1 1 4 3 2-3 2-1 4-4 1-2 3-2-3-4-1-1-4-3-2 3-2 1-4 4-1 2-3ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",story:"M5 3h11l3 3v15H5V3ZM8 9h8M8 13h8M8 17h6M16 3v4h3",challenge:"M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z",coop:"M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-3a7 7 0 0 1 14 0v3M16 3a4 4 0 0 1 0 8M18 14a5 5 0 0 1 4 5v2",sword:"M4 20l5-5M4 15l5 5M8 16 19 5l2-2-1 6-10 10M13 11l-2-2",map:"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5ZM9 3v16m6-14v16"};
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[id]||paths.story)+'"/></svg>';
+}
+function gvHead(kicker,title,back="main()",extra=""){
+ return '<header class="gv-screen-head"><button class="gv-back" onclick="'+back+'" aria-label="Назад">‹</button><div><span class="gv-kicker">'+kicker+'</span><h2>'+title+'</h2></div>'+extra+'</header>';
+}
+const gvCoin=()=>'<span class="gv-balance"><span aria-hidden="true">◈</span> '+save.gold+'</span>';
+function gvShopIcon(id){
+ const key={mapChart:0,bestiary:1,purse:2,soulStone:3,midas:4,clock:5,morbius:6}[id];
+ const n=key===undefined?(Object.hasOwn(GrimoireDefinitions,id)?7:8):key;
+ return '<span class="gv-shop-icon" style="background-image:url(assets/ui/item-'+n+'.webp)" aria-hidden="true"></span>';
+}
 function openCampaignMaps(){
  if(state!=="menu")return;
- const blocks=[[0,1,2],[3,4,5],[6,7]],titles=["I · ПРОКЛЯТЫЕ ЗЕМЛИ","II · ДОЛГ КОРОЛЯ","III · ПОСЛЕДНИЙ ОГОНЬ"];
- panel(`<section class="campaign-route"><div class="title-kicker">Восемь земель · печати Хранителей</div><h2>ПУТЬ ПРОКЛЯТОГО</h2><p>Каждая печать финального Хранителя открывает следующую землю бесплатно. Все открытые земли и победы сохраняются.</p>
- ${blocks.map((group,j)=>`<div class="campaign-route-group"><h3>${titles[j]}</h3>${group.map(id=>{
+ const blocks=[[0,1,2,3,4,5,6,7]];
+ panel(`<section class="campaign-route gv-screen">${gvHead("Путь сквозь тьму","ЛОКАЦИИ","main()")}
+ ${blocks.map(group=>`<div class="campaign-route-group">${group.map(id=>{
  const d=CampaignProgress.maps[id],unlocked=CampaignProgress.isUnlocked(id),purchasable=CampaignProgress.canPurchase(id);
- return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p><small>${campaignMapStatus(id)} · Золото ×${Economy.format(Economy.maps[id])}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${purchasable?"ОТКРЫТЬ ПО ПЕЧАТИ":"НУЖНА ПЕЧАТЬ"}</button>`}</article>`;
+ return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><small>ЗЕМЛЯ ${id+1}</small></div><div class="campaign-copy"><h4>${d.name}</h4><small>${campaignMapStatus(id)}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${purchasable?"ОТКРЫТЬ ПО ПЕЧАТИ":"НУЖНА ПЕЧАТЬ"}</button>`}</article>`;
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false){
@@ -124,30 +139,19 @@ function main(showDifficulty=false){
  if(openingEntered)soundtrack.startMenu?.();
  const info=MainHeroInfo[hero]||MainHeroInfo[0],h=heroes[hero]||heroes[0];
  if(!CampaignProgress.isUnlocked(map))map=0;
- const location=CampaignProgress.maps[map],cleared=CampaignProgress.maps.filter(d=>CampaignProgress.isCleared(d.id)).length;
- panel(`<div class="dashboard-screen">
- <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>${GameEdition.brand}</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
- <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
- <button class="full" onclick="openCursedVows()"><b>Клятва: ${CursedVows.selected().name}</b><small>Добровольный договор · цена за силу ›</small></button>
- <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
- <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
- <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
- <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
- <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
- <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button></div>`).join("")}</div>
- <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ ${Math.floor(Economy.amount(Economy.fullVictory(level),map,save.midas,false))} ◈ (все 9 боссов + Хранитель)</small>
+ const location=CampaignProgress.maps[map];
+ panel(`<div class="dashboard-screen gv-dashboard gv-home">
+ <header class="dashboard-head gv-home-head"><div class="dashboard-brand"><b aria-hidden="true">†</b><div><h1>${GameEdition.brand}</h1><small>ПУТЬ СКВОЗЬ ТЬМУ</small></div></div></header>
+ <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}" aria-label="Выбрать локацию"><span class="gv-chapter-tag">ЛОКАЦИЯ</span><span class="expedition-copy"><small>ВЫБРАННАЯ ЗЕМЛЯ</small><b>${location.name}</b></span><span class="gv-chapter-link">ИЗМЕНИТЬ ›</span></button>
+ <button class="dashboard-hero" onclick="heroSelect()" aria-label="Выбрать героя"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><small class="gv-kicker">ИЗБРАННИК</small><b>${h[0]}</b><small>${info[2]}</small></span><i>›</i></button>
+ <div class="dashboard-label">СЛОЖНОСТЬ</div>
+ <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}"><span>${["Ⅰ","Ⅱ","Ⅲ"][i]}</span><b>${d[0]}</b></button></div>`).join("")}</div>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
- <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
- <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
- <div class="dashboard-nav">
- <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
- <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
- </div>
- <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>${GameEdition.version} · ${GameEdition.channel}${GameEdition.qa?" QA":""}</small></footer>
+ <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>${gvGlyph("sword")}</span><b>ИГРАТЬ</b><i>›</i></button></div>
+ <button class="gv-home-settings" onclick="openSettings()"><span>${gvGlyph("settings")}</span><b>НАСТРОЙКИ</b><i>›</i></button>
  </div>`);
- const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
- if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
+
+
 }
 function unlockAshlands(){return buyCampaignMap(2);}
 
@@ -157,11 +161,9 @@ function heroSelect(){
  window.NocturnePrewarm?.menu(hero,map);
  state="heroes";
  const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Двуручная магия · два магических снаряда","Паучий гибрид · четыре мутации, яд и выводок","Глашатай · страх, уязвимость и яростный крик"];
- const roster=HeroRoster.cards();
+ const roster=HeroRoster.cards().filter(d=>d.group!=="draft");
  const cards=roster.map(d=>({name:d.name,desc:d.group==="draft"?d.concept:heroUnlocked(d.id)?descriptions[d.id]||MainHeroInfo[d.id]?.[2]||"Герой":d.id===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(t=>t.hero===d.id)?"Награда · "+Object.values(ChallengeDefinitions).find(t=>t.hero===d.id).title:"Герой пока недоступен",index:d.id,open:heroUnlocked(d.id),draft:d.group==="draft"}));
- const rosterNote="Существующие герои остаются доступны по прежним правилам. Пять новых героев в разработке: они не доступны для забега до полноценной проверки.";
-
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(window.ClassTraits?.selectionHtml(hero)||'')+(hero===8?(window.Archanit?.description()||''):'')+(hero===9?'<div class="archanit-info"><b>ГЛАШАТАЙ · БОЕВЫЕ КРИКИ</b><br><small>Крик ужаса: обычные враги бегут. Крик разрушения: временная уязвимость. Крик ярости: урон и отталкивание. Клавиши 1 / 2 / 3 или отдельные кнопки; общий КД 2,25 с. Апокалиптический рёв требует Свитка Морбиуса и 100 убийств.</small></div>':'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):(v.draft?'В РАЗРАБОТКЕ':'ЗАБЛОКИРОВАН'))+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen gv-screen gv-hero-roster">'+gvHead("Избранники","ГЕРОИ","main()")+'<div class="gv-hero-feature">'+MenuIcons.hero(hero)+'<div><span class="gv-kicker">ТЕКУЩИЙ ГЕРОЙ</span><h3>'+heroes[hero][0]+'</h3><p>'+(descriptions[hero]||MainHeroInfo[hero]?.[2]||"Герой")+'</p><small>♥ '+heroes[hero][1]+' HP　⚔ '+heroes[hero][2]+'</small></div></div><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -175,12 +177,16 @@ function shop(){
   ...grimoireShopItems(),
   ...RunShop.items()
  ];
- panel(`<div class="title-kicker">Торговец у проклятого алтаря</div><h2>МАГАЗИН</h2><p class="gold">🪙 ${save.gold} золота</p>
- ${items.map(v=>{const owned=v.owned;return `<button class="full" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${v.name}${v.level!==undefined?" · "+v.level+"/3":""}<small>${owned?(v.id==="soulStone"&&save.pendingSoul?"Тайник: "+save.pendingSoul.gold+" золота · "+CampaignProgress.maps[save.pendingSoul.map].name+"":"Уже приобретено"):v.desc+" · "+v.price+" золота"}</small></button>`;}).join("")}
+ const row=v=>{const owned=v.owned,desc=owned?(v.id==="soulStone"&&save.pendingSoul?"Тайник: "+save.pendingSoul.gold+" золота · "+CampaignProgress.maps[save.pendingSoul.map].name:"Уже приобретено"):v.desc;
+ return `<button class="gv-shop-item ${owned?"owned":""}" ${owned||save.gold<v.price?"disabled":""} onclick="purchaseItem('${v.id}')">${gvShopIcon(v.id)}<span class="gv-item-copy"><b>${v.name}${v.level!==undefined?" · "+v.level+"/3":""}</b><small>${desc}</small></span><span class="gv-item-price" aria-label="${owned?"Приобретено":v.price+" золота"}">${owned?"✓":v.price+" ◈"}</span></button>`;};
+ const categories=[["СНАРЯЖЕНИЕ",items.filter(v=>!Object.hasOwn(GrimoireDefinitions,v.id)&&!Object.hasOwn(RunShop.defs,v.id))],["ГРИМУАРЫ",items.filter(v=>Object.hasOwn(GrimoireDefinitions,v.id))],["ПРЕДМЕТЫ ЗАБЕГА",items.filter(v=>Object.hasOwn(RunShop.defs,v.id))]];
+ panel(`<section class="gv-screen gv-shop-screen">${gvHead("Торговец у алтаря","МАГАЗИН","main()",gvCoin())}<div class="gv-shop-guide art-${map}"><b>Торговец проклятых земель</b><small>Предметы и улучшения, которые переживают смерть.</small></div>
+ ${categories.filter(([,a])=>a.length).map(([title,a])=>`<h3 class="gv-section">${title}</h3><div class="gv-shop-list">${a.map(row).join("")}</div>`).join("")}
  <button class="full" onclick="openGrimoires()">ОТКРЫТЬ ГРИМУАРЫ</button>
- <div class="section-label">Постоянные улучшения</div>
+ <h3 class="gv-section">ПОСТОЯННЫЕ УЛУЧШЕНИЯ</h3>
  ${[["damage","Урон +5%"],["health","Здоровье +10"],["speed","Скорость · "+PermanentSpeed.info(save.speed,true)]].map(([id,name])=>{const price=60+save[id]*50;return `<button class="full" ${save.gold<price||save[id]>=10?"disabled":""} onclick="buy('${id}')">${name} · ${save[id]}/10 <small>${save[id]>=10?"Максимум":price+" золота"}</small></button>`;}).join("")}
- <button class="full" onclick="main()">НАЗАД</button>`);
+ <button class="full" onclick="main()">НАЗАД</button></section>`);
+
 }
 function purchaseItem(id){
  if(Object.hasOwn(GrimoireDefinitions,id))return purchaseGrimoire(id);
@@ -411,7 +417,7 @@ function characterProgression(){
  }
  cards.sort((a,b)=>a[1]-b[1]);
  const liveCards=cards.filter(card=>HeroRoster.enabled(card[1]));
- panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие</div><h2>ПРОКАЧКА ПЕРСОНАЖЕЙ</h2><p>У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${liveCards.map(([id,n,symbol,name,desc])=>{
+ panel(`<div class="hero-select-screen gv-screen gv-hero-roster">${gvHead("Постоянное развитие","ПРОКАЧКА ПЕРСОНАЖЕЙ","main()",gvCoin())}<p class="gv-screen-intro">У каждого героя свои навыки. Улучшения приобретаются за золото, действуют только на выбранного героя и сохраняются между забегами.</p><div class="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${liveCards.map(([id,n,symbol,name,desc])=>{
   const unlocked=id==="ranger"||classProgressionUnlocked(getClassProgression(id));
   const handler=id==="ranger"?"rangerPermanentMenu()":`classPermanentMenu('${id}')`;
   return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${MenuIcons.hero(n)}</span><b>${name}</b><small>${unlocked?desc:n===3?"Победи Морбиуса, чтобы открыть его навыки":Object.values(ChallengeDefinitions).some(d=>d.hero===n)?"Пройди обет · "+Object.values(ChallengeDefinitions).find(d=>d.hero===n).title:"Герой пока недоступен"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
@@ -738,7 +744,7 @@ ${RunShop.pauseItems()}
 <button class="full" onclick="pauseTab('story')">✧ ЛЕТОПИСЬ</button>
 <button class="full pause-exit" onclick="pauseTab('exit')">Покинуть забег (−${loss}%)</button>`;
 }
-panel(tabs+content);
+panel('<section class="gv-screen gv-pause-screen">'+tabs+content+'</section>');
 }
 
 function pauseSetting(key){

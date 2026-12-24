@@ -488,6 +488,10 @@ function getRealPose(kind,dir,pose){
   else for(let a=0;a<n+1&&i<packed.length&&pixel<rgba.length;a++)add(packed[i++]);
  }
  if(pixel!==rgba.length)return null;
+ // Generated physical hero materials were quantized to a near-opaque
+ // alpha plateau (249–252). Correct only those pixels, retaining every
+ // soft/transparent edge. Invulnerability is still a render-state effect.
+ for(let a=3;a<rgba.length;a+=4)if(rgba[a]>=248)rgba[a]=255;
  g.putImageData(img,0,0);realPoses.set(key,cv);return cv;
 }
 function getBatPose(evolved,pose){
