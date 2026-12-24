@@ -1,0 +1,6 @@
+# GRIMVEIL 0.1.0 — separate game baseline
+Forked from approved GRIMBORN TEST1 0.8.8 (1bc7bcd667d574ca33d590b4c5c018df137d3b09). Original GRIMBORN branches and existing old game/profile remain unchanged.
+- GRIMVEIL title, independent MAIN and TEST builds: distinct edition keys for save, settings and mobile control layouts. MAIN starts zero gold and Forest only; TEST starts with 100,000 QA gold and all eight maps available without awarded clears. No old profile migration and no one-time rank reset; legitimate later progress retained.
+- Newly generated original dark-fantasy portrait opening background (WebP 137 KB), preload before display; removes both legacy SVG and old lobby render references. Localized animated campfire glow and embers, fog and reduced-motion support. Current campaign dialogue retained pending new storyline.
+- Existing separate local arena has its own GV1 code and scene namespace; old GRIMBORN server campaign link is not shown. No connection to original game's server or saves.
+- Actual index and standalone entry tests guarantee isolated saves, earned seals, actual movement, startup branding; full mechanics regression and arena protocol/UI tests pass. No physical phone FPS claim.

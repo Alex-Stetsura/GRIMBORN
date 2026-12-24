@@ -17,7 +17,7 @@ const CampaignProgress=(()=>{
  const old=save.campaign;
  save.campaign={schema:2,unlocked:bools(old?.unlocked),cleared:bools(old?.cleared),victories:Array.from({length:maps.length},(_,i)=>{const n=Number(old?.victories?.[i]);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;})};
  save.campaign.unlocked[0]=true;
- save.campaign.unlocked.fill(true); // TEST1 only, no campaign rewards/clears granted.
+ if(GameEdition.qa)save.campaign.unlocked.fill(true); // Only GRIMVEIL TEST fixtures; never claim clears.
  if(save.forest)save.campaign.unlocked[1]=true;
  if(save.ashlands)save.campaign.unlocked[2]=true;
  // Old relics and recorded victories prove prior kills; migrate only once,

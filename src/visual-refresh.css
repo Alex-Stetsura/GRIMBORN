@@ -59,7 +59,7 @@
 #timer{font-variant-numeric:tabular-nums;color:#eddbb6}
 #dash,#pause{background:radial-gradient(circle at 35% 20%,#54534b,#262b2c 60%,#171c1e);border-color:#b0a089;color:#eee2c9;box-shadow:0 3px 8px #0008,inset 0 0 0 2px #151b1b}
 #toast{background:#191d1ef2;border-color:#b39765;color:#f0d9ae}
-.opening-art{background-image:linear-gradient(180deg,#070a0d15 0%,transparent 42%,#0a0b10d4 76%,#090b0ffb),url("lobby-art-v2.webp"),url("lobby-art.svg");background-position:center 42%;background-size:cover;filter:none;animation:opening-breathe 24s ease-in-out alternate infinite}
+.opening-art{background-image:linear-gradient(180deg,#070a0d15 0%,transparent 42%,#0a0b10d4 76%,#090b0ffb),url("../assets/branding/grimveil-opening.webp");background-position:center 42%;background-size:cover;filter:none;animation:opening-breathe 24s ease-in-out alternate infinite}
 .opening-fog{opacity:.22}
 .opening-title{bottom:20%;gap:12px}
 .opening-title strong{letter-spacing:.11em;font-size:clamp(36px,11vw,86px);color:#eedcbb;text-shadow:0 1px #785738,0 4px 14px #050506}
@@ -83,3 +83,13 @@
 .dashboard-expedition:before,.dashboard-expedition:after,.campaign-art:before,.campaign-art:after{display:none!important}
 #panel .dashboard-map-strip .dash-map{background-image:linear-gradient(180deg,#13171b5e,#13171bc9 85%),var(--chapter-landscape)!important;background-size:cover!important;background-position:center!important}
 #panel .dashboard-map-strip .dash-map span{filter:drop-shadow(0 1px 3px #000)}
+
+/* GRIMVEIL opening: one authored background from the first paint. No legacy fallback. */
+.opening-art{background-color:#0b0c0c;background-position:center 46%}
+.opening-fire{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 56%,#ffb96a1c 0%,#d87b2210 12%,transparent 29%);mix-blend-mode:screen;animation:grimveil-ember-light 4.7s ease-in-out infinite alternate}
+@keyframes grimveil-ember-light{0%,100%{opacity:.42;transform:scale(1)}36%{opacity:.93;transform:scale(1.055)}63%{opacity:.61;transform:scale(1.018)}}
+.opening-title strong{font-size:clamp(38px,11vw,86px);letter-spacing:.08em}
+@media(max-width:360px){.opening-title strong{font-size:clamp(34px,10.8vw,42px);letter-spacing:.05em}}
+@media(prefers-reduced-motion:reduce){.opening-fire{animation:none}}
+.opening-embers i{bottom:42%;width:2px;height:2px;background:#ffc075;box-shadow:0 0 6px #f28a36}
+@media(orientation:landscape){.opening-fire,.opening-embers{opacity:.18}}

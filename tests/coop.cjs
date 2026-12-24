@@ -4,10 +4,11 @@ const sid="0123456789abcdef0123456789abcdef",other="1123456789abcdef0123456789ab
 const sdp=["v=0","o=- 12345 2 IN IP4 127.0.0.1","s=-","t=0 0","m=application 9 UDP/DTLS/SCTP webrtc-datachannel","c=IN IP4 0.0.0.0","a=ice-ufrag:Test","a=ice-pwd:1234567890123456789012","a=fingerprint:sha-256 "+Array(32).fill("12").join(":"),"a=sctp-port:5000","a=candidate:841107084 1 udp 2122260223 192.168.1.23 58744 typ host generation 0 network-cost 999",""].join("\r\n");
 assert.deepEqual(C.decodeCode(C.encodeCode("offer",sid,sdp),"offer"),{version:1,scene:C.SCENE,type:"offer",session:sid,sdp});
 const answer=C.encodeCode("answer",sid,sdp);
+assert(answer.startsWith("GV1."));assert.throws(()=>C.decodeCode("GB1."+answer.slice(4),"answer",sid));
 assert.equal(C.decodeCode(answer,"answer",sid).sdp,sdp);
 assert.throws(()=>C.decodeCode(answer,"answer",other));
 assert.throws(()=>C.decodeCode(answer,"offer"));
-assert.throws(()=>C.decodeCode("GB1."+"X".repeat(24001),"offer"));
+assert.throws(()=>C.decodeCode("GV1."+"X".repeat(24001),"offer"));
 assert.throws(()=>C.encodeCode("offer",sid,sdp+"m=audio 9 UDP/TLS/RTP/SAVPF 0\r\n"));
 assert.throws(()=>C.encodeCode("offer",sid,"fake"));
 const noCandidate=sdp.replace(/^a=candidate:.*\r\n/m,"");
@@ -19,7 +20,7 @@ assert(!C.hasUsableCandidate(sdp.replace("192.168.1.23","0.0.0.0")));
 assert(!C.hasUsableCandidate(sdp.replace("58744","0")));
 assert(!C.hasUsableCandidate(sdp.replace("typ host","typ relay")));
 assert.throws(()=>C.encodeCode("offer",sid,noCandidate),/локального сетевого кандидата ICE/);
-function legacyCode(type,session,description,scene=C.SCENE){return "GB1."+Buffer.from(JSON.stringify({version:1,scene,type,session,sdp:description}),"ascii").toString("base64url")}
+function legacyCode(type,session,description,scene=C.SCENE){return "GV1."+Buffer.from(JSON.stringify({version:1,scene,type,session,sdp:description}),"ascii").toString("base64url")}
 assert.throws(()=>C.decodeCode(legacyCode("offer",sid,noCandidate),"offer"),/В полученном коде нет/);
 assert.throws(()=>C.decodeCode(legacyCode("answer",sid,noCandidate),"answer",sid),/В полученном коде нет/);
 assert.throws(()=>C.decodeCode(legacyCode("offer",sid,sdp,"old"),"offer"),/Обновите игру/);

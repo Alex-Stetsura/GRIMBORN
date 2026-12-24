@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-function load(dir, viewport=[390,844]){
+function load(dir, viewport=[390,844], opts={}){
  const elements=new Map(),storage=new Map(),events={},frames=[],calls=[];
  let capture=false;
  // A real DOM calls all listeners (capture before bubble) and allows a
@@ -19,17 +19,19 @@ function load(dir, viewport=[390,844]){
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener:listen,hidden:false};
  storage.set('cb03',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
  storage.set('cb_settings',JSON.stringify({music:false,fps:true}));
+ for(const [k,v] of Object.entries(opts.storage||{}))storage.set(k,typeof v==='string'?v:JSON.stringify(v));
  let seed=12345678,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  let math=Object.create(Math);math.random=rand;
  const ctx=vm.createContext({crypto:{getRandomValues(a){a[0]=0xffffffff;return a;}},document:doc,console:{log(){},warn(){}},Math:math,innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener:listen,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
  ctx.window=ctx;ctx.globalThis=ctx;
  const run=code=>vm.runInContext(code,ctx);
- const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+ const html=fs.readFileSync(path.join(dir,opts.entry||'index.html'),'utf8');
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
   const src=match[1].match(/src="([^"]+)"/);
   let code=src?fs.readFileSync(path.join(dir,src[1].split('?')[0]),'utf8'):match[2];
   // Synthetic mechanics QA runs with normal rules. Deployed TEST1 isolation is independently tested below.
-  if(src&&!ctx.__actualTest1){
+  if(src&&!ctx.__actualTest1&&!opts.actualEdition){
+   if(src[1].startsWith('src/game-edition.js'))code=code.replace('qa:true','qa:false').replace(/saveKey:"grimveil_\w+_save_v1"/,'saveKey:"cb03"').replace(/settingsKey:"grimveil_\w+_settings_v1"/,'settingsKey:"cb_settings"').replace(/controlsKey:"grimveil_\w+_controls_v1"/,'controlsKey:"cb_mobile_controls_v1"');
    code=code.replace('gold:100000,damage:0,health:0,speed:0,','gold:0,damage:0,health:0,speed:0,').replace('kills:0,best:0,awards:[],forest:true,ashlands:true','kills:0,best:0,awards:[],forest:false').replace('save.forest=true;save.ashlands=true; // TEST1 QA only: all eight maps available','save.forest=!!save.forest;save.ashlands=!!save.ashlands;').replace('save.campaign.unlocked.fill(true); // TEST1 only, no campaign rewards/clears granted.','').replaceAll('grimborn_test1_qa_save_v1','cb03').replaceAll('grimborn_test1_qa_settings_v1','cb_settings');
   }
   run(code);
@@ -38,7 +40,7 @@ function load(dir, viewport=[390,844]){
 }
 function menuTest(app){
  let {run,get,events}=app;
- assert.match(get('panel').innerHTML,/GRIMBORN/);
+ assert.match(get('panel').innerHTML,/GRIMBORN|GRIMVEIL/);
  run('openSettings()');assert.match(get('panel').innerHTML,/НАСТРОЙКИ/);
  run('heroSelect()');assert.match(get('panel').innerHTML,/ГЕРОИ/);
  run('shop()');assert.match(get('panel').innerHTML,/МАГАЗИН/);

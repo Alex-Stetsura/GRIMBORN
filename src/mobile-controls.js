@@ -1,6 +1,6 @@
 // TEST2 | Mobile layout. Separate from campaign and graphics settings.
 const MobileControls=(()=>{
- const KEY="cb_mobile_controls_v1", ids=["joystick","dash","ultimate","pause"];
+ const KEY=GameEdition.controlsKey, ids=["joystick","dash","ultimate","pause"];
  const names={joystick:"Джойстик",dash:"Рывок",ultimate:"Ульта",pause:"Пауза"};
  const sizes={joystick:[100,80,150],dash:[76,56,104],ultimate:[76,56,104],pause:[48,44,68]};
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -18,7 +18,7 @@ const MobileControls=(()=>{
    if(Number.isFinite(v.size))d.controls[id].size=clamp(v.size,sizes[id][1],sizes[id][2]);
   }return d;
  }
- let config;try{config=normalize(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("grimborn_test3_mobile_layout_v1")||"null"));}catch(_){config=defaults();}
+ let config;try{config=normalize(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(_){config=defaults();}
  let draft=null,selected="joystick",drag=null,overlay=null,frame=null,origin=null;
  // Place every target inside a measured safe rectangle. Resolve collisions against
  // a deterministic search grid, with actual CSS-pixel distances on this viewport.

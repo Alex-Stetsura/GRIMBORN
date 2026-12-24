@@ -99,17 +99,17 @@
  }
  function codeFromInput(value){
   const raw=value.trim();
-  if(raw.startsWith("GB1."))return raw;
+  if(raw.startsWith("GV1."))return raw;
   try{
    const u=new URL(raw);
    const v=new URLSearchParams(u.hash.slice(1)).get("join");
-   if(v&&v.startsWith("GB1.")&&v.length<=GrimbornCoop.MAX_CODE)return v;
+   if(v&&v.startsWith("GV1.")&&v.length<=GrimbornCoop.MAX_CODE)return v;
   }catch{}
   return raw;
  }
  function importInvite(){
   const raw=new URLSearchParams(window.location.hash.slice(1)).get("join");
-  if(!raw||!raw.startsWith("GB1.")||raw.length>GrimbornCoop.MAX_CODE)return;
+  if(!raw||!raw.startsWith("GV1.")||raw.length>GrimbornCoop.MAX_CODE)return;
   // Do not store or navigate with the code: strip the local fragment after reading it.
   try{window.history.replaceState(null,"",window.location.pathname+window.location.search);}catch{}
   startJoin();incoming.value=raw;setBusy(false);
@@ -179,7 +179,7 @@
   try{
    if(navigator.share){
     const value=outgoingText();
-    await navigator.share(activeRole==="host"?{title:"GRIMBORN · Приглашение",url:value}:{title:"GRIMBORN · Ответ",text:value});
+    await navigator.share(activeRole==="host"?{title:"GRIMVEIL · Приглашение",url:value}:{title:"GRIMVEIL · Ответ",text:value});
     $("copyInfo").textContent="Передайте код только своему напарнику.";return;
    }
   }catch(e){if(e?.name==="AbortError")return;}

@@ -1,5 +1,5 @@
 /*
- * GRIMBORN experimental, serverless two-player transport.
+ * GRIMVEIL experimental, serverless two-player transport.
  * Plain WebRTC data channel; no microphone, camera, tracking, cookies, or storage.
  * This module is deliberately decoupled from the campaign save and simulation.
  */
@@ -7,7 +7,7 @@
  const api=factory(typeof module==="object"&&module.exports?require("./coop-arena.js"):root.GrimbornCoopArena);if(typeof module==="object"&&module.exports)module.exports=api;else root.GrimbornCoop=api;
 })(typeof globalThis==="object"?globalThis:this,function(A){
  "use strict";
- const VERSION=1, SCENE="combat-1", PREFIX="GB1.", MAX_CODE=24000, MAX_SDP=15000, MAX_PACKET=4096;
+ const VERSION=1, SCENE="grimveil-combat-1", PREFIX="GV1.", MAX_CODE=24000, MAX_SDP=15000, MAX_PACKET=4096;
  const {SIZE,TICK_HZ,makeWorld,moveOk,stepWorld,Authority,worldOk}=A;
  const INPUT_HZ=10, SNAP_HZ=10;
  const CONNECT_TIMEOUT_MS=90000, REPLY_TIMEOUT_MS=900000;
@@ -53,7 +53,7 @@
  }
  function decodeCode(raw,expected,session){
   if(typeof raw!=="string"||raw.length>MAX_CODE+100)throw Error("Код слишком длинный.");
-  const code=raw.trim();if(code.length>MAX_CODE||!code.startsWith(PREFIX)||!/^[A-Za-z0-9_-]+$/.test(code.slice(PREFIX.length)))throw Error("Это не код GRIMBORN.");
+  const code=raw.trim();if(code.length>MAX_CODE||!code.startsWith(PREFIX)||!/^[A-Za-z0-9_-]+$/.test(code.slice(PREFIX.length)))throw Error("Это не код GRIMVEIL.");
   let data;try{data=JSON.parse(read64(code.slice(PREFIX.length)));}catch(e){throw Error("Повреждён код приглашения.");}
   if(!exact(data,["version","scene","type","session","sdp"])||data.version!==VERSION||data.scene!==SCENE||data.type!==expected||!validSession(data.session)||!validSDP(data.sdp))throw Error("Код другого типа или версии арены. Обновите игру на обоих устройствах.");
   if(session!==undefined&&data.session!==session)throw Error("Этот ответ относится к другой комнате.");

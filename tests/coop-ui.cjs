@@ -20,32 +20,32 @@ let client;
 class Lobby{
  constructor(cfg){client=this;this.cfg=cfg;this.role=null;this.ready=false;}
  close(message="Разъединено."){this.role=null;this.ready=false;this.cfg.onReady(false);this.cfg.onStatus(message);}
- async host(){this.cfg.onReady(false);this.role="host";this.cfg.onStatus("Подготовка комнаты…");return "GB1.offer";}
- async accept(value){assert.equal(value,"GB1.answer");this.ready=true;this.cfg.onReady(true);this.cfg.onStatus("Связь установлена · Хост");}
- async join(value){assert.equal(value,"GB1.offer");this.cfg.onReady(false);this.role="guest";this.cfg.onStatus("Подготовка комнаты…");return "GB1.answer";}
+ async host(){this.cfg.onReady(false);this.role="host";this.cfg.onStatus("Подготовка комнаты…");return "GV1.offer";}
+ async accept(value){assert.equal(value,"GV1.answer");this.ready=true;this.cfg.onReady(true);this.cfg.onStatus("Связь установлена · Хост");}
+ async join(value){assert.equal(value,"GV1.offer");this.cfg.onReady(false);this.role="guest";this.cfg.onStatus("Подготовка комнаты…");return "GV1.answer";}
  setInput(x,y){this.move={x,y};}
 }
-let copied="",shared=null,clip="GB1.answer";
+let copied="",shared=null,clip="GV1.answer";
 const win={location:{href:"https://example.test/coop.html",hash:"",pathname:"/coop.html",search:""},history:{replaceState(){}},addEventListener:(event,fn)=>onPage.set(event,fn)};
 vm.runInNewContext(fs.readFileSync(require.resolve("../src/coop-ui.js"),"utf8"),{
  GrimbornCoop:{...T,Lobby},GrimbornCoopArena:A,document,window:win,navigator:{clipboard:{writeText:async v=>{copied=v;},readText:async()=>clip},share:async v=>{shared=v;}},URL,URLSearchParams,setInterval,clearInterval
 });
 const get=id=>elements.get(id);
 (async()=>{
- await get("host").fire("click");assert.equal(get("outgoing").value,"GB1.offer");assert.equal(get("step").hidden,false);
+ await get("host").fire("click");assert.equal(get("outgoing").value,"GV1.offer");assert.equal(get("step").hidden,false);
  assert.equal(get("accept").textContent,"Подключить гостя");
- await get("copy").fire("click");assert.equal(copied,"https://example.test/coop.html#join=GB1.offer");
+ await get("copy").fire("click");assert.equal(copied,"https://example.test/coop.html#join=GV1.offer");
  await get("share").fire("click");assert.equal(shared.url,copied);
- await get("paste").fire("click");assert.equal(get("incoming").value,"GB1.answer");assert.equal(get("accept").disabled,false);
+ await get("paste").fire("click");assert.equal(get("incoming").value,"GV1.answer");assert.equal(get("accept").disabled,false);
  await get("accept").fire("click");assert.equal(get("step").hidden,true);assert.equal(get("right").disabled,false);
  onPage.get("keydown")({code:"KeyD",preventDefault(){}});assert.deepEqual(client.move,{x:1,y:0});
  onPage.get("keyup")({code:"KeyD"});assert.deepEqual(client.move,{x:0,y:0});
  await get("leave").fire("click");assert.equal(get("output").hidden,true);assert.equal(get("right").disabled,true);
- await get("join").fire("click");assert.equal(get("accept").textContent,"Создать ответ");get("incoming").value="https://example.test/coop.html#join=GB1.offer";
- await get("incoming").fire("input");await get("accept").fire("click");assert.equal(get("outgoing").value,"GB1.answer");
+ await get("join").fire("click");assert.equal(get("accept").textContent,"Создать ответ");get("incoming").value="https://example.test/coop.html#join=GV1.offer";
+ await get("incoming").fire("input");await get("accept").fire("click");assert.equal(get("outgoing").value,"GV1.answer");
  assert.equal(get("output").hidden,false);assert.equal(get("leave").disabled,false);
- await get("copy").fire("click");assert.equal(copied,"GB1.answer");assert.match(get("copyInfo").textContent,/Ответ скопирован/);
- await get("share").fire("click");assert.equal(shared.text,"GB1.answer");
+ await get("copy").fire("click");assert.equal(copied,"GV1.answer");assert.match(get("copyInfo").textContent,/Ответ скопирован/);
+ await get("share").fire("click");assert.equal(shared.text,"GV1.answer");
  await get("leave").fire("click");
  await get("practice").fire("click");
  assert.match(get("status").textContent,/Локальная тренировка/);
@@ -60,11 +60,11 @@ const get=id=>elements.get(id);
  await get("leave").fire("click");
  assert.equal(get("right").disabled,true);
  assert.equal(get("goal").textContent,"Убито 0/48");
- win.location.hash="#join=GB1.offer";let stripped=false;win.history.replaceState=()=>{stripped=true;};
+ win.location.hash="#join=GV1.offer";let stripped=false;win.history.replaceState=()=>{stripped=true;};
  vm.runInNewContext(fs.readFileSync(require.resolve("../src/coop-ui.js"),"utf8"),{
  GrimbornCoop:{...T,Lobby},GrimbornCoopArena:A,document,window:win,navigator:{clipboard:{writeText:async()=>{}}},URL,URLSearchParams,setInterval,clearInterval
  });
- assert(stripped);assert.equal(get("incoming").value,"GB1.offer");assert.equal(get("accept").textContent,"Создать ответ");assert(!get("accept").disabled);
+ assert(stripped);assert.equal(get("incoming").value,"GV1.offer");assert.equal(get("accept").textContent,"Создать ответ");assert(!get("accept").disabled);
  await get("leave").fire("click");
  console.log("Coop page DOM double: entry point host/join/answer/copy/ready/direction/cancel + offline local practice/HUD PASS");
 })().catch(err=>{console.error(err);process.exitCode=1;});

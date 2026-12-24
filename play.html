@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.8 · TEST1 QA · HERO EXP</title>
+<title>GRIMVEIL 0.1.0 · MAIN</title>
+<link rel="preload" as="image" href="assets/branding/grimveil-opening.webp">
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -179,8 +180,8 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 .opening-screen{display:block;width:100%;height:100%;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#0b0f18!important;isolation:isolate;color:#f5e1b5!important}
 .opening-screen:active{transform:none}
 .opening-music{position:absolute!important;z-index:5;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));padding:8px 10px!important;min-height:36px;font:600 11px system-ui!important;color:#e5cda4;border:1px solid #8a6c45!important;background:#241e27d9!important;border-radius:8px!important}
-.opening-art,.opening-fog,.opening-embers{position:absolute;inset:0;pointer-events:none}
-.opening-art{background:linear-gradient(180deg,#05081175 0%,transparent 30%,transparent 59%,#06070de9 88%),url("src/lobby-art.svg") center 48% / cover;animation:opening-breathe 13s ease-in-out infinite alternate}
+.opening-art,.opening-fire,.opening-fog,.opening-embers{position:absolute;inset:0;pointer-events:none}
+.opening-art{background:linear-gradient(180deg,#05081175 0%,transparent 30%,transparent 59%,#06070de9 88%),url("assets/branding/grimveil-opening.webp") center 48% / cover;animation:opening-breathe 13s ease-in-out infinite alternate}
 .opening-fog{background:radial-gradient(ellipse at 42% 60%,#a7a5a31c,transparent 58%),radial-gradient(ellipse at 15% 50%,#b4b1b426,transparent 50%);animation:fog-drift 13s ease-in-out infinite alternate}
 .opening-embers i{position:absolute;left:var(--x);bottom:4%;width:3px;height:3px;border-radius:50%;background:#eeb77b;box-shadow:0 0 7px #ff8e4f;animation:ember-rise var(--duration) linear infinite;animation-delay:var(--delay)}
 .opening-top{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;display:grid;place-items:center;gap:7px;letter-spacing:.35em;color:#d4be93}
@@ -346,7 +347,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <link rel="stylesheet" href="src/seal-cinematics.css?v=hero-084">
 <link rel="stylesheet" href="src/mobile-controls.css?v=hero-084">
 <link rel="stylesheet" href="src/herald-shouts.css?v=hero-084">
-<link rel="stylesheet" href="src/visual-refresh.css?v=art015">
+<link rel="stylesheet" href="src/visual-refresh.css?v=grimveil-001">
 </head>
 <body>
 
@@ -382,6 +383,14 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
  <div class="gc-bottom"><div class="gc-caption"><b id="gcCaptionTitle"></b><p id="gcCaptionText" aria-live="polite"></p><div id="gcRoute" class="gc-route"></div></div><div class="gc-progress" aria-hidden="true"><i id="gcProgress"></i></div><button id="gcSkip" onclick="GuardianCinematic.skip()" aria-label="Пропустить катсцену">ПРОПУСТИТЬ ›</button></div>
 </section>
 
+<script data-module="src/game-edition.js">
+// GRIMVEIL branch identity. Only the test branch changes this edition config.
+const GameEdition=Object.freeze({
+ brand:"GRIMVEIL",version:"0.1.0",channel:"MAIN",qa:false,
+ saveKey:"grimveil_main_save_v1",settingsKey:"grimveil_main_settings_v1",controlsKey:"grimveil_main_controls_v1",
+});
+
+</script>
 <script data-module="src/state.js">
 // GRIMBORN | state
 const $=id=>document.getElementById(id);
@@ -430,31 +439,15 @@ return n-Math.floor(n);
 }
 
 let save={
-gold:100000,damage:0,health:0,speed:0,
-kills:0,best:0,awards:[],forest:true,ashlands:true
+gold:GameEdition.qa?100000:0,damage:0,health:0,speed:0,
+kills:0,best:0,awards:[],forest:GameEdition.qa,ashlands:GameEdition.qa
 };
 
 try{
 Object.assign(save,
-JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")||"{}"));
+JSON.parse(localStorage.getItem(GameEdition.saveKey)||"{}"));
 }catch(e){}
-// TEST1-only one-time QA progression reset requested by the tester.
-// Preserve the complete previous QA profile before clearing only run modifiers.
-// The live game and ordinary cb03 data never enter this migration.
-(()=>{
- const key="grimborn_test1_qa_save_v1";
- if(!key.startsWith("grimborn_test1_qa_")||save.qaBaseStatsResetV1===true&&save.qaClockResetV1===true)return;
- try{
-  const previous=localStorage.getItem(key);
-  const backup="grimborn_test1_qa_before_base_stats_reset_v1";
-  if(previous!==null&&localStorage.getItem(backup)===null)localStorage.setItem(backup,previous);
-  // The permanent Clock item doubles the entire simulation, including motion.
-  // Clear it once too; if the prior reset already ran, preserve later ranks.
-  const fresh={...save,...(save.qaBaseStatsResetV1===true?{}:{damage:0,health:0,speed:0,ranger:{},classRanks:{},chapterMastery:{version:1,heroes:{}},heroBuilds:{},equippedRelic:null}),clock:false,qaBaseStatsResetV1:true,qaClockResetV1:true};
-  localStorage.setItem(key,JSON.stringify(fresh));
-  Object.assign(save,fresh);
- }catch(e){ /* If backup/reset cannot be saved, keep existing data intact. */ }
-})();
+// Fresh independent edition: do not import or reset any GRIMBORN progress.
 save.speed=clamp(Math.floor(Number(save.speed)||0),0,10);
 save.ranger=Object.assign({
 damage:0,rate:0,crit:0,revives:0,hp:0,regen:0,speed:0,armor:0,dodge:0,reflect:0
@@ -624,7 +617,7 @@ function applyClassRanks(player){
 }
 
 save.ruinsClears=Number(save.ruinsClears)||0;
-save.forest=true;save.ashlands=true; // TEST1 QA only: all eight maps available
+save.forest=GameEdition.qa||!!save.forest;save.ashlands=GameEdition.qa||!!save.ashlands;
 save.mapChart=!!save.mapChart;save.bestiary=!!save.bestiary;
 save.purse=Math.max(0,Math.min(3,Math.floor(Number(save.purse)||0)));
 save.soulStone=!!save.soulStone;save.midas=!!save.midas;save.clock=!!save.clock;save.morbius=!!save.morbius;
@@ -639,7 +632,7 @@ save.morbiusHero=!!save.morbiusHero;
 
 function store(){
 try{
-localStorage.setItem("grimborn_test1_qa_save_v1",JSON.stringify(save));
+localStorage.setItem(GameEdition.saveKey,JSON.stringify(save));
 }catch(e){}
 }
 
@@ -768,7 +761,7 @@ const CampaignProgress=(()=>{
  const old=save.campaign;
  save.campaign={schema:2,unlocked:bools(old?.unlocked),cleared:bools(old?.cleared),victories:Array.from({length:maps.length},(_,i)=>{const n=Number(old?.victories?.[i]);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;})};
  save.campaign.unlocked[0]=true;
- save.campaign.unlocked.fill(true); // TEST1 only, no campaign rewards/clears granted.
+ if(GameEdition.qa)save.campaign.unlocked.fill(true); // Only GRIMVEIL TEST fixtures; never claim clears.
  if(save.forest)save.campaign.unlocked[1]=true;
  if(save.ashlands)save.campaign.unlocked[2]=true;
  // Old relics and recorded victories prove prior kills; migrate only once,
@@ -7692,11 +7685,11 @@ let openingEntered=false;
 function showOpening(){
  state="lobby";
  panel(`<button class="opening-screen" onclick="enterOpening()" aria-label="Начать игру — открыть главное меню">
- <span class="opening-art"></span><span class="opening-fog"></span><span class="opening-embers">${Array.from({length:16},(_,i)=>`<i style="--x:${(i*53+7)%100}%;--delay:-${(i*1.7)%9}s;--duration:${5+(i%5)}s"></i>`).join("")}</span>
- <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
- <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
+ <span class="opening-art"></span><span class="opening-fire" aria-hidden="true"></span><span class="opening-fog"></span><span class="opening-embers">${Array.from({length:16},(_,i)=>`<i style="--x:${12+(i*7)%14}%;--delay:-${(i*1.7)%9}s;--duration:${5+(i%5)}s"></i>`).join("")}</span>
+ <span class="opening-top"><span class="opening-mark">†</span><small>ЗАВЕСА ТЬМЫ</small></span>
+ <span class="opening-title"><strong>${GameEdition.brand}</strong><small>За завесой начинается тьма</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.8 TEST1 QA · HERO EXP</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>${GameEdition.version} · ${GameEdition.channel}${GameEdition.qa?" QA":""}</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7768,7 +7761,7 @@ function main(showDifficulty=false){
  if(!CampaignProgress.isUnlocked(map))map=0;
  const location=CampaignProgress.maps[map],cleared=CampaignProgress.maps.filter(d=>CampaignProgress.isCleared(d.id)).length;
  panel(`<div class="dashboard-screen">
- <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
+ <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>${GameEdition.brand}</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
  <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
  <button class="full" onclick="openCursedVows()"><b>Клятва: ${CursedVows.selected().name}</b><small>Добровольный договор · цена за силу ›</small></button>
  <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
@@ -7785,9 +7778,8 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>Отдельная экспериментальная сетевая версия · вход по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.8 TEST1 QA · HERO EXP</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>${GameEdition.version} · ${GameEdition.channel}${GameEdition.qa?" QA":""}</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -13545,7 +13537,7 @@ return Object.freeze({get webVisual(){return webBorn>=0&&anim-webBorn<.20?webDir
 <script data-module="src/mobile-controls.js">
 // TEST2 | Mobile layout. Separate from campaign and graphics settings.
 const MobileControls=(()=>{
- const KEY="cb_mobile_controls_v1", ids=["joystick","dash","ultimate","pause"];
+ const KEY=GameEdition.controlsKey, ids=["joystick","dash","ultimate","pause"];
  const names={joystick:"Джойстик",dash:"Рывок",ultimate:"Ульта",pause:"Пауза"};
  const sizes={joystick:[100,80,150],dash:[76,56,104],ultimate:[76,56,104],pause:[48,44,68]};
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -13563,7 +13555,7 @@ const MobileControls=(()=>{
    if(Number.isFinite(v.size))d.controls[id].size=clamp(v.size,sizes[id][1],sizes[id][2]);
   }return d;
  }
- let config;try{config=normalize(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("grimborn_test3_mobile_layout_v1")||"null"));}catch(_){config=defaults();}
+ let config;try{config=normalize(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(_){config=defaults();}
  let draft=null,selected="joystick",drag=null,overlay=null,frame=null,origin=null;
  // Place every target inside a measured safe rectangle. Resolve collisions against
  // a deterministic search grid, with actual CSS-pixel distances on this viewport.
@@ -13805,7 +13797,7 @@ try {
  Object.assign(
   gameSettings,
   JSON.parse(
-   localStorage.getItem("grimborn_test1_qa_settings_v1") || "{}"
+   localStorage.getItem(GameEdition.settingsKey) || "{}"
   )
  );
 } catch(e) {}
@@ -13814,7 +13806,7 @@ resetArtDensity();
 function saveGameSettings() {
  try {
   localStorage.setItem(
-   "grimborn_test1_qa_settings_v1",
+   GameEdition.settingsKey,
    JSON.stringify(gameSettings)
   );
  } catch(e) {}
@@ -13848,7 +13840,7 @@ function changeMusicVolume(value) {
  window.soundtrack?.setVolume(gameSettings.musicVolume);
 }
 
-function worldStyleButtons(){return `<p>Стиль мира (TEST1)</p><div class="row"><button class="${gameSettings.worldStyle!=="painted"?"selected":""}" onclick="changeWorldStyle('depth')">Объёмный</button><button class="${gameSettings.worldStyle==="painted"?"selected":""}" onclick="changeWorldStyle('painted')">Живописный</button></div>`;}
+function worldStyleButtons(){return `<p>Стиль мира</p><div class="row"><button class="${gameSettings.worldStyle!=="painted"?"selected":""}" onclick="changeWorldStyle('depth')">Объёмный</button><button class="${gameSettings.worldStyle==="painted"?"selected":""}" onclick="changeWorldStyle('painted')">Живописный</button></div>`;}
 function changeWorldStyle(style){if(!window.setWorldArtStyle?.(style))return;saveGameSettings();if(state==="pause")pauseTab("settings");else openSettings();}
 function openSettings() {
  panel(`

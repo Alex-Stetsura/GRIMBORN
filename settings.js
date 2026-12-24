@@ -21,7 +21,7 @@ try {
  Object.assign(
   gameSettings,
   JSON.parse(
-   localStorage.getItem("grimborn_test1_qa_settings_v1") || "{}"
+   localStorage.getItem(GameEdition.settingsKey) || "{}"
   )
  );
 } catch(e) {}
@@ -30,7 +30,7 @@ resetArtDensity();
 function saveGameSettings() {
  try {
   localStorage.setItem(
-   "grimborn_test1_qa_settings_v1",
+   GameEdition.settingsKey,
    JSON.stringify(gameSettings)
   );
  } catch(e) {}
@@ -64,7 +64,7 @@ function changeMusicVolume(value) {
  window.soundtrack?.setVolume(gameSettings.musicVolume);
 }
 
-function worldStyleButtons(){return `<p>Стиль мира (TEST1)</p><div class="row"><button class="${gameSettings.worldStyle!=="painted"?"selected":""}" onclick="changeWorldStyle('depth')">Объёмный</button><button class="${gameSettings.worldStyle==="painted"?"selected":""}" onclick="changeWorldStyle('painted')">Живописный</button></div>`;}
+function worldStyleButtons(){return `<p>Стиль мира</p><div class="row"><button class="${gameSettings.worldStyle!=="painted"?"selected":""}" onclick="changeWorldStyle('depth')">Объёмный</button><button class="${gameSettings.worldStyle==="painted"?"selected":""}" onclick="changeWorldStyle('painted')">Живописный</button></div>`;}
 function changeWorldStyle(style){if(!window.setWorldArtStyle?.(style))return;saveGameSettings();if(state==="pause")pauseTab("settings");else openSettings();}
 function openSettings() {
  panel(`
