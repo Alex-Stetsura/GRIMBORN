@@ -198,7 +198,7 @@ GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase==="active"
 function boundEncounterArena(){const e=randomEncounter;if(!encounterActive()||e.mode!=="arena")return;const dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy),r=e.arenaRadius-12;if(n>r){p.x=e.x+dx/n*r;p.y=e.y+dy/n*r;}}
 function encounterSafeZone(){const e=randomEncounter;return encounterActive()&&e.mode==="rest"&&dist(p,e)<45;}
 function updateRandomEncounter(dt){
- if(state!=="play"||morbiusFight)return;
+ if(state!=="play"||morbiusFight||guardianRun.spawned&&!encounterActive())return;
  if(encounterPlan&&time>=encounterPlan.at){const a=Math.atan2(p.dy||0,p.dx||1)+.6;let x=p.x+Math.cos(a)*120,y=p.y+Math.sin(a)*120;placeRandomEncounter(encounterPlan.index,x,y);}
  if(!randomEncounter)return;
  const e=randomEncounter,def=e.def,n=dist(p,e);

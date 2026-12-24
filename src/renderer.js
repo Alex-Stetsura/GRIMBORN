@@ -873,6 +873,7 @@ lights.length=0;
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 VisualPolish.ground();
+const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 WeatherState.draw(time,map,"ground");
 drawFuneralCamp();
 drawRandomEncounter();
@@ -947,6 +948,7 @@ c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
+FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
@@ -1004,6 +1006,7 @@ if(!drawIntroductionHero())actor(W/2,H/2,
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
 
 c.globalAlpha=1;
+FinalArenaVisuals.overlay(finalArena);
 
 if(window.gameSettings?.lighting!==false){
  lighting();

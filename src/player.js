@@ -87,7 +87,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
  screenShake=Math.min(5,1+n*.08);
 }
 
-n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source);
+n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source)*GuardianArena.damageFactor(source?.sourceBoss||source);
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
 n=CursedVows.incoming(HeroBuilds.incoming(n));
 const hpBeforeDamage=Math.max(0,p.hp);
@@ -145,7 +145,9 @@ particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
 }
 
 const webFactor=caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
+const oldX=p.x,oldY=p.y;
 LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
+GuardianArena.constrain(p,oldX,oldY);
 boundEncounterArena();
 // Каменная арена Морбиуса — физическая граница, а не декорация.
 if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}

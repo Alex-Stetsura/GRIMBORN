@@ -180,6 +180,16 @@ if(window.__qaStore instanceof Map){
    this.run(id);p.hp=p.max=2000;p.need=1e8;spawnCD=99999;nextBoss=1800;time=1799.98;
    update(.03);if(guardianRun.enemy){boss=guardianRun.enemy;Object.assign(boss,LocationGeometry.free(map,p.x+100,p.y,24));this.phase(phase);}
   },
+  guardianArenaDemo(id,aura=false){
+   this.run(id);p.hp=p.max=2000;p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=1800;
+   // Actual three recurring bosses, initially outside the finale radius.
+   for(let i=0;i<3;i++){time=180*(i+1);spawn(true);Object.assign(boss,LocationGeometry.free(map,p.x+1000+i*120,p.y-400+i*300,24));}
+   time=1800;spawnFinalGuardian();const a=GuardianArena.snapshot();
+   if(aura){time=a.startedAt+151;GuardianArena.tick();const g=guardianRun.enemy;Object.assign(p,LocationGeometry.free(map,g.x-50,g.y+18,12));}
+   else {for(let i=0;i<16;i++){const x=a.x+Math.cos(i*Math.PI/8)*(a.radius-47),y=a.y+Math.sin(i*Math.PI/8)*(a.radius-47);if(!LocationGeometry.blocked(map,x,y,12)){p.x=x;p.y=y;break;}}}
+   for(let i=0;i<4;i++){spawn();const e=enemies.at(-1),angle=i*Math.PI/2;Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(angle)*95,p.y+Math.sin(angle)*95,11));}
+   toast(aura?"АУРА ХРАНИТЕЛЯ · ПРОВЕРОЧНАЯ СЦЕНА":"ФИНАЛЬНАЯ АРЕНА · ПОПРОБУЙ ВЫЙТИ");
+  },
   guardianVictory(id){
    this.guardian(id,1);p.cool=999;const token=sceneSerial,e=guardianRun.enemy;
    setTimeout(()=>{if(sceneSerial===token&&state==="play"&&e&&!e.dead){hit(e,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},750);

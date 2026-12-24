@@ -15,7 +15,7 @@ const RelicDefinitions=Object.freeze({
 save.relics=Object.fromEntries(Object.keys(RelicDefinitions).map(id=>[id,save.relics?.[id]===true]));
 save.equippedRelic=save.relics[save.equippedRelic]?save.equippedRelic:null;
 let guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};
-function resetGuardians(){guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};}
+function resetGuardians(){GuardianArena.reset();guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};}
 function initializeRunRelic(player){const id=save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0,nightBuffUntil:0,nightRelicReadyAt:0,nightKills:0,nightBursting:false};if(id==="executionHourglass")player.rate*=.95;else if(id==="huntersShard")player.magnet+=12;}
 function equipRelic(id){
  if(state!=="relics"||!(id===null||save.relics[id]===true))return false;
@@ -27,13 +27,13 @@ function openRelics(){
  panel(`<h2>РЕЛИКВИИ ИСПЫТАНИЙ И ХРАНИТЕЛЕЙ</h2><p>Одна реликвия на весь забег. Открываются навсегда после победы над финальным хранителем или завершения соответствующего испытания.</p><button class="full ${!save.equippedRelic?"selected":""}" onclick="equipRelic(null)">БЕЗ РЕЛИКВИИ</button>${Object.entries(RelicDefinitions).map(([id,d])=>`<button class="full ${save.equippedRelic===id?"selected":""}" ${save.relics[id]?`onclick="equipRelic('${id}')"`:"disabled"}><b style="color:${d.color}">${d.symbol} ${d.name}</b><small>${d.description}<br>${save.relics[id]?(save.equippedRelic===id?"ЭКИПИРОВАНО":"ДОСТУПНА"):d.trial?"🔒 Обет · "+ChallengeDefinitions[d.trial].title:"🔒 Победи хранителя · "+d.map}</small></button>`).join("")}<button class="title-start" onclick="main()">В МЕНЮ</button>`);
 }
 function spawnFinalGuardian(){
- if(guardianRun.spawned||morbiusFight||state!=="play")return null;
+ if(guardianRun.spawned||morbiusFight||encounterActive()||sideQuestActive()||state!=="play")return null;
  const profile=GuardianRules.profile(map,level),a=Math.atan2(p.dy||0,p.dx||1)+.75,r=Math.min(175,enemySpawnDistance(a,true));
  const e={x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,type:profile.type,big:true,finalGuardian:true,
   guardianId:profile.id,guardianMap:map,bossKind:"finalGuardian",bossTitle:profile.title,wave:10,phase:1,hp:profile.hp,max:profile.hp,
   speed:profile.speed,damage:profile.contact,dead:false,hit:0,bladeCD:0,attack:2.4,warn:0,attackAnim:0,specialActive:0,specialZones:[],
   specialColor:profile.color,guardianProfile:profile,guardianAttackSerial:0};
- Object.assign(e,LocationGeometry.free(map,e.x,e.y,24));guardianRun.spawned=true;guardianRun.enemy=e;enemies.push(e);boss=e;soundtrack.setMode("boss");
+ Object.assign(e,LocationGeometry.free(map,e.x,e.y,24));guardianRun.spawned=true;guardianRun.enemy=e;enemies.push(e);GuardianArena.begin(e);boss=e;soundtrack.setMode("boss");
  GameEvents.emit("boss:spawn",e);toast("☠ ФИНАЛЬНЫЙ ХРАНИТЕЛЬ · "+profile.title);return e;
 }
 // Detach at the first phase threshold exactly once, including large hits
@@ -45,7 +45,7 @@ function maybeDetachGuardianArm(e){
  const angle=Math.atan2(p.y-e.y,p.x-e.x)+Math.PI/2,profile={kind:"guardianArm",color:"#cf7473",damage:21*diff[level][2],names:["Удар ладонью","Хватка мертвеца","Судорога"]};
  const hp=Math.round(e.max*.18),pos=LocationGeometry.free(map,e.x+Math.cos(angle)*38,e.y+Math.sin(angle)*38,24);
  const arm={...pos,type:12,big:true,miniBoss:true,bossKind:"detachedArm",bossTitle:"ОТОРВАННАЯ РУКА",wave:10,phase:1,hp,max:hp,speed:65,damage:12*diff[level][2],dead:false,hit:0,bladeCD:0,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:profile.color,guardianProfile:profile,guardianAttackSerial:0};
- guardianRun.arm=arm;enemies.push(arm);GameEvents.emit("boss:spawn",arm);GameEvents.emit("guardian:armDetached",{guardian:e,arm});toast("☠ РУКА СТАРОСТЫ ОТОРВАЛАСЬ · МИНИ-БОСС");return arm;
+ guardianRun.arm=arm;GuardianArena.constrain(arm,e.x,e.y,24,enemyFlies(arm));enemies.push(arm);GameEvents.emit("boss:spawn",arm);GameEvents.emit("guardian:armDetached",{guardian:e,arm});toast("☠ РУКА СТАРОСТЫ ОТОРВАЛАСЬ · МИНИ-БОСС");return arm;
 }
 function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
@@ -72,7 +72,7 @@ function completeGuardianVictory(){
 GameEvents.on("enemy:death",e=>{
  if(e===guardianRun.enemy&&e.finalGuardian)guardianRun.mainDefeated=true;
  if(guardianRun.mainDefeated&&!guardianRun.defeated&&(!guardianRun.arm||guardianRun.arm.dead)){
-  guardianRun.defeated=true;
+  guardianRun.defeated=true;GuardianArena.reset();
   const g=guardianRun.enemy,id=g.guardianProfile.relic;
   if(!save.relics[id]){save.relics[id]=true;guardianRun.unlocked=id;store();GameEvents.emit("relic:unlocked",{id,map:g.guardianMap});}
  }
