@@ -5,6 +5,7 @@
 const CampaignCoop=(()=>{
  const A=window.GrimbornCoopNative,VERSION="room-2",LIMIT=300,MAX_FRAME=180000;
  let active=false,role=null,token=null,code="",mode="relay",generation=0,netTimer,session,remoteInput={x:0,y:0,dash:0,ult:0,choice:-1,choiceId:0},remoteAt=0,dashSeq=0,ultSeq=0,lastDash=0,lastUlt=0,choice=-1,choiceId=0,netSeq=0,host=null,guest=null,ownerId="host",selection=null,selectionSerial=0,result=null,chosenHero=0,chosenMap=0,chosenLevel=0,lastFrame=null,previous=null,receivedAt=0,lastFrameSeq=-1,frameSeq=0,frameAt=0,localPrediction=null,localOverlay=false,bootTimer=null,remoteAttack=-1,guestView=null,guestRenderArena=null,prevWeatherSeed=0,weatherSeed=0,netLatency=0,netRate=0,netLast=0,guestPose=null,guestLocalAttack=-1,lastGuestCue=-1;
+ let connecting=false,pendingConnection=null,preferredDirect=false,lastJoinCode="";
  const empty=()=>({shots:[],poisonPools:[],zones:[],dragon:null});
  let contexts={host:empty(),guest:empty()},lastChoiceMenu="";
  const timeline=new CoopStream.Timeline();let pump=null,mailboxSocket=null,mailboxTried=false,lastMailboxSeq=-1,lastInputSeq=-1,predHistory=[],predCorrection={x:0,y:0},lastHudAt=0,lastVisualAttack=-1000,nextVisualAttack=0,ingestedId=-1,lastPauseKey="",lastGuestRenderAt=0,directPath="",directLatency=0;
@@ -255,13 +256,16 @@ const CampaignCoop=(()=>{
   el.textContent="Дуэт · "+(mode==="direct"?"прямая связь":mode==="websocket"?"WebSocket":"сервер HTTP")+" · "+Math.ceil(Math.max(0,mate.hp))+"/"+Math.ceil(mate.max)+" HP · "+Math.round(dist(p,mate))+"/"+LIMIT+(mode!=="direct"?" · "+netLatency+"мс":directLatency?" · "+directLatency+"мс":"")+(mode==="direct"&&directPath?" · "+directPath:"")+(role==="guest"?" · "+netRate.toFixed(1)+"/с":"")+(delay>1400?" · сигнал задержан":mate.hp<=0?" · помощь "+Math.floor((mate.revive||0)/2.5*100)+"%":"");
  }
  async function api(path,body,auth=token){
-  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),path==="campaign"&&active?2000:6000),began=performance.now();
-  try{const r=await fetch("/api/room/"+path,{method:"POST",headers:{"Content-Type":"application/json",...(auth?{Authorization:"Bearer "+auth}:{})},body:JSON.stringify({version:VERSION,...body}),cache:"no-store",signal:ctrl.signal});const d=await r.json();const ms=Math.round(performance.now()-began);netLatency=netLatency?Math.round(netLatency*.7+ms*.3):ms;if(!r.ok)throw Object.assign(Error(d.error||"Ошибка сервера"),{fatal:r.status===401});return d;}finally{clearTimeout(timeout);}
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),path==="campaign"&&active?2000:(path==="join"||path==="create")?10000:6000),began=performance.now();
+  try{const r=await fetch("/api/room/"+path,{method:"POST",headers:{"Content-Type":"application/json",...(auth?{Authorization:"Bearer "+auth}:{})},body:JSON.stringify({version:VERSION,...body}),cache:"no-store",signal:ctrl.signal});const d=await r.json();const ms=Math.round(performance.now()-began);netLatency=netLatency?Math.round(netLatency*.7+ms*.3):ms;if(!r.ok)throw Object.assign(Error(d.error||"Ошибка сервера"),{fatal:r.status===401,status:r.status});return d;}finally{clearTimeout(timeout);}
  }
  function lobbyMessage(s){const el=$("coopStatus");if(el)el.textContent=s;}
  function openLobby(message="Выберите героя и создайте комнату"){
   active=false;state="menu";soundtrack.pause();$("coopLink").textContent="";
-  panel('<h2>GRIMBORN · ДУЭТ</h2><p>Оригинальная кампания · 2 игрока · TEST1</p><p>Тот же движок, автоатаки, оружие, боссы каждые 3 минуты и Хранитель на 30-й минуте.</p><label>Герой <select id="coopHero">'+heroes.map((h,i)=>'<option value="'+i+'">'+esc(h[0])+'</option>').join("")+'</select></label><p><label>Карта <select id="coopMap"><option value="0">Лес проклятых</option><option value="1">Пещера</option></select></label></p><p><label>Сложность <select id="coopDifficulty"><option value="0">Странник</option><option value="1">Воин</option><option value="2">Кошмар</option></select></label></p><p><label><input id="coopDirect" type="checkbox" checked> Прямая связь (Wi-Fi / интернет)</label><small style="display:block;color:#9e9689;font-size:12px">Cloudflare STUN помогает установить связь; сетевой адрес увидит только сервис подключения и напарник. Если не получится, включится WebSocket или резервный HTTP.</small></p><button class="full start" onclick="CampaignCoop.connect(&quot;host&quot;)">СОЗДАТЬ КОМНАТУ</button><input id="coopCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Код из 6 символов"><button class="full" onclick="CampaignCoop.connect(&quot;guest&quot;)">ВОЙТИ ПО КОДУ</button><p id="coopStatus">'+esc(message)+'</p><p><a href="/coop-native.html">Прежняя тестовая арена</a></p>');
+  panel('<h2>GRIMBORN · ДУЭТ</h2><p>Оригинальная кампания · 2 игрока · TEST1</p><p>Тот же движок, автоатаки, оружие, боссы каждые 3 минуты и Хранитель на 30-й минуте.</p><label>Герой <select id="coopHero">'+heroes.map((h,i)=>'<option value="'+i+'">'+esc(h[0])+'</option>').join("")+'</select></label><p><label>Карта <select id="coopMap"><option value="0">Лес проклятых</option><option value="1">Пещера</option></select></label></p><p><label>Сложность <select id="coopDifficulty"><option value="0">Странник</option><option value="1">Воин</option><option value="2">Кошмар</option></select></label></p><p><label><input id="coopDirect" type="checkbox"> Прямая связь (Wi-Fi / интернет) · эксперимент</label><small style="display:block;color:#9e9689;font-size:12px">По умолчанию быстрый WebSocket. Экспериментальная прямая связь через STUN требует согласия обоих игроков; при неудаче вернётся WebSocket.</small></p><button id="coopCreate" class="full start" onclick="CampaignCoop.connect(&quot;host&quot;)">СОЗДАТЬ КОМНАТУ</button><input id="coopCode" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Код из 6 символов"><button id="coopJoin" class="full" onclick="CampaignCoop.connect(&quot;guest&quot;)">ВОЙТИ ПО КОДУ</button><p id="coopStatus">'+esc(message)+'</p><p><a href="/coop-native.html">Прежняя тестовая арена</a></p>');
+  $("coopHero").value=String(chosenHero);$("coopMap").value=String(chosenMap);$("coopDifficulty").value=String(chosenLevel);$("coopDirect").checked=preferredDirect;$("coopCode").value=lastJoinCode;
+  $("coopCode").addEventListener?.("input",e=>{e.target.value=normalizeCode(e.target.value).slice(0,6);});
+
  }
  function waiting(d){if(active)return;panel('<h2>КОД КОМНАТЫ</h2><p class="coop-roomcode">'+esc(d.code)+'</p><p id="coopStatus">'+(d.status==="waiting"?"Ожидаем второго игрока…":d.transport==="negotiating"?"Проверяем прямую связь"+(d.deadlineInMs?" · "+Math.ceil(d.deadlineInMs/1000)+" с":"")+"…":"Подключаем игроков…")+'</p><button class="full" onclick="CampaignCoop.leave()">ОТМЕНА</button>');}
  function onRoom(d){
@@ -301,15 +305,21 @@ const CampaignCoop=(()=>{
    }catch{}
   }
  }
+ const normalizeCode=value=>String(value||"").toUpperCase().replace(/[АВЕКМНОРСТУХ]/g,c=>({"А":"A","В":"B","Е":"E","К":"K","М":"M","Н":"H","О":"O","Р":"P","С":"C","Т":"T","У":"Y","Х":"X"}[c])).replace(/[\s-]+/g,"");
+ function connectionToken(){return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");}
+ function lockLobby(value){for(const id of ["coopCreate","coopJoin","coopHero","coopMap","coopDifficulty","coopDirect","coopCode"]){const el=$(id);if(el)el.disabled=value;}}
  async function connect(which){
-  if(token)return;chosenHero=Number($("coopHero").value);chosenMap=Number($("coopMap").value);chosenLevel=Number($("coopDifficulty").value);const joinCode=$("coopCode").value.trim().toUpperCase();
+  if(token||connecting)return;chosenHero=Number($("coopHero").value);chosenMap=Number($("coopMap").value);chosenLevel=Number($("coopDifficulty").value);const joinCode=normalizeCode($("coopCode").value);lastJoinCode=joinCode;preferredDirect=$("coopDirect").checked;
   if(which==="guest"&&!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/.test(joinCode)){lobbyMessage("Введите код из 6 символов.");return;}
-  lobbyMessage("Подключаемся…");const gen=++generation;
-  try{const capable=!!window.GrimbornCoopRTC?.supported()&&$("coopDirect").checked;const d=await api(which==="host"?"create":"join",which==="host"?{map:chosenMap,hero:chosenHero,difficulty:chosenLevel,rtc:capable,campaign:true,stun:capable}:{code:joinCode,hero:chosenHero,rtc:capable,campaign:true,stun:capable},null);
-   if(gen!==generation)return;if(!d.campaign)throw Error("Несовместимая версия сервера");token=d.token;code=d.code;role=which;waiting(d);
+  connecting=true;lockLobby(true);lobbyMessage("Подключаемся…");const gen=++generation;
+  try{const capable=!!window.GrimbornCoopRTC?.supported()&&preferredDirect;const payload=which==="host"?{map:chosenMap,hero:chosenHero,difficulty:chosenLevel,rtc:capable,campaign:true,stun:capable}:{code:joinCode,hero:chosenHero,rtc:capable,campaign:true,stun:capable};
+   const key=which+JSON.stringify(payload);if(!pendingConnection||pendingConnection.key!==key||Date.now()-pendingConnection.at>80000)pendingConnection={key,token:connectionToken(),at:Date.now()};
+   let d;for(let attempt=0;attempt<2;attempt++){try{d=await api(which==="host"?"create":"join",{...payload,requestToken:pendingConnection.token},null);break;}catch(err){if(err.status||attempt||gen!==generation)throw err;lobbyMessage("Восстанавливаем подключение…");}}
+   if(gen!==generation)return;if(!d?.campaign)throw Error("Несовместимая версия сервера");token=d.token;pendingConnection=null;code=d.code;role=which;waiting(d);
    if(d.transport==="negotiating"&&capable){session=new CampaignRTC({role,token,api,stun:true,campaignFallback:true,gatherMs:6500,input:()=>({x:0,y:0,dash:false,upgrade:-1}),onState:onRoom,onMode:(m,v)=>{mode=m;onRoom(v);if(m==="relay"){session=null;lastInputSeq=lastMailboxSeq=-1;directLatency=0;directPath="";poll(gen);}},onError:e=>leave(e)});await session.start(d);}
    else{mode="relay";onRoom(d);poll(gen);}
-  }catch(e){if(gen===generation){token=null;openLobby(e.message||"Не удалось войти");}}
+  }catch(e){if(gen===generation){if(e.status)pendingConnection=null;if(token){leave(e.message||"Не удалось войти");}else openLobby(e.name==="AbortError"?"Сервер не ответил. Нажмите вход ещё раз с тем же кодом.":e.message||"Не удалось войти");}}
+  finally{if(gen===generation){connecting=false;lockLobby(false);}}
  }
  function relayBody(){return {seq:++netSeq,input:role==="guest"?localInput():null,frame:active&&role==="host"?CoopStream.pack(snapshot()):null,after:role==="guest"?lastMailboxSeq:-1};}
  function acceptRelay(d){
@@ -339,7 +349,7 @@ const CampaignCoop=(()=>{
   if(gen===generation&&token)netTimer=setTimeout(()=>poll(gen),active?0:300);
  }
  function leave(message="Вы вышли из комнаты"){
-  const old=token;token=null;++generation;clearTimeout(netTimer);pump?.stop();pump=null;mailboxSocket?.close();mailboxSocket=null;mailboxTried=false;clearTimeout(bootTimer);bootTimer=null;session?.close();session=null;
+  const old=token;token=null;connecting=false;pendingConnection=null;lastJoinCode="";++generation;clearTimeout(netTimer);pump?.stop();pump=null;mailboxSocket?.close();mailboxSocket=null;mailboxTried=false;clearTimeout(bootTimer);bootTimer=null;session?.close();session=null;
   active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;timeline.reset();lastMailboxSeq=lastInputSeq=-1;predHistory=[];predCorrection={x:0,y:0};lastHudAt=lastVisualAttack=nextVisualAttack=0;ingestedId=-1;netRate=netLast=netLatency=0;lastGuestCue=-1;lastGuestRenderAt=0;directPath="";directLatency=0;lastPauseKey=lastChoiceMenu="";release();
   if(old)api("leave",{},old).catch(()=>{});openLobby(message);
  }

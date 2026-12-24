@@ -51,7 +51,7 @@ function validSdp(sdp,type,allowStun=false){
   return v4||v6||/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.local\.?$/.test(ip);
  });
 }
-const expire=r=>Math.min(r.created+(r.campaign?3900000:LIFE),r.guest?Math.min(r.host.seen,r.guest.seen)+ACTIVE:r.created+WAIT);
+const expire=r=>Math.min(r.created+(r.campaign?3900000:LIFE),r.guest?Math.min(r.host.seen,r.guest.seen)+(r.campaign?90000:ACTIVE):r.created+WAIT);
 function advance(r,now){
  if(transport(r)!=="relay"||!r.guest||now<r.startAt||["won","lost"].includes(r.world.phase))return;
  const quantum=1000/A.TICK_HZ,elapsed=Math.max(0,now-r.tickAt),steps=Math.min(6,Math.floor(elapsed/quantum));
@@ -104,26 +104,43 @@ async function route(req,env){
  if(!String(req.headers.get("content-type")||"").startsWith("application/json"))return fail(415,"Требуется JSON.");
  const origin=req.headers.get("origin");if(origin&&origin!==url.origin)return fail(403,"Недопустимый источник.");
  if(!db)return fail(503,"Хранилище комнат недоступно.");
- const b=await body(req,p==="/api/room/signal"?MAX_SDP+4096:p==="/api/room/campaign"?240000:512);
+ let b=await body(req,p==="/api/room/signal"?MAX_SDP+4096:p==="/api/room/campaign"?240000:512);
  if(p==="/api/room/create"||p==="/api/room/join"){
+  // A mobile fetch can time out after the database has committed its room.
+  // New campaign clients send a random, 192-bit session credential so an
+  // identical retry can recover the same role without occupying a second slot.
+  let requestToken=null;
+  if(b&&Object.hasOwn(b,"requestToken")){
+   if(b.campaign!==true||typeof b.requestToken!=="string"||! /^[A-Za-z0-9_-]{32}$/.test(b.requestToken))return fail(400,"Некорректный запрос подключения.");
+   requestToken=b.requestToken;const {requestToken:_,...rest}=b;b=rest;
+  }
   if(!await limit(db,now))return fail(429,"Слишком много попыток. Попробуйте через минуту.");
   await cleanup(db,now);
   if(p.endsWith("/create")){
    if(!(exact(b,["version","map","hero","difficulty"])||exact(b,["version","map","hero","difficulty","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","map","hero","difficulty","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true||exact(b,["version","map","hero","difficulty","rtc","campaign","stun"])&&typeof b.rtc==="boolean"&&b.campaign===true&&typeof b.stun==="boolean")||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
-   const t=token(),h=await hash(t);
+   const t=requestToken||token(),h=await hash(t);
+   if(requestToken){const prior=await byToken(db,h,now);if(prior){
+    const old=JSON.parse(prior.data);if(prior.host_token!==h||!old.campaign||old.world.host.hero!==b.hero||old.world.map!==b.map||old.world.difficulty!==b.difficulty)return fail(409,"Повторите вход с новой комнатой.");
+    return response(201,{token:t,role:"host",...state(old,now)});
+   }}
    for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,campaign:b.campaign===true,stun:b.campaign===true&&b.stun===true&&b.rtc===true,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty),rtc:b.rtc?{mode:"negotiating",deadline:null,offer:null,answer:null,hostReady:false,guestReady:false}:{mode:"relay"}};
     const result=await db.prepare("INSERT OR IGNORE INTO native_rooms(code,host_token,guest_token,rev,expires_at,data) SELECT ?,?,NULL,0,?,? WHERE (SELECT COUNT(*) FROM native_rooms)< ?").bind(code,h,expire(r),JSON.stringify(r),MAX_ROOMS).run();
     if(result.meta.changes===1)return response(201,{token:t,role:"host",...state(r,now)});
+    if(requestToken){const prior=await byToken(db,h,now);if(prior&&prior.host_token===h){const old=JSON.parse(prior.data);if(old.campaign&&old.world.host.hero===b.hero&&old.world.map===b.map&&old.world.difficulty===b.difficulty)return response(201,{token:t,role:"host",...state(old,now)});}}
+
    }
    return fail(503,"Все комнаты заняты. Попробуйте позже.");
   }
   if(!(exact(b,["version","code","hero"])||exact(b,["version","code","hero","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","code","hero","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true||exact(b,["version","code","hero","rtc","campaign","stun"])&&typeof b.rtc==="boolean"&&b.campaign===true&&typeof b.stun==="boolean")||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
-  const t=token(),h=await hash(t);
+  const t=requestToken||token(),h=await hash(t);
+  if(requestToken){const prior=await byToken(db,h,now);if(prior&&prior.code!==b.code)return fail(409,"Этот запрос относится к другой комнате.");}
   for(let tries=0;tries<5;tries++){
    const row=await db.prepare("SELECT * FROM native_rooms WHERE code=? AND expires_at>?").bind(b.code,now).first();
    if(!row)return fail(404,"Комната не найдена или закрыта.");
-   if(row.guest_token)return fail(409,"В комнате уже два игрока.");
-   const r=JSON.parse(row.data);if(!!r.campaign!==!!b.campaign)return fail(409,"Комната другого режима.");r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;
+   const r=JSON.parse(row.data);if(!!r.campaign!==!!b.campaign)return fail(409,requestToken?"Комната другого режима. Откройте одну и ту же ссылку «Дуэт».":"Комната другого режима.");
+   if(requestToken&&row.guest_token===h&&row.host_token!==h&&r.world.guest.hero===b.hero)return response(200,{token:t,role:"guest",...state(r,now)});
+   if(row.guest_token||row.host_token===h)return fail(409,requestToken?"В комнате уже два игрока. Попросите ведущего создать новую комнату.":"В комнате уже два игрока.");
+   r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;
    if(transport(r)==="negotiating"&&b.rtc&&(!r.campaign||!!r.stun===!!b.stun)){r.rtc.deadline=now+(r.campaign?20000:NEGOTIATE);r.startAt=null;r.tickAt=now;}
    else{r.rtc={mode:"relay"};r.startAt=now+START;r.tickAt=r.startAt;}
    if(await update(db,row,r,h))return response(200,{token:t,role:"guest",...state(r,now)});
