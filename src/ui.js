@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.0 TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.1 TEST2</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -124,6 +124,7 @@ function main(showDifficulty=false){
  panel(`<div class="dashboard-screen">
  <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
  <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
+ <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
  <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
  <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
@@ -137,7 +138,7 @@ function main(showDifficulty=false){
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.0 TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.1 TEST2</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -155,7 +156,7 @@ function heroSelect(){
  lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
  const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Заклинатель, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
 
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p><button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[

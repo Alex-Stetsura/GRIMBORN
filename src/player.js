@@ -54,7 +54,7 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
 applyClassRanks(p);
-initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);
+initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();
 soulCache=save.pendingSoul&&!chosenChallenge?{x:save.pendingSoul.x,y:save.pendingSoul.y,gold:save.pendingSoul.gold}:null;
@@ -87,6 +87,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=near
 
 n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source);
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
+n=HeroBuilds.incoming(n);
 const hpBeforeDamage=Math.max(0,p.hp);
 if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
 p.hp-=n*(1-p.armor);

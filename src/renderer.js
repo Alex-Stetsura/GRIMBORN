@@ -1021,7 +1021,7 @@ VisualPolish.spark(f,x,y);
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();
+WeaponVisuals.draw();HeroBuilds.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.

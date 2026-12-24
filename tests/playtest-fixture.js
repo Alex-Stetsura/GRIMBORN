@@ -66,6 +66,7 @@ if(window.__qaStore instanceof Map){
    if(challenge==="forge")evolveRunWeapon("ice");
    if(challenge==="brink")for(let i=0;i<12;i++){time+=.1;challengeUpdate();}
    time=1800;nextBoss=1800;spawnFinalGuardian();if(guardianRun.enemy){hit(guardianRun.enemy,1e9,"normal");if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9,"normal");completeGuardianVictory();}},
+  buildDemo(id){this.run(id);main();openHeroBuilds();},
   progression(id){sceneSerial++;hero=id;main();characterProgression();},
   dashDemo(id){this.run(id);spawnCD=99999;nextBoss=99999;const token=sceneSerial;keys.KeyD=true;p.dx=1;p.dy=0;dash();setTimeout(()=>{if(sceneSerial===token)release();},380);},
   ghostPhase(id){
