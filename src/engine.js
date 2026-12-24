@@ -3,6 +3,8 @@ function update(dt){
 if(state!=="play")return;
 
 time+=dt;
+window.DeathReview?.sample();
+if(window.__qaStore instanceof Map)window.GrimbornQA?.tickDeathDemo?.();
 if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
 if(level===2&&time>=1500&&!portal&&!portalMode&&!guardianRun.spawned){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
 const currentMinute=Math.floor(time/60);

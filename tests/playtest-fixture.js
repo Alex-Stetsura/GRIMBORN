@@ -1,11 +1,11 @@
 // Dev-only fixture. Refuse to run if the separate in-memory store was not injected.
 if(window.__qaStore instanceof Map){
- let sceneSerial=0,sceneArea=0,sceneLevel=0;
+ let sceneSerial=0,sceneArea=0,sceneLevel=0,deathScene=null;
  // QA only; the parent has already substituted in-memory localStorage.
  save.forest=true;save.ashlands=true;
  if(save.campaign)save.campaign.unlocked.fill(true);
  window.GrimbornQA=Object.freeze({
-  run(id){sceneSerial++;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
+  run(id){sceneSerial++;deathScene=null;if(id>=4&&id<=6)save.challengeHeroes[id]=true;hero=id;map=sceneArea;level=sceneLevel;main();start();},
   scene(id,area,difficulty){sceneArea=Math.max(0,Math.min(7,area|0));sceneLevel=Math.max(0,Math.min(2,difficulty|0));this.run(id);},
   eliteDemo(id,index,area,difficulty){
    this.scene(id,area,difficulty);spawnCD=99999;nextBoss=99999;p.need=1e8;
@@ -56,6 +56,28 @@ if(window.__qaStore instanceof Map){
     hit(e,24+i*12,["melee","ice","lightning","dragon"][i]);hit(e,180,["melee","ice","lightning","dragon"][i]);p.inv=0;takeDamage(8+i*2,e);p.dash=0;dash();}
    time=300;spawn(true);const e=boss;time=342;hit(e,1e9,"melee");p.inv=0;takeDamage(1e9,{sourceType:3,sourceTitle:"QA · проверочный удар",sourceBig:true,kind:"boss-special"});
    if(state==="play")finish(false);showRunAnalytics("damage");},
+  // Actual hostile projectiles, real contact collision and a native boss warning
+  // produce the timeline through update(), not by injecting analytics records.
+  deathDemo(id){
+   this.scene(id,0,0);p.hp=38;p.max=100;p.armor=.2;p.regen=0;p.cool=1e8;p.need=1e8;p.inv=0;p.dodge=0;p.rangerDodge=0;p.rangerReflect=0;p.rangerRevives=0;p.wardRank=0;p.wardCD=0;p.boneWard=0;p.relic=null;p.leech=0;p.burst=0;
+   p.curseIncoming=1;p.runRegenRank=0;spawnCD=99999;nextBoss=99999;enemies=[];clearEnemyShots();
+   deathScene={serial:sceneSerial,step:0,mob:null};toast("QA · ПОСЛЕДНИЕ 10 СЕКУНД · бой проверочного героя");
+  },
+  tickDeathDemo(){
+   const q=deathScene;if(!q||q.serial!==sceneSerial||state!=="play")return;
+   const fire=(damage)=>{addEnemyShot({x:p.x-74,y:p.y,vx:110,vy:0,life:2,damage,sourceType:5,sourceX:p.x-74,sourceY:p.y,kind:"ranged"});};
+   if(q.step===0&&time>=1.0){fire(18);q.step++;}
+   if(q.step===1&&time>=3.3){
+    spawn();const e=enemies.at(-1);Object.assign(e,{x:p.x+10,y:p.y,type:0,big:false,speed:0,damage:14,hp:500,max:500,ghostPhaseCD:999,pursuitCD:999});q.mob=e;q.step++;
+   }
+   if(q.step===2&&time>=3.6){if(q.mob)q.mob.dead=true;q.step++;}
+   if(q.step===3&&time>=5.1){p.wardRank=1;p.wardCD=0;fire(16);q.step++;}
+   if(q.step===4&&time>=6.8){p.dx=1;p.dy=0;p.dash=0;dash();q.step++;}
+   if(q.step===5&&time>=9.0){
+    spawn(true);const e=enemies.at(-1);Object.assign(e,{x:p.x-60,y:p.y,type:0,big:true,speed:0,damage:0,hp:5000,max:5000,attack:999,bossKind:"martyr"});initRecurringBoss(e,1);beginRecurringWarning(e);q.step++;
+   }
+   if(q.step===6&&time>=12.5){deathScene=null;}
+  },
   trialJudge(id){this.scene(id,sceneArea,2);save.challengeUnlocked=false;initializeChallenge(p);p.need=1e8;p.cool=999;spawnCD=99999;nextBoss=99999;const q=challengeDiscovery;Object.assign(p,LocationGeometry.free(map,q.x-40,q.y,12));challengeUpdate();toast("СУДЬЯ ОБЕТОВ · проверочная сцена");},
   trialUnlock(id){this.trialJudge(id);const e=challengeDiscovery.enemy;if(e)hit(e,1e9,"normal");main();openChallenges();},
   trialPreview(id,challenge){this.run(id);save.challengeUnlocked=true;main();openChallenges();trialBegin(challenge,false);p.need=1e8;spawnCD=99999;nextBoss=99999;if(challenge==="dash")p.challenge.dashes=99;

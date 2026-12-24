@@ -105,7 +105,7 @@ GameEvents.on("player:dash",()=>{
 });
 function relicLethalSave(){
  const r=p.relic;if(challengeNoHeal()||p.hp>0||r?.id!=="ancientHeart"||r.used)return false;
- r.used=true;p.max=Math.max(1,p.max*.85);p.hp=Math.max(1,p.max*.28);p.inv=Math.max(p.inv||0,2);
+ r.used=true;p.max=Math.max(1,p.max*.85);p.hp=Math.max(1,p.max*.28);p.inv=Math.max(p.inv||0,2);window.DeathReview?.revive("Сердце древа");
  GameEvents.emit("relic:activation",{id:r.id,x:p.x,y:p.y});particle(p.x,p.y,"#80d599",24);toast("СЕРДЦЕ ДРЕВА · ЖИЗНЬ СПАСЕНА");return true;
 }
 function relicAreaDamage(radius,amount,kind){for(const e of enemies.slice())if(!e.dead&&!ghostPhased(e)&&dist(p,e)<=radius)hit(e,amount,kind,{analyticsKind:"relic:"+p.relic?.id});}

@@ -53,7 +53,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.9 TEST1 QA · EXP</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.6.10 TEST1 QA · EXP</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -142,7 +142,7 @@ function main(showDifficulty=false){
  </div>
  <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>TEST1 · оригинальный движок · онлайн по коду</small><i>›</i></a>
  <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.9 TEST1 QA · EXP</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.6.10 TEST1 QA · EXP</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -583,6 +583,8 @@ function victory(){return completeGuardianVictory();}
 function finish(win){
 if(window.CampaignCoop?.active){CampaignCoop.finish(win);return;}
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish()))return;
+const deathOutcome=win?"win":p.hp<=0?"dead":"exit";
+const deathReport=window.DeathReview?.finish(deathOutcome);
 const trialReward=settleChallenge(win);
 const vowRecord=CursedVows.settle(win);
 cancelEncounterOnFinish();
@@ -611,7 +613,7 @@ const report=RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level
 const reportPlayer=report?.players.find(r=>r.ownerId==="solo");
 
 const summaryHtml=`
-<h2>${win?"ПОБЕДА":"ТЫ ПАЛ"}</h2>
+<h2>${win?"ПОБЕДА":deathOutcome==="dead"?"ТЫ ПАЛ":"ЗАБЕГ ЗАВЕРШЁН"}</h2>
 <p>
 Воскрешения: ${hero===2?p.rangerReviveUsed+"/"+p.rangerRevives:"—"}<br>
 Время: ${clock(time)}<br>
@@ -619,6 +621,7 @@ const summaryHtml=`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
+${deathReport?'<button class="full death-open" onclick="showDeathReview()">☠ РАЗБОР СМЕРТИ · ПОСЛЕДНИЕ 10 СЕКУНД</button>':""}
 ${activeVowCard()}
 ${vowRecord?'<p class="gold">✦ КЛЯТВА ЗАПИСАНА В ЛЕТОПИСЬ · НОВЫЙ РЕКОРД</p>':""}
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}

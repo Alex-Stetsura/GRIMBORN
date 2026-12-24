@@ -227,7 +227,7 @@ function updateWeaponZones(dt){
 }
 function interceptBoneShot(b){
  if(b.life<=0||p.boneWard<=0||p.boneCharges<=0||Math.hypot(b.x-p.x,b.y-p.y)>p.boneRadius)return false;
- p.boneCharges--;b.life=0;
+ window.DeathReview?.defended("boneShield",b,b.damage);p.boneCharges--;b.life=0;
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"boneShield"});
  const evo=isWeaponEvolved("boneShield");
  if(evo)GameEvents.emit("analytics:synergy-used",{id:"boneShield",ownerId:"solo",hero});

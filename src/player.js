@@ -82,12 +82,12 @@ if(options.cinematic)beginRunIntroduction();
 function takeDamage(n,source=null){
 if(p.inv>0||encounterSafeZone()||window.CampaignCoop?.active&&p.hp<=0)return;
 if(p.wardRank>0&&p.wardCD<=0){
- p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
+ window.DeathReview?.defended("dawnWard",source,n);p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
 }
-if(nightRelicGuard())return;
-if(hero===2&&p.rangerDodge>0&&Math.random()<p.rangerDodge){particle(p.x,p.y,"#a8e8d0",10);toast("УКЛОНЕНИЕ");p.inv=.18;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dodge"});return;}
-if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){const target=nearest();if(target)hit(target,n*.8,"melee",{analyticsKind:"rangerReflect"});particle(p.x,p.y,"#d8e6c2",12);toast("ОТРАЖЕНИЕ");p.inv=.35;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"reflect"});return;}
+if(nightRelicGuard()){window.DeathReview?.defended("silentBell",source,n);return;}
+if(hero===2&&p.rangerDodge>0&&Math.random()<p.rangerDodge){window.DeathReview?.defended("dodge",source,n);particle(p.x,p.y,"#a8e8d0",10);toast("УКЛОНЕНИЕ");p.inv=.18;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dodge"});return;}
+if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){window.DeathReview?.defended("reflect",source,n);const target=nearest();if(target)hit(target,n*.8,"melee",{analyticsKind:"rangerReflect"});particle(p.x,p.y,"#d8e6c2",12);toast("ОТРАЖЕНИЕ");p.inv=.35;GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"reflect"});return;}
 
  if(window.gameSettings?.shake!==false){
  screenShake=Math.min(5,1+n*.08);
@@ -107,6 +107,7 @@ const kind=source?.kind||enemy?.attackKind||(enemy?.big?"boss":"contact");
 const big=!!(source?.sourceBig??enemy?.big);
 const sourceX=source?.sourceX??source?.x??p.x,sourceY=source?.sourceY??source?.y??p.y;
 GameEvents.emit("player:hurt",{ownerId:"solo",hero,sourceType,sourceTitle:source?.sourceTitle||enemy?.bossTitle,kind,big,enemy,sourceX,sourceY,x:p.x,y:p.y,damage:n*(1-p.armor),appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),hpAfter:Math.max(0,p.hp),maxHp:p.max});
+window.DeathReview?.damage({source,kind,hpBefore:hpBeforeDamage,hpAfter:Math.max(0,p.hp),damage:n*(1-p.armor),appliedDamage:Math.max(0,hpBeforeDamage-Math.max(0,p.hp)),armorAbsorbed:n*p.armor});
 if(sourceType>=0)GameEvents.emit("enemy:impact",{type:sourceType,x:sourceX,y:sourceY,tx:p.x,ty:p.y,kind,big});
 particle(p.x,p.y,"#bc304b",12);
 relicLethalSave();
