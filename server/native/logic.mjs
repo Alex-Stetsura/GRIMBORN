@@ -89,6 +89,7 @@ async function byToken(db,h,now){return await db.prepare("SELECT * FROM native_r
 async function update(db,row,r,guestHash=row.guest_token){return (await db.prepare("UPDATE native_rooms SET data=?, guest_token=?, expires_at=?, rev=rev+1 WHERE code=? AND rev=?").bind(JSON.stringify(r),guestHash,expire(r),row.code,row.rev).run()).meta.changes===1;}
 async function route(req,env){
  const url=new URL(req.url),p=url.pathname,now=Date.now(),db=env.DB;
+ if(p==="/api/room/campaign-ws")return routeCampaignSocket(req,env,url);
  if(p==="/api/room/health"&&req.method==="GET"){
   if(!db)return fail(503,"Хранилище комнат недоступно.");
   await db.prepare("SELECT 1 AS ok FROM native_rate_window LIMIT 1").first();
@@ -97,7 +98,7 @@ async function route(req,env){
  if(!p.startsWith("/api/")){
   if(!["GET","HEAD"].includes(req.method))return fail(405,"Метод не поддерживается.");
   const asset=ASSETS[p==="/"?"/campaign.html":p];if(!asset)return fail(404,"Страница не найдена.");
-  return new Response(req.method==="HEAD"?null:asset[1],{headers:{"content-type":asset[0],"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":(p==="/"||p==="/campaign.html")?"default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'":"default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'"}});
+  return new Response(req.method==="HEAD"?null:asset[1],{headers:{"content-type":asset[0],"cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":(p==="/"||p==="/campaign.html"||p==="/index.html"||p==="/tests/playtest.html")?"default-src 'self'; connect-src 'self' wss://"+url.host+"; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' blob: data:; frame-ancestors 'none'":"default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'"}});
  }
  if(req.method!=="POST")return fail(405,"Метод не поддерживается.");
  if(!String(req.headers.get("content-type")||"").startsWith("application/json"))return fail(415,"Требуется JSON.");

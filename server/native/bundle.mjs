@@ -9,10 +9,11 @@ if(!src.includes(opener)||!src.trimEnd().endsWith('});'))throw Error('native eng
 const engine='const A=(function(G){'+src.split(opener)[1].trimEnd().slice(0,-3)+'})(LocationGeometry);\n';
 const specs=['coop-native.html','src/coop-native.css','src/coop-native-ui.js','src/coop-native-rtc.js','src/coop-native-engine.js','src/coop-native-render-globals.js','src/events.js','src/location-geometry.js','src/location-visuals.js','src/map-enemy-visuals.js','src/guardian-visuals.js','src/weather.js','src/visual-polish.js','src/light-atlas.js','src/renderer.js','graphics.js','terrain.js','src/coop-native-visuals.js'];
 for(const name of fs.readdirSync(path.join(srcRoot,"src")))if(/\.(js|css|svg)$/.test(name)&&!specs.includes("src/"+name))specs.push("src/"+name);
-for(const name of ["campaign.html","settings.js"])if(!specs.includes(name))specs.push(name);
+for(const name of ["campaign.html","settings.js","index.html","tests/playtest.html","tests/playtest-fixture.js"])if(!specs.includes(name))specs.push(name);
 const mime=f=>f.endsWith(".svg")?"image/svg+xml":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".css")?"text/css; charset=utf-8":"text/javascript; charset=utf-8";
 const assets=Object.fromEntries(specs.map(f=>['/'+f,[mime(f),fs.readFileSync(path.join(srcRoot,f),'utf8')]]));
+const ws=fs.readFileSync(new URL('./campaign-websocket.mjs',import.meta.url),'utf8');
 const logic=fs.readFileSync(new URL('./logic.mjs',import.meta.url),'utf8');
 const stream=fs.readFileSync(path.join(srcRoot,'src/coop-stream.js'),'utf8');
-fs.writeFileSync(out,geo+'\n'+engine+'\n'+stream+'\n'+'const ASSETS='+JSON.stringify(assets)+';\n'+logic);
+fs.writeFileSync(out,geo+'\n'+engine+'\n'+stream+'\n'+'const ASSETS='+JSON.stringify(assets)+';\n'+ws+'\n'+logic);
 console.log('Native room worker',out,fs.statSync(out).size,'bytes');
