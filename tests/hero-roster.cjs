@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"..");
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
-const qaKey="grimborn_test1_qa_save_v1",seed={qaBaseStatsResetV1:true,gold:4567,customField:123,challengeHeroes:{4:true,5:false,6:true,10:true,14:"true",99:true},morbiusHero:true,classRanks:{berserker:{damage:3},cursedKnight:{hp:2},witch:{damage:4},ashas:{rate:2},leinad:{dash:2},chapaevsk:{rate:1}},chapterMastery:{version:1,heroes:{4:{1:{damage:2}},7:{2:{health:3}}}},heroBuilds:{},awards:[1],trialSeals:{forgeSeal:true}};
+const qaKey="grimborn_test1_qa_save_v1",seed={qaBaseStatsResetV1:true,qaClockResetV1:true,gold:4567,customField:123,challengeHeroes:{4:true,5:false,6:true,10:true,14:"true",99:true},morbiusHero:true,classRanks:{berserker:{damage:3},cursedKnight:{hp:2},witch:{damage:4},ashas:{rate:2},leinad:{dash:2},chapaevsk:{rate:1}},chapterMastery:{version:1,heroes:{4:{1:{damage:2}},7:{2:{health:3}}}},heroBuilds:{},awards:[1],trialSeals:{forgeSeal:true}};
 const expect=(a,b)=>assert.deepEqual(JSON.parse(a),b);
 for(const entry of ["index.html","play.html"]){
  // Same VM/browser storage shape, inject explicit pre-existing QA profile.

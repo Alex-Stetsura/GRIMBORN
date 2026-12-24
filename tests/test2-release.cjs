@@ -10,7 +10,7 @@ r("enterOpening()");
 assert.equal(r("save.gold"),0);assert(r("!save.forest&&!save.ashlands"));
 assert(r("[7,8,9].every(heroUnlocked)"));
 assert(r("[3,4,5,6].every(id=>!heroUnlocked(id))"));
-assert.match(fresh.get("panel").innerHTML,/0\.8\.4a TEST1 QA/);
+assert.match(fresh.get("panel").innerHTML,/0\.8\.4b TEST1 QA/);
 assert.match(fresh.get("panel").innerHTML,/🔒 Печать Хранителя: Лес проклятых/);assert.match(fresh.get("panel").innerHTML,/🔒 Печать Хранителя: Пещера/);
 r("store();saveGameSettings()");assert(fresh.storage.has("cb03")&&fresh.storage.has("cb_settings"));
 assert.equal(JSON.parse(fresh.storage.get("grimborn_test1_qa_save_v1")).gold,100000);

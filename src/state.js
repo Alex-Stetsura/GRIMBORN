@@ -58,12 +58,14 @@ JSON.parse(localStorage.getItem("grimborn_test1_qa_save_v1")||"{}"));
 // The live game and ordinary cb03 data never enter this migration.
 (()=>{
  const key="grimborn_test1_qa_save_v1";
- if(!key.startsWith("grimborn_test1_qa_")||save.qaBaseStatsResetV1===true)return;
+ if(!key.startsWith("grimborn_test1_qa_")||save.qaBaseStatsResetV1===true&&save.qaClockResetV1===true)return;
  try{
   const previous=localStorage.getItem(key);
   const backup="grimborn_test1_qa_before_base_stats_reset_v1";
   if(previous!==null&&localStorage.getItem(backup)===null)localStorage.setItem(backup,previous);
-  const fresh={...save,damage:0,health:0,speed:0,ranger:{},classRanks:{},chapterMastery:{version:1,heroes:{}},heroBuilds:{},equippedRelic:null,qaBaseStatsResetV1:true};
+  // The permanent Clock item doubles the entire simulation, including motion.
+  // Clear it once too; if the prior reset already ran, preserve later ranks.
+  const fresh={...save,...(save.qaBaseStatsResetV1===true?{}:{damage:0,health:0,speed:0,ranger:{},classRanks:{},chapterMastery:{version:1,heroes:{}},heroBuilds:{},equippedRelic:null}),clock:false,qaBaseStatsResetV1:true,qaClockResetV1:true};
   localStorage.setItem(key,JSON.stringify(fresh));
   Object.assign(save,fresh);
  }catch(e){ /* If backup/reset cannot be saved, keep existing data intact. */ }
