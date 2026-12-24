@@ -9,7 +9,8 @@ const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-25
 const randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>ALPHABET[n&31]).join("");
 const makeRole=now=>({seen:now,seq:-1,input:zero,inputAt:0,rateAt:now,rateCount:0});
 // All mode transitions are committed through the existing revision CAS. A
-// room that has begun relay never transitions to direct (or vice versa).
+// a room that has begun relay never transitions to direct. Campaign-only
+// rooms may fall back from direct to relay without changing the owner/sim.
 const transport=r=>r.rtc?.mode||"relay";
 const phase=(r,now)=>!r.guest?"waiting":transport(r)==="negotiating"||now<r.startAt?"ready":"active";
 const state=(r,now)=>({code:r.code,status:phase(r,now),startsInMs:r.startAt===null?null:Math.max(0,r.startAt-now),world:r.world,transport:transport(r),deadlineInMs:r.rtc?.deadline?Math.max(0,r.rtc.deadline-now):null,...(r.campaign?{campaign:true}:{})});
@@ -30,7 +31,7 @@ function signalState(r,now,isHost){
  }
  return d;
 }
-function validSdp(sdp,type){
+function validSdp(sdp,type,allowStun=false){
  if(typeof sdp!=="string"||sdp.length<30||sdp.length>MAX_SDP||!sdp.endsWith("\n")||/[^\x09\x0a\x0d\x20-\x7e]/.test(sdp))return false;
  const lines=sdp.trim().split(/\r?\n/),media=lines.filter(x=>x.startsWith("m="));
  if(lines.length>256||lines[0]!=="v=0"||media.length!==1||!/^m=application [1-9]\d{0,4} UDP\/DTLS\/SCTP webrtc-datachannel$/.test(media[0]))return false;
@@ -39,13 +40,15 @@ function validSdp(sdp,type){
  const setup=lines.find(x=>x.startsWith("a=setup:"));
  if(type==="offer"?setup!=="a=setup:actpass":setup!=="a=setup:active"&&setup!=="a=setup:passive")return false;
  const candidates=lines.filter(x=>x.startsWith("a=candidate:"));if(!candidates.length||candidates.length>24)return false;
- // Only locally gathered host candidates are accepted, including obfuscated
- // mDNS host names. No STUN/TURN/srflx/relay or media candidates.
+ // Legacy arena: host candidates only. Campaign: host and STUN numeric
+ // server-reflexive candidates approved by both players; never TURN/media.
  return candidates.every(line=>{
-  const a=/^a=candidate:[A-Za-z0-9+\/._-]{1,64} 1 (udp|tcp) (\d{1,10}) (\S{1,128}) (\d{1,5}) typ host(?: [^\r\n]*)?$/i.exec(line);if(!a)return false;
+  const a=/^a=candidate:[A-Za-z0-9+\/._-]{1,64} 1 (udp|tcp) (\d{1,10}) (\S{1,128}) (\d{1,5}) typ (host|srflx)(?: [^\r\n]*)?$/i.exec(line);if(!a||a[5].toLowerCase()==="srflx"&&(!allowStun||a[1].toLowerCase()!=="udp"))return false;
   const ip=a[3].toLowerCase();
   if(+a[2]<1||+a[2]>4294967295||+a[4]<1||+a[4]>65535||["0.0.0.0","::","0:0:0:0:0:0:0:0"].includes(ip))return false;
-  return (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)&&ip.split(".").every(n=>+n<=255))||(/^[a-f0-9:.]+$/.test(ip)&&ip.includes(":"))||/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.local\.?$/.test(ip);
+  const v4=/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)&&ip.split(".").every(n=>+n<=255),v6=/^[a-f0-9:.]+$/.test(ip)&&ip.includes(":");
+  if(a[5].toLowerCase()==="srflx"){if(v4){const [x,y]=ip.split(".").map(Number);return x>0&&x<224&&x!==10&&x!==127&&!(x===169&&y===254)&&!(x===192&&y===168)&&!(x===172&&y>=16&&y<=31);}return v6&&/^[23]/.test(ip);}
+  return v4||v6||/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.local\.?$/.test(ip);
  });
 }
 const expire=r=>Math.min(r.created+(r.campaign?3900000:LIFE),r.guest?Math.min(r.host.seen,r.guest.seen)+ACTIVE:r.created+WAIT);
@@ -105,22 +108,22 @@ async function route(req,env){
   if(!await limit(db,now))return fail(429,"Слишком много попыток. Попробуйте через минуту.");
   await cleanup(db,now);
   if(p.endsWith("/create")){
-   if(!(exact(b,["version","map","hero","difficulty"])||exact(b,["version","map","hero","difficulty","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","map","hero","difficulty","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true)||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
+   if(!(exact(b,["version","map","hero","difficulty"])||exact(b,["version","map","hero","difficulty","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","map","hero","difficulty","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true||exact(b,["version","map","hero","difficulty","rtc","campaign","stun"])&&typeof b.rtc==="boolean"&&b.campaign===true&&typeof b.stun==="boolean")||b.version!==VERSION||!Number.isInteger(b.map)||b.map<0||b.map>=A.MAPS.length||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length||!Number.isInteger(b.difficulty)||b.difficulty<0||b.difficulty>2)return fail(400,"Выберите героя, карту и сложность.");
    const t=token(),h=await hash(t);
-   for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,campaign:b.campaign===true,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty),rtc:b.rtc?{mode:"negotiating",deadline:null,offer:null,answer:null,hostReady:false,guestReady:false}:{mode:"relay"}};
+   for(let i=0;i<4;i++){const code=randomCode(),r={code,created:now,startAt:null,tickAt:now,campaign:b.campaign===true,stun:b.campaign===true&&b.stun===true&&b.rtc===true,host:makeRole(now),guest:null,world:A.makeWorld(b.map,b.hero,2,b.difficulty),rtc:b.rtc?{mode:"negotiating",deadline:null,offer:null,answer:null,hostReady:false,guestReady:false}:{mode:"relay"}};
     const result=await db.prepare("INSERT OR IGNORE INTO native_rooms(code,host_token,guest_token,rev,expires_at,data) SELECT ?,?,NULL,0,?,? WHERE (SELECT COUNT(*) FROM native_rooms)< ?").bind(code,h,expire(r),JSON.stringify(r),MAX_ROOMS).run();
     if(result.meta.changes===1)return response(201,{token:t,role:"host",...state(r,now)});
    }
    return fail(503,"Все комнаты заняты. Попробуйте позже.");
   }
-  if(!(exact(b,["version","code","hero"])||exact(b,["version","code","hero","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","code","hero","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true)||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
+  if(!(exact(b,["version","code","hero"])||exact(b,["version","code","hero","rtc"])&&typeof b.rtc==="boolean"||exact(b,["version","code","hero","rtc","campaign"])&&typeof b.rtc==="boolean"&&b.campaign===true||exact(b,["version","code","hero","rtc","campaign","stun"])&&typeof b.rtc==="boolean"&&b.campaign===true&&typeof b.stun==="boolean")||b.version!==VERSION||typeof b.code!=="string"||!CODE.test(b.code)||!Number.isInteger(b.hero)||b.hero<0||b.hero>=A.HEROES.length)return fail(400,"Введите 6 символов кода.");
   const t=token(),h=await hash(t);
   for(let tries=0;tries<5;tries++){
    const row=await db.prepare("SELECT * FROM native_rooms WHERE code=? AND expires_at>?").bind(b.code,now).first();
    if(!row)return fail(404,"Комната не найдена или закрыта.");
    if(row.guest_token)return fail(409,"В комнате уже два игрока.");
    const r=JSON.parse(row.data);if(!!r.campaign!==!!b.campaign)return fail(409,"Комната другого режима.");r.guest=makeRole(now);r.world=A.setGuestHero(r.world,b.hero);r.host.seen=now;
-   if(transport(r)==="negotiating"&&b.rtc){r.rtc.deadline=now+NEGOTIATE;r.startAt=null;r.tickAt=now;}
+   if(transport(r)==="negotiating"&&b.rtc&&(!r.campaign||!!r.stun===!!b.stun)){r.rtc.deadline=now+(r.campaign?20000:NEGOTIATE);r.startAt=null;r.tickAt=now;}
    else{r.rtc={mode:"relay"};r.startAt=now+START;r.tickAt=r.startAt;}
    if(await update(db,row,r,h))return response(200,{token:t,role:"guest",...state(r,now)});
   }
@@ -136,10 +139,14 @@ async function route(req,env){
  if(p==="/api/room/signal"){
   const action=b?.action,description=action==="offer"||action==="answer";
   if(!exact(b,description?["version","action","sdp"]:["version","action"])||b.version!==VERSION||!["poll","offer","answer","ready","fail"].includes(action))return fail(400,"Некорректный сетевой запрос.");
-  if(description&&!validSdp(b.sdp,action))return fail(400,"Некорректное прямое подключение.");
+  if(description&&!validSdp(b.sdp,action,true))return fail(400,"Некорректное прямое подключение.");
   for(let tries=0;tries<6;tries++){
    const tickNow=Date.now(),row=await byToken(db,h,tickNow);if(!row)return fail(401,"Комната закрыта. Войдите заново.");
    const isHost=row.host_token===h,r=JSON.parse(row.data),me=isHost?r.host:r.guest;
+   if(description&&!validSdp(b.sdp,action,!!r.stun))return fail(400,"Некорректное прямое подключение.");
+   // Only the campaign host owns game state in both transports. A direct
+   // link dropping may thus transition once to relay, preserving run/roles.
+   if(r.campaign&&transport(r)==="direct"&&action==="fail"){r.rtc={mode:"relay"};me.seen=tickNow;if(await update(db,row,r))return response(200,signalState(r,tickNow,isHost));continue;}
    const expired=expireNegotiation(r,tickNow);
    // Modes already committed: ignore tardy negotiation mutations, heartbeat
    // occasionally so direct sessions aren't removed by the relay's expiry.

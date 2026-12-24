@@ -7,7 +7,7 @@ const CampaignCoop=(()=>{
  let active=false,role=null,token=null,code="",mode="relay",generation=0,netTimer,session,remoteInput={x:0,y:0,dash:0,ult:0,choice:-1,choiceId:0},remoteAt=0,dashSeq=0,ultSeq=0,lastDash=0,lastUlt=0,choice=-1,choiceId=0,netSeq=0,host=null,guest=null,ownerId="host",selection=null,selectionSerial=0,result=null,chosenHero=0,chosenMap=0,chosenLevel=0,lastFrame=null,previous=null,receivedAt=0,lastFrameSeq=-1,frameSeq=0,frameAt=0,localPrediction=null,localOverlay=false,bootTimer=null,remoteAttack=-1,guestView=null,guestRenderArena=null,prevWeatherSeed=0,weatherSeed=0,netLatency=0,netRate=0,netLast=0,guestPose=null,guestLocalAttack=-1,lastGuestCue=-1;
  const empty=()=>({shots:[],poisonPools:[],zones:[],dragon:null});
  let contexts={host:empty(),guest:empty()},lastChoiceMenu="";
- const timeline=new CoopStream.Timeline();let pump=null,lastMailboxSeq=-1,lastInputSeq=-1,predHistory=[],predCorrection={x:0,y:0},lastHudAt=0,lastVisualAttack=-1000,nextVisualAttack=0,ingestedId=-1,lastPauseKey="",lastGuestRenderAt=0;
+ const timeline=new CoopStream.Timeline();let pump=null,lastMailboxSeq=-1,lastInputSeq=-1,predHistory=[],predCorrection={x:0,y:0},lastHudAt=0,lastVisualAttack=-1000,nextVisualAttack=0,ingestedId=-1,lastPauseKey="",lastGuestRenderAt=0,directPath="",directLatency=0;
  const clean=(v,depth=0)=>{
   if(v===null||typeof v==="boolean")return v;
   if(typeof v==="number")return Number.isFinite(v)?Math.round(v*100)/100:null;
@@ -146,7 +146,7 @@ const CampaignCoop=(()=>{
  GameEvents.on("run:beforeStart",()=>{if(active)selection=null;});
  function snapshot(force=false){
   if(!active||role!=="host")return null;
-  const now=performance.now();if(!force&&lastFrame&&now-frameAt<75)return lastFrame;frameAt=now;
+  const now=performance.now();if(!force&&lastFrame&&now-frameAt<(mode==="direct"?42:75))return lastFrame;frameAt=now;
   const he=clean(host),ge=clean(guest),hostDragon=context("host",()=>DragonCompanion.view()),guestDragon=context("guest",()=>DragonCompanion.view());
   const frame={v:1,id:++frameSeq,t:Math.round(time*100)/100,map,level,state,result,host:he,guest:ge,kills,
    enemies:enemies.filter(e=>!e.dead).slice(0,145).map(e=>({...clean(e),_id:id(e),_ward:e.immortalBy&&!e.immortalBy.dead?id(e.immortalBy):null,_shield:e.shieldTarget&&!e.shieldTarget.dead?id(e.shieldTarget):null,_heal:e.caveHealTarget&&!e.caveHealTarget.dead?id(e.caveHealTarget):null})),shots:rows([...shots,...contexts.guest.shots],250),enemyShots:rows(enemyShots,150),gems:rows(gems,350),
@@ -168,7 +168,7 @@ const CampaignCoop=(()=>{
    // Correct against position predicted when the authoritative sample was
    // generated, not the current, newer camera position. Do not rubber-band
    // continuously toward an old packet while the joystick is moving.
-   const lag=mode==="direct"?25:clamp(netLatency*.5+55,65,330),sampleAt=now-lag;
+   const lag=mode==="direct"?clamp(directLatency*.5+16,16,120):clamp(netLatency*.5+55,65,330),sampleAt=now-lag;
    let h=predHistory[0];for(const q of predHistory){if(q.at>sampleAt)break;h=q;}
    if(h){const ex=f.guest.x-h.x,ey=f.guest.y-h.y,d=Math.hypot(ex,ey);if(d>110){localPrediction.x=f.guest.x;localPrediction.y=f.guest.y;predHistory=[];predCorrection={x:0,y:0};}else{const k=Math.min(1,38/Math.max(1,d));predCorrection={x:ex*k,y:ey*k};}}
   }else if(f.guest.hp<=0){localPrediction.x=f.guest.x;localPrediction.y=f.guest.y;predCorrection={x:0,y:0};}
@@ -252,7 +252,7 @@ const CampaignCoop=(()=>{
   const el=$("coopLink");if(!el||!active)return;const mate=role==="host"?guest:host;if(!mate)return;
   const now=performance.now();if(now-(updateNetworkLabel.at||0)<180)return;updateNetworkLabel.at=now;
   const peer=role==="host"?remoteAt:receivedAt,delay=peer?now-peer:0;
-  el.textContent="Дуэт · "+(mode==="direct"?"прямая связь":"сервер")+" · "+Math.ceil(Math.max(0,mate.hp))+"/"+Math.ceil(mate.max)+" HP · "+Math.round(dist(p,mate))+"/"+LIMIT+(mode==="relay"?" · "+netLatency+"мс":"")+(role==="guest"?" · "+netRate.toFixed(1)+"/с":"")+(delay>1400?" · сигнал задержан":mate.hp<=0?" · помощь "+Math.floor((mate.revive||0)/2.5*100)+"%":"");
+  el.textContent="Дуэт · "+(mode==="direct"?"прямая связь":"сервер")+" · "+Math.ceil(Math.max(0,mate.hp))+"/"+Math.ceil(mate.max)+" HP · "+Math.round(dist(p,mate))+"/"+LIMIT+(mode==="relay"?" · "+netLatency+"мс":directLatency?" · "+directLatency+"мс":"")+(mode==="direct"&&directPath?" · "+directPath:"")+(role==="guest"?" · "+netRate.toFixed(1)+"/с":"")+(delay>1400?" · сигнал задержан":mate.hp<=0?" · помощь "+Math.floor((mate.revive||0)/2.5*100)+"%":"");
  }
  async function api(path,body,auth=token){
   const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),path==="campaign"&&active?2000:6000),began=performance.now();
@@ -261,9 +261,9 @@ const CampaignCoop=(()=>{
  function lobbyMessage(s){const el=$("coopStatus");if(el)el.textContent=s;}
  function openLobby(message="Выберите героя и создайте комнату"){
   active=false;state="menu";soundtrack.pause();$("coopLink").textContent="";
-  panel('<h2>GRIMBORN · ДУЭТ</h2><p>Оригинальная кампания · 2 игрока · TEST1</p><p>Тот же движок, автоатаки, оружие, боссы каждые 3 минуты и Хранитель на 30-й минуте.</p><label>Герой <select id="coopHero">'+heroes.map((h,i)=>'<option value="'+i+'">'+esc(h[0])+'</option>').join("")+'</select></label><p><label>Карта <select id="coopMap"><option value="0">Лес проклятых</option><option value="1">Пещера</option></select></label></p><p><label>Сложность <select id="coopDifficulty"><option value="0">Странник</option><option value="1">Воин</option><option value="2">Кошмар</option></select></label></p><button class="full start" onclick="CampaignCoop.connect(&quot;host&quot;)">СОЗДАТЬ КОМНАТУ</button><input id="coopCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Код из 6 символов"><button class="full" onclick="CampaignCoop.connect(&quot;guest&quot;)">ВОЙТИ ПО КОДУ</button><p id="coopStatus">'+esc(message)+'</p><p><a href="/coop-native.html">Прежняя тестовая арена</a></p>');
+  panel('<h2>GRIMBORN · ДУЭТ</h2><p>Оригинальная кампания · 2 игрока · TEST1</p><p>Тот же движок, автоатаки, оружие, боссы каждые 3 минуты и Хранитель на 30-й минуте.</p><label>Герой <select id="coopHero">'+heroes.map((h,i)=>'<option value="'+i+'">'+esc(h[0])+'</option>').join("")+'</select></label><p><label>Карта <select id="coopMap"><option value="0">Лес проклятых</option><option value="1">Пещера</option></select></label></p><p><label>Сложность <select id="coopDifficulty"><option value="0">Странник</option><option value="1">Воин</option><option value="2">Кошмар</option></select></label></p><p><label><input id="coopDirect" type="checkbox" checked> Прямая связь (Wi-Fi / интернет)</label><small style="display:block;color:#9e9689;font-size:12px">Cloudflare STUN помогает установить связь; сетевой адрес увидит только сервис подключения и напарник. Если не получится, включится серверный режим.</small></p><button class="full start" onclick="CampaignCoop.connect(&quot;host&quot;)">СОЗДАТЬ КОМНАТУ</button><input id="coopCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Код из 6 символов"><button class="full" onclick="CampaignCoop.connect(&quot;guest&quot;)">ВОЙТИ ПО КОДУ</button><p id="coopStatus">'+esc(message)+'</p><p><a href="/coop-native.html">Прежняя тестовая арена</a></p>');
  }
- function waiting(d){if(active)return;panel('<h2>КОД КОМНАТЫ</h2><p class="coop-roomcode">'+esc(d.code)+'</p><p id="coopStatus">'+(d.status==="waiting"?"Ожидаем второго игрока…":"Подключаем игроков…")+'</p><button class="full" onclick="CampaignCoop.leave()">ОТМЕНА</button>');}
+ function waiting(d){if(active)return;panel('<h2>КОД КОМНАТЫ</h2><p class="coop-roomcode">'+esc(d.code)+'</p><p id="coopStatus">'+(d.status==="waiting"?"Ожидаем второго игрока…":d.transport==="negotiating"?"Проверяем прямую связь"+(d.deadlineInMs?" · "+Math.ceil(d.deadlineInMs/1000)+" с":"")+"…":"Подключаем игроков…")+'</p><button class="full" onclick="CampaignCoop.leave()">ОТМЕНА</button>');}
  function onRoom(d){
   if(d.status==="waiting"){waiting(d);return;}
   if(active)return;
@@ -288,16 +288,26 @@ const CampaignCoop=(()=>{
    let v;try{v=JSON.parse(Array.from({length:s.count},(_,i)=>s.parts.get(i)).join(""));}catch{return;}this.lastReceive=performance.now();
    if(role==="host")receiveInput(v,0,s.seq);else if(active)acceptFrame(v);
   }
-  hostFrame(){if(active&&role==="host"&&performance.now()-(this.sentAt||0)>=80){const f=snapshot();if(f&&this.sendCampaign(f))this.sentAt=performance.now();}}
+  hostFrame(){if(active&&role==="host"&&performance.now()-(this.sentAt||0)>=42){const f=snapshot();if(f&&this.sendCampaign(f))this.sentAt=performance.now();}}
   guestFrame(){if(active&&role==="guest")this.sendCampaign(localInput());}
+  async heartbeat(){
+   await super.heartbeat();
+   if(this.closed||this.mode!=="direct"||!this.pc?.getStats)return;
+   try{const stats=await this.pc.getStats(),byId=new Map();let pair;
+    stats.forEach(v=>byId.set(v.id,v));stats.forEach(v=>{if(v.type==="transport"&&v.selectedCandidatePairId)pair=byId.get(v.selectedCandidatePairId);});
+    if(!pair)stats.forEach(v=>{if(v.type==="candidate-pair"&&v.nominated&&v.state==="succeeded")pair=v;});
+    if(pair){const a=byId.get(pair.localCandidateId)?.candidateType,b=byId.get(pair.remoteCandidateId)?.candidateType;directPath=a==="host"&&b==="host"?"LAN":a==="srflx"||b==="srflx"||a==="prflx"||b==="prflx"?"P2P":"";
+     if(Number.isFinite(pair.currentRoundTripTime))directLatency=Math.round(pair.currentRoundTripTime*1000);}
+   }catch{}
+  }
  }
  async function connect(which){
   if(token)return;chosenHero=Number($("coopHero").value);chosenMap=Number($("coopMap").value);chosenLevel=Number($("coopDifficulty").value);const joinCode=$("coopCode").value.trim().toUpperCase();
   if(which==="guest"&&!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/.test(joinCode)){lobbyMessage("Введите код из 6 символов.");return;}
   lobbyMessage("Подключаемся…");const gen=++generation;
-  try{const capable=!!window.GrimbornCoopRTC?.supported();const d=await api(which==="host"?"create":"join",which==="host"?{map:chosenMap,hero:chosenHero,difficulty:chosenLevel,rtc:capable,campaign:true}:{code:joinCode,hero:chosenHero,rtc:capable,campaign:true},null);
+  try{const capable=!!window.GrimbornCoopRTC?.supported()&&$("coopDirect").checked;const d=await api(which==="host"?"create":"join",which==="host"?{map:chosenMap,hero:chosenHero,difficulty:chosenLevel,rtc:capable,campaign:true,stun:capable}:{code:joinCode,hero:chosenHero,rtc:capable,campaign:true,stun:capable},null);
    if(gen!==generation)return;if(!d.campaign)throw Error("Несовместимая версия сервера");token=d.token;code=d.code;role=which;waiting(d);
-   if(d.transport==="negotiating"&&capable){session=new CampaignRTC({role,token,api,input:()=>({x:0,y:0,dash:false,upgrade:-1}),onState:onRoom,onMode:(m,v)=>{mode=m;onRoom(v);if(m==="relay"){session=null;poll(gen);}},onError:e=>leave(e)});await session.start(d);}
+   if(d.transport==="negotiating"&&capable){session=new CampaignRTC({role,token,api,stun:true,campaignFallback:true,gatherMs:6500,input:()=>({x:0,y:0,dash:false,upgrade:-1}),onState:onRoom,onMode:(m,v)=>{mode=m;onRoom(v);if(m==="relay"){session=null;lastInputSeq=lastMailboxSeq=-1;directLatency=0;directPath="";poll(gen);}},onError:e=>leave(e)});await session.start(d);}
    else{mode="relay";onRoom(d);poll(gen);}
   }catch(e){if(gen===generation){token=null;openLobby(e.message||"Не удалось войти");}}
  }
@@ -319,7 +329,7 @@ const CampaignCoop=(()=>{
  }
  function leave(message="Вы вышли из комнаты"){
   const old=token;token=null;++generation;clearTimeout(netTimer);pump?.stop();pump=null;clearTimeout(bootTimer);bootTimer=null;session?.close();session=null;
-  active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;timeline.reset();lastMailboxSeq=lastInputSeq=-1;predHistory=[];predCorrection={x:0,y:0};lastHudAt=lastVisualAttack=nextVisualAttack=0;ingestedId=-1;netRate=netLast=netLatency=0;lastGuestCue=-1;lastGuestRenderAt=0;lastPauseKey=lastChoiceMenu="";release();
+  active=false;role=null;lastFrame=previous=null;lastFrameSeq=-1;frameSeq=0;frameAt=0;remoteAt=0;lastDash=lastUlt=dashSeq=ultSeq=netSeq=0;choice=-1;choiceId=0;selection=null;localPrediction=null;localOverlay=false;result=null;timeline.reset();lastMailboxSeq=lastInputSeq=-1;predHistory=[];predCorrection={x:0,y:0};lastHudAt=lastVisualAttack=nextVisualAttack=0;ingestedId=-1;netRate=netLast=netLatency=0;lastGuestCue=-1;lastGuestRenderAt=0;directPath="";directLatency=0;lastPauseKey=lastChoiceMenu="";release();
   if(old)api("leave",{},old).catch(()=>{});openLobby(message);
  }
  function openGuestPause(){

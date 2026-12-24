@@ -92,3 +92,40 @@ let fallback=null;const empty=new RTC.Session({role:"host",token:h.token,api:cli
 await empty.start(h);for(let i=0;i<30&&!fallback;i++)await new Promise(r=>setTimeout(r,100));
 assert.equal(fallback,"relay");assert.equal((await signal(h.token,"poll")).transport,"relay");await expect("leave",{},h.token,200);
 console.log("PASS no local candidate falls back through server CAS");
+
+// Both campaign peers explicitly opt into STUN. Server-reflexive numeric
+// candidates are permitted only there; media and paid TURN remain blocked.
+const sr=(answer=false)=>desc(answer).replace(/^a=candidate:.*\r\n/m,"a=candidate:89 1 udp 1686052607 "+(answer?"198.51.100.2":"203.0.113.1")+" 34567 typ srflx raddr 0.0.0.0 rport 0 generation 0\r\n");
+assert(RTC.usableSdp(sr(),true));assert(!RTC.usableSdp(sr()));assert(!RTC.usableSdp(sr().replace("typ srflx","typ relay"),true));
+h=await expect("create",{map:1,hero:0,difficulty:0,rtc:true,campaign:true,stun:true},null,201);
+await signal(h.token,"offer",sr().replace("203.0.113.1","192.168.1.25"),400);
+await signal(h.token,"offer",sr().replace("typ srflx","typ relay"),400);
+await signal(h.token,"offer",sr(),200);
+g=await expect("join",{code:h.code,hero:2,rtc:true,campaign:true,stun:false},null,200);
+assert.equal(g.transport,"relay");assert.equal((await signal(g.token,"poll")).offer,undefined);
+await expect("leave",{},h.token,200);
+console.log("PASS STUN consent mismatch drops candidate SDP, private srflx and TURN rejected");
+class StunRTC extends MockRTC{
+ constructor(config){assert.equal(config.iceServers.length,1);assert.equal(config.iceServers[0].urls,"stun:stun.cloudflare.com:3478");super({iceServers:[]});}
+ createDataChannel(label,opts){assert.equal(opts.ordered,false);assert.equal(opts.maxRetransmits,1);return super.createDataChannel(label);}
+ async createOffer(){return {type:"offer",sdp:sr()};}
+ async createAnswer(){return {type:"answer",sdp:sr(true)};}
+}
+MockRTC.host=MockRTC.guest=null;hw=gw=hm=gm=null;errors=[];
+h=await expect("create",{map:1,hero:0,difficulty:0,rtc:true,campaign:true,stun:true},null,201);
+g=await expect("join",{code:h.code,hero:2,rtc:true,campaign:true,stun:true},null,200);
+const hs=new RTC.Session({role:"host",token:h.token,api:clientApi,engine:A,RTC:StunRTC,stun:true,campaignFallback:true,input:()=>zero,onState:d=>{hw=d.world;},onMode:v=>{hm=v;},onError:e=>errors.push(e)});
+const gs=new RTC.Session({role:"guest",token:g.token,api:clientApi,engine:A,RTC:StunRTC,stun:true,campaignFallback:true,input:()=>zero,onState:d=>{gw=d.world;},onMode:v=>{gm=v;},onError:e=>errors.push(e)});
+await Promise.all([hs.start(h),gs.start(g)]);
+for(let i=0;i<80&&(!hw||!gw||Math.min(hw.tick,gw.tick)<25);i++)await new Promise(r=>setTimeout(r,100));
+assert.equal(hm,"direct",JSON.stringify(errors));assert.equal(gm,"direct",JSON.stringify(errors));
+assert(hw.tick>=25&&gw.tick>=25);
+const before=JSON.parse(db.prepare("SELECT data FROM native_rooms WHERE code=?").get(h.code).data);
+hs.dc.close();
+for(let i=0;i<30&&(hm!=="relay"||gm!=="relay");i++)await new Promise(r=>setTimeout(r,100));
+assert.equal(hm,"relay",JSON.stringify(errors));assert.equal(gm,"relay",JSON.stringify(errors));
+const after=JSON.parse(db.prepare("SELECT data FROM native_rooms WHERE code=?").get(h.code).data);
+assert.equal(after.startAt,before.startAt,"direct fallback must not reset match start");
+assert.equal(after.world.tick,0);assert.equal(after.rtc.mode,"relay");assert.equal((await signal(h.token,"ready")).transport,"relay");
+hs.close();gs.close();await expect("leave",{},h.token,200);assert.deepEqual(errors,[]);
+console.log("PASS actual STUN-configured client Sessions, unordered partially reliable data, direct-to-relay loss fallback without reset; simulated candidates only");

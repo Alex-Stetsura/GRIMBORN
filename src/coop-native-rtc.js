@@ -12,10 +12,10 @@
  const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
  const exact=(v,ks)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===ks.length&&ks.every(k=>Object.hasOwn(v,k));
  const clock=()=>root.performance?.now?.()??Date.now();
- function usableSdp(sdp){
+ function usableSdp(sdp,allowStun=false){
   if(typeof sdp!=="string"||sdp.length>16000)return false;
   const lines=sdp.split(/\r?\n/),media=lines.filter(x=>x.startsWith("m="));
-  return media.length===1&&/^m=application [1-9]\d{0,4} UDP\/DTLS\/SCTP webrtc-datachannel$/.test(media[0])&&lines.some(x=>/^a=candidate:\S+\s+1\s+(?:udp|tcp)\s+\d+\s+\S+\s+[1-9]\d*\s+typ host(?:\s|$)/i.test(x));
+  return media.length===1&&/^m=application [1-9]\d{0,4} UDP\/DTLS\/SCTP webrtc-datachannel$/.test(media[0])&&lines.some(x=>/^a=candidate:\S+\s+1\s+(?:udp|tcp)\s+\d+\s+\S+\s+[1-9]\d*\s+typ (host|srflx)(?:\s|$)/i.test(x)&&(allowStun||/ typ host(?:\s|$)/i.test(x)));
  }
  async function gather(pc,ms=3400){
   if(pc.iceGatheringState==="complete")return;
@@ -39,7 +39,7 @@
   constructor(o={}){
    if(!roleValid(o.role)||!o.token||typeof o.api!=="function")throw Error("Invalid RTC room options");
    this.role=o.role;this.token=o.token;this.api=o.api;this.input=o.input||(()=>ZERO);this.onState=o.onState||(()=>{});this.onMode=o.onMode||(()=>{});this.onError=o.onError||(()=>{});this.onSent=o.onSent||(()=>{});
-   this.A=o.engine||root.GrimbornCoopNative;this.RTC=o.RTC||root.RTCPeerConnection;this.gatherMs=o.gatherMs||3400;
+   this.A=o.engine||root.GrimbornCoopNative;this.RTC=o.RTC||root.RTCPeerConnection;this.gatherMs=o.gatherMs||3400;this.allowStun=o.stun===true;this.allowDirectFallback=o.campaignFallback===true;this.channelConfig=this.allowDirectFallback?{ordered:false,maxRetransmits:1}:{ordered:true};this.fallbackBusy=false;this.fallbackFailures=0;
    if(!this.A)throw Error("GRIMBORN engine unavailable");
    this.pc=null;this.dc=null;this.closed=false;this.mode="negotiating";this.code=null;this.data=null;this.world=null;
    this.offerPosted=false;this.answerPosted=false;this.remoteAnswer=false;this.wantReady=false;this.readyPosted=false;this.failWanted=false;
@@ -52,7 +52,7 @@
    if(initial.transport!=="negotiating"){this.finishRelay(initial);return;}
    if(typeof this.RTC!=="function"){this.failWanted=true;this.loop();return;}
    try{
-    const pc=this.pc=new this.RTC({iceServers:[],iceTransportPolicy:"all",bundlePolicy:"max-bundle"});
+    const pc=this.pc=new this.RTC({iceServers:this.allowStun?[{urls:"stun:stun.cloudflare.com:3478"}]:[],iceTransportPolicy:"all",bundlePolicy:"max-bundle"});
     pc.onconnectionstatechange=pc.oniceconnectionstatechange=()=>{
      if(this.closed)return;
      if(["failed","closed"].includes(pc.connectionState)||["failed","closed"].includes(pc.iceConnectionState))this.connectionFailed();
@@ -62,10 +62,10 @@
      this.bind(e.channel);
     };
     if(this.role==="host"){
-     this.bind(pc.createDataChannel(LABEL,{ordered:true}));
+     this.bind(pc.createDataChannel(LABEL,this.channelConfig));
      await pc.setLocalDescription(await pc.createOffer());if(this.closed)return;
      await gather(pc,this.gatherMs);if(this.closed)return;
-     const sdp=pc.localDescription?.sdp;if(!usableSdp(sdp))this.failWanted=true;
+     const sdp=pc.localDescription?.sdp;if(!usableSdp(sdp,this.allowStun))this.failWanted=true;
      else this.localOffer=sdp;
     }
    }catch{this.failWanted=true;}
@@ -97,16 +97,16 @@
     this.data=d;this.onState(d);
     if(!this.failWanted&&this.role==="guest"&&d.offer&&!this.localAnswer){
      try{
-      if(!usableSdp(d.offer))throw Error("Invalid host candidate");
+      if(!usableSdp(d.offer,this.allowStun))throw Error("Invalid host candidate");
       await this.pc.setRemoteDescription({type:"offer",sdp:d.offer});if(this.closed)return;
       await this.pc.setLocalDescription(await this.pc.createAnswer());if(this.closed)return;
       await gather(this.pc,this.gatherMs);if(this.closed)return;
-      if(!usableSdp(this.pc.localDescription?.sdp))throw Error("No usable local candidate");
+      if(!usableSdp(this.pc.localDescription?.sdp,this.allowStun))throw Error("No usable local candidate");
       this.localAnswer=this.pc.localDescription.sdp;
      }catch{this.failWanted=true;}
     }
     if(!this.failWanted&&this.role==="host"&&d.answer&&!this.remoteAnswer){
-     try{if(!usableSdp(d.answer))throw Error("Invalid answer");await this.pc.setRemoteDescription({type:"answer",sdp:d.answer});this.remoteAnswer=true;}catch{this.failWanted=true;}
+     try{if(!usableSdp(d.answer,this.allowStun))throw Error("Invalid answer");await this.pc.setRemoteDescription({type:"answer",sdp:d.answer});this.remoteAnswer=true;}catch{this.failWanted=true;}
     }
    }catch(err){
     if(this.closed)return;
@@ -120,8 +120,15 @@
   }
   connectionFailed(){
    if(this.closed)return;
-   if(this.mode==="direct"){this.failConnection("Прямое соединение потеряно. Создайте комнату снова.");return;}
+   if(this.mode==="direct"){if(this.allowDirectFallback)this.directFallback();else this.failConnection("Прямое соединение потеряно. Создайте комнату снова.");return;}
    this.failWanted=true;
+  }
+  async directFallback(){
+   if(this.closed||this.fallbackBusy||this.mode!=="direct")return;
+   this.fallbackBusy=true;
+   try{const d=await this.signal("fail");if(this.closed)return;if(d.transport==="relay")this.finishRelay(d);else this.failConnection("Не удалось восстановить связь.");}
+   catch(err){if(!this.closed){if(err?.fatal||++this.fallbackFailures>=5)this.failConnection(err.message||"Не удалось восстановить связь.");else this.fallbackTimer=setTimeout(()=>this.directFallback(),500);}}
+   finally{this.fallbackBusy=false;}
   }
   finishRelay(d){
    if(this.closed)return;
@@ -129,18 +136,18 @@
   }
   commitDirect(d){
    if(this.closed)return;
-   if(!this.dc||this.dc.readyState!=="open"||!this.A.worldOk(d.world)||d.code!==this.code){this.failConnection("Прямой канал не готов. Создайте комнату снова.");return;}
+   if(!this.dc||this.dc.readyState!=="open"||!this.A.worldOk(d.world)||d.code!==this.code){if(this.allowDirectFallback){this.mode="direct";this.directFallback();}else this.failConnection("Прямой канал не готов. Создайте комнату снова.");return;}
    this.mode="direct";this.data=d;this.world=d.world;this.startAt=clock()+Math.max(0,d.startsInMs||0);
    this.lastReceive=clock();this.onMode("direct",d);this.onState(d);
    if(this.pendingSnap&&this.role==="guest")this.useSnapshot(this.pendingSnap);
    this.frameTimer=setInterval(()=>this.role==="host"?this.hostFrame():this.guestFrame(),1000/(this.role==="host"?HZ:INPUT_HZ));
-   this.heartbeatTimer=setInterval(()=>this.heartbeat(),4000);
-   this.monitorTimer=setInterval(()=>{if(!this.closed&&clock()>this.startAt+8000&&clock()-this.lastReceive>8000)this.failConnection("Напарник недоступен. Создайте комнату снова.");},1000);
+   this.heartbeatTimer=setInterval(()=>this.heartbeat(),this.allowDirectFallback?2000:4000);
+   this.monitorTimer=setInterval(()=>{if(!this.closed&&clock()>this.startAt+8000&&clock()-this.lastReceive>8000){if(this.allowDirectFallback)this.directFallback();else this.failConnection("Напарник недоступен. Создайте комнату снова.");}},1000);
   }
   async heartbeat(){
    if(this.closed||this.mode!=="direct"||this.heartbeatBusy)return;
    this.heartbeatBusy=true;
-   try{const d=await this.signal("poll");if(this.closed)return;if(d.transport!=="direct")this.failConnection("Комната завершена.");else this.heartbeatFailures=0;}
+   try{const d=await this.signal("poll");if(this.closed)return;if(d.transport==="relay"&&this.allowDirectFallback)this.finishRelay(d);else if(d.transport!=="direct")this.failConnection("Комната завершена.");else this.heartbeatFailures=0;}
    catch(err){if(!this.closed&&(err?.fatal||++this.heartbeatFailures>=4))this.failConnection(err.message||"Комната больше недоступна.");}
    finally{this.heartbeatBusy=false;}
   }
@@ -196,7 +203,7 @@
   }
   close(){
    if(this.closed)return;this.closed=true;
-   clearTimeout(this.negTimer);clearInterval(this.frameTimer);clearInterval(this.heartbeatTimer);clearInterval(this.monitorTimer);clearTimeout(this.watchdogTimer);
+   clearTimeout(this.negTimer);clearInterval(this.frameTimer);clearInterval(this.heartbeatTimer);clearInterval(this.monitorTimer);clearTimeout(this.watchdogTimer);clearTimeout(this.fallbackTimer);
    const dc=this.dc,pc=this.pc;this.dc=this.pc=null;
    if(dc){dc.onopen=dc.onclose=dc.onerror=dc.onmessage=null;try{dc.close();}catch{}}
    if(pc){pc.onconnectionstatechange=pc.oniceconnectionstatechange=pc.ondatachannel=null;try{pc.close();}catch{}}
