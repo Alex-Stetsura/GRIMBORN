@@ -149,6 +149,19 @@ function expeditionProp(x,y,kind,variant){
   c.save();c.globalAlpha=.66;c.fillStyle=variant==="deep"?"#d59b8c":variant==="middle"?"#b69acb":"#b9c9d2";
   c.beginPath();c.moveTo(x,y-29);c.lineTo(x+2.7,y-24);c.lineTo(x,y-19);c.lineTo(x-2.7,y-24);c.closePath();c.fill();c.restore();return true;
  }
+ if(kind==="breach"){
+  // Repurpose only the public broken pillar atlas cell; two differently
+  // oriented ruins frame a narrow fracture instead of another curtain.
+  c.save();
+  const g=c.createLinearGradient(x-12,0,x+12,0);
+  g.addColorStop(0,"#241b28");g.addColorStop(.48,"#bca182a6");g.addColorStop(.55,"#e4d5b5bf");g.addColorStop(1,"#2b1f2c");
+  c.fillStyle=g;c.beginPath();c.moveTo(x-9,y-5);c.lineTo(x-3,y-41);c.lineTo(x+2,y-31);c.lineTo(x+10,y-4);c.closePath();c.fill();
+  c.strokeStyle="#c7ab8a";c.globalAlpha=.6;c.lineWidth=.8;
+  c.beginPath();c.moveTo(x-2,y-37);c.lineTo(x+2,y-21);c.lineTo(x-1,y-12);c.lineTo(x+6,y-3);c.stroke();c.restore();
+  const a=draw("props",7,x-18,y,34,52,.93);
+  c.save();c.translate(x+17,0);c.scale(-1,1);const b=draw("props",7,0,y,28,44,.93);c.restore();
+  return a&&b;
+ }
  if(kind!=="gate"&&kind!=="exit")return false;
  const cold=kind==="gate",cx=x+(cold?0:-17),yy=y-(cold?13:19),half=cold?13:9,hh=cold?34:27;
  c.save();

@@ -14,8 +14,9 @@ const FieldJournal=(()=>{
   if(!v||typeof v!=="object"||Array.isArray(v)||!boundedInt(v.id,1,1e9)||!validHero(v.hero)||!validMap(v.map)||!boundedInt(v.duration,0,MAX_SECONDS)||!boundedInt(v.kills,0,MAX_KILLS)||!boundedInt(v.level,1,MAX_LEVEL)||typeof v.outcome!=="string"||!Object.hasOwn(outcomeText,v.outcome))return null;
   const result={id:v.id,hero:v.hero,map:v.map,duration:v.duration,kills:v.kills,level:v.level,outcome:v.outcome};
   if(v.mode==="expedition"){
-   if(v.map!==0||!["return","dead","exit"].includes(v.outcome)||!boundedInt(v.found,0,3)||!boundedInt(v.samples,0,3)||!boundedInt(v.peak,0,100)||v.outcome==="return"&&(v.samples<1||v.samples!==v.found)||v.outcome!=="return"&&v.samples!==0)return null;
-   return {...result,mode:"expedition",found:v.found,samples:v.samples,peak:v.peak};
+   const sacrificed=v.sacrificed===undefined?0:v.sacrificed;
+   if(!boundedInt(sacrificed,0,1)||sacrificed&&v.found<2||v.map!==0||!["return","dead","exit"].includes(v.outcome)||!boundedInt(v.found,0,3)||!boundedInt(v.samples,0,3)||!boundedInt(v.peak,0,100)||v.outcome==="return"&&(v.samples<1||v.samples!==v.found-sacrificed)||v.outcome!=="return"&&v.samples!==0)return null;
+   return {...result,mode:"expedition",found:v.found,samples:v.samples,peak:v.peak,...(sacrificed?{sacrificed}: {})};
   }
   if(v.outcome==="return"||v.mode!=null)return null;
   return result;
@@ -73,7 +74,7 @@ const FieldJournal=(()=>{
  }
  function open(){
   if(!activeEdition()||state!=="menu")return false;const d=data(true);state="fieldJournal";$("toast").classList.add("hidden");
-  const recent=d.recent.map(e=>'<article class="field-journal-entry"><div><b>'+heroes[e.hero][0]+'</b><small>'+(e.mode==="expedition"?"Забытый тракт · Вылазка":CampaignProgress.maps[e.map].name)+'</small></div><strong class="field-outcome '+e.outcome+'">'+outcomeText[e.outcome]+'</strong><div class="field-stats"><span>Время <b>'+clock(e.duration)+'</b></span><span>Убийства <b>'+e.kills+'</b></span><span>Ур. <b>'+e.level+'</b></span></div>'+(e.mode==="expedition"?'<div class="field-expedition-record">Доставлено '+e.samples+'/3 · найдено '+e.found+' · пик '+e.peak+'%</div>':"")+'</article>').join("");
+  const recent=d.recent.map(e=>'<article class="field-journal-entry"><div><b>'+heroes[e.hero][0]+'</b><small>'+(e.mode==="expedition"?"Забытый тракт · Вылазка":CampaignProgress.maps[e.map].name)+'</small></div><strong class="field-outcome '+e.outcome+'">'+outcomeText[e.outcome]+'</strong><div class="field-stats"><span>Время <b>'+clock(e.duration)+'</b></span><span>Убийства <b>'+e.kills+'</b></span><span>Ур. <b>'+e.level+'</b></span></div>'+(e.mode==="expedition"?'<div class="field-expedition-record">Доставлено '+e.samples+'/3 · найдено '+e.found+' · пик '+e.peak+'%'+(e.sacrificed?' · пролом: −1':'')+'</div>':"")+'</article>').join("");
   const best=HeroRoster.liveIds().map(id=>'<li><span>'+heroes[id][0]+'</span><b>'+ (Object.hasOwn(d.best,id)?clock(d.best[id]):"—")+'</b></li>').join("");
   panel('<section class="gv-screen field-journal">'+gvHead("TEST DOT · СОЛО","ПОЛЕВОЙ ЖУРНАЛ")+
    '<p class="gv-screen-intro">Последние 8 завершённых забегов и вылазок. Доставленные образцы остаются доказательствами, не валютой.</p>'+

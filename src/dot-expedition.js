@@ -46,17 +46,20 @@ const DotExpedition=(()=>{
   q={previousMap,player:null,phase:"outbound",samples:new Set(),peak:0,pressure:0,spawnTimer:1.5,serial:0,
    camp:cleanPoint(0,0),gate:cleanPoint(-950,0,35),exit:cleanPoint(VEIL_BASE,0,35),
    sites:siteDefs.map(d=>Object.freeze({...d,...cleanPoint(d.x,d.y,26)})),
+   breach:cleanPoint(-8410,250,32),sacrificed:null,
    entered:false,settled:false,settling:false,returnProof:false};
   start({dotExpedition:true});
   if(!active()){leave();return false;}
   hud();toast("ВЫЛАЗКА · НАЙДИ ЗАВЕСУ НА ЗАПАДЕ");return true;
  }
+ const carried=()=>q.samples.size-(q.sacrificed?1:0);
+ function sacrifice(){return q.sites.filter(o=>q.samples.has(o.id)).sort((a,b)=>b.cost-a.cost)[0];}
  function open(){
   if(!edition()||state!=="menu"||window.CampaignCoop?.active)return false;
   state="dotBrief";
   panel('<section class="gv-screen dot-exp-brief">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ЗАБЫТЫЙ ТРАКТ","main()")+
    '<div class="dot-exp-intro"><small>ПЕРВАЯ ВЫЛАЗКА</small><h3>Вернись с доказательствами</h3><p>Найди Завесу к западу от костра. За ней три места исследования. Каждый образец усиливает Искажение (+8, +15, +25), время в Завесе тоже. Враги опаснее, а после 40% здоровье постепенно убывает.</p></div>'+
-   '<p class="gv-screen-intro">Один переход, один шанс на возвращение. Забери хотя бы один образец и принеси его к исходному костру. Бросить вылазку можно в паузе, но находки будут потеряны.</p>'+
+   '<p class="gv-screen-intro">На дальнем краю есть пролом: он возвращает тебя к внешней Завесе, но забирает самый насыщенный образец. Нужны хотя бы два образца. Обычный выход сохраняет все находки. В обоих случаях вернись к костру. Бросишь вылазку — потеряешь всё.</p>'+
    '<p class="gv-screen-intro">'+heroes[hero][0]+' · '+diff[level][0]+' · 3 образца. В полевом журнале сохранится только подтверждённое возвращение. Старые награды и открытия локаций не меняются.</p>'+
    '<button class="full start dot-exp-start" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
   return true;
@@ -83,6 +86,7 @@ const DotExpedition=(()=>{
   if(q.phase==="outbound"&&within(q.gate))return {kind:"enter",text:"ВОЙТИ В ЗАВЕСУ",point:q.gate};
   if(q.phase==="veil"){
    if(within(q.exit))return {kind:"exit",text:"ВЕРНУТЬСЯ ИЗ ЗАВЕСЫ",point:q.exit};
+   if(within(q.breach)&&q.samples.size>=2&&!q.sacrificed)return {kind:"breach",text:"ПРОЛОМ · ОТДАТЬ: "+sacrifice().name.toUpperCase(),point:q.breach};
    const s=q.sites.filter(o=>!q.samples.has(o.id)&&within(o)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
    if(s)return {kind:"sample",text:"ИССЛЕДОВАТЬ · "+s.name.toUpperCase(),point:s};
   }
@@ -105,6 +109,9 @@ const DotExpedition=(()=>{
    if(q.samples.has(a.point.id))return false;
    q.samples.add(a.point.id);increase(a.point.cost);particle(a.point.x,a.point.y,"#d4c2ed",12);
    toast("ОБРАЗЕЦ "+q.samples.size+"/3 · ИСКАЖЕНИЕ +"+a.point.cost);
+  }else if(a.kind==="breach"){
+   if(q.samples.size<2||q.sacrificed)return false;
+   const lost=sacrifice();q.sacrificed=lost.id;q.phase="return";relocate(q.gate,1);toast("ПРОЛОМ ЗАКРЫТ · "+lost.name.toUpperCase()+" УТРАЧЕН");
   }else if(a.kind==="exit"){
    q.phase="return";relocate(q.gate,1);toast(q.samples.size?"НЕСИ НАХОДКИ К КОСТРУ":"ЗАВЕСА ПОЗАДИ · ВЕРНИСЬ К КОСТРУ");
   }else if(a.kind==="camp"){
@@ -118,7 +125,7 @@ const DotExpedition=(()=>{
   if(!active()||!q.settling||q.settled||!["play","pause"].includes(state))return null;
   if(outcome==="return"&&(!q.entered||!q.returnProof||q.phase!=="return"||!within(q.camp)||p.hp<=0||q.samples.size<1))return null;
   if(outcome==="exit"&&p.hp<=0||outcome==="dead"&&p.hp>0||!["return","exit","dead"].includes(outcome))return null;
-  return {found:q.samples.size,samples:outcome==="return"?q.samples.size:0,peak:Math.round(q.peak)};
+  return {found:q.samples.size,samples:outcome==="return"?carried():0,peak:Math.round(q.peak),...(q.sacrificed?{sacrificed:1}:{})};
  }
  function finish(outcome){
   if(!active()||q.settling||q.settled||!["play","pause"].includes(state))return false;
@@ -131,6 +138,7 @@ const DotExpedition=(()=>{
   panel('<section class="gv-screen dot-exp-result">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ",head,"main()")+
    '<p class="gv-screen-intro">'+(outcome==="return"?(journal?"Образцы доставлены к костру. Возвращение записано в полевой журнал.":"Образцы доставлены, но запись журнала не подтверждена."):"Находки не доставлены. Они остались за Завесой.")+'</p>'+
    '<div class="pause-overview"><div><b>'+clock(time)+'</b><span>ВРЕМЯ</span></div><div><b>'+record.samples+'/3</b><span>ДОСТАВЛЕНО</span></div><div><b>'+record.peak+'%</b><span>МАКС. ИСКАЖЕНИЕ</span></div><div><b>'+kills+'</b><span>УБИЙСТВ</span></div></div>'+
+   (q.sacrificed?'<p class="gv-screen-intro">Пролом забрал образец: '+q.sites.find(o=>o.id===q.sacrificed).name+'.</p>':'')+
    '<button class="full start" onclick="DotExpedition.retry()">ЕЩЁ ВЫЛАЗКА</button><button class="full" onclick="main();FieldJournal.open()">ПОЛЕВОЙ ЖУРНАЛ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
   return true;
  }
@@ -138,7 +146,7 @@ const DotExpedition=(()=>{
  function abandon(){return running()&&state==="pause"?finish(p.hp<=0?"dead":"exit"):false;}
  function pauseContent(){
   return '<section class="gv-screen gv-pause-screen dot-exp-pause">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПАУЗА","resume()")+
-   '<p class="gv-screen-intro">Образцы '+q.samples.size+'/3 · '+(q.phase==="veil"?"Искажение "+Math.floor(q.pressure)+"%":"Вне Завесы")+'</p>'+
+   '<p class="gv-screen-intro">Образцы '+carried()+'/3 · '+(q.phase==="veil"?"Искажение "+Math.floor(q.pressure)+"%":"Вне Завесы")+'</p>'+
    '<button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button><button class="full" onclick="pauseTab(\'settings\')">НАСТРОЙКИ</button>'+RunShop.pauseItems()+
    '<button class="full pause-exit" onclick="DotExpedition.confirmAbandon()">ПОКИНУТЬ ВЫЛАЗКУ</button></section>';
  }
@@ -209,8 +217,8 @@ const DotExpedition=(()=>{
   const t=target(),a=interaction(),hp=Math.max(0,p.hp);
   $("stats").textContent=heroes[hero][0]+" · "+Math.ceil(hp)+"/"+Math.ceil(p.max);
   $("hp").style.width=clamp(hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
-  $("timer").textContent="ОБРАЗЦЫ "+q.samples.size+"/3 · "+clock(time);
-  $("boss").textContent=t.name+" · "+Math.ceil(dist(p,t.point)/12)+" м";
+  $("timer").textContent="ОБРАЗЦЫ "+carried()+"/3 · "+clock(time);
+  $("boss").textContent=t.name+" · "+Math.ceil(dist(p,t.point)/12)+" м"+(inVeil()&&q.samples.size>=2&&dist(p,q.breach)<440?" · Пролом "+Math.ceil(dist(p,q.breach)/12)+" м (−1)":"");
   $("dotExpDistortion").classList.toggle("hidden",!inVeil());$("dotExpDistortionValue").textContent=Math.floor(q.pressure)+"%";
   $("dotExpDistortionFill").style.width=q.pressure+"%";$("dotExpDistortion").setAttribute("aria-valuenow",String(Math.floor(q.pressure)));
   $("dotExpAction").classList.toggle("hidden",!a);if(a)$("dotExpAction").textContent=a.text;
@@ -245,7 +253,10 @@ const DotExpedition=(()=>{
  }
  function mark(point,kind){
   const x=X(point.x),y=Y(point.y);if(x<-60||y<-70||x>W+60||y>H+70)return;
-  if(window.ForestLandmarks?.expeditionProp(x,y,kind,point.id))return;
+  if(window.ForestLandmarks?.expeditionProp(x,y,kind,point.id)){
+   if(kind==="breach"){c.save();c.font="600 7px system-ui";c.textAlign="center";c.fillStyle="#e4cba3";c.fillText(q.samples.size>=2?"ПРОЛОМ · −1":"ПРОЛОМ · 2 ОБРАЗЦА",x,y+10);c.restore();}
+   return;
+  }
   c.save();c.translate(x,y);
   if(kind==="gate"||kind==="exit"){
    const cold=kind==="gate",rail=cold?"#b6b5c5":"#a88b62",shade=cold?"#514e62":"#594130";
@@ -256,6 +267,16 @@ const DotExpedition=(()=>{
    c.fillStyle=g;c.beginPath();c.moveTo(-22,-36);c.lineTo(0,-57);c.lineTo(22,-36);c.lineTo(22,-4);for(let n=22;n>=-22;n-=4)c.lineTo(n,-5+Math.sin(anim*2+n*.26)*(cold?2:5));c.closePath();c.fill();
    c.strokeStyle=rail;c.globalAlpha=.6;c.lineWidth=.9;
    for(let n=-18;n<=18;n+=6){c.beginPath();c.moveTo(n,-37-Math.max(0,20-Math.abs(n)));c.quadraticCurveTo(n+Math.sin(anim*2+n)*3,-25,n,-6);c.stroke();}
+  }else if(kind==="breach"){
+   // Fractured, narrow stone passage: bronze seams and a dark opening,
+   // not the silver main curtain or the amber return chapel.
+   c.fillStyle="#15151b";c.beginPath();c.ellipse(0,0,29,8,0,0,Math.PI*2);c.fill();
+   c.fillStyle="#25232a";c.beginPath();c.moveTo(-26,0);c.lineTo(-20,-39);c.lineTo(-4,-49);c.lineTo(-6,-28);c.lineTo(-12,-7);c.closePath();c.fill();
+   c.beginPath();c.moveTo(11,0);c.lineTo(7,-26);c.lineTo(16,-47);c.lineTo(26,-28);c.lineTo(29,0);c.closePath();c.fill();
+   c.strokeStyle="#846f5c";c.lineWidth=2;c.beginPath();c.moveTo(-23,-2);c.lineTo(-18,-35);c.lineTo(-7,-44);c.moveTo(14,-2);c.lineTo(10,-24);c.lineTo(16,-43);c.lineTo(23,-28);c.stroke();
+   const g=c.createLinearGradient(-8,0,10,0);g.addColorStop(0,"#16131d");g.addColorStop(.5,"#dbaf7a88");g.addColorStop(1,"#16131d");
+   c.fillStyle=g;c.beginPath();c.moveTo(-10,-5);c.lineTo(-4,-39);c.lineTo(5,-30);c.lineTo(10,-4);c.closePath();c.fill();
+   c.font="600 7px system-ui";c.textAlign="center";c.fillStyle="#e4cba3";c.fillText(q.samples.size>=2?"ПРОЛОМ · −1":"ПРОЛОМ · 2 ОБРАЗЦА",0,10);
   }else if(kind==="camp"){
    c.fillStyle="#352c23";c.fillRect(-19,0,38,6);c.strokeStyle="#806341";c.lineWidth=3;c.beginPath();c.moveTo(-10,1);c.lineTo(10,-2);c.moveTo(-10,-2);c.lineTo(10,1);c.stroke();
    c.fillStyle="#d49d5e";c.beginPath();c.moveTo(-7,-3);c.quadraticCurveTo(-9,-12,0,-18+Math.sin(anim*3)*2);c.quadraticCurveTo(8,-11,7,-3);c.closePath();c.fill();
@@ -270,7 +291,7 @@ const DotExpedition=(()=>{
  }
  function drawMarkers(){
   if(!running())return;
-  if(inVeil()){mark(q.exit,"exit");for(const s of q.sites)if(!q.samples.has(s.id))mark(s,"sample");}
+  if(inVeil()){mark(q.exit,"exit");mark(q.breach,"breach");for(const s of q.sites)if(!q.samples.has(s.id))mark(s,"sample");}
   else{mark(q.camp,"camp");mark(q.gate,"gate");}
   const t=target(),x=X(t.point.x),y=Y(t.point.y),dx=x-W/2,dy=y-H/2;
   if(x>=23&&x<=W-23&&y>=32&&y<=H-32)return;
@@ -280,7 +301,7 @@ const DotExpedition=(()=>{
  }
  function snapshot(){
   if(!q)return null;return {phase:q.phase,pressure:q.pressure,peak:q.peak,samples:[...q.samples],entered:q.entered,settled:q.settled,
-   camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
+   camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),breach:{...q.breach},sacrificed:q.sacrificed,carried:carried(),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
  }
  return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot});
 })();
