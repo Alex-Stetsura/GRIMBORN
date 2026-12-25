@@ -1,0 +1,15 @@
+# GRIMVEIL TEST DOT · 0.1.3-dot.4 · Камень-свидетель
+
+Optional environmental history discovery for the independent finite expedition. It uses only an existing public grave atlas cell, three etched marks, a subtle pulse and one progress bar on the actual world marker. No new audio, asset archive, currency or random encounter system.
+
+- South of the middle sample, the witness stone becomes readable when at least two samples have been found. The HUD shows its approximate distance only nearby. It is not a mandatory target or a second wave.
+- Stand within range for 3.2 actual game seconds. Movement beyond an 8-world-unit tolerance, an applied hostile hit, a dash, or tapping cancel interrupts the observation. Pausing freezes it. Ordinary auto-combat, time, enemy spawn and distortion keep running; there is no immunity, free healing or additional reward.
+- The result is not saved at the stone or at the outer gate. Only the existing verified camp settlement with delivered evidence preserves the canonical lore entry and the first discoverer's hero/peak pressure in the same journal. Death, abandonment and false returns do not unlock it. The learned entry survives the eight-recent-run limit and cannot be collected again in a later run. A previously learned stone remains visible as studied.
+- Existing .3 fracture, ordinary exit, three specimen weights and all campaign currencies/rewards remain untouched. Existing journal rows have no required schema migration. The `echo` property is accepted only for an authentic expedition-return shape with at least two original finds; first-discovery data has strict canonical hero and pressure bounds. No new storage key.
+
+## Validation
+
+- 12 fixed-seed movement-only game engine routes, all six public live heroes × both layouts, two specimens and observation, all returned to camp and recorded the first echo. No injected position, HP, kills or invulnerability in these routes. Observation consumes 3.2 simulated game seconds and adds about 4.16 distortion points at base difficulty. This is an automated deterministic exercise, not a human/iPhone performance or final balance claim.
+- Controlled proof gates in both entries × both layouts: 0/1 sample cannot read, real marker collision approach, movement/applied hit/dash/manual cancel reset, pause holds, no premature settlement, no repeat unlock, eight recent entries can expire without losing the first fact, death/abandonment reject it, existing economic save identical. These controlled tests use explicit setup positions and survivability.
+- Real Chromium mobile touch for all six public classes across `index.html` and bundled `play.html`, 390×844 and 844×390: actual walks, sample interactions, observation, pause/resume, return, camp settlement, journal display/reload; no JS or HTTP errors. Existing mobile target bounds remain intact.
+- Original journal, finite expedition, shortcut and mobile controls regressions retained, including previously verified .3 basic-kit routes. No private TEST or MAIN changes.

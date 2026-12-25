@@ -149,6 +149,12 @@ function expeditionProp(x,y,kind,variant){
   c.save();c.globalAlpha=.66;c.fillStyle=variant==="deep"?"#d59b8c":variant==="middle"?"#b69acb":"#b9c9d2";
   c.beginPath();c.moveTo(x,y-29);c.lineTo(x+2.7,y-24);c.lineTo(x,y-19);c.lineTo(x-2.7,y-24);c.closePath();c.fill();c.restore();return true;
  }
+ if(kind==="echo"){
+  if(!draw("props",8,x,y,43,33,.88))return false;
+  c.save();c.strokeStyle="#b4d2bd";c.lineWidth=1.2;c.globalAlpha=.72;
+  for(let i=0;i<3;i++){const bx=x-5+i*5;c.beginPath();c.moveTo(bx,y-14);c.lineTo(bx+1.6,y-9);c.stroke();}
+  c.globalAlpha=.32;c.strokeStyle="#98c0ad";c.beginPath();c.ellipse(x,y-2,19+Math.sin(anim*2)*2,6,0,0,Math.PI*2);c.stroke();c.restore();return true;
+ }
  if(kind==="breach"){
   // Repurpose only the public broken pillar atlas cell; two differently
   // oriented ruins frame a narrow fracture instead of another curtain.

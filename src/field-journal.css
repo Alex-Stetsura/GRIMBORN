@@ -17,3 +17,8 @@
 .field-stats span b{display:block;color:#e2d4b8;font-size:13px;font-variant-numeric:tabular-nums}
 .field-journal-empty,.field-journal-note{color:#bfb5a1;font-size:12px;text-align:left;padding:8px 0}
 @media(max-width:350px){.field-journal-best{grid-template-columns:1fr}}
+
+.field-echo{background:linear-gradient(125deg,#2b342b,#202620);border:1px solid #6c8065;padding:12px;color:#d9e3cb;text-align:left}
+.field-echo b{font:600 16px Georgia,serif;color:#dbe4c8}
+.field-echo p{font-size:12px;line-height:1.55;margin:6px 0;color:#c5d1bb}
+.field-echo small{font-size:10px;color:#a6bba3}
