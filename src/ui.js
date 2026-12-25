@@ -679,7 +679,8 @@ pauseTab("game");
 function pauseTab(tab){
 if(state!=="pause")return;
 if(window.DotExpedition?.running()&&tab==="game"){panel(DotExpedition.pauseContent());return;}
-if(window.DotExpedition?.running()&&["map","story","exit","build"].includes(tab)){panel(DotExpedition.pauseContent());return;}
+if(window.DotExpedition?.running()&&tab==="map"){DotExpedition.showSurvey();return;}
+if(window.DotExpedition?.running()&&["story","exit","build"].includes(tab)){panel(DotExpedition.pauseContent());return;}
 if(tab==="map"){openWorldMap();return;}
 if(tab==="story"){openStoryJournal();return;}
 const tabs=`

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMVEIL 0.1.3-dot.4 · TEST DOT QA</title>
+<title>GRIMVEIL 0.1.3-dot.5 · TEST DOT QA</title>
 <link rel="preload" as="image" href="assets/branding/grimveil-opening.webp">
 <meta name="theme-color" content="#141514">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -356,7 +356,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <link rel="stylesheet" href="src/visual-refresh.css?v=grimveil-001">
 <link rel="stylesheet" href="src/grimveil-ui.css?v=gv-011">
 <link rel="stylesheet" href="src/field-journal.css?v=dot-exp-004">
-<link rel="stylesheet" href="src/dot-expedition.css?v=dot-exp-002">
+<link rel="stylesheet" href="src/dot-expedition.css?v=dot-exp-005">
 </head>
 <body>
 
@@ -397,7 +397,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script data-module="src/game-edition.js">
 // GRIMVEIL branch identity. Only the test branch changes this edition config.
 const GameEdition=Object.freeze({
- brand:"GRIMVEIL",version:"0.1.3-dot.4",channel:"TEST DOT",qa:true,
+ brand:"GRIMVEIL",version:"0.1.3-dot.5",channel:"TEST DOT",qa:true,
  saveKey:"grimveil_dot_save_v1",settingsKey:"grimveil_dot_settings_v1",controlsKey:"grimveil_dot_controls_v1",
 });
 
@@ -8477,7 +8477,8 @@ pauseTab("game");
 function pauseTab(tab){
 if(state!=="pause")return;
 if(window.DotExpedition?.running()&&tab==="game"){panel(DotExpedition.pauseContent());return;}
-if(window.DotExpedition?.running()&&["map","story","exit","build"].includes(tab)){panel(DotExpedition.pauseContent());return;}
+if(window.DotExpedition?.running()&&tab==="map"){DotExpedition.showSurvey();return;}
+if(window.DotExpedition?.running()&&["story","exit","build"].includes(tab)){panel(DotExpedition.pauseContent());return;}
 if(tab==="map"){openWorldMap();return;}
 if(tab==="story"){openStoryJournal();return;}
 const tabs=`
@@ -8580,7 +8581,7 @@ if(window.DotExpedition?.running())DotExpedition.hud();
    enemies, player combat and controller. No campaign clock or wallet payout. */
 const DotExpedition=(()=>{
  "use strict";
- const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8;
+ const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160;
  const edition=()=>GameEdition.channel==="TEST DOT"&&GameEdition.saveKey==="grimveil_dot_save_v1";
  const bounds=Object.freeze({
   world:Object.freeze({left:-1220,right:310,top:-340,bottom:340}),
@@ -8614,7 +8615,7 @@ const DotExpedition=(()=>{
  }
  function bind(player,enabled){
   if(!enabled||!q)return;
-  q.player=player;morbiusEncounterDone=true;challengeDiscovery=null;soulCache=null;
+  q.player=player;surveyVisit(true);morbiusEncounterDone=true;challengeDiscovery=null;soulCache=null;
   document.body.classList.add("dot-expedition");$("sideQuestInteract").classList.add("hidden");
  }
  function startRun(){
@@ -8626,12 +8627,53 @@ const DotExpedition=(()=>{
    sites:siteDefs.map(d=>Object.freeze({...d,...cleanPoint(d.x,d.y,26)})),
    breach:cleanPoint(-8410,250,32),sacrificed:null,
    echo:cleanPoint(-8030,185,28),echoKnown:!!FieldJournal.snapshot().echoFirst,echoRead:false,echoListen:null,
-   entered:false,settled:false,settling:false,returnProof:false};
+   survey:{world:newSurvey(),veil:newSurvey()},entered:false,settled:false,settling:false,returnProof:false};
   start({dotExpedition:true});
   if(!active()){leave();return false;}
   hud();toast("ВЫЛАЗКА · НАЙДИ ЗАВЕСУ НА ЗАПАДЕ");return true;
  }
  const carried=()=>q.samples.size-(q.sacrificed?1:0);
+ // The field sketch is strictly expedition-local. It records actual movement,
+ // never the objective's distant coordinates or a pre-revealed terrain map.
+ function newSurvey(){return {cells:new Set(),seen:new Set(),trail:[],last:null};}
+ const surveyLayer=()=>q.phase==="veil"?"veil":"world";
+ function surveyPoints(layer){return layer==="world"?[{id:"camp",name:"Костёр",kind:"camp",...q.camp},{id:"gate",name:"Вход в Завесу",kind:"gate",...q.gate}]:[
+  {id:"exit",name:"Обратный проход",kind:"gate",...q.exit},...q.sites.map(s=>({...s,kind:"sample"})),{id:"breach",name:"Пролом",kind:"breach",...q.breach},{id:"echo",name:"Камень-свидетель",kind:"echo",...q.echo}];}
+ function surveyVisit(force=false){
+  if(!running()||state!=="play"||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
+  const layer=surveyLayer(), b=bounds[layer],r=q.survey[layer];
+  if(!force&&r.last&&dist(p,r.last)<12)return;
+  r.last={x:p.x,y:p.y};
+  const cols=Math.ceil((b.right-b.left)/SURVEY_CELL),rows=Math.ceil((b.bottom-b.top)/SURVEY_CELL),ix=Math.floor((p.x-b.left)/SURVEY_CELL),iy=Math.floor((p.y-b.top)/SURVEY_CELL);
+  for(let y=Math.max(0,iy-2);y<Math.min(rows,iy+3);y++)for(let x=Math.max(0,ix-2);x<Math.min(cols,ix+3);x++){
+   const cx=Math.min(b.right,b.left+(x+.5)*SURVEY_CELL),cy=Math.min(b.bottom,b.top+(y+.5)*SURVEY_CELL);
+   if(Math.hypot(p.x-cx,p.y-cy)<=SURVEY_RADIUS)r.cells.add(y*cols+x);
+  }
+  for(const a of surveyPoints(layer))if(!r.seen.has(a.id)&&dist(p,a)<=SURVEY_RADIUS&&!LocationGeometry.firstBlock(0,p.x,p.y,a.x-p.x,a.y-p.y,0))r.seen.add(a.id);
+  const last=r.trail.at(-1),d=last?dist(p,last):Infinity;if(!last||d>=SURVEY_STEP){r.trail.push({x:p.x,y:p.y,disjoint:!last||d>180});if(r.trail.length>SURVEY_MAX_TRAIL)r.trail.shift();}
+ }
+ function surveySnapshot(layer){
+  if(!running())return null;layer??=surveyLayer();if(!["world","veil"].includes(layer)||layer==="veil"&&!q.entered)return null;
+  const r=q.survey[layer],b=bounds[layer],cols=Math.ceil((b.right-b.left)/SURVEY_CELL),rows=Math.ceil((b.bottom-b.top)/SURVEY_CELL);
+  return {layer,bounds:{...b},cols,rows,cell:SURVEY_CELL,cells:[...r.cells],trail:r.trail.map(a=>({...a})),points:surveyPoints(layer).filter(a=>r.seen.has(a.id)).map(a=>({id:a.id,name:a.name,kind:a.kind,x:a.x,y:a.y,collected:q.samples.has(a.id),lost:q.sacrificed===a.id,read:a.id==="echo"&&(q.echoRead||q.echoKnown)})),player:surveyLayer()===layer?{x:p.x,y:p.y}:null};
+ }
+ function showSurvey(layer){
+  if(!running()||state!=="pause")return false;
+  const r=surveySnapshot(layer===undefined?surveyLayer():layer);if(!r)return false;
+  const b=r.bounds,w=344,h=156,fx=x=>8+(x-b.left)/(b.right-b.left)*w,fy=y=>8+(y-b.top)/(b.bottom-b.top)*h,fmt=n=>Number(n).toFixed(1),mapPoint=a=>fmt(fx(a.x))+","+fmt(fy(a.y));
+  const tile=r.cells.map(i=>{const x=i%r.cols,y=Math.floor(i/r.cols),ax=b.left+x*r.cell,ay=b.top+y*r.cell;return '<rect x="'+fmt(fx(ax))+'" y="'+fmt(fy(ay))+'" width="'+fmt(fx(Math.min(b.right,ax+r.cell))-fx(ax))+'" height="'+fmt(fy(Math.min(b.bottom,ay+r.cell))-fy(ay))+'" class="dot-map-surveyed"/>';}).join("");
+  const trail=r.trail.map((a,i)=>(i===0||a.disjoint?"M":"L")+mapPoint(a)).join(" ");
+  const styles={camp:["#d7b783","circle"],gate:["#bfbad5","gate"],sample:["#dac495","diamond"],breach:["#c89d6d","gate"],echo:["#a3c4b0","echo"]};
+  const marker=a=>{const [col,kind]=styles[a.kind],x=fmt(fx(a.x)),y=fmt(fy(a.y)),fill=a.collected||a.read?"#a7c3a2":col,fade=a.lost?.45:1;return '<g data-survey-marker="'+a.id+'" transform="translate('+x+' '+y+')" opacity="'+fade+'"><title>'+a.name+'</title>'+ (kind==="circle"?'<circle r="4" fill="'+fill+'" stroke="#151719" stroke-width="1.3"/>':kind==="gate"?'<path d="M-4 4V-1L0-5L4-1V4Z" fill="#24232a" stroke="'+fill+'" stroke-width="1.25"/>':kind==="echo"?'<rect x="-3" y="-4" width="6" height="8" rx="1" fill="'+fill+'" stroke="#25282b"/>':'<path d="M0-5L4 0L0 5L-4 0Z" fill="'+fill+'" stroke="#28262b" stroke-width="1.2"/>')+'</g>';};
+  const player=r.player?'<g data-survey-player="true" transform="translate('+fmt(fx(r.player.x))+' '+fmt(fy(r.player.y))+')"><circle r="7" fill="none" stroke="#eee6cf" stroke-width="1"/><circle r="2.6" fill="#eee6cf"/></g>':"";
+  const label=r.layer==="world"?"Вальден":"За Завесой",legend=r.points.map(a=>'<li class="dot-map-key" data-survey-key="'+a.id+'"><i style="color:'+styles[a.kind][0]+'">'+(a.kind==="sample"?"◆":a.kind==="camp"?"●":a.kind==="echo"?"▪":"◇")+'</i><span>'+a.name+(a.lost?" · утрачен":a.collected?" · взят":a.read?" · прочитано":"")+'</span></li>').join("");
+  const explored=Math.round(r.cells.length/(r.cols*r.rows)*100);
+  $("toast").classList.add("hidden");
+  panel(`<section class="gv-screen dot-exp-pause dot-exp-map">${gvHead("ПОЛЕВАЯ КАРТА",label,"pauseTab('game')")}
+   <div class="dot-map-tabs"><button ${r.layer==="world"?'aria-current="true"':''} onclick="DotExpedition.showSurvey('world')">ВАЛЬДЕН</button><button ${!q.entered?'disabled':r.layer==="veil"?'aria-current="true"':''} onclick="DotExpedition.showSurvey('veil')">ЗА ЗАВЕСОЙ</button></div>
+   <div class="dot-map-frame"><svg class="dot-map-svg" viewBox="0 0 360 172" role="img" aria-label="Разведанная часть ${label}"><rect x="8" y="8" width="344" height="156" rx="3" class="dot-map-fog"/>${tile}<rect x="8" y="8" width="344" height="156" rx="3" fill="none" stroke="#66626b" stroke-width=".65"/><path d="${trail}" class="dot-map-trail"/>${r.points.map(marker).join("")}${player}<g transform="translate(339 19)" fill="#cfc6b4" font-size="7" text-anchor="middle"><path d="M0 0L-3 7L0 5L3 7Z"/><text y="-2">С</text></g></svg><div class="dot-map-caption"><span>РАЗВЕДАНО ${explored}%</span><span>— СЛЕД · ○ ТЫ</span></div></div>
+   <ul class="dot-map-legend">${legend}</ul><p class="gv-screen-intro">Туман скрывает неисследованные места. Карта запоминает путь только в этой вылазке и не показывает врагов.</p><button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button></section>`);return true;
+ }
  function sacrifice(){return q.sites.filter(o=>q.samples.has(o.id)).sort((a,b)=>b.cost-a.cost)[0];}
  function open(){
   if(!edition()||state!=="menu"||window.CampaignCoop?.active)return false;
@@ -8656,7 +8698,7 @@ const DotExpedition=(()=>{
   // cooldowns, HP, XP and charge; no spatial effects can cross the gate.
   p.ultimateState=null;if(p.heraldShouts)p.heraldShouts.cast=null;
   if(p.archanit){const a=p.archanit;a.poison.clear();a.cocoons.length=a.minions.length=a.trail.length=0;a.pounce=a.flash=null;a.lastX=p.x;a.lastY=p.y;}
-  release();
+  release();surveyVisit(true);
  }
  function increase(n){
   q.pressure=Math.min(MAX_PRESSURE,q.pressure+Math.max(0,n));q.peak=Math.max(q.peak,q.pressure);
@@ -8745,7 +8787,7 @@ const DotExpedition=(()=>{
  function pauseContent(){
   return '<section class="gv-screen gv-pause-screen dot-exp-pause">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПАУЗА","resume()")+
    '<p class="gv-screen-intro">Образцы '+carried()+'/3 · '+(q.phase==="veil"?"Искажение "+Math.floor(q.pressure)+"%":"Вне Завесы")+'</p>'+
-   '<button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button><button class="full" onclick="pauseTab(\'settings\')">НАСТРОЙКИ</button>'+RunShop.pauseItems()+
+   '<button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button><button class="full dot-map-open" onclick="pauseTab(\'map\')">ПОЛЕВАЯ КАРТА</button><button class="full" onclick="pauseTab(\'settings\')">НАСТРОЙКИ</button>'+RunShop.pauseItems()+
    '<button class="full pause-exit" onclick="DotExpedition.confirmAbandon()">ПОКИНУТЬ ВЫЛАЗКУ</button></section>';
  }
  function confirmAbandon(){
@@ -8779,7 +8821,7 @@ const DotExpedition=(()=>{
   if(!running()||state!=="play"||!Number.isFinite(dt)||dt<=0)return;
   time+=dt;window.DeathReview?.sample();
   if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
-  updatePlayer(dt);clampPlayer();
+  updatePlayer(dt);clampPlayer();surveyVisit();
   if(inVeil()){
    increase(dt*(1.3+level*.16));
    if(q.pressure>=40){
@@ -8911,7 +8953,7 @@ const DotExpedition=(()=>{
   if(!q)return null;return {phase:q.phase,pressure:q.pressure,peak:q.peak,samples:[...q.samples],entered:q.entered,settled:q.settled,
    camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),breach:{...q.breach},echo:{...q.echo},echoKnown:q.echoKnown,echoRead:q.echoRead,echoListening:q.echoListen?.elapsed??null,sacrificed:q.sacrificed,carried:carried(),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
  }
- return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot});
+ return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey});
 })();
 window.DotExpedition=DotExpedition;
 

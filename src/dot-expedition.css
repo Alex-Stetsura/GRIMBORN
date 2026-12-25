@@ -22,3 +22,12 @@ body.dot-expedition #hud #boss{grid-row:3;grid-column:1/-1;font-size:10px;line-h
 @media(orientation:landscape) and (max-height:500px){
  #dotExpAction{bottom:max(15px,calc(env(safe-area-inset-bottom) + 9px));width:min(224px,40vw)}
 }
+
+/* Expedition-only field sketch: pause and inspect; no live combat overlay. */
+.dot-exp-map{gap:9px}.dot-exp-map .gv-screen-intro{font-size:11px;line-height:1.45;margin:2px 0}
+.dot-map-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dot-map-tabs button{min-height:44px;white-space:nowrap;font-size:10px;background:#1a1b22;color:#ada9b1;border-color:#49464f}.dot-map-tabs button[aria-current=true]{background:#302c38;border-color:#91819f;color:#e4dae8}.dot-map-tabs button:disabled{opacity:.42}
+.dot-map-frame{padding:5px 5px 6px;border:1px solid #625865;background:#1c1b22}.dot-map-svg{display:block;width:100%;height:auto;max-height:180px}.dot-map-fog{fill:#101117}.dot-map-surveyed{fill:#42424b;stroke:#35353d;stroke-width:.35}.dot-map-trail{fill:none;stroke:#d6b87d;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}.dot-map-caption{display:flex;justify-content:space-between;gap:6px;padding:2px 5px;font:600 9px system-ui;color:#beb6c7;letter-spacing:.04em}.dot-map-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;list-style:none;padding:0 3px;margin:0}.dot-map-key{display:flex;align-items:center;gap:4px;min-width:0;color:#d4cbd7;font:400 10px/1.35 system-ui}.dot-map-key i{font-style:normal;font-size:13px}.dot-map-open{color:#d8c6a9;border-color:#75634c}
+@media (orientation:landscape) and (max-height:500px){
+ .dot-exp-map{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7px;align-items:start}.dot-exp-map .gv-screen-head{grid-column:1;grid-row:1;position:static;min-height:44px;padding:0;gap:6px}.dot-map-tabs{grid-column:2;grid-row:1;gap:3px;align-self:center}.dot-map-tabs button{font-size:9px;padding:4px}.dot-exp-map>button{grid-column:1/-1;grid-row:4}.dot-map-frame{grid-column:1;grid-row:2/4}.dot-map-svg{max-height:140px}.dot-map-legend{grid-column:2;grid-row:2;grid-template-columns:1fr;padding:3px 0}.dot-exp-map .gv-screen-intro{grid-column:2;grid-row:3;font-size:10px}.dot-map-caption{font-size:8px;letter-spacing:0}
+}
+@media (orientation:landscape) and (max-height:340px){.dot-map-svg{max-height:110px}.dot-exp-map .gv-screen-intro{font-size:9px;line-height:1.35}.dot-exp-map{gap:5px}.dot-exp-map .gv-screen-head h2,#panel .dot-exp-map .gv-screen-head h2{font-size:17px}}
