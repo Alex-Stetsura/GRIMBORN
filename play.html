@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMVEIL 0.1.3-dot.8 · TEST DOT QA</title>
+<title>GRIMVEIL 0.1.3-dot.9 · TEST DOT QA</title>
 <link rel="preload" as="image" href="assets/branding/grimveil-opening.webp">
 <meta name="theme-color" content="#141514">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -397,7 +397,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script data-module="src/game-edition.js">
 // GRIMVEIL branch identity. Only the test branch changes this edition config.
 const GameEdition=Object.freeze({
- brand:"GRIMVEIL",version:"0.1.3-dot.8",channel:"TEST DOT",qa:true,
+ brand:"GRIMVEIL",version:"0.1.3-dot.9",channel:"TEST DOT",qa:true,
  saveKey:"grimveil_dot_save_v1",settingsKey:"grimveil_dot_settings_v1",controlsKey:"grimveil_dot_controls_v1",
 });
 
@@ -8598,7 +8598,7 @@ if(window.DotExpedition?.running())DotExpedition.hud();
    enemies, player combat and controller. No campaign clock or wallet payout. */
 const DotExpedition=(()=>{
  "use strict";
- const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160,ESCORT_SPEED=68,ESCORT_LOST=4,ESCORT_MAX_GAP=185,ESCORT_EXIT_RANGE=66,WARD_SECONDS=6,WARD_RADIUS=68,WARD_PRESSURE=30,WARD_RATE=2,HUNT_RANGE=98,HUNT_RADIUS=29,HUNT_WARN=.95,HUNT_RECOVERY=1.65,HUNT_DISTORTION=5;
+ const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160,ESCORT_SPEED=68,ESCORT_LOST=4,ESCORT_MAX_GAP=185,ESCORT_EXIT_RANGE=66,WARD_SECONDS=6,WARD_RADIUS=68,WARD_PRESSURE=30,WARD_RATE=2,HUNT_RANGE=98,HUNT_RADIUS=29,HUNT_WARN=.95,HUNT_RECOVERY=1.65,HUNT_DISTORTION=5,FRACTURE_PRESSURE=65,FRACTURE_STEP=120,FRACTURE_DELAY=1.05,FRACTURE_OPEN=3.15,FRACTURE_RADIUS=9,FRACTURE_COST=5,FRACTURE_CAP=3;
  const edition=()=>GameEdition.channel==="TEST DOT"&&GameEdition.saveKey==="grimveil_dot_save_v1";
  const bounds=Object.freeze({
   world:Object.freeze({left:-1220,right:310,top:-340,bottom:340}),
@@ -8647,6 +8647,7 @@ const DotExpedition=(()=>{
    escortOrigin:cleanPoint(-7830,220,16),escort:{type:1,phase:FieldJournal.snapshot().escortFirst?"known":"waiting",x:0,y:0,gap:0},
    wardPoint:cleanPoint(-8090,-245,28),ward:{phase:"cold",left:0,relief:0},
    hunt:hunt===true?{phase:"armed",enemy:null,strike:null,cooldown:0,hits:0}:null,
+   fracture:{seams:[],stride:0,cooldown:0,hits:0,opened:0},
    survey:{world:newSurvey(),veil:newSurvey()},entered:false,settled:false,settling:false,returnProof:false};
   Object.assign(q.escort,q.escortOrigin);
   start({dotExpedition:true});
@@ -8700,7 +8701,7 @@ const DotExpedition=(()=>{
   if(!edition()||state!=="menu"||window.CampaignCoop?.active)return false;
   state="dotBrief";
   panel('<section class="gv-screen dot-exp-brief">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ЗАБЫТЫЙ ТРАКТ","main()")+
-   '<div class="dot-exp-intro"><small>ПЕРВАЯ ВЫЛАЗКА</small><h3>Вернись с доказательствами</h3><p>Найди Завесу к западу от костра. За ней три места исследования. Каждый образец усиливает Искажение (+8, +15, +25), время в Завесе тоже. Враги опаснее, а после 40% здоровье постепенно убывает.</p></div>'+
+   '<div class="dot-exp-intro"><small>ПЕРВАЯ ВЫЛАЗКА</small><h3>Вернись с доказательствами</h3><p>Найди Завесу к западу от костра. За ней три места исследования. Каждый образец усиливает Искажение (+8, +15, +25), время в Завесе тоже. Враги опаснее, а после 40% здоровье постепенно убывает. От 65% земля запоминает след: обходи светящиеся трещины на обратной дороге, иначе Искажение вырастет ещё на 5.</p></div>'+
    '<p class="gv-screen-intro">На дальнем краю есть пролом: он возвращает тебя к внешней Завесе, но забирает самый насыщенный образец. Нужны хотя бы два образца. Обычный выход сохраняет все находки. В обоих случаях вернись к костру. Бросишь вылазку — потеряешь всё.</p>'+
    '<p class="gv-screen-intro">К югу от тракта стоит забытый свидетель. С двумя образцами в руках остановись у камня на 3,2 секунды, чтобы разобрать эхо. Движение или удар сорвут чтение; Искажение и враги не ждут. История сохранится только у костра.</p>'+
    '<p class="gv-screen-intro">Иногда за Завесой можно встретить потерянную тень. С одним образцом в руках выйди к ней и проводи к обычному обратному проходу. Не отрывайся: если держаться слишком далеко четыре секунды, она исчезнет. Пролом её не переносит.</p>'+
@@ -8721,7 +8722,7 @@ const DotExpedition=(()=>{
   if(q.hunt&&["armed","hunting"].includes(q.hunt.phase)&&q.phase==="return"){q.hunt.phase="escaped";q.hunt.strike=null;}
 
   if(q.ward.phase==="burning"){q.ward.phase="spent";q.ward.left=0;}
-  q.echoListen=null;clearedCombat();p.x=point.x;p.y=point.y;p.burst=0;p.inv=Math.max(p.inv,.6);p.dx=side;p.dy=0;
+  q.echoListen=null;clearFractures();clearedCombat();p.x=point.x;p.y=point.y;p.burst=0;p.inv=Math.max(p.inv,.6);p.dx=side;p.dy=0;
   // Retire location-bound casts/minions. Keep earned class progression,
   // cooldowns, HP, XP and charge; no spatial effects can cross the gate.
   p.ultimateState=null;if(p.heraldShouts)p.heraldShouts.cast=null;
@@ -8730,6 +8731,54 @@ const DotExpedition=(()=>{
  }
  function increase(n){
   q.pressure=Math.min(MAX_PRESSURE,q.pressure+Math.max(0,n));q.peak=Math.max(q.peak,q.pressure);
+ }
+ // High distortion remembers real footsteps. A fixed fissure forms behind a
+ // moving player, never a homing attack or an invisible contact penalty.
+ function clearFractures(){q.fracture.seams.length=0;q.fracture.stride=0;q.fracture.cooldown=0;}
+ function fractureSnapshot(){if(!running())return null;const f=q.fracture;return {seams:f.seams.map(a=>({...a})),hits:f.hits,opened:f.opened,threshold:FRACTURE_PRESSURE};}
+ function seamProjection(a,x,y){const dx=a.x2-a.x1,dy=a.y2-a.y1,k=clamp(((x-a.x1)*dx+(y-a.y1)*dy)/(dx*dx+dy*dy),0,1);return {x:a.x1+dx*k,y:a.y1+dy*k};}
+ function seamCrossed(a,x0,y0,x1,y1){
+  // Sweep real terrain-resolved motion; a fast dash cannot tunnel between
+  // endpoints. A wall between a foot sample and the fissure prevents contact.
+  const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/4));
+  for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,v=seamProjection(a,x,y);
+   if(Math.hypot(x-v.x,y-v.y)<=FRACTURE_RADIUS&&!LocationGeometry.firstBlock(0,x,y,v.x-x,v.y-y,0))return true;
+  }
+  return false;
+ }
+ function makeFracture(dx,dy,n){
+  const b=bounds.veil,ux=-dy/n,uy=dx/n,x=p.x-dx/n*24,y=p.y-dy/n*24;
+  if(x<b.left+5||x>b.right-5||y<b.top+5||y>b.bottom-5||LocationGeometry.blocked(0,x,y,5))return null;
+  // Clip each tip to traversable ground. No line through stone or beyond
+  // the map edge, and no short invisible sliver.
+  const extent=dir=>{let reach=0;for(let i=5;i<=35;i+=5){const tx=x+ux*i*dir,ty=y+uy*i*dir;
+   if(tx<b.left+4||tx>b.right-4||ty<b.top+4||ty>b.bottom-4||LocationGeometry.firstBlock(0,x,y,tx-x,ty-y,4))break;
+   reach=i;}return reach;};
+  const left=extent(-1),right=extent(1);if(left+right<35)return null;
+  return {x1:x-ux*left,y1:y-uy*left,x2:x+ux*right,y2:y+uy*right,left:FRACTURE_DELAY,phase:"warning",spent:false};
+ }
+ function advanceFractures(dt,x0,y0){
+  if(!inVeil())return;
+  const f=q.fracture,dx=p.x-x0,dy=p.y-y0,n=Math.hypot(dx,dy);
+  for(const a of f.seams){
+   const prior=a.left;a.left-=dt;
+   // Sweep only the active portion of this frame. Crossing before the
+   // warning expires or after the rift shuts has no contact effect.
+   let t0=0,t1=clamp(prior/dt,0,1);
+   if(a.phase==="warning"&&a.left<=0){t0=t1;t1=clamp((prior+FRACTURE_OPEN)/dt,0,1);a.phase="open";a.left+=FRACTURE_OPEN;f.opened++;}
+   if(a.phase==="open"&&t1>t0&&!a.spent&&seamCrossed(a,x0+dx*t0,y0+dy*t0,x0+dx*t1,y0+dy*t1)){
+    a.spent=true;f.hits++;const before=q.pressure;increase(FRACTURE_COST);const gain=q.pressure-before;
+    if(gain>0)toast("СЛЕД РАЗЛОМА · ИСКАЖЕНИЕ +"+(Math.round(gain*10)/10));
+   }
+  }
+  f.seams=f.seams.filter(a=>a.left>0);
+  f.cooldown=Math.max(0,f.cooldown-dt);
+  if(q.pressure<FRACTURE_PRESSURE){f.stride=0;return;}
+  if(n<=.01||p.burst>0)return;
+  f.stride=Math.min(FRACTURE_STEP,f.stride+n);
+  if(f.stride<FRACTURE_STEP||f.cooldown>0||f.seams.length>=FRACTURE_CAP)return;
+  const a=makeFracture(dx,dy,n);
+  if(a){f.seams.push(a);f.stride=0;f.cooldown=1.6;}
  }
  function interruptEcho(message){
   if(!q?.echoListen)return false;q.echoListen=null;if(message)toast(message);return true;
@@ -8833,7 +8882,7 @@ const DotExpedition=(()=>{
   q.settling=true;const record=proof(outcome);
   if(!record){q.settling=false;return false;}
   const journal=FieldJournal.settle(outcome);
-  q.settled=true;q.settling=false;q.echoListen=null;window.DeathReview?.finish(outcome==="dead"?"dead":"exit");RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:0,duration:time,hp:p.hp,maxHp:p.max,outcome:outcome==="dead"?"dead":"exit",player:p});
+  q.settled=true;q.settling=false;q.echoListen=null;clearFractures();window.DeathReview?.finish(outcome==="dead"?"dead":"exit");RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:0,duration:time,hp:p.hp,maxHp:p.max,outcome:outcome==="dead"?"dead":"exit",player:p});
   state="over";soundtrack.pause();release();clearedCombat();hide();document.body.classList.remove("dot-expedition");
   const head=outcome==="return"?"ВЫЛАЗКА ЗАВЕРШЕНА":outcome==="dead"?"ТЫ ПАЛ ВО ВРЕМЯ ВЫЛАЗКИ":q.returnProof?"ВОЗВРАЩЕНИЕ БЕЗ НАХОДОК":"ВЫЛАЗКА ПРЕРВАНА";
   panel('<section class="gv-screen dot-exp-result">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ",head,"main()")+
@@ -8936,9 +8985,9 @@ const DotExpedition=(()=>{
   if(!running()||state!=="play"||!Number.isFinite(dt)||dt<=0)return;
   time+=dt;window.DeathReview?.sample();
   if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
-  updatePlayer(dt);clampPlayer();surveyVisit();advanceEscort(dt);
+  const footX=p.x,footY=p.y;updatePlayer(dt);clampPlayer();surveyVisit();advanceEscort(dt);
   if(inVeil()){
-   advanceDistortion(dt);
+   advanceDistortion(dt);advanceFractures(dt,footX,footY);
    if(q.pressure>=40){
     const before=Math.max(0,p.hp),loss=p.max*(.006+Math.max(0,q.pressure-40)*.00034)*dt;
     p.hp=Math.max(0,p.hp-loss);
@@ -8995,6 +9044,7 @@ const DotExpedition=(()=>{
     c.beginPath();c.moveTo(x-15,y);c.lineTo(x-3,y-5);c.lineTo(x+2,y+2);c.lineTo(x+14,y-6);c.stroke();
    }
    if(q.ward.phase==="burning")drawWardLight();
+   drawFractures();
    const a=q.hunt?.strike;if(a){
     const x=X(a.x),y=Y(a.y),r=HUNT_RADIUS;c.save();c.translate(x,y);c.scale(1,.72);
     c.fillStyle="rgba(111,48,42,.35)";c.strokeStyle="#bd8274";c.lineWidth=1.5;
@@ -9015,6 +9065,32 @@ const DotExpedition=(()=>{
    if(n==="x")c.fillRect(Math.min(a,d),0,Math.abs(a-d),H);else c.fillRect(0,Math.min(a,d),W,Math.abs(a-d));
   }
   c.restore();
+ }
+ function drawFractures(){
+  for(const a of q.fracture.seams){
+   const x1=X(a.x1),y1=Y(a.y1),x2=X(a.x2),y2=Y(a.y2);
+   if(Math.max(x1,x2)<-20||Math.min(x1,x2)>W+20||Math.max(y1,y2)<-20||Math.min(y1,y2)>H+20)continue;
+   const dx=x2-x1,dy=y2-y1,n=Math.max(1,Math.hypot(dx,dy)),ux=-dy/n,uy=dx/n,warning=a.phase==="warning",fade=a.spent?.24:warning?.58+.30*(1-a.left/FRACTURE_DELAY):Math.min(1,a.left/.5);
+   c.save();c.globalAlpha=fade;c.lineJoin="miter";c.lineCap="round";
+   const ts=[0,.13,.24,.31,.47,.59,.65,.82,1],offsets=[0,2.2,-2.4,1.3,-4.1,-.8,3,-2,0],widths=[.2,2.3,1.2,3.9,2.4,3.5,1.7,2.7,.2];
+   const nodes=ts.map((t,i)=>({x:x1+dx*t+ux*offsets[i],y:y1+dy*t+uy*offsets[i],w:widths[i]}));
+   const trace=()=>{c.beginPath();c.moveTo(nodes[0].x,nodes[0].y);for(const v of nodes.slice(1))c.lineTo(v.x,v.y);};
+   if(!warning){
+    // Irregular broken-earth banks: tapered tips, chipped sides, a hairline
+    // of hot material, not a uniform outlined zigzag or a filled UI stripe.
+    const bank=scale=>{c.beginPath();for(let i=0;i<nodes.length;i++){const v=nodes[i],x=v.x+ux*v.w*scale,y=v.y+uy*v.w*scale;i?c.lineTo(x,y):c.moveTo(x,y);}for(let i=nodes.length-1;i>=0;i--){const v=nodes[i];c.lineTo(v.x-ux*v.w*scale*.9,v.y-uy*v.w*scale*.9);}c.closePath();};
+    bank(1.7);c.fillStyle="#29262c";c.fill();
+    bank(1);c.fillStyle="#17151a";c.fill();
+    trace();c.strokeStyle=a.spent?"#60535d":"#a96d68";c.lineWidth=2.1;c.stroke();
+    trace();c.strokeStyle=a.spent?"#79646b":"#e6b29a";c.lineWidth=.85;c.stroke();
+    for(const i of [1,3,5,7]){const v=nodes[i],j=i%4===1?1:-1;c.beginPath();c.moveTo(v.x+ux*(v.w+2)*j,v.y+uy*(v.w+2)*j);c.lineTo(v.x+ux*(v.w+5)*j+dx*.02,v.y+uy*(v.w+5)*j+dy*.02);c.lineTo(v.x+ux*(v.w+2.6)*j+dx*.06,v.y+uy*(v.w+2.6)*j+dy*.06);c.closePath();c.fillStyle="#7e6a63";c.fill();}
+   }else{
+    trace();c.strokeStyle="#2a2631";c.lineWidth=3.1;c.stroke();trace();c.strokeStyle="#d1bfdc";c.lineWidth=1.1;c.stroke();
+   }
+   for(const i of [2,4,6]){const v=nodes[i],j=i===4?1:-1;c.beginPath();c.moveTo(v.x,v.y);c.lineTo(v.x+ux*5*j+dx*.035,v.y+uy*5*j+dy*.035);c.lineTo(v.x+ux*10*j+dx*.08,v.y+uy*10*j+dy*.08);c.lineWidth=warning?.8:1.4;c.strokeStyle=warning?"#bba8c9":"#211d26";c.stroke();if(!warning){c.lineWidth=.55;c.strokeStyle=a.spent?"#705d65":"#b98a79";c.stroke();}}
+   if(warning){const t=1-a.left/FRACTURE_DELAY;c.beginPath();c.moveTo(x1,y1);c.lineTo(x1+dx*t,y1+dy*t);c.strokeStyle="#f1d8ce";c.lineWidth=.65;c.stroke();}
+   c.restore();
+  }
  }
  function drawWardLight(){
   const x=X(q.wardPoint.x),y=Y(q.wardPoint.y),r=WARD_RADIUS,a=0.21+0.13*Math.min(1,q.ward.left);
@@ -9108,7 +9184,7 @@ const DotExpedition=(()=>{
   if(!q)return null;return {phase:q.phase,pressure:q.pressure,peak:q.peak,samples:[...q.samples],entered:q.entered,settled:q.settled,
    camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),breach:{...q.breach},echo:{...q.echo},echoKnown:q.echoKnown,echoRead:q.echoRead,echoListening:q.echoListen?.elapsed??null,sacrificed:q.sacrificed,carried:carried(),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
  }
- return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey,escortSnapshot,wardSnapshot,hunterSnapshot,hunterFight});
+ return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey,escortSnapshot,wardSnapshot,hunterSnapshot,hunterFight,fractureSnapshot});
 })();
 window.DotExpedition=DotExpedition;
 
