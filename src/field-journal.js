@@ -16,12 +16,13 @@ const FieldJournal=(()=>{
   if(v.mode==="expedition"){
    const sacrificed=v.sacrificed===undefined?0:v.sacrificed;
    if(!boundedInt(sacrificed,0,1)||sacrificed&&v.found<2||v.map!==0||!["return","dead","exit"].includes(v.outcome)||!boundedInt(v.found,0,3)||!boundedInt(v.samples,0,3)||!boundedInt(v.peak,0,100)||v.outcome==="return"&&(v.samples<1||v.samples!==v.found-sacrificed)||v.outcome!=="return"&&v.samples!==0)return null;
+   if(v.kit!==undefined&&v.kit!=="sealed")return null;
    if(v.echo!==undefined&&(v.echo!==true||v.outcome!=="return"||v.found<2))return null;
    if(v.escort!==undefined&&(v.escort!==true||v.outcome!=="return"||v.samples<1||sacrificed))return null;
    if(v.hunt!==undefined&&(v.hunt!==true||v.outcome!=="return"||v.samples<1))return null;
-   return {...result,mode:"expedition",found:v.found,samples:v.samples,peak:v.peak,...(sacrificed?{sacrificed}: {}),...(v.echo===true?{echo:true}:{}),...(v.escort===true?{escort:true}:{}),...(v.hunt===true?{hunt:true}:{})};
+   return {...result,mode:"expedition",found:v.found,samples:v.samples,peak:v.peak,...(v.kit==="sealed"?{kit:"sealed"}:{}),...(sacrificed?{sacrificed}: {}),...(v.echo===true?{echo:true}:{}),...(v.escort===true?{escort:true}:{}),...(v.hunt===true?{hunt:true}:{})};
   }
-  if(v.outcome==="return"||v.mode!=null||v.echo!==undefined||v.escort!==undefined||v.hunt!==undefined)return null;
+  if(v.outcome==="return"||v.mode!=null||v.kit!==undefined||v.echo!==undefined||v.escort!==undefined||v.hunt!==undefined)return null;
   return result;
  }
  function sanitize(v){
@@ -87,7 +88,7 @@ const FieldJournal=(()=>{
  }
  function open(){
   if(!activeEdition()||state!=="menu")return false;const d=data(true);state="fieldJournal";$("toast").classList.add("hidden");
-  const recent=d.recent.map(e=>'<article class="field-journal-entry"><div><b>'+heroes[e.hero][0]+'</b><small>'+(e.mode==="expedition"?"Забытый тракт · Вылазка":CampaignProgress.maps[e.map].name)+'</small></div><strong class="field-outcome '+e.outcome+'">'+outcomeText[e.outcome]+'</strong><div class="field-stats"><span>Время <b>'+clock(e.duration)+'</b></span><span>Убийства <b>'+e.kills+'</b></span><span>Ур. <b>'+e.level+'</b></span></div>'+(e.mode==="expedition"?'<div class="field-expedition-record">Доставлено '+e.samples+'/3 · найдено '+e.found+' · пик '+e.peak+'%'+(e.sacrificed?' · пролом: −1':'')+(e.echo?' · эхо':'')+(e.escort?' · тень возвращена':'')+(e.hunt?' · Каратель повержен':'')+'</div>':"")+'</article>').join("");
+  const recent=d.recent.map(e=>'<article class="field-journal-entry"><div><b>'+heroes[e.hero][0]+'</b><small>'+(e.mode==="expedition"?"Забытый тракт · Вылазка":CampaignProgress.maps[e.map].name)+'</small></div><strong class="field-outcome '+e.outcome+'">'+outcomeText[e.outcome]+'</strong><div class="field-stats"><span>Время <b>'+clock(e.duration)+'</b></span><span>Убийства <b>'+e.kills+'</b></span><span>Ур. <b>'+e.level+'</b></span></div>'+(e.mode==="expedition"?'<div class="field-expedition-record">Доставлено '+e.samples+'/3 · найдено '+e.found+' · пик '+e.peak+'%'+(e.kit==='sealed'?' · серебряный футляр':'')+(e.sacrificed?' · пролом: −1':'')+(e.echo?' · эхо':'')+(e.escort?' · тень возвращена':'')+(e.hunt?' · Каратель повержен':'')+'</div>':"")+'</article>').join("");
   const best=HeroRoster.liveIds().map(id=>'<li><span>'+heroes[id][0]+'</span><b>'+ (Object.hasOwn(d.best,id)?clock(d.best[id]):"—")+'</b></li>').join("");
   panel('<section class="gv-screen field-journal">'+gvHead("TEST DOT · СОЛО","ПОЛЕВОЙ ЖУРНАЛ")+
    '<p class="gv-screen-intro">Последние 8 завершённых забегов и вылазок. Доставленные образцы остаются доказательствами, не валютой.</p>'+
