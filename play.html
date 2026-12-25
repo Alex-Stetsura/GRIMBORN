@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMVEIL 0.1.3-dot.9 · TEST DOT QA</title>
+<title>GRIMVEIL 0.1.3-dot.10 · TEST DOT QA</title>
 <link rel="preload" as="image" href="assets/branding/grimveil-opening.webp">
 <meta name="theme-color" content="#141514">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -356,7 +356,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <link rel="stylesheet" href="src/visual-refresh.css?v=grimveil-001">
 <link rel="stylesheet" href="src/grimveil-ui.css?v=gv-011">
 <link rel="stylesheet" href="src/field-journal.css?v=dot-exp-004">
-<link rel="stylesheet" href="src/dot-expedition.css?v=dot-exp-008">
+<link rel="stylesheet" href="src/dot-expedition.css?v=dot-exp-010">
 </head>
 <body>
 
@@ -397,7 +397,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script data-module="src/game-edition.js">
 // GRIMVEIL branch identity. Only the test branch changes this edition config.
 const GameEdition=Object.freeze({
- brand:"GRIMVEIL",version:"0.1.3-dot.9",channel:"TEST DOT",qa:true,
+ brand:"GRIMVEIL",version:"0.1.3-dot.10",channel:"TEST DOT",qa:true,
  saveKey:"grimveil_dot_save_v1",settingsKey:"grimveil_dot_settings_v1",controlsKey:"grimveil_dot_controls_v1",
 });
 
@@ -8700,16 +8700,31 @@ const DotExpedition=(()=>{
  function open(){
   if(!edition()||state!=="menu"||window.CampaignCoop?.active)return false;
   state="dotBrief";
-  panel('<section class="gv-screen dot-exp-brief">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ЗАБЫТЫЙ ТРАКТ","main()")+
-   '<div class="dot-exp-intro"><small>ПЕРВАЯ ВЫЛАЗКА</small><h3>Вернись с доказательствами</h3><p>Найди Завесу к западу от костра. За ней три места исследования. Каждый образец усиливает Искажение (+8, +15, +25), время в Завесе тоже. Враги опаснее, а после 40% здоровье постепенно убывает. От 65% земля запоминает след: обходи светящиеся трещины на обратной дороге, иначе Искажение вырастет ещё на 5.</p></div>'+
-   '<p class="gv-screen-intro">На дальнем краю есть пролом: он возвращает тебя к внешней Завесе, но забирает самый насыщенный образец. Нужны хотя бы два образца. Обычный выход сохраняет все находки. В обоих случаях вернись к костру. Бросишь вылазку — потеряешь всё.</p>'+
-   '<p class="gv-screen-intro">К югу от тракта стоит забытый свидетель. С двумя образцами в руках остановись у камня на 3,2 секунды, чтобы разобрать эхо. Движение или удар сорвут чтение; Искажение и враги не ждут. История сохранится только у костра.</p>'+
-   '<p class="gv-screen-intro">Иногда за Завесой можно встретить потерянную тень. С одним образцом в руках выйди к ней и проводи к обычному обратному проходу. Не отрывайся: если держаться слишком далеко четыре секунды, она исчезнет. Пролом её не переносит.</p>'+
-   '<p class="gv-screen-intro">К северу от тракта есть Пепельная чаша. С двумя образцами и Искажением от 30% зажги её один раз. Шесть секунд рядом с чашей снижают Искажение, но не останавливают бой и не лечат.</p>'+
-   '<p class="gv-screen-intro">'+heroes[hero][0]+' · '+diff[level][0]+' · 3 образца. В полевом журнале сохранится только подтверждённое возвращение. Старые награды и открытия локаций не меняются.</p>'+
-   '<button class="full start dot-exp-start" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button>'+
-   '<button class="full dot-hunt-start" onclick="DotExpedition.fromBrief(true)">ВЫЛАЗКА · ПЕЧАТЬ ОХОТЫ</button><p class="gv-screen-intro">Необязательный контракт: первый образец привлечёт Карателя. Он отмечает землю перед ударом; успей покинуть отметку. Победи его и вернись с образцом, чтобы записать охоту в журнал. Никаких дополнительных денег или усилений.</p>'+
-   '<button class="full" onclick="main()">В МЕНЮ</button></section>');
+  panel(`<section class="gv-screen dot-exp-brief" aria-labelledby="dot-plan-heading">
+   ${gvHead("TEST DOT · ЗАБЫТЫЙ ТРАКТ","ПЛАН ВЫЛАЗКИ","main()").replace("<h2>","<h2 id=\"dot-plan-heading\">")}
+   <div class="dot-plan-route">
+    <div class="dot-plan-meta"><span>${heroes[hero][0]}</span><span>${diff[level][0]}</span></div>
+    <div class="dot-plan-subhead"><b>3 образца</b><span>ЦЕЛЬ: ВЕРНУТЬСЯ</span></div>
+    <ol class="dot-plan-samples" aria-label="Образцы и прирост Искажения">${siteDefs.map(d=>`<li><span>${d.name}</span><b>+${d.cost}%</b></li>`).join("")}</ol>
+    <p class="dot-plan-route-note">От костра к Завесе (запад) и обратно. Запись в журнал — только у костра.</p>
+    <div class="dot-plan-risk"><div><b>40%</b><span>Убывает здоровье</span></div><div><b>${FRACTURE_PRESSURE}%</b><span>Разломы на следу</span></div></div>
+    <p class="dot-plan-risk-note">Время и находки усиливают Искажение и врагов. Трещина: до +${FRACTURE_COST}%.</p>
+   </div>
+   <div class="dot-plan-choices" aria-label="Режим вылазки">
+    <div class="dot-plan-choice"><button class="full start dot-exp-start" aria-describedby="dot-plan-normal-note" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button><p id="dot-plan-normal-note">Обычный маршрут. Без Карателя.</p></div>
+    <div class="dot-plan-choice"><button class="full dot-hunt-start" aria-describedby="dot-plan-hunt-note" onclick="DotExpedition.fromBrief(true)">ВЫЛАЗКА · ПЕЧАТЬ ОХОТЫ</button><p id="dot-plan-hunt-note">Первый образец привлечёт Карателя. Победи и вернись с находкой, чтобы записать охоту.</p></div>
+    <p class="dot-plan-save-note">Прервёшь вылазку — потеряешь находки. Нет дополнительных денег или усилений. Старые награды и открытия локаций не меняются.</p>
+   </div>
+   <details class="dot-plan-reference"><summary><span>Полевые сведения</span><small>4 возможности · риск</small></summary>
+    <div class="dot-plan-reference-body">
+     <article><h3>Пролом · быстрый выход</h3><b>2+ образца · потеря одного</b><p>На дальнем краю пролом вернёт тебя к внешней Завесе, но заберёт самый насыщенный образец. Обычный выход сохраняет всё. В обоих случаях вернись к костру.</p></article>
+     <article><h3>Камень-свидетель · эхо</h3><b>2+ образца · ${String(ECHO_SECONDS).replace(".",",")} с</b><p>На юге остановись у свидетеля. Движение или удар сорвут чтение; Искажение и враги не ждут. История сохранится только у костра.</p></article>
+     <article><h3>Потерянная тень · сопровождение</h3><b>1+ образец · держись рядом</b><p>Проводи тень к обычному обратному проходу. Если оторваться на ${ESCORT_LOST} с, она исчезнет. Пролом её не переносит.</p></article>
+     <article><h3>Пепельная чаша · передышка</h3><b>2+ образца · от ${WARD_PRESSURE}% Искажения</b><p>На севере зажги чашу один раз. ${WARD_SECONDS} с рядом с ней снижают Искажение, но бой не остановится и здоровье не восстановится.</p></article>
+     <p class="dot-plan-reference-tip">Каратель заранее отмечает место удара. Уклонись от отметки: попадание добавляет до +${HUNT_DISTORTION}% Искажения. При высоком Искажении обходи открытые трещины или жди их закрытия.</p>
+    </div>
+   </details>
+  </section>`);
   return true;
  }
  function fromBrief(hunt=false){if(state!=="dotBrief")return false;state="menu";return startRun(hunt===true);}
@@ -8898,10 +8913,16 @@ const DotExpedition=(()=>{
  function retry(){if(!q?.settled||state!=="over")return false;const hunt=!!q.hunt;main();return startRun(hunt);}
  function abandon(){return running()&&state==="pause"?finish(p.hp<=0?"dead":"exit"):false;}
  function pauseContent(){
-  return '<section class="gv-screen gv-pause-screen dot-exp-pause">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПАУЗА","resume()")+
-   '<p class="gv-screen-intro">Образцы '+carried()+'/3 · '+(q.phase==="veil"?"Искажение "+Math.floor(q.pressure)+"%":"Вне Завесы")+'</p>'+
-   '<button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button><button class="full dot-map-open" onclick="pauseTab(\'map\')">ПОЛЕВАЯ КАРТА</button><button class="full" onclick="pauseTab(\'settings\')">НАСТРОЙКИ</button>'+RunShop.pauseItems()+
-   '<button class="full pause-exit" onclick="DotExpedition.confirmAbandon()">ПОКИНУТЬ ВЫЛАЗКУ</button></section>';
+  const t=target(),hp=Math.ceil(Math.max(0,p.hp)),max=Math.ceil(p.max),veil=q.phase==="veil";
+  return `<section class="gv-screen gv-pause-screen dot-exp-pause">${gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПАУЗА","resume()")}
+   <div class="dot-run-summary">
+    <div><span>ЗДОРОВЬЕ</span><b data-dot-summary="hp">${hp}/${max}</b></div>
+    <div><span>ОБРАЗЦЫ</span><b data-dot-summary="samples">${carried()}/3</b></div>
+    <div><span>ИСКАЖЕНИЕ</span><b data-dot-summary="pressure">${veil?Math.floor(q.pressure)+"%":"Вне Завесы"}</b></div>
+    <p data-dot-summary="route"><span>Цель</span> ${t.name} · ${Math.ceil(dist(p,t.point)/12)} м</p>
+   </div>
+   <button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button><button class="full dot-map-open" onclick="pauseTab('map')">ПОЛЕВАЯ КАРТА</button><button class="full" onclick="pauseTab('settings')">НАСТРОЙКИ</button>${RunShop.pauseItems()}
+   <button class="full pause-exit" onclick="DotExpedition.confirmAbandon()">ПОКИНУТЬ ВЫЛАЗКУ</button></section>`;
  }
  function confirmAbandon(){
   if(!running()||state!=="pause")return;

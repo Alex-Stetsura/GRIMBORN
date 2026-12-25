@@ -34,3 +34,104 @@ body.dot-expedition #hud #boss{grid-row:3;grid-column:1/-1;font-size:10px;line-h
 
 /* Optional hunt contract is subordinate to the normal expedition. */
 #panel .dot-hunt-start{min-height:44px;background:linear-gradient(100deg,#38252b,#252126);color:#e6c1ac;border-color:#946a5c}
+
+/* Expedition plan: one compact flat folio, no new artwork or game state. */
+#panel:not(.opening-mode):not(.story-film-mode):has(.dot-exp-brief){width:min(590px,100%);background:#191a20;border-color:#49454f;border-radius:8px;box-shadow:0 12px 40px #000b;padding:clamp(12px,3vw,20px)}
+#panel:has(.dot-exp-brief):before,#panel:has(.dot-exp-brief):after{display:none}
+.dot-exp-brief{display:grid;grid-template-columns:1fr;gap:9px;color:#e8e1de;text-align:left;min-width:0}
+.dot-exp-brief .gv-screen-head{background:#191a20;position:static;box-shadow:none;border:0;border-bottom:1px solid #49454f;padding:0 0 8px;gap:9px}
+#panel:has(.dot-exp-brief) .gv-screen-head h2{font:650 clamp(18px,4vw,25px)/1.15 system-ui,sans-serif;letter-spacing:.025em;margin:2px 0 0}
+#panel:has(.dot-exp-brief) .gv-back{background:#22232a;border-color:#49454f;color:#dccddd;border-radius:6px;box-shadow:none}
+.dot-exp-brief .gv-kicker{font-size:10px;color:#b1a6ba;letter-spacing:.1em}
+.dot-plan-route,.dot-plan-choices{min-width:0;display:grid;gap:6px;align-content:start}
+.dot-plan-route{padding:10px 11px;background:#20212a;border:1px solid #41404b;border-radius:6px}
+.dot-plan-meta,.dot-plan-subhead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.dot-plan-meta{font-size:11px;color:#b6acbf;line-height:1.35}
+.dot-plan-meta span:first-child{color:#e4dae8;font-weight:650}
+.dot-plan-subhead>b{font:600 19px/1.1 system-ui,sans-serif;color:#f0e5e3}
+.dot-plan-subhead>span{font-size:9px;letter-spacing:.07em;color:#b7a9c2}
+.dot-plan-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:5px}
+.dot-plan-samples li{min-width:0;padding:6px 5px;background:#191a22;border:1px solid #373640;border-radius:4px;display:grid;gap:5px;text-align:center;align-content:center}
+.dot-plan-samples li span{font-size:11px;line-height:1.2;color:#d0c8d6;overflow-wrap:anywhere}
+.dot-plan-samples li b{font:700 14px/1.1 system-ui,sans-serif;color:#dec4e4;font-variant-numeric:tabular-nums}
+#panel:not(.opening-mode) .dot-plan-route-note,#panel:not(.opening-mode) .dot-plan-risk-note,#panel:not(.opening-mode) .dot-plan-choice p,#panel:not(.opening-mode) .dot-plan-save-note{font:400 11px/1.4 system-ui,sans-serif;margin:0;color:#c3bbc9}
+.dot-plan-risk{display:grid;grid-template-columns:1fr 1fr;gap:7px;border-top:1px solid #42414b;padding-top:8px}
+.dot-plan-risk>div{display:grid;gap:2px;min-width:0;align-content:start}
+.dot-plan-risk>div>b{font:650 16px/1.1 system-ui,sans-serif;color:#d8aa91;font-variant-numeric:tabular-nums}
+.dot-plan-risk>div>span{font:500 10px/1.25 system-ui,sans-serif;color:#d7c6bb}
+.dot-plan-choices{gap:7px}
+.dot-plan-choice{display:grid;gap:4px}
+#panel:not(.opening-mode) .dot-exp-brief button.dot-exp-start,#panel:not(.opening-mode) .dot-exp-brief button.dot-hunt-start{min-height:44px;width:100%;margin:0;padding:10px 8px!important;border-radius:6px;white-space:normal;line-height:1.15;font:700 12px/1.15 system-ui,sans-serif;letter-spacing:.045em;box-shadow:none;touch-action:manipulation}
+#panel:not(.opening-mode) .dot-exp-brief button.start{background:#d9c6a9!important;color:#221f21!important;border-color:#d9c6a9!important}
+#panel:not(.opening-mode) .dot-exp-brief button.dot-hunt-start{background:#33292f;border-color:#795c64;color:#ead1c1}
+#panel:not(.opening-mode) .dot-plan-choice p{padding:0 2px;color:#d0c8d6}
+#panel:not(.opening-mode) .dot-plan-save-note{color:#aeabb5;border-top:1px solid #42414b;padding:7px 2px 0}
+.dot-plan-reference{min-width:0;margin:0;padding:0;background:#202128;border:1px solid #41404b;border-radius:6px}
+.dot-plan-reference summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 11px;cursor:pointer;list-style:none;color:#e4dae8;font:650 13px/1.2 system-ui,sans-serif}
+.dot-plan-reference summary::-webkit-details-marker{display:none}
+.dot-plan-reference summary small{font:500 10px/1.2 system-ui,sans-serif;color:#bdb2c5;text-align:right}
+.dot-plan-reference summary:after{content:"";flex:0 0 7px;height:7px;border-right:1px solid #c8b7d1;border-bottom:1px solid #c8b7d1;transform:rotate(45deg);margin:0 1px 3px 4px}
+.dot-plan-reference[open] summary:after{transform:rotate(225deg);margin-top:5px}
+.dot-plan-reference summary:focus-visible{outline:2px solid #e4d1aa;outline-offset:2px;border-radius:5px}
+.dot-plan-reference-body{display:grid;grid-template-columns:1fr;gap:0;padding:0 11px 9px}
+.dot-plan-reference-body article{min-width:0;border-top:1px solid #41404b;padding:8px 0}
+.dot-plan-reference-body h3{font:650 13px/1.25 system-ui,sans-serif;color:#ede4e5;margin:0 0 4px}
+.dot-plan-reference-body article>b{display:block;color:#d9bf9f;font:600 10px/1.2 system-ui,sans-serif;margin-bottom:3px}
+#panel:not(.opening-mode) .dot-plan-reference-body p{font:400 12px/1.4 system-ui,sans-serif;color:#c3bbc9;margin:0}
+#panel .dot-plan-reference-tip{border-top:1px solid #41404b;padding-top:7px;color:#e0c3b4}
+.dot-run-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border:1px solid #4e4951;border-radius:4px;background:#202126;padding:8px}
+.dot-run-summary>div{min-width:0;display:grid;gap:3px;align-content:start}
+.dot-run-summary>div>span,.dot-run-summary>p>span{font:600 9px/1.2 system-ui,sans-serif;color:#b4aabf;letter-spacing:.04em}
+.dot-run-summary>div>b{font:650 13px/1.2 system-ui,sans-serif;color:#ecdfde;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#panel .dot-run-summary>p{grid-column:1/-1;border-top:1px solid #484550;padding:6px 0 0;margin:0;color:#dfc7a6;font:600 11px/1.35 system-ui,sans-serif;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+@media (orientation:landscape) and (max-height:500px){
+ #panel:not(.opening-mode):not(.story-film-mode):has(.dot-exp-brief){padding:10px}
+ .dot-exp-brief{grid-template-columns:1.08fr 1fr;gap:6px;align-items:start}
+ .dot-exp-brief .gv-screen-head,.dot-plan-reference{grid-column:1/-1}
+ .dot-plan-route{gap:5px;padding:7px 8px}
+ .dot-plan-choices{gap:6px}
+ .dot-plan-samples li{padding:4px 3px;gap:3px}
+ .dot-plan-reference-body{grid-template-columns:1fr 1fr;column-gap:12px}
+ .dot-plan-reference-tip{grid-column:1/-1}
+}
+@media (orientation:landscape) and (max-height:340px){
+ #panel:not(.opening-mode):not(.story-film-mode):has(.dot-exp-brief){padding:9px}
+ .dot-exp-brief{gap:6px}
+ .dot-exp-brief .gv-screen-head{padding-bottom:4px}
+ .dot-plan-route{gap:4px;padding:6px}
+ .dot-plan-subhead>b{font-size:17px}
+ .dot-plan-meta,.dot-plan-samples li span{font-size:10px}
+ .dot-plan-samples li b,.dot-plan-risk>div>b{font-size:13px}
+ .dot-plan-risk{padding-top:4px}
+ #panel:not(.opening-mode) .dot-plan-route-note,#panel:not(.opening-mode) .dot-plan-risk-note,#panel:not(.opening-mode) .dot-plan-choice p,#panel:not(.opening-mode) .dot-plan-save-note{font-size:10px;line-height:1.3}
+ #panel .dot-exp-brief button.dot-exp-start,#panel .dot-exp-brief button.dot-hunt-start{font-size:11px}
+ .dot-plan-choices{gap:5px}
+ #panel:not(.opening-mode) .dot-plan-save-note{padding-top:4px}
+}
+/* Short phones: keep both modes and the reference inside the initial screen. */
+@media (orientation:portrait) and (max-width:360px){
+ #panel:not(.opening-mode):not(.story-film-mode):has(.dot-exp-brief){padding:9px}
+ .dot-exp-brief{gap:7px}
+ .dot-exp-brief .gv-screen-head{padding-bottom:5px}
+ .dot-plan-route{gap:4px;padding:7px}
+ .dot-plan-subhead>b{font-size:17px}
+ .dot-plan-meta,.dot-plan-samples li span{font-size:10px}
+ .dot-plan-samples li{padding:4px 3px;gap:3px}
+ .dot-plan-samples li b,.dot-plan-risk>div>b{font-size:13px}
+ .dot-plan-risk{padding-top:4px}
+ #panel:not(.opening-mode) .dot-plan-route-note,#panel:not(.opening-mode) .dot-plan-risk-note,#panel:not(.opening-mode) .dot-plan-choice p,#panel:not(.opening-mode) .dot-plan-save-note{font-size:10px;line-height:1.28}
+ .dot-plan-choices{gap:5px}
+ #panel:not(.opening-mode) .dot-plan-save-note{padding-top:4px}
+}
+@media (orientation:landscape) and (max-height:340px){
+ #panel:not(.opening-mode):not(.story-film-mode):has(.dot-exp-brief){padding:7px}
+ .dot-exp-brief{gap:4px}
+ .dot-exp-brief .gv-screen-head{padding-bottom:3px}
+ .dot-plan-route{gap:3px;padding:5px}
+ .dot-plan-samples li{padding:3px 2px}
+ .dot-plan-meta{line-height:1.15}
+ .dot-plan-risk{padding-top:3px}
+ .dot-plan-choices{gap:4px}
+ .dot-plan-choice{gap:2px}
+ #panel:not(.opening-mode) .dot-plan-route-note,#panel:not(.opening-mode) .dot-plan-risk-note,#panel:not(.opening-mode) .dot-plan-choice p,#panel:not(.opening-mode) .dot-plan-save-note{line-height:1.2}
+}
