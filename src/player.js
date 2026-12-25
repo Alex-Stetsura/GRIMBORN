@@ -19,6 +19,7 @@ function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);re
 function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier],rule=sustainProfile(tier);return Math.max(0,(bp.leechBase+Math.min(bp.leechMax,player.leech*bp.leechFactor))*rule.leechBaseScale+(player.classLeechRecovery||0));}
 
 function start(options={}){
+const dotExpeditionRun=window.DotExpedition?.beforeStart(options)===true;
 resetRunIntroduction();
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
 
@@ -66,6 +67,7 @@ $("portalEnter").classList.add("hidden");
 
 release();
 state="play";
+window.DotExpedition?.bind(p,dotExpeditionRun);
 if(!options.cinematic)GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
 if(!options.cinematic)toast(soulCache?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");

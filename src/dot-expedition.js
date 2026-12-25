@@ -1,0 +1,287 @@
+/* TEST DOT only · finite expedition prototype. Reuses original world collision,
+   enemies, player combat and controller. No campaign clock or wallet payout. */
+const DotExpedition=(()=>{
+ "use strict";
+ const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100;
+ const edition=()=>GameEdition.channel==="TEST DOT"&&GameEdition.saveKey==="grimveil_dot_save_v1";
+ const bounds=Object.freeze({
+  world:Object.freeze({left:-1220,right:310,top:-340,bottom:340}),
+  veil:Object.freeze({left:-8760,right:-7040,top:-350,bottom:350})
+ });
+ const siteDefs=Object.freeze([
+  Object.freeze({id:"near",x:-7670,y:0,name:"Отголосок",cost:8}),
+  Object.freeze({id:"middle",x:-8070,y:-100,name:"Осадок",cost:15}),
+  Object.freeze({id:"deep",x:-8510,y:135,name:"Ядро",cost:25})
+ ]);
+ let q=null;
+ const owner=()=>p?.ownerId||"solo";
+ const ownsRun=()=>!!q&&edition()&&q.player===p;
+ const active=()=>ownsRun()&&map===0&&owner()==="solo"&&!window.CampaignCoop?.active;
+ const running=()=>active()&&!q.settled;
+ const inVeil=()=>running()&&q.phase==="veil";
+ const within=(a,r=RANGE)=>dist(p,a)<=r;
+ function cleanPoint(x,y,r=28){
+  const at=LocationGeometry.free(0,x,y,r);return Object.freeze({x:at.x,y:at.y});
+ }
+ function hide(){ $("dotExpAction").classList.add("hidden");$("dotExpDistortion").classList.add("hidden"); }
+ // A normal start, return to menu or stale run must not carry expedition state.
+ function leave(){
+  if(!q)return;
+  map=q.previousMap;q=null;hide();
+  document.body.classList.remove("dot-expedition");
+ }
+ function beforeStart(options){
+  if(options?.dotExpedition===true&&q&&!q.player&&map===0)return true;
+  leave();return false;
+ }
+ function bind(player,enabled){
+  if(!enabled||!q)return;
+  q.player=player;morbiusEncounterDone=true;challengeDiscovery=null;soulCache=null;
+  document.body.classList.add("dot-expedition");$("sideQuestInteract").classList.add("hidden");
+ }
+ function startRun(){
+  if(!edition()||state!=="menu"||window.CampaignCoop?.active||!heroUnlocked(hero))return false;
+  leave();
+  const previousMap=map;map=0;chosenChallenge=null;challengeDiscovery=null;
+  q={previousMap,player:null,phase:"outbound",samples:new Set(),peak:0,pressure:0,spawnTimer:1.5,serial:0,
+   camp:cleanPoint(0,0),gate:cleanPoint(-950,0,35),exit:cleanPoint(VEIL_BASE,0,35),
+   sites:siteDefs.map(d=>Object.freeze({...d,...cleanPoint(d.x,d.y,26)})),
+   entered:false,settled:false,settling:false,returnProof:false};
+  start({dotExpedition:true});
+  if(!active()){leave();return false;}
+  hud();toast("ВЫЛАЗКА · НАЙДИ ЗАВЕСУ НА ЗАПАДЕ");return true;
+ }
+ function open(){
+  if(!edition()||state!=="menu"||window.CampaignCoop?.active)return false;
+  state="dotBrief";
+  panel('<section class="gv-screen dot-exp-brief">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ЗАБЫТЫЙ ТРАКТ","main()")+
+   '<div class="dot-exp-intro"><small>ПЕРВАЯ ВЫЛАЗКА</small><h3>Вернись с доказательствами</h3><p>Найди Завесу к западу от костра. За ней три места исследования. Каждый образец усиливает Искажение (+8, +15, +25), время в Завесе тоже. Враги опаснее, а после 40% здоровье постепенно убывает.</p></div>'+
+   '<p class="gv-screen-intro">Один переход, один шанс на возвращение. Забери хотя бы один образец и принеси его к исходному костру. Бросить вылазку можно в паузе, но находки будут потеряны.</p>'+
+   '<p class="gv-screen-intro">'+heroes[hero][0]+' · '+diff[level][0]+' · 3 образца. В полевом журнале сохранится только подтверждённое возвращение. Старые награды и открытия локаций не меняются.</p>'+
+   '<button class="full start dot-exp-start" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
+  return true;
+ }
+ function fromBrief(){if(state!=="dotBrief")return false;state="menu";return startRun();}
+ function clearedCombat(){
+  for(const e of enemies)if(!e.dead)retireEnemy(e);
+  enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];weaponZones.length=0;DragonCompanion.reset();resetMapEnemyHazards();resetCaveHazards();resetNightHazards();
+  q.spawnTimer=2.2;
+ }
+ function relocate(point,side){
+  clearedCombat();p.x=point.x;p.y=point.y;p.burst=0;p.inv=Math.max(p.inv,.6);p.dx=side;p.dy=0;
+  // Retire location-bound casts/minions. Keep earned class progression,
+  // cooldowns, HP, XP and charge; no spatial effects can cross the gate.
+  p.ultimateState=null;if(p.heraldShouts)p.heraldShouts.cast=null;
+  if(p.archanit){const a=p.archanit;a.poison.clear();a.cocoons.length=a.minions.length=a.trail.length=0;a.pounce=a.flash=null;a.lastX=p.x;a.lastY=p.y;}
+  release();
+ }
+ function increase(n){
+  q.pressure=Math.min(MAX_PRESSURE,q.pressure+Math.max(0,n));q.peak=Math.max(q.peak,q.pressure);
+ }
+ function interaction(){
+  if(!running()||state!=="play"||p.hp<=0)return null;
+  if(q.phase==="outbound"&&within(q.gate))return {kind:"enter",text:"ВОЙТИ В ЗАВЕСУ",point:q.gate};
+  if(q.phase==="veil"){
+   if(within(q.exit))return {kind:"exit",text:"ВЕРНУТЬСЯ ИЗ ЗАВЕСЫ",point:q.exit};
+   const s=q.sites.filter(o=>!q.samples.has(o.id)&&within(o)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
+   if(s)return {kind:"sample",text:"ИССЛЕДОВАТЬ · "+s.name.toUpperCase(),point:s};
+  }
+  if(q.phase==="return"&&within(q.camp))return {kind:"camp",text:q.samples.size?"ЗАВЕРШИТЬ ВЫЛАЗКУ":"ВЕРНУТЬСЯ БЕЗ НАХОДОК",point:q.camp};
+  return null;
+ }
+ function target(){
+  if(q.phase==="outbound")return {point:q.gate,name:"Завеса"};
+  if(q.phase==="return")return {point:q.camp,name:"Костёр"};
+  if(q.samples.size===siteDefs.length||q.pressure>=58||q.samples.size>0&&p.hp<p.max*.38)return {point:q.exit,name:"Обратный проход"};
+  const s=q.sites.filter(o=>!q.samples.has(o.id)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
+  return {point:s||q.exit,name:s?s.name:"Обратный проход"};
+ }
+ function interact(){
+  const a=interaction();if(!a)return false;
+  if(a.kind==="enter"){
+   if(q.entered)return false;
+   q.entered=true;q.phase="veil";q.pressure=0;relocate(q.exit,-1);toast("ЗА ЗАВЕСОЙ · НАЙДИ ОБРАЗЦЫ И ВЕРНИСЬ");
+  }else if(a.kind==="sample"){
+   if(q.samples.has(a.point.id))return false;
+   q.samples.add(a.point.id);increase(a.point.cost);particle(a.point.x,a.point.y,"#d4c2ed",12);
+   toast("ОБРАЗЕЦ "+q.samples.size+"/3 · ИСКАЖЕНИЕ +"+a.point.cost);
+  }else if(a.kind==="exit"){
+   q.phase="return";relocate(q.gate,1);toast(q.samples.size?"НЕСИ НАХОДКИ К КОСТРУ":"ЗАВЕСА ПОЗАДИ · ВЕРНИСЬ К КОСТРУ");
+  }else if(a.kind==="camp"){
+   q.returnProof=true;return finish(q.samples.size?"return":"exit");
+  }
+  hud();return true;
+ }
+ // Journal checks the actual private settlement transaction and provenance,
+ // not just a public string reason or the displayed count.
+ function proof(outcome){
+  if(!active()||!q.settling||q.settled||!["play","pause"].includes(state))return null;
+  if(outcome==="return"&&(!q.entered||!q.returnProof||q.phase!=="return"||!within(q.camp)||p.hp<=0||q.samples.size<1))return null;
+  if(outcome==="exit"&&p.hp<=0||outcome==="dead"&&p.hp>0||!["return","exit","dead"].includes(outcome))return null;
+  return {found:q.samples.size,samples:outcome==="return"?q.samples.size:0,peak:Math.round(q.peak)};
+ }
+ function finish(outcome){
+  if(!active()||q.settling||q.settled||!["play","pause"].includes(state))return false;
+  q.settling=true;const record=proof(outcome);
+  if(!record){q.settling=false;return false;}
+  const journal=FieldJournal.settle(outcome);
+  q.settled=true;q.settling=false;window.DeathReview?.finish(outcome==="dead"?"dead":"exit");RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:0,duration:time,hp:p.hp,maxHp:p.max,outcome:outcome==="dead"?"dead":"exit",player:p});
+  state="over";soundtrack.pause();release();clearedCombat();hide();document.body.classList.remove("dot-expedition");
+  const head=outcome==="return"?"ВЫЛАЗКА ЗАВЕРШЕНА":outcome==="dead"?"ТЫ ПАЛ ВО ВРЕМЯ ВЫЛАЗКИ":q.returnProof?"ВОЗВРАЩЕНИЕ БЕЗ НАХОДОК":"ВЫЛАЗКА ПРЕРВАНА";
+  panel('<section class="gv-screen dot-exp-result">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ",head,"main()")+
+   '<p class="gv-screen-intro">'+(outcome==="return"?(journal?"Образцы доставлены к костру. Возвращение записано в полевой журнал.":"Образцы доставлены, но запись журнала не подтверждена."):"Находки не доставлены. Они остались за Завесой.")+'</p>'+
+   '<div class="pause-overview"><div><b>'+clock(time)+'</b><span>ВРЕМЯ</span></div><div><b>'+record.samples+'/3</b><span>ДОСТАВЛЕНО</span></div><div><b>'+record.peak+'%</b><span>МАКС. ИСКАЖЕНИЕ</span></div><div><b>'+kills+'</b><span>УБИЙСТВ</span></div></div>'+
+   '<button class="full start" onclick="DotExpedition.retry()">ЕЩЁ ВЫЛАЗКА</button><button class="full" onclick="main();FieldJournal.open()">ПОЛЕВОЙ ЖУРНАЛ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
+  return true;
+ }
+ function retry(){if(!q?.settled||state!=="over")return false;main();return startRun();}
+ function abandon(){return running()&&state==="pause"?finish(p.hp<=0?"dead":"exit"):false;}
+ function pauseContent(){
+  return '<section class="gv-screen gv-pause-screen dot-exp-pause">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПАУЗА","resume()")+
+   '<p class="gv-screen-intro">Образцы '+q.samples.size+'/3 · '+(q.phase==="veil"?"Искажение "+Math.floor(q.pressure)+"%":"Вне Завесы")+'</p>'+
+   '<button class="full start" onclick="resume()">ПРОДОЛЖИТЬ</button><button class="full" onclick="pauseTab(\'settings\')">НАСТРОЙКИ</button>'+RunShop.pauseItems()+
+   '<button class="full pause-exit" onclick="DotExpedition.confirmAbandon()">ПОКИНУТЬ ВЫЛАЗКУ</button></section>';
+ }
+ function confirmAbandon(){
+  if(!running()||state!=="pause")return;
+  panel('<section class="gv-screen dot-exp-pause">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПОКИНУТЬ ВЫЛАЗКУ?","pauseTab(\'game\')")+
+   '<p>Все недоставленные образцы будут потеряны. Старый баланс и покупки не затрагиваются.</p><button class="full start" onclick="pauseTab(\'game\')">ОСТАТЬСЯ</button><button class="full pause-exit" onclick="DotExpedition.abandon()">ПОКИНУТЬ</button></section>');
+ }
+ function clampPlayer(){
+  const b=bounds[q.phase==="veil"?"veil":"world"];
+  p.x=clamp(p.x,b.left,b.right);p.y=clamp(p.y,b.top,b.bottom);
+ }
+ function spawnAt(){
+  const veil=inVeil(),cap=veil?Math.min(12,5+Math.floor(q.pressure/15)):3;
+  if(enemies.filter(e=>!e.dead).length>=cap||!veil&&dist(p,q.camp)<160)return false;
+  const b=bounds[veil?"veil":"world"],i=q.serial++;
+  // Reuse canonical enemy spawn and authentic class-specific behavior; pick a
+  // free point on a ring, away from the camp and within the finite region.
+  for(let k=0;k<12;k++){
+   const angle=(i*2.399963+k*Math.PI/6),radius=Math.min(410,enemySpawnDistance(angle,false));
+   const a=LocationGeometry.free(0,clamp(p.x+Math.cos(angle)*radius,b.left+20,b.right-20),clamp(p.y+Math.sin(angle)*radius,b.top+20,b.bottom-20),12);
+   if(a.x<b.left+10||a.x>b.right-10||a.y<b.top+10||a.y>b.bottom-10||dist(p,a)<105||!veil&&dist(q.camp,a)<165||LocationGeometry.blocked(0,a.x,a.y,12))continue;
+   if(Math.abs(a.x-p.x)<W/2+18&&Math.abs((a.y-p.y)*.72)<H/2+18)continue;
+   if(enemies.some(e=>!e.dead&&dist(e,a)<24))continue;
+   const mix=veil?(q.pressure<24?[0,1,3]:q.pressure<58?[0,1,3,5]:[1,3,5,0,3]):[0,0,1];
+   const type=mix[i%mix.length],factor=veil?1+q.pressure*.012:.78;
+   return !!spawn(false,type,{dotExpedition:true,x:a.x,y:a.y,hp:factor,damage:veil?.85+q.pressure*.012:.70});
+  }
+  return false;
+ }
+ function update(dt){
+  if(!running()||state!=="play"||!Number.isFinite(dt)||dt<=0)return;
+  time+=dt;window.DeathReview?.sample();
+  if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
+  updatePlayer(dt);clampPlayer();
+  if(inVeil()){
+   increase(dt*(1.3+level*.16));
+   if(q.pressure>=40){
+    const before=Math.max(0,p.hp),loss=p.max*(.006+Math.max(0,q.pressure-40)*.00034)*dt;
+    p.hp=Math.max(0,p.hp-loss);
+    if(before>p.hp)GameEvents.emit("player:hp-cost",{ownerId:"solo",hero,kind:"dot-distortion",appliedDamage:before-p.hp,hpAfter:p.hp,maxHp:p.max});
+   }
+  }
+  if(p.hp>0){
+   q.spawnTimer-=dt;
+   if(q.spawnTimer<=0){const spawned=spawnAt();q.spawnTimer=spawned?(inVeil()?Math.max(.85,2.4-q.pressure*.017):3.1):.8;}
+   window.HeraldShouts?.tick();updateHeroUltimate(dt);updateWeapons(dt);window.Archanit?.update(dt);
+   if(state!=="play")return;
+   updateEnemies(dt);updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);updateEnemyShots(dt);updatePlayerShots(dt);
+   if(state!=="play")return;
+   for(const g of gems){
+    const n=dist(p,g);if(n<RunShop.magnet()){const f=Math.min(1,dt*10);g.x+=(p.x-g.x)*f;g.y+=(p.y-g.y)*f;}
+    if(n<11){p.xp+=CursedVows.gemXP(g.value*balanceProfile().xpScale*(1+p.xpBonus));g.used=true;}
+   }
+   enemies=enemies.filter(e=>!e.dead);
+   recycleExpired(shots,shotPool);recycleExpired(enemyShots,enemyShotPool);gems=gems.filter(g=>!g.used&&dist(p,g)<900).slice(-200);
+  }
+  relicLethalSave();
+  if(p.hp<=0){
+   if(hero===2&&!challengeNoHeal()&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;GameEvents.emit("player:revive",{ownerId:"solo",hero});}
+   else{finish("dead");return;}
+  }
+  if(p.xp>=p.need){p.xp-=p.need;p.need=Math.floor(p.need*balanceProfile().xpRamp)+3;p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().levelHeal);p.lv++;hide();upgrade();return;}
+  soundtrack.updateScene?.(dt);hud();
+ }
+ function hud(){
+  if(!running()||state!=="play"){hide();return;}
+  const t=target(),a=interaction(),hp=Math.max(0,p.hp);
+  $("stats").textContent=heroes[hero][0]+" · "+Math.ceil(hp)+"/"+Math.ceil(p.max);
+  $("hp").style.width=clamp(hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
+  $("timer").textContent="ОБРАЗЦЫ "+q.samples.size+"/3 · "+clock(time);
+  $("boss").textContent=t.name+" · "+Math.ceil(dist(p,t.point)/12)+" м";
+  $("dotExpDistortion").classList.toggle("hidden",!inVeil());$("dotExpDistortionValue").textContent=Math.floor(q.pressure)+"%";
+  $("dotExpDistortionFill").style.width=q.pressure+"%";$("dotExpDistortion").setAttribute("aria-valuenow",String(Math.floor(q.pressure)));
+  $("dotExpAction").classList.toggle("hidden",!a);if(a)$("dotExpAction").textContent=a.text;
+  $("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
+  $("skills").textContent="";refreshHeroUltimateUI();window.HeraldShouts?.updateUI();
+ }
+ function drawGround(){
+  if(!running())return;
+  c.save();
+  if(inVeil()){
+   const alpha=.10+q.pressure*.0022;c.fillStyle="rgba(57,38,78,"+alpha+")";c.fillRect(0,0,W,H);
+   c.strokeStyle="rgba(178,157,191,"+(.07+q.pressure*.0014)+")";c.lineWidth=.8;
+   // Deterministic lines are fixed in the world, not a second effects loop.
+   for(let gx=Math.floor((p.x-W/2)/94);gx<=Math.floor((p.x+W/2)/94);gx++)for(let gy=Math.floor((p.y-H)/106);gy<=Math.floor((p.y+H)/106);gy++){
+    if(hash(gx,gy)>q.pressure*.006+.08)continue;const x=X(gx*94),y=Y(gy*106);
+    c.beginPath();c.moveTo(x-15,y);c.lineTo(x-3,y-5);c.lineTo(x+2,y+2);c.lineTo(x+14,y-6);c.stroke();
+   }
+  }
+  // A dark boundary mist makes the finite route edge visible before the
+  // collision clamp, rather than an unexplained invisible wall.
+  const b=bounds[q.phase==="veil"?"veil":"world"],left=X(b.left),right=X(b.right),top=Y(b.top),bottom=Y(b.bottom);
+  c.fillStyle="rgba(13,14,18,.73)";
+  if(left>0)c.fillRect(0,0,left,H);if(right<W)c.fillRect(right,0,W-right,H);
+  if(top>0)c.fillRect(Math.max(0,left),0,Math.min(W,right)-Math.max(0,left),top);
+  if(bottom<H)c.fillRect(Math.max(0,left),bottom,Math.min(W,right)-Math.max(0,left),H-bottom);
+  for(const [a,d,n] of [[left,left+18,"x"],[right,right-18,"x"],[top,top+14,"y"],[bottom,bottom-14,"y"]]){
+   if(n==="x"?Math.min(a,d)>W||Math.max(a,d)<0:Math.min(a,d)>H||Math.max(a,d)<0)continue;
+   const g=n==="x"?c.createLinearGradient(a,0,d,0):c.createLinearGradient(0,a,0,d);g.addColorStop(0,"#0d0e12aa");g.addColorStop(1,"#0d0e1200");c.fillStyle=g;
+   if(n==="x")c.fillRect(Math.min(a,d),0,Math.abs(a-d),H);else c.fillRect(0,Math.min(a,d),W,Math.abs(a-d));
+  }
+  c.restore();
+ }
+ function mark(point,kind){
+  const x=X(point.x),y=Y(point.y);if(x<-60||y<-70||x>W+60||y>H+70)return;
+  if(window.ForestLandmarks?.expeditionProp(x,y,kind,point.id))return;
+  c.save();c.translate(x,y);
+  if(kind==="gate"||kind==="exit"){
+   const cold=kind==="gate",rail=cold?"#b6b5c5":"#a88b62",shade=cold?"#514e62":"#594130";
+   c.fillStyle="#15161f";c.fillRect(-28,-7,56,7);c.strokeStyle=shade;c.lineWidth=7;
+   c.beginPath();c.moveTo(-25,0);c.lineTo(-25,-38);c.lineTo(0,-62);c.lineTo(25,-38);c.lineTo(25,0);c.stroke();
+   c.strokeStyle=rail;c.lineWidth=2;c.stroke();
+   const g=c.createLinearGradient(-24,0,24,0);g.addColorStop(0,cold?"#7f759844":"#92704d66");g.addColorStop(.5,cold?"#c9bfd2aa":"#c89b5b88");g.addColorStop(1,cold?"#7f759844":"#513c4666");
+   c.fillStyle=g;c.beginPath();c.moveTo(-22,-36);c.lineTo(0,-57);c.lineTo(22,-36);c.lineTo(22,-4);for(let n=22;n>=-22;n-=4)c.lineTo(n,-5+Math.sin(anim*2+n*.26)*(cold?2:5));c.closePath();c.fill();
+   c.strokeStyle=rail;c.globalAlpha=.6;c.lineWidth=.9;
+   for(let n=-18;n<=18;n+=6){c.beginPath();c.moveTo(n,-37-Math.max(0,20-Math.abs(n)));c.quadraticCurveTo(n+Math.sin(anim*2+n)*3,-25,n,-6);c.stroke();}
+  }else if(kind==="camp"){
+   c.fillStyle="#352c23";c.fillRect(-19,0,38,6);c.strokeStyle="#806341";c.lineWidth=3;c.beginPath();c.moveTo(-10,1);c.lineTo(10,-2);c.moveTo(-10,-2);c.lineTo(10,1);c.stroke();
+   c.fillStyle="#d49d5e";c.beginPath();c.moveTo(-7,-3);c.quadraticCurveTo(-9,-12,0,-18+Math.sin(anim*3)*2);c.quadraticCurveTo(8,-11,7,-3);c.closePath();c.fill();
+   c.fillStyle="#f2d6a0";c.fillRect(-2,-7,4,5);
+  }else{
+   c.fillStyle="#252633";c.fillRect(-12,0,24,6);c.fillRect(-7,-11,14,12);
+   c.strokeStyle="#8f849e";c.lineWidth=1.5;c.strokeRect(-7,-11,14,12);
+   c.fillStyle=point.id==="deep"?"#d2a29a":point.id==="middle"?"#c5b0d8":"#bac9d0";c.beginPath();c.moveTo(0,-24);c.lineTo(7,-14);c.lineTo(0,-7);c.lineTo(-7,-14);c.closePath();c.fill();
+   c.strokeStyle="#e1d5ec";c.lineWidth=.8;c.stroke();
+  }
+  c.restore();
+ }
+ function drawMarkers(){
+  if(!running())return;
+  if(inVeil()){mark(q.exit,"exit");for(const s of q.sites)if(!q.samples.has(s.id))mark(s,"sample");}
+  else{mark(q.camp,"camp");mark(q.gate,"gate");}
+  const t=target(),x=X(t.point.x),y=Y(t.point.y),dx=x-W/2,dy=y-H/2;
+  if(x>=23&&x<=W-23&&y>=32&&y<=H-32)return;
+  const k=Math.min((W/2-21)/Math.max(1,Math.abs(dx)),(H/2-34)/Math.max(1,Math.abs(dy)));
+  c.save();c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.fillStyle="#e7d4a0";c.strokeStyle="#2a241b";c.lineWidth=1.2;
+  c.beginPath();c.moveTo(8,0);c.lineTo(-6,-4.5);c.lineTo(-4,0);c.lineTo(-6,4.5);c.closePath();c.fill();c.stroke();c.restore();
+ }
+ function snapshot(){
+  if(!q)return null;return {phase:q.phase,pressure:q.pressure,peak:q.peak,samples:[...q.samples],entered:q.entered,settled:q.settled,
+   camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
+ }
+ return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot});
+})();
+window.DotExpedition=DotExpedition;

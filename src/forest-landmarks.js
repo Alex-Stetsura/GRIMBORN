@@ -139,5 +139,35 @@ function eventProp(k,x,y,col){
  if(k==="portal")return portal(x,y);
  return false;
 }
-window.ForestLandmarks=Object.freeze({ready,camp,altar,soulCache,groundGrave,traveler,site,challenge,portal,morbiusScene,morbiusArena,trail,guardianPost,routeMark,eventProp,fire,stats:()=>({ready:ready(),assets:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,!!v?.width])),size:cache.size,limit:LIMIT})});
+// TEST DOT uses the existing public stone artwork, with a cloth opening
+// laid behind the real alpha hole. No new bitmap, geometry or gameplay.
+function expeditionProp(x,y,kind,variant){
+ if(!ready()||!visible(x,y))return false;
+ if(kind==="camp")return camp({map:0},x,y,1);
+ if(kind==="sample"){
+  if(!draw("props",4,x,y,31,43,.96))return false;
+  c.save();c.globalAlpha=.66;c.fillStyle=variant==="deep"?"#d59b8c":variant==="middle"?"#b69acb":"#b9c9d2";
+  c.beginPath();c.moveTo(x,y-29);c.lineTo(x+2.7,y-24);c.lineTo(x,y-19);c.lineTo(x-2.7,y-24);c.closePath();c.fill();c.restore();return true;
+ }
+ if(kind!=="gate"&&kind!=="exit")return false;
+ const cold=kind==="gate",cx=x+(cold?0:-17),yy=y-(cold?13:19),half=cold?13:9,hh=cold?34:27;
+ c.save();
+ // Outer opening remains narrower than the stone frame. Render the moving
+ // fabric before the raster, so the existing true-alpha hole occludes it.
+ const fabric=c.createLinearGradient(cx-half,0,cx+half,0);
+ fabric.addColorStop(0,cold?"#514e62":"#47332f");fabric.addColorStop(.28,cold?"#9d98aa":"#946c48");fabric.addColorStop(.56,cold?"#b8b2c0":"#b68c5b");fabric.addColorStop(1,cold?"#4d4a60":"#44323a");
+ c.fillStyle=fabric;c.beginPath();c.moveTo(cx-half,yy);c.lineTo(cx-half,yy-hh*.7);c.quadraticCurveTo(cx,yy-hh,cx+half,yy-hh*.7);c.lineTo(cx+half,yy);
+ for(let i=half;i>=-half;i-=2)c.lineTo(cx+i,yy+(cold?1.5:4)*Math.sin(anim*2+i*.55)+(cold?0:Math.abs(i%4)));c.closePath();c.fill();
+ for(let i=-half+1;i<half;i+=2.5){c.beginPath();c.moveTo(cx+i,yy-hh*.75);c.quadraticCurveTo(cx+i+Math.sin(anim*2.7+i)*2.1,yy-hh*.35,cx+i,yy-1);c.globalAlpha=.22+.09*Math.sin(i);c.lineWidth=.65;c.strokeStyle=i%2?"#ede8dd":"#382d46";c.stroke();}
+ c.restore();
+ const ok=cold?draw("props",5,x,y,104,58,.95):draw("props",6,x,y,104,56,.93);
+ // The damaged exit is a different ruin, amber leakage and torn material.
+ if(ok&&!cold){
+  c.save();c.strokeStyle="#b28a5d";c.globalAlpha=.42;c.lineWidth=.7;
+  for(let i=0;i<5;i++){const bx=x-23+i*3,by=y-19+Math.sin(i)*3;c.beginPath();c.moveTo(bx,by);c.lineTo(bx-1,by+5);c.lineTo(bx+1,by+9);c.stroke();}
+  c.restore();
+ }
+ return ok;
+}
+window.ForestLandmarks=Object.freeze({expeditionProp,ready,camp,altar,soulCache,groundGrave,traveler,site,challenge,portal,morbiusScene,morbiusArena,trail,guardianPost,routeMark,eventProp,fire,stats:()=>({ready:ready(),assets:Object.fromEntries(Object.entries(images).map(([k,v])=>[k,!!v?.width])),size:cache.size,limit:LIMIT})});
 })();

@@ -1053,6 +1053,7 @@ lights.length=0;
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
+window.DotExpedition?.drawGround();
 VisualPolish.ground();
 window.ArchanitArt?.ground();
 WeatherState.draw(time,map,"ground");
@@ -1235,6 +1236,7 @@ VisualPolish.spark(f,x,y);
 
 c.globalAlpha=1;
 WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
+window.DotExpedition?.drawMarkers();
 // Forest recurring warning boundaries remain readable above lighting, fog
 // and combat effects. The ground fill stays in place. Same locked geometry,
 // duration and collision; only the outline's layer/contrast changes.

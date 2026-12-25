@@ -127,6 +127,7 @@ function openCampaignMaps(){
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false){
+ window.DotExpedition?.leave();
  if(window.HeroRoster?.enabled(hero)===false||!heroes[hero])hero=0;
  window.NocturnePrewarm?.menu(hero,map);
  state="menu";
@@ -148,6 +149,7 @@ function main(showDifficulty=false){
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}"><span>${["Ⅰ","Ⅱ","Ⅲ"][i]}</span><b>${d[0]}</b></button></div>`).join("")}</div>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>${gvGlyph("sword")}</span><b>ИГРАТЬ</b><i>›</i></button></div>
+ <button class="gv-home-settings dot-exp-menu" onclick="DotExpedition.open()"><span>◇</span><b>ВЫЛАЗКА ЗА ЗАВЕСУ<small>Новый пробный маршрут</small></b><i>›</i></button>
  <button class="gv-home-settings field-journal-link" onclick="FieldJournal.open()"><span>${gvGlyph("book")}</span><b>ПОЛЕВОЙ ЖУРНАЛ</b><i>›</i></button>
  <button class="gv-home-settings" onclick="openSettings()"><span>${gvGlyph("settings")}</span><b>НАСТРОЙКИ</b><i>›</i></button>
  </div>`);
@@ -602,6 +604,7 @@ ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
 function victory(){return completeGuardianVictory();}
 
 function finish(win){
+if(window.DotExpedition?.ownsRun()){if(win)return false;return DotExpedition.finish(p.hp<=0?"dead":"exit");}
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
 const deathOutcome=win?"win":p.hp<=0?"dead":"exit";
 window.FieldJournal?.settle(deathOutcome);
@@ -669,12 +672,14 @@ function pause(){
 if(state!=="play")return;
 soundtrack.pause();
 state="pause";
-release();
+release();window.DotExpedition?.hide();
 pauseTab("game");
 }
 
 function pauseTab(tab){
 if(state!=="pause")return;
+if(window.DotExpedition?.running()&&tab==="game"){panel(DotExpedition.pauseContent());return;}
+if(window.DotExpedition?.running()&&["map","story","exit","build"].includes(tab)){panel(DotExpedition.pauseContent());return;}
 if(tab==="map"){openWorldMap();return;}
 if(tab==="story"){openStoryJournal();return;}
 const tabs=`
@@ -768,4 +773,5 @@ Atlas.full=false;
 soundtrack.resume();
 state="play";
 $("menu").classList.add("hidden");
+if(window.DotExpedition?.running())DotExpedition.hud();
 }

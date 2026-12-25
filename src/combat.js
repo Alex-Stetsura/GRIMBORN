@@ -91,8 +91,7 @@ if(e.type===6){
  toast("✧ ОБЕРЕГ РАЗРУШЕН · ЗАЩИТА СНЯТА");
 }
 kills++;
-save.kills++;
-save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
+if(!window.DotExpedition?.ownsRun()){save.kills++;save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;}
 
 // Золото времени и награды запланированных боссов ведёт Economy.
 
@@ -101,9 +100,7 @@ value:(e.miniBoss?14:e.big?balanceProfile().bossXP:e.type===3?3:[2,8,13,17,18].i
 
 particle(e.x,e.y,"#b89c75",9);
 
-if(save.kills>=1)award(0);
-if(save.kills>=100)award(1);
-if(save.kills>=1000)award(2);
+if(!window.DotExpedition?.ownsRun()){if(save.kills>=1)award(0);if(save.kills>=100)award(1);if(save.kills>=1000)award(2);}
 
 if(e.miniBoss){refreshBossPointer();toast("☠ МИНИ-БОСС ПОВЕРЖЕН");}
 if(e.big&&!e.miniBoss){

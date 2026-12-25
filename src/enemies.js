@@ -32,9 +32,10 @@ function canSpawnOrdinaryArcher(bp){
  return archers<cap;
 }
 let mobFlankSerial=0;
-function spawn(big=false,forcedType=null){
+function spawn(big=false,forcedType=null,options=null){
+const expedition=options?.dotExpedition===true&&window.DotExpedition?.running()&&!big&&[0,1,3,5].includes(forcedType)&&Number.isFinite(options.x)&&Number.isFinite(options.y)&&Number.isFinite(options.hp)&&Number.isFinite(options.damage);
 if(morbiusFight)return;
-if(forcedType!==null&&(big||!(map===1&&CaveEnemyRules[forcedType]&&!(Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20))||nightForcedAllowed(Number(forcedType)))))return;
+if(!expedition&&forcedType!==null&&(big||!(map===1&&CaveEnemyRules[forcedType]&&!(Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20))||nightForcedAllowed(Number(forcedType)))))return;
 const bp=balanceProfile();
 const forward=Math.atan2(p.dy??0,p.dx??1);
 // Strannik retains its existing stochastic spawn distribution. Higher
@@ -84,6 +85,7 @@ shootCD:rnd(1.2,2.1),shootWarn:0,
 immortalBy:null,shieldFlash:0
 };
 
+if(expedition){e.x=options.x;e.y=options.y;e.hp=e.max=hp*clamp(options.hp,.5,2.4);e.damage*=clamp(options.damage,.4,2.2);e.dotExpedition=true;}
 // Move only farther along the original spawn ray if it crosses a solid feature.
 for(let extra=0;LocationGeometry.blocked(map,e.x,e.y,big?24:11)&&extra<800;extra+=16){e.x+=Math.cos(a)*16;e.y+=Math.sin(a)*16;}
 if(LocationGeometry.blocked(map,e.x,e.y,big?24:11)){const pos=LocationGeometry.free(map,e.x,e.y,big?24:11);e.x=pos.x;e.y=pos.y;}
@@ -121,6 +123,7 @@ soundtrack.setMode("boss");
 toast("☠ "+(e.bossTitle||definition.bossName||"ЛЕСНОЙ МУЧЕНИК")+" · УГРОЗА "+bossSpawnCount);
 GameEvents.emit("boss:spawn",e);
 }else GameEvents.emit("enemy:spawn",e);
+return e;
 }
 
 function retireEnemy(e){

@@ -2,9 +2,8 @@ const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("nod
 function harness(w,h,insets=[0,0,0,0],stored=null){
  const storage=new Map(),els={},handlers={};
  const el=id=>els[id]||=( {id,style:{},handlers:{},classList:{add(){},remove(){},toggle(){}},addEventListener(k,f){this.handlers[k]=f;},setPointerCapture(){},getBoundingClientRect:()=>id==="mobileSafe"?{left:insets[3],top:insets[0],width:w-insets[1]-insets[3],height:h-insets[0]-insets[2]}:{width:100,height:100,left:0,top:0}});
- if(stored)storage.set("cb_mobile_controls_v1",JSON.stringify(stored));
  const ctx=vm.createContext({innerWidth:w,innerHeight:h,document:{getElementById:el,addEventListener(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},window:null,addEventListener:(k,f)=>handlers[k]=f,canvas:el("game"),$:el,gameSettings:{joystick:true},stick:null,mx:0,my:0,keys:{},state:"play",p:{},dash(){ctx.dashes++},ultimate(){ctx.ults++},pause(){ctx.state="pause"},dashes:0,ults:0});
- ctx.window=ctx;for(const f of ["src/mobile-controls.js","src/input.js"])vm.runInContext(fs.readFileSync(f,"utf8"),ctx);
+ ctx.window=ctx;vm.runInContext(fs.readFileSync("src/game-edition.js","utf8"),ctx);if(stored)storage.set(vm.runInContext("GameEdition.controlsKey",ctx),JSON.stringify(stored));for(const f of ["src/mobile-controls.js","src/input.js"])vm.runInContext(fs.readFileSync(f,"utf8"),ctx);
  const run=s=>vm.runInContext(s,ctx);run("MobileControls.init()");return {ctx,run,el,handlers,storage};
 }
 for(const [w,h,safe] of [[390,844,[47,0,34,0]],[844,390,[0,47,21,47]],[1024,768,[0,0,0,0]],[320,568,[20,0,0,0]]]){

@@ -56,7 +56,7 @@ if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefaul
 if(window.HeraldShouts?.keyboard(e))return;
 keys[e.code]=true;
 
-if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
+if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();if(window.DotExpedition?.active())DotExpedition.interact();else sideQuestInteraction();}
 if(state==="play"&&e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
 if(state==="play"&&e.code==="Space"){
 e.preventDefault();

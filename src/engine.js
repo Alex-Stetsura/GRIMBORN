@@ -1,6 +1,7 @@
 // GRIMBORN | engine
 function update(dt){
 if(state!=="play")return;
+if(window.DotExpedition?.ownsRun()){DotExpedition.update(dt);return;}
 
 time+=dt;
 window.DeathReview?.sample();
@@ -139,7 +140,7 @@ countFPS(now);
 let dt=Math.min(.045,(now-last)/1000);
 last=now;
 
-const speedFactor=save.clock?2:1;
+const speedFactor=window.DotExpedition?.active()?1:save.clock?2:1;
 if(state==="intro"){anim+=dt;updateRunIntroduction(dt);}else{if(state==="play"||state==="menu")anim+=dt*speedFactor;update(dt*speedFactor);}
 refreshAtlas(now);
 if(state!=="play")window.HeraldShouts?.updateUI();
