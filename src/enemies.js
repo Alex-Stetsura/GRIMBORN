@@ -223,6 +223,13 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 EliteEnemies.tick(e,dt);
+// TEST DOT optional hunter uses the same native enemy lifecycle/hit target,
+ // but its only attack is the readable, locked ground strike.
+ if(window.DotExpedition?.hunterFight(e,dt)){
+  updateBladeHits(e,size);
+  if(!e.dead&&n>Math.hypot(W,H)*1.25+80)retireEnemy(e);
+  continue;
+ }
 if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;

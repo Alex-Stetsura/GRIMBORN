@@ -2,7 +2,7 @@
    enemies, player combat and controller. No campaign clock or wallet payout. */
 const DotExpedition=(()=>{
  "use strict";
- const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160,ESCORT_SPEED=68,ESCORT_LOST=4,ESCORT_MAX_GAP=185,ESCORT_EXIT_RANGE=66,WARD_SECONDS=6,WARD_RADIUS=68,WARD_PRESSURE=30,WARD_RATE=2;
+ const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160,ESCORT_SPEED=68,ESCORT_LOST=4,ESCORT_MAX_GAP=185,ESCORT_EXIT_RANGE=66,WARD_SECONDS=6,WARD_RADIUS=68,WARD_PRESSURE=30,WARD_RATE=2,HUNT_RANGE=98,HUNT_RADIUS=29,HUNT_WARN=.95,HUNT_RECOVERY=1.65,HUNT_DISTORTION=5;
  const edition=()=>GameEdition.channel==="TEST DOT"&&GameEdition.saveKey==="grimveil_dot_save_v1";
  const bounds=Object.freeze({
   world:Object.freeze({left:-1220,right:310,top:-340,bottom:340}),
@@ -39,7 +39,7 @@ const DotExpedition=(()=>{
   q.player=player;surveyVisit(true);morbiusEncounterDone=true;challengeDiscovery=null;soulCache=null;
   document.body.classList.add("dot-expedition");$("sideQuestInteract").classList.add("hidden");
  }
- function startRun(){
+ function startRun(hunt=false){
   if(!edition()||state!=="menu"||window.CampaignCoop?.active||!heroUnlocked(hero))return false;
   leave();
   const previousMap=map;map=0;chosenChallenge=null;challengeDiscovery=null;
@@ -50,6 +50,7 @@ const DotExpedition=(()=>{
    echo:cleanPoint(-8030,185,28),echoKnown:!!FieldJournal.snapshot().echoFirst,echoRead:false,echoListen:null,
    escortOrigin:cleanPoint(-7830,220,16),escort:{type:1,phase:FieldJournal.snapshot().escortFirst?"known":"waiting",x:0,y:0,gap:0},
    wardPoint:cleanPoint(-8090,-245,28),ward:{phase:"cold",left:0,relief:0},
+   hunt:hunt===true?{phase:"armed",enemy:null,strike:null,cooldown:0,hits:0}:null,
    survey:{world:newSurvey(),veil:newSurvey()},entered:false,settled:false,settling:false,returnProof:false};
   Object.assign(q.escort,q.escortOrigin);
   start({dotExpedition:true});
@@ -109,16 +110,20 @@ const DotExpedition=(()=>{
    '<p class="gv-screen-intro">Иногда за Завесой можно встретить потерянную тень. С одним образцом в руках выйди к ней и проводи к обычному обратному проходу. Не отрывайся: если держаться слишком далеко четыре секунды, она исчезнет. Пролом её не переносит.</p>'+
    '<p class="gv-screen-intro">К северу от тракта есть Пепельная чаша. С двумя образцами и Искажением от 30% зажги её один раз. Шесть секунд рядом с чашей снижают Искажение, но не останавливают бой и не лечат.</p>'+
    '<p class="gv-screen-intro">'+heroes[hero][0]+' · '+diff[level][0]+' · 3 образца. В полевом журнале сохранится только подтверждённое возвращение. Старые награды и открытия локаций не меняются.</p>'+
-   '<button class="full start dot-exp-start" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
+   '<button class="full start dot-exp-start" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button>'+
+   '<button class="full dot-hunt-start" onclick="DotExpedition.fromBrief(true)">ВЫЛАЗКА · ПЕЧАТЬ ОХОТЫ</button><p class="gv-screen-intro">Необязательный контракт: первый образец привлечёт Карателя. Он отмечает землю перед ударом; успей покинуть отметку. Победи его и вернись с образцом, чтобы записать охоту в журнал. Никаких дополнительных денег или усилений.</p>'+
+   '<button class="full" onclick="main()">В МЕНЮ</button></section>');
   return true;
  }
- function fromBrief(){if(state!=="dotBrief")return false;state="menu";return startRun();}
+ function fromBrief(hunt=false){if(state!=="dotBrief")return false;state="menu";return startRun(hunt===true);}
  function clearedCombat(){
   for(const e of enemies)if(!e.dead)retireEnemy(e);
   enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];weaponZones.length=0;DragonCompanion.reset();resetMapEnemyHazards();resetCaveHazards();resetNightHazards();
   q.spawnTimer=2.2;
  }
  function relocate(point,side){
+  if(q.hunt&&["armed","hunting"].includes(q.hunt.phase)&&q.phase==="return"){q.hunt.phase="escaped";q.hunt.strike=null;}
+
   if(q.ward.phase==="burning"){q.ward.phase="spent";q.ward.left=0;}
   q.echoListen=null;clearedCombat();p.x=point.x;p.y=point.y;p.burst=0;p.inv=Math.max(p.inv,.6);p.dx=side;p.dy=0;
   // Retire location-bound casts/minions. Keep earned class progression,
@@ -225,7 +230,7 @@ const DotExpedition=(()=>{
   if(!active()||!q.settling||q.settled||!["play","pause"].includes(state))return null;
   if(outcome==="return"&&(!q.entered||!q.returnProof||q.phase!=="return"||!within(q.camp)||p.hp<=0||q.samples.size<1))return null;
   if(outcome==="exit"&&p.hp<=0||outcome==="dead"&&p.hp>0||!["return","exit","dead"].includes(outcome))return null;
-  return {found:q.samples.size,samples:outcome==="return"?carried():0,peak:Math.round(q.peak),...(q.sacrificed?{sacrificed:1}:{}),...(outcome==="return"&&q.echoRead&&!q.echoKnown?{echo:true}:{}),...(outcome==="return"&&q.escort.phase==="freed"&&!q.sacrificed?{escort:true}:{})};
+  return {found:q.samples.size,samples:outcome==="return"?carried():0,peak:Math.round(q.peak),...(q.sacrificed?{sacrificed:1}:{}),...(outcome==="return"&&q.echoRead&&!q.echoKnown?{echo:true}:{}),...(outcome==="return"&&q.escort.phase==="freed"&&!q.sacrificed?{escort:true}:{}),...(outcome==="return"&&q.hunt?.phase==="defeated"?{hunt:true}:{})};
  }
  function finish(outcome){
   if(!active()||q.settling||q.settled||!["play","pause"].includes(state))return false;
@@ -240,11 +245,12 @@ const DotExpedition=(()=>{
    '<div class="pause-overview"><div><b>'+clock(time)+'</b><span>ВРЕМЯ</span></div><div><b>'+record.samples+'/3</b><span>ДОСТАВЛЕНО</span></div><div><b>'+record.peak+'%</b><span>МАКС. ИСКАЖЕНИЕ</span></div><div><b>'+kills+'</b><span>УБИЙСТВ</span></div></div>'+
    (q.sacrificed?'<p class="gv-screen-intro">Пролом забрал образец: '+q.sites.find(o=>o.id===q.sacrificed).name+'.</p>':'')+
    (record.echo&&journal?'<p class="gv-screen-intro">Эхо камня-свидетеля внесено в полевой журнал.</p>':q.echoRead&&outcome!=="return"?'<p class="gv-screen-intro">Неподтверждённое эхо осталось за Завесой.</p>':'')+
+   (record.hunt&&journal?'<p class="gv-screen-intro">Каратель повержен. Охота подтверждена в полевом журнале.</p>':q.hunt&&outcome==="return"?'<p class="gv-screen-intro">Охота не подтверждена: Каратель остался за Завесой.</p>':"")+
    (record.escort&&journal?'<p class="gv-screen-intro">Потерянная тень возвращена. Её имя внесено в полевой журнал.</p>':q.escort.phase==="freed"&&outcome!=="return"?'<p class="gv-screen-intro">Возвращение тени не подтверждено у костра.</p>':'')+
    '<button class="full start" onclick="DotExpedition.retry()">ЕЩЁ ВЫЛАЗКА</button><button class="full" onclick="main();FieldJournal.open()">ПОЛЕВОЙ ЖУРНАЛ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
   return true;
  }
- function retry(){if(!q?.settled||state!=="over")return false;main();return startRun();}
+ function retry(){if(!q?.settled||state!=="over")return false;const hunt=!!q.hunt;main();return startRun(hunt);}
  function abandon(){return running()&&state==="pause"?finish(p.hp<=0?"dead":"exit"):false;}
  function pauseContent(){
   return '<section class="gv-screen gv-pause-screen dot-exp-pause">'+gvHead("TEST DOT · ЭКСПЕДИЦИЯ","ПАУЗА","resume()")+
@@ -274,11 +280,62 @@ const DotExpedition=(()=>{
    if(Math.abs(a.x-p.x)<W/2+18&&Math.abs((a.y-p.y)*.72)<H/2+18)continue;
    if(enemies.some(e=>!e.dead&&dist(e,a)<24))continue;
    const mix=veil?(q.pressure<24?[0,1,3]:q.pressure<58?[0,1,3,5]:[1,3,5,0,3]):[0,0,1];
-   const type=mix[i%mix.length],factor=veil?1+q.pressure*.012:.78;
-   return !!spawn(false,type,{dotExpedition:true,x:a.x,y:a.y,hp:factor,damage:veil?.85+q.pressure*.012:.70});
+   const hunt=veil&&q.hunt?.phase==="armed"&&q.samples.size>=1;
+   const type=hunt?3:mix[i%mix.length],factor=veil?1+q.pressure*.012:.78;
+   const e=spawn(false,type,{dotExpedition:true,x:a.x,y:a.y,hp:factor*(hunt?2:1),damage:veil?.85+q.pressure*.012:.70});
+   if(e&&hunt){
+    e.dotHunter=true;e.speed=75;e.bossTitle="Каратель";q.hunt.phase="hunting";q.hunt.enemy=e;q.hunt.cooldown=.35;
+    toast("КАРАТЕЛЬ ИДЁТ ПО ТВОЕМУ СЛЕДУ");
+   }
+   return !!e;
   }
   return false;
  }
+ // One existing spawn slot, real native damage and death. No extra spawn
+ // scheduler, no contact DPS or unavoidable/re-aimed hits.
+ function hunterSnapshot(){
+  const h=q?.hunt;if(!running()||!h)return null;
+  const e=h.enemy;return {phase:h.phase,x:e?.x??null,y:e?.y??null,hp:e?.hp??null,max:e?.max??null,cooldown:h.cooldown,hits:h.hits,strike:h.strike?{...h.strike}:null,radius:HUNT_RADIUS};
+ }
+ const ownsHunter=e=>inVeil()&&q.hunt?.phase==="hunting"&&q.hunt.enemy===e&&!e.dead;
+ function hunterFight(e,dt){
+  if(!ownsHunter(e))return false;
+  const h=q.hunt,b=bounds.veil,los=(x,y)=>!LocationGeometry.firstBlock(0,e.x,e.y,x-e.x,y-e.y,0);
+  // Frozen/fear-cancelled attacks never become hidden deferred hits.
+  if(e.frozen>0||window.HeraldShouts?.fear(e)){
+   if(h.strike){h.strike=null;h.cooldown=HUNT_RECOVERY;e.dotHunterWarn=false;e.attackAnim=0;}
+   return true;
+  }
+  if(h.strike){
+   const a=h.strike;a.left=Math.max(0,a.left-dt);
+   if(a.left>1e-8)return true;
+   h.strike=null;h.cooldown=HUNT_RECOVERY;e.dotHunterWarn=false;
+   e.attackAnim=.27;e.attackKind="hunt-strike";e.attackTX=a.x;e.attackTY=a.y;GameEvents.emit("enemy:attack",e);
+   if(los(a.x,a.y)&&dist(p,a)<=HUNT_RADIUS&&!LocationGeometry.firstBlock(0,a.x,a.y,p.x-a.x,p.y-a.y,0)){
+    const hp=p.hp;takeDamage(e.damage*1.12,e);
+    if(p.hp<hp){increase(HUNT_DISTORTION);h.hits++;}
+   }
+   particle(a.x,a.y,"#aa735d",12);return true;
+  }
+  h.cooldown=Math.max(0,h.cooldown-dt);
+  if(h.cooldown>.45)return true; // grounded recovery, no contact or pursuit
+  const n=dist(e,p),visible=Math.abs(e.x-p.x)<=W/2-4&&Math.abs((e.y-p.y)*.72)<=H/2-4;
+  if(h.cooldown<=1e-8&&n<=HUNT_RANGE&&visible&&los(p.x,p.y)){
+   h.strike={x:p.x,y:p.y,left:HUNT_WARN};
+   e.dotHunterWarn=true;e.attackAnim=0;e.attackKind="hunt-warning";e.attackTX=p.x;e.attackTY=p.y;
+   return true;
+  }
+  if(n>24){
+   const slow=Math.min(time<Math.max(e.chainSlowUntil||0,e.webSlowUntil||0)?LEINAD_WEB.slow:1,time<(e.relicSlowUntil||0)?.65:1);
+   const step=Math.min(n-24,e.speed*dt*slow);LocationGeometry.steer(0,e,(p.x-e.x)/n*step,(p.y-e.y)/n*step,11,1);
+   e.x=clamp(e.x,b.left+11,b.right-11);e.y=clamp(e.y,b.top+11,b.bottom-11);
+  }
+  return true;
+ }
+ GameEvents.on("enemy:death",e=>{
+  if(!inVeil()||q.hunt?.phase!=="hunting"||q.hunt.enemy!==e||!e.dead||e.killOwnerId!=="solo"||e.hp>0)return;
+  q.hunt.phase="defeated";q.hunt.strike=null;toast("КАРАТЕЛЬ ПОВЕРЖЕН · ВЕРНИСЬ С ОБРАЗЦОМ");
+ });
  function update(dt){
   if(!running()||state!=="play"||!Number.isFinite(dt)||dt<=0)return;
   time+=dt;window.DeathReview?.sample();
@@ -297,7 +354,7 @@ const DotExpedition=(()=>{
    if(q.spawnTimer<=0){const spawned=spawnAt();q.spawnTimer=spawned?(inVeil()?Math.max(.85,2.4-q.pressure*.017):3.1):.8;}
    window.HeraldShouts?.tick();updateHeroUltimate(dt);updateWeapons(dt);window.Archanit?.update(dt);
    if(state!=="play")return;
-   updateEnemies(dt);updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);updateEnemyShots(dt);updatePlayerShots(dt);
+   updateEnemies(dt);if(q.hunt?.phase==="hunting"&&q.hunt.enemy.dead){q.hunt.phase="escaped";q.hunt.strike=null;}updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);updateEnemyShots(dt);updatePlayerShots(dt);
    if(state!=="play")return;
    for(const g of gems){
     const n=dist(p,g);if(n<RunShop.magnet()){const f=Math.min(1,dt*10);g.x+=(p.x-g.x)*f;g.y+=(p.y-g.y)*f;}
@@ -322,6 +379,7 @@ const DotExpedition=(()=>{
   $("hp").style.width=clamp(hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
   $("timer").textContent="ОБРАЗЦЫ "+carried()+"/3 · "+clock(time);
   $("boss").textContent=t.name+" · "+Math.ceil(dist(p,t.point)/12)+" м"+(inVeil()&&q.samples.size>=2&&dist(p,q.breach)<440?" · Пролом "+Math.ceil(dist(p,q.breach)/12)+" м (−1)":"")+(inVeil()&&!q.echoKnown&&!q.echoRead&&dist(p,q.echo)<300?" · Эхо "+Math.ceil(dist(p,q.echo)/12)+" м":"")+(inVeil()&&q.escort.phase==="following"?" · Тень "+Math.ceil(dist(p,q.escort)/12)+" м"+(q.escort.gap>0?" · теряется":""):inVeil()&&q.escort.phase==="waiting"&&dist(p,q.escort)<220?" · Тень "+Math.ceil(dist(p,q.escort)/12)+" м":"");
+  if(inVeil()&&q.hunt?.phase==="hunting")$("boss").textContent+=" · Каратель "+Math.ceil(dist(p,q.hunt.enemy)/12)+" м";
   if(inVeil()&&q.ward.phase==="burning")$("boss").textContent+=" · Чаша "+Math.ceil(q.ward.left)+" с"+(wardInside()?" · в свете":" · вне света");
   $("dotExpDistortion").classList.toggle("hidden",!inVeil());$("dotExpDistortionValue").textContent=Math.floor(q.pressure)+"%";
   $("dotExpDistortionFill").style.width=q.pressure+"%";$("dotExpDistortion").setAttribute("aria-valuenow",String(Math.floor(q.pressure)));
@@ -341,6 +399,12 @@ const DotExpedition=(()=>{
     c.beginPath();c.moveTo(x-15,y);c.lineTo(x-3,y-5);c.lineTo(x+2,y+2);c.lineTo(x+14,y-6);c.stroke();
    }
    if(q.ward.phase==="burning")drawWardLight();
+   const a=q.hunt?.strike;if(a){
+    const x=X(a.x),y=Y(a.y),r=HUNT_RADIUS;c.save();c.translate(x,y);c.scale(1,.72);
+    c.fillStyle="rgba(111,48,42,.35)";c.strokeStyle="#bd8274";c.lineWidth=1.5;
+    c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();c.stroke();
+    c.strokeStyle="#e0b3a0";c.lineWidth=1.2;c.beginPath();c.arc(0,0,r*.78,0,Math.PI*2*(1-a.left/HUNT_WARN));c.stroke();c.restore();
+   }
   }
   // A dark boundary mist makes the finite route edge visible before the
   // collision clamp, rather than an unexplained invisible wall.
@@ -435,7 +499,9 @@ const DotExpedition=(()=>{
   if(!running())return;
   if(inVeil()){drawEscort();drawWard();mark(q.exit,"exit");mark(q.breach,"breach");mark(q.echo,"echo");for(const s of q.sites)if(!q.samples.has(s.id))mark(s,"sample");}
   else{mark(q.camp,"camp");mark(q.gate,"gate");}
-  if(inVeil())drawEscort(true);
+  if(inVeil()){drawEscort(true);const h=q.hunt,e=h?.enemy;if(h?.phase==="hunting"&&!e.dead){
+   const x=X(e.x),y=Y(e.y);if(x>=-30&&x<=W+30&&y>=-60&&y<=H+30){c.save();c.textAlign="center";c.font="600 9px system-ui";c.fillStyle="#e9b9a2";c.fillText("КАРАТЕЛЬ",x,y-57);c.restore();}
+  }}
   const t=target(),x=X(t.point.x),y=Y(t.point.y),dx=x-W/2,dy=y-H/2;
   if(x>=23&&x<=W-23&&y>=32&&y<=H-32)return;
   const k=Math.min((W/2-21)/Math.max(1,Math.abs(dx)),(H/2-34)/Math.max(1,Math.abs(dy)));
@@ -446,6 +512,6 @@ const DotExpedition=(()=>{
   if(!q)return null;return {phase:q.phase,pressure:q.pressure,peak:q.peak,samples:[...q.samples],entered:q.entered,settled:q.settled,
    camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),breach:{...q.breach},echo:{...q.echo},echoKnown:q.echoKnown,echoRead:q.echoRead,echoListening:q.echoListen?.elapsed??null,sacrificed:q.sacrificed,carried:carried(),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
  }
- return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey,escortSnapshot,wardSnapshot});
+ return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey,escortSnapshot,wardSnapshot,hunterSnapshot,hunterFight});
 })();
 window.DotExpedition=DotExpedition;

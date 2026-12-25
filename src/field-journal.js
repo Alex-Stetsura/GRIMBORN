@@ -18,9 +18,10 @@ const FieldJournal=(()=>{
    if(!boundedInt(sacrificed,0,1)||sacrificed&&v.found<2||v.map!==0||!["return","dead","exit"].includes(v.outcome)||!boundedInt(v.found,0,3)||!boundedInt(v.samples,0,3)||!boundedInt(v.peak,0,100)||v.outcome==="return"&&(v.samples<1||v.samples!==v.found-sacrificed)||v.outcome!=="return"&&v.samples!==0)return null;
    if(v.echo!==undefined&&(v.echo!==true||v.outcome!=="return"||v.found<2))return null;
    if(v.escort!==undefined&&(v.escort!==true||v.outcome!=="return"||v.samples<1||sacrificed))return null;
-   return {...result,mode:"expedition",found:v.found,samples:v.samples,peak:v.peak,...(sacrificed?{sacrificed}: {}),...(v.echo===true?{echo:true}:{}),...(v.escort===true?{escort:true}:{})};
+   if(v.hunt!==undefined&&(v.hunt!==true||v.outcome!=="return"||v.samples<1))return null;
+   return {...result,mode:"expedition",found:v.found,samples:v.samples,peak:v.peak,...(sacrificed?{sacrificed}: {}),...(v.echo===true?{echo:true}:{}),...(v.escort===true?{escort:true}:{}),...(v.hunt===true?{hunt:true}:{})};
   }
-  if(v.outcome==="return"||v.mode!=null||v.echo!==undefined||v.escort!==undefined)return null;
+  if(v.outcome==="return"||v.mode!=null||v.echo!==undefined||v.escort!==undefined||v.hunt!==undefined)return null;
   return result;
  }
  function sanitize(v){
@@ -45,6 +46,8 @@ const FieldJournal=(()=>{
   if(!out.echoFirst){const e=out.recent.slice().reverse().find(e=>e.echo===true);if(e)out.echoFirst={hero:e.hero,peak:e.peak};}
   const escort=v.escortFirst;if(escort&&validHero(escort.hero)&&boundedInt(escort.peak,0,100))out.escortFirst={hero:escort.hero,peak:escort.peak};
   if(!out.escortFirst){const e=out.recent.slice().reverse().find(e=>e.escort===true);if(e)out.escortFirst={hero:e.hero,peak:e.peak};}
+  const hunt=v.huntFirst;if(hunt&&validHero(hunt.hero)&&boundedInt(hunt.peak,0,100))out.huntFirst={hero:hunt.hero,peak:hunt.peak};
+  if(!out.huntFirst){const e=out.recent.slice().reverse().find(e=>e.hunt===true);if(e)out.huntFirst={hero:e.hero,peak:e.peak};}
   return out;
  }
  function data(refresh=false){
@@ -78,12 +81,13 @@ const FieldJournal=(()=>{
   if(exp&&outcome==="return"){const table=d.expeditionBest||=( {} );const prior=table[hero];if(!prior||rec.samples>prior.samples||rec.samples===prior.samples&&rec.peak>prior.peak)table[hero]={samples:rec.samples,peak:rec.peak};}
   if(rec.echo===true&&!d.echoFirst)d.echoFirst={hero:rec.hero,peak:rec.peak};
   if(rec.escort===true&&!d.escortFirst)d.escortFirst={hero:rec.hero,peak:rec.peak};
+  if(rec.hunt===true&&!d.huntFirst)d.huntFirst={hero:rec.hero,peak:rec.peak};
   write(d);
   return true;
  }
  function open(){
   if(!activeEdition()||state!=="menu")return false;const d=data(true);state="fieldJournal";$("toast").classList.add("hidden");
-  const recent=d.recent.map(e=>'<article class="field-journal-entry"><div><b>'+heroes[e.hero][0]+'</b><small>'+(e.mode==="expedition"?"Забытый тракт · Вылазка":CampaignProgress.maps[e.map].name)+'</small></div><strong class="field-outcome '+e.outcome+'">'+outcomeText[e.outcome]+'</strong><div class="field-stats"><span>Время <b>'+clock(e.duration)+'</b></span><span>Убийства <b>'+e.kills+'</b></span><span>Ур. <b>'+e.level+'</b></span></div>'+(e.mode==="expedition"?'<div class="field-expedition-record">Доставлено '+e.samples+'/3 · найдено '+e.found+' · пик '+e.peak+'%'+(e.sacrificed?' · пролом: −1':'')+(e.echo?' · эхо':'')+(e.escort?' · тень возвращена':'')+'</div>':"")+'</article>').join("");
+  const recent=d.recent.map(e=>'<article class="field-journal-entry"><div><b>'+heroes[e.hero][0]+'</b><small>'+(e.mode==="expedition"?"Забытый тракт · Вылазка":CampaignProgress.maps[e.map].name)+'</small></div><strong class="field-outcome '+e.outcome+'">'+outcomeText[e.outcome]+'</strong><div class="field-stats"><span>Время <b>'+clock(e.duration)+'</b></span><span>Убийства <b>'+e.kills+'</b></span><span>Ур. <b>'+e.level+'</b></span></div>'+(e.mode==="expedition"?'<div class="field-expedition-record">Доставлено '+e.samples+'/3 · найдено '+e.found+' · пик '+e.peak+'%'+(e.sacrificed?' · пролом: −1':'')+(e.echo?' · эхо':'')+(e.escort?' · тень возвращена':'')+(e.hunt?' · Каратель повержен':'')+'</div>':"")+'</article>').join("");
   const best=HeroRoster.liveIds().map(id=>'<li><span>'+heroes[id][0]+'</span><b>'+ (Object.hasOwn(d.best,id)?clock(d.best[id]):"—")+'</b></li>').join("");
   panel('<section class="gv-screen field-journal">'+gvHead("TEST DOT · СОЛО","ПОЛЕВОЙ ЖУРНАЛ")+
    '<p class="gv-screen-intro">Последние 8 завершённых забегов и вылазок. Доставленные образцы остаются доказательствами, не валютой.</p>'+
@@ -92,6 +96,7 @@ const FieldJournal=(()=>{
    (d.expeditionBest?'<div class="field-section"><span>ДОКАЗАТЕЛЬСТВА ВОЗВРАЩЕНИЯ</span><small>Лучшее за героя</small></div><ul class="field-journal-best">'+HeroRoster.liveIds().filter(id=>d.expeditionBest[id]).map(id=>'<li><span>'+heroes[id][0]+'</span><b>'+d.expeditionBest[id].samples+'/3 · '+d.expeditionBest[id].peak+'%</b></li>').join("")+'</ul>':"")+
    (d.echoFirst?'<div class="field-section"><span>ЭХО ВАЛЬДЕНА</span><small>1 открытие</small></div><article class="field-echo"><b>Камень-свидетель</b><p>«Смотритель вырезал на камне три зарубки. Одну для ушедшего, вторую для вернувшегося. Третья осталась пустой, пока дорога не забыла его имя».</p><small>Первым прочитал: '+heroes[d.echoFirst.hero][0]+' · пик '+d.echoFirst.peak+'%</small></article>':'')+
    (d.escortFirst?'<div class="field-section"><span>ИМЕНА НА ДОРОГЕ</span><small>1 открытие</small></div><article class="field-echo"><b>Потерянная тень</b><p>«Смотритель записал имя: Яромир, картограф с последнего тракта. Он не дошёл до дома, но дорогу удалось вернуть ему».</p><small>Первым проводил: '+heroes[d.escortFirst.hero][0]+' · пик '+d.escortFirst.peak+'%</small></article>':'')+
+   (d.huntFirst?'<div class="field-section"><span>ПЕЧАТЬ ОХОТЫ</span><small>1 открытие</small></div><article class="field-echo"><b>Каратель</b><p>«Завеса запомнила след охотника, но он вернулся».</p><small>Первым победил: '+heroes[d.huntFirst.hero][0]+' · пик '+d.huntFirst.peak+'%</small></article>':'')+
    '<div class="field-section"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><small>'+d.recent.length+' / '+MAX_RECENT+'</small></div>'+
    (recent||'<p class="field-journal-empty">Пока ни одного завершённого забега. Выйди из лагеря и сыграй, чтобы появилась первая запись.</p>')+
    '<button class="full" onclick="main()">В МЕНЮ</button></section>');return true;

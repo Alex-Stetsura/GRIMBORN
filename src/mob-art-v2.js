@@ -216,7 +216,7 @@ const MobArtV2=(()=>{
   cache.set(key,cv);while(cache.size>MAX)cache.delete(cache.keys().next().value);return cv;
  }
  function card(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);}
- function pose(e){const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),m=Math.hypot(dx,dy)>.015,attack=(e.nightWarn||e.caveWarn||e.caveHealWarn||e.shootWarn||e.pursuitWarn||e.ghostPhaseWarn||0)>0?1:(e.nightActive||e.caveDash||e.caveHealFX||e.attackAnim||e.pursuitDash||e.nightSupportFX||e.shieldTarget&&!e.shieldTarget.dead?2:0);let dir=old?.dir??card(p.x-e.x,p.y-e.y);
+ function pose(e){const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),m=Math.hypot(dx,dy)>.015,attack=(e.dotHunterWarn||e.nightWarn||e.caveWarn||e.caveHealWarn||e.shootWarn||e.pursuitWarn||e.ghostPhaseWarn||0)>0?1:(e.nightActive||e.caveDash||e.caveHealFX||e.attackAnim||e.pursuitDash||e.nightSupportFX||e.shieldTarget&&!e.shieldTarget.dead?2:0);let dir=old?.dir??card(p.x-e.x,p.y-e.y);
   if(m)dir=card(dx,dy);if(attack){const tx=e.nightTX??e.caveTX??e.attackTX??e.shotTX??e.pursuitTX??p.x,ty=e.nightTY??e.caveTY??e.attackTY??e.shotTY??e.pursuitTY??p.y;dir=card(tx-e.x,ty-e.y);}
   const gait=(old?.gait??0)+(m?Math.min(18,Math.hypot(dx,dy)):0),frame=e.frozen>0?0:flying.has(e.type)?Math.floor(anim*(e.type===14?10:7)+(e.flankLane||0))%6:m?Math.floor(gait/4)%6:attack?Math.floor(anim*10)%6:0;
   poses.set(e,{x:e.x,y:e.y,dir,gait});return {dir,frame,attack,idle:!m&&!flying.has(e.type)};}
