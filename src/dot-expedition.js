@@ -2,7 +2,7 @@
    enemies, player combat and controller. No campaign clock or wallet payout. */
 const DotExpedition=(()=>{
  "use strict";
- const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160,ESCORT_SPEED=68,ESCORT_LOST=4,ESCORT_MAX_GAP=185,ESCORT_EXIT_RANGE=66;
+ const RANGE=42,VEIL_BASE=-7300,MAX_PRESSURE=100,ECHO_SECONDS=3.2,ECHO_STILL=8,SURVEY_CELL=64,SURVEY_RADIUS=120,SURVEY_STEP=24,SURVEY_MAX_TRAIL=160,ESCORT_SPEED=68,ESCORT_LOST=4,ESCORT_MAX_GAP=185,ESCORT_EXIT_RANGE=66,WARD_SECONDS=6,WARD_RADIUS=68,WARD_PRESSURE=30,WARD_RATE=2;
  const edition=()=>GameEdition.channel==="TEST DOT"&&GameEdition.saveKey==="grimveil_dot_save_v1";
  const bounds=Object.freeze({
   world:Object.freeze({left:-1220,right:310,top:-340,bottom:340}),
@@ -49,6 +49,7 @@ const DotExpedition=(()=>{
    breach:cleanPoint(-8410,250,32),sacrificed:null,
    echo:cleanPoint(-8030,185,28),echoKnown:!!FieldJournal.snapshot().echoFirst,echoRead:false,echoListen:null,
    escortOrigin:cleanPoint(-7830,220,16),escort:{type:1,phase:FieldJournal.snapshot().escortFirst?"known":"waiting",x:0,y:0,gap:0},
+   wardPoint:cleanPoint(-8090,-245,28),ward:{phase:"cold",left:0,relief:0},
    survey:{world:newSurvey(),veil:newSurvey()},entered:false,settled:false,settling:false,returnProof:false};
   Object.assign(q.escort,q.escortOrigin);
   start({dotExpedition:true});
@@ -61,7 +62,7 @@ const DotExpedition=(()=>{
  function newSurvey(){return {cells:new Set(),seen:new Set(),trail:[],last:null};}
  const surveyLayer=()=>q.phase==="veil"?"veil":"world";
  function surveyPoints(layer){return layer==="world"?[{id:"camp",name:"Костёр",kind:"camp",...q.camp},{id:"gate",name:"Вход в Завесу",kind:"gate",...q.gate}]:[
-  {id:"exit",name:"Обратный проход",kind:"gate",...q.exit},...q.sites.map(s=>({...s,kind:"sample"})),{id:"breach",name:"Пролом",kind:"breach",...q.breach},{id:"echo",name:"Камень-свидетель",kind:"echo",...q.echo},...(q.escort.phase!=="known"?[{id:"escort",name:"Место встречи с тенью",kind:"echo",...q.escortOrigin}]:[])];}
+  {id:"exit",name:"Обратный проход",kind:"gate",...q.exit},...q.sites.map(s=>({...s,kind:"sample"})),{id:"breach",name:"Пролом",kind:"breach",...q.breach},{id:"echo",name:"Камень-свидетель",kind:"echo",...q.echo},{id:"ward",name:"Пепельная чаша",kind:"ward",...q.wardPoint},...(q.escort.phase!=="known"?[{id:"escort",name:"Место встречи с тенью",kind:"echo",...q.escortOrigin}]:[])];}
  function surveyVisit(force=false){
   if(!running()||state!=="play"||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
   const layer=surveyLayer(), b=bounds[layer],r=q.survey[layer];
@@ -78,7 +79,7 @@ const DotExpedition=(()=>{
  function surveySnapshot(layer){
   if(!running())return null;layer??=surveyLayer();if(!["world","veil"].includes(layer)||layer==="veil"&&!q.entered)return null;
   const r=q.survey[layer],b=bounds[layer],cols=Math.ceil((b.right-b.left)/SURVEY_CELL),rows=Math.ceil((b.bottom-b.top)/SURVEY_CELL);
-  return {layer,bounds:{...b},cols,rows,cell:SURVEY_CELL,cells:[...r.cells],trail:r.trail.map(a=>({...a})),points:surveyPoints(layer).filter(a=>r.seen.has(a.id)).map(a=>({id:a.id,name:a.name,kind:a.kind,x:a.x,y:a.y,collected:q.samples.has(a.id),lost:q.sacrificed===a.id,read:a.id==="echo"&&(q.echoRead||q.echoKnown)})),player:surveyLayer()===layer?{x:p.x,y:p.y}:null};
+  return {layer,bounds:{...b},cols,rows,cell:SURVEY_CELL,cells:[...r.cells],trail:r.trail.map(a=>({...a})),points:surveyPoints(layer).filter(a=>r.seen.has(a.id)).map(a=>({id:a.id,name:a.name,kind:a.kind,x:a.x,y:a.y,collected:q.samples.has(a.id),lost:q.sacrificed===a.id,read:a.id==="echo"&&(q.echoRead||q.echoKnown)||a.id==="ward"&&q.ward.phase==="spent"})),player:surveyLayer()===layer?{x:p.x,y:p.y}:null};
  }
  function showSurvey(layer){
   if(!running()||state!=="pause")return false;
@@ -86,10 +87,10 @@ const DotExpedition=(()=>{
   const b=r.bounds,w=344,h=156,fx=x=>8+(x-b.left)/(b.right-b.left)*w,fy=y=>8+(y-b.top)/(b.bottom-b.top)*h,fmt=n=>Number(n).toFixed(1),mapPoint=a=>fmt(fx(a.x))+","+fmt(fy(a.y));
   const tile=r.cells.map(i=>{const x=i%r.cols,y=Math.floor(i/r.cols),ax=b.left+x*r.cell,ay=b.top+y*r.cell;return '<rect x="'+fmt(fx(ax))+'" y="'+fmt(fy(ay))+'" width="'+fmt(fx(Math.min(b.right,ax+r.cell))-fx(ax))+'" height="'+fmt(fy(Math.min(b.bottom,ay+r.cell))-fy(ay))+'" class="dot-map-surveyed"/>';}).join("");
   const trail=r.trail.map((a,i)=>(i===0||a.disjoint?"M":"L")+mapPoint(a)).join(" ");
-  const styles={camp:["#d7b783","circle"],gate:["#bfbad5","gate"],sample:["#dac495","diamond"],breach:["#c89d6d","gate"],echo:["#a3c4b0","echo"]};
-  const marker=a=>{const [col,kind]=styles[a.kind],x=fmt(fx(a.x)),y=fmt(fy(a.y)),fill=a.collected||a.read?"#a7c3a2":col,fade=a.lost?.45:1;return '<g data-survey-marker="'+a.id+'" transform="translate('+x+' '+y+')" opacity="'+fade+'"><title>'+a.name+'</title>'+ (kind==="circle"?'<circle r="4" fill="'+fill+'" stroke="#151719" stroke-width="1.3"/>':kind==="gate"?'<path d="M-4 4V-1L0-5L4-1V4Z" fill="#24232a" stroke="'+fill+'" stroke-width="1.25"/>':kind==="echo"?'<rect x="-3" y="-4" width="6" height="8" rx="1" fill="'+fill+'" stroke="#25282b"/>':'<path d="M0-5L4 0L0 5L-4 0Z" fill="'+fill+'" stroke="#28262b" stroke-width="1.2"/>')+'</g>';};
+  const styles={camp:["#d7b783","circle"],gate:["#bfbad5","gate"],sample:["#dac495","diamond"],breach:["#c89d6d","gate"],echo:["#a3c4b0","echo"],ward:["#b1d0d5","ward"]};
+  const marker=a=>{const [col,kind]=styles[a.kind],x=fmt(fx(a.x)),y=fmt(fy(a.y)),fill=a.collected||a.read?"#a7c3a2":col,fade=a.lost?.45:1;return '<g data-survey-marker="'+a.id+'" transform="translate('+x+' '+y+')" opacity="'+fade+'"><title>'+a.name+'</title>'+ (kind==="circle"?'<circle r="4" fill="'+fill+'" stroke="#151719" stroke-width="1.3"/>':kind==="gate"?'<path d="M-4 4V-1L0-5L4-1V4Z" fill="#24232a" stroke="'+fill+'" stroke-width="1.25"/>':kind==="ward"?'<path d="M-5-3Q0 3 5-3L3 1H-3Z M0 1V5 M-3 5H3" fill="none" stroke="'+fill+'" stroke-width="1.3"/>':kind==="echo"?'<rect x="-3" y="-4" width="6" height="8" rx="1" fill="'+fill+'" stroke="#25282b"/>':'<path d="M0-5L4 0L0 5L-4 0Z" fill="'+fill+'" stroke="#28262b" stroke-width="1.2"/>')+'</g>';};
   const player=r.player?'<g data-survey-player="true" transform="translate('+fmt(fx(r.player.x))+' '+fmt(fy(r.player.y))+')"><circle r="7" fill="none" stroke="#eee6cf" stroke-width="1"/><circle r="2.6" fill="#eee6cf"/></g>':"";
-  const label=r.layer==="world"?"Вальден":"За Завесой",legend=r.points.map(a=>'<li class="dot-map-key" data-survey-key="'+a.id+'"><i style="color:'+styles[a.kind][0]+'">'+(a.kind==="sample"?"◆":a.kind==="camp"?"●":a.kind==="echo"?"▪":"◇")+'</i><span>'+a.name+(a.lost?" · утрачен":a.collected?" · взят":a.read?" · прочитано":"")+'</span></li>').join("");
+  const label=r.layer==="world"?"Вальден":"За Завесой",legend=r.points.map(a=>'<li class="dot-map-key" data-survey-key="'+a.id+'"><i style="color:'+styles[a.kind][0]+'">'+(a.kind==="sample"?"◆":a.kind==="camp"?"●":a.kind==="echo"?"▪":a.kind==="ward"?"∪":"◇")+'</i><span>'+a.name+(a.lost?" · утрачен":a.collected?" · взят":a.read?(a.kind==="ward"?" · погасла":" · прочитано"):"")+'</span></li>').join("");
   const explored=Math.round(r.cells.length/(r.cols*r.rows)*100);
   $("toast").classList.add("hidden");
   panel(`<section class="gv-screen dot-exp-pause dot-exp-map">${gvHead("ПОЛЕВАЯ КАРТА",label,"pauseTab('game')")}
@@ -106,6 +107,7 @@ const DotExpedition=(()=>{
    '<p class="gv-screen-intro">На дальнем краю есть пролом: он возвращает тебя к внешней Завесе, но забирает самый насыщенный образец. Нужны хотя бы два образца. Обычный выход сохраняет все находки. В обоих случаях вернись к костру. Бросишь вылазку — потеряешь всё.</p>'+
    '<p class="gv-screen-intro">К югу от тракта стоит забытый свидетель. С двумя образцами в руках остановись у камня на 3,2 секунды, чтобы разобрать эхо. Движение или удар сорвут чтение; Искажение и враги не ждут. История сохранится только у костра.</p>'+
    '<p class="gv-screen-intro">Иногда за Завесой можно встретить потерянную тень. С одним образцом в руках выйди к ней и проводи к обычному обратному проходу. Не отрывайся: если держаться слишком далеко четыре секунды, она исчезнет. Пролом её не переносит.</p>'+
+   '<p class="gv-screen-intro">К северу от тракта есть Пепельная чаша. С двумя образцами и Искажением от 30% зажги её один раз. Шесть секунд рядом с чашей снижают Искажение, но не останавливают бой и не лечат.</p>'+
    '<p class="gv-screen-intro">'+heroes[hero][0]+' · '+diff[level][0]+' · 3 образца. В полевом журнале сохранится только подтверждённое возвращение. Старые награды и открытия локаций не меняются.</p>'+
    '<button class="full start dot-exp-start" onclick="DotExpedition.fromBrief()">НАЧАТЬ ВЫЛАЗКУ</button><button class="full" onclick="main()">В МЕНЮ</button></section>');
   return true;
@@ -117,6 +119,7 @@ const DotExpedition=(()=>{
   q.spawnTimer=2.2;
  }
  function relocate(point,side){
+  if(q.ward.phase==="burning"){q.ward.phase="spent";q.ward.left=0;}
   q.echoListen=null;clearedCombat();p.x=point.x;p.y=point.y;p.burst=0;p.inv=Math.max(p.inv,.6);p.dx=side;p.dy=0;
   // Retire location-bound casts/minions. Keep earned class progression,
   // cooldowns, HP, XP and charge; no spatial effects can cross the gate.
@@ -149,6 +152,22 @@ const DotExpedition=(()=>{
   // jumps to the player. A following memory is not a pet, target or attacker.
   const step=Math.min(Math.max(0,d-23),ESCORT_SPEED*dt);if(step>0)LocationGeometry.steer(0,e,dx/d*step,dy/d*step,10,1);
  }
+ // A one-use physical ward. A player can fight and move inside its radius;
+ // walls block relief, and the six-second lifetime runs even when absent.
+ function wardInside(){return inVeil()&&dist(p,q.wardPoint)<=WARD_RADIUS&&!LocationGeometry.firstBlock(0,p.x,p.y,q.wardPoint.x-p.x,q.wardPoint.y-p.y,0);}
+ function wardReady(){return inVeil()&&q.ward.phase==="cold"&&q.samples.size>=2&&q.pressure>=WARD_PRESSURE&&within(q.wardPoint)&&wardInside();}
+ function wardSnapshot(){if(!running())return null;return {phase:q.ward.phase,left:q.ward.left,relief:q.ward.relief,point:{...q.wardPoint},radius:WARD_RADIUS,inside:wardInside(),ready:wardReady()};}
+ function advanceDistortion(dt){
+  const w=q.ward,rate=1.3+level*.16;
+  if(w.phase!=="burning"){increase(dt*rate);return;}
+  const span=Math.min(dt,w.left);
+  if(wardInside()){
+   const before=q.pressure;q.pressure=Math.max(0,before-WARD_RATE*span);w.relief+=before-q.pressure;
+  }else increase(rate*span);
+  w.left=Math.max(0,w.left-span);
+  if(w.left<1e-8){w.left=0;w.phase="spent";}
+  if(dt>span)increase(rate*(dt-span));
+ }
  function interaction(){
   if(!running()||state!=="play"||p.hp<=0)return null;
   if(q.phase==="outbound"&&within(q.gate))return {kind:"enter",text:"ВОЙТИ В ЗАВЕСУ",point:q.gate};
@@ -157,6 +176,7 @@ const DotExpedition=(()=>{
    if(within(q.exit))return {kind:"exit",text:q.escort.phase==="following"?(escortCanExit()?"ВЫВЕСТИ ТЕНЬ":"ВЫЙТИ · ТЕНЬ ОСТАНЕТСЯ"):"ВЕРНУТЬСЯ ИЗ ЗАВЕСЫ",point:q.exit};
    if(q.escort.phase==="waiting"&&q.samples.size>=1&&within(q.escort)&&!LocationGeometry.firstBlock(0,p.x,p.y,q.escort.x-p.x,q.escort.y-p.y,0))return {kind:"escort",text:"ПРОВОДИТЬ ТЕНЬ",point:q.escort};
    if(within(q.echo)&&q.samples.size>=2&&!q.echoKnown&&!q.echoRead&&p.burst<=0)return {kind:"echoStart",text:"ПРОЧИТАТЬ ЭХО · 3,2 С",point:q.echo};
+   if(wardReady())return {kind:"ward",text:"ЗАЖЕЧЬ ЧАШУ · 6 С",point:q.wardPoint};
    if(within(q.breach)&&q.samples.size>=2&&!q.sacrificed)return {kind:"breach",text:"ПРОЛОМ · ОТДАТЬ: "+sacrifice().name.toUpperCase()+(q.escort.phase==="following"?" · ТЕНЬ ОСТАНЕТСЯ":""),point:q.breach};
    const s=q.sites.filter(o=>!q.samples.has(o.id)&&within(o)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
    if(s)return {kind:"sample",text:"ИССЛЕДОВАТЬ · "+s.name.toUpperCase(),point:s};
@@ -187,6 +207,8 @@ const DotExpedition=(()=>{
    if(q.samples.has(a.point.id))return false;
    q.samples.add(a.point.id);increase(a.point.cost);particle(a.point.x,a.point.y,"#d4c2ed",12);
    toast("ОБРАЗЕЦ "+q.samples.size+"/3 · ИСКАЖЕНИЕ +"+a.point.cost);
+  }else if(a.kind==="ward"){
+   if(!wardReady())return false;q.ward.phase="burning";q.ward.left=WARD_SECONDS;$("toast").classList.add("hidden");
   }else if(a.kind==="breach"){
    if(q.samples.size<2||q.sacrificed)return false;
    const lost=sacrifice();q.sacrificed=lost.id;const ghostLost=escortLost();q.phase="return";relocate(q.gate,1);toast("ПРОЛОМ ЗАКРЫТ · "+lost.name.toUpperCase()+" УТРАЧЕН"+(ghostLost?" · ТЕНЬ ОСТАЛАСЬ":""));
@@ -263,7 +285,7 @@ const DotExpedition=(()=>{
   if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
   updatePlayer(dt);clampPlayer();surveyVisit();advanceEscort(dt);
   if(inVeil()){
-   increase(dt*(1.3+level*.16));
+   advanceDistortion(dt);
    if(q.pressure>=40){
     const before=Math.max(0,p.hp),loss=p.max*(.006+Math.max(0,q.pressure-40)*.00034)*dt;
     p.hp=Math.max(0,p.hp-loss);
@@ -300,6 +322,7 @@ const DotExpedition=(()=>{
   $("hp").style.width=clamp(hp/p.max*100,0,100)+"%";$("xp").style.width=clamp(p.xp/p.need*100,0,100)+"%";
   $("timer").textContent="ОБРАЗЦЫ "+carried()+"/3 · "+clock(time);
   $("boss").textContent=t.name+" · "+Math.ceil(dist(p,t.point)/12)+" м"+(inVeil()&&q.samples.size>=2&&dist(p,q.breach)<440?" · Пролом "+Math.ceil(dist(p,q.breach)/12)+" м (−1)":"")+(inVeil()&&!q.echoKnown&&!q.echoRead&&dist(p,q.echo)<300?" · Эхо "+Math.ceil(dist(p,q.echo)/12)+" м":"")+(inVeil()&&q.escort.phase==="following"?" · Тень "+Math.ceil(dist(p,q.escort)/12)+" м"+(q.escort.gap>0?" · теряется":""):inVeil()&&q.escort.phase==="waiting"&&dist(p,q.escort)<220?" · Тень "+Math.ceil(dist(p,q.escort)/12)+" м":"");
+  if(inVeil()&&q.ward.phase==="burning")$("boss").textContent+=" · Чаша "+Math.ceil(q.ward.left)+" с"+(wardInside()?" · в свете":" · вне света");
   $("dotExpDistortion").classList.toggle("hidden",!inVeil());$("dotExpDistortionValue").textContent=Math.floor(q.pressure)+"%";
   $("dotExpDistortionFill").style.width=q.pressure+"%";$("dotExpDistortion").setAttribute("aria-valuenow",String(Math.floor(q.pressure)));
   $("dotExpAction").classList.toggle("hidden",!a);if(a)$("dotExpAction").textContent=a.text;
@@ -317,6 +340,7 @@ const DotExpedition=(()=>{
     if(hash(gx,gy)>q.pressure*.006+.08)continue;const x=X(gx*94),y=Y(gy*106);
     c.beginPath();c.moveTo(x-15,y);c.lineTo(x-3,y-5);c.lineTo(x+2,y+2);c.lineTo(x+14,y-6);c.stroke();
    }
+   if(q.ward.phase==="burning")drawWardLight();
   }
   // A dark boundary mist makes the finite route edge visible before the
   // collision clamp, rather than an unexplained invisible wall.
@@ -331,6 +355,29 @@ const DotExpedition=(()=>{
    if(n==="x")c.fillRect(Math.min(a,d),0,Math.abs(a-d),H);else c.fillRect(0,Math.min(a,d),W,Math.abs(a-d));
   }
   c.restore();
+ }
+ function drawWardLight(){
+  const x=X(q.wardPoint.x),y=Y(q.wardPoint.y),r=WARD_RADIUS,a=0.21+0.13*Math.min(1,q.ward.left);
+  if(x<-r||y<-r||x>W+r||y>H+r)return;
+  c.save();c.translate(x,y);c.scale(1,.72);
+  const g=c.createRadialGradient(0,0,9,0,0,r);g.addColorStop(0,"rgba(163,206,211,.16)");g.addColorStop(.82,"rgba(163,206,211,.11)");g.addColorStop(1,"rgba(163,206,211,.015)");c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
+  c.strokeStyle="rgba(182,220,218,"+a+")";c.lineWidth=1.1;c.setLineDash([6,5]);c.stroke();c.restore();
+ }
+ function drawWard(){
+  const x=X(q.wardPoint.x),y=Y(q.wardPoint.y),w=q.ward;if(x<-70||y<-80||x>W+70||y>H+70)return;
+  if(!window.ForestLandmarks?.eventProp("altar",x,y,"#aacdd4")){
+   c.save();c.translate(x,y);c.fillStyle="#433b36";c.strokeStyle="#807770";c.fillRect(-8,-16,16,15);c.strokeRect(-8,-16,16,15);c.beginPath();c.ellipse(0,-19,14,5,0,0,Math.PI*2);c.fill();c.stroke();c.restore();
+  }
+  c.save();c.textAlign="center";c.font="600 8px system-ui";c.fillStyle=w.phase==="spent"?"#a4a19a":"#d5e5e3";
+  if(w.phase==="burning"){
+   // Existing public painted flame, not a cut-out geometric icon. A dim
+   // halo remains available while its image loads or in painted fallback.
+   if(!window.ForestLandmarks?.fire(x,y-35,.76,13)){
+    const glow=c.createRadialGradient(x,y-37,0,x,y-37,10);glow.addColorStop(0,"rgba(239,221,173,.82)");glow.addColorStop(1,"rgba(239,221,173,0)");c.fillStyle=glow;c.fillRect(x-10,y-47,20,20);
+   }
+   c.fillStyle="#d5e5e3";
+  }
+  c.fillText(w.phase==="spent"?"ЧАША · ПОГАСЛА":w.phase==="burning"?"ЧАША · "+Math.ceil(w.left)+" С":q.samples.size<2?"ЧАША · 2 ОБРАЗЦА":q.pressure<WARD_PRESSURE?"ЧАША · 30% ИСКАЖЕНИЯ":"ПЕПЕЛЬНАЯ ЧАША",Math.max(58,Math.min(W-58,x)),y+(w.phase==="burning"?WARD_RADIUS*.72+5:12));c.restore();
  }
  function mark(point,kind){
   const x=X(point.x),y=Y(point.y);if(x<-60||y<-70||x>W+60||y>H+70)return;
@@ -386,7 +433,7 @@ const DotExpedition=(()=>{
  }
  function drawMarkers(){
   if(!running())return;
-  if(inVeil()){drawEscort();mark(q.exit,"exit");mark(q.breach,"breach");mark(q.echo,"echo");for(const s of q.sites)if(!q.samples.has(s.id))mark(s,"sample");}
+  if(inVeil()){drawEscort();drawWard();mark(q.exit,"exit");mark(q.breach,"breach");mark(q.echo,"echo");for(const s of q.sites)if(!q.samples.has(s.id))mark(s,"sample");}
   else{mark(q.camp,"camp");mark(q.gate,"gate");}
   if(inVeil())drawEscort(true);
   const t=target(),x=X(t.point.x),y=Y(t.point.y),dx=x-W/2,dy=y-H/2;
@@ -399,6 +446,6 @@ const DotExpedition=(()=>{
   if(!q)return null;return {phase:q.phase,pressure:q.pressure,peak:q.peak,samples:[...q.samples],entered:q.entered,settled:q.settled,
    camp:{...q.camp},gate:{...q.gate},exit:{...q.exit},sites:q.sites.map(s=>({...s})),breach:{...q.breach},echo:{...q.echo},echoKnown:q.echoKnown,echoRead:q.echoRead,echoListening:q.echoListen?.elapsed??null,sacrificed:q.sacrificed,carried:carried(),bounds:{...bounds[q.phase==="veil"?"veil":"world"]}};
  }
- return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey,escortSnapshot});
+ return Object.freeze({open,fromBrief,startRun,beforeStart,bind,leave,ownsRun,active,running,inVeil,interact,proof,finish,retry,abandon,pauseContent,confirmAbandon,hide,hud,update,drawGround,drawMarkers,snapshot,surveySnapshot,showSurvey,escortSnapshot,wardSnapshot});
 })();
 window.DotExpedition=DotExpedition;
