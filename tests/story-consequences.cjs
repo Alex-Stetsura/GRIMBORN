@@ -33,7 +33,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  assert(r("save.storyConsequences.choices.leya.resolved"));
  r("main();selectCampaignMap(3);startStoryRun();skipRunIntroduction();StoryUI.skip();time=45;StoryConsequences.tick()");
  assert(!r("StoryConsequences.enemy"));
- const stored=JSON.parse(a.storage.get("cb03"));
+ const stored=JSON.parse(a.storage.get("grimborn_3d_solo_save_v1"));
  assert.equal(stored.storyConsequences.choices.leya.decision,"leave");assert.equal(stored.storyConsequences.choices.edric.resolved,true);
 }
 console.log("PASS actual dashboard/story panel choice at 3 viewports, explicit rescue/leave, peer rejected, physical ally and one-time help, curse mini-boss telegraph and real death, no gold/XP/kills, persistent reload data");

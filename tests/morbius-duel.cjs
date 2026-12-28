@@ -44,5 +44,5 @@ r('p.x=morbiusPoint.x+morbiusArenaRadius-29;p.y=morbiusPoint.y;p.dx=1;p.dy=0;key
 assert(r('dist(p,morbiusPoint)<=morbiusArenaRadius-28+.0001'));
 r('hit(v,1e9,"normal");');
 assert(r('!morbiusFight&&morbiusEncounterDone&&save.morbiusHero&&heroUnlocked(3)&&bossSouls.some(s=>s.type===7)'));
-assert(JSON.parse(a.storage.get('cb03')).morbiusHero);
+assert(JSON.parse(a.storage.get('grimborn_3d_solo_save_v1')).morbiusHero);
 console.log("PASS six distinctive patterns: locked visible shapes, safe spots, genuine one-hit damage, phase cancellation, boss/hero bounds, recovery, native save and soul unlock.");

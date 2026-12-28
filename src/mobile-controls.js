@@ -1,6 +1,6 @@
 // TEST2 | Mobile layout. Separate from campaign and graphics settings.
 const MobileControls=(()=>{
- const KEY="cb_mobile_controls_v1", ids=["joystick","dash","ultimate","pause"];
+ const KEY="grimborn_3d_solo_controls_v1", ids=["joystick","dash","ultimate","pause"];
  const names={joystick:"Джойстик",dash:"Рывок",ultimate:"Ульта",pause:"Пауза"};
  const sizes={joystick:[100,80,150],dash:[76,56,104],ultimate:[76,56,104],pause:[48,44,68]};
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));

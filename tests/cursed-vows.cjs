@@ -4,7 +4,7 @@ const load=new Function("require","__dirname",h+";return load;")(require,__dirna
 const a=load(root,[390,844]),r=a.run;
 const near=(x,y)=>assert(Math.abs(x-y)<1e-8,`${x} != ${y}`);
 r("enterOpening();hero=0;map=0;level=0;main()");
-const normalKey=a.storage.get("cb03"),normalSettingsKey=a.storage.get("cb_settings");
+const normalKey=a.storage.get("grimborn_3d_solo_save_v1"),normalSettingsKey=a.storage.get("grimborn_3d_solo_settings_v1");
 assert.match(a.get("panel").innerHTML,/Клятва: Без клятвы/);
 r("openCursedVows()");assert.match(a.get("panel").innerHTML,/КЛЯТВЫ ПРОКЛЯТЫХ/);
 assert.match(a.get("panel").innerHTML,/Кровь за силу/);assert.match(a.get("panel").innerHTML,/Каменная поступь/);assert.match(a.get("panel").innerHTML,/Плата знания/);
@@ -38,7 +38,7 @@ assert.equal(r("CursedVows.record('blood')"),0);
 start("blood",0,0,1);r("time=1800;gold=100;let goldBefore=save.gold;let asserted=spawnFinalGuardian();hit(asserted,1e9);completeGuardianVictory();if(state==='story')StoryUI.skip()");
 assert.equal(r("state"),"over");assert.equal(r("CursedVows.record('blood',0)"),2);assert.equal(r("save.gold-goldBefore"),190);
 assert.match(a.get("panel").innerHTML,/КЛЯТВА ЗАПИСАНА В ЛЕТОПИСЬ/);
-assert.equal(JSON.parse(a.storage.get("cb03")).vowVictories.blood["0"],2);
+assert.equal(JSON.parse(a.storage.get("grimborn_3d_solo_save_v1")).vowVictories.blood["0"],2);
 r("main();openCursedVows()");assert.match(a.get("panel").innerHTML,/Победа · Воин/);
 start("blood",0,0,0);r("time=1800;let guardianAgain=spawnFinalGuardian();hit(guardianAgain,1e9);completeGuardianVictory();if(state==='story')StoryUI.skip()");
 assert.equal(r("CursedVows.record('blood',0)"),2);assert.doesNotMatch(a.get("panel").innerHTML,/КЛЯТВА ЗАПИСАНА В ЛЕТОПИСЬ/);
@@ -46,7 +46,7 @@ assert.equal(r("CursedVows.record('blood',0)"),2);assert.doesNotMatch(a.get("pan
 r("save.campaign.unlocked[2]=true");start("stone",0,2,2);r("time=1800;let villageG=spawnFinalGuardian();hit(villageG,1e9)");
 assert(!r("completeGuardianVictory()"));assert.equal(r("CursedVows.record('stone',2)"),0);r("hit(guardianRun.arm,1e9);completeGuardianVictory();if(state==='story')StoryUI.skip()");
 assert.equal(r("CursedVows.record('stone',2)"),3);assert.equal(r("CursedVows.record('stone',0)"),0);
-assert.equal(a.storage.get("cb_settings"),normalSettingsKey);
-assert.notEqual(a.storage.get("cb03"),normalKey);
+assert.equal(a.storage.get("grimborn_3d_solo_settings_v1"),normalSettingsKey);
+assert.notEqual(a.storage.get("grimborn_3d_solo_save_v1"),normalKey);
 assert.equal(a.storage.has("grimborn_test1_qa_save_v1"),false);
 console.log("PASS vows menu, cinematic normal start, all 3 real mechanics, pause/result, no trial carryover, guardian+arm record only, T2 settlement and actual save");

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.1a · test2</title>
+<title>GRIMBORN 0.8.1a · 3D SOLO TEST.1</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -417,7 +417,7 @@ kills:0,best:0,awards:[],forest:false
 
 try{
 Object.assign(save,
-JSON.parse(localStorage.getItem("cb03")||"{}"));
+JSON.parse(localStorage.getItem("grimborn_3d_solo_save_v1")||"{}"));
 }catch(e){}
 save.speed=clamp(Math.floor(Number(save.speed)||0),0,10);
 save.ranger=Object.assign({
@@ -603,7 +603,7 @@ save.morbiusHero=!!save.morbiusHero;
 
 function store(){
 try{
-localStorage.setItem("cb03",JSON.stringify(save));
+localStorage.setItem("grimborn_3d_solo_save_v1",JSON.stringify(save));
 }catch(e){}
 }
 
@@ -7184,7 +7184,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a TEST2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.1</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7272,9 +7272,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <a class="dashboard-coop" href="https://grimborn-coop-test.tanscout16.chatgpt.site/"><span>✦</span><b>Кооператив · Кампания вдвоём</b><small>Отдельная экспериментальная сетевая версия · вход по коду</small><i>›</i></a>
- <a class="dashboard-coop" href="coop.html"><span>♧</span><b>Кооператив · боевая арена</b><small>Экспериментальная арена · не кампания</small><i>›</i></a>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a TEST2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.1</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -12161,7 +12159,7 @@ return Object.freeze({get webVisual(){return webBorn>=0&&anim-webBorn<.20?webDir
 <script data-module="src/mobile-controls.js">
 // TEST2 | Mobile layout. Separate from campaign and graphics settings.
 const MobileControls=(()=>{
- const KEY="cb_mobile_controls_v1", ids=["joystick","dash","ultimate","pause"];
+ const KEY="grimborn_3d_solo_controls_v1", ids=["joystick","dash","ultimate","pause"];
  const names={joystick:"Джойстик",dash:"Рывок",ultimate:"Ульта",pause:"Пауза"};
  const sizes={joystick:[100,80,150],dash:[76,56,104],ultimate:[76,56,104],pause:[48,44,68]};
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -12418,7 +12416,7 @@ try {
  Object.assign(
   gameSettings,
   JSON.parse(
-   localStorage.getItem("cb_settings") || "{}"
+   localStorage.getItem("grimborn_3d_solo_settings_v1") || "{}"
   )
  );
 } catch(e) {}
@@ -12426,7 +12424,7 @@ try {
 function saveGameSettings() {
  try {
   localStorage.setItem(
-   "cb_settings",
+   "grimborn_3d_solo_settings_v1",
    JSON.stringify(gameSettings)
   );
  } catch(e) {}
