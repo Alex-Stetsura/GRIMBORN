@@ -220,7 +220,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 EliteEnemies.tick(e,dt);
-if(!(e.frozen>0)&&!(e.big&&e.warn>0)){
+if(!(e.frozen>0)&&!(e.big&&(e.warn>0||e.specialKind==="charge"&&e.specialActive>0))){
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
