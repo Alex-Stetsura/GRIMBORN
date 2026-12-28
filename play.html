@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.1a · 3D SOLO TEST.5</title>
+<title>GRIMBORN 0.8.1a · 3D SOLO TEST.6</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -2422,12 +2422,18 @@ const LocationGeometry=(()=>{
   }
   return a<1&&b>0?a:null;
  }
- function firstBlock(mapId,x,y,dx,dy,r){
+ function firstBlock(mapId,x,y,dx,dy,r,filter=null){
   let best=null,at=1;
   for(const o of query(mapId,Math.min(x,x+dx)-r,Math.min(y,y+dy)-r,Math.max(x,x+dx)+r,Math.max(y,y+dy)+r)){
+   if(filter&&!filter(o))continue;
    const t=intersection(o,x,y,dx,dy,r);if(t!==null&&t<at){best=o;at=t;}
   }return best?{o:best,t:at}:null;
  }
+ // Solid cover stops direct arrows and spears, but a river, bog and abyss
+ // are ground-only obstacles; a shot can fly over these gaps.
+ const airGaps=new Set(["stream","bogPool","abyssRift"]);
+ const projectileCover=o=>!airGaps.has(o.kind);
+ function projectileBlock(mapId,x,y,dx,dy,r=1){return firstBlock(mapId,x,y,dx,dy,r,projectileCover);}
  function free(mapId,x,y,r=12){
   if(!blocked(mapId,x,y,r))return {x,y};
   let best=null,dist=Infinity;
@@ -2520,7 +2526,7 @@ const LocationGeometry=(()=>{
   const q=free(mapId,x,y,r);if(!blocked(mapId,q.x,q.y,r))return q;
   return {x:Math.round(x/CELL)*CELL,y:Math.round(y/CELL)*CELL};
  }
- return Object.freeze({CELL,cell,query,blocked,move,steer,free,clearing,firstBlock,cacheSize:()=>cache.size});
+ return Object.freeze({CELL,cell,query,blocked,move,steer,free,clearing,firstBlock,projectileBlock,cacheSize:()=>cache.size});
 })();
 
 </script>
@@ -2692,12 +2698,13 @@ const EnemyTypes = (()=>{
   // every difficulty, ranged bosses close to within the barbarian
   // melee reach; regular archers keep their original ranged behavior.
   const bp=balanceProfile(),close=e.big?bp.bossGap:245,retreat=e.big?bp.bossRetreat:155;
+  const covered=!!LocationGeometry.projectileBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,1);
   if(e.big){
    // The Crimson Archer boss keeps its independently tuned movement.
    if(n>close){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
    else if(n<retreat){e.x-=vx*e.speed*.72*dt;e.y-=vy*e.speed*.72*dt;}
   }else{
-   const radial=n>close?1:n<retreat?-.72:0;
+   const radial=covered?.68:n>close?1:n<retreat?-.72:0;
    const spacing=archerSpacing(e),hasSpacing=Math.hypot(spacing.x,spacing.y)>.001;
    const dx=vx*radial*(hasSpacing?.55:1)+spacing.x,dy=vy*radial*(hasSpacing?.55:1)+spacing.y;
    const norm=Math.max(1,Math.hypot(dx,dy));
@@ -2711,7 +2718,7 @@ const EnemyTypes = (()=>{
     addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2]*GuardianArena.damageFactor(e),sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
     e.shootCD=bp.arrowGap*(e.big?1:(e.archerCadence??1));e.attackAnim=.32;e.attackKind="ranged";e.attackTX=e.x+dx;e.attackTY=e.y+dy;GameEvents.emit("enemy:attack",e);
    }
-  }else if(e.shootCD<=0&&n<440){
+  }else if(e.shootCD<=0&&n<440&&!covered){
    e.shootWarn=bp.arrowWarn;
    e.shotTX=p.x;e.shotTY=p.y;
   }
@@ -2808,7 +2815,11 @@ function beginRecurringWarning(e){
  }else if(profile.kind==="volley"){
   // Each locked trajectory is an advancing arrow head, never an instant ray.
   const count=3+rotation*2;
-  for(let j=0;j<count;j++){const a=angle+(j-(count-1)/2)*.19;for(let k=0;k<6;k++){const [x,y]=polar(k*51,a);line(x,y,a,55,9,k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),.12);}}
+  for(let j=0;j<count;j++){
+   const a=angle+(j-(count-1)/2)*.19,co=Math.cos(a),si=Math.sin(a),nominal=310*scale,width=9*scale,wall=LocationGeometry.projectileBlock(map,ox,oy,co*nominal,si*nominal,width),limit=wall?Math.max(0,nominal*wall.t-.1):nominal;
+   for(let k=0;k<6;k++){const start=k*51*scale,len=Math.min(55*scale,limit-start);if(len<1)break;z.push({shape:"strip",x:ox+co*start,y:oy+si*start,a,len,w:width,t:k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),d:.12});}
+  }
+  if(!z.length){e.warn=0;e.specialZones=[];e.specialActive=0;e.attack=.55;return;}
  }else{
   // Discrete runes, not a blanket circle: the gaps remain safe.
   const count=3+rotation;for(let j=0;j<count;j++){const a=angle+j*Math.PI*2/count;circle(tx+Math.cos(a)*60,ty+Math.sin(a)*60,29,j*.14,.25);}
@@ -3591,8 +3602,39 @@ GameEvents.emit("enemy:death",e);
 }
 }
 
+// Earliest continuous impact fraction at a circle, including a projectile
+// beginning inside it. A projectile does not skip bodies at low frame rates.
+function shotCircleT(x,y,dx,dy,target,r){
+ const ax=x-target.x,ay=y-target.y,C=ax*ax+ay*ay-r*r;
+ if(C<=0)return 0;
+ const A=dx*dx+dy*dy;if(A<1e-10)return Infinity;
+ const B=ax*dx+ay*dy,disc=B*B-A*C;if(disc<0||B>=0)return Infinity;
+ const t=(-B-Math.sqrt(disc))/A;return t>=0&&t<=1?t:Infinity;
+}
+function physicalShotBlocked(x,y,target){
+ return !!LocationGeometry.projectileBlock(map,x,y,target.x-x,target.y-y,0);
+}
+function advanceEnemyArrow(b,dt){
+ if(b.life<=0)return;
+ const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
+ const wall=LocationGeometry.projectileBlock(map,x,y,dx,dy,1),stop=wall?.t??1;
+ // Test shield and body only on the part of the ray before the first wall.
+ let wardT=Infinity;
+ if(p.boneWard>0&&p.boneCharges>0)wardT=shotCircleT(x,y,dx,dy,p,p.boneRadius);
+ const hitT=shotCircleT(x,y,dx,dy,p,13);
+ if(wardT<=stop&&(!wall||wardT<stop)&&wardT<=hitT&&!physicalShotBlocked(x+dx*wardT,y+dy*wardT,p)){
+  b.x=x+dx*Math.min(stop,wardT+1e-6);b.y=y+dy*Math.min(stop,wardT+1e-6);
+  if(interceptBoneShot(b))return;
+ }
+ if(hitT<=stop&&(!wall||hitT<stop)&&!physicalShotBlocked(x+dx*hitT,y+dy*hitT,p)){
+  b.x=x+dx*hitT;b.y=y+dy*hitT;takeDamage(b.damage,b);particle(b.x,b.y,"#e98b55",6);b.life=0;return;
+ }
+ b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
+ if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
+}
 function updateEnemyShots(dt){
 for(let b of enemyShots){
+ if(b.kind==="ranged"){advanceEnemyArrow(b,dt);continue;}
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
  if(b.life>0&&interceptBoneShot(b))continue;
  if(dist(b,p)<13){
@@ -3603,11 +3645,36 @@ for(let b of enemyShots){
 }
 recycleExpired(enemyShots,enemyShotPool);
 }
+function advancePlayerPhysicalShot(b,dt,grid){
+ const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
+ const wall=LocationGeometry.projectileBlock(map,x,y,dx,dy,1),stop=wall?.t??1;
+ const mx=x+dx*stop*.5,my=y+dy*stop*.5,r=Math.hypot(dx,dy)*stop*.5+23,targets=[];
+ for(const e of grid.query(mx,my,r)){
+  if(e.dead||ghostPhased(e)||b.hitTargets.includes(e))continue;
+  const t=shotCircleT(x,y,dx,dy,e,e.big?23:10);
+  if(t>stop||wall&&t>=stop||physicalShotBlocked(x+dx*t,y+dy*t,e))continue;
+  targets.push({e,t});
+ }
+ targets.sort((a,b)=>a.t-b.t);
+ for(const {e,t} of targets){
+  if(e.dead||ghostPhased(e))continue;
+  b.x=x+dx*t;b.y=y+dy*t;hit(e,b.damage,b.kind,b);
+  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":"#d8d1c0");
+  weaponDefinitions.get(b.kind)?.onHit?.(b,e);b.hitTargets.push(e);b.pierce--;
+  if(b.pierce<=0){b.life=0;return;}
+ }
+ b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
+ if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
+}
 function updatePlayerShots(dt){
 let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
+if(b.kind==="arrow"||b.kind==="spear"){
+ if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+ advancePlayerPhysicalShot(b,dt,grid);continue;
+}
 const travelDT=b.kind==="leinadWeb"?Math.min(dt,b.life):dt;
 if(b.kind==="leinadWeb"&&LocationGeometry.firstBlock(map,b.x,b.y,b.vx*travelDT,b.vy*travelDT,0)){b.life=0;continue;}
 b.x+=b.vx*travelDT;
@@ -3816,14 +3883,17 @@ function aimAngle(target,origin=p){
  }
  return Math.atan2(p.dy||0,p.dx||0);
 }
+function targetLineBlocked(origin,dx,dy,requireLine){
+ return requireLine&&(requireLine==="projectile"?LocationGeometry.projectileBlock(map,origin.x,origin.y,dx,dy,1):LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0));
+}
 function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
   if(e.dead||ghostPhased(e)||used.includes(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
-   if(n<blockedDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){blocked=e;blockedDist=n;}
-  }else if(n<bestDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){best=e;bestDist=n;}
+   if(n<blockedDist&&!targetLineBlocked(origin,dx,dy,requireLine)){blocked=e;blockedDist=n;}
+  }else if(n<bestDist&&!targetLineBlocked(origin,dx,dy,requireLine)){best=e;bestDist=n;}
  }
  return best||blocked;
 }
@@ -4173,7 +4243,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):target;
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;
@@ -4188,7 +4258,7 @@ p.fireCD=specialCooldown(1.6);
 if(p.bolt&&p.boltCD<=0&&autoTarget()){lightning();p.boltCD=specialCooldown(2);}
 for(const [id,def] of weaponDefinitions){
  if(target?.dead)target=autoTarget();
- const chosen=id==="gust"?autoTarget(p,[],weaponRadius((72+p.gust*9)*(isWeaponEvolved("gust")?1.28:1))):target;
+ const chosen=id==="gust"?autoTarget(p,[],weaponRadius((72+p.gust*9)*(isWeaponEvolved("gust")?1.28:1))):id==="spear"?autoTarget(p,[],p.range,"projectile"):target;
  if(p[id]&&p[id+"CD"]<=0&&(!def.targetRequired||chosen)){
   def.fire(chosen);if(p[id+"CD"]>0)p[id+"CD"]=specialCooldown(p[id+"CD"]);
  }
@@ -7209,7 +7279,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.5</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.6</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7297,7 +7367,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.5</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.6</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -9168,7 +9238,8 @@ if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)
 }}
 if(e.type===5&&e.shootWarn>0){
  c.save();c.globalAlpha=.7;c.strokeStyle="#ffb45c";c.lineWidth=2;
- c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.shotTX),Y(e.shotTY));c.stroke();c.restore();
+ const dx=e.shotTX-e.x,dy=e.shotTY-e.y,q=LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1),f=q?.t??1;
+ c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.x+dx*f),Y(e.y+dy*f));c.stroke();c.restore();
 }
 if(e.immortalBy&&!e.immortalBy.dead){
  c.save();c.globalAlpha=.65+.2*Math.sin(anim*7);c.strokeStyle="#82dfff";c.lineWidth=2;

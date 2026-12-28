@@ -91,6 +91,10 @@ stress.run('hero=2;start();p.hp=p.max=1e6;p.need=1e9;p.bolt=2;p.fire=3;p.spear=3
 for(let i=1;i<=1800;i++){
  assert.equal(stress.frames.length,1);
  stress.frames.shift()(i*1000/60);
+ // A real early boss kill may open the gift choice during this stress
+ // window. Decline through the existing UI action rather than leave the
+ // engine paused for the remainder of the 30-second test.
+ if(stress.run('state==="curse"'))assert(stress.run('resolveBossGift(pendingBossSoul.id,false)'));
 }
 assert(stress.run('state==="play"&&fx.length<=250&&enemies.length<=131'));
 assert(stress.run('effectPool.available<=300&&shotPool.available<=200'));

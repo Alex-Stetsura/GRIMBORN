@@ -116,8 +116,39 @@ GameEvents.emit("enemy:death",e);
 }
 }
 
+// Earliest continuous impact fraction at a circle, including a projectile
+// beginning inside it. A projectile does not skip bodies at low frame rates.
+function shotCircleT(x,y,dx,dy,target,r){
+ const ax=x-target.x,ay=y-target.y,C=ax*ax+ay*ay-r*r;
+ if(C<=0)return 0;
+ const A=dx*dx+dy*dy;if(A<1e-10)return Infinity;
+ const B=ax*dx+ay*dy,disc=B*B-A*C;if(disc<0||B>=0)return Infinity;
+ const t=(-B-Math.sqrt(disc))/A;return t>=0&&t<=1?t:Infinity;
+}
+function physicalShotBlocked(x,y,target){
+ return !!LocationGeometry.projectileBlock(map,x,y,target.x-x,target.y-y,0);
+}
+function advanceEnemyArrow(b,dt){
+ if(b.life<=0)return;
+ const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
+ const wall=LocationGeometry.projectileBlock(map,x,y,dx,dy,1),stop=wall?.t??1;
+ // Test shield and body only on the part of the ray before the first wall.
+ let wardT=Infinity;
+ if(p.boneWard>0&&p.boneCharges>0)wardT=shotCircleT(x,y,dx,dy,p,p.boneRadius);
+ const hitT=shotCircleT(x,y,dx,dy,p,13);
+ if(wardT<=stop&&(!wall||wardT<stop)&&wardT<=hitT&&!physicalShotBlocked(x+dx*wardT,y+dy*wardT,p)){
+  b.x=x+dx*Math.min(stop,wardT+1e-6);b.y=y+dy*Math.min(stop,wardT+1e-6);
+  if(interceptBoneShot(b))return;
+ }
+ if(hitT<=stop&&(!wall||hitT<stop)&&!physicalShotBlocked(x+dx*hitT,y+dy*hitT,p)){
+  b.x=x+dx*hitT;b.y=y+dy*hitT;takeDamage(b.damage,b);particle(b.x,b.y,"#e98b55",6);b.life=0;return;
+ }
+ b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
+ if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
+}
 function updateEnemyShots(dt){
 for(let b of enemyShots){
+ if(b.kind==="ranged"){advanceEnemyArrow(b,dt);continue;}
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
  if(b.life>0&&interceptBoneShot(b))continue;
  if(dist(b,p)<13){
@@ -128,11 +159,36 @@ for(let b of enemyShots){
 }
 recycleExpired(enemyShots,enemyShotPool);
 }
+function advancePlayerPhysicalShot(b,dt,grid){
+ const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
+ const wall=LocationGeometry.projectileBlock(map,x,y,dx,dy,1),stop=wall?.t??1;
+ const mx=x+dx*stop*.5,my=y+dy*stop*.5,r=Math.hypot(dx,dy)*stop*.5+23,targets=[];
+ for(const e of grid.query(mx,my,r)){
+  if(e.dead||ghostPhased(e)||b.hitTargets.includes(e))continue;
+  const t=shotCircleT(x,y,dx,dy,e,e.big?23:10);
+  if(t>stop||wall&&t>=stop||physicalShotBlocked(x+dx*t,y+dy*t,e))continue;
+  targets.push({e,t});
+ }
+ targets.sort((a,b)=>a.t-b.t);
+ for(const {e,t} of targets){
+  if(e.dead||ghostPhased(e))continue;
+  b.x=x+dx*t;b.y=y+dy*t;hit(e,b.damage,b.kind,b);
+  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":"#d8d1c0");
+  weaponDefinitions.get(b.kind)?.onHit?.(b,e);b.hitTargets.push(e);b.pierce--;
+  if(b.pierce<=0){b.life=0;return;}
+ }
+ b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
+ if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
+}
 function updatePlayerShots(dt){
 let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
+if(b.kind==="arrow"||b.kind==="spear"){
+ if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+ advancePlayerPhysicalShot(b,dt,grid);continue;
+}
 const travelDT=b.kind==="leinadWeb"?Math.min(dt,b.life):dt;
 if(b.kind==="leinadWeb"&&LocationGeometry.firstBlock(map,b.x,b.y,b.vx*travelDT,b.vy*travelDT,0)){b.life=0;continue;}
 b.x+=b.vx*travelDT;

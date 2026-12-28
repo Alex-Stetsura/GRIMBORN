@@ -95,12 +95,13 @@ const EnemyTypes = (()=>{
   // every difficulty, ranged bosses close to within the barbarian
   // melee reach; regular archers keep their original ranged behavior.
   const bp=balanceProfile(),close=e.big?bp.bossGap:245,retreat=e.big?bp.bossRetreat:155;
+  const covered=!!LocationGeometry.projectileBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,1);
   if(e.big){
    // The Crimson Archer boss keeps its independently tuned movement.
    if(n>close){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
    else if(n<retreat){e.x-=vx*e.speed*.72*dt;e.y-=vy*e.speed*.72*dt;}
   }else{
-   const radial=n>close?1:n<retreat?-.72:0;
+   const radial=covered?.68:n>close?1:n<retreat?-.72:0;
    const spacing=archerSpacing(e),hasSpacing=Math.hypot(spacing.x,spacing.y)>.001;
    const dx=vx*radial*(hasSpacing?.55:1)+spacing.x,dy=vy*radial*(hasSpacing?.55:1)+spacing.y;
    const norm=Math.max(1,Math.hypot(dx,dy));
@@ -114,7 +115,7 @@ const EnemyTypes = (()=>{
     addEnemyShot({x:e.x,y:e.y,vx:dx/len*142,vy:dy/len*142,life:3.1,damage:7*diff[level][2]*GuardianArena.damageFactor(e),sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:e.big,sourceX:e.x,sourceY:e.y,kind:"ranged"});
     e.shootCD=bp.arrowGap*(e.big?1:(e.archerCadence??1));e.attackAnim=.32;e.attackKind="ranged";e.attackTX=e.x+dx;e.attackTY=e.y+dy;GameEvents.emit("enemy:attack",e);
    }
-  }else if(e.shootCD<=0&&n<440){
+  }else if(e.shootCD<=0&&n<440&&!covered){
    e.shootWarn=bp.arrowWarn;
    e.shotTX=p.x;e.shotTY=p.y;
   }

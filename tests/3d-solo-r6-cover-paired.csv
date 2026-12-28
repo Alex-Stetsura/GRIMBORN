@@ -1,0 +1,7 @@
+seed,version,win,seconds,kills,low_hp_seconds,cause
+12345678,base,0,1512.84,4915,24.6,boss-special
+12450407,base,0,952.84,3629,31.72,boss-special
+12555136,base,0,831.48,2091,158.56,boss-special
+12345678,candidate,0,644.44,1805,25.48,boss-special
+12450407,candidate,0,1076.12,4333,19.72,boss-special
+12555136,candidate,0,1564.04,2031,39.44,boss-special

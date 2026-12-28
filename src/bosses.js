@@ -68,7 +68,11 @@ function beginRecurringWarning(e){
  }else if(profile.kind==="volley"){
   // Each locked trajectory is an advancing arrow head, never an instant ray.
   const count=3+rotation*2;
-  for(let j=0;j<count;j++){const a=angle+(j-(count-1)/2)*.19;for(let k=0;k<6;k++){const [x,y]=polar(k*51,a);line(x,y,a,55,9,k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),.12);}}
+  for(let j=0;j<count;j++){
+   const a=angle+(j-(count-1)/2)*.19,co=Math.cos(a),si=Math.sin(a),nominal=310*scale,width=9*scale,wall=LocationGeometry.projectileBlock(map,ox,oy,co*nominal,si*nominal,width),limit=wall?Math.max(0,nominal*wall.t-.1):nominal;
+   for(let k=0;k<6;k++){const start=k*51*scale,len=Math.min(55*scale,limit-start);if(len<1)break;z.push({shape:"strip",x:ox+co*start,y:oy+si*start,a,len,w:width,t:k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),d:.12});}
+  }
+  if(!z.length){e.warn=0;e.specialZones=[];e.specialActive=0;e.attack=.55;return;}
  }else{
   // Discrete runes, not a blanket circle: the gaps remain safe.
   const count=3+rotation;for(let j=0;j<count;j++){const a=angle+j*Math.PI*2/count;circle(tx+Math.cos(a)*60,ty+Math.sin(a)*60,29,j*.14,.25);}

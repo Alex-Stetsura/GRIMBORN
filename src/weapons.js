@@ -8,14 +8,17 @@ function aimAngle(target,origin=p){
  }
  return Math.atan2(p.dy||0,p.dx||0);
 }
+function targetLineBlocked(origin,dx,dy,requireLine){
+ return requireLine&&(requireLine==="projectile"?LocationGeometry.projectileBlock(map,origin.x,origin.y,dx,dy,1):LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0));
+}
 function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
   if(e.dead||ghostPhased(e)||used.includes(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
-   if(n<blockedDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){blocked=e;blockedDist=n;}
-  }else if(n<bestDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){best=e;bestDist=n;}
+   if(n<blockedDist&&!targetLineBlocked(origin,dx,dy,requireLine)){blocked=e;blockedDist=n;}
+  }else if(n<bestDist&&!targetLineBlocked(origin,dx,dy,requireLine)){best=e;bestDist=n;}
  }
  return best||blocked;
 }
@@ -365,7 +368,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):target;
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;
@@ -380,7 +383,7 @@ p.fireCD=specialCooldown(1.6);
 if(p.bolt&&p.boltCD<=0&&autoTarget()){lightning();p.boltCD=specialCooldown(2);}
 for(const [id,def] of weaponDefinitions){
  if(target?.dead)target=autoTarget();
- const chosen=id==="gust"?autoTarget(p,[],weaponRadius((72+p.gust*9)*(isWeaponEvolved("gust")?1.28:1))):target;
+ const chosen=id==="gust"?autoTarget(p,[],weaponRadius((72+p.gust*9)*(isWeaponEvolved("gust")?1.28:1))):id==="spear"?autoTarget(p,[],p.range,"projectile"):target;
  if(p[id]&&p[id+"CD"]<=0&&(!def.targetRequired||chosen)){
   def.fire(chosen);if(p[id+"CD"]>0)p[id+"CD"]=specialCooldown(p[id+"CD"]);
  }

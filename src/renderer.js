@@ -1081,7 +1081,8 @@ if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)
 }}
 if(e.type===5&&e.shootWarn>0){
  c.save();c.globalAlpha=.7;c.strokeStyle="#ffb45c";c.lineWidth=2;
- c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.shotTX),Y(e.shotTY));c.stroke();c.restore();
+ const dx=e.shotTX-e.x,dy=e.shotTY-e.y,q=LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1),f=q?.t??1;
+ c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.x+dx*f),Y(e.y+dy*f));c.stroke();c.restore();
 }
 if(e.immortalBy&&!e.immortalBy.dead){
  c.save();c.globalAlpha=.65+.2*Math.sin(anim*7);c.strokeStyle="#82dfff";c.lineWidth=2;
