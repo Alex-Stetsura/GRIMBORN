@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.1a · 3D SOLO TEST.4</title>
+<title>GRIMBORN 0.8.1a · 3D SOLO TEST.5</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -7209,7 +7209,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.4</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.5</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7297,7 +7297,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.4</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.5</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -7722,6 +7722,34 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
  return choices;
 }
+// Show the effects of the actual offered rank with the current run's
+// modifiers. No new roll, no auto-choice and no mutation of the player.
+function runUpgradeDescription(o,player=p,tier=level){
+ const fmt=n=>Number(n.toFixed(2)).toLocaleString("ru-RU"),whole=n=>Math.round(n),arrow=(a,b)=>fmt(a)+" → "+fmt(b),rule=sustainProfile(tier);
+ switch(o[0]){
+  case "Живучесть":
+  case "Закалка":{
+   const n=o[0]==="Живучесть"?25:20,noHeal=player.challenge?.id==="noheal";
+   return "Макс. HP "+arrow(whole(player.max),whole(player.max+n))+(noHeal?" · без лечения в испытании":" · сразу +"+n+" HP");
+  }
+  case "Регенерация":{
+   const base=player.regen||0,next=base+rule.regenAdd,out=arrow(base,next)+" HP/с";
+   return time<(player.woundUntil||0)&&rule.regenWounded<1?out+" · после удара "+arrow(base*rule.regenWounded,next*rule.regenWounded)+" HP/с":out;
+  }
+  case "Броня":return "Поглощение урона "+arrow((player.armor||0)*100,((player.armor||0)+.07)*100)+"%";
+  case "Вампиризм":{
+   const old=player.leech||0,next=old+.01,cap=leechRecoveryRate({...player,leech:next},tier);
+   return "Лечение от урона "+arrow(old*100,next*100)+"% · до "+fmt(cap)+" HP/с";
+  }
+  case "Шаг тени":return "Перезарядка рывка "+arrow(runDashCooldown(player,tier),runDashCooldown({...player,shadowStep:(player.shadowStep||0)+1},tier))+" с";
+  case "Страж рассвета":return "Блок одного удара · "+(player.wardRank>0?arrow(22-2*player.wardRank,20-2*player.wardRank):"раз в 20")+" с";
+  case "Лёгкая поступь":{
+   const speed=player.speed*CursedVows.movement(player);
+   return "Скорость "+arrow(whole(speed),whole(speed*(1+rule.speedAdd)))+" шагов/с";
+  }
+  default:return o[1];
+ }
+}
 function upgrade(){
 state="upgrade";
 release();
@@ -7735,13 +7763,13 @@ resume();
 
 panel(`
 <h2>УРОВЕНЬ ${p.lv}</h2>
-<p>Выбери благословение · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
+<p>Здоровье: ${Math.ceil(p.hp)} / ${Math.ceil(p.max)} · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
 ${RunShop.canReroll()?'<button class="full" onclick="RunShop.reroll()">⚄ КОСТИ СУДЬБЫ · ОБНОВИТЬ ВЫБОР (1/1)</button>':""}
 
 ${choices.map((o,i)=>`
 <button class="full upgrade-option ${o[4]?.category==="evolution"?"upgrade-evolved":""}" onclick="selectSkill(${i})">
 ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
-<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${o[1]}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
+<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${runUpgradeDescription(o)}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
 </button>`).join("")}
 `);
 }
