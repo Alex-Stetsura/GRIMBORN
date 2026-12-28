@@ -140,23 +140,29 @@ dx/=length;dy/=length;
 p.inv-=dt;
 p.wardCD=Math.max(0,(p.wardCD||0)-dt);
 p.dash=Math.max(0,p.dash-dt);
-p.burst-=dt;
-
-if(p.burst>0){
-dx=p.dx*4;
-dy=p.dy*4;
-particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
-}
-
+// Integrate the exact remaining burst before finishing the frame with
+// ordinary movement. Previously the last partial burst frame was dropped,
+// reducing the dash distance on slow phones.
+const burstDt=Math.min(dt,Math.max(0,p.burst||0)),walkDt=dt-burstDt;
+p.burst=Math.max(0,(p.burst||0)-burstDt);
 const webFactor=caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
-const traitOldX=p.x,traitOldY=p.y,oldX=p.x,oldY=p.y;
-LocationGeometry.move(map,p,dx*p.speed*dt*webFactor,dy*p.speed*dt*webFactor,12);
-GuardianArena.constrain(p,oldX,oldY);
-boundEncounterArena();
-// Каменная арена Морбиуса — физическая граница, а не декорация.
-if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
+const traitOldX=p.x,traitOldY=p.y;
+function moveSlice(sx,sy,duration){
+ if(duration<=0)return;
+ const oldX=p.x,oldY=p.y;
+ LocationGeometry.move(map,p,sx*p.speed*duration*webFactor,sy*p.speed*duration*webFactor,12);
+ GuardianArena.constrain(p,oldX,oldY);
+ boundEncounterArena();
+ // Каменная арена Морбиуса — физическая граница, а не декорация.
+ if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
+}
+if(burstDt>0){
+ particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
+ moveSlice(p.dx*4,p.dy*4,burstDt);
+}
+moveSlice(dx,dy,walkDt);
 
-window.ClassTraits?.tick(p,time,dt,Math.hypot(p.x-traitOldX,p.y-traitOldY)>.05||length>.05||p.burst>0);
+window.ClassTraits?.tick(p,time,dt,Math.hypot(p.x-traitOldX,p.y-traitOldY)>.05||length>.05||burstDt>0);
 p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt);
 {
  const recovery=leechRecoveryRate();
