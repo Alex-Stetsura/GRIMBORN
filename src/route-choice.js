@@ -28,7 +28,7 @@ const RouteChoices=(()=>{
  }
  function reset(){
   const def=defs[map],paths=def&&layout(map);
-  route=paths&&!chosenChallenge?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
+  route=paths&&!chosenChallenge&&!Expedition.active()?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
  }
  function busy(){return !!(morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||sideQuestActive()||guardianRun?.spawned||p.challenge||portalMode||time>=1730);}
  function cancel(){

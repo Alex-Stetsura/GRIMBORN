@@ -1034,6 +1034,7 @@ VisualPolish.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 drawFuneralCamp();
+Expedition.draw();
 drawRandomEncounter();
 drawSideQuestSites();
 RouteChoices.draw();

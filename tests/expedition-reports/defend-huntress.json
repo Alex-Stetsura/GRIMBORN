@@ -1,0 +1,269 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-expedition",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 0,
+  "seedOffset": 0,
+  "results": [
+    {
+      "routeSteps": [
+        {
+          "phase": "seek",
+          "time": 0,
+          "hp": 125,
+          "lv": 1,
+          "kills": 0
+        },
+        {
+          "phase": "defend",
+          "time": 49,
+          "hp": 125,
+          "lv": 3,
+          "kills": 51
+        },
+        {
+          "phase": "return",
+          "time": 144,
+          "hp": 125,
+          "lv": 10,
+          "kills": 199
+        }
+      ],
+      "expeditionPhase": "extract",
+      "hold": 42,
+      "position": [
+        -2,
+        15
+      ],
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": false,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 0,
+      "minAliveHpRatio": 0.964,
+      "minimumHpAt": 133.72,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 125,
+        "damage": 20,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 193.36,
+      "kills": 247,
+      "level": 10,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 125,
+      "maxHp": 125,
+      "gold": 0,
+      "earned": 25,
+      "damageEvents": {
+        "count": 2,
+        "sum": 7.5341999999999985
+      },
+      "peakEnemies": 26,
+      "spawnCounts": {
+        "melee": 297,
+        "archers": 5,
+        "guardians": 3,
+        "other": 0
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 2,
+      "peakOrdinaryArcherShare": 0.143,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 19.64,
+          "level": 2,
+          "offered": [
+            "Страж рассвета",
+            "Порыв воздуха",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 36.04,
+          "level": 3,
+          "offered": [
+            "Живучесть",
+            "Пламя",
+            "Порыв воздуха"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 53.68,
+          "level": 4,
+          "offered": [
+            "Порыв воздуха",
+            "Метательное копьё",
+            "Обет железа"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 62,
+          "level": 5,
+          "offered": [
+            "Погребальный воск",
+            "Порыв воздуха",
+            "Лунный чакрам"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 72.16,
+          "level": 6,
+          "offered": [
+            "Вампиризм",
+            "Порыв воздуха",
+            "Луч бездны"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 88.04,
+          "level": 7,
+          "offered": [
+            "Чёрные вороны",
+            "Кристалл эха",
+            "Обет железа"
+          ],
+          "chosen": "Кристалл эха"
+        },
+        {
+          "time": 102.56,
+          "level": 8,
+          "offered": [
+            "Мультивыстрел",
+            "Притяжение",
+            "Кристалл эха"
+          ],
+          "chosen": "Кристалл эха"
+        },
+        {
+          "time": 122.16,
+          "level": 9,
+          "offered": [
+            "Выплеск яда",
+            "Закалка",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 137.8,
+          "level": 10,
+          "offered": [
+            "Ледяная глыба",
+            "Кристалл эха",
+            "Могильная цепь"
+          ],
+          "chosen": "Кристалл эха"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 125,
+          "maxHp": 125,
+          "kills": 71,
+          "level": 4,
+          "enemies": 12,
+          "damage": 20,
+          "speed": 91,
+          "regen": 0.38
+        },
+        {
+          "time": 120,
+          "hp": 125,
+          "maxHp": 125,
+          "kills": 159,
+          "level": 8,
+          "enemies": 19,
+          "damage": 20,
+          "speed": 91,
+          "regen": 0.38
+        },
+        {
+          "time": 180,
+          "hp": 125,
+          "maxHp": 125,
+          "kills": 232,
+          "level": 10,
+          "enemies": 22,
+          "damage": 20,
+          "speed": 91,
+          "regen": 0.38
+        }
+      ],
+      "dashes": 16,
+      "commands": 640,
+      "frames": 4834,
+      "finalStats": {
+        "damage": 20,
+        "speed": 91,
+        "regen": 0.38,
+        "armor": 0,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 5,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 193.36,
+      "maxTime": 193.36,
+      "avgTime": 193.36,
+      "avgKills": 247,
+      "avgLevel": 10,
+      "avgMinAliveHpRatio": 0.96,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

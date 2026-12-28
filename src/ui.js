@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.23</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.24</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -114,6 +114,7 @@ function openCampaignMaps(){
 function main(showDifficulty=false){
  window.NocturnePrewarm?.menu(hero,map);
  state="menu";
+ Expedition.prepare(false);
  DragonCompanion.reset();
  resetRunIntroduction();
  chosenChallenge=null;challengeDiscovery=null;
@@ -137,12 +138,13 @@ function main(showDifficulty=false){
  <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ ${Math.floor(Economy.amount(Economy.fullVictory(level),map,save.midas,false))} ◈ (все 9 боссов + Хранитель)</small>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
  <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
+ ${map===0?`<button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>`:""}
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.23</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.24</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -223,7 +225,7 @@ function atlasMarkers(active){
  if(active){
   const trial=trialMapMarker();if(trial)points.push(trial);
   const rare=encounterEventMarker();if(rare)points.push(rare);
-  points.push(...sideQuestMarkers(),...RouteChoices.markers());
+  points.push(...sideQuestMarkers(),...RouteChoices.markers(),...Expedition.markers());
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
@@ -622,6 +624,7 @@ ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
 function victory(){return completeGuardianVictory();}
 
 function finish(win){
+if(Expedition.active())return Expedition.settle(win);
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
 const deathOutcome=win?"win":p.hp<=0?"dead":"exit";
 const deathReport=window.DeathReview?.finish(deathOutcome);
@@ -753,7 +756,7 @@ content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><button id="mobi
 ${labels.map(([key,label])=>`<button class="full" onclick="pauseSetting('${key}')">${label}: <span class="gold">${gameSettings[key]?"ВКЛ":"ВЫКЛ"}</span></button>`).join("")}</div>`;
 }else if(tab==="exit"){
 const loss=Math.round(Economy.lossRate()*100);
-content=`<h2>ПОКИНУТЬ ЗАБЕГ?</h2><p>Бой будет завершён. Ты потеряешь ${loss}% добытого золота согласно уровню кошеля.</p><button class="full start" onclick="pauseTab('game')">ОСТАТЬСЯ</button><button class="full pause-exit" onclick="finish(false)">ПОКИНУТЬ ЗАБЕГ</button>`;
+content=`<h2>ПОКИНУТЬ ЗАБЕГ?</h2><p>${Expedition.active()?"Экспедиция будет прервана. Награда за возвращение не выплачивается.":`Бой будет завершён. Ты потеряешь ${loss}% добытого золота согласно уровню кошеля.`}</p><button class="full start" onclick="pauseTab('game')">ОСТАТЬСЯ</button><button class="full pause-exit" onclick="finish(false)">ПОКИНУТЬ ЗАБЕГ</button>`;
 }else{
 const loss=Math.round(Economy.lossRate()*100);
 content=`<h2>ТРЕК ЗАБЕГА</h2><p>${heroes[hero][0]} · ${diff[level][0]}</p>
@@ -780,6 +783,7 @@ function pauseGraphics(value){
 }
 
 function resume(){
+if(state==="expedition-choice")return;
 if(state==="sideQuest"&&(sideQuest?.phase==="offer"||sideSecret?.phase==="offer"))return;
 if(state==="curse"&&pendingBossSoul||state==="encounter"&&randomEncounter?.phase==="offer")return;
 Atlas.full=false;

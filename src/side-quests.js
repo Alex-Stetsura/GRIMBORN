@@ -20,6 +20,7 @@ function sideQuestNearby(){
  return null;
 }
 function sideQuestInteraction(){
+ if(Expedition.active())return Expedition.offer();
  const q=sideQuestNearby(),btn=$("sideQuestInteract");
  if(!q)return false;
  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");

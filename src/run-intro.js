@@ -41,10 +41,9 @@ function updateRunIntroduction(dt){
  if(q.stage===1&&q.elapsed>=1.55){q.stage=2;soundtrack.funeralCue?.("rise",map);}
  if(q.elapsed>=FUNERAL_DURATION)finishRunIntroduction();
 }
-function drawFuneralCamp(){
- const site=funeralCamp;if(!site)return;const x=X(site.x),y=Y(site.y),q=runIntroduction;
+function drawFuneralCamp(site=funeralCamp,lit=true){if(!site)return;const x=X(site.x),y=Y(site.y),q=runIntroduction;
  if(x<-100||x>W+100||y<-100||y>H+100)return;
- const def=FuneralSites[site.map],flame=q?clamp((q.elapsed-.48)*2.1,0,1):1,phase=anim*9;
+ const def=FuneralSites[site.map],flame=lit?(q?clamp((q.elapsed-.48)*2.1,0,1):1):0,phase=anim*9;
  c.save();c.translate(x,y);
  c.fillStyle="#101319";c.beginPath();c.ellipse(0,2,27,17,0,0,Math.PI*2);c.fill();
  if(site.map===0){

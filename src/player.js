@@ -20,6 +20,7 @@ function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier]
 
 function start(options={}){
 resetRunIntroduction();
+Expedition.prepare(!!options.expedition);
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);
 
 if(!heroes[hero]||(hero>=4&&!heroUnlocked(hero)))hero=0;
@@ -28,7 +29,7 @@ resetBossGifts();resetGuardians();
 if(!options.cinematic)soundtrack.start("ambient");
 morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
 
-if(map>=3)morbiusEncounterDone=true;
+if(map>=3||Expedition.active())morbiusEncounterDone=true;
 let h=heroes[hero];
 let hp=h[1]+save.health*10;
 
@@ -59,7 +60,8 @@ ChapterMastery.apply(p,hero,map);
 initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();RouteChoices.reset();EliteEnemies.reset();
-soulCache=!chosenChallenge?Economy.cacheFor(map):null;
+if(Expedition.active()){sideQuest=sideSecret=null;encounterPlan=null;challengeDiscovery=null;}
+soulCache=!chosenChallenge&&!Expedition.active()?Economy.cacheFor(map):null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;
 $("portalEnter").classList.add("hidden");
