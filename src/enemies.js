@@ -239,7 +239,11 @@ if(!(e.frozen>0)&&!(e.big&&(e.warn>0||e.specialKind==="charge"&&e.specialActive>
 }
 
 if(e.type===9)trackAcidTrail(e,dt);
-if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+// An ordinary frozen body cannot launch a new contact attack. Use the
+// actual post-movement overlap (including retreat) with the unchanged reach.
+// Keep the special large-boss contact cadence, existing projectiles and fields.
+const contactReach=size+3,contactInRange=n<contactReach&&(e.big||(e.x-p.x)**2+(e.y-p.y)**2<contactReach*contactReach);
+if(!e.dead&&!e.morbiusBoss&&(e.big||!(e.frozen>0))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
  if(p.hp<=0)return;

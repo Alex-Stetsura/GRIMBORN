@@ -800,13 +800,21 @@ function drawPoisonPool(pool){
  c.restore();glow(x,y,r,"#80b64b");
 }
 function drawFrozenArmor(e,x,y){
- const scale=e.big?1.8:1;
+ const scale=e.big?1.8:1,thawing=!e.big&&e.frozen<=.32;
  c.save();c.globalAlpha=Math.min(.84,e.frozen*1.2+.22);
  weaponEllipse(x,y-1,13*scale,6*scale,"#a4e7f7",1.2);
  for(let i=0;i<3;i++){
   const sx=x+(i-1)*7*scale,sy=y-3-(i===1?4:0)*scale;
   weaponPolygon(c,"#72b9d1",sx-3*scale,sy,sx,sy-7*scale,sx+3*scale,sy,sx+1*scale,sy+3*scale);
   line(sx,sy-6*scale,sx-1*scale,sy+2*scale,"#d8fbff",1);
+ }
+ // Cracked bright outlines on ordinary bodies during the last .32s are
+ // purely a truthful thaw cue; no invulnerability or extra grace period.
+ if(thawing){
+  c.globalAlpha=.92;c.strokeStyle="#d8fbff";c.lineWidth=1.3;
+  for(let i=0;i<3;i++){const a=i*Math.PI*2/3;c.beginPath();c.ellipse(x,y-1,13*scale,6*scale,0,a+.16,a+1.52);c.stroke();}
+  line(x-4*scale,y-7*scale,x-1*scale,y-3*scale,"#e8ffff",1.3);
+  line(x-1*scale,y-3*scale,x+3*scale,y-5*scale,"#e8ffff",1.3);
  }
  c.restore();
 }
