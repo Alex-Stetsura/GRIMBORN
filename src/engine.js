@@ -1,6 +1,16 @@
 // GRIMBORN | engine
+// Resolve death at phase boundaries, before ordinary attacks, loot or healing
+// can change the HP of a character whose lethal hit was already accepted.
+function resolvePlayerLethal(){
+ if(p.hp>0)return false;
+ relicLethalSave();if(p.hp>0)return false;
+ if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){
+  p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});return false;
+ }
+ finish(false);return true;
+}
 function update(dt){
-if(state!=="play")return;
+if(state!=="play"||resolvePlayerLethal())return;
 
 time+=dt;
 window.DeathReview?.sample();
@@ -37,11 +47,14 @@ updateWeapons(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
-updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);
+if(resolvePlayerLethal())return;
+updateMapEnemyHazards(dt);if(resolvePlayerLethal())return;
+updateCaveHazards(dt);if(resolvePlayerLethal())return;
+updateNightHazards(dt);if(resolvePlayerLethal())return;
 if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
-if(state!=="play")return;
+if(state!=="play"||resolvePlayerLethal())return;
 updatePlayerShots(dt);
 if(completeGuardianVictory())return;
 
@@ -83,8 +96,7 @@ gems=gems.filter(g=>!g.used&&dist(p,g)<900);
 
 if(gems.length>350)gems.shift();
 
-relicLethalSave();
-if(p.hp<=0){if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});}else{finish(false);return;}}
+if(resolvePlayerLethal())return;
 
 if(p.xp>=p.need){
 p.xp-=p.need;
@@ -101,6 +113,7 @@ if(state==="play")sideQuestUpdate(dt);
 if(state==="play")RouteChoices.update();
 if(state==="play")EliteEnemies.update();
 if(state==="play"&&!sideQuestActive()&&!RouteChoices.active())updateRandomEncounter(dt);
+if(state==="play"&&resolvePlayerLethal())return;
 
 $("stats").textContent=
 "LV "+p.lv+"  ♥ "+Math.ceil(p.hp)+

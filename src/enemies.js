@@ -208,6 +208,7 @@ function separateBossStep(e,dx,dy,dt,n){
 function updateEnemies(dt){
 rebuildMeleeGrid();
 for(let e of enemies){
+if(p.hp<=0)return;
 if(e.dead)continue;
 
 let n=dist(e,p)||.01;
@@ -220,6 +221,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 EliteEnemies.tick(e,dt);
+if(p.hp<=0)return;
 if(!(e.frozen>0)&&!(e.big&&(e.warn>0||e.specialKind==="charge"&&e.specialActive>0))){
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
@@ -240,10 +242,12 @@ if(e.type===9)trackAcidTrail(e,dt);
 if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
+ if(p.hp<=0)return;
 }
 
 if(e.big&&!e.dead){const ox=e.x,oy=e.y;BossTypes.update(e,dt,n);const dx=e.x-ox,dy=e.y-oy;e.x=ox;e.y=oy;if(dx||dy){if(enemyFlies(e)){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,24);}if(GuardianArena.boundBoss(e))GuardianArena.constrain(e,ox,oy,24,enemyFlies(e));}
 
+if(p.hp<=0)return;
 updateBladeHits(e,size);
 
 // Do not let old offscreen pursuers occupy the entire spawn budget. They

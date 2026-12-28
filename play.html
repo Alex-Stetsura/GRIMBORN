@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.1a · 3D SOLO TEST.11</title>
+<title>GRIMBORN 0.8.1a · 3D SOLO TEST.12</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -3368,6 +3368,7 @@ function separateBossStep(e,dx,dy,dt,n){
 function updateEnemies(dt){
 rebuildMeleeGrid();
 for(let e of enemies){
+if(p.hp<=0)return;
 if(e.dead)continue;
 
 let n=dist(e,p)||.01;
@@ -3380,6 +3381,7 @@ e.shieldFlash=Math.max(0,(e.shieldFlash||0)-dt);
 if(e.frozen>0)e.frozen=Math.max(0,e.frozen-dt);
 EnemyTypes.get(e.type)?.tick?.(e,dt);
 EliteEnemies.tick(e,dt);
+if(p.hp<=0)return;
 if(!(e.frozen>0)&&!(e.big&&(e.warn>0||e.specialKind==="charge"&&e.specialActive>0))){
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
@@ -3400,10 +3402,12 @@ if(e.type===9)trackAcidTrail(e,dt);
 if(!e.morbiusBoss&&n<size+3&&!(e.caveDash>0)&&!(e.nightDash>0)&&!ghostPhased(e)&&!(e.big&&e.warn>0)&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
+ if(p.hp<=0)return;
 }
 
 if(e.big&&!e.dead){const ox=e.x,oy=e.y;BossTypes.update(e,dt,n);const dx=e.x-ox,dy=e.y-oy;e.x=ox;e.y=oy;if(dx||dy){if(enemyFlies(e)){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,24);}if(GuardianArena.boundBoss(e))GuardianArena.constrain(e,ox,oy,24,enemyFlies(e));}
 
+if(p.hp<=0)return;
 updateBladeHits(e,size);
 
 // Do not let old offscreen pursuers occupy the entire spawn budget. They
@@ -4628,6 +4632,7 @@ function updateRandomEncounter(dt){
    if(mob.eventWarn===0){const target=mob.eventImpact;if(target&&dist(p,target)<target.radius)takeDamage(mob.damage*1.35,mob);particle(target.x,target.y,e.def.color,14);mob.eventImpact=null;mob.eventAttackAt=time+3.4;}
   }else if(time>=(mob.eventAttackAt??e.start+2)&&dist(mob,p)<145){mob.eventImpact=e.def.id==="saint"?{x:mob.x,y:mob.y,radius:58}:{x:p.x,y:p.y,radius:39};mob.eventWarn=.95;mob.attackAnim=.95;GameEvents.emit("enemy:attack",mob);}
  }
+ if(p.hp<=0){finishRandomEncounter(false);return;}
  if(e.mode==="eater"){
   const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
  }
@@ -6544,7 +6549,7 @@ if(options.cinematic)beginRunIntroduction();
 }
 
 function takeDamage(n,source=null){
-if(p.inv>0||encounterSafeZone())return;
+if(p.hp<=0||p.inv>0||encounterSafeZone())return;
 if(p.wardRank>0&&p.wardCD<=0){
  window.DeathReview?.defended("dawnWard",source,n);p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
@@ -7292,7 +7297,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.11</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.12</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7380,7 +7385,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.11</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.12</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -15797,8 +15802,18 @@ window.NocturnePrewarm=(()=>{
 </script>
 <script data-module="src/engine.js">
 // GRIMBORN | engine
+// Resolve death at phase boundaries, before ordinary attacks, loot or healing
+// can change the HP of a character whose lethal hit was already accepted.
+function resolvePlayerLethal(){
+ if(p.hp>0)return false;
+ relicLethalSave();if(p.hp>0)return false;
+ if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){
+  p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});return false;
+ }
+ finish(false);return true;
+}
 function update(dt){
-if(state!=="play")return;
+if(state!=="play"||resolvePlayerLethal())return;
 
 time+=dt;
 window.DeathReview?.sample();
@@ -15835,11 +15850,14 @@ updateWeapons(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
-updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);
+if(resolvePlayerLethal())return;
+updateMapEnemyHazards(dt);if(resolvePlayerLethal())return;
+updateCaveHazards(dt);if(resolvePlayerLethal())return;
+updateNightHazards(dt);if(resolvePlayerLethal())return;
 if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
-if(state!=="play")return;
+if(state!=="play"||resolvePlayerLethal())return;
 updatePlayerShots(dt);
 if(completeGuardianVictory())return;
 
@@ -15881,8 +15899,7 @@ gems=gems.filter(g=>!g.used&&dist(p,g)<900);
 
 if(gems.length>350)gems.shift();
 
-relicLethalSave();
-if(p.hp<=0){if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});}else{finish(false);return;}}
+if(resolvePlayerLethal())return;
 
 if(p.xp>=p.need){
 p.xp-=p.need;
@@ -15899,6 +15916,7 @@ if(state==="play")sideQuestUpdate(dt);
 if(state==="play")RouteChoices.update();
 if(state==="play")EliteEnemies.update();
 if(state==="play"&&!sideQuestActive()&&!RouteChoices.active())updateRandomEncounter(dt);
+if(state==="play"&&resolvePlayerLethal())return;
 
 $("stats").textContent=
 "LV "+p.lv+"  ♥ "+Math.ceil(p.hp)+

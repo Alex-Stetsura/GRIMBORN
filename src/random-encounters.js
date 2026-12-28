@@ -239,6 +239,7 @@ function updateRandomEncounter(dt){
    if(mob.eventWarn===0){const target=mob.eventImpact;if(target&&dist(p,target)<target.radius)takeDamage(mob.damage*1.35,mob);particle(target.x,target.y,e.def.color,14);mob.eventImpact=null;mob.eventAttackAt=time+3.4;}
   }else if(time>=(mob.eventAttackAt??e.start+2)&&dist(mob,p)<145){mob.eventImpact=e.def.id==="saint"?{x:mob.x,y:mob.y,radius:58}:{x:p.x,y:p.y,radius:39};mob.eventWarn=.95;mob.attackAnim=.95;GameEvents.emit("enemy:attack",mob);}
  }
+ if(p.hp<=0){finishRandomEncounter(false);return;}
  if(e.mode==="eater"){
   const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
  }

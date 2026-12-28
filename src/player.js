@@ -74,7 +74,7 @@ if(options.cinematic)beginRunIntroduction();
 }
 
 function takeDamage(n,source=null){
-if(p.inv>0||encounterSafeZone())return;
+if(p.hp<=0||p.inv>0||encounterSafeZone())return;
 if(p.wardRank>0&&p.wardCD<=0){
  window.DeathReview?.defended("dawnWard",source,n);p.wardCD=22-2*p.wardRank;p.inv=.21;toast("СТРАЖ РАССВЕТА · УДАР ПОГЛОЩЁН");
  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"dawnWard"});soundtrack.playSfx("dawnWard",false);GameEvents.emit("weapon:impact",{kind:"dawnWard",x:p.x,y:p.y});particle(p.x,p.y,"#e9d8a0",7);return;
