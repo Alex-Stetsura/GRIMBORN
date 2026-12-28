@@ -55,7 +55,7 @@ function trace(app,heroId){
  run(`hero=${heroId};save.morbiusHero=true;start();p.hp=p.max=100000;p.damage=35;p.bolt=2;p.fire=2;p.spear=2;p.poison=2;p.ice=2;p.gust=2;p.dragon=2;p.blades=2;p.multi=2;p.need=1e9;time=175;nextBoss=180`);
  const out=[];
  for(let i=0;i<1800;i++){
-  run(`keys={KeyD:${i%240<70},KeyW:${i%240>=70&&i%240<140}};update(.035);fx=fx.filter(f=>f.life>0);for(const f of fx)f.life-=.035;anim+=.035`);
+  run(`keys={KeyD:${i%240<70},KeyW:${i%240>=70&&i%240<140}};update(.035);if(state==="curse"&&pendingBossSoul)resolveBossGift(pendingBossSoul.id,false);fx=fx.filter(f=>f.life>0);for(const f of fx)f.life-=.035;anim+=.035`);
   if(i%30===0)out.push(JSON.parse(run(snapshot)));
  }
  return out;

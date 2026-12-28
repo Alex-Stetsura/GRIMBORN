@@ -185,6 +185,7 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  const mx=x+dx*stop*.5,my=y+dy*stop*.5,r=Math.hypot(dx,dy)*stop*.5+23,targets=[];
  for(const e of grid.query(mx,my,r)){
   if(e.dead||ghostPhased(e)||b.hitTargets.includes(e))continue;
+  if(b.basicReach&&(e.x-b.basicReach.x)**2+(e.y-b.basicReach.y)**2>b.basicReach.r2)continue;
   const t=shotCircleT(x,y,dx,dy,e,e.big?23:10);
   if(t>stop||wall&&t>=stop||physical&&physicalShotBlocked(x+dx*t,y+dy*t,e))continue;
   targets.push({e,t});

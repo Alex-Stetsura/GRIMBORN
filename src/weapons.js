@@ -65,12 +65,23 @@ if(isMeleeHero(hero)&&!fire){
 }
 let angle=aimAngle(e);
 let count=fire?p.fire:p.multi;
+// Fragile ranged basic attacks: keep the original near/odd fan exactly,
+// but a far selected target must not fall through the even fan's central gap.
+// Shift by half one existing .17 step, alternating deterministically.
+const honestBasic=!fire&&(hero===1||hero===2),shotSpeed=p.projectileSpeed*(hero===3?1.12:1);
+const gap=honestBasic&&e&&count%2===0&&Math.sin(.085)*dist(p,e)>(e.big?23:10);
+let bias=0;if(gap){p.rangedFanSide=p.rangedFanSide===1?-1:1;bias=p.rangedFanSide*.085;}
+// Extend only if the purchased targeting range exceeds finite ordinary
+// flight + body radius. Cap extended casts to their own origin/range; no
+// longer arrow/magic reach for default stats, other skills or other heroes.
+const life=honestBasic?Math.max(1.4,(p.range-10)/shotSpeed):1.4;
+const basicReach=life>1.4?{x:p.x,y:p.y,r2:p.range*p.range}:undefined;
 
 for(let i=0;i<count;i++){
- let a=angle+(i-(count-1)/2)*.17;
+ let a=angle+(i-(count-1)/2)*.17;if(bias)a+=bias;
  const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
  const castKind=!fire&&count>1?"multishot":kind;
- addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life:1.4,fire,damage:nativeDamage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:(p.evoMulti?2:1)+extraPierce,hitTargets:[],kind});
+ addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life, ...(basicReach?{basicReach}:{}),fire,damage:nativeDamage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:(p.evoMulti?2:1)+extraPierce,hitTargets:[],kind});
 }
 const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
 castCue(!fire&&count>1?"multishot":baseKind,e,true,{baseKind,evolution:fire?p.evoFire:p.evoMulti,angle});
