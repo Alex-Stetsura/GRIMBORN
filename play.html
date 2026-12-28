@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.1a · 3D SOLO TEST.8</title>
+<title>GRIMBORN 0.8.1a · 3D SOLO TEST.9</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -3645,21 +3645,21 @@ for(let b of enemyShots){
 }
 recycleExpired(enemyShots,enemyShotPool);
 }
-function advancePlayerPhysicalShot(b,dt,grid){
+function advancePlayerDirectShot(b,dt,grid,physical=true){
  const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
- const wall=LocationGeometry.projectileBlock(map,x,y,dx,dy,1),stop=wall?.t??1;
+ const wall=physical?LocationGeometry.projectileBlock(map,x,y,dx,dy,1):null,stop=wall?.t??1;
  const mx=x+dx*stop*.5,my=y+dy*stop*.5,r=Math.hypot(dx,dy)*stop*.5+23,targets=[];
  for(const e of grid.query(mx,my,r)){
   if(e.dead||ghostPhased(e)||b.hitTargets.includes(e))continue;
   const t=shotCircleT(x,y,dx,dy,e,e.big?23:10);
-  if(t>stop||wall&&t>=stop||physicalShotBlocked(x+dx*t,y+dy*t,e))continue;
+  if(t>stop||wall&&t>=stop||physical&&physicalShotBlocked(x+dx*t,y+dy*t,e))continue;
   targets.push({e,t});
  }
  targets.sort((a,b)=>a.t-b.t);
  for(const {e,t} of targets){
   if(e.dead||ghostPhased(e))continue;
   b.x=x+dx*t;b.y=y+dy*t;hit(e,b.damage,b.kind,b);
-  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":"#d8d1c0");
+  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":"#96caff");
   weaponDefinitions.get(b.kind)?.onHit?.(b,e);b.hitTargets.push(e);b.pierce--;
   if(b.pierce<=0){b.life=0;return;}
  }
@@ -3671,9 +3671,12 @@ let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
-if(b.kind==="arrow"||b.kind==="spear"){
+// Direct magic uses the same swept hit path, but keeps its original ability
+// to travel through terrain. Its radius, speed, damage and pierce are unchanged.
+const physical=b.kind==="arrow"||b.kind==="spear";
+if(physical||b.kind==="magic"||b.kind==="ashasArc"){
  if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
- advancePlayerPhysicalShot(b,dt,grid);continue;
+ advancePlayerDirectShot(b,dt,grid,physical);continue;
 }
 const travelDT=b.kind==="leinadWeb"?Math.min(dt,b.life):dt;
 if(b.kind==="leinadWeb"&&LocationGeometry.firstBlock(map,b.x,b.y,b.vx*travelDT,b.vy*travelDT,0)){b.life=0;continue;}
@@ -7290,7 +7293,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.8</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.9</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7378,7 +7381,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.8</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.9</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
