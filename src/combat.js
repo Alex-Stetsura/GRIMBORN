@@ -164,6 +164,11 @@ function hexSplash(b,e){
  castCue("hex",e,false,{origin:{x:e.x,y:e.y},radius});
  for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&dist(e,other)<radius)hit(other,b.damage*.35,"hex",{evolution:false,ownerId:b.ownerId});
 }
+function fireSplash(b,e){
+ const radius=weaponRadius(p.evoFire?52:32);
+ for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&dist(b,other)<radius)
+  hit(other,b.damage*(p.evoFire?.75:.5),"fire",b);
+}
 function advancePlayerDirectShot(b,dt,grid,physical=true){
  const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
  const wall=physical?LocationGeometry.projectileBlock(map,x,y,dx,dy,1):null,stop=wall?.t??1;
@@ -178,8 +183,8 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  for(const {e,t} of targets){
   if(e.dead||ghostPhased(e))continue;
   b.x=x+dx*t;b.y=y+dy*t;hit(e,b.damage,b.kind,b);
-  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":"#96caff");
-  weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);b.hitTargets.push(e);b.pierce--;
+  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":b.kind==="fire"?"#ff8b41":"#96caff");
+  weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);if(b.kind==="fire")fireSplash(b,e);b.hitTargets.push(e);b.pierce--;
   if(b.pierce<=0){b.life=0;return;}
  }
  b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
@@ -190,10 +195,10 @@ let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
-// Direct magical bolts, curses and spectral bats use a swept hit path.
+// Direct magical bolts, curses, spectral bats and fireballs use a swept hit path.
 // Their inherited terrain traversal, radius, speed, damage and pierce stay unchanged.
 const physical=b.kind==="arrow"||b.kind==="spear";
-if(physical||b.kind==="magic"||b.kind==="ashasArc"||b.kind==="bat"||b.kind==="hex"){
+if(physical||b.kind==="magic"||b.kind==="ashasArc"||b.kind==="bat"||b.kind==="hex"||b.kind==="fire"){
  if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
  advancePlayerDirectShot(b,dt,grid,physical);continue;
 }
@@ -223,12 +228,6 @@ if(b.kind==="ice"){
 if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution,ownerId:b.ownerId});
 
 
-if(b.fire){
-for(let o of enemies){
-if(o!==e&&dist(b,o)<weaponRadius(p.evoFire?52:32))
-hit(o,b.damage*(p.evoFire ? .75 : .5),"fire",b);
-}
-}
 
 b.hitTargets.push(e);
 b.pierce--;

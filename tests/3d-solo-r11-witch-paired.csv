@@ -1,0 +1,6 @@
+seed,before_win,after_win,before_time,after_time,before_kills,after_kills,before_low_hp_seconds,after_low_hp_seconds,before_fatal,after_fatal
+12345678,True,True,1842.56,1836.52,9111,9141,0,0,,
+12450407,True,False,1848.8,2305.16,9186,8132,0,280,,contact
+12555136,False,False,1266.2,1730.04,5682,6232,47,10.04,contact,boss-special
+12659865,False,False,1213.16,1251.4,5361,5377,57.8,36.32,contact,contact
+12764594,False,True,1813.04,1911.4,6331,9279,34.28,0,boss-special,
