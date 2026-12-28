@@ -111,7 +111,7 @@ upgrade();
 }
 if(state==="play")updateBossSouls();
 if(state==="play"&&!Expedition.active())sideQuestUpdate(dt);
-if(state==="play")RouteChoices.update();
+if(state==="play")RouteChoices.update(dt);
 if(state==="play")EliteEnemies.update();
 if(state==="play"&&!Expedition.active()&&!sideQuestActive()&&!RouteChoices.active())updateRandomEncounter(dt);
 if(state==="play"&&Expedition.active()){if(resolvePlayerLethal())return;Expedition.update(dt);}

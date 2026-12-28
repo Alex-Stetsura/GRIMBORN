@@ -482,6 +482,13 @@ const soundtrack = (() => {
  }
  function playSfx(kind="normal",critical=false,options={}){
   const now=beginCue("impact:"+kind,.068,false);if(now===null)return;
+  if(kind==="villageBell"){
+   // One original worn-bronze alarm, not music or a weapon impact.
+   foley(now,"steel",.11,.12,2800,.54);
+   sweep(now,244,238,"sine",.16,.85,1600);
+   sweep(now+.008,491,481,"sine",.08,.64,2600);
+   sweep(now+.016,729,705,"triangle",.047,.36,3500);return;
+  }
   const q=impact[kind]||impact.normal,boost=(critical?1.12:1)*(options?.evolution?1.08:1);
   foley(now,weaponFoley[kind]||"mass",q.level*boost,q.dur,q.filter*.75,(q.a*13+q.b*7)/997);
   hiss(now+.002,q.n*boost,q.nf,Math.min(.15,q.dur*.65));

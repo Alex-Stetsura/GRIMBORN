@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
 const {createCanvas}=require("@napi-rs/canvas"),root=path.resolve(__dirname,"..");
 const C=createCanvas(420,420),g=C.getContext("2d");
-const ctx=vm.createContext({document:{createElement(){return createCanvas(112,112)}},c:g,anim:0,p:{x:100,y:100},Math:Object.assign(Object.create(Math),{random(){throw new Error("Graphics RNG")}})});
+const ctx=vm.createContext({atob,Uint8ClampedArray,document:{createElement(){return createCanvas(112,112)}},c:g,anim:0,p:{x:100,y:100},Math:Object.assign(Object.create(Math),{random(){throw new Error("Graphics RNG")}})});
 vm.runInContext(fs.readFileSync(path.join(root,"src/boss-art-v2.js"),"utf8")+";globalThis.B=BossArtV2",ctx);
 const B=ctx.B,hash=x=>crypto.createHash("sha256").update(x.getContext("2d").getImageData(0,0,x.width,x.height).data).digest("hex");
 const profiles=B.profiles;assert.equal(profiles.length,49);let items=0;

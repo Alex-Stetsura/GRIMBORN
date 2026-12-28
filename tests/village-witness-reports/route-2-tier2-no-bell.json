@@ -1,0 +1,182 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-village",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 2,
+  "map": 2,
+  "seedOffset": 0,
+  "results": [
+    {
+      "villageMetrics": {
+        "branch": "risk",
+        "useBell": false,
+        "routeGold": 18.2,
+        "arrivals": [
+          {
+            "id": "marta",
+            "at": 26.839999999999606
+          }
+        ],
+        "lost": [
+          {
+            "id": "savva",
+            "at": 25.75999999999963
+          }
+        ],
+        "hurt": 11,
+        "bellAt": 25.799999999999628,
+        "startedAt": 15.559999999999844,
+        "phase": "done",
+        "endedAt": 35.719999999999416,
+        "survivors": [
+          {
+            "id": "marta",
+            "hp": 40.475278,
+            "index": 4,
+            "phase": "arrived"
+          },
+          {
+            "id": "savva",
+            "hp": 0,
+            "index": 2,
+            "phase": "lost"
+          }
+        ]
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 2,
+      "map": 2,
+      "minAliveHpRatio": 0.088,
+      "minimumHpAt": 35.12,
+      "lowHpSeconds": 6.24,
+      "init": {
+        "hp": 125,
+        "damage": 20,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 35.72,
+      "kills": 44,
+      "level": 4,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 11.02,
+      "maxHp": 125,
+      "gold": 26,
+      "earned": 0,
+      "damageEvents": {
+        "count": 14,
+        "sum": 118.40388822431999
+      },
+      "peakEnemies": 27,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 62
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 20.44,
+          "level": 2,
+          "offered": [
+            "Сила",
+            "Ритм ритуала",
+            "Клинки"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 28.4,
+          "level": 3,
+          "offered": [
+            "Клинки",
+            "Регенерация",
+            "Могильная цепь"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 34.12,
+          "level": 4,
+          "offered": [
+            "Клинки",
+            "Жадность",
+            "Могильная цепь"
+          ],
+          "chosen": "Клинки"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 7,
+      "commands": 116,
+      "frames": 893,
+      "finalStats": {
+        "damage": 20,
+        "speed": 91,
+        "regen": 0.255,
+        "armor": 0,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 2,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 35.72,
+      "maxTime": 35.72,
+      "avgTime": 35.72,
+      "avgKills": 44,
+      "avgLevel": 4,
+      "avgMinAliveHpRatio": 0.09,
+      "avgLowHpSeconds": 6.24
+    }
+  ]
+}

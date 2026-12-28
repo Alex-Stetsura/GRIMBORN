@@ -1,0 +1,170 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-village",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 2,
+  "seedOffset": 0,
+  "results": [
+    {
+      "villageMetrics": {
+        "branch": "risk",
+        "routeGold": 36.4,
+        "arrivals": [
+          {
+            "id": "marta",
+            "at": 28.839999999999563
+          },
+          {
+            "id": "savva",
+            "at": 29.639999999999546
+          }
+        ],
+        "lost": [],
+        "hurt": 0,
+        "bellAt": 23.959999999999667,
+        "startedAt": 18.15999999999979,
+        "phase": "done",
+        "endedAt": 29.639999999999546,
+        "survivors": [
+          {
+            "id": "marta",
+            "hp": 64,
+            "index": 4,
+            "phase": "arrived"
+          },
+          {
+            "id": "savva",
+            "hp": 64,
+            "index": 4,
+            "phase": "arrived"
+          }
+        ]
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 0,
+      "name": "Варвар",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 2,
+      "minAliveHpRatio": 0.971,
+      "minimumHpAt": 5.96,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 175,
+        "damage": 25,
+        "speed": 72,
+        "rate": 0.6,
+        "range": 125
+      },
+      "time": 29.64,
+      "kills": 33,
+      "level": 3,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 171.63,
+      "maxHp": 175,
+      "gold": 40,
+      "earned": 0,
+      "damageEvents": {
+        "count": 2,
+        "sum": 9.283007700000013
+      },
+      "peakEnemies": 12,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 43
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 16.56,
+          "level": 2,
+          "offered": [
+            "Тяжёлые удары",
+            "Могильная цепь",
+            "Костяной заслон"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 25.52,
+          "level": 3,
+          "offered": [
+            "Погребальный фонарь",
+            "Могильная цепь",
+            "Лёгкая поступь"
+          ],
+          "chosen": "Могильная цепь"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 4,
+      "commands": 97,
+      "frames": 741,
+      "finalStats": {
+        "damage": 25,
+        "speed": 72,
+        "regen": 0.28,
+        "armor": 0.1,
+        "rate": 0.6,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 0,
+      "name": "Варвар",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 29.64,
+      "maxTime": 29.64,
+      "avgTime": 29.64,
+      "avgKills": 33,
+      "avgLevel": 3,
+      "avgMinAliveHpRatio": 0.97,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

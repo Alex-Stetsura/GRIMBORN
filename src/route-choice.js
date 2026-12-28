@@ -13,6 +13,7 @@ const RouteChoices=(()=>{
  let route=null;
  const radius=18, dist2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  function layout(mapId){
+  if(mapId===2&&!window.CampaignCoop?.active&&typeof VillageWitnesses!=="undefined"){const authored=VillageWitnesses.layout();if(authored)return authored;}
   // Deterministically search a genuinely clear fork, both branches and landing.
   // Never create a wall or change an existing obstacle. Paths are optional.
   const shapes={risk:[[42,36],[152,42],[270,0]],safe:[[0,-50],[0,-148],[135,-172],[270,-112],[270,0]]};
@@ -29,16 +30,17 @@ const RouteChoices=(()=>{
  function reset(){
   const def=defs[map],paths=def&&layout(map);
   route=paths&&!chosenChallenge&&!Expedition.active()?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
+  if(route?.homes)VillageWitnesses.prepare(route);
  }
  function busy(){return !!(morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||sideQuestActive()||guardianRun?.spawned||p.challenge||portalMode||time>=1730);}
  function cancel(){
   if(!route||!["choice","active"].includes(route.phase))return false;
   for(const e of route.targets)if(!e.dead)retireEnemy(e);
-  route.phase="failed";return true;
+  route.phase="failed";if(route.village)VillageWitnesses.cancel(route);return true;
  }
- function spawn(q){
+ function spawn(q,types=null,origin=null){
   if(enemies.length>126)return false;
-  const center=q.risk[1],base=q.def.types;
+  const center=origin||q.risk[1],base=types||q.def.types;
   for(let j=0;j<base.length;j++){
    const type=base[j],d=EnemyTypes.get(type);if(!d)continue;
    const a=j*2.094+.4,position=LocationGeometry.free(map,center.x+Math.cos(a)*70,center.y+Math.sin(a)*70,16),stats=d.stats(time);
@@ -53,13 +55,16 @@ const RouteChoices=(()=>{
   if(!q||q.phase!=="active"||q.rewarded||q.index!==q[q.selected].length)return false;
   if(dist2(p,q[q.selected].at(-1))>=radius)return false;
   if(q.selected==="risk"&&(!q.spawned||!q.targets.every(e=>e.routeKilled)))return false;
+  const rescued=q.village?VillageWitnesses.delivered(q):2;
+  if(q.village&&(!VillageWitnesses.allResolved(q)||rescued<1))return false;
   q.rewarded=true;q.phase="done";
-  const gain=Economy.grant(q.selected==="risk"?28:6);p.xp+=q.selected==="risk"?14:4;
+  const gain=Economy.grant((q.selected==="risk"?28:6)*rescued/2);p.xp+=(q.selected==="risk"?14:4)*rescued/2;
+  if(q.village&&q.selected==="safe")for(const e of q.targets)if(!e.dead)retireEnemy(e);
   particle(q.risk.at(-1).x,q.risk.at(-1).y,q.def.color,15);
-  toast("ПУТЬ ПРОЙДЕН · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):""));
+  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):""));
   GameEvents.emit("route:complete",{ownerId:q.ownerId,map:q.map,path:q.selected,gold:gain});return true;
  }
- function update(){
+ function update(dt=0){
   const q=route;if(!q||state!=="play"||q.map!==map)return;
   if(!["waiting","choice","active"].includes(q.phase))return;
   if(q.phase==="waiting"){if(!busy()&&dist2(p,q.fork)<27){q.phase="choice";toast("РАЗВИЛКА · выбери тропу ногами");}return;}
@@ -69,11 +74,16 @@ const RouteChoices=(()=>{
    const chosen=["risk","safe"].find(k=>dist2(p,q[k][0])<radius);
    if(chosen){
     q.selected=chosen;q.phase="active";q.index=1;q.deadline=time+75;
-    toast(chosen==="risk"?"ОПАСНЫЙ ПУТЬ · одолей засаду":"ОБХОД · следуй за знаками");if(chosen==="risk"&&!spawn(q)){cancel();toast("Развилка закрыта · слишком много врагов");}
+    if(q.village){
+     const ok=chosen==="risk"?spawn(q):spawn(q,[10],q.safe[2]);
+     if(!ok){cancel();toast("Развилка закрыта · слишком много врагов");return;}
+     VillageWitnesses.begin(q);toast(chosen==="risk"?"ВЫВЕДИ СВИДЕТЕЛЕЙ · КОЛОКОЛ ОТВЛЕЧЁТ ЗАСАДУ":"ВЫВЕДИ СВИДЕТЕЛЕЙ ЗА ОГРАДОЙ · НЕ ОСТАВЛЯЙ ИХ");
+    }else{toast(chosen==="risk"?"ОПАСНЫЙ ПУТЬ · одолей засаду":"ОБХОД · следуй за знаками");if(chosen==="risk"&&!spawn(q)){cancel();toast("Развилка закрыта · слишком много врагов");}}
    }return;
   }
   if(time>q.deadline||dist2(p,q.fork)>515){cancel();toast("ПУТЬ ОСТАВЛЕН");return;}
   if(q.selected==="risk"&&q.targets.some(e=>e.dead&&!e.routeKilled)){cancel();toast("ПУТЬ ОСТАВЛЕН");return;}
+  if(q.village){VillageWitnesses.tick(q,dt);if(VillageWitnesses.allResolved(q)&&!VillageWitnesses.delivered(q)){cancel();toast("СВИДЕТЕЛИ УТРАЧЕНЫ");return;}finish();return;}
   const path=q[q.selected];
   if(q.index<path.length&&dist2(p,path[q.index])<radius){q.index++;particle(p.x,p.y,q.def.color,5);}
   finish();
@@ -81,8 +91,10 @@ const RouteChoices=(()=>{
  GameEvents.on("enemy:death",e=>{if(route?.targets.includes(e)&&e.killOwnerId===route.ownerId)e.routeKilled=true;});
  const status=()=>{
   const q=route;if(!q)return "";
+  if(q.village&&q.phase==="choice")return "↔ ВЫВЕДИ ДВУХ СВИДЕТЕЛЕЙ\nКРАСНЫЙ · КОЛОКОЛ +"+Economy.format(Economy.amount(28))+" ◈ · ЗЕЛЁНЫЙ · ОБХОД +"+Economy.format(Economy.amount(6))+" ◈";
   if(q.phase==="choice")return "↔ КРАСНЫЙ: +"+Economy.format(Economy.amount(28))+" ◈"+(q.map===1?" · КРИСТАЛЛ В ФИНАЛЕ\n":" · ")+"ЗЕЛЁНЫЙ: +"+Economy.format(Economy.amount(6))+" ◈"+(q.map===1?" · УКРЫТИЕ В ФИНАЛЕ":"");
   if(q.phase!=="active")return "";
+  if(q.village)return VillageWitnesses.stateText(q);
   return "↔ "+(q.selected==="risk"?q.def.risk+" · "+q.targets.filter(e=>e.routeKilled).length+"/"+q.targets.length:q.def.safe)+" · "+q.index+"/"+q[q.selected].length+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с";
  };
  function markers(){
@@ -90,10 +102,10 @@ const RouteChoices=(()=>{
   if(q.phase==="waiting")return [{...q.fork,color:q.def.color,symbol:"↔",name:q.def.name,track:true}];
   if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.def[k],track:true}));
   const n=q[q.selected][Math.min(q.index,q[q.selected].length-1)];
-  return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.def[q.selected],track:true}];
+  return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.def[q.selected],track:true},...(q.village?VillageWitnesses.markers(q):[])];
  }
  function draw(){
-  const q=route;if(!q||!["waiting","choice","active"].includes(q.phase))return;
+  const q=route;if(!q)return;if(q.village)VillageWitnesses.draw(q);if(!["waiting","choice","active"].includes(q.phase))return;
   const col=k=>k==="risk"?"#dc8b76":"#91c7ac";
   function mark(a,color,label){
    const x=X(a.x),y=Y(a.y);if(x<-100||x>W+100||y<-70||y>H+70)return;

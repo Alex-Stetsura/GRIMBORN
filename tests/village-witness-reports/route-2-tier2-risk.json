@@ -1,0 +1,195 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-village",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 2,
+  "map": 2,
+  "seedOffset": 0,
+  "results": [
+    {
+      "villageMetrics": {
+        "branch": "risk",
+        "useBell": true,
+        "routeGold": 0,
+        "arrivals": [
+          {
+            "id": "marta",
+            "at": 28.639999999999567
+          },
+          {
+            "id": "savva",
+            "at": 29.639999999999546
+          }
+        ],
+        "lost": [],
+        "hurt": 9,
+        "bellAt": 22.279999999999703,
+        "startedAt": 15.559999999999844,
+        "phase": "failed",
+        "endedAt": 36.4399999999994,
+        "survivors": [
+          {
+            "id": "marta",
+            "hp": 25.998526000000002,
+            "index": 4,
+            "phase": "withdrawn"
+          },
+          {
+            "id": "savva",
+            "hp": 27.808120000000002,
+            "index": 4,
+            "phase": "withdrawn"
+          }
+        ]
+      },
+      "deathCause": {
+        "type": "hurt",
+        "at": 36.4399999999994,
+        "x": 234.5,
+        "y": 1000,
+        "hp": 0,
+        "maxHp": 125,
+        "sourceType": 10,
+        "big": false,
+        "kind": "contact",
+        "kindLabel": "Контакт",
+        "title": "Кровавый зомби",
+        "attack": "Контакт",
+        "mode": "contact",
+        "tip": "Контактный урон: держи дистанцию до врага. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+        "icon": "⚔",
+        "sx": 226.5,
+        "sy": 999.1,
+        "hpBefore": 3.238745265278592,
+        "amount": 3.238745265278592,
+        "armor": 0,
+        "trait": 0,
+        "resolved": 9.445730999999999,
+        "lethal": true
+      },
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 2,
+      "map": 2,
+      "minAliveHpRatio": 0.026,
+      "minimumHpAt": 35.84,
+      "lowHpSeconds": 2.4,
+      "init": {
+        "hp": 125,
+        "damage": 20,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 36.44,
+      "kills": 32,
+      "level": 3,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": -6.21,
+      "maxHp": 125,
+      "gold": 8,
+      "earned": 6,
+      "damageEvents": {
+        "count": 16,
+        "sum": 134.43590573472
+      },
+      "peakEnemies": 31,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 63
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 20.72,
+          "level": 2,
+          "offered": [
+            "Охотничий инстинкт",
+            "Ускоренные снаряды",
+            "Чёрные вороны"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 31.8,
+          "level": 3,
+          "offered": [
+            "Маленький дракон",
+            "Броня",
+            "Чёрные вороны"
+          ],
+          "chosen": "Чёрные вороны"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 6,
+      "commands": 119,
+      "frames": 911,
+      "finalStats": {
+        "damage": 20,
+        "speed": 91,
+        "regen": 0.175,
+        "armor": 0,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 36.44,
+      "maxTime": 36.44,
+      "avgTime": 36.44,
+      "avgKills": 32,
+      "avgLevel": 3,
+      "avgMinAliveHpRatio": 0.03,
+      "avgLowHpSeconds": 2.4
+    }
+  ]
+}
