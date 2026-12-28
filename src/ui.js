@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.25</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.26</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.25</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.26</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -537,13 +537,16 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
  const active=o=>o[4]?.category==="weapon"&&p[o[4].id]>(o[4].id==="multi"?1:0);
  const fresh=o=>o[4]?.category==="weapon"&&!active(o);
  const passive=o=>o[4]?.category!=="weapon"&&!evolution(o);
- take(evolution);
+ const pathId=RunWeaponPath.active();
+ if(!pathId||!take(o=>evolution(o)&&o[4]?.id===pathId))take(evolution);
  if(choices.length<3){
   const owned=pool.filter(active),highest=Math.max(0,...owned.map(o=>p[o[4].id]||0));
   // Bias toward the player's invested weapon, rather than forcing each new weapon
   // to level 1; still keep an owned weapon choice whenever any legal one exists.
-  if(highest>=2&&!take(o=>active(o)&&(p[o[4].id]||0)===highest))take(active);
-  else if(highest<2)take(active);
+  if(!pathId||!take(o=>active(o)&&o[4]?.id===pathId)){
+   if(highest>=2&&!take(o=>active(o)&&(p[o[4].id]||0)===highest))take(active);
+   else if(highest<2)take(active);
+  }
  }
  if(choices.length<3){
   const partner=[];
@@ -560,7 +563,10 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
   // helps finish an invested combo. A maxed weapon waiting for a partner is favored
   // on non-defense levels, so synergy is reachable with the larger selection pool.
   let found=p.lv%3===0&&take(o=>passive(o)&&defense.has(o[0]));
-  if(!found&&(p.lv%3===1||partner[0]?.priority===2)){for(const needed of partner){if(take(o=>passive(o)&&(needed.id?o[4]?.id===needed.id:o[0]===needed.name))){found=true;break;}}}
+  const focused=pathId?RunWeaponPath.partner(pathId):null;
+  if(!found&&(p.lv%3===1||partner[0]?.priority===2||focused?.priority===2)){
+   if(focused)found=take(o=>passive(o)&&RunWeaponPath.optionPartner(o,pathId));
+   if(!found)for(const needed of partner){if(take(o=>passive(o)&&(needed.id?o[4]?.id===needed.id:o[0]===needed.name))){found=true;break;}}}
   if(!found)take(passive);
  }
  if(choices.length<3)take(fresh);
@@ -610,13 +616,14 @@ resume();
 
 panel(`
 <h2>УРОВЕНЬ ${p.lv}</h2>
+${RunWeaponPath.active()?`<p class="gold">${RunWeaponPath.text()}</p>`:""}
 <p>Здоровье: ${Math.ceil(p.hp)} / ${Math.ceil(p.max)} · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
 ${RunShop.canReroll()?'<button class="full" onclick="RunShop.reroll()">⚄ КОСТИ СУДЬБЫ · ОБНОВИТЬ ВЫБОР (1/1)</button>':""}
 
 ${choices.map((o,i)=>`
 <button class="full upgrade-option ${o[4]?.category==="evolution"?"upgrade-evolved":""}" onclick="selectSkill(${i})">
 ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
-<small>${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${runUpgradeDescription(o)}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
+<small>${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ ЦЕЛЬ ЗАБЕГА · </span>':""}${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${runUpgradeDescription(o)}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
 </button>`).join("")}
 `);
 }
@@ -654,6 +661,8 @@ if(save.gold>=1000)award(8);
 store();
 const report=RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:earned,duration:time,hp:p.hp,maxHp:p.max,outcome:win?"win":p.hp<=0?"dead":"exit",player:p});
 const reportPlayer=report?.players.find(r=>r.ownerId==="solo");
+const mastered=RecipeArchive.settle(win,report);
+if(mastered.length)store();
 
 const summaryHtml=`
 <h2>${win?"ПОБЕДА":deathOutcome==="dead"?"ТЫ ПАЛ":"ЗАБЕГ ЗАВЕРШЁН"}</h2>
@@ -664,6 +673,7 @@ const summaryHtml=`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
+${mastered.length?`<p class="gold">✦ ГРИМУАР · ${mastered.length===1?"ЗАПИСАНА ФОРМУЛА: "+allRunSynergies[mastered[0]].name:"ЗАПИСАНО ФОРМУЛ: "+mastered.length} · ${RecipeArchive.count()}/${Object.keys(allRunSynergies).length}</p>`:""}
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
 ${opened?`<p class="gold">✦ ПЕЧАТЬ ХРАНИТЕЛЯ · ОТКРЫТА ЗЕМЛЯ: ${CampaignProgress.maps[map+1].name}</p>`:""}
 ${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
@@ -738,15 +748,17 @@ const passives=[
 ];
 function comboInfo(w){
  const id=w[4],evo=weaponSynergies[id];const capped=evolutionCount()>=MAX_RUN_EVOLUTIONS&&!w[2]?" · Лимит 5/5":"";if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":capped}`;}
- const old={fire:["Адское пламя",5,"Критический урон 2,5×",p.critPower>=2.5],bolt:["Грозовой разряд",6,"Дальность 265",p.range>=265],blades:["Клинки жнеца",7,"Броня 14%",p.armor>=.14],multi:["Тайная очередь",6,"Скорость снарядов 224",p.projectileSpeed>=224]}[id];
- return old?(w[2]?"★ "+old[0]:"Синергия: "+old[0]+" · оружие "+(w[1]||0)+"/"+old[1]+" + "+old[2]+(canEvolveWeapon(id)?" · Готово!":capped)):"";
+ if(id==="multi"&&isMeleeHero(hero))return "Недоступно · только герои дальнего боя";
+ const old=RunWeaponPath.requirement(id);
+ return old?(w[2]?"★ "+old.name:"Синергия: "+old.name+" · оружие "+old.amount+"/"+old.target+" + "+old.label+" "+old.value+"/"+old.need+(old.ready?" · Готово!":capped)):"";
 }
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
 <button class="full" onclick="openGrimoires()">✧ ГРИМУАРЫ · СПРАВОЧНИКИ</button>
 <div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>
+${RunWeaponPath.note()}
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
-<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2])}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small></div>`).join("")}</div>
+<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2])}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small>${RunWeaponPath.card(w[4])}</div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
 <div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${relicArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;
