@@ -8,7 +8,7 @@ function makeCanvas(){
  const c={fillRect(...args){mix("R",args);},set fillStyle(v){mix("F",v);},set imageSmoothingEnabled(v){mix("S",v);}};
  return {width:0,height:0,getContext:()=>c,toBuffer:()=>Buffer.from(hash.toString(16)+":"+count)};
 }
-const doc={createElement(type){assert.equal(type,"canvas");return makeCanvas();}},ctx=vm.createContext({document:doc,window:{},Math});
+const doc={createElement(type){assert.equal(type,"canvas");return makeCanvas();}},ctx=vm.createContext({document:doc,window:{},Math,atob,Uint8ClampedArray});
 vm.runInContext(fs.readFileSync(path.join(root,"src/hero-art-v2.js"),"utf8"),ctx);
 const art=ctx.window.HeroArtV2,png=s=>crypto.createHash("sha256").update(s.toBuffer("image/png")).digest("hex");
 const names=["Barbarian","Necromancer","Huntress","Morbius","Berserker","Cursed knight","Witch","Spellcaster","Arachnid","Herald"];
