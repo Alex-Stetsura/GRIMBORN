@@ -1,0 +1,77 @@
+Other enemy sprite outputs unchanged: 2736 exact raster outputs: 72 display size 41
+{
+  dir: 0,
+  distinctLocomotion: 5,
+  neutral: [
+     8,   34, 71,
+    73, 1883,  0,
+     0
+  ],
+  wind: [
+     6,   40, 74,
+    73, 1779,  0,
+     0
+  ],
+  strike: [
+     3,   33, 77,
+    73, 2198,  0,
+     0
+  ]
+}
+{
+  dir: 1,
+  distinctLocomotion: 5,
+  neutral: [
+     7,   35, 69,
+    73, 1661,  0,
+     0
+  ],
+  wind: [
+     3,   43, 72,
+    73, 1572,  0,
+     0
+  ],
+  strike: [
+     4,   36, 71,
+    73, 1686,  0,
+     0
+  ]
+}
+{
+  dir: 2,
+  distinctLocomotion: 5,
+  neutral: [
+     9,   33, 71,
+    73, 1828,  0,
+     0
+  ],
+  wind: [
+     6,   39, 74,
+    73, 1835,  0,
+     0
+  ],
+  strike: [
+     3,   28, 77,
+    73, 2323,  0,
+     0
+  ]
+}
+{
+  dir: 3,
+  distinctLocomotion: 5,
+  neutral: [
+    10,   35, 72,
+    73, 1661,  0,
+     0
+  ],
+  wind: [
+     7,   43, 76,
+    73, 1572,  0,
+     0
+  ],
+  strike: [
+     8,   36, 75,
+    73, 1686,  0,
+     0
+  ]
+}
