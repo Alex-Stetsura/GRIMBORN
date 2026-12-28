@@ -8,14 +8,14 @@ function aimAngle(target,origin=p){
  }
  return Math.atan2(p.dy||0,p.dx||0);
 }
-function autoTarget(origin=p,used=[],range=p.range){
+function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
   if(e.dead||ghostPhased(e)||used.includes(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
-   if(n<blockedDist){blocked=e;blockedDist=n;}
-  }else if(n<bestDist){best=e;bestDist=n;}
+   if(n<blockedDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){blocked=e;blockedDist=n;}
+  }else if(n<bestDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){best=e;bestDist=n;}
  }
  return best||blocked;
 }
@@ -55,7 +55,7 @@ if(isMeleeHero(hero)&&!fire){
   if(o.dead||ghostPhased(o))return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
-  return distance<=radius&&Math.abs(delta)<=halfArc;
+  return distance<=radius&&Math.abs(delta)<=halfArc&&!LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,0);
  });
  for(const target of targets){hit(target,nativeDamage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
  castCue("melee",e,true,{angle});return;
@@ -365,7 +365,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range):target;
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;

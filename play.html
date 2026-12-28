@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.8.1a · 3D SOLO TEST.2</title>
+<title>GRIMBORN 0.8.1a · 3D SOLO TEST.3</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -3797,14 +3797,14 @@ function aimAngle(target,origin=p){
  }
  return Math.atan2(p.dy||0,p.dx||0);
 }
-function autoTarget(origin=p,used=[],range=p.range){
+function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
   if(e.dead||ghostPhased(e)||used.includes(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
-   if(n<blockedDist){blocked=e;blockedDist=n;}
-  }else if(n<bestDist){best=e;bestDist=n;}
+   if(n<blockedDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){blocked=e;blockedDist=n;}
+  }else if(n<bestDist&&(!requireLine||!LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0))){best=e;bestDist=n;}
  }
  return best||blocked;
 }
@@ -3844,7 +3844,7 @@ if(isMeleeHero(hero)&&!fire){
   if(o.dead||ghostPhased(o))return false;
   const dx=o.x-p.x,dy=o.y-p.y,distance=Math.hypot(dx,dy);
   const delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));
-  return distance<=radius&&Math.abs(delta)<=halfArc;
+  return distance<=radius&&Math.abs(delta)<=halfArc&&!LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,0);
  });
  for(const target of targets){hit(target,nativeDamage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
  castCue("melee",e,true,{angle});return;
@@ -4154,7 +4154,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range):target;
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;
@@ -7190,7 +7190,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.2</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.8.1a 3D SOLO TEST.3</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -7278,7 +7278,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.2</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.8.1a 3D SOLO TEST.3</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
