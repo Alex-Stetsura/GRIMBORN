@@ -1,0 +1,160 @@
+=== regression
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 1024x768 PASS
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 390x844 PASS
+63s deterministic all-weapons trace hero 0 PASS
+63s deterministic all-weapons trace hero 1 PASS
+63s deterministic all-weapons trace hero 2 PASS
+63s deterministic all-weapons trace hero 3 PASS
+Single-loop, event routing, projectile reuse, enemy/boss/weapon extension PASS
+1800 real loop callbacks with drawing stubs, bounded pools, FPS counter PASS
+Auto-aim in four directions, independent movement/sprite, melee from behind, lightning and shield target priority PASS
+Pause-only purchased map, moving route, map markers and full-map zoom PASS
+Monotonic difficulty, fixed enemy speeds on every map/tier/hero, accessible ranged bosses, map scaling and bounded lifesteal across all tiers PASS
+Offscreen ray-spawn margin in four viewports, recycling no rewards or dangling shields PASS
+Ghost pursuit limited, telegraph locked, sidestep safe and swept hit confirmed; boss base movement unchanged PASS
+Run regeneration rank increment and cap reflect balance profile PASS
+Species-specific actual hits, projectile provenance/reset, cast origins and evolved weapon cues PASS
+Full-run victory trophy (not boss kill) PASS
+Brief telegraphed ghost intangibility, no damage/projectile waste, boss unaffected PASS
+Ordinary archer cap, melee majority, projected separation, bounded speed, staggered shots and untouched boss PASS
+Fixed nine-wave clock, simultaneous boss HUD/map, individual death/music, isolated duel restore, flank speed and separation PASS
+Eight actual curse effects, visible persistent boss soul, refusal/no save mutation, double-click guard, cap/reset, XP menu priority, Morbius drop and arsenal PASS
+=== mobile-controls
+390x844: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+844x390: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+1024x768: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+320x568: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+Fixed joystick center, out-of-zone rejection and safe localStorage restore PASS
+=== dash-visuals
+PASS: four distinct dash animations, multiple real-position frames, Morbius large bat + reformation, bounded low-quality trails, particle-off transformation, reset, no RNG or player mutation
+=== sustain-balance
+PASS Strannik unchanged, run sustain/speed ranks, wound-time recovery, dash floor, actual HP leech, meta ranks preserve value, tier guardian scaling
+=== class-traits
+PASS class traits 10/10: tier scaling, actual damage, cooldown, invulnerability, glyphs, constraints, no persistence, co-op inactive.
+=== location-geometry
+PASS: 147 deterministic cells, max solid coverage 4.71%, 24px boss connectivity, 18 physical obstacle detours, swept collision, all crossings, spawn/secret safety and cache cap.
+PASS: real entry-point player dash, mob detouring at fixed speed, clear rare arena placement and world drawing on all three maps.
+=== guardian-arena
+PASS 8-map final circle: 9 surviving bosses preserved/separated; terrain-safe dash and movement; mobile-size enemy approach unblocked; aura timing/range/damage/expiry; death and new-run reset; no early arena.
+PASS portal gating, retained nightmare portal state, secret duel blocked, Village arena remains until detached arm defeat
+PASS actual attack zone and archer cast damage +25% only inside active aura
+=== bosses
+PASS six bosses, three phases each, locked telegraphs/dodge tests, six unique timed patterns, hit once, disc/strip/sector, Morbius phase/aim, event counts {
+  'boss:spawn': 7,
+  'boss:warn': 39,
+  'boss:attack': 39,
+  'boss:phase': 14
+}
+=== boss-directional
+PASS: 8 bosses × 3 phases × 4 cardinal models × 6 locomotion frames, real-motion facing/idle, locked attack facing, bounded atlas and no simulation mutation/RNG.
+=== hero-ultimates
+0 Кровавая ярость kills: 12 stages: swing,swing,swing,swing,swing,swing,swing,swing,swing
+1 Восстание павших kills: 12 stages: summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit
+2 Град стрел kills: 12 stages: volley,arrow-hit,arrow-hit,arrow-hit,arrow-hit,arrow-hit,volley,arrow-hit,arrow-hit,arrow-hit,arrow-hit,arrow-hit,volley,arrow-hit,arrow-hit
+3 Рой ночи kills: 12 stages: bat-wave,bat-wave,bat-wave
+Single purchase, legacy save unlock, exact kill-based charge, four real unique attacks, player ownership, pause/reset and no self-recharge PASS
+=== run-intro
+PASS 3 distinct camp drawings, prone/rising poses, no pre-run gameplay/clock, challenge starts from zero, skip, retry, reset and QA scene
+=== test2-release
+PASS 3D SOLO TEST.21 normal fresh progress, locked maps, 3 open friends, test1 save untouched, existing money and ranks preserved, QA in-memory only
+=== dash-timestep
+PASS 10 heroes × 5 timestep patterns × stationary/moving, same nominal distance, 0.32 s immunity, cooldown, solid terrain collision {"samples":100,"collision":{"x":-599.0002159928057,"y":-537,"wall":-587,"blocked":false},"stationary":[{"step":"60fps","distance":48.96000000000001,"expected":48.96},{"step":"30fps","distance":48.96000000000001,"expected":48.96},{"step":"25fps","distance":48.959999999999994,"expected":48.96},{"step":"22fps","distance":48.959999999999994,"expected":48.96},{"step":"variable","distance":48.959999999999994,"expected":48.96}]}
+=== fragile-hero-balance
+PASS specialist Wanderer-only sustain, unchanged HP/speed, hard tiers and all other classes
+=== friend-heroes
+PASS three open Test2 heroes, real paired directed projectile/claw/360 echo, multishot and melee gating, damage and directional hit, dash, each distinct charged ultimate, class rank isolation
+=== hero-builds
+PASS 20 archetypes, 10 heroes, three tiers, real menu selection/start/attack, no default stat mutation, scoped save, trial/lock guard, five evolution ledger intact
+=== death-review
+PASS exact 10s record, armor/overkill/defense, true lethal after revive, actual projectile death, report, exit/reset/limits
+=== melee-occlusion
+PASS actual tree collision, five melee heroes across three tiers, no damage through terrain or wasted basic cooldown, attack resumes around tree, original ranges and damage unchanged
+=== shield-charge-terrain
+PASS late wave close obstacle aborts cleanly; unobstructed special still applies damage
+PASS 24 obstructed and 24 clear native shield charges: eight maps, three phases, locked warning and actual movement stop at terrain, no hit behind obstruction; original clear path and damage preserved
+=== upgrade-preview
+PASS actual preview and applied values for eight defence upgrades on three difficulties; no mutation, vow, no healing trial, real UI option, one selection
+=== projectile-cover
+PASS direct enemy arrows/hero arrows/spears blocked and clear on 8 maps each; 24 blocked/open crimson archer phases; water gaps, visible-target selection, reposition, swept hit, expiry, shield, piercing order
+=== huntress-escape
+PASS distant real Mage warning, active future hazard, cooldown, actual one hit, expired warning and safe dash do not charge
+=== boss-warning-contrast
+PASS actual locked disc/strip/sector shapes; uniform contrast at pulse trough; expired beats disappear, pending remain dashed, active bright solid; no input mutation
+=== direct-magic-timestep
+PASS native Necromancer and twin caster at 16/45 ms, all tiers; ordered pierce, strict expiry, existing hit radius, ghost phase, unchanged magical traversal of solid cover
+=== hex-bat-timestep
+PASS actual Witch curse, splash and two distinct targets plus Morbius bat at both engine timesteps on three difficulties; one/two real pierce budgets, expiry, original terrain traversal
+=== fire-timestep
+PASS fireball native regular/evolved direct and splash at 16/45 ms, three difficulties, expiry, nearest hit, original magic cover
+=== lethal-order
+PASS actual fatal arrow/altar, lethal projectile before leech and contact before orbit blade, no posthumous guardian reward, survivor altar, one-time settlement, original explicit revivals and no-heal vow
+=== economy
+PASS actual nine scheduled waves: 378/522/695 full Forest yields, non-scheduled bosses excluded, one reward per wave, final cap and one seal.
+PASS actual portal entry, old gold unchanged, all subsequent reward types multiplied exactly once.
+PASS map multipliers, +25% Midas on all new earnings, two-part Village guardian single payout.
+PASS prices, owned item/duplicate guard, purse 20/15/10/5%, permanent soul cache migration/recovery, no replacement or quit cache.
+PASS all 10 starting movement ceilings, no lost ranks, diminishing exact UI, untouched base hero identity.
+PASS rank1–4 historical damage/attack, rank5–8 diminishing, maximum Ranger stats bounded; permanent HP, armor and core stat formulas unchanged.
+=== random-encounters
+Success paths, actual rewards, all 20 event render paths and idempotence: Лагерь беженцев, Раненый рыцарь, Заблудший ребёнок, Осада часовни, Проклятый купец, Пленный некромант, Горящий обоз, Чёрный алтарь, Странствующий кузнец, Охота на чудовище, Могила без имени, Кровавый дождь, Разорванная печать, Пожиратель душ, Ложный святой, Проклятая реликвия, Колодец забвения, Последний костёр, Караван мертвецов, Зов подземелья PASS
+3% one-time roll, all selections, failure/refusal, alternate necromancer path, cost guards, expiry, reset, map and active rendering PASS
+=== challenges
+PASS: unlock gates, map marker, judge attack/model phases, 99/100 dash, main-weapon restriction, no-heal, reward persistence, reset
+PASS QA challenge scene, unlock screen and real reward path (isolated save)
+=== expanded-challenges
+Expanded trials: four independent real objectives, owner/eligibility/deadline guards, two one-slot relics, two persistent seals, legacy hero save, reset PASS
+Four QA victory scenes use real reward path (isolated save) PASS
+=== guardians
+PASS all 3 final guardians × 3 phases, distinct art/patterns, real damage, prior waves, victory/relic idempotence, all three relic effects and slot/reset
+Public guardian scene starts actual 30:00 encounter PASS
+=== encounter-difficulty
+Shared party scaling 1–4, stable target ordering, fixed warning, dodge and one-hit CONFORMANCE PASS [ 20, 33, 46, 59 ]
+hard 0 Варвар idle done play 24.12 53/175 objective 22 spawned 20 kills 20
+hard 0 Варвар active done play 23.2 193/200 objective 77 spawned 20 kills 20
+hard 0 Некромант idle done play 23.6 64/110 objective 98 spawned 20 kills 20
+hard 0 Некромант active done play 22.52 110/110 objective 62 spawned 20 kills 20
+hard 0 Охотница idle failed play 18.24 37/125 objective 0 spawned 16 kills 12
+hard 0 Охотница active done play 22.8 92/125 objective 84 spawned 20 kills 20
+hard 0 Морбиус idle failed play 18.24 10/132 objective 0 spawned 16 kills 15
+hard 0 Морбиус active done play 22.08 132/132 objective 81 spawned 20 kills 20
+hard 11 Варвар idle done play 45.04 25/215 objective 100 spawned 34 kills 33
+hard 11 Варвар active done play 45.04 175/175 objective 100 spawned 34 kills 32
+hard 11 Некромант idle failed over 21.64 -3/130 objective 100 spawned 16 kills 13
+hard 11 Некромант active done play 45.04 110/110 objective 100 spawned 34 kills 30
+hard 11 Охотница idle failed over 27.72 -2/150 objective 100 spawned 22 kills 18
+hard 11 Охотница active done play 45.04 170/170 objective 100 spawned 34 kills 33
+hard 11 Морбиус idle failed over 30.36 -3/172 objective 100 spawned 24 kills 21
+hard 11 Морбиус active done play 45.04 132/132 objective 100 spawned 34 kills 22
+=== hero-art-v2
+PASS all 10 heroes × four directions × six walk and four attack states, native 80px atlas, unique PNGs, spider spinnerets, bounded cache and exact key identity. States rendered: 400 (native PNG)
+=== mob-art-v2-runtime
+PASS index.html 390×844 all map regular models, explicit sprite draw, death sequence, no gameplay mutation, bounds
+PASS index.html 844×390 all map regular models, explicit sprite draw, death sequence, no gameplay mutation, bounds
+=== art-atlas
+PASS: 4×4 directional 48px hero poses, 7 distinct 48px mobs, 7×3 64px boss phases, 6×2 flap frames, 18 props, 3 deterministic biomes×3 detail levels, bounded art and terrain caches.
+=== demon-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+=== skeleton-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+=== ghost-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+=== barbarian-raster
+PASS 144 native Barbarian states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+=== elemental-timestep
+PASS native ice/poison/dragon at 16/45ms; strict lifetime, valid impact, original freeze, splash, pools, no extra hits
+=== huntress-raster
+PASS 144 native Huntress states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+=== archer-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+=== necromancer-raster
+PASS 144 native Necromancer states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+=== heavy-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+=== returning-timestep
+PASS native returning chakram and homing raven at 16/45ms, exact lifetime, valid impact and original per-leg ledger/cap
+=== leinad-web
+PASS actual rear origin, eight 360° radial strands, one cast/2.5s, one damage per enemy/volley, weaker boss damage with no slow, nonstacking 25% slow and expiry, wall sweep/LOS, no other hero effect
+=== morbius-raster
+PASS 144 native Morbius states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+=== mage-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
