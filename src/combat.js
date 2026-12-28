@@ -209,11 +209,11 @@ if(physical||b.kind==="magic"||b.kind==="ashasArc"||b.kind==="bat"||b.kind==="he
  if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
  advancePlayerDirectShot(b,dt,grid,physical);continue;
 }
-const travelDT=b.kind==="leinadWeb"?Math.min(dt,b.life):dt;
+const travelDT=Math.min(dt,b.life);
 if(b.kind==="leinadWeb"&&LocationGeometry.firstBlock(map,b.x,b.y,b.vx*travelDT,b.vy*travelDT,0)){b.life=0;continue;}
 b.x+=b.vx*travelDT;
 b.y+=b.vy*travelDT;
-b.life-=dt;
+b.life-=travelDT;
 
 if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
 for(let e of grid.query(b.x,b.y,23)){
