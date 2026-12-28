@@ -1,0 +1,80 @@
+=== regression
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 1024x768 PASS
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 390x844 PASS
+63s deterministic all-weapons trace hero 0 PASS
+63s deterministic all-weapons trace hero 1 PASS
+63s deterministic all-weapons trace hero 2 PASS
+63s deterministic all-weapons trace hero 3 PASS
+Single-loop, event routing, projectile reuse, enemy/boss/weapon extension PASS
+1800 real loop callbacks with drawing stubs, bounded pools, FPS counter PASS
+Auto-aim in four directions, independent movement/sprite, melee from behind, lightning and shield target priority PASS
+Pause-only purchased map, moving route, map markers and full-map zoom PASS
+Monotonic difficulty, fixed enemy speeds on every map/tier/hero, accessible ranged bosses, map scaling and bounded lifesteal across all tiers PASS
+Offscreen ray-spawn margin in four viewports, recycling no rewards or dangling shields PASS
+Ghost pursuit limited, telegraph locked, sidestep safe and swept hit confirmed; boss base movement unchanged PASS
+Run regeneration rank increment and cap reflect balance profile PASS
+Species-specific actual hits, projectile provenance/reset, cast origins and evolved weapon cues PASS
+Full-run victory trophy (not boss kill) PASS
+Brief telegraphed ghost intangibility, no damage/projectile waste, boss unaffected PASS
+Ordinary archer cap, melee majority, projected separation, bounded speed, staggered shots and untouched boss PASS
+Fixed nine-wave clock, simultaneous boss HUD/map, individual death/music, isolated duel restore, flank speed and separation PASS
+Eight actual curse effects, visible persistent boss soul, refusal/no save mutation, double-click guard, cap/reset, XP menu priority, Morbius drop and arsenal PASS
+=== mobile-controls
+390x844: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+844x390: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+1024x768: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+320x568: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+Fixed joystick center, out-of-zone rejection and safe localStorage restore PASS
+=== dash-visuals
+PASS: four distinct dash animations, multiple real-position frames, Morbius large bat + reformation, bounded low-quality trails, particle-off transformation, reset, no RNG or player mutation
+=== sustain-balance
+PASS Strannik unchanged, run sustain/speed ranks, wound-time recovery, dash floor, actual HP leech, meta ranks preserve value, tier guardian scaling
+=== class-traits
+PASS class traits 10/10: tier scaling, actual damage, cooldown, invulnerability, glyphs, constraints, no persistence, co-op inactive.
+=== location-geometry
+PASS: 147 deterministic cells, max solid coverage 4.71%, 24px boss connectivity, 18 physical obstacle detours, swept collision, all crossings, spawn/secret safety and cache cap.
+PASS: real entry-point player dash, mob detouring at fixed speed, clear rare arena placement and world drawing on all three maps.
+=== guardian-arena
+PASS 8-map final circle: 9 surviving bosses preserved/separated; terrain-safe dash and movement; mobile-size enemy approach unblocked; aura timing/range/damage/expiry; death and new-run reset; no early arena.
+PASS portal gating, retained nightmare portal state, secret duel blocked, Village arena remains until detached arm defeat
+PASS actual attack zone and archer cast damage +25% only inside active aura
+=== bosses
+PASS six bosses, three phases each, locked telegraphs/dodge tests, six unique timed patterns, hit once, disc/strip/sector, Morbius phase/aim, event counts {
+  'boss:spawn': 7,
+  'boss:warn': 39,
+  'boss:attack': 39,
+  'boss:phase': 14
+}
+=== boss-directional
+PASS: 8 bosses × 3 phases × 4 cardinal models × 6 locomotion frames, real-motion facing/idle, locked attack facing, bounded atlas and no simulation mutation/RNG.
+=== hero-ultimates
+0 Кровавая ярость kills: 12 stages: swing,swing,swing,swing,swing,swing,swing,swing,swing
+1 Восстание павших kills: 12 stages: summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit
+2 Град стрел kills: 12 stages: volley,arrow-hit,arrow-hit,arrow-hit,arrow-hit,arrow-hit,volley,arrow-hit,arrow-hit,arrow-hit,arrow-hit,arrow-hit,volley,arrow-hit,arrow-hit
+3 Рой ночи kills: 12 stages: bat-wave,bat-wave,bat-wave
+Single purchase, legacy save unlock, exact kill-based charge, four real unique attacks, player ownership, pause/reset and no self-recharge PASS
+=== run-intro
+PASS 3 distinct camp drawings, prone/rising poses, no pre-run gameplay/clock, challenge starts from zero, skip, retry, reset and QA scene
+=== test2-release
+PASS 3D SOLO TEST.7 normal fresh progress, locked maps, 3 open friends, test1 save untouched, existing money and ranks preserved, QA in-memory only
+=== dash-timestep
+PASS 10 heroes × 5 timestep patterns × stationary/moving, same nominal distance, 0.32 s immunity, cooldown, solid terrain collision {"samples":100,"collision":{"x":-599.0002159928057,"y":-537,"wall":-587,"blocked":false},"stationary":[{"step":"60fps","distance":48.96000000000001,"expected":48.96},{"step":"30fps","distance":48.96000000000001,"expected":48.96},{"step":"25fps","distance":48.959999999999994,"expected":48.96},{"step":"22fps","distance":48.959999999999994,"expected":48.96},{"step":"variable","distance":48.959999999999994,"expected":48.96}]}
+=== fragile-hero-balance
+PASS specialist Wanderer-only sustain, unchanged HP/speed, hard tiers and all other classes
+=== friend-heroes
+PASS three open Test2 heroes, real paired directed projectile/claw/360 echo, multishot and melee gating, damage and directional hit, dash, each distinct charged ultimate, class rank isolation
+=== hero-builds
+PASS 20 archetypes, 10 heroes, three tiers, real menu selection/start/attack, no default stat mutation, scoped save, trial/lock guard, five evolution ledger intact
+=== death-review
+PASS exact 10s record, armor/overkill/defense, true lethal after revive, actual projectile death, report, exit/reset/limits
+=== melee-occlusion
+PASS actual tree collision, five melee heroes across three tiers, no damage through terrain or wasted basic cooldown, attack resumes around tree, original ranges and damage unchanged
+=== shield-charge-terrain
+PASS late wave close obstacle aborts cleanly; unobstructed special still applies damage
+PASS 24 obstructed and 24 clear native shield charges: eight maps, three phases, locked warning and actual movement stop at terrain, no hit behind obstruction; original clear path and damage preserved
+=== upgrade-preview
+PASS actual preview and applied values for eight defence upgrades on three difficulties; no mutation, vow, no healing trial, real UI option, one selection
+=== projectile-cover
+PASS direct enemy arrows/hero arrows/spears blocked and clear on 8 maps each; 24 blocked/open crimson archer phases; water gaps, visible-target selection, reposition, swept hit, expiry, shield, piercing order
+=== huntress-escape
+PASS distant real Mage warning, active future hazard, cooldown, actual one hit, expired warning and safe dash do not charge

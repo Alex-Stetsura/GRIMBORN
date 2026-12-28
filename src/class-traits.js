@@ -4,7 +4,7 @@
  const data=[
   ["Ярость стали","4 убийства в пределах 85 шагов заряжают стойку.",4,.32,.07,12,"#c28b56"],
   ["Костяной заслон","8 убитых обычных врагов образуют костяной заслон.",8,.34,.08,14,"#d1cfb8"],
-  ["Ускользание","Рывок рядом с врагом даёт защиту на 3 сек.",1,.42,.09,8,"#a6d7a2"],
+  ["Ускользание","Рывок рядом с врагом или из отмеченной опасной зоны босса даёт защиту на 3 сек.",1,.42,.09,8,"#a6d7a2"],
   ["Кровавый туман","Фактически восстанови вампиризмом 7% максимального здоровья.",1,.40,.09,11,"#bc556e"],
   ["Последняя воля","При здоровье ниже 35% следующий удар ослаблен.",1,.36,.08,13,"#ee904c"],
   ["Проклятый бастион","Следующий удар спереди частично блокируется.",1,.40,.09,10,"#a4b8ce"],
@@ -28,7 +28,18 @@
  function countNear(a,es,r){let n=0;for(const e of es){if(!e.dead&&!e.big&&(e.x-a.x)**2+(e.y-a.y)**2<=r*r)n++;if(n>=3)break;}return n;}
  function kill(a,e,at){if(!charging(a,at)||e.big||e.trialJudge||e.morbiusBoss)return;const s=a.classTrait;if(s.id===0&&(e.x-a.x)**2+(e.y-a.y)**2<=85*85||s.id===1)s.charge=Math.min(data[s.id][2],s.charge+1);}
  function leech(a,actual,at){if(charging(a,at)&&a.classTrait.id===3&&actual>0&&a.max>0)a.classTrait.charge=Math.min(.07,a.classTrait.charge+actual/a.max);}
- function dash(a,at,es){if(!charging(a,at)||a.classTrait.id!==2)return;if(es.some(e=>!e.dead&&(e.x-a.x)**2+(e.y-a.y)**2<=10000))a.classTrait.until=at+3;}
+ function dangerUnderfoot(a,e){
+  if(e.dead||!e.big||typeof insideBossZone!=="function")return false;
+  const warning=e.warn>0,active=e.specialActive>0,elapsed=e.specialElapsed||0;
+  if(!warning&&!active)return false;
+  return (e.specialZones||[]).some(q=> (warning||q.t+q.d>=elapsed)&&insideBossZone(q,a.x,a.y));
+ }
+ function dash(a,at,es){if(!charging(a,at)||a.classTrait.id!==2)return;
+  // A distant caster can put its warning directly under the huntress.
+  // Escape from that marked ground deserves the same bounded trait as
+  // escaping an enemy next to her. No free trigger out of danger.
+  if(es.some(e=>!e.dead&&((e.x-a.x)**2+(e.y-a.y)**2<=10000||dangerUnderfoot(a,e))))a.classTrait.until=at+3;
+ }
  function tick(a,at,dt,moved){if(!charging(a,at)||a.classTrait.id!==6)return;const s=a.classTrait;if(s.until>at)return;if(moved){s.charge=0;return;}
  s.charge=Math.min(1.2,s.charge+dt);if(s.charge>=1.2){s.until=at+3;s.charge=0;}}
  function hexImpact(a,e,damage,at){

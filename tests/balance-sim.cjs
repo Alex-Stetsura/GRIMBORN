@@ -11,6 +11,8 @@
  * BALANCE_NIGHT_AWARE=1 reacts to visible late-map attack warnings/fields.
  * BALANCE_AUTO=1 uses a range/safety movement policy for auto-target attacks;
  * unset keeps the original directional aiming policy for historical reproduction.
+ * BALANCE_COVER_AWARE=1 makes Huntress driver prefer clear firing lines and
+ * recognize on-screen attack zones even when their caster is off camera.
  * BALANCE_DIFFICULTY=0/1/2 selects difficulty (default Wanderer, 0).
  * BALANCE_GIFTS=accept chooses and seeks cursed boss gifts; default declines every offer.
  * BALANCE_TRIAL=dash/solo/noheal starts a real challenge; no extra rewards assumed.
@@ -33,7 +35,7 @@ if(metaProfile&&!metaProfileRanks)throw Error("Invalid BALANCE_PROFILE");
 const metaProfilePrice=Object.values(metaProfileRanks||{}).reduce((sum,r)=>sum+50*r+35*r*(r-1)/2,metaProfile==="fullRanger"?8550:0);
 const focusPolicy=process.env.BALANCE_FOCUS==="1",nightAware=process.env.BALANCE_NIGHT_AWARE==="1";
 const requestedBuild=process.env.BALANCE_BUILD||"default";
-const autoPolicy=process.env.BALANCE_AUTO==="1";
+const autoPolicy=process.env.BALANCE_AUTO==="1",coverAware=process.env.BALANCE_COVER_AWARE==="1";
 const acceptGifts=process.env.BALANCE_GIFTS==="accept";
 const scrollUnlocked=process.env.BALANCE_SCROLL==="1";
 const trialMode=process.env.BALANCE_TRIAL||"";
@@ -66,7 +68,7 @@ function load(hero,seed){
  return ctx;
 }
 const driver=String.raw`
-function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGifts,trialMode,metaRanks,sustainPolicy,seekPortal,focusPolicy,nightAware,requestedBuild){
+function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGifts,trialMode,metaRanks,sustainPolicy,seekPortal,focusPolicy,nightAware,requestedBuild,coverAware){
  hero=heroId;level=difficulty;map=mapId;if(requestedBuild!=="default"){main();if(!HeroBuilds.choose(heroId,requestedBuild))throw Error("Invalid build");}if(trialMode){save.challengeUnlocked=true;chosenChallenge=trialMode;}start();
  // Assert the permanent-upgrade-free starting state before simulated input.
  if(hero!==heroId||!heroUnlocked(heroId))throw Error("Selected hero was not actually used");
@@ -184,7 +186,9 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGift
   const drops=gems.filter(g=>!g.used&&visible(g)).map(g=>({dx:g.x-p.x,dy:g.y-p.y,d:dist(p,g),value:g.value}));
   const projectiles=enemyShots.filter(q=>q.life>0&&visible(q)).map(q=>({dx:q.x-p.x,dy:q.y-p.y,vx:q.vx,vy:q.vy}));
   const nearest=seenEnemies.reduce((best,e)=>!best||e.d<best.d?e:best,null);
-  const bossThreats=seenEnemies.filter(v=>v.e.big&&(v.e.warn>0||v.e.specialActive>0)).map(v=>v.e);
+  const bossThreats=coverAware?enemies.filter(e=>!e.dead&&e.big&&(e.warn>0||e.specialActive>0)&&
+    (visible(e,10)||e.specialZones?.some(q=>visible(q,(q.shape==="strip"?q.len+q.w:q.r||0)+10)))):
+    seenEnemies.filter(v=>v.e.big&&(v.e.warn>0||v.e.specialActive>0)).map(v=>v.e);
   const ghostWarnings=seenEnemies.filter(v=>v.e.type===1&&v.e.pursuitWarn>0&&v.e.pursuitWarn<.58).map(v=>v.e);
   // The driver can react to visible cave-specific paths and active hazards,
   // never reads the future RNG or internal cooldowns.
@@ -225,7 +229,7 @@ function runBalanceTrial(heroId,trialSeed,autoPolicy,difficulty,mapId,acceptGift
       let val=rangeFit*(hero===0?6:5.5);
       if(v.e.type===6)val*=1.08;
       if(v.e.big)val*=1.05;
-      attack=Math.max(attack,val);
+      if(!coverAware||hero!==2||val<=attack||!LocationGeometry.projectileBlock(map,p.x+mx0*.42,p.y+my0*.42,v.dx+(v.vx-mx0)*.42,v.dy+(v.vy-my0)*.42,1))attack=Math.max(attack,val);
      }
     }else if(v.d<170||v.d<p.range){
      const align=(v.dx*d.x+v.dy*d.y)/v.d;
@@ -345,8 +349,8 @@ for(const hero of selectedHeroes){
  for(let trial=0;trial<trials;trial++){
   const seed=(12345678+(trial+seedOffset)*104729)>>>0;
   const ctx=load(hero,seed);
-  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+','+autoPolicy+','+difficulty+','+mapId+','+acceptGifts+','+JSON.stringify(trialMode)+','+ (metaRanks|| (metaProfileRanks?1:0))+','+sustainPolicy+','+seekPortal+','+focusPolicy+','+nightAware+','+JSON.stringify(requestedBuild)+')',ctx,{filename:'balance-driver.js',timeout:300000});
-  r.focusPolicy=focusPolicy;r.nightAware=nightAware;r.metaProfile=metaProfile;r.metaProfileRanks=metaProfileRanks;r.metaProfilePrice=metaProfilePrice;results.push(r);
+  const r=vm.runInContext(driver+'\nrunBalanceTrial('+hero+','+seed+','+autoPolicy+','+difficulty+','+mapId+','+acceptGifts+','+JSON.stringify(trialMode)+','+ (metaRanks|| (metaProfileRanks?1:0))+','+sustainPolicy+','+seekPortal+','+focusPolicy+','+nightAware+','+JSON.stringify(requestedBuild)+','+coverAware+')',ctx,{filename:'balance-driver.js',timeout:300000});
+  r.focusPolicy=focusPolicy;r.nightAware=nightAware;r.coverAware=coverAware;r.metaProfile=metaProfile;r.metaProfileRanks=metaProfileRanks;r.metaProfilePrice=metaProfilePrice;results.push(r);
   console.log([r.name,r.fixtureUnlock?"QA unlock":"starter",trial+1,r.seed,r.time.toFixed(2),r.kills,r.level,r.win?'WIN':r.timeout?'TIMEOUT':'DEATH','HP '+r.hp+'/'+r.maxHp,'bosses '+r.bosses.filter(b=>b.end!==null).length+'/'+r.bosses.length,'dash '+r.dashes].join(' | '));
   fs.writeFileSync(output,JSON.stringify({checkout:gameDir,viewport,reactionSeconds:.28,stepSeconds:.04,trialsPerHero:trials,policy:autoPolicy?"auto-target":"directional",difficulty,map:mapId,seedOffset,results},null,2));
  }

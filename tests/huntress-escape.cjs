@@ -1,0 +1,14 @@
+const assert=require("node:assert/strict"),fs=require("fs"),path=require("path");
+const code=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const {load}=new Function("require","__dirname",code+";return {load};")(require,__dirname),r=load(path.resolve(__dirname,"..")).run;
+r('hero=2;level=0;start();time=10;enemies=[];p.x=p.y=0;p.inv=0;p.crit=0;p.armor=0;p.dash=0;var v={x:170,y:0,type:6,big:true,hp:500,max:500,phase:3,wave:1,dead:false};initRecurringBoss(v,1);v.phase=3;beginRecurringWarning(v);enemies=[v]');
+assert(r('insideBossSpecial(v,p.x,p.y)&&dist(v,p)>100&&v.warn>0'));
+r('dash()');assert.equal(r('p.classTrait.until'),13);
+r('p.inv=0;var hp=p.hp;takeDamage(30,{kind:"boss-special",sourceBoss:v,sourceBig:true,x:v.x,y:v.y})');
+assert(r('hp-p.hp<30&&hp-p.hp>0'));assert.equal(r('p.classTrait.next'),18);
+r('p.dash=0;dash()');assert.equal(r('p.classTrait.until'),0);
+r('time=18.1;p.dash=0;v.warn=0;v.specialActive=0;dash()');assert.equal(r('p.classTrait.until'),0);
+r('time=19;p.dash=0;v.warn=1;p.x=-100;p.y=-100;dash()');assert.equal(r('p.classTrait.until'),0);
+r('p.x=p.y=0;time=20;p.dash=0;v.warn=0;v.specialActive=.1;v.specialElapsed=5;dash()');assert.equal(r('p.classTrait.until'),0);
+r('p.dash=0;v.specialElapsed=.8;dash()');assert.equal(r('p.classTrait.until'),23);
+console.log("PASS distant real Mage warning, active future hazard, cooldown, actual one hit, expired warning and safe dash do not charge");
