@@ -33,6 +33,20 @@ function drawMorbiusScene(){
 }
 // Telegraphs use locked combat coordinates, flattened consistently with the game's camera.
 function dangerColor(e){return e.specialColor||"#ff514d";}
+// A stable two-tone edge keeps a telegraph legible over dark or bright floors.
+// Draw the exact existing collision path: no extra hazard area. Future beats
+// use broken outlines and a faint wash; active impacts use a solid bright edge.
+function bossZoneSurface(col,alpha,progress,impact,active,fade){
+ c.fillStyle=col;
+ c.globalAlpha=active?.48*fade:impact?.065:.095+progress*.105;
+ c.fill();
+ c.setLineDash(active?[]:impact?[3,5]:[6,3]);
+ c.lineWidth=active?4.4:3.7;c.strokeStyle="#171219";
+ c.globalAlpha=active?.88*fade:.80;c.stroke();
+ c.lineWidth=active?2.8:1.9;c.strokeStyle=active?"#fff0d4":col;
+ c.globalAlpha=active?.96*fade:impact?.58:.76+.20*clamp(alpha,0,1);
+ c.stroke();c.setLineDash([]);
+}
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
  if(!zones.length)return;
@@ -53,9 +67,7 @@ function bossSpecialShape(e,alpha,impact=false){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
-  c.fillStyle=col;c.strokeStyle=col;c.lineWidth=active?3:1.35;
-  c.globalAlpha=active?.48*fade:alpha*(impact?.12:.16+progress*.10);shape(q);c.fill();
-  c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
+  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
   if(e.questBoss){drawSideQuestImpact(q,e,f);}
@@ -103,11 +115,8 @@ function vampireSpecialShape(e,alpha,impact=false){
  for(const q of zones){
   if(impact&&elapsed>q.t+q.d)continue;
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d,f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=1-f*.62;
-  // Danger color and stroke are independent of particle settings.
-  c.fillStyle=col;c.strokeStyle=active?"#ffe7df":col;c.lineWidth=active?2.8:1.55;c.setLineDash(active?[]:[4,3]);
-  c.globalAlpha=active?.54*fade:alpha*(impact?.12:.17+progress*.18);path(q);c.fill();
-  c.globalAlpha=active?.95*fade:alpha*(impact?.52:.83);path(q);c.stroke();
-  c.setLineDash([]);
+  // The duel uses the same contrast treatment, retaining its own palette/art.
+  path(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
   if(!active)continue;
   c.globalAlpha=.88*fade;c.strokeStyle="#ffe5d7";c.fillStyle="#ffd6d5";c.lineWidth=1.7;
   if(q.shape==="disc"){
