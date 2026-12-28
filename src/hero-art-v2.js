@@ -457,6 +457,134 @@ function humanoid(T,kind,t,side,back,frame,stage){
   for(let j=1;j<=3;j++){const v=4+j*3;if(side){S([[sx+v,sy-v*.55],[sx+v+2,sy],[sx+v,sy+v*.55]],j===1?t.accent:t.mid,1);}else{S([[sx-v,sy+v*.38],[sx-v*.5,sy+v*.75],[sx+v*.5,sy+v*.75],[sx+v,sy+v*.38]],j===1?t.accent:t.mid,1);}}
  }
 }
+// Hero 0 only: a hand-made faceted 80px warrior, row 3 visual direction.
+function barbarianRow3(T,t,side,back,frame,stage){
+ const {R,P,L,S,O,shape,diamond}=T;
+ const col={ink:"#211d20",shade:"#372b29",hide:"#553a2c",leather:"#79533a",light:"#aa7850",fur:"#756353",furHi:"#c0a986",furLit:"#e2ceb0",red:"#72413b",redHi:"#a66755",steel:"#70888d",steelHi:"#cad2c4",skin:"#ba805d",skinD:"#795043",skinH:"#dba57e",hair:"#4c322c",hairH:"#80553d",brass:"#b49861"};
+ const {ink,shade,hide,leather,light,fur,furHi,furLit,red,redHi,steel,steelHi,skin,skinD,skinH,hair,hairH,brass}=col;
+ const phase=[0,3,5,0,-3,-5][frame],lift=[0,1,2,1,1,2][frame],inMotion=frame!==0&&frame!==3;
+ const strike=stage===1||stage===2,wind=stage===0,recover=stage===3,attack=stage>=0;
+ const x=side?39:39,bob=lift?1:0,lean=strike?(side?3:2):wind?-1:0;
+ const h=x+lean,y=10+bob+(wind?-1:0),shoulder=30+bob,hips=50;
+ // Legs: independent femur/shin/boot shapes. Alternating lift and plant.
+ function leg(s,far){
+   const q=s*phase;const cx=x+s*(side?4.5:6.5),ky=61+(side?Math.abs(q)*.2:q*.32),fx=side?cx+q*1.35:cx+s*q*.40;
+   const fy=74-((inMotion&&q>0)?Math.abs(q)*.85:frame===3&&s===1?1:0),k=side?(cx+fx)*.5+q*.4:cx+s*.8;
+   const a=far?shade:hide,b=far?hide:leather,c=far?leather:light;
+   shape([[cx-5,hips-2],[cx+5,hips-2],[k+5,ky-1],[k+4,ky+1],[fx+4,fy-6],[fx+3,fy],[fx-4,fy],[fx-5,fy-7],[k-4,ky+1]],a,ink,1);
+   P([[cx-3,hips],[cx+3,hips],[k+3,ky-1],[k-1,ky+2],[k-3,ky-2]],b);
+   P([[k-3,ky+2],[k+3,ky+2],[fx+2,fy-7],[fx-3,fy-7]],b);
+   L(k-3,ky-2,k+2,ky-1,c);L(fx-2,fy-8,fx+3,fy-7,shade);
+   // Fur boot cuff, dark leather ankle and accented toe/sole.
+   shape([[fx-5,fy-9],[fx-3,fy-11],[fx+3,fy-10],[fx+5,fy-7],[fx+1,fy-5],[fx-5,fy-6]],far?fur:furHi,ink,1);
+   L(fx-4,fy-8,fx+2,fy-9,far?light:furLit);
+   shape([[fx-4,fy-6],[fx+3,fy-6],[fx+4,fy-1],[fx+(side?8:6),fy+1],[fx+(side?7:5),fy+2],[fx-5,fy+2],[fx-6,fy]],shade,ink,1);
+   P([[fx-4,fy-5],[fx+2,fy-5],[fx+3,fy-1],[fx-4,fy]],b);
+   L(fx-4,fy-3,fx+2,fy-3,brass);L(fx-4,fy+1,fx+(side?6:4),fy+1,far?hide:light);
+ }
+ leg(side?-1:1,true);leg(side?1:-1,false);
+ // Worn asymmetrical fur and cloth at waist, leaves knees visible.
+ shape([[x-12,hips-3],[x+10,hips-3],[x+13,57-phase*.25],[x+8,62-phase*.3],[x+2,58],[x-3,63+phase*.3],[x-5,59],[x-12,61-phase*.25],[x-14,55]],hide,ink,1);
+ P([[x-10,hips-1],[x-5,hips-1],[x-2,56],[x-6,61+phase*.25],[x-8,57],[x-13,59]],furHi);
+ P([[x-10,hips],[x-5,hips],[x-5,56],[x-8,54],[x-10,57]],furLit);
+ P([[x+2,hips],[x+8,hips],[x+6,63-phase*.3],[x+2,66-phase*.25],[x+1,59],[x-1,62]],red);
+ L(x+3,hips+1,x+4,62-phase*.25,redHi);
+ L(x-10,53,x-11,57,fur);L(x-7,54,x-5,59,fur);
+ // Narrowed tapered torso, bare upper chest with strong, shallow anatomical facets.
+ const w=side?10:14;
+ shape([[h-w-3,shoulder+2],[h-w+1,shoulder-3],[h-6,shoulder-4],[h+6,shoulder-4],[h+w,shoulder-1],[h+w+3,shoulder+4],[h+w-1,41],[x+9,hips],[x-9,hips],[h-w+1,42]],skinD,ink,1);
+ P([[h-w+1,shoulder],[h-3,shoulder-2],[h+1,31],[h+w-2,shoulder],[h+w-1,38],[h+5,42],[x+7,49],[x-7,49],[h-w+2,41]],skin);
+ if(back){
+   P([[h-w+2,shoulder+1],[h-2,shoulder],[h-2,39],[h-6,43],[h-w+2,39]],skinH);
+   P([[h+2,shoulder],[h+w-2,shoulder+1],[h+w-2,39],[h+6,43],[h+2,39]],skinD);
+   L(h,shoulder+1,x,46,shade);L(h+w-4,shoulder+1,x-8,49,hide,4);L(h+w-4,shoulder+1,x-8,49,light);
+ }else{
+   P([[h-w+2,shoulder+2],[h-2,shoulder],[h-1,37],[h-6,40],[h-w+2,38]],skinH);
+   P([[h+2,shoulder],[h+w-2,shoulder+2],[h+w-2,37],[h+5,39],[h+2,37]],skinH);
+   L(h,shoulder+1,h,39,skinD);L(h-5,42,h+5,41,skinD);
+   P([[h-6,40],[h-2,41],[h-1,45],[h-5,46]],skinH);
+   // Cross-body dark leather shoulder harness, bronze circular fastener.
+   L(h-w+3,shoulder-1,x+8,49,ink,5);L(h-w+3,shoulder-1,x+8,49,leather,3);
+   L(h-w+3,shoulder-2,x+8,48,light);
+   O(h-4,shoulder+6,3,3,shade);O(h-4,shoulder+6,2,2,brass);R(h-4,shoulder+5,1,2,ink);
+ }
+ // Waist belt, curved leather and metal buckle; tuck swordless sash at side.
+ shape([[x-10,47],[x+10,47],[x+11,51],[x+8,54],[x-9,54],[x-11,51]],shade,ink,1);
+ L(x-8,49,x+9,49,light);shape([[x-3,49],[x+3,48],[x+4,52],[x-3,53]],brass,ink,1);R(x-1,50,3,2,hide);
+ shape([[x-12,51],[x-7,51],[x-7,56],[x-12,57]],leather,ink,1);R(x-11,53,2,1,brass);
+ // Head deliberately narrower than old square head, swept hair and pointed beard.
+ let hx=h+(side?2:0);
+ P([[hx-4,y+17],[hx+5,y+17],[hx+5,shoulder],[hx-5,shoulder]],skinD);
+ shape([[hx-8,y+5],[hx-7,y+1],[hx-3,y-2],[hx+4,y-2],[hx+8,y+1],[hx+9,y+7],[hx+7,y+16],[hx+3,y+20],[hx-4,y+19],[hx-8,y+14]],hair,ink,1);
+ if(back){
+   P([[hx-7,y+4],[hx-5,y],[hx+1,y-1],[hx+6,y+1],[hx+7,y+12],[hx+3,y+17],[hx-5,y+16]],hairH);
+   P([[hx-6,y+5],[hx-2,y+2],[hx+1,y+14],[hx-4,y+16]],hair);
+   L(hx+3,y+2,hx+4,y+13,hair,2);P([[hx-3,y+16],[hx+3,y+16],[hx+4,y+20],[hx-4,y+20]],skinD);
+ }else if(side){
+   shape([[hx-2,y+4],[hx+5,y+3],[hx+8,y+6],[hx+8,y+9],[hx+11,y+11],[hx+7,y+12],[hx+8,y+16],[hx+4,y+19],[hx-1,y+17],[hx-3,y+12]],skinD,ink,1);
+   P([[hx,y+4],[hx+5,y+4],[hx+6,y+8],[hx+9,y+10],[hx+5,y+11],[hx+5,y+15],[hx+1,y+15]],skin);
+   L(hx+2,y+8,hx+7,y+8,shade);R(hx+5,y+9,2,1,furLit);R(hx+6,y+9,1,1,ink);
+   P([[hx-2,y+11],[hx+2,y+13],[hx+7,y+12],[hx+7,y+17],[hx+4,y+22],[hx+1,y+22],[hx-2,y+18]],hair);
+   L(hx+3,y+15,hx+4,y+20,hairH);R(hx-3,y+9,2,3,skin);
+ }else{
+   P([[hx-6,y+5],[hx+6,y+5],[hx+7,y+10],[hx+5,y+14],[hx+2,y+17],[hx-3,y+17],[hx-6,y+13]],skinD);
+   P([[hx-5,y+5],[hx+5,y+5],[hx+5,y+11],[hx+3,y+13],[hx-4,y+13],[hx-5,y+10]],skin);
+   P([[hx-5,y+5],[hx+4,y+5],[hx+3,y+7],[hx-4,y+8]],skinH);
+   L(hx-5,y+8,hx-2,y+9,shade);L(hx+2,y+9,hx+5,y+8,shade);
+   R(hx-4,y+9,2,1,furLit);R(hx+3,y+9,2,1,furLit);R(hx-3,y+9,1,1,ink);R(hx+3,y+9,1,1,ink);
+   L(hx,y+9,hx-1,y+12,skinD);R(hx,y+11,1,1,skinH);
+   P([[hx-6,y+12],[hx-3,y+14],[hx,y+13],[hx+3,y+14],[hx+6,y+12],[hx+6,y+17],[hx+3,y+20],[hx+1,y+23],[hx-2,y+22],[hx-5,y+19]],hair);
+   L(hx-4,y+15,hx-2,y+19,hairH);L(hx+3,y+15,hx+1,y+20,hairH);R(hx-2,y+15,4,1,skinD);
+ }
+ // Swept irregular fringe, layered strands, not a helmet-like square cap.
+ if(!back){
+   P([[hx-9,y+3],[hx-7,y-1],[hx-2,y-3],[hx+4,y-2],[hx+8,y+1],[hx+7,y+5],[hx+2,y+3],[hx-1,y+5],[hx-5,y+3],[hx-8,y+7]],hair);
+   S([[hx-7,y+2],[hx-3,y-1],[hx+1,y],[hx+3,y+2]],hairH);
+   S([[hx-2,y-2],[hx+3,y-1],[hx+6,y+2]],light);L(hx-5,y+2,hx-1,y+1,hairH);
+ }
+ // Arms articulated with tapered muscle polygons and cuff/hand geometry.
+ const hands=[];
+ for(const sign of [-1,1]){
+   const far=side&&sign<0,ax=h+sign*(w+1),ay=shoulder+2;
+   let hx=side?x+sign*11+(sign===1?9:0):x+sign*(sign===1?23:17);
+   let hy=47-sign*phase*.55;
+   if(sign===1){if(wind){hx=x+10;hy=34;}else if(stage===1){hx=x+7;hy=38;}else if(stage===2){hx=x+4;hy=43;}else if(recover){hx=x+13;hy=48;}}
+   const ex=(ax+hx)/2+sign*4,ey=(ay+hy)/2+2;
+   shape([[ax-4,ay-1],[ax+3,ay-1],[ex+4,ey-2],[ex+3,ey+3],[hx+3,hy-2],[hx+4,hy+2],[hx-4,hy+3],[hx-5,hy-2],[ex-3,ey+1],[ax-4,ay+3]],far?skinD:skin,ink,1);
+   P([[ax-3,ay],[ax+1,ay],[ex+1,ey-2],[ex-2,ey],[ax-3,ay+2]],far?skin:skinH);
+   P([[ex-1,ey+1],[ex+2,ey+1],[hx+2,hy-1],[hx-2,hy]],far?skinD:skinH);
+   // Left shoulder wears a layered shaggy pelt, right is exposed leather.
+   const furSign=back?1:-1;
+   if(sign===furSign){
+     shape([[ax-8,ay-4],[ax-5,ay-8],[ax-2,ay-7],[ax+3,ay-8],[ax+7,ay-5],[ax+6,ay-1],[ax+8,ay+3],[ax+4,ay+2],[ax+3,ay+6],[ax,ay+3],[ax-3,ay+7],[ax-4,ay+3],[ax-8,ay+5],[ax-7,ay+1]],fur,ink,1);
+     P([[ax-6,ay-4],[ax-3,ay-6],[ax+3,ay-6],[ax+5,ay-3],[ax+2,ay-1],[ax-2,ay+2],[ax-5,ay]],furHi);
+     P([[ax-5,ay-4],[ax-2,ay-6],[ax+2,ay-5],[ax,ay-3],[ax-3,ay]],furLit);
+     for(const [a,b] of [[-5,-1],[-2,1],[2,0],[4,-3],[-1,-3]])L(ax+a,ay+b,ax+a-1,ay+b+3,furHi);
+   }else{
+     shape([[ax-4,ay-3],[ax+1,ay-5],[ax+4,ay-3],[ax+4,ay+1],[ax,ay+3],[ax-4,ay+1]],hide,ink,1);
+     L(ax-3,ay-3,ax+2,ay-3,light);R(ax+1,ay,1,1,brass);
+   }
+   shape([[hx-4,hy-4],[hx+3,hy-5],[hx+4,hy+1],[hx+2,hy+3],[hx-4,hy+2]],shade,ink,1);
+   L(hx-3,hy-3,hx+3,hy-3,leather,2);L(hx-3,hy,hx+3,hy,brass);
+   shape([[hx-3,hy+1],[hx+2,hy+1],[hx+3,hy+5],[hx+1,hy+6],[hx-3,hy+5]],skinD,ink,1);R(hx-2,hy+2,3,2,skin);
+   hands.push({x:hx,y:hy+3});
+ }
+ const hand=hands[1],a=wind?-2.2:stage===1?-.7:stage===2?.88:recover?-1.05:side?-1.44:-1.55;
+ // Crescent weathered blade attached to the socket, swung as one weapon.
+ const ux=Math.cos(a),uy=Math.sin(a),vx=-uy,vy=ux;let scale=1;
+ for(const A of [-13,36])for(const B of [-15,7]){const xx=A*ux+B*vx,yy=A*uy+B*vy;if(xx>0)scale=Math.min(scale,(78-hand.x)/xx);if(xx<0)scale=Math.min(scale,(hand.x-2)/-xx);if(yy>0)scale=Math.min(scale,(78-hand.y)/yy);if(yy<0)scale=Math.min(scale,(hand.y-2)/-yy);}
+ const pt=(A,B)=>[hand.x+(A*ux+B*vx)*scale,hand.y+(A*uy+B*vy)*scale],poly=(ps,c)=>P(ps.map(q=>pt(...q)),c),line=(A,B,C,D,c,w)=>L(...pt(A,B),...pt(C,D),c,w);
+ line(-13,0,30,0,ink,5);line(-12,0,31,0,hide,3);line(-12,-1,30,-1,light,1);
+ for(let i=-9;i<7;i+=3)line(i,-1,i+1,1,shade,1);
+ shape([[20,-1],[22,-6],[19,-13],[24,-15],[30,-15],[36,-12],[32,-8],[30,-3],[32,2],[28,6],[24,4],[23,1]].map(q=>pt(...q)),steel,ink,1);
+ poly([[21,-12],[24,-14],[30,-14],[34,-12],[32,-10],[27,-10],[22,-8]],"#92a6a1");
+ poly([[23,-6],[28,-7],[30,-3],[28,2],[24,2]],"#42585d");
+ S([pt(20,-12),pt(24,-14),pt(30,-14),pt(35,-12)],steelHi,1);
+ line(23,-7,26,-9,steelHi,1);line(24,-2,24,2,brass,2);line(27,-4,29,-5,brass,1);
+ // Finger over the handle anchors the weapon to the grip.
+ R(hand.x-2,hand.y-1,3,3,skin);R(hand.x-2,hand.y-1,2,1,skinH);
+}
+
 function sprite(kind,dir,frame,stage){
  if(!Number.isInteger(kind)||kind<0||kind>=palettes.length)return null;
  dir=((Number(dir)|0)%4+4)%4;frame=((Number(frame)|0)%6+6)%6;stage=clamp(Number(stage)|0,-1,4);
@@ -465,7 +593,7 @@ function sprite(kind,dir,frame,stage){
  const c=document.createElement("canvas");c.width=c.height=SIZE;
  const g=c.getContext("2d");g.imageSmoothingEnabled=false;
  const t=palettes[kind],T=workshop(g,dir===3),side=dir===1||dir===3,back=dir===2;
- if(kind===8)arachnid(T,t,side,back,frame,stage);else humanoid(T,kind,t,side,back,frame,stage);
+ if(kind===0)barbarianRow3(T,t,side,back,frame,stage);else if(kind===8)arachnid(T,t,side,back,frame,stage);else humanoid(T,kind,t,side,back,frame,stage);
  cache.set(key,c);while(cache.size>CAP)cache.delete(cache.keys().next().value);
  return c;
 }

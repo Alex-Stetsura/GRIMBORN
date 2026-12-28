@@ -96,9 +96,92 @@ const MobArtV2=(()=>{
   // Species-specific anatomy; recognisable silhouette outranks decorative noise.
   switch(kind){
    case 'skeleton':{
-    legs(3,true);limb([[C,23],[C,44],[C,52]],4,'#a9977d',hi);sculpt([[C-13,42],[C,45],[C+13,42],[C+8,54],[C-8,54]],hi,mid,shadow,2);for(let i=0;i<5;i++){const y=27+i*3.4;line([[C-12+i*.8,y],[C-6,y+3],[C,y+2],[C+6,y+3],[C+12-i*.8,y]],shadow,4);line([[C-12+i*.8,y-1],[C-6,y+2],[C,y+1],[C+6,y+2],[C+12-i*.8,y-1]],hi,2.1);}arms(13,false,true);head('skull',9,15);sword(C+20,47);break;}
+    // Worn infantry: narrow bone anatomy, uneven crimson scarf, one
+    // dented pauldron; articulated weapon arm, with hand on the hilt.
+    const dark='#50412e',bone='#bda98b',pale='#e8d6af',cloth='#643c36',clothHi='#995c49';
+    const stride=[0,3,5,1,-3,-5][frame],lift=[0,1,3,0,1,3][frame],width=s?5:10,hx=C+(s?3:0);
+    const step=k=>{const f=k*stride,hip=[C+k*width,48],knee=[C+k*(width+2)+f*(s?.68:.33),59-f*.45],ankle=[C+k*(width+2)+f*(s?1.1:.6),70-(f>0?lift:0)];
+     limb([hip,knee,ankle],4.6,bone,pale);ellipse(knee[0],knee[1],2.2,2,bone,1.3);
+     sculpt([[ankle[0]-3,ankle[1]-3],[ankle[0]+2,ankle[1]-3],[ankle[0]+(s?6:4),ankle[1]+1],[ankle[0]+3,ankle[1]+3],[ankle[0]-4,ankle[1]+2]],pale,bone,dark,1.5);
+     line([[ankle[0]-2,ankle[1]-2],[ankle[0]-1,ankle[1]+1]],dark,.9);};
+    step(stride>=0?-1:1);step(stride>=0?1:-1);
+    // Hollow ribcage: gaps and central spine, not a solid beige bib.
+    limb([[C,23],[C-1,39],[C,49]],4.1,bone,pale);
+    for(let i=0;i<5;i++){const y=28+i*3.1,w=12-i*.68,skew=s?3:0;
+     for(let k of [-1,1]){if(s&&k<0)continue;line([[C+k*2,y],[C+k*(w-1)+skew,y],[C+k*w+skew,y+2],[C+k*(w-3),y+4],[C+k*2,y+4]],dark,3.8);
+     line([[C+k*2,y-1],[C+k*(w-1)+skew,y-1],[C+k*w+skew,y+1],[C+k*(w-3),y+3],[C+k*2,y+3]],pale,1.55);}}
+    if(back){for(let j=0;j<5;j++)ellipse(C,28+j*3.4,2.1,1.65,bone,.7);}
+    sculpt([[C-8,43],[C-2,45],[C+1,49],[C+7,43],[C+10,47],[C+6,53],[C-5,53],[C-10,46]],pale,bone,dark,1.65);
+    const sashShift=stride*.25;
+    sculpt([[C-10,45],[C+10,47],[C+9,52],[C+6+sashShift,63],[C+3+sashShift,59],[C+sashShift,67],[C-3+sashShift,59],[C-6+sashShift,63],[C-9,52]],clothHi,cloth,'#382728',1.8);
+    line([[C-7,47],[C+7,48]],'#44382c',3);ellipse(C,48,2.5,2.2,'#aa8d64',1.25);
+    line([[C-7,52],[C-7+sashShift,58]],clothHi,1.1);line([[C+3,52],[C+1+sashShift,62]],'#aa6550',1);
+    // Broken shoulder armour and crimson cloth wrap.  Far arm first.
+    const arm=(k,weapon)=>{let x=C+k*(s?6:13),dy=walk*k*.55,elbow=[x+k*3,37+dy],hand=[x+k*6,47+dy];
+     if(weapon){if(wind){elbow=[x+k*3,28];hand=[x+k*2,18];}else if(att){elbow=[x+k*5,36];hand=[x+k*10,41];}}
+     limb([[x,29],elbow,hand],5.2,bone,pale);ellipse(elbow[0],elbow[1],1.9,1.85,bone,1.2);
+     if(!weapon){sculpt([[x-5,26],[x+2,24],[x+5,28],[x+4,35],[x-3,35],[x-6,32]],'#acaaa1','#706e65','#403c36',1.8);line([[x-5,28],[x+1,26],[x+4,29]],'#d2c2a2',1);line([[x-2,29],[x,31],[x-1,33]],dark,.8);sculpt([[elbow[0]-3,elbow[1]+1],[elbow[0]+3,elbow[1]+1],[hand[0]+2,hand[1]-2],[hand[0]-3,hand[1]-1]],'#9f7b50','#795b42','#44382c',1.2);}
+     if(weapon){const [x0,y0]=hand,angle=wind?-2.25:att?-.64:-1.44,ang=k<0?Math.PI-angle:angle,ux=Math.cos(ang),uy=Math.sin(ang),nx=-uy,ny=ux,len=wind?12:att?9:23;
+      const pt=(d,v)=>[x0+ux*d+nx*v,y0+uy*d+ny*v];
+      line([pt(-5,0),pt(4,0)],'#47362b',3);line([pt(3,-4),pt(3,4)],'#a38855',2.2);
+      sculpt([pt(4,-2.3),pt(len,-2),pt(len+4,0),pt(len,2),pt(4,2.3)],'#f1dfb8','#9e9a87','#514d43',1.7);
+      line([pt(5,-1.7),pt(len,-1.4),pt(len+3,0)],'#f5e5c4',.85);}
+     ellipse(hand[0],hand[1],2.5,3,pale,1.2);line([[hand[0]-1,hand[1]+1],[hand[0]+1,hand[1]+1]],dark,.8);};
+    if(s){arm(-1,false);}else arm(-1,back);
+    // Neck scarf hangs on one side, folds over shoulder and scapula.
+    sculpt([[C-8,22],[C+7,22],[C+12,26],[C+5,32],[C-1,29],[C-8,29],[C-14,35],[C-13,28]],clothHi,cloth,'#382728',1.5);
+    line([[C-7,24],[C+2,26],[C+8,25]],'#bb795c',1.3);
+    if(back){sculpt([[C-5,28],[C+5,28],[C+8,40],[C+12,47],[C+5,44],[C+1,49],[C-1,37]],clothHi,cloth,'#382728',1.45);line([[C+3,30],[C+4,42]],'#9a624f',.9);}
+    // Cracked skull, hollow eyes, tapered cheekbones and teeth. Distinct profile.
+    if(s){sculpt([[hx-9,11],[hx-6,6],[hx+2,5],[hx+8,9],[hx+9,14],[hx+7,17],[hx+10,18],[hx+7,21],[hx+5,24],[hx-3,24],[hx-7,19]],'#f4dfb7','#cbb58e','#927a57',1.65);poly([[hx-7,11],[hx-4,7],[hx+2,7],[hx+7,11],[hx+5,13],[hx-5,13]],'#e4cfaa');poly([[hx-6,13],[hx-3,14],[hx-1,18],[hx-4,18]],'#bba582');ellipse(hx+3,14,3,3,INK);poly([[hx+8,17],[hx+10,18],[hx+7,20]],INK);line([[hx+2,21],[hx+7,21]],dark,1);line([[hx-6,10],[hx+1,7]],'#eadbb7',1.15);}
+    else {sculpt([[hx-9,10],[hx-5,5],[hx+4,5],[hx+9,9],[hx+9,16],[hx+6,20],[hx+4,24],[hx-4,24],[hx-7,19],[hx-9,16]],'#f4dfb7','#cbb58e','#927a57',1.7);poly([[hx-8,11],[hx-4,7],[hx+3,7],[hx+8,11],[hx+5,12],[hx-6,13]],'#e4cfaa');
+     if(back){line([[hx-4,8],[hx-5,14],[hx-1,18],[hx-2,22]],dark,1.05);line([[hx-6,9],[hx+3,7]],pale,1.15);}
+     else {poly([[hx-7,17],[hx-2,18],[hx-2,20],[hx-5,20]],'#d6c29d');poly([[hx+2,18],[hx+7,17],[hx+5,20],[hx+2,20]],'#d6c29d');poly([[hx-7,13],[hx-1,13],[hx-2,17],[hx-6,17]],INK);poly([[hx+2,13],[hx+7,12],[hx+6,17],[hx+2,17]],INK);poly([[hx,17],[hx-1.6,20],[hx+1.6,20]],INK);line([[hx-5,21],[hx+4,21]],dark,1.1);for(let i=0;i<4;i++)line([[hx-3+i*2,21],[hx-3+i*2,24]],dark,.75);line([[hx-1,6],[hx+1,9],[hx-1,11]],dark,1);line([[hx-8,10],[hx-4,7]],pale,1.1);}}
+    arm(1,!back);break;}
    case 'wraith':{const k=air*2.7;sculpt([[C-11,16],[C+13,13],[C+24,36],[C+19,50],[C+28,59+k],[C+12,55],[C+16,70-k],[C,63],[C-13,73+k],[C-10,56],[C-26,65-k],[C-18,44],[C-21,31]],hi,mid,shadow,3);for(let j=0;j<4;j++)line([[C-12+j*8,33],[C-14+j*8,49],[C-18+j*10,66+k*(j%2?1:-1)]],j%2?hi:accent,1.3);head('hood',10,20);for(let k of[-1,1]){limb([[C+k*10,34],[C+k*(wind?18:24),35],[C+k*(att?30:24),42]],4,mid,hi);claws(C+k*24,42,k);}break;}
-   case 'demon':{wingPair();legs(7);torso(13,false);arms(14,false,true);for(let k of[-1,1])horn(k);head('skin',9,17);diamond(C,38,7,'#4e2830',1);diamond(C,36,4,accent);for(let k of[-1,1])claws(C+k*25,48+(wind?-8:att?8:0),k,3);break;}
+   case 'demon':{
+    // Lean, horned winged demon. Warm leathery membranes, hard chitin plates,
+    // curved horns and tapering digits; profile wing overlap gives volume.
+    const coal='#42252a',rust='#a05a46',red='#d18463',edge='#e9a47d',wing='#824436',wingLit='#b66b4d',gold='#e2a56b';
+    const flap=Math.max(-2,air*1.25+(wind?-4:att?5:0)),bend=wind?-3:att?2:0,hx=C+(s?4:0);
+    function batWing(k,far=false){
+     const root=C+k*7,spread=s?(far?19:31):32,tip=C+k*spread,dy=far?4:0;
+     const P=[[root,30],[C+k*12,18+flap+dy],[tip-k*5,11+flap+dy],[tip,9+flap+dy],[tip-k*4,25+flap+dy],[tip-k*2,35+flap+dy],[C+k*21,30+flap+dy],[C+k*18,43+flap*.6],[C+k*13,37+flap*.5],[root,46]];
+     sculpt(P,far?'#865043':wingLit,wing,coal,1.9);line([P[0],P[1],P[2],P[3]],far?'#ad7259':edge,1.35);
+     for(const [u,v] of [[4,7],[5,7],[6,8]]){line([P[1],P[u],P[v]],coal,1.65);line([[P[1][0]+k,P[1][1]+1],[P[u][0]-k,P[u][1]-1]],red,.8);}
+     line([[root,33],[C+k*12,38+flap*.5],[root,44]],red,1.4);
+    }
+    batWing(-1,s);batWing(1,false);
+    // Actual limb poses, ankles move and lift in opposite phase.
+    for(const k of (walk>=0?[-1,1]:[1,-1])){const q=walk*k,xx=C+k*(s?5:8),ankle=xx+k*3+q*(s?.95:.63),y=71-(q>0?Math.abs(q)*.35:0),knee=xx+k*4+q*.5;
+     limb([[xx,46],[knee,55+q*.35],[ankle,65+q*.2],[ankle+k*2,y-2]],7.3,rust,red);
+     sculpt([[knee-4,53+q*.35],[knee+4,52+q*.35],[knee+4,58+q*.35],[knee,61+q*.35],[knee-3,57+q*.35]],red,rust,coal,1.4);
+     sculpt([[ankle-3,y-4],[ankle+2,y-4],[ankle+5+k,y],[ankle+2,y+2],[ankle-4,y+1]],red,rust,coal,1.5);line([[ankle,y-1],[ankle+3,y+1]],gold,.9);}
+    // Narrow waist, segmented abdominal/chest musculature.
+    sculpt([[C-10,29],[C+9,29],[C+13,34],[C+8,43],[C+5,49],[C-1,54],[C-7,49],[C-11,41],[C-13,34]],red,rust,coal,1.9);
+    for(const k of [-1,1])sculpt([[C+k*2,30],[C+k*11,30],[C+k*12,34],[C+k*7,38],[C+k*2,36]],red,rust,coal,1.25);
+    for(const k of [-1,1]){poly([[C+k*3,31],[C+k*9,31],[C+k*11,34],[C+k*6,35]],'#be7357');line([[C+k*8,43],[C+k*5,47]],red,1.3);}
+    if(back){line([[C,26],[C,46]],coal,2);for(let i=0;i<5;i++)diamond(C,28+i*4,2.6,red,.8);}
+    else {diamond(C,37,5,coal,1.1);diamond(C,36,3.2,gold,.8);for(let j=0;j<2;j++){const y=41+j*4;line([[C-6+j,y],[C,y+2],[C+6-j,y]],red,1.4);}}
+    sculpt([[C-9,47],[C-4,46],[C,50],[C+5,46],[C+9,47],[C+6,55],[C+3,54],[C-1,61],[C-5,54],[C-9,55]],red,rust,coal,1.7);
+    function talonArm(k,far=false){
+     const xx=C+k*(s?(far?6:12):13),f=walk*k*.55,elbow=[xx+k*4,37+(wind?-5:att?2:f)],hand=[xx+k*(att?11:7),48+(wind?-12:att?4:f)];
+     // Keep every hand attached to the forearm, three tapering claw fingers.
+     limb([[xx,29],elbow,hand],7.2,rust,red);
+     sculpt([[xx-k*4,27],[xx+k*5,25],[xx+k*7,30],[xx+k*2,36],[xx-k*3,33]],red,rust,coal,1.6);
+     line([[elbow[0]-k*2,elbow[1]+1],[hand[0]-k*2,hand[1]-3]],red,1.2);
+     const [a,b]=hand;ellipse(a,b,3.1,3.1,rust,1.1);
+     for(let j=0;j<3;j++){const x=a+k*(j-1)*1.7;line([[x,b],[x+k*1.5,b+4],[x+k*3.5,b+5],[x+k*4.2,b+3]],coal,2.1);line([[x,b],[x+k*1.5,b+4],[x+k*3.5,b+5]],red,1.05);}
+     line([[a-k,b+1],[a-k*2,b+4]],gold,.8);
+    }
+    talonArm(-1,s);
+    // Horns rise and bend outward, then taper, instead of square ears.
+    for(const k of [-1,1]){const x=hx+k*6,y=18+bend;sculpt([[x-k*2,y+2],[x+k*2,y-4],[x+k*6,y-9],[x+k*10,y-12],[x+k*9,y-7],[x+k*7,y-7],[x+k*7,y-1],[x+k*3,y+5]],edge,rust,coal,1.55);line([[x+k*2,y-3],[x+k*5,y-7],[x+k*9,y-10]],edge,1.45);line([[x+k*4,y-4],[x+k*6,y-2]],coal,.85);}
+    if(s){sculpt([[hx-9,13+bend],[hx-4,8+bend],[hx+4,10+bend],[hx+8,15+bend],[hx+11,21+bend],[hx+5,26+bend],[hx-3,26+bend],[hx-8,21+bend]],red,rust,coal,1.8);line([[hx+1,16+bend],[hx+7,15+bend]],gold,1.35);poly([[hx+4,21+bend],[hx+10,21+bend],[hx+6,24+bend]],INK);line([[hx+5,21+bend],[hx+5,24+bend]],edge,.9);}
+    else {sculpt([[hx-10,14+bend],[hx-6,8+bend],[hx+6,8+bend],[hx+10,14+bend],[hx+8,20+bend],[hx+4,27+bend],[hx-4,27+bend],[hx-8,20+bend]],red,rust,coal,1.8);
+     if(back){line([[hx-4,12+bend],[hx,10+bend],[hx+4,12+bend]],red,1.15);line([[hx,12+bend],[hx,23+bend]],coal,2);}
+     else{poly([[hx-8,14+bend],[hx-1,17+bend],[hx-5,19+bend]],INK);poly([[hx+8,14+bend],[hx+1,17+bend],[hx+5,19+bend]],INK);line([[hx-7,15+bend],[hx-2,17+bend]],gold,1.35);line([[hx+2,17+bend],[hx+7,15+bend]],gold,1.35);poly([[hx-5,22+bend],[hx+5,22+bend],[hx+3,25+bend],[hx-3,25+bend]],INK);for(const k of [-1,1])line([[hx+k*4,22+bend],[hx+k*3,25+bend]],edge,1);line([[hx,18+bend],[hx,21+bend]],red,1.1);}}
+    talonArm(1,false);break;}
    case 'knight':{cloak(15,true);legs(9,true);torso(15,true);arms(15,true);head('metal',9,18);shield(C-18,wind?25:38);sword(C+21,45,1);break;}
    case 'root':{for(let k of[-1,1]){limb([[C+k*8,45],[C+k*13,57],[C+k*17+walk*k,70]],8,mid,hi);line([[C+k*14,65],[C+k*26,73]],hi,2);line([[C+k*17,65],[C+k*6,75]],hi,2);}torso(15,false);for(let i=0;i<5;i++)line([[C-10+i*5,31],[C-9+i*5,47],[C-13+i*6,57]],hi,2);head('skull',8,20);for(let k of[-1,1]){line([[C+k*7,14],[C+k*15,5],[C+k*23,3]],shadow,6);line([[C+k*7,14],[C+k*15,5],[C+k*23,3]],hi,2);line([[C+k*15,5],[C+k*21,12]],hi,2);}arms(16,false,true);diamond(C,41,5,accent);break;}
    case 'archer':{cloak(13,true);legs(6);torso(11);head('hood',8,18);limb([[C-15,52],[C-15,24]],5,mid,hi);for(let j=0;j<3;j++)line([[C-16+j*2,33],[C-22+j*4,11]],accent,1.1);arms(12);bow(C+19,36);break;}
@@ -145,9 +228,7 @@ const MobArtV2=(()=>{
    if(!back){diamond(C,30,2.1,hi,.8);line([[C-11,28],[C-7,30]],hi,1);line([[C+7,30],[C+11,28]],hi,1);}
    for(let j=0;j<4;j++)line([[C-8+j*5,64+j%2],[C-7+j*5,67+j%2]],accent,.8);
   }
-  if(kind==='skeleton'&&!back){const x=C+(s?3:0);sculpt([[x-8,11],[x-3,6],[x+4,6],[x+9,11],[x+7,18],[x+4,23],[x-4,23],[x-7,18]],'#eee0bd','#b8a58d','#77654f',1.8);ellipse(x-4,15,2.8,2.5,INK);if(!s)ellipse(x+4,15,2.8,2.5,INK);poly([[x,17],[x-1.6,20],[x+1.6,20]],INK);line([[x-4,21],[x+4,21]],shadow,1);for(let j=0;j<4;j++)line([[x-3+j*2,20.5],[x-3+j*2,23]],shadow,.75);line([[x-7,11],[x-3,8],[x+3,8]],'#efe3c4',1.3);}
   if(kind==='goblin'&&!back){const x=C+(s?4:0);sculpt([[x-4,21],[x+2,19],[x+5,23],[x+2,26],[x-4,25]],hi,mid,shadow,1.2);line([[x-6,27],[x+5,27]],INK,1.1);for(let k of[-1,1])line([[x+k*4,28],[x+k*6,24]],'#e3d1a0',1.6);line([[x-8,15],[x-4,14],[x-1,15]],shadow,2);}
-  if(kind==='demon'&&!back){const x=C+(s?3:0);line([[x-8,16],[x-3,18]],accent,1.1);line([[x+2,18],[x+8,15]],accent,1.1);line([[x-4,24],[x+5,23]],INK,1.7);for(let k of[-1,1])line([[x+k*4,23],[x+k*3,26]],hi,1.5);for(let k of[-1,1])line([[C+k*9,29],[C+k*6,34],[C+k*10,41]],accent,1.1);}
   if(['zombie','drowned','ghoul','blind'].includes(kind)){
    const x=C+(s?3:0),yy=(kind==='ghoul'||kind==='blind')?25:19;if(!back&&kind!=='blind'){line([[x-5,yy+7],[x+4,yy+7]],INK,2);for(let j=0;j<3;j++)line([[x-3+j*3,yy+6],[x-3+j*3,yy+9]],'#d5c7a6',1);}
    if(kind==='drowned'){for(let j=0;j<4;j++)line([[C-15+j*6,26+j%2*4],[C-14+j*6,37],[C-16+j*6,48+j]],accent,1.25);}
@@ -176,10 +257,10 @@ const MobArtV2=(()=>{
    case 'herald':if(!back){sculpt([[C-9,17],[C-3,7],[C+5,8],[C+10,18],[C+4,25],[C-4,25]],mid,shadow,INK,1.5);line([[C-5,16],[C+5,16]],accent,1.15);line([[C,17],[C,23]],hi,1);}break;
   }
   // Engraved seam detail doubles as subtle facing cue on the four views.
-  if(back&&!beasts.has(type)&&kind!=='eye'){line([[C-3,31],[C,34],[C+3,31]],shadow,1.4);diamond(C,35,2.3,hi,.8);}
+  if(back&&!beasts.has(type)&&!['eye','skeleton','demon'].includes(kind)){line([[C-3,31],[C,34],[C+3,31]],shadow,1.4);diamond(C,35,2.3,hi,.8);}
   if(back&&beasts.has(type)){ellipse(C,43,4,3,shadow,1);line([[C-5,47],[C,49],[C+5,47]],hi,1.3);}
   if(back&&kind==='eye'){ellipse(C,37+air*1.6,13,9,mid,2);diamond(C,37+air*1.6,7,shadow);line([[C-6,38],[C,34],[C+6,38]],hi,1.1);}
-  if(action&& !beasts.has(type)&&kind!=='eye'){const xx=s?C+16:C+10,yy=wind?28:40;glint(xx,yy,wind?1.5:2,accent);}
+  if(action&& !beasts.has(type)&&!['eye','skeleton','demon'].includes(kind)){const xx=s?C+16:C+10,yy=wind?28:40;glint(xx,yy,wind?1.5:2,accent);}
   g.restore();
   // Native pixel material pass: sixteen-level luminance bands with deterministic
   // sparse stipple only inside solid colored pixels. Retains anti-aliased shape

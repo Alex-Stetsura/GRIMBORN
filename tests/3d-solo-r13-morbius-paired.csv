@@ -1,0 +1,6 @@
+seed,before_win,after_win,before_time,after_time,before_kills,after_kills,before_low_hp_seconds,after_low_hp_seconds,before_fatal,after_fatal
+12345678,True,True,1921.64,1921.64,8943,8943,35.76,35.76,,
+12450407,False,False,1836.96,1836.96,5394,5394,19.68,19.68,contact,contact
+12555136,True,True,1893.6,1893.6,7999,7999,20.04,20.04,,
+12659865,True,True,1933.72,1933.72,6951,6951,0,0,,
+12764594,True,True,1855.36,1855.36,9201,9201,0,0,,
