@@ -1033,6 +1033,7 @@ world();
 VisualPolish.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
+if(typeof CaveSupports!=="undefined")CaveSupports.draw();
 drawFuneralCamp();
 Expedition.draw();
 drawRandomEncounter();

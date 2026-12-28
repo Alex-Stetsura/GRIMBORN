@@ -48,6 +48,7 @@ if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
 if(resolvePlayerLethal())return;
+if(typeof CaveSupports!=="undefined"){CaveSupports.tick();if(resolvePlayerLethal())return;}
 updateMapEnemyHazards(dt);if(resolvePlayerLethal())return;
 updateCaveHazards(dt);if(resolvePlayerLethal())return;
 updateNightHazards(dt);if(resolvePlayerLethal())return;

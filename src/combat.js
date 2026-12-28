@@ -43,15 +43,18 @@ if(e.immortalBy&&!e.immortalBy.dead){
  return;
 }
 
-let crit=Math.random()<p.crit;
+const terrain=effect?.terrainDamage===true;
+let crit=!terrain&&Math.random()<p.crit;
 soundtrack.playSfx(effect?.castKind||kind,crit,{evolution:!!effect?.evolution});
+if(!terrain){
 damage*=(crit?p.critPower:1)*encounterModifier("damage")*nightPlayerDamageFactor()*nightRelicDamageFactor();
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
 if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.05;else if(d<65)damage*=1+(p.closeOath||0)*.05;}
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);
+}
 damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage));
 const enemyHpBefore=Math.max(0,e.hp);
-const reaction=ElementReactions.accepted(e,damage,kind,effect);
+const reaction=terrain?null:ElementReactions.accepted(e,damage,kind,effect);
 if(reaction)damage+=reaction.bonus;
 e.hp-=damage;
 if(kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
@@ -60,7 +63,7 @@ if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
 
-let healed=Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBefore,Math.max(0,damage)))*p.leech);
+let healed=terrain?0:Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBefore,Math.max(0,damage)))*p.leech);
 {
  healed=Math.min(healed,p.leechBudget||0);
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);

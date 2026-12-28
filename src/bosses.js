@@ -99,8 +99,8 @@ function advanceRecurringSpecial(e,dt){
  const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt);
  for(const q of e.specialZones){
   if(q.t>to||q.t+q.d<from)continue;
-  if(!q.fired){q.fired=true;const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
-  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
+  if(!q.fired){q.fired=true;if(typeof CaveSupports!=="undefined")CaveSupports.zone(e,q);const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
+  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;if(typeof CaveSupports==="undefined"||!CaveSupports.protect(e,q))takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
  }
  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
  // Actual shield movement is cosmetic-position consistent with its strip.

@@ -56,7 +56,7 @@ const RouteChoices=(()=>{
   q.rewarded=true;q.phase="done";
   const gain=Economy.grant(q.selected==="risk"?28:6);p.xp+=q.selected==="risk"?14:4;
   particle(q.risk.at(-1).x,q.risk.at(-1).y,q.def.color,15);
-  toast("ПУТЬ ПРОЙДЕН · +"+Economy.format(gain)+" золота");
+  toast("ПУТЬ ПРОЙДЕН · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):""));
   GameEvents.emit("route:complete",{ownerId:q.ownerId,map:q.map,path:q.selected,gold:gain});return true;
  }
  function update(){
@@ -81,7 +81,7 @@ const RouteChoices=(()=>{
  GameEvents.on("enemy:death",e=>{if(route?.targets.includes(e)&&e.killOwnerId===route.ownerId)e.routeKilled=true;});
  const status=()=>{
   const q=route;if(!q)return "";
-  if(q.phase==="choice")return "↔ КРАСНЫЙ: +"+Economy.format(Economy.amount(28))+" ◈ · ЗЕЛЁНЫЙ: +"+Economy.format(Economy.amount(6))+" ◈";
+  if(q.phase==="choice")return "↔ КРАСНЫЙ: +"+Economy.format(Economy.amount(28))+" ◈"+(q.map===1?" · КРИСТАЛЛ В ФИНАЛЕ\n":" · ")+"ЗЕЛЁНЫЙ: +"+Economy.format(Economy.amount(6))+" ◈"+(q.map===1?" · УКРЫТИЕ В ФИНАЛЕ":"");
   if(q.phase!=="active")return "";
   return "↔ "+(q.selected==="risk"?q.def.risk+" · "+q.targets.filter(e=>e.routeKilled).length+"/"+q.targets.length:q.def.safe)+" · "+q.index+"/"+q[q.selected].length+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с";
  };
