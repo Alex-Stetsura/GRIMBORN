@@ -1091,6 +1091,7 @@ drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
+if(typeof SwampPatriarch!=="undefined")SwampPatriarch.warning(e);
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
 else if(e.big&&e.specialActive>0){bossSpecialShape(e,.85,true);}
@@ -1112,7 +1113,8 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
+if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
+else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
 else if(e.trialJudge)drawTrialJudge(e,x,y);
 else if(typeof MobArtV2!=="undefined"&&MobArtV2.draw(e,x,y)){}
 else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}

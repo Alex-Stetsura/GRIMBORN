@@ -97,6 +97,7 @@ function finishRecurringSpecial(e){
 }
 function advanceRecurringSpecial(e,dt){
  const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt);
+ if(typeof SwampPatriarch!=="undefined"&&e.specialKind==="guardianSwampDive")SwampPatriarch.step(e,to);
  for(const q of e.specialZones){
   if(q.t>to||q.t+q.d<from)continue;
   if(!q.fired){q.fired=true;if(typeof CaveSupports!=="undefined")CaveSupports.zone(e,q);const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}

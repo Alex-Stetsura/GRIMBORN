@@ -50,7 +50,11 @@ function maybeDetachGuardianArm(e){
 function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
- e.specialDamage=q.damage*(1+(e.phase-1)*.12);e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,e.guardianAttackSerial++);
+ e.specialDamage=q.damage*(1+(e.phase-1)*.12);
+ const serial=e.guardianAttackSerial++;
+ const swamp=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.is(e);if(swamp)e.swampDive=null;
+ const diving=swamp&&serial%2===0&&SwampPatriarch.begin(e,p);
+ if(!diving){e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,serial);if(swamp&&e.phase===1)e.specialName=q.names[1];}
  e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
  e.warnMax=1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }
@@ -58,7 +62,7 @@ function updateFinalGuardian(e,dt,n){
  if(e.dead||e.frozen>0)return;
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
- if(phase!==e.phase){e.phase=phase;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
  if(e.warn>0){e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  e.attack-=dt;if(e.attack<=0&&n<365)beginGuardianWarning(e);
