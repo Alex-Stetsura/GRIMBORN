@@ -8,8 +8,8 @@ function sideQuestReset(){
  const def=SideQuestRules.defs[map];sideQuest=sideSecret=null;
  $("sideQuestInteract").classList.add("hidden");
  if(!def||p.challenge||chosenChallenge)return;
- const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,q=fortress?{x:fortress.x,y:fortress.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
- sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};if(fortress)sideQuest.fortress=fortress;
+ const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,necropolis=map===6&&!window.CampaignCoop?.active&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.layout(ps.quest):null,q=fortress?{x:fortress.x,y:fortress.y}:necropolis?{x:necropolis.x,y:necropolis.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
+ sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};if(fortress)sideQuest.fortress=fortress;if(necropolis)sideQuest.necropolis=necropolis;
  sideSecret={id:++sideQuestSerial,...s,def,phase:"waiting",discovered:false,rewarded:false};
 }
 function sideQuestBusy(){return morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||guardianRun?.spawned||p.challenge||portalMode||time>=1730;}
@@ -21,13 +21,14 @@ function sideQuestNearby(){
 }
 function sideQuestInteraction(){
  if(Expedition.active())return Expedition.offer();
+ if(map===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.prompt())return NecropolisEpitaphs.interact();
  if(map===3&&typeof SwampCrossing!=="undefined"&&SwampCrossing.prompt())return SwampCrossing.interact();
  if(map===5&&typeof CathedralChimes!=="undefined"&&CathedralChimes.prompt())return CathedralChimes.interact();
  const q=sideQuestNearby(),btn=$("sideQuestInteract");
  if(!q)return false;
  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
  const secret=q===sideSecret,d=q.def;
- panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
+ panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:q.necropolis?"Пройди в царский склеп. Прочитай три надписи у саркофагов и обелиска (E), одолей хранителя, колесницу и жреца. Можно сражаться до чтения или читать во время боя.":d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
  return true;
 }
 function sideQuestGrant(q){
@@ -41,13 +42,13 @@ function resolveSideQuest(id,accept){
  if(!accept){q.phase="declined";resume();return true;}
  if(q===sideSecret){q.phase="done";sideQuestGrant(q);resume();return true;}
  q.phase="active";q.start=time;q.deadline=time+75;q.hold=0;q.spawned=false;q.targets=[];
- if(q.def.mode==="collect")for(let j=0;j<3;j++){const a=j*Math.PI*2/3-.5;q.points.push({...LocationGeometry.free(map,q.x+Math.cos(a)*67,q.y+Math.sin(a)*67,15),done:false,hold:0});}
+ if(q.necropolis)NecropolisEpitaphs.prepare(q);else if(q.def.mode==="collect")for(let j=0;j<3;j++){const a=j*Math.PI*2/3-.5;q.points.push({...LocationGeometry.free(map,q.x+Math.cos(a)*67,q.y+Math.sin(a)*67,15),done:false,hold:0});}
  resume();return true;
 }
 function sideQuestSpawn(q){
  if(q.spawned||enemies.length>145)return false;
  const def=EnemyTypes.get(q.def.type);if(!def)return false;
- const stats=def.stats(time),scale=mapThreat(),bossPos=q.fortress?{x:q.fortress.defenders[0].x,y:q.fortress.defenders[0].y}:LocationGeometry.free(map,q.x+74,q.y-15,24);
+ const stats=def.stats(time),scale=mapThreat(),bossPos=q.fortress?{x:q.fortress.defenders[0].x,y:q.fortress.defenders[0].y}:q.necropolis?{x:q.necropolis.defenders[0].x,y:q.necropolis.defenders[0].y}:LocationGeometry.free(map,q.x+74,q.y-15,24);
  const hp=(510+time*.48)*diff[level][1]*scale,damage=Math.min(32,stats[2]*1.18*diff[level][2]*balanceProfile().damageStart);
  const m={...bossPos,questId:q.id,questBoss:true,miniBoss:true,big:true,type:q.def.type,bossTitle:q.def.boss,bossKind:"sideQuest",wave:0,phase:1,hp,max:hp,speed:Math.min(58,enemyMovementSpeed(q.def.type,true,stats)),damage,hit:0,bladeCD:0,dead:false,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:q.def.color,serial:0};
  // Existing types supply genuine movement and model; custom attacks below.
@@ -56,10 +57,10 @@ function sideQuestSpawn(q){
  // Two ordinary attendants with the same map's native enemy type.
  const defaultMinion=map===0?0:map===1?8:map===2?10:21+(map-3)*4;
  for(let j=0;j<2;j++){
-  const stationed=q.fortress?.defenders[j+1],minionType=stationed?stationed.type:defaultMinion,md=EnemyTypes.get(minionType),values=md.stats(time);
+  const stationed=(q.fortress||q.necropolis)?.defenders[j+1],minionType=stationed?stationed.type:defaultMinion,md=EnemyTypes.get(minionType),values=md.stats(time);
   const a=j*Math.PI+1.55,pos=stationed?{x:stationed.x,y:stationed.y}:LocationGeometry.free(map,q.x+Math.cos(a)*100,q.y+Math.sin(a)*100,11),life=values[0]*diff[level][1]*scale*(1+time/balanceProfile().hpClock);
   const e={...pos,questId:q.id,big:false,type:minionType,hp:life,max:life,speed:enemyMovementSpeed(minionType,false,values),damage:values[2]*diff[level][2]*balanceProfile().damageStart,hit:0,bladeCD:0,dead:false,warn:0,attack:0,attackAnim:0,shootCD:2,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:j};
-  if(stationed)e.fortSiegeRole=stationed.role;md.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
+  if(q.fortress&&stationed)e.fortSiegeRole=stationed.role;md.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
  }
  return true;
 }
@@ -67,11 +68,11 @@ function sideQuestFinish(success){
  const q=sideQuest;if(q?.phase!=="active")return false;
  q.phase=success?"done":"failed";q.ended=time;
  for(const e of q.targets)if(!e.dead)retireEnemy(e);
- refreshBossPointer();if(success)sideQuestGrant(q);else toast("ОБЕТ НАРУШЕН · "+q.def.name);
+ refreshBossPointer();if(success){sideQuestGrant(q);if(q.necropolis)NecropolisEpitaphs.settle(q);}else toast("ОБЕТ НАРУШЕН · "+q.def.name);
  return true;
 }
 function sideQuestUpdate(dt){
- const btn=$("sideQuestInteract"),routePrompt=map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
+ const btn=$("sideQuestInteract"),routePrompt=map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
  if(routePrompt)btn.textContent=routePrompt;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
@@ -79,16 +80,16 @@ function sideQuestUpdate(dt){
  const q=sideQuest;if(q?.phase!=="active")return;
  if(sideQuestBusy()||time>q.deadline||dist(p,q)>(q.fortress?440:330)||p.hp<=0){sideQuestFinish(false);return;}
  if(!q.spawned){sideQuestSpawn(q);return;}
- if(q.def.mode==="collect")for(const a of q.points)if(!a.done){a.hold=dist(p,a)<22?a.hold+dt:0;if(a.hold>=1.2){a.done=true;particle(a.x,a.y,q.def.color,8);}}
+ if(q.def.mode==="collect"&&!q.necropolis)for(const a of q.points)if(!a.done){a.hold=dist(p,a)<22?a.hold+dt:0;if(a.hold>=1.2){a.done=true;particle(a.x,a.y,q.def.color,8);}}
  if(q.def.mode==="hold"&&dist(p,q)<55)q.hold+=dt;
  if(q.fortress)FortressSiege.update(q,dt);
  if(q.boss?.questKilled&&q.targets.every(e=>e.questKilled)&&(q.def.mode!=="collect"||q.points.every(a=>a.done))&&(q.def.mode!=="hold"||q.hold>=12)&&(!q.fortress||q.fortress.cap))sideQuestFinish(true);
 }
 function sideQuestCancel(){if(sideQuestActive())sideQuestFinish(false);$("sideQuestInteract").classList.add("hidden");}
 function sideQuestMarkers(){
- const points=[];if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!(q?.fortress&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
+ const points=[];if(sideQuest?.necropolis&&sideQuest.phase==="active")points.push(...NecropolisEpitaphs.markers(sideQuest));if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!((q?.fortress||q?.necropolis)&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
 }
-function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.fortress?" · "+FortressSiege.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
+function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.fortress?" · "+FortressSiege.status(q):q.necropolis?" · "+NecropolisEpitaphs.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
 BossTypes.register("sideQuest",(e,dt,n)=>{
  if(e.dead||e.frozen>0)return;
  const q=sideQuest;if(q?.phase!=="active"||q.id!==e.questId)return;
@@ -103,4 +104,4 @@ BossTypes.register("sideQuest",(e,dt,n)=>{
  }
 });
 
-GameEvents.on("enemy:death",e=>{if(e.questId===sideQuest?.id)e.questKilled=true;});
+GameEvents.on("enemy:death",e=>{if(e.questId===sideQuest?.id&&(!sideQuest.necropolis||e.killOwnerId==="solo"))e.questKilled=true;});
