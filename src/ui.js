@@ -42,8 +42,8 @@ const MainHeroInfo=[
  ["⚔","Две секиры","Ярость при низком HP"],
  ["⛨","Проклятый клинок","Щит · широкие взмахи"],
  ["☽","Проклятие","Магический взрыв по области"],
- ["✧","Разлом души","Два осколка · эхо повторяет атаку"],
- ["◇","Когти и паутина","4 формы · когти, плевок и паутина"],
+ ["✧","Золотая нить","Каждый третий разрез стягивает узел и ранит врагов рядом"],
+ ["◇","Когти и паутина","Когти, плевок и паутина"],
  ["◎","Крик-эхо","Круговая звуковая атака · ближний бой"]
 ];
 let openingEntered=false;
@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.46</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.47</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.46</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.47</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -155,7 +155,7 @@ function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();r
 function heroSelect(){
  window.NocturnePrewarm?.menu(hero,map);
  state="heroes";
- const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","4 формы · когти, плевок и паутина","Человеческий герой · круговой крик-эхо"];
+ const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","Когти, плевок и паутина","Человеческий герой · круговой крик-эхо"];
  const names=new Set(heroes.map(v=>v[0]));
  let cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
  // Placeholder IDs must begin after the actual hero list. Never render an
@@ -487,7 +487,7 @@ let options=[
 ["Пламя","+1 огненная сфера",()=>p.fire++,p.fire<5,{category:"weapon",id:"fire"}],
 ["Молния","+1 цель разряда",()=>p.bolt++,p.bolt<6,{category:"weapon",id:"bolt"}],
 ["Клинки","+1 вращающийся клинок",()=>p.blades++,p.blades<7,{category:"weapon",id:"blades"}],
-["Мультивыстрел","+1 снаряд",()=>p.multi++,!isMeleeHero(hero)&&p.multi<6,{category:"weapon",id:"multi"}],
+["Мультивыстрел",hero===7?"Ещё одна цель и +12% базовой силы главной нити":"+1 снаряд",()=>p.multi++,!isMeleeHero(hero)&&p.multi<6,{category:"weapon",id:"multi"}],
 ["Магнит","+25 радиуса сбора",()=>p.magnet+=25],
 ["Регенерация","+"+sustainProfile().regenAdd.toFixed(2)+" HP/сек"+(level>0?" · "+(p.runRegenRank||0)+"/"+sustainProfile().regenRanks+" за забег":""),()=>buyRunRegen(),runRegenAvailable()],
 ["Броня","−7% входящего урона",()=>p.armor+=.07,p.armor<.49],
@@ -495,7 +495,7 @@ let options=[
 ["Точность","+8% критического шанса",()=>p.crit+=.08,p.crit<.72],
 ["Ярость","Атака быстрее на 14%",()=>p.rate*=.86,p.rate>.12],
 ["Жадность","+20% получаемого опыта",()=>p.xpBonus+=.2,p.xpBonus<1.01],
-["Ускоренные снаряды","+15% скорости снарядов",()=>p.projectileSpeed*=1.15,p.projectileSpeed<500],
+["Ускоренные снаряды",hero===7?"+15% скорости снарядов и шире узел":"+15% скорости снарядов",()=>p.projectileSpeed*=1.15,p.projectileSpeed<500],
 ["Охотничий инстинкт",basicRangeCardText(),()=>p.range+=25,p.range<390],
 ["Смертельный удар","+0.25× критического урона",()=>p.critPower+=.25,p.critPower<4],
 ["Метательное копьё","Больше урона и пробиваемых врагов",()=>p.spear++,p.spear<5,{category:"weapon",id:"spear"}],
@@ -726,7 +726,7 @@ const weapons=[
 ["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды","fire"],
 ["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам","bolt"],
 ["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя","blades"],
-["Мультивыстрел",isMeleeHero(hero)?0:p.multi,p.evoMulti,"Количество обычных снарядов","multi"],
+["Мультивыстрел",isMeleeHero(hero)?0:p.multi,p.evoMulti,hero===7?"Число целей для нитей":"Количество обычных снарядов","multi"],
 ["Метательное копьё",p.spear,p.evoSpear,"Пробивает несколько целей","spear"],
 ["Выплеск яда",p.poison,p.evoPoison,"Ядовитая область с периодическим уроном","poison"],
 ["Ледяная глыба",p.ice,p.evoIce,"Замораживает поражённых врагов","ice"],
@@ -815,6 +815,6 @@ function malkarGallery(page=0){
  <h2 style="margin:12px 0;color:#ebc47a">МАЛЬКАР · ПЕРВЫЙ ПРОКЛЯТЫЙ</h2>
  <img style="display:block;width:100%;height:43dvh;object-fit:contain;background:#0b0b10" src="art/${portrait?'malkar':'return'}.webp" alt="${portrait?'Малькар в расколотой маске':'Возврат по золотой нити'}">
  <div class="row"><button class="${portrait?'selected':''}" onclick="malkarGallery(0)">I · Маска</button><button class="${!portrait?'selected':''}" onclick="malkarGallery(1)">II · Нить</button></div>
- <p style="font-size:15px;line-height:1.5;color:#e5dac4">${portrait?'Придворный маг Альрена испытал Печать возвращения на себе. После первого костра за ним осталась тень. После шестого он научился звать их всех. В сюжетном режиме Малькар вспоминает прошлое в каждой из восьми глав.':'Рывок оставляет эхо на 1,65 с. Оно повторяет ваши залпы одним ударом в 60% силы. Заведите врагов между собой и эхом и нажмите «НАЗАД», чтобы рассечь их золотой нитью. Сквозь стены вернуться нельзя. Ульта призывает шесть теней на 3,2 с.'}</p>
+ <p style="font-size:15px;line-height:1.5;color:#e5dac4">${portrait?'Придворный маг Альрена испытал Печать возвращения на себе. После первого костра за ним осталась тень. После шестого он научился звать их всех. В сюжетном режиме Малькар вспоминает прошлое в каждой из восьми глав.':'Рывок оставляет эхо на 1,65 с. Эхо повторяет разрез с 60% силы. Каждый третий удар стягивает золотой узел и ранит врагов вокруг цели. Заведите врагов между собой и эхом и нажмите «НАЗАД», чтобы рассечь их золотой нитью. Сквозь стены вернуться нельзя. Ульта «Прялка судеб» оставляет шесть теней вокруг места активации. Четыре раза они перекрещивают нити через центр.'}</p>
  <button class="full" onclick="main()">В главное меню</button></div>`);
 }

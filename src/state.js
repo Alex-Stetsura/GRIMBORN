@@ -186,7 +186,7 @@ const permanentClassDefinitions={
 // pricing and caps. Each tree changes only its own player's run stats.
 Object.assign(permanentClassDefinitions,{
  ashas:{hero:7,name:"Малькар",symbol:"✧",branches:{
-  damage:{name:"ДВОЙНАЯ МАГИЯ",symbol:"✧",summary:"Урон · Ритм каста · Скорость снарядов",nodes:[["damage","РАЗЛОМ ДУШИ","+10% урона",8,(p,r)=>p.damage*=PermanentCombat.factor(10,r)],["rate","РИТМ ЭХА","−8% интервала атаки",8,(p,r)=>p.rate*=PermanentCombat.factor(8,r,true)],["projectile","ПОТОК МАНЫ","+7% скорости снарядов",6,(p,r)=>p.projectileSpeed*=1.07**r]]},
+  damage:{name:"ПЛЕТЕНИЕ",symbol:"✧",summary:"Урон · Ритм · Радиус узла",nodes:[["damage","РАЗЛОМ ДУШИ","+10% урона",8,(p,r)=>p.damage*=PermanentCombat.factor(10,r)],["rate","РИТМ ЭХА","−8% интервала атаки",8,(p,r)=>p.rate*=PermanentCombat.factor(8,r,true)],["projectile","ПЕТЛЯ СУДЬБЫ","+7% скорости снарядов и шире узел",6,(p,r)=>p.projectileSpeed*=1.07**r]]},
   health:{name:"МАНТИЯ",symbol:"♥",summary:"HP · Реген · Движение",nodes:[["hp","ЖИЗНЕННАЯ МАНТИЯ","+14 HP",8,(p,r)=>{p.max+=14*r;p.hp+=14*r;}],["regen","ТИХАЯ МАНА","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","ВОЗДУШНЫЙ ШАГ","Плавное ускорение · до +15%",8,(p,r)=>{}]]},
   armor:{name:"ОБЕРЕГ",symbol:"⛨",summary:"Броня · Крит · Дальность",nodes:[["armor","ПЛЕТЕНИЕ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["crit","ТОЧНЫЙ КАСТ","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)],["range","ДАЛЬНИЙ ВЗОР","+6 дальности",5,(p,r)=>p.range+=6*r]]}}},
  leinad:{hero:8,name:"Арахнид",symbol:"✣",branches:{

@@ -198,18 +198,40 @@ const Malkar=(()=>{
   for(const e of enemies.slice())if(!e.dead&&ultimateSegmentHit(a.x,a.y,o.x,o.y,e,14)&&!LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,0))hit(e,p.damage*1.65,"ashasArc");
   fx(a,o,gold);fx(o,o,ice,25);particle(o.x,o.y,ice,12);soundtrack.playSfx("ashasArc");
  }
- function volley(damage){
-  const o=echo();if(!o)return;
-  const e=autoTarget(o,[],p.range,"projectile");if(!e)return;
-  fx(o,e,ice);hit(e,damage*.6,"ashasArc");
+ function bind(a,e,power,third,color){
+  if(!e||LocationGeometry.firstBlock(map,a.x,a.y,e.x-a.x,e.y-a.y,0))return;
+  const z={x:e.x,y:e.y},span=weaponRadius(41+Math.min(23,Math.max(0,p.projectileSpeed-195)*.1)),near=ultimateTargets(z,span).filter(v=>v!==e&&!LocationGeometry.firstBlock(map,z.x,z.y,v.x-z.x,v.y-z.y,0));
+  fx(a,z,color,0,.24);
+  if(third){
+   fx(z,z,gold,span,.34);p.sealFx.at(-1).knot=true;
+   for(const v of near.slice(0,6)){fx(v,z,gold,0,.24);hit(v,power*.76,"ashasArc");}
+  }
+  hit(e,power*(third?1.67:.83),"ashasArc");
+ }
+ function weave(e,base){
+  const third=(p.threadCount=(p.threadCount||0)+1)%3===0;
+  const count=Math.max(1,p.multi||1),power=base*(p.evoMulti?1.35:1)*(1+.12*(count-1));
+  castCue("ashasArc",e,true,{baseKind:"ashasArc",angle:aimAngle(e),evolution:!!p.evoMulti});
+  const links=ultimateTargets(p,p.range).filter(v=>v!==e&&!LocationGeometry.firstBlock(map,p.x,p.y,v.x-p.x,v.y-p.y,0)).slice(0,count-1+(p.evoMulti?1:0));
+  const o=echo(),second=o?autoTarget(o,[],p.range,true):null;
+  bind(p,e,power,third,gold);
+  for(const v of links)if(!v.dead)bind(p,v,base*.56,false,gold);
+  if(second&&!second.dead)bind(o,second,power*.60,third,ice);
  }
  function host(u,def){
-  if(!u.shades)u.shades=Array.from({length:6},(_,i)=>{
-   const a=Math.PI*i/3;return LocationGeometry.free(map,p.x+64*Math.cos(a),p.y+64*Math.sin(a),6);
+  const centre=u.centre??={x:p.x,y:p.y};
+  const angle=u.serial*Math.PI/12;
+  u.shades=Array.from({length:6},(_,i)=>{
+   const a=angle+i*Math.PI/3,dx=def.radius*Math.cos(a),dy=def.radius*Math.sin(a);
+   const wall=LocationGeometry.firstBlock(map,centre.x,centre.y,dx,dy,1),t=wall?Math.max(0,wall.t-.01):1;
+   return {x:centre.x+dx*t,y:centre.y+dy*t};
   });
-  for(const o of u.shades){
-   const e=autoTarget(o,[],def.radius,true);if(!e)continue;
-   fx(o,e,u.serial%2?gold:ice);ultimateDamage(e,u.damage*.24,"ashasArc",u.owner);
+  const targets=ultimateTargets(centre,def.radius),seen=new Set();
+  for(let i=0;i<3;i++){
+   const a=u.shades[i],b=u.shades[i+3];fx(a,b,i===1?ice:gold,0,.52);
+   for(const e of targets)if(!seen.has(e)&&ultimateSegmentHit(a.x,a.y,b.x,b.y,e,21)&&!LocationGeometry.firstBlock(map,centre.x,centre.y,e.x-centre.x,e.y-centre.y,0)){
+    seen.add(e);ultimateDamage(e,u.damage*1.6,"ashasArc",u.owner);
+   }
   }
   ultimateCue(u,"pulse");u.serial++;u.next+=def.interval;
  }
@@ -227,12 +249,17 @@ const Malkar=(()=>{
   if(p.sealFx)p.sealFx=p.sealFx.filter(a=>{
    const t=(time-a.time)/a.life;if(t>=1)return false;
    c.globalAlpha=1-t;
-   if(a.r)weaponEllipse(X(a.x),Y(a.y),a.r*(.35+.65*t),a.r*(.35+.65*t)*.72,a.color,2);
+   if(a.knot){
+    const x=X(a.x),y=Y(a.y)-8,r=a.r*(1-t);
+    c.strokeStyle=gold;c.lineWidth=1.6;c.beginPath();
+    for(let i=0;i<=6;i++){const angle=i*Math.PI/3+t*1.3;c.lineTo(x+r*Math.cos(angle),y+r*.72*Math.sin(angle));}
+    c.stroke();weaponEllipse(x,y,r*.8,r*.57,ice,1);
+   }else if(a.r)weaponEllipse(X(a.x),Y(a.y),a.r*(.35+.65*t),a.r*(.35+.65*t)*.72,a.color,2);
    else {const b={x:a.tx,y:a.ty};line(a,b,a.color,4*(1-t));line(a,b,"#fff9d9",1);}
    return true;
   });c.restore();
  }
- return {anchor,recall,echo,volley,host,fx,draw};
+ return {anchor,recall,echo,weave,host,fx,draw};
 })();
 
 /* Арахнид / ID8. Run-only mutation progression, authoritative single-owner events.
@@ -368,10 +395,10 @@ function mitigate(a,n){if(!solo(a)||stage(a)!==3||!(n>0))return n;return n-Math.
 function hud(a){
  if(!solo(a)||hero!==ID)return "";
  const s=a.archanit;
- const next=s.stage<3?" · "+clock(Math.ceil(RULES.timeGoals[s.stage+1]-time)):" · прыжок "+(time>=s.nextPounce?"✓":Math.ceil(s.nextPounce-time)+"с");
+ const next=s.stage<3?"":" · прыжок "+(time>=s.nextPounce?"✓":Math.ceil(s.nextPounce-time)+"с");
  return (s.stage+1)+"/4 · "+FORMS[s.stage]+next+(s.stage>0?" · пауки "+s.minions.length+"/2":"");
 }
-function description(){return '<div style="padding:10px;border:1px solid #536044;background:#151c18;border-radius:8px;color:#d9e7bc"><b>АРАХНИД · 4 ФОРМЫ</b><div style="display:flex;justify-content:space-around">'+FORMS.map((v,i)=>'<div style="width:24%"><img style="display:block;width:100%;max-width:84px;margin:auto" alt="'+v+'" src="'+ArchanitArt.sprite(i,0,0,-1).toDataURL()+'"><small>'+clock(RULES.timeGoals[i])+'</small></div>').join("")+'</div><small>Ядовитые когти бьют вблизи, ядовитый плевок сам ищет цель вдали. Мутант атакует быстрее и оставляет коконы. Полупаук плетёт след и стреляет в 8 сторон. У панцирного паука рывок раз в 9 с бьёт по площади. При здоровье до 70% коснитесь кокона для лечения.</small></div>';}
+function description(){return "<p>Когти отравляют врагов вблизи. Ядовитый плевок поражает дальние цели независимо от когтей.</p>";}
 window.Archanit=Object.freeze({init,stage,size,rate,allowWeb,clawTarget,webTarget,dash,update,mitigate,hud,description,RULES,FORMS});
 GameEvents.on("analytics:damage-dealt",accepted);GameEvents.on("enemy:death",killed);
 })();

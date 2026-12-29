@@ -55,18 +55,7 @@ function basicRangeCardText(){
 }
 function shoot(e,fire=false){return HeroBuilds.basic(e,fire,shootNative);}
 function shootNative(e,fire=false,nativeDamage=p.damage,extraPierce=0){
-if(!fire&&hero===7){
- // Both hands really launch a projectile, sharing one attack budget.
- const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti,bias=basicFanBias(e,count),travel=basicProjectileLifetime(p.projectileSpeed,1);
- for(let i=0;i<count;i++)for(const hand of [-1,1]){
-  const offset={x:p.x-Math.sin(angle)*hand*8,y:p.y+Math.cos(angle)*hand*8};
-  const origin=LocationGeometry.blocked(map,offset.x,offset.y,1)?p:offset;
-  const a=aimAngle(e,origin)+(i-(count-1)/2)*.17+bias;
-  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,...travel,damage:nativeDamage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
- }
- Malkar.volley(nativeDamage);
- castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
-}
+if(!fire&&hero===7){Malkar.weave(e,nativeDamage);return;}
 if(!fire&&(hero===8||hero===9)){
  const angle=aimAngle(e),radius=basicAttackReach(),kind=hero===8?"leinadClaw":"chapaEcho",halfArc=meleeReachCaps[hero].halfArc;
  for(const target of enemies.slice()){
@@ -439,7 +428,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
+const basicTarget=hero===7?autoTarget(p,[],p.range,true):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate*(hero===8?Archanit.rate(p):1);

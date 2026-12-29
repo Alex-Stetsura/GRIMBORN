@@ -541,9 +541,7 @@ const WeaponVisuals=(()=>{
     for(let j=0;j<3;j++){const a=(j-1)*.52,rr=r*(.45+.55*t);c.strokeStyle=j%2?"#a8b8b2":"#f2dfbf";c.lineWidth=2;c.beginPath();c.arc(0,0,rr,a-.18,a+.24);c.stroke();}
     c.restore();
    }else if(e.kind==="ashasArc"&&e.stage==="cast"){
-    // Actual dual hand origins are +/-8 perpendicular to the shot angle.
-    const a=screenAngle(e.angle),nx=-Math.sin(e.angle)*8,ny=Math.cos(e.angle)*8*.72;
-    for(const sign of [-1,1]){const xx=x+sign*nx,yy=y-12+sign*ny,col=sign<0?"#be9df1":"#93c4fa";weaponEllipse(xx,yy,5+t*4,4+t*3,col,1.5);line(xx,yy,xx+Math.cos(a)*(7+t*14),yy+Math.sin(a)*(7+t*14),col,2);}
+    weaponEllipse(x,y-12,7+t*6,5+t*4,"#ffe1a3",1.3);
    }else if(e.kind==="gust"&&e.stage==="cast"){
     // The true gust is a circular world-space knockback, expanded into two
     // wind fronts at the actual radius (elliptical isometric projection).
@@ -655,7 +653,7 @@ const WeaponVisuals=(()=>{
    }else if(e.kind==="gust"){
     weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
    }else if(e.kind==="ashasArc"){
-    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ccb2fa":"#b3dcf9",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
+    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ffcd76":"#8cffe5",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
    }else if(e.kind==="leinadWeb"){
     // Confirmed collision only: a web net expands across the hit creature.
     drawLeinadWebMesh(x,y-9,5+8*t,fade*.9);

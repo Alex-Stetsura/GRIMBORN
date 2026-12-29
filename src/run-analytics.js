@@ -14,7 +14,7 @@ const RunAnalytics=(()=>{
   fire:"Огненные сферы",lightning:"Молния",blades:"Вращающиеся клинки",multishot:"Мультивыстрел",
   spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон",
   raven:"Чёрные вороны",graveChain:"Могильная цепь",funeralLantern:"Погребальный фонарь",chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
-  hex:"Проклятие ведьмы",ashasArc:"Разлом души Малькара",spiderSpit:"Ядовитый плевок",archanitVenom:"Яд Арахнида",archanitBrood:"Паучата",archanitPounce:"Прыжок Арахнида",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар",caveCollapse:"Обвал кристалла"
+  hex:"Проклятие ведьмы",ashasArc:"Золотая нить Малькара",spiderSpit:"Ядовитый плевок",archanitVenom:"Яд Арахнида",archanitBrood:"Паучата",archanitPounce:"Прыжок Арахнида",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар",caveCollapse:"Обвал кристалла"
  };
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь","cave-collapse":"обвал кристалла"};
