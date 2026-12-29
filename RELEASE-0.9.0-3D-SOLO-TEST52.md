@@ -1,0 +1,5 @@
+# GRIMBORN 0.9.0 · 3D SOLO TEST.52
+- Fix frame-rate-dependent stage-three/four Arachnid radial web collision: continuous first contact before solid terrain, preserving its eight strands, shared single hit per volley, 160 range, 2.5s base cooldown, damage, ordinary slow and boss venom refresh. Visuals and all other weapons unchanged.
+- 30 verified grazing ordinary/boss cases across five time-step patterns. First-body order, solid terrain, phased ghosts, shields, stage gating and archetype cooldown tested. 16/17 relevant suites passed; the remaining historical Malkar projectile-object assertion is also present on the previous source. All 96 paired non-Arachnid combat snapshots across eight maps identical.
+- Two full identical-seed zero-rank Wanderer Forest routes both defeated all ten bosses and the true final Guardian. Prior: 33m20.8s, 180/180 HP; new: 36m55.44s, 138.12/140 HP. Identical route decisions before web unlock; effects legitimately diverge after corrected contact. This is not a general balance claim.
+- Portable build regenerated; no browser/device performance claim. GitHub only.

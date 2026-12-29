@@ -207,11 +207,42 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  if(b.kind==="spiderSpit"&&(wall||b.life<=0))ArsenalFX.impact(b.kind,b);
  if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
 }
+// Radial silk uses the same continuous first-contact rule as direct shots,
+// but solid terrain (not arrow-only cover) still stops it. A shared set
+// prevents several strands of the same volley damaging one enemy twice.
+function advanceLeinadWeb(b,dt,grid){
+ const step=Math.min(dt,b.life),x=b.x,y=b.y,dx=b.vx*step,dy=b.vy*step;
+ const wall=LocationGeometry.firstBlock(map,x,y,dx,dy,0),stop=wall?.t??1;
+ const mx=x+dx*stop*.5,my=y+dy*stop*.5,r=Math.hypot(dx,dy)*stop*.5+23;
+ let first=null,best=Infinity;
+ for(const e of grid.query(mx,my,r)){
+  if(e.dead||ghostPhased(e)||b.hitTargets.includes(e)||b.webHits?.has(e))continue;
+  const t=shotCircleT(x,y,dx,dy,e,e.big?23:10);
+  if(t>stop||wall&&t>=stop||t>=best)continue;
+  const sx=x+dx*t,sy=y+dy*t;
+  if(LocationGeometry.firstBlock(map,sx,sy,e.x-sx,e.y-sy,0))continue;
+  first=e;best=t;
+ }
+ if(first){
+  b.x=x+dx*best;b.y=y+dy*best;
+  const before=first.hp;
+  b.webHits?.add(first);
+  hit(first,b.damage*(first.big?.18/.38:1),"leinadWeb",b);
+  if(!first.dead&&!first.big&&first.hp<before)first.webSlowUntil=Math.max(first.webSlowUntil||0,time+LEINAD_WEB.slowSeconds);
+  particle(b.x,b.y,"#96caff");weaponDefinitions.get(b.kind)?.onHit?.(b,first);
+  b.hitTargets.push(first);b.pierce--;if(b.pierce<=0){b.life=0;return;}
+ }
+ b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;if(wall)b.life=0;
+}
 function updatePlayerShots(dt){
 let grid=shots.length?buildEnemyGrid(enemies):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
+if(b.kind==="leinadWeb"){
+ if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+ advanceLeinadWeb(b,dt,grid);continue;
+}
 // Direct magical bolts, curses, spectral bats, fireballs, ice, poison and dragon bolts use a swept hit path.
 // Their inherited terrain traversal, radius, speed, damage and pierce stay unchanged.
 const physical=b.kind==="arrow"||b.kind==="spear"||b.kind==="spiderSpit";
@@ -220,7 +251,6 @@ if(physical||b.kind==="magic"||b.kind==="ashasArc"||b.kind==="bat"||b.kind==="he
  advancePlayerDirectShot(b,dt,grid,physical);continue;
 }
 const travelDT=Math.min(dt,b.life);
-if(b.kind==="leinadWeb"&&LocationGeometry.firstBlock(map,b.x,b.y,b.vx*travelDT,b.vy*travelDT,0)){b.life=0;continue;}
 b.x+=b.vx*travelDT;
 b.y+=b.vy*travelDT;
 b.life-=travelDT;
@@ -229,13 +259,8 @@ if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
 for(let e of grid.query(b.x,b.y,23)){
 if(e.dead||ghostPhased(e))continue;
 
-if(!b.hitTargets.includes(e)&&!(b.kind==="leinadWeb"&&(b.webHits?.has(e)||LocationGeometry.firstBlock(map,b.x,b.y,e.x-b.x,e.y-b.y,0)))&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
-if(b.kind==="leinadWeb"){
- const before=e.hp;
- b.webHits?.add(e);
- hit(e,b.damage*(e.big?.18/.38:1),"leinadWeb",b);
- if(!e.dead&&!e.big&&e.hp<before)e.webSlowUntil=Math.max(e.webSlowUntil||0,time+LEINAD_WEB.slowSeconds);
-}else hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
+if(!b.hitTargets.includes(e)&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
+hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
 particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":b.fire?"#ff8b41":"#96caff");
 weaponDefinitions.get(b.kind)?.onHit?.(b,e);
 b.hitTargets.push(e);
