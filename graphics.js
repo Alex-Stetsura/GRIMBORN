@@ -1754,11 +1754,11 @@ function drawDashPlayer(d,sprite,x,y,scale){
  if(!active&&(d.end<0||after>.14))return false;
  const age=Math.max(0,anim-d.born),f=Math.floor(age*36)%6,dir=d.direction;
  const recovery=active?0:Math.min(1,after/.14);
- c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=[0,1,2,3,7,8,9].includes(d.kind)&&artDensity>1;
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=([0,1,2,3,7,8,9].includes(d.kind)||window.HeroMotion?.has(d.kind))&&artDensity>1;
  const color=dashPalette[d.kind]||dashPalette[0];
  // Individually authored body frames, still following the real burst and
  // actual attack aim, never an approximate motion or a stationary snapshot.
- if(window.HeroMotion?.has(d.kind)){
+ if(d.kind!==3&&window.HeroMotion?.has(d.kind)){
   const attack=AnimationState.attackProgress,casting=attack>=0&&attack<1;
   let pose;
   if(casting)pose=active?HeroMotion.dashCastPose(d.kind,AnimationState.direction,attack):sprite;
@@ -1834,15 +1834,15 @@ function drawActor(x,y,type,color,scale=1,e){
    // half the web window is reserved in that case; other attack poses resume.
    webBody=web>=0&&webProgress>=0&&(!(progress>=0&&progress<1)&&!spit||webProgress<.5);
   }
-  const stage=webBody?4:progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):web>=0?4:-1;
+  const stage=webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   const authored=window.HeroMotion;
   const dead=state==="over"&&p.hp<=0?authored?.deathPose(p,hero,AnimationState.direction):null;
   const ultimatePose=whirl?authored?.action(0,Math.floor((time-p.ultimateState.started)*7)%4,12):
-   hero===7&&p.ultimateState&&time-p.ultimateState.started<.28&&progress<0?authored?.action(7,AnimationState.direction,12):null;
+   authored?.has(hero)&&p.ultimateState&&time-p.ultimateState.started<.28&&progress<0?authored.action(hero,AnimationState.direction,12):null;
   sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage));
-  if(moving&&!dead){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
+  if(moving&&!dead&&(!authored?.has(hero)||hero===0||hero===7)){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===8){
    if(webBody){
     // Grounded authored release pose settles at the same feet anchor.
@@ -1881,7 +1881,7 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&[0,1,2,3,7,8,9].includes(hero)&&artDensity>1;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&([0,1,2,3,7,8,9].includes(hero)||window.HeroMotion?.has(hero))&&artDensity>1;
  const displayed=type===-1?(hero===8?Archanit.size(p):36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
  c.restore();}
