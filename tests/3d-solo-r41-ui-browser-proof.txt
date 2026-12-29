@@ -1,0 +1,11 @@
+Actual CUA Chrome test 2026-12-29 01:40 UTC. Isolated .39 game assets plus two UI patch files served through sites-preview. Representative test setup starts actual hero 7 (Zaklinatel), LV7, five acquired weapons rank2 then calls real pause()/upgrade(); presentation and selections are genuine game UI. Iframe viewport dimensions exactly measured in browser DOM, not physical-device claim.
+
+Level-up actual same three offers (Spear, Dawn Ward, Lightning), three cards fit copies and no horizontal overflow in every viewport. Exact panel width/height vs scrollWidth/height:
+320x568 290x455 vs 290x455, cards heights 109.375/77/109.375.
+390x844 360x434 vs 360x434 cards 104.1875/77/90.4375.
+844x390 464x357 vs 464x460 cards 104.1875/77/90.4375; user-style scroll from 0 to 103 reaches full Lightning card: its bottom335.55 within viewport390; real click chooses Lightning, menu closes/game HUD LV7. Real pause click then Arsenal shows Lightning rank3/6 and unchanged 240/265 partner.
+1024x768 468x460 vs 468x460.
+Header visible "Цель эволюции — пауза → Арсенал"; Lightning card shows "Синергия: Грозовой разряд · оружие 6 ур. + Охотничий инстинкт 265". Screenshots visual inspection 390,320,landscape,desktop; every text readable, no overlap. Landscape expected vertical overflow scrolls to final card.
+Actual default pause displayed "Цель эволюции — в Арсенале", real Arsenal click shows one irreversible focus note and eligible recipe cards. At 390 clicked actual Fire card target button, selection reads "Цель: Адское пламя · оружие 2/5 · Смертельный удар 2×/2,5×" and one target badge; all five target buttons removed. After new representative level setup all become eligible anew.
+Arsenal first 5 target buttons no horizontal overflow at all four viewports; width 101.5 at320 (height48.5), 136.5 at390 (44), 172.5 at844/1024 (44). Arsenal scroll preserved expected. No game-source JS console errors; Chrome extension metadata errors only. Closed temporary test tab and stopped preview. Real iPhone Safari not tested.
+Native proof independently 3,200 paired choices exact options/order, RNG count, stats/save and both existing weapon path regression suites passed.

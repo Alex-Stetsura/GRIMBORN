@@ -12,7 +12,7 @@ const HeroUltimateDefs=Object.freeze([
  {id:"rampage",name:"Кровавый натиск",short:"НАТИСК",symbol:"⚔",color:"#fb684b",duration:4,radius:118,interval:.55,description:"Семь волн двойных секир вокруг героя; урон сильнее при низком здоровье."},
  {id:"bastion",name:"Могильный бастион",short:"БАСТИОН",symbol:"⛨",color:"#92ddba",duration:4,radius:146,interval:1,description:"Четыре ударные волны и 40% дополнительного снижения входящего урона на 4 с."},
  {id:"coven",name:"Лунный шабаш",short:"ШАБАШ",symbol:"☽",color:"#ce85ff",duration:4.2,radius:72,interval:1,description:"Четыре проклятия на земле вокруг ближайших врагов; каждый круг взрывается после короткого предвестника."},
- {id:"ashasStorm",name:"Двойная буря",short:"БУРЯ",symbol:"✧",color:"#79caff",duration:3.2,radius:145,interval:.8,description:"Четыре двойных магических импульса вокруг Заклинателя."},
+ {id:"ashasStorm",name:"Прялка судеб",short:"НИТИ",symbol:"✧",color:"#79caff",duration:3.2,radius:145,interval:.8,description:"Шесть теней четырежды натягивают три пересекающиеся нити вокруг точки активации."},
  {id:"leinadPounce",name:"Паучий натиск",short:"НАТИСК",symbol:"✣",color:"#91bd75",duration:2.6,radius:120,interval:.52,description:"Пять стремительных атак когтями в сторону ближайшей цели."},
  {id:"chapaRoar",name:"Великий отзвук",short:"ОТЗВУК",symbol:"♪",color:"#e5c084",duration:3.1,radius:175,interval:1,description:"Четыре мощных крика, поражающих всех врагов вокруг."}
 ].map(Object.freeze));
@@ -44,6 +44,9 @@ function ultimate(){
  const def=heroUltimateDef(),owner=ultimateOwner();
  p.ultimateCharge=0;p.ultimateReady=false;
  const u={hero,kind:def.id,owner,started:time,ends:time+def.duration,next:time,serial:0,damage:p.damage,allies:[],zones:[],bats:[],batWaveHits:[],pulses:[]};
+ // Malkar’s fixed shades belong to the accepted activation point, before
+ // the next player movement slice (including a dash) can move the hero.
+ if(hero===7)u.centre={x:p.x,y:p.y};
  p.ultimateState=u;
  if(u.kind==="fallen"){
   for(let i=0;i<3;i++){const a=i*Math.PI*2/3;u.allies.push({id:i,...LocationGeometry.free(map,p.x+Math.cos(a)*38,p.y+Math.sin(a)*38,9),dx:1,dy:0,attackAt:time+.40+i*.15,attackEnd:0,spawned:time});}
@@ -136,7 +139,8 @@ function updateTrialUltimate(u,def){
 }
 function updateFriendUltimate(u,def){
  if(time>=u.ends||time<u.next)return;
- const kind=u.hero===7?"ashasArc":u.hero===8?"leinadClaw":"chapaEcho";
+ if(u.hero===7)return Malkar.host(u,def);
+ const kind=u.hero===8?"leinadClaw":"chapaEcho";
  const targets=ultimateTargets(p,def.radius),angle=aimAngle(targets[0]);
  for(const e of targets){
   const a=Math.atan2(e.y-p.y,e.x-p.x)-angle;

@@ -40,16 +40,39 @@ function beginRecurringWarning(e){
   for(let k=1;k<=6;k++)wave(k*27,(k-1)*.085,angle,.72+rotation*.12);
   if(rotation>0)for(let k=1;k<=5;k++)wave(k*27,.48+(k-1)*.085,angle+(rotation===1?Math.PI/2:Math.PI),.68);
  }else if(profile.kind==="charge"){
-  // Shield rush traverses a locked path and stops at its telegraphed end.
-  const len=rotation===0?215:rotation===1?245:260;
-  for(let k=0;k<8;k++){const [x,y]=polar(k*len/8);line(x,y,angle,len/8+4,25,k*.065,.12);}
-  if(rotation>0){const [x,y]=polar(len);line(x,y,angle+Math.PI/2,80,18,.53);line(x,y,angle-Math.PI/2,80,18,.53);}
+  // The shield marshal is grounded. Lock a swept path at warning time,
+  // stopping before solid terrain; its hit strips and movement share that path.
+  const nominal=(rotation===0?215:rotation===1?245:260)*scale;
+  const co=Math.cos(angle),si=Math.sin(angle),width=25*scale;
+  const limit=(x,y,a,len,r)=>{
+   const hit=LocationGeometry.firstBlock(map,x,y,Math.cos(a)*len,Math.sin(a)*len,r);
+   return hit?Math.max(0,len*hit.t-.1):len;
+  };
+  const travel=limit(ox,oy,angle,nominal,Math.max(24,width));
+  e.specialTravel=travel;e.specialNominal=nominal;
+  if(travel<1){e.warn=0;e.specialZones=[];e.specialActive=0;e.attack=.55;return;}
+  const segment=nominal/8;
+  for(let k=0;k<8&&k*segment<travel;k++){
+   const start=k*segment,len=Math.min(segment+4*scale,travel-start);
+   z.push({shape:"strip",x:ox+co*start,y:oy+si*start,a:angle,len,w:width,t:k*.065,d:.12});
+  }
+  if(rotation>0){
+   const x=ox+co*travel,y=oy+si*travel;
+   for(const a of [angle+Math.PI/2,angle-Math.PI/2]){
+    const len=limit(x,y,a,80*scale,18*scale);
+    if(len>=1)z.push({shape:"strip",x,y,a,len,w:18*scale,t:.53,d:.20});
+   }
+  }
  }else if(profile.kind==="roots"){
   const count=3+rotation;for(let i=0;i<count;i++){const a=angle+i*Math.PI*2/count;const x=tx+Math.cos(a)*78,y=ty+Math.sin(a)*78;line(x,y,a+Math.PI,110,14,i*.1,.30);}
  }else if(profile.kind==="volley"){
   // Each locked trajectory is an advancing arrow head, never an instant ray.
   const count=3+rotation*2;
-  for(let j=0;j<count;j++){const a=angle+(j-(count-1)/2)*.19;for(let k=0;k<6;k++){const [x,y]=polar(k*51,a);line(x,y,a,55,9,k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),.12);}}
+  for(let j=0;j<count;j++){
+   const a=angle+(j-(count-1)/2)*.19,co=Math.cos(a),si=Math.sin(a),nominal=310*scale,width=9*scale,wall=LocationGeometry.projectileBlock(map,ox,oy,co*nominal,si*nominal,width),limit=wall?Math.max(0,nominal*wall.t-.1):nominal;
+   for(let k=0;k<6;k++){const start=k*51*scale,len=Math.min(55*scale,limit-start);if(len<1)break;z.push({shape:"strip",x:ox+co*start,y:oy+si*start,a,len,w:width,t:k*.09+(rotation===2?Math.abs(j-(count-1)/2)*.045:0),d:.12});}
+  }
+  if(!z.length){e.warn=0;e.specialZones=[];e.specialActive=0;e.attack=.55;return;}
  }else{
   // Discrete runes, not a blanket circle: the gaps remain safe.
   const count=3+rotation;for(let j=0;j<count;j++){const a=angle+j*Math.PI*2/count;circle(tx+Math.cos(a)*60,ty+Math.sin(a)*60,29,j*.14,.25);}
@@ -74,14 +97,15 @@ function finishRecurringSpecial(e){
 }
 function advanceRecurringSpecial(e,dt){
  const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt);
+ if(typeof SwampPatriarch!=="undefined"&&e.specialKind==="guardianSwampDive")SwampPatriarch.step(e,to);
  for(const q of e.specialZones){
   if(q.t>to||q.t+q.d<from)continue;
-  if(!q.fired){q.fired=true;const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
-  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
+  if(!q.fired){q.fired=true;if(typeof CaveSupports!=="undefined")CaveSupports.zone(e,q);const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
+  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;if(typeof CaveSupports==="undefined"||!CaveSupports.protect(e,q))takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
  }
  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
  // Actual shield movement is cosmetic-position consistent with its strip.
- if(e.specialKind==="charge"){const last=e.specialZones[7],len=Math.hypot(last.x-e.specialOX,last.y-e.specialOY)*8/7,progress=Math.min(1,to/.52);e.x=e.specialOX+Math.cos(e.specialAngle)*len*progress;e.y=e.specialOY+Math.sin(e.specialAngle)*len*progress;}
+ if(e.specialKind==="charge"){const len=Math.min(e.specialTravel,e.specialNominal*Math.min(1,to/.52));e.x=e.specialOX+Math.cos(e.specialAngle)*len;e.y=e.specialOY+Math.sin(e.specialAngle)*len;}
 }
 function updateMartyrBoss(e,dt,n){
  if(!e.phase)initRecurringBoss(e,bossSpawnCount||1);

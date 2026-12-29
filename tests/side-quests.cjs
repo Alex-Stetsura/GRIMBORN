@@ -21,8 +21,9 @@ for(let m=0;m<8;m++){
  run("p.crit=0;for(const e of testQ.targets)hit(e,1e9,'normal')");
  assert.equal(run("JSON.stringify({forest:save.forest,ashlands:save.ashlands,unlock:save.campaignUnlocked,bossSouls:bossSouls.length,gold})"),before);
  run("p.x=testQ.x;p.y=testQ.y;sideQuestUpdate(.04)");
- if(run("testQ.def.mode==='collect'"))run("for(const a of testQ.points){p.x=a.x;p.y=a.y;for(let i=0;i<32;i++)sideQuestUpdate(.04)}");
+ if(run("testQ.def.mode==='collect'")){if(run("!!testQ.necropolis")){run("for(const a of testQ.points){p.x=a.x;p.y=a.y;for(let i=0;i<32;i++)sideQuestUpdate(.04)}");assert(run("testQ.points.every(a=>!a.done)&&!testQ.rewarded"));run("for(const a of testQ.points){p.x=a.x;p.y=a.y;sideQuestUpdate(.04);if(!sideQuestInteraction())throw Error('Explicit epitaph interaction failed');sideQuestUpdate(.04)}");assert(run("testQ.points.every(a=>a.done)&&NecropolisEpitaphs.saved().length===3"));}else run("for(const a of testQ.points){p.x=a.x;p.y=a.y;for(let i=0;i<32;i++)sideQuestUpdate(.04)}");}
  if(run("testQ.def.mode==='hold'"))run("for(let i=0;i<305;i++)sideQuestUpdate(.04)");
+ if(run("!!testQ.fortress")){assert(run("testQ.phase==='active'&&!testQ.rewarded"));run("p.x=testQ.fortress.flag.x;p.y=testQ.fortress.flag.y;for(let i=0;i<32;i++)sideQuestUpdate(.04)");assert(run("testQ.fortress.cap"));}
  assert(run("testQ.phase==='done'&&testQ.rewarded"));assert.equal(run("gold"),run("Economy.amount(35)"));
  assert(!run("sideQuestGrant(testQ)"));assert.equal(run("gold"),run("Economy.amount(35)"));
  run("p.x=sideSecret.x;p.y=sideSecret.y;sideQuestUpdate(.04)");assert(run("sideSecret.discovered&&sideQuestInteraction()"));assert(run("resolveSideQuest(sideSecret.id,true)&&sideSecret.phase==='done'"));assert(Math.abs(run("gold")-run("Economy.amount(35)+Economy.amount(20)"))<1e-8);

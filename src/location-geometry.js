@@ -80,12 +80,18 @@ const LocationGeometry=(()=>{
   }
   return a<1&&b>0?a:null;
  }
- function firstBlock(mapId,x,y,dx,dy,r){
+ function firstBlock(mapId,x,y,dx,dy,r,filter=null){
   let best=null,at=1;
   for(const o of query(mapId,Math.min(x,x+dx)-r,Math.min(y,y+dy)-r,Math.max(x,x+dx)+r,Math.max(y,y+dy)+r)){
+   if(filter&&!filter(o))continue;
    const t=intersection(o,x,y,dx,dy,r);if(t!==null&&t<at){best=o;at=t;}
   }return best?{o:best,t:at}:null;
  }
+ // Solid cover stops direct arrows and spears, but a river, bog and abyss
+ // are ground-only obstacles; a shot can fly over these gaps.
+ const airGaps=new Set(["stream","bogPool","abyssRift"]);
+ const projectileCover=o=>!airGaps.has(o.kind);
+ function projectileBlock(mapId,x,y,dx,dy,r=1){return firstBlock(mapId,x,y,dx,dy,r,projectileCover);}
  function free(mapId,x,y,r=12){
   if(!blocked(mapId,x,y,r))return {x,y};
   let best=null,dist=Infinity;
@@ -178,5 +184,5 @@ const LocationGeometry=(()=>{
   const q=free(mapId,x,y,r);if(!blocked(mapId,q.x,q.y,r))return q;
   return {x:Math.round(x/CELL)*CELL,y:Math.round(y/CELL)*CELL};
  }
- return Object.freeze({CELL,cell,query,blocked,move,steer,free,clearing,firstBlock,cacheSize:()=>cache.size});
+ return Object.freeze({CELL,cell,query,blocked,move,steer,free,clearing,firstBlock,projectileBlock,cacheSize:()=>cache.size});
 })();

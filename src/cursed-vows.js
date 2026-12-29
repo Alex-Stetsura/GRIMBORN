@@ -16,7 +16,7 @@ const CursedVows=(()=>{
  }
  function initialize(player,land=map,tier=level){
   const d=get(next);next="none"; // don't silently carry a vow into the next attempt
-  if(d.id==="none"||player.challenge||window.CampaignCoop?.active)return;
+  if(d.id==="none"||player.challenge||Expedition.active()||window.CampaignCoop?.active)return;
   player.cursedVow={id:d.id,map:land,difficulty:tier};
   if(d.damage)player.damage*=d.damage;
  }

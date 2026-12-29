@@ -1,0 +1,1 @@
+PASS 1296 other-hero exact unchanged states; 144 Cursed Knight states match raster exactly, alpha binary and every state inside 80px; six unique walk and four unique attack poses per direction.

@@ -1,0 +1,248 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-expedition",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 0,
+  "seedOffset": 0,
+  "results": [
+    {
+      "routeSteps": [
+        {
+          "phase": "seek",
+          "time": 0,
+          "hp": 175,
+          "lv": 1,
+          "kills": 0
+        },
+        {
+          "phase": "defend",
+          "time": 57,
+          "hp": 175,
+          "lv": 3,
+          "kills": 52
+        },
+        {
+          "phase": "return",
+          "time": 106,
+          "hp": 175,
+          "lv": 7,
+          "kills": 148
+        }
+      ],
+      "expeditionPhase": "extract",
+      "hold": 42,
+      "position": [
+        -15,
+        41
+      ],
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": false,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 0,
+      "name": "Варвар",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 0,
+      "minAliveHpRatio": 0.982,
+      "minimumHpAt": 64.56,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 175,
+        "damage": 25,
+        "speed": 72,
+        "rate": 0.6,
+        "range": 125
+      },
+      "time": 162.08,
+      "kills": 209,
+      "level": 9,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 175,
+      "maxHp": 175,
+      "gold": 0,
+      "earned": 25,
+      "damageEvents": {
+        "count": 2,
+        "sum": 6.410393999999997
+      },
+      "peakEnemies": 26,
+      "spawnCounts": {
+        "melee": 246,
+        "archers": 3,
+        "guardians": 2,
+        "other": 0
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 2,
+      "peakOrdinaryArcherShare": 0.2,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 15.6,
+          "level": 2,
+          "offered": [
+            "Могильная цепь",
+            "Охотничий инстинкт",
+            "Рунные мины"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 36.32,
+          "level": 3,
+          "offered": [
+            "Могильная цепь",
+            "Живучесть",
+            "Чёрные вороны"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 57.72,
+          "level": 4,
+          "offered": [
+            "Сила",
+            "Пламя",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 63.92,
+          "level": 5,
+          "offered": [
+            "Сила",
+            "Метательное копьё",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 81.68,
+          "level": 6,
+          "offered": [
+            "Небесный молот",
+            "Могильная цепь",
+            "Регенерация"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 91.44,
+          "level": 7,
+          "offered": [
+            "Обет железа",
+            "Кровавая метка",
+            "Пламя"
+          ],
+          "chosen": "Обет железа"
+        },
+        {
+          "time": 108.32,
+          "level": 8,
+          "offered": [
+            "Ярость",
+            "Костяной заслон",
+            "Обет железа"
+          ],
+          "chosen": "Обет железа"
+        },
+        {
+          "time": 153.76,
+          "level": 9,
+          "offered": [
+            "Небесный молот",
+            "Маленький дракон",
+            "Закалка"
+          ],
+          "chosen": "Маленький дракон"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 175,
+          "maxHp": 175,
+          "kills": 62,
+          "level": 4,
+          "enemies": 20,
+          "damage": 25,
+          "speed": 72,
+          "regen": 0.28
+        },
+        {
+          "time": 120,
+          "hp": 175,
+          "maxHp": 175,
+          "kills": 159,
+          "level": 8,
+          "enemies": 18,
+          "damage": 25,
+          "speed": 72,
+          "regen": 0.28
+        }
+      ],
+      "dashes": 7,
+      "commands": 543,
+      "frames": 4052,
+      "finalStats": {
+        "damage": 25,
+        "speed": 72,
+        "regen": 0.28,
+        "armor": 0.1,
+        "rate": 0.6,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 1,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 0,
+      "name": "Варвар",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 162.08,
+      "maxTime": 162.08,
+      "avgTime": 162.08,
+      "avgKills": 209,
+      "avgLevel": 9,
+      "avgMinAliveHpRatio": 0.98,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

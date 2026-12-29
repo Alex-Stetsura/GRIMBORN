@@ -1,0 +1,552 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-fragile-audit",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 0,
+  "seedOffset": 21,
+  "results": [
+    {
+      "targeting": {
+        "basicCasts": 1258,
+        "evenCasts": 886,
+        "evenGapAtCast": 29,
+        "farCentered": 0,
+        "isolatedGapAtCast": 24,
+        "isolatedFarCentered": 0,
+        "outOfFlight": 0,
+        "extendedCasts": 0,
+        "maxGap": 13.415909187669538,
+        "firstGap": {
+          "time": 170.56000000000034,
+          "distTo": 123.06105742241448,
+          "pMulti": 2,
+          "targetType": 2,
+          "radius": 10,
+          "gap": 10.447598618378047
+        }
+      },
+      "deathCause": {
+        "type": "hurt",
+        "at": 654.2799999999849,
+        "x": 1972,
+        "y": -1042.8,
+        "hp": 0,
+        "maxHp": 110,
+        "sourceType": 3,
+        "big": false,
+        "kind": "contact",
+        "kindLabel": "Контакт",
+        "title": "Падший рыцарь",
+        "attack": "Контакт",
+        "mode": "contact",
+        "tip": "Контактный урон: держи дистанцию до врага. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+        "icon": "⚔",
+        "sx": 1960.6,
+        "sy": -1038.6,
+        "hpBefore": 8.433145303040954,
+        "amount": 8.433145303040954,
+        "armor": 0,
+        "trait": 0,
+        "resolved": 11.691889199999949,
+        "lethal": true
+      },
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 1,
+      "name": "Некромант",
+      "seed": 14544987,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 0,
+      "minAliveHpRatio": 0.064,
+      "minimumHpAt": 653.44,
+      "lowHpSeconds": 25.6,
+      "init": {
+        "hp": 110,
+        "damage": 33,
+        "speed": 78,
+        "rate": 0.5,
+        "range": 240
+      },
+      "time": 654.28,
+      "kills": 1865,
+      "level": 25,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": -3.26,
+      "maxHp": 110,
+      "gold": 112,
+      "earned": 89,
+      "damageEvents": {
+        "count": 28,
+        "sum": 302.0344203945629
+      },
+      "peakEnemies": 89,
+      "spawnCounts": {
+        "melee": 1892,
+        "archers": 24,
+        "guardians": 12,
+        "other": 0
+      },
+      "giftChoices": [
+        {
+          "time": 241.6,
+          "type": 0,
+          "accepted": false
+        },
+        {
+          "time": 399,
+          "type": 1,
+          "accepted": false
+        }
+      ],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 6,
+      "peakOrdinaryArcherShare": 0.182,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 0,
+          "finalGuardian": false,
+          "title": "КОСТЯНОЙ МАРШАЛ",
+          "start": 180,
+          "hp": 1049,
+          "maxHp": 1049,
+          "end": 213
+        },
+        {
+          "wave": 2,
+          "type": 1,
+          "finalGuardian": false,
+          "title": "ПРИЗРАЧНЫЙ АББАТ",
+          "start": 360,
+          "hp": 1727,
+          "maxHp": 1727,
+          "end": 374
+        },
+        {
+          "wave": 3,
+          "type": 2,
+          "finalGuardian": false,
+          "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+          "start": 540,
+          "hp": 2635,
+          "maxHp": 2635,
+          "end": 627
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 12.52,
+          "level": 2,
+          "offered": [
+            "Метательное копьё",
+            "Вампиризм",
+            "Чёрные вороны"
+          ],
+          "chosen": "Вампиризм"
+        },
+        {
+          "time": 20.88,
+          "level": 3,
+          "offered": [
+            "Маленький дракон",
+            "Живучесть",
+            "Кровавая метка"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 31.88,
+          "level": 4,
+          "offered": [
+            "Маленький дракон",
+            "Костяной заслон",
+            "Регенерация"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 41.88,
+          "level": 5,
+          "offered": [
+            "Маленький дракон",
+            "Сила",
+            "Молния"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 59.8,
+          "level": 6,
+          "offered": [
+            "Выплеск яда",
+            "Лёгкая поступь",
+            "Маленький дракон"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 74.08,
+          "level": 7,
+          "offered": [
+            "Кровавая метка",
+            "Маленький дракон",
+            "Пламя"
+          ],
+          "chosen": "Кровавая метка"
+        },
+        {
+          "time": 88.16,
+          "level": 8,
+          "offered": [
+            "Маленький дракон",
+            "Лунный чакрам",
+            "Страж рассвета"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 109.8,
+          "level": 9,
+          "offered": [
+            "Маленький дракон",
+            "Регенерация",
+            "Могильная цепь"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 147.44,
+          "level": 10,
+          "offered": [
+            "Кровавая метка",
+            "Мультивыстрел",
+            "Маленький дракон"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 163.36,
+          "level": 11,
+          "offered": [
+            "Магнит",
+            "Могильная цепь",
+            "Маленький дракон"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 187.8,
+          "level": 12,
+          "offered": [
+            "Вампиризм",
+            "Мультивыстрел",
+            "Луч бездны"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 213.72,
+          "level": 13,
+          "offered": [
+            "Мультивыстрел",
+            "Кровавая метка",
+            "Порыв воздуха"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 233.76,
+          "level": 14,
+          "offered": [
+            "Кровавая метка",
+            "Мультивыстрел",
+            "Лунный чакрам"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 254.04,
+          "level": 15,
+          "offered": [
+            "Закалка",
+            "Мультивыстрел",
+            "Чёрные вороны"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 282.16,
+          "level": 16,
+          "offered": [
+            "Ускоренные снаряды",
+            "Небесный молот",
+            "Гравитационная печать"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 313.88,
+          "level": 17,
+          "offered": [
+            "Ускоренные снаряды",
+            "Небесный молот",
+            "Рунные мины"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 351.16,
+          "level": 18,
+          "offered": [
+            "Пламя",
+            "Небесный молот",
+            "Броня"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 393.84,
+          "level": 19,
+          "offered": [
+            "Небесный молот",
+            "Ускоренные снаряды",
+            "Метательное копьё"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 415.24,
+          "level": 20,
+          "offered": [
+            "Ускоренные снаряды",
+            "Порыв воздуха",
+            "Небесный молот"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 454.24,
+          "level": 21,
+          "offered": [
+            "Молния",
+            "Живучесть",
+            "Кровавая метка"
+          ],
+          "chosen": "Кровавая метка"
+        },
+        {
+          "time": 487.4,
+          "level": 22,
+          "offered": [
+            "Ускоренные снаряды",
+            "Ледяная глыба",
+            "Тяжёлые удары"
+          ],
+          "chosen": "Ледяная глыба"
+        },
+        {
+          "time": 528.32,
+          "level": 23,
+          "offered": [
+            "Молния",
+            "Ускоренные снаряды",
+            "Ледяная глыба"
+          ],
+          "chosen": "Ледяная глыба"
+        },
+        {
+          "time": 568,
+          "level": 24,
+          "offered": [
+            "Порыв воздуха",
+            "Ледяная глыба",
+            "Лёгкая поступь"
+          ],
+          "chosen": "Ледяная глыба"
+        },
+        {
+          "time": 621.48,
+          "level": 25,
+          "offered": [
+            "Ускоренные снаряды",
+            "Ледяная глыба",
+            "Рунные мины"
+          ],
+          "chosen": "Ледяная глыба"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 76,
+          "level": 6,
+          "enemies": 6,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.62
+        },
+        {
+          "time": 120,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 154,
+          "level": 9,
+          "enemies": 17,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 180,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 255,
+          "level": 11,
+          "enemies": 13,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 240,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 356,
+          "level": 14,
+          "enemies": 22,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 300,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 488,
+          "level": 16,
+          "enemies": 12,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 360,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 627,
+          "level": 18,
+          "enemies": 17,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 420,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 790,
+          "level": 20,
+          "enemies": 20,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 480,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 988,
+          "level": 21,
+          "enemies": 24,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 540,
+          "hp": 110,
+          "maxHp": 110,
+          "kills": 1239,
+          "level": 23,
+          "enemies": 33,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        },
+        {
+          "time": 600,
+          "hp": 79.7,
+          "maxHp": 110,
+          "kills": 1538,
+          "level": 24,
+          "enemies": 81,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.84
+        }
+      ],
+      "dashes": 96,
+      "commands": 2204,
+      "frames": 16357,
+      "finalStats": {
+        "damage": 33,
+        "speed": 78,
+        "regen": 0.84,
+        "armor": 0,
+        "rate": 0.5,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 6,
+        "spear": 0,
+        "poison": 0,
+        "ice": 4,
+        "gust": 0,
+        "dragon": 5,
+        "leech": 0.01
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 1,
+      "name": "Некромант",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 654.28,
+      "maxTime": 654.28,
+      "avgTime": 654.28,
+      "avgKills": 1865,
+      "avgLevel": 25,
+      "avgMinAliveHpRatio": 0.06,
+      "avgLowHpSeconds": 25.6
+    }
+  ]
+}

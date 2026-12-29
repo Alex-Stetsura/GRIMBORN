@@ -5,8 +5,15 @@ mx=my=0;
 keys={};
 }
 
+// Prevent browser gestures on the play surface only. Menus retain normal scrolling.
+const stopPlayGesture=e=>{if(state==="play"&&e.cancelable)e.preventDefault();};
+canvas.addEventListener("touchmove",stopPlayGesture,{passive:false});
+canvas.addEventListener("gesturestart",stopPlayGesture,{passive:false});
+canvas.addEventListener("gesturechange",stopPlayGesture,{passive:false});
 canvas.addEventListener("pointerdown",e=>{
-if(state!=="play"||stick)return;
+if(state!=="play")return;
+if(e.cancelable)e.preventDefault();
+if(stick)return;
 const control=window.MobileControls?.start(e.clientX,e.clientY);
 if(window.MobileControls&&!control)return;
 stick={x:control?.x??e.clientX,y:control?.y??e.clientY,id:e.pointerId};
@@ -57,7 +64,7 @@ keys[e.code]=true;
 
 if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
 if(state==="play"&&e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
-if(state==="play"&&e.code==="Space"){
+if(state==="play"&&e.code==="Space"&&!(hero===7&&e.repeat)){
 e.preventDefault();
 dash();
 }

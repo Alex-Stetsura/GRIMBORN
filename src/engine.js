@@ -1,21 +1,31 @@
 // GRIMBORN | engine
+// Resolve death at phase boundaries, before ordinary attacks, loot or healing
+// can change the HP of a character whose lethal hit was already accepted.
+function resolvePlayerLethal(){
+ if(p.hp>0)return false;
+ relicLethalSave();if(p.hp>0)return false;
+ if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){
+  p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});return false;
+ }
+ finish(false);return true;
+}
 function update(dt){
-if(state!=="play")return;
+if(state!=="play"||resolvePlayerLethal())return;
 
 time+=dt;
 window.DeathReview?.sample();
 if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
-if(level===2&&time>=1500&&!portal&&!portalMode&&!guardianRun.spawned){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
+if(!Expedition.active()&&level===2&&time>=1500&&!portal&&!portalMode&&!guardianRun.spawned){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
 const currentMinute=Math.floor(time/60);
-if(currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
+if(!Expedition.active()&&currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
-Economy.tick(time-dt,time);
-if(time>=600)award(9);
+if(!Expedition.active())Economy.tick(time-dt,time);
+if(!Expedition.active()&&time>=600)award(9);
 if(completeGuardianVictory())return;
 
 updatePlayer(dt);
-if(typeof StoryConsequences!=="undefined")StoryConsequences.tick();
-challengeUpdate();
+if(!Expedition.active()&&typeof StoryConsequences!=="undefined")StoryConsequences.tick();
+if(!Expedition.active())challengeUpdate();
 atlasTravel();
 spawnCD-=dt;
 const bp=balanceProfile();
@@ -26,10 +36,12 @@ spawnCD=Math.max(time>=1800?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 
 // The clock is independent of boss deaths. An isolated secret duel
 // defers scheduled waves, which resume immediately outside the arena.
-if(!morbiusFight){
+if(!Expedition.active()&&!morbiusFight){
  while(time>=nextBoss&&nextBoss<1800){spawn(true);if(boss?.big&&!boss.finalGuardian)boss.economyWave=Math.round(nextBoss/180);nextBoss+=180;}
 }
-updateGuardianClock();GuardianArena.tick();updateRunRelic();
+if(!Expedition.active()){updateGuardianClock();GuardianArena.tick();}updateRunRelic();
+if(completeGuardianVictory())return;
+Archanit.update(dt);
 if(completeGuardianVictory())return;
 updateHeroUltimate(dt);
 if(completeGuardianVictory())return;
@@ -37,11 +49,15 @@ updateWeapons(dt);
 if(completeGuardianVictory())return;
 if(state!=="play")return;
 updateEnemies(dt);
-updateMapEnemyHazards(dt);updateCaveHazards(dt);updateNightHazards(dt);
+if(resolvePlayerLethal())return;
+if(typeof CaveSupports!=="undefined"){CaveSupports.tick();if(resolvePlayerLethal())return;}
+updateMapEnemyHazards(dt);if(resolvePlayerLethal())return;
+updateCaveHazards(dt);if(resolvePlayerLethal())return;
+updateNightHazards(dt);if(resolvePlayerLethal())return;
 if(completeGuardianVictory())return;
 if(state==="play")soundtrack.updateScene?.(dt);
 updateEnemyShots(dt);
-if(state!=="play")return;
+if(state!=="play"||resolvePlayerLethal())return;
 updatePlayerShots(dt);
 if(completeGuardianVictory())return;
 
@@ -83,8 +99,7 @@ gems=gems.filter(g=>!g.used&&dist(p,g)<900);
 
 if(gems.length>350)gems.shift();
 
-relicLethalSave();
-if(p.hp<=0){if(!challengeNoHeal()&&hero===2&&p.rangerReviveUsed<p.rangerRevives){p.rangerReviveUsed++;p.hp=Math.max(1,Math.round(p.max*.38));p.inv=2.2;particle(p.x,p.y,"#b6e7c8",34);toast("ВОСКРЕШЕНИЕ "+p.rangerReviveUsed+"/"+p.rangerRevives);GameEvents.emit("player:revive",{ownerId:"solo",hero});}else{finish(false);return;}}
+if(resolvePlayerLethal())return;
 
 if(p.xp>=p.need){
 p.xp-=p.need;
@@ -97,10 +112,12 @@ if(p.lv>=10)award(3);
 upgrade();
 }
 if(state==="play")updateBossSouls();
-if(state==="play")sideQuestUpdate(dt);
-if(state==="play")RouteChoices.update();
+if(state==="play"&&!Expedition.active())sideQuestUpdate(dt);
+if(state==="play")RouteChoices.update(dt);
 if(state==="play")EliteEnemies.update();
-if(state==="play"&&!sideQuestActive()&&!RouteChoices.active())updateRandomEncounter(dt);
+if(state==="play"&&!Expedition.active()&&!sideQuestActive()&&!RouteChoices.active())updateRandomEncounter(dt);
+if(state==="play"&&Expedition.active()){if(resolvePlayerLethal())return;Expedition.update(dt);}
+if(state==="play"&&resolvePlayerLethal())return;
 
 $("stats").textContent=
 "LV "+p.lv+"  ♥ "+Math.ceil(p.hp)+
@@ -114,13 +131,15 @@ $("timer").textContent=clock(time);
 // All bosses are represented, even when off-screen. A compact, short
 // label leaves room for the playfield on narrow phones.
 const bossHud=activeBosses().map(e=>
- "☠ "+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
+ (e.finalGuardian&&GuardianPrimaryFocus.selected()?"◎ ":"☠ ")+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":e.expeditionId?e.bossTitle:"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?(e.morbiusBoss?" ⚠ "+e.specialName:" ⚠"):"")
-).concat(sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
+).concat(Expedition.active()?[Expedition.status()]:[],sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],hero===8?[Archanit.hud(p)]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
-$("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
+const echoReady=!!Malkar.echo();
+$("dash").textContent=echoReady?"НАЗАД":p.dash>0?p.dash.toFixed(1):hero===7?"ЭХО":"РЫВОК";
+$("dash").classList.toggle("seal-return",echoReady);
 refreshHeroUltimateUI();
 
 $("skills").textContent=

@@ -11,6 +11,8 @@ function drawSideQuestSites(){
    if(map===1||map===6){r(-17,-18,34,19,"#443e42");r(-14,-21,28,5,"#827666");r(-13,-15,26,12,"#5a5554");r(-3,-15,6,9,col);}
    else if(map===3||map===7){r(-13,-15,26,16,"#302b39");r(-10,-19,20,7,"#68586b");r(-6,-14,12,8,col);r(-3,-12,6,4,"#252331");}
    else{r(-16,-15,32,16,"#43342b");r(-18,-18,36,6,"#826c50");r(-15,-12,30,3,"#a18b64");r(-11,-17,4,17,"#332b2b");r(8,-17,4,17,"#332b2b");r(-3,-11,6,7,col);}
+  }else if(q.fortress){
+   r(-3,-27,6,27,"#574437");r(-12,-27,24,5,"#9f825b");r(-9,-22,18,8,"#7d493d");r(-6,-19,12,2,col);
   }else if(map===0||map===4){
    r(-3,-43,6,43,"#574437");r(-17,-44,34,4,"#9f825b");r(-14,-40,28,23,map===0?"#3a5544":"#783d3f");r(-12,-38,24,2,col);r(-2,-36,4,16,col);r(-7,-31,14,3,col);
   }else if(map===1||map===3){
@@ -25,11 +27,12 @@ function drawSideQuestSites(){
   c.restore();
   if(q.discovered||q.phase==="active"){c.save();c.globalAlpha=pulse;c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,secret?20:28,secret?7:10,0,0,Math.PI*2);c.stroke();c.font="bold 13px monospace";c.textAlign="center";c.fillStyle=col;c.fillText(secret?"◇":"⚑",x,y-(secret?30:51));c.restore();}
  }
- draw(q,false);draw(s,true);
+ draw(q,false);draw(s,true);if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
+ if(q?.necropolis)NecropolisEpitaphs.draw(q);
  if(q?.phase==="active"){
   const col=q.def.color;
   if(q.def.mode==="hold"){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
-  for(const a of q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;rect(x-8,y-7,16,8,"#514a44");rect(x-5,y-14,10,8,a.done?col:"#777169");c.save();c.strokeStyle=col;c.globalAlpha=.75;c.beginPath();c.ellipse(x,y,22,22*.72,0,0,Math.PI*2);c.stroke();c.beginPath();c.lineWidth=3;c.ellipse(x,y,22,22*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,a.done?1:a.hold/1.2)*Math.PI*2);c.stroke();c.restore();}
+  for(const a of q.necropolis?[]:q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;rect(x-8,y-7,16,8,"#514a44");rect(x-5,y-14,10,8,a.done?col:"#777169");c.save();c.strokeStyle=col;c.globalAlpha=.75;c.beginPath();c.ellipse(x,y,22,22*.72,0,0,Math.PI*2);c.stroke();c.beginPath();c.lineWidth=3;c.ellipse(x,y,22,22*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,a.done?1:a.hold/1.2)*Math.PI*2);c.stroke();c.restore();}
  }
 }
 function drawSideQuestBoss(e,x,y){

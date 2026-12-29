@@ -1,0 +1,6 @@
+# GRIMBORN 0.9.0 — 3D SOLO TEST.42
+- Original new 3D/volumetric raster models for the last four active boss profiles found by spawn-path audit: Abyss Eye, Trial Judge, Morbius and Stone Executioner. 384 independently painted directional/walk/telegraph/active poses, 864 exact target atlas states; sizes, hitboxes, timings, phases and behaviour preserved. Morbius uses the exact existing live graphics hook for all 3 phases, including phase-three wings.
+- Coverage: all 32 active boss visual profiles (8 final guardians, map recurring bosses, named trial/duel, side quest boss and detached hand) plus one legacy alternate have original raster art. 1,164 native phase/action/direction decodes prove no fallback for those profiles; existing 37 active ordinary enemies use original raster art from earlier releases. No claim that all boss encounter balance is complete.
+- 10,368 unchanged states independently checked for each art pair. First death frame keeps exact newly painted live pose and all previous final-guardian seal captures remain exact. Single player only, old branches unchanged.
+
+- 183/183 regression suites (packaging run repeated in isolation after parallel worker interruption). Actual Chrome controlled native spawn and warning poses for all four new bosses verified; not a full fight or physical iPhone test.

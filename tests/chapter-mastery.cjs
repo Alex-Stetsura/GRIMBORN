@@ -52,12 +52,12 @@ r("map=1;start()");approx(r("p.damage"),rd+.75*(rfd-rd));approx(r("p.max"),rh+.7
 r("main();characterProgression();rangerPermanentMenu();openChapterMastery(2)");
 assert.match(a.get("panel").innerHTML,/Охотница/);assert.equal(r("ChapterMastery.rank(2,1,'damage')"),0);
 r("store()");
-const saved=JSON.parse(a.storage.get("cb03"));
+const saved=JSON.parse(a.storage.get("grimborn_3d_solo_save_v1"));
 assert.equal(saved.classRanks.barbarian.damage,8);assert.equal(saved.ranger.damage,8);assert.equal(saved.chapterMastery.heroes[0][7].damage,8);
 // Simulate an existing save with malformed mastery entries; original keys
 // and valid ranks survive, malformed ranks get clamped without granting money.
 saved.chapterMastery.heroes[0][7].damage=100;saved.chapterMastery.heroes[0][7].health="-3";saved.chapterMastery.heroes[0][7].armor="4";
-const seed=harness.replace(/ storage\.set\('cb03'[^\n]*\n/," storage.set('cb03',"+JSON.stringify(JSON.stringify(saved))+");\n");
+const seed=harness.replace(/ storage\.set\('grimborn_3d_solo_save_v1'[^\n]*\n/," storage.set('grimborn_3d_solo_save_v1',"+JSON.stringify(JSON.stringify(saved))+");\n");
 const b=new Function("require","__dirname",seed+";return load;")(require,__dirname)(root,[320,568]),r2=b.run;
 assert.equal(r2("ChapterMastery.rank(0,7,'damage')"),8);assert.equal(r2("ChapterMastery.rank(0,7,'health')"),0);assert.equal(r2("ChapterMastery.rank(0,7,'armor')"),4);
 assert.equal(r2("save.gold"),saved.gold);assert.equal(r2("save.ranger.revives"),3);

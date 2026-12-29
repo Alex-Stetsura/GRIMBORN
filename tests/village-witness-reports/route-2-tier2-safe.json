@@ -1,0 +1,182 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-village",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 2,
+  "map": 2,
+  "seedOffset": 0,
+  "results": [
+    {
+      "villageMetrics": {
+        "branch": "safe",
+        "useBell": true,
+        "routeGold": 3.9,
+        "arrivals": [
+          {
+            "id": "savva",
+            "at": 48.79999999999914
+          }
+        ],
+        "lost": [
+          {
+            "id": "marta",
+            "at": 27.719999999999587
+          }
+        ],
+        "hurt": 10,
+        "bellAt": null,
+        "startedAt": 15.559999999999844,
+        "phase": "done",
+        "endedAt": 48.79999999999914,
+        "survivors": [
+          {
+            "id": "marta",
+            "hp": 0,
+            "index": 2,
+            "phase": "lost"
+          },
+          {
+            "id": "savva",
+            "hp": 45.90406,
+            "index": 5,
+            "phase": "arrived"
+          }
+        ]
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 2,
+      "map": 2,
+      "minAliveHpRatio": 0.426,
+      "minimumHpAt": 48.16,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 125,
+        "damage": 20,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 48.8,
+      "kills": 61,
+      "level": 4,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 53.34,
+      "maxHp": 125,
+      "gold": 15,
+      "earned": 0,
+      "damageEvents": {
+        "count": 9,
+        "sum": 77.37395469119997
+      },
+      "peakEnemies": 27,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 83
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 21.68,
+          "level": 2,
+          "offered": [
+            "Жадность",
+            "Кровавая метка",
+            "Небесный молот"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 30.36,
+          "level": 3,
+          "offered": [
+            "Страж рассвета",
+            "Луч бездны",
+            "Небесный молот"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 42.12,
+          "level": 4,
+          "offered": [
+            "Костяной заслон",
+            "Небесный молот",
+            "Смертельный удар"
+          ],
+          "chosen": "Небесный молот"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 9,
+      "commands": 158,
+      "frames": 1220,
+      "finalStats": {
+        "damage": 20,
+        "speed": 91,
+        "regen": 0.175,
+        "armor": 0,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 48.8,
+      "maxTime": 48.8,
+      "avgTime": 48.8,
+      "avgKills": 61,
+      "avgLevel": 4,
+      "avgMinAliveHpRatio": 0.43,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

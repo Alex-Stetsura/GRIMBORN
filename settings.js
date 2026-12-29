@@ -20,15 +20,17 @@ try {
  Object.assign(
   gameSettings,
   JSON.parse(
-   localStorage.getItem("cb_settings") || "{}"
+   localStorage.getItem("grimborn_3d_solo_settings_v1") || "{}"
   )
  );
 } catch(e) {}
 
+resetArtDensity();
+
 function saveGameSettings() {
  try {
   localStorage.setItem(
-   "cb_settings",
+   "grimborn_3d_solo_settings_v1",
    JSON.stringify(gameSettings)
   );
  } catch(e) {}
@@ -44,6 +46,7 @@ function toggleSetting(key) {
 
 function changeGraphics(value) {
  gameSettings.graphics = value;
+ resetArtDensity();
  saveGameSettings();
  openSettings();
 }
@@ -142,8 +145,9 @@ function countFPS(now) {
  fpsFrames++;
 
  if(now-fpsLast>=1000){
-  fpsCounter.textContent=
-   Math.round(fpsFrames*1000/(now-fpsLast))+" FPS";
+  const currentFPS=Math.round(fpsFrames*1000/(now-fpsLast));
+  sampleArtDensity(currentFPS);
+  fpsCounter.textContent=currentFPS+" FPS";
 
   fpsFrames=0;
   fpsLast=now;

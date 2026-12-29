@@ -1,0 +1,181 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-village",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 1,
+  "map": 2,
+  "seedOffset": 0,
+  "results": [
+    {
+      "villageMetrics": {
+        "branch": "safe",
+        "useBell": true,
+        "routeGold": 7.8,
+        "arrivals": [
+          {
+            "id": "marta",
+            "at": 42.11999999999928
+          },
+          {
+            "id": "savva",
+            "at": 45.07999999999922
+          }
+        ],
+        "lost": [],
+        "hurt": 1,
+        "bellAt": null,
+        "startedAt": 14.919999999999858,
+        "phase": "done",
+        "endedAt": 48.83999999999914,
+        "survivors": [
+          {
+            "id": "marta",
+            "hp": 56.98684,
+            "index": 5,
+            "phase": "arrived"
+          },
+          {
+            "id": "savva",
+            "hp": 64,
+            "index": 5,
+            "phase": "arrived"
+          }
+        ]
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 1,
+      "map": 2,
+      "minAliveHpRatio": 0.621,
+      "minimumHpAt": 48.64,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 125,
+        "damage": 20,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 48.84,
+      "kills": 55,
+      "level": 4,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 77.62,
+      "maxHp": 125,
+      "gold": 17,
+      "earned": 0,
+      "damageEvents": {
+        "count": 9,
+        "sum": 58.15968501504
+      },
+      "peakEnemies": 20,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 75
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 22.32,
+          "level": 2,
+          "offered": [
+            "Тяжёлые удары",
+            "Небесный молот",
+            "Выплеск яда"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 32.84,
+          "level": 3,
+          "offered": [
+            "Небесный молот",
+            "Живучесть",
+            "Чёрные вороны"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 43.04,
+          "level": 4,
+          "offered": [
+            "Закалка",
+            "Небесный молот",
+            "Маленький дракон"
+          ],
+          "chosen": "Небесный молот"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 11,
+      "commands": 158,
+      "frames": 1221,
+      "finalStats": {
+        "damage": 20,
+        "speed": 91,
+        "regen": 0.25,
+        "armor": 0,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 48.84,
+      "maxTime": 48.84,
+      "avgTime": 48.84,
+      "avgKills": 55,
+      "avgLevel": 4,
+      "avgMinAliveHpRatio": 0.62,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

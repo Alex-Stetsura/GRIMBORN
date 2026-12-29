@@ -1,0 +1,631 @@
+{
+  "baseline": "141e3bddf995cf257f718101534fdc46d25c8a99 plus exact approved Swamp patch",
+  "candidateSha": "d9bde826dd57e42c906f588b5af38450220bf2c0200beb64da7ef11abbf01bec",
+  "note": "Native legal deterministic bot runs, fresh saves zero permanent upgrades, Forest Wanderer. Targeting priority prefers actual offered multishot/range cards, range policy also prioritizes lightning: not human win rate. Geometric casts measured at launch, not all eventual misses of moving enemies.",
+  "naturalBaseline": [
+    {
+      "hero": 1,
+      "seed": 14544987,
+      "time": 1168.16,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 1896,
+      "hp": -10.09,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 70,
+      "targeting": {
+        "basicCasts": 2246,
+        "evenCasts": 0,
+        "evenGapAtCast": 0,
+        "outOfFlight": 0,
+        "airborneOutsideRange": 0,
+        "maxGap": 0,
+        "firstGap": null,
+        "weaponChoices": []
+      },
+      "deathCause": "contact"
+    },
+    {
+      "hero": 1,
+      "seed": 14649716,
+      "time": 2192.64,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 9513,
+      "hp": -2.52,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 159,
+      "targeting": {
+        "basicCasts": 4206,
+        "evenCasts": 0,
+        "evenGapAtCast": 0,
+        "outOfFlight": 0,
+        "airborneOutsideRange": 0,
+        "maxGap": 0,
+        "firstGap": null,
+        "weaponChoices": []
+      },
+      "deathCause": "contact"
+    },
+    {
+      "hero": 1,
+      "seed": 14754445,
+      "time": 685.48,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 1539,
+      "hp": -3.53,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 54,
+      "targeting": {
+        "basicCasts": 1316,
+        "evenCasts": 0,
+        "evenGapAtCast": 0,
+        "outOfFlight": 0,
+        "airborneOutsideRange": 0,
+        "maxGap": 0,
+        "firstGap": null,
+        "weaponChoices": []
+      },
+      "deathCause": "boss-special"
+    },
+    {
+      "hero": 2,
+      "seed": 14544987,
+      "time": 803.36,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 2767,
+      "hp": -0.79,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 59,
+      "targeting": {
+        "basicCasts": 2502,
+        "evenCasts": 0,
+        "evenGapAtCast": 0,
+        "outOfFlight": 0,
+        "airborneOutsideRange": 0,
+        "maxGap": 0,
+        "firstGap": null,
+        "weaponChoices": []
+      },
+      "deathCause": "contact"
+    },
+    {
+      "hero": 2,
+      "seed": 14649716,
+      "time": 1193.8,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 2522,
+      "hp": -10.84,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 59,
+      "targeting": {
+        "basicCasts": 3723,
+        "evenCasts": 0,
+        "evenGapAtCast": 0,
+        "outOfFlight": 0,
+        "airborneOutsideRange": 0,
+        "maxGap": 0,
+        "firstGap": null,
+        "weaponChoices": []
+      },
+      "deathCause": "boss-special"
+    },
+    {
+      "hero": 2,
+      "seed": 14754445,
+      "time": 1022.72,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 4030,
+      "hp": 0,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 110,
+      "targeting": {
+        "basicCasts": 3191,
+        "evenCasts": 0,
+        "evenGapAtCast": 0,
+        "outOfFlight": 0,
+        "airborneOutsideRange": 0,
+        "maxGap": 0,
+        "firstGap": null,
+        "weaponChoices": []
+      },
+      "deathCause": "contact"
+    }
+  ],
+  "targeting": [
+    {
+      "hero": 1,
+      "seed": 14544987,
+      "before": {
+        "time": 654.28,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 1865,
+        "hp": -3.26,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 28,
+        "targeting": {
+          "basicCasts": 1258,
+          "evenCasts": 886,
+          "evenGapAtCast": 29,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 13.415909187669538,
+          "firstGap": {
+            "time": 170.56000000000034,
+            "distTo": 123.06105742241448,
+            "pMulti": 2,
+            "targetType": 2,
+            "radius": 10,
+            "gap": 10.447598618378047
+          }
+        },
+        "deathCause": "contact"
+      },
+      "after": {
+        "time": 1155.04,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 3949,
+        "hp": -2.28,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 60,
+        "targeting": {
+          "basicCasts": 2221,
+          "evenCasts": 1818,
+          "evenGapAtCast": 0,
+          "farCentered": 35,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        },
+        "deathCause": "boss-special"
+      },
+      "exactNoMultiControl": false
+    },
+    {
+      "hero": 1,
+      "seed": 14649716,
+      "before": {
+        "time": 1504.2,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 6836,
+        "hp": -5.51,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 96,
+        "targeting": {
+          "basicCasts": 2883,
+          "evenCasts": 2105,
+          "evenGapAtCast": 49,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 16.55805379081083,
+          "firstGap": {
+            "time": 354.2400000000336,
+            "distTo": 123.56820363084867,
+            "pMulti": 2,
+            "targetType": 1,
+            "radius": 10,
+            "gap": 10.490654156316143
+          }
+        },
+        "deathCause": "boss-special"
+      },
+      "after": {
+        "time": 1867.36,
+        "win": true,
+        "death": false,
+        "timeout": false,
+        "kills": 9213,
+        "hp": 110,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 44,
+        "targeting": {
+          "basicCasts": 3581,
+          "evenCasts": 2788,
+          "evenGapAtCast": 0,
+          "farCentered": 112,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        }
+      },
+      "exactNoMultiControl": false
+    },
+    {
+      "hero": 1,
+      "seed": 14754445,
+      "before": {
+        "time": 685.48,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 1539,
+        "hp": -3.53,
+        "multiFinal": 1,
+        "multiPurchased": 0,
+        "rangePurchased": 0,
+        "damageEvents": 54,
+        "targeting": {
+          "basicCasts": 1316,
+          "evenCasts": 0,
+          "evenGapAtCast": 0,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        },
+        "deathCause": "boss-special"
+      },
+      "after": {
+        "time": 685.48,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 1539,
+        "hp": -3.53,
+        "multiFinal": 1,
+        "multiPurchased": 0,
+        "rangePurchased": 0,
+        "damageEvents": 54,
+        "targeting": {
+          "basicCasts": 1316,
+          "evenCasts": 0,
+          "evenGapAtCast": 0,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        },
+        "deathCause": "boss-special"
+      },
+      "exactNoMultiControl": true
+    },
+    {
+      "hero": 2,
+      "seed": 14544987,
+      "before": {
+        "time": 803.36,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 2767,
+        "hp": -0.79,
+        "multiFinal": 1,
+        "multiPurchased": 0,
+        "rangePurchased": 0,
+        "damageEvents": 59,
+        "targeting": {
+          "basicCasts": 2502,
+          "evenCasts": 0,
+          "evenGapAtCast": 0,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        },
+        "deathCause": "contact"
+      },
+      "after": {
+        "time": 803.36,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 2767,
+        "hp": -0.79,
+        "multiFinal": 1,
+        "multiPurchased": 0,
+        "rangePurchased": 0,
+        "damageEvents": 59,
+        "targeting": {
+          "basicCasts": 2502,
+          "evenCasts": 0,
+          "evenGapAtCast": 0,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        },
+        "deathCause": "contact"
+      },
+      "exactNoMultiControl": true
+    },
+    {
+      "hero": 2,
+      "seed": 14649716,
+      "before": {
+        "time": 1844.4,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 7057,
+        "hp": -14.81,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 103,
+        "targeting": {
+          "basicCasts": 5748,
+          "evenCasts": 5597,
+          "evenGapAtCast": 508,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 20.220372119717062,
+          "firstGap": {
+            "time": 22.159999999999705,
+            "distTo": 235.287251997618,
+            "pMulti": 2,
+            "targetType": 1,
+            "radius": 10,
+            "gap": 19.975342487545877
+          }
+        },
+        "deathCause": "contact"
+      },
+      "after": {
+        "time": 1868.8,
+        "win": true,
+        "death": false,
+        "timeout": false,
+        "kills": 8782,
+        "hp": 106.87,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 91,
+        "targeting": {
+          "basicCasts": 5821,
+          "evenCasts": 5658,
+          "evenGapAtCast": 0,
+          "farCentered": 355,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        }
+      },
+      "exactNoMultiControl": false
+    },
+    {
+      "hero": 2,
+      "seed": 14754445,
+      "before": {
+        "time": 1866.72,
+        "win": true,
+        "death": false,
+        "timeout": false,
+        "kills": 8362,
+        "hp": 125,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 109,
+        "targeting": {
+          "basicCasts": 5814,
+          "evenCasts": 5682,
+          "evenGapAtCast": 333,
+          "farCentered": 0,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 20.35658183637618,
+          "firstGap": {
+            "time": 12.719999999999905,
+            "distTo": 155.00022991373928,
+            "pMulti": 2,
+            "targetType": 1,
+            "radius": 10,
+            "gap": 13.159160353518168
+          }
+        }
+      },
+      "after": {
+        "time": 1999.28,
+        "win": false,
+        "death": true,
+        "timeout": false,
+        "kills": 5994,
+        "hp": -10.32,
+        "multiFinal": 6,
+        "multiPurchased": 5,
+        "rangePurchased": 0,
+        "damageEvents": 116,
+        "targeting": {
+          "basicCasts": 6241,
+          "evenCasts": 6129,
+          "evenGapAtCast": 0,
+          "farCentered": 500,
+          "outOfFlight": 0,
+          "extendedCasts": 0,
+          "maxGap": 0,
+          "firstGap": null
+        },
+        "deathCause": "contact"
+      },
+      "exactNoMultiControl": false
+    }
+  ],
+  "range": {
+    "before": {
+      "time": 1828.72,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "kills": 9157,
+      "hp": 110,
+      "multiFinal": 6,
+      "multiPurchased": 5,
+      "rangePurchased": 1,
+      "damageEvents": 68,
+      "targeting": {
+        "basicCasts": 3507,
+        "evenCasts": 2755,
+        "evenGapAtCast": 114,
+        "farCentered": 0,
+        "outOfFlight": 0,
+        "extendedCasts": 0,
+        "maxGap": 19.69514556947483,
+        "firstGap": {
+          "time": 339.6000000000261,
+          "distTo": 149.2876389446387,
+          "pMulti": 2,
+          "targetType": 0,
+          "radius": 10,
+          "gap": 12.67417461744353
+        }
+      }
+    },
+    "after": {
+      "time": 1835.12,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "kills": 9172,
+      "hp": 36.83,
+      "multiFinal": 6,
+      "multiPurchased": 5,
+      "rangePurchased": 1,
+      "damageEvents": 25,
+      "targeting": {
+        "basicCasts": 3520,
+        "evenCasts": 2733,
+        "evenGapAtCast": 0,
+        "farCentered": 133,
+        "outOfFlight": 0,
+        "extendedCasts": 0,
+        "maxGap": 0,
+        "firstGap": null
+      }
+    }
+  },
+  "holdout": {
+    "before": {
+      "time": 1024,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 4212,
+      "hp": -5.87,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 145,
+      "deathCause": "contact"
+    },
+    "after": {
+      "time": 1024,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 4212,
+      "hp": -5.87,
+      "multiFinal": 1,
+      "multiPurchased": 0,
+      "rangePurchased": 0,
+      "damageEvents": 145,
+      "deathCause": "contact"
+    },
+    "exact": true
+  },
+  "isolation": {
+    "before": {
+      "time": 654.28,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "kills": 1865,
+      "hp": -3.26,
+      "multiFinal": 6,
+      "multiPurchased": 5,
+      "rangePurchased": 0,
+      "damageEvents": 28,
+      "targeting": {
+        "basicCasts": 1258,
+        "evenCasts": 886,
+        "evenGapAtCast": 29,
+        "farCentered": 0,
+        "isolatedGapAtCast": 24,
+        "isolatedFarCentered": 0,
+        "outOfFlight": 0,
+        "extendedCasts": 0,
+        "maxGap": 13.415909187669538,
+        "firstGap": {
+          "time": 170.56000000000034,
+          "distTo": 123.06105742241448,
+          "pMulti": 2,
+          "targetType": 2,
+          "radius": 10,
+          "gap": 10.447598618378047
+        }
+      },
+      "deathCause": "contact"
+    },
+    "after": {
+      "time": 660,
+      "win": false,
+      "death": false,
+      "timeout": true,
+      "kills": 1691,
+      "hp": 107.77,
+      "multiFinal": 6,
+      "multiPurchased": 5,
+      "rangePurchased": 0,
+      "damageEvents": 14,
+      "targeting": {
+        "basicCasts": 1269,
+        "evenCasts": 866,
+        "evenGapAtCast": 0,
+        "farCentered": 30,
+        "isolatedGapAtCast": 0,
+        "isolatedFarCentered": 24,
+        "outOfFlight": 0,
+        "extendedCasts": 0,
+        "maxGap": 0,
+        "firstGap": null
+      }
+    },
+    "note": "660s cap, no other live foe within40 units of selected target. Excerpt, not full run."
+  }
+}

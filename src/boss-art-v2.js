@@ -3,7 +3,7 @@
 // pose into a bounded LRU; the live scene draws one image + one ground shadow.
 const BossArtV2=(()=>{
  "use strict";
- const SIZE=112,CAP=220,cache=new Map(),poses=new WeakMap(),INK="#17151d";
+ const SIZE=112,CAP=220,cache=new Map(),poses=new WeakMap(),renderedPoses=new WeakMap(),INK="#17151d";
  // name, morphology, cloth/skin, steel/bone, edge/light, emission, weapon, heraldry
  const specs={
   0:["Костяной маршал","bone","#4c4040","#a69a7f","#e4d7b6","#edb86a","halberd","bonecrown"],
@@ -61,10 +61,281 @@ const BossArtV2=(()=>{
  const finite=(v,d=0)=>Number.isFinite(v)?v:d;
  function pickKey(e){if(!e||!e.big&&!e.trialJudge&&!e.morbiusBoss&&!e.finalGuardian&&!e.miniBoss)return null;
   return e.morbiusBoss?"7":e.trialJudge?"judge":e.finalGuardian&&specs[e.guardianId]?e.guardianId:specs[e.type]?String(e.type):null;}
+
+ // Original generated Ancient Troll of Grotto FINAL Guardian only.
+ // 96 independent 112px painted poses, three phases × four directions ×
+ // six motion frames plus warning and active equipment gestures.
+ // boss-raster:ancientCaveGuardianRaster
+ const caveGuardianDecoded=new Map();
+ function rasterAncientCaveGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
+  let img=caveGuardianDecoded.get(slot);
+  if(!img){const [pal,encoded]=ancientCaveGuardianRaster[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
+   for(let p=0;p<encoded.length;p+=2){const n=encoded.charCodeAt(p),color=encoded.charCodeAt(p+1)*4;for(let j=0;j<n;j++,pixel++)for(let k=0;k<4;k++)bytes[pixel*4+k]=pal.charCodeAt(color+k);}
+   if(pixel!==SIZE*SIZE)throw new Error("Cave guardian atlas damaged");img=g.createImageData(SIZE,SIZE);img.data.set(bytes);caveGuardianDecoded.set(slot,img);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original generated Keeper of Ancient Tree FINAL Guardian only.
+ // 96 independent 112px painted poses, three phases × four directions ×
+ // six motion frames plus warning and active equipment gestures.
+ // boss-raster:ancientForestGuardianRaster
+ const forestGuardianDecoded=new Map();
+ function rasterAncientForestGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
+  let img=forestGuardianDecoded.get(slot);
+  if(!img){const [pal,encoded]=ancientForestGuardianRaster[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
+   for(let p=0;p<encoded.length;p+=2){const n=encoded.charCodeAt(p),color=encoded.charCodeAt(p+1)*4;for(let j=0;j<n;j++,pixel++)for(let k=0;k<4;k++)bytes[pixel*4+k]=pal.charCodeAt(color+k);}
+   if(pixel!==SIZE*SIZE)throw new Error("Forest guardian atlas damaged");img=g.createImageData(SIZE,SIZE);img.data.set(bytes);forestGuardianDecoded.set(slot,img);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Blood Village FINAL Guardian and independent type12 hand automaton.
+ // 288 raster poses: intact body, capped one-arm body, separate hand,
+ // each 3 phases x 4 directions x 6 movement poses + warning/active.
+ // boss-raster:ancientVillageGuardianRaster
+ const villageGuardianDecoded=new Map();
+ function rasterAncientVillageGuardian(g,key,phase,dir,frame,action,detached){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const kind=key==="12"?2:detached?1:0;
+  const slot=((kind*3+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
+  let img=villageGuardianDecoded.get(slot);
+  if(img){villageGuardianDecoded.delete(slot);villageGuardianDecoded.set(slot,img);}
+  else{const [pal,encoded]=ancientVillageGuardianRaster[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
+   for(let p=0;p<encoded.length;p+=2){const n=encoded.charCodeAt(p),color=encoded.charCodeAt(p+1)*4;for(let j=0;j<n;j++,pixel++)for(let k=0;k<4;k++)bytes[pixel*4+k]=pal.charCodeAt(color+k);}
+   if(pixel!==SIZE*SIZE)throw new Error("Village guardian atlas damaged");img=g.createImageData(SIZE,SIZE);img.data.set(bytes);villageGuardianDecoded.set(slot,img);while(villageGuardianDecoded.size>96)villageGuardianDecoded.delete(villageGuardianDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Drowned Patriarch: final-only native raster, 3 phases x 4 directions x 8 poses.
+ // boss-raster:ancientSwampGuardianRaster
+ const swampGuardianDecoded=new Map();
+ function rasterAncientSwampGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=swampGuardianDecoded.get(index);
+  if(!img){const [p,r]=ancientSwampGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   swampGuardianDecoded.set(index,img);while(swampGuardianDecoded.size>48)swampGuardianDecoded.delete(swampGuardianDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Ash Marshal: final-only native raster, 3 phases x 4 directions x 8 poses.
+ // boss-raster:ancientFortressGuardianRaster
+ const fortressGuardianDecoded=new Map();
+ function rasterAncientFortressGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=fortressGuardianDecoded.get(index);
+  if(!img){const [p,r]=ancientFortressGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   fortressGuardianDecoded.set(index,img);while(fortressGuardianDecoded.size>48)fortressGuardianDecoded.delete(fortressGuardianDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Archbishop of Silence: final-only native raster, 3 phases x 4 directions x 8 poses.
+ // boss-raster:ancientCathedralGuardianRaster
+ const cathedralGuardianDecoded=new Map();
+ function rasterAncientCathedralGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=cathedralGuardianDecoded.get(index);
+  if(!img){const [p,r]=ancientCathedralGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   cathedralGuardianDecoded.set(index,img);while(cathedralGuardianDecoded.size>48)cathedralGuardianDecoded.delete(cathedralGuardianDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original King of Sarcophagi: final-only native raster, 3 phases x 4 directions x 8 poses.
+ // boss-raster:ancientNecropolisGuardianRaster
+ const necropolisGuardianDecoded=new Map();
+ function rasterAncientNecropolisGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=necropolisGuardianDecoded.get(index);
+  if(!img){const [p,r]=ancientNecropolisGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   necropolisGuardianDecoded.set(index,img);while(necropolisGuardianDecoded.size>48)necropolisGuardianDecoded.delete(necropolisGuardianDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Lord of the Throne of Abyss: final-only native raster, 3 phases x 4 directions x 8 poses.
+ // boss-raster:ancientAbyssGuardianRaster
+ const abyssGuardianDecoded=new Map();
+ function rasterAncientAbyssGuardian(g,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=abyssGuardianDecoded.get(index);
+  if(!img){const [p,r]=ancientAbyssGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   abyssGuardianDecoded.set(index,img);while(abyssGuardianDecoded.size>48)abyssGuardianDecoded.delete(abyssGuardianDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Bone Marshal & Fallen Marshal: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMarshalRaster
+ const recurringMarshalDecoded=new Map();
+ function rasterRecurringMarshal(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="0"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMarshalDecoded.get(index);
+  if(!img){const [p,r]=recurringMarshalRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMarshalDecoded.set(index,img);while(recurringMarshalDecoded.size>48)recurringMarshalDecoded.delete(recurringMarshalDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Ghost Abbot & Ash Executioner: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringAbbotDemonRaster
+ const recurringAbbotDemonDecoded=new Map();
+ function rasterRecurringAbbotDemon(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="1"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringAbbotDemonDecoded.get(index);
+  if(!img){const [p,r]=recurringAbbotDemonRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringAbbotDemonDecoded.set(index,img);while(recurringAbbotDemonDecoded.size>48)recurringAbbotDemonDecoded.delete(recurringAbbotDemonDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Forest Martyr & Crimson Archer: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMartyrArcherRaster
+ const recurringMartyrArcherDecoded=new Map();
+ function rasterRecurringMartyrArcher(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="4"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMartyrArcherDecoded.get(index);
+  if(!img){const [p,r]=recurringMartyrArcherRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMartyrArcherDecoded.set(index,img);while(recurringMartyrArcherDecoded.size>48)recurringMartyrArcherDecoded.delete(recurringMartyrArcherDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Seal Mage & Acid Colossus: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMageSlimeRaster
+ const recurringMageSlimeDecoded=new Map();
+ function rasterRecurringMageSlime(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="6"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMageSlimeDecoded.get(index);
+  if(!img){const [p,r]=recurringMageSlimeRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMageSlimeDecoded.set(index,img);while(recurringMageSlimeDecoded.size>48)recurringMageSlimeDecoded.delete(recurringMageSlimeDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Stone Troll & Village Executioner: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringTrollExecutionerRaster
+ const recurringTrollExecutionerDecoded=new Map();
+ function rasterRecurringTrollExecutioner(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="8"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringTrollExecutionerDecoded.get(index);
+  if(!img){const [p,r]=recurringTrollExecutionerRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringTrollExecutionerDecoded.set(index,img);while(recurringTrollExecutionerDecoded.size>48)recurringTrollExecutionerDecoded.delete(recurringTrollExecutionerDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Hungry Dead & Bog Trapper: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringGhoulTrapperRaster
+ const recurringGhoulTrapperDecoded=new Map();
+ function rasterRecurringGhoulTrapper(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="11"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringGhoulTrapperDecoded.get(index);
+  if(!img){const [p,r]=recurringGhoulTrapperRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringGhoulTrapperDecoded.set(index,img);while(recurringGhoulTrapperDecoded.size>48)recurringGhoulTrapperDecoded.delete(recurringGhoulTrapperDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Swamp Drowned & Coal Legionary: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringDrownedLegionaryRaster
+ const recurringDrownedLegionaryDecoded=new Map();
+ function rasterRecurringDrownedLegionary(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="21"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringDrownedLegionaryDecoded.get(index);
+  if(!img){const [p,r]=recurringDrownedLegionaryRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringDrownedLegionaryDecoded.set(index,img);while(recurringDrownedLegionaryDecoded.size>48)recurringDrownedLegionaryDecoded.delete(recurringDrownedLegionaryDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Siege Marksman & Choir Gargoyle: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMarksmanGargoyleRaster
+ const recurringMarksmanGargoyleDecoded=new Map();
+ function rasterRecurringMarksmanGargoyle(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="26"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMarksmanGargoyleDecoded.get(index);
+  if(!img){const [p,r]=recurringMarksmanGargoyleRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMarksmanGargoyleDecoded.set(index,img);while(recurringMarksmanGargoyleDecoded.size>48)recurringMarksmanGargoyleDecoded.delete(recurringMarksmanGargoyleDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Silent Monk & Sarcophagus Guard: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMonkGuardRaster
+ const recurringMonkGuardDecoded=new Map();
+ function rasterRecurringMonkGuard(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="29"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMonkGuardDecoded.get(index);
+  if(!img){const [p,r]=recurringMonkGuardRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMonkGuardDecoded.set(index,img);while(recurringMonkGuardDecoded.size>48)recurringMonkGuardDecoded.delete(recurringMonkGuardDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Bone Chariot & Abyss Knight: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringChariotKnightRaster
+ const recurringChariotKnightDecoded=new Map();
+ function rasterRecurringChariotKnight(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="34"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringChariotKnightDecoded.get(index);
+  if(!img){const [p,r]=recurringChariotKnightRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringChariotKnightDecoded.set(index,img);while(recurringChariotKnightDecoded.size>48)recurringChariotKnightDecoded.delete(recurringChariotKnightDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Abyss Eye & Trial Judge: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringEyeJudgeRaster
+ const recurringEyeJudgeDecoded=new Map();
+ function rasterRecurringEyeJudge(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="38"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringEyeJudgeDecoded.get(index);
+  if(!img){const [p,r]=recurringEyeJudgeRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringEyeJudgeDecoded.set(index,img);while(recurringEyeJudgeDecoded.size>48)recurringEyeJudgeDecoded.delete(recurringEyeJudgeDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Morbius & Stone Executioner: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMorbiusStoneRaster
+ const recurringMorbiusStoneDecoded=new Map();
+ function rasterRecurringMorbiusStone(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="7"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMorbiusStoneDecoded.get(index);
+  if(!img){const [p,r]=recurringMorbiusStoneRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMorbiusStoneDecoded.set(index,img);while(recurringMorbiusStoneDecoded.size>48)recurringMorbiusStoneDecoded.delete(recurringMorbiusStoneDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
   key=String(key);if(!specs[key])return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+  if((key==="7"||key==="13")&&rasterRecurringMorbiusStone(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="38"||key==="judge")&&rasterRecurringEyeJudge(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="34"||key==="37")&&rasterRecurringChariotKnight(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="29"||key==="33")&&rasterRecurringMonkGuard(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="26"||key==="30")&&rasterRecurringMarksmanGargoyle(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="21"||key==="25")&&rasterRecurringDrownedLegionary(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="11"||key==="22")&&rasterRecurringGhoulTrapper(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="8"||key==="10")&&rasterRecurringTrollExecutioner(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="6"||key==="9")&&rasterRecurringMageSlime(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="4"||key==="5")&&rasterRecurringMartyrArcher(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="1"||key==="2")&&rasterRecurringAbbotDemon(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="0"||key==="3")&&rasterRecurringMarshal(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="abyss"&&rasterAncientAbyssGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="necropolis"&&rasterAncientNecropolisGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="cathedral"&&rasterAncientCathedralGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="fortress"&&rasterAncientFortressGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="swamp"&&rasterAncientSwampGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="village"||key==="12")&&rasterAncientVillageGuardian(g,key,phase,dir,frame,action,detached)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="forest"&&rasterAncientForestGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if(key==="cave"&&rasterAncientCaveGuardian(g,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   const [name,kind,base,mid,light,magic,weapon,crown]=specs[key],side=dir===1||dir===3,back=dir===2,step=gait[frame],flap=flights[frame],wind=action===1,att=action===2,big=Number.isNaN(Number(key)),air=["wraith","vampire","demon","eye","bishop"].includes(kind),cx=side?2:0;
   g.save();g.translate(56,106);if(dir===3)g.scale(-1,1);
   function path(ps){g.beginPath();g.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)g.lineTo(ps[i][0],ps[i][1]);g.closePath();}
@@ -318,18 +589,70 @@ const BossArtV2=(()=>{
  function sizeFor(e){const key=pickKey(e),phase=e.phase||1;return e.finalGuardian?key==="forest"?125:key==="abyss"||key==="cathedral"?137:116:e.morbiusBoss?phase===3?110:92:e.type===12?75:e.trialJudge?107:e.miniBoss?92:e.type>=21?106:96;}
  function labelHeight(e){return pickKey(e)?Math.ceil(sizeFor(e)*106/SIZE)+8:0;}
  function draw(e,x,y){
-  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),v=sprite(key,phase,q.dir,globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.action,!!e.armDetached);
+  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,v=sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
   c.globalAlpha=e.hit>0?a*.77:a;const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
+  // Record only actual drawn visuals, separate from public pose() lookups.
+  const submerged=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.submerged(e);
+  renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged});
   return true;
+ }
+ // The record is scalar-only; no canvas or entity retained by the corpse.
+ function deathSnapshot(e){const q=renderedPoses.get(e);return q?{...q}:null;}
+ function spriteForSnapshot(q){return q&&specs[q.key]?sprite(q.key,q.phase,q.dir,q.frame,q.action,q.armDetached):null;}
+ // Convex opaque hull is cached with each actual raster, so a toppled
+ // grounded boss never sinks or hangs above its visible contact plane.
+ const deathHulls=new WeakMap();
+ function opaqueHull(cv){
+  let b=deathHulls.get(cv);if(b)return b;
+  const g=cv.getContext("2d"),im=g.getImageData?.(0,0,SIZE,SIZE),d=im?.data;let edge=[],y1=0;
+  if(d?.length===SIZE*SIZE*4)for(let y=0;y<SIZE;y++){let l=SIZE,r=0;for(let x=0;x<SIZE;x++)if(d[(y*SIZE+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x+1);}if(r>l){y1=Math.max(y1,y+1);edge.push([l,y],[l,y+1],[r,y],[r,y+1]);}}
+  if(!edge.length){edge=[[0,0],[0,SIZE],[SIZE,0],[SIZE,SIZE]];y1=SIZE;}
+  edge.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const half=points=>{const out=[];for(const p of points){while(out.length>=2&&cross(out[out.length-2],out[out.length-1],p)<=0)out.pop();out.push(p);}return out;};
+  b={bottom:y1,points:half(edge).slice(0,-1).concat(half(edge.slice().reverse()).slice(0,-1))};deathHulls.set(cv,b);return b;
+ }
+ function smoothDeath(a,b,t){const v=Math.max(0,Math.min(1,(t-a)/(b-a)));return v*v*(3-2*v);}
+ function anchoredBody(v,size,base,dx,angle,sx,sy,opacity,lift=0){
+  if(opacity<=0)return;const b=opaqueHull(v),scale=size/SIZE,px=SIZE/2,py=b.bottom,sin=Math.sin(angle),cos=Math.cos(angle);
+  let ymax=-Infinity;for(const [x,y] of b.points)ymax=Math.max(ymax,(x-px)*scale*sx*sin+(y-py)*scale*sy*cos);
+  c.save();c.globalAlpha*=opacity;c.translate(dx,base-ymax-lift);c.rotate(angle);c.scale(sx,sy);c.drawImage(v,-size/2,-py*scale,size,size);c.restore();
  }
  function death(s,t,x,y){
   const key=pickKey(s);if(!key)return false;
-  const kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=s.finalGuardian?112:87;
-  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);
-  if(t<.86){c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.imageSmoothingEnabled=false;c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
+  const q=s.bossVisual,actual=spriteForSnapshot(q),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=actual||sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=actual?q.size:s.finalGuardian?112:87,bob=actual?q.bob:0,
+   dir=actual&&q.dir===3?-1:1,base=-size*106/SIZE-bob+opaqueHull(v).bottom*size/SIZE,
+   k=Math.max(0,Math.min(1,t)),fall=smoothDeath(.08,.70,k),fade=1-smoothDeath(.64,1,k);
+  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);c.imageSmoothingEnabled=false;
+  if(actual&&q.submerged){
+   // A submerged Patriarch dies in the same existing waterline clip; its
+   // remaining head/shoulders sink beneath it instead of popping to shore.
+   c.save();c.beginPath();c.rect(-74,-57,148,59);c.clip();const offset=57+fall*16;
+   c.globalAlpha*=fade;c.drawImage(v,Math.round(x-size*.5)-x,Math.round(y+offset-size*106/SIZE-bob)-y,size,size);c.restore();
+  }else if(actual&&k===0){
+   c.drawImage(v,Math.round(x-size*.5)-x,Math.round(y-size*106/SIZE-bob)-y,size,size);
+  }else if(!actual){
+   // Never-rendered boss uses the prior idle fallback and its old timing.
+   if(t<.86){c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
+  }else if(k<1){
+   if(kind==="hand"){ // Detached hand curls inward without enlarging or re-growing an arm.
+    anchoredBody(v,size,base,dir*fall*4,dir*fall*.27,1-.28*fall,1-.62*fall,fade);
+   }else if(kind==="eye"){ // Throne/eye closes inward, rather than a humanoid topple.
+    const tuck=smoothDeath(.1,.75,k);anchoredBody(v,size,base,0,0,1-.56*tuck,1-.48*tuck,fade,10*tuck);
+   }else if(kind==="vampire"||kind==="demon"){ // Living wings drop before dissolving, not rising away like mist.
+    anchoredBody(v,size,base,dir*fall*9,dir*fall*.84,1-.19*fall,1-.35*fall,fade,-bob*fall);
+   }else if(air){ // Spirits ascend and thin out; bishops never spin through the floor.
+    anchoredBody(v,size,base,dir*fall*3,Math.sin(k*3.1)*.10,1-.58*fall,1+.12*fall,fade,fall*size*.24);
+   }else if(kind==="tree"){ // Rooted tree buckles and settles at its trunk.
+    anchoredBody(v,size,base,dir*fall*5,dir*fall*.46,1+.05*fall,1-.53*fall,fade);
+   }else if(kind==="slime"||kind==="toad"){ // Soft material spreads before contracting.
+    const shrink=smoothDeath(.45,.88,k);anchoredBody(v,size,base,0,0,1+.19*fall-.50*shrink,1-.65*fall,fade);
+   }else if(kind==="scarab"){anchoredBody(v,size,base,dir*fall*6,dir*Math.PI*fall,1-.35*fall,1-.25*fall,fade);
+   }else{ // Heavy body loses support and falls, remaining ground-anchored.
+    anchoredBody(v,size,base,dir*fall*12,dir*fall*1.4,1-.10*fall,1-.17*fall,fade);}
+  }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
 })();

@@ -1,0 +1,45 @@
+{
+  dir: 0,
+  oldWarningAction: 'strike',
+  oldWarningDirection: 2,
+  newWarningAction: 'windup',
+  newWarningDirection: 0,
+  existingHitTimer: 0.39,
+  existingRecoveryTimer: 0.19,
+  nativeDrawSize: [ 44, 44 ],
+  lowGraphicsMatches: true
+}
+{
+  dir: 1,
+  oldWarningAction: 'strike',
+  oldWarningDirection: 3,
+  newWarningAction: 'windup',
+  newWarningDirection: 1,
+  existingHitTimer: 0.39,
+  existingRecoveryTimer: 0.19,
+  nativeDrawSize: [ 44, 44 ],
+  lowGraphicsMatches: true
+}
+{
+  dir: 2,
+  oldWarningAction: 'strike',
+  oldWarningDirection: 0,
+  newWarningAction: 'windup',
+  newWarningDirection: 2,
+  existingHitTimer: 0.39,
+  existingRecoveryTimer: 0.19,
+  nativeDrawSize: [ 44, 44 ],
+  lowGraphicsMatches: true
+}
+{
+  dir: 3,
+  oldWarningAction: 'strike',
+  oldWarningDirection: 1,
+  newWarningAction: 'windup',
+  newWarningDirection: 3,
+  existingHitTimer: 0.39,
+  existingRecoveryTimer: 0.19,
+  nativeDrawSize: [ 44, 44 ],
+  lowGraphicsMatches: true
+}
+All 4 actual warning/hit/recovery directions and low graphics verified; all 38 other draw states unchanged; ordinary contact and external simulation entity untouched.

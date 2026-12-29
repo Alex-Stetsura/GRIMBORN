@@ -33,8 +33,54 @@ function drawMorbiusScene(){
 }
 // Telegraphs use locked combat coordinates, flattened consistently with the game's camera.
 function dangerColor(e){return e.specialColor||"#ff514d";}
+// A stable two-tone edge keeps a telegraph legible over dark or bright floors.
+// Draw the exact existing collision path: no extra hazard area. Future beats
+// use broken outlines and a faint wash; active impacts use a solid bright edge.
+function bossZoneSurface(col,alpha,progress,impact,active,fade){
+ c.fillStyle=col;
+ c.globalAlpha=active?.48*fade:impact?.065:.095+progress*.105;
+ c.fill();
+ c.setLineDash(active?[]:impact?[3,5]:[6,3]);
+ c.lineWidth=active?4.4:3.7;c.strokeStyle="#171219";
+ c.globalAlpha=active?.88*fade:.80;c.stroke();
+ c.lineWidth=active?2.8:1.9;c.strokeStyle=active?"#fff0d4":col;
+ c.globalAlpha=active?.96*fade:impact?.58:.76+.20*clamp(alpha,0,1);
+ c.stroke();c.setLineDash([]);
+}
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(kind==="guardianNecropolisRitual"&&e.royalTombs){
+  const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
+  for(const tomb of e.royalTombs){
+   c.save();c.globalAlpha=.7+.3*(1-open);const x=X(tomb.x),y=Y(tomb.y);
+   c.beginPath();c.ellipse(x,y,29,21,0,0,Math.PI*2);c.fillStyle="#3c372b";c.fill();
+   c.strokeStyle="#e9c57b";c.lineWidth=2;c.setLineDash([5,4]);c.stroke();c.setLineDash([]);
+   LocationVisuals.draw({kind:"sarcophagus",map:6,variant:tomb.type-33,x:tomb.x-21-open*18,y:tomb.y-14,w:42,h:28,solid:false});
+   c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f0dcc1";c.fillText("САРКОФАГ",x,y+27);c.restore();
+  }
+  return;
+ }
+ if(kind==="guardianAbyssJudgment"&&e.abyssJudgment){
+  const j=e.abyssJudgment,elapsed=e.specialElapsed||0;
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const q of zones){
+   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
+   if(impact&&!active&&elapsed>q.t+q.d)continue;
+   const ux=Math.cos(q.a),uy=Math.sin(q.a),nx=-uy*q.w,ny=ux*q.w,tx=q.x+ux*q.len,ty=q.y+uy*q.len;
+   c.beginPath();c.moveTo(q.x+nx,q.y+ny);c.lineTo(tx+nx,ty+ny);c.lineTo(tx-nx,ty-ny);c.lineTo(q.x-nx,q.y-ny);c.closePath();
+   c.fillStyle=active?"#ead2ff":q.beat?"#9e80d7":"#c89af1";c.globalAlpha=active?.80:j.locked?.40:.22;c.fill();
+   c.globalAlpha=active?.95:.85;c.strokeStyle=active?"#fff0ff":q.beat?"#b6a8e8":"#e4b7ff";c.lineWidth=active?1.8:1.2;
+   if(!active)c.setLineDash(j.locked?[8,4]:[3,7]);
+   c.beginPath();
+   if(q.lane===0){c.moveTo(q.x-nx,q.y-ny);c.lineTo(tx-nx,ty-ny);}
+   if(q.lane===5){c.moveTo(q.x+nx,q.y+ny);c.lineTo(tx+nx,ty+ny);}
+   c.moveTo(tx-nx,ty-ny);c.lineTo(tx+nx,ty+ny);c.stroke();c.setLineDash([]);
+  }
+  c.globalAlpha=.95;c.strokeStyle=j.locked?"#f5d6ff":"#caa4ef";c.lineWidth=2;
+  c.beginPath();c.ellipse(j.ox,j.oy,27,17,0,0,Math.PI*2);c.stroke();
+  c.beginPath();c.ellipse(j.ox,j.oy,8,14,j.angle,0,Math.PI*2);c.stroke();c.restore();
+  return;
+ }
  if(!zones.length)return;
  const elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
@@ -49,16 +95,25 @@ function bossSpecialShape(e,alpha,impact=false){
    if(inner)c.arc(q.x,q.y,inner,q.a+q.arc,q.a-q.arc,true);else c.lineTo(q.x,q.y);c.closePath();
   }
  }
+ const resonance=kind==="guardianCathedralResonance"?e.cathedralResonance:null;
+ if(resonance){
+  const {ox,oy,direction,gap,inner,outer,reverse}=resonance;
+  c.save();c.lineWidth=2;c.strokeStyle="#b9e8dc";c.globalAlpha=.72;c.setLineDash([6,6]);
+  for(const sign of [-1,1]){const a=direction+sign*gap;c.beginPath();c.moveTo(ox+Math.cos(a)*inner,oy+Math.sin(a)*inner);c.lineTo(ox+Math.cos(a)*outer,oy+Math.sin(a)*outer);c.stroke();}
+  c.setLineDash([]);c.globalAlpha=.92;c.strokeStyle="#e1fff2";c.lineWidth=2.2;
+  for(let i=0;i<3;i++){const r=inner+30+i*60,a=direction,x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r,b=a+(reverse?Math.PI:0);
+   c.beginPath();c.moveTo(x-Math.cos(b-.6)*8,y-Math.sin(b-.6)*8);c.lineTo(x,y);c.lineTo(x-Math.cos(b+.6)*8,y-Math.sin(b+.6)*8);c.stroke();}
+  c.restore();
+ }
  for(const q of zones){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
-  c.fillStyle=col;c.strokeStyle=col;c.lineWidth=active?3:1.35;
-  c.globalAlpha=active?.48*fade:alpha*(impact?.12:.16+progress*.10);shape(q);c.fill();
-  c.globalAlpha=active?.92*fade:alpha*(impact?.38:.80);c.setLineDash(active?[]:[4,3]);c.stroke();c.setLineDash([]);
+  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
-  if(e.questBoss){drawSideQuestImpact(q,e,f);}
+  if(resonance){c.globalAlpha=.85*fade;c.strokeStyle="#f1deff";c.lineWidth=2.7;c.beginPath();const r=resonance.reverse?q.r-q.w*f:q.r-q.w+q.w*f;c.arc(q.x,q.y,r,q.a-q.arc,q.a+q.arc);c.stroke();}
+  else if(e.questBoss){drawSideQuestImpact(q,e,f);}
   else if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
   else if(typeof NightVisuals!=="undefined"&&NightVisuals.guardianBurst(q,e,col,f)){}
   else if(e.guardianProfile&&kind!=="guardianForest"){drawNewGuardianHazard(q,kind,col,f);}
@@ -103,11 +158,8 @@ function vampireSpecialShape(e,alpha,impact=false){
  for(const q of zones){
   if(impact&&elapsed>q.t+q.d)continue;
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d,f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=1-f*.62;
-  // Danger color and stroke are independent of particle settings.
-  c.fillStyle=col;c.strokeStyle=active?"#ffe7df":col;c.lineWidth=active?2.8:1.55;c.setLineDash(active?[]:[4,3]);
-  c.globalAlpha=active?.54*fade:alpha*(impact?.12:.17+progress*.18);path(q);c.fill();
-  c.globalAlpha=active?.95*fade:alpha*(impact?.52:.83);path(q);c.stroke();
-  c.setLineDash([]);
+  // The duel uses the same contrast treatment, retaining its own palette/art.
+  path(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
   if(!active)continue;
   c.globalAlpha=.88*fade;c.strokeStyle="#ffe5d7";c.fillStyle="#ffd6d5";c.lineWidth=1.7;
   if(q.shape==="disc"){
@@ -421,13 +473,13 @@ const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
  const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb","raven","graveChain","funeralLantern"]);
- function add(kind,x,y,angle,evo,stage,radius){
+ function add(kind,x,y,angle,evo,stage,radius,halfArc,castHero){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
   if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
   const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
-  events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,life,born:anim});
+  events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
  }
  GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;});
  GameEvents.on("weapon:cast",v=>{
@@ -439,7 +491,7 @@ const WeaponVisuals=(()=>{
   if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;if(v.evolution&&typeof DragonCompanion!=="undefined")return;}
   // Orbit blades are continually drawn; their contact uses the impact cue.
   if(v.kind==="blades")return;
-  add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0));
+  add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
  });
  GameEvents.on("weapon:impact",v=>{
   if(!v)return;
@@ -458,6 +510,7 @@ const WeaponVisuals=(()=>{
    c.save();c.globalAlpha=fade;
    if(window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
    if(e.kind==="leinadWeb"&&e.stage==="cast"){
+    if(hero===8&&!Archanit.allowWeb(p)){c.restore();continue;}
     // Spawn silk from the exact rear abdomen coordinates sent by combat.
     // The mesh expands only as far as the real projectiles have travelled;
     // light bridging threads are decorative, not a solid damage disk.
@@ -488,9 +541,7 @@ const WeaponVisuals=(()=>{
     for(let j=0;j<3;j++){const a=(j-1)*.52,rr=r*(.45+.55*t);c.strokeStyle=j%2?"#a8b8b2":"#f2dfbf";c.lineWidth=2;c.beginPath();c.arc(0,0,rr,a-.18,a+.24);c.stroke();}
     c.restore();
    }else if(e.kind==="ashasArc"&&e.stage==="cast"){
-    // Actual dual hand origins are +/-8 perpendicular to the shot angle.
-    const a=screenAngle(e.angle),nx=-Math.sin(e.angle)*8,ny=Math.cos(e.angle)*8*.72;
-    for(const sign of [-1,1]){const xx=x+sign*nx,yy=y-12+sign*ny,col=sign<0?"#be9df1":"#93c4fa";weaponEllipse(xx,yy,5+t*4,4+t*3,col,1.5);line(xx,yy,xx+Math.cos(a)*(7+t*14),yy+Math.sin(a)*(7+t*14),col,2);}
+    weaponEllipse(x,y-12,7+t*6,5+t*4,"#ffe1a3",1.3);
    }else if(e.kind==="gust"&&e.stage==="cast"){
     // The true gust is a circular world-space knockback, expanded into two
     // wind fronts at the actual radius (elliptical isometric projection).
@@ -602,7 +653,7 @@ const WeaponVisuals=(()=>{
    }else if(e.kind==="gust"){
     weaponEllipse(x,y-6,9+t*12,5+t*8,"#d1e8e9");
    }else if(e.kind==="ashasArc"){
-    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ccb2fa":"#b3dcf9",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
+    for(const sign of [-1,1]){const a=e.angle+sign*.8,rr=5+t*9;weaponPolygon(c,sign<0?"#ffcd76":"#8cffe5",x+Math.cos(a)*rr-3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-12+Math.sin(a)*rr*.72,x+Math.cos(a)*rr+3,y-9+Math.sin(a)*rr*.72,x+Math.cos(a)*rr,y-6+Math.sin(a)*rr*.72);}
    }else if(e.kind==="leinadWeb"){
     // Confirmed collision only: a web net expands across the hit creature.
     drawLeinadWebMesh(x,y-9,5+8*t,fade*.9);
@@ -791,13 +842,21 @@ function drawPoisonPool(pool){
  c.restore();glow(x,y,r,"#80b64b");
 }
 function drawFrozenArmor(e,x,y){
- const scale=e.big?1.8:1;
+ const scale=e.big?1.8:1,thawing=!e.big&&e.frozen<=.32;
  c.save();c.globalAlpha=Math.min(.84,e.frozen*1.2+.22);
  weaponEllipse(x,y-1,13*scale,6*scale,"#a4e7f7",1.2);
  for(let i=0;i<3;i++){
   const sx=x+(i-1)*7*scale,sy=y-3-(i===1?4:0)*scale;
   weaponPolygon(c,"#72b9d1",sx-3*scale,sy,sx,sy-7*scale,sx+3*scale,sy,sx+1*scale,sy+3*scale);
   line(sx,sy-6*scale,sx-1*scale,sy+2*scale,"#d8fbff",1);
+ }
+ // Cracked bright outlines on ordinary bodies during the last .32s are
+ // purely a truthful thaw cue; no invulnerability or extra grace period.
+ if(thawing){
+  c.globalAlpha=.92;c.strokeStyle="#d8fbff";c.lineWidth=1.3;
+  for(let i=0;i<3;i++){const a=i*Math.PI*2/3;c.beginPath();c.ellipse(x,y-1,13*scale,6*scale,0,a+.16,a+1.52);c.stroke();}
+  line(x-4*scale,y-7*scale,x-1*scale,y-3*scale,"#e8ffff",1.3);
+  line(x-1*scale,y-3*scale,x+3*scale,y-5*scale,"#e8ffff",1.3);
  }
  c.restore();
 }
@@ -814,6 +873,7 @@ function drawWeaponProjectile(b){
  const x=X(b.x),y=Y(b.y)-12;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
  if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
+ if(kind==="spiderSpit"){ArsenalFX.spit(b,x,y);return;}
  if(kind==="leinadWeb"){
   // A real projectile trails a thin filament from its exact immutable
   // spinneret origin, while a compact moving knot makes the hit readable.
@@ -1016,18 +1076,41 @@ function drawBossSoul(s){
  for(let i=0;i<5;i++){const a=t+i*Math.PI*2/5,px=x+Math.cos(a)*15,py=cy+Math.sin(a)*8;rect(px-1,py-1,3,3,i%2?s.color:"#fff6de");}
  c.restore();glow(x,cy,34,s.color);
 }
+// A protected enemy's existing ring points at its actual offscreen
+// guardian. This is purely a projected, local visual cue: no targeting,
+// immunity, game state or random-number changes.
+function drawShieldCasterHint(e,x,y){
+ const caster=e.immortalBy;
+ if(!caster||caster.dead||!Number.isFinite(caster.x)||!Number.isFinite(caster.y))return;
+ const ox=x,oy=y-10,cx=X(caster.x),cy=Y(caster.y);
+ if(ox<5||ox>W-5||oy<5||oy>H-5||(cx>=0&&cx<=W&&cy>=0&&cy<=H))return;
+ // The ordinary guardian's existing body draws its full link while still
+ // near the render margin. Don't duplicate that readable cue.
+ if(!caster.big&&window.gameSettings?.particles!==false&&cx>=-90&&cx<=W+90&&cy>=-90&&cy<=H+65)return;
+ const dx=cx-ox,dy=cy-12-oy,n=Math.hypot(dx,dy);if(n<1)return;
+ const ux=dx/n,uy=dy/n,edge=Math.min(ux>0?(W-5-ox)/ux:ux<0?(5-ox)/ux:Infinity,uy>0?(H-5-oy)/uy:uy<0?(5-oy)/uy:Infinity);
+ const tip=Math.min(44,edge);if(tip<12)return;
+ const start=Math.min(22,tip-12),tx=ox+ux*tip,ty=oy+uy*tip;
+ c.save();c.strokeStyle="#82dfff";c.globalAlpha=.88;c.lineWidth=2;c.lineCap="round";
+ c.beginPath();c.moveTo(ox+ux*start,oy+uy*start);c.lineTo(tx,ty);
+ c.moveTo(tx-ux*8-uy*5,ty-uy*8+ux*5);c.lineTo(tx,ty);c.lineTo(tx-ux*8+uy*5,ty-uy*8-ux*5);c.stroke();c.restore();
+}
 function render(){
 lights.length=0;
 
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 VisualPolish.ground();
+ArchanitArt.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
+if(typeof CaveSupports!=="undefined")CaveSupports.draw();
 drawFuneralCamp();
+Expedition.draw();
 drawRandomEncounter();
 drawSideQuestSites();
 RouteChoices.draw();
+ArsenalFX.ground();
 drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
@@ -1072,6 +1155,7 @@ drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
+if(typeof SwampPatriarch!=="undefined")SwampPatriarch.warning(e);
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
 else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
 else if(e.big&&e.specialActive>0){bossSpecialShape(e,.85,true);}
@@ -1081,18 +1165,20 @@ if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)
 }}
 if(e.type===5&&e.shootWarn>0){
  c.save();c.globalAlpha=.7;c.strokeStyle="#ffb45c";c.lineWidth=2;
- c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.shotTX),Y(e.shotTY));c.stroke();c.restore();
+ const dx=e.shotTX-e.x,dy=e.shotTY-e.y,q=LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1),f=q?.t??1;
+ c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.x+dx*f),Y(e.y+dy*f));c.stroke();c.restore();
 }
 if(e.immortalBy&&!e.immortalBy.dead){
  c.save();c.globalAlpha=.65+.2*Math.sin(anim*7);c.strokeStyle="#82dfff";c.lineWidth=2;
  c.beginPath();c.arc(x,y-10,18+Math.sin(anim*5)*2,0,Math.PI*2);c.stroke();
- c.restore();glow(x,y-10,25,"#54caff");
+ c.restore();glow(x,y-10,25,"#54caff");drawShieldCasterHint(e,x,y);
 }
 if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
 c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
 
-if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
+if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
+else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
 else if(e.trialJudge)drawTrialJudge(e,x,y);
 else if(typeof MobArtV2!=="undefined"&&MobArtV2.draw(e,x,y)){}
 else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
@@ -1133,7 +1219,7 @@ AnimationState.drawEnemyAttacks?.();
 drawCaveHealEffects();
 drawRunWeaponZones();
 for(const pool of poisonPools)drawPoisonPool(pool);
-for(const b of shots)drawWeaponProjectile(b);
+for(const b of shots)if(b.kind!=="spiderSpit")drawWeaponProjectile(b);
 for(const b of enemyShots){
  const x=X(b.x),y=Y(b.y)-10;
  if(!weaponVisible(x,y))continue;
@@ -1156,6 +1242,7 @@ if(p.dragon&&typeof DragonCompanion!=="undefined"){
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();
+Malkar.draw();ArchanitArt.actors();
 
 if(p.inv>0)c.globalAlpha=.6;
 
@@ -1186,7 +1273,7 @@ VisualPolish.spark(f,x,y);
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
+WeaponVisuals.draw();ArsenalFX.draw();for(const b of shots)if(b.kind==="spiderSpit")drawWeaponProjectile(b);HeroBuilds.draw();ElementReactions.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.

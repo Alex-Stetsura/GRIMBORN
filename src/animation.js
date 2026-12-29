@@ -474,14 +474,18 @@ function drawEnemyAttacks(){
  }
 }
 
-GameEvents.on("enemy:death",enemy=>{
+function recordEnemyDeath(enemy){
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
+ const mobVisual=typeof MobArtV2!=="undefined"&&typeof MobArtV2.deathSnapshot==="function"?MobArtV2.deathSnapshot(enemy):null;
+ const bossVisual=typeof BossArtV2!=="undefined"&&typeof BossArtV2.deathSnapshot==="function"?BossArtV2.deathSnapshot(enemy):null;
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,trialJudge:!!enemy.trialJudge,morbiusBoss:!!enemy.morbiusBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,...(mobVisual?{mobVisual}:{}),...(bossVisual?{bossVisual}:{})},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;
-});
+}
+GameEvents.on("enemy:death",recordEnemyDeath);
+GameEvents.on("guardian:retainerDeath",recordEnemyDeath);
 function updateMovement(){
  const mx=p.x-lastPlayerX,my=p.y-lastPlayerY;
  moving=state==="play"&&Math.abs(mx)+Math.abs(my)>.015;
@@ -495,5 +499,5 @@ function drawDeaths(){
  for(const s of stains){const x=X(s.x),y=Y(s.y);if(x<-30||x>W+30||y<-30||y>H+30)continue;drawUniqueRemains(s);}
  for(const s of corpses)drawUniqueDeath(s);
 }
-return Object.freeze({get webVisual(){return webBorn>=0&&anim-webBorn<.20?webDirection:-1;},get dashVisual(){return dashFX;},get attackTimer(){return attackTimer;},get attackProgress(){return attackStart<0||anim>=attackTimer?-1:(anim-attackStart)/attackDuration;},get attackDX(){return attackDX;},get attackDY(){return attackDY;},get facing(){return facing;},get direction(){return attackStart>=0&&anim<attackTimer?(Math.abs(attackDX)>=Math.abs(attackDY)?(attackDX>=0?1:3):(attackDY>=0?0:2)):direction;},get dx(){return attackStart>=0&&anim<attackTimer?attackDX:dx;},get dy(){return attackStart>=0&&anim<attackTimer?attackDY:dy;},get moving(){return moving;},updateMovement,drawDeaths,drawEnemyAttacks});
+return Object.freeze({get webVisual(){return webBorn>=0&&anim-webBorn<.20?webDirection:-1;},get webProgress(){return webBorn>=0&&anim>=webBorn&&anim-webBorn<.20?(anim-webBorn)/.20:-1;},get dashVisual(){return dashFX;},get attackTimer(){return attackTimer;},get attackProgress(){return attackStart<0||anim>=attackTimer?-1:(anim-attackStart)/attackDuration;},get attackDX(){return attackDX;},get attackDY(){return attackDY;},get facing(){return facing;},get direction(){return attackStart>=0&&anim<attackTimer?(Math.abs(attackDX)>=Math.abs(attackDY)?(attackDX>=0?1:3):(attackDY>=0?0:2)):direction;},get dx(){return attackStart>=0&&anim<attackTimer?attackDX:dx;},get dy(){return attackStart>=0&&anim<attackTimer?attackDY:dy;},get moving(){return moving;},updateMovement,drawDeaths,drawEnemyAttacks});
 })();

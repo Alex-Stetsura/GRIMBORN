@@ -136,6 +136,21 @@ const CampaignStory=(()=>{
  });
  scenes.set("first-death",{id:"first-death",map:null,kind:"death",title:"КОСТЁР · ВОЗВРАЩЕНИЕ",lines:deathLines});
  for(const [id,e] of Object.entries(endings))scenes.set("ending-"+id,{id:"ending-"+id,map:7,kind:"ending",title:e.title,lines:e.lines});
+ const memories=[
+  [["keeper","Под этим деревом я похоронила тебя в первый раз. На камне ещё можно прочесть имя."],["hero","Малькар. Я сам вырезал эти буквы. Хотел узнать, кто из нас вернётся к могиле — я или моя тень."]],
+  [["scribe","У первой записи два почерка. Мой и твой. Узнаёшь? "],["hero","Я начертил Печать на собственной ладони. Мне нужен был один доброволец. Альрену понадобилась целая армия."]],
+  [["child","Когда я звоню, твоя тень закрывает уши раньше тебя."],["hero","Она помнит первый звон. Тогда мы поняли, что за каждого вернувшегося кто-то останется здесь."]],
+  [["warden","В воде у тебя шесть отражений. Которое настоящее?"],["hero","Каждое однажды считало себя последним. Теперь они приходят, когда я зову."]],
+  [["hero","Вот мой приказ. «Вернуть тех, кто пожелает». Кто соскоблил последнее слово?"],["warden","У края листа осталась печать Регента. Твоей рукой он выиграл войну, своей сделал её вечной."]],
+  [["echo","Спой мне первую строку, Малькар. Твои отражения знают остальные."],["hero","Я слышу их. Один из шести просит больше его не звать."]],
+  [["king","Я помню, как ты вошёл в огонь. А потом из него вышли двое. Кому из вас я отдал корону на хранение?"],["hero","Тому, кто протянул руку. Я всё ещё стоял в огне."]],
+  [["regent","Ты до сих пор оставляешь за собой тень. Боишься, что некому будет вернуть тебя?"],["hero","Когда-то я создал Печать, чтобы вернуться. Сегодня я оставлю дорогу открытой в обе стороны."]]
+ ];
+ function memoryScene(id){
+  const scene=scenes.get(id);
+  if(hero!==7||scene?.kind!=="arrival")return scene||null;
+  return {...scene,lines:[...scene.lines,...memories[scene.map]]};
+ }
  function normalize(){
   const raw=save.story&&typeof save.story==="object"&&!Array.isArray(save.story)?save.story:{};
   const known=Object.fromEntries(Object.keys(raw.seen||{}).filter(id=>scenes.has(id)&&raw.seen[id]===true).map(id=>[id,true]));
@@ -154,7 +169,9 @@ const CampaignStory=(()=>{
  function isSeen(id){return save.story.seen[id]===true;}
  function complete(id){
   if(!scenes.has(id))return false;
-  if(!isSeen(id)){save.story.seen[id]=true;store();}
+  const personal=hero===7&&scenes.get(id)?.kind==="arrival";
+  if(personal)(save.story.malkar??={})[id]=true;
+  if(personal||!isSeen(id)){save.story.seen[id]=true;store();}
   return true;
  }
  function isCleared(i){return save.story.cleared[i]===true||!!(typeof CampaignProgress!=="undefined"&&CampaignProgress.isCleared(i));}
@@ -184,8 +201,8 @@ const CampaignStory=(()=>{
  GameEvents.on("run:started",data=>{
   journey=requested&&data?.ownerId==="solo";requested=false;ownerId=data?.ownerId||"solo";
   const id="m"+data?.map+"-arrival";
-  if(journey&&!isSeen(id))emitScene(id,ownerId,"arrival");
+  if(journey&&(!isSeen(id)||(hero===7&&!save.story.malkar?.[id])))emitScene(id,ownerId,"arrival");
  });
- return Object.freeze({chapters:Object.freeze(chapters),voices,endings,scene:id=>scenes.get(id)||null,
+ return Object.freeze({chapters:Object.freeze(chapters),voices,endings,scene:memoryScene,
   requestJourney,prepareRetry,emitScene,complete,isSeen,isCleared,available,victory,fallen,choose,ending:()=>save.story.ending});
 })();

@@ -1,0 +1,5 @@
+# GRIMBORN 0.9.0 · 3D SOLO TEST.60
+- Optional final Guardian primary targeting in existing Arsenal panel, nearest enemy default. Only primary attack when Guardian is actually alive, attackable, within native reach and clear solid line; normal nearest fallback otherwise. Native projectile interception and all stats/secondaries/ultimates unchanged. Run-only toggle, no extra live HUD row, no reward or permanent benefit.
+- Actual paired veteran Throne run won both ways. Focus final stage 270.44→213.72 seconds, final kills 517→423, received damage 117.61→183.45; three recurring bosses survived. Tactical choice, not guaranteed win or balance buff. Exact same pre-final route.
+- 160 exact default native signatures, 30 focus tests across ten heroes and three viewports, physical cover/range/interception, stages, reset and secondary-only parity. 80 post-optimization focused comparisons exact. Broad 20 regression groups and property-specific suites passed. Chrome real toggle and actual native cast at 320/390 wide, no iPhone claim.
+- Portable play regenerated. GitHub only.

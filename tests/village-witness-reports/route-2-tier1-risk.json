@@ -1,0 +1,181 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-village",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 1,
+  "map": 2,
+  "seedOffset": 0,
+  "results": [
+    {
+      "villageMetrics": {
+        "branch": "risk",
+        "useBell": true,
+        "routeGold": 0,
+        "arrivals": [
+          {
+            "id": "marta",
+            "at": 31.31999999999951
+          },
+          {
+            "id": "savva",
+            "at": 32.71999999999948
+          }
+        ],
+        "lost": [],
+        "hurt": 15,
+        "bellAt": 26.519999999999612,
+        "startedAt": 19.07999999999977,
+        "phase": "failed",
+        "endedAt": 52.75999999999905,
+        "survivors": [
+          {
+            "id": "marta",
+            "hp": 0.8815600000000021,
+            "index": 4,
+            "phase": "withdrawn"
+          },
+          {
+            "id": "savva",
+            "hp": 28.934200000000004,
+            "index": 4,
+            "phase": "withdrawn"
+          }
+        ]
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 1,
+      "map": 2,
+      "minAliveHpRatio": 0.465,
+      "minimumHpAt": 50.6,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 125,
+        "damage": 20,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 52.76,
+      "kills": 52,
+      "level": 4,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": 58.6,
+      "maxHp": 125,
+      "gold": 10,
+      "earned": 0,
+      "damageEvents": {
+        "count": 13,
+        "sum": 80.93376661504001
+      },
+      "peakEnemies": 30,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 83
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 20.56,
+          "level": 2,
+          "offered": [
+            "Охотничий инстинкт",
+            "Ускоренные снаряды",
+            "Чёрные вороны"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 30.32,
+          "level": 3,
+          "offered": [
+            "Чёрные вороны",
+            "Молния",
+            "Шаг тени"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 46.12,
+          "level": 4,
+          "offered": [
+            "Пламя",
+            "Чёрные вороны",
+            "Ярость"
+          ],
+          "chosen": "Чёрные вороны"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 12,
+      "commands": 170,
+      "frames": 1319,
+      "finalStats": {
+        "damage": 20,
+        "speed": 91,
+        "regen": 0.25,
+        "armor": 0,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 52.76,
+      "maxTime": 52.76,
+      "avgTime": 52.76,
+      "avgKills": 52,
+      "avgLevel": 4,
+      "avgMinAliveHpRatio": 0.47,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

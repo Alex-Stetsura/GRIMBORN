@@ -47,20 +47,143 @@ function maybeDetachGuardianArm(e){
  const arm={...pos,type:12,big:true,miniBoss:true,bossKind:"detachedArm",bossTitle:"ОТОРВАННАЯ РУКА",wave:10,phase:1,hp,max:hp,speed:65,damage:12*diff[level][2],dead:false,hit:0,bladeCD:0,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:profile.color,guardianProfile:profile,guardianAttackSerial:0};
  guardianRun.arm=arm;GuardianArena.constrain(arm,e.x,e.y,24,enemyFlies(arm));enemies.push(arm);GameEvents.emit("boss:spawn",arm);GameEvents.emit("guardian:armDetached",{guardian:e,arm});toast("☠ РУКА СТАРОСТЫ ОТОРВАЛАСЬ · МИНИ-БОСС");return arm;
 }
+// Shared geometry/beat planner: Cathedral service chimes use exactly the
+// finale's actual safe-sector cadence, without creating a fake boss.
+function cathedralWavePlan(ox,oy,phase,serial,duration,target,ar){
+ const angle=Math.atan2(target.y-oy,target.x-ox),radii=[44,104,164,224],gap=.58;
+ const reverse=phase===3&&Math.floor(serial/2)%2===1;
+ const offset=phase===1?.4:phase===2?.62:.78,side=Math.floor(serial/2)%2===0?1:-1;
+ const free=(x,y)=>Math.hypot(x-ar.x,y-ar.y)<=ar.radius-13&&!LocationGeometry.blocked(map,x,y,12);
+ const segment=(a,b)=>free(a.x,a.y)&&free(b.x,b.y)&&!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,12);
+ let direction=null;
+ for(const turn of [offset*side,-offset*side,side*1.1,-side*1.1,0,Math.PI*.5,-Math.PI*.5]){
+  const a=angle+turn,pt=r=>({x:ox+Math.cos(a)*r,y:oy+Math.sin(a)*r}),dist0=Math.hypot(target.x-ox,target.y-oy),entry=pt(clamp(dist0,66,210));
+  if(!segment(pt(66),pt(224))||!segment(target,entry))continue;
+  const walk=Math.hypot(target.x-entry.x,target.y-entry.y),speed=Math.max(0,target.speed||0);
+  if(dist0<=224&&walk>(1.30-(phase-1)*.04)*speed+8)continue;
+  direction=a;break;
+ }
+ if(direction===null)return null;
+ const zones=[],beat=duration/3;
+ for(let i=0;i<3;i++){const j=reverse?2-i:i;zones.push({shape:"sector",x:ox,y:oy,r:radii[j+1],w:radii[j+1]-radii[j],a:direction+Math.PI,arc:Math.PI-gap,t:i*beat,d:i===2?duration-i*beat:beat});}
+ return {zones,ox,oy,direction,gap,inner:radii[0],outer:radii[3],reverse};
+}
+function cathedralResonance(e,serial,duration){
+ if(map!==5||!e.finalGuardian||e.guardianId!=="cathedral"||serial%2!==1||!GuardianArena.active())return null;
+ return cathedralWavePlan(e.x,e.y,e.phase,serial,duration,p,GuardianArena.snapshot());
+}
+// One ritual replaces an ordinary cast; two visible tombs release ordinary
+// royal bodies. They never inherit boss health or grant repeatable rewards.
+function necropolisRitual(e){
+ if(map!==6||!e.finalGuardian||e.guardianId!=="necropolis"||e.phase<2||e.royalRitualUsed||!GuardianArena.active())return null;
+ const ar=GuardianArena.snapshot(),base=Math.atan2(p.y-e.y,p.x-e.x),points=[];
+ for(const side of [-1,1]){
+  let found=null;
+  for(const distance of [150,180,210,120]){
+   for(const turn of [1.12,1.45,.8,1.85,2.1,2.5]){
+    const a=base+side*turn,x=p.x+Math.cos(a)*distance,y=p.y+Math.sin(a)*distance;
+    if(Math.hypot(x-ar.x,y-ar.y)>ar.radius-28||LocationGeometry.blocked(map,x,y,23)||LocationGeometry.firstBlock(map,x,y,p.x-x,p.y-y,11)||dist({x,y},e)<80||points.some(o=>dist(o,{x,y})<100))continue;
+    found={x,y,type:side===-1?33:34};break;
+   }
+   if(found)break;
+  }
+  if(!found)return null;points.push(found);
+ }
+ return points;
+}
+function releaseRoyalRetainers(e){
+ const q=e.royalTombs;if(!q||e.dead)return;e.royalRitualUsed=true;
+ const bp=balanceProfile();
+ for(const pos of q){
+  const values=EnemyTypes.get(pos.type).stats(time),hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat();
+  // Actual normal species stats, but half contact power and a visible grace interval.
+  const mob={...pos,hp,max:hp,speed:enemyMovementSpeed(pos.type,false,values),damage:.5*values[2]*diff[level][2]*bp.damageStart*(1+Math.max(0,time-300)/1500*bp.damageLate)*(1+(mapThreat()-1)*.35),dead:false,big:false,royalRetainer:true,royalUntil:time+14,frozen:1.1,hit:0,bladeCD:0,shootCD:1.8,nightCD:2.4,warn:0,attackAnim:0,shieldFlash:0};
+  EnemyTypes.get(mob.type).init?.(mob,{big:false,time,level,map});
+  enemies.push(mob);GameEvents.emit("enemy:spawn",mob);particle(mob.x,mob.y,"#d8c29a",12);
+ }
+ e.royalTombs=null;
+}
+function retireRoyalRetainers(){if(guardianRun.enemy?.royalTombs)guardianRun.enemy.royalTombs=null;for(const mob of enemies)if(mob.royalRetainer&&!mob.dead)retireEnemy(mob);}
+// The Regent watches during the first half of the usual warning, then
+// locks a visible ray. Parallel strips give a broad beam a true stone shadow.
+function abyssJudgment(e,serial,duration){
+ if(map!==7||!e.finalGuardian||e.guardianId!=="abyss"||e.phase<2||serial%2!==1||!GuardianArena.active()||dist(e,p)<48)return null;
+ if(LocationGeometry.projectileBlock(7,e.x,e.y,0,0,1))return null;
+ return {ox:e.x,oy:e.y,angle:Math.atan2(p.y-e.y,p.x-e.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1};
+}
+function abyssJudgeZones(j,a){
+ const ar=GuardianArena.snapshot(),zones=[],mainDuration=j.echo?j.duration*.56:j.duration;
+ const ray=(angle,t,d,beat)=>{
+  const ux=Math.cos(angle),uy=Math.sin(angle);
+  for(let i=0;i<6;i++){
+   const off=-15+6*i,x=j.ox-uy*off,y=j.oy+ux*off,dx=x-ar.x,dy=y-ar.y,dot=dx*ux+dy*uy;
+   const limit=-dot+Math.sqrt(Math.max(0,dot*dot+ar.radius**2-dx*dx-dy*dy)),length=Math.min(385,limit);
+   if(length<=32)continue;
+   const block=LocationGeometry.projectileBlock(7,x,y,ux*length,uy*length,3.05);
+   const clear=block?length*block.t-.02:length;
+   if(clear>32)zones.push({shape:"strip",x:x+ux*32,y:y+uy*32,a:angle,len:clear-32,w:3.05,t,d,beat,lane:i});
+  }
+ };
+ ray(a,0,mainDuration,0);
+ if(j.echo)ray(a+j.side*Math.PI/2,mainDuration,j.duration-mainDuration,1);
+ return zones;
+}
+function updateAbyssJudgment(e,nextWarn){
+ const j=e.abyssJudgment;if(!j||j.locked)return;
+ const a=Math.atan2(p.y-j.oy,p.x-j.ox);
+ j.angle=a;e.specialZones=abyssJudgeZones(j,a);
+ if(nextWarn>j.lockAt)return;
+ // At arena edges, permit ordinary movement out of both known beams.
+ // If no reachable sidestep exists, lock an oblique, avoidable direction.
+ const ar=GuardianArena.snapshot(),maxStep=Math.max(0,p.speed||0)*j.lockAt;
+ const safe=zones=>{
+  if(!zones.some(q=>insideBossZone(q,p.x,p.y)))return true;
+  for(let k=0;k<16;k++){
+   const b=k*Math.PI/8,x=p.x+Math.cos(b)*maxStep,y=p.y+Math.sin(b)*maxStep;
+   if(Math.hypot(x-ar.x,y-ar.y)>ar.radius-13||LocationGeometry.blocked(7,x,y,12)||LocationGeometry.firstBlock(7,p.x,p.y,x-p.x,y-p.y,12))continue;
+   if(!zones.some(q=>insideBossZone(q,x,y)))return true;
+  }
+  return false;
+ };
+ if(!safe(e.specialZones)){
+  for(const turn of [.4,-.4,.75,-.75,Math.PI]){
+   const candidate=abyssJudgeZones(j,a+turn);
+   if(safe(candidate)){j.angle=a+turn;e.specialZones=candidate;break;}
+  }
+ }
+ j.locked=true;e.specialName=j.echo?"ПРИГОВОР · ЭХО":"ПРИГОВОР · ЛУЧ";
+}
 function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
- e.specialDamage=q.damage*(1+(e.phase-1)*.12);e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,e.guardianAttackSerial++);
- e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
+ e.specialDamage=q.damage*(1+(e.phase-1)*.12);
+ const serial=e.guardianAttackSerial++;
+ const swamp=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.is(e);if(swamp)e.swampDive=null;
+ const diving=swamp&&serial%2===0&&SwampPatriarch.begin(e,p);
+ if(!diving){e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,serial);if(swamp&&e.phase===1)e.specialName=q.names[1];}
+ e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));
+ if(e.guardianId==="abyss"&&e.finalGuardian){
+  const judgment=abyssJudgment(e,serial,e.specialDuration);e.abyssJudgment=judgment;
+  if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName="ВЗГЛЯД · НАВЕДЕНИЕ";e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
+ }
+ const tombs=necropolisRitual(e);
+ if(tombs){e.royalTombs=tombs;e.specialKind="guardianNecropolisRitual";e.specialName="ЦАРСКАЯ СВИТА";e.specialZones=[];}
+
+ if(e.guardianId==="cathedral"&&e.finalGuardian){
+  const resonance=cathedralResonance(e,serial,e.specialDuration);e.cathedralResonance=resonance;
+  if(resonance){e.specialKind="guardianCathedralResonance";e.specialName=resonance.reverse?"ОБРАТНОЕ ЭХО":"ЗВОН СВОДА";e.specialZones=resonance.zones;}
+ }
+ if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind))e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
+ e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
  e.warnMax=1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }
 function updateFinalGuardian(e,dt,n){
  if(e.dead||e.frozen>0)return;
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
- if(phase!==e.phase){e.phase=phase;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
- if(e.warn>0){e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
- if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
+ if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(e.warn>0){if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
+ if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0&&e.royalTombs)releaseRoyalRetainers(e);return;}
  e.attack-=dt;if(e.attack<=0&&n<365)beginGuardianWarning(e);
 }
 BossTypes.register("finalGuardian",updateFinalGuardian);
@@ -70,7 +193,7 @@ function completeGuardianVictory(){
  finish(true);return true;
 }
 GameEvents.on("enemy:death",e=>{
- if(e===guardianRun.enemy&&e.finalGuardian)guardianRun.mainDefeated=true;
+ if(e===guardianRun.enemy&&e.finalGuardian){if(e.guardianId==="necropolis"){e.royalTombs=null;retireRoyalRetainers();}if(e.abyssJudgment)e.abyssJudgment=null;guardianRun.mainDefeated=true;}
  if(guardianRun.mainDefeated&&!guardianRun.defeated&&(!guardianRun.arm||guardianRun.arm.dead)){
   guardianRun.defeated=true;GuardianArena.reset();Economy.guardianReward();
   const g=guardianRun.enemy,id=g.guardianProfile.relic;
@@ -79,7 +202,7 @@ GameEvents.on("enemy:death",e=>{
  if(e===guardianRun.enemy&&!guardianRun.defeated)toast("☠ СТАРОСТА ПОВЕРЖЕН · ДОБЕЙ ОТОРВАННУЮ РУКУ");
  if(e.big&&!e.miniBoss&&p.relic?.id==="fallenSeal"){p.relic.charged=true;}
  const r=p.relic;if(e.big&&!e.miniBoss&&r?.id==="cinderStandard"){r.nightBuffUntil=time+12;nightRelicCue(r);}
- if(r?.id==="firstEmber"&&!r.nightBursting){
+ if(r?.id==="firstEmber"&&!r.nightBursting&&!e.royalRetainer){
   r.nightKills=(r.nightKills||0)+1;
   if(r.nightKills>=50){r.nightKills=0;r.nightBursting=true;r.shockX=p.x;r.shockY=p.y;r.shockUntil=time+.5;
    for(const target of enemies.slice())if(!target.dead&&!ghostPhased(target)&&dist(p,target)<=120&&!LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))hit(target,p.damage*1.2,"fire",{analyticsKind:"relic:firstEmber"});

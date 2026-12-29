@@ -1,0 +1,33 @@
+{
+  dir: 0,
+  existingHitTimer: 0.27,
+  existingRecoveryTimer: 0.13,
+  nativeDrawSize: [ 41, 41 ],
+  lowGraphicsMatches: true,
+  noTelegraph: true
+}
+{
+  dir: 1,
+  existingHitTimer: 0.27,
+  existingRecoveryTimer: 0.13,
+  nativeDrawSize: [ 41, 41 ],
+  lowGraphicsMatches: true,
+  noTelegraph: true
+}
+{
+  dir: 2,
+  existingHitTimer: 0.27,
+  existingRecoveryTimer: 0.13,
+  nativeDrawSize: [ 41, 41 ],
+  lowGraphicsMatches: true,
+  noTelegraph: true
+}
+{
+  dir: 3,
+  existingHitTimer: 0.27,
+  existingRecoveryTimer: 0.13,
+  nativeDrawSize: [ 41, 41 ],
+  lowGraphicsMatches: true,
+  noTelegraph: true
+}
+All 4 actual contact/recovery directions and low graphics verified; all 38 other draw states unchanged; type8 locked warning and timed slam intact; entity and simulation timers untouched; no new warning.

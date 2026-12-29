@@ -12,7 +12,7 @@ for(const viewport of [[320,568],[390,844],[844,390],[1024,768]]){
  // Real shop purchase and existing save key; no extra progress or money granted.
  r("main();shop();purchaseItem('mapChart')");
  assert(r("save.mapChart&&save.gold===110"));
- assert.equal(JSON.parse(app.storage.get("cb03")).mapChart,true);
+ assert.equal(JSON.parse(app.storage.get("grimborn_3d_solo_save_v1")).mapChart,true);
  r("main();start();atlasTravel()");
  assert(r("MorbiusTrail.atlasPoints()===MorbiusTrail.points&&MorbiusTrail.points.length===20"));
  assert(r("atlasMarkers(true).filter(a=>a.bloodTrail).length===1"));

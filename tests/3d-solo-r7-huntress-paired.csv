@@ -1,0 +1,5 @@
+phase,seed,win,seconds,kills,low_hp_seconds,cause
+base,12345678,0,1934.36,9308,5.64,contact
+base,12450407,1,1870.92,8928,26.12,
+candidate,12345678,0,1934.36,9308,5.64,contact
+candidate,12450407,1,1870.92,8928,26.12,

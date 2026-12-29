@@ -1,0 +1,926 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-campaign",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 1,
+  "seedOffset": 0,
+  "results": [
+    {
+      "caveMetrics": {
+        "route": "risk",
+        "lure": true,
+        "complete": true,
+        "fractures": 2,
+        "collapses": 2,
+        "shelter": 0,
+        "guardianDamage": 0,
+        "guardianHits": 0,
+        "playerDamage": 0,
+        "playerHits": 0,
+        "proximity": [
+          {
+            "id": 1,
+            "at": 1805.5599999999947,
+            "guardianDistance": 77.1073665353551,
+            "playerDistance": 126.06065770608252
+          },
+          {
+            "id": 4,
+            "at": 1839.1599999999642,
+            "guardianDistance": 121.81918804703263,
+            "playerDistance": 205.63511818598374
+          }
+        ],
+        "phase": [
+          {
+            "phase": 2,
+            "time": 1823.0399999999788,
+            "hp": 12047.00976414432
+          },
+          {
+            "phase": 3,
+            "time": 1834.839999999968,
+            "hp": 6103.2734923683365
+          }
+        ],
+        "routeAt": 14.199999999999873,
+        "actualRoute": "risk",
+        "fixture": true,
+        "fixtureBuild": {
+          "hp": 185,
+          "damage": 28.60279040000001,
+          "rate": 0.31,
+          "speed": 91,
+          "regen": 2.6200000000000006,
+          "armor": 0.18,
+          "fire": 0,
+          "bolt": 6,
+          "blades": 1,
+          "multi": 2,
+          "spear": 5,
+          "poison": 0,
+          "ice": 0,
+          "gust": 0,
+          "dragon": 0
+        },
+        "geology": {
+          "route": "risk",
+          "crystals": 4,
+          "shelter": false
+        }
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 1,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 1,
+      "minAliveHpRatio": 0.788,
+      "minimumHpAt": 1827,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 185,
+        "damage": 28.60279040000001,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 1851.84,
+      "kills": 65,
+      "level": 40,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 185,
+      "maxHp": 185,
+      "gold": 69,
+      "earned": 69,
+      "damageEvents": {
+        "count": 14,
+        "sum": 152.9646623853191
+      },
+      "peakEnemies": 17,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 101
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [
+        {
+          "wave": 10,
+          "type": 8,
+          "finalGuardian": true,
+          "title": "ДРЕВНИЙ ТРОЛЛЬ ГРОТА",
+          "start": 1800,
+          "hp": 18100,
+          "maxHp": 18100,
+          "end": 1852
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 11.96,
+          "level": 2,
+          "offered": [
+            "Шаг тени",
+            "Регенерация",
+            "Метательное копьё"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 0,
+          "level": 2,
+          "offered": [
+            "Костяной заслон",
+            "Кровавая метка",
+            "Небесный молот"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 0,
+          "level": 3,
+          "offered": [
+            "Страж рассвета",
+            "Небесный молот",
+            "Молния"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 0,
+          "level": 4,
+          "offered": [
+            "Небесный молот",
+            "Точность",
+            "Могильная цепь"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 0,
+          "level": 5,
+          "offered": [
+            "Небесный молот",
+            "Ярость",
+            "Порыв воздуха"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 0,
+          "level": 6,
+          "offered": [
+            "Ледяная глыба",
+            "Небесный молот",
+            "Регенерация"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 0,
+          "level": 7,
+          "offered": [
+            "Костяной заслон",
+            "Убийца великанов",
+            "Небесный молот"
+          ],
+          "chosen": "Убийца великанов"
+        },
+        {
+          "time": 0,
+          "level": 8,
+          "offered": [
+            "Выплеск яда",
+            "Небесный молот",
+            "Магнит"
+          ],
+          "chosen": "Небесный молот"
+        },
+        {
+          "time": 0,
+          "level": 9,
+          "offered": [
+            "Метательное копьё",
+            "Регенерация",
+            "Зоркий ворон"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 0,
+          "level": 10,
+          "offered": [
+            "Убийца великанов",
+            "Кровавая метка",
+            "Костяной заслон"
+          ],
+          "chosen": "Убийца великанов"
+        },
+        {
+          "time": 0,
+          "level": 11,
+          "offered": [
+            "Обет железа",
+            "Молния",
+            "Убийца великанов"
+          ],
+          "chosen": "Убийца великанов"
+        },
+        {
+          "time": 0,
+          "level": 12,
+          "offered": [
+            "Маленький дракон",
+            "Эволюция: Молот титанов",
+            "Вампиризм"
+          ],
+          "chosen": "Вампиризм"
+        },
+        {
+          "time": 0,
+          "level": 13,
+          "offered": [
+            "Могильная цепь",
+            "Живучесть",
+            "Эволюция: Молот титанов"
+          ],
+          "chosen": "Эволюция: Молот титанов"
+        },
+        {
+          "time": 0,
+          "level": 14,
+          "offered": [
+            "Молния",
+            "Кровавая метка",
+            "Смертельный удар"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 0,
+          "level": 15,
+          "offered": [
+            "Страж рассвета",
+            "Пламя",
+            "Молния"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 0,
+          "level": 16,
+          "offered": [
+            "Молния",
+            "Кровавая метка",
+            "Порыв воздуха"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 0,
+          "level": 17,
+          "offered": [
+            "Выплеск яда",
+            "Молния",
+            "Обет железа"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 0,
+          "level": 18,
+          "offered": [
+            "Луч бездны",
+            "Живучесть",
+            "Молния"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 0,
+          "level": 19,
+          "offered": [
+            "Рунные мины",
+            "Молния",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 0,
+          "level": 20,
+          "offered": [
+            "Смертельный удар",
+            "Охотничий инстинкт",
+            "Лунный чакрам"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 0,
+          "level": 21,
+          "offered": [
+            "Лунный чакрам",
+            "Рунные мины",
+            "Броня"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 0,
+          "level": 22,
+          "offered": [
+            "Порыв воздуха",
+            "Охотничий инстинкт",
+            "Лунный чакрам"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 0,
+          "level": 23,
+          "offered": [
+            "Лунный чакрам",
+            "Мультивыстрел",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 0,
+          "level": 24,
+          "offered": [
+            "Страж рассвета",
+            "Лунный чакрам",
+            "Ледяная глыба"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 0,
+          "level": 25,
+          "offered": [
+            "Охотничий инстинкт",
+            "Магнит",
+            "Луч бездны"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 0,
+          "level": 26,
+          "offered": [
+            "Гравитационная печать",
+            "Луч бездны",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 0,
+          "level": 27,
+          "offered": [
+            "Порыв воздуха",
+            "Броня",
+            "Луч бездны"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 0,
+          "level": 28,
+          "offered": [
+            "Луч бездны",
+            "Охотничий инстинкт",
+            "Могильная цепь"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 0,
+          "level": 29,
+          "offered": [
+            "Выплеск яда",
+            "Луч бездны",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 0,
+          "level": 30,
+          "offered": [
+            "Метательное копьё",
+            "Лёгкая поступь",
+            "Закалка"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 0,
+          "level": 31,
+          "offered": [
+            "Охотничий инстинкт",
+            "Могильная цепь",
+            "Метательное копьё"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 0,
+          "level": 32,
+          "offered": [
+            "Метательное копьё",
+            "Охотничий инстинкт",
+            "Могильная цепь"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 0,
+          "level": 33,
+          "offered": [
+            "Чёрные вороны",
+            "Метательное копьё",
+            "Броня"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 0,
+          "level": 34,
+          "offered": [
+            "Костяной заслон",
+            "Метательное копьё",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 0,
+          "level": 35,
+          "offered": [
+            "Мультивыстрел",
+            "Жадность",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 0,
+          "level": 36,
+          "offered": [
+            "Клинки",
+            "Страж рассвета",
+            "Мультивыстрел"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 1813.92,
+          "level": 37,
+          "offered": [
+            "Охотничий инстинкт",
+            "Костяной заслон",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 1817.8,
+          "level": 38,
+          "offered": [
+            "Гравитационная печать",
+            "Мультивыстрел",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 1827.4,
+          "level": 39,
+          "offered": [
+            "Броня",
+            "Порыв воздуха",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 1835.32,
+          "level": 40,
+          "offered": [
+            "Охотничий инстинкт",
+            "Погребальный фонарь",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 1,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 1,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 1,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 1,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 2,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 3,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 3,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 3,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1800,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 4,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 5,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 5,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 5,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 5,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        },
+        {
+          "time": 1801,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 0,
+          "level": 36,
+          "enemies": 5,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.6200000000000006
+        }
+      ],
+      "dashes": 11,
+      "commands": 213,
+      "frames": 1656,
+      "finalStats": {
+        "damage": 28.60279040000001,
+        "speed": 91,
+        "regen": 2.6200000000000006,
+        "armor": 0.18,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 6,
+        "blades": 1,
+        "multi": 6,
+        "spear": 5,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0.01
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "strongSustain",
+      "metaProfileRanks": {
+        "damage": 4,
+        "regen": 4,
+        "hp": 4,
+        "armor": 4
+      },
+      "metaProfilePrice": 1640
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 1851.84,
+      "maxTime": 1851.84,
+      "avgTime": 1851.84,
+      "avgKills": 65,
+      "avgLevel": 40,
+      "avgMinAliveHpRatio": 0.79,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

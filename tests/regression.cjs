@@ -11,18 +11,18 @@ function load(dir, viewport=[390,844]){
  const listeners={};
  function listen(k,f,capture=false){const list=listeners[k]||(listeners[k]=[]);list.push({f,capture:!!capture});events[k]=ev=>{let stopped=false;const old=ev.stopImmediatePropagation;ev.stopImmediatePropagation=()=>{stopped=true;old?.call(ev);};for(const l of [...list].sort((a,b)=>Number(b.capture)-Number(a.capture))){l.f(ev);if(stopped)break;}};}
  const canvasContext=()=>new Proxy({},{
-  get(o,k){if(k in o)return o[k];if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>{if(capture)calls.push([k,...args.map(a=>typeof a==='object'?'object':a)]);};},
+  get(o,k){if(k in o)return o[k];if(k==='createImageData')return (w,h)=>({data:new Uint8ClampedArray(w*h*4),width:w,height:h});if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>{if(capture)calls.push([k,...args.map(a=>typeof a==='object'?'object':a)]);};},
   set(o,k,v){o[k]=v;if(capture)calls.push(['set',k,typeof v==='object'?'object':v]);return true;}
  });
  function el(id){const classes=new Set();const handlers={};return {id,width:0,height:0,style:{},handlers,innerHTML:'',textContent:'',classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},toggle(x,b){if(b===undefined)b=!classes.has(x);b?classes.add(x):classes.delete(x)},contains(x){return classes.has(x)}},getContext:()=>canvasContext(),addEventListener(k,f){handlers[k]=f},setPointerCapture(){},appendChild(){},remove(){},setAttribute(){},getAttribute(){return null},querySelector(){return null},querySelectorAll(){return []},getBoundingClientRect(){return {width:160,height:130,left:0,top:0}},focus(){}}}
  function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}
  const doc={getElementById:get,createElement:()=>el('new'),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),addEventListener:listen,hidden:false};
- storage.set('cb03',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
- storage.set('cb_settings',JSON.stringify({music:false,fps:true}));
+ storage.set('grimborn_3d_solo_save_v1',JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}}));
+ storage.set('grimborn_3d_solo_settings_v1',JSON.stringify({music:false,fps:true}));
  let seed=12345678,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  let math=Object.create(Math);math.random=rand;
  const ctx=vm.createContext({crypto:{getRandomValues(a){a[0]=0xffffffff;return a;}},document:doc,console:{log(){},warn(){}},Math:math,innerWidth:viewport[0],innerHeight:viewport[1],performance:{now:()=>0},requestAnimationFrame:f=>frames.push(f),addEventListener:listen,setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},alert:msg=>{throw Error(msg)}});
- ctx.window=ctx;ctx.globalThis=ctx;
+ ctx.window=ctx;ctx.globalThis=ctx;ctx.atob=atob;ctx.btoa=btoa;ctx.ImageData=class ImageData{constructor(data,w,h){this.data=data;this.width=w;this.height=h;}};
  const run=code=>vm.runInContext(code,ctx);
  const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
@@ -47,7 +47,7 @@ function menuTest(app){
  get('dash').handlers.pointerdown({preventDefault(){}});assert(run('p.dash')>0);
  run('pause()');assert.equal(run('state'),'pause');run('resume()');assert.equal(run('state'),'play');
  run('openWorldMap()');assert.equal(run('state'),'play');run('pause();pauseTab("map")');assert.equal(run('state'),'pause');assert.match(get('panel').innerHTML,/КАРТА|Карта|ЛЕС ПРОКЛЯТЫХ|СЛЕД КРОВИ/);run('resume()');
- run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('cb03'));assert.equal(save.gold,937);assert.equal(save.customField,123);
+ run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('grimborn_3d_solo_save_v1'));assert.equal(save.gold,937);assert.equal(save.customField,123);
 }
 const snapshot='JSON.stringify({p,enemies:enemies.map(({bossKind,immortalBy,shieldTarget,...e})=>({...e,immortalBy:immortalBy?enemies.indexOf(immortalBy):null,shieldTarget:shieldTarget?enemies.indexOf(shieldTarget):null})),shots:shots.map(({hitTargets,...b})=>({...b,hitTargets:hitTargets.map(e=>enemies.indexOf(e))})),enemyShots,gems,poisonPools,time,kills,gold,save,spawnCD,nextBoss,state})';
 function trace(app,heroId){
@@ -55,7 +55,7 @@ function trace(app,heroId){
  run(`hero=${heroId};save.morbiusHero=true;start();p.hp=p.max=100000;p.damage=35;p.bolt=2;p.fire=2;p.spear=2;p.poison=2;p.ice=2;p.gust=2;p.dragon=2;p.blades=2;p.multi=2;p.need=1e9;time=175;nextBoss=180`);
  const out=[];
  for(let i=0;i<1800;i++){
-  run(`keys={KeyD:${i%240<70},KeyW:${i%240>=70&&i%240<140}};update(.035);fx=fx.filter(f=>f.life>0);for(const f of fx)f.life-=.035;anim+=.035`);
+  run(`keys={KeyD:${i%240<70},KeyW:${i%240>=70&&i%240<140}};update(.035);if(state==="curse"&&pendingBossSoul)resolveBossGift(pendingBossSoul.id,false);fx=fx.filter(f=>f.life>0);for(const f of fx)f.life-=.035;anim+=.035`);
   if(i%30===0)out.push(JSON.parse(run(snapshot)));
  }
  return out;
@@ -91,6 +91,10 @@ stress.run('hero=2;start();p.hp=p.max=1e6;p.need=1e9;p.bolt=2;p.fire=3;p.spear=3
 for(let i=1;i<=1800;i++){
  assert.equal(stress.frames.length,1);
  stress.frames.shift()(i*1000/60);
+ // A real early boss kill may open the gift choice during this stress
+ // window. Decline through the existing UI action rather than leave the
+ // engine paused for the remainder of the 30-second test.
+ if(stress.run('state==="curse"'))assert(stress.run('resolveBossGift(pendingBossSoul.id,false)'));
 }
 assert(stress.run('state==="play"&&fx.length<=250&&enemies.length<=131'));
 assert(stress.run('effectPool.available<=300&&shotPool.available<=200'));
