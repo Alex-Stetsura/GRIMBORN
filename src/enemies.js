@@ -228,6 +228,7 @@ if(!(e.frozen>0)&&!(e.big&&(e.warn>0||e.specialKind==="charge"&&e.specialActive>
  const definition=EnemyTypes.get(e.type);
  const eventGoal=encounterMobGoal(e)||(map===2&&typeof VillageWitnesses!=="undefined"?VillageWitnesses.goal(e):null);
  if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
+ else if(e.big&&typeof FortressSiege!=="undefined"&&FortressSiege.hold(e)){}
  else if(definition?.move)definition.move(e,dt,n,vx,vy);
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}

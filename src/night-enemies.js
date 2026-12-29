@@ -69,7 +69,14 @@ function nightStart(e,d,target){
   const [length,width]=({mudLunge:[112,16],shieldRush:[115,22],choirDive:[143,13],chariotCharge:[147,19],shadowLunge:[146,11]})[d.kind];
   const dx=Math.cos(e.nightAngle)*length,dy=Math.sin(e.nightAngle)*length,wall=d.fly?null:LocationGeometry.firstBlock(map,e.x,e.y,dx,dy,11),f=wall?Math.max(0,wall.t-.002):1;
   e.nightTX=e.x+dx*f;e.nightTY=e.y+dy*f;e.nightZones=[{shape:"strip",x:e.x,y:e.y,a:e.nightAngle,len:length*f,w:width,t:0,d:.5}];
- }else e.nightZones=NightRules.attack(d.kind,1,e,target,e.nightSerial||0);
+ }else {
+  e.nightZones=NightRules.attack(d.kind,1,e,target,e.nightSerial||0);
+  if(Object.hasOwn(e,"nightPhysicalDuration"))delete e.nightPhysicalDuration;
+  if(map===4&&d.kind==="siegeBolt"&&typeof FortressSiege!=="undefined"){
+   e.nightPhysicalDuration=Math.max(...e.nightZones.map(q=>q.t+q.d));
+   e.nightZones=FortressSiege.clip(d.kind,e.nightZones,e,map);
+  }
+ }
  e.nightSerial=(e.nightSerial||0)+1;e.attackAnim=d.warn;e.attackKind="night-"+d.kind+"-warn";e.attackTX=e.nightTX;e.attackTY=e.nightTY;GameEvents.emit("enemy:attack",e);
 }
 function nightField(q,d,e){
@@ -100,7 +107,7 @@ function nightCast(e,d){
   const q=e.nightZones[0];e.nightDashSpeed=e.speed*2.45;e.nightDash=q.len/e.nightDashSpeed;e.nightDashHit=false;
   e.nightActive=e.nightDash;e.nightDuration=e.nightDash;return;
  }
- e.nightDuration=Math.max(...e.nightZones.map(q=>q.t+q.d));e.nightElapsed=0;e.nightActive=e.nightDuration;nightAdvance(e,d,0);
+ e.nightDuration=e.nightPhysicalDuration||Math.max(0,...e.nightZones.map(q=>q.t+q.d));e.nightElapsed=0;e.nightActive=e.nightDuration;nightAdvance(e,d,0);
 }
 function nightDashStep(e,d,dt){
  const step=Math.min(dt,e.nightDash)*e.nightDashSpeed,ox=e.x,oy=e.y,dx=Math.cos(e.nightAngle)*step,dy=Math.sin(e.nightAngle)*step;
@@ -126,6 +133,7 @@ function moveNight(e,dt,n,vx,vy){
   if(d.support&&d.support!=="weak"){let ally=nightChooseAlly(e,d);if(ally){nightStart(e,d,ally);return;}}
   else if(n<d.range&&n>22&&enemies.reduce((s,o)=>s+(!o.dead&&o.type===e.type&&(o.nightWarn>0||o.nightActive>0)?1:0),0)<2){nightStart(e,d,p);return;}
  }
+ if(typeof FortressSiege!=="undefined"&&FortressSiege.hold(e))return;
  if(d.support&&d.support!=="weak"){
   const ally=nightChooseAlly(e,d,220);
   if(ally&&dist(e,ally)>100){const dx=ally.x-e.x,dy=ally.y-e.y,len=Math.hypot(dx,dy)||1;e.x+=dx/len*e.speed*dt;e.y+=dy/len*e.speed*dt;}

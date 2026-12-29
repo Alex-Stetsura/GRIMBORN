@@ -8,8 +8,8 @@ function sideQuestReset(){
  const def=SideQuestRules.defs[map];sideQuest=sideSecret=null;
  $("sideQuestInteract").classList.add("hidden");
  if(!def||p.challenge||chosenChallenge)return;
- const ps=SideQuestRules.positions(map),q=LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
- sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};
+ const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,q=fortress?{x:fortress.x,y:fortress.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
+ sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};if(fortress)sideQuest.fortress=fortress;
  sideSecret={id:++sideQuestSerial,...s,def,phase:"waiting",discovered:false,rewarded:false};
 }
 function sideQuestBusy(){return morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||guardianRun?.spawned||p.challenge||portalMode||time>=1730;}
@@ -45,17 +45,19 @@ function resolveSideQuest(id,accept){
 function sideQuestSpawn(q){
  if(q.spawned||enemies.length>145)return false;
  const def=EnemyTypes.get(q.def.type);if(!def)return false;
- const stats=def.stats(time),scale=mapThreat(),bossPos=LocationGeometry.free(map,q.x+74,q.y-15,24);
+ const stats=def.stats(time),scale=mapThreat(),bossPos=q.fortress?{x:q.fortress.defenders[0].x,y:q.fortress.defenders[0].y}:LocationGeometry.free(map,q.x+74,q.y-15,24);
  const hp=(510+time*.48)*diff[level][1]*scale,damage=Math.min(32,stats[2]*1.18*diff[level][2]*balanceProfile().damageStart);
  const m={...bossPos,questId:q.id,questBoss:true,miniBoss:true,big:true,type:q.def.type,bossTitle:q.def.boss,bossKind:"sideQuest",wave:0,phase:1,hp,max:hp,speed:Math.min(58,enemyMovementSpeed(q.def.type,true,stats)),damage,hit:0,bladeCD:0,dead:false,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:q.def.color,serial:0};
  // Existing types supply genuine movement and model; custom attacks below.
- def.init?.(m,{big:true,time,level,map});enemies.push(m);q.targets.push(m);q.boss=m;q.spawned=true;boss=m;
+ if(q.fortress)m.fortSiegeRole="commander";def.init?.(m,{big:true,time,level,map});enemies.push(m);q.targets.push(m);q.boss=m;q.spawned=true;boss=m;
  soundtrack.setMode("boss");GameEvents.emit("boss:spawn",m);
  // Two ordinary attendants with the same map's native enemy type.
- const minionType=map===0?0:map===1?8:map===2?10:21+(map-3)*4,md=EnemyTypes.get(minionType),values=md.stats(time);
- for(let j=0;j<2;j++){const a=j*Math.PI+1.55,pos=LocationGeometry.free(map,q.x+Math.cos(a)*100,q.y+Math.sin(a)*100,11),life=values[0]*diff[level][1]*scale*(1+time/balanceProfile().hpClock);
+ const defaultMinion=map===0?0:map===1?8:map===2?10:21+(map-3)*4;
+ for(let j=0;j<2;j++){
+  const stationed=q.fortress?.defenders[j+1],minionType=stationed?stationed.type:defaultMinion,md=EnemyTypes.get(minionType),values=md.stats(time);
+  const a=j*Math.PI+1.55,pos=stationed?{x:stationed.x,y:stationed.y}:LocationGeometry.free(map,q.x+Math.cos(a)*100,q.y+Math.sin(a)*100,11),life=values[0]*diff[level][1]*scale*(1+time/balanceProfile().hpClock);
   const e={...pos,questId:q.id,big:false,type:minionType,hp:life,max:life,speed:enemyMovementSpeed(minionType,false,values),damage:values[2]*diff[level][2]*balanceProfile().damageStart,hit:0,bladeCD:0,dead:false,warn:0,attack:0,attackAnim:0,shootCD:2,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:j};
-  md.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
+  if(stationed)e.fortSiegeRole=stationed.role;md.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
  }
  return true;
 }
@@ -73,17 +75,18 @@ function sideQuestUpdate(dt){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
  }
  const q=sideQuest;if(q?.phase!=="active")return;
- if(sideQuestBusy()||time>q.deadline||dist(p,q)>330||p.hp<=0){sideQuestFinish(false);return;}
+ if(sideQuestBusy()||time>q.deadline||dist(p,q)>(q.fortress?440:330)||p.hp<=0){sideQuestFinish(false);return;}
  if(!q.spawned){sideQuestSpawn(q);return;}
  if(q.def.mode==="collect")for(const a of q.points)if(!a.done){a.hold=dist(p,a)<22?a.hold+dt:0;if(a.hold>=1.2){a.done=true;particle(a.x,a.y,q.def.color,8);}}
  if(q.def.mode==="hold"&&dist(p,q)<55)q.hold+=dt;
- if(q.boss?.questKilled&&q.targets.every(e=>e.questKilled)&&(q.def.mode!=="collect"||q.points.every(a=>a.done))&&(q.def.mode!=="hold"||q.hold>=12))sideQuestFinish(true);
+ if(q.fortress)FortressSiege.update(q,dt);
+ if(q.boss?.questKilled&&q.targets.every(e=>e.questKilled)&&(q.def.mode!=="collect"||q.points.every(a=>a.done))&&(q.def.mode!=="hold"||q.hold>=12)&&(!q.fortress||q.fortress.cap))sideQuestFinish(true);
 }
 function sideQuestCancel(){if(sideQuestActive())sideQuestFinish(false);$("sideQuestInteract").classList.add("hidden");}
 function sideQuestMarkers(){
- const points=[];for(const q of [sideQuest,sideSecret])if(q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
+ const points=[];if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!(q?.fortress&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
 }
-function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
+function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.fortress?" · "+FortressSiege.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
 BossTypes.register("sideQuest",(e,dt,n)=>{
  if(e.dead||e.frozen>0)return;
  const q=sideQuest;if(q?.phase!=="active"||q.id!==e.questId)return;

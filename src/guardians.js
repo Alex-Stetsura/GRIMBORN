@@ -55,7 +55,9 @@ function beginGuardianWarning(e){
  const swamp=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.is(e);if(swamp)e.swampDive=null;
  const diving=swamp&&serial%2===0&&SwampPatriarch.begin(e,p);
  if(!diving){e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,serial);if(swamp&&e.phase===1)e.specialName=q.names[1];}
- e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
+ e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));
+ if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind))e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
+ e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
  e.warnMax=1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }
 function updateFinalGuardian(e,dt,n){

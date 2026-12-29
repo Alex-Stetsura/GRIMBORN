@@ -1,0 +1,267 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-global-fortress-candidate",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 4,
+  "seedOffset": 2,
+  "results": [
+    {
+      "fortressMetrics": {
+        "branch": "front",
+        "routeGold": 56,
+        "startedAt": 91.40000000000309,
+        "breach": {
+          "path": "banner",
+          "at": 92.52000000000326
+        },
+        "pathReached": [
+          {
+            "index": 1,
+            "at": 94.88000000000363,
+            "x": -400.0905183374539,
+            "y": -2080.1059873108725
+          },
+          {
+            "index": 2,
+            "at": 95.44000000000372,
+            "x": -400.0905183374539,
+            "y": -2127.186888287649
+          },
+          {
+            "index": 3,
+            "at": 95.44000000000372,
+            "x": -400.0905183374539,
+            "y": -2127.186888287649
+          }
+        ],
+        "captureAt": 102.24000000000478,
+        "hurt": 3,
+        "hurtSum": 17.16611847218354,
+        "boltHits": 0,
+        "kills": [
+          {
+            "type": 28,
+            "at": 92.52000000000326
+          },
+          {
+            "type": 25,
+            "at": 98.36000000000418
+          },
+          {
+            "type": 26,
+            "at": 100.28000000000448
+          }
+        ],
+        "actualCrossing": {
+          "x": -390.3397444807913,
+          "y": -2103.6464377992606,
+          "at": 95.16000000000368,
+          "kind": "gate"
+        },
+        "travel": 846.299999999997,
+        "phase": "done",
+        "endedAt": 102.24000000000478,
+        "targets": [
+          {
+            "type": 25,
+            "dead": true,
+            "hp": -75.46101183999855
+          },
+          {
+            "type": 26,
+            "dead": true,
+            "hp": -14.70051108173677
+          },
+          {
+            "type": 28,
+            "dead": true,
+            "hp": -41.94118349033101
+          }
+        ]
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 1,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12555136,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 4,
+      "minAliveHpRatio": 0.952,
+      "minimumHpAt": 95.16,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 185,
+        "damage": 28.60279040000001,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 102.24,
+      "kills": 131,
+      "level": 6,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 180.86,
+      "maxHp": 185,
+      "gold": 75,
+      "earned": 0,
+      "damageEvents": {
+        "count": 6,
+        "sum": 35.926769744236054
+      },
+      "peakEnemies": 17,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 145
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [
+        {
+          "wave": 0,
+          "type": 25,
+          "finalGuardian": false,
+          "title": "ПАЛАЧ ЛЕГИОНА",
+          "start": 91,
+          "hp": 557,
+          "maxHp": 557,
+          "end": 98
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 31.4,
+          "level": 2,
+          "offered": [
+            "Точность",
+            "Ярость",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 38.68,
+          "level": 3,
+          "offered": [
+            "Маленький дракон",
+            "Броня",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 69.36,
+          "level": 4,
+          "offered": [
+            "Могильная цепь",
+            "Точность",
+            "Пламя"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 89.28,
+          "level": 5,
+          "offered": [
+            "Магнит",
+            "Могильная цепь",
+            "Маленький дракон"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 100.64,
+          "level": 6,
+          "offered": [
+            "Регенерация",
+            "Могильная цепь",
+            "Чёрные вороны"
+          ],
+          "chosen": "Регенерация"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 185,
+          "maxHp": 185,
+          "kills": 75,
+          "level": 3,
+          "enemies": 6,
+          "damage": 28.60279040000001,
+          "speed": 91,
+          "regen": 2.18
+        }
+      ],
+      "dashes": 3,
+      "commands": 343,
+      "frames": 2556,
+      "finalStats": {
+        "damage": 28.60279040000001,
+        "speed": 91,
+        "regen": 2.4000000000000004,
+        "armor": 0.18,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "strongSustain",
+      "metaProfileRanks": {
+        "damage": 4,
+        "regen": 4,
+        "hp": 4,
+        "armor": 4
+      },
+      "metaProfilePrice": 1640
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 102.24,
+      "maxTime": 102.24,
+      "avgTime": 102.24,
+      "avgKills": 131,
+      "avgLevel": 6,
+      "avgMinAliveHpRatio": 0.95,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}
