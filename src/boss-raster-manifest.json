@@ -60,12 +60,22 @@
     {
       "name": "ancientSwampGuardianRaster",
       "frames": 96,
-      "sha256": "cc3579a98f7fff630b6a3237b4d24d0308eade503c6b7b5a940a0063ef7d7ec8",
+      "sha256": "5097dd37e145eb0d4896e1db96d73635040d7a2a0e2970249edc055929c1045f",
       "files": [
         {
           "path": "boss-raster/ancientSwampGuardianRaster-000.js",
-          "sha256": "2d5a2585a98d178a6bbf32e89a5a352125492e2d2ec656de3acd00eec6f1df34",
-          "bytes": 872424
+          "sha256": "c0e6ed24a530bf80593e880110639bb134cf368905e1ab9b4e344bab4920d587",
+          "bytes": 4140592
+        },
+        {
+          "path": "boss-raster/ancientSwampGuardianRaster-001.js",
+          "sha256": "115fd5bbbd3067abe5826dbbe6a5f4b1d905e0c621d74c7ff061d552d2171c3b",
+          "bytes": 4189559
+        },
+        {
+          "path": "boss-raster/ancientSwampGuardianRaster-002.js",
+          "sha256": "b25b94fa653a76ff679ebacc90ce589fda1097e529e35e2842a2828485480e26",
+          "bytes": 642483
         }
       ]
     },

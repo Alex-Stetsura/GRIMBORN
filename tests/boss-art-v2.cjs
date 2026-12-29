@@ -11,10 +11,10 @@ for(const {id} of profiles){
   const views=new Set([0,1,2,3].map(d=>hash(B.sprite(id,p,d,0,0))));assert(views.size>=3,id+" views "+p);
   phaseS.add(hash(B.sprite(id,p,0,0,0)));
   for(let d=0;d<4;d++){
-   const idle=B.sprite(id,p,d,0,0);assert.equal(idle.width,id==="forest"||id==="cave"?224:112);assert.equal(B.sprite(id,p,d,0,0),idle);
+   const idle=B.sprite(id,p,d,0,0);assert.equal(idle.width,["forest","cave","swamp"].includes(id)?224:112);assert.equal(B.sprite(id,p,d,0,0),idle);
    const gait=new Set([0,1,2,3,4,5].map(f=>hash(B.sprite(id,p,d,f,0))));assert(gait.size>=2,id+" gait "+p+" "+d);
    // Non-humanoid special actions may use their attack geometry and state-independent limbs.
-   const pose=B.sprite(id,p,d,4,2);assert.equal(pose.width,id==="forest"||id==="cave"?224:112);items+=8;
+   const pose=B.sprite(id,p,d,4,2);assert.equal(pose.width,["forest","cave","swamp"].includes(id)?224:112);items+=8;
    if(!["12","15","35","forest","34"].includes(id))assert.notEqual(hash(idle),hash(pose),id+" attack");
   }
  }
