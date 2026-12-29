@@ -12,7 +12,7 @@ if(args[0]==='--join'){
 if(args.length&&!(args.length===2&&args[0]==='--source'))throw Error('Usage: split-boss-art.cjs [--source <monolithic.js>]');
 const input=args.length?path.resolve(args[1]):file,raw=fs.readFileSync(input,'utf8');
 const declaration=/^([ \t]*)const\s+([A-Za-z_$][\w$]*Raster)\s*=\s*(\[\[.*\]\]);[ \t]*$/gm;
-const assets=[],outputs=new Map();let forestHD=false,caveHD=false,swampHD=false;
+const assets=[],outputs=new Map();let forestHD=false,caveHD=false,swampHD=false,fortressHD=false;
 const core=raw.replace(declaration,(_,indent,name,body)=>{
  if(assets.some(a=>a.name===name))throw Error('Duplicate boss raster declaration: '+name);
  const frames=JSON.parse(body);
@@ -32,7 +32,7 @@ const core=raw.replace(declaration,(_,indent,name,body)=>{
   if(chunk.length&&bytes+length+name.length+32>MAX)save();
   chunk.push(json);bytes+=length;
  }
- save();if(name==="ancientForestGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JGT1JFU1QyMjR2MQ==")){if(files.length!==3)throw Error("Forest HD must have exactly three ordered chunks");forestHD=true;}if(name==="ancientCaveGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JDQVZFMjI0djE=")){if(files.length<2||files.length>4)throw Error("Cave HD must have two to four ordered chunks");caveHD=true;}if(name==="ancientSwampGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JTV0FNUDIyNHYx")){if(files.length<2||files.length>4)throw Error("Swamp HD must have two to four ordered chunks");swampHD=true;}assets.push({name,frames:frames.length,sha256:sha(JSON.stringify(frames)),files});
+ save();if(name==="ancientForestGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JGT1JFU1QyMjR2MQ==")){if(files.length!==3)throw Error("Forest HD must have exactly three ordered chunks");forestHD=true;}if(name==="ancientCaveGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JDQVZFMjI0djE=")){if(files.length<2||files.length>4)throw Error("Cave HD must have two to four ordered chunks");caveHD=true;}if(name==="ancientSwampGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JTV0FNUDIyNHYx")){if(files.length<2||files.length>4)throw Error("Swamp HD must have two to four ordered chunks");swampHD=true;}if(name==="ancientFortressGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JGT1JUMjI0djE=")){if(files.length<2||files.length>4)throw Error("Fortress HD must have two to four ordered chunks");fortressHD=true;}assets.push({name,frames:frames.length,sha256:sha(JSON.stringify(frames)),files});
  return indent+'// boss-raster:'+name;
 });
 if(!assets.length){
@@ -41,11 +41,11 @@ if(!assets.length){
 }
 if(/^[ \t]*const\s+[A-Za-z_$][\w$]*Raster\s*=\s*\[\[/m.test(core))throw Error('Unparsed boss raster declaration');
 let index=fs.readFileSync(indexFile,'utf8');
-// Forest/Cave/Swamp HD use ordered chunk loaders. Other regions stay single-chunk
+// Forest/Cave/Swamp/Fortress HD use ordered chunk loaders. Other regions stay single-chunk
 // deferred; future multi-chunk non-HD packs remain eager.
 const regions={ancientCaveGuardianRaster:1,ancientVillageGuardianRaster:2,ancientSwampGuardianRaster:3,ancientFortressGuardianRaster:4,ancientCathedralGuardianRaster:5,ancientNecropolisGuardianRaster:6,ancientAbyssGuardianRaster:7};
 const deferredSupported=core.includes("function ensureRegion(")&&core.includes("registerRegion");
-const tags=assets.flatMap(a=>a.files.map((entry,i)=>'<script '+(deferredSupported&&forestHD&&a.name==="ancientForestGuardianRaster"?'type="application/grimborn-guardian" data-region-id="0" data-region-part="'+i+'" ':deferredSupported&&caveHD&&a.name==="ancientCaveGuardianRaster"?'type="application/grimborn-guardian" data-region-id="1" data-region-part="'+i+'" data-region-parts="'+a.files.length+'" ':deferredSupported&&swampHD&&a.name==="ancientSwampGuardianRaster"?'type="application/grimborn-guardian" data-region-id="3" data-region-part="'+i+'" data-region-parts="'+a.files.length+'" ':deferredSupported&&a.files.length===1&&regions[a.name]?'type="application/grimborn-guardian" data-region-id="'+regions[a.name]+'" ':'')+'src="src/'+entry.path+'?v='+entry.sha256.slice(0,16)+'"></script>')).join('\n');
+const tags=assets.flatMap(a=>a.files.map((entry,i)=>'<script '+(deferredSupported&&forestHD&&a.name==="ancientForestGuardianRaster"?'type="application/grimborn-guardian" data-region-id="0" data-region-part="'+i+'" ':deferredSupported&&caveHD&&a.name==="ancientCaveGuardianRaster"?'type="application/grimborn-guardian" data-region-id="1" data-region-part="'+i+'" data-region-parts="'+a.files.length+'" ':deferredSupported&&swampHD&&a.name==="ancientSwampGuardianRaster"?'type="application/grimborn-guardian" data-region-id="3" data-region-part="'+i+'" data-region-parts="'+a.files.length+'" ':deferredSupported&&fortressHD&&a.name==="ancientFortressGuardianRaster"?'type="application/grimborn-guardian" data-region-id="4" data-region-part="'+i+'" data-region-parts="'+a.files.length+'" ':deferredSupported&&a.files.length===1&&regions[a.name]?'type="application/grimborn-guardian" data-region-id="'+regions[a.name]+'" ':'')+'src="src/'+entry.path+'?v='+entry.sha256.slice(0,16)+'"></script>')).join('\n');
 index=index.replace(/^[ \t]*<script (?:type="application\/grimborn-guardian" data-region-id="\d+" (?:data-region-part="\d+" (?:data-region-parts="\d+" )?)?)?src="src\/boss-raster\/[^"]+"><\/script>\r?\n/gm,'');
 const target=/<script src="src\/boss-art-v2\.js(?:\?[^"]*)?"><\/script>/;
 if(!target.test(index))throw Error('Missing BossArtV2 entry');

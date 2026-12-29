@@ -82,12 +82,22 @@
     {
       "name": "ancientFortressGuardianRaster",
       "frames": 96,
-      "sha256": "6659cbc7f890921a338b7a46926499013b4400a5c03a4628e1da5f9be3d4dc74",
+      "sha256": "19f1b0c3d03925491584894e9426fc5ac7d4d1009ce2f70a63a15331cf4cc616",
       "files": [
         {
           "path": "boss-raster/ancientFortressGuardianRaster-000.js",
-          "sha256": "b0d2b40832e0f0f00e06aeb7fb1e5cdc1d543391f0f8bf7ba3ed5f70bb62f218",
-          "bytes": 983143
+          "sha256": "efd65082640b636e88b65f3e192f8a7a82f7a88725a99d74beaee2c9c9911f7d",
+          "bytes": 4095527
+        },
+        {
+          "path": "boss-raster/ancientFortressGuardianRaster-001.js",
+          "sha256": "4c847ac284abd085171f38c3015b0c590c6be59ebd6dd316fc45afcdafed801f",
+          "bytes": 4180258
+        },
+        {
+          "path": "boss-raster/ancientFortressGuardianRaster-002.js",
+          "sha256": "08438cb05426926aa252cc8a17149e65080095fbf926205e8f766d2392c5cb6d",
+          "bytes": 691142
         }
       ]
     },

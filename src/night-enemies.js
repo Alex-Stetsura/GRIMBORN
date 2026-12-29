@@ -61,23 +61,33 @@ function nightSupportCast(e,d){
  GameEvents.emit("enemy:attack",e);GameEvents.emit("enemy:support",{source:e,target:o,kind:d.support,amount,x:o.x,y:o.y});
 }
 GameEvents.on("enemy:death",e=>{if(map<3)return;for(const s of enemies)if(s.nightWarn>0&&s.nightSupportTarget===e)nightSupportCancel(s);if(e.nightSupportTarget)nightSupportCancel(e);});
-function nightStart(e,d,target){
- e.nightKind=d.kind;e.nightWarn=e.nightWarnMax=d.warn;e.nightOX=e.x;e.nightOY=e.y;e.nightTX=target.x;e.nightTY=target.y;
- e.nightAngle=Math.atan2(target.y-e.y,target.x-e.x);e.nightElapsed=0;e.nightActive=0;e.nightHit=false;
+function nightAim(e,d,target,serial){
+ e.nightOX=e.x;e.nightOY=e.y;e.nightAimX=target.x;e.nightAimY=target.y;e.nightTX=target.x;e.nightTY=target.y;
+ e.nightAngle=Math.atan2(target.y-e.y,target.x-e.x);
  if(d.support&&d.support!=="weak"){e.nightSupportTarget=target;e.nightZones=[];}
  else if(d.dash){
   const [length,width]=({mudLunge:[112,16],shieldRush:[115,22],choirDive:[143,13],chariotCharge:[147,19],shadowLunge:[146,11]})[d.kind];
   const dx=Math.cos(e.nightAngle)*length,dy=Math.sin(e.nightAngle)*length,wall=d.fly?null:LocationGeometry.firstBlock(map,e.x,e.y,dx,dy,11),f=wall?Math.max(0,wall.t-.002):1;
   e.nightTX=e.x+dx*f;e.nightTY=e.y+dy*f;e.nightZones=[{shape:"strip",x:e.x,y:e.y,a:e.nightAngle,len:length*f,w:width,t:0,d:.5}];
  }else {
-  e.nightZones=NightRules.attack(d.kind,1,e,target,e.nightSerial||0);
+  e.nightZones=NightRules.attack(d.kind,1,e,target,serial);
   if(Object.hasOwn(e,"nightPhysicalDuration"))delete e.nightPhysicalDuration;
   if(map===4&&d.kind==="siegeBolt"&&typeof FortressSiege!=="undefined"){
    e.nightPhysicalDuration=Math.max(...e.nightZones.map(q=>q.t+q.d));
    e.nightZones=FortressSiege.clip(d.kind,e.nightZones,e,map);
   }
  }
- e.nightSerial=(e.nightSerial||0)+1;e.attackAnim=d.warn;e.attackKind="night-"+d.kind+"-warn";e.attackTX=e.nightTX;e.attackTY=e.nightTY;GameEvents.emit("enemy:attack",e);
+ e.attackTX=e.nightTX;e.attackTY=e.nightTY;
+}
+function nightStart(e,d,target){
+ e.nightKind=d.kind;e.nightWarn=e.nightWarnMax=d.warn;e.nightElapsed=0;e.nightActive=0;e.nightHit=false;
+ nightAim(e,d,target,e.nightSerial||0);
+ e.nightSerial=(e.nightSerial||0)+1;e.attackAnim=d.warn;e.attackKind="night-"+d.kind+"-warn";GameEvents.emit("enemy:attack",e);
+}
+function nightAimReachable(e,d){
+ // Physical siege cover clips marked strips exactly as before; flying
+ // creatures retain their over-terrain attack identity.
+ return OrdinaryAim.reachable(e,p,d.range,!d.fly&&d.kind!=="siegeBolt");
 }
 function nightField(q,d,e){
  if(!d.field)return;const radius=q.r||18,life=d.field==="bog"?2.7:d.field==="venom"?2.5:d.field==="ember"?2.8:2.1;
@@ -127,11 +137,17 @@ function moveNight(e,dt,n,vx,vy){
  const d=NightRules.defs[e.type];if(!d||e.big||map<3){localMove(e,dt,n,vx,vy);return;}
  e.nightKind=d.kind;
  if(e.nightDash>0){nightDashStep(e,d,dt);return;}
- if(e.nightWarn>0){e.nightWarn=Math.max(0,e.nightWarn-dt);if(e.nightWarn===0)nightCast(e,d);return;}
+ if(e.nightWarn>0){
+  if((!d.support||d.support==="weak")&&OrdinaryAim.tracking(e.nightWarn)){
+   if(!nightAimReachable(e,d)){e.nightWarn=0;e.attackAnim=0;e.nightZones=[];e.nightCD=OrdinaryAim.retry;return;}
+   if(e.nightAimX!==p.x||e.nightAimY!==p.y||e.nightOX!==e.x||e.nightOY!==e.y)nightAim(e,d,p,(e.nightSerial||1)-1);
+  }
+  e.nightWarn=Math.max(0,e.nightWarn-dt);if(e.nightWarn===0)nightCast(e,d);return;
+ }
  if(e.nightActive>0){nightAdvance(e,d,dt);return;}
  if(e.nightCD<=0){
   if(d.support&&d.support!=="weak"){let ally=nightChooseAlly(e,d);if(ally){nightStart(e,d,ally);return;}}
-  else if(n<d.range&&n>22&&enemies.reduce((s,o)=>s+(!o.dead&&o.type===e.type&&(o.nightWarn>0||o.nightActive>0)?1:0),0)<2){nightStart(e,d,p);return;}
+  else if(n<d.range&&n>22&&nightAimReachable(e,d)&&enemies.reduce((s,o)=>s+(!o.dead&&o.type===e.type&&(o.nightWarn>0||o.nightActive>0)?1:0),0)<2){nightStart(e,d,p);return;}
  }
  if(typeof FortressSiege!=="undefined"&&FortressSiege.hold(e))return;
  if(d.support&&d.support!=="weak"){

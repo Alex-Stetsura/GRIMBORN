@@ -1232,7 +1232,7 @@ if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)
  c.save();c.globalAlpha=ghostPhased(e)?.38:.35+.4*t;c.strokeStyle="#b4f7f0";c.lineWidth=1.5;c.setLineDash([3,5]);c.beginPath();c.ellipse(x,y-11,13+t*6,7+t*3,0,0,Math.PI*2);c.stroke();c.setLineDash([]);c.restore();
 }}
 if(e.type===5&&e.shootWarn>0){
- c.save();c.globalAlpha=.7;c.strokeStyle="#ffb45c";c.lineWidth=2;
+ c.save();c.globalAlpha=.7;c.strokeStyle="#ffb45c";c.lineWidth=2;if(!e.big)c.setLineDash([5,4]);
  const dx=e.shotTX-e.x,dy=e.shotTY-e.y,q=LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1),f=q?.t??1;
  c.beginPath();c.moveTo(x,y-8);c.lineTo(X(e.x+dx*f),Y(e.y+dy*f));c.stroke();c.restore();
 }

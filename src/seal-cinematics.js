@@ -326,7 +326,7 @@ const GuardianCinematic=(()=>{
   if(exact){
    // Preserve the same 144 logical capture bounds; a native HD Forest
    // cell must not be reduced to the old 144 physical-pixel intermediate.
-   const density=(e.guardianId==="forest"||e.guardianId==="cave"||e.guardianId==="swamp")&&exact.width>BossArtV2.SIZE?2:1;
+   const density=(e.guardianId==="forest"||e.guardianId==="cave"||e.guardianId==="swamp"||e.guardianId==="fortress")&&exact.width>BossArtV2.SIZE?2:1;
    const out=document.createElement("canvas");out.width=out.height=144*density;const g=out.getContext("2d"),size=visual.size;
    if(density>1)g.scale(density,density);
    const top=(e.guardianId==="cathedral"||e.guardianId==="abyss"?132:125)-size*106/BossArtV2.SIZE-visual.bob;
