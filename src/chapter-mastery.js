@@ -74,8 +74,8 @@ const ChapterMastery=(()=>{
   apply();
   for(const id of Object.keys(before))if(Number.isFinite(player[id])&&player[id]!==before[id])player[id]=legacyBlend(player[id],before[id],land);
  }
- function apply(player,heroId,land){
-  if(!validLand(land))return;const b=bonuses(heroId,land).total;
+ function apply(player,heroId,land,loan=null){
+  if(!validLand(land))return;const b=loan||bonuses(heroId,land).total;
   player.damage*=1+b.damage;
   const hpRatio=player.max>0?Math.max(0,Math.min(1,player.hp/player.max)):1;
   player.max*=1+b.health;player.hp=player.max*hpRatio;

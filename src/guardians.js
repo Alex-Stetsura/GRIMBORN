@@ -16,7 +16,7 @@ save.relics=Object.fromEntries(Object.keys(RelicDefinitions).map(id=>[id,save.re
 save.equippedRelic=save.relics[save.equippedRelic]?save.equippedRelic:null;
 let guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};
 function resetGuardians(){GuardianArena.reset();guardianRun={spawned:false,defeated:false,mainDefeated:false,enemy:null,arm:null,unlocked:null};}
-function initializeRunRelic(player){const id=save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0,nightBuffUntil:0,nightRelicReadyAt:0,nightKills:0,nightBursting:false};if(id==="executionHourglass")player.rate*=.95;else if(id==="huntersShard")player.magnet+=12;}
+function initializeRunRelic(player,withoutRelic=false){const id=!withoutRelic&&save.relics[save.equippedRelic]?save.equippedRelic:null;player.relic={id,used:false,charged:false,nextAt:180,auraUntil:0,pulseAt:0,shockUntil:0,nightBuffUntil:0,nightRelicReadyAt:0,nightKills:0,nightBursting:false};if(id==="executionHourglass")player.rate*=.95;else if(id==="huntersShard")player.magnet+=12;}
 function equipRelic(id){
  if(state!=="relics"||!(id===null||save.relics[id]===true))return false;
  save.equippedRelic=id;store();openRelics();return true;

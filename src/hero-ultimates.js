@@ -16,12 +16,13 @@ const HeroUltimateDefs=Object.freeze([
  {id:"leinadPounce",name:"Паучий натиск",short:"НАТИСК",symbol:"✣",color:"#91bd75",duration:2.6,radius:120,interval:.52,description:"Пять стремительных атак когтями в сторону ближайшей цели."},
  {id:"chapaRoar",name:"Великий отзвук",short:"ОТЗВУК",symbol:"♪",color:"#e5c084",duration:3.1,radius:175,interval:1,description:"Четыре мощных крика, поражающих всех врагов вокруг."}
 ].map(Object.freeze));
+function heroUltimateUnlocked(){return save.morbius||GuardianEcho.equal();}
 function heroUltimateDef(){return HeroUltimateDefs[hero]||HeroUltimateDefs[0];}
 function ultimateOwner(){return "solo";} // Local adapter; a future server supplies the actual owner ID.
 function heroUltimateActive(){return p.ultimateState||null;}
 function heroUltimateLocksBasic(){return ["berserk","rampage"].includes(p.ultimateState?.kind)&&time<p.ultimateState.ends;}
 function creditHeroUltimateKill(enemy){
- if(!save.morbius||state!=="play"||enemy?.killOwnerId!==ultimateOwner()||enemy.killedByUltimate||enemy.ultimateCreditGranted)return false;
+ if(!heroUltimateUnlocked()||state!=="play"||enemy?.killOwnerId!==ultimateOwner()||enemy.killedByUltimate||enemy.ultimateCreditGranted)return false;
  enemy.ultimateCreditGranted=true;
  const before=p.ultimateCharge||0;
  p.ultimateCharge=Math.min(HERO_ULTIMATE_KILLS,before+1);
@@ -40,7 +41,7 @@ function ultimateTargets(origin,radius,except=[]){
  .sort((a,b)=>dist(a,origin)-dist(b,origin));
 }
 function ultimate(){
- if(state!=="play"||!save.morbius||!p.ultimateReady||p.ultimateState)return false;
+ if(state!=="play"||!heroUltimateUnlocked()||!p.ultimateReady||p.ultimateState)return false;
  const def=heroUltimateDef(),owner=ultimateOwner();
  p.ultimateCharge=0;p.ultimateReady=false;
  const u={hero,kind:def.id,owner,started:time,ends:time+def.duration,next:time,serial:0,damage:p.damage,allies:[],zones:[],bats:[],batWaveHits:[],pulses:[]};
@@ -162,8 +163,8 @@ function updateHeroUltimate(dt){
  if(time>=u.ends&&u.bats.length===0&&u.zones.length===0){p.ultimateState=null;GameEvents.emit("player:ultimate-end",{hero:u.hero,owner:u.owner,kind:u.kind});}
 }
 function refreshHeroUltimateUI(){
- const b=$("ultimate");b.classList.toggle("hidden",!save.morbius);
- if(!save.morbius)return;
+ const b=$("ultimate");b.classList.toggle("hidden",!heroUltimateUnlocked());
+ if(!heroUltimateUnlocked())return;
  const d=heroUltimateDef(),u=p.ultimateState,count=Math.min(HERO_ULTIMATE_KILLS,p.ultimateCharge||0),ready=p.ultimateReady&&!u;
  const stateText=u?Math.max(0,Math.ceil(u.ends-time))+"с":ready?"ГОТОВО":count+"/"+HERO_ULTIMATE_KILLS;
  const str=d.symbol+" "+d.short+"\n"+stateText;
@@ -173,7 +174,7 @@ function refreshHeroUltimateUI(){
  b.setAttribute?.("aria-label",d.name+" "+stateText);
 }
 function heroUltimateArsenal(){
- if(!save.morbius)return "";
+ if(!heroUltimateUnlocked())return "";
  const d=heroUltimateDef(),count=p.ultimateCharge||0;
  return '<div class="pause-build-section">СВИТОК МОРБИУСА · УЛЬТА</div><div class="pause-build-card" style="border-color:'+d.color+'"><b>'+d.symbol+' '+d.name+'</b><strong>'+count+'/'+HERO_ULTIMATE_KILLS+' убийств</strong><small>'+d.description+'</small></div>';
 }

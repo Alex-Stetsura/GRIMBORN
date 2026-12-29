@@ -47,14 +47,15 @@ morbiusFight=false;morbiusEncounterDone=!!save.morbiusHero;
 
 if(map>=3||Expedition.active())morbiusEncounterDone=true;
 let h=heroes[hero];
-let hp=h[1]+save.health*10;
+const equal=GuardianEcho.equalSelected(),general=(key)=>equal?GuardianEcho.LOAN_GLOBAL:save[key];
+let hp=h[1]+general("health")*10;
 
-const rg=hero===2?save.ranger:{};
+const rg=hero===2?(equal?GuardianEcho.rangerLoan:save.ranger):{};
 const legacy=(value,base=0)=>ChapterMastery.legacyBlend(value,base,map);
 p={
 x:0,y:0,hp:hp+legacy((rg.hp||0)*20),max:hp+legacy((rg.hp||0)*20),
-damage:h[2]*(1+save.damage*.05)*legacy(PermanentCombat.factor(12,rg.damage||0),1),
-speed:h[3]*legacy(PermanentSpeed.multiplier(save.speed,PermanentSpeed.rankFor(hero)),PermanentSpeed.multiplier(save.speed,0)),
+damage:h[2]*(1+general("damage")*.05)*legacy(PermanentCombat.factor(12,rg.damage||0),1),
+speed:h[3]*legacy(PermanentSpeed.multiplier(general("speed"),equal?(hero===2||Object.values(permanentClassDefinitions).some(d=>d.hero===hero&&Object.values(d.branches).some(b=>b.nodes.some(n=>n[0]==="speed")))?GuardianEcho.classRank(8):0):PermanentSpeed.rankFor(hero)),PermanentSpeed.multiplier(general("speed"),0)),
 rate:h[4]*legacy(PermanentCombat.factor(10,rg.rate||0,true),1),cool:0,
 lv:1,xp:0,need:6,
 inv:0,dash:0,burst:0,woundUntil:0,runRegenRank:0,runSpeedRank:0,
@@ -71,9 +72,9 @@ spearCD:0,poisonCD:0,iceCD:0,gustCD:0,dragonCD:0
 };
 
 const initialLocation=LocationGeometry.free(map,p.x,p.y,12);p.x=initialLocation.x;p.y=initialLocation.y;
-ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p));
-ChapterMastery.apply(p,hero,map);
-initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);Archanit.init(p,hero);
+ChapterMastery.applyLegacyClass(p,map,()=>applyClassRanks(p,equal?GuardianEcho.classRank:null));
+ChapterMastery.apply(p,hero,map,equal?GuardianEcho.landLoan(map):null);
+initializeRegisteredWeapons(p);initializeRunRelic(p,equal);initializeChallenge(p);HeroBuilds.initialize(p);CursedVows.initialize(p);window.ClassTraits?.init(p,hero);Archanit.init(p,hero);
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();RouteChoices.reset();EliteEnemies.reset();
 if(Expedition.active()){sideQuest=sideSecret=null;encounterPlan=null;challengeDiscovery=null;}
