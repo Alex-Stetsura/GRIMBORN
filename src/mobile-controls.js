@@ -105,7 +105,15 @@ const MobileControls=(()=>{
  function safeRect(){
   const el=document.getElementById("mobileSafe");
   const b=el?.getBoundingClientRect?.();
-  return b&&b.width>180&&b.height>180?{left:b.left,top:b.top,width:b.width,height:b.height}:{left:0,top:0,width:innerWidth,height:innerHeight};
+  const safe=b&&b.width>180&&b.height>180?{left:b.left,top:b.top,width:b.width,height:b.height}:{left:0,top:0,width:innerWidth,height:innerHeight};
+  // Safari's browser bars (and embedded browsers) may reduce the visible
+  // viewport without changing the fixed layout rect or firing window.resize.
+  // Intersect in layout CSS coordinates, retaining the actual safe insets.
+  const v=window.visualViewport;
+  if(!v||![v.offsetLeft,v.offsetTop,v.width,v.height].every(Number.isFinite)||v.width<=180||v.height<=180)return safe;
+  const left=Math.max(safe.left,v.offsetLeft),top=Math.max(safe.top,v.offsetTop);
+  const width=Math.min(safe.left+safe.width,v.offsetLeft+v.width)-left,height=Math.min(safe.top+safe.height,v.offsetTop+v.height)-top;
+  return width>180&&height>180?{left,top,width,height}:safe;
  }
  function apply(){
   const b=safeRect(),l=layout(config,b.width,b.height),now=geometryKey(b),changed=now!==lastGeometry;lastGeometry=now;
@@ -208,7 +216,12 @@ const MobileControls=(()=>{
   if(focus)document.getElementById(focus)?.focus();
  }
  function init(){apply();visibility();watchPrompts();}
- addEventListener("resize",()=>{if(geometryKey(safeRect())===lastGeometry)return;if(origin)release();apply();redraw();});
+ // One path for window/orientation and viewport-only resize/scroll. Duplicate
+ // Safari events leave an active touch untouched when geometry is unchanged.
+ function viewportChanged(){if(geometryKey(safeRect())===lastGeometry)return;if(origin)release();apply();redraw();}
+ addEventListener("resize",viewportChanged);
+ window.visualViewport?.addEventListener?.("resize",viewportChanged);
+ window.visualViewport?.addEventListener?.("scroll",viewportChanged);
  return {KEY,defaults,normalize,layout,open,close,init,apply,start,move,end,radius,visibility,active:()=>!!overlay,getConfig:()=>copy(config),placePrompts,usesDom:()=>!!document.getElementById("mobileStick")};
 })();
 window.MobileControls=MobileControls;
