@@ -28,11 +28,14 @@ function consume(d){
  choices()[d.id].resolved=true;store();return true;
 }
 function spawnCurse(d){
+ // The encounter is offered once per run; only its genuine solo defeat
+ // resolves the persisted decision. Leaving or dying preserves the threat.
+ if(offered.has(d.id)||choices()[d.id]?.decision!=="leave"||choices()[d.id].resolved)return;
+ offered.add(d.id);
  const def=EnemyTypes.get(d.type),stats=def.stats(time),a=Math.atan2(p.dy||0,p.dx||1)+.8;
  const pos=LocationGeometry.free(map,p.x+Math.cos(a)*110,p.y+Math.sin(a)*110,24);
  const hp=(360+time*.4)*diff[level][1]*mapThreat(),damage=Math.min(32,Math.max(14,stats[2]*diff[level][2]*1.3));
  enemy={...pos,type:d.type,big:true,miniBoss:true,storyConsequence:d.id,bossKind:"storyConsequence",bossTitle:d.title,phase:1,wave:0,hp,max:hp,speed:Math.max(38,Math.min(55,enemyMovementSpeed(d.type,true,stats))),damage,dead:false,hit:0,bladeCD:0,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialColor:d.color,specialZones:[],shootCD:99,shootWarn:0,serial:0};
- if(!consume(d))return;
  def.init?.(enemy,{big:true,time,level,map});enemies.push(enemy);boss=enemy;
  particle(enemy.x,enemy.y,d.color,18);toast(d.curse);GameEvents.emit("boss:spawn",enemy);
 }
@@ -62,7 +65,13 @@ function tick(){
 const offered=new Set();
 GameEvents.on("run:beforeStart",()=>{owned=false;runMap=-1;helper=enemy=null;offered.clear();});
 GameEvents.on("run:started",v=>{owned=v?.ownerId==="solo";runMap=v?.map;});
-GameEvents.on("enemy:death",e=>{if(e===enemy){enemy=null;refreshBossPointer();particle(e.x,e.y,e.specialColor,18);toast("ПРОКЛЯТОЕ ЭХО УПОКОЕНО");}});
+GameEvents.on("enemy:death",e=>{
+ if(e!==enemy||!e)return;
+ enemy=null;refreshBossPointer();
+ const d=byId[e.storyConsequence];
+ if(!owned||runMap!==map||!d||d.target!==map||!e.dead||e.killOwnerId!=="solo"||choices()[d.id]?.decision!=="leave"||!consume(d))return;
+ particle(e.x,e.y,e.specialColor,18);toast("ПРОКЛЯТОЕ ЭХО УПОКОЕНО");
+});
 BossTypes.register("storyConsequence",(e,dt,n)=>{
  if(e.dead||e.frozen>0)return;
  const d=byId[e.storyConsequence];if(!d)return;

@@ -10,8 +10,13 @@ window.HeroMotion=(()=>{
   if(!Number.isInteger(id)||id<0||has(id)||!Array.isArray(frames)||frames.length<4*MIN||frames.length%4||!frames.every(v=>typeof v==="string"))throw Error("Invalid authored hero registration");
   DATA[id]=Object.freeze(frames);
  }
+ function registerDashBat(frames){
+  if(has(90)||!Array.isArray(frames)||frames.length!==6||!frames.every(v=>typeof v==="string"))throw Error("Invalid authored vampire transformation");
+  DATA[90]=Object.freeze(frames);
+ }
+ function dashBat(frame){return get(90,0,((frame%6)+6)%6);}
  function get(id,dir,slot){
-  const count=has(id)?DATA[id].length/4:0;
+  const count=has(id)?DATA[id].length/(id===90?1:4):0;
   if(!count||slot<0||slot>=count||typeof atob!=="function")return null;
   const key=id+":"+(dir&3)+":"+slot;
   if(cache.has(key)){const q=cache.get(key);cache.delete(key);cache.set(key,q);return q;}
@@ -29,10 +34,13 @@ window.HeroMotion=(()=>{
  function attackStage(id,progress){
   // The actual shot is accepted at t=0. The ready bow/hand appears in
   // its first frame and the authored release follows immediately.
-  if(has(id)&&[1,2,3,6].includes(id))return progress<.1?1:progress<.55?2:progress<.85?3:0;
+  if(has(id)&&[3,6].includes(id))return progress<.08?0:progress<.55?1:progress<.85?2:3;
+  if(has(id)&&[1,2].includes(id))return progress<.1?1:progress<.55?2:progress<.85?3:0;
   return Math.min(3,Math.floor(progress*4));
  }
  function castHand(id,dir,progress,dashing){
+  if(id===3&&has(id))return (dashing?[{x:-7,y:-23},{x:16,y:-24},{x:12,y:-24},{x:-16,y:-26}]:[{x:-7,y:-23},{x:14,y:-25},{x:11,y:-25},{x:-15,y:-24}])[dir&3];
+  if(id===6&&has(id))return (dashing?[{x:-3,y:-16},{x:12,y:-16},{x:-7,y:-16},{x:-12,y:-17}]:[{x:-5,y:-17},{x:10,y:-17},{x:11,y:-17},{x:-11,y:-17}])[dir&3];
   if(id===1&&has(id))return (dashing?[{x:-1,y:-20},{x:12,y:-19},{x:9,y:-19},{x:-12,y:-19}]:[{x:-1,y:-16},{x:11,y:-16},{x:11,y:-18},{x:-13,y:-16}])[dir&3];
   if(id===2&&has(id))return (dashing?[{x:3,y:-19},{x:16,y:-19},{x:0,y:-24},{x:-16,y:-19}]:[{x:1,y:-20},{x:11,y:-20},{x:-2,y:-22},{x:-10,y:-20}])[dir&3];
   if(id!==7)return null;
@@ -55,5 +63,5 @@ window.HeroMotion=(()=>{
   for(let i=3;i<im.data.length;i+=4)if(im.data[i]>=224)im.data[i]=255;
   g.putImageData(im,0,0);opaque.set(sprite,cv);return cv;
  }
- return Object.freeze({has,register,sprite,action,dashCastPose,attackStage,castHand,deathPose,opaqueCore,cacheSize:()=>cache.size});
+ return Object.freeze({has,register,registerDashBat,dashBat,sprite,action,dashCastPose,attackStage,castHand,deathPose,opaqueCore,cacheSize:()=>cache.size});
 })();
