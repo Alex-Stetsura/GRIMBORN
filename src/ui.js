@@ -43,7 +43,7 @@ const MainHeroInfo=[
  ["⛨","Проклятый клинок","Щит · широкие взмахи"],
  ["☽","Проклятие","Магический взрыв по области"],
  ["✧","Разлом души","Два осколка · эхо повторяет атаку"],
- ["◇","Когти и паутина","Паучий гибрид · когти и круговой залп паутины"],
+ ["◇","Когти и паутина","4 формы · когти, плевок и паутина"],
  ["◎","Крик-эхо","Круговая звуковая атака · ближний бой"]
 ];
 let openingEntered=false;
@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.45</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.46</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.45</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.46</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -155,7 +155,7 @@ function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();r
 function heroSelect(){
  window.NocturnePrewarm?.menu(hero,map);
  state="heroes";
- const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","Паучий гибрид · когти и круговой залп паутины","Человеческий герой · круговой крик-эхо"];
+ const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","4 формы · когти, плевок и паутина","Человеческий герой · круговой крик-эхо"];
  const names=new Set(heroes.map(v=>v[0]));
  let cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
  // Placeholder IDs must begin after the actual hero list. Never render an
@@ -163,7 +163,7 @@ function heroSelect(){
  lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
  const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
 
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(hero===7?'<button class="full" style="color:#ffdc91" onclick="malkarGallery()">МАЛЬКАР · ИСТОРИЯ И АРТЫ</button><p>Рывок оставит эхо на 1,65 с. Нажмите ещё раз, чтобы вернуться и рассечь врагов по пути.</p>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(hero===8?Archanit.description():'')+(hero===7?'<button class="full" style="color:#ffdc91" onclick="malkarGallery()">МАЛЬКАР · ИСТОРИЯ И АРТЫ</button><p>Рывок оставит эхо на 1,65 с. Нажмите ещё раз, чтобы вернуться и рассечь врагов по пути.</p>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[

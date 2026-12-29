@@ -384,19 +384,46 @@ registerWeapon("funeralLantern",{
   p.funeralLanternCD=Math.max(3.2,5-r*.24);
  }
 });
-// Leinad's second native attack: one radial burst from the rear abdomen.
+// Independent aimed silk shot. Later mutations add seven radial strands.
 // No upgrade slot or extra RNG; each enemy can be struck once per burst.
 const LEINAD_WEB=Object.freeze({cooldown:2.5,radius:160,trigger:164,speed:210,count:8,slow:.75,slowSeconds:1.10});
+function arachnidSpit(dt){
+ p.spitCD=Math.max(0,(p.spitCD||0)-dt);
+ if(p.spitCD>0)return;
+ const reach=basicAttackReach(),limit=185+Math.min(35,Math.max(0,p.range-98));
+ let target=null,nearest=limit;
+ for(const e of enemies){
+  if(e.dead||ghostPhased(e)||e.immortalBy&&!e.immortalBy.dead)continue;
+  const d=dist(e,p);
+  if(d<=reach||d>nearest||LocationGeometry.projectileBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,1))continue;
+  target=e;nearest=d;
+ }
+ if(!target)return;
+ const a=aimAngle(target),speed=p.projectileSpeed*1.25,form=Archanit.stage(p);
+ addShot({x:p.x,y:p.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:limit/speed,damage:p.damage*(.91+.045*form),pierce:1,hitTargets:[],kind:"spiderSpit",castKind:"poison",analyticsKind:"spiderSpit",basicReach:{x:p.x,y:p.y,r2:limit*limit}});
+ p.spitCD=Math.max(.56,p.rate*2.15);
+}
 function shootLeinadWeb(){
+ if(!Archanit.allowWeb(p))return false;
  if(hero!==8||state!=="play"||(p.leinadWebCD||0)>0)return false;
- const target=enemies.find(e=>!e.dead&&!ghostPhased(e)&&!(e.immortalBy&&!e.immortalBy.dead)&&dist(p,e)<=LEINAD_WEB.trigger&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0));
+ const origin={x:p.x,y:p.y},webHits=new Set();
+ const radius=LEINAD_WEB.radius;
+ // Prefer a second enemy outside claw reach, even when surrounded.
+ let target=Archanit.webTarget(p,origin,radius),near=null,far=null;
+ if(!target){
+  let n=Infinity,f=Infinity;const reach=basicAttackReach();
+  for(const e of enemies){
+   if(e.dead||ghostPhased(e)||(e.immortalBy&&!e.immortalBy.dead))continue;
+   const d=dist(origin,e);if(d>radius||LocationGeometry.firstBlock(map,origin.x,origin.y,e.x-origin.x,e.y-origin.y,0))continue;
+   if(d>reach&&d<f){far=e;f=d;}else if(d<=reach&&d<n){near=e;n=d;}
+  }
+  target=far||near;
+ }
  if(!target)return false;
- const heading=Math.atan2(p.dy??0,p.dx??1),dx=-Math.cos(heading)*12,dy=-Math.sin(heading)*12;
- const obstacle=LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,1),f=obstacle?Math.max(0,obstacle.t-.002):1;
- const origin={x:p.x+dx*f,y:p.y+dy*f},webHits=new Set();
+ const heading=aimAngle(target,origin);
  for(let i=0;i<LEINAD_WEB.count;i++){
   const a=heading+i*Math.PI*2/LEINAD_WEB.count;
-  addShot({x:origin.x,y:origin.y,originX:origin.x,originY:origin.y,vx:Math.cos(a)*LEINAD_WEB.speed,vy:Math.sin(a)*LEINAD_WEB.speed,life:LEINAD_WEB.radius/LEINAD_WEB.speed,damage:p.damage*.38,pierce:1,hitTargets:[],webHits,webIndex:i,kind:"leinadWeb",castKind:"leinadWeb",evolution:false});
+  addShot({x:origin.x,y:origin.y,originX:origin.x,originY:origin.y,vx:Math.cos(a)*LEINAD_WEB.speed,vy:Math.sin(a)*LEINAD_WEB.speed,life:LEINAD_WEB.radius/LEINAD_WEB.speed,damage:p.damage*.48,pierce:1,hitTargets:[],webHits,webIndex:i,kind:"leinadWeb",castKind:"leinadWeb",evolution:false});
  }
  p.leinadWebCD=HeroBuilds.webCooldown(LEINAD_WEB.cooldown);
  castCue("leinadWeb",target,false,{baseKind:"leinadWeb",origin,angle:heading,radius:LEINAD_WEB.radius,evolution:false});return true;
@@ -405,17 +432,17 @@ function updateWeapons(dt){
 DragonCompanion.update(dt);
 
 p.cool-=dt;
-if(hero===8){p.leinadWebCD=Math.max(0,(p.leinadWebCD||0)-dt);shootLeinadWeb();}
+if(hero===8){arachnidSpit(dt);p.leinadWebCD=Math.max(0,(p.leinadWebCD||0)-dt);shootLeinadWeb();}
 p.fireCD-=dt;
 p.boltCD-=dt;
 // Cooldowns for active weapon definitions, in original order.
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
+const basicTarget=hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
-p.cool=p.rate;
+p.cool=p.rate*(hero===8?Archanit.rate(p):1);
 }
 
 if(target?.dead)target=autoTarget();

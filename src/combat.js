@@ -198,7 +198,7 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  for(const {e,t} of targets){
   if(e.dead||ghostPhased(e))continue;
   b.x=x+dx*t;b.y=y+dy*t;hit(e,b.damage,b.kind,b);
-  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":b.kind==="fire"?"#ff8b41":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":"#96caff");
+  particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":b.kind==="fire"?"#ff8b41":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":"#96caff");
   weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);if(b.kind==="fire")fireSplash(b,e);if(b.kind==="ice"||b.kind==="poison")icePoisonImpact(b,e);b.hitTargets.push(e);b.pierce--;
   if(b.pierce<=0){b.life=0;return;}
  }
@@ -212,7 +212,7 @@ const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,
 if(b.life<=0)continue;
 // Direct magical bolts, curses, spectral bats, fireballs, ice, poison and dragon bolts use a swept hit path.
 // Their inherited terrain traversal, radius, speed, damage and pierce stay unchanged.
-const physical=b.kind==="arrow"||b.kind==="spear";
+const physical=b.kind==="arrow"||b.kind==="spear"||b.kind==="spiderSpit";
 if(physical||b.kind==="magic"||b.kind==="ashasArc"||b.kind==="bat"||b.kind==="hex"||b.kind==="fire"||b.kind==="ice"||b.kind==="poison"||b.kind==="dragon"){
  if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
  advancePlayerDirectShot(b,dt,grid,physical);continue;
@@ -234,7 +234,7 @@ if(b.kind==="leinadWeb"){
  hit(e,b.damage*(e.big?.18/.38:1),"leinadWeb",b);
  if(!e.dead&&!e.big&&e.hp<before)e.webSlowUntil=Math.max(e.webSlowUntil||0,time+LEINAD_WEB.slowSeconds);
 }else hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
-particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":b.kind==="poison"?"#82b84e":b.fire?"#ff8b41":"#96caff");
+particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":b.fire?"#ff8b41":"#96caff");
 weaponDefinitions.get(b.kind)?.onHit?.(b,e);
 b.hitTargets.push(e);
 b.pierce--;

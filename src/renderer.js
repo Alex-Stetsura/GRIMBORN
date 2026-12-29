@@ -510,6 +510,7 @@ const WeaponVisuals=(()=>{
    c.save();c.globalAlpha=fade;
    if(window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
    if(e.kind==="leinadWeb"&&e.stage==="cast"){
+    if(hero===8&&!Archanit.allowWeb(p)){c.restore();continue;}
     // Spawn silk from the exact rear abdomen coordinates sent by combat.
     // The mesh expands only as far as the real projectiles have travelled;
     // light bridging threads are decorative, not a solid damage disk.
@@ -874,6 +875,11 @@ function drawWeaponProjectile(b){
  const x=X(b.x),y=Y(b.y)-12;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
  if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
+ if(kind==="spiderSpit"){
+  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
+  c.fillStyle="#659742";c.beginPath();c.moveTo(-12,0);c.lineTo(1,-3);c.lineTo(1,3);c.fill();
+  c.fillStyle="#c9fc65";c.beginPath();c.arc(0,0,3.4,0,Math.PI*2);c.fill();c.fillStyle="#faffcb";c.fillRect(0,-2,2,2);c.restore();return;
+ }
  if(kind==="leinadWeb"){
   // A real projectile trails a thin filament from its exact immutable
   // spinneret origin, while a compact moving knot makes the hit readable.
@@ -1101,6 +1107,7 @@ lights.length=0;
 glow(W/2,H/2-10,95,"#ffdda5");
 world();
 VisualPolish.ground();
+ArchanitArt.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 if(typeof CaveSupports!=="undefined")CaveSupports.draw();
@@ -1240,7 +1247,7 @@ if(p.dragon&&typeof DragonCompanion!=="undefined"){
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();
-Malkar.draw();
+Malkar.draw();ArchanitArt.actors();
 
 if(p.inv>0)c.globalAlpha=.6;
 
