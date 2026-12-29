@@ -885,6 +885,7 @@ const soundtrack = (() => {
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
+ GameEvents.on("guardian:retainerDeath",e=>mobCue(e,"death"));
  GameEvents.on("enemy:heal",v=>{confirmedHeal(v);regionalSupport(v,"heal");});
  for(const event of ["buff","shield","debuff","support"])GameEvents.on("enemy:"+event,v=>regionalSupport(v,event));
  for(const event of ["spawn","phase","warn","attack"])GameEvents.on("boss:"+event,e=>bossCue(e,event));

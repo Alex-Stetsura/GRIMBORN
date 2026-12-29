@@ -474,14 +474,16 @@ function drawEnemyAttacks(){
  }
 }
 
-GameEvents.on("enemy:death",enemy=>{
+function recordEnemyDeath(enemy){
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
  capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;
-});
+}
+GameEvents.on("enemy:death",recordEnemyDeath);
+GameEvents.on("guardian:retainerDeath",recordEnemyDeath);
 function updateMovement(){
  const mx=p.x-lastPlayerX,my=p.y-lastPlayerY;
  moving=state==="play"&&Math.abs(mx)+Math.abs(my)>.015;

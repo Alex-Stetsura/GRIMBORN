@@ -49,6 +49,17 @@ function bossZoneSurface(col,alpha,progress,impact,active,fade){
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(kind==="guardianNecropolisRitual"&&e.royalTombs){
+  const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
+  for(const tomb of e.royalTombs){
+   c.save();c.globalAlpha=.7+.3*(1-open);const x=X(tomb.x),y=Y(tomb.y);
+   c.beginPath();c.ellipse(x,y,29,21,0,0,Math.PI*2);c.fillStyle="#3c372b";c.fill();
+   c.strokeStyle="#e9c57b";c.lineWidth=2;c.setLineDash([5,4]);c.stroke();c.setLineDash([]);
+   LocationVisuals.draw({kind:"sarcophagus",map:6,variant:tomb.type-33,x:tomb.x-21-open*18,y:tomb.y-14,w:42,h:28,solid:false});
+   c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f0dcc1";c.fillText("САРКОФАГ",x,y+27);c.restore();
+  }
+  return;
+ }
  if(!zones.length)return;
  const elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";

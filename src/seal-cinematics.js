@@ -92,8 +92,8 @@ const GuardianCinematic=(()=>{
  function captureGuardian(e){
   if(!e)return null;
   const late=typeof NightVisuals!=="undefined"&&NightVisuals.guardianTypes[e.guardianId];
-  // Final Swamp Patriarch, Ash Marshal and Archbishop use their exact live raster in the collapse.
-  if(late&&e.guardianId!=="swamp"&&e.guardianId!=="fortress"&&e.guardianId!=="cathedral")return NightVisuals.sprite(late,0,0,0,e.phase||3);
+  // Final Swamp Patriarch, Ash Marshal, Archbishop and King of Sarcophagi use their exact live raster in the collapse.
+  if(late&&e.guardianId!=="swamp"&&e.guardianId!=="fortress"&&e.guardianId!=="cathedral"&&e.guardianId!=="necropolis")return NightVisuals.sprite(late,0,0,0,e.phase||3);
   const out=document.createElement("canvas");out.width=out.height=144;const g=out.getContext("2d");
   // Early guardians use vector/pixel model functions locked to the original
   // game context. Capture that exact model once without mutating actor state.

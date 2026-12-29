@@ -210,6 +210,7 @@ rebuildMeleeGrid();
 for(let e of enemies){
 if(p.hp<=0)return;
 if(e.dead)continue;
+if(e.royalRetainer&&time>=e.royalUntil){retireEnemy(e);continue;}
 
 let n=dist(e,p)||.01;
 let size=e.big?24:e.type===8?15:e.type===6?12:10;
