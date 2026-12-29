@@ -1,9 +1,10 @@
 const A=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto"),{createCanvas}=require("@napi-rs/canvas");
 const root=path.resolve(__dirname,".."),baseline=process.argv[2]&&path.resolve(process.argv[2]),raw=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
-const html=fs.readFileSync(path.join(root,"index.html"),"utf8"),tags=new Map([...html.matchAll(/<script type="application\/grimborn-guardian" data-region-id="(\d+)" src="([^"]+)"><\/script>/g)].map(m=>[+m[1],m[2]])),queue=[];
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8"),tags=new Map([...html.matchAll(/<script type="application\/grimborn-guardian" data-region-id="(\d+)" src="([^"]+)"><\/script>/g)].map(m=>[+m[1],m[2]])),forestParts=[...html.matchAll(/<script type="application\/grimborn-guardian" data-region-id="0" data-region-part="(\d+)" src="([^"]+)"><\/script>/g)].map(m=>({part:m[1],src:m[2]})),queue=[];
+A.deepEqual(forestParts.map(p=>p.part),["0","1","2"]);
 A.deepEqual([...tags.keys()],[1,2,3,4,5,6,7]);
-let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():t==='script'?{attrs:{},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]??null},remove(){}}:el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-region-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:()=>[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion")||match[1].includes("application/grimborn-guardian"))continue;');
-const a=new Function("require","__dirname","canvas","tags","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,queue)(root,[390,844]),r=a.run;
+let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():t==='script'?{attrs:{},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]??null},remove(){}}:el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-region-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:s=>s.includes('data-region-id="0"')?forestParts.map(p=>({getAttribute:k=>k==='src'?p.src:k==='data-region-part'?p.part:null})):[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion")||match[1].includes("application/grimborn-guardian"))continue;');
+const a=new Function("require","__dirname","canvas","tags","forestParts","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,forestParts,queue)(root,[390,844]),r=a.run;
 const id=s=>Number(s.getAttribute("data-region-id")),isRegistration=s=>s.src.includes("guardian-region-register.js"),flush=()=>new Promise(setImmediate);
 async function complete(id0,ok=true,registrationOk=true){
  const i=queue.findIndex(s=>id(s)===id0);A(i>=0,"expected queued "+id0);const s=queue.splice(i,1)[0];
@@ -18,9 +19,15 @@ const allReady=()=>JSON.parse(r('JSON.stringify(Array.from({length:8},(_,i)=>Bos
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const pixels=cv=>sha(cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data);
 (async()=>{
- A.deepEqual(allReady(),[true,false,false,false,false,false,false,false]);A.equal(queue.length,0);
- A.equal(r('BossArtV2.sprite("village")'),null);A.equal(r('BossArtV2.sprite("12")'),null);A.equal(r('BossArtV2.cacheSize()'),0);
- r('enterOpening();main();start()');A.equal(r('state'),'play');A.equal(queue.length,0);
+ A.deepEqual(allReady(),Array(8).fill(false));A.equal(queue.length,0);
+ A.equal(r('BossArtV2.sprite("forest")'),null);A.equal(r('BossArtV2.sprite("village")'),null);A.equal(r('BossArtV2.sprite("12")'),null);A.equal(r('BossArtV2.cacheSize()'),0);
+ // No Forest network at title. Entering the menu preloads the actual selected
+ // Forest. A failed second chunk resumes only that chunk; a failed registrar
+ // does not re-execute any const/push source. Partial art never permits a run.
+ const part=()=>{A.equal(queue.length,1);const s=queue[0];return s.src.includes("guardian-region-register")?"register":forestParts.find(p=>p.src===s.src)?.part;};
+ async function forestNext(ok=true){const s=queue.shift();A.equal(id(s),0);if(isRegistration(s)){await register(s,ok);return;}if(ok){r(fs.readFileSync(path.join(root,s.src.split("?")[0]),"utf8"));s.onload();}else s.onerror();await flush();await flush();}
+ r('enterOpening()');A.equal(part(),"0");A.match(a.get("panel").innerHTML,/Загрузка модели хранителя/);A.equal(r('startStoryRun()'),false);r('selectCampaignMap(0)');A.equal(part(),"0");await forestNext();A.equal(part(),"1");A.equal(r('BossArtV2.sprite("forest")'),null);await forestNext(false);A(!r('BossArtV2.readyRegion(0)'));A.match(a.get("panel").innerHTML,/ПОВТОРИТЬ/);r('selectCampaignMap(0)');A.equal(part(),"1");await forestNext();A.equal(part(),"2");await forestNext();A.equal(part(),"register");A.equal(r('start()'),false);await forestNext(false);A.match(a.get("panel").innerHTML,/ПОВТОРИТЬ/);r('selectCampaignMap(0)');A.equal(part(),"register");await forestNext();A(r('BossArtV2.readyRegion(0)'));A(!r('CampaignMapLoad.active()'));A.equal(r('BossArtV2.sprite("forest").width'),224);
+ r('main();start()');A.equal(r('state'),'play');A.equal(queue.length,0);
  r('main();save.campaign.unlocked.fill(true);save.campaign.unlocked[7]=false;main();selectCampaignMap(1)');A.deepEqual(queued(),[1]);A.equal(r('map'),0);A.match(a.get("panel").innerHTML,/Загрузка модели хранителя: Пещера/);A.equal(r('startStoryRun()'),false);
  r('selectCampaignMap(1)');A.deepEqual(queued(),[1]); // duplicate pending request
  r('selectCampaignMap(2)');A.deepEqual(queued(),[1,2]);A.equal(r('map'),0);
@@ -56,7 +63,7 @@ const pixels=cv=>sha(cv.getContext("2d").getImageData(0,0,cv.width,cv.height).da
  let prior=null;
  if(baseline){
   const c=vm.createContext({atob,Uint8ClampedArray,document:{createElement:()=>createCanvas(112,112)},c:createCanvas(450,450).getContext("2d"),anim:0,p:{x:0,y:0},Math});
-  const old=JSON.parse(fs.readFileSync(path.join(baseline,"src/boss-raster-manifest.json"),"utf8"));A.deepEqual(manifest,old);
+  const old=JSON.parse(fs.readFileSync(path.join(baseline,"src/boss-raster-manifest.json"),"utf8"));A.deepEqual(manifest.assets.filter(a=>a.name!=="ancientForestGuardianRaster"),old.assets.filter(a=>a.name!=="ancientForestGuardianRaster"));
   for(const asset of old.assets)for(const f of asset.files)vm.runInContext(fs.readFileSync(path.join(baseline,"src",f.path),"utf8"),c);
   vm.runInContext(fs.readFileSync(path.join(baseline,"src/boss-art-v2.js"),"utf8"),c);prior=vm.runInContext("BossArtV2",c);
  }
@@ -69,12 +76,16 @@ const pixels=cv=>sha(cv.getContext("2d").getImageData(0,0,cv.width,cv.height).da
  A.equal(count,864);A(B.cacheSize()<=B.MAX_CACHE);
  // Corrupt registered declaration: fail closed with explicit reload, not
  // a second attempt to redeclare a const or an inherited procedural body.
- const bad=new Function("require","__dirname","canvas","tags","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,queue)(root,[390,844]),br=bad.run;
- br("enterOpening();main();save.campaign.unlocked[1]=true;main();selectCampaignMap(1)");
+ const bad=new Function("require","__dirname","canvas","tags","forestParts","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,forestParts,queue)(root,[390,844]),br=bad.run;
+ br("main();save.campaign.unlocked[1]=true;main();selectCampaignMap(1)");
  A.deepEqual(queued(),[1]);const chunk=queue.shift();br("const ancientCaveGuardianRaster=[];");chunk.onload();await flush();await flush();
  A.equal(queue.length,1);const registrar=queue.shift();A(isRegistration(registrar));br('document.currentScript={getAttribute:k=>k==="data-region-id"?"1":null}');br(fs.readFileSync(path.join(root,registrar.src.split("?")[0]),"utf8"));registrar.onload();await flush();await flush();
  A(br("BossArtV2.brokenRegion(1)"));A(!br("BossArtV2.readyRegion(1)"));A.equal(br('BossArtV2.sprite("cave")'),null);A.equal(br("map"),0);A.equal(br("startStoryRun()"),false);
  A.match(bad.get("panel").innerHTML,/location.reload\(\)/);br("selectCampaignMap(1)");await flush();await flush();A.equal(queue.length,0);
 
- console.log(JSON.stringify({parserInert:true,readyOnlySelected:true,staleCancellation:true,errorRetry:true,trialRetryExpedition:true,purchaseOnce:true,villageArm:true,exactFrames:count,pixelDigest:digest.digest("hex"),exactBaseline:!!baseline,cache:B.cacheSize()},null,2));
+ // Genuine selected-land cancellation during the three Forest chunks.
+ const cancelApp=new Function("require","__dirname","canvas","tags","forestParts","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,forestParts,queue)(root,[390,844]),cr=cancelApp.run;
+ async function finishQueued(region){const j=queue.findIndex(s=>id(s)===region);A(j>=0);const s=queue.splice(j,1)[0];if(isRegistration(s)){cr('document.currentScript={getAttribute:k=>k==="data-region-id"?'+JSON.stringify(String(region))+':null}');cr(fs.readFileSync(path.join(root,s.src.split("?")[0]),"utf8"));cr('delete document.currentScript');}else cr(fs.readFileSync(path.join(root,s.src.split("?")[0]),"utf8"));s.onload();await flush();await flush();}
+ cr('enterOpening();save.campaign.unlocked[1]=true;selectCampaignMap(1)');A.deepEqual(queued(),[0,1]);await finishQueued(1);await finishQueued(1);A.equal(cr('map'),1);for(let n=0;n<4;n++)await finishQueued(0);A.equal(cr('map'),1);A(cr('BossArtV2.readyRegion(0)'));A(!cr('CampaignMapLoad.active()'));A.equal(queue.length,0);
+ console.log(JSON.stringify({parserInert:true,forestInitialBytesDeferred:true,forestChunk2Retry:true,forestRegistrationOnlyRetry:true,forestSelectionCancelled:true,readyOnlySelected:true,staleCancellation:true,errorRetry:true,trialRetryExpedition:true,purchaseOnce:true,villageArm:true,exactFrames:count,pixelDigest:digest.digest("hex"),exactBaseline:!!baseline,cache:B.cacheSize()},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

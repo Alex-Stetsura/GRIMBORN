@@ -12,7 +12,7 @@ if(args[0]==='--join'){
 if(args.length&&!(args.length===2&&args[0]==='--source'))throw Error('Usage: split-boss-art.cjs [--source <monolithic.js>]');
 const input=args.length?path.resolve(args[1]):file,raw=fs.readFileSync(input,'utf8');
 const declaration=/^([ \t]*)const\s+([A-Za-z_$][\w$]*Raster)\s*=\s*(\[\[.*\]\]);[ \t]*$/gm;
-const assets=[],outputs=new Map();
+const assets=[],outputs=new Map();let forestHD=false;
 const core=raw.replace(declaration,(_,indent,name,body)=>{
  if(assets.some(a=>a.name===name))throw Error('Duplicate boss raster declaration: '+name);
  const frames=JSON.parse(body);
@@ -32,7 +32,7 @@ const core=raw.replace(declaration,(_,indent,name,body)=>{
   if(chunk.length&&bytes+length+name.length+32>MAX)save();
   chunk.push(json);bytes+=length;
  }
- save();assets.push({name,frames:frames.length,sha256:sha(JSON.stringify(frames)),files});
+ save();if(name==="ancientForestGuardianRaster"&&frames.length===96&&frames.every(q=>q[0]==="R0JGT1JFU1QyMjR2MQ==")){if(files.length!==3)throw Error("Forest HD must have exactly three ordered chunks");forestHD=true;}assets.push({name,frames:frames.length,sha256:sha(JSON.stringify(frames)),files});
  return indent+'// boss-raster:'+name;
 });
 if(!assets.length){
@@ -41,12 +41,12 @@ if(!assets.length){
 }
 if(/^[ \t]*const\s+[A-Za-z_$][\w$]*Raster\s*=\s*\[\[/m.test(core))throw Error('Unparsed boss raster declaration');
 let index=fs.readFileSync(indexFile,'utf8');
-// Single-chunk final packs may be deferred. If a future art import grows
-// into multiple chunks it remains eager, preserving ordered declarations.
+// Forest HD has an explicit, ordered three-chunk loader. Other final packs
+// stay single-chunk deferred; future multi-chunk non-Forest packs remain eager.
 const regions={ancientCaveGuardianRaster:1,ancientVillageGuardianRaster:2,ancientSwampGuardianRaster:3,ancientFortressGuardianRaster:4,ancientCathedralGuardianRaster:5,ancientNecropolisGuardianRaster:6,ancientAbyssGuardianRaster:7};
 const deferredSupported=core.includes("function ensureRegion(")&&core.includes("registerRegion");
-const tags=assets.flatMap(a=>a.files.map(entry=>'<script '+(deferredSupported&&a.files.length===1&&regions[a.name]?'type="application/grimborn-guardian" data-region-id="'+regions[a.name]+'" ':'')+'src="src/'+entry.path+'?v='+entry.sha256.slice(0,16)+'"></script>')).join('\n');
-index=index.replace(/^[ \t]*<script (?:type="application\/grimborn-guardian" data-region-id="\d+" )?src="src\/boss-raster\/[^"]+"><\/script>\r?\n/gm,'');
+const tags=assets.flatMap(a=>a.files.map((entry,i)=>'<script '+(deferredSupported&&forestHD&&a.name==="ancientForestGuardianRaster"?'type="application/grimborn-guardian" data-region-id="0" data-region-part="'+i+'" ':deferredSupported&&a.files.length===1&&regions[a.name]?'type="application/grimborn-guardian" data-region-id="'+regions[a.name]+'" ':'')+'src="src/'+entry.path+'?v='+entry.sha256.slice(0,16)+'"></script>')).join('\n');
+index=index.replace(/^[ \t]*<script (?:type="application\/grimborn-guardian" data-region-id="\d+" (?:data-region-part="\d+" )?)?src="src\/boss-raster\/[^"]+"><\/script>\r?\n/gm,'');
 const target=/<script src="src\/boss-art-v2\.js(?:\?[^"]*)?"><\/script>/;
 if(!target.test(index))throw Error('Missing BossArtV2 entry');
 index=index.replace(target,tag=>tags+'\n'+tag.replace(/\?[^"]*/, '?v='+sha(core).slice(0,16)).replace('boss-art-v2.js"','boss-art-v2.js?v='+sha(core).slice(0,16)+'"'));

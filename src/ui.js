@@ -55,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.74</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.75</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -64,7 +64,7 @@ function playOpeningMusic(){
  soundtrack.startMenu?.();soundtrack.unlock?.();
 }
 addEventListener("keydown",event=>{if(state==="lobby"&&!event.target?.classList?.contains("opening-music")&&["Enter","Space"].includes(event.code)&&!event.repeat){event.preventDefault();soundtrack.menuCue?.(true);enterOpening();}});
-function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();}
+function enterOpening(){if(state!=="lobby")return;openingEntered=true;main();if(map===0&&!CampaignMapLoad.ready(0))CampaignMapLoad.choose(0);}
 // Derived from live balance data, not duplicated magic numbers. Only high
 // tiers show restrictions; permanent ranks remain independently effective.
 function difficultyDebuffs(tier){
@@ -119,7 +119,8 @@ const CampaignMapLoad=(()=>{
   const cancelButton='<button class="full" onclick="main()">ОТМЕНА</button>';
   if(pending!==null)return '<div class="gold" role="status">Загрузка модели хранителя: '+CampaignProgress.maps[pending].name+'…'+cancelButton+'</div>';
   if(failed!==null){
-   const reload=!art()?.ensureRegion||failed===0||art().brokenRegion(failed);
+   const forestMissing=failed===0&&(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="0"]')||[]).length!==3;
+   const reload=!art()?.ensureRegion||forestMissing||art().brokenRegion(failed);
    return '<div class="gold" role="status">Не удалось загрузить модель хранителя: '+CampaignProgress.maps[failed].name+'. <button class="full" onclick="'+(reload?'location.reload()':'selectCampaignMap('+failed+')')+'">'+(reload?'ПЕРЕЗАГРУЗИТЬ':'ПОВТОРИТЬ')+'</button>'+cancelButton+'</div>';
   }
   return "";
@@ -180,7 +181,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.74</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.75</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
