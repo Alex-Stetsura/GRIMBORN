@@ -324,9 +324,13 @@ const GuardianCinematic=(()=>{
   const visual=typeof BossArtV2!=="undefined"?BossArtV2.deathSnapshot?.(e):null;
   const exact=visual?BossArtV2.spriteForSnapshot?.(visual):null;
   if(exact){
-   const out=document.createElement("canvas");out.width=out.height=144;const g=out.getContext("2d"),size=visual.size;
+   // Preserve the same 144 logical capture bounds; a native HD Forest
+   // cell must not be reduced to the old 144 physical-pixel intermediate.
+   const density=e.guardianId==="forest"&&exact.width>BossArtV2.SIZE?2:1;
+   const out=document.createElement("canvas");out.width=out.height=144*density;const g=out.getContext("2d"),size=visual.size;
+   if(density>1)g.scale(density,density);
    const top=(e.guardianId==="cathedral"||e.guardianId==="abyss"?132:125)-size*106/BossArtV2.SIZE-visual.bob;
-   g.imageSmoothingEnabled=false;g.drawImage(exact,Math.round(72-size*.5),Math.max(0,Math.min(144-size,Math.round(top))),size,size);
+   g.imageSmoothingEnabled=density>1;g.drawImage(exact,Math.round(72-size*.5),Math.max(0,Math.min(144-size,Math.round(top))),size,size);
    return out;
   }
   const late=typeof NightVisuals!=="undefined"&&NightVisuals.guardianTypes[e.guardianId];

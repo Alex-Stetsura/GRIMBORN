@@ -1,9 +1,11 @@
-// Dark Relics | Visual-only 112 px boss atlas. No game state, RNG or hitbox writes.
+// Dark Relics | Visual-only boss atlases; 112 canonical logical source units. No game state, RNG or hitbox writes.
 // Direction 0/down, 1/right, 2/up, 3/left. Assets are lazily rendered once per
 // pose into a bounded LRU; the live scene draws one image + one ground shadow.
 const BossArtV2=(()=>{
  "use strict";
  const SIZE=112,CAP=220,cache=new Map(),poses=new WeakMap(),renderedPoses=new WeakMap(),INK="#17151d";
+ // A distinct source format, not a rescale of the legacy art. Forest only.
+ const FOREST_HD_SIZE=224,FOREST_HD_CAP=24,FOREST_HD_TAG="R0JGT1JFU1QyMjR2MQ==",forestHighCache=new Map();
  // name, morphology, cloth/skin, steel/bone, edge/light, emission, weapon, heraldry
  const specs={
   0:["Костяной маршал","bone","#4c4040","#a69a7f","#e4d7b6","#edb86a","halberd","bonecrown"],
@@ -64,6 +66,7 @@ const BossArtV2=(()=>{
  // Every pack is still the exact authored lexical array. Village includes
  // intact/capped bodies and its separate hand (288 poses) in one group.
  const regionKeys=Object.freeze(["forest","cave","village","swamp","fortress","cathedral","necropolis","abyss"]),regionPending=new Map(),regionAssets=new Map(),regionFetched=new Set(),regionBroken=new Set();
+ let forestFetchedParts=0;
  function eagerRegionData(id){
   // At module parse time only: classic script declarations that already
   // exist are captured here. A later script must explicitly register.
@@ -81,8 +84,15 @@ const BossArtV2=(()=>{
  function registerRegion(id,data){
   if(!Number.isInteger(id)||id<0||id>=regionKeys.length)return false;
   if(regionAssets.has(id))return regionAssets.get(id)===data;
-  if(data===undefined){regionFetched.delete(id);return false;} // source failed to declare: safe to retry it
+  if(data===undefined){
+   // An already executed Forest const must never be attempted again if
+   // registration is inconsistent; force a clean reload, not fallback art.
+   if(id===0&&forestFetchedParts>0){regionBroken.add(id);return false;}
+   regionFetched.delete(id);return false;
+  } // other source failed to declare: safe to retry it
   if(!Array.isArray(data)||data.length!==(id===2?288:96)||!data.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==="string"))){regionBroken.add(id);return false;}
+  const tagged=data.some(q=>q[0]===FOREST_HD_TAG);
+  if((id===0&&forestFetchedParts>0&&!tagged)||tagged&&(id!==0||!data.every(q=>q[0]===FOREST_HD_TAG&&q[1].length>0))){regionBroken.add(id);return false;}
   regionAssets.set(id,data);regionBroken.delete(id);return true;
  }
  const regionData=id=>regionAssets.get(id),readyRegion=id=>regionAssets.has(id),brokenRegion=id=>regionBroken.has(id);
@@ -96,17 +106,27 @@ const BossArtV2=(()=>{
  }
  function ensureRegion(id){
   if(readyRegion(id))return Promise.resolve(true);
-  if(!Number.isInteger(id)||id<1||id>=regionKeys.length||brokenRegion(id))return Promise.reject(Error("Guardian region unavailable: "+id));
+  if(!Number.isInteger(id)||id<0||id>=regionKeys.length||brokenRegion(id))return Promise.reject(Error("Guardian region unavailable: "+id));
   if(regionPending.has(id))return regionPending.get(id);
   const task=(async()=>{
    if(!regionFetched.has(id)){
-    const source=document.querySelector?.('script[type="application/grimborn-guardian"][data-region-id="'+id+'"]');
-    await scriptRegion(source?.getAttribute("src"),id);regionFetched.add(id);
+    if(id===0){
+     // Forest HD is exactly three ordered classic-script chunks. A failed
+     // fetch resumes the first missing part; successful const/append scripts
+     // are never executed twice. No region is ready until registration.
+     const parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="0"]')||[]);
+     if(parts.length!==3||parts.some((part,i)=>part.getAttribute("data-region-part")!==String(i)||!part.getAttribute("src")))throw Error("Incomplete Forest art manifest");
+     while(forestFetchedParts<parts.length){await scriptRegion(parts[forestFetchedParts].getAttribute("src"),id);forestFetchedParts++;}
+     regionFetched.add(id);
+    }else{
+     const source=document.querySelector?.('script[type="application/grimborn-guardian"][data-region-id="'+id+'"]');
+     await scriptRegion(source?.getAttribute("src"),id);regionFetched.add(id);
+    }
    }
    // The immutable authored const is never re-executed after a successful
    // payload load. A tiny separate script compiled after it binds that
    // exact array, avoiding late lexical-resolution ambiguity.
-   await scriptRegion("src/guardian-region-register.js?v=090solo70",id);
+   await scriptRegion("src/guardian-region-register.js?v=foresthd224",id);
    if(!readyRegion(id))throw Error("Incomplete region art: "+id);
    return true;
   })().finally(()=>regionPending.delete(id));
@@ -137,6 +157,27 @@ const BossArtV2=(()=>{
  // six motion frames plus warning and active equipment gestures.
  // boss-raster:ancientForestGuardianRaster
  const forestGuardianDecoded=new Map();
+ const forestHighReady=()=>regionData(0)?.[0]?.[0]===FOREST_HD_TAG;
+ // Source slots are canonical: six movement, warning, strike. Do not retain
+ // a duplicate ImageData or six copies of the same warning/strike canvas.
+ function forestHighSprite(phase,dir,frame,action){
+  const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
+  if(forestHighCache.has(slot)){const old=forestHighCache.get(slot);forestHighCache.delete(slot);forestHighCache.set(slot,old);return old;}
+  const cv=document.createElement("canvas");cv.width=cv.height=FOREST_HD_SIZE;const g=cv.getContext("2d");
+  if(!g?.createImageData||!g?.putImageData||typeof atob!=="function")throw Error("Forest HD raster decoder unavailable");
+  const im=g.createImageData(FOREST_HD_SIZE,FOREST_HD_SIZE),b=atob(regionData(0)[slot][1]);let n=0,previousEnd=0;
+  if(!b.length)throw Error("Forest HD raster empty");
+  // Little-endian uint16 offset/length followed by exactly length*4 RGBA
+  // bytes. Transparent gaps are zero. 224² fits uint16; no lossy palette.
+  while(n<b.length){
+   if(n+4>b.length)throw Error("Forest HD raster header damaged");
+   const off=b.charCodeAt(n)+256*b.charCodeAt(n+1),len=b.charCodeAt(n+2)+256*b.charCodeAt(n+3);n+=4;
+   if(!len||off<previousEnd||off+len>FOREST_HD_SIZE*FOREST_HD_SIZE||n+len*4>b.length)throw Error("Forest HD raster span damaged");
+   for(let j=0;j<len*4;j++){const v=b.charCodeAt(n++);if((j&3)===3&&!v)throw Error("Forest HD raster transparent span");im.data[off*4+j]=v;}
+   previousEnd=off+len;
+  }
+  g.putImageData(im,0,0);forestHighCache.set(slot,cv);while(forestHighCache.size>FOREST_HD_CAP)forestHighCache.delete(forestHighCache.keys().next().value);return cv;
+ }
  function rasterAncientForestGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
@@ -372,6 +413,7 @@ const BossArtV2=(()=>{
  for(let id=0;id<regionKeys.length;id++)registerRegion(id,eagerRegionData(id));
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
   key=String(key);if(!specs[key])return null;const region=regionForKey(key);if(region>=0&&!readyRegion(region))return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
+  if(key==="forest"&&forestHighReady())return forestHighSprite(phase,dir,frame,action);
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
   if((key==="7"||key==="13")&&rasterRecurringMorbiusStone(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
@@ -669,8 +711,10 @@ const BossArtV2=(()=>{
  const deathHulls=new WeakMap();
  function opaqueHull(cv){
   let b=deathHulls.get(cv);if(b)return b;
-  const g=cv.getContext("2d"),im=g.getImageData?.(0,0,SIZE,SIZE),d=im?.data;let edge=[],y1=0;
-  if(d?.length===SIZE*SIZE*4)for(let y=0;y<SIZE;y++){let l=SIZE,r=0;for(let x=0;x<SIZE;x++)if(d[(y*SIZE+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x+1);}if(r>l){y1=Math.max(y1,y+1);edge.push([l,y],[l,y+1],[r,y],[r,y+1]);}}
+  // Native pixel coordinates are converted to the canonical 112 units.
+  // This preserves the old death/contact plane for both source densities.
+  const w=cv.width||SIZE,h=cv.height||SIZE,nx=SIZE/w,ny=SIZE/h,g=cv.getContext("2d"),im=g.getImageData?.(0,0,w,h),d=im?.data;let edge=[],y1=0;
+  if(d?.length===w*h*4)for(let y=0;y<h;y++){let l=w,r=0;for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x+1);}if(r>l){y1=Math.max(y1,(y+1)*ny);edge.push([l*nx,y*ny],[l*nx,(y+1)*ny],[r*nx,y*ny],[r*nx,(y+1)*ny]);}}
   if(!edge.length){edge=[[0,0],[0,SIZE],[SIZE,0],[SIZE,SIZE]];y1=SIZE;}
   edge.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
   const half=points=>{const out=[];for(const p of points){while(out.length>=2&&cross(out[out.length-2],out[out.length-1],p)<=0)out.pop();out.push(p);}return out;};
@@ -717,5 +761,5 @@ const BossArtV2=(()=>{
   }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP});
 })();

@@ -5,6 +5,7 @@
  const id=Number(document.currentScript?.getAttribute("data-region-id"));
  let data;
  try{switch(id){
+  case 0:data=typeof ancientForestGuardianRaster==="undefined"?undefined:ancientForestGuardianRaster;break;
   case 1:data=typeof ancientCaveGuardianRaster==="undefined"?undefined:ancientCaveGuardianRaster;break;
   case 2:data=typeof ancientVillageGuardianRaster==="undefined"?undefined:ancientVillageGuardianRaster;break;
   case 3:data=typeof ancientSwampGuardianRaster==="undefined"?undefined:ancientSwampGuardianRaster;break;

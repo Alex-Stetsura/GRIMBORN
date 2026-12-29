@@ -16,12 +16,22 @@
     {
       "name": "ancientForestGuardianRaster",
       "frames": 96,
-      "sha256": "ae82f94adbef42c559ff13728cb35e1e367840103a9fa5679c01ef6558e56ed8",
+      "sha256": "113b2f1ab73cf2335e4a5988d3304fa743b95545cd7bf64d767e410026f91d3c",
       "files": [
         {
           "path": "boss-raster/ancientForestGuardianRaster-000.js",
-          "sha256": "5a6fa03d4247d93039e4fb188c59cf833b505fa27e41f5ebd63f5fe6776d0565",
-          "bytes": 1155737
+          "sha256": "6cca0e80bb56d549970a0210378c6b16050cd81d6b61ec611d0bc24fd0cc1d1e",
+          "bytes": 4097541
+        },
+        {
+          "path": "boss-raster/ancientForestGuardianRaster-001.js",
+          "sha256": "f060e4de78e4aaa2e959f79bd6fde6be3508dde95ea2cac7675a835d7e020e18",
+          "bytes": 4102872
+        },
+        {
+          "path": "boss-raster/ancientForestGuardianRaster-002.js",
+          "sha256": "451260c8544293ebb4c5026744f04b57b480d4fc8bb32eb84e22f21a04b0264f",
+          "bytes": 2596792
         }
       ]
     },
