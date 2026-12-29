@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const harness=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
+const {run:r}=new Function('require','__dirname',harness+';return load;')(require,__dirname)(__dirname+'/..');
+r(`function dummy(dx,dy,hp=10000){return {type:0,x:p.x+dx,y:p.y+dy,hp,max:10000,dead:false,big:false,speed:0,damage:0,inv:0,hit:0,attackAnim:0}}; function fresh(h){main();hero=h;map=0;level=0;start();p.crit=0;p.damage=30;p.need=1e9;spawnCD=999;nextBoss=999;enemies=[];p.dx=1;p.dy=0;mx=0;my=0;keys={};}`);
+r('fresh(7);let e=dummy(50,0);enemies=[e];updateWeapons(.04);');
+assert(r('e.hp<10000&&shots.length===0&&p.threadCount===1'));r('shoot(e);let first=e.hp;shoot(e)');assert(r('p.threadCount===3&&first-e.hp>30'));
+r('fresh(7);let startX=p.x;dash();for(let i=0;i<6;i++){time+=.04;updatePlayer(.04)};let dashX=p.x;let e2=dummy(-20,0);enemies=[e2];dash()');
+assert(r('Math.abs(p.x-startX)<1e-8&&dashX>startX+60&&e2.hp<10000&&p.echo===null&&p.dash>0'));console.log('PASS Malkar actual threads, third knot, independent recall damage, one recall and native cooldown.');
+r('fresh(8);let near=dummy(0,50),far=dummy(150,0);enemies=[near,far];updateWeapons(.04)');assert(r('near.hp<10000&&far.hp===10000&&p.archanit.poison.has(near)&&shots.length===0&&p.spitPose&&!p.spitPose.fired'));r('time+=.15;updateWeapons(.15);');assert(r('shots.some(b=>b.kind==="spiderSpit"&&b.basicReach.height===25)'));r('for(let i=0;i<40;i++){time+=.025;updatePlayerShots(.025)}');assert(r('far.hp<10000'));r('time=90;Archanit.update(.04)');assert.equal(r('Archanit.stage(p)'),1);r('time=270;Archanit.update(.04);p.leinadWebCD=0;enemies=[near];shootLeinadWeb()');assert(r('Archanit.stage(p)===2&&shots.some(b=>b.kind==="leinadWeb")'));r('time=600;Archanit.update(.04)');assert.equal(r('Archanit.stage(p)'),3);r('fresh(8)');assert.equal(r('Archanit.stage(p)'),0);console.log('PASS Arachnid actual near claw marks, independent visible ranged spit, all 4 stages, stage-gated web, run reset.');
+for(const id of ['tollBell','glassBow','bloodQuill','starCompass'])for(const evolved of [false,true]){
+  r(`fresh(2);p.cool=999;p.${id}=5;p.${id}CD=0;enemies=[dummy(40,0),dummy(65,0,5000),dummy(75,12,8000)];`);
+  if(evolved){assert(r(`(p[weaponSynergies.${id}.passive]=weaponSynergies.${id}.rank,canEvolveWeapon('${id}')&&evolveRunWeapon('${id}')&&!canEvolveWeapon('${id}'))`));}
+  r('updateWeapons(.04)');assert(r('p.weaponDraw&&Object.keys(p.weaponDraw).length===1&&enemies.every(e=>e.hp===e.max||e.hp===5000||e.hp===8000)'));r(`time+=ArsenalFX.lead.${id}+.001;updateWeapons(.04)`);assert(r(`p.${id}CD>0&&p.weaponBursts.some(b=>b.id==='${id}'&&b.evo===${evolved})&&enemies.some((e,i)=>e.hp<[10000,5000,8000][i])`));console.log('PASS actual windup, hit, cooldown and recorded cast geometry',id,evolved,r('JSON.stringify(enemies.map(e=>e.hp))'));
+}

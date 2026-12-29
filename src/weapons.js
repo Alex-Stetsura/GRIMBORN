@@ -704,11 +704,28 @@ const ArsenalFX=(()=>{
    if(acid){orb(x,y+12,14*out(k),"#749929aa",.36);weaponEllipse(x,y+12,15*out(k),6*out(k),col,1.1);}
    shards(x,y,k,col,acid?15:5,acid);c.restore();return true;
   });
-  const a=pose();if(!a||p.burst>0)return;
-  const h=[25,26,34,15][Archanit.stage(p)],x=W/2+a.dx*((h===15?17:h===34?9:5)+4*a.lean),y=H/2-h+a.dy*(h===15?10:5);
+  const a=pose();if(!a)return;
+  const h=[25,26,34,15][Archanit.stage(p)],offset=h===15?17:h===34?9:5;
+  let x=W/2+a.dx*(offset+4*a.lean),y=H/2-h+a.dy*(h===15?10:5);
+  // The actual shot can fire during a dash. Preserve its visible head cue
+  // without interrupting the dash silhouette or changing attack timing.
+  const dash=p.burst>0?AnimationState.dashVisual:null;
+  if(dash?.kind===8&&dash.active){
+   const dx=dash.direction===1?1:dash.direction===3?-1:0,dy=dash.direction===0?1:dash.direction===2?-1:0;
+   const lx=dx*offset*1.14,ly=(-h+dy*(h===15?10:5))*.88,angle=.06*dash.dx;
+   x=Math.round(W/2+a.dx*a.lean*3)+lx*Math.cos(angle)-ly*Math.sin(angle);
+   y=Math.round(H/2)+lx*Math.sin(angle)+ly*Math.cos(angle);
+  }
   c.save();
   if(!p.spitPose.fired)venom(x,y,1.1+a.age*28);
-  else shards(x,y,(a.age-.14)/.19,"#beff3c",6,true);
+  else{
+   if(dash?.kind===8&&dash.active){
+    const k=sat((a.age-.14)/.19);
+    // Body faces along the dodge; this small release streak follows the actual shot.
+    streak(x,y,Math.atan2(.72*a.dy,a.dx),13*(1-k),"#beff3c",1.7*(1-k));
+   }
+   shards(x,y,(a.age-.14)/.19,"#beff3c",6,true);
+  }
   c.restore();
  }
  return Object.freeze({draw,icon,prepare,launch,impact,spit,pose,quillTargets,lead});

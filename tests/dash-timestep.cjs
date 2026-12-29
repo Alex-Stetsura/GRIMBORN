@@ -10,8 +10,8 @@ function simulate(hero,series,walking){
 }
 const records=[];
 for(let hero=0;hero<10;hero++)for(const walking of [false,true])for(const st of steps){
- const v=simulate(hero,st.series,walking),expected=v.speed*(.17*4+(walking?.08:0));records.push({...v,step:st.label,expected});
- if(process.env.GB_DASH_BASELINE!=="1"){assert(Math.abs(v.dx-expected)<1e-7,JSON.stringify(v));assert(Math.abs(v.dy)<1e-7);assert(Math.abs(v.inv-.07)<1e-7);assert.equal(v.burst,0);assert(Math.abs(v.cd-(v.expectedCooldown-.25))<1e-7);assert.equal(v.start.inv,.32);assert.equal(v.start.burst,.17);}
+ const v=simulate(hero,st.series,walking),expected=v.speed*(v.start.burst*4+(walking?.25-v.start.burst:0));records.push({...v,step:st.label,expected});
+ if(process.env.GB_DASH_BASELINE!=="1"){assert(Math.abs(v.dx-expected)<1e-7,JSON.stringify(v));assert(Math.abs(v.dy)<1e-7);assert(Math.abs(v.inv-.07)<1e-7);assert.equal(v.burst,0);assert(Math.abs(v.cd-(v.expectedCooldown-.25))<1e-7);assert.equal(v.start.inv,.32);assert.equal(v.start.burst,hero===7?.21:.17);}
 }
 if(process.env.GB_DASH_BASELINE==="1"){console.log(JSON.stringify(records));process.exit(0);}
 const collision=r(`(()=>{hero=0;map=0;level=0;start();let o=LocationGeometry.query(0,-900,-900,900,900).find(q=>q.solid&&q.w>=20&&q.h>=20&&q.kind!=="stream"&&!LocationGeometry.blocked(0,q.x-15,q.y+q.h/2,12));if(!o)return null;const x=o.x-15,y=o.y+o.h/2;p.x=x;p.y=y;p.dx=1;p.dy=0;mx=1;my=0;keys={};dash();for(let i=0;i<5;i++){time+=.04;updatePlayer(.04);}return {x:p.x,y:p.y,wall:o.x,blocked:LocationGeometry.blocked(0,p.x,p.y,12)};})()`);

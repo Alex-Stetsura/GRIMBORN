@@ -54,8 +54,8 @@ for(const [w,h,safe] of [[320,568,[20,0,0,0]],[390,844,[0,0,0,0]],[390,844,[47,0
  console.log('PASS',w,h,safe.join('/'),mode,hand,'prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures');
 }
 // Native state.resize() backing writes counted against the actual function body.
-const s=fs.readFileSync(path.join(root,'src/state.js'),'utf8').split('const rnd=')[0],writes={canvas:0,dark:0};function cv(kind){return {getContext(){return {}},set width(v){writes[kind]++},set height(v){writes[kind]++}}}
-const z=vm.createContext({innerWidth:390,innerHeight:844,document:{getElementById:()=>cv('canvas'),createElement:()=>cv('dark')},addEventListener(){},Math});vm.runInContext(s,z);assert.deepEqual(writes,{canvas:2,dark:2});vm.runInContext('resize()',z);assert.deepEqual(writes,{canvas:2,dark:2});z.innerWidth=844;z.innerHeight=390;vm.runInContext('resize()',z);assert.deepEqual(writes,{canvas:4,dark:4});console.log('PASS native resize no backing canvas write on unchanged dimensions; actual orientation rebuild once');
+const s=fs.readFileSync(path.join(root,'src/state.js'),'utf8').split('const rnd=')[0],writes={canvas:0,dark:0};function cv(kind){let w=0,h=0;return {getContext(){return {}},get width(){return w},set width(v){w=v;writes[kind]++},get height(){return h},set height(v){h=v;writes[kind]++}}}
+const z=vm.createContext({innerWidth:390,innerHeight:844,document:{getElementById:()=>cv('canvas'),createElement:()=>cv('dark')},addEventListener(){},Math});z.window=z;vm.runInContext(s,z);assert.deepEqual(writes,{canvas:2,dark:2});vm.runInContext('resize()',z);assert.deepEqual(writes,{canvas:2,dark:2});z.innerWidth=844;z.innerHeight=390;vm.runInContext('resize()',z);assert.deepEqual(writes,{canvas:4,dark:4});console.log('PASS native resize no backing canvas write on unchanged dimensions; actual orientation rebuild once');
 let adversarial=0;
 for(const [w,h,safe] of [[320,568,[20,0,0,0]],[390,844,[47,0,34,0]],[844,390,[0,47,21,47]]])for(let n=0;n<40;n++){
  const a0=harness(w,h,safe),cfg=a0.run('MobileControls.defaults()');cfg.mode='fixed';
