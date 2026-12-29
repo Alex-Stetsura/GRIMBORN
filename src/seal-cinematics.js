@@ -92,8 +92,8 @@ const GuardianCinematic=(()=>{
  function captureGuardian(e){
   if(!e)return null;
   const late=typeof NightVisuals!=="undefined"&&NightVisuals.guardianTypes[e.guardianId];
-  // Final Swamp Patriarch, Ash Marshal, Archbishop and King of Sarcophagi use their exact live raster in the collapse.
-  if(late&&e.guardianId!=="swamp"&&e.guardianId!=="fortress"&&e.guardianId!=="cathedral"&&e.guardianId!=="necropolis")return NightVisuals.sprite(late,0,0,0,e.phase||3);
+  // Final guardians use their exact live raster in the collapse.
+  if(late&&e.guardianId!=="swamp"&&e.guardianId!=="fortress"&&e.guardianId!=="cathedral"&&e.guardianId!=="necropolis"&&e.guardianId!=="abyss")return NightVisuals.sprite(late,0,0,0,e.phase||3);
   const out=document.createElement("canvas");out.width=out.height=144;const g=out.getContext("2d");
   // Early guardians use vector/pixel model functions locked to the original
   // game context. Capture that exact model once without mutating actor state.
@@ -102,7 +102,7 @@ const GuardianCinematic=(()=>{
   const savedLights=lights.splice(0,lights.length).map(x=>({...x}));
   c.save();
   try{c.clearRect(0,0,W,H);c.translate(ox,oy);c.scale(scale,scale);c.globalAlpha=1;
-   drawFinalGuardian({...e,dead:false,hit:0,warn:0,specialActive:0,attackAnim:0,phase:e.phase||3},72,e.guardianId==="cathedral"?132:125);
+   drawFinalGuardian({...e,dead:false,hit:0,warn:0,specialActive:0,attackAnim:0,phase:e.phase||3},72,(e.guardianId==="cathedral"||e.guardianId==="abyss")?132:125);
    g.drawImage(canvas,ox,oy,w,w,0,0,144,144);
    if(g.getImageData&&g.putImageData)g.putImageData(g.getImageData(0,0,144,144),0,0);
   }finally{c.restore();c.clearRect(0,0,W,H);c.drawImage(backup,0,0);lights.length=0;lights.push(...savedLights);}

@@ -99,6 +99,55 @@ function releaseRoyalRetainers(e){
  e.royalTombs=null;
 }
 function retireRoyalRetainers(){if(guardianRun.enemy?.royalTombs)guardianRun.enemy.royalTombs=null;for(const mob of enemies)if(mob.royalRetainer&&!mob.dead)retireEnemy(mob);}
+// The Regent watches during the first half of the usual warning, then
+// locks a visible ray. Parallel strips give a broad beam a true stone shadow.
+function abyssJudgment(e,serial,duration){
+ if(map!==7||!e.finalGuardian||e.guardianId!=="abyss"||e.phase<2||serial%2!==1||!GuardianArena.active()||dist(e,p)<48)return null;
+ if(LocationGeometry.projectileBlock(7,e.x,e.y,0,0,1))return null;
+ return {ox:e.x,oy:e.y,angle:Math.atan2(p.y-e.y,p.x-e.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1};
+}
+function abyssJudgeZones(j,a){
+ const ar=GuardianArena.snapshot(),zones=[],mainDuration=j.echo?j.duration*.56:j.duration;
+ const ray=(angle,t,d,beat)=>{
+  const ux=Math.cos(angle),uy=Math.sin(angle);
+  for(let i=0;i<6;i++){
+   const off=-15+6*i,x=j.ox-uy*off,y=j.oy+ux*off,dx=x-ar.x,dy=y-ar.y,dot=dx*ux+dy*uy;
+   const limit=-dot+Math.sqrt(Math.max(0,dot*dot+ar.radius**2-dx*dx-dy*dy)),length=Math.min(385,limit);
+   if(length<=32)continue;
+   const block=LocationGeometry.projectileBlock(7,x,y,ux*length,uy*length,3.05);
+   const clear=block?length*block.t-.02:length;
+   if(clear>32)zones.push({shape:"strip",x:x+ux*32,y:y+uy*32,a:angle,len:clear-32,w:3.05,t,d,beat,lane:i});
+  }
+ };
+ ray(a,0,mainDuration,0);
+ if(j.echo)ray(a+j.side*Math.PI/2,mainDuration,j.duration-mainDuration,1);
+ return zones;
+}
+function updateAbyssJudgment(e,nextWarn){
+ const j=e.abyssJudgment;if(!j||j.locked)return;
+ const a=Math.atan2(p.y-j.oy,p.x-j.ox);
+ j.angle=a;e.specialZones=abyssJudgeZones(j,a);
+ if(nextWarn>j.lockAt)return;
+ // At arena edges, permit ordinary movement out of both known beams.
+ // If no reachable sidestep exists, lock an oblique, avoidable direction.
+ const ar=GuardianArena.snapshot(),maxStep=Math.max(0,p.speed||0)*j.lockAt;
+ const safe=zones=>{
+  if(!zones.some(q=>insideBossZone(q,p.x,p.y)))return true;
+  for(let k=0;k<16;k++){
+   const b=k*Math.PI/8,x=p.x+Math.cos(b)*maxStep,y=p.y+Math.sin(b)*maxStep;
+   if(Math.hypot(x-ar.x,y-ar.y)>ar.radius-13||LocationGeometry.blocked(7,x,y,12)||LocationGeometry.firstBlock(7,p.x,p.y,x-p.x,y-p.y,12))continue;
+   if(!zones.some(q=>insideBossZone(q,x,y)))return true;
+  }
+  return false;
+ };
+ if(!safe(e.specialZones)){
+  for(const turn of [.4,-.4,.75,-.75,Math.PI]){
+   const candidate=abyssJudgeZones(j,a+turn);
+   if(safe(candidate)){j.angle=a+turn;e.specialZones=candidate;break;}
+  }
+ }
+ j.locked=true;e.specialName=j.echo?"ПРИГОВОР · ЭХО":"ПРИГОВОР · ЛУЧ";
+}
 function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -108,6 +157,10 @@ function beginGuardianWarning(e){
  const diving=swamp&&serial%2===0&&SwampPatriarch.begin(e,p);
  if(!diving){e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,serial);if(swamp&&e.phase===1)e.specialName=q.names[1];}
  e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));
+ if(e.guardianId==="abyss"&&e.finalGuardian){
+  const judgment=abyssJudgment(e,serial,e.specialDuration);e.abyssJudgment=judgment;
+  if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName="ВЗГЛЯД · НАВЕДЕНИЕ";e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
+ }
  const tombs=necropolisRitual(e);
  if(tombs){e.royalTombs=tombs;e.specialKind="guardianNecropolisRitual";e.specialName="ЦАРСКАЯ СВИТА";e.specialZones=[];}
 
@@ -123,8 +176,8 @@ function updateFinalGuardian(e,dt,n){
  if(e.dead||e.frozen>0)return;
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
- if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;if(e.royalTombs)e.royalTombs=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
- if(e.warn>0){e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
+ if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(e.warn>0){if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0&&e.royalTombs)releaseRoyalRetainers(e);return;}
  e.attack-=dt;if(e.attack<=0&&n<365)beginGuardianWarning(e);
 }
@@ -135,7 +188,7 @@ function completeGuardianVictory(){
  finish(true);return true;
 }
 GameEvents.on("enemy:death",e=>{
- if(e===guardianRun.enemy&&e.finalGuardian){if(e.guardianId==="necropolis"){e.royalTombs=null;retireRoyalRetainers();}guardianRun.mainDefeated=true;}
+ if(e===guardianRun.enemy&&e.finalGuardian){if(e.guardianId==="necropolis"){e.royalTombs=null;retireRoyalRetainers();}if(e.abyssJudgment)e.abyssJudgment=null;guardianRun.mainDefeated=true;}
  if(guardianRun.mainDefeated&&!guardianRun.defeated&&(!guardianRun.arm||guardianRun.arm.dead)){
   guardianRun.defeated=true;GuardianArena.reset();Economy.guardianReward();
   const g=guardianRun.enemy,id=g.guardianProfile.relic;

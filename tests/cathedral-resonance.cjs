@@ -40,7 +40,8 @@ if(baseline){
  const a=init(load(root)),b=init(load(baseline));
  // Necropolis has an independent deliberate ritual change in TEST.33,
  // compared by necropolis-retainers.cjs against the immediately preceding release.
- for(const map of [0,1,2,3,4,7])for(let phase=1;phase<=3;phase++)for(let serial=0;serial<4;serial++){
+ // Abyss also has its separately verified deliberate judgment change in TEST.34.
+ for(const map of [0,1,2,3,4])for(let phase=1;phase<=3;phase++)for(let serial=0;serial<4;serial++){
   setup(a,phase,serial,map);setup(b,phase,serial,map);
   const sig="JSON.stringify({kind:g.specialKind,name:g.specialName,zones:g.specialZones,damage:g.specialDamage,duration:g.specialDuration,warn:g.warn})";
   assert.equal(a(sig),b(sig),`map ${map} phase ${phase} serial ${serial}`);signatures++;
