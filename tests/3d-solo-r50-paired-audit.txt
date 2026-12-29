@@ -1,0 +1,732 @@
+=== gb49-baseline-qa regression status 1
+evalmachine.<anonymous>:1254
+ const [pal,runs]=malkarAtlas[id].map(atob),cv=document.createElement("canvas");
+                                      ^
+
+ReferenceError: atob is not defined
+    at malkarSprite (evalmachine.<anonymous>:1254:39)
+    at Object.directionalHero [as heroSprite] (evalmachine.<anonymous>:1265:21)
+    at Object.heroSprite (evalmachine.<anonymous>:22:52)
+    at Object.hero (evalmachine.<anonymous>:93:31)
+    at evalmachine.<anonymous>:166:761
+    at Array.map (<anonymous>)
+    at heroSelect (evalmachine.<anonymous>:166:571)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa mobile-controls status 0
+390x844: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+844x390: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+1024x768: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+320x568: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+Fixed joystick center, out-of-zone rejection and safe localStorage restore PASS
+Play-only non-passive touch/gesture lock, menu pointer unaffected, second touch does not seize joystick, fixed body CSS PASS
+
+=== gb49-baseline-qa mobile-layout-stability status 1
+PASS 320 568 20/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+evalmachine.<anonymous>:13
+function desiredArtDensity(){const q=window.gameSettings?.graphics;return q==="high"?2:q==="medium"?1.5:1;}
+                                     ^
+
+ReferenceError: window is not defined
+    at desiredArtDensity (evalmachine.<anonymous>:13:38)
+    at resetArtDensity (evalmachine.<anonymous>:22:75)
+    at resize (evalmachine.<anonymous>:36:28)
+    at evalmachine.<anonymous>:38:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/mobile-layout-stability.cjs:58:161)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa hero-ultimates status 1
+0 Кровавая ярость kills: 12 stages: swing,swing,swing,swing,swing,swing,swing,swing,swing
+evalmachine.<anonymous>:69
+  const [w,h,pal,seq]=art[id],colors=atob(pal),r=atob(seq),v=document.createElement("canvas");
+                                     ^
+
+ReferenceError: atob is not defined
+    at icon (evalmachine.<anonymous>:69:38)
+    at tile (evalmachine.<anonymous>:84:17)
+    at Object.arm (evalmachine.<anonymous>:105:40)
+    at evalmachine.<anonymous>:846:124
+    at Array.map (<anonymous>)
+    at pauseTab (evalmachine.<anonymous>:845:80)
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at run (eval at <anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/hero-ultimates.cjs:4:12), <anonymous>:28:21)
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa dash-timestep status 1
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: {"hero":7,"walking":false,"speed":79,"dx":66.36,"dy":0,"inv":0.07000000000000006,"burst":0,"cd":2.750000000000001,"expectedCooldown":3,"start":{"inv":0.32,"burst":0.21,"cd":3}}
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/dash-timestep.cjs:14:41)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa friend-hero-visuals status 1
+evalmachine.<anonymous>:1254
+ const [pal,runs]=malkarAtlas[id].map(atob),cv=document.createElement("canvas");
+                                      ^
+
+ReferenceError: atob is not defined
+    at malkarSprite (evalmachine.<anonymous>:1254:39)
+    at Object.directionalHero [as heroSprite] (evalmachine.<anonymous>:1265:21)
+    at Object.heroSprite (evalmachine.<anonymous>:22:52)
+    at evalmachine.<anonymous>:1:15
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at run (eval at <anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/friend-hero-visuals.cjs:3:12), <anonymous>:28:21)
+    at /workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/friend-hero-visuals.cjs:7:35
+    at Object.capture (eval at <anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/friend-hero-visuals.cjs:3:12), <anonymous>:34:107)
+    at sig (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/friend-hero-visuals.cjs:7:23)
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa weapons status 1
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+18 !== 14
+
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/weapons.cjs:45:82)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 18,
+  expected: 14,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa weapon-visuals status 0
+PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, six-stage 12–44px dragon 72-frame cache and breath cue, bounded effects and zero gameplay mutation
+
+=== gb49-baseline-qa upgrade-cards status 0
+GRIMBORN 0.4.7 — DARK ATLAS LOADED
+GRIMBORN — NOCTURNE TERRAIN LOADED
+51 22
+PASS 73 upgrades + 20 selections
+
+=== gb49-baseline-qa arachnid-raster status 0
+PASS 144 native Arachnid states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== gb49-baseline-qa portable-play status 1
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+... Skipped lines
+
+  '<!DOCTYPE html>\n' +
+    '<html lang="ru">\n' +
+    '<head>\n' +
+    '<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width,\n' +
+...
+    '.title-kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:#b9a17a;font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}\n' +
++   '.title-kicker:before,.title-kicker:after{content:"'... 37985137 more characters
+-   '.title-kicker:before,.title-kicker:after{content:"'... 37985138 more characters
+
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/portable-play.cjs:10:8)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '<!DOCTYPE html>\n' +
+    '<html lang="ru">\n' +
+    '<head>\n' +
+    '<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width,\n' +
+    'initial-scale=1,maximum-scale=1,user-scalable=no,\n' +
+    'viewport-fit=cover">\n' +
+    '<title>GRIMBORN 0.9.0 · 3D SOLO TEST.49</title>\n' +
+    '<style>\n' +
+    ':root{\n' +
+    ' --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;\n' +
+    ' --gold:#d8b36b;--gold-bright:#f4d18a;--muted:#9a9cac;\n' +
+    ' --red:#9f4650;--green:#647d5a;--cyan:#83b9bd;\n' +
+    '}\n' +
+    '*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}\n' +
+    'html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}\n' +
+    'body{position:fixed;inset:0;background:var(--ink);color:#e9e4d8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:manipulation}\n' +
+    'canvas{position:fixed;width:100%;height:100%;inset:0;image-rendering:pixelated}\n' +
+    'button{appearance:none;position:relative;background:linear-gradient(145deg,#242633,#171923);color:#e8e2d4;border:1px solid #454252;border-radius:10px;padding:13px 15px;font-family:inherit;font-size:13px;font-weight:650;line-height:1.25;letter-spacing:.025em;cursor:pointer;touch-action:manipulation;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}\n' +
+    'button:active{transform:translateY(1px);background:#34303a}\n' +
+    'button:focus-visible{outline:2px solid #e8c586;outline-offset:2px}button:disabled{opacity:.35;filter:grayscale(.7);cursor:not-allowed}\n' +
+    'button.selected{border-color:var(--gold);background:linear-gradient(145deg,#40352b,#26232a);box-shadow:inset 0 0 0 1px #d8b36b33,0 0 18px #d8b36b18;color:#ffe0a0}\n' +
+    'button small{display:block;color:#a8a8b3;margin-top:6px;font-size:11px;font-weight:500;line-height:1.45}\n' +
+    '#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));z-index:5;background:radial-gradient(ellipse at 50% 25%,#252333a8 0%,#090a12dc 62%,#05060bdc 100%);backdrop-filter:blur(7px)}\n' +
+    '#panel{position:relative;isolation:isolate;width:min(470px,100%);max-height: min(92dvh,850px);overflow:auto;overscroll-behavior:contain;text-align:center;padding:clamp(20px,5vw,30px);border:1px solid #5b5145;border-radius:17px;background:linear-gradient(155deg,#1b1c29f7,#10121cf7 58%,#17151df7);box-shadow:0 24px 80px #000b,inset 0 1px #ffffff12;touch-action:pan-y}\n' +
+    '#panel:before{content:"";position:absolute;z-index:-1;inset:7px;border:1px solid #d6b36a20;border-radius:11px;pointer-events:none}\n' +
+    '#panel:after{content:"";position:absolute;z-index:-1;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#e0bd7b99,transparent)}\n' +
+    'h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,10vw,52px);line-height:1;letter-spacing:.045em;color:#f0d39a;text-shadow:0 2px 0 #65432d,0 8px 28px #d2a65b30;margin:3px 0 9px}\n' +
+    'h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,6vw,29px);letter-spacing:.07em;color:var(--gold-bright);margin:7px 0 15px;text-shadow:0 2px 14px #c79c5230}\n' +
+    'p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}\n' +
+    '.eyebrow{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#b9a17a;font-weight:800;margin:0 0 10px}\n' +
+    '.tagline{font-size:10px;letter-spacing:.2em;color:#8e909e;text-transform:uppercase;margin:0 0 18px}\n' +
+    '.gold{color:#f0ca80!important}\n' +
+    '.menu-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0 20px}\n' +
+    '.stat-chip{padding:8px 12px;border:1px solid #393744;background:#0d0f18;border-radius:8px;color:#d9c9a7;font-size:11px}\n' +
+    '.section-label{display:flex;align-items:center;gap:10px;margin:17px 0 9px;color:#aaa5a0;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}\n' +
+    '.section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#51483b55,transparent)}\n' +
+    '.row{display:flex;gap:8px;margin:9px 0}\n' +
+    '.row button{flex:1;min-width:0}\n' +
+    '.hero-choice{min-height:91px;padding:12px 5px 10px;border-radius:11px;background:linear-gradient(160deg,#252633,#171923);font-size:12px}\n' +
+    '.hero-choice .hero-symbol{display:block;font-size:22px;margin-bottom:7px;filter:drop-shadow(0 3px 5px #000)}\n' +
+    '.hero-choice small{font-size:9px;letter-spacing:.02em}\n' +
+    '.diff-choice{padding:11px 5px;font-size:11px}\n' +
+    '.full{width:100%;margin:5px 0}\n' +
+    '.start{margin:13px 0 8px;padding:16px;border:1px solid #a68b58;border-radius:11px;background:linear-gradient(135deg,#75603c,#3c352b 65%,#28252a);color:#ffe3a7;font-size:15px;letter-spacing:.11em;box-shadow:0 8px 24px #0005,inset 0 1px #fff2}\n' +
+    '.start:active{background:linear-gradient(135deg,#8b7047,#453b2e)}\n' +
+    '.menu-actions button{background:#191b26;border-color:#393947;color:#c7c3ba;font-size:11px;padding:11px 5px}\n' +
+    '.menu-record{font-size:10px;color:#858795;line-height:1.8;margin:14px 0 0}\n' +
+    '.hidden{display:none!important}\n' +
+    '#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:13px;right:13px;pointer-events:none;font-weight:750;text-shadow:0 2px 5px #000;font-size:11px;z-index:2}\n' +
+    '#stats{display:inline-block;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#0b0d16bd;color:#e8dfcb;backdrop-filter:blur(5px);letter-spacing:.035em}\n' +
+    '.bar{width:min(54vw,250px);height:9px;background:#10121c;border:1px solid #77717b88;border-radius:8px;margin:5px 0;overflow:hidden;box-shadow:0 2px 8px #0008}\n' +
+    '#hp{background:linear-gradient(90deg,#842e42,#e15a5b);height:100%;border-radius:8px;box-shadow:0 0 9px #dc526a66}\n' +
+    '#xp{background:linear-gradient(90deg,#397d9b,#83d4db);height:100%;border-radius:8px}\n' +
+    '#timer{position:absolute;right:2px;top:2px;color:#f3d49a;font:700 19px Georgia,serif;text-shadow:0 2px 8px #000}\n' +
+    '#boss{color:#ff8581;margin-top:7px;font-size:11px;letter-spacing:.08em}\n' +
+    '#dash{position:fixed;right:19px;bottom:max(27px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#345363,#14242d 70%);border:1px solid #7eaeb3;color:#d8f3ed;font-size:11px;letter-spacing:.08em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}\n' +
+    '#dash:after{content:"";position:absolute;inset:5px;border:1px solid #b2d8d344;border-radius:50%}\n' +
+    '#ultimate{position:fixed;left:19px;bottom:max(27px,env(safe-area-inset-bottom));width:85px;height:85px;border-radius:50%;--ult-color:#d6a5ff;--ult-progress:0deg;background:radial-gradient(circle at center,#241b2f 56%,transparent 58%),conic-gradient(var(--ult-color) var(--ult-progress),#312937 0deg);border:1px solid var(--ult-color);color:#fff3dd;font-size:10px;line-height:1.35;white-space:pre-line;font-weight:bold;letter-spacing:.035em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}\n' +
+    '#ultimate.ultimate-ready{box-shadow:0 0 15px var(--ult-color),inset 0 0 12px var(--ult-color);color:#fff5d5;border-width:2px} #ultimate.ultimate-active{border-style:dashed}\n' +
+    '#ultimate:after{content:"";position:absolute;inset:5px;border:1px solid #e0b5ff44;border-radius:50%}\n' +
+    '#portalEnter{position:fixed;left:50%;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));transform:translateX(-50%);z-index:4;width:min(245px,78vw);padding:13px 15px;border:1px solid #c18ae8;background:linear-gradient(145deg,#58366d,#24152f);color:#f1d9ff;box-shadow:0 0 25px #a04bd866;letter-spacing:.06em}\n' +
+    '#pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}\n' +
+    '#toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}\n' +
+    '#skills{display:none!important}.pause-tabs{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin:0 0 15px}.pause-tabs button{padding:11px 5px;font-size:9px;letter-spacing:.07em}.pause-build-section{margin:16px 0 8px;text-align:left;color:#c5b28d;font-size:9px;font-weight:800;letter-spacing:.2em}.pause-build-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pause-build-card{padding:10px;border:1px solid #45404a;background:#0c0e17;text-align:left}.pause-build-card b,.pause-build-card strong,.pause-build-card small{display:block}.pause-build-card b{font:bold 12px Georgia,serif;color:#e4d0a6}.pause-build-card strong{margin-top:5px;color:#f0c77c;font-size:13px}.pause-build-card small{margin-top:4px;color:#9696a1;font-size:9px;line-height:1.4}.pause-passives{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pause-passives div{display:flex;justify-content:space-between;gap:6px;padding:8px;border:1px solid #343440;background:#0c0e17;font-size:10px}.pause-passives span{color:#aaa9b1}.pause-passives b{color:#e6c98e;white-space:nowrap}@media(max-width:390px){.pause-passives div{font-size:9px;padding:7px 5px}.pause-build-card{padding:8px}}\n' +
+    '#panel input[type=range]{accent-color:#d6b16e}\n' +
+    '#panel::-webkit-scrollbar{width:4px}\n' +
+    '#panel::-webkit-scrollbar-thumb{background:#776347;border-radius:4px}\n' +
+    '@media(min-width:700px){#panel{padding:30px 34px}.hero-choice{min-height:105px}.menu-stats{margin:18px 0 24px}}\n' +
+    '@media(prefers-reduced-motion:reduce){button{transition:none}}\n' +
+    '\n' +
+    '/* Main title screen: cinematic dark-fantasy presentation */\n' +
+    '#menu{background:radial-gradient(ellipse at 50% 18%,#55402a55 0%,#1b1925b8 34%,#070810f2 78%),linear-gradient(180deg,#080910e8,#080910f5)}\n' +
+    '#panel.title-mode{width:min(560px,100%);padding:clamp(17px,4.5vw,27px);border-color:#756044;border-radius:4px;background:linear-gradient(155deg,#211f2af7 0%,#11121cf8 48%,#17141cf8 100%);box-shadow:0 28px 100px #000d,0 0 55px #b58b3b12,inset 0 0 35px #d6b36a08}\n' +
+    '#panel.title-mode:before{inset:8px;border:1px solid #c8a66a30;border-radius:2px}\n' +
+    '.title-screen{position:relative}\n' +
+    '.title-kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:#b9a17a;font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}\n' +
+    '.title-kicker:before,.title-kicker:after{content:"'... 37985137 more characters,
+  expected: '<!DOCTYPE html>\n' +
+    '<html lang="ru">\n' +
+    '<head>\n' +
+    '<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width,\n' +
+    'initial-scale=1,maximum-scale=1,user-scalable=no,\n' +
+    'viewport-fit=cover">\n' +
+    '<title>GRIMBORN 0.9.0 · 3D SOLO TEST.49</title>\n' +
+    '<style>\n' +
+    ':root{\n' +
+    ' --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;\n' +
+    ' --gold:#d8b36b;--gold-bright:#f4d18a;--muted:#9a9cac;\n' +
+    ' --red:#9f4650;--green:#647d5a;--cyan:#83b9bd;\n' +
+    '}\n' +
+    '*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}\n' +
+    'html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}\n' +
+    'body{position:fixed;inset:0;background:var(--ink);color:#e9e4d8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:manipulation}\n' +
+    'canvas{position:fixed;width:100%;height:100%;inset:0;image-rendering:pixelated}\n' +
+    'button{appearance:none;position:relative;background:linear-gradient(145deg,#242633,#171923);color:#e8e2d4;border:1px solid #454252;border-radius:10px;padding:13px 15px;font-family:inherit;font-size:13px;font-weight:650;line-height:1.25;letter-spacing:.025em;cursor:pointer;touch-action:manipulation;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}\n' +
+    'button:active{transform:translateY(1px);background:#34303a}\n' +
+    'button:focus-visible{outline:2px solid #e8c586;outline-offset:2px}button:disabled{opacity:.35;filter:grayscale(.7);cursor:not-allowed}\n' +
+    'button.selected{border-color:var(--gold);background:linear-gradient(145deg,#40352b,#26232a);box-shadow:inset 0 0 0 1px #d8b36b33,0 0 18px #d8b36b18;color:#ffe0a0}\n' +
+    'button small{display:block;color:#a8a8b3;margin-top:6px;font-size:11px;font-weight:500;line-height:1.45}\n' +
+    '#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));z-index:5;background:radial-gradient(ellipse at 50% 25%,#252333a8 0%,#090a12dc 62%,#05060bdc 100%);backdrop-filter:blur(7px)}\n' +
+    '#panel{position:relative;isolation:isolate;width:min(470px,100%);max-height: min(92dvh,850px);overflow:auto;overscroll-behavior:contain;text-align:center;padding:clamp(20px,5vw,30px);border:1px solid #5b5145;border-radius:17px;background:linear-gradient(155deg,#1b1c29f7,#10121cf7 58%,#17151df7);box-shadow:0 24px 80px #000b,inset 0 1px #ffffff12;touch-action:pan-y}\n' +
+    '#panel:before{content:"";position:absolute;z-index:-1;inset:7px;border:1px solid #d6b36a20;border-radius:11px;pointer-events:none}\n' +
+    '#panel:after{content:"";position:absolute;z-index:-1;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#e0bd7b99,transparent)}\n' +
+    'h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,10vw,52px);line-height:1;letter-spacing:.045em;color:#f0d39a;text-shadow:0 2px 0 #65432d,0 8px 28px #d2a65b30;margin:3px 0 9px}\n' +
+    'h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,6vw,29px);letter-spacing:.07em;color:var(--gold-bright);margin:7px 0 15px;text-shadow:0 2px 14px #c79c5230}\n' +
+    'p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}\n' +
+    '.eyebrow{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#b9a17a;font-weight:800;margin:0 0 10px}\n' +
+    '.tagline{font-size:10px;letter-spacing:.2em;color:#8e909e;text-transform:uppercase;margin:0 0 18px}\n' +
+    '.gold{color:#f0ca80!important}\n' +
+    '.menu-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0 20px}\n' +
+    '.stat-chip{padding:8px 12px;border:1px solid #393744;background:#0d0f18;border-radius:8px;color:#d9c9a7;font-size:11px}\n' +
+    '.section-label{display:flex;align-items:center;gap:10px;margin:17px 0 9px;color:#aaa5a0;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}\n' +
+    '.section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#51483b55,transparent)}\n' +
+    '.row{display:flex;gap:8px;margin:9px 0}\n' +
+    '.row button{flex:1;min-width:0}\n' +
+    '.hero-choice{min-height:91px;padding:12px 5px 10px;border-radius:11px;background:linear-gradient(160deg,#252633,#171923);font-size:12px}\n' +
+    '.hero-choice .hero-symbol{display:block;font-size:22px;margin-bottom:7px;filter:drop-shadow(0 3px 5px #000)}\n' +
+    '.hero-choice small{font-size:9px;letter-spacing:.02em}\n' +
+    '.diff-choice{padding:11px 5px;font-size:11px}\n' +
+    '.full{width:100%;margin:5px 0}\n' +
+    '.start{margin:13px 0 8px;padding:16px;border:1px solid #a68b58;border-radius:11px;background:linear-gradient(135deg,#75603c,#3c352b 65%,#28252a);color:#ffe3a7;font-size:15px;letter-spacing:.11em;box-shadow:0 8px 24px #0005,inset 0 1px #fff2}\n' +
+    '.start:active{background:linear-gradient(135deg,#8b7047,#453b2e)}\n' +
+    '.menu-actions button{background:#191b26;border-color:#393947;color:#c7c3ba;font-size:11px;padding:11px 5px}\n' +
+    '.menu-record{font-size:10px;color:#858795;line-height:1.8;margin:14px 0 0}\n' +
+    '.hidden{display:none!important}\n' +
+    '#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:13px;right:13px;pointer-events:none;font-weight:750;text-shadow:0 2px 5px #000;font-size:11px;z-index:2}\n' +
+    '#stats{display:inline-block;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;background:#0b0d16bd;color:#e8dfcb;backdrop-filter:blur(5px);letter-spacing:.035em}\n' +
+    '.bar{width:min(54vw,250px);height:9px;background:#10121c;border:1px solid #77717b88;border-radius:8px;margin:5px 0;overflow:hidden;box-shadow:0 2px 8px #0008}\n' +
+    '#hp{background:linear-gradient(90deg,#842e42,#e15a5b);height:100%;border-radius:8px;box-shadow:0 0 9px #dc526a66}\n' +
+    '#xp{background:linear-gradient(90deg,#397d9b,#83d4db);height:100%;border-radius:8px}\n' +
+    '#timer{position:absolute;right:2px;top:2px;color:#f3d49a;font:700 19px Georgia,serif;text-shadow:0 2px 8px #000}\n' +
+    '#boss{color:#ff8581;margin-top:7px;font-size:11px;letter-spacing:.08em}\n' +
+    '#dash{position:fixed;right:19px;bottom:max(27px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#345363,#14242d 70%);border:1px solid #7eaeb3;color:#d8f3ed;font-size:11px;letter-spacing:.08em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}\n' +
+    '#dash:after{content:"";position:absolute;inset:5px;border:1px solid #b2d8d344;border-radius:50%}\n' +
+    '#ultimate{position:fixed;left:19px;bottom:max(27px,env(safe-area-inset-bottom));width:85px;height:85px;border-radius:50%;--ult-color:#d6a5ff;--ult-progress:0deg;background:radial-gradient(circle at center,#241b2f 56%,transparent 58%),conic-gradient(var(--ult-color) var(--ult-progress),#312937 0deg);border:1px solid var(--ult-color);color:#fff3dd;font-size:10px;line-height:1.35;white-space:pre-line;font-weight:bold;letter-spacing:.035em;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff30;z-index:3}\n' +
+    '#ultimate.ultimate-ready{box-shadow:0 0 15px var(--ult-color),inset 0 0 12px var(--ult-color);color:#fff5d5;border-width:2px} #ultimate.ultimate-active{border-style:dashed}\n' +
+    '#ultimate:after{content:"";position:absolute;inset:5px;border:1px solid #e0b5ff44;border-radius:50%}\n' +
+    '#portalEnter{position:fixed;left:50%;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));transform:translateX(-50%);z-index:4;width:min(245px,78vw);padding:13px 15px;border:1px solid #c18ae8;background:linear-gradient(145deg,#58366d,#24152f);color:#f1d9ff;box-shadow:0 0 25px #a04bd866;letter-spacing:.06em}\n' +
+    '#pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}\n' +
+    '#toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}\n' +
+    '#skills{display:none!important}.pause-tabs{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin:0 0 15px}.pause-tabs button{padding:11px 5px;font-size:9px;letter-spacing:.07em}.pause-build-section{margin:16px 0 8px;text-align:left;color:#c5b28d;font-size:9px;font-weight:800;letter-spacing:.2em}.pause-build-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pause-build-card{padding:10px;border:1px solid #45404a;background:#0c0e17;text-align:left}.pause-build-card b,.pause-build-card strong,.pause-build-card small{display:block}.pause-build-card b{font:bold 12px Georgia,serif;color:#e4d0a6}.pause-build-card strong{margin-top:5px;color:#f0c77c;font-size:13px}.pause-build-card small{margin-top:4px;color:#9696a1;font-size:9px;line-height:1.4}.pause-passives{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pause-passives div{display:flex;justify-content:space-between;gap:6px;padding:8px;border:1px solid #343440;background:#0c0e17;font-size:10px}.pause-passives span{color:#aaa9b1}.pause-passives b{color:#e6c98e;white-space:nowrap}@media(max-width:390px){.pause-passives div{font-size:9px;padding:7px 5px}.pause-build-card{padding:8px}}\n' +
+    '#panel input[type=range]{accent-color:#d6b16e}\n' +
+    '#panel::-webkit-scrollbar{width:4px}\n' +
+    '#panel::-webkit-scrollbar-thumb{background:#776347;border-radius:4px}\n' +
+    '@media(min-width:700px){#panel{padding:30px 34px}.hero-choice{min-height:105px}.menu-stats{margin:18px 0 24px}}\n' +
+    '@media(prefers-reduced-motion:reduce){button{transition:none}}\n' +
+    '\n' +
+    '/* Main title screen: cinematic dark-fantasy presentation */\n' +
+    '#menu{background:radial-gradient(ellipse at 50% 18%,#55402a55 0%,#1b1925b8 34%,#070810f2 78%),linear-gradient(180deg,#080910e8,#080910f5)}\n' +
+    '#panel.title-mode{width:min(560px,100%);padding:clamp(17px,4.5vw,27px);border-color:#756044;border-radius:4px;background:linear-gradient(155deg,#211f2af7 0%,#11121cf8 48%,#17141cf8 100%);box-shadow:0 28px 100px #000d,0 0 55px #b58b3b12,inset 0 0 35px #d6b36a08}\n' +
+    '#panel.title-mode:before{inset:8px;border:1px solid #c8a66a30;border-radius:2px}\n' +
+    '.title-screen{position:relative}\n' +
+    '.title-kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:#b9a17a;font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}\n' +
+    '.title-kicker:before,.title-kicker:after{content:"'... 37985138 more characters,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa test2-release status 1
+node:assert:885
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /0\.9\.0 3D SOLO TEST.44/. Input:
+
+'<div class="dashboard-screen">\n' +
+  ' <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> 0</div></header>\n' +
+  ' <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:#a45b35"><span class="game-icon hero-icon" data-icon="hero-0" style="--icon-accent:#a45b35"></span></span><span><b>Варвар</b><small>Ближний бой · 10% брони</small><em>♥ 175　⚔ 25</em></span><i>›</i></button>\n' +
+  ' <button class="full" onclick="openCursedVows()"><b>Клятва: Без клятвы</b><small>Добровольный договор · цена за силу ›</small></button>\n' +
+  ' <button class="full" onclick="openHeroBuilds()"><b>Архетип: Изначальный путь</b><small>Выбрать стиль боя ›</small></button>\n' +
+  ' <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>\n' +
+  ' <button class="dashboard-expedition art-0" onclick="openCampaignMaps()" style="--map-color:#314b40"><span class="expedition-emblem">♣</span><span class="expedition-copy"><small>ГЛАВА 1/8 · 0 ПРОЙДЕНО</small><b>Лес проклятых</b><em>I · Долг углей</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:0%"></span></button>\n' +
+  ' <div class="dashboard-map-strip" aria-label="Локации · прокручивается"><button class="dash-map map-0 selected" style="--map-color:#314b40" onclick="selectCampaignMap(0)"><span>♣</span><b>Лес проклятых</b><small>ВЫБРАНА</small></button><button class="dash-map map-1 " style="--map-color:#324a60" onclick="openCampaignMaps()"><span>◆</span><b>Пещера</b><small>🔒 Печать Хранителя: Лес проклятых</small></button><button class="dash-map map-2 " style="--map-color:#60383d" onclick="openCampaignMaps()"><span>⌂</span><b>Кровавая деревня</b><small>🔒 Печать Хранителя: Пещера</small></button><button class="dash-map map-3 " style="--map-color:#435a45" onclick="openCampaignMaps()"><span>≋</span><b>Мёртвые топи</b><small>🔒 Печать Хранителя: Кровавая деревня</small></button><button class="dash-map map-4 " style="--map-color:#694438" onclick="openCampaignMaps()"><span>♜</span><b>Пепельная крепость</b><small>🔒 Печать Хранителя: Мёртвые топи</small></button><button class="dash-map map-5 " style="--map-color:#564459" onclick="openCampaignMaps()"><span>†</span><b>Собор Безмолвия</b><small>🔒 Печать Хранителя: Пепельная крепость</small></button><button class="dash-map map-6 " style="--map-color:#524b52" onclick="openCampaignMaps()"><span>♛</span><b>Некрополь королей</b><small>🔒 Печать Хранителя: Собор Безмолвия</small></button><button class="dash-map map-7 " style="--map-color:#4b354f" onclick="openCampaignMaps()"><span>◈</span><b>Трон Бездны</b><small>🔒 Печать Хранителя: Некрополь королей</small></button></div>\n' +
+  ' <div class="dashboard-label">СЛОЖНОСТЬ <small>Странник</small></div>\n' +
+  ' <div class="dashboard-difficulty"><div class="difficulty-tile difficulty-active"><button class="selected" onclick="selectDifficulty(0)" aria-expanded="false">Ⅰ <b>Странник</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(1)" aria-expanded="false">Ⅱ <b>Воин</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(2)" aria-expanded="false">Ⅲ <b>Кошмар</b></button></div></div>\n' +
+  ' <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ 378 ◈ (все 9 боссов + Хранитель)</small>\n' +
+  ' \n' +
+  ' <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>🔒</i></button></div>\n' +
+  ' <button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>\n' +
+  ' <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>\n' +
+  ' <div class="dashboard-nav">\n' +
+  ' <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>\n' +
+  ' <button onclick="book()"><span>♜</span><b>Трофеи <small>0/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>\n' +
+  ' </div>\n' +
+  ' <footer class="dashboard-footer"><span>РЕКОРД 00:00 · ☠ 0</span><small>0.9.0 3D SOLO TEST.49</small></footer>\n' +
+  ' </div>'
+
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-baseline-qa/tests/test2-release.cjs:13:8)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '<div class="dashboard-screen">\n' +
+    ' <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> 0</div></header>\n' +
+    ' <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:#a45b35"><span class="game-icon hero-icon" data-icon="hero-0" style="--icon-accent:#a45b35"></span></span><span><b>Варвар</b><small>Ближний бой · 10% брони</small><em>♥ 175　⚔ 25</em></span><i>›</i></button>\n' +
+    ' <button class="full" onclick="openCursedVows()"><b>Клятва: Без клятвы</b><small>Добровольный договор · цена за силу ›</small></button>\n' +
+    ' <button class="full" onclick="openHeroBuilds()"><b>Архетип: Изначальный путь</b><small>Выбрать стиль боя ›</small></button>\n' +
+    ' <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>\n' +
+    ' <button class="dashboard-expedition art-0" onclick="openCampaignMaps()" style="--map-color:#314b40"><span class="expedition-emblem">♣</span><span class="expedition-copy"><small>ГЛАВА 1/8 · 0 ПРОЙДЕНО</small><b>Лес проклятых</b><em>I · Долг углей</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:0%"></span></button>\n' +
+    ' <div class="dashboard-map-strip" aria-label="Локации · прокручивается"><button class="dash-map map-0 selected" style="--map-color:#314b40" onclick="selectCampaignMap(0)"><span>♣</span><b>Лес проклятых</b><small>ВЫБРАНА</small></button><button class="dash-map map-1 " style="--map-color:#324a60" onclick="openCampaignMaps()"><span>◆</span><b>Пещера</b><small>🔒 Печать Хранителя: Лес проклятых</small></button><button class="dash-map map-2 " style="--map-color:#60383d" onclick="openCampaignMaps()"><span>⌂</span><b>Кровавая деревня</b><small>🔒 Печать Хранителя: Пещера</small></button><button class="dash-map map-3 " style="--map-color:#435a45" onclick="openCampaignMaps()"><span>≋</span><b>Мёртвые топи</b><small>🔒 Печать Хранителя: Кровавая деревня</small></button><button class="dash-map map-4 " style="--map-color:#694438" onclick="openCampaignMaps()"><span>♜</span><b>Пепельная крепость</b><small>🔒 Печать Хранителя: Мёртвые топи</small></button><button class="dash-map map-5 " style="--map-color:#564459" onclick="openCampaignMaps()"><span>†</span><b>Собор Безмолвия</b><small>🔒 Печать Хранителя: Пепельная крепость</small></button><button class="dash-map map-6 " style="--map-color:#524b52" onclick="openCampaignMaps()"><span>♛</span><b>Некрополь королей</b><small>🔒 Печать Хранителя: Собор Безмолвия</small></button><button class="dash-map map-7 " style="--map-color:#4b354f" onclick="openCampaignMaps()"><span>◈</span><b>Трон Бездны</b><small>🔒 Печать Хранителя: Некрополь королей</small></button></div>\n' +
+    ' <div class="dashboard-label">СЛОЖНОСТЬ <small>Странник</small></div>\n' +
+    ' <div class="dashboard-difficulty"><div class="difficulty-tile difficulty-active"><button class="selected" onclick="selectDifficulty(0)" aria-expanded="false">Ⅰ <b>Странник</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(1)" aria-expanded="false">Ⅱ <b>Воин</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(2)" aria-expanded="false">Ⅲ <b>Кошмар</b></button></div></div>\n' +
+    ' <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ 378 ◈ (все 9 боссов + Хранитель)</small>\n' +
+    ' \n' +
+    ' <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>🔒</i></button></div>\n' +
+    ' <button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>\n' +
+    ' <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>\n' +
+    ' <div class="dashboard-nav">\n' +
+    ' <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>\n' +
+    ' <button onclick="book()"><span>♜</span><b>Трофеи <small>0/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>\n' +
+    ' </div>\n' +
+    ' <footer class="dashboard-footer"><span>РЕКОРД 00:00 · ☠ 0</span><small>0.9.0 3D SOLO TEST.49</small></footer>\n' +
+    ' </div>',
+  expected: /0\.9\.0 3D SOLO TEST.44/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa campaign-story-ui-solo status 1
+evalmachine.<anonymous>:18
+  const g=cv.getContext("2d"),im=g.createImageData(cv.width,cv.height),[pal,run]=keeperFrames[portrait?0:1].map(atob);
+                                                                                                                ^
+
+ReferenceError: atob is not defined
+    at keeperArt (evalmachine.<anonymous>:18:113)
+    at Object.markup (evalmachine.<anonymous>:57:32)
+    at readLine (evalmachine.<anonymous>:16:85)
+    at present (evalmachine.<anonymous>:35:3)
+    at evalmachine.<anonymous>:81:3
+    at Object.emit (evalmachine.<anonymous>:11:46)
+    at emitScene (evalmachine.<anonymous>:166:14)
+    at evalmachine.<anonymous>:204:67
+    at Object.emit (evalmachine.<anonymous>:11:46)
+    at finishRunIntroduction (evalmachine.<anonymous>:33:13)
+
+Node.js v24.24.0
+
+=== gb49-baseline-qa boss-art-v2 status 0
+PASS actual 112px Canvas atlas 49 models, directions, phases, gait, attacks, arm detachment, renderer-only state, bounded 220 cache; > 4704 pose samples
+
+=== gb49-baseline-qa ordinary-raster-coverage status 0
+PASS every 37 active ordinary identity decodes actual original raster; excludes legacy4 and boss-only hand12; ordinary/boss dispatch separate.
+
+=== gb49-current regression status 1
+evalmachine.<anonymous>:1254
+ const [pal,runs]=malkarAtlas[id].map(atob),cv=document.createElement("canvas");
+                                      ^
+
+ReferenceError: atob is not defined
+    at malkarSprite (evalmachine.<anonymous>:1254:39)
+    at Object.directionalHero [as heroSprite] (evalmachine.<anonymous>:1265:21)
+    at Object.heroSprite (evalmachine.<anonymous>:22:52)
+    at Object.hero (evalmachine.<anonymous>:93:31)
+    at evalmachine.<anonymous>:166:761
+    at Array.map (<anonymous>)
+    at heroSelect (evalmachine.<anonymous>:166:571)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+
+Node.js v24.24.0
+
+=== gb49-current mobile-controls status 0
+390x844: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+844x390: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+1024x768: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+320x568: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+Fixed joystick center, out-of-zone rejection and safe localStorage restore PASS
+Play-only non-passive touch/gesture lock, menu pointer unaffected, second touch does not seize joystick, fixed body CSS PASS
+
+=== gb49-current mobile-layout-stability status 1
+PASS 320 568 20/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+evalmachine.<anonymous>:13
+function desiredArtDensity(){const q=window.gameSettings?.graphics;return q==="high"?2:q==="medium"?1.5:1;}
+                                     ^
+
+ReferenceError: window is not defined
+    at desiredArtDensity (evalmachine.<anonymous>:13:38)
+    at resetArtDensity (evalmachine.<anonymous>:22:75)
+    at resize (evalmachine.<anonymous>:39:28)
+    at evalmachine.<anonymous>:41:1
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/mobile-layout-stability.cjs:58:161)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+
+Node.js v24.24.0
+
+=== gb49-current hero-ultimates status 1
+0 Кровавая ярость kills: 12 stages: swing,swing,swing,swing,swing,swing,swing,swing,swing
+evalmachine.<anonymous>:69
+  const [w,h,pal,seq]=art[id],colors=atob(pal),r=atob(seq),v=document.createElement("canvas");
+                                     ^
+
+ReferenceError: atob is not defined
+    at icon (evalmachine.<anonymous>:69:38)
+    at tile (evalmachine.<anonymous>:84:17)
+    at Object.arm (evalmachine.<anonymous>:105:40)
+    at evalmachine.<anonymous>:846:124
+    at Array.map (<anonymous>)
+    at pauseTab (evalmachine.<anonymous>:845:80)
+    at evalmachine.<anonymous>:1:9
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at run (eval at <anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/hero-ultimates.cjs:4:12), <anonymous>:28:21)
+
+Node.js v24.24.0
+
+=== gb49-current dash-timestep status 1
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: {"hero":7,"walking":false,"speed":79,"dx":66.36,"dy":0,"inv":0.07000000000000006,"burst":0,"cd":2.750000000000001,"expectedCooldown":3,"start":{"inv":0.32,"burst":0.21,"cd":3}}
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/dash-timestep.cjs:14:41)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-current friend-hero-visuals status 1
+evalmachine.<anonymous>:1254
+ const [pal,runs]=malkarAtlas[id].map(atob),cv=document.createElement("canvas");
+                                      ^
+
+ReferenceError: atob is not defined
+    at malkarSprite (evalmachine.<anonymous>:1254:39)
+    at Object.directionalHero [as heroSprite] (evalmachine.<anonymous>:1265:21)
+    at Object.heroSprite (evalmachine.<anonymous>:22:52)
+    at evalmachine.<anonymous>:1:15
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at run (eval at <anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/friend-hero-visuals.cjs:3:12), <anonymous>:28:21)
+    at /workspace/scratch/4ad86e4341f6/gb49-current/tests/friend-hero-visuals.cjs:7:35
+    at Object.capture (eval at <anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/friend-hero-visuals.cjs:3:12), <anonymous>:34:107)
+    at sig (/workspace/scratch/4ad86e4341f6/gb49-current/tests/friend-hero-visuals.cjs:7:23)
+
+Node.js v24.24.0
+
+=== gb49-current weapons status 1
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+18 !== 14
+
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/weapons.cjs:45:82)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 18,
+  expected: 14,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-current weapon-visuals status 0
+PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, six-stage 12–44px dragon 72-frame cache and breath cue, bounded effects and zero gameplay mutation
+
+=== gb49-current upgrade-cards status 0
+GRIMBORN 0.4.7 — DARK ATLAS LOADED
+GRIMBORN — NOCTURNE TERRAIN LOADED
+51 22
+PASS 73 upgrades + 20 selections
+
+=== gb49-current arachnid-raster status 0
+PASS 144 native Arachnid states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== gb49-current portable-play status 0
+{
+  "parts": 6,
+  "maxPartBytes": 4194085,
+  "shellBytes": 35307,
+  "decodedBytes": 38051793,
+  "inlineSha256": "444a6bd9c9fdd401e5f9a553973d2834cafa41c4ca73da285c0459b3884f19c0",
+  "allLocalStylesAndImages": true,
+  "fflateExact": true,
+  "shellBootExact": true,
+  "standaloneBootExact": true,
+  "deterministic": true
+}
+
+=== gb49-current test2-release status 1
+node:assert:885
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /0\.9\.0 3D SOLO TEST.44/. Input:
+
+'<div class="dashboard-screen">\n' +
+  ' <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> 0</div></header>\n' +
+  ' <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:#a45b35"><span class="game-icon hero-icon" data-icon="hero-0" style="--icon-accent:#a45b35"></span></span><span><b>Варвар</b><small>Ближний бой · 10% брони</small><em>♥ 175　⚔ 25</em></span><i>›</i></button>\n' +
+  ' <button class="full" onclick="openCursedVows()"><b>Клятва: Без клятвы</b><small>Добровольный договор · цена за силу ›</small></button>\n' +
+  ' <button class="full" onclick="openHeroBuilds()"><b>Архетип: Изначальный путь</b><small>Выбрать стиль боя ›</small></button>\n' +
+  ' <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>\n' +
+  ' <button class="dashboard-expedition art-0" onclick="openCampaignMaps()" style="--map-color:#314b40"><span class="expedition-emblem">♣</span><span class="expedition-copy"><small>ГЛАВА 1/8 · 0 ПРОЙДЕНО</small><b>Лес проклятых</b><em>I · Долг углей</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:0%"></span></button>\n' +
+  ' <div class="dashboard-map-strip" aria-label="Локации · прокручивается"><button class="dash-map map-0 selected" style="--map-color:#314b40" onclick="selectCampaignMap(0)"><span>♣</span><b>Лес проклятых</b><small>ВЫБРАНА</small></button><button class="dash-map map-1 " style="--map-color:#324a60" onclick="openCampaignMaps()"><span>◆</span><b>Пещера</b><small>🔒 Печать Хранителя: Лес проклятых</small></button><button class="dash-map map-2 " style="--map-color:#60383d" onclick="openCampaignMaps()"><span>⌂</span><b>Кровавая деревня</b><small>🔒 Печать Хранителя: Пещера</small></button><button class="dash-map map-3 " style="--map-color:#435a45" onclick="openCampaignMaps()"><span>≋</span><b>Мёртвые топи</b><small>🔒 Печать Хранителя: Кровавая деревня</small></button><button class="dash-map map-4 " style="--map-color:#694438" onclick="openCampaignMaps()"><span>♜</span><b>Пепельная крепость</b><small>🔒 Печать Хранителя: Мёртвые топи</small></button><button class="dash-map map-5 " style="--map-color:#564459" onclick="openCampaignMaps()"><span>†</span><b>Собор Безмолвия</b><small>🔒 Печать Хранителя: Пепельная крепость</small></button><button class="dash-map map-6 " style="--map-color:#524b52" onclick="openCampaignMaps()"><span>♛</span><b>Некрополь королей</b><small>🔒 Печать Хранителя: Собор Безмолвия</small></button><button class="dash-map map-7 " style="--map-color:#4b354f" onclick="openCampaignMaps()"><span>◈</span><b>Трон Бездны</b><small>🔒 Печать Хранителя: Некрополь королей</small></button></div>\n' +
+  ' <div class="dashboard-label">СЛОЖНОСТЬ <small>Странник</small></div>\n' +
+  ' <div class="dashboard-difficulty"><div class="difficulty-tile difficulty-active"><button class="selected" onclick="selectDifficulty(0)" aria-expanded="false">Ⅰ <b>Странник</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(1)" aria-expanded="false">Ⅱ <b>Воин</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(2)" aria-expanded="false">Ⅲ <b>Кошмар</b></button></div></div>\n' +
+  ' <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ 378 ◈ (все 9 боссов + Хранитель)</small>\n' +
+  ' \n' +
+  ' <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>🔒</i></button></div>\n' +
+  ' <button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>\n' +
+  ' <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>\n' +
+  ' <div class="dashboard-nav">\n' +
+  ' <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>\n' +
+  ' <button onclick="book()"><span>♜</span><b>Трофеи <small>0/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>\n' +
+  ' </div>\n' +
+  ' <footer class="dashboard-footer"><span>РЕКОРД 00:00 · ☠ 0</span><small>0.9.0 3D SOLO TEST.50</small></footer>\n' +
+  ' </div>'
+
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb49-current/tests/test2-release.cjs:13:8)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '<div class="dashboard-screen">\n' +
+    ' <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> 0</div></header>\n' +
+    ' <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:#a45b35"><span class="game-icon hero-icon" data-icon="hero-0" style="--icon-accent:#a45b35"></span></span><span><b>Варвар</b><small>Ближний бой · 10% брони</small><em>♥ 175　⚔ 25</em></span><i>›</i></button>\n' +
+    ' <button class="full" onclick="openCursedVows()"><b>Клятва: Без клятвы</b><small>Добровольный договор · цена за силу ›</small></button>\n' +
+    ' <button class="full" onclick="openHeroBuilds()"><b>Архетип: Изначальный путь</b><small>Выбрать стиль боя ›</small></button>\n' +
+    ' <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>\n' +
+    ' <button class="dashboard-expedition art-0" onclick="openCampaignMaps()" style="--map-color:#314b40"><span class="expedition-emblem">♣</span><span class="expedition-copy"><small>ГЛАВА 1/8 · 0 ПРОЙДЕНО</small><b>Лес проклятых</b><em>I · Долг углей</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:0%"></span></button>\n' +
+    ' <div class="dashboard-map-strip" aria-label="Локации · прокручивается"><button class="dash-map map-0 selected" style="--map-color:#314b40" onclick="selectCampaignMap(0)"><span>♣</span><b>Лес проклятых</b><small>ВЫБРАНА</small></button><button class="dash-map map-1 " style="--map-color:#324a60" onclick="openCampaignMaps()"><span>◆</span><b>Пещера</b><small>🔒 Печать Хранителя: Лес проклятых</small></button><button class="dash-map map-2 " style="--map-color:#60383d" onclick="openCampaignMaps()"><span>⌂</span><b>Кровавая деревня</b><small>🔒 Печать Хранителя: Пещера</small></button><button class="dash-map map-3 " style="--map-color:#435a45" onclick="openCampaignMaps()"><span>≋</span><b>Мёртвые топи</b><small>🔒 Печать Хранителя: Кровавая деревня</small></button><button class="dash-map map-4 " style="--map-color:#694438" onclick="openCampaignMaps()"><span>♜</span><b>Пепельная крепость</b><small>🔒 Печать Хранителя: Мёртвые топи</small></button><button class="dash-map map-5 " style="--map-color:#564459" onclick="openCampaignMaps()"><span>†</span><b>Собор Безмолвия</b><small>🔒 Печать Хранителя: Пепельная крепость</small></button><button class="dash-map map-6 " style="--map-color:#524b52" onclick="openCampaignMaps()"><span>♛</span><b>Некрополь королей</b><small>🔒 Печать Хранителя: Собор Безмолвия</small></button><button class="dash-map map-7 " style="--map-color:#4b354f" onclick="openCampaignMaps()"><span>◈</span><b>Трон Бездны</b><small>🔒 Печать Хранителя: Некрополь королей</small></button></div>\n' +
+    ' <div class="dashboard-label">СЛОЖНОСТЬ <small>Странник</small></div>\n' +
+    ' <div class="dashboard-difficulty"><div class="difficulty-tile difficulty-active"><button class="selected" onclick="selectDifficulty(0)" aria-expanded="false">Ⅰ <b>Странник</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(1)" aria-expanded="false">Ⅱ <b>Воин</b></button></div><div class="difficulty-tile "><button class="" onclick="selectDifficulty(2)" aria-expanded="false">Ⅲ <b>Кошмар</b></button></div></div>\n' +
+    ' <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ 378 ◈ (все 9 боссов + Хранитель)</small>\n' +
+    ' \n' +
+    ' <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>🔒</i></button></div>\n' +
+    ' <button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>\n' +
+    ' <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>\n' +
+    ' <div class="dashboard-nav">\n' +
+    ' <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>\n' +
+    ' <button onclick="book()"><span>♜</span><b>Трофеи <small>0/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>\n' +
+    ' </div>\n' +
+    ' <footer class="dashboard-footer"><span>РЕКОРД 00:00 · ☠ 0</span><small>0.9.0 3D SOLO TEST.50</small></footer>\n' +
+    ' </div>',
+  expected: /0\.9\.0 3D SOLO TEST.44/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+=== gb49-current campaign-story-ui-solo status 1
+evalmachine.<anonymous>:18
+  const g=cv.getContext("2d"),im=g.createImageData(cv.width,cv.height),[pal,run]=keeperFrames[portrait?0:1].map(atob);
+                                                                                                                ^
+
+ReferenceError: atob is not defined
+    at keeperArt (evalmachine.<anonymous>:18:113)
+    at Object.markup (evalmachine.<anonymous>:57:32)
+    at readLine (evalmachine.<anonymous>:16:85)
+    at present (evalmachine.<anonymous>:35:3)
+    at evalmachine.<anonymous>:81:3
+    at Object.emit (evalmachine.<anonymous>:11:46)
+    at emitScene (evalmachine.<anonymous>:166:14)
+    at evalmachine.<anonymous>:204:67
+    at Object.emit (evalmachine.<anonymous>:11:46)
+    at finishRunIntroduction (evalmachine.<anonymous>:33:13)
+
+Node.js v24.24.0
+
+=== gb49-current boss-art-v2 status 0
+PASS actual 112px Canvas atlas 49 models, directions, phases, gait, attacks, arm detachment, renderer-only state, bounded 220 cache; > 4704 pose samples
+
+=== gb49-current ordinary-raster-coverage status 0
+PASS every 37 active ordinary identity decodes actual original raster; excludes legacy4 and boss-only hand12; ordinary/boss dispatch separate.

@@ -22,6 +22,9 @@ function applyArtDensity(next){
 function resetArtDensity(){artLowSamples=artHighSamples=0;applyArtDensity(desiredArtDensity());}
 function sampleArtDensity(fps){
  if(state!=="play"||window.CampaignCoop?.active)return;
+ // High quality is an explicit choice: never switch it to the pixel-art fallback
+ // when the frame rate dips. Keep logical input/world coordinates and area cap.
+ if(window.gameSettings?.graphics==="high"){artLowSamples=artHighSamples=0;return;}
  if(fps<42){artLowSamples++;artHighSamples=0;}
  else if(fps>=55){artHighSamples++;artLowSamples=0;}
  else {artLowSamples=artHighSamples=0;}
