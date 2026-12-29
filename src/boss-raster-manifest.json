@@ -180,6 +180,18 @@
           "bytes": 1560965
         }
       ]
+    },
+    {
+      "name": "recurringMarksmanGargoyleRaster",
+      "frames": 192,
+      "sha256": "34c1f6b93d65656621156f5897d2e08b2e5e613c5e4ca760774cbddbba54669c",
+      "files": [
+        {
+          "path": "boss-raster/recurringMarksmanGargoyleRaster-000.js",
+          "sha256": "9aee954d952e9f993a4633baeea022b3c315df1203da5986048252d4ce3af650",
+          "bytes": 1400585
+        }
+      ]
     }
   ]
 }

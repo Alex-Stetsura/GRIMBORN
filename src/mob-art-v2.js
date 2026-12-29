@@ -878,18 +878,92 @@ const MobArtV2=(()=>{
  function pose(e){const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),m=Math.hypot(dx,dy)>.015,trollWind=e.type===8&&(e.slamWarn||0)>0,attack=trollWind?1:(e.nightWarn||e.caveWarn||e.caveHealWarn||e.shootWarn||e.pursuitWarn||e.ghostPhaseWarn||0)>0?1:(e.nightActive||e.caveDash||e.caveHealFX||e.attackAnim||e.pursuitDash||e.nightSupportFX||e.shieldTarget&&!e.shieldTarget.dead?2:0);let dir=old?.dir??card(p.x-e.x,p.y-e.y);
   if(m)dir=card(dx,dy);if(attack){const tx=trollWind&&Number.isFinite(e.slamX)?e.slamX:(e.nightTX??e.caveTX??e.attackTX??e.shotTX??e.pursuitTX??p.x),ty=trollWind&&Number.isFinite(e.slamY)?e.slamY:(e.nightTY??e.caveTY??e.attackTY??e.shotTY??e.pursuitTY??p.y);dir=card(tx-e.x,ty-e.y);if(e.type===13&&((e.caveWarn>0&&e.caveKind==='rock')||(e.attackKind==='cave-rock'&&e.attackAnim>0))&&Number.isFinite(e.caveAngle))dir=card(Math.cos(e.caveAngle),Math.sin(e.caveAngle));if(e.type===14&&((e.caveWarn>0&&e.caveKind==='dive')||e.caveDash>0||(e.attackKind==='cave-dive'&&e.attackAnim>0))&&Number.isFinite(e.caveAngle))dir=card(Math.cos(e.caveAngle),Math.sin(e.caveAngle));if(e.type===15&&((e.caveWarn>0&&e.caveKind==='web')||(e.attackKind==='cave-web'&&e.attackAnim>0))&&Number.isFinite(e.caveAngle))dir=card(Math.cos(e.caveAngle),Math.sin(e.caveAngle));if(e.type===16&&((e.caveWarn>0&&e.caveKind==='hunt')||e.caveDash>0||(e.attackKind==='cave-hunt'&&e.attackAnim>0))&&Number.isFinite(e.caveAngle))dir=card(Math.cos(e.caveAngle),Math.sin(e.caveAngle));if(e.type===17&&((e.caveWarn>0&&e.caveKind==='beam')||(e.attackKind==='cave-beam'&&e.attackAnim>0))&&Number.isFinite(e.caveAngle))dir=card(Math.cos(e.caveAngle),Math.sin(e.caveAngle));if(e.type===18&&((e.caveWarn>0&&e.caveKind==='spore')||(e.attackKind==='cave-spore'&&e.attackAnim>0))&&Number.isFinite(e.caveAngle))dir=card(Math.cos(e.caveAngle),Math.sin(e.caveAngle));if(e.type===20&&(e.caveHealWarn>0||e.caveHealFX>0||e.attackKind==='cave-heal'&&e.attackAnim>0)&&Number.isFinite(e.caveHealTX)&&Number.isFinite(e.caveHealTY))dir=card(e.caveHealTX-e.x,e.caveHealTY-e.y);if(e.type===21&&((e.nightWarn>0&&e.nightKind==='mudLunge')||e.nightDash>0&&e.nightKind==='mudLunge'||(e.attackKind==='night-mudLunge'&&e.attackAnim>0))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===22&&((e.nightWarn>0&&e.nightKind==='bogSnare')||(e.attackKind==='night-bogSnare'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===23&&((e.nightWarn>0&&e.nightKind==='toadSpit')||(e.attackKind==='night-toadSpit'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===25&&((e.nightWarn>0&&e.nightKind==='shieldRush')||e.nightDash>0&&e.nightKind==='shieldRush'||(e.attackKind==='night-shieldRush'&&e.attackAnim>0))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===26&&((e.nightWarn>0&&e.nightKind==='siegeBolt')||(e.attackKind==='night-siegeBolt'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===27&&((e.nightWarn>0&&e.nightKind==='emberLine')||(e.attackKind==='night-emberLine'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===29&&((e.nightWarn>0&&e.nightKind==='silentProcession')||(e.attackKind==='night-silentProcession'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===30&&((e.nightWarn>0&&e.nightKind==='choirDive')||e.nightDash>0&&e.nightKind==='choirDive'||(e.attackKind==='night-choirDive'&&e.attackAnim>0))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===33&&((e.nightWarn>0&&e.nightKind==='tombSlab')||(e.attackKind==='night-tombSlab'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===34&&((e.nightWarn>0&&e.nightKind==='chariotCharge')||e.nightDash>0&&e.nightKind==='chariotCharge'||(e.attackKind==='night-chariotCharge'&&e.attackAnim>0))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===35&&((e.nightWarn>0&&e.nightKind==='scarabSwarm')||(e.attackKind==='night-scarabSwarm'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===31&&((e.nightWarn>0&&e.nightKind==='glassFan')||(e.attackKind==='night-glassFan'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===37&&((e.nightWarn>0&&e.nightKind==='voidFissure')||(e.attackKind==='night-voidFissure'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===38&&((e.nightWarn>0&&e.nightKind==='voidGaze')||(e.attackKind==='night-voidGaze'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===39&&((e.nightWarn>0&&e.nightKind==='shadowLunge')||e.nightDash>0&&e.nightKind==='shadowLunge'||(e.attackKind==='night-shadowLunge'&&e.attackAnim>0))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));if(e.type===40&&((e.nightWarn>0&&e.nightKind==='voidWeakness')||(e.attackKind==='night-voidWeakness'&&(e.attackAnim>0||e.nightActive>0)))&&Number.isFinite(e.nightAngle))dir=card(Math.cos(e.nightAngle),Math.sin(e.nightAngle));}
   const gait=(old?.gait??0)+(m?Math.min(18,Math.hypot(dx,dy)):0),frame=e.frozen>0?0:e.type===8&&attack===2&&e.attackKind==='troll-slam'?(e.attackAnim>.20?0:4):e.type===9&&attack===2&&e.attackKind==='contact'?(e.attackAnim>.14?0:4):e.type===10&&attack===2&&e.attackKind==='contact'?(e.attackAnim>.14?0:4):e.type===11&&attack===2&&e.attackKind==='contact'?(e.attackAnim>.14?0:4):e.type===13&&attack===2&&e.attackKind==='cave-rock'?(e.attackAnim>.22?0:4):e.type===14&&attack===2&&(e.caveDash>0||e.attackKind==='cave-dive')?(e.caveDash>0?0:4):e.type===15&&attack===2&&e.attackKind==='cave-web'?(e.attackAnim>.22?0:4):e.type===16&&attack===2&&(e.caveDash>0||e.attackKind==='cave-hunt')?(e.caveDash>0?0:4):e.type===17&&attack===2&&e.attackKind==='cave-beam'?(e.attackAnim>.22?0:4):e.type===18&&attack===2&&e.attackKind==='cave-spore'?(e.attackAnim>.22?0:4):e.type===20&&attack===2&&(e.caveHealFX>0||e.attackKind==='cave-heal')?(Math.max(e.caveHealFX||0,e.attackAnim||0)>.225?0:4):e.type===21&&attack===2&&e.nightKind==='mudLunge'&&(e.nightDash>0||e.attackKind==='night-mudLunge')?(e.nightDash>0?0:4):e.type===22&&attack===2&&e.attackKind==='night-bogSnare'?(Math.max(e.attackAnim||0,e.nightActive||0)>.21?0:4):e.type===23&&attack===2&&e.attackKind==='night-toadSpit'?(Math.max(e.attackAnim||0,e.nightActive||0)>.255?0:4):e.type===24&&attack===2&&e.attackKind==='night-bogWard'?(Math.max(e.attackAnim||0,e.nightSupportFX||0)>.225?0:4):e.type===25&&attack===2&&e.nightKind==='shieldRush'&&(e.nightDash>0||e.attackKind==='night-shieldRush')?(e.nightDash>0?0:4):e.type===26&&attack===2&&e.attackKind==='night-siegeBolt'?(Math.max(e.attackAnim||0,e.nightActive||0)>.255?0:4):e.type===27&&attack===2&&e.attackKind==='night-emberLine'?(Math.max(e.attackAnim||0,e.nightActive||0)>.385?0:4):e.type===28&&attack===2&&e.attackKind==='night-cinderRally'?(Math.max(e.attackAnim||0,e.nightSupportFX||0)>.225?0:4):e.type===29&&attack===2&&e.attackKind==='night-silentProcession'?(Math.max(e.attackAnim||0,e.nightActive||0)>.35?0:4):e.type===30&&attack===2&&e.nightKind==='choirDive'&&(e.nightDash>0||e.attackKind==='night-choirDive')?(e.nightDash>0?0:4):e.type===33&&attack===2&&e.attackKind==='night-tombSlab'?(Math.max(e.attackAnim||0,e.nightActive||0)>.21?0:4):e.type===34&&attack===2&&e.nightKind==='chariotCharge'&&(e.nightDash>0||e.attackKind==='night-chariotCharge')?(e.nightDash>0?0:4):e.type===35&&attack===2&&e.attackKind==='night-scarabSwarm'?(Math.max(e.attackAnim||0,e.nightActive||0)>.33?0:4):e.type===36&&attack===2&&e.attackKind==='night-graveShield'?(Math.max(e.attackAnim||0,e.nightSupportFX||0)>.225?0:4):e.type===31&&attack===2&&e.attackKind==='night-glassFan'?(Math.max(e.attackAnim||0,e.nightActive||0)>.21?0:4):e.type===32&&attack===2&&e.attackKind==='night-incenseHeal'?(Math.max(e.attackAnim||0,e.nightSupportFX||0)>.225?0:4):e.type===37&&attack===2&&e.attackKind==='night-voidFissure'?(Math.max(e.attackAnim||0,e.nightActive||0)>.265?0:4):e.type===38&&attack===2&&e.attackKind==='night-voidGaze'?(Math.max(e.attackAnim||0,e.nightActive||0)>.275?0:4):e.type===39&&attack===2&&e.nightKind==='shadowLunge'&&(e.nightDash>0||e.attackKind==='night-shadowLunge')?(e.nightDash>0?0:4):e.type===40&&attack===2&&e.attackKind==='night-voidWeakness'?(Math.max(e.attackAnim||0,e.nightActive||0)>.21?0:4):flying.has(e.type)?Math.floor(anim*(e.type===14?10:7)+(e.flankLane||0))%6:m?Math.floor(gait/4)%6:attack?Math.floor(anim*10)%6:0;
-  poses.set(e,{x:e.x,y:e.y,dir,gait});return {dir,frame,attack};}
+  poses.set(e,{x:e.x,y:e.y,dir,gait,frame:window.gameSettings?.graphics==="low"?Math.floor(frame/2)*2:frame,attack});return {dir,frame,attack};}
  function displaySize(type){return type>=21?59:type>=13?44:type===8?44:type>=9?41:39;}
  function draw(e,x,y){if(!owns(e))return false;const q=pose(e),size=displaySize(e.type),air=flying.has(e.type)?-3-Math.sin(anim*(e.type===2?9:4)+(e.flankLane||0))*2:0,cv=sprite(e.type,q.dir,window.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.attack);
+  poses.get(e).air=air;
   c.save();const a=c.globalAlpha;c.globalAlpha=a*.65;c.fillStyle='#100c16';c.beginPath();c.ellipse(x,y+1,size*.26,Math.max(2.5,size*.079),0,0,Math.PI*2);c.fill();c.globalAlpha=a;c.imageSmoothingEnabled=true;c.imageSmoothingQuality=window.gameSettings?.graphics==='low'?'low':'medium';c.drawImage(cv,Math.round(x-size/2),Math.round(y-size+3+air),size,size);c.restore();
   if(e.type===6&&e.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){c.save();c.globalAlpha*=.34+.1*Math.sin(anim*7);c.strokeStyle='#a48ae8';c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(X(e.shieldTarget.x),Y(e.shieldTarget.y)-10);c.stroke();c.restore();}return true;}
- function drawDeath(e,t,x,y){if(!owns(e))return false;const [kind,shadow,mid,hi,accent]=defs[e.type],size=displaySize(e.type),body=sprite(e.type,0,0,0),dir=((e.seed||e.type)%2)?1:-1,air=flying.has(e.type),blob=beasts.has(e.type),solid=rock.has(e.type),k=clamp(t,0,1),n=window.gameSettings?.particles===false?3:7;
+ // The corpse keeps the last actual rendered animation state, not an idle front view.
+ // Only visual scalars cross the existing death event; no enemy or timer mutation.
+ function deathSnapshot(e){
+  if(!owns(e))return null;
+  const last=poses.get(e);
+  if(last)return {dir:last.dir,frame:last.frame,action:last.attack,air:last.air||0};
+  const tx=e.nightTX??e.caveTX??e.attackTX??e.shotTX??e.pursuitTX,
+   ty=e.nightTY??e.caveTY??e.attackTY??e.shotTY??e.pursuitTY;
+  const dx=Number.isFinite(tx)?tx-e.x:0,dy=Number.isFinite(ty)?ty-e.y:0;
+  return {dir:Math.abs(dx)+Math.abs(dy)>.001?card(dx,dy):0,frame:0,action:0,air:flying.has(e.type)?-3:0};
+ }
+ // Native opaque bounds are cached per sprite canvas; the transformed solid
+ // body is anchored at its original foot/contact plane, including a rotated fall.
+ const deathBounds=new WeakMap();
+ function opaqueBounds(cv){
+  let b=deathBounds.get(cv);if(b)return b;
+  const g=cv.getContext('2d'),im=g.getImageData?.(0,0,N,N),d=im?.data;let x0=N,y0=N,x1=0,y1=0,edge=[];
+  if(d?.length===N*N*4)for(let y=0;y<N;y++){
+   let l=N,r=0;for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x+1);}
+   if(r>l){x0=Math.min(x0,l);x1=Math.max(x1,r);y0=Math.min(y0,y);y1=Math.max(y1,y+1);edge.push([l,y],[l,y+1],[r,y],[r,y+1]);}
+  }
+  b=x1>x0&&y1>y0?[x0,y0,x1,y1]:[0,0,N,N];
+  // Small convex silhouette hull, computed once, makes actual contact precise
+  // without checking every original RGBA pixel in each corpse frame.
+  if(!edge.length)edge=[[0,0],[0,N],[N,0],[N,N]];
+  edge.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const half=points=>{const out=[];for(const p of points){while(out.length>=2&&cross(out[out.length-2],out[out.length-1],p)<=0)out.pop();out.push(p);}return out;};
+  b.push(half(edge).slice(0,-1).concat(half(edge.slice().reverse()).slice(0,-1)));deathBounds.set(cv,b);return b;
+ }
+ function smooth(a,b,k){const v=clamp((k-a)/(b-a),0,1);return v*v*(3-2*v);}
+ function bodyAtFloor(cv,size,base,dx,angle,sx,sy,opacity,lift=0){
+  if(opacity<=0)return;const b=opaqueBounds(cv),scale=size/N,px=N/2,py=b[3],sin=Math.sin(angle),cos=Math.cos(angle);
+  let ymax=-Infinity;for(const [x,y] of b[4])ymax=Math.max(ymax,(x-px)*scale*sx*sin+(y-py)*scale*sy*cos);
+  c.save();c.globalAlpha*=opacity;c.translate(dx,base-ymax-lift);c.rotate(angle);c.scale(sx,sy);c.drawImage(cv,-px*scale,-py*scale,size,size);c.restore();
+ }
+ const spiritDeath=new Set([1,2,6,14,17,30]),casterDeath=new Set([20,22,24,27,28,29,31,32,36,39,40]),legDeath=new Set([15,35]);
+ function drawDeath(e,t,x,y){if(!owns(e))return false;
+  const [kind,shadow,mid,hi,accent]=defs[e.type],size=displaySize(e.type),v=e.mobVisual??{dir:0,frame:0,action:0,air:0},
+   face=clamp(v.dir|0,0,3),body=sprite(e.type,face,clamp(v.frame|0,0,5),clamp(v.action|0,0,2)),
+   dir=face===3?-1:face===1?1:((e.seed||e.type)%2)?1:-1,air=flying.has(e.type),blob=beasts.has(e.type),solid=rock.has(e.type),k=clamp(t,0,1),n=window.gameSettings?.particles===false?3:7,
+   bb=opaqueBounds(body),base=-size+3+bb[3]*size/N+(Number.isFinite(v.air)?v.air:0),fade=1-smooth(.70,1,k);
   c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-k)*3.6);
-  if(k<.84){c.save();c.translate(dir*k*(solid?8:5),air?-k*9:blob?k*3:k*8);c.rotate(dir*k*(solid?1.1:air?.21:blob?.36:.87));c.scale(1+blob*k*.32,Math.max(.12,1-k*(blob?.97:air?.57:.7)));c.drawImage(body,-size/2,-size+3,size,size);c.restore();}
+  if(k===0){c.drawImage(body,Math.round(x-size/2)-x,Math.round(y-size+3+(v.air||0))-y,size,size);}
+  else if(k<1){
+   if(e.type===38){ // Iris focus collapses into the actual closing/recovery pose, tentacles contract.
+    const tuck=smooth(.08,.35,k),close=smooth(.17,.30,k),rec=sprite(e.type,face,4,2),sink=smooth(.40,.86,k);
+    bodyAtFloor(body,size,base,0,0,1-.23*tuck,1-.13*tuck,fade*(1-close),-2*tuck);
+    bodyAtFloor(rec,size,base,0,0,1-.62*sink-.23*tuck,1-.66*sink-.13*tuck,fade*close,-2*tuck+6*sink);
+   }else if(e.type===34){ // Rider folds forward on the stationary axle; wheels never flatten or tumble through ground.
+    const fold=smooth(.12,.58,k),settle=smooth(.38,.80,k),cut=57,scale=size/N,topH=cut*scale,bottomH=(N-cut)*scale,dy=-size+3;
+    c.save();c.globalAlpha*=fade;c.translate(dir*settle*2,0);
+    c.drawImage(body,0,cut,N,N-cut,-size/2,dy+topH,size,bottomH);
+    c.save();c.translate(dir*fold*5,dy+topH);c.rotate(dir*fold*.52);c.scale(1-.12*fold,1-.48*fold);
+    c.drawImage(body,0,0,N,cut,-size/2,-topH,size,topH);c.restore();c.restore();
+   }else if(spiritDeath.has(e.type)){ // Wraith unravels upward; flying stone falls rather than levitates.
+    if(solid){const fall=smooth(.10,.55,k),breakup=smooth(.42,.91,k);
+     bodyAtFloor(body,size,base,dir*fall*4,dir*fall*.32,1-.20*breakup,1-.50*breakup,fade,Number.isFinite(v.air)?v.air*fall:0);
+    }else if(e.type===2){const fall=smooth(.08,.62,k);
+     bodyAtFloor(body,size,base,dir*fall*8,dir*fall*1.12,1-.20*fall,1-.20*fall,fade,Number.isFinite(v.air)?v.air*fall:0);
+    }else{const drift=smooth(.12,.88,k);
+     bodyAtFloor(body,size,base,dir*drift*4,Math.sin(k*3.1)*.12,1-.58*drift,1+.28*drift,fade,drift*size*.30);}
+   }else if(legDeath.has(e.type)){ // Jointed chitin flips, then curls into a compact shell.
+    const roll=smooth(.10,.48,k),curl=smooth(.38,.88,k);
+    bodyAtFloor(body,size,base,dir*roll*5,dir*Math.PI*roll,1-.43*curl,1-.35*curl,fade);
+   }else if(blob){ // Slime and toad spread into a low puddle, then contract.
+    const spread=smooth(.08,.54,k),shrink=smooth(.51,.89,k);
+    bodyAtFloor(body,size,base,0,0,1+.24*spread-.62*shrink,1-.70*spread,fade);
+   }else if(casterDeath.has(e.type)){ // Robe folds down on its knees; staff silhouette bows with the torso, no spin.
+    const kneel=smooth(.08,.50,k),bow=smooth(.36,.88,k);
+    bodyAtFloor(body,size,base,dir*bow*3,dir*bow*.48,1+.08*kneel,1-.47*kneel-.20*bow,fade);
+   }else{ // Armored/ground unit loses balance, pivots down and settles on the contact plane.
+    const flinch=smooth(0,.15,k),fall=smooth(.14,.62,k),settle=smooth(.62,.86,k);
+    bodyAtFloor(body,size,base,dir*(flinch*2+fall*8),dir*fall*(solid?1.36:1.55),1-.12*settle,1-.10*flinch-.12*settle,fade);
+   }
+  }
   for(let i=0;i<n;i++){const a=i*2.399+e.type*.71,rad=(5+i*3.4)*k,xx=Math.cos(a)*rad,yy=Math.sin(a)*rad*.52-Math.sin(k*Math.PI)*(solid?9:air?17:11);c.fillStyle=i%3===0?accent:i%3===1?mid:hi;c.fillRect(Math.round(xx),Math.round(yy-(1-k)*13),solid?3:blob?2.8:1.8,solid?2.8:air?4:2);}
   // Type-specific death material: vertebrae, drifting ribbons, ash, chitin,
   // crystal fragments, dried mud or cloth strips, without changing damage.
   c.strokeStyle=shadow;c.lineWidth=1.1;for(let j=0;j<2+(e.type%3);j++){const a=e.type*.3+j*2.1,rr=k*(10+j*3);c.beginPath();c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr*.5);c.lineTo(Math.cos(a)*(rr+4),Math.sin(a)*(rr+4)*.5+(air?-k*7:blob?2:0));c.stroke();}
   c.restore();return true;}
- return Object.freeze({ids:IDs,defs,owns,sprite,draw,drawDeath,displaySize,cacheSize:()=>cache.size});
+ return Object.freeze({ids:IDs,defs,owns,sprite,draw,deathSnapshot,drawDeath,displaySize,cacheSize:()=>cache.size});
 })();

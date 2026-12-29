@@ -1,0 +1,7 @@
+# GRIMBORN 0.9.0 — 3D SOLO TEST.39
+- Ordinary deaths now preserve latest actually drawn direction/frame/action rather than snapping front. 8 family-specific grounded/airborne material reactions, including armored toppling, caster folding, chariot axle settling, eye contraction, spirits and winged stone, scarab/spider curl and slime spread. Existing visual corpse lifetime/cap (36), stains and particles untouched, no gameplay changes. 2,808 living sprite states unchanged, 88 native death events exact initially, 96 paired gameplay snapshots across all eight maps exact, 112 actual deaths per side.
+- Five ordinary dash types (21,25,30,34,39) now show rounded capsule warnings including their true swept ends and remaining path. Previously 5 world units beyond square warning could receive damage; actual geometry and damage unchanged. Four grounded terrain cover paths verified, no hit through stone. 150 unaffected visual traces pixel/command-identical and 120 changed capsule cases across two viewports.
+- Original Fortress Marksman and Cathedral Choir Gargoyle recurring boss models, 192 independently painted poses; native 106px footprint, unique grounded neutral readiness and stone-wing flight. No behavior changes.
+- Exact split source rejoined byte-for-byte; only single-player. Real physical iPhone not tested.
+
+- 175 native regression suites, plus Chrome actual controlled death events and rounded shield-rush warning.

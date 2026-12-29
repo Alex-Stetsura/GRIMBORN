@@ -252,10 +252,23 @@ const BossArtV2=(()=>{
    recurringDrownedLegionaryDecoded.set(index,img);while(recurringDrownedLegionaryDecoded.size>48)recurringDrownedLegionaryDecoded.delete(recurringDrownedLegionaryDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
  }
+
+ // Original Siege Marksman & Choir Gargoyle: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMarksmanGargoyleRaster
+ const recurringMarksmanGargoyleDecoded=new Map();
+ function rasterRecurringMarksmanGargoyle(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="26"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMarksmanGargoyleDecoded.get(index);
+  if(!img){const [p,r]=recurringMarksmanGargoyleRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMarksmanGargoyleDecoded.set(index,img);while(recurringMarksmanGargoyleDecoded.size>48)recurringMarksmanGargoyleDecoded.delete(recurringMarksmanGargoyleDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
   key=String(key);if(!specs[key])return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+  if((key==="26"||key==="30")&&rasterRecurringMarksmanGargoyle(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="21"||key==="25")&&rasterRecurringDrownedLegionary(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="11"||key==="22")&&rasterRecurringGhoulTrapper(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="8"||key==="10")&&rasterRecurringTrollExecutioner(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
