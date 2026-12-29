@@ -17,7 +17,7 @@ for(const [W,H,quality] of [[390,844,'high'],[844,390,'low']]){
  for(const props of bosses)for(const phase of props.type===12?[1]:[1,2,3])for(let dir=0;dir<4;dir++){
   const angle=[Math.PI/2,0,-Math.PI/2,Math.PI][dir],e={x:170,y:190,attackAnim:.25,specialAngle:angle,mWarn:0,mAnim:.25,mDashAngle:angle,phase,...props};
   const before=JSON.stringify(e);b.emit('run:beforeStart');b.calls.length=0;b.ba.draw(e,e.x,e.y);let live=b.calls.at(-1),q=b.ba.deathSnapshot(e);assert.equal(JSON.stringify(e),before);assert.equal(q.dir,dir);assert.equal(hash(live[0]),hash(b.ba.spriteForSnapshot(q)));
-  a.calls.length=0;a.ba.draw({...e},e.x,e.y);let previous=a.calls.at(-1);if(props.guardianId!=="forest"&&!props.trialJudge&&!props.morbiusBoss&&!(!props.finalGuardian&&[13,38].includes(props.type)))assert.equal(hash(live[0]),hash(previous[0]));assert.deepEqual(live.slice(1),previous.slice(1),'live pose unchanged');
+  a.calls.length=0;a.ba.draw({...e},e.x,e.y);let previous=a.calls.at(-1);if(props.guardianId!=="cave"&&!props.trialJudge&&!props.morbiusBoss&&!(!props.finalGuardian&&[13,38].includes(props.type)))assert.equal(hash(live[0]),hash(previous[0]));assert.deepEqual(live.slice(1),previous.slice(1),'live pose unchanged');
   // Calling the public pose function after a draw must not change the stored actual frame.
   b.ba.pose(e,b.ba.pickKey(e));assert.equal(JSON.stringify(b.ba.deathSnapshot(e)),JSON.stringify(q));
   e.dead=true;const preDeath=JSON.stringify(e);b.emit('enemy:death',e);b.calls.length=0;b.an.drawDeaths();let death=b.calls.at(-1);
@@ -25,14 +25,14 @@ for(const [W,H,quality] of [[390,844,'high'],[844,390,'low']]){
   if(e.finalGuardian){
    const oldCanvas=hash(b.main),oldLights=JSON.stringify(b.ctx.lights);b.calls.length=0;const actual=b.sc.captureGuardian(e);
    assert.equal(hash(b.main),oldCanvas);assert.equal(JSON.stringify(b.ctx.lights),oldLights);assert.equal(b.calls.length,0,'no main canvas draw or backup with real snapshot');
-   const density=e.guardianId==="forest"?2:1,expected=createCanvas(144*density,144*density),g=expected.getContext('2d');g.scale(density,density);const top=(e.guardianId==='cathedral'||e.guardianId==='abyss'?132:125)-q.size*106/112-q.bob;
+   const density=e.guardianId==="forest"||e.guardianId==="cave"?2:1,expected=createCanvas(144*density,144*density),g=expected.getContext('2d');g.scale(density,density);const top=(e.guardianId==='cathedral'||e.guardianId==='abyss'?132:125)-q.size*106/112-q.bob;
    g.imageSmoothingEnabled=density>1;g.drawImage(live[0],Math.round(72-q.size*.5),Math.max(0,Math.min(144-q.size,Math.round(top))),q.size,q.size);
    assert.equal(hash(actual),hash(expected),'seal source rendered from exact original live raster');cinematics++;
   }
  }
  for(const [guardianId,type] of finals){
   const e={type,x:170,y:190,big:true,finalGuardian:true,guardianId,phase:3,armDetached:guardianId==='village'};assert.equal(b.ba.deathSnapshot(e),null);
-  const old=a.sc.captureGuardian({...e}),fresh=b.sc.captureGuardian(e);if(guardianId!=="forest")assert.equal(hash(old),hash(fresh),'unrendered fallback direct crop changed '+guardianId);else {assert.equal(fresh.width,144);assert.notEqual(hash(old),hash(fresh));}
+  const old=a.sc.captureGuardian({...e}),fresh=b.sc.captureGuardian(e);if(guardianId!=="cave")assert.equal(hash(old),hash(fresh),'unrendered fallback direct crop changed '+guardianId);else {assert.equal(fresh.width,144);assert.notEqual(hash(old),hash(fresh));}
  }
  // Actual submerged body is clipped externally in drawBody and remains at that same offset in first corpse frame.
  const e={type:21,guardianId:'swamp',big:true,finalGuardian:true,phase:3,x:170,y:190,submerged:true,specialAngle:0,attackAnim:.4};b.emit('run:beforeStart');b.calls.length=0;b.ba.draw(e,e.x,e.y+57);const live=b.calls.at(-1);assert(b.ba.deathSnapshot(e).submerged);b.emit('enemy:death',e);b.calls.length=0;b.clips.length=0;b.an.drawDeaths();const dead=b.calls.at(-1);assert.equal(hash(dead[0]),hash(live[0]));assert.equal(dead[1]+e.x,live[1]);assert.equal(dead[2]+e.y,live[2]);assert.equal(b.clips.length,1);
