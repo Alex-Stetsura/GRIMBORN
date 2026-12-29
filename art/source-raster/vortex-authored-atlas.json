@@ -1,0 +1,68 @@
+{
+  "description": "Original supplied art normalized to the actual ground plane. Four exact RGBA cells, source aperture centers aligned (128,128), every visible pixel fits true field radius. Runtime projects y by .72; no generated or opaque center. Lossless RGBA RLE, no color quantization.",
+  "source_sha256": "b99ab7d7d8735261247e619de10e260056029731b421823a90ed372ec01d98f7",
+  "atlas_sha256": "a12c1c27542883a92a7b382ab4d96c80f8409e5129a45bfd5c84e0793fce9f62",
+  "embedded_raster_json_sha256": "e3281c42adb7316871252116ae9722a218dccac63b1b42a633376a75d459d175",
+  "entries": [
+    {
+      "pose": "base-relaxed",
+      "x": 0,
+      "y": 0,
+      "width": 256,
+      "height": 256,
+      "center": [
+        128,
+        128
+      ],
+      "rgba_sha256": "2f0412b899ad1d242653b8bd93ac3e3b32d49061c087ebc6ae29c2b19cb31278",
+      "max_visible_radius_px": 121.84,
+      "opaque_fraction": 0.0309,
+      "transparent_center_8px": true
+    },
+    {
+      "pose": "base-tight",
+      "x": 256,
+      "y": 0,
+      "width": 256,
+      "height": 256,
+      "center": [
+        128,
+        128
+      ],
+      "rgba_sha256": "1bbc9be96bb5025a6afd3e49a7cdaec7ed2b03071930e188cd051e5bcd3a090a",
+      "max_visible_radius_px": 121.83,
+      "opaque_fraction": 0.1465,
+      "transparent_center_8px": true
+    },
+    {
+      "pose": "evo-relaxed",
+      "x": 0,
+      "y": 256,
+      "width": 256,
+      "height": 256,
+      "center": [
+        128,
+        128
+      ],
+      "rgba_sha256": "36a07c6dbda4c2a13879d08efffa40c952e3dcb1a7a5cb4f32d8e2ecd183e583",
+      "max_visible_radius_px": 122.3,
+      "opaque_fraction": 0.1327,
+      "transparent_center_8px": true
+    },
+    {
+      "pose": "evo-tight",
+      "x": 256,
+      "y": 256,
+      "width": 256,
+      "height": 256,
+      "center": [
+        128,
+        128
+      ],
+      "rgba_sha256": "1fdd438f7a6700ed0b83f057f68572e30038630e44e2c45e53564eaef903b688",
+      "max_visible_radius_px": 122.49,
+      "opaque_fraction": 0.2019,
+      "transparent_center_8px": true
+    }
+  ]
+}

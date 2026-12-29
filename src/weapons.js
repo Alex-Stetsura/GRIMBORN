@@ -306,7 +306,7 @@ function updateWeaponZones(dt){
    const e=z.target;if(e&&!e.dead&&!ghostPhased(e)&&dist(e,p)<=160){hit(e,z.damage,"graveChain",{evolution:true});graveChainCue(e,true,true);}
    continue;
   }
-  else if(z.kind==="vortexEcho"&&z.arm<=0){vortexPulse(z.x,z.y,z.radius,z.damage,26,true);continue;}
+  else if(z.kind==="vortexEcho"&&z.arm<=0){vortexPulse(z.x,z.y,z.radius,z.damage,26,true,true);continue;}
 
   if(z.life>0)weaponZones[write++]=z;
  }
@@ -352,13 +352,17 @@ registerWeapon("hammer",{
   p.hammerCD=Math.max(2.5,4.35-r*.23);castCue("hammer",target,false,{origin:{x:target.x,y:target.y},radius,evolution:evo});
  }
 });
-function vortexPulse(x,y,radius,damage,force,evo){
+function vortexPulse(x,y,radius,damage,force,evo,echo=false){
+ const moves=[];
  for(const e of enemies.slice()){
   if(e.dead||ghostPhased(e))continue;const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy);if(d>radius)continue;
   hit(e,damage,"vortex",{evolution:evo});
-  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force);LocationGeometry.move(map,e,dx/d*move,dy/d*move,11);}
+  if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead)&&d>1){const move=Math.min(d,force),ox=e.x,oy=e.y;LocationGeometry.move(map,e,dx/d*move,dy/d*move,11);if(Math.hypot(e.x-ox,e.y-oy)>1e-6)moves.push({fromX:ox-x,fromY:oy-y,toX:e.x-x,toY:e.y-y});}
  }
  castCue("vortex",null,false,{origin:{x,y},radius,evolution:evo});
+ // One presentation-only cue per actual native pulse. Each endpoint is
+ // measured AFTER collision-limited movement; no guessed boss/pull trace.
+ GameEvents.emit("weapon:vortexVisual",{x,y,radius,evolution:evo,echo,moves});
 }
 registerWeapon("vortex",{
  maxLevel:5,upgrade:{name:"Гравитационная печать",description:"Стягивает обычных врагов к выбранной цели и ранит их; боссы не смещаются"},targetRequired:true,

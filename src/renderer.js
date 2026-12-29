@@ -489,7 +489,7 @@ const WeaponVisuals=(()=>{
  function add(kind,x,y,angle,evo,stage,radius,halfArc,castHero){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
-  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&kind!=="hammer"&&kind!=="funeralLantern"&&stage!=="cast")return;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&kind!=="hammer"&&kind!=="funeralLantern"&&kind!=="vortex"&&stage!=="cast")return;
   const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
@@ -510,8 +510,14 @@ const WeaponVisuals=(()=>{
   add("funeralLantern",v.x,v.y,0,v.evolution,"pulse",v.radius);
   const e=events[events.length-1];e.life=.32;e.finalLantern=!!v.final;e.hitOffsets=Array.isArray(v.hitOffsets)?v.hitOffsets.filter(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)).slice(0,4):[];
  });
+ GameEvents.on("weapon:vortexVisual",v=>{
+  if(!v||![v.x,v.y,v.radius].every(Number.isFinite)||v.radius<=0)return;
+  add("vortex",v.x,v.y,0,v.evolution,"pulse",v.radius);
+  const e=events[events.length-1];e.life=.30;e.vortexEcho=!!v.echo;
+  e.vortexMoves=(Array.isArray(v.moves)?v.moves:[]).filter(m=>[m.fromX,m.fromY,m.toX,m.toY].every(Number.isFinite)).sort((a,b)=>Math.hypot(b.toX-b.fromX,b.toY-b.fromY)-Math.hypot(a.toX-a.fromX,a.toY-a.fromY)).slice(0,3);
+ });
  GameEvents.on("weapon:cast",v=>{
-  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern")return;
+  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex")return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
@@ -529,7 +535,7 @@ const WeaponVisuals=(()=>{
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
  });
  GameEvents.on("weapon:impact",v=>{
-  if(!v||v.kind==="hammer"||v.kind==="funeralLantern")return; // one actual area cue; native HP/text still renders per hit
+  if(!v||v.kind==="hammer"||v.kind==="funeralLantern"||v.kind==="vortex")return; // one actual area cue; native HP/text still renders per hit
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
@@ -540,7 +546,7 @@ const WeaponVisuals=(()=>{
    const e=events[i],age=anim-e.born;
    if(age>e.life||age<0)continue;
    events[w++]=e;
-   if((e.kind==="hammer"||e.kind==="funeralLantern")&&window.WeaponArtV2?.cue)continue; // ground layer before damage text
+   if((e.kind==="hammer"||e.kind==="funeralLantern"||e.kind==="vortex")&&window.WeaponArtV2?.cue)continue; // ground layer before damage text
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
@@ -602,9 +608,10 @@ const WeaponVisuals=(()=>{
      line(x-rr,y,x+rr,y,col,1.3);line(x,y-ry,x,y+ry,col,1.3);rect(x-9,y-14-20*fade,18,8,col);rect(x-2,y-27-20*fade,4,14,"#72503c");
      if(advanced){weaponEllipse(x,y,rr*.86,ry*.86,"#fff5d5",2);for(let i=0;i<8;i++){const a=i*Math.PI/4;line(x,y,x+rr*Math.cos(a),y+ry*Math.sin(a),"#d9b872",1.1);}}
     }else if(e.kind==="vortex"){
-     const col=advanced?"#f4a1f6":"#ad79e1";circle(x,y,4+10*fade,"#20142f");
-     for(let i=0;i<4;i++){const a=e.angle+i*Math.PI/2+t*3;const radius=r*(1-.64*t);c.beginPath();c.ellipse(x,y,radius,radius*.72,0,a,a+.92);c.strokeStyle=col;c.lineWidth=advanced?3:2;c.stroke();}
-     if(advanced)weaponEllipse(x,y,r*.89,r*.64,"#6f3a9c",2);
+     // If the optional art module is missing, one restrained contracting
+     // outline preserves the pulse cue without bringing back opaque disks.
+     const col=advanced?"#f4a1f6":"#ad79e1";
+     for(let i=0;i<3;i++){const a=e.angle+i*Math.PI*2/3+t*3;const radius=r*(1-.46*t);c.beginPath();c.ellipse(x,y,radius,radius*.72,0,a,a+.65);c.strokeStyle=col;c.lineWidth=advanced?1.6:1.2;c.stroke();}
     }else if(e.kind==="boneShield"){
      const col=advanced?"#efc985":"#dfdfc7";weaponEllipse(x,y,rr,ry,col,2);
      for(let i=0;i<8;i++){const a=i*Math.PI/4,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*ry;line(px,py-5,px,py+5,col,2);circle(px,py-5,2,col);circle(px,py+5,2,col);}
@@ -731,7 +738,15 @@ const WeaponVisuals=(()=>{
    c.save();window.WeaponArtV2.cue(c,e,x,y,age/e.life);c.restore();
   }
  }
- return Object.freeze({draw,drawHammer,drawLantern,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+ function drawVortex(){
+  if(!window.WeaponArtV2?.cue)return;
+  for(const e of events){if(e.kind!=="vortex")continue;
+   const age=anim-e.born;if(age<0||age>e.life)continue;
+   const x=X(e.x),y=Y(e.y);if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
+   c.save();window.WeaponArtV2.cue(c,e,x,y,age/e.life);c.restore();
+  }
+ }
+ return Object.freeze({draw,drawHammer,drawLantern,drawVortex,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
 // Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
@@ -1037,7 +1052,8 @@ function drawRunWeaponZones(){
    if(z.kind==="hammer"){const fall=35*(1-progress);rect(x-10,y-fall-9,20,10,col);rect(x-2,y-fall-24,4,16,"#8a6847");}
    if(z.evolution)weaponEllipse(x,y,r*.78,r*.56,"#ffeaaa",2.0);
   }else if(z.kind==="vortexEcho"){
-   c.globalAlpha=.72;weaponEllipse(x,y,r,r*.72,"#f0a5ec",2.2);for(let i=0;i<4;i++){const a=anim*2+i*Math.PI/2;c.beginPath();c.ellipse(x,y,r*.6,r*.43,0,a,a+.71);c.strokeStyle="#ab75e4";c.stroke();}
+   // Pending echo is not another hit or second visible disk. The actual
+   // echo pulse owns its own presentation on the authoritative .36s tick.
   }c.restore();
  }
  if(p.boneWard>0&&p.boneCharges>0){const x=X(p.x),y=Y(p.y)-5,r=p.boneRadius,evo=isWeaponEvolved("boneShield"),col=evo?"#f4d18c":"#d8dcc7";
@@ -1272,7 +1288,7 @@ rect(x-10,y-hpHeight,
 
 AnimationState.drawEnemyAttacks?.();
 drawCaveHealEffects();
-WeaponVisuals.drawLantern();drawRunWeaponZones();WeaponVisuals.drawHammer();
+WeaponVisuals.drawVortex();WeaponVisuals.drawLantern();drawRunWeaponZones();WeaponVisuals.drawHammer();
 for(const pool of poisonPools)drawPoisonPool(pool);
 for(const b of shots)if(b.kind!=="spiderSpit")drawWeaponProjectile(b);
 for(const b of enemyShots){
