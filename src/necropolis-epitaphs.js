@@ -23,15 +23,38 @@ const NecropolisEpitaphs=(()=>{
   return options.sort((a,b)=>a.distance-b.distance||a.x-b.x||a.y-b.y)[0]||null;
  }
  function prepare(q){
-  q.points=q.necropolis.points.map(p=>({...p}));
+  q.points=q.necropolis.points.map(p=>({...p}));q.necropolis.sealUsed=false;
  }
  function near(q=sideQuest){
   if(map!==6||window.CampaignCoop?.active||state!=="play"||q?.phase!=="active"||!q.necropolis||!q.spawned||p.hp<=0||sideQuestBusy()||time>q.deadline||d(p,q)>330)return null;
   return q.points.filter(a=>!a.done&&d(a,p)<radius&&!LocationGeometry.firstBlock(6,p.x,p.y,a.x-p.x,a.y-p.y,0)).sort((a,b)=>d(a,p)-d(b,p))[0]||null;
  }
- function prompt(){const a=near();return a?"◇ ПРОЧИТАТЬ · E":"";}
+ // The names are learned in this specific live run, not by an old journal
+ // unlock. One optional physical seal only during the king's genuine ritual.
+ const RITUAL_REACH=42;
+ function earned(q=sideQuest){
+  return map===6&&!window.CampaignCoop?.active&&state==="play"&&p.hp>0&&q?.phase==="done"&&q.rewarded&&q.necropolis&&q.spawned&&q.points.length===3&&defs.every(v=>q.points.some(a=>a.id===v.id&&a.done))&&q.targets.length===3&&q.targets.every(e=>e.questKilled&&e.killOwnerId==="solo")&&!q.necropolis.sealUsed;
+ }
+ function ritualAvailable(g=guardianRun.enemy){return !!(earned()&&GuardianArena.active()&&g===guardianRun.enemy&&g?.finalGuardian&&g.guardianId==="necropolis"&&!g.dead&&!g.royalRitualUsed&&g.specialKind==="guardianNecropolisRitual"&&g.royalTombs?.length===2&&!g.royalTombs.some(t=>t.sealed)&&(g.warn>0||g.specialActive>0));}
+ function ritualNear(){
+  const g=guardianRun.enemy;if(!ritualAvailable(g))return null;
+  return g.royalTombs.filter(t=>d(t,p)<RITUAL_REACH&&!LocationGeometry.firstBlock(6,p.x,p.y,t.x-p.x,t.y-p.y,0)).sort((a,b)=>d(a,p)-d(b,p))[0]||null;
+ }
+ // Selection is not consumed until the genuine ritual resolves. A phase
+ // transition or cancelled warning discards its temporary tomb state.
+ function sealRitual(t){
+  if(!t||ritualNear()!==t)return false;t.sealed=true;
+  toast("ИМЯ ВСПОМНЕНО · САРКОФАГ ЗАПЕЧАТАН");
+  GameEvents.emit("necropolis:ritual-sealed",{map:6,type:t.type,x:t.x,y:t.y});return true;
+ }
+ function consumeRitual(g){
+  if(!earned()||g!==guardianRun.enemy||!g?.finalGuardian||g.guardianId!=="necropolis"||g.dead||g.royalTombs?.length!==2)return null;
+  const t=g.royalTombs.find(t=>t.sealed);if(!t)return null;
+  sideQuest.necropolis.sealUsed=true;GameEvents.emit("necropolis:ritual-seal-resolved",{map:6,type:t.type,x:t.x,y:t.y});return t;
+ }
+ function prompt(){const a=near();return a?"◇ ПРОЧИТАТЬ · E":ritualNear()?"◇ НАЗВАТЬ ИМЯ · E":"";}
  function interact(){
-  const q=sideQuest,a=near(q);if(!a)return false;
+  const q=sideQuest,a=near(q);if(!a)return sealRitual(ritualNear());
   const def=defs.find(v=>v.id===a.id);if(!def)return false;
   a.done=true;a.hold=1.2;
   particle(a.x,a.y,color,8);
@@ -76,5 +99,5 @@ const NecropolisEpitaphs=(()=>{
   if(q.phase!=="active")return;
   for(const a of q.points){if(a.done)continue;const x=X(a.x),y=Y(a.y);if(x<-45||x>W+45||y<-45||y>H+45)continue;c.save();c.strokeStyle=color;c.globalAlpha=.74;c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,16,7,0,0,Math.PI*2);c.stroke();c.restore();}
  }
- return Object.freeze({defs,layout,prepare,prompt,interact,settle,saved,markers,status,draw});
+ return Object.freeze({defs,layout,prepare,prompt,interact,settle,saved,markers,status,draw,ritualAvailable,consumeRitual,RITUAL_REACH});
 })();
