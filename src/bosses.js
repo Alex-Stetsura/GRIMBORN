@@ -82,6 +82,102 @@ function beginRecurringWarning(e){
  e.warnMax=Math.max(1.05,1.27-(phase-1)*.04);e.warn=e.warnMax;e.attackAnim=0;
  GameEvents.emit("boss:warn",e);
 }
+// Two recurring archetypes can punish sustained straight retreat without a
+// universal speed increase or arena. A single pressure action is allowed at a
+// time; its committed warning and physical attack never retarget.
+const RecurringPressure=Object.freeze({marshalWarn:.76,marshalDuration:.9,marshalMax:440,marshalRange:1600,archerWarn:.95,archerSpeed:560,archerMax:620,archerRange:440,retreatTime:.52,lock:.50});
+function recurringPressureKind(e){return e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley";}
+function recurringRetreat(e){
+ // Use current controls, not stale last facing or invisible player state.
+ let x=(typeof mx==="number"?mx:0)+(typeof keys!=="undefined"&&(keys.KeyD||keys.ArrowRight)?1:0)-(typeof keys!=="undefined"&&(keys.KeyA||keys.ArrowLeft)?1:0),
+     y=(typeof my==="number"?my:0)+(typeof keys!=="undefined"&&(keys.KeyS||keys.ArrowDown)?1:0)-(typeof keys!=="undefined"&&(keys.KeyW||keys.ArrowUp)?1:0);
+ const m=Math.hypot(x,y),dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy);
+ if(m<.35||n<1||p.burst>0)return null;x/=Math.max(1,m);y/=Math.max(1,m);
+ if((dx*x+dy*y)/n<.45)return null;
+ // A stationary hero pressing against a solid wall is not a fleeing target.
+ if(LocationGeometry.firstBlock(map,p.x,p.y,x*18,y*18,12))return null;
+ return {x:x*p.speed,y:y*p.speed,n};
+}
+function pressureAllowed(e,angle){
+ if(enemies.some(o=>o!==e&&!o.dead&&o.big&&recurringPressureKind(o)&&(o.warn>0||o.specialActive>0)))return false;
+ // If both lateral escape points are already threatened by other visible
+ // boss attacks, defer this extra threat instead of layering a closed lane.
+ const nx=-Math.sin(angle)*62,ny=Math.cos(angle)*62;
+ const danger=(x,y)=>enemies.some(o=>o!==e&&!o.dead&&o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(z=>insideBossZone(z,x,y)));
+ return !(danger(p.x+nx,p.y+ny)&&danger(p.x-nx,p.y-ny));
+}
+function recurringPressurePlan(e,v,remaining){
+ // These are open-world pursuit actions. The final arena already confines
+ // both actors; its circular projection must never bend a locked dash lane.
+ if(typeof GuardianArena!=="undefined"&&GuardianArena.active()&&GuardianArena.boundBoss(e))return false;
+ if(!v||!(e.type===3||e.type===5)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
+ const profile=recurringProfile(e),scale=1+Math.min(.15,(e.wave-1)*.025),r=RecurringPressure,charge=e.type===3;
+ if(v.n<(charge?145:155)||v.n>(charge?r.marshalRange:r.archerRange))return false;
+ const ox=e.x,oy=e.y,warning=remaining??(charge?r.marshalWarn:r.archerWarn),z=[];
+ let tx=p.x,ty=p.y,travel=0,duration=0;
+ if(charge){
+  const lead=Math.min(warning+r.marshalDuration,190/Math.max(1,Math.hypot(v.x,v.y)));
+  tx+=v.x*lead;ty+=v.y*lead;
+ }else{
+  // Solve the intercept for the existing finite advancing arrow speed.
+  // The target may dodge in either direction during the long visible tell.
+  const dx=p.x+v.x*warning-ox,dy=p.y+v.y*warning-oy,a=v.x*v.x+v.y*v.y-r.archerSpeed*r.archerSpeed,b=2*(dx*v.x+dy*v.y),cc=dx*dx+dy*dy;
+  if(a>=0)return false;const t=(-b-Math.sqrt(Math.max(0,b*b-4*a*cc)))/(2*a);
+  const lead=Math.min(warning+t,200/Math.max(1,Math.hypot(v.x,v.y)));
+  tx+=v.x*lead;ty+=v.y*lead;
+ }
+ const angle=Math.atan2(ty-oy,tx-ox),co=Math.cos(angle),si=Math.sin(angle),distance=Math.hypot(tx-ox,ty-oy);
+ if(!pressureAllowed(e,angle))return false;
+ if(charge){
+  const width=25*scale,nominal=Math.min(r.marshalMax,Math.max(250,distance+25));
+  const wall=LocationGeometry.firstBlock(map,ox,oy,co*nominal,si*nominal,Math.max(24,width));
+  travel=wall?Math.max(0,nominal*wall.t-.1):nominal;
+  // Ordinary pathfinding is preferable to a fake dash against a nearby wall.
+  if(travel<150)return false;
+  duration=r.marshalDuration;
+  for(let i=0;i<8;i++){const start=travel*i/8;z.push({shape:"strip",x:ox+co*start,y:oy+si*start,a:angle,len:travel/8,w:width,t:duration*i/8,d:duration/8});}
+ }else{
+  if(distance>r.archerMax-12||LocationGeometry.projectileBlock(map,ox,oy,p.x-ox,p.y-oy,1)||LocationGeometry.projectileBlock(map,ox,oy,tx-ox,ty-oy,9*scale))return false;
+  const nominal=Math.max(310,Math.min(r.archerMax,distance+25)),segment=51*scale,width=9*scale;
+  // Three individually timed arrows, not the original wide phase fan.
+  for(const a of [angle-.13,angle,angle+.13]){const cx=Math.cos(a),cy=Math.sin(a),wall=LocationGeometry.projectileBlock(map,ox,oy,cx*nominal,cy*nominal,width),limit=wall?Math.max(0,nominal*wall.t-.1):nominal;
+   for(let start=0;start<limit;start+=segment){const len=Math.min(segment+4*scale,limit-start);if(len<1)break;z.push({shape:"strip",x:ox+cx*start,y:oy+cy*start,a,len,w:width,t:start/r.archerSpeed,d:.12});}
+  }
+  if(!z.length)return false;duration=Math.max(...z.map(q=>q.t+q.d));
+ }
+ return {charge,tx,ty,angle,travel,z,duration,profile,ox,oy};
+}
+function commitRecurringPressurePlan(e,plan){
+ e.specialOX=plan.ox;e.specialOY=plan.oy;e.tx=plan.tx;e.ty=plan.ty;e.specialAngle=plan.angle;e.specialTravel=plan.travel;
+ e.specialZones=plan.z;e.specialDuration=plan.duration;
+}
+function beginRecurringPressure(e,v){
+ const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,profile}=plan,r=RecurringPressure;
+ e.specialType=e.phase;e.specialKind=charge?"pursuitCharge":"interceptVolley";e.specialName=charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
+ commitRecurringPressurePlan(e,plan);e.specialDamage=profile.damage*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));e.specialElapsed=0;e.specialActive=0;e.specialHit=false;
+ e.warnMax=charge?r.marshalWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
+}
+function updateRecurringPressureAim(e,dt){
+ if(!recurringPressureKind(e)||e.warn<=RecurringPressure.lock)return;
+ const retreat=recurringRetreat(e),plan=recurringPressurePlan(e,retreat,Math.max(RecurringPressure.lock,e.warn-dt));
+ // A candidate that encounters newly intervening cover is abandoned; the
+ // previous marked path stays legal. The final .50s cannot bend or retarget.
+ if(plan)commitRecurringPressurePlan(e,plan);
+}
+function advanceRecurringPursuit(e,dt){
+ const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt),co=Math.cos(e.specialAngle),si=Math.sin(e.specialAngle),length=e.specialTravel,
+       ox=e.x,oy=e.y,tx=e.specialOX+co*length*to/e.specialDuration,ty=e.specialOY+si*length*to/e.specialDuration;
+ // The warning was clipped using the grounded boss footprint. Sweep the
+ // actual moving body's strip for this time slice; no remote instant damage.
+ const dx=tx-ox,dy=ty-oy,wall=LocationGeometry.firstBlock(map,ox,oy,dx,dy,24),f=wall?Math.max(0,wall.t-.001):1;
+ e.x=ox+dx*f;e.y=oy+dy*f;
+ const along=(p.x-ox)*co+(p.y-oy)*si,perp=Math.abs(-(p.x-ox)*si+(p.y-oy)*co),len=Math.hypot(e.x-ox,e.y-oy);
+ if(!e.specialHit&&len>0&&along>=0&&along<=len&&perp<e.specialZones[0].w&&!LocationGeometry.firstBlock(map,ox+co*along,oy+si*along,p.x-ox-co*along,p.y-oy-si*along,0)){
+  e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:ox,y:oy,kind:"boss-special",sourceBoss:e});
+ }
+ for(const q of e.specialZones)if(q.t<=to&&q.t+q.d>=from)q.fired=true;
+ e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
+}
 function insideBossZone(q,x,y){
  const dx=x-q.x,dy=y-q.y;
  if(q.shape==="disc")return dx*dx+dy*dy<q.r*q.r;
@@ -92,10 +188,12 @@ function insideBossZone(q,x,y){
 function insideBossSpecial(e,x,y){return (e.specialZones||[]).some(q=>insideBossZone(q,x,y));}
 function finishRecurringSpecial(e){
  e.warn=0;e.specialActive=e.specialDuration;e.specialElapsed=0;e.attackAnim=e.specialDuration;e.lunge=.16;e.attack=4.05-(e.phase-1)*.42;
+ if(recurringPressureKind(e))e.attack=4.05; // preserve an actual recovery opportunity
  GameEvents.emit("boss:attack",e);
  advanceRecurringSpecial(e,0);
 }
 function advanceRecurringSpecial(e,dt){
+ if(e.specialKind==="pursuitCharge"){advanceRecurringPursuit(e,dt);return;}
  const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt);
  if(typeof SwampPatriarch!=="undefined"&&e.specialKind==="guardianSwampDive")SwampPatriarch.step(e,to);
  for(const q of e.specialZones){
@@ -113,13 +211,17 @@ function updateMartyrBoss(e,dt,n){
  e.lunge=Math.max(0,(e.lunge||0)-dt);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
  if(phase!==e.phase){
-  e.phase=phase;e.warn=0;e.attack=.8;e.attackAnim=0;e.lunge=0;e.specialActive=0;
+  e.phase=phase;e.warn=0;e.attack=.8;e.attackAnim=0;e.lunge=0;e.specialActive=0;e.pressureRetreat=0;
   GameEvents.emit("boss:phase",e);
   toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,24);
  }
- if(e.warn>0){e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
+ if(e.warn>0){updateRecurringPressureAim(e,dt);e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  e.attack-=dt;
+ if(map===0&&(e.type===3||e.type===5)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
+  const retreat=recurringRetreat(e);e.pressureRetreat=retreat?Math.min(RecurringPressure.retreatTime,(e.pressureRetreat||0)+dt):0;
+  if(e.attack<=0&&e.pressureRetreat>=RecurringPressure.retreatTime&&beginRecurringPressure(e,retreat))return;
+ }
  if(e.attack<=0&&n<370)beginRecurringWarning(e);
 }
 

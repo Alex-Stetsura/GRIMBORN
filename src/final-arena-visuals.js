@@ -162,17 +162,49 @@ const FinalArenaVisuals=(()=>{
   // 32 accents, roughly ninety units apart on a 470-radius perimeter.
   for(let i=0;i<SEGMENTS;i+=3){const q=point(a,i);if(!onScreen(q.x,q.y,60))continue;landmark(a.map|0,q.x,q.y,t,i/3,(1+Math.sin(tm*2.7+i*.61))/2,raised);}
  }
+ function forestPosts(a){
+  if(typeof ForestArenaArt==="undefined"||!intersects(a.x,a.y,a.radius+16,130))return;
+  // Root wall feet lie beyond the real R; native magical rim remains the
+  // one-way boundary. Open/low sections admit the ordinary horde visually.
+  // Ground pass draws the whole feature behind combatants to preserve body
+  // and warning visibility at the front/south edge.
+  const count=36;
+  for(let i=0;i<count;i++){
+   const angle=i*TAU/count,r=a.radius+16,wx=a.x+Math.cos(angle)*r,wy=a.y+Math.sin(angle)*r,x=X(wx),y=Y(wy);
+   if(!onScreen(x,y,125))continue;
+   const gate=i===9||i===27,low=i%6===3&&!gate,vertical=Math.abs(Math.cos(angle))>Math.abs(Math.sin(angle));
+   const kind=gate?2:low?3:vertical?1:0,width=gate?106:low?91:vertical?59:107;
+   ForestArenaArt.draw(c,kind,x,y,width,i>18&&i!==27);
+   if(gate){
+    // The stone/roots suggest an arch, not an available exit. A restrained
+    // continuous magical seal closes its aperture on the real arena rim.
+    c.save();c.fillStyle="#91c47d";c.globalAlpha=.13;
+    c.beginPath();c.moveTo(x-15,y-42);c.quadraticCurveTo(x,y-48,x+15,y-42);c.lineTo(x+17,y-5);c.lineTo(x-17,y-5);c.closePath();c.fill();
+    c.globalAlpha=.48;c.strokeStyle="#b9dd99";c.lineWidth=1.2;c.beginPath();c.moveTo(x-16,y-8);c.quadraticCurveTo(x,y-12,x+16,y-8);c.stroke();
+    c.globalAlpha=.22;c.beginPath();c.moveTo(x-15,y-19);c.lineTo(x+15,y-19);c.stroke();c.restore();
+   }
+  }
+ }
  function ground(a){
   if(!valid(a))return false;
-  const t=theme(a);ring(a,a.radius,t.ink,11,.52);ring(a,a.radius-6,t.dark,3,.6);ring(a,a.radius+6,t.dark,2,.48);
+  const t=theme(a);
+  if(a.map===0&&typeof ForestArenaArt!=="undefined"){
+   ring(a,a.radius+13,t.ink,28,.76);ring(a,a.radius+16,"#4c4130",12,.75);ring(a,a.radius+4,t.dark,6,.78);
+   forestPosts(a);ring(a,a.radius,t.magic,1.2,.60);ring(a,a.radius-7,t.light,.65,.27,4);return true;
+  }
+  ring(a,a.radius,t.ink,11,.52);ring(a,a.radius-6,t.dark,3,.6);ring(a,a.radius+6,t.dark,2,.48);
   ring(a,a.radius,t.magic,2,.82);ring(a,a.radius-10,t.light,1,.48,4);
   posts(a,false);return true;
  }
  function overlay(a){
   if(!valid(a))return false;
-  const t=theme(a),tm=clock();posts(a,true);
-  ring(a,a.radius+1,t.magic,4,.12+.07*Math.sin(tm*3));ring(a,a.radius,t.mark,1,.9);
-  ring(a,a.radius-3,t.magic,2,.60,5,Math.floor(tm*7));
+  const t=theme(a),tm=clock(),forest=a.map===0&&typeof ForestArenaArt!=="undefined";
+  // Forest's physical-looking boundary and inner seal are already on the
+  // ground pass. Never paint a foreground line across the hero's body.
+  if(!forest){
+   posts(a,true);ring(a,a.radius+1,t.magic,4,.12+.07*Math.sin(tm*3));ring(a,a.radius,t.mark,1,.9);
+   ring(a,a.radius-3,t.magic,2,.60,5,Math.floor(tm*7));
+  }
   if(a.auraActive&&Number.isFinite(a.auraX)&&Number.isFinite(a.auraY)){
    const r=Number.isFinite(a.auraRadius)&&a.auraRadius>0?a.auraRadius:340;
    const q={x:a.auraX,y:a.auraY,radius:r};ring(q,r,t.aura,5,.13+.06*Math.sin(tm*4));ring(q,r,t.magic,1,.65,3,Math.floor(tm*4));

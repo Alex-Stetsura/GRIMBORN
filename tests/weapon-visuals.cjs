@@ -81,16 +81,16 @@ const sameState=app.run('JSON.stringify({p,enemies,shots,poisonPools,time,level}
 const cues=["spear","poison","ice","gust","dragon","blades","fire","lightning","arrow","bat","magic","multishot"];
 const impactFrames=[];
 for(const kind of cues){
- const result=app.capture(()=>app.run('GameEvents.emit("weapon:impact",{kind:'+JSON.stringify(kind)+',x:p.x,y:p.y,evolution:true});WeaponVisuals.draw();anim+=1;WeaponVisuals.draw()'));
+ const result=app.capture(()=>app.run('GameEvents.emit('+JSON.stringify(kind==="gust"?"weapon:areaVisual":"weapon:impact")+',{kind:'+JSON.stringify(kind)+',x:p.x,y:p.y,radius:90,evolution:true});WeaponVisuals.draw();anim+=1;WeaponVisuals.draw()'));
  impactFrames.push(result);
 }
 assert.equal(new Set(impactFrames).size,cues.length,'impact shapes should differ by weapon');
 app.run('for(let i=0;i<1000;i++)GameEvents.emit("weapon:impact",{kind:"ice",x:i%20,y:0})');
 assert(app.run('WeaponVisuals.active<=68'));
-app.run('gameSettings.graphics="low";GameEvents.emit("weapon:impact",{kind:"gust",x:0,y:0})');assert(app.run('WeaponVisuals.active<=20'));
+app.run('gameSettings.graphics="low";GameEvents.emit("weapon:areaVisual",{kind:"gust",x:0,y:0,radius:90})');assert(app.run('WeaponVisuals.active<=20'));
 app.run('anim+=1;WeaponVisuals.draw()');assert.equal(app.run('WeaponVisuals.active'),0);
 assert.equal(app.run('JSON.stringify({p,enemies,shots,poisonPools,time,level})'),sameState,'visual rendering cannot mutate gameplay state');
-app.run('GameEvents.emit("weapon:cast",{kind:"gust",origin:{x:0,y:0},radius:90,angle:0});WeaponVisuals.draw()');
+app.run('GameEvents.emit("weapon:areaVisual",{kind:"gust",x:0,y:0,radius:90});WeaponVisuals.draw()');
 assert(app.run('WeaponVisuals.active>0'));
 app.run('start()');assert.equal(app.run('WeaponVisuals.active'),0);
 console.log("PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, six-stage 12–44px dragon 72-frame cache and breath cue, bounded effects and zero gameplay mutation");
