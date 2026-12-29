@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.48</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.49</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.48</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.49</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -580,6 +580,25 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
 function runUpgradeDescription(o,player=p,tier=level){
  const fmt=n=>Number(n.toFixed(2)).toLocaleString("ru-RU"),whole=n=>Math.round(n),arrow=(a,b)=>fmt(a)+" → "+fmt(b),rule=sustainProfile(tier);
  switch(o[0]){
+  case "Сила":case "Тяжёлые удары":return "Базовый урон "+arrow(player.damage,player.damage*(o[0]==="Сила"?1.2:1.12));
+  case "Магнит":case "Притяжение":return "Радиус сбора "+arrow(player.magnet,player.magnet+(o[0]==="Магнит"?25:35));
+  case "Точность":return "Шанс крита "+arrow(player.crit*100,player.crit*100+8)+"%";
+  case "Ярость":{const t=player.rate*(hero===8?Archanit.rate(player):1);return "Интервал атак "+arrow(t,t*.86)+" с";}
+  case "Жадность":return "Бонус опыта "+arrow(player.xpBonus*100,player.xpBonus*100+20)+"%";
+  case "Смертельный удар":return "Критический урон "+arrow(player.critPower,player.critPower+.25)+"×";
+  case "Ускоренные снаряды":return "Скорость снарядов "+arrow(player.projectileSpeed,player.projectileSpeed*1.15)+(hero===7?" · шире узел":"");
+  case "Охотничий инстинкт":return isMeleeHero(hero)?o[1]:"Дальность атаки и выбора цели "+arrow(player.range,player.range+25);
+  case "Покров":return "Неуязвимость при рывке "+arrow(320+35*player.veilRank,355+35*player.veilRank)+" мс";
+  case "Первая кровь":return "Бонус урона "+arrow(9*player.hunterRank,9*player.hunterRank+9)+"% · у цели ≥90% HP";
+  case "Последний уголь":return "Бонус урона "+arrow(8*player.emberRank,8*player.emberRank+8)+"% · у вас меньше 40% HP";
+  case "Шаг палача":return "Бонус урона "+arrow(6*player.rushRank,6*player.rushRank+6)+"% на 1,5 с после рывка";
+  case "Ритм ритуала":return "Сокращение перезарядки доп. оружия "+arrow(5*player.ritualRank,5*player.ritualRank+5)+"%";
+  case "Убийца великанов":return "Бонус урона по боссам "+arrow(8*player.giantRank,8*player.giantRank+8)+"%";
+  case "Кровавая метка":return "Порог добивания обычных врагов "+arrow(2.5*player.execution,2.5*player.execution+2.5)+"% HP";
+  case "Зоркий ворон":return "Бонус урона "+arrow(5*player.farHunt,5*player.farHunt+5)+"% · дистанция свыше 135";
+  case "Обет железа":return "Бонус урона "+arrow(5*player.closeOath,5*player.closeOath+5)+"% · дистанция меньше 65";
+  case "Погребальный воск":return "Снижение урона "+arrow(3*player.crowdGuard,3*player.crowdGuard+3)+"% · от 3 обычных врагов в радиусе 65";
+  case "Кристалл эха":return "Бонус радиуса взрывов, облаков и зон "+arrow(6*player.areaRank,6*player.areaRank+6)+"%";
   case "Живучесть":
   case "Закалка":{
    const n=o[0]==="Живучесть"?25:20,noHeal=player.challenge?.id==="noheal";
@@ -611,21 +630,83 @@ window.selectSkill=i=>{
 if(state!=="upgrade"||!choices[i])return;
 if(choices[i][4]?.category==="evolution"&&!canEvolveWeapon(choices[i][4].id)){upgrade();return;}
 choices[i][2]();
+rankFlash(i);
 resume();
 };
 
-panel(`
-<h2>УРОВЕНЬ ${p.lv}</h2>
-${RunWeaponPath.active()?`<p class="gold">${RunWeaponPath.text()}</p>`:""}
-<p>Здоровье: ${Math.ceil(p.hp)} / ${Math.ceil(p.max)} · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}${RunWeaponPath.available()?'<br><span class="gold">Цель эволюции — пауза → Арсенал</span>':""}</p>
-${RunShop.canReroll()?'<button class="full" onclick="RunShop.reroll()">⚄ КОСТИ СУДЬБЫ · ОБНОВИТЬ ВЫБОР (1/1)</button>':""}
+panel(rankPanel(choices));
+}
 
-${choices.map((o,i)=>`
-<button class="full upgrade-option ${o[4]?.category==="evolution"?"upgrade-evolved":""}" onclick="selectSkill(${i})">
-${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
-<small>${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ ЦЕЛЬ ЗАБЕГА · </span>':""}${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${runUpgradeDescription(o)}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:o[4]?.category==="weapon"&&RunWeaponPath.legacyRecipe(o[4].id)?`<br>${RunWeaponPath.legacyRecipe(o[4].id)}`:""}</small></span>
-</button>`).join("")}
-`);
+function rankFlash(i){
+ const el=$("panel").querySelectorAll(".upgrade-option")[i];
+ if(!el||!el.animate||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ const r=el.querySelector(".game-icon").getBoundingClientRect(),v=document.createElement("div");
+ v.style.cssText=`position:fixed;pointer-events:none;z-index:90;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:50%;border:2px solid #fff4bd;box-shadow:0 0 15px #fdbe5d,inset 0 0 24px #ffd78b`;
+ const tint=getComputedStyle(el).getPropertyValue("--hue");
+ v.style.color="rgb("+tint+")";v.style.borderColor="currentColor";
+ document.body.appendChild(v);
+ const count=el.classList.contains("evolution")?16:9;
+ for(let j=0;j<count;j++){
+  const shard=document.createElement("i"),dir="rotate("+360*j/count+"deg) ";
+  shard.style.cssText="position:absolute;top:50%;left:50%;width:2px;height:7px;background:currentColor;box-shadow:0 0 6px currentColor";
+  v.appendChild(shard);
+  shard.animate([{transform:dir+"translateY(-13px)"},{transform:dir+"translateY(-"+(32+j%3*8)+"px) scale(.25)",opacity:0}],{duration:310,easing:"ease-out"});
+ }
+ v.animate([{transform:"scale(.6)"},{transform:"scale(1.7)",opacity:0}],{duration:320,easing:"ease-out"}).onfinish=()=>v.remove();
+}
+function rankCard(o,i){
+ const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",n=p[id]||0,
+ limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:0,
+ evo=w&&weaponSynergies[id],pass=evo&&runPassiveDefinitions.find(x=>x.id===evo.passive),
+ recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):"",
+ title=e?allRunSynergies[id].name:o[0],origin=e?({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name):"";
+ return `<button class="full upgrade-option ${k} ${e?"upgrade-evolved":""}" style="--delay:${i*45}ms" onclick="selectSkill(${i})">
+ ${MenuIcons.option(o)}<span class="upgrade-copy"><span class="rank-line">${e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
+ ${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ Цель забега</span>':""}
+ <b>${origin?`<em>${origin} → </em>`:""}${title}</b>
+ ${limit?`<span class="pips" aria-hidden="true">${Array.from({length:limit},(_,j)=>`<i class="${j<n?"lit":j===n?"next":""}"></i>`).join("")}</span>`:""}
+ <small>${runUpgradeDescription(o)}</small>${recipe?`<span class="recipe">✧ ${recipe}</span>`:""}</span></button>`;
+}
+function rankPanel(choices){
+ return `<style>
+ #panel:has(.relics){width:min(510px,100%);padding:14px!important;background:radial-gradient(ellipse at top,#2b2223,#111018 58%);border:1px solid #90704a}
+ .relics h2{font: bold 22px Georgia,serif;letter-spacing:2px;color:#ffe1a3;margin:0 0 5px}
+ .relics header{font-size:12px;color:#e3d8c3;margin-bottom:12px}
+ #panel .relics button.upgrade-option{--hue:167,223,204;overflow:hidden;padding:13px 12px!important;border-radius:6px;border:1px solid rgba(var(--hue),.44)!important;background:radial-gradient(ellipse at left,rgba(var(--hue),.15),transparent 74%),linear-gradient(125deg,#191a25,#110f17)!important;box-shadow:inset 0 0 0 3px #0e0b1066,0 3px 8px #0005;width:100%;margin:8px 0;letter-spacing:0}
+ #panel .relics button.weapon{--hue:245,175,113}
+ #panel .relics button.passive{--hue:192,164,255}
+ #panel .relics button.evolution{--hue:255,213,101;box-shadow:inset 0 0 28px #ff8c1933,0 0 10px #feac2633}
+ #panel .relics button:is(:hover,:focus-visible){border-color:rgb(var(--hue))!important}
+ #panel .relics button:active{filter:brightness(1.4)}
+ #panel .relics .game-icon{flex:0 0 auto;width:clamp(54px,17vw,80px);height:auto;aspect-ratio:1;border:1px solid rgba(var(--hue),.43);border-radius:50%;background:radial-gradient(circle,rgba(var(--hue),.28),#09070f);overflow:visible;box-shadow:0 0 0 3px #0006,inset 0 0 10px #000}
+ #panel .relics svg{width:108%;height:108%;overflow:visible;filter:drop-shadow(0 3px 3px #000)}
+ .relics svg>path{display:none}
+ .relics .upgrade-copy{text-transform:none;overflow-wrap:anywhere;gap:4px}
+ .relics .upgrade-copy b{font:bold clamp(16px,4.6vw,19px)/1.12 Georgia,serif;color:#fff4db}
+ .relics em{font:14px Georgia,serif;color:#dec894}
+ .relics .upgrade-copy small{color:#e2dee6;font-size:13px;line-height:1.26}
+ .rank-line{display:flex;flex-wrap:wrap;justify-content:space-between;color:rgb(var(--hue));font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+ .rank-line strong{font-size:11px;letter-spacing:.02em}
+ .recipe{color:#e1c28e;font:500 11.5px/1.3 system-ui}
+ .pips{display:flex;gap:4px;max-width:145px;margin:2px 0}
+ .pips i{flex:1;background:#49434e;height:3px;transform:skewX(-25deg)}
+ .pips .lit{background:rgb(var(--hue))}.pips .next{background:#fffae4;box-shadow:0 0 6px rgb(var(--hue))}
+ .relics .bones{display:flex;justify-content:center;align-items:center;width:100%;gap:8px;color:#efd7a7;padding:6px!important}
+ .bones img{width:34px;height:34px}
+ @media(max-width:370px),(max-height:540px){#panel:has(.relics){padding:8px!important}#panel .relics button.upgrade-option{padding:9px!important;gap:9px}.relics .upgrade-copy small{font-size:12px}}
+ @media(prefers-reduced-motion:no-preference){
+ .pips .next{transform-origin:left;animation:rankFill .36s ease-out calc(var(--delay) + 120ms) backwards}
+ @keyframes rankFill{from{transform:skewX(-25deg) scaleX(0)}}
+ .relics .evolution:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,#ffe4a528 50%,transparent 64%);animation:rankGleam 1.05s ease-out both}
+ @keyframes rankGleam{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+ .relics .upgrade-option{animation:rankIn .25s ease-out var(--delay) backwards}
+ .relics .game-icon svg{animation:relicIn .48s ease-out var(--delay) backwards}
+ @keyframes rankIn{from{opacity:.55;transform:translateY(7px)}}
+ @keyframes relicIn{from{transform:rotate(-14deg) scale(.7)}65%{transform:rotate(3deg) scale(1.09)}}}
+ </style><section class="relics"><header><h2>✦ УРОВЕНЬ ${p.lv} ✦</h2>Здоровье ${Math.ceil(p.hp)} / ${Math.ceil(p.max)}　·　Эволюции ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}
+ ${RunWeaponPath.active()?`<div class="gold">${RunWeaponPath.text()}</div>`:RunWeaponPath.available()?'<div class="gold">Цель эволюции — пауза → Арсенал</div>':""}</header>
+ ${choices.map(rankCard).join("")}
+ ${RunShop.canReroll()?`<button class="bones" onclick="RunShop.reroll()"><img alt="" src="${MenuIcons.icon("dice").toDataURL()}">Кости судьбы · обновить выбор (1/1)</button>`:""}</section>`;
 }
 
 function victory(){return completeGuardianVictory();}
