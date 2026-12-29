@@ -55,10 +55,29 @@ gold:0,damage:0,health:0,speed:0,
 kills:0,best:0,awards:[],forest:false
 };
 
-try{
-Object.assign(save,
-JSON.parse(localStorage.getItem("grimborn_3d_solo_save_v1")||"{}"));
-}catch(e){}
+const SAVE_KEY="grimborn_3d_solo_save_v1";
+let saveReadState="ready",saveWriteFailed=false;
+// A failed read is not an empty profile. Preserve the existing raw record
+// (including a malformed one) until the player can safely reload it.
+function parseSavedProfile(raw){
+ if(raw===null)return {};
+ const value=JSON.parse(raw);
+ if(!value||typeof value!=="object"||Array.isArray(value)||Object.hasOwn(value,"awards")&&!Array.isArray(value.awards))throw Error("Invalid save profile");
+ return value;
+}
+function refreshSaveWarning(){
+ const box=$("saveWarning"),message=$("saveWarningText"),button=$("saveRetry");
+ if(!box||!message||!button)return;
+ const visible=saveReadState!=="ready"||saveWriteFailed;
+ box.classList.toggle("hidden",!visible);
+ if(!visible)return;
+ message.textContent=saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось сохранить прогресс. Не закрывай игру до успешной повторной записи.";
+ button.textContent=saveReadState==="ready"?"Повторить сохранение":"Проверить и перезагрузить";
+}
+let initialSaveRaw;
+try{initialSaveRaw=localStorage.getItem(SAVE_KEY);}catch(e){saveReadState="unreadable";}
+if(saveReadState==="ready")try{save={...save,...parseSavedProfile(initialSaveRaw)};}catch(e){saveReadState="malformed";}
+refreshSaveWarning();
 save.speed=clamp(Math.floor(Number(save.speed)||0),0,10);
 save.ranger=Object.assign({
 damage:0,rate:0,crit:0,revives:0,hp:0,regen:0,speed:0,armor:0,dodge:0,reflect:0
@@ -242,9 +261,32 @@ save.bestiaryKills=Object.assign({},save.bestiaryKills||{});
 save.morbiusHero=!!save.morbiusHero;
 
 function store(){
-try{
-localStorage.setItem("grimborn_3d_solo_save_v1",JSON.stringify(save));
-}catch(e){}
+ if(saveReadState!=="ready"){refreshSaveWarning();return false;}
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}
+ catch(e){saveWriteFailed=true;refreshSaveWarning();return false;}
+ if(saveWriteFailed){saveWriteFailed=false;refreshSaveWarning();}
+ return true;
+}
+// Failed purchases never leave in-memory gold or ownership falsely committed.
+// Ordinary earned progress remains pending in memory for an explicit retry.
+function persistPurchase(apply,rollback){
+ if(saveReadState!=="ready"){refreshSaveWarning();toast("ПОКУПКА НЕДОСТУПНА · СОХРАНЕНИЕ НЕ ПРОЧИТАНО");return false;}
+ apply();
+ if(store())return true;
+ rollback();toast("ПОКУПКА НЕ СОХРАНЕНА · ЗОЛОТО НЕ СПИСАНО");return false;
+}
+function retryProfileSave(){
+ if(saveReadState!=="ready"){
+  let raw;
+  try{raw=localStorage.getItem(SAVE_KEY);}catch(e){saveReadState="unreadable";refreshSaveWarning();return false;}
+  try{parseSavedProfile(raw);}catch(e){saveReadState="malformed";refreshSaveWarning();return false;}
+  // Reload the actual original, not the temporary session profile. The
+  // button and warning explain that temporary progress will be discarded.
+  window.location.reload();return true;
+ }
+ if(!saveWriteFailed)return true;
+ if(!store())return false;
+ toast("ПРОГРЕСС СОХРАНЁН");return true;
 }
 
 const heroes=[

@@ -10,7 +10,9 @@ const RunShop=(()=>{
  function items(){return Object.entries(defs).map(([id,d])=>({id,name:d.symbol+" "+d.name,desc:d.desc,price:d.price,owned:own(id)}));}
  function purchase(id){
   if(!Object.hasOwn(defs,id)||own(id)||!Number.isFinite(save.gold)||save.gold<defs[id].price)return false;
-  save.gold-=defs[id].price;save.shopTools[id]=true;store();toast("ПРИОБРЕТЕНО: "+defs[id].name.toUpperCase());return true;
+  const oldGold=save.gold;
+  if(!persistPurchase(()=>{save.gold-=defs[id].price;save.shopTools[id]=true;},()=>{save.gold=oldGold;save.shopTools[id]=false;}))return false;
+  toast("ПРИОБРЕТЕНО: "+defs[id].name.toUpperCase());return true;
  }
  function init(player){player.shop={dice:own("fateDice")?1:0,bell:own("collectorBell")?1:0,flask:own("blackFlask")?1:0,bellUntil:0,used:{}};}
  function canReroll(player=p){return state==="upgrade"&&player.shop?.dice>0;}

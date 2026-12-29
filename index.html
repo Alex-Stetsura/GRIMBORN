@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
 initial-scale=1,maximum-scale=1,user-scalable=no,
 viewport-fit=cover">
-<title>GRIMBORN 0.9.0 · 3D SOLO TEST.60</title>
+<title>GRIMBORN 0.9.0 · 3D SOLO TEST.61</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -61,7 +61,7 @@ p{line-height:1.55;margin:11px 0;color:#aeb0bc;font-size:13px}
 #ultimate:after{content:"";position:absolute;inset:5px;border:1px solid #e0b5ff44;border-radius:50%}
 #portalEnter{position:fixed;left:50%;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));transform:translateX(-50%);z-index:4;width:min(245px,78vw);padding:13px 15px;border:1px solid #c18ae8;background:linear-gradient(145deg,#58366d,#24152f);color:#f1d9ff;box-shadow:0 0 25px #a04bd866;letter-spacing:.06em}
 #pause{position:fixed;top:max(61px,calc(env(safe-area-inset-top) + 52px));right:14px;width:39px;height:39px;padding:0;border-radius:10px;background:#11141dc9;border-color:#ffffff30;color:#f0d5a0;font-size:17px;z-index:3;backdrop-filter:blur(5px)}
-#toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}
+#saveWarning{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:11;width:min(360px,calc(100vw - 26px));display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #ba8261;border-radius:8px;background:#231819ed;color:#f8d3ad;font-size:11px;line-height:1.35;box-shadow:0 6px 20px #0009;pointer-events:none}#saveWarning button{flex:none;pointer-events:auto;font-size:10px;padding:8px 9px;white-space:normal;max-width:120px;border-color:#976547;color:#f4d0a6}#saveWarningText{flex:1;min-width:0}#toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);text-align:center;padding:12px 17px;background:#171824ed;border:1px solid #c09b5f;border-radius:9px;color:#ffdc94;z-index:10;pointer-events:none;width:max-content;max-width:90vw;box-shadow:0 10px 35px #0009;font-size:12px}
 #skills{display:none!important}.pause-tabs{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin:0 0 15px}.pause-tabs button{padding:11px 5px;font-size:9px;letter-spacing:.07em}.pause-build-section{margin:16px 0 8px;text-align:left;color:#c5b28d;font-size:9px;font-weight:800;letter-spacing:.2em}.pause-build-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pause-build-card{padding:10px;border:1px solid #45404a;background:#0c0e17;text-align:left}.pause-build-card b,.pause-build-card strong,.pause-build-card small{display:block}.pause-build-card b{font:bold 12px Georgia,serif;color:#e4d0a6}.pause-build-card strong{margin-top:5px;color:#f0c77c;font-size:13px}.pause-build-card small{margin-top:4px;color:#9696a1;font-size:9px;line-height:1.4}.pause-passives{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pause-passives div{display:flex;justify-content:space-between;gap:6px;padding:8px;border:1px solid #343440;background:#0c0e17;font-size:10px}.pause-passives span{color:#aaa9b1}.pause-passives b{color:#e6c98e;white-space:nowrap}@media(max-width:390px){.pause-passives div{font-size:9px;padding:7px 5px}.pause-build-card{padding:8px}}
 #panel input[type=range]{accent-color:#d6b16e}
 #panel::-webkit-scrollbar{width:4px}
@@ -370,6 +370,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <button id="pause">Ⅱ</button>
 <div id="skills"></div>
 <div id="toast" class="hidden"></div>
+<aside id="saveWarning" class="hidden" role="status" aria-live="polite"><span id="saveWarningText"></span><button id="saveRetry" onclick="retryProfileSave()">Повторить сохранение</button></aside>
 <div id="runIntro" class="hidden"><div class="intro-vignette"></div><div class="intro-text"><div id="introTitle"></div><small id="introSubtitle"></small><p id="introLine"></p></div><button onclick="skipRunIntroduction()" aria-label="Пропустить вступление">ПРОПУСТИТЬ ›</button></div>
 
 <div id="menu">
@@ -383,11 +384,11 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
  <div class="gc-bottom"><div class="gc-caption"><b id="gcCaptionTitle"></b><p id="gcCaptionText" aria-live="polite"></p><div id="gcRoute" class="gc-route"></div></div><div class="gc-progress" aria-hidden="true"><i id="gcProgress"></i></div><button id="gcSkip" onclick="GuardianCinematic.skip()" aria-label="Пропустить катсцену">ПРОПУСТИТЬ ›</button></div>
 </section>
 
-<script src="src/state.js?v=b326b04940a25689"></script>
+<script src="src/state.js?v=save-recovery"></script>
 <script src="src/campaign-progress.js?v=test2-081"></script>
 <script src="src/events.js?v=test2-081"></script>
 <script src="src/economy.js?v=test2-081"></script>
-<script src="src/run-shop.js?v=test2-081"></script>
+<script src="src/run-shop.js?v=save-recovery"></script>
 <script src="src/death-review.js?v=090solo25"></script>
 <script src="src/run-analytics.js?v=4fdaec48fe06b07b"></script>
 <script src="src/performance.js?v=090solo30"></script>
@@ -433,18 +434,18 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script src="src/night-enemies.js?v=090solo34"></script>
 <script src="src/weather.js?v=test2-081"></script>
 <script src="src/run-intro.js?v=090solo24"></script>
-<script src="src/chapter-mastery.js?v=test2-081"></script>
+<script src="src/chapter-mastery.js?v=save-recovery"></script>
 <script src="src/cursed-vows.js?v=090solo24"></script>
 <script src="src/class-traits.js?v=3dsolo7"></script>
 <script src="src/player.js?v=67602e593d645282"></script>
 <script src="src/world.js?v=test2-081"></script>
-<script src="src/grimoires.js?v=090solo26"></script>
+<script src="src/grimoires.js?v=save-recovery"></script>
 <script src="src/menu-icons.js?v=8cb9ccee5237601e"></script>
 <script src="src/story.js?v=a764705ec6dc1caf"></script>
 <script src="src/story-consequences.js?v=test2-081"></script>
 <script src="src/story-ui.js?v=090solo59"></script>
 <script src="src/chapter-mastery-ui.js?v=test2-081"></script>
-<script src="src/ui.js?v=090solo60"></script>
+<script src="src/ui.js?v=save-recovery"></script>
 <script src="src/visual-polish.js?v=test2-081"></script>
 <script src="src/light-atlas.js?v=test2-081"></script>
 <script src="src/side-quest-visuals.js?v=090solo59"></script>

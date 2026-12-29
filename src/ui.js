@@ -11,8 +11,8 @@ $("toast").classList.add("hidden");
 function award(i){
 if(save.awards.includes(i))return;
 save.awards.push(i);
-store();
-toast("🏆 "+awards[i]);
+const persisted=store();
+toast("🏆 "+awards[i]+(persisted?"":" · НЕ СОХРАНЕНО"));
 }
 
 function panel(html){
@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.60</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.61</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.60</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.61</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -190,8 +190,9 @@ function purchaseItem(id){
  const prices={mapChart:Economy.prices.mapChart,bestiary:Economy.prices.bestiary,purse:Economy.pursePrices[save.purse],soulStone:Economy.prices.soulStone,midas:Economy.prices.midas,clock:Economy.prices.clock,morbius:Economy.prices.morbius};
  const price=prices[id];if(!price||save.gold<price)return;
  if((id==="mapChart"&&save.mapChart)||(id==="bestiary"&&save.bestiary)||(id==="purse"&&save.purse>=3)||(id==="soulStone"&&(save.soulStone||save.pendingSoul))||(["midas","clock","morbius"].includes(id)&&save[id]))return;
- save.gold-=price;if(id==="purse")save.purse++;else save[id]=true;
- store();toast("ПРИОБРЕТЕНО: "+id.toUpperCase());shop();
+ const oldGold=save.gold,oldValue=save[id];
+ if(!persistPurchase(()=>{save.gold-=price;if(id==="purse")save.purse++;else save[id]=true;},()=>{save.gold=oldGold;save[id]=oldValue;}))return;
+ toast("ПРИОБРЕТЕНО: "+id.toUpperCase());shop();
 }
 // Cartographer: transient run-only history, no changes to save format.
 const Atlas={
@@ -376,9 +377,8 @@ function bestiary(){
 function buy(id){
 let price=60+save[id]*50;
 if(save.gold>=price&&save[id]<10){
-save.gold-=price;
-save[id]++;
-store();
+const oldGold=save.gold,oldRank=save[id];
+if(!persistPurchase(()=>{save.gold-=price;save[id]++;},()=>{save.gold=oldGold;save[id]=oldRank;}))return;
 shop();
 }
 }
@@ -442,7 +442,9 @@ function buyClassUpgrade(id,key,node){
  const entry=def.branches[key].nodes.find(n=>n[0]===node);if(!entry)return;
  const ranks=save.classRanks[id],rank=ranks[node],price=classUpgradePrice(rank);
  if(rank>=entry[3]||!Number.isFinite(Number(save.gold))||save.gold<price)return;
- save.gold-=price;ranks[node]=rank+1;store();classPermanentBranch(id,key);
+ const oldGold=save.gold;
+ if(!persistPurchase(()=>{save.gold-=price;ranks[node]=rank+1;},()=>{save.gold=oldGold;ranks[node]=rank;}))return;
+ classPermanentBranch(id,key);
 }
 // Huntress keeps the original durable ranger save keys and purchased ranks;
 // only her presentation now matches the other class-specific branch trees.
@@ -478,7 +480,9 @@ function buyRangerUpgrade(id,max,k){
  const node=HuntressBranches[k].nodes.find(n=>n[0]===id);if(!node)return;
  const rank=save.ranger[id]||0,price=classUpgradePrice(rank);
  if(rank>=node[3]||!Number.isFinite(Number(save.gold))||save.gold<price)return;
- save.gold-=price;save.ranger[id]=rank+1;store();rangerPermanentBranch(k);
+ const oldGold=save.gold,oldRank=save.ranger[id];
+ if(!persistPurchase(()=>{save.gold-=price;save.ranger[id]=rank+1;},()=>{save.gold=oldGold;save.ranger[id]=oldRank;}))return;
+ rangerPermanentBranch(k);
 }
 function getRunUpgradeOptions(){
 let options=[

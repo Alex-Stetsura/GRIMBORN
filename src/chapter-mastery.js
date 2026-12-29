@@ -36,10 +36,15 @@ const ChapterMastery=(()=>{
  function buy(heroId,land,node){
   if(!canBuy(heroId,land,node))return false;
   const before=rank(heroId,land,node),cost=price(land,before);
-  save.gold=Number(save.gold)-cost;
-  const h=save.chapterMastery.heroes[heroId]??=(Object.create(null));
-  const l=h[land]??=Object.fromEntries(keys.map(k=>[k,0]));l[node]=before+1;
-  store();return true;
+  const oldGold=save.gold,heroes=save.chapterMastery.heroes,oldHero=heroes[heroId],oldLand=oldHero?.[land];
+  return persistPurchase(()=>{
+   save.gold=Number(save.gold)-cost;
+   const h=heroes[heroId]??=(Object.create(null));
+   const l=h[land]??=Object.fromEntries(keys.map(k=>[k,0]));l[node]=before+1;
+  },()=>{
+   save.gold=oldGold;
+   if(!oldHero)delete heroes[heroId];else if(!oldLand)delete oldHero[land];else oldLand[node]=before;
+  });
  }
  function bonuses(heroId,land){
   const current={damage:0,health:0,armor:0},inherited={...current},total={...current};
