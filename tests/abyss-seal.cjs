@@ -1,0 +1,46 @@
+const assert=require("node:assert/strict"),fs=require("fs"),path=require("path");
+const root=path.resolve(__dirname,".."),harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+const a=load(root),r=a.run;
+const init='main();hero=0;map=7;level=0;start();encounterPlan=null;spawnCD=9999;nextBoss=9999;p.need=1e9;p.hp=p.max=2000;p.crit=0;var q=RouteChoices.current;var visit=a=>{p.x=a.x;p.y=a.y;update(.04);render()};var walk=a=>{for(let i=0;i<1200&&Math.hypot(a.x-p.x,a.y-p.y)>7;i++){const dx=a.x-p.x,dy=a.y-p.y,d=Math.hypot(dx,dy);mx=dx/d;my=dy/d;update(.035);if(i%6===0)render();}release()};';
+r(init);
+console.log("authored",r("JSON.stringify({fork:q.fork,risk:q.risk,safe:q.safe,origin:q.abyss.origin,bridge:q.abyss.bridge,seal:q.abyss.seal})"));
+assert(r('q.abyss&&q.risk.length===5&&q.safe.length===4&&["risk","safe"].every(k=>[q.fork,...q[k]].every((a,i,v)=>!LocationGeometry.blocked(map,a.x,a.y,16)&&(!i||!LocationGeometry.firstBlock(map,v[i-1].x,v[i-1].y,a.x-v[i-1].x,a.y-v[i-1].y,15))))'));
+assert(r('q.risk[1].x>q.abyss.bridge.x&&q.risk[1].x<q.abyss.bridge.x+q.abyss.bridge.w&&q.risk[1].y>q.abyss.bridge.y&&q.risk[1].y<q.abyss.bridge.y+q.abyss.bridge.h&&q.risk[3].x===q.abyss.seal.x&&q.risk[3].y===q.abyss.seal.y'));
+r('walk(q.fork);walk(q.risk[0]);walk(q.risk[1]);walk(q.risk[2]);walk(q.risk[3])');
+assert(r('q.phase==="active"&&q.selected==="risk"&&q.index===3&&q.targets.map(e=>e.type).join(",")==="37,38,39"&&!q.rewarded&&!AbyssSeal.prompt()'));
+r('for(const e of q.targets)hit(e,1e9,"normal");visit(q.risk[3])');
+assert(r('AbyssSeal.prompt()&&$("sideQuestInteract").textContent.includes("РАЗРУШИТЬ")'));
+r('var reward0=gold,xp0=p.xp;var warns=0,broken=0,hurt=0,rewardEvents=[];GameEvents.on("route:complete",ev=>{if(ev.map===7)rewardEvents.push(ev.gold)});GameEvents.on("abyss:seal-warn",()=>warns++);GameEvents.on("abyss:seal-broken",()=>broken++);GameEvents.on("player:hurt",ev=>{if(ev.kind==="night-abyss-seal")hurt++});sideQuestInteraction()');
+assert(r('warns===1&&q.abyss.cast&&q.abyss.cast.warn===1.16&&!AbyssSeal.prompt()&&!sideQuestInteraction()&&!q.rewarded'));
+const draw=a.capture(()=>r("RouteChoices.draw()"));assert(draw.includes("#e4b7ff")&&draw.includes("lineTo"));
+r('var original=q.abyss.cast.warn;pause();update(.1);resume()');assert(r('q.abyss.cast.warn===original'));
+r('var angle=q.abyss.cast.abyssJudgment.angle;var t={x:p.x-Math.sin(angle)*50,y:p.y+Math.cos(angle)*50};walk(t);while(q.abyss.cast)update(.04)');
+console.log("dodge",r("JSON.stringify({broken,hurt,seal:q.abyss.broken,index:q.index,rewarded:q.rewarded,gold,reward0,xp:p.xp,xp0,x:p.x,y:p.y})"));
+assert(r('broken===1&&hurt===0&&q.abyss.broken&&q.index===4&&!q.rewarded&&rewardEvents.length===0'));
+r('walk(q.risk[4]);visit(q.fork);visit(q.risk[0]);update(.04)');
+assert(r('q.phase==="done"&&q.rewarded&&warns===1&&broken===1&&rewardEvents.length===1&&rewardEvents[0]===Economy.amount(28)'));
+console.log("real input crossing, native E/locked rendered beam, pause, ordinary sidestep without hit, live return and exactly one existing reward");
+for(const dt of [1/22,1/60]){
+ r(init+'visit(q.fork);visit(q.risk[0]);visit(q.risk[1]);visit(q.risk[2]);for(const e of q.targets)hit(e,1e9,"normal");visit(q.risk[3]);sideQuestInteraction();hurt=0;var hp=p.hp,damage=q.abyss.cast.damage;');
+ assert(r('q.abyss.cast.specialZones.some(z=>insideBossZone(z,p.x,p.y))'));
+ r('while(q.abyss.cast){p.inv=0;AbyssSeal.tick(q,'+dt+')}');
+ assert(r('hurt===1&&Math.abs(hp-p.hp-damage*(1-p.armor))<1e-6&&q.abyss.broken&&!q.rewarded'));
+}
+console.log("standing in actual locked beam: one damage hit at both 22 and 60fps");
+r(init+'var o=q.abyss.origin;var ang=Math.atan2(q.abyss.obelisk.y+q.abyss.obelisk.h/2-o.y,q.abyss.obelisk.x+q.abyss.obelisk.w/2-o.x);var blocked=AbyssSeal.rays(o,ang);');
+assert(r('blocked.every(z=>z.len<30)&&!blocked.some(z=>insideBossZone(z,q.abyss.obelisk.x+q.abyss.obelisk.w+30,q.abyss.obelisk.y+q.abyss.obelisk.h/2))'));
+r('var b=q.abyss.bridge;var left={x:b.x-70,y:b.y-40};var through=AbyssSeal.rays(left,Math.PI/2)');
+assert(r('through.some(z=>z.len>150&&insideBossZone(z,left.x,left.y+140))'));
+console.log("same physical clipped rays: masonry blocks, ground-only rift remains transparent");
+r(init+'walk(q.fork);for(const v of q.safe)walk(v)');assert(r('q.phase==="done"&&q.rewarded&&q.targets.length===0&&!q.abyss.cast&&!q.abyss.broken&&gold>=Economy.amount(6)&&gold-Economy.amount(6)<20'));
+r(init+'visit(q.fork);visit(q.risk[0]);visit(q.risk[1]);visit(q.risk[2]);for(const e of q.targets)hit(e,1e9,"normal");visit(q.risk[3]);sideQuestInteraction();RouteChoices.cancel();update(.04)');
+assert(r('q.phase==="failed"&&!q.rewarded&&!q.abyss.cast&&!q.abyss.broken&&!AbyssSeal.prompt()'));
+r(init+'visit(q.fork);visit(q.risk[0]);visit(q.risk[1]);visit(q.risk[2]);for(const e of q.targets)hit(e,1e9,"normal");visit(q.risk[3]);sideQuestInteraction();p.hp=1;while(state==="play"&&q.abyss.cast)update(.04)');
+assert(r('state==="over"&&q.phase==="failed"&&!q.rewarded&&!q.abyss.cast&&!q.abyss.broken'));
+console.log("actual safe bank, abandon and fatal pulse cleanup, no reward from failed runs");
+
+r(init+'visit(q.fork);visit(q.risk[0]);visit(q.risk[1]);visit(q.risk[2]);for(const e of q.targets)hit(e,1e9,"normal");visit({x:q.abyss.rune.x+q.abyss.rune.w-1,y:q.abyss.seal.y})');
+assert(r('AbyssSeal.prompt()&&Math.hypot(p.x-q.abyss.seal.x,p.y-q.abyss.seal.y)>24'));
+r('sideQuestInteraction()');assert(r('q.abyss.cast&&q.abyss.cast.warn===1.16'));
+console.log("physical east edge of the existing rune also legally activates the exact same locked pulse");
