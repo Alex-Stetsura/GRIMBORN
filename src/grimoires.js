@@ -9,7 +9,9 @@ function grimoireShopItems(){return Object.entries(GrimoireDefinitions).map(([id
 function purchaseGrimoire(id){
  const def=Object.hasOwn(GrimoireDefinitions,id)?GrimoireDefinitions[id]:null;
  if(!def||!["menu","grimoires"].includes(state)||save[id]||!(save.gold>=def.price))return false;
- save.gold-=def.price;save[id]=true;store();toast("ПРИОБРЕТЕНО · "+def.name);shop();return true;
+ const oldGold=save.gold;
+ if(!persistPurchase(()=>{save.gold-=def.price;save[id]=true;},()=>{save.gold=oldGold;save[id]=false;}))return false;
+ toast("ПРИОБРЕТЕНО · "+def.name);shop();return true;
 }
 const GrimoireWeaponNames=Object.freeze({fire:"Огненные сферы",bolt:"Молния",blades:"Вращающиеся клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"});
 const GrimoireStatRequirements=Object.freeze({critPower:n=>"Критический урон "+n+"×",range:n=>"Дальность атаки "+n,armor:n=>"Броня "+Math.round(n*100)+"%",projectileSpeed:n=>"Скорость снарядов "+n});
