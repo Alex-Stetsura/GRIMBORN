@@ -476,7 +476,7 @@ const WeaponVisuals=(()=>{
  function add(kind,x,y,angle,evo,stage,radius,halfArc,castHero){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
-  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&kind!=="hammer"&&stage!=="cast")return;
   const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
@@ -491,10 +491,17 @@ const WeaponVisuals=(()=>{
   if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;if(v.evolution&&typeof DragonCompanion!=="undefined")return;}
   // Orbit blades are continually drawn; their contact uses the impact cue.
   if(v.kind==="blades")return;
+  // The pending hammer zone is the sole source of the falling model. A
+  // strike is drawn only when the native damage event fires; the evolved
+  // echo has no falling model of its own.
+  if(v.kind==="hammer"){
+   if(v.hammerPhase)add(v.kind,x,y,a,v.evolution,v.hammerPhase==="shock"?"shock":"impact",v.radius);
+   return;
+  }
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
  });
  GameEvents.on("weapon:impact",v=>{
-  if(!v)return;
+  if(!v||v.kind==="hammer")return; // exact center/radius shown once by the strike cue; native HP/text still renders per hit
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
@@ -505,6 +512,7 @@ const WeaponVisuals=(()=>{
    const e=events[i],age=anim-e.born;
    if(age>e.life||age<0)continue;
    events[w++]=e;
+   if(e.kind==="hammer"&&window.WeaponArtV2?.cue)continue; // ground layer before damage text
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
@@ -680,7 +688,15 @@ const WeaponVisuals=(()=>{
   }
   events.length=w;
  }
- return Object.freeze({draw,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+ function drawHammer(){
+  if(!window.WeaponArtV2?.cue)return;
+  for(const e of events){if(e.kind!=="hammer")continue;
+   const age=anim-e.born;if(age<0||age>e.life)continue;
+   const x=X(e.x),y=Y(e.y);if(!weaponVisible(x,y,Math.max(58,e.radius||0)))continue;
+   const t=age/e.life;c.save();c.globalAlpha=1-t;window.WeaponArtV2.cue(c,e,x,y,t);c.restore();
+  }
+ }
+ return Object.freeze({draw,drawHammer,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
 // Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
@@ -1217,7 +1233,7 @@ rect(x-10,y-hpHeight,
 
 AnimationState.drawEnemyAttacks?.();
 drawCaveHealEffects();
-drawRunWeaponZones();
+drawRunWeaponZones();WeaponVisuals.drawHammer();
 for(const pool of poisonPools)drawPoisonPool(pool);
 for(const b of shots)if(b.kind!=="spiderSpit")drawWeaponProjectile(b);
 for(const b of enemyShots){
@@ -1244,10 +1260,12 @@ drawOrbitingBlades();
 drawHeroUltimateVisuals();
 Malkar.draw();ArchanitArt.actors();
 
-if(p.inv>0)c.globalAlpha=.6;
-
+// Do not make the entire character translucent while protected. A small
+// independent ground outline indicates protection after the burst itself.
+c.globalAlpha=1;
 if(!drawIntroductionHero())actor(W/2,H/2,
 -1,heroes[hero][5]);
+if(state==="play"&&p.inv>0&&p.burst<=0){c.save();c.globalAlpha=.62;c.strokeStyle="#d6c498";c.lineWidth=.8;c.beginPath();c.ellipse(W/2,H/2+1,13,5,0,0,Math.PI*2);c.stroke();c.restore();}
 if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
 
 c.globalAlpha=1;

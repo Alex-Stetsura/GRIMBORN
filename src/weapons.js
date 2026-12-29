@@ -11,10 +11,10 @@ function aimAngle(target,origin=p){
 function targetLineBlocked(origin,dx,dy,requireLine){
  return requireLine&&(requireLine==="projectile"?LocationGeometry.projectileBlock(map,origin.x,origin.y,dx,dy,1):LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0));
 }
-function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
+function autoTarget(origin=p,used=[],range=p.range,requireLine=false,eligible=null){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
-  if(e.dead||ghostPhased(e)||used.includes(e))continue;
+  if(e.dead||ghostPhased(e)||used.includes(e)||eligible&&!eligible(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
    if(n<blockedDist&&!targetLineBlocked(origin,dx,dy,requireLine)){blocked=e;blockedDist=n;}
@@ -36,7 +36,7 @@ const GuardianPrimaryFocus=(()=>{
   // Fallback being present also preserves class-specific native readiness,
   // including Archanit's four-stage claw adapter.
   if(!fallback||!p.guardianPrimaryFocus||state!=="play")return fallback;
-  const g=guardian();if(!g||ghostPhased(g)||g.immortalBy&&!g.immortalBy.dead)return fallback;
+  const g=guardian();if(!g||ghostPhased(g)||g.immortalBy&&!g.immortalBy.dead||hero===7&&!Malkar.visibleEnemy(g))return fallback;
   const range=basicAttackReach(),dx=g.x-p.x,dy=g.y-p.y;
   if(dx*dx+dy*dy>=range*range)return fallback;
   // Ranged preference requires a visually clear projectile line; ordinary
@@ -60,7 +60,7 @@ const GuardianPrimaryFocus=(()=>{
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
  const origin=options.origin||{x:p.x,y:p.y};
- GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,halfArc:options.halfArc,baseKind:options.baseKind});
+ GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,halfArc:options.halfArc,baseKind:options.baseKind,...(options.hammerPhase?{hammerPhase:options.hammerPhase}:{})});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 // Reach of the visible primary weapon, separate from the existing arsenal
@@ -84,6 +84,7 @@ function basicProjectileLifetime(speed,diagonalPadding=0,minLife=1.4){
  return {life,...(life>minLife?{basicReach:{x:p.x,y:p.y,r2:p.range*p.range}}:{})};
 }
 function basicRangeCardText(){
+ if(hero===7)return "+25 к максимальной дальности и выбору цели оружия. Нити — только по видимым целям; эхо — 90% дальности.";
  if(!isMeleeHero(hero))return "+25 к дальности основной автоатаки и выбору цели оружия";
  const base=basicAttackReach(),next=basicAttackReach(p,hero,p.range+25),extra=Math.round(next-base);
  return "+25 к дальности выбора цели дополнительного оружия"+(extra?"; основной удар +"+extra+" (предел "+meleeReachCaps[hero].cap+")":"; основной удар достиг предела "+meleeReachCaps[hero].cap);
@@ -258,10 +259,10 @@ registerWeapon("dragon",{targetRequired:false,fire(){DragonCompanion.fire();}});
 const weaponZones=[];
 GameEvents.on("run:beforeStart",()=>{weaponZones.length=0;});
 function placeWeaponZone(zone){if(weaponZones.length>=16)weaponZones.shift();weaponZones.push(zone);}
-function zoneHit(kind,x,y,radius,damage,evolution=isWeaponEvolved(kind)){
+function zoneHit(kind,x,y,radius,damage,evolution=isWeaponEvolved(kind),hammerPhase){
  // Snapshot the targets; killing a shield caster or boss mustn't invalidate iteration.
  for(const e of enemies.slice())if(!e.dead&&Math.hypot(e.x-x,e.y-y)<=radius+(e.big?8:0))hit(e,damage,kind,{evolution});
- castCue(kind,null,false,{origin:{x,y},radius,angle:0,evolution});
+ castCue(kind,null,false,{origin:{x,y},radius,angle:0,evolution,hammerPhase});
 }
 function updateWeaponZones(dt){
  p.boneWard=Math.max(0,(p.boneWard||0)-dt);
@@ -275,10 +276,10 @@ function updateWeaponZones(dt){
     zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);continue;
    }
   }else if(z.kind==="hammer"&&z.arm<=0){
-   zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution);
+   zoneHit(z.kind,z.x,z.y,z.radius,z.damage,z.evolution,"fall");
    if(z.evolution){z.kind="hammerShock";z.arm=.20;z.life=.32;z.radius*=1.35;z.damage*=.52;}
    else continue;
-  }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true);continue;}
+  }else if(z.kind==="hammerShock"&&z.arm<=0){zoneHit("hammer",z.x,z.y,z.radius,z.damage,true,"shock");continue;}
   else if(z.kind==="funeralLantern"&&z.arm<=0&&z.pulses>0){
    const targets=enemies.filter(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius+(e.big?8:0));
    targets.sort((a,b)=>Math.hypot(a.x-z.x,a.y-z.y)-Math.hypot(b.x-z.x,b.y-z.y));
@@ -467,7 +468,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const ordinaryBasicTarget=hero===7?autoTarget(p,[],p.range,true):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
+const ordinaryBasicTarget=hero===7?Malkar.target(p,[],p.range):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
 if(ordinaryBasicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 const basicTarget=GuardianPrimaryFocus.choose(ordinaryBasicTarget);
 shoot(basicTarget);
