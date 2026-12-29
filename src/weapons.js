@@ -22,6 +22,41 @@ function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
  }
  return best||blocked;
 }
+// Optional, run-local preference for the *ordinary primary* attack alone.
+// Physical projectile collision, class reach, rates and all secondary
+// targeting stay in their original native paths.
+const GuardianPrimaryFocus=(()=>{
+ function guardian(){
+  const g=guardianRun?.enemy;
+  return !window.CampaignCoop?.active&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&
+   GuardianArena.active()&&g?.finalGuardian&&g.guardianMap===map&&!g.dead&&g.hp>0&&enemies.includes(g)?g:null;
+ }
+ const selected=()=>p.guardianPrimaryFocus===true&&!!guardian();
+ function choose(fallback){
+  // Fallback being present also preserves class-specific native readiness,
+  // including Archanit's four-stage claw adapter.
+  if(!fallback||!p.guardianPrimaryFocus||state!=="play")return fallback;
+  const g=guardian();if(!g||ghostPhased(g)||g.immortalBy&&!g.immortalBy.dead)return fallback;
+  const range=basicAttackReach(),dx=g.x-p.x,dy=g.y-p.y;
+  if(dx*dx+dy*dy>=range*range)return fallback;
+  // Ranged preference requires a visually clear projectile line; ordinary
+  // magical fallback retains its inherited ability to pass through scenery.
+  const line=hero===7||isMeleeHero(hero)?true:"projectile";
+  return targetLineBlocked(p,dx,dy,line)?fallback:g;
+ }
+ function toggle(on){
+  if(state!=="pause"||typeof on!=="boolean"||!guardian())return false;
+  if(on)p.guardianPrimaryFocus=true;else delete p.guardianPrimaryFocus;
+  pauseTab("build");return true;
+ }
+ function panel(){
+  if(!guardian())return "";
+  return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="GuardianPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ ХРАНИТЕЛЬ · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Только основная атака. Если хранитель вне дальности или за укрытием, удар по ближайшей доступной цели. Доп. оружие не меняется.</small></div>';
+ }
+ function reset(){if(p?.guardianPrimaryFocus)delete p.guardianPrimaryFocus;}
+ GameEvents.on("enemy:death",e=>{if(e?.finalGuardian&&e===guardianRun.enemy)reset();});
+ return Object.freeze({selected,choose,toggle,panel,reset});
+})();
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
  const origin=options.origin||{x:p.x,y:p.y};
@@ -432,8 +467,9 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=hero===7?autoTarget(p,[],p.range,true):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
-if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
+const ordinaryBasicTarget=hero===7?autoTarget(p,[],p.range,true):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
+if(ordinaryBasicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
+const basicTarget=GuardianPrimaryFocus.choose(ordinaryBasicTarget);
 shoot(basicTarget);
 p.cool=p.rate*(hero===8?Archanit.rate(p):1);
 }
