@@ -3,7 +3,7 @@ const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").spli
 const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
 const app=load(root),run=app.run;
 for(let m=0;m<8;m++){
- if(m===2)continue; // authored witness movement covered by village-witnesses.cjs
+ if(m===2||m===3)continue; // authored witness movement covered by village-witnesses.cjs
  const init=`hero=0;map=${m};level=0;start();encounterPlan=null;spawnCD=9999;nextBoss=9999;p.need=1e9;p.hp=p.max=1e5;var q=RouteChoices.current;var visit=a=>{p.x=a.x;p.y=a.y;update(.04);render()};`;
  run(init);assert(run("q&&q.phase==='waiting'&&atlasMarkers(true).some(a=>a.symbol==='↔')"),"fork "+m);
  assert(run("['risk','safe'].every(k=>[q.fork,...q[k]].every((a,i,v)=>!LocationGeometry.blocked(map,a.x,a.y,22)&&(!i||!LocationGeometry.firstBlock(map,v[i-1].x,v[i-1].y,a.x-v[i-1].x,a.y-v[i-1].y,15))))"));
@@ -17,4 +17,4 @@ for(let m=0;m<8;m++){
  run(init+"visit(q.fork);visit(q.risk[0]);RouteChoices.cancel();update(.04)");assert(run("q.phase==='failed'&&q.targets.every(e=>e.dead)&&Math.floor(gold)===0"));
  console.log("PASS route map "+m);
 }
-console.log("PASS 7 generic map geometry (Village dedicated suite), physical choice via full update/render, native combat, rewards once, safe bypass, abort cleanup, atlas integration.");
+console.log("PASS 6 generic map geometry (Village and Swamp dedicated suites), physical choice via full update/render, native combat, rewards once, safe bypass, abort cleanup, atlas integration.");

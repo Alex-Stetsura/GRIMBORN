@@ -29,6 +29,15 @@ const SwampPatriarch=(()=>{
   e.specialAngle=Math.atan2(dive.dy,dive.dx);e.specialZones=[{shape:"disc",x:dive.x,y:dive.y,r:27+e.phase*2,t:TRAVEL,d:DURATION-TRAVEL}];
   return true;
  }
+ // One optional earned ferryman-chain lure. Revalidate the actual plan
+ // while the existing warning is live; do not extend its clock or damage.
+ function redirect(e,target,player){
+  if(!is(e)||e.dead||!(e.warn>0)||e.specialActive>0||e.specialKind!=="guardianSwampDive"||!e.swampDive)return false;
+  const next=plan(e,target),old=e.swampDive;if(!next||dist(next,old)<45||dist(next,player)<Math.max(55,dist(old,player)+35))return false;
+  e.swampDive=next;e.specialAngle=Math.atan2(next.dy,next.dx);
+  e.specialZones=[{shape:"disc",x:next.x,y:next.y,r:27+e.phase*2,t:TRAVEL,d:DURATION-TRAVEL}];
+  return true;
+ }
  function step(e,elapsed){
   if(!is(e)||e.specialKind!=="guardianSwampDive"||!e.swampDive)return;
   const d=e.swampDive,f=clamp(elapsed/TRAVEL,0,1);
@@ -63,5 +72,5 @@ const SwampPatriarch=(()=>{
   c.save();c.beginPath();c.rect(x-74,y-57,148,59);c.clip();const drew=BossArtV2.draw(e,x,y+57);c.restore();
   return drew;
  }
- return Object.freeze({is,plan,begin,step,commit,active,locked,submerged,warning,drawBody,TRAVEL,DURATION,MAX_TRAVEL});
+ return Object.freeze({is,plan,begin,redirect,step,commit,active,locked,submerged,warning,drawBody,TRAVEL,DURATION,MAX_TRAVEL});
 })();

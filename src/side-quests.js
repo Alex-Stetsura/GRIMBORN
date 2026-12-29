@@ -21,6 +21,7 @@ function sideQuestNearby(){
 }
 function sideQuestInteraction(){
  if(Expedition.active())return Expedition.offer();
+ if(map===3&&typeof SwampCrossing!=="undefined"&&SwampCrossing.prompt())return SwampCrossing.interact();
  const q=sideQuestNearby(),btn=$("sideQuestInteract");
  if(!q)return false;
  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
@@ -69,8 +70,8 @@ function sideQuestFinish(success){
  return true;
 }
 function sideQuestUpdate(dt){
- const btn=$("sideQuestInteract"),near=sideQuestNearby();btn.classList.toggle("hidden",!near);
- if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
+ const btn=$("sideQuestInteract"),swamp=map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():"",near=swamp?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!swamp);
+ if(swamp)btn.textContent=swamp;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
  }
