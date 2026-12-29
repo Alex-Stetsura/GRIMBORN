@@ -1,0 +1,25 @@
+/* Actual native high graphics output: opaque class bodies keep their texture under the additive light pass. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{createCanvas}=require('@napi-rs/canvas');
+const root=path.resolve(__dirname,'..'),baseline=process.argv[2]&&path.resolve(process.argv[2]);assert(baseline);
+const raw=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
+const h=raw.replace('let capture=false;', "let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(844,390),nativeDark=require('@napi-rs/canvas').createCanvas(844,390);").replace('id,width:0,height:0,style:{}',"id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}").replace('getContext:()=>canvasContext(),',"getContext(){return id==='game'?nativeGame.getContext('2d'):id==='dark'?nativeDark.getContext('2d'):canvasContext()},").replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')").replace('return {run,get,storage,','return {nativeGame,ctx,run,get,storage,');
+const load=new Function('require','__dirname',h+';return load;')(require,__dirname),old=load(baseline,[844,390]),a=load(root,[844,390]);
+const data=cv=>cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,hash=cv=>crypto.createHash('sha256').update(data(cv)).digest('hex');
+for(const app of [old,a])app.run(`function clean(id,dx,dy){main();hero=id;map=0;level=0;save.morbius=true;save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};start();gameSettings.graphics="high";gameSettings.lighting=true;gameSettings.particles=false;resetArtDensity();p.need=1e9;p.x=p.y=0;p.cool=999;p.dx=dx;p.dy=dy;mx=dx;my=dy;keys={};spawnCD=nextBoss=9999;enemies=[];AnimationState.updateMovement();}function snap(){return JSON.stringify({p,shots,time,state});}`);
+const canvas=a.nativeGame,g=canvas.getContext('2d'),draw=g.drawImage.bind(g),masks=[];let capture=false;
+g.drawImage=function(s,...args){if(capture&&args.length===4&&s?.width===160&&s?.height===160&&args[2]===36&&args[3]===36&&s?.getContext){let m=g.getTransform();masks.push({s,args,m,alpha:g.globalAlpha});}return draw(s,...args);};
+const out=createCanvas(1024,320),og=out.getContext('2d');og.fillStyle='#18191b';og.fillRect(0,0,out.width,out.height);og.fillStyle='#ffe8b6';og.font='bold 20px sans-serif';og.fillText('Native high graphics · same scene, same texture, restrained aura',16,26);
+let changed=0,unchanged=0;for(let id=0;id<10;id++)for(const [d,dx,dy] of [[0,0,1],[1,1,0],[2,0,-1],[3,-1,0]]){
+ for(const app of [old,a]){app.resetSeed();app.run(`clean(${id},${dx},${dy});`);}assert.equal(a.run('snap()'),old.run('snap()'));
+ old.run('render()');masks.length=0;capture=true;a.run('render()');capture=false;assert.equal(a.run('snap()'),old.run('snap()'));
+ let before=data(old.nativeGame),after=data(a.nativeGame);
+ // Cutout light coordinates and list length are exactly retained (no new light budget).
+ assert.equal(old.run('JSON.stringify(lights.map(l=>[l.x,l.y,l.r,l.color]))'),a.run('JSON.stringify(lights.map(l=>[l.x,l.y,l.r,l.color]))'));
+ if(![1,3].includes(id)){assert.equal(hash(old.nativeGame),hash(a.nativeGame),'unrelated hero full frame exact '+id+'/'+d);unchanged++;continue;}
+ const body=masks.find(v=>v.alpha===1);assert(body,'actual opaque body drawn');const mask=createCanvas(canvas.width,canvas.height),mg=mask.getContext('2d');mg.setTransform(body.m.a,body.m.b,body.m.c,body.m.d,body.m.e,body.m.f);mg.drawImage(body.s,...body.args);
+ const mp=data(mask);let core=0,changedCore=0,red=0,green=0,blue=0,delta=0,maxDelta=0;for(let k=0;k<mp.length;k+=4){if(mp[k+3]<245)continue;core++;let dr=before[k]-after[k],dg=before[k+1]-after[k+1],db=before[k+2]-after[k+2];red+=dr;green+=dg;blue+=db;delta+=Math.abs(dr)+Math.abs(dg)+Math.abs(db);maxDelta=Math.max(maxDelta,Math.abs(dr),Math.abs(dg),Math.abs(db));if(dr||dg||db)changedCore++;}
+ assert(core>200&&changedCore>core*.3&&red/core>1&&blue/core>1&&delta/core/3>2,'actual localized body veil reduced');changed++;
+ console.log('actual body',id,d,{core,changedCore,meanRGB:[red/core,green/core,blue/core].map(v=>+v.toFixed(2)),meanAbs:(delta/core/3).toFixed(2),maxDelta});
+ if(d===0){const y=52;for(const [i,app] of [[0,old],[1,a]])og.drawImage(app.nativeGame,app.nativeGame.width/2-64,app.nativeGame.height/2-100,128,128,i*256+(id===3?512:0),y,256,256);og.font='bold 14px sans-serif';og.fillStyle='#ffddb0';og.fillText(id===1?'NECROMANCER · BEFORE':'MORBIUS · BEFORE',id===3?520:8,y+15);og.fillText('AFTER',id===3?776:264,y+15);}
+}
+assert.equal(unchanged,32);assert.equal(changed,8);console.log('PASS 8 actual high graphics class-body comparisons + 32 exact unrelated full frames; unchanged light geometry, same authoritative state.');if(process.argv[3])fs.writeFileSync(process.argv[3],out.toBuffer('image/png'));
