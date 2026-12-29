@@ -25,8 +25,16 @@ function readyToStartHero(){
  // Do not start a partial run or render an inherited fallback body.
  selectHero(id);return false;
 }
+function readyToStartRegion(){
+ if(CampaignMapLoad.active())return false;
+ if(CampaignMapLoad.ready(map))return true;
+ // Defensive entry guard, including direct/retry restored selections.
+ // No run mode, time, rewards or player state have been initialized yet.
+ main();CampaignMapLoad.choose(map);return false;
+}
+function readyToStartRun(){return readyToStartRegion()&&readyToStartHero();}
 function start(options={}){
-if(!readyToStartHero())return false;
+if(!readyToStartRun())return false;
 resetRunIntroduction();
 Expedition.prepare(!!options.expedition);
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);

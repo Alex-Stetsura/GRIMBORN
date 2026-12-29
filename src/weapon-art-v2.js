@@ -106,6 +106,101 @@ function ringBlade(c,e){const p=e?P.brass:P.iron;
  for(let i=0;i<(e?8:5);i++){const a=i*TAU/(e?8:5);c.save();c.rotate(a);plate(c,[8,-4,16,-3,20,0,16,3,8,4,10,0],p,.65);line(c,[11,-1,19,0],p[3],.65);c.restore();}
  oval(c,0,0,10,10,p[2],true,.65);if(e)oval(c,0,0,5,5,P.void[2],true,1.2);
 }
+// Physical lantern, art-only material layers. The cached back and front
+// cage sandwich a tiny live wick inside its actual glass chamber.
+function lanternMetal(e){return e?["#37271a","#8e6536","#c79b57","#f6d79a"]:["#20262a","#545b5c","#92938a","#d2c4a0"];}
+function lanternBack(c,e){
+ const p=lanternMetal(e),w=e?10.8:9.6;
+ c.save();
+ // Real hanging handle and attachment, behind the roof.
+ c.beginPath();c.ellipse(0,-16,5.2,5.1,0,PI,TAU);c.strokeStyle=p[0];c.lineWidth=3.0;c.stroke();
+ c.beginPath();c.ellipse(0,-16,5.0,5.1,0,PI,TAU);c.strokeStyle=p[2];c.lineWidth=1.6;c.stroke();
+ c.beginPath();c.ellipse(-.5,-16.3,4.6,4.6,0,PI*1.12,PI*1.63);c.strokeStyle=p[3];c.lineWidth=.65;c.stroke();
+ // Tapered, thick cast-metal housing and beveled chamber.
+ poly(c,[-w-1.6,-10,-w+1,-14,w-1,-14,w+2,-10,w+1,12,w-2,17,-w+2,17,-w-1,12],p[0],p[0],1.0);
+ const pane=c.createLinearGradient(-w,-8,w,11);pane.addColorStop(0,"#221916");pane.addColorStop(.24,e?"#6a4828":"#63402d");pane.addColorStop(.53,e?"#ad6d36":"#965334");pane.addColorStop(.78,"#55382a");pane.addColorStop(1,"#201b18");
+ poly(c,[-w+1.6,-8,w-1.6,-8,w-2.7,11,-w+2.7,11],pane,"#2b211b",.7);
+ // Curved edge glints on real glass, not a floating icon.
+ const reflux=c.createLinearGradient(-w,-8,-w+4,10);reflux.addColorStop(0,"#dbc2a180");reflux.addColorStop(.55,"#ae8b5a30");reflux.addColorStop(1,"#eab66c00");
+ poly(c,[-w+2.1,-7,-w+3.4,-7,-w+3.0,10,-w+2.5,10],reflux);
+ // Coal bed, fixed wick and ceramic burner seated on floor.
+ oval(c,0,10.6,w*.56,2.1,"#31241b");oval(c,0,10.1,w*.44,1.3,"#81502e");
+ line(c,[-.3,9.3,.3,7.7],"#241914",1.3);
+ c.restore();
+}
+function lanternWick(c,e,charge,t){
+ const a=clamp(charge,0,1.1);if(a<.03)return;
+ c.save();c.globalAlpha*=a*.85+.14;
+ const light=c.createRadialGradient(0,5.4,0,0,5.4,6.4);light.addColorStop(0,e?"#ffdea6b5":"#e99e5cb5");light.addColorStop(.53,e?"#f5b04a58":"#d8793e58");light.addColorStop(1,"#d6723500");
+ oval(c,0,5.2,6.2,6.0,light);
+ const h=4.5+7.5*a+Math.sin(t*13)*.75*a,tip=Math.sin(t*9)*1.25*a,w=1.8+1.2*a;
+ const flame=c.createLinearGradient(0,9,0,9-h);flame.addColorStop(0,"#b24c25");flame.addColorStop(.18,e?"#fff0c8":"#ffe6a4");flame.addColorStop(.46,e?"#fff5d5":"#ffc166");flame.addColorStop(.8,e?"#f5b056":"#ec7835");flame.addColorStop(1,"#a84a2700");
+ c.fillStyle=flame;c.beginPath();c.moveTo(-w,9);c.bezierCurveTo(-w-1,4,tip+1.6,9-h*.65,tip,9-h);c.bezierCurveTo(tip+3,9-h*.65,w+.7,5,w,9);c.closePath();c.fill();
+ const core=c.createLinearGradient(0,9,0,3);core.addColorStop(0,"#fff8d7");core.addColorStop(.55,"#ffe7a4");core.addColorStop(1,"#ffcc7100");
+ c.fillStyle=core;c.beginPath();c.moveTo(-1.3,9);c.quadraticCurveTo(-1,5,tip*.35,5-a*1.7);c.quadraticCurveTo(2,7,1.4,9);c.closePath();c.fill();c.restore();
+}
+function lanternFront(c,e){
+ const p=lanternMetal(e),w=e?10.8:9.6;
+ // Roof cap: angled shoulders, curved top collar and sturdy front bevel.
+ const cap=grad(c,-10,-14,9,-8,p);
+ poly(c,[-w-2,-10,-w+1,-15,-4,-16,4,-16,w-1,-15,w+2,-10],cap,p[0],1.05);
+ oval(c,0,-15.9,4.3,1.5,p[1],true,.8);
+ line(c,[-w-1.2,-10,w+1.2,-10],p[3],.8);
+ // Three dimensional glass cage, side braces and light-catching front edge.
+ for(const side of [-1,1]){
+  const x=side*w;
+  poly(c,[x-side*.4,-10,x+side*1,-10,x-side*1.0,12,x-side*2.7,12],grad(c,x-2,-8,x+2,10,p),p[0],.55);
+  line(c,[x-side*.8,-8,x-side*2,11],p[2],.70);
+ }
+ const brace=grad(c,-1,-9,1,11,p);
+ poly(c,[-1.0,-9,1.0,-9,.82,11,-.82,11],brace,p[0],.48);
+ line(c,[-.4,-8,-.4,10],p[3]+"b8",.45);
+ // Thick grounded foot ring; lower bevel and small rounded cast feet.
+ poly(c,[-w,11,w,11,w+1,14,w-2,18,-w+2,18,-w-1,14],grad(c,-10,11,10,18,p),p[0],.9);
+ line(c,[-w+.4,12,w-.4,12],p[3],.75);
+ oval(c,0,18,w-2,1.8,p[0]);oval(c,0,17.4,w-2.2,1.15,p[2]);
+ if(e){
+  // Eternal Vigil: ornate gilded shoulders and a restrained engraved badge.
+  for(const sign of [-1,1]){poly(c,[sign*(w-1),-13,sign*(w+2),-12,sign*(w+3),-10,sign*(w+.7),-9],p[2],p[0],.65);oval(c,sign*(w+1),-11.7,1.0,1.1,p[3]);}
+  poly(c,[-3,14,0,12.7,3,14,0,16.3],p[1],p[3],.55);line(c,[-1.3,14,1.3,14],p[3],.55);
+ }else{for(let x of [-5.5,5.5])oval(c,x,14.4,.75,.75,p[3]);}
+}
+function lanternArtifact(c,x,y,e,charge,t,alpha=1){
+ const size=e?40:38,ratio=size/48,cy=y-19*ratio;
+ const back=atlas("lantern:back:"+e,q=>lanternBack(q,e)),front=atlas("lantern:front:"+e,q=>lanternFront(q,e));
+ c.save();c.globalAlpha*=alpha;c.imageSmoothingEnabled=true;
+ // Ground anchor remains the real zone center; no floating or movement.
+ const shadow=c.createRadialGradient(x,y,0,x,y,9);shadow.addColorStop(0,"#141210b8");shadow.addColorStop(1,"#14121000");
+ oval(c,x,y+.6,10,4,shadow);
+ c.drawImage(back,x-size/2,cy-size/2,size,size);
+ c.save();c.translate(x,cy);c.scale(ratio,ratio);lanternWick(c,e,charge,t);c.restore();
+ c.drawImage(front,x-size/2,cy-size/2,size,size);c.restore();
+}
+function lanternZone(c,x,y,z,t){
+ const r=z.radius,e=!!z.evolution,first=z.pulses===(e?5:4),p=1-clamp(z.arm/(first?.30:.64),0,1);
+ // The dim boundary is a warning/footprint, not the damage animation.
+ c.save();c.globalAlpha*=first?.13+.12*p:.19+.07*p;
+ oval(c,x,y,r,r*.72,e?"#e8c58a":"#d1a96e",true,1.1);c.restore();
+ const charge=first?.08+.91*p*p:.32+.66*Math.max(Math.exp(-p*9),p*p*p);
+ lanternArtifact(c,x,y,e,charge,t);
+ return true;
+}
+function lanternPulse(c,e,x,y,t){
+ if(e.stage!=="pulse")return true; // no generic placement or per-enemy ring
+ const r=e.radius||0;if(r<=0)return true;
+ const u=clamp(t,0,1),fade=1-u,edge=e.evo?"#f4d7a1":"#e9b879";
+ // One low, actual-radius illumination crest. Native damage already hit
+ // the entire circle this tick; light never expands outside its boundary.
+ c.save();c.translate(x,y);c.scale(1,.72);
+ const l=c.createRadialGradient(0,0,0,0,0,r);
+ l.addColorStop(0,e.evo?"#e7b65c39":"#c4813b38");l.addColorStop(.62,e.evo?"#ddb67514":"#c08c4b14");l.addColorStop(.90,e.evo?"#f2d39429":"#dca55b26");l.addColorStop(1,e.evo?"#f5d49344":"#db9b5340");
+ c.globalAlpha*=fade*.88;c.fillStyle=l;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
+ c.globalAlpha*=.73;c.strokeStyle=edge;c.lineWidth=e.evo?1.8:1.45;c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();c.restore();
+ // Only the final pulse owns the extinguishing model, because its native
+ // zone is removed immediately. Earlier waves never draw a second model.
+ if(e.finalLantern&&u<.72)lanternArtifact(c,x,y,!!e.evo,fade*fade,0,1-clamp(u/.72,0,1)**1.4);
+ return true;
+}
 function gear(c,kind,e){
  const p=e?P.brass:P.iron;
  if(kind==="dagger"){blade(c,e,"dagger");return;}
@@ -117,13 +212,7 @@ function gear(c,kind,e){
   plate(c,[-5,-16,5,-16,5,1,-5,1],P.brass,.9);line(c,[-2,-9,0,-12,2,-9,0,-6,-2,-9],p[3],.8);
   if(e){plate(c,[-22,-14,-17,-16,-17,0,-22,-2],P.brass);plate(c,[22,-14,17,-16,17,0,22,-2],P.brass);}
  }else if(kind==="lantern"){
-  c.beginPath();c.arc(0,-14,5,PI,TAU);c.strokeStyle=p[2];c.lineWidth=2;c.stroke();
-  poly(c,[-11,-11,11,-11,13,-7,10,12,7,17,-7,17,-10,12,-13,-7],p[0],p[0],1);
-  poly(c,[-9,-7,9,-7,7,12,-7,12],grad(c,-7,9,8,-7,P.flame));
-  poly(c,[-2,11,-5,5,-3,1,0,-5,2,1,5,4,3,10],P.flame[3]);
-  for(let x of [-7,0,7])line(c,[x,-7,x*.75,12],p[1],1.5);
-  plate(c,[-13,-11,-9,-14,9,-14,13,-11,12,-8,-12,-8],p,.8);
-  plate(c,[-11,12,11,12,8,17,-8,17],p,.8);
+  lanternBack(c,e);lanternWick(c,e,.88,0);lanternFront(c,e);
  }else if(kind==="bone"){
   poly(c,[-13,-13,0,-18,13,-13,12,5,0,19,-12,5],P.bone[0],P.iron[0],1.2);
   plate(c,[-11,-11,0,-15,11,-11,9,4,0,15,-9,4],e?P.brass:P.bone);
@@ -396,6 +485,7 @@ const areaKinds=new Set(["gust","chapaEcho","runeMine","hammer","vortex","boneSh
 function cue(c,e,x,y,t){
  const p=material(e.kind,e.evo),a=e.angle||0,kind=e.kind,cast=e.stage==="cast",r=e.radius||24;
  if(kind==="hammer")return hammerImpact(c,e,x,y,t);
+ if(kind==="funeralLantern")return lanternPulse(c,e,x,y,t);
  if(kind==="leinadWeb"||kind==="leinadClaw"||kind==="ashasArc")return false; // original accurate spinneret, cone and hand geometry
  // Chapa is an instantaneous 360° hit. Use the existing exact-radius pressure front; generic expanding rings are impact-only.
  if(kind==="chapaEcho"&&cast)return false;
@@ -424,7 +514,6 @@ function cue(c,e,x,y,t){
  }
  if(areaKinds.has(kind)){
   if(kind==="vortex"){const rr=r*(1-.5*t);oval(c,x,y,rr*.28,rr*.19,p[0]);for(let i=0;i<4;i++){const a0=a+i*PI/2+t*3;c.beginPath();c.ellipse(x,y,rr,rr*.72,0,a0,a0+.82);c.strokeStyle=p[i%2+1];c.lineWidth=e.evo?3.2:1.8;c.stroke();c.beginPath();c.ellipse(x,y,rr*.70,rr*.5,0,a0+.25,a0+.90);c.strokeStyle=p[2];c.lineWidth=1;c.stroke();}return true;}
-  if(kind==="funeralLantern"){groundedRing(c,x,y,r,P.brass,t,"runes",e.evo);fragments(c,x,y,P.flame,t,a,"ember",e.evo);return true;}
   groundedRing(c,x,y,r,p,t,kind==="runeMine"||kind==="dawnWard"||kind==="boneShield"?"runes":"ripple",e.evo);
 
   if(kind==="boneShield")for(let i=0;i<4;i++){const u=i*PI/2+a;drawRelic(c,"bone",x+Math.cos(u)*r*t,y+Math.sin(u)*r*t*.72-3,15,e.evo);}
@@ -465,7 +554,7 @@ function zone(c,x,y,z,t){const r=z.radius,e=!!z.evolution,k=z.kind,p=material(k,
  if(k==="vortexEcho"){groundedRing(c,x,y,r,P.void,1,"ripple",true);return true;}
  if(k==="hammer"||k==="hammerShock")return hammerZone(c,x,y,z);
  if(k==="runeMine"){groundedRing(c,x,y,r,P.poison,1,"runes",e);drawRelic(c,"mine",x,y-2,27,e,t*.15);return true;}
- if(k==="funeralLantern"){groundedRing(c,x,y,r,P.brass,1,"runes",e);drawRelic(c,"lantern",x,y-16,38,e);return true;}
+ if(k==="funeralLantern")return lanternZone(c,x,y,z,t);
  return false;
 }
 function lightning(c,x,y,x2,y2,f,e,t){

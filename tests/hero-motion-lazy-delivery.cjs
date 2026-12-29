@@ -5,13 +5,13 @@ const root=path.resolve(__dirname,'..'),raw=fs.readFileSync(path.join(__dirname,
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),tags=new Map([...html.matchAll(/<script type="application\/grimborn-motion" data-motion-id="(\d+)" src="([^"]+)"><\/script>/g)].map(m=>[+m[1],m[2]])),queue=[];
 A.equal(tags.size,13); // all non-default groups, including four Arachnid forms and bat
 function canvas(){return createCanvas(160,160);}
-let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-motion-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:()=>[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion"))continue;');
+let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-motion-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:()=>[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion")||match[1].includes("application/grimborn-guardian"))continue;');
 const a=new Function('require','__dirname','canvas','tags','queue',h+';return load;')(require,__dirname,canvas,tags,queue)(root,[390,844]),r=a.run;
 const id=s=>[...tags].find(([,url])=>url===s.src)?.[0],flush=()=>new Promise(setImmediate);
 async function complete(id0,ok=true){const i=queue.findIndex(s=>id(s)===id0);A(i>=0,'expected queued '+id0);const s=queue.splice(i,1)[0];if(ok){r(fs.readFileSync(path.join(root,s.src.split('?')[0]),'utf8'));s.onload();}else s.onerror();await flush();await flush();}
 function queued(){return queue.map(id).sort((a,b)=>a-b);}
 async function run(){
- A(r('HeroMotion.readyHero(0)'));for(let i=1;i<10;i++)A(!r(`HeroMotion.readyHero(${i})`));A.equal(queue.length,0);
+ A(r('HeroMotion.readyHero(0)'));A(r('BossArtV2.readyRegion(0)'));A(!r('BossArtV2.readyRegion(1)'));for(let i=1;i<10;i++)A(!r(`HeroMotion.readyHero(${i})`));A.equal(queue.length,0);
  r('enterOpening();heroSelect();save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true}');const originalSave=r('JSON.stringify(save)');
  // Actual eager exact thumbnails without fetching any missing full pack.
  const thumbs=JSON.parse(r(`JSON.stringify(Array.from({length:10},(_,i)=>({id:i,src:HeroMotion.thumbnail(i).toDataURL('image/png'),width:HeroMotion.thumbnail(i).width,markup:MenuIcons.hero(i)})))`));A(thumbs.every(q=>q.width===160&&q.markup.includes(q.src)));A.equal(queue.length,0);A.equal(new Set(thumbs.map(q=>q.src)).size,10);

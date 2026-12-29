@@ -296,6 +296,9 @@ function updateWeaponZones(dt){
    targets.sort((a,b)=>Math.hypot(a.x-z.x,a.y-z.y)-Math.hypot(b.x-z.x,b.y-z.y));
    for(const e of targets.slice(0,z.maxHits))hit(e,z.damage,z.kind,{evolution:z.evolution});
    castCue(z.kind,null,false,{origin:{x:z.x,y:z.y},radius:z.radius,evolution:z.evolution});
+   // The original cast/audio and per-target hit events remain unchanged.
+   // One visual pulse at the actual locked center/radius, even when empty.
+   GameEvents.emit("weapon:lanternVisual",{x:z.x,y:z.y,radius:z.radius,evolution:z.evolution,final:z.pulses===1});
    z.pulses--;z.arm=.64;if(!z.pulses)continue;
   }
   else if(z.kind==="graveChain"&&z.arm<=0){

@@ -18,7 +18,7 @@ const Expedition=(()=>{
   state="expedition-menu";return true;
  }
  function begin(){
-  if(!["expedition-menu","over"].includes(state)||map!==0||!readyToStartHero())return false;
+  if(!["expedition-menu","over"].includes(state)||map!==0||!readyToStartRun())return false;
   chosenChallenge=null;start({expedition:true});return true;
  }
  function target(){

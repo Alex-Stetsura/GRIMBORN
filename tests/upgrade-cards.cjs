@@ -10,6 +10,7 @@ const run=(s,f)=>vm.runInContext(s,ctx,{filename:f});
 // must not accidentally start Malkar with an uninitialized player.
 for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
  const attrs=m[1],src=attrs.match(/\bsrc="([^"]+)"/)?.[1];
+ if(attrs.includes("application/grimborn-guardian"))continue;
  if(attrs.includes("application/grimborn-motion")){const id=+attrs.match(/data-motion-id="(\d+)"/)[1];tags.set(id,src);continue;}
  if(src){const f=src.split("?")[0];run(fs.readFileSync(path.join(root,f),"utf8"),f);}
  else if(m[2].trim())run(m[2],"inline-index");
@@ -17,7 +18,7 @@ for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
 ctx.document.querySelector=selector=>{const m=selector.match(/data-motion-id="(\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==="src"?tags.get(+m[1]):null}:null;};
 ctx.document.head={appendChild(script){const id=[...tags].find(([,url])=>url===script.src)?.[0];if(id===undefined)throw Error("Unexpected art request "+script.src);fetches.push(id);const f=script.src.split("?")[0];run(fs.readFileSync(path.join(root,f),"utf8"),f);queueMicrotask(()=>script.onload());}};
 (async()=>{
- const A=require("node:assert/strict");A.equal(run("HeroMotion.readyHero(0)"),true);A.equal(run("HeroMotion.readyHero(7)"),false);A.deepEqual(fetches,[]);
+ const A=require("node:assert/strict");A.equal(run("HeroMotion.readyHero(0)"),true);A.equal(run("HeroMotion.readyHero(7)"),false);A.equal(run("BossArtV2.readyRegion(0)"),true);A.equal(run("BossArtV2.readyRegion(1)"),false);A.deepEqual(fetches,[]);
  await run("HeroMotion.ensureHero(7)");A.equal(run("HeroMotion.readyHero(7)"),true);A.deepEqual(fetches,[7]);
  run(String.raw`
 hero=7;map=0;level=0;start({cinematic:false});assert(state==="play"&&p.max>0&&p.damage>0);

@@ -16,6 +16,7 @@ toast("🏆 "+awards[i]+(persisted?"":" · НЕ СОХРАНЕНО"));
 }
 
 function panel(html){
+if(!html.includes('class="dashboard-screen"'))CampaignMapLoad.cancel();
 const panelEl=$("panel");
 panelEl.classList.toggle("title-mode",html.includes("class=\"title-screen\""));
 panelEl.classList.toggle("opening-mode",html.includes("class=\"opening-screen\""));
@@ -54,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.70</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.71</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -93,14 +94,46 @@ function campaignMapStatus(id){
  if(CampaignProgress.isUnlocked(id))return map===id?"ВЫБРАНА":CampaignProgress.isCleared(id)?"✓ ПРОЙДЕНА":"ДОСТУПНА";
  return "🔒 "+CampaignProgress.lockReason(id);
 }
+// Only commit a new land after its exact final guardian is available.
+ // A back/menu change or newer choice cancels the intent, not the fetched bytes.
+const CampaignMapLoad=(()=>{
+ let generation=0,pending=null,failed=null;
+ const art=()=>typeof BossArtV2!=="undefined"?BossArtV2:null;
+ function cancel(){generation++;pending=failed=null;}
+ function active(){return pending!==null||failed!==null;}
+ function ready(id){return art()?.readyRegion?.(id)===true;}
+ function choose(id){
+  if(state!=="menu"||!CampaignProgress.isUnlocked(id))return false;
+  cancel();
+  if(ready(id)){map=id;main();return true;}
+  if(!art()?.ensureRegion){failed=id;main(false,true);return false;}
+  const ticket=generation;pending=id;main(false,true);
+  art().ensureRegion(id).then(()=>{
+   if(ticket!==generation||state!=="menu"||!CampaignProgress.isUnlocked(id))return;
+   if(!ready(id))throw Error("Incomplete region art");
+   pending=null;map=id;main();
+  }).catch(()=>{if(ticket===generation&&state==="menu"){pending=null;failed=id;main(false,true);}});
+  return true;
+ }
+ function status(){
+  const cancelButton='<button class="full" onclick="main()">ОТМЕНА</button>';
+  if(pending!==null)return '<div class="gold" role="status">Загрузка модели хранителя: '+CampaignProgress.maps[pending].name+'…'+cancelButton+'</div>';
+  if(failed!==null){
+   const reload=!art()?.ensureRegion||failed===0||art().brokenRegion(failed);
+   return '<div class="gold" role="status">Не удалось загрузить модель хранителя: '+CampaignProgress.maps[failed].name+'. <button class="full" onclick="'+(reload?'location.reload()':'selectCampaignMap('+failed+')')+'">'+(reload?'ПЕРЕЗАГРУЗИТЬ':'ПОВТОРИТЬ')+'</button>'+cancelButton+'</div>';
+  }
+  return "";
+ }
+ return Object.freeze({choose,cancel,active,ready,status});
+})();
 function selectCampaignMap(id){
  if(!CampaignProgress.valid(id)||state!=="menu")return false;
  if(!CampaignProgress.isUnlocked(id)){openCampaignMaps();return false;}
- map=id;main();return true;
+ return CampaignMapLoad.choose(id);
 }
 function buyCampaignMap(id){
  if(state!=="menu"||!CampaignProgress.purchase(id))return false;
- map=id;toast("✦ НОВАЯ ЗЕМЛЯ · "+CampaignProgress.maps[id].name);main();return true;
+ const selected=CampaignMapLoad.choose(id);toast("✦ НОВАЯ ЗЕМЛЯ · "+CampaignProgress.maps[id].name);return selected;
 }
 function openCampaignMaps(){
  if(state!=="menu")return;
@@ -111,7 +144,8 @@ function openCampaignMaps(){
  return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p><small>${campaignMapStatus(id)} · Золото ×${Economy.format(Economy.maps[id])}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${purchasable?"ОТКРЫТЬ ПО ПЕЧАТИ":"НУЖНА ПЕЧАТЬ"}</button>`}</article>`;
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
-function main(showDifficulty=false){
+function main(showDifficulty=false,keepMapLoad=false){
+ if(!keepMapLoad)CampaignMapLoad.cancel();
  HeroSelectionLoad.cancel();
  window.NocturnePrewarm?.menu(hero,map);
  state="menu";
@@ -134,18 +168,19 @@ function main(showDifficulty=false){
  <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
  <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
+ ${CampaignMapLoad.status()}
  <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button></div>`).join("")}</div>
  <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ ${Math.floor(Economy.amount(Economy.fullVictory(level),map,save.midas,false))} ◈ (все 9 боссов + Хранитель)</small>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
- <div class="dashboard-actions"><button class="dashboard-start" onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
+ <div class="dashboard-actions"><button class="dashboard-start" ${CampaignMapLoad.active()?"disabled":""} onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
  ${map===0?`<button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>`:""}
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.70</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.71</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));

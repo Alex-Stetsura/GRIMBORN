@@ -58,6 +58,61 @@ const BossArtV2=(()=>{
  };
  const gait=[0,3,5,0,-3,-5],flights=[-5,-2,3,7,3,-2];
  const profiles=Object.freeze(Object.keys(specs).map(id=>({id,name:specs[id][0]})));
+
+ // The Forest and recurring actors are parser-loaded; the seven other
+ // final guardians may be deferred until a land is actually selected.
+ // Every pack is still the exact authored lexical array. Village includes
+ // intact/capped bodies and its separate hand (288 poses) in one group.
+ const regionKeys=Object.freeze(["forest","cave","village","swamp","fortress","cathedral","necropolis","abyss"]),regionPending=new Map(),regionAssets=new Map(),regionFetched=new Set(),regionBroken=new Set();
+ function eagerRegionData(id){
+  // At module parse time only: classic script declarations that already
+  // exist are captured here. A later script must explicitly register.
+  switch(id){
+   case 0:return typeof ancientForestGuardianRaster==="undefined"?undefined:ancientForestGuardianRaster;
+   case 1:return typeof ancientCaveGuardianRaster==="undefined"?undefined:ancientCaveGuardianRaster;
+   case 2:return typeof ancientVillageGuardianRaster==="undefined"?undefined:ancientVillageGuardianRaster;
+   case 3:return typeof ancientSwampGuardianRaster==="undefined"?undefined:ancientSwampGuardianRaster;
+   case 4:return typeof ancientFortressGuardianRaster==="undefined"?undefined:ancientFortressGuardianRaster;
+   case 5:return typeof ancientCathedralGuardianRaster==="undefined"?undefined:ancientCathedralGuardianRaster;
+   case 6:return typeof ancientNecropolisGuardianRaster==="undefined"?undefined:ancientNecropolisGuardianRaster;
+   case 7:return typeof ancientAbyssGuardianRaster==="undefined"?undefined:ancientAbyssGuardianRaster;
+  }
+ }
+ function registerRegion(id,data){
+  if(!Number.isInteger(id)||id<0||id>=regionKeys.length)return false;
+  if(regionAssets.has(id))return regionAssets.get(id)===data;
+  if(data===undefined){regionFetched.delete(id);return false;} // source failed to declare: safe to retry it
+  if(!Array.isArray(data)||data.length!==(id===2?288:96)||!data.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==="string"))){regionBroken.add(id);return false;}
+  regionAssets.set(id,data);regionBroken.delete(id);return true;
+ }
+ const regionData=id=>regionAssets.get(id),readyRegion=id=>regionAssets.has(id),brokenRegion=id=>regionBroken.has(id);
+ function scriptRegion(url,id){
+  return new Promise((resolve,reject)=>{
+   if(!url||!document.head){reject(Error("Guardian pack unavailable: "+id));return;}
+   const script=document.createElement("script");script.async=true;script.src=url;script.setAttribute?.("data-region-id",String(id));
+   const finish=ok=>{script.remove?.();if(ok)resolve(true);else reject(Error("Guardian pack failed: "+id));};
+   script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.appendChild(script);
+  });
+ }
+ function ensureRegion(id){
+  if(readyRegion(id))return Promise.resolve(true);
+  if(!Number.isInteger(id)||id<1||id>=regionKeys.length||brokenRegion(id))return Promise.reject(Error("Guardian region unavailable: "+id));
+  if(regionPending.has(id))return regionPending.get(id);
+  const task=(async()=>{
+   if(!regionFetched.has(id)){
+    const source=document.querySelector?.('script[type="application/grimborn-guardian"][data-region-id="'+id+'"]');
+    await scriptRegion(source?.getAttribute("src"),id);regionFetched.add(id);
+   }
+   // The immutable authored const is never re-executed after a successful
+   // payload load. A tiny separate script compiled after it binds that
+   // exact array, avoiding late lexical-resolution ambiguity.
+   await scriptRegion("src/guardian-region-register.js?v=090solo70",id);
+   if(!readyRegion(id))throw Error("Incomplete region art: "+id);
+   return true;
+  })().finally(()=>regionPending.delete(id));
+  regionPending.set(id,task);return task;
+ }
+ function regionForKey(key){return key==="12"?2:regionKeys.indexOf(key);}
  const finite=(v,d=0)=>Number.isFinite(v)?v:d;
  function pickKey(e){if(!e||!e.big&&!e.trialJudge&&!e.morbiusBoss&&!e.finalGuardian&&!e.miniBoss)return null;
   return e.morbiusBoss?"7":e.trialJudge?"judge":e.finalGuardian&&specs[e.guardianId]?e.guardianId:specs[e.type]?String(e.type):null;}
@@ -71,7 +126,7 @@ const BossArtV2=(()=>{
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
   let img=caveGuardianDecoded.get(slot);
-  if(!img){const [pal,encoded]=ancientCaveGuardianRaster[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
+  if(!img){const [pal,encoded]=regionData(1)[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
    for(let p=0;p<encoded.length;p+=2){const n=encoded.charCodeAt(p),color=encoded.charCodeAt(p+1)*4;for(let j=0;j<n;j++,pixel++)for(let k=0;k<4;k++)bytes[pixel*4+k]=pal.charCodeAt(color+k);}
    if(pixel!==SIZE*SIZE)throw new Error("Cave guardian atlas damaged");img=g.createImageData(SIZE,SIZE);img.data.set(bytes);caveGuardianDecoded.set(slot,img);
   }g.putImageData(img,0,0);return true;
@@ -86,7 +141,7 @@ const BossArtV2=(()=>{
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
   let img=forestGuardianDecoded.get(slot);
-  if(!img){const [pal,encoded]=ancientForestGuardianRaster[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
+  if(!img){const [pal,encoded]=regionData(0)[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
    for(let p=0;p<encoded.length;p+=2){const n=encoded.charCodeAt(p),color=encoded.charCodeAt(p+1)*4;for(let j=0;j<n;j++,pixel++)for(let k=0;k<4;k++)bytes[pixel*4+k]=pal.charCodeAt(color+k);}
    if(pixel!==SIZE*SIZE)throw new Error("Forest guardian atlas damaged");img=g.createImageData(SIZE,SIZE);img.data.set(bytes);forestGuardianDecoded.set(slot,img);
   }g.putImageData(img,0,0);return true;
@@ -103,7 +158,7 @@ const BossArtV2=(()=>{
   const slot=((kind*3+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
   let img=villageGuardianDecoded.get(slot);
   if(img){villageGuardianDecoded.delete(slot);villageGuardianDecoded.set(slot,img);}
-  else{const [pal,encoded]=ancientVillageGuardianRaster[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
+  else{const [pal,encoded]=regionData(2)[slot].map(atob),bytes=new Uint8ClampedArray(SIZE*SIZE*4);let pixel=0;
    for(let p=0;p<encoded.length;p+=2){const n=encoded.charCodeAt(p),color=encoded.charCodeAt(p+1)*4;for(let j=0;j<n;j++,pixel++)for(let k=0;k<4;k++)bytes[pixel*4+k]=pal.charCodeAt(color+k);}
    if(pixel!==SIZE*SIZE)throw new Error("Village guardian atlas damaged");img=g.createImageData(SIZE,SIZE);img.data.set(bytes);villageGuardianDecoded.set(slot,img);while(villageGuardianDecoded.size>96)villageGuardianDecoded.delete(villageGuardianDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -115,7 +170,7 @@ const BossArtV2=(()=>{
  function rasterAncientSwampGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=swampGuardianDecoded.get(index);
-  if(!img){const [p,r]=ancientSwampGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=regionData(3)[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    swampGuardianDecoded.set(index,img);while(swampGuardianDecoded.size>48)swampGuardianDecoded.delete(swampGuardianDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -127,7 +182,7 @@ const BossArtV2=(()=>{
  function rasterAncientFortressGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=fortressGuardianDecoded.get(index);
-  if(!img){const [p,r]=ancientFortressGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=regionData(4)[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    fortressGuardianDecoded.set(index,img);while(fortressGuardianDecoded.size>48)fortressGuardianDecoded.delete(fortressGuardianDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -139,7 +194,7 @@ const BossArtV2=(()=>{
  function rasterAncientCathedralGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=cathedralGuardianDecoded.get(index);
-  if(!img){const [p,r]=ancientCathedralGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=regionData(5)[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    cathedralGuardianDecoded.set(index,img);while(cathedralGuardianDecoded.size>48)cathedralGuardianDecoded.delete(cathedralGuardianDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -151,7 +206,7 @@ const BossArtV2=(()=>{
  function rasterAncientNecropolisGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=necropolisGuardianDecoded.get(index);
-  if(!img){const [p,r]=ancientNecropolisGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=regionData(6)[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    necropolisGuardianDecoded.set(index,img);while(necropolisGuardianDecoded.size>48)necropolisGuardianDecoded.delete(necropolisGuardianDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -163,7 +218,7 @@ const BossArtV2=(()=>{
  function rasterAncientAbyssGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=abyssGuardianDecoded.get(index);
-  if(!img){const [p,r]=ancientAbyssGuardianRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=regionData(7)[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    abyssGuardianDecoded.set(index,img);while(abyssGuardianDecoded.size>48)abyssGuardianDecoded.delete(abyssGuardianDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -312,8 +367,11 @@ const BossArtV2=(()=>{
    recurringMorbiusStoneDecoded.set(index,img);while(recurringMorbiusStoneDecoded.size>48)recurringMorbiusStoneDecoded.delete(recurringMorbiusStoneDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
  }
+ // Keep this after every authored declaration marker so the reversible
+ // monolithic art source works as well as the split browser source.
+ for(let id=0;id<regionKeys.length;id++)registerRegion(id,eagerRegionData(id));
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
-  key=String(key);if(!specs[key])return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
+  key=String(key);if(!specs[key])return null;const region=regionForKey(key);if(region>=0&&!readyRegion(region))return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
   if((key==="7"||key==="13")&&rasterRecurringMorbiusStone(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
@@ -594,6 +652,7 @@ const BossArtV2=(()=>{
  function labelHeight(e){return pickKey(e)?Math.ceil(sizeFor(e)*106/SIZE)+8:0;}
  function draw(e,x,y){
   const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,v=sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
+  if(!v)return true; // impossible during a ready run; never substitute an old body
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
   c.globalAlpha=e.type===1&&e.hit>0?a*.77:a;const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
@@ -624,7 +683,7 @@ const BossArtV2=(()=>{
   c.save();c.globalAlpha*=opacity;c.translate(dx,base-ymax-lift);c.rotate(angle);c.scale(sx,sy);c.drawImage(v,-size/2,-py*scale,size,size);c.restore();
  }
  function death(s,t,x,y){
-  const key=pickKey(s);if(!key)return false;
+  const key=pickKey(s);if(!key)return false;const region=regionForKey(key);if(region>=0&&!readyRegion(region))return true;
   const q=s.bossVisual,actual=spriteForSnapshot(q),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=actual||sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=actual?q.size:s.finalGuardian?112:87,bob=actual?q.bob:0,
    dir=actual&&q.dir===3?-1:1,base=-size*106/SIZE-bob+opaqueHull(v).bottom*size/SIZE,
    k=Math.max(0,Math.min(1,t)),fall=smoothDeath(.08,.70,k),fade=1-smoothDeath(.64,1,k);
@@ -658,5 +717,5 @@ const BossArtV2=(()=>{
   }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
 })();
