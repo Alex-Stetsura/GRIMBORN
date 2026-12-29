@@ -194,6 +194,17 @@ const LegacyWeaponSynergies=Object.freeze({
  multi:{flag:"evoMulti",max:6,stat:"projectileSpeed",rank:224,heroRestricted:0,name:"Тайная очередь",description:"Снаряды наносят больше урона и пробивают дополнительную цель"}
 });
 const allRunSynergies=Object.freeze({...LegacyWeaponSynergies,...weaponSynergies});
+// Display-only class vocabulary: the underlying weapon/evolution recipe
+// remains the same ID, ranks, stat prerequisite and analytics ledger.
+function weaponPresentationName(id,fallback,heroId=hero){
+ return id==="multi"&&heroId===7?"Нити":fallback;
+}
+function evolutionPresentationName(id,heroId=hero){
+ return id==="multi"&&heroId===7?"Тайное сплетение":allRunSynergies[id]?.name;
+}
+function evolutionPresentationDescription(id,heroId=hero){
+ return id==="multi"&&heroId===7?"+1 видимая цель; +35% урона главной нити и эха. Дополнительные нити без усиления.":allRunSynergies[id]?.description;
+}
 const evolutionLedgers=new WeakMap();
 function initializeEvolutionSlots(player){
  if(evolutionLedgers.has(player))return;

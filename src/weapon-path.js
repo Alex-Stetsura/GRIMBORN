@@ -48,7 +48,7 @@ const RunWeaponPath=(()=>{
    label=runPassiveDefinitions.find(d=>d.id===evo.passive)?.name||evo.passive;
    value=fmt(current);need=fmt(evo.rank);
   }
-  return {id,name:evo.name,amount,target,weaponReady:amount>=target,label,value,need,partnerReady:ready,evolved:isWeaponEvolved(id,player),ready:canEvolveWeapon(id,player,hero)};
+  return {id,name:evolutionPresentationName(id),amount,target,weaponReady:amount>=target,label,value,need,partnerReady:ready,evolved:isWeaponEvolved(id,player),ready:canEvolveWeapon(id,player,hero)};
  }
  function partner(id=active(),player=p){
   if(!id)return null;
@@ -77,7 +77,7 @@ const RunWeaponPath=(()=>{
  }
  function planControl(){
   const opts=freshOptions();if(!opts.length)return "";
-  return '<details class="weapon-path-plan" style="margin:5px 0 12px;border:1px solid #69563d;border-radius:6px;padding:0 10px 8px;background:#17151e"><summary style="min-height:44px;display:flex;align-items:center;color:#e5ca9d;font-weight:bold;cursor:pointer">✧ ЦЕЛЬ: ЕЩЁ НЕ НАЙДЕННОЕ ОРУЖИЕ</summary><label for="weaponPathPlanned" style="display:block;color:#cebfad;font-size:12px;margin:2px 0 5px">Выбери рецепт. Это не выдаёт оружие бесплатно.</label><select id="weaponPathPlanned" style="width:100%;min-height:44px;background:#241e29;color:#f5eadd;border:1px solid #8a7353;border-radius:5px;padding:7px" onchange="document.getElementById(&quot;weaponPathPlanConfirm&quot;).disabled=!this.value"><option value="">Не выбирать цель</option>'+opts.map(o=>'<option value="'+o[4].id+'">'+o[0]+' · '+allRunSynergies[o[4].id].name+'</option>').join("")+'</select><button id="weaponPathPlanConfirm" class="full" style="min-height:44px;margin:6px 0 0" disabled onclick="selectPlannedWeaponPath()">ПОДТВЕРДИТЬ ЦЕЛЬ</button></details>';
+  return '<details class="weapon-path-plan" style="margin:5px 0 12px;border:1px solid #69563d;border-radius:6px;padding:0 10px 8px;background:#17151e"><summary style="min-height:44px;display:flex;align-items:center;color:#e5ca9d;font-weight:bold;cursor:pointer">✧ ЦЕЛЬ: ЕЩЁ НЕ НАЙДЕННОЕ ОРУЖИЕ</summary><label for="weaponPathPlanned" style="display:block;color:#cebfad;font-size:12px;margin:2px 0 5px">Выбери рецепт. Это не выдаёт оружие бесплатно.</label><select id="weaponPathPlanned" style="width:100%;min-height:44px;background:#241e29;color:#f5eadd;border:1px solid #8a7353;border-radius:5px;padding:7px" onchange="document.getElementById(&quot;weaponPathPlanConfirm&quot;).disabled=!this.value"><option value="">Не выбирать цель</option>'+opts.map(o=>'<option value="'+o[4].id+'">'+weaponPresentationName(o[4].id,o[0])+' · '+evolutionPresentationName(o[4].id)+'</option>').join("")+'</select><button id="weaponPathPlanConfirm" class="full" style="min-height:44px;margin:6px 0 0" disabled onclick="selectPlannedWeaponPath()">ПОДТВЕРДИТЬ ЦЕЛЬ</button></details>';
  }
  function optionPartner(o,id=active()){const q=partner(id);return !!q&&(q.id?o[4]?.id===q.id:o[0]===q.name);}
  function matchesOption(o){const id=active();return !!id&&((o[4]?.id===id&&["weapon","evolution"].includes(o[4]?.category))||optionPartner(o,id));}
