@@ -47,18 +47,19 @@ function maybeDetachGuardianArm(e){
  const arm={...pos,type:12,big:true,miniBoss:true,bossKind:"detachedArm",bossTitle:"ОТОРВАННАЯ РУКА",wave:10,phase:1,hp,max:hp,speed:65,damage:12*diff[level][2],dead:false,hit:0,bladeCD:0,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:profile.color,guardianProfile:profile,guardianAttackSerial:0};
  guardianRun.arm=arm;GuardianArena.constrain(arm,e.x,e.y,24,enemyFlies(arm));enemies.push(arm);GameEvents.emit("boss:spawn",arm);GameEvents.emit("guardian:armDetached",{guardian:e,arm});toast("☠ РУКА СТАРОСТЫ ОТОРВАЛАСЬ · МИНИ-БОСС");return arm;
 }
-function cathedralResonance(e,serial,duration){
- if(map!==5||!e.finalGuardian||e.guardianId!=="cathedral"||serial%2!==1||!GuardianArena.active())return null;
- const ar=GuardianArena.snapshot(),ox=e.x,oy=e.y,angle=Math.atan2(p.y-oy,p.x-ox),radii=[44,104,164,224],gap=.58;
- const phase=e.phase,reverse=phase===3&&Math.floor(serial/2)%2===1;
+// Shared geometry/beat planner: Cathedral service chimes use exactly the
+// finale's actual safe-sector cadence, without creating a fake boss.
+function cathedralWavePlan(ox,oy,phase,serial,duration,target,ar){
+ const angle=Math.atan2(target.y-oy,target.x-ox),radii=[44,104,164,224],gap=.58;
+ const reverse=phase===3&&Math.floor(serial/2)%2===1;
  const offset=phase===1?.4:phase===2?.62:.78,side=Math.floor(serial/2)%2===0?1:-1;
  const free=(x,y)=>Math.hypot(x-ar.x,y-ar.y)<=ar.radius-13&&!LocationGeometry.blocked(map,x,y,12);
  const segment=(a,b)=>free(a.x,a.y)&&free(b.x,b.y)&&!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,12);
  let direction=null;
  for(const turn of [offset*side,-offset*side,side*1.1,-side*1.1,0,Math.PI*.5,-Math.PI*.5]){
-  const a=angle+turn,pt=r=>({x:ox+Math.cos(a)*r,y:oy+Math.sin(a)*r}),dist0=Math.hypot(p.x-ox,p.y-oy),entry=pt(clamp(dist0,66,210));
-  if(!segment(pt(66),pt(224))||!segment(p,entry))continue;
-  const walk=Math.hypot(p.x-entry.x,p.y-entry.y),speed=Math.max(0,p.speed||0);
+  const a=angle+turn,pt=r=>({x:ox+Math.cos(a)*r,y:oy+Math.sin(a)*r}),dist0=Math.hypot(target.x-ox,target.y-oy),entry=pt(clamp(dist0,66,210));
+  if(!segment(pt(66),pt(224))||!segment(target,entry))continue;
+  const walk=Math.hypot(target.x-entry.x,target.y-entry.y),speed=Math.max(0,target.speed||0);
   if(dist0<=224&&walk>(1.30-(phase-1)*.04)*speed+8)continue;
   direction=a;break;
  }
@@ -66,6 +67,10 @@ function cathedralResonance(e,serial,duration){
  const zones=[],beat=duration/3;
  for(let i=0;i<3;i++){const j=reverse?2-i:i;zones.push({shape:"sector",x:ox,y:oy,r:radii[j+1],w:radii[j+1]-radii[j],a:direction+Math.PI,arc:Math.PI-gap,t:i*beat,d:i===2?duration-i*beat:beat});}
  return {zones,ox,oy,direction,gap,inner:radii[0],outer:radii[3],reverse};
+}
+function cathedralResonance(e,serial,duration){
+ if(map!==5||!e.finalGuardian||e.guardianId!=="cathedral"||serial%2!==1||!GuardianArena.active())return null;
+ return cathedralWavePlan(e.x,e.y,e.phase,serial,duration,p,GuardianArena.snapshot());
 }
 // One ritual replaces an ordinary cast; two visible tombs release ordinary
 // royal bodies. They never inherit boss health or grant repeatable rewards.

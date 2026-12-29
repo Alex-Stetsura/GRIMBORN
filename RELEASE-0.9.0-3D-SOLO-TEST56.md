@@ -1,0 +1,5 @@
+# GRIMBORN 0.9.0 · 3D SOLO TEST.56
+- Cathedral gains an authored optional nave encounter, «Звон нефов». Risk path: ring three actual service chimes while fighting the existing assigned ambush, move into the clear sector of each resonance, then return. Safe path: interact with the lectern to read the old chronicle. Existing rewards/deadline preserved, no new currency or stat buff.
+- Shares the exact guardian's native resonance geometry, but uses ordinary regional hazard damage; only one live warning at once, invalid cast does not consume, cancellation/pause respected. Original physical bell, ropes and lectern stay in place without persistent extra labels.
+- Six genuine active-enemy routes across Barbarian and Huntress succeeded. Risk incurred up to four enemy hits, safe none; deliberate unsafe resonance deals one native ordinary hit, validated walking escape works. 456 accepted rope approaches across all ten heroes; 24 edge cases safely reject/reposition. 192 exact native final-Guardian signatures unchanged plus 60 other-map signatures, native mobile tests passed. No device claim.
+- Original volumetric source art retained. Portable play rebuilt. GitHub only.
