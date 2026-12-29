@@ -155,6 +155,133 @@ function updateAbyssJudgment(e,nextWarn){
  }
  j.locked=true;e.specialName=j.echo?"ПРИГОВОР · ЭХО":"ПРИГОВОР · ЛУЧ";
 }
+// Earned tactical observations in the existing Bestiary. One bounded record
+// per actual map/phase/variant, nothing granted for merely opening a menu,
+// skipping a phase, killing during wind-up or being protected by invulnerability.
+const GuardianFieldNotes=(()=>{
+ const ordinaryKinds=["guardianForest","guardianCave","guardianVillage","guardianSwamp","guardianFortress","guardianCathedral","guardianNecropolis","guardianAbyss"];
+ const alternatives=Object.freeze({
+  3:["guardianSwampDive"],4:["guardianFortressGates"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
+  6:["guardianNecropolisRitual"],7:["guardianAbyssJudgment"]
+ });
+ const tips=Object.freeze({
+  guardianForest:[
+   "Шипы растут дорожками к исходной позиции. Между отмеченными рядами остаются промежутки; не беги вдоль дорожки к центру.",
+   "Дорожек становится больше. Выбери чистый промежуток до начала ударов и следи за поздними кругами.",
+   "В конце отмечается и исходный центр: заранее выйди из шипов, не возвращайся к последнему кругу."],
+  guardianCave:[
+   "Сталактиты падают вокруг зафиксированной точки, не следуют за героем. Держись в промежутках между кругами.",
+   "К кругам добавляется продольный разлом от тролля. Уходи поперёк линии, учитывая каменные стены.",
+   "После кругов и разлома ударит исходный центр. Не возвращайся туда до последнего взрыва."],
+  guardianVillage:[
+   "Два размаха охватывают расходящиеся сектора. Смотри на границы секторов, а не только на тушу старосты.",
+   "После потери руки сектор шире, затем идёт ряд кровавых кругов. Пройди между разметкой и не теряй из виду отдельную руку.",
+   "Кровавая серия длиннее. Уходи поперёк ряда, дождись конца всех кругов и добей оторванную руку, если она ещё жива."],
+  guardianSwamp:[
+   "Круги вокруг героя и дуги от патриарха срабатывают последовательно. Ищи сухой свободный проход, не упирайся в берег трясины.",
+   "Число кругов и дуг растёт. Уходи через оставленный промежуток, не возвращайся в следующий отмеченный сектор.",
+   "Длинная серия дуг и кругов запирает поспешный отход. Сначала выбери реальный сухой путь, затем двигайся по промежуткам."],
+  guardianSwampDive:[
+   "Пунктир — путь погружения, круг в конце — опасное всплытие. Уходи от круга, не пытайся пересечь непроходимую трясину.",
+   "Патриарх всё ещё движется к зафиксированному кругу. Следи за местом всплытия, а не за прежней позицией тела.",
+   "В поздней фазе круг всплытия шире. Оставайся на сухом берегу вне отметки."],
+  guardianFortress:[
+   "Осадные линии расходятся веером. Каменная кладка останавливает наземные линии; можно уйти в видимую тень стены.",
+   "После веера добавляется ряд кругов на земле. Стена не спасает от круга под ногами: смещайся в чистую область.",
+   "Веер шире и поздний залп плотнее. Сначала покинь направление огня, затем проверь круги перед следующим движением."],
+  guardianFortressGates:[
+   "", "Огненные ряды сходятся с двух сторон к исходной точке. Размеченные круги неподвижны; выходи в свободную боковую полосу до последнего удара.",
+   "Ворота закрываются тремя сериями. Не жди у стены в отмеченном последнем ряду; выбирай видимую свободную полосу."],
+  guardianCathedral:[
+   "Линии хора идут из внешних точек внутрь. Смотри на разметку и занимай промежуток между полосами.",
+   "После линий приходит дуга вокруг исходной точки. Не возвращайся в её отмеченную часть.",
+   "Больше линий и поздняя дуга. Держи безопасный проход до завершения всей серии."],
+  guardianCathedralResonance:[
+   "Безопасный сектор остаётся незакрашенным, три кольца идут от внутреннего к внешнему. Держись внутри видимого прохода.",
+   "Резонанс проходит тремя кольцами. Безопасный сектор фиксирован; не переступай на закрашенную дугу до последнего кольца.",
+   "Последние кольца проходят быстрее. Найди открытый сектор уже во время предупреждения."],
+  guardianCathedralResonanceReverse:[
+   "", "", "Обратное эхо стягивает кольца к центру. Не беги на внутреннюю отмеченную дугу, сохраняй безопасный сектор."],
+  guardianNecropolis:[
+   "Полосы царя сходятся к исходной точке. Смещайся поперёк ближайшей полосы, не упираясь в саркофаг.",
+   "Полос становится больше. Ищи чистый промежуток и не беги вдоль отмеченной линии.",
+   "В конце отмечается круг в исходном центре. Не возвращайся туда, даже когда первые полосы уже прошли."],
+  guardianNecropolisRitual:[
+   "", "Два саркофага выпускают временную свиту после предупреждения. Отмеченные точки — места появления, а не обычный круг урона. Сохрани дистанцию и время для реакции.",
+   "Свита появляется из отмеченных саркофагов и исчезнет спустя время, если не убить раньше. Не стой у места появления; прочитанное имя из раннего задания может запечатать один."],
+  guardianAbyss:[
+   "Дуги разлома проходят по отмеченным направлениям, затем круги вокруг исходной точки. Выбирай промежуток, а не преследуй босса по дуге.",
+   "Дуги длиннее и поздних кругов больше. Дождись последней отметки прежде, чем менять сторону.",
+   "Последняя тень расширяет серию. Уходи через чистый участок и береги рывок для поздних кругов."],
+  guardianAbyssJudgment:[
+   "", "Луч недолго наводится, затем фиксируется. Дождись явной фиксации, сместись поперёк луча или используй реальную каменную тень.",
+   "После зафиксированного луча приходит второе эхо поперёк первого. Проверяй обе полосы; тень каменной колонны действует лишь там, где действительно перекрывает луч."]
+ });
+ const names=Object.freeze({guardianSwampDive:"Погружение · всплытие",guardianFortressGates:"Огненные ворота",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianAbyssJudgment:"Приговор · луч / эхо"});
+ const valid=(m,phase,k)=>Number.isInteger(m)&&m>=0&&m<8&&Number.isInteger(phase)&&phase>=1&&phase<=3&&typeof k==="string"&&Object.hasOwn(tips,k)&&!!tips[k][phase-1]&&(ordinaryKinds[m]===k||(alternatives[m]||[]).includes(k));
+ const ritual=k=>k==="guardianNecropolisRitual";
+ function variant(e){return e.specialKind==="guardianCathedralResonance"&&e.cathedralResonance?.reverse?"guardianCathedralResonanceReverse":e.specialKind;}
+ function actualName(m,phase,k){if(k==="guardianAbyssJudgment")return phase===3?"Приговор · эхо":"Приговор · луч";return names[k]||(k==="guardianSwamp"&&phase===1?GuardianRules.profiles[m].names[1]:GuardianRules.profiles[m].names[phase-1]);}
+ function records(){
+  const raw=save.guardianFieldNotes,out={};if(raw?.version!==1||!raw.maps||typeof raw.maps!=="object"||Array.isArray(raw.maps))return out;
+  for(let m=0;m<8;m++){
+   const land=Object.hasOwn(raw.maps,m)&&raw.maps[m];if(!land||typeof land!=="object"||Array.isArray(land))continue;
+   for(let phase=1;phase<=3;phase++)for(const k of [ordinaryKinds[m],...(alternatives[m]||[])]){
+    if(!valid(m,phase,k))continue;const row=Object.hasOwn(land,phase)&&land[phase];
+    if(!row||typeof row!=="object"||Array.isArray(row)||!Object.hasOwn(row,k))continue;const rank=row[k];
+    if(rank===1||rank===2&&!ritual(k))((out[m]??={})[phase]??={})[k]=rank;
+   }
+  }return out;
+ }
+ const current=(m=map)=>records()[m]||{};
+ const ownCount=(rows,m)=>[1,2,3].filter(phase=>Object.keys(rows[m]?.[phase]||{}).length).length;
+ const count=(rows=records())=>Array.from({length:8},(_,m)=>ownCount(rows,m)).reduce((a,b)=>a+b,0);
+ let run=null,pending=null;
+ const ordinary=()=>!window.CampaignCoop?.active&&!p?.challenge&&!chosenChallenge&&!Expedition.active();
+ function begin(data){run=data.ownerId==="solo"&&ordinary()&&CampaignProgress.valid(data.map)?{map:data.map,hero:data.hero,difficulty:data.difficulty,learned:{},settled:false}:null;pending=null;}
+ const sameRun=()=>!!(run&&!run.settled&&ordinary()&&run.map===map&&run.hero===hero&&run.difficulty===level);
+ function genuine(e){return sameRun()&&state==="play"&&p.hp>0&&e===guardianRun.enemy&&!e.dead&&!e.echoTrial&&e.finalGuardian&&e.guardianMap===map&&GuardianArena.active();}
+ function warned(e){
+  if(!genuine(e))return;const k=variant(e);
+  pending=valid(map,e.phase,k)?{e,serial:e.guardianAttackSerial,phase:e.phase,k,activated:false}:null;
+ }
+ function activated(e){if(pending?.e===e&&genuine(e)&&pending.serial===e.guardianAttackSerial&&pending.phase===e.phase&&pending.k===variant(e))pending.activated=true;}
+ function complete(e){
+  const q=pending;pending=null;
+  if(!q||!q.activated||q.e!==e||!genuine(e)||q.serial!==e.guardianAttackSerial||q.phase!==e.phase||q.k!==variant(e)||!(e.specialDuration>0)||e.specialElapsed+1e-6<e.specialDuration||e.warn>0||e.specialActive>0)return false;
+  const isRitual=ritual(q.k),actual=e.specialZones||[];
+  // A clipped-to-empty attack is not a witnessed strike. Royal retainer
+  // ritual is deliberately separate: real native release, never a dodge.
+  if(isRitual?!e.royalRitualUsed:!actual.length||!actual.every(z=>z.fired===true))return false;
+  const rank=!isRitual&&!e.specialHit?2:1,phase=run.learned[q.phase]??={};
+  if((phase[q.k]||0)<rank)phase[q.k]=rank;return true;
+ }
+ function settle(){
+  const result={newCount:0,clearCount:0};
+  if(!sameRun())return result;run.settled=true;pending=null;
+  const out=records();
+  for(const [phase,row] of Object.entries(run.learned))for(const [k,rank] of Object.entries(row)){
+   if(!valid(map,Number(phase),k)||rank!==1&&rank!==2||ritual(k)&&rank===2)continue;
+   const dest=(out[map]??={})[phase]??={},old=dest[k]||0;
+   if(rank>old){if(!old)result.newCount++;if(rank===2)result.clearCount++;dest[k]=rank;}
+  }
+  if(result.newCount||result.clearCount)save.guardianFieldNotes={version:1,maps:out};
+  return result;
+ }
+ function markup(){
+  const rows=records(),learned=count(rows);
+  return `<details class="pause-build-card" style="border-color:#a6895e;margin:8px 0 15px;padding:8px 12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:bold;color:#efd3a7"><span>♛ ДОСЬЕ ХРАНИТЕЛЕЙ · ${learned}/24 ФАЗ</span><span>›</span></summary><p style="font-size:12px">Заметки появляются после реально завершённых приёмов в обычном забеге, даже если ты погиб позже. Не дают усилений. «Не задела разметка» означает отсутствие контакта с зоной, а не поглощение удара щитом.</p>${CampaignProgress.maps.map(m=>{
+   const known=ownCount(rows,m.id),seen=known>0||CampaignProgress.isCleared(m.id),q=rows[m.id]||{};
+   return `<details class="pause-build-card" style="margin:5px 0;padding:7px 10px"><summary style="cursor:pointer;min-height:39px;display:flex;align-items:center;justify-content:space-between;color:#e3cca7;font-weight:bold"><span>${m.mark} ${m.name} · ${known}/3</span><span>›</span></summary><small>${seen?GuardianRules.profiles[m.id].title:CampaignProgress.isUnlocked(m.id)?"Хранитель ещё не изучен":"Земля ещё не открыта"}</small>${[1,2,3].map(phase=>{
+    const notes=Object.entries(q[phase]||{});return `<div style="border-top:1px solid #62523a;margin:5px 0 0;padding:6px 0"><b>ФАЗА ${["","I","II","III"][phase]}</b>${notes.length?notes.map(([k,rank])=>`<div style="padding:5px 0"><small class="gold" style="font-size:12px;line-height:1.35"><b>${actualName(m.id,phase,k)}</b></small><small style="font-size:12px;line-height:1.45;display:block">${tips[k][phase-1]}</small><small style="font-size:11px;line-height:1.4;color:${rank===2?"#9ac394":"#b9aa94"}">${rank===2?"✓ РАЗМЕТКА НЕ ЗАДЕЛА":ritual(k)?"✓ РИТУАЛ НАБЛЮДАЛСЯ":"ПРИЁМ НАБЛЮДАЛСЯ"}</small></div>`).join(""):"<small style=\"font-size:12px\">Ещё нет полевой записи.</small>"}</div>`;
+   }).join("")}</details>`;
+  }).join("")}</details>`;
+ }
+ GameEvents.on("run:beforeStart",()=>{run=pending=null;});GameEvents.on("run:started",begin);
+ GameEvents.on("boss:warn",warned);GameEvents.on("boss:attack",activated);GameEvents.on("boss:phase",e=>{if(pending?.e===e)pending=null;});
+ return Object.freeze({records,current,count,complete,settle,markup});
+})();
+
 function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -189,7 +316,7 @@ function updateFinalGuardian(e,dt,n){
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
  if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
  if(e.warn>0){if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
- if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0&&e.royalTombs)releaseRoyalRetainers(e);return;}
+ if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0){if(e.royalTombs)releaseRoyalRetainers(e);GuardianFieldNotes.complete(e);}return;}
  e.attack-=dt;if(e.attack<=0&&n<365)beginGuardianWarning(e);
 }
 BossTypes.register("finalGuardian",updateFinalGuardian);
