@@ -20,3 +20,6 @@ for(let id=0;id<10;id++){
 // the battle actually starts. No menu warm jobs run in active combat.
 r('heroSelect();selectHero(0);main();heroSelect();selectHero(1);main();start();');puts={};drain();A.deepEqual(puts,{});A(r('state==="play"'));A(r('HeroMotion.cacheSize()<=84'));
 console.log('PASS rapid hero change and immediate play cancel pending old jobs; bounded cache, no RNG or runtime decode waste.');
+// The identical high-resolution ground chunks are prepared one at a time
+// around the native starting point. The first draw hits the same cache.
+r(`main();map=0;gameSettings.graphics='high';resetArtDensity();clearTerrainCache();var __warmJobs=terrainWarmJobs(0);`);const wanted=r('__warmJobs.length');A(wanted>0);puts={};a.resetSeed();r('__warmJobs.forEach(job=>job())');A.equal(puts['256x256'],wanted);const warmRng=r('Math.random()');a.resetSeed();A.equal(warmRng,r('Math.random()'));r(`const __start=LocationGeometry.free(0,0,0,12);p.x=__start.x;p.y=__start.y;drawTerrain()`);A.equal(puts['256x256'],wanted,'first actual terrain draw uses all prewarmed native tiles');console.log('PASS',wanted,'high density original start tiles warmed without RNG; first draw has zero cold tiles');

@@ -16,8 +16,8 @@ function applyArtDensity(next){
  if((before>1.01)!==(artDensity>1.01))window.clearTerrainCache?.();
  const bw=Math.ceil(W*artDensity),bh=Math.ceil(H*artDensity);
  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
- c.setTransform?.(bw/W,0,0,bh/H,0,0);c.imageSmoothingEnabled=artDensity!==1;
- if(canvas.style)canvas.style.imageRendering=artDensity>1?"auto":"pixelated";
+ c.setTransform?.(bw/W,0,0,bh/H,0,0);c.imageSmoothingEnabled=window.gameSettings?.graphics!=="low";
+ if(canvas.style)canvas.style.imageRendering=window.gameSettings?.graphics==="low"?"pixelated":"auto";
 }
 function resetArtDensity(){artLowSamples=artHighSamples=0;applyArtDensity(desiredArtDensity());}
 function sampleArtDensity(fps){
