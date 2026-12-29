@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "name": "ancientCaveGuardianRaster",
+      "frames": 96,
+      "sha256": "65d9e5dc55a9c798883b8f7facc15048c5cea85e2ecdc3a9424bbfbe9bce1310",
+      "files": [
+        {
+          "path": "boss-raster/ancientCaveGuardianRaster-000.js",
+          "sha256": "b3d3abed538a73a081244ffe845301c4262de681a50f16bdef52858ac037ffbf",
+          "bytes": 1125283
+        }
+      ]
+    },
+    {
+      "name": "ancientForestGuardianRaster",
+      "frames": 96,
+      "sha256": "ae82f94adbef42c559ff13728cb35e1e367840103a9fa5679c01ef6558e56ed8",
+      "files": [
+        {
+          "path": "boss-raster/ancientForestGuardianRaster-000.js",
+          "sha256": "5a6fa03d4247d93039e4fb188c59cf833b505fa27e41f5ebd63f5fe6776d0565",
+          "bytes": 1155737
+        }
+      ]
+    },
+    {
+      "name": "ancientVillageGuardianRaster",
+      "frames": 288,
+      "sha256": "a7be20ed3ae30df55f52ccd2192c4459e16c89359c031a6e80fb29a62d48961f",
+      "files": [
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-000.js",
+          "sha256": "447d6ad816e76678faa83d291b5fd9ee30ca4fb1119f7fabcf0db8eaac2532fc",
+          "bytes": 2217470
+        }
+      ]
+    },
+    {
+      "name": "ancientSwampGuardianRaster",
+      "frames": 96,
+      "sha256": "cc3579a98f7fff630b6a3237b4d24d0308eade503c6b7b5a940a0063ef7d7ec8",
+      "files": [
+        {
+          "path": "boss-raster/ancientSwampGuardianRaster-000.js",
+          "sha256": "2d5a2585a98d178a6bbf32e89a5a352125492e2d2ec656de3acd00eec6f1df34",
+          "bytes": 872424
+        }
+      ]
+    },
+    {
+      "name": "ancientFortressGuardianRaster",
+      "frames": 96,
+      "sha256": "6659cbc7f890921a338b7a46926499013b4400a5c03a4628e1da5f9be3d4dc74",
+      "files": [
+        {
+          "path": "boss-raster/ancientFortressGuardianRaster-000.js",
+          "sha256": "b0d2b40832e0f0f00e06aeb7fb1e5cdc1d543391f0f8bf7ba3ed5f70bb62f218",
+          "bytes": 983143
+        }
+      ]
+    },
+    {
+      "name": "ancientCathedralGuardianRaster",
+      "frames": 96,
+      "sha256": "14f89bb136d0e181eed1b3dc97f100a91e21697cff10f6bb11ce8d6d5b654775",
+      "files": [
+        {
+          "path": "boss-raster/ancientCathedralGuardianRaster-000.js",
+          "sha256": "1cb552786bca3f130802bf5125e795534cf0194be9a9afd05115a8a2c472eff2",
+          "bytes": 1082208
+        }
+      ]
+    },
+    {
+      "name": "ancientNecropolisGuardianRaster",
+      "frames": 96,
+      "sha256": "e088bc8012a6c3bc3323772c66d6e8b032adb283bf8c0fce8b2cd6b674eebe68",
+      "files": [
+        {
+          "path": "boss-raster/ancientNecropolisGuardianRaster-000.js",
+          "sha256": "ce962314187eeec0c419a9b3276ba10e710c1567eccac3dea6d99f33b2ee6067",
+          "bytes": 921293
+        }
+      ]
+    },
+    {
+      "name": "ancientAbyssGuardianRaster",
+      "frames": 96,
+      "sha256": "45d6783109e1ac31c9f9fc323acf05d58ddb4e31f16c7e8a326f49f1a104e1e9",
+      "files": [
+        {
+          "path": "boss-raster/ancientAbyssGuardianRaster-000.js",
+          "sha256": "c1ebd683050c562492ca43461cc0412b9c30d189731a514dd97c0a172ef2bef5",
+          "bytes": 884752
+        }
+      ]
+    },
+    {
+      "name": "recurringMarshalRaster",
+      "frames": 192,
+      "sha256": "1cd5d3496b5830ee07f447106cdc93841a18e8ce9b4e2ca4109366f85e2d0a69",
+      "files": [
+        {
+          "path": "boss-raster/recurringMarshalRaster-000.js",
+          "sha256": "c6e9610e7d086b7d70001b297237766b2153e33e9675be879a04a1590c9c0b79",
+          "bytes": 1756312
+        }
+      ]
+    },
+    {
+      "name": "recurringAbbotDemonRaster",
+      "frames": 192,
+      "sha256": "8023da54257f98ecdea0b4a6fb9579e8f470b3a3c522d898b4a3a2fe4071d126",
+      "files": [
+        {
+          "path": "boss-raster/recurringAbbotDemonRaster-000.js",
+          "sha256": "fb61a347c1e680a0b517f01dc88a698dee7f8a494cf794f397068422a337bc2f",
+          "bytes": 1380751
+        }
+      ]
+    },
+    {
+      "name": "recurringMartyrArcherRaster",
+      "frames": 192,
+      "sha256": "048a1e1819c29344b8b04e6698386451f3c558eed5ce4322cd8c038bf91df4ce",
+      "files": [
+        {
+          "path": "boss-raster/recurringMartyrArcherRaster-000.js",
+          "sha256": "d75cfebae4d5600a101fb70e8548174ede6615e5e186daf6566ad616a049dbb1",
+          "bytes": 1670013
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# GRIMBORN: source atlas and offline preview packaging
+
+Canonical browser entry remains `index.html`. The boss art renderer is
+`src/boss-art-v2.js`; its palette/RLE declarations are loaded in original
+order from `src/boss-raster/` immediately before the renderer. The manifest
+records frame counts and content SHA-256; it is not a browser dependency.
+Rendering still decodes individual poses lazily into the same native bounded
+LRU and per-atlas decoded cache. No sprite pixels are regenerated.
+
+## Future monolithic art updates
+
+1. Reconstruct the exact raw source expected by the art tools:
+   `node scripts/split-boss-art.cjs --join ../boss-art-monolithic.js`.
+2. Work on that monolithic file. After completion, import the new source:
+   `node scripts/split-boss-art.cjs --source ../boss-art-monolithic.js`.
+   Use the current joined source as the art base so other already accepted
+   models are not lost. The converter validates each palette/RLE pair,
+   preserves frame/declaration order, and writes deterministic frame-boundary
+   chunks under 4 MiB. It removes only obsolete generated manifest files.
+3. Run `node tests/boss-raster-packaging.cjs <exact-monolithic-baseline-dir>`
+   for a pure packaging comparison (same art source, no art revisions).
+   For individual guardian tests, old unsplit file paths continue to work.
+4. Commit the core, manifest, all generated chunks, and changed index together.
+   Upload small files separately if the transport has a per-request limit.
+
+## Offline distribution
+
+`node scripts/build-preview.cjs` produces `play.html` plus the local
+`play-parts/` folder. Keep both together. The shell uses ordinary local script
+tags (not fetch), bundled MIT fflate, and an exact gzipped inlined document.
+All four local CSS files and their WebP/SVG images are included in the payload.
+No source directory or network is needed to open the portable bundle.
+
+`node scripts/build-preview.cjs --standalone ../grimborn-standalone.html`
+produces a true single-file export for sharing through Library. Do not commit
+that large export to the repo. All generated repository payload chunks are
+under 4 MiB. Keep all chunks and manifest with the shell in the same version.
+
+`node tests/portable-play.cjs` verifies deterministic gzip and fflate
+decompression, exact local CSS/image bytes, and the actual loader script
+behavior for both distributions.

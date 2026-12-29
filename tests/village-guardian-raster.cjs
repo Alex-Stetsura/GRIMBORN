@@ -1,5 +1,6 @@
+const {readBossArtSource}=require('../scripts/boss-raster-source.cjs');
 const fs=require('fs'),vm=require('vm'),crypto=require('crypto'),assert=require('assert'),{createCanvas,loadImage}=require('@napi-rs/canvas');
-function load(file){const cv=createCanvas(450,450),g=cv.getContext('2d');const ctx=vm.createContext({c:g,document:{createElement:()=>createCanvas(112,112)},p:{x:10,y:30},anim:0,atob,Uint8ClampedArray,Math,Map,WeakMap,Number,Object,Set,console});vm.runInContext(fs.readFileSync(file,'utf8')+';globalThis.B=BossArtV2;',ctx);return {art:ctx.B,ctx,cv,g};}
+function load(file){const cv=createCanvas(450,450),g=cv.getContext('2d');const ctx=vm.createContext({c:g,document:{createElement:()=>createCanvas(112,112)},p:{x:10,y:30},anim:0,atob,Uint8ClampedArray,Math,Map,WeakMap,Number,Object,Set,console});vm.runInContext(readBossArtSource(file)+';globalThis.B=BossArtV2;',ctx);return {art:ctx.B,ctx,cv,g};}
 const path=require('node:path'),root=path.join(__dirname,'..');const now=load(path.join(root,'src/boss-art-v2.js'));
 function data(cv){return cv.getContext('2d').getImageData(0,0,112,112).data;}
 function hash(cv){return crypto.createHash('sha256').update(data(cv)).digest('hex');}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "inlineSha256": "edde8e43f8eccbc5780cb1d93f835b98fd07a59ab6ced2e45a9617f827b2a484",
+  "payloadSha256": "2f9ca25fd40c3d6b1b15bd54b5c85988954684cfa6d82a4d39d832fbdd3d1cc2",
+  "payloadLength": 12964128,
+  "files": [
+    {
+      "name": "payload-000.js",
+      "bytes": 4194085,
+      "sha256": "021ad0f7c4fdf0ce5759437e6a5671196afaccf67360b2101364f4f55a136b3f"
+    },
+    {
+      "name": "payload-001.js",
+      "bytes": 4194085,
+      "sha256": "634ca93c324c5fa80e26fce0b54c61c817adae0c837d0c0cf30716616b8f32bf"
+    },
+    {
+      "name": "payload-002.js",
+      "bytes": 4194085,
+      "sha256": "77d3d081271a6e9e998d5637576faffe5af559d7be5240a1c8e773d3e4760d7a"
+    },
+    {
+      "name": "payload-003.js",
+      "bytes": 382021,
+      "sha256": "d88e531ad8117eedc8c7f6b5ec278b734d90f2381e283333c3511b533143667e"
+    }
+  ]
+}
