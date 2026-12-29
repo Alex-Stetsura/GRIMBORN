@@ -474,6 +474,7 @@ break;
 }
 
 // Seal arsenal. Reuse normal damage, cooldown, evolution and analytics paths.
+function tollBellRadius(rank=p.tollBell,evo=isWeaponEvolved("tollBell")){return weaponRadius(48+4*rank+(evo?20:0));}
 for(const [id,name,description,color,cd,sound] of [
  ["tollBell","Колокол Леи","Удар вокруг цели. Чем дальше враг от центра звона, тем сильнее урон.","#ffc879",3.9,"gust"],
  ["glassBow","Зеркальный лук","Стрела прошивает строй. Каждое попадание усиливает следующее.","#83f0ef",2.9,"arrow"],
@@ -489,7 +490,7 @@ for(const [id,name,description,color,cd,sound] of [
   const strike=(e,k)=>{if(!e.dead){ArsenalFX.impact(id,e);hit(e,base*k,id,{evolution:evo,castKind:sound,analyticsKind:id});}};
   const ray=(a,b)=>burst.rays.push({x:b.x,y:b.y});
   if(id==="tollBell"){
-   const radius=weaponRadius(48+4*r+(evo?20:0));
+   const radius=tollBellRadius(r,evo);
    burst.radius=radius;
    for(const e of list){const d=dist(e,target);if(d<=radius&&clear(target,e))strike(e,evo?2.1:1+.8*d/radius);}
   }else if(id==="glassBow"){
@@ -545,6 +546,9 @@ const ArsenalFX=(()=>{
   if(!target){delete winding[id];return false;}
   const q=winding[id]??={id,at:time,span:lead[id],evo:isWeaponEvolved(id)};
   q.origin=point(p);q.target=point(target);q.angle=aimAngle(target);
+  // Preview the currently legal Bell radius; level-up/evolution during
+  // wind-up can change it, but never changes the original launch timing.
+  if(id==="tollBell"){q.evo=isWeaponEvolved(id);q.radius=tollBellRadius(p.tollBell,q.evo);}
   if(id==="bloodQuill")q.marks=quillTargets(q.evo).map(point);
   return time-q.at>=q.span-.0001;
  }
@@ -596,16 +600,7 @@ const ArsenalFX=(()=>{
   const height=q.evo?40:32;
   c.save();c.translate(x,y-48-(wind?13*(1-u):0));c.rotate(angle);
   halo(0,height*.68,22,col);prop(q.id,0,height*.48,height);c.restore();
-  if(wind)return;
-  for(let j=0;j<(q.evo?3:2);j++){
-   const k=(t-j*.105)/.50;if(k<0||k>=1)continue;
-   const r=q.radius*out(k);c.save();c.globalAlpha*=1-k*k;
-   weaponEllipse(x,y,r,r*.72,"#d5732d99",4.8*(1-k)+.4);
-   weaponEllipse(x,y,r,r*.72,j?col:"#fff3b1",1.3);
-   for(let z=0;z<12;z++){const a=z*tau/12+k*.14;streak(x+Math.cos(a)*r,y+Math.sin(a)*r*.72,a,6*(1-k),col,1.4);}
-   c.restore();
-  }
-  shards(x,y-6,t/.53,col,13);
+  if(!wind)shards(x,y-6,t/.53,col,13);
  }
  function bow(q,u,t,col){
   const ox=X(q.origin.x),oy=Y(q.origin.y)-12,a=Math.atan2(.72*Math.sin(q.angle),Math.cos(q.angle));
@@ -693,6 +688,20 @@ const ArsenalFX=(()=>{
   }
   venom(0,0,4.7+.45*Math.sin(time*32));c.restore();
  }
+ // The pressure crest is a real ground-plane cue, beneath actors and
+ // damage numbers; prop, cast sparks and the other weapons stay above.
+ function ground(){
+  if(!p)return;
+  const drawGround=(q,wind)=>{
+   if(q.id!=="tollBell")return;
+   const t=wind?-1:time-q.at,u=wind?sat((time-q.at)/q.span):1;
+   if(!wind&&t>=q.life)return;
+   c.save();c.globalAlpha*=wind?.35+.65*out(u):sat((q.life-t)/.26);
+   BellPressureArt.draw(q,X(q.target.x),Y(q.target.y),u,t);c.restore();
+  };
+  if(p.weaponDraw)for(const q of Object.values(p.weaponDraw))drawGround(q,true);
+  if(p.weaponBursts)for(const q of p.weaponBursts)drawGround(q,false);
+ }
  function draw(){
   if(!p)return;
   if(p.weaponDraw)for(const q of Object.values(p.weaponDraw))drawCast(q,true);
@@ -728,5 +737,5 @@ const ArsenalFX=(()=>{
   }
   c.restore();
  }
- return Object.freeze({draw,icon,prepare,launch,impact,spit,pose,quillTargets,lead});
+ return Object.freeze({ground,draw,icon,prepare,launch,impact,spit,pose,quillTargets,lead});
 })();

@@ -1110,6 +1110,7 @@ Expedition.draw();
 drawRandomEncounter();
 drawSideQuestSites();
 RouteChoices.draw();
+ArsenalFX.ground();
 drawChallengeSite();
 
 if(!morbiusEncounterDone&&!morbiusFight)drawMorbiusScene();
