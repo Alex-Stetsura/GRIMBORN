@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict"),fs=require("fs"),path=require("path");
+const root=path.resolve(__dirname,".."),harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
+const a=load(root),r=a.run;
+r('main();hero=0;map=7;level=0;start();var q=RouteChoices.current,ob=q.abyss.obelisk,other={...ob,id:"7:-1:-1:99"};');
+assert(r('AbyssSealArt.stateFor(ob)===0&&AbyssSealArt.stateFor(other)===-1&&!AbyssSealArt.draw(ob,12,20,48,37)'));
+r('q.abyss.cast={warn:1};');assert(r('AbyssSealArt.stateFor(ob)===1'));
+r('q.abyss.cast.warn=0;');assert(r('AbyssSealArt.stateFor(ob)===2'));
+r('q.abyss.cast=null;q.abyss.broken=true;');assert(r('AbyssSealArt.stateFor(ob)===3'));
+r('map=6');assert(r('AbyssSealArt.stateFor(ob)===-1'));
+console.log("PASS exact authored ID only; dormant/charge/fire/spent; unrelated map and prop unaffected; absent Image fallback uses legacy prop");

@@ -21,6 +21,7 @@ function sideQuestNearby(){
 }
 function sideQuestInteraction(){
  if(Expedition.active())return Expedition.offer();
+ if(map===7&&typeof AbyssSeal!=="undefined"&&AbyssSeal.prompt())return AbyssSeal.interact();
  if(map===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.prompt())return NecropolisEpitaphs.interact();
  if(map===3&&typeof SwampCrossing!=="undefined"&&SwampCrossing.prompt())return SwampCrossing.interact();
  if(map===5&&typeof CathedralChimes!=="undefined"&&CathedralChimes.prompt())return CathedralChimes.interact();
@@ -72,7 +73,7 @@ function sideQuestFinish(success){
  return true;
 }
 function sideQuestUpdate(dt){
- const btn=$("sideQuestInteract"),routePrompt=map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
+ const btn=$("sideQuestInteract"),routePrompt=map===7&&typeof AbyssSeal!=="undefined"?AbyssSeal.prompt():map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
  if(routePrompt)btn.textContent=routePrompt;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
@@ -104,4 +105,6 @@ BossTypes.register("sideQuest",(e,dt,n)=>{
  }
 });
 
-GameEvents.on("enemy:death",e=>{if(e.questId===sideQuest?.id&&(!sideQuest.necropolis||e.killOwnerId==="solo"))e.questKilled=true;});
+// Challenge/expedition modes intentionally have no site; an ordinary enemy
+// with no questId must not match an absent quest. Preserve ownership rules.
+GameEvents.on("enemy:death",e=>{const q=sideQuest;if(q&&e.questId===q.id&&(!q.necropolis||e.killOwnerId==="solo"))e.questKilled=true;});
