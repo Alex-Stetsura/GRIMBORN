@@ -1262,7 +1262,12 @@ function malkarSprite(dir=0,frame=0,stage=-1){
 
 function directionalHero(kind,dir,frame,stage){
  const authored=window.HeroMotion?.sprite(kind,dir,frame,stage);if(authored)return authored;
- if(kind===8){const original=ArchanitArt.sprite(hero===8&&["play","pause","intro"].includes(state)?Archanit.stage(p):0,dir,frame,stage);return window.HeroMotion?.opaqueCore(original)||original;}
+ if(kind===8){
+  const form=hero===8&&["play","pause","intro","over"].includes(state)?Archanit.stage(p):0,id=80+form;
+  const pose=window.HeroMotion?.has(id)?stage===4&&form>=2?HeroMotion.action(id,dir,20):HeroMotion.sprite(id,dir,frame,stage):null;
+  if(pose)return pose;
+  const original=ArchanitArt.sprite(form,dir,frame,stage);return window.HeroMotion?.opaqueCore(original)||original;
+ }
  if(kind===7)return malkarSprite(dir,frame,stage);
  if(window.HeroArtV2){const model=window.HeroArtV2.sprite(kind,dir,frame,stage);if(model)return model;}
  return artAsset("hero:"+kind+":"+dir+":"+frame+":"+stage,48,({r:pr,poly:pp,l:pl})=>{
@@ -1758,13 +1763,15 @@ function drawDashPlayer(d,sprite,x,y,scale){
  const color=dashPalette[d.kind]||dashPalette[0];
  // Individually authored body frames, still following the real burst and
  // actual attack aim, never an approximate motion or a stationary snapshot.
- if(d.kind!==3&&window.HeroMotion?.has(d.kind)){
+ const artId=d.kind===8?80+Archanit.stage(p):d.kind;
+ if(d.kind!==3&&window.HeroMotion?.has(artId)){
   const attack=AnimationState.attackProgress,casting=attack>=0&&attack<1;
   let pose;
-  if(casting)pose=active?HeroMotion.dashCastPose(d.kind,AnimationState.direction,attack):sprite;
-  else if(active)pose=HeroMotion.action(d.kind,dir,age<.09?10:11);
-  else pose=after<.07?HeroMotion.action(d.kind,dir,11):sprite;
-  if(pose){c.globalAlpha=1;c.drawImage(pose,-18,-33,36,36);c.restore();return true;}
+  if(casting)pose=active?HeroMotion.dashCastPose(artId,AnimationState.direction,attack):sprite;
+  else if(active)pose=HeroMotion.action(artId,dir,age<.09?10:11);
+  else pose=after<.07?HeroMotion.action(artId,dir,11):sprite;
+  const size=d.kind===8?Archanit.size(p):36;
+  if(pose){c.globalAlpha=1;c.drawImage(pose,-size/2,-size+3,size,size);c.restore();return true;}
  }
  // Body remains solid after the burst; its fading world-space trail is
  // independent. Morbius retains his canonical bat transformation dissolve.
@@ -1837,24 +1844,27 @@ function drawActor(x,y,type,color,scale=1,e){
   const stage=webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
-  const authored=window.HeroMotion;
-  const dead=state==="over"&&p.hp<=0?authored?.deathPose(p,hero,AnimationState.direction):null;
+  const authored=window.HeroMotion,artId=hero===8?80+Archanit.stage(p):hero;
+  const dead=state==="over"&&p.hp<=0?authored?.deathPose(p,artId,AnimationState.direction):null;
   const ultimatePose=whirl?authored?.action(0,Math.floor((time-p.ultimateState.started)*7)%4,12):
-   authored?.has(hero)&&p.ultimateState&&time-p.ultimateState.started<.28&&progress<0?authored.action(hero,AnimationState.direction,12):null;
+   authored?.has(artId)&&p.ultimateState&&time-p.ultimateState.started<.28&&progress<0?authored.action(artId,AnimationState.direction,12):null;
   sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage));
-  if(moving&&!dead&&(!authored?.has(hero)||hero===0||hero===7)){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
-  if(hero===8){
+  if(moving&&!dead&&(!authored?.has(artId)||hero===0||hero===7)){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
+  if(hero===8&&!dead&&!ultimatePose){
    if(webBody){
-    // Grounded authored release pose settles at the same feet anchor.
+    // Two actual spinneret action rasters while the native radial cast is active.
+    const action=webProgress<.35?20:21;
+    const pose=authored?.action(artId,webDir,action);if(pose)sprite=pose;
     const recoil=Math.sin(Math.PI*webProgress);bob=0;sx*=1+.025*recoil;sy*=1-.025*recoil;
    }else if(spit){
-    sprite=directionalHero(8,spit.dir,frame,spit.stage);
+    // Spit preparation and release are distinct from the ordinary claw.
+    sprite=authored?.action(artId,spit.dir,spit.age<.14?18:19)||directionalHero(8,spit.dir,frame,spit.stage);
     x+=spit.dx*spit.lean*3;bob+=spit.dy*spit.lean*2;
     sx*=1+.04*spit.lean;sy*=1-.045*spit.lean;
    }
   }
-  if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff");
-  if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72");
+  if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff",.45);
+  if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72",.45);
   if(hero===4&&p.hp<p.max*.5)glow(x,y-18,20,"#b74938");
   if(hero===5)glow(x+AnimationState.dx*9,y-18,15,"#5ba997");
   if(hero===6)glow(x+AnimationState.dx*10,y-23,19,"#87b18c");
@@ -1892,7 +1902,7 @@ function drawActor(x,y,type,color,scale=1,e){
   }
   // A small brass facing chevron shows the exact (including diagonal) attack heading.
   if(state==="play"){const dx=AnimationState.dx,dy=AnimationState.dy*.72;c.save();c.translate(x+dx*18,y+dy*18+2);c.rotate(Math.atan2(dy,dx));c.strokeStyle="#aa9069b8";c.lineWidth=1.3;c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);c.stroke();c.restore();}
-  if((!dashDrawn||window.HeroMotion?.has(hero)&&AnimationState.attackProgress>=0)&&!(state==="over"&&p.hp<=0&&window.HeroMotion?.has(hero))&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale);
+  if((!dashDrawn||(window.HeroMotion?.has(hero)||hero===8&&window.HeroMotion?.has(80+Archanit.stage(p)))&&AnimationState.attackProgress>=0)&&!(state==="over"&&p.hp<=0&&(window.HeroMotion?.has(hero)||hero===8&&window.HeroMotion?.has(80+Archanit.stage(p))))&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale);
  }else if(type===6&&e?.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){
   const tx=X(e.shieldTarget.x),ty=Y(e.shieldTarget.y);c.save();c.globalAlpha*=.22+.16*Math.sin(anim*7);c.strokeStyle="#a48ae8";c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(tx,ty-10);c.stroke();c.restore();
  }

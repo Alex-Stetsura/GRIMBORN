@@ -235,7 +235,7 @@ c.stroke();
 const X=x=>Math.round(W/2+x-p.x);
 const Y=y=>Math.round(H/2+(y-p.y)*.72);
 
-function glow(x,y,r,color){
+function glow(x,y,r,color,additiveScale=1){
 
  if(window.gameSettings?.lighting===false)return;
 
@@ -254,7 +254,7 @@ function glow(x,y,r,color){
  if(x+r<0||x-r>W||y+r<0||y-r>H)return;
 
  if(lights.length<maxLights){
-  LightAtlas.collect(lights,x,y,r,color);
+  LightAtlas.collect(lights,x,y,r,color,additiveScale);
  }
 
 }
@@ -450,7 +450,11 @@ d.imageSmoothingEnabled=dSmooth;
 c.drawImage(dark,0,0);
 c.globalCompositeOperation="lighter";
 const cSmooth=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
-for(const l of lights)LightAtlas.draw(c,l,false);
+for(const l of lights){
+ const strength=l.additiveScale??1;
+ if(strength===1)LightAtlas.draw(c,l,false);
+ else if(strength>0){c.save();c.globalAlpha*=strength;LightAtlas.draw(c,l,false);c.restore();}
+}
 c.imageSmoothingEnabled=cSmooth;
 
 c.globalCompositeOperation="source-over";
@@ -1274,7 +1278,9 @@ c.globalAlpha=1;
 if(!drawIntroductionHero())actor(W/2,H/2,
 -1,heroes[hero][5]);
 if(state==="play"&&p.inv>0&&p.burst<=0){c.save();c.globalAlpha=.62;c.strokeStyle="#d6c498";c.lineWidth=.8;c.beginPath();c.ellipse(W/2,H/2+1,13,5,0,0,Math.PI*2);c.stroke();c.restore();}
-if(hero===3)glow(W/2,H/2-25,27,"#b64c72");
+// Preserve local shadow relief, but the secondary vampire light must not
+// paint a second pink additive veil over the opaque body.
+if(hero===3)glow(W/2,H/2-25,27,"#b64c72",0);
 
 c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);

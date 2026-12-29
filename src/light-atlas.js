@@ -20,7 +20,7 @@ const LightAtlas=(()=>{
   if(colors.size>=LIMIT)colors.delete(colors.keys().next().value);
   colors.set(color,sprite);return sprite;
  }
- function collect(list,x,y,r,color){const i=list.length;const light=pool[i]||(pool[i]={x:0,y:0,r:0,color:""});light.x=x;light.y=y;light.r=r;light.color=color;list.push(light);}
+ function collect(list,x,y,r,color,additiveScale=1){const i=list.length;const light=pool[i]||(pool[i]={x:0,y:0,r:0,color:""});light.x=x;light.y=y;light.r=r;light.color=color;light.additiveScale=additiveScale;list.push(light);}
  function draw(ctx,l,cutout){
   if(!(l.r>0))return;
   const sprite=cutout?getHole():getColor(l.color);
