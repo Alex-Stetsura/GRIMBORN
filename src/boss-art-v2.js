@@ -655,7 +655,7 @@ const BossArtV2=(()=>{
   if(!v)return true; // impossible during a ready run; never substitute an old body
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
-  c.globalAlpha=e.type===1&&e.hit>0?a*.77:a;const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
+  c.globalAlpha=e.type===1&&e.hit>0?a*.77:a;const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=globalThis.gameSettings?.graphics!=="low";c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
   // Record only actual drawn visuals, separate from public pose() lookups.
   const submerged=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.submerged(e);
   renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged});
@@ -687,7 +687,7 @@ const BossArtV2=(()=>{
   const q=s.bossVisual,actual=spriteForSnapshot(q),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=actual||sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=actual?q.size:s.finalGuardian?112:87,bob=actual?q.bob:0,
    dir=actual&&q.dir===3?-1:1,base=-size*106/SIZE-bob+opaqueHull(v).bottom*size/SIZE,
    k=Math.max(0,Math.min(1,t)),fall=smoothDeath(.08,.70,k),fade=1-smoothDeath(.64,1,k);
-  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);c.imageSmoothingEnabled=false;
+  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);c.imageSmoothingEnabled=globalThis.gameSettings?.graphics!=="low";
   if(actual&&q.submerged){
    // A submerged Patriarch dies in the same existing waterline clip; its
    // remaining head/shoulders sink beneath it instead of popping to shore.

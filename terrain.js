@@ -26,10 +26,10 @@ function noise(x,y,period,s){
 function roadCenter(x,a){return Math.sin(x*.004)*85+Math.sin(x*.011)*24+95+(a===1?Math.sin(x*.001)*25:a===2?Math.sin(x*.006)*20:0);}
 function roadOffset(x,y,a){const v=roadCenter(x,a),period=a===1?350:420;return y-v-Math.round((y-v)/period)*period;}
 function createChunk(cx,cy,area,quality){
- const tile=document.createElement("canvas");tile.width=tile.height=SIZE;
- const g=tile.getContext("2d");g.imageSmoothingEnabled=false;
+ const tile=document.createElement("canvas"),density=quality==="high"?2:1,physical=SIZE*density;tile.width=tile.height=physical;
+ const g=tile.getContext("2d");g.imageSmoothingEnabled=density>1;g.scale(density,density);
  const a=BIOMES[area]?area:0,P=BIOMES[a],ox=cx*SIZE,oy=cy*SIZE,q=quality==="low"?1:quality==="medium"?2:3;
- const r=(x,y,w,h,col)=>{if(w<=0||h<=0)return;g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),Math.max(1,Math.floor(w)),Math.max(1,Math.floor(h)));};
+ const r=(x,y,w,h,col)=>{if(w<=0||h<=0)return;g.fillStyle=col;if(density>1)g.fillRect(x,y,w,h);else g.fillRect(Math.floor(x),Math.floor(y),Math.max(1,Math.floor(w)),Math.max(1,Math.floor(h)));};
  const rnd=(i,s)=>seed(cx*327+i,cy*573+s,a+42);
  function rgba(base,n){const o=base.map((v,k)=>Math.round(Math.max(0,Math.min(255,v+n*(k===2?.86:1)))));return "rgb("+o.join(",")+")";}
  function poly(pts,color){g.fillStyle=color;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();g.fill();}
@@ -45,12 +45,12 @@ function createChunk(cx,cy,area,quality){
  // Bake the smooth ground tint with one upload, rather than a thousand
  // costly canvas style changes. The tiny VM command canvas exercises the
  // same deterministic fallback where ImageData isn't implemented.
- let pixels;try{pixels=g.createImageData?.(SIZE,SIZE);}catch{}
+ let pixels;try{pixels=g.createImageData?.(physical,physical);}catch{}
  const hasPixels=!!pixels?.data;
  for(let y=0;y<SIZE;y+=step)for(let x=0;x<SIZE;x+=step){
   const wx=ox+x,wy=oy+y,n=(noise(wx,wy,73,a+9)-.5)*22+(noise(wx,wy,23,a+89)-.5)*15+(seed(wx/step,wy/step,a+28)-.5)*5;
   const col=shade[Math.max(0,Math.min(64,Math.round(n)+32))];
-  if(hasPixels){for(let j=y;j<y+step;j++){let off=(j*SIZE+x)*4;for(let i=0;i<step;i++){pixels.data[off++]=col[0];pixels.data[off++]=col[1];pixels.data[off++]=col[2];pixels.data[off++]=255;}}}
+  if(hasPixels){for(let j=y*density;j<(y+step)*density;j++){let off=(j*physical+x*density)*4;for(let i=0;i<step*density;i++){pixels.data[off++]=col[0];pixels.data[off++]=col[1];pixels.data[off++]=col[2];pixels.data[off++]=255;}}}
   else r(x,y,step,step,"rgb("+col.join(",")+")");
  }
  if(hasPixels)g.putImageData(pixels,0,0);
@@ -99,7 +99,18 @@ function createChunk(cx,cy,area,quality){
   }
   // Seamless winding road edges, compacted ruts and irregular cobbles.
   // Terrain is projected ground decoration; true traversable bridges still use LocationGeometry.
-  for(let x=0;x<SIZE;x+=2){
+  if(density>1){
+   // Art-only continuous road strips at native double resolution. World
+   // center and base width still come from the original terrain functions.
+   const road=[];for(let x=-1;x<=SIZE+1;x++){
+    let mid=roadCenter(ox+x,a),period=a===1?350:420;mid+=Math.round((oy+64-mid)/period)*period;mid-=oy;
+    const w=roadWidth+(noise(ox+x,oy,18,a+11)-.5)*8;road.push({x,mid,w});
+   }
+   const strip=(lo,hi,col)=>poly(road.map(v=>[v.x,lo(v)]).concat(road.slice().reverse().map(v=>[v.x,hi(v)])),col);
+   strip(v=>v.mid-v.w-3,v=>v.mid+v.w+3,P.roadD);strip(v=>v.mid-v.w,v=>v.mid+v.w,P.road);
+   strip(v=>v.mid-v.w,v=>v.mid-v.w+1,P.roadL);strip(v=>v.mid+v.w-2,v=>v.mid+v.w,P.roadD);
+   if(a===0||a===2||a===3){strip(v=>v.mid-6,v=>v.mid-5,P.roadD);strip(v=>v.mid+5,v=>v.mid+6,P.roadD);}
+  }else for(let x=0;x<SIZE;x+=2){
     let mid=roadCenter(ox+x,a),period=a===1?350:420;mid+=Math.round((oy+64-mid)/period)*period;mid-=oy;
     const w=roadWidth+Math.round((noise(ox+x,oy,18,a+11)-.5)*8);
     if(mid<-w-4||mid>SIZE+w+4)continue;
@@ -194,7 +205,7 @@ function getChunk(x,y,area,quality,viewportNeed=0){
  const tile=createChunk(x,y,area,quality);cache.set(key,tile);
  // Mobile retains 54–90 tiles; wide desktop viewports retain enough for a
  // whole frame, avoiding perpetual eviction of visible chunks.
- const limit=Math.max(quality==="low"?54:quality==="medium"?72:90,Math.min(230,viewportNeed+16));
+ const limit=quality==="high"?Math.max(54,Math.min(110,viewportNeed+16)):Math.max(quality==="low"?54:72,Math.min(230,viewportNeed+16));
  while(cache.size>limit)cache.delete(cache.keys().next().value);
  return tile;
 }
@@ -202,11 +213,11 @@ function drawTerrain(){
  const quality=window.gameSettings?.graphics||"high",area=typeof map==="number"?map:0;
  const left=Math.floor((p.x-W/2)/SIZE),right=Math.floor((p.x+W/2)/SIZE),top=Math.floor((p.y*.72-H/2)/SIZE),bottom=Math.floor((p.y*.72+H/2)/SIZE);
  const need=(right-left+1)*(bottom-top+1);
- c.save();c.imageSmoothingEnabled=false;
+ c.save();c.imageSmoothingEnabled=quality!=="low";
  let cold=0;
  for(let x=left;x<=right;x++)for(let y=top;y<=bottom;y++){
   if(!cache.has(x+":"+y+":"+area+":"+quality))cold++;
-  const tile=getChunk(x,y,area,quality,need);c.drawImage(tile,Math.round(W/2+x*SIZE-p.x),Math.round(H/2+y*SIZE-p.y*.72));
+  const tile=getChunk(x,y,area,quality,need);const dx=Math.round(W/2+x*SIZE-p.x),dy=Math.round(H/2+y*SIZE-p.y*.72);if(quality==="high")c.drawImage(tile,dx,dy,SIZE,SIZE);else c.drawImage(tile,dx,dy);
  }
  c.restore();
  // Scroll-ahead atlas: one imminent tile every third frame. A moving
@@ -225,6 +236,16 @@ function drawTerrain(){
   const wanted=candidates.find(([a,b])=>!cache.has(a+":"+b+":"+area+":"+quality));if(wanted)getChunk(wanted[0],wanted[1],area,quality,need);
  }
 }
+// Only idle menu work: prepare one visible tile at a time around the
+// exact native spawn. No movement, RNG, render, or simulation mutation.
+window.terrainWarmJobs=(area)=>{
+ const quality=window.gameSettings?.graphics;
+ if(quality!=="high"||!BIOMES[area]||!Number.isFinite(W)||!Number.isFinite(H)||typeof LocationGeometry==="undefined")return [];
+ const spawn=LocationGeometry.free(area,0,0,12),x=spawn.x,y=spawn.y*.72;
+ const left=Math.floor((x-W/2)/SIZE),right=Math.floor((x+W/2)/SIZE),top=Math.floor((y-H/2)/SIZE),bottom=Math.floor((y+H/2)/SIZE),need=(right-left+1)*(bottom-top+1),jobs=[];
+ for(let cx=left;cx<=right;cx++)for(let cy=top;cy<=bottom;cy++)jobs.push(()=>getChunk(cx,cy,area,quality,need));
+ return jobs;
+};
 window.drawTerrain=drawTerrain;
 window.clearTerrainCache=()=>{cache.clear();lastCamera=null;renderSerial=0;};
 window.terrainLoaded=true;
