@@ -64,7 +64,7 @@ keys[e.code]=true;
 
 if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
 if(state==="play"&&e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
-if(state==="play"&&e.code==="Space"){
+if(state==="play"&&e.code==="Space"&&!(hero===7&&e.repeat)){
 e.preventDefault();
 dash();
 }

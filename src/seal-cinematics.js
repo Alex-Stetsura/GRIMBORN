@@ -113,9 +113,9 @@ const GuardianCinematic=(()=>{
   c.save();
   try{c.clearRect(0,0,W,H);c.translate(ox,oy);c.scale(scale,scale);c.globalAlpha=1;
    drawFinalGuardian({...e,dead:false,hit:0,warn:0,specialActive:0,attackAnim:0,phase:e.phase||3},72,(e.guardianId==="cathedral"||e.guardianId==="abyss")?132:125);
-   g.drawImage(canvas,ox,oy,w,w,0,0,144,144);
+   g.drawImage(canvas,ox*canvas.width/W,oy*canvas.height/H,w*canvas.width/W,w*canvas.height/H,0,0,144,144);
    if(g.getImageData&&g.putImageData)g.putImageData(g.getImageData(0,0,144,144),0,0);
-  }finally{c.restore();c.clearRect(0,0,W,H);c.drawImage(backup,0,0);lights.length=0;lights.push(...savedLights);}
+  }finally{c.restore();c.clearRect(0,0,W,H);c.drawImage(backup,0,0,W,H);lights.length=0;lights.push(...savedLights);}
   return out;
  }
  function drawHero(g,id,x,y,scale,frame=0,dir=1,stage=-1,lean=0){

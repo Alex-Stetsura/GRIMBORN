@@ -135,7 +135,9 @@ const bossHud=activeBosses().map(e=>
 ).concat(Expedition.active()?[Expedition.status()]:[],sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
-$("dash").textContent=p.dash>0?p.dash.toFixed(1):"РЫВОК";
+const echoReady=!!Malkar.echo();
+$("dash").textContent=echoReady?"НАЗАД":p.dash>0?p.dash.toFixed(1):hero===7?"ЭХО":"РЫВОК";
+$("dash").classList.toggle("seal-return",echoReady);
 refreshHeroUltimateUI();
 
 $("skills").textContent=

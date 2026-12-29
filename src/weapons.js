@@ -64,6 +64,7 @@ if(!fire&&hero===7){
   const a=aimAngle(e,origin)+(i-(count-1)/2)*.17+bias;
   addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,...travel,damage:nativeDamage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
  }
+ Malkar.volley(nativeDamage);
  castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
 }
 if(!fire&&(hero===8||hero===9)){
@@ -138,6 +139,11 @@ function registerWeapon(id,def){
  weaponDefinitions.set(id,Object.freeze({...def}));
 }
 const weaponSynergies={
+ tollBell:{flag:"evoTollBell",passive:"veilRank",rank:3,name:"Набат",description:"Расширяет звон и наносит полный урон даже в центре"},
+ glassBow:{flag:"evoGlassBow",passive:"hunterRank",rank:3,name:"Призма",description:"Три пробивающих выстрела веером"},
+ bloodQuill:{flag:"evoBloodQuill",passive:"emberRank",rank:3,name:"Книга долгов",description:"Ещё две цели и усиление урона по раненым"},
+ starCompass:{flag:"evoStarCompass",passive:"rushRank",rank:3,name:"Роза ветров",description:"Четыре усиленных разреза вместо двух"},
+
  spear:{flag:"evoSpear",passive:"ritualRank",rank:3,name:"Копьё вечности",description:"Два усиленных копья расходятся веером и пронзают больше целей"},
  poison:{flag:"evoPoison",passive:"areaRank",rank:3,name:"Чумной котёл",description:"Разросшееся облако сильнее отравляет и намного дольше остаётся"},
  ice:{flag:"evoIce",passive:"giantRank",rank:3,name:"Хрустальный ледник",description:"Ледяной снаряд разбивается с замораживающей волной по группе врагов"},
@@ -186,6 +192,11 @@ function canEvolveWeapon(id,player=p,heroId=hero){
 }
 function evolveRunWeapon(id,player=p,heroId=hero){if(!canEvolveWeapon(id,player,heroId))return false;player[allRunSynergies[id].flag]=true;const evolved=isWeaponEvolved(id,player);if(evolved)GameEvents.emit("run:synergy",{id,hero:heroId,ownerId:player.ownerId||"solo"});return evolved;}
 const runPassiveDefinitions=[
+ {id:"veilRank",name:"Покров",max:4,description:"+0,035 с неуязвимости при рывке за уровень",status:n=>n+"/4"},
+ {id:"hunterRank",name:"Первая кровь",max:4,description:"+9% урона врагам с 90% здоровья и выше за уровень",status:n=>n+"/4"},
+ {id:"emberRank",name:"Последний уголь",max:4,description:"+8% урона, когда ваше здоровье ниже 40% за уровень",status:n=>n+"/4"},
+ {id:"rushRank",name:"Шаг палача",max:4,description:"+6% урона на 1,5 с после рывка за уровень",status:n=>n+"/4"},
+
  {id:"ritualRank",name:"Ритм ритуала",max:4,description:"−5% перезарядки дополнительных оружий за уровень",status:n=>"−"+(n*5)+"%"},
  {id:"giantRank",name:"Убийца великанов",max:4,description:"+8% урона по боссам за уровень",status:n=>"+"+(n*8)+"%"},
  {id:"wardRank",name:"Страж рассвета",max:3,description:"Поглощает один удар, восстанавливается; следующий уровень ускоряет восстановление",status:n=>"щит раз в "+(22-2*n)+" с"},
@@ -439,4 +450,49 @@ break;
 }
 }
 }
+}
+
+// Seal arsenal. Reuse normal damage, cooldown, evolution and analytics paths.
+for(const [id,name,description,color,cd,sound] of [
+ ["tollBell","Колокол Леи","Удар вокруг цели. Чем дальше враг от центра звона, тем сильнее урон.","#ffc879",3.9,"gust"],
+ ["glassBow","Зеркальный лук","Стрела прошивает строй. Каждое попадание усиливает следующее.","#83f0ef",2.9,"arrow"],
+ ["bloodQuill","Перо Эдрика","Пишет приговор самым раненым врагам. Урон растёт с потерей здоровья цели.","#ff7983",3.4,"hex"],
+ ["starCompass","Компас изгнанника","Два пересекающихся разреза на земле под ближайшим врагом.","#c1a0ff",4.1,"voidBeam"]
+]){
+ registerWeapon(id,{maxLevel:5,upgrade:{name,description},targetRequired:true,fire(){
+  const target=autoTarget(p,[],p.range,true);if(!target)return;
+  const r=p[id],evo=isWeaponEvolved(id),angle=aimAngle(target),base=p.damage*(.65+.15*r);
+  const list=enemies.filter(e=>!e.dead&&!ghostPhased(e)&&!(e.immortalBy&&!e.immortalBy.dead));
+  const clear=(a,b)=>!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,0);
+  const strike=(e,k)=>hit(e,base*k,id,{evolution:evo,castKind:sound,analyticsKind:id});
+  const ray=(a,b)=>Malkar.fx(a,b,color);
+  if(id==="tollBell"){
+   const radius=weaponRadius(48+4*r+(evo?20:0));
+   Malkar.fx(target,target,color,radius,.52);Malkar.fx(target,target,"#fff8cd",radius*.76,.4);
+   for(const e of list){const d=dist(e,target);if(d<=radius&&clear(target,e))strike(e,evo?2.1:1+.8*d/radius);}
+  }else if(id==="glassBow"){
+   for(const a of evo?[angle,angle-.25,angle+.25]:[angle]){
+    const dx=Math.cos(a)*p.range,dy=Math.sin(a)*p.range,b=LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,0);
+    const end={x:p.x+dx*(b?.t??1),y:p.y+dy*(b?.t??1)};ray(p,end);
+    let n=0;
+    for(const e of list.filter(e=>ultimateSegmentHit(p.x,p.y,end.x,end.y,e,9)&&clear(p,e)).sort((a,b)=>dist(p,a)-dist(p,b))){
+     if(n>=r+2)break;strike(e,1+.16*n++);
+    }
+   }
+  }else if(id==="bloodQuill"){
+   const targets=list.filter(e=>dist(p,e)<=p.range&&clear(p,e)).sort((a,b)=>a.hp/a.max-b.hp/b.max).slice(0,2+Math.floor(r/2)+(evo?2:0));
+   for(const e of targets){ray({x:e.x-9,y:e.y-14},{x:e.x+9,y:e.y+14});Malkar.fx(e,e,color,13);strike(e,1+(1-e.hp/e.max)*(evo?1.8:1));}
+  }else{
+   const span=weaponRadius(49+5*r),seen=new Set(),axes=evo?4:2;
+   for(let j=0;j<axes;j++){
+    const a=angle+j*Math.PI/axes;
+    for(const sign of [-1,1]){
+     const dx=span*sign*Math.cos(a),dy=span*sign*Math.sin(a),b=LocationGeometry.firstBlock(map,target.x,target.y,dx,dy,0);
+     const end={x:target.x+dx*(b?.t??1),y:target.y+dy*(b?.t??1)};ray(target,end);
+     for(const e of list)if(!seen.has(e)&&ultimateSegmentHit(target.x,target.y,end.x,end.y,e,12)&&clear(target,e)){seen.add(e);strike(e,evo?2.25:1.55);}
+    }
+   }
+  }
+  castCue(id,target,false,{evolution:evo});p[id+"CD"]=cd-.17*r;
+ }});
 }

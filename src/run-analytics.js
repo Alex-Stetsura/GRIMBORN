@@ -8,11 +8,13 @@ const RunAnalytics=(()=>{
  const timestamp=(n)=>Number.isFinite(n)?Math.max(0,n):0;
  const owner=(id)=>typeof id==="string"&&id?id:localId;
  const weaponNames={
+  tollBell:"Колокол Леи",glassBow:"Зеркальный лук",bloodQuill:"Перо Эдрика",starCompass:"Компас изгнанника",
+
   melee:"Секира варвара",magic:"Тёмная магия",arrow:"Стрелы охотницы",bat:"Летучие мыши",
   fire:"Огненные сферы",lightning:"Молния",blades:"Вращающиеся клинки",multishot:"Мультивыстрел",
   spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон",
   raven:"Чёрные вороны",graveChain:"Могильная цепь",funeralLantern:"Погребальный фонарь",chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
-  hex:"Проклятие ведьмы",ashasArc:"Двуручная магия Заклинателя",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар",caveCollapse:"Обвал кристалла"
+  hex:"Проклятие ведьмы",ashasArc:"Разлом души Малькара",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар",caveCollapse:"Обвал кристалла"
  };
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь","cave-collapse":"обвал кристалла"};

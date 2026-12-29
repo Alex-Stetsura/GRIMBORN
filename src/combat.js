@@ -48,6 +48,9 @@ let crit=!terrain&&Math.random()<p.crit;
 soundtrack.playSfx(effect?.castKind||kind,crit,{evolution:!!effect?.evolution});
 if(!terrain){
 damage*=(crit?p.critPower:1)*encounterModifier("damage")*nightPlayerDamageFactor()*nightRelicDamageFactor();
+if(p.sealRush>time)damage*=1+.06*(p.rushRank||0);
+if(p.hp<p.max*.4)damage*=1+.08*(p.emberRank||0);
+if(e.hp>=e.max*.9)damage*=1+.09*(p.hunterRank||0);
 if(e.big&&p.giantRank)damage*=1+p.giantRank*.08;
 if(p.farHunt||p.closeOath){const d=dist(e,p);if(d>135)damage*=1+(p.farHunt||0)*.05;else if(d<65)damage*=1+(p.closeOath||0)*.05;}
 if(!e.big&&p.execution&&e.hp-damage<=e.max*p.execution*.025)damage=Math.max(damage,e.hp);

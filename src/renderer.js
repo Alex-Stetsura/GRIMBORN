@@ -1240,6 +1240,7 @@ if(p.dragon&&typeof DragonCompanion!=="undefined"){
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();
+Malkar.draw();
 
 if(p.inv>0)c.globalAlpha=.6;
 

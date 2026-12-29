@@ -3,6 +3,11 @@
 // One immutable set of tiles reused by upgrades, hero cards and the arsenal.
 const MenuIcons=(()=>{
  const weapon={
+ tollBell:['#ffc879','<path fill-rule="evenodd" fill="#ffc879" d="M5 22L9 16V10Q16 -1 23 10V16L27 22ZM13 25H19L16 29Z"/>'],
+ glassBow:['#83f0ef','<path fill-rule="evenodd" fill="#83f0ef" d="M5 4Q33 16 5 28L10 22Q22 16 10 10ZM4 15H23V11L30 16L23 21V17H4Z"/>'],
+ bloodQuill:['#ff7983','<path fill-rule="evenodd" fill="#ff7983" d="M4 29L12 9L28 3L24 14L16 17L21 18L12 22Z"/>'],
+ starCompass:['#c1a0ff','<path fill-rule="evenodd" fill="#c1a0ff" d="M16 1L20 12L31 16L20 20L16 31L12 20L1 16L12 12Z"/>'],
+
  raven:['#b9a2c0','<path fill="#8d819c" d="M2 5 12 10 16 15 20 9 30 3 26 15 21 21 19 29 15 25 12 22 6 19Z"/><path fill="#d0bead" d="m18 13 9 2-8 3Z"/><circle cx="19" cy="12" r="1.5" fill="#d18d68"/>'],
  graveChain:['#c3b4a0','<g stroke="#c3b4a0" stroke-width="3" fill="none"><ellipse cx="9" cy="9" rx="6" ry="4" transform="rotate(45 9 9)"/><ellipse cx="16" cy="16" rx="6" ry="4" transform="rotate(45 16 16)"/><ellipse cx="23" cy="23" rx="6" ry="4" transform="rotate(45 23 23)"/></g>'],
  funeralLantern:['#d8bd89','<path fill="#7b6e54" d="M8 7h16l4 4-2 16H6L4 11Z"/><path fill="#e0b56d" d="M10 12h12v11H10Z"/><path stroke="#40362a" stroke-width="2" d="M16 12v11M8 7Q16-2 24 7"/><path fill="#fff0b2" d="m16 13 3 5-3 3-3-3Z"/>'],
@@ -23,6 +28,11 @@ const MenuIcons=(()=>{
  voidBeam:['#c5a6ed','<path fill="#513b74" d="m2 25 7-8 11-8 8-7 2 8-7 8-13 9Z"/><path fill="#b592f1" d="m3 24 25-22-5 13-11 11Z"/><path fill="#f6dbff" d="m10 20 17-16-9 15Z"/><path stroke="#9f75cd" d="M3 9l8-5m13 24 6-6" fill="none"/>']
  };
  const passive={
+ veilRank:['#ffc879','<path fill-rule="evenodd" fill="#ffc879" d="M16 3L28 9L24 22L16 29L8 22L4 9Z"/>'],
+ hunterRank:['#83f0ef','<path fill-rule="evenodd" fill="#83f0ef" d="M2 16L16 5L30 16L16 27ZM10 16L16 21L22 16L16 11Z"/>'],
+ emberRank:['#ff7983','<path fill-rule="evenodd" fill="#ff7983" d="M16 2Q35 24 16 29Q-3 24 16 2Z"/>'],
+ rushRank:['#c1a0ff','<path fill-rule="evenodd" fill="#c1a0ff" d="M3 9L17 16L3 23L6 16ZM14 5L30 16L14 27L21 16Z"/>'],
+
  farHunt:['#a7a5bc','<path fill="#675e78" d="M1 16 16 5 31 16 16 27Z"/><circle fill="#c6a9bc" cx="16" cy="16" r="7"/><circle fill="#302b3e" cx="16" cy="16" r="3"/>'],
  closeOath:['#b9b1a0','<path fill="#80796d" d="M6 4 25 11 22 22 13 29 5 20Z"/><path stroke="#dfc99e" stroke-width="3" d="m8 22 14-14m-12 2 11 11"/>'],
  crowdGuard:['#d3bf91','<path fill="#af9262" d="M7 25V10l4-3 4 4 3-3 6 2 2 15Z"/><path fill="#ede0aa" d="M15 8 19 1 21 8 17 11Z"/><path stroke="#f8d895" stroke-width="2" d="M11 12v9m9-7v8"/>'],
@@ -58,7 +68,7 @@ const MenuIcons=(()=>{
   let drawing=fallback;
   // The actual weapon atlas drives inventory art; fallback is the legacy SVG
   // for low-level test harnesses or before optional visual pack registration.
-  if(kind==="weapon-icon"&&window.WeaponArtV2?.iconAsset&&weapon[id]){
+  if(kind==="weapon-icon"&&window.WeaponArtV2?.iconAsset&&weapon[id]&&!["tollBell","glassBow","bloodQuill","starCompass"].includes(id)){
    const sprite=window.WeaponArtV2.iconAsset(id,evolved);
    if(sprite&&typeof sprite.toDataURL==="function"){let uri=relicImageCache.get(sprite);if(!uri){uri=sprite.toDataURL("image/png");relicImageCache.set(sprite,uri);}drawing='<image x="1" y="1" width="30" height="30" href="'+uri+'" preserveAspectRatio="xMidYMid meet"/>';}
   }

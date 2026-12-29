@@ -7,14 +7,33 @@ const d=dark.getContext("2d");
 
 let W,H;
 
+// Logical view and input coordinates never change when visual density changes.
+// Only main canvas is sharper; darkness and terrain caches retain logical size.
+let artDensity=1,artLowSamples=0,artHighSamples=0;
+function desiredArtDensity(){const q=window.gameSettings?.graphics;return q==="high"?2:q==="medium"?1.5:1;}
+function applyArtDensity(next){
+ const before=artDensity;const cap=Math.sqrt(700000/Math.max(1,W*H));artDensity=Math.max(1,Math.min(next,cap));
+ if((before>1.01)!==(artDensity>1.01))window.clearTerrainCache?.();
+ const bw=Math.ceil(W*artDensity),bh=Math.ceil(H*artDensity);
+ if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
+ c.setTransform?.(bw/W,0,0,bh/H,0,0);c.imageSmoothingEnabled=artDensity!==1;
+ if(canvas.style)canvas.style.imageRendering=artDensity>1?"auto":"pixelated";
+}
+function resetArtDensity(){artLowSamples=artHighSamples=0;applyArtDensity(desiredArtDensity());}
+function sampleArtDensity(fps){
+ if(state!=="play"||window.CampaignCoop?.active)return;
+ if(fps<42){artLowSamples++;artHighSamples=0;}
+ else if(fps>=55){artHighSamples++;artLowSamples=0;}
+ else {artLowSamples=artHighSamples=0;}
+ if(artLowSamples>=2&&artDensity>1.01){applyArtDensity(artDensity>1.51?1.5:1);artLowSamples=0;}
+ if(artHighSamples>=8&&artDensity+.05<desiredArtDensity()){applyArtDensity(Math.min(desiredArtDensity(),artDensity+.5));artHighSamples=0;}
+}
 function resize(){
 let s=Math.min(innerWidth,innerHeight)<600?2:3;
 const w=Math.ceil(innerWidth/s),h=Math.ceil(innerHeight/s);
 if(W===w&&H===h)return;
 W=w;H=h;
-canvas.width=dark.width=W;
-canvas.height=dark.height=H;
-c.imageSmoothingEnabled=false;
+dark.width=W;dark.height=H;resetArtDensity();
 }
 resize();
 addEventListener("resize",resize);
@@ -166,8 +185,8 @@ const permanentClassDefinitions={
 // Friends: independent permanent ranks, using the existing node
 // pricing and caps. Each tree changes only its own player's run stats.
 Object.assign(permanentClassDefinitions,{
- ashas:{hero:7,name:"Заклинатель",symbol:"✧",branches:{
-  damage:{name:"ДВОЙНАЯ МАГИЯ",symbol:"✧",summary:"Урон · Ритм каста · Скорость снарядов",nodes:[["damage","СИЛА ДВУХ РУК","+10% урона",8,(p,r)=>p.damage*=PermanentCombat.factor(10,r)],["rate","ДВОЙНОЙ РИТМ","−8% интервала атаки",8,(p,r)=>p.rate*=PermanentCombat.factor(8,r,true)],["projectile","ПОТОК МАНЫ","+7% скорости снарядов",6,(p,r)=>p.projectileSpeed*=1.07**r]]},
+ ashas:{hero:7,name:"Малькар",symbol:"✧",branches:{
+  damage:{name:"ДВОЙНАЯ МАГИЯ",symbol:"✧",summary:"Урон · Ритм каста · Скорость снарядов",nodes:[["damage","РАЗЛОМ ДУШИ","+10% урона",8,(p,r)=>p.damage*=PermanentCombat.factor(10,r)],["rate","РИТМ ЭХА","−8% интервала атаки",8,(p,r)=>p.rate*=PermanentCombat.factor(8,r,true)],["projectile","ПОТОК МАНЫ","+7% скорости снарядов",6,(p,r)=>p.projectileSpeed*=1.07**r]]},
   health:{name:"МАНТИЯ",symbol:"♥",summary:"HP · Реген · Движение",nodes:[["hp","ЖИЗНЕННАЯ МАНТИЯ","+14 HP",8,(p,r)=>{p.max+=14*r;p.hp+=14*r;}],["regen","ТИХАЯ МАНА","+0.3 HP/с",7,(p,r)=>p.regen+=.3*r],["speed","ВОЗДУШНЫЙ ШАГ","Плавное ускорение · до +15%",8,(p,r)=>{}]]},
   armor:{name:"ОБЕРЕГ",symbol:"⛨",summary:"Броня · Крит · Дальность",nodes:[["armor","ПЛЕТЕНИЕ","+4 п.п. брони",6,(p,r)=>p.armor=Math.min(.55,p.armor+.04*r)],["crit","ТОЧНЫЙ КАСТ","+5 п.п. крит. шанса",6,(p,r)=>p.crit=Math.min(.65,p.crit+.05*r)],["range","ДАЛЬНИЙ ВЗОР","+6 дальности",5,(p,r)=>p.range+=6*r]]}}},
  leinad:{hero:8,name:"Арахнид",symbol:"✣",branches:{
@@ -233,7 +252,7 @@ const heroes=[
 ["Берсерк",145,22,82,.43,"#d56b35"],
 ["Проклятый рыцарь",190,25,70,.63,"#588b72"],
 ["Ведьма",105,26,82,.50,"#9264bf"],
-["Заклинатель",105,26,79,.60,"#518fc2"],
+["Малькар",105,26,79,.60,"#e1b466"],
 ["Арахнид",140,19,92,.45,"#688d59"],
 ["Глашатай",145,23,76,.80,"#aa855c"]
 ];

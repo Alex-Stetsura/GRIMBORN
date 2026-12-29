@@ -112,10 +112,14 @@ relicLethalSave();
 }
 
 function dash(){
-if(state!=="play"||p.dash>0)return;
+if(state!=="play")return;
+if(hero===7&&Malkar.echo()){Malkar.recall();return;}
+if(p.dash>0)return;
+if(hero===7)Malkar.anchor();
+p.sealRush=time+1.5;
 p.dash=runDashCooldown();
-p.inv=.32;
-p.burst=.17;
+p.inv=.32+.035*(p.veilRank||0);
+p.burst=hero===7?.21:.17;
 window.ClassTraits?.dash(p,time,enemies);
 GameEvents.emit("player:dash",{hero});
 particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#83cce4",12);
@@ -173,3 +177,60 @@ p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt);
 
 
 }
+
+// Malkar occupies the original save slot 7. All temporary effects belong to p.
+const Malkar=(()=>{
+ const gold="#ffcf72",ice="#7cffed";
+ function fx(a,b,color,r=0,life=.35){
+  const list=p.sealFx??=[]; if(list.length>=60)list.shift();
+  list.push({x:a.x,y:a.y,tx:b.x,ty:b.y,color,r,time,life});
+ }
+ function echo(){return hero===7&&p.echo?.end>time?p.echo:null;}
+ function anchor(){p.echo={x:p.x,y:p.y,end:time+1.65};fx(p,p,ice,19);}
+ function recall(){
+  const o=echo();if(!o||p.burst>.01)return;
+  if(LocationGeometry.firstBlock(map,p.x,p.y,o.x-p.x,o.y-p.y,12)||LocationGeometry.blocked(map,o.x,o.y,12)){toast("ПУТЬ ЗАКРЫТ");return;}
+  const a={x:p.x,y:p.y};p.x=o.x;p.y=o.y;GuardianArena.constrain(p,a.x,a.y);boundEncounterArena();
+  if(dist(p,o)>.1||(morbiusFight&&dist(p,morbiusPoint)>morbiusArenaRadius-28)){
+   p.x=a.x;p.y=a.y;toast("ЗА ГРАНИЦЕЙ АРЕНЫ");return;
+  }
+  p.echo=null;p.burst=0;p.inv=Math.max(.2,p.inv);
+  for(const e of enemies.slice())if(!e.dead&&ultimateSegmentHit(a.x,a.y,o.x,o.y,e,14)&&!LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,0))hit(e,p.damage*1.65,"ashasArc");
+  fx(a,o,gold);fx(o,o,ice,25);particle(o.x,o.y,ice,12);soundtrack.playSfx("ashasArc");
+ }
+ function volley(damage){
+  const o=echo();if(!o)return;
+  const e=autoTarget(o,[],p.range,"projectile");if(!e)return;
+  fx(o,e,ice);hit(e,damage*.6,"ashasArc");
+ }
+ function host(u,def){
+  if(!u.shades)u.shades=Array.from({length:6},(_,i)=>{
+   const a=Math.PI*i/3;return LocationGeometry.free(map,p.x+64*Math.cos(a),p.y+64*Math.sin(a),6);
+  });
+  for(const o of u.shades){
+   const e=autoTarget(o,[],def.radius,true);if(!e)continue;
+   fx(o,e,u.serial%2?gold:ice);ultimateDamage(e,u.damage*.24,"ashasArc",u.owner);
+  }
+  ultimateCue(u,"pulse");u.serial++;u.next+=def.interval;
+ }
+ function draw(){
+  const o=echo(),shades=p.ultimateState?.shades;
+  if(!o&&!shades&&!p.sealFx?.length)return;
+  c.save();
+  function line(a,b,col,w){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(X(a.x),Y(a.y)-8);c.lineTo(X(b.x),Y(b.y)-8);c.stroke();}
+  function shade(a){
+   c.globalAlpha=.68;c.drawImage(GraphicsPacks.heroSprite(7,0,Math.floor(time*6)%6,1),X(a.x)-18,Y(a.y)-34,36,36);
+   weaponEllipse(X(a.x),Y(a.y),14,6,ice,1.3);
+  }
+  if(o){shade(o);line(o,p,gold,1);c.globalAlpha=.94;weaponEllipse(X(o.x),Y(o.y),16,8,gold,1);}
+  if(shades)for(const a of shades)shade(a);
+  if(p.sealFx)p.sealFx=p.sealFx.filter(a=>{
+   const t=(time-a.time)/a.life;if(t>=1)return false;
+   c.globalAlpha=1-t;
+   if(a.r)weaponEllipse(X(a.x),Y(a.y),a.r*(.35+.65*t),a.r*(.35+.65*t)*.72,a.color,2);
+   else {const b={x:a.tx,y:a.ty};line(a,b,a.color,4*(1-t));line(a,b,"#fff9d9",1);}
+   return true;
+  });c.restore();
+ }
+ return {anchor,recall,echo,volley,host,fx,draw};
+})();

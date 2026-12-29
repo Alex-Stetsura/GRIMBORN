@@ -1245,7 +1245,39 @@ function friendHeroModel(r,poly,l,kind,dir,frame,stage){
   if(kind===9&&release){const hx=side?cx+12:cx,hy=16;for(let j=0;j<3;j++){const z=3+j*3;L(hx+(side?z:-z),hy-2-j,hx+(side?z+2:z),hy+2+j,"#8fbac9",1);}}
  }
 }
+const malkarFrames=new Map();
+function malkarSprite(dir=0,frame=0,stage=-1){
+ const key=[dir,frame,stage].join("/");
+ if(malkarFrames.has(key))return malkarFrames.get(key);
+ const cv=document.createElement("canvas");cv.width=cv.height=80;
+ const g=cv.getContext("2d"),back=dir===2,side=dir===1||dir===3;
+ if(dir===3){g.translate(80,0);g.scale(-1,1);}
+ const step=Math.sin(frame*Math.PI/3),bob=Math.abs(step)*2;
+ const gold="#e9b55d",sun="#fff0a8",dark="#100e18",cyan="#74fff1";
+ function shape(col,...v){g.fillStyle=col;g.beginPath();g.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.closePath();g.fill();}
+ for(const s of [-1,1]){const x=40+s*(side?step*10:8),y=76+s*step*3;g.fillStyle=dark;g.fillRect(x-5,y-14,11,14);g.fillStyle="#82603a";g.fillRect(x-4,y-8,9,2);}
+ g.translate(0,bob);
+ for(let j=0;j<3;j++){g.beginPath();g.arc(40,26,22,j*2.094+.19+step*.1,j*2.094+1.72+step*.1);g.strokeStyle=gold;g.lineWidth=3;g.stroke();}
+ shape(dark,39,19,59,32,68,67,55,61,58,72,37,67,24,71,26,59,10,67,22,32);
+ for(let j=-2;j<=2;j++){const x=40+j*7;shape(j%2?"#352d40":"#1c2030",40,29,x+5,49,x+4+j*4+step*3,67-Math.abs(j)*2,x-4,56);}
+ shape(gold,32,31,43,47,38,61,47,47,48,31,42,40);
+ for(const s of [-1,1]){
+  const x=40+21*s,y=44+s*step*3-(stage>=0?[5,14,12,8,2][stage]||0:0);
+  shape("#161724",40,25,x,29,x+s*6,y+5,x-6*s,y+4);
+  for(let i=0;i<3;i++)shape(i===1?"#393949":"#53505a",40+9*s,25+i*3,x+s*6,33+i*4,x,32+i*4);
+  shape(s<0?gold:"#15343c",x-5,y,x+5,y-3,x+4,y+7,x,y+9,x-5,y+5);
+  g.fillStyle=s<0?sun:cyan;g.fillRect(x-3,y,6,3);
+  if(stage>=0){g.beginPath();g.arc(x,y-5,5,0,7);g.strokeStyle=g.fillStyle;g.lineWidth=2;g.stroke();}
+ }
+ shape("#080b14",40,5,54,17,58,31,41,38,22,29,27,15);
+ shape("#353342",40,7,51,16,40,13,25,26,30,15);
+ if(!back){g.translate(side?6:0,0);shape("#966029",40,12,51,19,48,30,40,37,30,30,29,19);shape(gold,39,13,41,34,32,28,30,19);shape(sun,40,13,51,19,47,19);shape(dark,35,13,43,22,41,24,46,32,39,23,41,22);g.fillStyle=cyan;g.fillRect(31,21,7,3);g.fillRect(43,21,7,3);}
+ else shape(gold,40,15,45,23,40,31,35,23);
+ malkarFrames.set(key,cv);return cv;
+}
+
 function directionalHero(kind,dir,frame,stage){
+ if(kind===7)return malkarSprite(dir,frame,stage);
  if(window.HeroArtV2){const model=window.HeroArtV2.sprite(kind,dir,frame,stage);if(model)return model;}
  return artAsset("hero:"+kind+":"+dir+":"+frame+":"+stage,48,({r:pr,poly:pp,l:pl})=>{
   const t=heroThemes[kind],side=dir===1||dir===3,back=dir===2,step=steps[frame],other=steps[(frame+3)%6],bob=frame===2||frame===5?1:0,strike=stage===1||stage===2;
@@ -1736,7 +1768,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
  if(!active&&(d.end<0||after>.14))return false;
  const age=Math.max(0,anim-d.born),f=Math.floor(age*36)%6,dir=d.direction;
  const recovery=active?0:Math.min(1,after/.14);
- c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=false;
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=[0,1,2,3,7,8,9].includes(d.kind)&&artDensity>1;
  const color=dashPalette[d.kind]||dashPalette[0];
  if(d.kind===3){
   // The hero really becomes a large bat for every frame of actual burst;
@@ -1818,7 +1850,7 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
- if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=false;
+ if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&[0,1,2,3,7,8,9].includes(hero)&&artDensity>1;
  const displayed=type===-1?(hero===8?41:36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
  c.restore();}
