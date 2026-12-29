@@ -22,6 +22,7 @@ function sideQuestNearby(){
 function sideQuestInteraction(){
  if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return GuardianEcho.interact();
  if(Expedition.active())return Expedition.offer();
+ if(map===0&&typeof ForestWatch!=="undefined"&&ForestWatch.prompt())return ForestWatch.interact();
  if(map===7&&typeof AbyssSeal!=="undefined"&&AbyssSeal.prompt())return AbyssSeal.interact();
  if(map===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.prompt())return NecropolisEpitaphs.interact();
  if(map===3&&typeof SwampCrossing!=="undefined"&&SwampCrossing.prompt())return SwampCrossing.interact();
@@ -75,7 +76,7 @@ function sideQuestFinish(success){
 }
 function sideQuestUpdate(dt){
  if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()){const btn=$("sideQuestInteract"),prompt=GuardianEcho.prompt();btn.classList.toggle("hidden",!prompt);if(prompt)btn.textContent=prompt;return;}
- const btn=$("sideQuestInteract"),routePrompt=map===7&&typeof AbyssSeal!=="undefined"?AbyssSeal.prompt():map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
+ const btn=$("sideQuestInteract"),routePrompt=map===0&&typeof ForestWatch!=="undefined"?ForestWatch.prompt():map===7&&typeof AbyssSeal!=="undefined"?AbyssSeal.prompt():map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
  if(routePrompt)btn.textContent=routePrompt;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));

@@ -10,7 +10,7 @@ for(let m=0;m<8;m++){
  assert(run("q.safe.length>q.risk.length&&q.safe.at(-1).x===q.risk.at(-1).x&&q.safe.at(-1).y===q.risk.at(-1).y"));
  run("visit(q.fork)");assert.equal(run("q.phase"),"choice");
  run("visit(q.risk[0])");assert(run("q.phase==='active'&&q.selected==='risk'&&q.targets.length===3&&q.targets.every(e=>enemies.includes(e))"));
- run("visit(q.risk[1]);visit(q.risk[2])");assert(!run("q.rewarded"));
+ run("for(const a of q.risk.slice(1))visit(a)");assert(!run("q.rewarded"));
  run("p.crit=0;for(const e of q.targets)hit(e,1e9,'normal');update(.04);render()");assert(run("q.phase==='done'&&q.rewarded&&Math.abs(gold-Economy.amount(28))<.2"));
  run("visit(q.fork);visit(q.risk[0]);update(.04)");assert(run("Math.abs(gold-Economy.amount(28))<.2"));
  run(init+"visit(q.fork);var walk=a=>{for(let i=0;i<1200&&Math.hypot(a.x-p.x,a.y-p.y)>7;i++){const dx=a.x-p.x,dy=a.y-p.y,d=Math.hypot(dx,dy);mx=dx/d;my=dy/d;update(.035);if(i%6===0)render();}release()};for(const a of q.safe)walk(a)");assert(run("q.phase==='done'&&q.targets.length===0&&gold>=Economy.amount(6)&&gold-Economy.amount(6)<3"));
