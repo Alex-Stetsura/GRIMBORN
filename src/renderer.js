@@ -873,11 +873,7 @@ function drawWeaponProjectile(b){
  const x=X(b.x),y=Y(b.y)-12;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
  if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
- if(kind==="spiderSpit"){
-  c.save();c.translate(x,y);c.rotate(Math.atan2(b.vy*.72,b.vx));
-  c.fillStyle="#659742";c.beginPath();c.moveTo(-12,0);c.lineTo(1,-3);c.lineTo(1,3);c.fill();
-  c.fillStyle="#c9fc65";c.beginPath();c.arc(0,0,3.4,0,Math.PI*2);c.fill();c.fillStyle="#faffcb";c.fillRect(0,-2,2,2);c.restore();return;
- }
+ if(kind==="spiderSpit"){ArsenalFX.spit(b,x,y);return;}
  if(kind==="leinadWeb"){
   // A real projectile trails a thin filament from its exact immutable
   // spinneret origin, while a compact moving knot makes the hit readable.
@@ -1222,7 +1218,7 @@ AnimationState.drawEnemyAttacks?.();
 drawCaveHealEffects();
 drawRunWeaponZones();
 for(const pool of poisonPools)drawPoisonPool(pool);
-for(const b of shots)drawWeaponProjectile(b);
+for(const b of shots)if(b.kind!=="spiderSpit")drawWeaponProjectile(b);
 for(const b of enemyShots){
  const x=X(b.x),y=Y(b.y)-10;
  if(!weaponVisible(x,y))continue;
@@ -1276,7 +1272,7 @@ VisualPolish.spark(f,x,y);
 }
 
 c.globalAlpha=1;
-WeaponVisuals.draw();HeroBuilds.draw();ElementReactions.draw();
+WeaponVisuals.draw();ArsenalFX.draw();for(const b of shots)if(b.kind==="spiderSpit")drawWeaponProjectile(b);HeroBuilds.draw();ElementReactions.draw();
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.

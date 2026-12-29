@@ -531,6 +531,11 @@ const soundtrack = (() => {
   const kind=payload.kind||({0:"melee",1:"magic",2:"arrow",3:"bat",7:"ashasArc",8:"leinadClaw",9:"chapaEcho"}[payload.hero]||"magic");
   const now=beginCue("cast:"+kind,.085,true);if(now===null)return;
   const evolved=!!payload.evolution;
+  if(kind==="spiderSpit"){hiss(now,.13,1790,.12,"bandpass",true);sweep(now,660,134,"triangle",.09,.15,1840,true);return;}
+  if(kind==="tollBell"){for(const f of [293,586,791])sweep(now,f,f*.98,"sine",.086,.81,2900,true);return;}
+  if(kind==="glassBow"){sweep(now,970,260,"triangle",.13,.14,2200,true);hiss(now,.17,4200,.10,"highpass",true);return;}
+  if(kind==="bloodQuill"){hiss(now,.15,2350,.12,"bandpass",true);sweep(now+.08,391,80,"triangle",.10,.18,1100,true);return;}
+  if(kind==="starCompass"){for(let j=0;j<3;j++)sweep(now+.04*j,420+j*175,920+j*175,"sine",.075,.16,2800,true);return;}
   if(kind==="chapaEcho"||kind==="chapaRoar"){echoShout(now,kind==="chapaRoar");return;}
   signature(now,cast[kind]||cast.magic,evolved?1.12:1,kind==="melee"&&payload.hero===4?1.3:kind==="melee"&&payload.hero===5?.72:kind==="hex"?.82:1,true);
   if(kind==="raven"){foley(now+.030,"cloth",.14,.14,1400,.42,true);foley(now+.13,"growl",.10,.14,1300,.75,true);}

@@ -1807,6 +1807,14 @@ function drawActor(x,y,type,color,scale=1,e){
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage);
   if(moving){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
+  if(hero===8){
+   const spit=ArsenalFX.pose();
+   if(spit){
+    sprite=directionalHero(8,spit.dir,frame,spit.stage);
+    x+=spit.dx*spit.lean*3;bob+=spit.dy*spit.lean*2;
+    sx*=1+.04*spit.lean;sy*=1-.045*spit.lean;
+   }
+  }
   if(hero===1)glow(x+AnimationState.dx*10,y-23,18,"#aa65ff");
   if(hero===3)glow(x+AnimationState.dx*9,y-22,22,"#b64c72");
   if(hero===4&&p.hp<p.max*.5)glow(x,y-18,20,"#b74938");

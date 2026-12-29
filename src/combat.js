@@ -151,6 +151,7 @@ function advanceEnemyArrow(b,dt){
   b.x=x+dx*hitT;b.y=y+dy*hitT;takeDamage(b.damage,b);particle(b.x,b.y,"#e98b55",6);b.life=0;return;
  }
  b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
+ if(b.kind==="spiderSpit"&&(wall||b.life<=0))ArsenalFX.impact(b.kind,b);
  if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
 }
 function updateEnemyShots(dt){
@@ -197,12 +198,13 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  targets.sort((a,b)=>a.t-b.t);
  for(const {e,t} of targets){
   if(e.dead||ghostPhased(e))continue;
-  b.x=x+dx*t;b.y=y+dy*t;hit(e,b.damage,b.kind,b);
+  b.x=x+dx*t;b.y=y+dy*t;if(b.kind==="spiderSpit")ArsenalFX.impact(b.kind,b);hit(e,b.damage,b.kind,b);
   particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":b.kind==="fire"?"#ff8b41":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":"#96caff");
   weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);if(b.kind==="fire")fireSplash(b,e);if(b.kind==="ice"||b.kind==="poison")icePoisonImpact(b,e);b.hitTargets.push(e);b.pierce--;
   if(b.pierce<=0){b.life=0;return;}
  }
  b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
+ if(b.kind==="spiderSpit"&&(wall||b.life<=0))ArsenalFX.impact(b.kind,b);
  if(wall){particle(b.x,b.y,"#a99a85",3);b.life=0;}
 }
 function updatePlayerShots(dt){
