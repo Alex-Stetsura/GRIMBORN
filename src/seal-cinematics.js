@@ -91,6 +91,16 @@ const GuardianCinematic=(()=>{
  }
  function captureGuardian(e){
   if(!e)return null;
+  // When the boss was actually rendered, capture that exact source pose
+  // offscreen. Do not redraw a clone into the live game canvas.
+  const visual=typeof BossArtV2!=="undefined"?BossArtV2.deathSnapshot?.(e):null;
+  const exact=visual?BossArtV2.spriteForSnapshot?.(visual):null;
+  if(exact){
+   const out=document.createElement("canvas");out.width=out.height=144;const g=out.getContext("2d"),size=visual.size;
+   const top=(e.guardianId==="cathedral"||e.guardianId==="abyss"?132:125)-size*106/BossArtV2.SIZE-visual.bob;
+   g.imageSmoothingEnabled=false;g.drawImage(exact,Math.round(72-size*.5),Math.max(0,Math.min(144-size,Math.round(top))),size,size);
+   return out;
+  }
   const late=typeof NightVisuals!=="undefined"&&NightVisuals.guardianTypes[e.guardianId];
   // Final guardians use their exact live raster in the collapse.
   if(late&&e.guardianId!=="swamp"&&e.guardianId!=="fortress"&&e.guardianId!=="cathedral"&&e.guardianId!=="necropolis"&&e.guardianId!=="abyss")return NightVisuals.sprite(late,0,0,0,e.phase||3);

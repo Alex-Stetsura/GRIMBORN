@@ -3,7 +3,7 @@
 // pose into a bounded LRU; the live scene draws one image + one ground shadow.
 const BossArtV2=(()=>{
  "use strict";
- const SIZE=112,CAP=220,cache=new Map(),poses=new WeakMap(),INK="#17151d";
+ const SIZE=112,CAP=220,cache=new Map(),poses=new WeakMap(),renderedPoses=new WeakMap(),INK="#17151d";
  // name, morphology, cloth/skin, steel/bone, edge/light, emission, weapon, heraldry
  const specs={
   0:["Костяной маршал","bone","#4c4040","#a69a7f","#e4d7b6","#edb86a","halberd","bonecrown"],
@@ -264,10 +264,23 @@ const BossArtV2=(()=>{
    recurringMarksmanGargoyleDecoded.set(index,img);while(recurringMarksmanGargoyleDecoded.size>48)recurringMarksmanGargoyleDecoded.delete(recurringMarksmanGargoyleDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
  }
+
+ // Original Silent Monk & Sarcophagus Guard: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMonkGuardRaster
+ const recurringMonkGuardDecoded=new Map();
+ function rasterRecurringMonkGuard(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="29"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMonkGuardDecoded.get(index);
+  if(!img){const [p,r]=recurringMonkGuardRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMonkGuardDecoded.set(index,img);while(recurringMonkGuardDecoded.size>48)recurringMonkGuardDecoded.delete(recurringMonkGuardDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
   key=String(key);if(!specs[key])return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+  if((key==="29"||key==="33")&&rasterRecurringMonkGuard(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="26"||key==="30")&&rasterRecurringMarksmanGargoyle(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="21"||key==="25")&&rasterRecurringDrownedLegionary(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="11"||key==="22")&&rasterRecurringGhoulTrapper(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
@@ -537,18 +550,70 @@ const BossArtV2=(()=>{
  function sizeFor(e){const key=pickKey(e),phase=e.phase||1;return e.finalGuardian?key==="forest"?125:key==="abyss"||key==="cathedral"?137:116:e.morbiusBoss?phase===3?110:92:e.type===12?75:e.trialJudge?107:e.miniBoss?92:e.type>=21?106:96;}
  function labelHeight(e){return pickKey(e)?Math.ceil(sizeFor(e)*106/SIZE)+8:0;}
  function draw(e,x,y){
-  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),v=sprite(key,phase,q.dir,globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.action,!!e.armDetached);
+  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,v=sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
   c.globalAlpha=e.hit>0?a*.77:a;const bob=q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24;c.imageSmoothingEnabled=false;c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
+  // Record only actual drawn visuals, separate from public pose() lookups.
+  const submerged=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.submerged(e);
+  renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged});
   return true;
+ }
+ // The record is scalar-only; no canvas or entity retained by the corpse.
+ function deathSnapshot(e){const q=renderedPoses.get(e);return q?{...q}:null;}
+ function spriteForSnapshot(q){return q&&specs[q.key]?sprite(q.key,q.phase,q.dir,q.frame,q.action,q.armDetached):null;}
+ // Convex opaque hull is cached with each actual raster, so a toppled
+ // grounded boss never sinks or hangs above its visible contact plane.
+ const deathHulls=new WeakMap();
+ function opaqueHull(cv){
+  let b=deathHulls.get(cv);if(b)return b;
+  const g=cv.getContext("2d"),im=g.getImageData?.(0,0,SIZE,SIZE),d=im?.data;let edge=[],y1=0;
+  if(d?.length===SIZE*SIZE*4)for(let y=0;y<SIZE;y++){let l=SIZE,r=0;for(let x=0;x<SIZE;x++)if(d[(y*SIZE+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x+1);}if(r>l){y1=Math.max(y1,y+1);edge.push([l,y],[l,y+1],[r,y],[r,y+1]);}}
+  if(!edge.length){edge=[[0,0],[0,SIZE],[SIZE,0],[SIZE,SIZE]];y1=SIZE;}
+  edge.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const half=points=>{const out=[];for(const p of points){while(out.length>=2&&cross(out[out.length-2],out[out.length-1],p)<=0)out.pop();out.push(p);}return out;};
+  b={bottom:y1,points:half(edge).slice(0,-1).concat(half(edge.slice().reverse()).slice(0,-1))};deathHulls.set(cv,b);return b;
+ }
+ function smoothDeath(a,b,t){const v=Math.max(0,Math.min(1,(t-a)/(b-a)));return v*v*(3-2*v);}
+ function anchoredBody(v,size,base,dx,angle,sx,sy,opacity,lift=0){
+  if(opacity<=0)return;const b=opaqueHull(v),scale=size/SIZE,px=SIZE/2,py=b.bottom,sin=Math.sin(angle),cos=Math.cos(angle);
+  let ymax=-Infinity;for(const [x,y] of b.points)ymax=Math.max(ymax,(x-px)*scale*sx*sin+(y-py)*scale*sy*cos);
+  c.save();c.globalAlpha*=opacity;c.translate(dx,base-ymax-lift);c.rotate(angle);c.scale(sx,sy);c.drawImage(v,-size/2,-py*scale,size,size);c.restore();
  }
  function death(s,t,x,y){
   const key=pickKey(s);if(!key)return false;
-  const kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=s.finalGuardian?112:87;
-  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);
-  if(t<.86){c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.imageSmoothingEnabled=false;c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
+  const q=s.bossVisual,actual=spriteForSnapshot(q),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind),v=actual||sprite(key,s.phase||1,0,0,0,!!s.armDetached),size=actual?q.size:s.finalGuardian?112:87,bob=actual?q.bob:0,
+   dir=actual&&q.dir===3?-1:1,base=-size*106/SIZE-bob+opaqueHull(v).bottom*size/SIZE,
+   k=Math.max(0,Math.min(1,t)),fall=smoothDeath(.08,.70,k),fade=1-smoothDeath(.64,1,k);
+  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,(1-t)*3);c.imageSmoothingEnabled=false;
+  if(actual&&q.submerged){
+   // A submerged Patriarch dies in the same existing waterline clip; its
+   // remaining head/shoulders sink beneath it instead of popping to shore.
+   c.save();c.beginPath();c.rect(-74,-57,148,59);c.clip();const offset=57+fall*16;
+   c.globalAlpha*=fade;c.drawImage(v,Math.round(x-size*.5)-x,Math.round(y+offset-size*106/SIZE-bob)-y,size,size);c.restore();
+  }else if(actual&&k===0){
+   c.drawImage(v,Math.round(x-size*.5)-x,Math.round(y-size*106/SIZE-bob)-y,size,size);
+  }else if(!actual){
+   // Never-rendered boss uses the prior idle fallback and its old timing.
+   if(t<.86){c.save();c.translate((air?3:12)*t,air?-22*t:6*t);c.rotate(air?t*.19:t*1.14);c.scale(1+Math.min(.2,t*.2),Math.max(.09,1-t*(air?.48:.93)));c.drawImage(v,-size/2,-size*106/SIZE,size,size);c.restore();}
+  }else if(k<1){
+   if(kind==="hand"){ // Detached hand curls inward without enlarging or re-growing an arm.
+    anchoredBody(v,size,base,dir*fall*4,dir*fall*.27,1-.28*fall,1-.62*fall,fade);
+   }else if(kind==="eye"){ // Throne/eye closes inward, rather than a humanoid topple.
+    const tuck=smoothDeath(.1,.75,k);anchoredBody(v,size,base,0,0,1-.56*tuck,1-.48*tuck,fade,10*tuck);
+   }else if(kind==="vampire"||kind==="demon"){ // Living wings drop before dissolving, not rising away like mist.
+    anchoredBody(v,size,base,dir*fall*9,dir*fall*.84,1-.19*fall,1-.35*fall,fade,-bob*fall);
+   }else if(air){ // Spirits ascend and thin out; bishops never spin through the floor.
+    anchoredBody(v,size,base,dir*fall*3,Math.sin(k*3.1)*.10,1-.58*fall,1+.12*fall,fade,fall*size*.24);
+   }else if(kind==="tree"){ // Rooted tree buckles and settles at its trunk.
+    anchoredBody(v,size,base,dir*fall*5,dir*fall*.46,1+.05*fall,1-.53*fall,fade);
+   }else if(kind==="slime"||kind==="toad"){ // Soft material spreads before contracting.
+    const shrink=smoothDeath(.45,.88,k);anchoredBody(v,size,base,0,0,1+.19*fall-.50*shrink,1-.65*fall,fade);
+   }else if(kind==="scarab"){anchoredBody(v,size,base,dir*fall*6,dir*Math.PI*fall,1-.35*fall,1-.25*fall,fade);
+   }else{ // Heavy body loses support and falls, remaining ground-anchored.
+    anchoredBody(v,size,base,dir*fall*12,dir*fall*1.4,1-.10*fall,1-.17*fall,fade);}
+  }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,pose,pickKey,labelHeight,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE});
 })();

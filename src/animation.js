@@ -478,7 +478,8 @@ function recordEnemyDeath(enemy){
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
  const mobVisual=typeof MobArtV2!=="undefined"&&typeof MobArtV2.deathSnapshot==="function"?MobArtV2.deathSnapshot(enemy):null;
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,...(mobVisual?{mobVisual}:{})},DEATH_CAP);
+ const bossVisual=typeof BossArtV2!=="undefined"&&typeof BossArtV2.deathSnapshot==="function"?BossArtV2.deathSnapshot(enemy):null;
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,trialJudge:!!enemy.trialJudge,morbiusBoss:!!enemy.morbiusBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,...(mobVisual?{mobVisual}:{}),...(bossVisual?{bossVisual}:{})},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;

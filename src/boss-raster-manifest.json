@@ -192,6 +192,18 @@
           "bytes": 1400585
         }
       ]
+    },
+    {
+      "name": "recurringMonkGuardRaster",
+      "frames": 192,
+      "sha256": "e7460a5189fa30f2d9964802ff83f5add5fd92f00832732c6d05bc42c831665d",
+      "files": [
+        {
+          "path": "boss-raster/recurringMonkGuardRaster-000.js",
+          "sha256": "7d2924ca53011f2b57e978f8a71aff01f9fed89cbbc152322743a29664614aac",
+          "bytes": 1642634
+        }
+      ]
     }
   ]
 }
