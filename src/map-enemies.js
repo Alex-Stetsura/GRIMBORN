@@ -15,13 +15,17 @@ function moveTroll(e,dt,n,vx,vy){
  if(e.big){localMove(e,dt,n,vx,vy);return;}
  e.slamCD=Math.max(0,(e.slamCD??2.3)-dt);
  if(e.slamWarn>0){
+  if(OrdinaryAim.tracking(e.slamWarn)){
+   if(!OrdinaryAim.reachable(e,p,85)){e.slamWarn=0;e.attackAnim=0;e.slamCD=OrdinaryAim.retry;return;}
+   e.slamX=p.x;e.slamY=p.y;
+  }
   e.slamWarn=Math.max(0,e.slamWarn-dt);
   if(e.slamWarn===0){e.slamCD=3.6;e.attackAnim=.4;e.attackKind="troll-slam";e.attackTX=e.slamX;e.attackTY=e.slamY;
    GameEvents.emit("enemy:attack",e);
    if(Math.hypot(p.x-e.slamX,p.y-e.slamY)<34&&!LocationGeometry.firstBlock(map,e.slamX,e.slamY,p.x-e.slamX,p.y-e.slamY,0))takeDamage(e.damage*1.35,e);}
   return;
  }
- if(e.slamCD<=0&&n<85){e.slamX=p.x;e.slamY=p.y;e.slamWarn=e.slamWarnMax=.9;e.attackAnim=.9;return;}
+ if(e.slamCD<=0&&n<85&&OrdinaryAim.reachable(e,p,85)){e.slamX=p.x;e.slamY=p.y;e.slamWarn=e.slamWarnMax=.9;e.attackAnim=.9;return;}
  localMove(e,dt,n,vx,vy);
 }
 function trackAcidTrail(e,dt){

@@ -60,8 +60,8 @@ function caveRaySegments(x,y,angle,length=240,width=8,collisionRadius=0){
  }
  return out;
 }
-function caveWarn(e,d,target){
- e.caveKind=d.kind;e.caveWarn=e.caveWarnMax=d.warn;e.caveOX=e.x;e.caveOY=e.y;
+function caveAim(e,d,target){
+ e.caveOX=e.x;e.caveOY=e.y;e.caveAimX=target.x;e.caveAimY=target.y;
  e.caveTX=target.x;e.caveTY=target.y;e.caveAngle=Math.atan2(target.y-e.y,target.x-e.x);
  e.caveRadius=d.kind==="web"?30:d.kind==="spore"?32:d.kind==="rock"?14:d.kind==="beam"?8:15;
  if(d.kind==="beam"||d.kind==="rock"){e.caveRays=d.kind==="rock"?caveRaySegments(e.x,e.y,e.caveAngle,128*2.55,14,10):caveRaySegments(e.x,e.y,e.caveAngle);const q=e.caveRays.at(-1);e.caveTX=q.tx;e.caveTY=q.ty;}
@@ -70,7 +70,16 @@ function caveWarn(e,d,target){
   e.caveTX=e.x+Math.cos(e.caveAngle)*len;e.caveTY=e.y+Math.sin(e.caveAngle)*len;
   if(d.kind==="hunt"){const hit=LocationGeometry.firstBlock(map,e.x,e.y,e.caveTX-e.x,e.caveTY-e.y,11);if(hit){const t=Math.max(0,hit.t-.002);e.caveTX=e.x+(e.caveTX-e.x)*t;e.caveTY=e.y+(e.caveTY-e.y)*t;}}
  }
- e.attackKind="cave-"+d.kind+"-warn";e.attackTX=e.caveTX;e.attackTY=e.caveTY;e.attackAnim=d.warn;GameEvents.emit("enemy:attack",e);
+ e.attackTX=e.caveTX;e.attackTY=e.caveTY;
+}
+function caveWarn(e,d,target){
+ e.caveKind=d.kind;e.caveWarn=e.caveWarnMax=d.warn;caveAim(e,d,target);
+ e.attackKind="cave-"+d.kind+"-warn";e.attackAnim=d.warn;GameEvents.emit("enemy:attack",e);
+}
+function caveAimReachable(e,d,target){
+ // Ray and ricochet species intentionally use physical wall geometry;
+ // flying dive already crosses terrain. Ground area spells require sight.
+ return OrdinaryAim.reachable(e,target,d.range,!["rock","beam","dive","hunt"].includes(d.kind));
 }
 function caveAddHazard(q){if(CaveHazards.length>=28)CaveHazards.shift();CaveHazards.push(q);}
 function caveCast(e,d){
@@ -98,10 +107,17 @@ function moveCaveEnemy(e,dt,n,vx,vy){
  const d=CaveEnemyRules[e.type];if(!d||e.big||map!==1){localMove(e,dt,n,vx,vy);return;}
  e.caveKind=d.kind;
  if(e.caveDash>0){caveDashStep(e,dt,d);return;}
- if(e.caveWarn>0){e.caveWarn=Math.max(0,e.caveWarn-dt);if(e.caveWarn===0)caveCast(e,d);return;}
+ if(e.caveWarn>0){
+  // The blind hunter keeps its genuine audio-locked hunting behavior.
+  if(d.kind!=="hunt"&&OrdinaryAim.tracking(e.caveWarn)){
+   if(!caveAimReachable(e,d,p)){e.caveWarn=0;e.attackAnim=0;e.caveCD=OrdinaryAim.retry;return;}
+   if(e.caveAimX!==p.x||e.caveAimY!==p.y||e.caveOX!==e.x||e.caveOY!==e.y)caveAim(e,d,p);
+  }
+  e.caveWarn=Math.max(0,e.caveWarn-dt);if(e.caveWarn===0)caveCast(e,d);return;
+ }
  e.caveCD=Math.max(0,(e.caveCD??(1.7+(e.shootCD||1.5)))-dt);
  const noisy=d.kind!=="hunt"||caveMovementNoise()||time<caveNoiseUntil;
- if(e.caveCD<=0&&n<d.range&&n>22&&noisy&&enemies.reduce((count,m)=>count+(!m.dead&&m.type===e.type&&(m.caveWarn>0||m.caveDash>0)?1:0),0)<2){
+ if(e.caveCD<=0&&n<d.range&&n>22&&noisy&&caveAimReachable(e,d,p)&&enemies.reduce((count,m)=>count+(!m.dead&&m.type===e.type&&(m.caveWarn>0||m.caveDash>0)?1:0),0)<2){
   const target=d.kind==="hunt"&&!caveMovementNoise()?{x:caveNoiseX,y:caveNoiseY}:p;
   caveWarn(e,d,target);return;
  }

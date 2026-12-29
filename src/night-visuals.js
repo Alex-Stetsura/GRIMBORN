@@ -73,7 +73,7 @@ const NightVisuals=(()=>{
   const n=window.gameSettings?.particles===false?3:7;for(let i=0;i<n;i++){const a=i*2.399+type,rad=(5+i*2)*t,xx=Math.cos(a)*rad,yy=Math.sin(a)*rad*.5-(fly?25:armor?10:18)*Math.sin(t*Math.PI);c.fillStyle=i%3===0?hi:i%3===1?mid:base;const sz=armor?4:blob?3:2;c.fillRect(Math.round(xx),Math.round(yy-(1-t)*15),sz,sz);if(fly){c.fillRect(Math.round(xx)-2,Math.round(yy)-2,1,5);}}
   c.restore();return true;
  }
- function zone(q,col,alpha,active=false,swept=false){
+ function zone(q,col,alpha,active=false,swept=false,locked=false){
   c.save();c.translate(X(q.x),Y(q.y));c.scale(1,.72);c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2;c.beginPath();
   if(q.shape==="disc")c.arc(0,0,q.r,0,Math.PI*2);
   else if(q.shape==="strip"){c.rotate(q.a);
@@ -85,7 +85,7 @@ const NightVisuals=(()=>{
   }
   else if(q.shape==="sector"){c.arc(0,0,q.r,q.a-q.arc,q.a+q.arc);c.arc(0,0,Math.max(0,q.r-q.w),q.a+q.arc,q.a-q.arc,true);c.closePath();}
   else {c.restore();return;}
-  c.globalAlpha=alpha*(active?.36:.17);c.fill();c.globalAlpha=alpha*(active?.84:.68);if(!active)c.setLineDash([5,4]);c.stroke();c.restore();
+  c.globalAlpha=alpha*(active?.36:.17);c.fill();c.globalAlpha=alpha*(active?.84:.68);if(!active&&!locked)c.setLineDash([5,4]);c.stroke();c.restore();
  }
  // The center of every impact is the actual locked disc/strip/sector.
  // Biome-specific energy treatment; never expands the hazard outline.
@@ -107,7 +107,7 @@ const NightVisuals=(()=>{
   if(e.type<21||e.type>40||e.finalGuardian)return;
   const col=colors[e.type-21][2],swept=!!NightRules.defs[e.type]?.dash;
   if(e.nightDash>0){const q=e.nightZones?.[0];if(q){zone({...q,x:e.x,y:e.y,len:Math.hypot(e.nightTX-e.x,e.nightTY-e.y)},col,.9,true,swept);}}
-  if(e.nightWarn>0||e.nightActive>0&&!e.nightDash){for(const q of e.nightZones||[]){const active=e.nightActive>0,elapsed=e.nightElapsed||0;if(active&&elapsed>q.t+q.d)continue;const live=active&&elapsed>=q.t;zone(q,col,live?1:.75+.15*Math.sin(anim*12),live,swept&&e.nightWarn>0&&q===e.nightZones[0]);if(live){c.save();c.translate(X(0),Y(0));c.scale(1,.72);burst(q,e.type,col,Math.min(1,(elapsed-q.t)/(q.d||.2)));c.restore();}}}
+  if(e.nightWarn>0||e.nightActive>0&&!e.nightDash){for(const q of e.nightZones||[]){const active=e.nightActive>0,elapsed=e.nightElapsed||0;if(active&&elapsed>q.t+q.d)continue;const live=active&&elapsed>=q.t;zone(q,col,live?1:.75+.15*Math.sin(anim*12),live,swept&&e.nightWarn>0&&q===e.nightZones[0],!e.big&&e.nightWarn>0&&!OrdinaryAim.tracking(e.nightWarn));if(live){c.save();c.translate(X(0),Y(0));c.scale(1,.72);burst(q,e.type,col,Math.min(1,(elapsed-q.t)/(q.d||.2)));c.restore();}}}
   const ally=e.nightSupportTarget;if(ally&&!ally.dead&&(e.nightWarn>0||e.nightSupportFX>0)){
    c.save();c.strokeStyle=col;c.globalAlpha=e.nightSupportFX>0?.95:.65;c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(e.x),Y(e.y)-25);c.lineTo(X(ally.x),Y(ally.y)-12);c.stroke();c.setLineDash([]);c.beginPath();c.ellipse(X(ally.x),Y(ally.y),15+Math.sin(anim*7)*2,7,0,0,Math.PI*2);c.stroke();c.restore();
   }

@@ -1,5 +1,16 @@
 // GRIMBORN | enemy-config
 function ghostPhased(e){return !!e&&e.type===1&&!e.big&&(e.ghostPhase||0)>0;}
+// The moving aim is a preparation, not a homing active attack. Reserve
+// at least .435s for the final stationary warning even at 22Hz.
+const OrdinaryAim=Object.freeze({
+ lock:.48,
+ tracking:left=>left>.48,
+ reachable(e,target,range,cover=true){
+  const dx=target.x-e.x,dy=target.y-e.y;
+  return dx*dx+dy*dy<=range*range&&(!cover||!LocationGeometry.firstBlock(map,e.x,e.y,dx,dy,0));
+ },
+ retry:.45
+});
 const EnemyTypes = (()=>{
  const defs=new Map();
  const custom=[];
@@ -109,6 +120,15 @@ const EnemyTypes = (()=>{
   }
   e.shootCD-=dt;
   if(e.shootWarn>0){
+   // An ordinary archer follows the current visible target throughout
+   // draw/release. The arrow remains a physical, non-homing projectile.
+   if(!e.big){
+    const dx=p.x-e.x,dy=p.y-e.y;
+    if(dx*dx+dy*dy>=440*440||LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1)){
+     e.shootWarn=0;e.shootCD=OrdinaryAim.retry;return;
+    }
+    e.shotTX=p.x;e.shotTY=p.y;
+   }
    e.shootWarn-=dt;
    if(e.shootWarn<=0){
     const dx=(e.shotTX??p.x)-e.x,dy=(e.shotTY??p.y)-e.y,len=Math.hypot(dx,dy)||1;
