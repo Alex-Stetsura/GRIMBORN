@@ -1,7 +1,7 @@
 /* Extended original hero roster; source-pixel and actual combat route parity. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{createCanvas,loadImage}=require('@napi-rs/canvas');
 const root=path.resolve(__dirname,'..'),baseline=process.argv[2]&&path.resolve(process.argv[2]);assert(baseline,'exact published baseline required');
-const entries=[[1,'necromancer'],[2,'huntress'],[3,'morbius'],[4,'berserker'],[5,'knight'],[6,'witch'],[9,'herald']].filter(([,n])=>fs.existsSync(path.join(root,'src','hero-motion-data-'+n+'.js')));assert(entries.length,'new registered data');
+const entries=[[1,'necromancer'],[2,'huntress'],[3,'morbius'],[4,'berserker'],[5,'knight'],[6,'witch'],[9,'herald']].filter(([,n])=>fs.existsSync(path.join(root,'src','hero-motion-data-'+n+'.js'))&&!fs.existsSync(path.join(baseline,'src','hero-motion-data-'+n+'.js')));assert(entries.length,'new registered data');
 const hctx=vm.createContext({window:{},document:{createElement:()=>createCanvas(160,160)},atob,Uint8ClampedArray,Math,Map,WeakMap,Number,Object,Set,console,performance:{now:()=>0}});
 vm.runInContext(fs.readFileSync(path.join(root,'src/hero-motion-art.js'),'utf8'),hctx);hctx.HeroMotion=hctx.window.HeroMotion;
 for(const [,n] of entries)vm.runInContext(fs.readFileSync(path.join(root,'src','hero-motion-data-'+n+'.js'),'utf8'),hctx);

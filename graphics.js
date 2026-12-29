@@ -1774,7 +1774,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
   // the normal sprite returns only once burst ends, via a red-black dissolve.
   const a=active?1:1-recovery,size=active?59:59-18*recovery;
   c.save();c.globalAlpha=a;c.translate(0,-21-Math.sin(age*40)*2.5);
-  c.rotate(d.dx*.24);c.drawImage(morbiusBatSprite(f,true),-size/2,-size/2,size,size);c.restore();
+  c.rotate(d.dx*.24);c.drawImage(window.HeroMotion?.dashBat(f)||morbiusBatSprite(f,true),-size/2,-size/2,size,size);c.restore();
   if(!active){c.globalAlpha=recovery;c.drawImage(sprite,-18,-33,36,36);}
   if(window.gameSettings?.particles!==false){
    c.globalAlpha=(active?.7:1-recovery)*.8;c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-9,10+12*recovery,5+7*recovery,0,0,Math.PI*2);c.stroke();
