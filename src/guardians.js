@@ -47,6 +47,26 @@ function maybeDetachGuardianArm(e){
  const arm={...pos,type:12,big:true,miniBoss:true,bossKind:"detachedArm",bossTitle:"ОТОРВАННАЯ РУКА",wave:10,phase:1,hp,max:hp,speed:65,damage:12*diff[level][2],dead:false,hit:0,bladeCD:0,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:profile.color,guardianProfile:profile,guardianAttackSerial:0};
  guardianRun.arm=arm;GuardianArena.constrain(arm,e.x,e.y,24,enemyFlies(arm));enemies.push(arm);GameEvents.emit("boss:spawn",arm);GameEvents.emit("guardian:armDetached",{guardian:e,arm});toast("☠ РУКА СТАРОСТЫ ОТОРВАЛАСЬ · МИНИ-БОСС");return arm;
 }
+function cathedralResonance(e,serial,duration){
+ if(map!==5||!e.finalGuardian||e.guardianId!=="cathedral"||serial%2!==1||!GuardianArena.active())return null;
+ const ar=GuardianArena.snapshot(),ox=e.x,oy=e.y,angle=Math.atan2(p.y-oy,p.x-ox),radii=[44,104,164,224],gap=.58;
+ const phase=e.phase,reverse=phase===3&&Math.floor(serial/2)%2===1;
+ const offset=phase===1?.4:phase===2?.62:.78,side=Math.floor(serial/2)%2===0?1:-1;
+ const free=(x,y)=>Math.hypot(x-ar.x,y-ar.y)<=ar.radius-13&&!LocationGeometry.blocked(map,x,y,12);
+ const segment=(a,b)=>free(a.x,a.y)&&free(b.x,b.y)&&!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,12);
+ let direction=null;
+ for(const turn of [offset*side,-offset*side,side*1.1,-side*1.1,0,Math.PI*.5,-Math.PI*.5]){
+  const a=angle+turn,pt=r=>({x:ox+Math.cos(a)*r,y:oy+Math.sin(a)*r}),dist0=Math.hypot(p.x-ox,p.y-oy),entry=pt(clamp(dist0,66,210));
+  if(!segment(pt(66),pt(224))||!segment(p,entry))continue;
+  const walk=Math.hypot(p.x-entry.x,p.y-entry.y),speed=Math.max(0,p.speed||0);
+  if(dist0<=224&&walk>(1.30-(phase-1)*.04)*speed+8)continue;
+  direction=a;break;
+ }
+ if(direction===null)return null;
+ const zones=[],beat=duration/3;
+ for(let i=0;i<3;i++){const j=reverse?2-i:i;zones.push({shape:"sector",x:ox,y:oy,r:radii[j+1],w:radii[j+1]-radii[j],a:direction+Math.PI,arc:Math.PI-gap,t:i*beat,d:i===2?duration-i*beat:beat});}
+ return {zones,ox,oy,direction,gap,inner:radii[0],outer:radii[3],reverse};
+}
 function beginGuardianWarning(e){
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
@@ -56,6 +76,10 @@ function beginGuardianWarning(e){
  const diving=swamp&&serial%2===0&&SwampPatriarch.begin(e,p);
  if(!diving){e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,serial);if(swamp&&e.phase===1)e.specialName=q.names[1];}
  e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));
+ if(e.guardianId==="cathedral"&&e.finalGuardian){
+  const resonance=cathedralResonance(e,serial,e.specialDuration);e.cathedralResonance=resonance;
+  if(resonance){e.specialKind="guardianCathedralResonance";e.specialName=resonance.reverse?"ОБРАТНОЕ ЭХО":"ЗВОН СВОДА";e.specialZones=resonance.zones;}
+ }
  if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind))e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
  e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
  e.warnMax=1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);

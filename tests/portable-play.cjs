@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),read=n=>fs.readFileSync(path.join(root,n),'utf8');
+const inlined=read('index.html').replace(/<script src="([^"]+)"><\/script>/g,(_,url)=>{const name=url.split('?')[0];return '<script data-module="'+name+'">\n'+read(name)+'\n</script>'});
+const portable=read('play.html'),payload=portable.match(/<script id="grimborn-payload" type="application\/octet-stream">([^<]+)<\/script>/)[1];
+assert.equal(zlib.gunzipSync(Buffer.from(payload,'base64')).toString('utf8'),inlined);
+const scope=vm.createContext({Uint8Array,Uint16Array,Uint32Array,Int32Array,ArrayBuffer,TextDecoder,TextEncoder});
+vm.runInContext(read('scripts/vendor/fflate-0.8.2.umd.js'),scope);
+assert.equal(scope.fflate.strFromU8(scope.fflate.gunzipSync(Uint8Array.from(Buffer.from(payload,'base64')))),inlined);
+assert(!/<script\s+src=/i.test(inlined));assert(Buffer.byteLength(portable)<12*1024*1024);
+console.log('PASS portable offline play decompresses byte-for-byte to index with all modules inlined, using exact bundled decoder; current file under connector limit.');

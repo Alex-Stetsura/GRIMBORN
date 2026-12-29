@@ -63,6 +63,16 @@ function bossSpecialShape(e,alpha,impact=false){
    if(inner)c.arc(q.x,q.y,inner,q.a+q.arc,q.a-q.arc,true);else c.lineTo(q.x,q.y);c.closePath();
   }
  }
+ const resonance=kind==="guardianCathedralResonance"?e.cathedralResonance:null;
+ if(resonance){
+  const {ox,oy,direction,gap,inner,outer,reverse}=resonance;
+  c.save();c.lineWidth=2;c.strokeStyle="#b9e8dc";c.globalAlpha=.72;c.setLineDash([6,6]);
+  for(const sign of [-1,1]){const a=direction+sign*gap;c.beginPath();c.moveTo(ox+Math.cos(a)*inner,oy+Math.sin(a)*inner);c.lineTo(ox+Math.cos(a)*outer,oy+Math.sin(a)*outer);c.stroke();}
+  c.setLineDash([]);c.globalAlpha=.92;c.strokeStyle="#e1fff2";c.lineWidth=2.2;
+  for(let i=0;i<3;i++){const r=inner+30+i*60,a=direction,x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r,b=a+(reverse?Math.PI:0);
+   c.beginPath();c.moveTo(x-Math.cos(b-.6)*8,y-Math.sin(b-.6)*8);c.lineTo(x,y);c.lineTo(x-Math.cos(b+.6)*8,y-Math.sin(b+.6)*8);c.stroke();}
+  c.restore();
+ }
  for(const q of zones){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
@@ -70,7 +80,8 @@ function bossSpecialShape(e,alpha,impact=false){
   shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
-  if(e.questBoss){drawSideQuestImpact(q,e,f);}
+  if(resonance){c.globalAlpha=.85*fade;c.strokeStyle="#f1deff";c.lineWidth=2.7;c.beginPath();const r=resonance.reverse?q.r-q.w*f:q.r-q.w+q.w*f;c.arc(q.x,q.y,r,q.a-q.arc,q.a+q.arc);c.stroke();}
+  else if(e.questBoss){drawSideQuestImpact(q,e,f);}
   else if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
   else if(typeof NightVisuals!=="undefined"&&NightVisuals.guardianBurst(q,e,col,f)){}
   else if(e.guardianProfile&&kind!=="guardianForest"){drawNewGuardianHazard(q,kind,col,f);}
