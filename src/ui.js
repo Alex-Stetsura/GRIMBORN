@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.68</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.69</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -145,7 +145,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.68</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.69</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -618,6 +618,7 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
 // Show the effects of the actual offered rank with the current run's
 // modifiers. No new roll, no auto-choice and no mutation of the player.
 function runUpgradeDescription(o,player=p,tier=level){
+ if(o[4]?.category==="evolution"&&o[4].id==="multi"&&hero===7)return evolutionPresentationDescription("multi");
  const fmt=n=>Number(n.toFixed(2)).toLocaleString("ru-RU"),whole=n=>Math.round(n),arrow=(a,b)=>fmt(a)+" → "+fmt(b),rule=sustainProfile(tier);
  switch(o[0]){
   case "Сила":case "Тяжёлые удары":return "Базовый урон "+arrow(player.damage,player.damage*(o[0]==="Сила"?1.2:1.12));
@@ -627,7 +628,7 @@ function runUpgradeDescription(o,player=p,tier=level){
   case "Жадность":return "Бонус опыта "+arrow(player.xpBonus*100,player.xpBonus*100+20)+"%";
   case "Смертельный удар":return "Критический урон "+arrow(player.critPower,player.critPower+.25)+"×";
   case "Ускоренные снаряды":return "Скорость снарядов "+arrow(player.projectileSpeed,player.projectileSpeed*1.15)+(hero===7?" · шире узел":"");
-  case "Охотничий инстинкт":return isMeleeHero(hero)?o[1]:"Дальность атаки и выбора цели "+arrow(player.range,player.range+25);
+  case "Охотничий инстинкт":return hero===7?"Предел нитей и доп. оружия "+arrow(player.range,player.range+25)+" · эхо "+arrow(player.range*.9,(player.range+25)*.9)+" · нити только по видимым целям":isMeleeHero(hero)?o[1]:"Дальность атаки и выбора цели "+arrow(player.range,player.range+25);
   case "Покров":return "Неуязвимость при рывке "+arrow(320+35*player.veilRank,355+35*player.veilRank)+" мс";
   case "Первая кровь":return "Бонус урона "+arrow(9*player.hunterRank,9*player.hunterRank+9)+"% · у цели ≥90% HP";
   case "Последний уголь":return "Бонус урона "+arrow(8*player.emberRank,8*player.emberRank+8)+"% · у вас меньше 40% HP";
@@ -699,9 +700,9 @@ function rankCard(o,i){
  limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:0,
  evo=w&&weaponSynergies[id],pass=evo&&runPassiveDefinitions.find(x=>x.id===evo.passive),
  recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):"",
- title=e?allRunSynergies[id].name:o[0],origin=e?({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name):"";
+ title=e?evolutionPresentationName(id):weaponPresentationName(id,o[0]),origin=e?weaponPresentationName(id,({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name)):"";
  return `<button class="full upgrade-option ${k} ${e?"upgrade-evolved":""}" style="--delay:${i*45}ms" onclick="selectSkill(${i})">
- ${MenuIcons.option(o)}<span class="upgrade-copy"><span class="rank-line">${e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
+ ${MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
  ${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ Цель забега</span>':""}
  <b>${origin?`<em>${origin} → </em>`:""}${title}</b>
  ${limit?`<span class="pips" aria-hidden="true">${Array.from({length:limit},(_,j)=>`<i class="${j<n?"lit":j===n?"next":""}"></i>`).join("")}</span>`:""}
@@ -797,7 +798,7 @@ const summaryHtml=`
 Уровень: ${p.lv}
 </p>
 <p class="gold">+${earned} золота</p>
-${mastered.length?`<p class="gold">✦ ГРИМУАР · ${mastered.length===1?"ЗАПИСАНА ФОРМУЛА: "+allRunSynergies[mastered[0]].name:"ЗАПИСАНО ФОРМУЛ: "+mastered.length} · ${RecipeArchive.count()}/${Object.keys(allRunSynergies).length}</p>`:""}
+${mastered.length?`<p class="gold">✦ ГРИМУАР · ${mastered.length===1?"ЗАПИСАНА ФОРМУЛА: "+evolutionPresentationName(mastered[0]):"ЗАПИСАНО ФОРМУЛ: "+mastered.length} · ${RecipeArchive.count()}/${Object.keys(allRunSynergies).length}</p>`:""}
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
 ${opened?`<p class="gold">✦ ПЕЧАТЬ ХРАНИТЕЛЯ · ОТКРЫТА ЗЕМЛЯ: ${CampaignProgress.maps[map+1].name}</p>`:""}
 ${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
@@ -848,7 +849,7 @@ const weapons=[
 ["Огненные сферы",p.fire,p.evoFire,"Автоматические огненные снаряды","fire"],
 ["Молния",p.bolt,p.evoBolt,"Цепной разряд по врагам","bolt"],
 ["Вращающиеся клинки",p.blades,p.evoBlades,"Защита вокруг героя","blades"],
-["Мультивыстрел",isMeleeHero(hero)?0:p.multi,p.evoMulti,hero===7?"Число целей для нитей":"Количество обычных снарядов","multi"],
+[weaponPresentationName("multi","Мультивыстрел"),isMeleeHero(hero)?0:p.multi,p.evoMulti,hero===7?"Главная нить и дополнительные видимые цели":"Количество обычных снарядов","multi"],
 ["Метательное копьё",p.spear,p.evoSpear,"Пробивает несколько целей","spear"],
 ["Выплеск яда",p.poison,p.evoPoison,"Ядовитая область с периодическим уроном","poison"],
 ["Ледяная глыба",p.ice,p.evoIce,"Замораживает поражённых врагов","ice"],
@@ -876,7 +877,7 @@ function comboInfo(w){
  const id=w[4],evo=weaponSynergies[id];const capped=evolutionCount()>=MAX_RUN_EVOLUTIONS&&!w[2]?" · Лимит 5/5":"";if(evo){const passive=runPassiveDefinitions.find(d=>d.id===evo.passive);return w[2]?"★ "+evo.name+" · "+evo.description:`Синергия: ${evo.name}<br>Оружие ${w[1]||0}/5 + ${passive.name} ${p[evo.passive]||0}/${evo.rank}${canEvolveWeapon(id)?" · Готово к эволюции!":capped}`;}
  if(id==="multi"&&isMeleeHero(hero))return "Недоступно · только герои дальнего боя";
  const old=RunWeaponPath.requirement(id);
- return old?(w[2]?"★ "+old.name:"Синергия: "+old.name+" · оружие "+old.amount+"/"+old.target+" + "+old.label+" "+old.value+"/"+old.need+(old.ready?" · Готово!":capped)):"";
+ return old?(w[2]?"★ "+old.name+(id==="multi"&&hero===7?" · "+evolutionPresentationDescription(id):""):"Синергия: "+old.name+" · оружие "+old.amount+"/"+old.target+" + "+old.label+" "+old.value+"/"+old.need+(old.ready?" · Готово!":capped)):"";
 }
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
@@ -886,7 +887,7 @@ ${GuardianPrimaryFocus.panel()}
 ${RunWeaponPath.note()}
 ${RunWeaponPath.planControl()}
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
-<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2])}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small>${RunWeaponPath.card(w[4])}</div>`).join("")}</div>
+<div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2],hero)}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small>${RunWeaponPath.card(w[4])}</div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>
 <div class="pause-passives">${passives.map(v=>`
 <div><span>${v[0]}</span><b>${v[1]}</b></div>`).join("")}</div>${bossGiftArsenal()}${relicArsenal()}${encounterArsenal()}${heroUltimateArsenal()}`;

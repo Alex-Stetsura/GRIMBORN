@@ -582,7 +582,11 @@ const BossArtV2=(()=>{
   const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0,active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
   const angle=e.morbiusBoss?e.mDashAngle:e.specialAngle;
-  if((warning||active)&&Number.isFinite(angle))dir=cardinal(Math.cos(angle),Math.sin(angle));
+  // An accepted body contact has its own recorded target. A previous
+  // special's locked angle must not turn this new attack away from the hit.
+  const contact=!e.morbiusBoss&&!warning&&!(e.specialActive>0)&&e.attackKind==="contact"&&e.attackAnim>0&&Number.isFinite(e.attackTX)&&Number.isFinite(e.attackTY);
+  if(contact){const cx=e.attackTX-e.x,cy=e.attackTY-e.y;if(Math.hypot(cx,cy)>.025)dir=cardinal(cx,cy);}
+  else if((warning||active)&&Number.isFinite(angle))dir=cardinal(Math.cos(angle),Math.sin(angle));
   const frame=e.frozen>0?0:air?Math.floor(anim*(kind==="demon"||kind==="bishop"||kind==="vampire"&&e.phase===3?9:5))%6:d>.025?Math.floor(gaitAt/6)%6:0;
   const q={x:e.x,y:e.y,dir,gait:gaitAt,frame,action:warning?1:active?2:0,air};poses.set(e,q);return q;
  }

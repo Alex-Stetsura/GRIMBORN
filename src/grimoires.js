@@ -21,7 +21,7 @@ function grimoireSynergyPages(){
   const title=GrimoireWeaponNames[id]||weapon?.upgrade?.name||id;
   const max=legacy?.max??weapon?.maxLevel??5;
   const req=legacy?GrimoireStatRequirements[legacy.stat]?.(legacy.rank):((runPassiveDefinitions.find(q=>q.id===d.passive)?.name||d.passive)+" · ур. "+d.rank);
-  return {title:d.name,requirements:title+" · ур. "+max+" + "+req+(id==="multi"?" · только герои дальнего боя":""),description:d.description,mastery:RecipeArchive.label(id)};
+  return {title:id==="multi"?d.name+" / Тайное сплетение":d.name,requirements:(id==="multi"?title+" / Нити (Малькар)":title)+" · ур. "+max+" + "+req+(id==="multi"?" · только герои дальнего боя":""),description:d.description+(id==="multi"?" Малькар: "+evolutionPresentationDescription(id,7):""),mastery:RecipeArchive.label(id)};
  });
 }
 function grimoireBossPages(){
