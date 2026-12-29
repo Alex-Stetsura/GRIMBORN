@@ -133,7 +133,7 @@ function abyssJudgeZones(j,a){
 function updateAbyssJudgment(e,nextWarn){
  const j=e.abyssJudgment;if(!j||j.locked)return;
  const a=Math.atan2(p.y-j.oy,p.x-j.ox);
- j.angle=a;e.specialZones=abyssJudgeZones(j,a);
+ j.angle=a;e.specialAngle=a;e.specialZones=abyssJudgeZones(j,a);
  if(nextWarn>j.lockAt)return;
  // At arena edges, permit ordinary movement out of both known beams.
  // If no reachable sidestep exists, lock an oblique, avoidable direction.
@@ -150,7 +150,7 @@ function updateAbyssJudgment(e,nextWarn){
  if(!safe(e.specialZones)){
   for(const turn of [.4,-.4,.75,-.75,Math.PI]){
    const candidate=abyssJudgeZones(j,a+turn);
-   if(safe(candidate)){j.angle=a+turn;e.specialZones=candidate;break;}
+   if(safe(candidate)){j.angle=a+turn;e.specialAngle=j.angle;e.specialZones=candidate;break;}
   }
  }
  j.locked=true;e.specialName=j.echo?"ПРИГОВОР · ЭХО":"ПРИГОВОР · ЛУЧ";

@@ -446,6 +446,12 @@ function drawCaveHealerChannel(e){
  c.strokeStyle="#b9ebbf";c.lineWidth=1.6;c.beginPath();c.ellipse(tx,ty+10,8+3*t,5+2*t,0,0,Math.PI*2);c.stroke();
  // Small healing plus over the recipient, visibly filling only during channel.
  c.globalAlpha=.35+.6*t;rect(tx-1,ty-15,2,8,"#d1f6c0");rect(tx-4,ty-12,8,2,"#d1f6c0");
+ // The two small seed lights show how many full restorations this ally
+ // can still receive. They belong to the live channel, never a new HUD.
+ const left=caveHealTargetCharges(target);for(let i=0;i<CaveHealRules.perTarget;i++){
+  const xx=tx+(i-.5)*8,yy=ty-20;
+  c.beginPath();c.ellipse(xx,yy,2.4,1.8,0,0,Math.PI*2);c.fillStyle=i<left?"#bdf1ad":"#455f55";c.fill();
+ }
  c.restore();
 }
 const caveHealPulses=[];
@@ -453,7 +459,7 @@ GameEvents.on("run:beforeStart",()=>{caveHealPulses.length=0;});
 GameEvents.on("enemy:heal",v=>{
  if(v?.source?.type!==20||!v.target||!Number.isFinite(v.amount)||v.amount<=0)return;
  if(caveHealPulses.length>=18)caveHealPulses.shift();
- caveHealPulses.push({target:v.target,amount:v.amount,x:v.target.x,y:v.target.y,born:anim});
+ caveHealPulses.push({target:v.target,amount:v.amount,full:v.full===true,x:v.target.x,y:v.target.y,born:anim});
 });
 function drawCaveHealEffects(){
  let w=0;
@@ -465,7 +471,7 @@ function drawCaveHealEffects(){
   c.strokeStyle="#a9e3b2";c.lineWidth=2;c.beginPath();c.ellipse(x,y,7+14*t,4+10*t,0,0,Math.PI*2);c.stroke();
   c.strokeStyle="#67b597";c.lineWidth=1;c.beginPath();c.ellipse(x,y-8,5+9*t,7+12*t,0,0,Math.PI*2);c.stroke();
   for(let j=0;j<3;j++){const a=j*Math.PI*2/3+t,xx=x+Math.cos(a)*(9+5*t),yy=y-8-Math.sin(t*Math.PI)*18+Math.sin(a)*4;rect(xx-1,yy-3,2,6,"#c1f3b4");rect(xx-3,yy-1,6,2,"#c1f3b4");}
-  c.fillStyle="#c8f4b7";c.font="bold 9px monospace";c.textAlign="center";c.fillText("+"+Math.round(q.amount),x,y-24-16*t);
+  c.fillStyle="#c8f4b7";c.font=q.full?"bold 11px monospace":"bold 9px monospace";c.textAlign="center";c.fillText("+"+Math.round(q.amount),x,y-24-16*t);
   c.restore();
  }
  caveHealPulses.length=w;

@@ -120,9 +120,9 @@ const EnemyTypes = (()=>{
   }
   e.shootCD-=dt;
   if(e.shootWarn>0){
-   // An ordinary archer follows the current visible target throughout
+   // The basic arrow (ordinary or large archer) follows the visible target throughout
    // draw/release. The arrow remains a physical, non-homing projectile.
-   if(!e.big){
+   {
     const dx=p.x-e.x,dy=p.y-e.y;
     if(dx*dx+dy*dy>=440*440||LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1)){
      e.shootWarn=0;e.shootCD=OrdinaryAim.retry;return;

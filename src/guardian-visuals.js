@@ -9,7 +9,8 @@ function drawAncientTree(e,x,y){
  const delta=prev?Math.min(.1,Math.max(0,anim-prev.at)):0;
  let gait=prev?.gait||0;gait+=Math.min(8,Math.hypot(dx,dy))*.115;
  const moving=Math.hypot(dx,dy)>.02,stepAmp=moving?1:Math.max(0,(prev?.stepAmp||0)-delta*6);
- let angle=warning||active?(e.specialAngle??Math.atan2(p.y-e.y,p.x-e.x)):moving?Math.atan2(dy,dx):prev?.angle??Math.atan2(p.y-e.y,p.x-e.x);
+ const j=e.specialKind==="guardianAbyssJudgment"?e.abyssJudgment:null;
+ let angle=warning||active?(j&&active&&j.echo&&e.specialElapsed>=j.duration*.56?j.angle+j.side*Math.PI/2:e.specialAngle??Math.atan2(p.y-e.y,p.x-e.x)):moving?Math.atan2(dy,dx):prev?.angle??Math.atan2(p.y-e.y,p.x-e.x);
  if(!Number.isFinite(angle))angle=Math.PI/2;
  AncientTreePoses.set(e,{x:e.x,y:e.y,at:anim,gait,angle,stepAmp});
  const side=Math.abs(Math.cos(angle))>Math.abs(Math.sin(angle)),back=!side&&Math.sin(angle)<0,flip=side&&Math.cos(angle)<0?-1:1;

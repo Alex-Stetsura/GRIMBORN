@@ -162,11 +162,17 @@ function updateCaveHazards(dt){
  CaveHazards.length=write;
  if(spore&&caveSporeCD<=0&&p.inv<=0){caveSporeCD=.65;takeDamage(spore.damage,{sourceType:18,x:spore.x,y:spore.y,kind:"cave-spore"});}
 }
-// A single rare support unit heals only ordinary cave allies. The channel
-// locks ally identity, not location; the visible tether follows that ally.
-// Disruption, loss of line-of-sight, range or target death cancels the cast.
+// Single rare support unit, full restoration with finite charges. The
+// target-wide limit is shared across successive shamans so replacing a
+// healer cannot keep one enemy alive indefinitely. A shaman also has a
+// finite lifetime budget; canceled channels do not consume either charge.
+const CaveHealRules=Object.freeze({perTarget:2,perShaman:6,lock:5,cancelCD:2.2});
+function caveHealCharges(e){return Math.max(0,CaveHealRules.perShaman-(e.caveHealsUsed||0));}
+function caveHealTargetCharges(ally){return Math.max(0,CaveHealRules.perTarget-(ally.caveFullHeals||0));}
+// Channel locks ally identity, not location; actual movement/LOS/range,
+// freeze and death still interrupt the ritual.
 function caveHealEligible(e,ally,range=140){
- return ally&&ally!==e&&!ally.dead&&!ally.big&&ally.type!==20&&!ally.encounterId&&
+ return caveHealCharges(e)>0&&ally&&caveHealTargetCharges(ally)>0&&ally!==e&&!ally.dead&&!ally.big&&ally.type!==20&&!ally.encounterId&&
   (ally.type===8||ally.type===9||ally.type>=13&&ally.type<=18)&&
   ally.hp>0&&ally.hp<ally.max*.85&&time>=(ally.caveHealLockUntil||0)&&
   dist(e,ally)<=range&&!LocationGeometry.firstBlock(map,e.x,e.y,ally.x-e.x,ally.y-e.y,0);
@@ -179,7 +185,7 @@ function caveHealTarget(e,range=140){
  return best;
 }
 function caveHealCancel(e){
- e.caveHealWarn=0;e.caveHealTarget=null;e.attackAnim=0;e.caveHealCD=2.2;
+ e.caveHealWarn=0;e.caveHealTarget=null;e.attackAnim=0;e.caveHealCD=CaveHealRules.cancelCD;
 }
 GameEvents.on("enemy:death",dead=>{
  if(dead.type===20&&dead.caveHealWarn>0)caveHealCancel(dead);
@@ -195,11 +201,14 @@ function tickCaveHealer(e,dt){
   e.caveHealTX=ally.x;e.caveHealTY=ally.y;
   e.caveHealWarn=Math.max(0,e.caveHealWarn-dt);
   if(e.caveHealWarn===0){
-   const amount=Math.min(80,ally.max*.20,ally.max-ally.hp);
+   const amount=ally.max-ally.hp;
    if(!(amount>0)){caveHealCancel(e);return;}
-   ally.hp+=amount;ally.caveHealLockUntil=time+5;e.caveHealCD=6;e.caveHealFX=.45;
+   // Actual full restoration, once per surviving eligible target up to the
+   // two-per-target / six-per-caster budget. No fractional HP drift or over-heal.
+   ally.hp=ally.max;ally.caveFullHeals=(ally.caveFullHeals||0)+1;e.caveHealsUsed=(e.caveHealsUsed||0)+1;
+   ally.caveHealLockUntil=time+CaveHealRules.lock;e.caveHealCD=CaveEnemyRules[20].cool;e.caveHealFX=.45;
    e.attackAnim=.45;e.attackKind="cave-heal";e.attackTX=ally.x;e.attackTY=ally.y;
-   GameEvents.emit("enemy:attack",e);GameEvents.emit("enemy:heal",{source:e,enemy:e,target:ally,amount,x:ally.x,y:ally.y});
+   GameEvents.emit("enemy:attack",e);GameEvents.emit("enemy:heal",{source:e,enemy:e,target:ally,amount,x:ally.x,y:ally.y,full:true,remainingTarget:caveHealTargetCharges(ally),remainingSource:caveHealCharges(e)});
   }
  }else if(!e.caveHealFX)e.caveHealTarget=null;
 }
@@ -207,6 +216,7 @@ function moveCaveHealer(e,dt,n,vx,vy){
  if(e.big||map!==1){localMove(e,dt,n,vx,vy);return;}
  e.caveKind="heal";
  if(e.caveHealWarn>0)return;
+ if(!caveHealCharges(e)){localMove(e,dt,n,vx,vy);return;} // exhausted support is a normal vulnerable mob
  if((e.caveHealCD??2.5)<=0){
   const ally=caveHealTarget(e);
   if(ally){
