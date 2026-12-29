@@ -98,8 +98,7 @@ if(e.type===6){
  toast("✧ ОБЕРЕГ РАЗРУШЕН · ЗАЩИТА СНЯТА");
 }
 kills++;
-save.kills++;
-save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;
+if(!(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())){save.kills++;save.bestiaryKills[e.type]=(Number(save.bestiaryKills[e.type])||0)+1;}
 
 // Золото времени и награды запланированных боссов ведёт Economy.
 
@@ -117,7 +116,7 @@ if(e.big&&!e.miniBoss){
  p.hp=Math.min(p.max,p.hp+p.max*balanceProfile().bossHeal);
  refreshBossPointer();
  store();
- if(!e.finalGuardian){const bounty=Economy.waveReward(e);toast("☠ БОСС ПОВЕРЖЕН"+(bounty?" · +"+Economy.format(bounty)+" ◈":"")+" · АКТИВНЫХ: "+activeBosses().length+(nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));}
+ if(!e.finalGuardian){const bounty=Economy.waveReward(e);toast("☠ БОСС ПОВЕРЖЕН"+(bounty?" · +"+Economy.format(bounty)+" ◈":"")+" · АКТИВНЫХ: "+activeBosses().length+(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()?(guardianRun.spawned?" · ЭХО АКТИВНО":" · ВЫЗОВ У ПЕЧАТИ"):nextBoss<1800?" · СЛЕДУЮЩИЙ В "+clock(nextBoss):" · ФИНАЛ В 30:00"));}
 }
 GameEvents.emit("enemy:death",e);
 }

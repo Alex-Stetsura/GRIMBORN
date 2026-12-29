@@ -20,6 +20,7 @@ function sideQuestNearby(){
  return null;
 }
 function sideQuestInteraction(){
+ if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return GuardianEcho.interact();
  if(Expedition.active())return Expedition.offer();
  if(map===7&&typeof AbyssSeal!=="undefined"&&AbyssSeal.prompt())return AbyssSeal.interact();
  if(map===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.prompt())return NecropolisEpitaphs.interact();
@@ -73,6 +74,7 @@ function sideQuestFinish(success){
  return true;
 }
 function sideQuestUpdate(dt){
+ if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()){const btn=$("sideQuestInteract"),prompt=GuardianEcho.prompt();btn.classList.toggle("hidden",!prompt);if(prompt)btn.textContent=prompt;return;}
  const btn=$("sideQuestInteract"),routePrompt=map===7&&typeof AbyssSeal!=="undefined"?AbyssSeal.prompt():map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
  if(routePrompt)btn.textContent=routePrompt;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){

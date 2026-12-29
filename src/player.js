@@ -77,6 +77,7 @@ initializeRegisteredWeapons(p);initializeRunRelic(p);initializeChallenge(p);Hero
 enemies=[];clearProjectiles();gems=[];clearEffects();poisonPools=[];
 time=0;gold=0;kills=0;WeatherState.reset(map);resetRandomEncounter();sideQuestReset();RouteChoices.reset();EliteEnemies.reset();
 if(Expedition.active()){sideQuest=sideSecret=null;encounterPlan=null;challengeDiscovery=null;}
+if(GuardianEcho.active()){encounterPlan=null;morbiusEncounterDone=true;}
 soulCache=!chosenChallenge&&!Expedition.active()?Economy.cacheFor(map):null;
 spawnCD=0;nextBoss=180;resetBossEncounter();bossSpawnCount=0;mobFlankSerial=0;
 altar=null;altarRollMinute=0;portal=null;portalMode=false;

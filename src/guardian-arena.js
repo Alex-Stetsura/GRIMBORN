@@ -30,7 +30,7 @@ const GuardianArena=(()=>{
   if(e.shootWarn>0){e.shootWarn=0;e.shootCD=Math.max(e.shootCD||0,1);}
  }
  function begin(g){
-  if(arena||time<1800)return;
+  if(arena||time<1800&&!(typeof GuardianEcho!=="undefined"&&GuardianEcho.arenaAllowed(g)))return;
   arena={x:p.x,y:p.y,map,startedAt:time,guardian:g};
   portal=null;$("portalEnter").classList.add("hidden");
   const survivors=enemies.filter(recurring),occupied=[p];
