@@ -1,7 +1,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('node:path'),root=path.resolve(__dirname,'..');
 const code=fs.readFileSync(path.join(root,'src/mobile-controls.js'),'utf8'),input=fs.readFileSync(path.join(root,'src/input.js'),'utf8');
-function harness(w,h,insets=[0,0,0,0],stored=null){
+function harness(w,h,insets=[0,0,0,0],stored=null,viewport=null){
  const storage=new Map(),els={},handlers={},watchers=[],documentHandlers={},captures=[];let safe=insets.slice(),writes=0;
+ const viewportHandlers={};if(viewport)viewport.addEventListener=(k,f)=>viewportHandlers[k]=f;
  const round=(id)=>['dash','ultimate','pause','mobileStick'].includes(id);
  const prompt=(id)=>id==='portalEnter'||id==='sideQuestInteract';
  const el=id=>els[id]||=({id,style:{},handlers:{},listenerOptions:{},classes:new Set(prompt(id)?['hidden']:[]),textContent:'',
@@ -21,12 +22,12 @@ function harness(w,h,insets=[0,0,0,0],stored=null){
  if(stored)storage.set('grimborn_3d_solo_controls_v1',JSON.stringify(stored));
  // classList methods access owner; document getter installs the reference.
  const get=id=>{const e=el(id);e.classList.owner=e;return e};
- const ctx=vm.createContext({innerWidth:w,innerHeight:h,document:{getElementById:get,hidden:false,addEventListener(k,f){documentHandlers[k]=f;}},getComputedStyle:e=>({display:e.classes.has('hidden')||e.id==='mobileStick'&&!e.classes.has('fixed')&&!e.classes.has('held')?'none':'block'}),MutationObserver:class{constructor(f){watchers.push(f);}observe(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},window:null,addEventListener:(k,f)=>handlers[k]=f,canvas:get('game'),$:get,gameSettings:{joystick:true},stick:null,mx:0,my:0,keys:{},state:'play',p:{},dash(){ctx.dashes++},ultimate(){ctx.ults++},pause(){ctx.state='pause';ctx.release()},store(){ctx.stores++},dashes:0,ults:0,stores:0});
+ const ctx=vm.createContext({innerWidth:w,innerHeight:h,visualViewport:viewport,document:{getElementById:get,hidden:false,addEventListener(k,f){documentHandlers[k]=f;}},getComputedStyle:e=>({display:e.classes.has('hidden')||e.id==='mobileStick'&&!e.classes.has('fixed')&&!e.classes.has('held')?'none':'block'}),MutationObserver:class{constructor(f){watchers.push(f);}observe(){}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},window:null,addEventListener:(k,f)=>handlers[k]=f,canvas:get('game'),$:get,gameSettings:{joystick:true},stick:null,mx:0,my:0,keys:{},state:'play',p:{},dash(){ctx.dashes++},ultimate(){ctx.ults++},pause(){ctx.state='pause';ctx.release()},store(){ctx.stores++},dashes:0,ults:0,stores:0});
  ctx.window=ctx;for(const f of [code,input])vm.runInContext(f,ctx);const run=s=>vm.runInContext(s,ctx);run('MobileControls.init()');
  function notify(){for(const f of watchers)f([]);}
  function toggle(id,v,text){const e=get(id);e.classList.toggle('hidden',!v);if(text)e.textContent=text;notify();}
  function resize(W,H,newInsets=safe){ctx.innerWidth=W;ctx.innerHeight=H;safe=newInsets;handlers.resize();}
- return {ctx,run,get,toggle,resize,handlers,storage,notify,documentHandlers,captures};
+ return {ctx,run,get,toggle,resize,handlers,storage,notify,documentHandlers,captures,viewportHandlers};
 }
 const overlap=(a,b,pad=7.999)=>a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;
 const roundIds=['dash','ultimate','pause','mobileStick'],promptIds=['sideQuestInteract','portalEnter'];
@@ -86,4 +87,30 @@ for(const [w,h,safe] of [[320,568,[20,0,0,0]],[390,844,[47,0,34,0]],[844,390,[0,
  ev.pointerdown(e(54,x,y));ev.pointermove(e(54,x+20,y));ctx.document.hidden=true;documentHandlers.visibilitychange();assert.equal(ctx.state,'pause');assert.equal(ctx.stick,null);assert.equal(ctx.mx,0);assert.equal(ctx.stores,1);
  for(const name of ['touchmove','gesturestart','gesturechange','pointerdown']){let q=e(72,x,y);ev[name](q);assert(!q.prevented);}
  console.log('PASS',w,h,'current .39 exact CSS fixed page / canvas-only gesture lock / menu scrolling, edge clamp no phantom movement, pointer capture owner, cancel/loss/blur/hidden releases');
+}
+
+// A viewport-only resize is independent of window.resize and safe layout geometry.
+// The original .63 placement loses the entire dash below a 690px visual bottom.
+for(const [w,h,safe,initial,shrink] of [
+ [390,844,[47,0,34,0],{offsetLeft:0,offsetTop:0,width:390,height:844},{offsetLeft:0,offsetTop:0,width:390,height:690}],
+ [844,390,[0,47,21,47],{offsetLeft:0,offsetTop:0,width:844,height:390},{offsetLeft:60,offsetTop:15,width:712,height:325}]
+])for(const mode of ['floating','fixed'])for(const hand of ['right','left']){
+ const a0=harness(w,h,safe),cfg=a0.run(`MobileControls.defaults(${hand==='left'})`);cfg.mode=mode;
+ const vv={...initial};const a=harness(w,h,safe,cfg,vv),{ctx,run,get,viewportHandlers}=a;
+ const before=stable(a),saved=a.storage.get('grimborn_3d_solo_controls_v1');
+ const initialDash=rect(a,'dash');
+ if(w===390)assert(initialDash.top>690,'Old layout really wholly clips the button');
+ const q=run('MobileControls.apply()'),j=q.l.joystick,x=j.x+q.b.left,y=j.y+q.b.top,e=(id,x,y)=>({pointerId:id,clientX:x,clientY:y,cancelable:true,preventDefault(){}});
+ get('game').handlers.pointerdown(e(301,x,y));get('game').handlers.pointermove(e(301,x+20,y));assert(ctx.mx>.1);
+ viewportHandlers.resize();assert(ctx.stick.id===301&&ctx.mx>.1,'duplicate viewport event preserves held joystick');
+ Object.assign(vv,shrink);viewportHandlers.resize();assert.equal(ctx.stick,null);assert.equal(ctx.mx,0);assert.equal(ctx.my,0);
+ function visible(id){const r=rect(a,id),s=rect(a,'mobileSafe');assert(r.left>=Math.max(s.left,vv.offsetLeft)+6.99&&r.top>=Math.max(s.top,vv.offsetTop)+6.99&&r.right<=Math.min(s.left+s.width,vv.offsetLeft+vv.width)-6.99&&r.bottom<=Math.min(s.top+s.height,vv.offsetTop+vv.height)-6.99,JSON.stringify({id,r,vv}));return r;}
+ const das=visible('dash'),ult=visible('ultimate');visible('pause');assert(!overlap(das,ult,0));
+ get('dash').handlers.pointerdown(e(303,(das.left+das.right)/2,(das.top+das.bottom)/2));assert.equal(ctx.dashes,1);
+ a.toggle('sideQuestInteract',true);a.toggle('portalEnter',true);visible('sideQuestInteract');visible('portalEnter');
+ // Pure scroll event with offset changes (without window resize).
+ vv.offsetTop+=12;vv.height-=12;viewportHandlers.scroll();visible('dash');visible('ultimate');
+ // Restore layout; same configuration (never written or reset), original positions.
+ Object.assign(vv,initial);viewportHandlers.resize();assert.deepEqual(stable(a).slice(1),before.slice(1));assert.equal(a.storage.get('grimborn_3d_solo_controls_v1'),saved);
+ console.log('PASS viewport-only shrink/scroll/restore',w,h,mode,hand,'held touch guard, safe rectangle, separated reachable dash/ult, prompts, saved layout exact');
 }

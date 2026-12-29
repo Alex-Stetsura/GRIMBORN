@@ -138,7 +138,7 @@ const bossHud=activeBosses().map(e=>
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 const echoReady=!!Malkar.echo();
-$("dash").textContent=echoReady?"НАЗАД":p.dash>0?p.dash.toFixed(1):hero===7?"ЭХО":"РЫВОК";
+$("dash").textContent=echoReady?"НАЗАД":p.dash>0?p.dash.toFixed(1):"РЫВОК";
 $("dash").classList.toggle("seal-return",echoReady);
 refreshHeroUltimateUI();
 

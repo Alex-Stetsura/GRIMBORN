@@ -482,8 +482,16 @@ const WeaponVisuals=(()=>{
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
  }
  GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;});
+ // A chain remains a native instantaneous strike. Its visible lifetime
+ // is shorter than the separate .42s echo, avoiding stale doubled links.
+ GameEvents.on("weapon:chainVisual",v=>{
+  if(!v?.origin||!v?.target||![v.origin.x,v.origin.y,v.target.x,v.target.y].every(Number.isFinite))return;
+  const dx=v.target.x-v.origin.x,dy=v.target.y-v.origin.y;
+  add("graveChain",v.origin.x,v.origin.y,Math.atan2(dy,dx),v.evolution,"cast",Math.hypot(dx,dy));
+  const e=events[events.length-1];e.chainEcho=!!v.echo;e.life=v.echo?.20:.27;e.targetX=v.target.x;e.targetY=v.target.y;
+ });
  GameEvents.on("weapon:cast",v=>{
-  if(!v||!known.has(v.kind))return;
+  if(!v||!known.has(v.kind)||v.kind==="graveChain")return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);

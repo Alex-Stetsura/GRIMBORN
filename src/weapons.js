@@ -288,7 +288,7 @@ function updateWeaponZones(dt){
    z.pulses--;z.arm=.64;if(!z.pulses)continue;
   }
   else if(z.kind==="graveChain"&&z.arm<=0){
-   const e=z.target;if(e&&!e.dead&&!ghostPhased(e)&&dist(e,p)<=160){hit(e,z.damage,"graveChain",{evolution:true});castCue("graveChain",e,false,{radius:dist(p,e),evolution:true});}
+   const e=z.target;if(e&&!e.dead&&!ghostPhased(e)&&dist(e,p)<=160){hit(e,z.damage,"graveChain",{evolution:true});graveChainCue(e,true,true);}
    continue;
   }
   else if(z.kind==="vortexEcho"&&z.arm<=0){vortexPulse(z.x,z.y,z.radius,z.damage,26,true);continue;}
@@ -388,6 +388,13 @@ registerWeapon("raven",{
   const e=b.ravenTarget;if(e){const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy)||1;b.vx=dx/d*235;b.vy=dy/d*235;}
  }
 });
+// Preserve the legacy cast/sound event, plus an immutable purely visual
+// endpoint snapshot for the physical chain and the later earned echo.
+function graveChainCue(e,evolution,echo=false){
+ const origin={x:p.x,y:p.y},target={x:e.x,y:e.y};
+ castCue("graveChain",e,false,{radius:dist(p,e),evolution});
+ GameEvents.emit("weapon:chainVisual",{origin,target,evolution,echo});
+}
 registerWeapon("graveChain",{
  maxLevel:5,upgrade:{name:"Могильная цепь",description:"Бьёт ближайших врагов на короткой дистанции и ненадолго замедляет обычных врагов. Уровень усиливает цепь"},
  targetRequired:true,fire(){const r=p.graveChain,evo=isWeaponEvolved("graveChain"),reach=105+r*5,used=[];
@@ -395,7 +402,7 @@ registerWeapon("graveChain",{
    if(LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0))continue;
    hit(e,p.damage*(.90+r*.18),"graveChain",{evolution:evo});
    if(!e.dead&&!e.big&&!(e.immortalBy&&!e.immortalBy.dead))e.chainSlowUntil=Math.max(e.chainSlowUntil||0,time+1.1);
-   castCue("graveChain",e,false,{radius:dist(p,e),evolution:evo});
+   graveChainCue(e,evo);
    if(evo&&!e.dead)placeWeaponZone({kind:"graveChain",target:e,x:e.x,y:e.y,radius:12,arm:.42,life:.6,damage:p.damage*.48,evolution:true});
   }
   if(used.length)p.graveChainCD=Math.max(2.4,3.8-r*.22);
