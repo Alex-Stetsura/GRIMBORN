@@ -106,99 +106,93 @@ function ringBlade(c,e){const p=e?P.brass:P.iron;
  for(let i=0;i<(e?8:5);i++){const a=i*TAU/(e?8:5);c.save();c.rotate(a);plate(c,[8,-4,16,-3,20,0,16,3,8,4,10,0],p,.65);line(c,[11,-1,19,0],p[3],.65);c.restore();}
  oval(c,0,0,10,10,p[2],true,.65);if(e)oval(c,0,0,5,5,P.void[2],true,1.2);
 }
-// Physical lantern, art-only material layers. The cached back and front
-// cage sandwich a tiny live wick inside its actual glass chamber.
-function lanternMetal(e){return e?["#37271a","#8e6536","#c79b57","#f6d79a"]:["#20262a","#545b5c","#92938a","#d2c4a0"];}
-function lanternBack(c,e){
- const p=lanternMetal(e),w=e?10.8:9.6;
- c.save();
- // Real hanging handle and attachment, behind the roof.
- c.beginPath();c.ellipse(0,-16,5.2,5.1,0,PI,TAU);c.strokeStyle=p[0];c.lineWidth=3.0;c.stroke();
- c.beginPath();c.ellipse(0,-16,5.0,5.1,0,PI,TAU);c.strokeStyle=p[2];c.lineWidth=1.6;c.stroke();
- c.beginPath();c.ellipse(-.5,-16.3,4.6,4.6,0,PI*1.12,PI*1.63);c.strokeStyle=p[3];c.lineWidth=.65;c.stroke();
- // Tapered, thick cast-metal housing and beveled chamber.
- poly(c,[-w-1.6,-10,-w+1,-14,w-1,-14,w+2,-10,w+1,12,w-2,17,-w+2,17,-w-1,12],p[0],p[0],1.0);
- const pane=c.createLinearGradient(-w,-8,w,11);pane.addColorStop(0,"#221916");pane.addColorStop(.24,e?"#6a4828":"#63402d");pane.addColorStop(.53,e?"#ad6d36":"#965334");pane.addColorStop(.78,"#55382a");pane.addColorStop(1,"#201b18");
- poly(c,[-w+1.6,-8,w-1.6,-8,w-2.7,11,-w+2.7,11],pane,"#2b211b",.7);
- // Curved edge glints on real glass, not a floating icon.
- const reflux=c.createLinearGradient(-w,-8,-w+4,10);reflux.addColorStop(0,"#dbc2a180");reflux.addColorStop(.55,"#ae8b5a30");reflux.addColorStop(1,"#eab66c00");
- poly(c,[-w+2.1,-7,-w+3.4,-7,-w+3.0,10,-w+2.5,10],reflux);
- // Coal bed, fixed wick and ceramic burner seated on floor.
- oval(c,0,10.6,w*.56,2.1,"#31241b");oval(c,0,10.1,w*.44,1.3,"#81502e");
- line(c,[-.3,9.3,.3,7.7],"#241914",1.3);
- c.restore();
+// Original funerary reliquary: cast iron body, hinged sarcophagus lid,
+// bronze bands and a live ember seam. A cached physical model is rooted at
+// the true zone position. No particles or simulation dependencies.
+function reliquaryMetal(e){return e?["#352821","#886039","#bd945d","#f6d79a"]:["#25272a","#525960","#92988d","#d7c6a9"];}
+function reliquaryBody(c,e,open){
+ const p=reliquaryMetal(e),w=e?17:15,h=e?12:11;
+ // Isometric stone/iron plinth, dark side face and bronze corner bands.
+ poly(c,[-w-1,4,w-2,4,w+3,0,w+3,7,w-2,12,-w-1,12,-w-3,8,-w-3,3],"#171717","#1b1715",.8);
+ poly(c,[-w-2,2,w-1,2,w+2,-2,w+2,5,w-1,9,-w-2,9],grad(c,-w,-2,w,9,p),p[0],.85);
+ poly(c,[-w,-h+2,w-3,-h+2,w+1,-h-3,w+1,3,w-3,8,-w,8],p[0],"#24201c",.9);
+ poly(c,[-w,-h+2,w-3,-h+2,w-3,7,-w,7],grad(c,-w,-h,w,7,p),p[0],.7);
+ poly(c,[w-3,-h+2,w+1,-h-3,w+1,3,w-3,7],p[1],p[0],.7);
+ const top=[-w,-h+2,-w+4,-h-4,w+1,-h-4,w-3,-h+2];
+ poly(c,top,"#211b18",p[2],.75);
+ const core=c.createLinearGradient(0,-h-4,0,-h+4);core.addColorStop(0,"#4e251c");core.addColorStop(.4,e?"#f0a449":"#c15b2d");core.addColorStop(.65,"#ffdc87");core.addColorStop(1,"#461c13");
+ poly(c,[-w+2,-h+1,-w+5,-h-3,w-2,-h-3,w-5,-h+1],open>.06?core:"#30261d");
+ for(const x of [-w+3,w-6]){poly(c,[x-1.6,-h+2,x+1.6,-h+2,x+1.7,7,x-1.7,7],grad(c,x-2,-h,x+2,7,P.brass),p[0],.5);oval(c,x,-h+5,.65,.65,p[3]);oval(c,x,4.4,.65,.65,p[3]);}
+ // Front relief: engraved funerary crest and aged metal grooves.
+ const cx=-1.5,cy=-1.4;poly(c,[cx-4,cy,cx-3,cy-4,cx,cy-5,cx+3,cy-4,cx+4,cy,cx+2,cy+3,cx-2,cy+3],"#26201c",p[2],.7);
+ oval(c,cx-1.35,cy-.65,.7,.85,p[3]);oval(c,cx+1.35,cy-.65,.7,.85,p[3]);line(c,[cx,cy+.6,cx,cy+2.3],p[2],.65);
+ for(let j=0;j<3;j++){line(c,[-w+5,-5+j*3,-7,-5+j*3],p[0],.55);line(c,[4,-5+j*3,w-7,-5+j*3],p[2]+"78",.55);}
+ if(e){for(let j of [-1,1]){line(c,[j*9,-6,j*11,-2,j*9,2,j*7,-2,j*9,-6],p[3],.65);line(c,[j*9,2,j*9,5],p[2],.65);}}
+ // Lid pivots about the visible rear hinge. Changes are physical, not a
+ // hovering or detached second image. Its front edge opens towards camera.
+ const rise=10*open,front=-h+1-rise,back=-h-4,dx=2.2*open;
+ poly(c,[-w+3,back,w+1,back,w-3+dx,front,-w+dx,front],grad(c,-w,back,w,front,p),"#221d18",.9);
+ poly(c,[-w+dx,front,w-3+dx,front,w-3+dx,front-3,-w+dx,front-3],grad(c,-w,front-3,w,front,p),p[0],.6);
+ line(c,[-w+dx+.5,front-2.9,w-3+dx-.4,front-2.9],p[3],.8);
+ // Carved raised ridge, moving with the lid's actual projection.
+ const mid=(front+back)*.5;line(c,[-w+6,mid,w-6,mid],p[2],1.15);
+ for(let j of [-1,1]){line(c,[j*3,mid-1.4,j*6,mid,j*3,mid+1.4],p[3],.7);}
+ if(e){poly(c,[-3,mid,0,mid-2.7,3,mid,0,mid+2.7],"#3b2a1c",p[3],.75);oval(c,0,mid,.85,.85,"#e9b86f");}
+ oval(c,-w+4,back,1.3,.8,p[2]);oval(c,w-1,back,1.3,.8,p[2]);
 }
-function lanternWick(c,e,charge,t){
- const a=clamp(charge,0,1.1);if(a<.03)return;
- c.save();c.globalAlpha*=a*.85+.14;
- const light=c.createRadialGradient(0,5.4,0,0,5.4,6.4);light.addColorStop(0,e?"#ffdea6b5":"#e99e5cb5");light.addColorStop(.53,e?"#f5b04a58":"#d8793e58");light.addColorStop(1,"#d6723500");
- oval(c,0,5.2,6.2,6.0,light);
- const h=4.5+7.5*a+Math.sin(t*13)*.75*a,tip=Math.sin(t*9)*1.25*a,w=1.8+1.2*a;
- const flame=c.createLinearGradient(0,9,0,9-h);flame.addColorStop(0,"#b24c25");flame.addColorStop(.18,e?"#fff0c8":"#ffe6a4");flame.addColorStop(.46,e?"#fff5d5":"#ffc166");flame.addColorStop(.8,e?"#f5b056":"#ec7835");flame.addColorStop(1,"#a84a2700");
- c.fillStyle=flame;c.beginPath();c.moveTo(-w,9);c.bezierCurveTo(-w-1,4,tip+1.6,9-h*.65,tip,9-h);c.bezierCurveTo(tip+3,9-h*.65,w+.7,5,w,9);c.closePath();c.fill();
- const core=c.createLinearGradient(0,9,0,3);core.addColorStop(0,"#fff8d7");core.addColorStop(.55,"#ffe7a4");core.addColorStop(1,"#ffcc7100");
- c.fillStyle=core;c.beginPath();c.moveTo(-1.3,9);c.quadraticCurveTo(-1,5,tip*.35,5-a*1.7);c.quadraticCurveTo(2,7,1.4,9);c.closePath();c.fill();c.restore();
-}
-function lanternFront(c,e){
- const p=lanternMetal(e),w=e?10.8:9.6;
- // Roof cap: angled shoulders, curved top collar and sturdy front bevel.
- const cap=grad(c,-10,-14,9,-8,p);
- poly(c,[-w-2,-10,-w+1,-15,-4,-16,4,-16,w-1,-15,w+2,-10],cap,p[0],1.05);
- oval(c,0,-15.9,4.3,1.5,p[1],true,.8);
- line(c,[-w-1.2,-10,w+1.2,-10],p[3],.8);
- // Three dimensional glass cage, side braces and light-catching front edge.
- for(const side of [-1,1]){
-  const x=side*w;
-  poly(c,[x-side*.4,-10,x+side*1,-10,x-side*1.0,12,x-side*2.7,12],grad(c,x-2,-8,x+2,10,p),p[0],.55);
-  line(c,[x-side*.8,-8,x-side*2,11],p[2],.70);
- }
- const brace=grad(c,-1,-9,1,11,p);
- poly(c,[-1.0,-9,1.0,-9,.82,11,-.82,11],brace,p[0],.48);
- line(c,[-.4,-8,-.4,10],p[3]+"b8",.45);
- // Thick grounded foot ring; lower bevel and small rounded cast feet.
- poly(c,[-w,11,w,11,w+1,14,w-2,18,-w+2,18,-w-1,14],grad(c,-10,11,10,18,p),p[0],.9);
- line(c,[-w+.4,12,w-.4,12],p[3],.75);
- oval(c,0,18,w-2,1.8,p[0]);oval(c,0,17.4,w-2.2,1.15,p[2]);
- if(e){
-  // Eternal Vigil: ornate gilded shoulders and a restrained engraved badge.
-  for(const sign of [-1,1]){poly(c,[sign*(w-1),-13,sign*(w+2),-12,sign*(w+3),-10,sign*(w+.7),-9],p[2],p[0],.65);oval(c,sign*(w+1),-11.7,1.0,1.1,p[3]);}
-  poly(c,[-3,14,0,12.7,3,14,0,16.3],p[1],p[3],.55);line(c,[-1.3,14,1.3,14],p[3],.55);
- }else{for(let x of [-5.5,5.5])oval(c,x,14.4,.75,.75,p[3]);}
-}
-function lanternArtifact(c,x,y,e,charge,t,alpha=1){
- const size=e?40:38,ratio=size/48,cy=y-19*ratio;
- const back=atlas("lantern:back:"+e,q=>lanternBack(q,e)),front=atlas("lantern:front:"+e,q=>lanternFront(q,e));
+function reliquaryArt(e,open){const n=Math.round(clamp(open,0,1)*10);return atlas("reliquary:"+e+":"+n,q=>reliquaryBody(q,e,n/10));}
+function reliquaryArtifact(c,x,y,e,open,t,alpha=1){
+ const size=e?48:44,ratio=size/48,cy=y-12*ratio;
  c.save();c.globalAlpha*=alpha;c.imageSmoothingEnabled=true;
- // Ground anchor remains the real zone center; no floating or movement.
- const shadow=c.createRadialGradient(x,y,0,x,y,9);shadow.addColorStop(0,"#141210b8");shadow.addColorStop(1,"#14121000");
- oval(c,x,y+.6,10,4,shadow);
- c.drawImage(back,x-size/2,cy-size/2,size,size);
- c.save();c.translate(x,cy);c.scale(ratio,ratio);lanternWick(c,e,charge,t);c.restore();
- c.drawImage(front,x-size/2,cy-size/2,size,size);c.restore();
+ const shadow=c.createRadialGradient(x,y,0,x,y,18);shadow.addColorStop(0,"#120e0cba");shadow.addColorStop(1,"#120e0c00");oval(c,x,y+1,19,6,shadow);
+ if(open>.06){const l=c.createRadialGradient(x-1,cy-8,0,x-1,cy-8,12);l.addColorStop(0,"#ffcb71a0");l.addColorStop(.45,"#d87b3150");l.addColorStop(1,"#8d351f00");c.save();c.globalAlpha*=open;oval(c,x,cy-8,12,10,l);c.restore();}
+ c.drawImage(reliquaryArt(e,open),x-size/2,cy-size/2,size,size);c.restore();
 }
 function lanternZone(c,x,y,z,t){
- const r=z.radius,e=!!z.evolution,first=z.pulses===(e?5:4),p=1-clamp(z.arm/(first?.30:.64),0,1);
- // The dim boundary is a warning/footprint, not the damage animation.
- c.save();c.globalAlpha*=first?.13+.12*p:.19+.07*p;
- oval(c,x,y,r,r*.72,e?"#e8c58a":"#d1a96e",true,1.1);c.restore();
- const charge=first?.08+.91*p*p:.32+.66*Math.max(Math.exp(-p*9),p*p*p);
- lanternArtifact(c,x,y,e,charge,t);
- return true;
+ const evo=!!z.evolution,first=z.pulses===(evo?5:4),p=1-clamp(z.arm/(first?.30:.64),0,1);
+ // Lock releases near end of arm; after each actual pulse lid shuts, then
+ // opens for the next. No permanent ring, no false hit during arm.
+ const open=first?Math.pow(clamp((p-.18)/.82,0,1),1.25):Math.max(Math.exp(-p*9),Math.pow(clamp((p-.62)/.38,0,1),1.25));
+ reliquaryArtifact(c,x,y,evo,open,t);return true;
 }
+function fissure(c,dx,dy,i,u,evo){
+ const len=Math.hypot(dx,dy);if(len<2)return;const nx=dx/len,ny=dy/len,pts=[nx*8,ny*8];
+ for(let k=1;k<=7;k++){const f=k/7,j=k===7?0:((k%2?1:-1)*.52+Math.sin(i*9.2+k*5.7)*.48)*Math.min(9,len*.18);pts.push(dx*f-ny*j,dy*f+nx*j);}
+ const fade=(1-u)**1.4;
+ // Recessed dark rock split with hot inner bevel. All path endpoints live
+ // inside the actual circle; the advancing white-hot edge is decorative.
+ c.save();c.globalAlpha*=fade;line(c,pts,"#281814",evo?6:5);line(c,pts,"#8d3b20",evo?3.7:3.1);line(c,pts,evo?"#ffce7c":"#f1a44c",evo?1.8:1.45);
+ for(let k=2;k<7;k+=2){const j=k*2,side=(k+i)%3?1:-1,px=pts[j],py=pts[j+1],lift=Math.min(5,len*.09);poly(c,[px-nx*3,py-ny*3,px+nx*1-ny*side*lift,py+ny*1+nx*side*lift,px+nx*4,py+ny*4],"#4c3527","#ac6436",.6);line(c,[px+nx*1-ny*side*lift,py+ny*1+nx*side*lift,px+nx*4,py+ny*4],"#d18b51",.55);}
+ const at=clamp(.15+u*1.9,0,1)*7,k=Math.min(6,Math.floor(at)),f=at-k,j=k*2;const tip=[pts[j]+(pts[j+2]-pts[j])*f,pts[j+1]+(pts[j+3]-pts[j+1])*f];line(c,[pts[j],pts[j+1],...tip],"#fff0c1",1.8);
+ if(len>25){const j=6,side=i%2?1:-1;line(c,[pts[j],pts[j+1],pts[j]+nx*5-ny*side*6,pts[j+1]+ny*5+nx*side*6,pts[j]+nx*10-ny*side*8,pts[j+1]+ny*10+nx*side*8],"#d67c42",.9);}
+ c.restore();
+}
+function spectralHand(evo,pose){return atlas("reliquary:hand:"+pose,c=>{
+ // A short articulated, bony grasp from the breach; no enemy damage or
+ // autonomous summon. Pose closes each of its four fingers and thumb.
+ const q=pose/5,p=["#463328","#957e63","#c6af8b","#f5dfb6"],curl=1-q*.40;
+ const bone=(pts,w)=>{line(c,pts,"#30231e",w+1.3);line(c,pts,p[1],w);line(c,pts,p[3],Math.max(.5,w*.36));};
+ bone([-.8,15,0,5,-1,-1],4.8);bone([2.5,14,2.4,6,3,-2],2.3);
+ poly(c,[-5,1,-6,-6,-3,-9,4,-8,7,-2,5,4,0,6],grad(c,-5,-9,6,4,p),p[0],.7);
+ for(let i=0;i<4;i++){const x=-5+i*3.3,dy=[9,14,12,8][i]*curl,side=(i-1.5)*1.3;bone([x,-5,x+side,-8-dy*.48,x+side+q*2,-9-dy*.78,x+side+q*3,-8-dy],2.35);oval(c,x+side,-8-dy*.48,.9,.9,p[3]);}
+ bone([-5,-1,-9,-5,-11,-10+q*3,-9,-13+q*4],2.7);
+});}
 function lanternPulse(c,e,x,y,t){
- if(e.stage!=="pulse")return true; // no generic placement or per-enemy ring
- const r=e.radius||0;if(r<=0)return true;
- const u=clamp(t,0,1),fade=1-u,edge=e.evo?"#f4d7a1":"#e9b879";
- // One low, actual-radius illumination crest. Native damage already hit
- // the entire circle this tick; light never expands outside its boundary.
+ if(e.stage!=="pulse"||!(e.radius>0))return true;
+ const r=e.radius,u=clamp(t,0,1),fade=1-u,baseAngle=(Math.sin(e.born*31.7)*.30)||0;
  c.save();c.translate(x,y);c.scale(1,.72);
- const l=c.createRadialGradient(0,0,0,0,0,r);
- l.addColorStop(0,e.evo?"#e7b65c39":"#c4813b38");l.addColorStop(.62,e.evo?"#ddb67514":"#c08c4b14");l.addColorStop(.90,e.evo?"#f2d39429":"#dca55b26");l.addColorStop(1,e.evo?"#f5d49344":"#db9b5340");
- c.globalAlpha*=fade*.88;c.fillStyle=l;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
- c.globalAlpha*=.73;c.strokeStyle=edge;c.lineWidth=e.evo?1.8:1.45;c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();c.restore();
- // Only the final pulse owns the extinguishing model, because its native
- // zone is removed immediately. Earlier waves never draw a second model.
- if(e.finalLantern&&u<.72)lanternArtifact(c,x,y,!!e.evo,fade*fade,0,1-clamp(u/.72,0,1)**1.4);
+ // A compact warm glow below the base, never a lasting boundary circle.
+ const l=c.createRadialGradient(0,0,0,0,0,r*.38);l.addColorStop(0,"#fba94d68");l.addColorStop(.54,"#be642725");l.addColorStop(1,"#be642700");c.save();c.globalAlpha*=fade;oval(c,0,0,r*.38,r*.38,l);c.restore();
+ const rays=e.evo?7:6;for(let i=0;i<rays;i++){const a=baseAngle+i*TAU/rays;fissure(c,Math.cos(a)*r,Math.sin(a)*r,i,u,e.evo);}
+ const hits=(e.hitOffsets||[]).slice(0,4);for(let i=0;i<hits.length;i++){const v=hits[i],len=Math.hypot(v.x,v.y),f=Math.min(1,r/Math.max(1,len));if(len>10)fissure(c,v.x*f,v.y*f,12+i,u,e.evo);}
+ c.restore();
+ if(e.evo){const closeHit=hits.find(v=>Math.hypot(v.x,v.y)>r*.35);const handAngle=closeHit?Math.atan2(closeHit.y,closeHit.x):baseAngle;const hands=Array.from({length:3},(_,i)=>{const a=handAngle+i*TAU/3,len=r*(i===0?.65:.72);return{x:Math.cos(a)*len,y:Math.sin(a)*len};});
+  for(let i=0;i<hands.length;i++){const v=hands[i],n=Math.hypot(v.x,v.y),f=Math.min(1,r*.84/Math.max(1,n)),hx=x+v.x*f,hy=y+v.y*f*.72;
+   const age=clamp(u*1.28-i*.09,0,1),rise=Math.sin(Math.min(1,age+.07)*PI)**.65;if(rise<.02)continue;const sz=43; c.save();c.globalAlpha*=Math.min(.96,rise*1.5);c.translate(hx,hy);c.scale(i%2?-1:1,1); // horizontal alternation only
+   const shadow=c.createRadialGradient(0,0,0,0,0,9);shadow.addColorStop(0,"#472719a0");shadow.addColorStop(1,"#47271900");oval(c,0,0,9,3,shadow);c.beginPath();c.rect(-sz/2,-sz,sz,sz+1);c.clip();c.drawImage(spectralHand(true,Math.min(5,Math.round(age*5))),-sz/2,-sz/2-15*rise,sz,sz);c.restore();}
+ }
+ // Final accepted pulse removed the zone. Only this cue owns closing art.
+ if(e.finalLantern&&u<.82)reliquaryArtifact(c,x,y,!!e.evo,fade,0,1-clamp(u/.82,0,1)**1.5);
  return true;
 }
 function gear(c,kind,e){
@@ -212,7 +206,7 @@ function gear(c,kind,e){
   plate(c,[-5,-16,5,-16,5,1,-5,1],P.brass,.9);line(c,[-2,-9,0,-12,2,-9,0,-6,-2,-9],p[3],.8);
   if(e){plate(c,[-22,-14,-17,-16,-17,0,-22,-2],P.brass);plate(c,[22,-14,17,-16,17,0,22,-2],P.brass);}
  }else if(kind==="lantern"){
-  lanternBack(c,e);lanternWick(c,e,.88,0);lanternFront(c,e);
+  c.save();c.translate(0,5);reliquaryBody(c,e,e?.75:.22);c.restore();
  }else if(kind==="bone"){
   poly(c,[-13,-13,0,-18,13,-13,12,5,0,19,-12,5],P.bone[0],P.iron[0],1.2);
   plate(c,[-11,-11,0,-15,11,-11,9,4,0,15,-9,4],e?P.brass:P.bone);

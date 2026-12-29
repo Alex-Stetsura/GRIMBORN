@@ -36,7 +36,7 @@ for(const wall of [false,true])for(const evo of [false,true])for(const rank of e
  const r=a.run,initial=r("JSON.stringify(weaponZones[0])");
  assert(r("casts.length===1&&visuals.length===0&&hits.length===0&&WeaponVisuals.active===0"));
  const placed=commands(a,"WeaponVisuals.drawLantern();drawRunWeaponZones();WeaponVisuals.draw()");
- assert.equal(modelLayers(placed).length,2,"one physical lantern back/front, no placement wave");
+ assert.equal(modelLayers(placed).length,1,"one physical closed reliquary, no placement wave");
  if(old){assert.equal(trace(a),trace(old),"native placement changed");frames++;}
  let lastPulse=0,quiet=0;
  for(let f=0;f<220;f++){
@@ -53,8 +53,9 @@ for(const wall of [false,true])for(const evo of [false,true])for(const rank of e
   if(n>lastPulse){
    assert.equal(n,lastPulse+1);
    const v=JSON.parse(r("JSON.stringify(visuals.at(-1))"));assert.equal(v.radius,JSON.parse(initial).radius);assert.equal(v.final,n===(evo?5:4));
-   assert.equal(modelLayers(d).length,2,"one physical model even on final extinguishing pulse");
-   assert(d.some(q=>q[0]==="arc"&&Math.abs(q[3]-v.radius)<1e-7),"actual full pulse radius visible on hit tick");
+   assert.equal(modelLayers(d).filter(q=>q.at(-1)>=44).length,1,"one physical reliquary even on final closing pulse");
+   assert(r("visuals.at(-1).hitOffsets.length===hits.filter(h=>h.at===visuals.at(-1).at&&h.damage>0).length"),"fissures only target actual accepted damage");
+   assert(d.some(q=>q[0]==="lineTo"&&Math.abs(Math.hypot(q[1],q[2])-v.radius)<1e-7),"fissure touches exact native field boundary on hit tick");
    lastPulse=n;
   }else if(!r("WeaponVisuals.active"))quiet++;
   if(!r("weaponZones.length")&&r("WeaponVisuals.active===0")&&n){assert.equal(n,evo?5:4);assert(quiet>0);break;}
@@ -68,5 +69,5 @@ for(const app of apps)setup(app,true,5,false,"high",false,0);
 for(const app of apps)app.run("for(const e of enemies){e.x+=400;e.y+=400;}time+=.31;anim+=.31;updateWeaponZones(.31)");
 assert(a.run("visuals.length===1&&casts.length===2&&hits.length===0&&impacts.length===0&&WeaponVisuals.active===1"));
 if(old)assert.equal(trace(a),trace(old));
-const empty=commands(a,"WeaponVisuals.drawLantern();drawRunWeaponZones();WeaponVisuals.draw()");assert(empty.some(q=>q[0]==="arc"&&Math.abs(q[3]-a.run("radius"))<1e-7));
+const empty=commands(a,"WeaponVisuals.drawLantern();drawRunWeaponZones();WeaponVisuals.draw()");assert(empty.some(q=>q[0]==="lineTo"&&Math.abs(Math.hypot(q[1],q[2])-a.run("radius"))<1e-7));assert(a.run("visuals[0].hitOffsets.length===0"));
 console.log("PASS",configs,"actual native lantern configs,",frames,"paired exact simulation frames; original targets/ghosts/cap/cover/timing/area/RNG/casts/impacts/audio/HP, one real pulse and physical rooted model; empty wave still visible.");

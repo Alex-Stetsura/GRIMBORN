@@ -508,7 +508,7 @@ const WeaponVisuals=(()=>{
  GameEvents.on("weapon:lanternVisual",v=>{
   if(!v||![v.x,v.y,v.radius].every(Number.isFinite)||v.radius<=0)return;
   add("funeralLantern",v.x,v.y,0,v.evolution,"pulse",v.radius);
-  const e=events[events.length-1];e.life=.32;e.finalLantern=!!v.final;
+  const e=events[events.length-1];e.life=.32;e.finalLantern=!!v.final;e.hitOffsets=Array.isArray(v.hitOffsets)?v.hitOffsets.filter(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)).slice(0,4):[];
  });
  GameEvents.on("weapon:cast",v=>{
   if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern")return;
@@ -561,8 +561,7 @@ const WeaponVisuals=(()=>{
    }else if(e.kind==="graveChain"&&e.stage==="cast"){
     const r=e.radius||100;for(let i=0;i<Math.max(1,Math.floor(r/9));i++){const d=(i+.5)*9,xx=x+Math.cos(e.angle)*d,yy=y+Math.sin(e.angle)*d*.72-12;c.save();c.translate(xx,yy);c.rotate(screenAngle(e.angle));weaponEllipse(0,0,5,i%2?2:3,e.evo?"#ead2a2":"#a2a19a",1.7);c.restore();}
    }else if(e.kind==="funeralLantern"){
-    const r=(e.radius||24)*(.25+.75*t);weaponEllipse(x,y,r,r*.72,e.evo?"#efb77d":"#a2a078",2);
-    for(let i=0;i<6;i++){const a=i*Math.PI/3+t*.3;circle(x+Math.cos(a)*r,y+Math.sin(a)*r*.72-3,1.5+fade,e.evo?"#e8c688":"#c7a969");}
+    const r=e.radius||24;for(let i=0;i<6;i++){const a=i*Math.PI/3,dx=Math.cos(a)*r,dy=Math.sin(a)*r*.72;line(x,y,x+dx*.42-7*Math.sin(a),y+dy*.42+5*Math.cos(a),e.evo?"#f0c77e":"#d68c4b",2);line(x+dx*.42-7*Math.sin(a),y+dy*.42+5*Math.cos(a),x+dx,y+dy,e.evo?"#f0c77e":"#d68c4b",1.4);}
    }else if(e.kind==="raven"){
     for(let j=0;j<4;j++){const a=e.angle+j*Math.PI/2+t,rr=5+16*t;weaponPolygon(c,"#a3a2ad",x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72,x+Math.cos(a+.2)*(rr+7),y+Math.sin(a+.2)*(rr+7)*.72,x+Math.cos(a-.3)*(rr+4),y+Math.sin(a-.3)*(rr+4)*.72);}
    }else if(e.kind==="chapaEcho"&&e.stage==="cast"){
@@ -1028,9 +1027,10 @@ function drawRunWeaponZones(){
    weaponEllipse(x,y,r,r*.72,col,1.2);weaponEllipse(x,y,13,9,col,1.6);weaponPolygon(c,"#243a35",x,y-8,x+8,y,x,y+8,x-8,y);line(x-5,y,x+5,y,col,1.3);line(x,y-5,x,y+5,col,1.3);
    if(z.evolution)weaponEllipse(x,y,r*.78,r*.56,"#fff1c6",1.5);
   }else if(z.kind==="funeralLantern"){
-   const col=z.evolution?"#e1ba7f":"#b3a16f";c.globalAlpha=.78;weaponEllipse(x,y,r,r*.72,col,1.4);
-   rect(x-6,y-19,12,15,"#393630");rect(x-4,y-17,8,11,col);rect(x-1,y-17,2,11,"#403328");rect(x-7,y-20,14,2,"#8a8064");
-   circle(x,y-11,2.4+Math.sin(anim*13)*.6,"#fff0af");weaponEllipse(x,y-23,4,3,"#a79b79",1.5);
+   const col=z.evolution?"#d7ad68":"#9c9b8a",opened=5*(1-Math.min(1,z.arm/(z.pulses===(z.evolution?5:4)?.30:.64)));c.globalAlpha=.9;
+   weaponPolygon(c,"#25221f",x-14,y-10,x+12,y-10,x+15,y-14,x+15,y-1,x+12,y+4,x-14,y+4);
+   rect(x-12,y-8,24,10,col);rect(x-8,y-8,3,10,"#423629");rect(x+5,y-8,3,10,"#423629");
+   weaponPolygon(c,"#b0a081",x-14,y-10-opened,x+12,y-10-opened,x+15,y-14,x-11,y-14);
   }else if(z.kind==="hammer"||z.kind==="hammerShock"){
    const col=z.evolution?"#f8db9b":"#bb8d63",progress=1-Math.min(1,z.arm/.42);c.globalAlpha=.6+.3*progress;
    weaponEllipse(x,y,r,r*.72,col,2.3);line(x-r,y,x+r,y,col,1);line(x,y-r*.72,x,y+r*.72,col,1);
