@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),baseline=process.argv[2];const h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];const load=new Function('require','__dirname',h+';return load;')(require,__dirname);
+// Controlled quest fixture deliberately starts at authored site and positions at
+// its existing monuments. Native actual E, all real defender kills, and the
+// original reward path are required. Separate natural full-route playtest uses
+// ordinary movement to all monuments, all fights and the minute-30 finale.
+function setup(a,{quest=true,hero=0,phase=2,turn=0}={}){const r=a.run;r(`main();hero=${hero};map=6;level=0;save.campaign.unlocked.fill(true);start();spawnCD=nextBoss=9999;encounterPlan=null;p.need=p.cool=1e9;p.hp=p.max=2000;p.regen=0;p.crit=0;p.inv=0;var q=sideQuest;var earnedGold=gold,earnedXP=p.xp;`);if(quest){r(`Object.assign(p,{x:q.x,y:q.y});if(!sideQuestInteraction()||!resolveSideQuest(q.id,true))throw Error('offer');sideQuestUpdate(.04);for(const t of q.points){Object.assign(p,{x:t.x,y:t.y});if(!sideQuestInteraction())throw Error('read');}for(const e of q.targets)hit(e,1e9,'normal');sideQuestUpdate(.04);`);assert(r("q.phase==='done'&&q.rewarded&&gold===Economy.amount(35)&&NecropolisEpitaphs.saved().length===3"));}r(`enemies=[];p.x=p.y=0;time=1800;var e=spawnFinalGuardian();Object.assign(e,{x:135*Math.cos(${turn}*Math.PI/2),y:135*Math.sin(${turn}*Math.PI/2),phase:${phase},hp:e.max*${phase===2?.5:.2},attack:0,guardianAttackSerial:1});var selected=0,resolved=0,spawned=[];GameEvents.on('necropolis:ritual-sealed',()=>selected++);GameEvents.on('necropolis:ritual-seal-resolved',()=>resolved++);GameEvents.on('enemy:spawn',v=>{if(v.royalRetainer)spawned.push(v.type)});updateEnemies(.016);var goldBefore=gold,xpBefore=p.xp,saveBefore=JSON.stringify(save),tombs=e.royalTombs,deadline=e.warn+e.specialDuration;`);assert(r("e.specialKind==='guardianNecropolisRitual'&&tombs.length===2"));return r;}
+function walk(r,i,dt,delay=.28){r(`var target=tombs[${i}],steps=0,dt=${dt},startAt=time;function tick(){time+=dt;anim+=dt;updatePlayer(dt);updateEnemies(dt);steps++;}mx=my=0;for(let i=0;i<Math.ceil(${delay}/dt);i++)tick();while(dist(target,p)>=41&&e.royalTombs&&steps<200){let dx=target.x-p.x,dy=target.y-p.y,n=Math.hypot(dx,dy);mx=dx/n;my=dy/n;tick();}mx=my=0;`);assert(r("e.royalTombs&&dist(target,p)<42&&!LocationGeometry.firstBlock(6,p.x,p.y,target.x-p.x,target.y-p.y,0)"));}
+function resolve(r){r("while(e.warn>0||e.specialActive>0)tick();");}
+const rows=[];
+for(const viewport of [[390,844],[844,390]])for(const hero of [0,2])for(const phase of [2,3])for(const fps of [22,60])for(const i of [0,1]){
+ const a=load(root,viewport),r=setup(a,{hero,phase,turn:i*2});assert(!r('NecropolisEpitaphs.prompt()'));assert(!r('sideQuestInteraction()'));walk(r,i,1/fps);assert(r("NecropolisEpitaphs.prompt().includes('НАЗВАТЬ')&&e.warn+e.specialActive>0.18"));let remaining=r('e.warn+e.specialActive');
+ r("pause()");assert(!r('sideQuestInteraction()'));r("resume();sideQuestUpdate(.01)");assert(a.get('sideQuestInteract').textContent.includes('НАЗВАТЬ'));
+ assert(r('sideQuestInteraction()&&target.sealed&&selected===1&&resolved===0&&!q.necropolis.sealUsed&&!NecropolisEpitaphs.ritualAvailable(e)&&!sideQuestInteraction()'));
+ const trace=a.capture(()=>r('bossSpecialShape(e,1,e.warn===0)'));assert(trace.includes('ИМЯ ВСПОМНЕНО')&&trace.includes('САРКОФАГ'));
+ resolve(r);assert(r('q.necropolis.sealUsed&&resolved===1&&selected===1&&e.royalRitualUsed&&e.royalTombs===null&&spawned.length===1&&spawned[0]!==target.type&&!sideQuestInteraction()'));
+ assert(r('gold===goldBefore&&p.xp===xpBefore&&JSON.stringify(save)===saveBefore'));r("var m=enemies.find(o=>o.royalRetainer);var hpM=m.hp,damageM=m.damage;hit(m,1e9,'normal')");assert(r('gold===goldBefore&&p.xp===xpBefore&&JSON.stringify(save)===saveBefore'));
+ rows.push({viewport:viewport.join('x'),hero,phase,fps,sealed:r('target.type'),spawned:r('spawned[0]'),remaining,travel:r('time-startAt'),hpM:r('hpM'),damageM:r('damageM')});
+}
+// Learned journal from another run is never a tactical unlock. No E on old
+// saved entries, on an incomplete/declined quest, or after genuine completion
+// without physical interaction. Original exact two retainers emerge.
+for(const quest of [false,true]){const a=load(root),r=setup(a,{quest});if(!quest)r("save.story??={};save.story.royalEpitaphs={version:1,ids:['roven','elira','alren']}");walk(r,0,.04);if(!quest)assert(!r('NecropolisEpitaphs.prompt()||sideQuestInteraction()'));resolve(r);assert(r("spawned.join(',')==='33,34'&&resolved===0&&selected===0&&!q.necropolis.sealUsed"));}
+// Phase threshold cancels unconsumed selection; future genuine ritual remains
+// available, cannot ever suppress two retainers or retain a failed selection.
+const a=load(root),r=setup(a,{quest:true,phase:2});walk(r,0,.04);assert(r('sideQuestInteraction()&&target.sealed'));r('e.hp=e.max*.2;tick()');assert(r('e.phase===3&&!e.royalTombs&&!q.necropolis.sealUsed&&resolved===0'));r('for(let j=0;j<100&&!e.royalTombs;j++)tick();tombs=e.royalTombs');assert(r('tombs&&tombs.length===2&&!tombs.some(t=>t.sealed)'));walk(r,1,.04,0);assert(r('sideQuestInteraction()&&target.sealed'));resolve(r);assert(r("selected===2&&resolved===1&&spawned.join(',')==='33'&&q.necropolis.sealUsed"));
+// Death prior to resolution never consumes or rewards a new proof; new run
+// cannot use stored names alone. Genuine guardian victory remains ordinary.
+const b=load(root),f=setup(b,{quest:true,phase:2});walk(f,1,.04);assert(f('sideQuestInteraction()'));f('p.hp=0;finish(false)');assert(f("state==='over'&&resolved===0&&!q.necropolis.sealUsed&&!enemies.some(o=>o.royalRetainer&&!o.dead)"));f('main();start()');assert(f('sideQuest.phase===\'waiting\'&&!NecropolisEpitaphs.ritualAvailable()&&NecropolisEpitaphs.saved().length===3'));
+console.log(JSON.stringify({cases:rows.length,minWindow:Math.min(...rows.map(q=>q.remaining)),rows},null,2));

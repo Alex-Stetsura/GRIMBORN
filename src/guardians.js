@@ -92,9 +92,10 @@ function necropolisRitual(e){
  return points;
 }
 function releaseRoyalRetainers(e){
- const q=e.royalTombs;if(!q||e.dead)return;e.royalRitualUsed=true;
+ const q=e.royalTombs;if(!q||e.dead)return;const sealed=typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.consumeRitual(e):null;e.royalRitualUsed=true;
  const bp=balanceProfile();
  for(const pos of q){
+  if(pos===sealed)continue;
   const values=EnemyTypes.get(pos.type).stats(time),hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat();
   // Actual normal species stats, but half contact power and a visible grace interval.
   const mob={...pos,hp,max:hp,speed:enemyMovementSpeed(pos.type,false,values),damage:.5*values[2]*diff[level][2]*bp.damageStart*(1+Math.max(0,time-300)/1500*bp.damageLate)*(1+(mapThreat()-1)*.35),dead:false,big:false,royalRetainer:true,royalUntil:time+14,frozen:1.1,hit:0,bladeCD:0,shootCD:1.8,nightCD:2.4,warn:0,attackAnim:0,shieldFlash:0};
