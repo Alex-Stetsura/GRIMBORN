@@ -132,6 +132,30 @@
           "bytes": 1670013
         }
       ]
+    },
+    {
+      "name": "recurringMageSlimeRaster",
+      "frames": 192,
+      "sha256": "c3c35e189a365c1af80faf896faa968c51d42cd8ceb958e03036da5685335e63",
+      "files": [
+        {
+          "path": "boss-raster/recurringMageSlimeRaster-000.js",
+          "sha256": "3ab2e6ae1e46b7bc6ceeea0558eab2bfdade3579d5b6cf7170d3cb5c58f35bdd",
+          "bytes": 1286962
+        }
+      ]
+    },
+    {
+      "name": "recurringTrollExecutionerRaster",
+      "frames": 192,
+      "sha256": "3fc518d9d40f740a6c98df496e9c8593a073026afc48f6b05221891a4771c682",
+      "files": [
+        {
+          "path": "boss-raster/recurringTrollExecutionerRaster-000.js",
+          "sha256": "ba3093882b9eebbb8e8667b4e64afb2b5f120a55d315cf6e6c1aa86576bb8409",
+          "bytes": 1766837
+        }
+      ]
     }
   ]
 }

@@ -204,10 +204,36 @@ const BossArtV2=(()=>{
    recurringMartyrArcherDecoded.set(index,img);while(recurringMartyrArcherDecoded.size>48)recurringMartyrArcherDecoded.delete(recurringMartyrArcherDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
  }
+
+ // Original Seal Mage & Acid Colossus: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringMageSlimeRaster
+ const recurringMageSlimeDecoded=new Map();
+ function rasterRecurringMageSlime(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="6"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMageSlimeDecoded.get(index);
+  if(!img){const [p,r]=recurringMageSlimeRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringMageSlimeDecoded.set(index,img);while(recurringMageSlimeDecoded.size>48)recurringMageSlimeDecoded.delete(recurringMageSlimeDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
+
+ // Original Stone Troll & Village Executioner: recurring-only original rasters, 2 models x 3 phases x 4 directions x 8 poses.
+ // boss-raster:recurringTrollExecutionerRaster
+ const recurringTrollExecutionerDecoded=new Map();
+ function rasterRecurringTrollExecutioner(g,key,phase,dir,frame,action){
+  if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
+  const index=(((key==="8"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringTrollExecutionerDecoded.get(index);
+  if(!img){const [p,r]=recurringTrollExecutionerRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+   for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
+   recurringTrollExecutionerDecoded.set(index,img);while(recurringTrollExecutionerDecoded.size>48)recurringTrollExecutionerDecoded.delete(recurringTrollExecutionerDecoded.keys().next().value);
+  }g.putImageData(img,0,0);return true;
+ }
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
   key=String(key);if(!specs[key])return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+  if((key==="8"||key==="10")&&rasterRecurringTrollExecutioner(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
+  if((key==="6"||key==="9")&&rasterRecurringMageSlime(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="4"||key==="5")&&rasterRecurringMartyrArcher(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="1"||key==="2")&&rasterRecurringAbbotDemon(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
   if((key==="0"||key==="3")&&rasterRecurringMarshal(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
