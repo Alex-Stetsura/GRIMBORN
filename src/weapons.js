@@ -181,7 +181,7 @@ const weaponSynergies={
  boneShield:{flag:"evoBoneShield",passive:"wardRank",rank:2,name:"Цитадель костей",description:"Щит дольше защищает, поглощает пять снарядов и отвечает костяными осколками"},
  raven:{flag:"evoRaven",passive:"farHunt",rank:3,name:"Погребальная стая",description:"Больше воронов; каждый получает ещё одну атаку по новой цели"},
  graveChain:{flag:"evoGraveChain",passive:"closeOath",rank:3,name:"Цепи заточения",description:"Больше связанных врагов; повторный удар по каждой цели"},
- funeralLantern:{flag:"evoFuneralLantern",passive:"crowdGuard",rank:3,name:"Вечное бдение",description:"Больше времени горения, широкий круг и пятая волна"},
+ funeralLantern:{flag:"evoFuneralLantern",passive:"crowdGuard",rank:3,name:"Руки забытых",description:"Древний реликварий раскрывается шире: пятая волна и увеличенный радиус; из трещин поднимаются призрачные руки"},
  voidBeam:{flag:"evoVoidBeam",passive:"shadowStep",rank:3,name:"Разлом бездны",description:"Два пересекающихся широких луча поражают больше целей"}
 };
 // Four original evolutions remain prerequisites based on ordinary stats.
@@ -294,11 +294,12 @@ function updateWeaponZones(dt){
   else if(z.kind==="funeralLantern"&&z.arm<=0&&z.pulses>0){
    const targets=enemies.filter(e=>!e.dead&&!ghostPhased(e)&&Math.hypot(e.x-z.x,e.y-z.y)<=z.radius+(e.big?8:0));
    targets.sort((a,b)=>Math.hypot(a.x-z.x,a.y-z.y)-Math.hypot(b.x-z.x,b.y-z.y));
-   for(const e of targets.slice(0,z.maxHits))hit(e,z.damage,z.kind,{evolution:z.evolution});
+   const hitOffsets=[];
+   for(const e of targets.slice(0,z.maxHits)){const hp=e.hp,dx=e.x-z.x,dy=e.y-z.y;hit(e,z.damage,z.kind,{evolution:z.evolution});if(e.hp<hp)hitOffsets.push({x:dx,y:dy});}
    castCue(z.kind,null,false,{origin:{x:z.x,y:z.y},radius:z.radius,evolution:z.evolution});
    // The original cast/audio and per-target hit events remain unchanged.
    // One visual pulse at the actual locked center/radius, even when empty.
-   GameEvents.emit("weapon:lanternVisual",{x:z.x,y:z.y,radius:z.radius,evolution:z.evolution,final:z.pulses===1});
+   GameEvents.emit("weapon:lanternVisual",{x:z.x,y:z.y,radius:z.radius,evolution:z.evolution,final:z.pulses===1,hitOffsets});
    z.pulses--;z.arm=.64;if(!z.pulses)continue;
   }
   else if(z.kind==="graveChain"&&z.arm<=0){
@@ -423,7 +424,7 @@ registerWeapon("graveChain",{
  }
 });
 registerWeapon("funeralLantern",{
- maxLevel:5,upgrade:{name:"Погребальный фонарь",description:"Ставит тлеющий фонарь на земле рядом с врагом: четыре волны ранят ограниченное число целей; уровень усиливает горение"},
+ maxLevel:5,upgrade:{name:"Погребальный реликварий",description:"Запечатанный реликварий раскрывается рядом с врагом: четыре волны раскалывают землю и ранят ограниченное число целей; уровень усиливает урон"},
  targetRequired:true,fire(target){const r=p.funeralLantern,evo=isWeaponEvolved("funeralLantern"),radius=weaponRadius((38+r*4)*(evo?1.18:1));
   placeWeaponZone({kind:"funeralLantern",x:target.x,y:target.y,arm:.30,life:evo?3.4:2.7,pulses:evo?5:4,maxHits:3+r,damage:p.damage*(.25+r*.06),radius,evolution:evo});
   castCue("funeralLantern",null,false,{origin:{x:target.x,y:target.y},radius,evolution:evo});

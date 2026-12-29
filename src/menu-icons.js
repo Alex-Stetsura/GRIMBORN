@@ -10,7 +10,7 @@ const MenuIcons=(()=>{
 
  raven:['#b9a2c0','<path fill="#8d819c" d="M2 5 12 10 16 15 20 9 30 3 26 15 21 21 19 29 15 25 12 22 6 19Z"/><path fill="#d0bead" d="m18 13 9 2-8 3Z"/><circle cx="19" cy="12" r="1.5" fill="#d18d68"/>'],
  graveChain:['#c3b4a0','<g stroke="#c3b4a0" stroke-width="3" fill="none"><ellipse cx="9" cy="9" rx="6" ry="4" transform="rotate(45 9 9)"/><ellipse cx="16" cy="16" rx="6" ry="4" transform="rotate(45 16 16)"/><ellipse cx="23" cy="23" rx="6" ry="4" transform="rotate(45 23 23)"/></g>'],
- funeralLantern:['#d8bd89','<path fill="#7b6e54" d="M8 7h16l4 4-2 16H6L4 11Z"/><path fill="#e0b56d" d="M10 12h12v11H10Z"/><path stroke="#40362a" stroke-width="2" d="M16 12v11M8 7Q16-2 24 7"/><path fill="#fff0b2" d="m16 13 3 5-3 3-3-3Z"/>'],
+ funeralLantern:['#d8bd89','<path fill="#514c44" d="M4 13 8 8H29L25 13V25H4Z"/><path fill="#a17a4d" d="M4 13H25L29 8V21L25 25H4Z"/><path fill="#f2bd6d" d="M5 11 8 6H29L24 11Z"/><path fill="#d5b778" d="M7 14H10V24H7ZM20 14H23V24H20Z"/><path fill="#e2ac63" d="M13 16 17 13 21 16 17 20Z"/>'],
  fire:['#e78447','<path fill="#9e3736" d="M4 23 5 15 13 13 12 6 19 9 23 3 26 12 29 18 26 27 16 30 8 28Z"/><path fill="#f3a252" d="m9 23 3-8 5-2 2 4 4-7 3 9-3 6-7 3Z"/><path fill="#ffe2a0" d="m15 24 2-7 5 3-2 5Z"/>'],
  bolt:['#91dbe7','<path fill="#4267a1" d="M18 2 4 18 14 19 8 30 27 13 18 12 25 3Z"/><path fill="#bbf5ff" d="M18 4 7 17 17 16 12 25 24 14 15 14 22 4Z"/><path stroke="#79aaca" d="M5 7 2 13m26 7-5 5" fill="none"/>'],
  blades:['#b8b6c8','<path fill="#aeb4bb" d="M6 5q16-2 19 10L18 9 11 11 7 19 2 13Z"/><path fill="#c6ced1" d="M26 27Q10 29 7 17l7 6 7-2 4-8 5 6Z"/><path fill="#c3a36a" d="m14 13 5 1-1 5-5-1Z"/>'],
@@ -79,6 +79,7 @@ const MenuIcons=(()=>{
   g.strokeStyle="#fff4c4";g.lineWidth=.6;g.beginPath();g.arc(18,18,evolved?4.8:3.8,0,Math.PI*2);g.stroke();g.restore();return v;
  }
  function icon(id){
+  if(id==="funeralLantern"||id==="EfuneralLantern")return window.WeaponArtV2?.iconAsset(id==="EfuneralLantern"?"funeralLantern":id,id==="EfuneralLantern")||null;
   if(cache.has(id))return cache.get(id);
   if(id==="threads"||id==="Ethreads"){const v=threadIcon(id==="Ethreads");cache.set(id,v);return v;}
   if(!art[id])return null;
@@ -97,7 +98,7 @@ const MenuIcons=(()=>{
   // The actual weapon atlas drives inventory art; fallback is the legacy SVG
   // for low-level test harnesses or before optional visual pack registration.
   if(kind!=="hero-icon"&&(art[(evolved?"E":"")+id]||weapon[id]||id==="threads")){
-   const sprite=icon((evolved?"E":"")+id)||ArsenalFX.icon(id)||window.WeaponArtV2?.iconAsset(id,evolved);
+   const sprite=icon((evolved?"E":"")+id)||(id!=="funeralLantern"?ArsenalFX.icon(id):null)||window.WeaponArtV2?.iconAsset(id,evolved);
    if(sprite&&typeof sprite.toDataURL==="function"){let uri=relicImageCache.get(sprite);if(!uri){uri=sprite.toDataURL("image/png");relicImageCache.set(sprite,uri);}drawing='<image x="1" y="1" width="30" height="30" href="'+uri+'" preserveAspectRatio="xMidYMid meet"/>';}
   }
   return '<span class="game-icon '+kind+(evolved?' icon-evolved':'')+'" data-icon="'+id+'" style="--icon-accent:'+col+'"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="'+col+'" opacity=".12" d="M5 1h22l4 4v22l-4 4H5l-4-4V5Z"/><path d="M5 1h22l4 4v22l-4 4H5l-4-4V5Z" fill="none" stroke="'+col+'" opacity=".35" stroke-width=".55"/><path fill="none" stroke="#15151b" opacity=".8" d="M3 9V5L5 3h4m14 0h4l2 2v4M3 23v4l2 2h4m14 0h4l2-2v-4"/><g stroke-linecap="round" stroke-linejoin="round" stroke="#171820" stroke-width=".4" paint-order="stroke fill">'+drawing+'</g>'+(evolved?'<path fill="#f8d78e" stroke="#271b2b" stroke-width=".7" d="m26 0 2 4 4 1-3 3 1 5-4-3-4 3 1-5-3-3 4-1Z"/>':'')+'</svg></span>';
