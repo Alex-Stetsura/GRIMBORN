@@ -4,12 +4,22 @@
     {
       "name": "ancientCaveGuardianRaster",
       "frames": 96,
-      "sha256": "65d9e5dc55a9c798883b8f7facc15048c5cea85e2ecdc3a9424bbfbe9bce1310",
+      "sha256": "bda12a0bd09504841235620510fcfa608eef7531c1973e8937b565267fc76f2c",
       "files": [
         {
           "path": "boss-raster/ancientCaveGuardianRaster-000.js",
-          "sha256": "b3d3abed538a73a081244ffe845301c4262de681a50f16bdef52858ac037ffbf",
-          "bytes": 1125283
+          "sha256": "d799136b80cbf6432080adcb40b191378ad9c8d99fd334637a24a6ebb7bfbba4",
+          "bytes": 4076755
+        },
+        {
+          "path": "boss-raster/ancientCaveGuardianRaster-001.js",
+          "sha256": "f7e819120f59a99c3525170735d2f0dd6d8e2c1b7dfe2e8d8bacb29c9a6e8914",
+          "bytes": 4175974
+        },
+        {
+          "path": "boss-raster/ancientCaveGuardianRaster-002.js",
+          "sha256": "f2b333412333c1ccb2d60623c60b794a6c65f756bc50dfdb71300356c8d32006",
+          "bytes": 2225378
         }
       ]
     },

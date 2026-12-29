@@ -26,7 +26,7 @@ function inlineDocument(root){
   if(/<\/style\b/i.test(source))throw Error('Unsafe stylesheet: '+name);
   return '<style data-module="'+name+'">\n'+source+'\n</style>';
  });
- html=html.replace(/<script (?:(?:type="application\/grimborn-motion" data-motion-id="\d+"|type="application\/grimborn-guardian" data-region-id="\d+"(?: data-region-part="\d+")?) )?src="([^"]+)"><\/script>/g,(_,url)=>{
+ html=html.replace(/<script (?:(?:type="application\/grimborn-motion" data-motion-id="\d+"|type="application\/grimborn-guardian" data-region-id="\d+"(?: data-region-part="\d+"(?: data-region-parts="\d+")?)?) )?src="([^"]+)"><\/script>/g,(_,url)=>{
   const name=url.split('?')[0],source=fs.readFileSync(local(root,name),'utf8');
   if(/<\/script\b/i.test(source))throw Error('Unsafe inlining: '+name);
   return '<script data-module="'+name+'">\n'+source+'\n</script>';

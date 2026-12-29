@@ -1,0 +1,147 @@
+{
+  "description": "Normalized original supplied pixel atlas; each cell exactly equals embedded RGBA after palette/RLE decode. Chest rows 0 and 1: closed (0), articulated hinge frames 1–5, open (6); fixed ground x112 y210. Row 2: three genuine hand poses, fixed wrist x92 y216. Remaining four cells transparent. This maintenance source is not loaded by runtime.",
+  "atlas_sha256": "79198b89b5e3cb81258431c5ea0f270c0e360e9853957e0999441648f8bfdc98",
+  "embedded_raster_json_sha256": "0707e18509b3b5f657e3210d0e37b243bd09875de4a112043954c006929e8ed0",
+  "source_sha256": {
+    "chest": "34c4407a387b905daf8e19168bc5dda55345aaa6ea9059e6b692e17ca953fc3b",
+    "hands": "2a9ceccd7261a1b7939d4236d4da1fe9016684f6ca432919e66370b74e624cc2"
+  },
+  "entries": [
+    {
+      "pose": "base-0",
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "baac48164f3424b0ccd61b1776721f593edf37bfbbcc6dfe7fe3dace00cbca16"
+    },
+    {
+      "pose": "base-1",
+      "x": 224,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "f9c7004f1df2435553d136dee97a3244bfef228f2e4c45332e95d37e185e9abf"
+    },
+    {
+      "pose": "base-2",
+      "x": 448,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "adb590a1d1d6a2a32b96cc4a7d93cc556df5f89febee4d493b11219280d091dd"
+    },
+    {
+      "pose": "base-3",
+      "x": 672,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "f99a1b6329d5eeb48749b110608329f95c366664eb441f1ed13dbde0b7553efd"
+    },
+    {
+      "pose": "base-4",
+      "x": 896,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "34727657dd7daec474e24c0612319e5fbaab82025521e13ed3f55f99429f58f9"
+    },
+    {
+      "pose": "base-5",
+      "x": 1120,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "7caa799790a544092f9ab908228b494c5195044d8349d5ba60806a73f3fff99f"
+    },
+    {
+      "pose": "base-6",
+      "x": 1344,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "9942c59ca906cdfbf850b4dac2c312ae9769c4f5045420e4f60cea5d5490a2ee"
+    },
+    {
+      "pose": "evo-0",
+      "x": 0,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "7a94b69a33fb1731033077e08e9523c638b4155ede1ef62686eb11f63d186612"
+    },
+    {
+      "pose": "evo-1",
+      "x": 224,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "4b03724b0aa01cc7f975b2ea844e7b7256cc2a3a1ae98977890e534ab61e1566"
+    },
+    {
+      "pose": "evo-2",
+      "x": 448,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "ec96f4b0eb1ca460ab166f01cc1387de4df5fa02b336f47dd589775f4656c86b"
+    },
+    {
+      "pose": "evo-3",
+      "x": 672,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "9fc7022b2e565b7e7b94b5c6fbecc246701a5913e289ba918a34b18648d9d2d2"
+    },
+    {
+      "pose": "evo-4",
+      "x": 896,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "a960611f5fed00850a3ee6d44fc56183b3290c88eda0f78fcb3616c19745dce2"
+    },
+    {
+      "pose": "evo-5",
+      "x": 1120,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "4569bd8a3feba0c304a74f99eff1d628d4a4d48f8b824d908be76a6a7e0a3593"
+    },
+    {
+      "pose": "evo-6",
+      "x": 1344,
+      "y": 224,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "c8621889095febc69b7fd7ebb62e6cbee582067976de84569436e2cb3e410bbf"
+    },
+    {
+      "pose": "hand-0",
+      "x": 0,
+      "y": 448,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "a27eb070f5d26e0df73e8e2f3b119f37b9a8f35ed2f0970c26491bf2b96b3d8a"
+    },
+    {
+      "pose": "hand-1",
+      "x": 224,
+      "y": 448,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "4dfc06c8b384b2c9a1bfafca8e53ae3d121a54880b975962ef30e44a5796ee2f"
+    },
+    {
+      "pose": "hand-2",
+      "x": 448,
+      "y": 448,
+      "width": 224,
+      "height": 224,
+      "rgba_sha256": "ad368d154013b63a2338fe698000894a1cf030d02ed1920b1050fbd17a78ec08"
+    }
+  ]
+}
