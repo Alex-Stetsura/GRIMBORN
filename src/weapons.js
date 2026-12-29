@@ -25,34 +25,59 @@ function autoTarget(origin=p,used=[],range=p.range,requireLine=false){
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
  const origin=options.origin||{x:p.x,y:p.y};
- GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,baseKind:options.baseKind});
+ GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,halfArc:options.halfArc,baseKind:options.baseKind});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
+}
+// Reach of the visible primary weapon, separate from the existing arsenal
+// targeting stat. Purchased range remains fully usable by secondary skills.
+const meleeReachCaps=Object.freeze({
+ 0:Object.freeze({base:124,statBase:125,cap:154,halfArc:1.31}),
+ 4:Object.freeze({base:104,statBase:104,cap:136,halfArc:1.12}),
+ 5:Object.freeze({base:138,statBase:138,cap:176,halfArc:1.50}),
+ 8:Object.freeze({base:98,statBase:98,cap:130,halfArc:1.12}),
+ 9:Object.freeze({base:108,statBase:108,cap:148,halfArc:Math.PI})
+});
+function basicAttackReach(player=p,id=hero,stat=player.range){
+ const q=meleeReachCaps[id];return q?Math.max(1,Math.min(q.cap,q.base+stat-q.statBase)):stat;
+}
+function basicFanBias(e,count){
+ if(!e||count%2||Math.sin(.085)*dist(p,e)<=(e.big?23:10))return 0;
+ p.rangedFanSide=p.rangedFanSide===1?-1:1;return p.rangedFanSide*.085;
+}
+function basicProjectileLifetime(speed,diagonalPadding=0,minLife=1.4){
+ const life=Math.max(minLife,(p.range-10+diagonalPadding)/speed);
+ return {life,...(life>minLife?{basicReach:{x:p.x,y:p.y,r2:p.range*p.range}}:{})};
+}
+function basicRangeCardText(){
+ if(!isMeleeHero(hero))return "+25 к дальности основной автоатаки и выбору цели оружия";
+ const base=basicAttackReach(),next=basicAttackReach(p,hero,p.range+25),extra=Math.round(next-base);
+ return "+25 к дальности выбора цели дополнительного оружия"+(extra?"; основной удар +"+extra+" (предел "+meleeReachCaps[hero].cap+")":"; основной удар достиг предела "+meleeReachCaps[hero].cap);
 }
 function shoot(e,fire=false){return HeroBuilds.basic(e,fire,shootNative);}
 function shootNative(e,fire=false,nativeDamage=p.damage,extraPierce=0){
 if(!fire&&hero===7){
  // Both hands really launch a projectile, sharing one attack budget.
- const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti;
+ const angle=aimAngle(e),count=Math.max(1,p.multi),evo=!!p.evoMulti,bias=basicFanBias(e,count),travel=basicProjectileLifetime(p.projectileSpeed,1);
  for(let i=0;i<count;i++)for(const hand of [-1,1]){
   const offset={x:p.x-Math.sin(angle)*hand*8,y:p.y+Math.cos(angle)*hand*8};
   const origin=LocationGeometry.blocked(map,offset.x,offset.y,1)?p:offset;
-  const a=aimAngle(e,origin)+(i-(count-1)/2)*.17;
-  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,life:1.4,damage:nativeDamage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
+  const a=aimAngle(e,origin)+(i-(count-1)/2)*.17+bias;
+  addShot({x:origin.x,y:origin.y,vx:Math.cos(a)*p.projectileSpeed,vy:Math.sin(a)*p.projectileSpeed,...travel,damage:nativeDamage*.55*(evo?1.35:1),pierce:evo?2:1,hitTargets:[],kind:"ashasArc",castKind:"ashasArc",evolution:evo,hand});
  }
  castCue("ashasArc",e,true,{baseKind:"ashasArc",angle,evolution:evo});return;
 }
 if(!fire&&(hero===8||hero===9)){
- const angle=aimAngle(e),radius=p.range,kind=hero===8?"leinadClaw":"chapaEcho",halfArc=hero===8?1.12:Math.PI;
+ const angle=aimAngle(e),radius=basicAttackReach(),kind=hero===8?"leinadClaw":"chapaEcho",halfArc=meleeReachCaps[hero].halfArc;
  for(const target of enemies.slice()){
   if(target.dead||ghostPhased(target)||dist(p,target)>radius)continue;
   const a=Math.atan2(target.y-p.y,target.x-p.x)-angle;
   if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>halfArc||LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0))continue;
   hit(target,nativeDamage*(hero===8?1:.86)*(target.big?.90:1),kind);
  }
- castCue(kind,e,true,{baseKind:kind,angle,radius});return;
+ castCue(kind,e,true,{baseKind:kind,angle,radius,halfArc});return;
 }
 if(isMeleeHero(hero)&&!fire){
- const angle=aimAngle(e),radius=hero===0?124:p.range,halfArc=hero===4?1.12:hero===5?1.50:1.31;
+ const angle=aimAngle(e),radius=basicAttackReach(),halfArc=meleeReachCaps[hero].halfArc;
  const frenzy=hero===4?1+(.25+(p.frenzyBonus||0))*clamp(1-p.hp/p.max,0,1):1;
  const targets=enemies.filter(o=>{
   if(o.dead||ghostPhased(o))return false;
@@ -61,27 +86,24 @@ if(isMeleeHero(hero)&&!fire){
   return distance<=radius&&Math.abs(delta)<=halfArc&&!LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,0);
  });
  for(const target of targets){hit(target,nativeDamage*frenzy*(target.big ? 0.90 : 1),"melee");particle(target.x,target.y,hero===4?"#f78854":hero===5?"#92c6a9":"#d8a45c",4);}
- castCue("melee",e,true,{angle});return;
+ castCue("melee",e,true,{angle,radius,halfArc});return;
 }
 let angle=aimAngle(e);
 let count=fire?p.fire:p.multi;
 // Fragile ranged basic attacks: keep the original near/odd fan exactly,
 // but a far selected target must not fall through the even fan's central gap.
 // Shift by half one existing .17 step, alternating deterministically.
-const honestBasic=!fire&&(hero===1||hero===2),shotSpeed=p.projectileSpeed*(hero===3?1.12:1);
-const gap=honestBasic&&e&&count%2===0&&Math.sin(.085)*dist(p,e)>(e.big?23:10);
-let bias=0;if(gap){p.rangedFanSide=p.rangedFanSide===1?-1:1;bias=p.rangedFanSide*.085;}
-// Extend only if the purchased targeting range exceeds finite ordinary
-// flight + body radius. Cap extended casts to their own origin/range; no
-// longer arrow/magic reach for default stats, other skills or other heroes.
-const life=honestBasic?Math.max(1.4,(p.range-10)/shotSpeed):1.4;
-const basicReach=life>1.4?{x:p.x,y:p.y,r2:p.range*p.range}:undefined;
+const honestBasic=!fire&&!isMeleeHero(hero),shotSpeed=p.projectileSpeed*(hero===3?1.12:1);
+const bias=honestBasic?basicFanBias(e,count):0;
+// Preserve native speed, damage, shot count and pierce. Only a purchased
+// primary range beyond the old lifetime gets an extended travel budget.
+const travel=honestBasic?basicProjectileLifetime(shotSpeed):{life:1.4};
 
 for(let i=0;i<count;i++){
  let a=angle+(i-(count-1)/2)*.17;if(bias)a+=bias;
  const kind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
  const castKind=!fire&&count>1?"multishot":kind;
- addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),life, ...(basicReach?{basicReach}:{}),fire,damage:nativeDamage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:(p.evoMulti?2:1)+extraPierce,hitTargets:[],kind});
+ addShot({castKind,evolution:fire?p.evoFire:p.evoMulti,x:p.x,y:p.y,vx:Math.cos(a)*p.projectileSpeed*(hero===3?1.12:1),vy:Math.sin(a)*p.projectileSpeed*(hero===3?1.12:1),...travel,fire,damage:nativeDamage*(fire?(p.evoFire?1.8:1.35):(p.evoMulti?1.35:1))*(hero===3?1.08:1),pierce:(p.evoMulti?2:1)+extraPierce,hitTargets:[],kind});
 }
 const baseKind=fire?"fire":hero===3?"bat":hero===2?"arrow":hero===6?"hex":"magic";
 castCue(!fire&&count>1?"multishot":baseKind,e,true,{baseKind,evolution:fire?p.evoFire:p.evoMulti,angle});
@@ -379,7 +401,7 @@ p.boltCD-=dt;
 for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
-const basicTarget=isMeleeHero(hero)?autoTarget(p,[],hero===0?124:p.range,true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
+const basicTarget=isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate;

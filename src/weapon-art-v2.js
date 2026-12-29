@@ -285,6 +285,16 @@ function cue(c,e,x,y,t){
  }
  if(kind==="graveChain"&&cast){const n=Math.min(15,Math.max(2,Math.floor(r/9)));for(let i=0;i<n;i++){const d=(i+.5)*r/n,yy=y+Math.sin(a)*d*.72-12;drawRelic(c,"chain",x+Math.cos(a)*d,yy,18,e.evo,Math.atan2(Math.sin(a)*.72,Math.cos(a)));}return true;}
  if(kind==="melee"||kind==="blades"){
+  if(kind==="melee"&&cast&&e.radius&&Number.isFinite(e.halfArc)){
+   // The short steel sweep remains at the blade; a subtle, exact ground
+   // edge depicts the actual combat cone rather than scaling the sprite.
+   c.save();c.translate(x,y);c.scale(1,.72);c.rotate(a);
+   c.globalAlpha*=.25;c.strokeStyle=p[3];c.lineWidth=1.5;
+   c.beginPath();c.arc(0,0,r,-e.halfArc,e.halfArc);c.stroke();
+   c.globalAlpha*=.65;c.lineWidth=.85;
+   c.beginPath();c.moveTo(0,0);c.lineTo(r*Math.cos(-e.halfArc),r*Math.sin(-e.halfArc));
+   c.moveTo(0,0);c.lineTo(r*Math.cos(e.halfArc),r*Math.sin(e.halfArc));c.stroke();c.restore();
+  }
   slash(c,x,y-8,a,cast?29:19,p,t,e.evo?2:1);if(!cast)fragments(c,x,y-8,p,t,2,"steel");return true;
  }
  if(areaKinds.has(kind)){

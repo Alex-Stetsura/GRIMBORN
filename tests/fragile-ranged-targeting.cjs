@@ -51,7 +51,8 @@ for(const viewport of [[390,844],[1024,768]]){
  // Exact other hero and secondary-fire signatures, including Morbius
  // multiplication order, melee/magic damage, projectile count, lifetime.
  for(let hero=0;hero<10;hero++)for(const fire of [false,true]){
-  if([1,2].includes(hero)&&!fire)continue;
+  // TEST.35 deliberately extends primary reach for 3/6/7; honest-range.cjs compares their actual default and upgraded boundaries to TEST.34. Secondary fire remains compared here.
+  if([1,2,3,6,7].includes(hero)&&!fire)continue;
   const signature=app=>app.run(`main();hero=${hero};map=0;level=0;save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};start();p.x=p.y=0;p.crit=0;p.multi=4;p.fire=4;p.range=390;enemies=[{x:85,y:0,type:0,big:false,hp:500,max:500,dead:false}];clearProjectiles();shootNative(enemies[0],${fire});JSON.stringify({shots:shots.map(b=>[b.kind,b.vx,b.vy,b.life,b.damage,b.pierce]),hp:enemies[0].hp})`);
   assert.equal(signature(a),signature(b));
  }
