@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.64</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.65</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.64</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.65</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -163,7 +163,7 @@ function heroSelect(){
  lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
  const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
 
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(hero===8?Archanit.description():'')+(hero===7?'<button class="full" style="color:#ffdc91" onclick="malkarGallery()">МАЛЬКАР · ИСТОРИЯ И АРТЫ</button><p>Рывок оставит эхо на 1,65 с. Нажмите ещё раз, чтобы вернуться и рассечь врагов по пути.</p>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(hero===8?Archanit.description():'')+(HeroProfiles.valid(hero)?'<button class="full" onclick="HeroProfiles.open('+hero+',0)"><b>'+heroes[hero][0]+' · ИСТОРИЯ И АРТ</b><small>Личная история и стиль боя ›</small></button>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[
@@ -904,13 +904,4 @@ state="play";
 $("menu").classList.add("hidden");
 }
 
-function malkarGallery(page=0){
- const portrait=page===0;
- panel(`<div style="max-width:680px;margin:auto;text-align:left">
- <button onclick="heroSelect()">‹ К героям</button>
- <h2 style="margin:12px 0;color:#ebc47a">МАЛЬКАР · ПЕРВЫЙ ПРОКЛЯТЫЙ</h2>
- <img style="display:block;width:100%;height:43dvh;object-fit:contain;background:#0b0b10" src="art/${portrait?'malkar':'return'}.webp" alt="${portrait?'Малькар в расколотой маске':'Возврат по золотой нити'}">
- <div class="row"><button class="${portrait?'selected':''}" onclick="malkarGallery(0)">I · Маска</button><button class="${!portrait?'selected':''}" onclick="malkarGallery(1)">II · Нить</button></div>
- <p style="font-size:15px;line-height:1.5;color:#e5dac4">${portrait?'Придворный маг Альрена испытал Печать возвращения на себе. После первого костра за ним осталась тень. После шестого он научился звать их всех. В сюжетном режиме Малькар вспоминает прошлое в каждой из восьми глав.':'Рывок оставляет эхо на 1,65 с. Эхо повторяет разрез с 60% силы. Каждый третий удар стягивает золотой узел и ранит врагов вокруг цели. Заведите врагов между собой и эхом и нажмите «НАЗАД», чтобы рассечь их золотой нитью. Сквозь стены вернуться нельзя. Ульта «Прялка судеб» оставляет шесть теней вокруг места активации. Четыре раза они перекрещивают нити через центр.'}</p>
- <button class="full" onclick="main()">В главное меню</button></div>`);
-}
+function malkarGallery(page=0){return HeroProfiles.open(7,page);}

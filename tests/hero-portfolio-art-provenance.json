@@ -1,0 +1,92 @@
+[
+  {
+    "id": 0,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/0.webp",
+    "sourceSha256": "64546b1cf58a1d2c604ede3e575a397ff882f80eb7ed52c697086d564595c26c",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "64546b1cf58a1d2c604ede3e575a397ff882f80eb7ed52c697086d564595c26c",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 1,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/1.webp",
+    "sourceSha256": "0aa319d6fe0c6fbf45334ea5d221168f839e43060ba28338e7ba7a30adc088d8",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "0aa319d6fe0c6fbf45334ea5d221168f839e43060ba28338e7ba7a30adc088d8",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 2,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/2.webp",
+    "sourceSha256": "5ef9703be01492c7167f05a3e4b2f8ea002dbaafd31bf01eaf97e906ed7fe304",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "5ef9703be01492c7167f05a3e4b2f8ea002dbaafd31bf01eaf97e906ed7fe304",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 3,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/3.webp",
+    "sourceSha256": "282fd3e03ac29f6e3ec1c7b23cb26b3efdd7660b62b496802de1fc8d5f72a820",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "282fd3e03ac29f6e3ec1c7b23cb26b3efdd7660b62b496802de1fc8d5f72a820",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 4,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/4.webp",
+    "sourceSha256": "9efbd81633927136e39da4752f43254201730ce7f42ff16370d20bec3982f08c",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "9efbd81633927136e39da4752f43254201730ce7f42ff16370d20bec3982f08c",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 5,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/5.webp",
+    "sourceSha256": "2546635b96c0692636973883281af59bcf419b3e4cfd0ef5aada684a2cb46299",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "2546635b96c0692636973883281af59bcf419b3e4cfd0ef5aada684a2cb46299",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 6,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/6.webp",
+    "sourceSha256": "95a12a00c3eeb2208c355b0bd5761f46e3e5dac3fc033e24a53d29132bcdd97b",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "95a12a00c3eeb2208c355b0bd5761f46e3e5dac3fc033e24a53d29132bcdd97b",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 7,
+    "source": "gb63-portfolio-ui/art/malkar.webp",
+    "sourceSha256": "c2413b4f9a0d3840cf8578d0666a94121c6629cdd84c8583462afdd087a43686",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "c2413b4f9a0d3840cf8578d0666a94121c6629cdd84c8583462afdd087a43686",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 8,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/8.webp",
+    "sourceSha256": "1c4bb952ac48a3ed201f3119975204960a3d7542ff4e53e8f774b0f83a8ae088",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "1c4bb952ac48a3ed201f3119975204960a3d7542ff4e53e8f774b0f83a8ae088",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  },
+  {
+    "id": 9,
+    "source": "gb61-hero-profiles-candidate/art/hero-portraits/9.webp",
+    "sourceSha256": "a7c08a8783a728709dc56ea82c8c35f2cdc4a77808b3b09193c236f27d6beefc",
+    "width": 1122,
+    "height": 1402,
+    "assetSha256": "a7c08a8783a728709dc56ea82c8c35f2cdc4a77808b3b09193c236f27d6beefc",
+    "style": "Original cinematic character history art selected by owner; independent of stylized gameplay model. Exact previously authored WEBP, no alteration."
+  }
+]
