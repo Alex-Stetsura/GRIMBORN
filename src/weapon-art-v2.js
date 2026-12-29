@@ -481,9 +481,57 @@ function vortexPulseArt(c,e,x,y,t){
  }
  c.restore();return true;
 }
+// Instant native hits show their full footprint immediately. Moving
+// peripheral accents follow the real collision-limited displacement only.
+function nativeAreaCue(c,e,x,y,t){
+ const r=e.radius,p=material(e.kind,e.evo),fade=1-t,kind=e.kind;
+ c.save();
+ if(e.boneIntercept){
+  const palette=P.bone,tx=Number.isFinite(e.targetX)?x+e.targetX-e.x:null,ty=tx===null?null:y+(e.targetY-e.y)*.72;
+  // A single shattered bone plate at the consumed projectile, and the
+  // counter shard only when damage was actually accepted.
+  drawRelic(c,"bone",x,y-8,20*(1-.35*t),e.evo,t*.55);
+  if(tx!==null){
+   const dx=tx-x,dy=ty-y,a=Math.atan2(dy,dx),u=Math.min(1,t/.5),sx=x+dx*u,sy=y+dy*u-8;
+   line(c,[x,y-8,sx,sy],palette[2],2.2*fade+.5);line(c,[x,y-8,sx,sy],palette[3],.65);
+   c.save();c.translate(sx,sy);c.rotate(a);poly(c,[-7,1,-2,-3,6,0,-1,3],palette[2],palette[0],.7);line(c,[-2,-1,6,0],palette[3],.8);c.restore();
+   if(u===1){drawRelic(c,"bone",tx,ty-7,12*fade+4,e.evo,a+1.57);}
+  }
+  c.restore();return true;
+ }
+ // Radius stable for the whole pulse. The pale edge is the actual range;
+ // animation is confined to the interior, not a fictional growing hitbox.
+ const n=quality()===0?6:12;
+ c.globalAlpha*=.50;oval(c,x,y,r,r*.72,p[2],true,e.evo?1.8:1.1);c.globalAlpha*=1.6;
+ if(kind==="gust"){
+  for(let i=0;i<n;i++){const a=i*TAU/n+t*.22,rr=r*(.53+.47*t),arc=.36+(i%3)*.035;
+   // Tapered translucent air ribbons, not HUD dashes; each bends along
+   // the actual radial pressure front with a feathered trailing edge.
+   c.save();c.globalAlpha*=.25+.22*(i%3);const q=[];
+   for(let j=0;j<=5;j++){const v=a+j*arc/5,k=rr+(Math.sin(j*Math.PI/5)*2.8);q.push(x+Math.cos(v)*k,y+Math.sin(v)*k*.72);}
+   for(let j=5;j>=0;j--){const v=a+j*arc/5,k=rr-Math.sin(j*Math.PI/5)*(e.evo?7:4);q.push(x+Math.cos(v)*k,y+Math.sin(v)*k*.72);}
+   poly(c,q,p[2]);c.globalAlpha*=1.3;line(c,q.slice(0,12),p[3],.50+.45*fade);c.restore();
+  }
+  if(window.gameSettings?.particles!==false)for(const m of e.moves||[]){const d=Math.hypot(m.dx,m.dy);if(d<2)continue;
+   const u=Math.min(1,t*1.6),xx=x+m.x,yy=y+m.y*.72;line(c,[xx,yy,xx+m.dx*u,yy+m.dy*u*.72],p[3],.7+1.4*fade);
+  }
+ }else if(kind==="runeMine"){
+  const rr=r*(.25+.75*t);for(let i=0;i<n;i++){const a=i*TAU/n+.13,dx=Math.cos(a),dy=Math.sin(a)*.72;
+   const length=rr*(.62+(i%3)*.12),k=(i%2?1:-1)*3*fade;
+   line(c,[x+dx*rr*.22,y+dy*rr*.22,x+dx*length*.64-dy*k,y+dy*length*.64+dx*k,x+dx*length,y+dy*length],p[0],2.2);
+   line(c,[x+dx*rr*.22,y+dy*rr*.22,x+dx*length*.64-dy*k,y+dy*length*.64+dx*k,x+dx*length,y+dy*length],p[3],.7);
+   if(i%2===0){const xx=x+dx*length,yy=y+dy*length;poly(c,[xx,yy-3,xx+2,yy,xx,yy+3,xx-2,yy],p[2],p[0],.55);}
+  }
+  if(window.gameSettings?.particles!==false)fragments(c,x,y,p,t,0,"steel",e.evo,6);
+ }else{
+  for(let i=0;i<Math.min(n,8);i++){const a=i*TAU/Math.min(n,8),rr=r*(.65+.35*t);drawRelic(c,"bone",x+Math.cos(a)*rr,y+Math.sin(a)*rr*.72-3,13*fade+5,e.evo,a+1.57);}
+ }
+ c.restore();return true;
+}
 const areaKinds=new Set(["gust","chapaEcho","runeMine","hammer","vortex","boneShield","dawnWard","funeralLantern"]);
 function cue(c,e,x,y,t){
  const p=material(e.kind,e.evo),a=e.angle||0,kind=e.kind,cast=e.stage==="cast",r=e.radius||24;
+ if(e.areaSource||e.boneIntercept)return nativeAreaCue(c,e,x,y,t);
  if(kind==="hammer")return hammerImpact(c,e,x,y,t);
  if(kind==="funeralLantern")return lanternPulse(c,e,x,y,t);
  if(kind==="vortex")return vortexPulseArt(c,e,x,y,t);
@@ -554,7 +602,13 @@ function pool(c,x,y,r,e,t,life){
 function zone(c,x,y,z,t){const r=z.radius,e=!!z.evolution,k=z.kind,p=material(k,e);
  if(k==="vortexEcho")return true; // actual native echo alone owns its field
  if(k==="hammer"||k==="hammerShock")return hammerZone(c,x,y,z);
- if(k==="runeMine"){groundedRing(c,x,y,r,P.poison,1,"runes",e);drawRelic(c,"mine",x,y-2,27,e,t*.15);return true;}
+ if(k==="runeMine"){
+  // Pending physical trap: full blast boundary subdued, armed trigger
+  // is the inner .76 radius from updateWeaponZones, no cast/explosion yet.
+  c.save();c.globalAlpha*=z.arm>0?.36:.60;oval(c,x,y,r,r*.72,p[2],true,.8);
+  c.globalAlpha*=1.2;oval(c,x,y,r*.76,r*.76*.72,z.arm>0?p[1]:p[3],true,z.arm>0?.8:1.25);
+  drawRelic(c,"mine",x,y-2,27,e,z.arm>0?0:t*.15);c.restore();return true;
+ }
  if(k==="funeralLantern")return lanternZone(c,x,y,z,t);
  return false;
 }

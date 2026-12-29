@@ -168,6 +168,19 @@ function drawGuardianHazard(q,kind,col,f){
  }
  c.restore();
 }
+function drawForestSiegeHazard(q,col,f){
+ if(q.shape!=="sector"){drawGuardianHazard(q,"guardianForest",col,f);return;}
+ // Bark roots surge along the actual marked outer band, never outside it.
+ c.save();c.strokeStyle="#584333";c.lineWidth=4;c.globalAlpha=.85;
+ for(let j=0;j<48;j++){
+  const a=q.a-q.arc+(j+.5)*2*q.arc/48,rad=q.r-q.w*(.2+.65*f),x=q.x+Math.cos(a)*rad,y=q.y+Math.sin(a)*rad;
+  if(X(x)<-35||X(x)>W+35||Y(y)<-50||Y(y)>H+35)continue;
+  const ux=Math.cos(a),uy=Math.sin(a),h=10+16*Math.sin(Math.PI*(.1+.8*f));
+  c.strokeStyle="#423227";c.lineWidth=5;c.beginPath();c.moveTo(x+ux*15,y+uy*15);c.quadraticCurveTo(x,y-8,x-ux*12,y-uy*12-h);c.stroke();
+  c.strokeStyle="#93b567";c.lineWidth=1.7;c.beginPath();c.moveTo(x+ux*12,y+uy*12);c.lineTo(x,y-3);c.lineTo(x-ux*10,y-uy*10-h);c.stroke();
+ }
+ c.restore();
+}
 function drawRelicVisuals(){
  const r=p.relic;if(!r?.id)return;
  c.save();c.translate(X(0),Y(0));c.scale(1,.72);

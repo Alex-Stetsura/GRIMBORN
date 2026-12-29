@@ -36,16 +36,24 @@ function dangerColor(e){return e.specialColor||"#ff514d";}
 // A stable two-tone edge keeps a telegraph legible over dark or bright floors.
 // Draw the exact existing collision path: no extra hazard area. Future beats
 // use broken outlines and a faint wash; active impacts use a solid bright edge.
-function bossZoneSurface(col,alpha,progress,impact,active,fade){
+function bossZoneSurface(col,alpha,progress,impact,active,fade,committed=false){
  c.fillStyle=col;
  c.globalAlpha=active?.48*fade:impact?.065:.095+progress*.105;
  c.fill();
- c.setLineDash(active?[]:impact?[3,5]:[6,3]);
+ c.setLineDash(active||committed&&!impact?[]:impact?[3,5]:[6,3]);
  c.lineWidth=active?4.4:3.7;c.strokeStyle="#171219";
  c.globalAlpha=active?.88*fade:.80;c.stroke();
  c.lineWidth=active?2.8:1.9;c.strokeStyle=active?"#fff0d4":col;
  c.globalAlpha=active?.96*fade:impact?.58:.76+.20*clamp(alpha,0,1);
  c.stroke();c.setLineDash([]);
+}
+function drawRecurringPressureHint(e){
+ if(!(e.warn>0)||!recurringPressureKind(e))return;
+ const x=X(e.specialOX),y=Y(e.specialOY);if(x>=-22&&x<=W+22&&y>=-22&&y<=H+22)return;
+ const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
+ const px=W/2+dx*f,py=H/2+dy*f;
+ c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="pursuitCharge"?"ТАРАН":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
@@ -96,6 +104,16 @@ function bossSpecialShape(e,alpha,impact=false){
    if(inner)c.arc(q.x,q.y,inner,q.a+q.arc,q.a-q.arc,true);else c.lineTo(q.x,q.y);c.closePath();
   }
  }
+ const forestSiege=kind==="guardianForestSiege"?e.forestSiege:null;
+ if(forestSiege&&!impact&&forestSiege.locked){
+  const q=forestSiege,at=q.safe;
+  if(at&&Math.hypot(at.x-p.x,at.y-p.y)>8){
+   // A real reachable clear point in the final geometry, not an added HUD.
+   c.save();c.strokeStyle="#d8e6ab";c.fillStyle="#d8e6ab";c.globalAlpha=.78;c.lineWidth=1.7;
+   c.beginPath();c.arc(at.x,at.y,8,0,Math.PI*2);c.stroke();
+   c.beginPath();c.moveTo(at.x-4,at.y);c.lineTo(at.x,at.y+4);c.lineTo(at.x+6,at.y-5);c.stroke();c.restore();
+  }
+ }
  const resonance=kind==="guardianCathedralResonance"?e.cathedralResonance:null;
  if(resonance){
   const {ox,oy,direction,gap,inner,outer,reverse}=resonance;
@@ -110,7 +128,7 @@ function bossSpecialShape(e,alpha,impact=false){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
-  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
+  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!forestSiege?.locked);
   if(kind==="guardianFortressGates"){
    // Overhead fire: numbered beats would clutter a phone. Nested rings and
    // short downward streaks show the fixed landing points and arrival order.
@@ -122,6 +140,7 @@ function bossSpecialShape(e,alpha,impact=false){
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
   if(resonance){c.globalAlpha=.85*fade;c.strokeStyle="#f1deff";c.lineWidth=2.7;c.beginPath();const r=resonance.reverse?q.r-q.w*f:q.r-q.w+q.w*f;c.arc(q.x,q.y,r,q.a-q.arc,q.a+q.arc);c.stroke();}
+  else if(forestSiege){drawForestSiegeHazard(q,col,f);}
   else if(e.questBoss){drawSideQuestImpact(q,e,f);}
   else if(e.trialJudge){c.fillStyle="#e8d0ff";for(let j=0;j<5;j++){const a=j*Math.PI*2/5; c.fillRect(q.x+Math.cos(a)*10-2,q.y+Math.sin(a)*10-12*f,4,10+8*f);}}
   else if(typeof NightVisuals!=="undefined"&&NightVisuals.guardianBurst(q,e,col,f)){}
@@ -135,10 +154,10 @@ function bossSpecialShape(e,alpha,impact=false){
    c.fillStyle="#14343c";c.fillRect(q.x-5,y-2,3,3);c.fillRect(q.x+2,y-2,3,3);
   }else if(kind==="flame"){
    for(let j=0;j<7;j++){const a=q.a-q.arc+(j+.5)*2*q.arc/7,r=q.r-q.w*.4,x=q.x+Math.cos(a)*r,y=q.y+Math.sin(a)*r,h=14+10*Math.sin(f*5+j*2);c.fillStyle="#ff9d42";c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y);c.lineTo(x+3,y-h*.6);c.lineTo(x-2,y-h);c.closePath();c.fill();c.fillStyle="#ffe5a0";c.fillRect(x-2,y-6,4,6);}
-  }else if(kind==="volley"){
+  }else if(kind==="volley"||kind==="interceptVolley"){
    const x=q.x+Math.cos(q.a)*q.len*f,y=q.y+Math.sin(q.a)*q.len*f;
    c.save();c.translate(x,y);c.rotate(q.a);c.strokeStyle="#fff1b0";c.lineWidth=3;c.beginPath();c.moveTo(-20,0);c.lineTo(7,0);c.stroke();c.fillStyle="#ffbe54";c.beginPath();c.moveTo(12,0);c.lineTo(2,-5);c.lineTo(2,5);c.closePath();c.fill();c.restore();
-  }else if(kind==="charge"){
+  }else if(kind==="charge"||kind==="pursuitCharge"){
    c.save();c.translate(q.x+Math.cos(q.a)*q.len*f,q.y+Math.sin(q.a)*q.len*f);c.rotate(q.a);c.strokeStyle="#f1f5ff";c.lineWidth=3;for(let j=-1;j<=1;j++){c.beginPath();c.moveTo(-12,j*12-5);c.lineTo(1,j*12);c.lineTo(-12,j*12+5);c.stroke();}c.restore();
   }else if(kind==="roots"){
    c.save();c.translate(q.x,q.y);c.rotate(q.a);c.strokeStyle="#682c37";c.lineWidth=6;c.beginPath();c.moveTo(0,0);for(let j=1;j<=6;j++)c.lineTo(q.len*j/6,Math.sin(j*3)*6);c.stroke();c.strokeStyle="#ffd2b8";c.lineWidth=2;for(let j=1;j<=5;j++){const x=q.len*j/6;c.beginPath();c.moveTo(x-5,-8);c.lineTo(x,0);c.lineTo(x+5,8);c.stroke();}c.restore();
@@ -516,8 +535,22 @@ const WeaponVisuals=(()=>{
   const e=events[events.length-1];e.life=.30;e.vortexEcho=!!v.echo;
   e.vortexMoves=(Array.isArray(v.moves)?v.moves:[]).filter(m=>[m.fromX,m.fromY,m.toX,m.toY].every(Number.isFinite)).sort((a,b)=>Math.hypot(b.toX-b.fromX,b.toY-b.fromY)-Math.hypot(a.toX-a.fromX,a.toY-a.fromY)).slice(0,3);
  });
+ // Native area events are emitted once at the real footprint, not once per victim.
+ const areaSourceKinds=new Set(["gust","runeMine","boneShield"]);
+ GameEvents.on("weapon:areaVisual",v=>{
+  if(!v||!areaSourceKinds.has(v.kind)||![v.x,v.y,v.radius].every(Number.isFinite)||v.radius<=0)return;
+  add(v.kind,v.x,v.y,0,v.evolution,"cast",v.radius);
+  const event=events[events.length-1];event.areaSource=true;event.life=.35;
+  event.moves=Array.isArray(v.moves)?v.moves.filter(m=>[m.x,m.y,m.dx,m.dy].every(Number.isFinite)).slice(0,6):[];
+ });
+ GameEvents.on("weapon:boneInterceptVisual",v=>{
+  if(!v||![v.x,v.y].every(Number.isFinite))return;
+  add("boneShield",v.x,v.y,0,v.evolution,"cast",0);
+  const event=events[events.length-1];event.boneIntercept=true;event.life=.32;
+  if(v.target&&[v.target.x,v.target.y].every(Number.isFinite)){event.targetX=v.target.x;event.targetY=v.target.y;}
+ });
  GameEvents.on("weapon:cast",v=>{
-  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex")return;
+  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex"||areaSourceKinds.has(v.kind))return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
@@ -535,7 +568,7 @@ const WeaponVisuals=(()=>{
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
  });
  GameEvents.on("weapon:impact",v=>{
-  if(!v||v.kind==="hammer"||v.kind==="funeralLantern"||v.kind==="vortex")return; // one actual area cue; native HP/text still renders per hit
+  if(!v||v.kind==="hammer"||v.kind==="funeralLantern"||v.kind==="vortex"||(areaSourceKinds.has(v.kind)&&(!v.baseKind||v.baseKind===v.kind)))return; // one actual area cue; native HP/text still renders per hit
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
@@ -548,7 +581,7 @@ const WeaponVisuals=(()=>{
    events[w++]=e;
    if((e.kind==="hammer"||e.kind==="funeralLantern"||e.kind==="vortex")&&window.WeaponArtV2?.cue)continue; // ground layer before damage text
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
-   if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
+   if(!weaponVisible(x,y,Math.max(45,e.radius||0,e.boneIntercept?100:0)))continue;
    c.save();c.globalAlpha=fade;
    if(window.WeaponArtV2?.cue(c,e,x,y,t)){c.restore();continue;}
    if(e.kind==="leinadWeb"&&e.stage==="cast"){
@@ -1225,7 +1258,7 @@ if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
 
 if(typeof SwampPatriarch!=="undefined")SwampPatriarch.warning(e);
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
-else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));}
+else if(e.big&&e.warn>0){bossSpecialShape(e,.54+.27*Math.sin(anim*18));drawRecurringPressureHint(e);}
 else if(e.big&&e.specialActive>0){bossSpecialShape(e,.85,true);}
 if(e.type===1&&!e.big){drawGhostPursuit(e);if(e.ghostPhaseWarn>0||ghostPhased(e)){
  const t=ghostPhased(e)?1-(e.ghostPhase/.36):1-(e.ghostPhaseWarn/.24);

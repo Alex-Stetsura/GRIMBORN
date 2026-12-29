@@ -59,6 +59,9 @@ r('main();map=0;level=0;start();time=1799;spawn(true);var actualBoss=boss;time=1
 assert(r('Math.abs(prevHP-p.hp-50*(1-p.armor))<1e-5'));
 r('actualBoss.type=5;actualBoss.shootWarn=.01;actualBoss.shootCD=0;actualBoss.shotTX=p.x;actualBoss.shotTY=p.y;var shotCount=enemyShots.length;EnemyTypes.get(5).move(actualBoss,.02,80,0,1);');
 assert(r('enemyShots.length===shotCount+1&&Math.abs(enemyShots.at(-1).damage-7*diff[level][2]*1.25)<1e-8'));
-r('actualBoss.x=g.x+400;actualBoss.y=g.y;actualBoss.shootWarn=.01;EnemyTypes.get(5).move(actualBoss,.02,80,0,1)');
-assert(r('Math.abs(enemyShots.at(-1).damage-7*diff[level][2])<1e-8'));
+// The shooter now correctly cancels a stale target if actual range/LOS
+// is lost. Use a genuine in-arena, out-of-aura shooter and legal current
+// target, rather than a synthetic n=80 while p remains far away/covered.
+r(`var archerArena=GuardianArena.snapshot(),legalShot=null;outer:for(let i=0;i<32;i++){const a=i*Math.PI/16,x=archerArena.x+Math.cos(a)*400,y=archerArena.y+Math.sin(a)*400;if(dist({x,y},g)<=340||LocationGeometry.blocked(map,x,y,24))continue;for(let j=0;j<16;j++){const b=j*Math.PI/8,tx=x+Math.cos(b)*100,ty=y+Math.sin(b)*100;if(Math.hypot(tx-archerArena.x,ty-archerArena.y)>458||LocationGeometry.blocked(map,tx,ty,12)||LocationGeometry.projectileBlock(map,x,y,tx-x,ty-y,1))continue;legalShot={x,y,tx,ty};break outer;}}if(!legalShot)throw Error("no legal out-of-aura cast");Object.assign(actualBoss,{x:legalShot.x,y:legalShot.y,shootWarn:.01});p.x=legalShot.tx;p.y=legalShot.ty;var actualN=dist(actualBoss,p),newCount=enemyShots.length;EnemyTypes.get(5).move(actualBoss,.02,actualN,(p.x-actualBoss.x)/actualN,(p.y-actualBoss.y)/actualN)`);
+assert(r('!GuardianArena.buffed(actualBoss)&&enemyShots.length===newCount+1&&Math.abs(enemyShots.at(-1).damage-7*diff[level][2])<1e-8'));
 console.log("PASS actual attack zone and archer cast damage +25% only inside active aura");

@@ -57,7 +57,26 @@ function drawMapHazards(){
   for(let i=0;i<4;i++){const a=anim*1.4+i*Math.PI/2,px=x+Math.cos(a)*q.radius*.55,py=y+Math.sin(a)*q.radius*.34;rect(px-1,py-1,3,2,"#dfff9c");}c.restore();
  }
 }
+function drawVillageGrab(e){
+ if(!villageGrabOrdinary(e)||e.frozen>0)return;
+ const d=VillageGrabRules;
+ if(e.villageGrabWarn>0){
+  const ox=X(e.villageGrabOX),oy=Y(e.villageGrabOY),vx=e.villageGrabTX-e.villageGrabOX,vy=e.villageGrabTY-e.villageGrabOY,len=Math.hypot(vx,vy),a=Math.atan2(vy,vx),tracking=OrdinaryAim.tracking(e.villageGrabWarn);
+  c.save();c.translate(ox,oy);c.scale(1,.72);c.rotate(a);
+  // Exact capsule for the committed segment, no enormous fake radius.
+  c.beginPath();c.moveTo(0,-d.width);c.lineTo(len,-d.width);c.arc(len,0,d.width,-Math.PI/2,Math.PI/2);c.lineTo(0,d.width);c.arc(0,0,d.width,Math.PI/2,Math.PI*1.5);c.closePath();
+  c.globalAlpha=tracking?.13:.22;c.fillStyle="#913b46";c.fill();c.globalAlpha=tracking?.62:.98;c.strokeStyle=tracking?"#d88785":"#f0a197";c.lineWidth=1.5;c.setLineDash(tracking?[4,3]:[]);c.stroke();c.setLineDash([]);
+  c.globalAlpha=tracking?.4:.8;for(let i=1;i<=2;i++){const xx=len*i/3;c.beginPath();c.moveTo(xx+4,-4);c.lineTo(xx-1,0);c.lineTo(xx+4,4);c.stroke();}c.restore();
+ }
+ if(e.villageGrabFX>0){
+  const t=1-e.villageGrabFX/d.recover,fade=1-t,x=X(e.x),y=Y(e.y)-13;
+  const px=e.villageGrabLanded?e.villageGrabHitX+(e.villageGrabPullX-e.villageGrabHitX)*Math.min(1,t*3):e.villageGrabTX,py=e.villageGrabLanded?e.villageGrabHitY+(e.villageGrabPullY-e.villageGrabHitY)*Math.min(1,t*3):e.villageGrabTY;
+  const u=t<.18?.8+.2*t/.18:Math.max(0,1-(t-.18)/.82),tx=x+(X(px)-x)*u,ty=y+(Y(py)-8-y)*u;
+  c.save();c.globalAlpha=fade*.9;for(const sign of [-1,1]){c.beginPath();c.moveTo(x,y+sign*2);c.quadraticCurveTo((x+tx)*.5,(y+ty)*.5+sign*4,tx,ty);c.strokeStyle=sign<0?"#6e292f":"#d68a85";c.lineWidth=sign<0?2.8:1.15;c.stroke();}c.restore();
+ }
+}
 function drawMapMobWarning(e){
+ if(e.type===11){drawVillageGrab(e);return;}
  if(e.type!==8||e.big||!e.slamWarn)return;
  const x=X(e.slamX),y=Y(e.slamY);c.save();c.fillStyle="#d6b76a";c.strokeStyle="#f1ca7e";c.globalAlpha=.24;c.beginPath();c.ellipse(x,y,34,24.48,0,0,Math.PI*2);c.fill();c.globalAlpha=OrdinaryAim.tracking(e.slamWarn)?.55:.95;c.setLineDash(OrdinaryAim.tracking(e.slamWarn)?[4,3]:[]);c.stroke();c.setLineDash([]);c.restore();
 }

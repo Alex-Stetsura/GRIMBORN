@@ -28,6 +28,55 @@ function moveTroll(e,dt,n,vx,vy){
  if(e.slamCD<=0&&n<85&&OrdinaryAim.reachable(e,p,85)){e.slamX=p.x;e.slamY=p.y;e.slamWarn=e.slamWarnMax=.9;e.attackAnim=.9;return;}
  localMove(e,dt,n,vx,vy);
 }
+// The Blood Village's hungry ghoul has a genuine short claw tether. It
+// tracks during preparation, commits during the final readable warning,
+// then can drag only a player who actually accepts contact-sized damage.
+// Assigned witnesses/encounters and recurring bosses keep their own rules.
+const VillageGrabRules=Object.freeze({range:94,min:26,width:12,warn:.98,cool:6,recover:.32,pull:24,space:18,maxActive:1,minTime:75});
+function villageGrabOrdinary(e){return map===2&&e.type===11&&!e.big&&!e.dead&&!e.elite&&!e.encounterId&&!e.storyConsequence&&e.witnessIndex===undefined;}
+function villageGrabAim(e){e.villageGrabOX=e.x;e.villageGrabOY=e.y;e.villageGrabTX=p.x;e.villageGrabTY=p.y;e.attackTX=p.x;e.attackTY=p.y;}
+function villageGrabCancel(e){e.villageGrabWarn=0;e.villageGrabFX=0;e.attackAnim=0;e.villageGrabCD=OrdinaryAim.retry;}
+function villageGrabTick(e,dt){
+ if(!villageGrabOrdinary(e))return;
+ e.villageGrabCD=Math.max(0,(e.villageGrabCD??(1.7+(e.shootCD||1.5)))-dt);
+ e.villageGrabFX=Math.max(0,(e.villageGrabFX||0)-dt);
+ if(e.villageGrabWarn>0&&e.frozen>0)villageGrabCancel(e);
+}
+function villageGrabCast(e){
+ const d=VillageGrabRules,x=e.villageGrabOX,y=e.villageGrabOY,tx=e.villageGrabTX,ty=e.villageGrabTY;
+ e.villageGrabWarn=0;e.villageGrabCD=d.cool;e.villageGrabFX=d.recover;e.attackAnim=d.recover;e.attackKind="village-grab";e.villageGrabLanded=false;e.villageGrabPullX=tx;e.villageGrabPullY=ty;
+ // Only the actual committed capsule and unobstructed line may hit. Damage
+ // and dodge/invulnerability are the ordinary authoritative player rules.
+ if(cavePointSegment(p.x,p.y,x,y,tx,ty)<=d.width&&!LocationGeometry.firstBlock(map,x,y,p.x-x,p.y-y,0)){
+  const hp=p.hp,px=p.x,py=p.y;
+  takeDamage(e.damage,{sourceType:e.type,x,y,kind:"village-grab"});
+  if(p.hp<hp&&p.hp>0&&!e.dead&&!(p.burst>0)){
+   const dx=e.x-p.x,dy=e.y-p.y,n=Math.hypot(dx,dy),step=Math.max(0,Math.min(d.pull,n-d.space));
+   if(step>0)LocationGeometry.move(map,p,dx/(n||1)*step,dy/(n||1)*step,12);
+   e.villageGrabLanded=true;e.villageGrabHitX=px;e.villageGrabHitY=py;e.villageGrabPullX=p.x;e.villageGrabPullY=p.y;
+  }
+ }
+ e.attackTX=tx;e.attackTY=ty;GameEvents.emit("enemy:attack",e);
+ GameEvents.emit("enemy:village-grab",{source:e,landed:e.villageGrabLanded,x,y,tx,ty,pullX:e.villageGrabPullX,pullY:e.villageGrabPullY});
+}
+function moveVillageGhoul(e,dt,n,vx,vy){
+ if(!villageGrabOrdinary(e)){localMove(e,dt,n,vx,vy);return;}
+ const d=VillageGrabRules;
+ if(e.villageGrabWarn>0){
+  if(OrdinaryAim.tracking(e.villageGrabWarn)){
+   if(!OrdinaryAim.reachable(e,p,d.range)){villageGrabCancel(e);return;}
+   villageGrabAim(e);
+  }else if(Math.hypot(e.x-e.villageGrabOX,e.y-e.villageGrabOY)>1.5){villageGrabCancel(e);return;} // a displaced caster cannot lash from its old position
+  e.villageGrabWarn=Math.max(0,e.villageGrabWarn-dt);
+  if(e.villageGrabWarn===0)villageGrabCast(e);
+  return;
+ }
+ if(e.villageGrabFX>0)return;
+ if(time>=d.minTime&&(e.villageGrabCD??2.5)<=0&&n>=d.min&&n<=d.range&&OrdinaryAim.reachable(e,p,d.range)&&enemies.filter(m=>villageGrabOrdinary(m)&&(m.villageGrabWarn>0||m.villageGrabFX>0)).length<d.maxActive){
+  villageGrabAim(e);e.villageGrabWarn=e.villageGrabWarnMax=d.warn;e.attackAnim=d.warn;e.attackKind="village-grab-warn";GameEvents.emit("enemy:attack",e);return;
+ }
+ localMove(e,dt,n,vx,vy);
+}
 function trackAcidTrail(e,dt){
  if(e.type!==9||e.dead||morbiusFight||map!==1||e.frozen>0)return;
  e.acidCD=Math.max(0,(e.acidCD||0)-dt);
@@ -65,5 +114,5 @@ BossTypes.register("detachedArm",updateFinalGuardian);
 EnemyTypes.register(8,{stats:t=>[35+22*clamp(t/900,0,1),43,9+3*clamp(t/900,0,1)],bossSpeed:51,move:moveTroll});
 EnemyTypes.register(9,{stats:t=>[22+12*clamp(t/900,0,1),49,5.5+1.5*clamp(t/900,0,1)],bossSpeed:55,move:localMove});
 EnemyTypes.register(10,{stats:()=>[50,51,10],bossSpeed:55,move:localMove});
-EnemyTypes.register(11,{stats:()=>[28,69,8],bossSpeed:59,move:localMove});
+EnemyTypes.register(11,{stats:()=>[28,69,8],bossSpeed:59,move:moveVillageGhoul,tick:villageGrabTick});
 EnemyTypes.register(12,{stats:()=>[100,65,13],bossSpeed:65,move:localMove});
