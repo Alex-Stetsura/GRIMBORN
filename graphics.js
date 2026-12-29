@@ -1624,6 +1624,8 @@ window.drawMorbiusBossSprite=(e,x,y)=>{
  const size=phase===3?100:83;c.drawImage(sprite,Math.round(x-size/2),Math.round(y-size+10+bob),size,size);c.restore();
 };
 function drawAttackFx(kind,x,y,scale){
+ // Authoritative melee cast owns a single blade ribbon; other weapons retain their own cast cues.
+ if((kind===0||kind===4||kind===5)&&window.WeaponArtV2?.primaryMeleeCue)return;
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);

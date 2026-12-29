@@ -1,0 +1,1260 @@
+=== regression
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 1024x768 PASS
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 390x844 PASS
+63s deterministic all-weapons trace hero 0 PASS
+63s deterministic all-weapons trace hero 1 PASS
+63s deterministic all-weapons trace hero 2 PASS
+63s deterministic all-weapons trace hero 3 PASS
+Single-loop, event routing, projectile reuse, enemy/boss/weapon extension PASS
+1800 real loop callbacks with drawing stubs, bounded pools, FPS counter PASS
+Auto-aim in four directions, independent movement/sprite, melee from behind, lightning and shield target priority PASS
+Pause-only purchased map, moving route, map markers and full-map zoom PASS
+Monotonic difficulty, fixed enemy speeds on every map/tier/hero, accessible ranged bosses, map scaling and bounded lifesteal across all tiers PASS
+Offscreen ray-spawn margin in four viewports, recycling no rewards or dangling shields PASS
+Ghost pursuit limited, telegraph locked, sidestep safe and swept hit confirmed; boss base movement unchanged PASS
+Run regeneration rank increment and cap reflect balance profile PASS
+Species-specific actual hits, projectile provenance/reset, cast origins and evolved weapon cues PASS
+Full-run victory trophy (not boss kill) PASS
+Brief telegraphed ghost intangibility, no damage/projectile waste, boss unaffected PASS
+Ordinary archer cap, melee majority, projected separation, bounded speed, staggered shots and untouched boss PASS
+Fixed nine-wave clock, simultaneous boss HUD/map, individual death/music, isolated duel restore, flank speed and separation PASS
+Eight actual curse effects, visible persistent boss soul, refusal/no save mutation, double-click guard, cap/reset, XP menu priority, Morbius drop and arsenal PASS
+
+=== mobile-controls
+390x844: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+844x390: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+1024x768: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+320x568: geometry safe areas, min targets, collision, original event handlers, simultaneous pointers and keyboard PASS
+Fixed joystick center, out-of-zone rejection and safe localStorage restore PASS
+Play-only non-passive touch/gesture lock, menu pointer unaffected, second touch does not seize joystick, fixed body CSS PASS
+
+=== dash-visuals
+PASS: four distinct dash animations, multiple real-position frames, Morbius large bat + reformation, bounded low-quality trails, particle-off transformation, reset, no RNG or player mutation
+
+=== sustain-balance
+PASS Strannik unchanged, run sustain/speed ranks, wound-time recovery, dash floor, actual HP leech, meta ranks preserve value, tier guardian scaling
+
+=== class-traits
+PASS class traits 10/10: tier scaling, actual damage, cooldown, invulnerability, glyphs, constraints, no persistence, co-op inactive.
+
+=== location-geometry
+PASS: 147 deterministic cells, max solid coverage 4.71%, 24px boss connectivity, 18 physical obstacle detours, swept collision, all crossings, spawn/secret safety and cache cap.
+PASS: real entry-point player dash, mob detouring at fixed speed, clear rare arena placement and world drawing on all three maps.
+
+=== guardian-arena
+PASS 8-map final circle: 9 surviving bosses preserved/separated; terrain-safe dash and movement; mobile-size enemy approach unblocked; aura timing/range/damage/expiry; death and new-run reset; no early arena.
+PASS portal gating, retained nightmare portal state, secret duel blocked, Village arena remains until detached arm defeat
+PASS actual attack zone and archer cast damage +25% only inside active aura
+
+=== bosses
+PASS six bosses, three phases each, locked telegraphs/dodge tests, six unique timed patterns, hit once, disc/strip/sector, Morbius phase/aim, event counts {
+  'boss:spawn': 7,
+  'boss:warn': 39,
+  'boss:attack': 39,
+  'boss:phase': 14
+}
+
+=== boss-directional
+PASS: 8 bosses × 3 phases × 4 cardinal models × 6 locomotion frames, real-motion facing/idle, locked attack facing, bounded atlas and no simulation mutation/RNG.
+
+=== hero-ultimates
+0 Кровавая ярость kills: 12 stages: swing,swing,swing,swing,swing,swing,swing,swing,swing
+1 Восстание павших kills: 12 stages: summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit,summon-hit
+2 Град стрел kills: 12 stages: volley,arrow-hit,arrow-hit,arrow-hit,arrow-hit,arrow-hit,volley,arrow-hit,arrow-hit,arrow-hit,arrow-hit,arrow-hit,volley,arrow-hit,arrow-hit
+3 Рой ночи kills: 12 stages: bat-wave,bat-wave,bat-wave
+Single purchase, legacy save unlock, exact kill-based charge, four real unique attacks, player ownership, pause/reset and no self-recharge PASS
+
+=== run-intro
+PASS 3 distinct camp drawings, prone/rising poses, no pre-run gameplay/clock, challenge starts from zero, skip, retry, reset and QA scene
+
+=== test2-release
+PASS 3D SOLO TEST.44 normal fresh progress, locked maps, 3 open friends, test1 save untouched, existing money and ranks preserved, QA in-memory only
+
+=== dash-timestep
+PASS 10 heroes × 5 timestep patterns × stationary/moving, same nominal distance, 0.32 s immunity, cooldown, solid terrain collision {"samples":100,"collision":{"x":-599.0002159928057,"y":-537,"wall":-587,"blocked":false},"stationary":[{"step":"60fps","distance":48.96000000000001,"expected":48.96},{"step":"30fps","distance":48.96000000000001,"expected":48.96},{"step":"25fps","distance":48.959999999999994,"expected":48.96},{"step":"22fps","distance":48.959999999999994,"expected":48.96},{"step":"variable","distance":48.959999999999994,"expected":48.96}]}
+
+=== fragile-hero-balance
+PASS specialist Wanderer-only sustain, unchanged HP/speed, hard tiers and all other classes
+
+=== friend-heroes
+PASS three open Test2 heroes, real paired directed projectile/claw/360 echo, multishot and melee gating, damage and directional hit, dash, each distinct charged ultimate, class rank isolation
+
+=== hero-builds
+PASS 20 archetypes, 10 heroes, three tiers, real menu selection/start/attack, no default stat mutation, scoped save, trial/lock guard, five evolution ledger intact
+
+=== death-review
+PASS exact 10s record, armor/overkill/defense, true lethal after revive, actual projectile death, report, exit/reset/limits
+
+=== melee-occlusion
+PASS actual tree collision, five melee heroes across three tiers, no damage through terrain or wasted basic cooldown, attack resumes around tree, original ranges and damage unchanged
+
+=== shield-charge-terrain
+PASS late wave close obstacle aborts cleanly; unobstructed special still applies damage
+PASS 24 obstructed and 24 clear native shield charges: eight maps, three phases, locked warning and actual movement stop at terrain, no hit behind obstruction; original clear path and damage preserved
+
+=== upgrade-preview
+PASS actual preview and applied values for eight defence upgrades on three difficulties; no mutation, vow, no healing trial, real UI option, one selection
+
+=== projectile-cover
+PASS direct enemy arrows/hero arrows/spears blocked and clear on 8 maps each; 24 blocked/open crimson archer phases; water gaps, visible-target selection, reposition, swept hit, expiry, shield, piercing order
+
+=== huntress-escape
+PASS distant real Mage warning, active future hazard, cooldown, actual one hit, expired warning and safe dash do not charge
+
+=== boss-warning-contrast
+PASS actual locked disc/strip/sector shapes; uniform contrast at pulse trough; expired beats disappear, pending remain dashed, active bright solid; no input mutation
+
+=== direct-magic-timestep
+PASS native Necromancer and twin caster at 16/45 ms, all tiers; ordered pierce, strict expiry, existing hit radius, ghost phase, unchanged magical traversal of solid cover
+
+=== hex-bat-timestep
+PASS actual Witch curse, splash and two distinct targets plus Morbius bat at both engine timesteps on three difficulties; one/two real pierce budgets, expiry, original terrain traversal
+
+=== fire-timestep
+PASS fireball native regular/evolved direct and splash at 16/45 ms, three difficulties, expiry, nearest hit, original magic cover
+
+=== lethal-order
+PASS actual fatal arrow/altar, lethal projectile before leech and contact before orbit blade, no posthumous guardian reward, survivor altar, one-time settlement, original explicit revivals and no-heal vow
+
+=== economy
+PASS actual nine scheduled waves: 378/522/695 full Forest yields, non-scheduled bosses excluded, one reward per wave, final cap and one seal.
+PASS actual portal entry, old gold unchanged, all subsequent reward types multiplied exactly once.
+PASS map multipliers, +25% Midas on all new earnings, two-part Village guardian single payout.
+PASS prices, owned item/duplicate guard, purse 20/15/10/5%, permanent soul cache migration/recovery, no replacement or quit cache.
+PASS all 10 starting movement ceilings, no lost ranks, diminishing exact UI, untouched base hero identity.
+PASS rank1–4 historical damage/attack, rank5–8 diminishing, maximum Ranger stats bounded; permanent HP, armor and core stat formulas unchanged.
+
+=== random-encounters
+Success paths, actual rewards, all 20 event render paths and idempotence: Лагерь беженцев, Раненый рыцарь, Заблудший ребёнок, Осада часовни, Проклятый купец, Пленный некромант, Горящий обоз, Чёрный алтарь, Странствующий кузнец, Охота на чудовище, Могила без имени, Кровавый дождь, Разорванная печать, Пожиратель душ, Ложный святой, Проклятая реликвия, Колодец забвения, Последний костёр, Караван мертвецов, Зов подземелья PASS
+3% one-time roll, all selections, failure/refusal, alternate necromancer path, cost guards, expiry, reset, map and active rendering PASS
+
+=== challenges
+PASS: unlock gates, map marker, judge attack/model phases, 99/100 dash, main-weapon restriction, no-heal, reward persistence, reset
+PASS QA challenge scene, unlock screen and real reward path (isolated save)
+
+=== expanded-challenges
+Expanded trials: four independent real objectives, owner/eligibility/deadline guards, two one-slot relics, two persistent seals, legacy hero save, reset PASS
+Four QA victory scenes use real reward path (isolated save) PASS
+
+=== guardians
+PASS all 3 final guardians × 3 phases, distinct art/patterns, real damage, prior waves, victory/relic idempotence, all three relic effects and slot/reset
+Public guardian scene starts actual 30:00 encounter PASS
+
+=== encounter-difficulty
+Shared party scaling 1–4, stable target ordering, fixed warning, dodge and one-hit CONFORMANCE PASS [ 20, 33, 46, 59 ]
+hard 0 Варвар idle done play 24.12 53/175 objective 22 spawned 20 kills 20
+hard 0 Варвар active done play 23.2 193/200 objective 77 spawned 20 kills 20
+hard 0 Некромант idle done play 23.6 64/110 objective 98 spawned 20 kills 20
+hard 0 Некромант active done play 22.52 110/110 objective 62 spawned 20 kills 20
+hard 0 Охотница idle failed play 18.24 37/125 objective 0 spawned 16 kills 12
+hard 0 Охотница active done play 22.8 92/125 objective 84 spawned 20 kills 20
+hard 0 Морбиус idle failed play 18.24 10/132 objective 0 spawned 16 kills 15
+hard 0 Морбиус active done play 22.08 132/132 objective 81 spawned 20 kills 20
+hard 11 Варвар idle done play 45.04 25/215 objective 100 spawned 34 kills 33
+hard 11 Варвар active done play 45.04 175/175 objective 100 spawned 34 kills 32
+hard 11 Некромант idle failed over 21.64 -3/130 objective 100 spawned 16 kills 13
+hard 11 Некромант active done play 45.04 110/110 objective 100 spawned 34 kills 30
+hard 11 Охотница idle failed over 27.72 -2/150 objective 100 spawned 22 kills 18
+hard 11 Охотница active done play 45.04 170/170 objective 100 spawned 34 kills 33
+hard 11 Морбиус idle failed over 30.36 -3/172 objective 100 spawned 24 kills 21
+hard 11 Морбиус active done play 45.04 132/132 objective 100 spawned 34 kills 22
+
+=== hero-art-v2
+PASS all 10 heroes × four directions × six walk and four attack states, native 80px atlas, unique PNGs, spider spinnerets, bounded cache and exact key identity. States rendered: 400 (native PNG)
+
+=== mob-art-v2-runtime
+PASS index.html 390×844 all map regular models, explicit sprite draw, death sequence, no gameplay mutation, bounds
+PASS index.html 844×390 all map regular models, explicit sprite draw, death sequence, no gameplay mutation, bounds
+
+=== art-atlas
+PASS: 4×4 directional 48px hero poses, 7 distinct 48px mobs, 7×3 64px boss phases, 6×2 flap frames, 18 props, 3 deterministic biomes×3 detail levels, bounded art and terrain caches.
+
+=== demon-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+
+=== skeleton-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+
+=== ghost-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+
+=== barbarian-raster
+PASS 144 native Barbarian states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== elemental-timestep
+PASS native ice/poison/dragon at 16/45ms; strict lifetime, valid impact, original freeze, splash, pools, no extra hits
+
+=== huntress-raster
+PASS 144 native Huntress states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== archer-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+
+=== necromancer-raster
+PASS 144 native Necromancer states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== heavy-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+
+=== returning-timestep
+PASS native returning chakram and homing raven at 16/45ms, exact lifetime, valid impact and original per-leg ledger/cap
+
+=== leinad-web
+PASS actual rear origin, eight 360° radial strands, one cast/2.5s, one damage per enemy/volley, weaker boss damage with no slow, nonstacking 25% slow and expiry, wall sweep/LOS, no other hero effect
+
+=== morbius-raster
+PASS 144 native Morbius states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== mage-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 39px gameplay
+
+=== berserker-raster
+PASS 144 native Berserker states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== cave8-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave8-pose
+PASS real draw: cave troll locks all four warning directions, actual hit/recovery follow attack timer not global animation; low/high identical pose, contact unchanged, no entity mutation.
+
+=== knight-raster
+PASS 144 native CursedKnight states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== slime-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 41px gameplay
+
+=== slime-pose
+PASS real draw: slime idle no invented warning, contact and recovery in all four directions under original timer, low/high independent of global animation; entity unchanged.
+
+=== witch-raster
+PASS 144 native Witch states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== village10-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 41px gameplay
+
+=== village10-pose
+PASS real draw: village undead idle no invented warning, contact and recovery in all four directions under original timer, low/high independent of global animation; entity unchanged.
+
+=== expedition
+PASS 1024x768 defence, contest, hunt, captain, pause, keyboard/touch button, retry, death, timeout, settlement, save, campaign isolation
+PASS 390x844 defence, contest, hunt, captain, pause, keyboard/touch button, retry, death, timeout, settlement, save, campaign isolation
+
+=== ashas-raster
+PASS 144 native Ashas states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== arachnid-raster
+PASS 144 native Arachnid states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== village11-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 41px gameplay
+
+=== village11-pose
+PASS real draw: hungry ghoul idle no invented warning, contact and recovery in all four directions under original timer, low/high independent of global animation; entity unchanged.
+
+=== village13-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== village13-pose
+PASS real draw: golem initial locked rock angle not ricochet endpoint; four directions, low/high, .44 throw/recovery and unchanged ordinary contact; entity untouched.
+
+=== cave-supports
+PASS actual Cave guardian warnings and timed collapse; terrain damage cap, both sides, no crit/leech abuse, no repeat, route payoff, single safe hit, abandoned/other map/trial isolation, simultaneous lethal loss, reset
+
+=== route-choices
+PASS route map 0
+PASS route map 1
+PASS route map 3
+PASS route map 4
+PASS route map 5
+PASS route map 6
+PASS route map 7
+PASS 7 generic map geometry (Village dedicated suite), physical choice via full update/render, native combat, rewards once, safe bypass, abort cleanup, atlas integration.
+
+=== cave-mobs
+PASS staged eight cave types, no cross-map force, 6 unique locked warnings/casts, web slow/dash escape, spores no stacking, stone ricochet, reflected beam, capped expiry, hunter noise lock, gargoyle zigzag flight and fixed speed
+
+=== cave-healer
+PASS late rare healer (2.5%, cap 1), cave-only forced spawn, real locked channel, only wounded ordinary allies, 20%/80 cap, six-second cooldown, no stacking, range/death/freeze interruption, no player or boss healing
+
+=== run-analytics
+Run analytics: applied damage, prevention, minutes, coop owner, bosses, four result tabs, save invariance, reset PASS
+
+=== herald-raster
+PASS 144 native Herald states match source raster; six walk and four distinct attack states per direction, clean binary alpha
+
+=== cave14-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave14-pose
+PASS real draw: gargoyle locked warning, active dive beyond attackAnim, existing recovery then regular flight immediately, low/high, entity unchanged.
+
+=== weapon-path
+PASS 1024x768 0→500 focus pivot, 3 choices, defense+discovery intact, real UI rank/partner/evolution, one focus, five cap, ten heroes/18 recipes, trial and Expedition isolation
+PASS 390x844 0→500 focus pivot, 3 choices, defense+discovery intact, real UI rank/partner/evolution, one focus, five cap, ten heroes/18 recipes, trial and Expedition isolation
+
+=== recipe-archive
+PASS actual legal evolution, genuine cast/intercept, 30:00 guardian victory & two-part Village, no unused/death/exit/trial/Expedition/phase record, auth report, idempotent best, Grimoire display and corrupt save migration
+
+=== weapons
+Expanded arsenal: 9 new weapons, 9 passives, 14 evolutions, legal caps/prerequisites, focused picker, defense and synergy partner slots, actual impact/return/pull/block/delay mechanics, distinct evolved draw commands, run reset/save safety PASS
+Public fixture: isolated guard, maps/difficulty, dash, class menu and 14 real upgrade choices PASS
+Ghost pursuit warning corridor and dash afterimages PASS
+Public fixture triggers the real ghost pursuit warning PASS
+Playtest stand: ghost phase, archer spread and two scheduled bosses PASS
+
+=== synergy-limit
+18 combined legacy/new evolutions, true max 5, stale action/direct write rejection, ordinary upgrades remain, arsenal, per-player slots and next-run reset PASS
+
+=== grimoires
+PASS real shop prices, save migration/persistence, locked content, insufficient/duplicate purchase guards, exact runtime evolution/gift/relic data, pause reference, no stat/map/gold mutation beyond purchase
+
+=== run-shop
+Permanent utility purchases: costs, no repeat purchases, once-per-run reroll, finite XP magnet, difficulty-scaled flask and no-heal oath, reset PASS
+
+=== progression
+PASS: all 84 bought class nodes, costs/caps, lock, isolation, migration/reload, ranger compatibility, combat effects, no-upgrade stats on 3 difficulties
+
+=== cave15-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave15-pose
+PASS real draw: spider locked web warning .83, existing .44 cast/recovery, immediate scuttle, low/high; no entity mutation.
+
+=== cave-guardian-raster
+PASS 216 final Cave native states, 96 independently painted poses, normal troll separate, 116px live footprint, locked warning and active pose, no mutation
+
+=== boss-art-v2
+PASS actual 112px Canvas atlas 49 models, directions, phases, gait, attacks, arm detachment, renderer-only state, bounded 220 cache; > 4704 pose samples
+
+=== forest-guardian-raster
+PASS 216 final Forest native states, 96 independently painted poses, regular boss separate, 125px live footprint, locked warning and active pose, no mutation
+
+=== forest-guardian-raster-cinematic
+PASS actual early-guardian cinematic capture renders native new forest art, exact match to BossArtV2.draw, 144px capture and 130px collapse draw, preserves actor/canvas/lights. No cinematic source edits.
+
+=== cave16-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave16-pose
+PASS real draw: blind hunter locked sound warning .94, active sprint beyond attackAnim, existing recovery and immediate gait, low/high, entity unchanged.
+
+=== village-witnesses
+PASS 1024x768 authored doors/roads/fence, native movement, actual mob contact + bell + player intercept, pause/wait, two/one survivors, bounded full/half reward, death, two-part guardian, Leya journal/save, candle/reset/abandon/trial
+PASS 390x844 authored doors/roads/fence, native movement, actual mob contact + bell + player intercept, pause/wait, two/one survivors, bounded full/half reward, death, two-part guardian, Leya journal/save, candle/reset/abandon/trial
+
+=== campaign-story-ui-solo
+PASS real index dashboard 8 maps/3 acts, story arrival/skip, solo pause no damage/time, peer-safe event, journal, first actual guardian/defeat, return and final choices, durable story and 3 viewports
+
+=== story-consequences
+PASS actual dashboard/story panel choice at 3 viewports, explicit rescue/leave, peer rejected, physical ally and one-time help, curse mini-boss telegraph and real death, no gold/XP/kills, persistent reload data
+
+=== audio
+Audio: 19 distinct casts, 22 distinct impacts, 8 distinct species attack/death/confirmed-damage signatures, 15 cast/impact evolutions, 4 projectile source signatures, boss cues, footsteps for 4 heroes, reusable noise, bounded voice load, independent mute/volume, pause/resume, no RNG use: PASS
+Four unique ultimate start and step sound signatures PASS
+Three unique guardian warning sounds PASS
+Menu score, no replay on render, distinct click/confirm and SFX mute PASS
+Funeral embers, ignition, breath/rise unique audio while simulation is paused PASS
+Six cave species distinct warning, attack, damage, death, voice, movement; no surface aliases, independent warning/cast, capped/muted/RNG-free: PASS
+Shaman: six unique audio cues, actual healing validated and independent of release, distant/muted/no-op heals silent, bounded/RNG-free PASS
+Test1 friends: 21 distinct cast/hit/dash/hurt/ultimate/pulse/footstep cues, fictional echo shout, capped/muted/RNG-free PASS
+Leinad radial silk: separate cast/impact, explicit routing, no claw/poison alias, flood bounded, mute/RNG-free PASS
+Material Foley: 48 cast/impact paths and 14 enemy damage types use zero pitch oscillators; 14 distinct decaying PCM materials, <1.2MB, no clipping/RNG PASS
+Raven, grave chain and funeral lantern: 12 distinct base/evolved cast and impact Foley signatures, 24 voice cap PASS
+Twenty regional enemies × six mutually unique cues, five support signatures, five guardians × six cues, PCM/no RNG, flood/mute PASS
+
+=== village-witness-raster
+PASS 32 independently painted native RGBA poses, directional selection, fixed sole baseline, alpha retained, actual canvas draw; standing frame on stop
+
+=== cave17-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave17-pose
+PASS real draw: crystal sentinel initial locked beam angle not ricochet endpoint; four directions, low/high, .44 beam/recovery and unchanged ordinary contact; entity untouched.
+
+=== cave18-raster
+PASS 72 native source atlas pixel-identical states, four directions, four or five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave18-pose
+PASS real draw: fungal infector initial locked spore angle; four directions, low/high, .44 spore/recovery and unchanged ordinary contact; entity untouched.
+
+=== cave20-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 44px gameplay
+
+=== cave20-pose
+PASS actual healing channel tracks moving ally, 1.15s warning and .45s FX, cancellation immediate; all 4 directions high/low, native 44px, entity untouched
+
+=== ordinary-contact
+PASS candidate 120 native ice contacts, all 10 heroes ×3 difficulties × 16/45ms ×2 viewport sizes; real thaw, post-move range/retreat, death, big boss, elite, independent projectiles/fields, truthful visual cue
+[{"viewport":"390x844","hero":0,"tier":0,"dt":0.045,"initial":{"hp":175,"frozen":1.53064,"enemyHp":479.84},"first":{"hp":175,"attack":0,"frozen":1.48564,"x":11}},{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"initial":{"hp":110,"frozen":1.5564448,"enemyHp":473.3888},"first":{"hp":110,"attack":0,"frozen":1.5114448,"x":11}},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"initial":{"hp":125,"frozen":1.5309238528,"enemyHp":479.7690368},"first":{"hp":125,"attack":0,"frozen":1.4859238528,"x":11}}]
+
+=== swamp21-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== swamp21-pose
+PASS actual mud-lunge locked warning, dash outlasts attack timer, recovery; high/low directions, native 59px, no big-boss alias, entity untouched
+
+=== swamp22-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== swamp22-pose
+PASS actual bog-snare warning, release, recovery, original field, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== swamp-patriarch
+PASS 390x844 all 3 phases wet/dry, locked vector/no obstacle clipping or contact, visible native ripple, accepted damage/frost, dry recovery, real hit once, threshold defer, monolith/edge, unchanged relic/seal
+PASS 1024x768 all 3 phases wet/dry, locked vector/no obstacle clipping or contact, visible native ripple, accepted damage/frost, dry recovery, real hit once, threshold defer, monolith/edge, unchanged relic/seal
+[{"viewport":"390x844","wet":true,"phase":1,"lock":{"ox":1046.1538781861377,"oy":965.0564081209242,"x":1047,"y":1105,"dx":0.8461218138622872,"dy":139.94359187907583,"wet":true,"len":139.94614975104255},"maxStep":8.746634359440224,"crossed":true},{"viewport":"390x844","wet":true,"phase":2,"lock":{"ox":1046.1538781861377,"oy":965.0564081209242,"x":1047,"y":1105,"dx":0.8461218138622872,"dy":139.94359187907583,"wet":true,"len":139.94614975104255},"maxStep":8.746634359440224,"crossed":true},{"viewport":"390x844","wet":true,"phase":3,"lock":{"ox":1046.1538781861377,"oy":965.0564081209242,"x":1047,"y":1105,"dx":0.8461218138622872,"dy":139.94359187907583,"wet":true,"len":139.94614975104255},"maxStep":8.746634359440224,"crossed":true},{"viewport":"390x844","wet":false,"phase":1,"lock":{"ox":119.152,"oy":0,"x":0,"y":1.4591911541200543e-14,"dx":-119.152,"dy":1.4591911541200543e-14,"wet":false,"len":119.152},"maxStep":7.447000000000003,"crossed":false},{"viewport":"390x844","wet":false,"phase":2,"lock":{"ox":119.152,"oy":0,"x":0,"y":1.4591911541200543e-14,"dx":-119.152,"dy":1.4591911541200543e-14,"wet":false,"len":119.152},"maxStep":7.447000000000003,"crossed":false},{"viewport":"390x844","wet":false,"phase":3,"lock":{"ox":119.152,"oy":0,"x":0,"y":1.4591911541200543e-14,"dx":-119.152,"dy":1.4591911541200543e-14,"wet":false,"len":119.152},"maxStep":7.447000000000003,"crossed":false}]
+
+=== village-guardian-raster
+PASS 648 Village states exact atlas (432 body, 216 hand); 288 unique generated poses, binary alpha, native 112, live footprint 116/75, exact intact != detached, no mutation, warning lock preserved. min coverage {"body":2968,"hand":1537}
+
+=== village-guardian-raster-cinematic
+PASS actual Village cinematic capture of detached boss, exact native draw at identical transform/crop and 144px capture preserves actor/canvas/lights
+
+=== swamp23-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== swamp23-pose
+PASS actual staggered venom warning, release, recovery, original field outlasts attack timer, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== swamp24-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== swamp24-pose
+PASS actual moving-ally ward warning, release, recovery, cancellation, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== swamp-guardian-raster
+PASS 216 target states exact atlas, 96 unique poses, min coverage 3384, all 12 native submerged clips visible (1841 minimum pixels), exact label footprint, no entity mutation.
+
+=== swamp-guardian-raster-cinematic
+PASS actual swamp native 144px cinematic capture pixel-exact to translated draw; actor/canvas/lights unchanged; all eight guardians use native 144px capture.
+
+=== fort25-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== fort25-pose
+PASS actual shield rush locked warning, active dash outlasts attack timer, recovery, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== fort26-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== fort26-pose
+PASS actual locked arbalest aim, release, recovery, original staggered field outlasts attack timer, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== fortress-siege
+PASS 390x844 actual arbalest wall/gate, original duration & open damage, guardian strips/discs, legal joystick front/flank, mixed defenders/rally, standard capture/reward once, death/abandon
+PASS 1024x768 actual arbalest wall/gate, original duration & open damage, guardian strips/discs, legal joystick front/flank, mixed defenders/rally, standard capture/reward once, death/abandon
+[{"viewport":"390x844","covered":true,"pre":{"hp":2000,"blocked":true},"warning":{"warn":1.12,"zones":[{"shape":"strip","x":1034,"y":1060,"a":1.5707963267948966,"len":25.98,"w":9,"t":0,"d":0.23,"fired":true}],"origin":{"x":1034,"y":1060}},"post":{"hp":2000,"hit":false,"duration":0.51}},{"viewport":"390x844","covered":false,"pre":{"hp":2000,"blocked":false},"warning":{"warn":1.12,"zones":[{"shape":"strip","x":1200,"y":1060,"a":1.5707963267948966,"len":41,"w":9,"t":0,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1099,"a":1.5707963267948966,"len":41,"w":9,"t":0.07,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1138,"a":1.5707963267948966,"len":41,"w":9,"t":0.14,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1177,"a":1.5707963267948966,"len":41,"w":9,"t":0.21000000000000002,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1216,"a":1.5707963267948966,"len":41,"w":9,"t":0.28,"d":0.23,"fired":true}],"origin":{"x":1200,"y":1060}},"post":{"hp":1987.52,"hit":true,"duration":0.51}},{"viewport":"1024x768","covered":true,"pre":{"hp":2000,"blocked":true},"warning":{"warn":1.12,"zones":[{"shape":"strip","x":1034,"y":1060,"a":1.5707963267948966,"len":25.98,"w":9,"t":0,"d":0.23,"fired":true}],"origin":{"x":1034,"y":1060}},"post":{"hp":2000,"hit":false,"duration":0.51}},{"viewport":"1024x768","covered":false,"pre":{"hp":2000,"blocked":false},"warning":{"warn":1.12,"zones":[{"shape":"strip","x":1200,"y":1060,"a":1.5707963267948966,"len":41,"w":9,"t":0,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1099,"a":1.5707963267948966,"len":41,"w":9,"t":0.07,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1138,"a":1.5707963267948966,"len":41,"w":9,"t":0.14,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1177,"a":1.5707963267948966,"len":41,"w":9,"t":0.21000000000000002,"d":0.23,"fired":true},{"shape":"strip","x":1200,"y":1216,"a":1.5707963267948966,"len":41,"w":9,"t":0.28,"d":0.23,"fired":true}],"origin":{"x":1200,"y":1060}},"post":{"hp":1987.52,"hit":true,"duration":0.51}}]
+
+=== fortress-guardian-raster
+PASS 216 target states exact atlas, 96 unique poses, min coverage 3832, all 12 native direction and action locks, exact label footprint, no entity mutation.
+
+=== fortress-guardian-raster-cinematic
+PASS actual fortress native 144px cinematic capture pixel-exact to translated draw; actor/canvas/lights unchanged; all eight guardians use native 144px capture.
+
+=== fort27-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== fort27-pose
+PASS actual locked forge strike and staggered fire field, recovery, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== fort28-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== fort28-pose
+PASS actual moving ally rally channel and recovery/cancel, all directions high/low; native 59px, no big-boss alias, entity untouched
+
+=== cathedral-guardian-raster
+PASS 216 target states exact atlas, 96 unique poses, min coverage 3840, all 12 native direction and action locks, exact label footprint, no entity mutation.
+
+=== cathedral-guardian-raster-cinematic
+PASS actual cathedral native 144px cinematic capture pixel-exact to translated draw; actor/canvas/lights unchanged; all eight guardians use native 144px capture.
+
+=== portable-play
+{
+  "parts": 6,
+  "maxPartBytes": 4194085,
+  "shellBytes": 35307,
+  "decodedBytes": 36323174,
+  "inlineSha256": "2cf806412ade37bc8ddb2d97451cdb221c3721ebe70ac088f6c7987650b2440b",
+  "allLocalStylesAndImages": true,
+  "fflateExact": true,
+  "shellBootExact": true,
+  "standaloneBootExact": true,
+  "deterministic": true
+}
+
+=== cat29-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== cat29-pose
+PASS Cathedral type29 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== cat30-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== cat30-pose
+PASS Cathedral type30 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== necropolis-guardian-raster
+PASS 216 target states exact atlas, 96 unique poses, min coverage 3056, all 12 native direction and action locks, exact label footprint, no entity mutation.
+
+=== necropolis-guardian-raster-cinematic
+PASS actual necropolis native 144px cinematic capture pixel-exact to translated draw; actor/canvas/lights unchanged; all eight guardians use native 144px capture.
+
+=== nec33-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== nec33-pose
+PASS Necropolis type33 native windup/release/recovery, all directions, same gameplay size, raised ordinary same model and no big-boss alias
+
+=== nec34-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== nec34-pose
+PASS Necropolis type34 native windup/release/recovery, all directions, same gameplay size, raised ordinary same model and no big-boss alias
+
+=== abyss-guardian-raster
+PASS 216 target states exact atlas, 96 unique poses, min coverage 3421, all 12 native direction and action locks, exact label footprint, no entity mutation.
+
+=== abyss-guardian-raster-cinematic
+PASS actual abyss native 144px cinematic capture pixel-exact to translated draw; actor/canvas/lights unchanged; all eight guardians use native 144px capture.
+
+=== nec35-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== nec35-pose
+PASS Necropolis type35 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== nec36-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== nec36-pose
+PASS Necropolis type36 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== forest-recurring-03-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"0":2467,"3":3908}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== cat31-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== cat31-pose
+PASS Cathedral type31 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== cat32-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== cat32-pose
+PASS Cathedral type32 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== forest-recurring-12-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"1":2663,"2":2143}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== forest-recurring-45-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"4":3227,"5":2956}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== recurring-69-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"6":2608,"9":2534}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== recurring-810-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"8":3446,"10":2831}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== aby37-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== aby37-pose
+PASS Abyss type37 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== aby38-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== aby38-pose
+PASS Abyss type38 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== recurring-1122-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"11":2179,"22":2667}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== recurring-2125-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"21":2430,"25":3092}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== aby39-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== aby39-pose
+PASS Abyss type39 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== aby40-raster
+PASS 72 native source atlas pixel-identical states, four directions, five independent walk poses and true windup/strike/recovery; fully transparent border, no clipping, same 59px gameplay
+
+=== aby40-pose
+PASS Abyss type40 native windup/release/recovery, all directions, same gameplay size and no big-boss alias
+
+=== ordinary-raster-coverage
+PASS every 37 active ordinary identity decodes actual original raster; excludes legacy4 and boss-only hand12; ordinary/boss dispatch separate.
+
+=== recurring-2630-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"26":2626,"30":2308}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== dash-warning-real-hit
+{"map":3,"type":21,"ox":-240,"oy":-240,"width":16,"warningLength":112,"marked":false,"physical":true,"startHP":1000,"hp":976.4,"nightDashHit":true,"playerBeyondMarkedEndpoint":5}
+{"map":4,"type":25,"ox":-160,"oy":-240,"width":22,"warningLength":115,"marked":false,"physical":true,"startHP":1000,"hp":976.4,"nightDashHit":true,"playerBeyondMarkedEndpoint":5}
+{"map":5,"type":30,"ox":-160,"oy":-240,"width":13,"warningLength":143,"marked":false,"physical":true,"startHP":1000,"hp":976.4,"nightDashHit":true,"playerBeyondMarkedEndpoint":5}
+{"map":6,"type":34,"ox":-240,"oy":-240,"width":19,"warningLength":147,"marked":false,"physical":true,"startHP":1000,"hp":976.4,"nightDashHit":true,"playerBeyondMarkedEndpoint":5}
+{"map":7,"type":39,"ox":-240,"oy":-240,"width":11,"warningLength":146,"marked":false,"physical":true,"startHP":1000,"hp":976.4,"nightDashHit":true,"playerBeyondMarkedEndpoint":5}
+COVER {"map":3,"type":21,"nominalLength":112,"clippedLength":88.776,"playerFree":true,"wallBetween":true,"startHP":1000,"hp":1000,"nightDashHit":false}
+COVER {"map":4,"type":25,"nominalLength":115,"clippedLength":75.77,"playerFree":true,"wallBetween":true,"startHP":1000,"hp":1000,"nightDashHit":false}
+COVER {"map":6,"type":34,"nominalLength":147,"clippedLength":115.706,"playerFree":true,"wallBetween":true,"startHP":1000,"hp":1000,"nightDashHit":false}
+COVER {"map":7,"type":39,"nominalLength":146,"clippedLength":109.708,"playerFree":true,"wallBetween":true,"startHP":1000,"hp":1000,"nightDashHit":false}
+
+=== ordinary-death-continuity
+All native living outputs unchanged pixel-exact: 2808
+Actual event death begins with exact last drawn image and world origin; no entity mutation: 88 all directions high/low
+Existing cap 36, 1.1s ordinary duration, boss dispatch, run clear, undrawn deterministic fallback intact
+
+=== ordinary-death-paired
+PASS paired map 0 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 1 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 2 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 3 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 4 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 5 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 6 sampled 12 kills 14 full gameplay snapshots identical
+PASS paired map 7 sampled 12 kills 14 full gameplay snapshots identical
+
+=== dash-warning-capsule
+PASS 390 844 unaffected command+pixel exact 75 capsules 5 species × 3 lengths (clipped/zero included) × 4 angles, both caps, outside boundary, actual active path, no entity mutation
+PASS 844 390 unaffected command+pixel exact 75 capsules 5 species × 3 lengths (clipped/zero included) × 4 angles, both caps, outside boundary, actual active path, no entity mutation
+
+=== honest-range
+{
+  "results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 0,
+      "defaultReach": 124,
+      "builds": [
+        "axebreaker",
+        "ironcircle"
+      ],
+      "statRange": 375,
+      "actualReach": 154
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 1,
+      "defaultReach": 240,
+      "builds": [
+        "bonechain",
+        "gravebind"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 2,
+      "defaultReach": 240,
+      "builds": [
+        "eagleeye",
+        "pathfinder"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 3,
+      "defaultReach": 240,
+      "builds": [
+        "bloodfang",
+        "nightflock"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 4,
+      "defaultReach": 104,
+      "builds": [
+        "berserkgore",
+        "twinwhirl"
+      ],
+      "statRange": 379,
+      "actualReach": 136
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 5,
+      "defaultReach": 138,
+      "builds": [
+        "shieldvow",
+        "gravejudgment"
+      ],
+      "statRange": 388,
+      "actualReach": 176
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 6,
+      "defaultReach": 240,
+      "builds": [
+        "witchbrew",
+        "moonhex"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 7,
+      "defaultReach": 240,
+      "builds": [
+        "twinconverge",
+        "veilward"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 8,
+      "defaultReach": 98,
+      "builds": [
+        "silkweaver",
+        "spiderhunter"
+      ],
+      "statRange": 373,
+      "actualReach": 130
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hero": 9,
+      "defaultReach": 108,
+      "builds": [
+        "echoquake",
+        "echohymn"
+      ],
+      "statRange": 383,
+      "actualReach": 148
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 0,
+      "defaultReach": 124,
+      "builds": [
+        "axebreaker",
+        "ironcircle"
+      ],
+      "statRange": 375,
+      "actualReach": 154
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 1,
+      "defaultReach": 240,
+      "builds": [
+        "bonechain",
+        "gravebind"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 2,
+      "defaultReach": 240,
+      "builds": [
+        "eagleeye",
+        "pathfinder"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 3,
+      "defaultReach": 240,
+      "builds": [
+        "bloodfang",
+        "nightflock"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 4,
+      "defaultReach": 104,
+      "builds": [
+        "berserkgore",
+        "twinwhirl"
+      ],
+      "statRange": 379,
+      "actualReach": 136
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 5,
+      "defaultReach": 138,
+      "builds": [
+        "shieldvow",
+        "gravejudgment"
+      ],
+      "statRange": 388,
+      "actualReach": 176
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 6,
+      "defaultReach": 240,
+      "builds": [
+        "witchbrew",
+        "moonhex"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 7,
+      "defaultReach": 240,
+      "builds": [
+        "twinconverge",
+        "veilward"
+      ],
+      "statRange": 365,
+      "actualReach": 365
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 8,
+      "defaultReach": 98,
+      "builds": [
+        "silkweaver",
+        "spiderhunter"
+      ],
+      "statRange": 373,
+      "actualReach": 130
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "hero": 9,
+      "defaultReach": 108,
+      "builds": [
+        "echoquake",
+        "echohymn"
+      ],
+      "statRange": 383,
+      "actualReach": 148
+    }
+  ]
+}
+
+=== abyss-judgment
+{
+  "results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "phases": [
+        {
+          "phase": 2,
+          "serial": 1,
+          "damage": 34.048,
+          "lockSeconds": 0.66
+        },
+        {
+          "phase": 3,
+          "serial": 1,
+          "damage": 37.69599999999991,
+          "lockSeconds": 0.66
+        },
+        {
+          "phase": 3,
+          "serial": 3,
+          "damage": 37.69599999999991,
+          "lockSeconds": 0.66
+        }
+      ],
+      "terrainCover": true,
+      "riftTransparent": true,
+      "edge": 46,
+      "interrupt": true,
+      "echoOnly": true,
+      "sharedHitCap": true,
+      "endingPreserved": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "phases": [
+        {
+          "phase": 2,
+          "serial": 1,
+          "damage": 34.048,
+          "lockSeconds": 0.66
+        },
+        {
+          "phase": 3,
+          "serial": 1,
+          "damage": 37.69599999999991,
+          "lockSeconds": 0.66
+        },
+        {
+          "phase": 3,
+          "serial": 3,
+          "damage": 37.69599999999991,
+          "lockSeconds": 0.66
+        }
+      ],
+      "terrainCover": true,
+      "riftTransparent": true,
+      "edge": 46,
+      "interrupt": true,
+      "echoOnly": true,
+      "sharedHitCap": true,
+      "endingPreserved": true
+    }
+  ],
+  "otherGuardianSignatures": 84
+}
+
+=== necropolis-retainers
+{
+  "results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "royalStats": [
+        {
+          "type": 33,
+          "hp": 472.3858285714286,
+          "speed": 43,
+          "damage": 9.489463169999997,
+          "x": -65.3523669415068,
+          "y": 135.01506632647576
+        },
+        {
+          "type": 34,
+          "hp": 379.9625142857143,
+          "speed": 56,
+          "damage": 8.626784699999998,
+          "x": -65.35236694150683,
+          "y": -135.01506632647573
+        }
+      ],
+      "edgePlans": 27,
+      "actualAttacks": true,
+      "terrainFallback": true,
+      "rewardFree": true,
+      "deathClean": true,
+      "phaseCancel": true,
+      "victoryOnce": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "royalStats": [
+        {
+          "type": 33,
+          "hp": 472.3858285714286,
+          "speed": 43,
+          "damage": 9.489463169999997,
+          "x": -65.3523669415068,
+          "y": 135.01506632647576
+        },
+        {
+          "type": 34,
+          "hp": 379.9625142857143,
+          "speed": 56,
+          "damage": 8.626784699999998,
+          "x": -65.35236694150683,
+          "y": -135.01506632647573
+        }
+      ],
+      "edgePlans": 27,
+      "actualAttacks": true,
+      "terrainFallback": true,
+      "rewardFree": true,
+      "deathClean": true,
+      "phaseCancel": true,
+      "victoryOnce": true
+    }
+  ],
+  "otherGuardianSignatures": 72
+}
+
+=== cathedral-resonance
+{
+  "log": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "result": [
+        {
+          "phase": 1,
+          "serial": 1,
+          "minSafeRadius": 100.09232618910504,
+          "unsafeHits": 1
+        },
+        {
+          "phase": 2,
+          "serial": 1,
+          "minSafeRadius": 102.71570979542491,
+          "unsafeHits": 1
+        },
+        {
+          "phase": 3,
+          "serial": 1,
+          "minSafeRadius": 102.91101469144992,
+          "unsafeHits": 1
+        },
+        {
+          "phase": 3,
+          "serial": 3,
+          "minSafeRadius": 102.91101469144988,
+          "unsafeHits": 1
+        }
+      ],
+      "edgePlans": 48,
+      "terrainFallback": true,
+      "phaseCancel": true,
+      "victory": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "result": [
+        {
+          "phase": 1,
+          "serial": 1,
+          "minSafeRadius": 100.09232618910504,
+          "unsafeHits": 1
+        },
+        {
+          "phase": 2,
+          "serial": 1,
+          "minSafeRadius": 102.71570979542491,
+          "unsafeHits": 1
+        },
+        {
+          "phase": 3,
+          "serial": 1,
+          "minSafeRadius": 102.91101469144992,
+          "unsafeHits": 1
+        },
+        {
+          "phase": 3,
+          "serial": 3,
+          "minSafeRadius": 102.91101469144988,
+          "unsafeHits": 1
+        }
+      ],
+      "edgePlans": 48,
+      "terrainFallback": true,
+      "phaseCancel": true,
+      "victory": true
+    }
+  ],
+  "otherGuardianSignatures": 60
+}
+
+=== fragile-ranged-targeting
+PASS 390x844 near and odd fans exact, far even central ray, same projectile count/velocity/damage/pierce, deterministic alternating, minimal range, pool reset, original walls and other classes/skills
+PASS 1024x768 near and odd fans exact, far even central ray, same projectile count/velocity/damage/pierce, deterministic alternating, minimal range, pool reset, original walls and other classes/skills
+PASS 432 paired native shot fixtures; all 10 hero/secondary traces unchanged where out of scope
+[{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"d":180,"count":1,"before":467,"after":467},{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"d":180,"count":2,"before":500,"after":467},{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"d":180,"count":3,"before":467,"after":467},{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"d":180,"count":4,"before":500,"after":467},{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"d":180,"count":5,"before":467,"after":467},{"viewport":"390x844","hero":1,"tier":0,"dt":0.045,"d":180,"count":6,"before":500,"after":467},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"d":180,"count":1,"before":480,"after":480},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"d":180,"count":2,"before":500,"after":480},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"d":180,"count":3,"before":480,"after":480},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"d":180,"count":4,"before":500,"after":480},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"d":180,"count":5,"before":480,"after":480},{"viewport":"390x844","hero":2,"tier":0,"dt":0.045,"d":180,"count":6,"before":500,"after":480}]
+
+=== weapon-path-baseline
+PASS 4500 exact no-focus ordered offers vs .25, 10 heroes × 3 tiers × 3 level phases; normal RNG and defense/discovery unchanged
+
+=== recurring-2933-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"29":3031,"33":3123}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== boss-death-continuity
+PASS 390 844 high living art and actual first death image+size+origin exact 160 all 8 final phases pose-only seal source 96 8 unrendered actual fallback crops exact, submerged Patriarch clip exact
+PASS 844 390 low living art and actual first death image+size+origin exact 160 all 8 final phases pose-only seal source 96 8 unrendered actual fallback crops exact, submerged Patriarch clip exact
+
+=== recurring-3437-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"34":3187,"37":2709}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== mobile-layout-stability
+PASS 320 568 20/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 320 568 20/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 0/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 390 844 47/0/34/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 844 390 0/47/21/47 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 floating right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 floating left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 fixed right prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS 375 667 20/0/0/0 fixed left prompts collision-free, primary exact, held stick exact, simultaneous pointers, no-op/real resize, play-only gestures
+PASS native resize no backing canvas write on unchanged dimensions; actual orientation rebuild once
+PASS 120 adversarial max-size customized controls; both prompts collision-free, primary exact
+PASS 320 568 current .39 exact CSS fixed page / canvas-only gesture lock / menu scrolling, edge clamp no phantom movement, pointer capture owner, cancel/loss/blur/hidden releases
+PASS 390 844 current .39 exact CSS fixed page / canvas-only gesture lock / menu scrolling, edge clamp no phantom movement, pointer capture owner, cancel/loss/blur/hidden releases
+PASS 844 390 current .39 exact CSS fixed page / canvas-only gesture lock / menu scrolling, edge clamp no phantom movement, pointer capture owner, cancel/loss/blur/hidden releases
+
+=== weapon-path-ui
+PASS 320x568 eligibility hint, legacy 4 recipes, existing focus/one choice, exclusions, 800 paired actual menus with identical options/order, RNG count, stats/save
+PASS 390x844 eligibility hint, legacy 4 recipes, existing focus/one choice, exclusions, 800 paired actual menus with identical options/order, RNG count, stats/save
+PASS 844x390 eligibility hint, legacy 4 recipes, existing focus/one choice, exclusions, 800 paired actual menus with identical options/order, RNG count, stats/save
+PASS 1024x768 eligibility hint, legacy 4 recipes, existing focus/one choice, exclusions, 800 paired actual menus with identical options/order, RNG count, stats/save
+
+=== recurring-38-judge-raster
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"38":2039,"judge":2724}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== recurring-7-13-raster
+PASS three actual Morbius runtime graphic hook phase renders pixel-exact to direct BossArtV2.draw
+PASS 432 target states exact atlas, 192 unique poses, min coverage {"7":2455,"13":3536}, all 24 native direction and action locks, exact label footprint, ordinary mobs unaffected, no entity mutation.
+
+=== active-boss-raster-coverage
+PASS 33 boss visual profiles (32 active plus legacy alternate4) use original raster: 1164 actual phase/action/direction decodes, no fallback. Forest pool verified from engine.
+
+=== fallen-ally-original-raster
+PASS 32 native atlas pixel-exact, unique 32 minimum opaque 1241 motion/attack locks 32 other ultimate functions byte-identical; no actor mutation, bounded cache
+
+=== dragon-original-raster
+PASS 72 exact distinct atlas poses with native and fallback decoder; min opaque 1199 48 existing runtime footprint/phase/direction locks; unchanged 322 other icon/projectile images; other code byte-identical; no actor mutation, bounded cache
+
+=== melee-original-effects
+PASS 36 actual cast/direction/time locks, exact far authoritative cone pixels, 36 distinct near effects; 990 unchanged existing cue states; 30 unchanged old body/fallback states; all 72 dragon pixels exact. No RNG or simulation mutation.
+
+=== chapa-exact-cast
+PASS 216 actual full-radius cast pixel bounds across purchased radius/quality/particles/directions/time, .44 lifetime unchanged; 972 other cue states exact, 72 dragon states exact; no RNG or event mutation.
+
+=== shield-caster-cue
+PASS 320x568 16 actual caster directions, no random/game state mutation, all negative cases, whole renderer invokes cue
+PASS 390x844 16 actual caster directions, no random/game state mutation, all negative cases, whole renderer invokes cue
+PASS 844x390 16 actual caster directions, no random/game state mutation, all negative cases, whole renderer invokes cue
+PASS 1024x768 16 actual caster directions, no random/game state mutation, all negative cases, whole renderer invokes cue
+
+=== friend-hero-visuals
+PASS T2 friend models: 3×4 cardinal views, walk and attack stages, actual GraphicPacks portraits, distinct dash rendering, paired projectiles and exact cone/echo cast shapes, unchanged gameplay state.
+
+=== leinad-web-visuals
+PASS Leinaid four rear spinneret poses, actual event abdomen origin and radial threads, real projectile tether, confirmed impact net, particles-off essential FX, no false claw animation or gameplay mutation.
+
+=== weapon-visuals
+PASS distinct projectile/impact drawing paths, evolved variants, gust/blades/bolt, six-stage 12–44px dragon 72-frame cache and breath cue, bounded effects and zero gameplay mutation
+
+=== boss-raster-packaging
+{
+  "profiles": 49,
+  "exactPoses": 4896,
+  "pixelDigest": "0dccd698a613401186e6e68413d266889a9741ba520cce095e930fc1692cb183",
+  "decodes": 6528,
+  "cache": 220,
+  "chunks": [
+    1125283,
+    1155737,
+    2217470,
+    872424,
+    983143,
+    1082208,
+    921293,
+    884752,
+    1756312,
+    1380751,
+    1670013,
+    1286962,
+    1766837,
+    1441173,
+    1560965,
+    1400585,
+    1642634,
+    1582986,
+    1414389,
+    1708289
+  ],
+  "byteExactRejoin": true,
+  "legacyHelper": true,
+  "syntheticOversizeSplit": true,
+  "staleCleanup": true
+}

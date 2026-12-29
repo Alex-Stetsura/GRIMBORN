@@ -473,13 +473,13 @@ const WeaponVisuals=(()=>{
  const events=[];
  let dragonBreath=-10,dragonAngle=0;
  const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb","raven","graveChain","funeralLantern"]);
- function add(kind,x,y,angle,evo,stage,radius,halfArc){
+ function add(kind,x,y,angle,evo,stage,radius,halfArc,castHero){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
   if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&stage!=="cast")return;
   const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
-  events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim});
+  events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
  }
  GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;});
  GameEvents.on("weapon:cast",v=>{
@@ -491,7 +491,7 @@ const WeaponVisuals=(()=>{
   if(v.kind==="dragon"){dragonBreath=anim;dragonAngle=a;if(v.evolution&&typeof DragonCompanion!=="undefined")return;}
   // Orbit blades are continually drawn; their contact uses the impact cue.
   if(v.kind==="blades")return;
-  add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc);
+  add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
  });
  GameEvents.on("weapon:impact",v=>{
   if(!v)return;
@@ -1076,6 +1076,25 @@ function drawBossSoul(s){
  for(let i=0;i<5;i++){const a=t+i*Math.PI*2/5,px=x+Math.cos(a)*15,py=cy+Math.sin(a)*8;rect(px-1,py-1,3,3,i%2?s.color:"#fff6de");}
  c.restore();glow(x,cy,34,s.color);
 }
+// A protected enemy's existing ring points at its actual offscreen
+// guardian. This is purely a projected, local visual cue: no targeting,
+// immunity, game state or random-number changes.
+function drawShieldCasterHint(e,x,y){
+ const caster=e.immortalBy;
+ if(!caster||caster.dead||!Number.isFinite(caster.x)||!Number.isFinite(caster.y))return;
+ const ox=x,oy=y-10,cx=X(caster.x),cy=Y(caster.y);
+ if(ox<5||ox>W-5||oy<5||oy>H-5||(cx>=0&&cx<=W&&cy>=0&&cy<=H))return;
+ // The ordinary guardian's existing body draws its full link while still
+ // near the render margin. Don't duplicate that readable cue.
+ if(!caster.big&&window.gameSettings?.particles!==false&&cx>=-90&&cx<=W+90&&cy>=-90&&cy<=H+65)return;
+ const dx=cx-ox,dy=cy-12-oy,n=Math.hypot(dx,dy);if(n<1)return;
+ const ux=dx/n,uy=dy/n,edge=Math.min(ux>0?(W-5-ox)/ux:ux<0?(5-ox)/ux:Infinity,uy>0?(H-5-oy)/uy:uy<0?(5-oy)/uy:Infinity);
+ const tip=Math.min(44,edge);if(tip<12)return;
+ const start=Math.min(22,tip-12),tx=ox+ux*tip,ty=oy+uy*tip;
+ c.save();c.strokeStyle="#82dfff";c.globalAlpha=.88;c.lineWidth=2;c.lineCap="round";
+ c.beginPath();c.moveTo(ox+ux*start,oy+uy*start);c.lineTo(tx,ty);
+ c.moveTo(tx-ux*8-uy*5,ty-uy*8+ux*5);c.lineTo(tx,ty);c.lineTo(tx-ux*8+uy*5,ty-uy*8-ux*5);c.stroke();c.restore();
+}
 function render(){
 lights.length=0;
 
@@ -1150,7 +1169,7 @@ if(e.type===5&&e.shootWarn>0){
 if(e.immortalBy&&!e.immortalBy.dead){
  c.save();c.globalAlpha=.65+.2*Math.sin(anim*7);c.strokeStyle="#82dfff";c.lineWidth=2;
  c.beginPath();c.arc(x,y-10,18+Math.sin(anim*5)*2,0,Math.PI*2);c.stroke();
- c.restore();glow(x,y-10,25,"#54caff");
+ c.restore();glow(x,y-10,25,"#54caff");drawShieldCasterHint(e,x,y);
 }
 if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 

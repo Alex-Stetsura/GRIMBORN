@@ -1,0 +1,7 @@
+Actual Chrome CUA, exact isolated GRIMBORN 0.9.0 3D SOLO TEST.44 full index. Native shoot and runtime spawn paths with controlled positions/HP; not a full run or real mobile device.
+Barbarian hero0: real melee radius124 halfArc1.31 angle0 at age .09; actual front/rear/outside HP470,500,500 from500 each, all clear terrain. Broad ivory-gold crescent, unchanged authoritative arc reaches target.
+Berserker hero4: radius104 halfArc1.12 age .09; HP470,500,500. Visibly distinct double red-orange ribbons; authoritative cone.
+Knight hero5: radius138 halfArc1.50 age .09; HP470,500,500. Narrow pale-green blade ribbon and authoritative contour.
+Herald hero9: chapaEcho radius108 halfArcπ age .20; front and rear HP474.20,474.20, outside500, no occlusion. Full outer blue circular contour and three concentric pressure rings visible; actual damage indicators both directions.
+Shield: real forest recurring sixth-wave guardian type6 big; actual protected target from spawn. Offscreen caster x1500,y-10, protected true, target screen263,156, logical455x312. Actual cyan pointer points right beside target shield. Onscreen caster115,-10, visible true, protected true; same target screen and no duplicate cyan pointer. Native link retained.
+No runtime errors in fixture. Explicitly not full fights or real iPhone.

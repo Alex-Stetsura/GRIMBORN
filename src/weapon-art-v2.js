@@ -219,10 +219,32 @@ function slash(c,x,y,a,r,p,t,count=1){
  c.fillStyle=p[i%2+1];c.fill();
  c.beginPath();c.arc(0,0,rad,b,angle-.12);c.strokeStyle=p[3];c.lineWidth=1.1;c.stroke();
  }c.restore();}
+// Local blade ribbon only. Actual world-space cone remains the unchanged outline in cue().
+function primaryMeleeCue(c,e,x,y,t){
+ const hero=e.castHero;if(hero!==0&&hero!==4&&hero!==5)return false;
+ const isBerserker=hero===4,isKnight=hero===5,angle=e.angle||0;
+ const palette=hero===0?["#443124","#9f7753","#d4b68a","#fff0c8"]:isBerserker?["#4c2727","#b9523c","#e98a4e","#ffe0a2"]:["#263e3a","#648b83","#a6c8bc","#e5e9d9"];
+ const segments=quality()===0?10:16,turn=-.28+t*.48,fade=Math.sin(Math.PI*clamp(.10+.88*t,.10,.98));
+ c.save();c.translate(x,y-8);c.scale(1,.72);c.rotate(angle);c.globalAlpha=Math.min(1,c.globalAlpha*1.6*fade);
+ function ribbon(radius,start,end,width,offset,soft){
+  const outer=[],inner=[],edge=[],mid=[];
+  for(let i=0;i<=segments;i++){const u=i/segments,theta=start+(end-start)*u+turn+offset,profile=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.70),rr=radius+Math.sin(u*Math.PI+.4)*1.6+Math.sin(u*11)*.42,th=(width*(.72+.28*(1-t)))*profile;
+   outer.push(Math.cos(theta)*rr,Math.sin(theta)*rr);inner.unshift(Math.cos(theta)*(rr-th),Math.sin(theta)*(rr-th));
+   edge.push(Math.cos(theta)*(rr-.7),Math.sin(theta)*(rr-.7));mid.push(Math.cos(theta)*(rr-th*.35),Math.sin(theta)*(rr-th*.35));
+  }
+  c.save();c.globalAlpha*=soft;poly(c,outer.concat(inner),grad(c,-6,-radius,radius,radius,palette),palette[0],.65);line(c,edge,palette[3],isKnight?1.3:1.5);if(quality()!==0){c.globalAlpha*=.58;line(c,mid,palette[2],.70);}c.restore();
+ }
+ if(isBerserker){ribbon(34+6*t,-1.0,.90,6.6,-.13,1);ribbon(28+6*t,-.83,1.04,5.2,.23,.70);}
+ else if(isKnight){ribbon(38+7*t,-.96,1.14,5.4,0,1);}
+ else{ribbon(33+8*t,-1.19,1.00,9.1,0,1);}
+ c.restore();return true;
+}
 const areaKinds=new Set(["gust","chapaEcho","runeMine","hammer","vortex","boneShield","dawnWard","funeralLantern"]);
 function cue(c,e,x,y,t){
  const p=material(e.kind,e.evo),a=e.angle||0,kind=e.kind,cast=e.stage==="cast",r=e.radius||24;
  if(kind==="leinadWeb"||kind==="leinadClaw"||kind==="ashasArc")return false; // original accurate spinneret, cone and hand geometry
+ // Chapa is an instantaneous 360° hit. Use the existing exact-radius pressure front; generic expanding rings are impact-only.
+ if(kind==="chapaEcho"&&cast)return false;
  if(kind==="voidBeam"&&cast){
   // A ragged fold in space, turbulent ink and slashes, rather than a laser.
   const length=e.radius||120;c.save();c.translate(x,y-12);c.scale(1,.72);c.rotate(a);
@@ -244,7 +266,7 @@ function cue(c,e,x,y,t){
    c.beginPath();c.moveTo(0,0);c.lineTo(r*Math.cos(-e.halfArc),r*Math.sin(-e.halfArc));
    c.moveTo(0,0);c.lineTo(r*Math.cos(e.halfArc),r*Math.sin(e.halfArc));c.stroke();c.restore();
   }
-  slash(c,x,y-8,a,cast?29:19,p,t,e.evo?2:1);if(!cast)fragments(c,x,y-8,p,t,2,"steel");return true;
+  if(!(kind==="melee"&&cast&&primaryMeleeCue(c,e,x,y,t)))slash(c,x,y-8,a,cast?29:19,p,t,e.evo?2:1);if(!cast)fragments(c,x,y-8,p,t,2,"steel");return true;
  }
  if(areaKinds.has(kind)){
   if(kind==="vortex"){const rr=r*(1-.5*t);oval(c,x,y,rr*.28,rr*.19,p[0]);for(let i=0;i<4;i++){const a0=a+i*PI/2+t*3;c.beginPath();c.ellipse(x,y,rr,rr*.72,0,a0,a0+.82);c.strokeStyle=p[i%2+1];c.lineWidth=e.evo?3.2:1.8;c.stroke();c.beginPath();c.ellipse(x,y,rr*.70,rr*.5,0,a0+.25,a0+.90);c.strokeStyle=p[2];c.lineWidth=1;c.stroke();}return true;}
@@ -319,5 +341,5 @@ function iconAsset(id,e=false){
   else gear(c,"mine",e);
  });
 }
-root.WeaponArtV2=Object.freeze({projectile,cue,dragonAsset,projectileAsset,iconAsset,drawRelic,pool,zone,lightning,slash,fragments,groundedRing,get cacheSize(){return CACHE.size;},clear(){CACHE.clear();}});
+root.WeaponArtV2=Object.freeze({projectile,cue,primaryMeleeCue,dragonAsset,projectileAsset,iconAsset,drawRelic,pool,zone,lightning,slash,fragments,groundedRing,get cacheSize(){return CACHE.size;},clear(){CACHE.clear();}});
 })(window);
