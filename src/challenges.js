@@ -20,10 +20,10 @@ function trialJournal(){
 }
 function challengeAvailable(id){return save.challengeUnlocked&&Object.hasOwn(ChallengeDefinitions,id);}
 function trialBegin(id,cinematic=true){
- if(state!=="challenges"||!challengeAvailable(id)||extendedTrial(id)&&!CampaignProgress.isUnlocked(map))return false;
+ if(state!=="challenges"||!challengeAvailable(id)||extendedTrial(id)&&!CampaignProgress.isUnlocked(map)||!readyToStartHero())return false;
  chosenChallenge=id;level=Math.max(1,level);start({cinematic});return true;
 }
-function startNormalRun(cinematic=true){chosenChallenge=null;start({cinematic});}
+function startNormalRun(cinematic=true){if(!readyToStartHero())return false;chosenChallenge=null;start({cinematic});}
 function openChallenges(){
  if(!["menu","challenges"].includes(state))return;
  state="challenges";

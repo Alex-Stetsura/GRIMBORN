@@ -17,7 +17,7 @@ for(const viewport of [[390,844],[1024,768]]){
  // at actual wall, falling discs and original attack duration unchanged.
  r("main();map=4;level=0;start();time=1800;nextBoss=1800;var wall=LocationGeometry.cell(4,1,1).blocks.find(q=>q.kind==='fortWall');p.x=wall.x+wall.w/2;p.y=wall.y+wall.h+55;var g=spawnFinalGuardian();Object.assign(g,{x:p.x,y:wall.y-35});");
  for(let phase=1;phase<=3;phase++){
-  r(`g.phase=${phase};var serial=g.guardianAttackSerial,raw=GuardianRules.attack(g.guardianProfile.kind,g.phase,g,p,serial);beginGuardianWarning(g)`);
+  r(`g.phase=${phase};g.guardianAttackSerial=0;var serial=g.guardianAttackSerial,raw=GuardianRules.attack(g.guardianProfile.kind,g.phase,g,p,serial);beginGuardianWarning(g)`);
   assert.equal(r("JSON.stringify(g.specialZones.filter(q=>q.shape!=='strip'))"),r("JSON.stringify(raw.filter(q=>q.shape!=='strip'))"));
   assert.equal(r("g.specialDuration"),r("Math.max(...raw.map(q=>q.t+q.d))"));
   assert(r("g.specialZones.filter(q=>q.shape==='strip').length>0&&g.specialZones.filter(q=>q.shape==='strip').every(q=>q.len<205)"));

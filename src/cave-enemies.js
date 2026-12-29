@@ -37,6 +37,15 @@ function capCaveSpawn(type){
 function caveMovementNoise(){return Math.hypot(mx||0,my||0)>.05||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight||p.burst>0;}
 function caveSlowFactor(){return map===1&&time<(p.caveWebUntil||0)&&!(p.burst>0)?.70:1;}
 function cavePointSegment(x,y,a,b,c,d){const dx=c-a,dy=d-b,len=dx*dx+dy*dy;const t=clamp(((x-a)*dx+(y-b)*dy)/(len||1),0,1);return Math.hypot(x-a-dx*t,y-b-dy*t);}
+// Use the true swept-box impact point, not the slightly recessed safety
+// endpoint. At a corner, recessing by different distances can select the
+// opposite wall normal for the marked ray and the physical stone.
+function caveRockReflectX(hit,x,y,dx,dy,radius){
+ const o=hit.o,ix=x+dx*hit.t,iy=y+dy*hit.t;
+ const ex=Math.min(Math.abs(ix-o.x+radius),Math.abs(ix-o.x-o.w-radius)),ey=Math.min(Math.abs(iy-o.y+radius),Math.abs(iy-o.y-o.h-radius));
+ // Numerical ties use the same deterministic Y-axis normal in both paths.
+ return ex+1e-7<ey;
+}
 function caveRaySegments(x,y,angle,length=240,width=8,collisionRadius=0){
  const out=[];let dx=Math.cos(angle),dy=Math.sin(angle),left=length;
  for(let i=0;i<2&&left>1;i++){
@@ -44,7 +53,9 @@ function caveRaySegments(x,y,angle,length=240,width=8,collisionRadius=0){
   const tx=x+dx*step,ty=y+dy*step;out.push({x,y,tx,ty,width});left-=step;
   if(!hit)break;
   const o=hit.o,ex=Math.min(Math.abs(tx-o.x+collisionRadius),Math.abs(tx-o.x-o.w-collisionRadius)),ey=Math.min(Math.abs(ty-o.y+collisionRadius),Math.abs(ty-o.y-o.h-collisionRadius));
-  if(ex<ey)dx=-dx;else dy=-dy;
+  // Only the physical ricocheting stone needs this correction. The
+  // beam already uses the same analytic ray for marking and instant damage.
+  if(collisionRadius>0?caveRockReflectX(hit,x,y,dx*(left+step),dy*(left+step),collisionRadius):ex<ey)dx=-dx;else dy=-dy;
   x=tx+dx*.2;y=ty+dy*.2;left-=.2;
  }
  return out;
@@ -123,7 +134,7 @@ function updateCaveHazards(dt){
   q.life-=dt;if(q.life<=0)continue;
   if(q.kind==="rock"){
    const ox=q.x,oy=q.y,dx=q.vx*dt,dy=q.vy*dt,hit=LocationGeometry.firstBlock(map,ox,oy,dx,dy,q.radius);
-   if(hit){const f=Math.max(0,hit.t-.001);q.x+=dx*f;q.y+=dy*f;if(q.bounces<=0)q.life=0;else{q.bounces--;const o=hit.o,ex=Math.min(Math.abs(q.x-o.x+q.radius),Math.abs(q.x-o.x-o.w-q.radius)),ey=Math.min(Math.abs(q.y-o.y+q.radius),Math.abs(q.y-o.y-o.h-q.radius));if(ex<ey)q.vx=-q.vx;else q.vy=-q.vy;}}
+   if(hit){const f=Math.max(0,hit.t-.001);q.x+=dx*f;q.y+=dy*f;if(q.bounces<=0)q.life=0;else{q.bounces--;if(caveRockReflectX(hit,ox,oy,dx,dy,q.radius))q.vx=-q.vx;else q.vy=-q.vy;}}
    else{q.x+=dx;q.y+=dy;}
    if(cavePointSegment(p.x,p.y,ox,oy,q.x,q.y)<q.radius+4){takeDamage(q.damage,{sourceType:13,x:q.x,y:q.y,kind:"cave-rock"});q.life=0;}
   }else if(dist(p,q)<q.radius&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){

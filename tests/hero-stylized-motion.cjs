@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const root=path.resolve(__dirname,'..'),baseline=process.argv[2]&&path.resolve(process.argv[2]);assert(baseline,'exact baseline needed');
 const hctx=vm.createContext({window:{},document:{createElement:()=>createCanvas(160,160)},atob,Uint8ClampedArray,Math,Map,WeakMap,Number,Object,Set,console,performance:{now:()=>0}});
 vm.runInContext(fs.readFileSync(path.join(root,'src/hero-motion-art.js'),'utf8'),hctx);
+hctx.HeroMotion=hctx.window.HeroMotion;vm.runInContext(fs.readFileSync(path.join(root,'src/hero-motion-data-malkar.js'),'utf8'),hctx);
 const art=hctx.window.HeroMotion,N=160,digest=buf=>crypto.createHash('sha256').update(buf).digest('hex');
 function pixel(cv){return cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}
 function alphaBox(d,n){let minx=n,miny=n,maxx=-1,maxy=-1,core=0,partial=0,nonzero=0;for(let i=0;i<d.length;i+=4){if(d[i+3]){nonzero++;if(d[i+3]===255)core++;else partial++;if(d[i+3]>=128){let x=(i/4)%n,y=Math.floor(i/4/n);minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);}}}return {minx,miny,maxx,maxy,core,partial,nonzero};}
