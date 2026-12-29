@@ -1261,7 +1261,8 @@ function malkarSprite(dir=0,frame=0,stage=-1){
 }
 
 function directionalHero(kind,dir,frame,stage){
- if(kind===8)return ArchanitArt.sprite(hero===8&&["play","pause","intro"].includes(state)?Archanit.stage(p):0,dir,frame,stage);
+ const authored=window.HeroMotion?.sprite(kind,dir,frame,stage);if(authored)return authored;
+ if(kind===8){const original=ArchanitArt.sprite(hero===8&&["play","pause","intro"].includes(state)?Archanit.stage(p):0,dir,frame,stage);return window.HeroMotion?.opaqueCore(original)||original;}
  if(kind===7)return malkarSprite(dir,frame,stage);
  if(window.HeroArtV2){const model=window.HeroArtV2.sprite(kind,dir,frame,stage);if(model)return model;}
  return artAsset("hero:"+kind+":"+dir+":"+frame+":"+stage,48,({r:pr,poly:pp,l:pl})=>{
@@ -1755,6 +1756,19 @@ function drawDashPlayer(d,sprite,x,y,scale){
  const recovery=active?0:Math.min(1,after/.14);
  c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);c.imageSmoothingEnabled=[0,1,2,3,7,8,9].includes(d.kind)&&artDensity>1;
  const color=dashPalette[d.kind]||dashPalette[0];
+ // Individually authored body frames, still following the real burst and
+ // actual attack aim, never an approximate motion or a stationary snapshot.
+ if(window.HeroMotion?.has(d.kind)){
+  const attack=AnimationState.attackProgress,casting=attack>=0&&attack<1;
+  let pose;
+  if(casting)pose=active?HeroMotion.dashCastPose(d.kind,AnimationState.direction,attack):sprite;
+  else if(active)pose=HeroMotion.action(d.kind,dir,age<.09?10:11);
+  else pose=after<.07?HeroMotion.action(d.kind,dir,11):sprite;
+  if(pose){c.globalAlpha=1;c.drawImage(pose,-18,-33,36,36);c.restore();return true;}
+ }
+ // Body remains solid after the burst; its fading world-space trail is
+ // independent. Morbius retains his canonical bat transformation dissolve.
+ if(!active&&d.kind!==3){c.restore();return false;}
  if(d.kind===3){
   // The hero really becomes a large bat for every frame of actual burst;
   // the normal sprite returns only once burst ends, via a red-black dissolve.
@@ -1771,7 +1785,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
    c.scale(1+(1-recovery)*.12,1-(1-recovery)*.08);
    c.drawImage(directionalHero(0,dir,(f%3)+1,1),-18,-33,36,36);
   }else if(d.kind===1){
-   c.globalAlpha=.58+.42*recovery;c.drawImage(directionalHero(1,dir,f,1),-18,-35,36,36);
+   c.globalAlpha=1;c.drawImage(directionalHero(1,dir,f,1),-18,-35,36,36);
    c.globalAlpha=.32*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1;for(let j=0;j<3;j++){c.beginPath();c.moveTo(-12+j*4,-30);c.lineTo(-6+j*4,-7);c.stroke();}
   }else if(d.kind===4){
    c.rotate((1-recovery)*d.dx*.27);c.scale(1+(1-recovery)*.13,1-(1-recovery)*.12);c.drawImage(directionalHero(4,dir,f,1+f%2),-19,-33,38,36);
@@ -1779,7 +1793,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
    c.rotate((1-recovery)*d.dx*.21);c.scale(1+(1-recovery)*.09,1-(1-recovery)*.05);c.drawImage(directionalHero(5,dir,f,1),-19,-33,38,36);
    c.strokeStyle=color[1];c.lineWidth=1.6;c.globalAlpha=(1-recovery)*.7;c.beginPath();c.moveTo(-9,-16);c.lineTo(9,-16);c.lineTo(9,0);c.lineTo(0,6);c.lineTo(-9,0);c.closePath();c.stroke();
   }else if(d.kind===6){
-   c.globalAlpha=.68+.32*recovery;c.drawImage(directionalHero(6,dir,f,0),-18,-35,36,36);c.globalAlpha=(1-recovery)*.7;c.strokeStyle=color[1];c.lineWidth=1.4;c.beginPath();c.arc(0,-14,9,age*18,age*18+Math.PI*1.6);c.stroke();
+   c.globalAlpha=1;c.drawImage(directionalHero(6,dir,f,0),-18,-35,36,36);c.globalAlpha=(1-recovery)*.7;c.strokeStyle=color[1];c.lineWidth=1.4;c.beginPath();c.arc(0,-14,9,age*18,age*18+Math.PI*1.6);c.stroke();
   }else if(d.kind===7){
    c.rotate((1-recovery)*d.dx*.14);c.drawImage(directionalHero(7,dir,f,1),-18,-33,36,36);
    c.globalAlpha=.55*(1-recovery);c.strokeStyle=color[1];c.lineWidth=1.2;c.beginPath();c.ellipse(0,-14,8,7,0,0,Math.PI*2);c.stroke();
@@ -1823,8 +1837,12 @@ function drawActor(x,y,type,color,scale=1,e){
   const stage=webBody?4:progress>=0&&progress<1?Math.min(3,Math.floor(progress*4)):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
-  sprite=whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage);
-  if(moving){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
+  const authored=window.HeroMotion;
+  const dead=state==="over"&&p.hp<=0?authored?.deathPose(p,hero,AnimationState.direction):null;
+  const ultimatePose=whirl?authored?.action(0,Math.floor((time-p.ultimateState.started)*7)%4,12):
+   hero===7&&p.ultimateState&&time-p.ultimateState.started<.28&&progress<0?authored?.action(7,AnimationState.direction,12):null;
+  sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage));
+  if(moving&&!dead){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===8){
    if(webBody){
     // Grounded authored release pose settles at the same feet anchor.
@@ -1874,7 +1892,7 @@ function drawActor(x,y,type,color,scale=1,e){
   }
   // A small brass facing chevron shows the exact (including diagonal) attack heading.
   if(state==="play"){const dx=AnimationState.dx,dy=AnimationState.dy*.72;c.save();c.translate(x+dx*18,y+dy*18+2);c.rotate(Math.atan2(dy,dx));c.strokeStyle="#aa9069b8";c.lineWidth=1.3;c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);c.stroke();c.restore();}
-  if(!dashDrawn&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale);
+  if((!dashDrawn||window.HeroMotion?.has(hero)&&AnimationState.attackProgress>=0)&&!(state==="over"&&p.hp<=0&&window.HeroMotion?.has(hero))&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale);
  }else if(type===6&&e?.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){
   const tx=X(e.shieldTarget.x),ty=Y(e.shieldTarget.y);c.save();c.globalAlpha*=.22+.16*Math.sin(anim*7);c.strokeStyle="#a48ae8";c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(tx,ty-10);c.stroke();c.restore();
  }
@@ -2058,8 +2076,10 @@ function decorSprite(kind,variant){
  });
 }
 function drawWorldOverlay(){
- if(map>=3)return;
+ // Facing, genuine walk and dash history are world-wide presentation,
+ // not specific to the three old decorative biomes.
  AnimationState.updateMovement();
+ if(map>=3)return;
  const b=map===1?1:map===2?2:0,types=biomeDecor[b],quality=window.gameSettings?.graphics||"high",step=quality==="low"?100:quality==="medium"?88:78;
  const density=quality==="low"?.44:quality==="medium"?.60:.72;
  for(let i=Math.floor((p.x-W/2-70)/step);i<(p.x+W/2+70)/step;i++){
