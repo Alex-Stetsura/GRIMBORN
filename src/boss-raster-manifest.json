@@ -216,6 +216,30 @@
           "bytes": 1582986
         }
       ]
+    },
+    {
+      "name": "recurringEyeJudgeRaster",
+      "frames": 192,
+      "sha256": "007571ee5a81e9f119601c1f64aa05b16c638e44acdc60d3086ae7430fe1bef6",
+      "files": [
+        {
+          "path": "boss-raster/recurringEyeJudgeRaster-000.js",
+          "sha256": "d882b74e36e88999f0ae1c387fad302f24f29848a9265198b0c8cbbbed1ce250",
+          "bytes": 1414389
+        }
+      ]
+    },
+    {
+      "name": "recurringMorbiusStoneRaster",
+      "frames": 192,
+      "sha256": "af3dc001575e0e2762742f4c486bf24b9b42487d9bfe65d545a611a45e27c0a8",
+      "files": [
+        {
+          "path": "boss-raster/recurringMorbiusStoneRaster-000.js",
+          "sha256": "60b1c7d05881d5d99676acd517c91b773c1031ca16e5c125e829aa79f69ceab3",
+          "bytes": 1708289
+        }
+      ]
     }
   ]
 }

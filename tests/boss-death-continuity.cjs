@@ -11,13 +11,13 @@ function load(current,W,H,quality){
  return {main,g,calls,clips,events,ctx,ba:ctx.ba,an:ctx.an,sc:ctx.sc,emit(k,e){for(const f of events.get(k)||[])f(e);}};
 }
 const finals=[['forest',0],['cave',8],['village',10],['swamp',21],['fortress',25],['cathedral',31],['necropolis',33],['abyss',38]];
-const bosses=[{type:3,trialJudge:true,big:true},{type:7,morbiusBoss:true,big:true},{type:12,miniBoss:true,big:true},{type:0,big:true},...finals.map(([guardianId,type])=>({type,big:true,finalGuardian:true,guardianId,armDetached:guardianId==='village'}))];
+const bosses=[{type:3,trialJudge:true,big:true},{type:7,morbiusBoss:true,big:true},{type:12,miniBoss:true,big:true},{type:0,big:true},{type:38,big:true},{type:13,miniBoss:true,big:true},...finals.map(([guardianId,type])=>({type,big:true,finalGuardian:true,guardianId,armDetached:guardianId==='village'}))];
 for(const [W,H,quality] of [[390,844,'high'],[844,390,'low']]){
  const a=load(false,W,H,quality),b=load(true,W,H,quality);let checked=0,cinematics=0;
  for(const props of bosses)for(const phase of props.type===12?[1]:[1,2,3])for(let dir=0;dir<4;dir++){
   const angle=[Math.PI/2,0,-Math.PI/2,Math.PI][dir],e={x:170,y:190,attackAnim:.25,specialAngle:angle,mWarn:0,mAnim:.25,mDashAngle:angle,phase,...props};
   const before=JSON.stringify(e);b.emit('run:beforeStart');b.calls.length=0;b.ba.draw(e,e.x,e.y);let live=b.calls.at(-1),q=b.ba.deathSnapshot(e);assert.equal(JSON.stringify(e),before);assert.equal(q.dir,dir);assert.equal(hash(live[0]),hash(b.ba.spriteForSnapshot(q)));
-  a.calls.length=0;a.ba.draw({...e},e.x,e.y);let previous=a.calls.at(-1);assert.equal(hash(live[0]),hash(previous[0]));assert.deepEqual(live.slice(1),previous.slice(1),'live pose unchanged');
+  a.calls.length=0;a.ba.draw({...e},e.x,e.y);let previous=a.calls.at(-1);if(!props.trialJudge&&!props.morbiusBoss&&!(!props.finalGuardian&&[13,38].includes(props.type)))assert.equal(hash(live[0]),hash(previous[0]));assert.deepEqual(live.slice(1),previous.slice(1),'live pose unchanged');
   // Calling the public pose function after a draw must not change the stored actual frame.
   b.ba.pose(e,b.ba.pickKey(e));assert.equal(JSON.stringify(b.ba.deathSnapshot(e)),JSON.stringify(q));
   e.dead=true;const preDeath=JSON.stringify(e);b.emit('enemy:death',e);b.calls.length=0;b.an.drawDeaths();let death=b.calls.at(-1);
