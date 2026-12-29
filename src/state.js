@@ -236,12 +236,12 @@ function getClassProgression(id){
 }
 function classProgressionUnlocked(def){return !!def&&heroUnlocked(def.hero);}
 function classUpgradePrice(rank){return 50+rank*35;}
-function applyClassRanks(player){
+function applyClassRanks(player,loanRank=null){
  const id=Object.keys(permanentClassDefinitions).find(key=>permanentClassDefinitions[key].hero===hero);
  const def=id&&getClassProgression(id);
  if(!classProgressionUnlocked(def))return;
  for(const branch of Object.values(def.branches))for(const [nodeId,,,max,apply] of branch.nodes){
-  const rank=normalizedClassRank(save.classRanks[id][nodeId],max);
+  const rank=loanRank?loanRank(max):normalizedClassRank(save.classRanks[id][nodeId],max);
   if(rank>0)apply(player,rank);
  }
 }

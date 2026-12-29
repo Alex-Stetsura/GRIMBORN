@@ -14,7 +14,7 @@ const RunShop=(()=>{
   if(!persistPurchase(()=>{save.gold-=defs[id].price;save.shopTools[id]=true;},()=>{save.gold=oldGold;save.shopTools[id]=false;}))return false;
   toast("ПРИОБРЕТЕНО: "+defs[id].name.toUpperCase());return true;
  }
- function init(player){player.shop={dice:own("fateDice")?1:0,bell:own("collectorBell")?1:0,flask:own("blackFlask")?1:0,bellUntil:0,used:{}};}
+ function init(player){const equal=GuardianEcho.equal();player.shop={dice:equal||own("fateDice")?1:0,bell:equal||own("collectorBell")?1:0,flask:equal||own("blackFlask")?1:0,bellUntil:0,used:{}};}
  function canReroll(player=p){return state==="upgrade"&&player.shop?.dice>0;}
  function reroll(){
   if(!canReroll())return false;
@@ -40,8 +40,8 @@ const RunShop=(()=>{
  function pauseItems(){
   if(!p.shop)return "";
   const buttons=[];
-  if(own("collectorBell"))buttons.push('<button class="full" '+(canBell()?'':'disabled')+' onclick="RunShop.activate(\'collectorBell\')">♧ Колокол сборщика · '+p.shop.bell+'/1<small>Опыта в радиусе '+bellRadius()+(canBell()?' · доступно':' · нет доступного заряда или опыта')+'</small></button>');
-  if(own("blackFlask"))buttons.push('<button class="full" '+(canFlask()?'':'disabled')+' onclick="RunShop.activate(\'blackFlask\')">♜ Чёрная фляга · '+p.shop.flask+'/1<small>'+ (challengeNoHeal()?'Недоступно по обету':'Восстановление '+Math.round(flaskRatio()*100)+'% HP')+'</small></button>');
+  if(GuardianEcho.equal()||own("collectorBell"))buttons.push('<button class="full" '+(canBell()?'':'disabled')+' onclick="RunShop.activate(\'collectorBell\')">♧ Колокол сборщика · '+p.shop.bell+'/1<small>Опыта в радиусе '+bellRadius()+(canBell()?' · доступно':' · нет доступного заряда или опыта')+'</small></button>');
+  if(GuardianEcho.equal()||own("blackFlask"))buttons.push('<button class="full" '+(canFlask()?'':'disabled')+' onclick="RunShop.activate(\'blackFlask\')">♜ Чёрная фляга · '+p.shop.flask+'/1<small>'+ (challengeNoHeal()?'Недоступно по обету':'Восстановление '+Math.round(flaskRatio()*100)+'% HP')+'</small></button>');
   return buttons.length?'<div class="section-label">СНАРЯЖЕНИЕ ЗАБЕГА</div>'+buttons.join(""):"";
  }
  GameEvents.on("run:started",v=>{if(v.ownerId==="solo")init(p);});

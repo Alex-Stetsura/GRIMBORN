@@ -14,29 +14,36 @@ save.challengeHeroes=Object.fromEntries(Object.values(ChallengeDefinitions).filt
 const oldEchoSeal=save.trialSeals?.echoSeal===true;
 save.trialSeals=Object.fromEntries(Object.values(ChallengeDefinitions).filter(d=>d.seal&&d.seal!=="echoSeal").map(d=>[d.seal,save.trialSeals?.[d.seal]===true]));
 if(oldEchoSeal)save.trialSeals.echoSeal=true;
-let chosenChallenge=null,challengeDiscovery=null;
+let chosenChallenge=null,challengeDiscovery=null,chosenEchoRule="legacy";
 // A finite post-campaign rematch in the existing Trials mode. The only
 // permanent result is one best time per land/difficulty and a collection seal.
 const GuardianEcho=(()=>{
  const START=360,END=540,LIMIT=900,REACH=42;
  const active=()=>p?.challenge?.id==="echo";
+ const equalSelected=()=>chosenChallenge==="echo"&&chosenEchoRule==="equal"&&unlocked();
+ const equal=()=>active()&&p.challenge.echo?.rule==="equal";
+ // This loan is run-local: never overwrite or persist account ranks.
+ const LOAN_GLOBAL=8,LOAN_CLASS=6,LOAN_LAND=4;
+ const classRank=(max)=>Math.min(max,LOAN_CLASS);
+ const rangerLoan=Object.freeze({damage:6,rate:6,crit:6,revives:3,hp:6,regen:6,speed:6,armor:6,dodge:6,reflect:6});
+ const landLoan=land=>land>0?{damage:.0375*LOAN_LAND*(land>1?1.25:1),health:.03125*LOAN_LAND*(land>1?1.25:1),armor:.0125*LOAN_LAND*(land>1?1.25:1)}:null;
  const unlocked=()=>!window.CampaignCoop?.active&&CampaignProgress.maps.every(m=>CampaignProgress.isCleared(m.id));
  const current=()=>active()?p.challenge:null;
  function siteFor(land){
   const fork=RouteChoices.layout(land)?.fork,def=RouteChoices.defs[land];
   return fork&&def&&!LocationGeometry.blocked(land,fork.x,fork.y,12)?{x:fork.x,y:fork.y,name:def.name,color:def.color}:null;
  }
- function records(){
-  const raw=save.guardianEcho,out={};if(raw?.version!==1||!raw.maps||typeof raw.maps!=="object"||Array.isArray(raw.maps))return out;
+ function records(rule="legacy"){
+  const raw=rule==="equal"?save.guardianEchoEqual:save.guardianEcho,out={};if(raw?.version!==1||!raw.maps||typeof raw.maps!=="object"||Array.isArray(raw.maps))return out;
   for(const {id} of CampaignProgress.maps)for(const d of [1,2]){
    const q=raw.maps[id]?.[d];if(!q||!Number.isInteger(q.ms)||!Number.isInteger(q.callMs)||!Number.isInteger(q.hero)||q.hero<0||q.hero>=heroes.length||q.callMs<START*1000||q.callMs>=END*1000||q.ms<=q.callMs||q.ms>=LIMIT*1000)continue;
    (out[id]??={})[d]={ms:q.ms,callMs:q.callMs,hero:q.hero};
   }return out;
  }
- const record=(land=map,diffId=Math.max(1,level))=>records()[land]?.[diffId]||null;
+ const record=(land=map,diffId=Math.max(1,level),rule="legacy")=>records(rule)[land]?.[diffId]||null;
  const nightmareCount=(rows=records())=>CampaignProgress.maps.filter(m=>!!rows[m.id]?.[2]).length;
  const sealed=()=>nightmareCount()===CampaignProgress.maps.length&&save.trialSeals.echoSeal===true;
- function prepare(r){const site=siteFor(r.map);r.echo={site,calledAt:null,calling:false,reason:null,newRecord:false,pending:false};if(!site){r.failed=true;r.echo.reason="site";}}
+ function prepare(r){const site=siteFor(r.map);r.echo={site,rule:equalSelected()?"equal":"legacy",calledAt:null,calling:false,reason:null,newRecord:false,pending:false};if(!site){r.failed=true;r.echo.reason="site";}}
  function atSite(r=current()){
   const s=r?.echo?.site;return !!(s&&r.map===map&&dist(p,s)<=REACH&&!LocationGeometry.firstBlock(map,p.x,p.y,s.x-p.x,s.y-p.y,0));
  }
@@ -65,21 +72,21 @@ const GuardianEcho=(()=>{
  }
  function settle(win){
   const r=current();if(!r)return null;if(!win){r.failed=true;r.echo.reason??=p.hp<=0?"death":"exit";return null;}if(!canFinish())return null;r.completed=true;
-  const ms=Math.min(LIMIT*1000-1,Math.round(time*1000)),callMs=Math.min(END*1000-1,Math.round(r.echo.calledAt*1000)),rows=records(),before=rows[map]?.[level];
+  const ms=Math.min(LIMIT*1000-1,Math.round(time*1000)),callMs=Math.min(END*1000-1,Math.round(r.echo.calledAt*1000)),rule=r.echo.rule,rows=records(rule),before=rows[map]?.[level];
   if(before&&before.ms<=ms)return null;
-  (rows[map]??={})[level]={ms,callMs,hero};save.guardianEcho={version:1,maps:rows};r.echo.newRecord=true;
-  const trophy=nightmareCount(rows)===CampaignProgress.maps.length&&!save.trialSeals.echoSeal;
+  (rows[map]??={})[level]={ms,callMs,hero};save[rule==="equal"?"guardianEchoEqual":"guardianEcho"]={version:1,maps:rows};r.echo.newRecord=true;
+  const trophy=rule!=="equal"&&nightmareCount(rows)===CampaignProgress.maps.length&&!save.trialSeals.echoSeal;
   if(trophy)save.trialSeals.echoSeal=true;
   if(!store()){r.echo.pending=true;return null;}
   if(trophy)r.reward=ChallengeDefinitions.echo.reward;
-  GameEvents.emit("guardian:echo-record",{ownerId:"solo",map,difficulty:level,ms,callMs,hero,seal:trophy});return r.reward;
+  GameEvents.emit("guardian:echo-record",{ownerId:"solo",map,difficulty:level,ms,callMs,hero,rule,seal:trophy});return r.reward;
  }
  function status(){
-  const r=current();if(!r)return "";const q=r.echo;
-  if(r.failed)return q.reason==="missed"?"✕ ЭХО · ВЫЗОВ ПРОПУЩЕН":q.reason==="limit"?"✕ ЭХО · ВРЕМЯ ВЫШЛО":q.reason==="death"?"✕ ЭХО · ГИБЕЛЬ":"✕ ЭХО · ИСПЫТАНИЕ ПРЕРВАНО";
-  if(r.completed)return q.pending?"ЭХО · РЕКОРД НЕ СОХРАНЁН":q.newRecord?"✧ ЭХО · НОВЫЙ РЕКОРД":"✦ ЭХО · ПОБЕДА";
-  if(q.calledAt!==null)return "♛ ЭХО · ДО 15:00 · "+clock(Math.max(0,LIMIT-time));
-  return "♛ ЭХО · "+Math.ceil(dist(p,q.site)/10)*10+" м · "+(time<START?"ВЫЗОВ ЧЕРЕЗ "+clock(Math.max(0,START-time)):"ВЫЗОВ ДО 09:00 · "+clock(Math.max(0,END-time)));
+  const r=current();if(!r)return "";const q=r.echo,label=q.rule==="equal"?"ЭХО РАВНЫХ":"ЭХО";
+  if(r.failed)return q.reason==="missed"?"✕ "+label+" · ВЫЗОВ ПРОПУЩЕН":q.reason==="limit"?"✕ "+label+" · ВРЕМЯ ВЫШЛО":q.reason==="death"?"✕ "+label+" · ГИБЕЛЬ":"✕ "+label+" · ИСПЫТАНИЕ ПРЕРВАНО";
+  if(r.completed)return q.pending?label+" · РЕКОРД НЕ СОХРАНЁН":q.newRecord?"✧ "+label+" · НОВЫЙ РЕКОРД":"✦ "+label+" · ПОБЕДА";
+  if(q.calledAt!==null)return "♛ "+label+" · ДО 15:00 · "+clock(Math.max(0,LIMIT-time));
+  return "♛ "+label+" · "+Math.ceil(dist(p,q.site)/10)*10+" м · "+(time<START?"ВЫЗОВ ЧЕРЕЗ "+clock(Math.max(0,START-time)):"ВЫЗОВ ДО 09:00 · "+clock(Math.max(0,END-time)));
  }
  function marker(){const r=current(),s=r?.echo?.site;return s&&!r.failed&&!r.completed&&r.echo.calledAt===null?{...s,symbol:"♛",name:"Эхо · "+s.name,track:true}:null;}
  function draw(){
@@ -90,10 +97,10 @@ const GuardianEcho=(()=>{
   c.restore();
  }
  function card(){
-  if(!unlocked())return "";const label=d=>{const q=record(map,d);return q?clock(q.ms/1000)+","+String(Math.floor(q.ms%1000/10)).padStart(2,"0")+" · "+heroes[q.hero][0]:"—";};
-  return `<button class="full" onclick="trialBegin('echo')"><b>♛ ЭХО ХРАНИТЕЛЕЙ</b><small>${CampaignProgress.maps[map].name} · ${diff[Math.max(1,level)][0]}<br>Вызови хранителя у печати с 06:00 до 09:00. Победи до 15:00. Раньше — меньше улучшений; позже — меньше времени на бой. Без золота и повторных наград кампании.<br>Воин: ${label(1)} · Кошмар: ${label(2)}<br>${sealed()?"✓ Печать Восьми":"Печать Восьми · Кошмар "+nightmareCount()+"/8"} · без боевого бонуса</small></button>`;
+  if(!unlocked())return "";const label=(d,rule="legacy")=>{const q=record(map,d,rule);return q?clock(q.ms/1000)+","+String(Math.floor(q.ms%1000/10)).padStart(2,"0")+" · "+heroes[q.hero][0]:"—";};
+  return `<button class="full" onclick="trialBegin('echo')"><b>♛ ЭХО ХРАНИТЕЛЕЙ</b><small>${CampaignProgress.maps[map].name} · ${diff[Math.max(1,level)][0]}<br>Вызови хранителя у печати с 06:00 до 09:00. Победи до 15:00. Раньше — меньше улучшений; позже — меньше времени на бой. Без золота и повторных наград кампании.<br>Воин: ${label(1)} · Кошмар: ${label(2)}<br>${sealed()?"✓ Печать Восьми":"Печать Восьми · Кошмар "+nightmareCount()+"/8"} · без боевого бонуса</small></button><button class="full" onclick="trialBegin('echo',true,'equal')"><b>♛ ЭХО · РАВНЫЕ УСЛОВИЯ</b><small>Заёмный профиль: общие ранги 8, классовые до 6, земля 4. Без личных реликвий; ульта и по одному инструменту. Темп ×1. Остальные правила те же. Личные покупки не меняются.<br>Воин: ${label(1,"equal")} · Кошмар: ${label(2,"equal")} · отдельные личные рекорды, без печати.</small></button>`;
  }
- return Object.freeze({START,END,LIMIT,REACH,active,unlocked,siteFor,prepare,prompt,interact,canSpawn,arenaAllowed,canFinish,update,settle,status,marker,draw,card,record,nightmareCount,sealed,records});
+ return Object.freeze({START,END,LIMIT,REACH,active,equalSelected,equal,LOAN_GLOBAL,classRank,rangerLoan,landLoan,unlocked,siteFor,prepare,prompt,interact,canSpawn,arenaAllowed,canFinish,update,settle,status,marker,draw,card,record,nightmareCount,sealed,records});
 })();
 function trialRewardOwned(d){return d===ChallengeDefinitions.echo?GuardianEcho.sealed():d.hero!=null?save.challengeHeroes[d.hero]===true:d.relic?save.relics[d.relic]===true:save.trialSeals[d.seal]===true;}
 function extendedTrial(id){const d=ChallengeDefinitions[id];return !!(d?.relic||d?.seal);}
@@ -102,11 +109,12 @@ function trialJournal(){
  return '<div class="title-kicker">КОЛЛЕКЦИЯ ПЕЧАТЕЙ</div>'+Object.values(ChallengeDefinitions).filter(d=>d.seal&&d!==ChallengeDefinitions.echo).map(d=>`<p><b>${save.trialSeals[d.seal]?"✓":"🔒"} ${d.symbol} ${d.reward}</b><br><small>${d.title} · коллекционная, без боевого бонуса</small></p>`).join("");
 }
 function challengeAvailable(id){return id==="echo"?GuardianEcho.unlocked():save.challengeUnlocked&&Object.hasOwn(ChallengeDefinitions,id);}
-function trialBegin(id,cinematic=true){
+function trialBegin(id,cinematic=true,echoRule="legacy"){
  if(state!=="challenges"||!challengeAvailable(id)||extendedTrial(id)&&!CampaignProgress.isUnlocked(map)||id==="echo"&&!GuardianEcho.siteFor(map)||!readyToStartRun())return false;
- chosenChallenge=id;level=Math.max(1,level);start({cinematic});return true;
+ if(!["legacy","equal"].includes(echoRule)||echoRule==="equal"&&id!=="echo")return false;
+ chosenChallenge=id;chosenEchoRule=echoRule;level=Math.max(1,level);start({cinematic});return true;
 }
-function startNormalRun(cinematic=true){if(!readyToStartRun())return false;chosenChallenge=null;start({cinematic});}
+function startNormalRun(cinematic=true){if(!readyToStartRun())return false;chosenChallenge=null;chosenEchoRule="legacy";start({cinematic});}
 function openChallenges(){
  if(!["menu","challenges"].includes(state))return;
  state="challenges";
