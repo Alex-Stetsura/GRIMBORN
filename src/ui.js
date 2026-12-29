@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.56</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.57</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.56</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.57</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -569,8 +569,16 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
    if(!found)for(const needed of partner){if(take(o=>passive(o)&&(needed.id?o[4]?.id===needed.id:o[0]===needed.name))){found=true;break;}}}
   if(!found)take(passive);
  }
- if(choices.length<3)take(fresh);
+ let discovery=null;
+ if(choices.length<3&&take(fresh))discovery=choices.at(-1);
  while(choices.length<3&&pool.length)take(()=>true);
+ // An unowned declared recipe may replace only the already rolled fresh
+ // discovery slot. Roll all three ordinary choices first, keep every other
+ // selected card and RNG call, and do nothing if the goal already appeared.
+ if(pathId&&RunWeaponPath.pending(pathId)&&discovery){
+  const wanted=pool.find(o=>fresh(o)&&o[4]?.id===pathId);
+  if(wanted)choices[choices.indexOf(discovery)]=wanted;
+ }
  // Randomize positions; no slot is a predictable 'correct' choice.
  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
  return choices;
@@ -842,6 +850,7 @@ content=`
 <button class="full" onclick="openGrimoires()">✧ ГРИМУАРЫ · СПРАВОЧНИКИ</button>
 <div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>
 ${RunWeaponPath.note()}
+${RunWeaponPath.planControl()}
 <div class="pause-build-grid">${weapons.slice().sort((a,b)=>(b[1]>0)-(a[1]>0)).map(w=>`
 <div class="pause-build-card ${w[1]>0?"active":"inactive"} ${w[2]?"evolved":""}"><b class="arsenal-icon-title">${MenuIcons.arm(w[4],w[2])}<span>${w[0]}</span></b><strong>${w[1]>0?w[1]+" ур.":"Не получено"}</strong><small>${w[3]}${comboInfo(w)?"<br>"+comboInfo(w):""}</small>${RunWeaponPath.card(w[4])}</div>`).join("")}</div>
 <div class="pause-build-section">ПАССИВНЫЕ ХАРАКТЕРИСТИКИ</div>

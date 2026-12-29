@@ -12,4 +12,4 @@ for(let h=0;h<10;h++)for(let tier=0;tier<3;tier++)for(let mod=0;mod<3;mod++){
  const draws=app=>app.run("JSON.stringify(Array.from({length:50},()=>rollRunUpgradeChoices().map(o=>[o[0],o[4]])))");
  assert.equal(draws(a),draws(b),"No-focus exact choice order changed "+h+"/"+tier+"/"+mod);count+=50;
 }
-console.log("PASS",count,"exact no-focus ordered offers vs .25, 10 heroes × 3 tiers × 3 level phases; normal RNG and defense/discovery unchanged");
+console.log("PASS",count,"exact no-focus ordered offers vs supplied baseline, 10 heroes × 3 tiers × 3 level phases; normal RNG and defense/discovery unchanged");

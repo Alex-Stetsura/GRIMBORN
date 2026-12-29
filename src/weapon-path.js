@@ -5,19 +5,28 @@ const RunWeaponPath=(()=>{
  const legacyPartners=Object.freeze({fire:"Смертельный удар",bolt:"Охотничий инстинкт",blades:"Броня",multi:"Ускоренные снаряды"});
  const fmt=n=>Number((Number(n)||0).toFixed(2)).toLocaleString("ru-RU");
  function enabled(player=p){return !!player&&!player.challenge&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active;}
- function legal(id,player=p,h=hero){
+ const owned=(id,player=p)=>(Number(player?.[id])||0)>(id==="multi"?1:0);
+ function eligible(id,player=p,h=hero){
   return Object.hasOwn(allRunSynergies,id)&&!(id==="multi"&&isMeleeHero(h))&&
-   (Number(player?.[id])||0)>(id==="multi"?1:0)&&
    !isWeaponEvolved(id,player)&&evolutionCount(player)<MAX_RUN_EVOLUTIONS;
  }
+ function legal(id,player=p,h=hero){return eligible(id,player,h)&&owned(id,player);}
  function choose(id){
-  if(state!=="pause"||!enabled()||!heroUnlocked(hero)||focus.has(p)||!legal(id))return false;
+  if(state!=="pause"||!enabled()||!heroUnlocked(hero)||focus.has(p)||!(canChoose(id)||canPlan(id)))return false;
   focus.set(p,id);return true;
  }
  function selected(player=p){return focus.get(player)||null;}
- function active(player=p){const id=selected(player);return id&&enabled(player)&&legal(id,player)?id:null;}
+ function active(player=p){const id=selected(player);return id&&enabled(player)&&eligible(id,player)?id:null;}
+ function pending(id=active(),player=p){return !!id&&eligible(id,player)&&!owned(id,player);}
  function canChoose(id,player=p){return enabled(player)&&!focus.has(player)&&heroUnlocked(hero)&&legal(id,player);}
- function available(){return Object.keys(allRunSynergies).some(id=>canChoose(id));}
+ function freshOptions(){
+  if(!enabled()||focus.has(p)||!heroUnlocked(hero))return [];
+  // Only actual currently legal ordinary weapon options, never invent a
+  // weapon, override a restriction or grant a rank.
+  return getRunUpgradeOptions().filter(o=>o[4]?.category==="weapon"&&pending(o[4].id,p));
+ }
+ function canPlan(id){return freshOptions().some(o=>o[4].id===id);}
+ function available(){return Object.keys(allRunSynergies).some(id=>canChoose(id))||freshOptions().length>0;}
  function legacyRecipe(id){
   if(!Object.hasOwn(LegacyWeaponSynergies,id))return "";
   const q=requirement(id);
@@ -51,7 +60,7 @@ const RunWeaponPath=(()=>{
   const q=id&&requirement(id,player);if(!q)return "";
   if(q.evolved)return "Цель достигнута: "+q.name;
   if(evolutionCount(player)>=MAX_RUN_EVOLUTIONS)return "Цель: "+q.name+" · лимит эволюций "+MAX_RUN_EVOLUTIONS+"/"+MAX_RUN_EVOLUTIONS;
-  return "Цель: "+q.name+" · оружие "+q.amount+"/"+q.target+" · "+q.label+" "+q.value+"/"+q.need+(q.ready?" · готово":"");
+  return "Цель: "+q.name+" · оружие "+q.amount+"/"+q.target+" · "+q.label+" "+q.value+"/"+q.need+(q.ready?" · готово":pending(id,player)?" · Оружие ещё не найдено":"");
  }
  function card(id){
   if(!enabled())return "";
@@ -64,13 +73,18 @@ const RunWeaponPath=(()=>{
   if(choice)return '<p class="gold">'+text(choice)+'</p>';
   if(evolutionCount()>=MAX_RUN_EVOLUTIONS)return '<p class="gold">Лимит эволюций достигнут.</p>';
   const hasCandidate=available();
-  return '<p class="gold">'+(hasCandidate?"Можно выбрать одну цель эволюции на забег. Оружие и нужная пассивка будут чаще появляться в обычном выборе. Сменить цель нельзя.":"Получи оружие, чтобы выбрать одну цель эволюции на забег.")+'</p>';
+  return '<p class="gold">'+(hasCandidate?"Можно выбрать одну цель эволюции на забег. Ещё не найденное оружие появится только вместо обычного свежего оружия, если есть такой выбор. После получения чаще предлагаются его ранги и нужная пассивка. Сменить цель нельзя.":"Нет доступных целей эволюции.")+'</p>';
+ }
+ function planControl(){
+  const opts=freshOptions();if(!opts.length)return "";
+  return '<details class="weapon-path-plan" style="margin:5px 0 12px;border:1px solid #69563d;border-radius:6px;padding:0 10px 8px;background:#17151e"><summary style="min-height:44px;display:flex;align-items:center;color:#e5ca9d;font-weight:bold;cursor:pointer">✧ ЦЕЛЬ: ЕЩЁ НЕ НАЙДЕННОЕ ОРУЖИЕ</summary><label for="weaponPathPlanned" style="display:block;color:#cebfad;font-size:12px;margin:2px 0 5px">Выбери рецепт. Это не выдаёт оружие бесплатно.</label><select id="weaponPathPlanned" style="width:100%;min-height:44px;background:#241e29;color:#f5eadd;border:1px solid #8a7353;border-radius:5px;padding:7px" onchange="document.getElementById(&quot;weaponPathPlanConfirm&quot;).disabled=!this.value"><option value="">Не выбирать цель</option>'+opts.map(o=>'<option value="'+o[4].id+'">'+o[0]+' · '+allRunSynergies[o[4].id].name+'</option>').join("")+'</select><button id="weaponPathPlanConfirm" class="full" style="min-height:44px;margin:6px 0 0" disabled onclick="selectPlannedWeaponPath()">ПОДТВЕРДИТЬ ЦЕЛЬ</button></details>';
  }
  function optionPartner(o,id=active()){const q=partner(id);return !!q&&(q.id?o[4]?.id===q.id:o[0]===q.name);}
  function matchesOption(o){const id=active();return !!id&&((o[4]?.id===id&&["weapon","evolution"].includes(o[4]?.category))||optionPartner(o,id));}
- return Object.freeze({enabled,legal,choose,selected,active,canChoose,available,legacyRecipe,requirement,partner,text,note,card,optionPartner,matchesOption});
+ return Object.freeze({enabled,legal,choose,selected,active,pending,canChoose,canPlan,available,legacyRecipe,requirement,partner,text,note,card,planControl,optionPartner,matchesOption});
 })();
 function selectWeaponPath(id){if(RunWeaponPath.choose(id)){pauseTab("build");return true;}return false;}
+function selectPlannedWeaponPath(){const id=$("weaponPathPlanned")?.value;if(!id||!RunWeaponPath.canPlan(id))return false;return selectWeaponPath(id);}
 
 // Permanent, informational Grimoire archive. One best verified recipe per
 // evolution, not a reward or stat modifier. Older saves have zero invented

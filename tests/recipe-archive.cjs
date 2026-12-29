@@ -11,7 +11,7 @@ function evolve(id){
  const legacy=JSON.parse(r(`JSON.stringify(LegacyWeaponSynergies[${JSON.stringify(id)}]||null)`));
  if(legacy)r(`p[${JSON.stringify(id)}]=${legacy.max};p[${JSON.stringify(legacy.stat)}]=${legacy.rank}`);
  else r(`p[${JSON.stringify(id)}]=${r(`weaponDefinitions.get(${JSON.stringify(id)}).maxLevel??5`)};p[${JSON.stringify(data.passive)}]=${data.rank}`);
- r("upgrade()");const buttons=[...a.get("panel").innerHTML.matchAll(/onclick="selectSkill\((\d+)\)"[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>/g)];
+ r("upgrade()");const buttons=Array.from(a.get("panel").innerHTML.matchAll(/<button\b[^>]*onclick="selectSkill\((\d+)\)"[^>]*>([\s\S]*?)<\/button>/g),m=>{const title=m[2].match(/<b>(?:<em>[^<]+<\/em>)?([^<]+)<\/b>/);assert(title);return [m[0],m[1],(/<span class="rank-line">Эволюция/.test(m[2])?"Эволюция: ":"")+title[1]];});
  const choice=buttons.find(b=>b[2]==="Эволюция: "+data.name);assert(choice);r(`selectSkill(${choice[1]})`);
  assert(r(`isWeaponEvolved(${JSON.stringify(id)})`));
 }
@@ -54,7 +54,7 @@ r("save.challengeUnlocked=true");start(0,1,"dash");evolve("fire");cast("fire");w
  assert(r("guardianRun.arm&&!guardianRun.arm.dead&&!guardianRun.defeated"));assert.equal(r("JSON.stringify(save.recipeArchive)"),best);
  r("hit(guardianRun.arm,1e9);completeGuardianVictory()");assert(r("RecipeArchive.record('fire').map===2&&RecipeArchive.count()===3"));
  r("main();save.grimoireSynergy=true;openGrimoires('grimoireSynergy')");
- assert.match(a.get("panel").innerHTML,/Освоено формул: 3\/18/);
+ assert.match(a.get("panel").innerHTML,/Освоено формул: 3\/22/);
  assert.match(a.get("panel").innerHTML,/ОСВОЕНО · Охотница · Пещера · Воин/);
  assert.match(a.get("panel").innerHTML,/ОСВОЕНО · Охотница · Кровавая деревня · Воин/);
  // Migration accepts known sane data only, retains unrelated old save keys.

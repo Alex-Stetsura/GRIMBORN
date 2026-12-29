@@ -4,7 +4,7 @@ const load=new Function("require","__dirname",harness+";return load;")(require,_
 const baseline=process.env.GRIMBORN_BASELINE;
 const hint="Цель эволюции — пауза → Арсенал",pauseHint="Цель эволюции — в Арсенале";
 const labels={fire:["Пламя","Адское пламя · оружие 5 ур. + Смертельный удар 2,5×"],bolt:["Молния","Грозовой разряд · оружие 6 ур. + Охотничий инстинкт 265"],blades:["Клинки","Клинки жнеца · оружие 7 ур. + Броня 14%"],multi:["Мультивыстрел","Тайная очередь · оружие 6 ур. + Ускоренные снаряды 224"]};
-function choiceSignature(app){return [...app.get("panel").innerHTML.matchAll(/onclick="selectSkill\((\d+)\)"[\s\S]*?<span class="upgrade-copy"><b>([^<]+)<\/b>/g)].map(m=>[m[1],m[2]]);}
+function choiceSignature(app){const cards=Array.from(app.get("panel").innerHTML.matchAll(/<button\b[^>]*onclick="selectSkill\((\d+)\)"[^>]*>([\s\S]*?)<\/button>/g),m=>{const title=m[2].match(/<b>(?:<em>[^<]+<\/em>)?([^<]+)<\/b>/);assert(title);return [m[1],(/<span class="rank-line">Эволюция/.test(m[2])?"Эволюция: ":"")+title[1]];});assert.equal(cards.length,3);return cards;}
 function init(app,h){app.run(`main();hero=${h};level=0;map=0;save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};start();`)}
 function setup(app,h){init(app,h);app.run('p.lv=7;p.fire=2;p.bolt=2;p.blades=2;p.multi=2;p.poison=2;')};
 function instrument(app){app.resetSeed();app.run('var _originalRandom=Math.random,_randomCalls=0;Math.random=()=>{_randomCalls++;return _originalRandom()}')};
@@ -19,8 +19,8 @@ function inspect(app){
 for(const viewport of [[320,568],[390,844],[844,390],[1024,768]]){
  const a=load(root,viewport),r=a.run;
  init(a,7);r("pause()");
- assert(!a.get("panel").innerHTML.includes(pauseHint));r("resume();upgrade()");
- assert(!a.get("panel").innerHTML.includes(hint));r("resume()");
+ assert(a.get("panel").innerHTML.includes(pauseHint));r("pauseTab('build')");assert(a.get("panel").innerHTML.includes('id="weaponPathPlanned"'));r("resume();upgrade()");
+ assert(a.get("panel").innerHTML.includes(hint));r("resume()");
  setup(a,7);r("pause()");assert(a.get("panel").innerHTML.includes(pauseHint));r("pauseTab('build')");
  assert.match(a.get("panel").innerHTML,/Можно выбрать одну цель эволюции/);assert.match(a.get("panel").innerHTML,/Сменить цель нельзя/);
  assert.equal((a.get("panel").innerHTML.match(/СДЕЛАТЬ ЦЕЛЬЮ/g)||[]).length,5);
