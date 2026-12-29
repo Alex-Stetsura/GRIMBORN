@@ -44,6 +44,9 @@ function ultimate(){
  const def=heroUltimateDef(),owner=ultimateOwner();
  p.ultimateCharge=0;p.ultimateReady=false;
  const u={hero,kind:def.id,owner,started:time,ends:time+def.duration,next:time,serial:0,damage:p.damage,allies:[],zones:[],bats:[],batWaveHits:[],pulses:[]};
+ // Malkar’s fixed shades belong to the accepted activation point, before
+ // the next player movement slice (including a dash) can move the hero.
+ if(hero===7)u.centre={x:p.x,y:p.y};
  p.ultimateState=u;
  if(u.kind==="fallen"){
   for(let i=0;i<3;i++){const a=i*Math.PI*2/3;u.allies.push({id:i,...LocationGeometry.free(map,p.x+Math.cos(a)*38,p.y+Math.sin(a)*38,9),dx:1,dy:0,attackAt:time+.40+i*.15,attackEnd:0,spawned:time});}

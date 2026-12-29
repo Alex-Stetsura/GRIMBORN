@@ -233,7 +233,7 @@ const Malkar=(()=>{
     seen.add(e);ultimateDamage(e,u.damage*1.6,"ashasArc",u.owner);
    }
   }
-  ultimateCue(u,"pulse");u.serial++;u.next+=def.interval;
+  ultimateCue(u,"pulse",centre.x,centre.y);u.serial++;u.next+=def.interval;
  }
  function draw(){
   const o=echo(),shades=p.ultimateState?.shades;
