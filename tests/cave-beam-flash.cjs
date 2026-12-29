@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');const root=path.resolve(__dirname,'..'),tests=path.join(root,'tests');const h=fs.readFileSync(path.join(tests,'regression.cjs'),'utf8').split('function menuTest(app)')[0];const load=new Function('require','__dirname',h+';return load;')(require,tests);const rows=[];
+function route(base,viewport,old=false){const app=load(base,viewport),r=app.run;
+ r(`main();hero=0;map=1;level=0;start();encounterPlan=null;spawnCD=nextBoss=9999;p.hp=p.max=2000;p.regen=0;p.need=p.cool=1e9;p.inv=0;enemies=[];var spot=null;outer:for(let y=-400;y<=400;y+=25)for(let x=-400;x<=400;x+=25){if(!LocationGeometry.blocked(1,x,y,18)&&!LocationGeometry.firstBlock(1,x,y,310,0,18)){spot={x,y};break outer;}}Object.assign(p,spot);var e={x:p.x+115,y:p.y,type:17,big:false,speed:42,damage:10,hp:500,max:500,dead:false,hit:0,bladeCD:0,caveCD:0,shootCD:99};enemies=[e];updateEnemies(.016);var warning=JSON.stringify(e.caveRays);`);
+ assert(r("e.caveWarn>0&&e.attackKind==='cave-beam-warn'"));const warnTrace=app.capture(()=>r('drawCaveWarning(e)'));assert(warnTrace.includes('#71e7eb')&&!warnTrace.includes('#e8ffff'));
+ r('while(e.caveWarn>0)updateEnemies(.04);var hitHP=p.hp,castKind=e.attackKind,castFlash=e.attackAnim;');assert(r("castKind==='cave-beam'&&castFlash>0&&e.caveRays?.length>0"));const castTrace=app.capture(()=>r('drawCaveWarning(e)'));assert(castTrace.includes('#e8ffff'));
+ // Lawful melee travel, no position writes after setup: old cast is over,
+ // actual normal contact changes the shared attack animation value.
+ r(`var steps=0;while(e.attackKind!=='contact'||e.attackAnim<=0){const dx=e.x-p.x,dy=e.y-p.y,n=Math.hypot(dx,dy);mx=dx/n;my=dy/n;p.inv=0;updatePlayer(.04);updateEnemies(.04);if(++steps>250)throw Error('no lawful contact')}`);
+ assert(r("e.caveWarn===0&&e.attackKind==='contact'&&e.attackAnim>0&&JSON.stringify(e.caveRays)===warning&&p.hp<hitHP"));const contactTrace=app.capture(()=>r('drawCaveWarning(e)'));assert.equal(contactTrace.includes('#e8ffff'),old);if(!old)assert.equal(contactTrace,'[]');
+ const contact=JSON.parse(r('JSON.stringify({steps,distance:dist(p,e),hp:p.hp,eX:e.x,eY:e.y,pX:p.x,pY:p.y})'));
+ // Walk back, hold at honest casting distance, wait for the real cooldown
+ // and subsequent warning; the next real cast must still show its new ray.
+ r(`var retreat=0;while(e.caveWarn<=0){const dx=e.x-p.x,dy=e.y-p.y,n=Math.hypot(dx,dy);mx=n<112?-dx/n:0;my=n<112?-dy/n:0;updatePlayer(.04);updateEnemies(.04);if(++retreat>450)throw Error('next cast not reached')}`);
+ assert(r("e.attackKind==='cave-beam-warn'&&JSON.stringify(e.caveRays)!==warning"));const nextWarn=app.capture(()=>r('drawCaveWarning(e)'));assert(nextWarn.includes('#71e7eb')&&!nextWarn.includes('#e8ffff'));
+ r('while(e.caveWarn>0)updateEnemies(.04)');assert(r("e.attackKind==='cave-beam'&&e.attackAnim>0"));const nextCast=app.capture(()=>r('drawCaveWarning(e)'));assert(nextCast.includes('#e8ffff'));
+ return {warnTrace,castTrace,contactTrace,nextWarn,nextCast,contact,gameState:r('JSON.stringify({p,e,steps,retreat,hitHP,warning})')};}
+for(const viewport of [[390,844],[844,390]]){const candidate=route(root,viewport);if(process.argv[2]){const baseline=route(path.resolve(process.argv[2]),viewport,true);for(const key of ['warnTrace','castTrace','nextWarn','nextCast','gameState'])assert.equal(candidate[key],baseline[key],key);}
+ rows.push({viewport,contact:candidate.contact,realWarning:true,realBeam:true,noFalseContactBeam:true,nextCast:true});}
+let unchanged=0;
+if(process.argv[2]){const a=load(root),b=load(path.resolve(process.argv[2]));for(const type of [13,14,15,16,18])for(const st of ['warn','flash','contact']){const setup=`main();map=1;start();var qaD=CaveEnemyRules[${type}],e={x:0,y:0,type:${type},big:false,speed:45,damage:10};caveWarn(e,qaD,{x:80,y:30});${st==='warn'?'':`e.caveWarn=0;e.attackAnim=.28;e.attackKind=${JSON.stringify(st==='contact'?'contact':'cave-'+['rock','dive','web','hunt','beam','spore'][type-13])};`}`;a.run(setup);b.run(setup);assert.equal(a.capture(()=>a.run('drawCaveWarning(e)')),b.capture(()=>b.run('drawCaveWarning(e)')));unchanged++;}}
+console.log(JSON.stringify({rows,otherSpeciesSignatures:unchanged},null,2));

@@ -110,6 +110,14 @@ function bossSpecialShape(e,alpha,impact=false){
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
   shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade);
+  if(kind==="guardianFortressGates"){
+   // Overhead fire: numbered beats would clutter a phone. Nested rings and
+   // short downward streaks show the fixed landing points and arrival order.
+   c.save();c.globalAlpha=active?.92:.78-.12*q.gateBeat;c.strokeStyle=active?"#fff2c4":"#ffd394";c.lineWidth=active?2:1.2;
+   if(!active){c.beginPath();c.arc(q.x,q.y,q.r*.42,0,Math.PI*2);c.stroke();}
+   for(const dx of [-5,5]){const y=q.y-(active?4+q.r*(1-f):q.r*.58);c.beginPath();c.moveTo(q.x+dx,y-5);c.lineTo(q.x+dx,y+3);c.lineTo(q.x+dx-2,y);c.moveTo(q.x+dx,y+3);c.lineTo(q.x+dx+2,y);c.stroke();}
+   c.restore();
+  }
   if(!active)continue;
   c.globalAlpha=fade;c.strokeStyle="#fff0d4";c.lineWidth=1.5;
   if(resonance){c.globalAlpha=.85*fade;c.strokeStyle="#f1deff";c.lineWidth=2.7;c.beginPath();const r=resonance.reverse?q.r-q.w*f:q.r-q.w+q.w*f;c.arc(q.x,q.y,r,q.a-q.arc,q.a+q.arc);c.stroke();}
@@ -1203,7 +1211,9 @@ if(e.immortalBy&&!e.immortalBy.dead){
 }
 if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 
-c.globalAlpha=ghostPhased(e)?.13:e.hit>0?.35:e.type===1?.58:1;
+// Preserve the genuine spectral ghost states, but do not erase solid enemy
+// models and their contact shadows on every accepted damage event.
+c.globalAlpha=ghostPhased(e)?.13:e.type===1?(e.hit>0?.35:.58):1;
 
 if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
 else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
@@ -1239,7 +1249,8 @@ if(e.hp<e.max&&!e.morbiusBoss){
 const hpHeight=typeof BossArtV2!=="undefined"&&BossArtV2.pickKey(e)?BossArtV2.labelHeight(e):e.finalGuardian?104:e.big?84:(e.type>=13&&e.type<=18)||e.type===8||e.type===20||e.type>=21?60:34;
 rect(x-10,y-hpHeight,20,2,"#361e29");
 rect(x-10,y-hpHeight,
-20*e.hp/e.max,2,"#e9534e");
+// The existing HP bar carries a short hit flash instead of fading the body.
+20*e.hp/e.max,2,e.hit>0&&e.type!==1?"#ffcfaa":"#e9534e");
 }
 }
 

@@ -6,7 +6,7 @@ let serial=0;
 function makeCanvas(){
  if(nativeCanvas){const cv=nativeCanvas.createCanvas(1,1);const original=cv.toDataURL.bind(cv);cv.encodes=0;cv.toDataURL=(...args)=>{cv.encodes++;return original(...args);};return cv;}
  const marker=++serial;
- return {width:1,height:1,encodes:0,getContext(){return {fillStyle:"",fillRect(){}};},toDataURL(){this.encodes++;return "data:image/png;base64,"+Buffer.from(String(marker)).toString("base64");}};
+ return {width:1,height:1,encodes:0,getContext(){return {fillStyle:"",fillRect(){},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4),width:w,height:h}},putImageData(){}};},toDataURL(){this.encodes++;return "data:image/png;base64,"+Buffer.from(String(marker)).toString("base64");}};
 }
 let h=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 h=h.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?makeCanvas():el('new')");

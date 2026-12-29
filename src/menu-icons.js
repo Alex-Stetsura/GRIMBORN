@@ -90,7 +90,7 @@ const MenuIcons=(()=>{
   if(Number.isInteger(id)&&id>=0&&id<heroes.length){
    // Direction 0 = front, frame 0 = standing, stage -1 = no attack.
    // The live actor uses this exact same atlas frame.
-   const sprite=GraphicsPacks.heroSprite(id,0,0,-1);
+   const sprite=window.HeroMotion?.thumbnail?.(id)||null; // never substitute an old body for a missing authored pack
    const accent=heroes[id][5]||"#958d9e";
    let image="";
    if(sprite&&typeof sprite.toDataURL==="function"){

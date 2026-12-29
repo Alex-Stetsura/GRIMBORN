@@ -18,7 +18,15 @@ function buyRunSpeed(player=p){if(!runSpeedAvailable(player))return false;player
 function runDashCooldown(player=p,tier=level){const rule=sustainProfile(tier);return CursedVows.dash(Math.max(1.2,(player.classDashCD??3)+rule.dashPenalty-(player.shadowStep||0)*rule.dashRank),player);}
 function leechRecoveryRate(player=p,tier=level){const bp=DifficultyBalance[tier],rule=sustainProfile(tier);return Math.max(0,(bp.leechBase+Math.min(bp.leechMax,player.leech*bp.leechFactor))*rule.leechBaseScale+(player.classLeechRecovery||0));}
 
+function readyToStartHero(){
+ const id=!heroes[hero]||(hero>=4&&!heroUnlocked(hero))?0:hero;
+ if(window.HeroMotion?.readyHero?.(id)===true)return true;
+ // Defensive gate for any entry point, including a future restored selection.
+ // Do not start a partial run or render an inherited fallback body.
+ selectHero(id);return false;
+}
 function start(options={}){
+if(!readyToStartHero())return false;
 resetRunIntroduction();
 Expedition.prepare(!!options.expedition);
 if(challengeAvailable(chosenChallenge))level=Math.max(1,level);

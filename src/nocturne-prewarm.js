@@ -4,7 +4,7 @@ window.NocturnePrewarm=(()=>{
  let generation=0,signature="";
  const early=[[0,1,2],[8,9,13],[10,11,0],[21,22,23],[25,26,27],[29,30,31],[33,34,35],[37,38,39]];
  function menu(heroId,mapId){
-  if(typeof GraphicsPacks==="undefined"||typeof GraphicsPacks.heroSprite!=="function"||typeof MobArtV2==="undefined")return;
+  if(window.HeroMotion?.readyHero?.(heroId)!==true||typeof GraphicsPacks==="undefined"||typeof GraphicsPacks.heroSprite!=="function"||typeof MobArtV2==="undefined")return;
   const key=heroId+":"+mapId;if(key===signature)return;signature=key;const g=++generation,jobs=[];
   for(let d=0;d<4;d++)for(let f=0;f<6;f++)jobs.push(()=>GraphicsPacks.heroSprite(heroId,d,f,-1));
   for(const type of early[mapId]||early[0])for(let dir=0;dir<4;dir++)for(const frame of [0,2,4])jobs.push(()=>MobArtV2.sprite(type,dir,frame,0));

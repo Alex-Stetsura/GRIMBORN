@@ -15,6 +15,34 @@ const FortressSiege=(()=>{
    return available>.02?[{...q,len:Math.min(q.len,available)}]:[];
   });
  }
+ // The final Marshal alternates gun-line fire with two converging overhead
+ // bombardment rows. Locations are fixed at warning time, not attached to
+ // the player. A genuine reachable escape lane is required; otherwise the
+ // original castle-wall-clipped fan remains the attack.
+ function fireGates(e,target,serial,duration){
+  if(map!==4||!e.finalGuardian||e.guardianId!=="fortress"||e.phase<2||serial%2!==1||!Number.isFinite(duration)||duration<1)return null;
+  const a=Math.atan2(target.y-e.y,target.x-e.x),ux=Math.cos(a),uy=Math.sin(a),vx=-uy,vy=ux,ar=GuardianArena.snapshot();
+  if(!ar.active)return null;
+  const zones=[],r=e.phase===3?19:18;
+  const add=(along,side,t,d,beat,radius=r)=>{
+   const x=target.x+ux*along+vx*side,y=target.y+uy*along+vy*side;
+   if(Math.hypot(x-ar.x,y-ar.y)>ar.radius||LocationGeometry.blocked(4,x,y,0))return;
+   zones.push({shape:"disc",x,y,r:radius,t,d,gateBeat:beat});
+  };
+  for(const side of [-72,72])for(const along of [-22,22])add(along,side,.10,.26,0);
+  for(const side of [-38,38])for(const along of [-22,22])add(along,side,.42,.26,1);
+  for(const along of [-30,0,30])add(along,0,.76,duration-.76,2,along===0?r+3:r);
+  if(!zones.some(q=>q.gateBeat===2&&q.x===target.x&&q.y===target.y))return null;
+  // Guarantee a legal walking exit before any shot lands. At cramped wall /
+  // arena edges retain the old pattern, rather than inventing an unavoidable hit.
+  const step=Math.min(108,Math.max(0,target.speed||0)*(1.30-(e.phase-1)*.04));
+  const safe=(angle)=>{
+   const x=target.x+Math.cos(angle)*step,y=target.y+Math.sin(angle)*step;
+   return Math.hypot(x-ar.x,y-ar.y)<=ar.radius-13&&Math.hypot(x-e.x,y-e.y)>=43&&!LocationGeometry.blocked(4,x,y,12)&&!LocationGeometry.firstBlock(4,target.x,target.y,x-target.x,y-target.y,12)&&!zones.some(q=>Math.hypot(x-q.x,y-q.y)<q.r+8);
+  };
+  if(!Array.from({length:16},(_,i)=>a+i*Math.PI/8).some(safe))return null;
+  return zones;
+ }
  function layout(origin){
   const cellX=Math.floor(origin.x/800),cellY=Math.floor(origin.y/800),list=[];
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
@@ -69,5 +97,5 @@ const FortressSiege=(()=>{
    c.beginPath();c.ellipse(x,y,21,9,0,-Math.PI/2,-Math.PI/2+Math.min(1,s.capture/1.2)*Math.PI*2);c.stroke();c.restore();
   }
  }
- return Object.freeze({clip,physicalKind,layout,hold,update,status,markers,draw});
+ return Object.freeze({clip,physicalKind,fireGates,layout,hold,update,status,markers,draw});
 })();

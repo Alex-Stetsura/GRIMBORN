@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.67</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.68</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -112,6 +112,7 @@ function openCampaignMaps(){
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false){
+ HeroSelectionLoad.cancel();
  window.NocturnePrewarm?.menu(hero,map);
  state="menu";
  Expedition.prepare(false);
@@ -144,15 +145,42 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.67</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.68</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
 }
 function unlockAshlands(){return buyCampaignMap(2);}
 
-function selectHero(id){if(!heroUnlocked(id))return false;hero=id;heroSelect();return true;}
-function heroSelect(){
+// Only commit a new actor after its exact authored motion group has loaded.
+// A late request may populate the cache, but it never changes the selection
+// after the player backs out or clicks another hero.
+const HeroSelectionLoad=(()=>{
+ let generation=0,pending=null,failed=null;
+ function cancel(){generation++;pending=failed=null;}
+ function choose(id){
+  if(!heroUnlocked(id))return false;
+  cancel();
+  if(window.HeroMotion?.readyHero?.(id)===true){hero=id;heroSelect(true);return true;}
+  if(!window.HeroMotion?.ensureHero){failed=id;heroSelect(true);return false;}
+  const ticket=generation;pending=id;heroSelect(true);
+  window.HeroMotion.ensureHero(id).then(()=>{
+   if(ticket!==generation||state!=="heroes"||!heroUnlocked(id))return;
+   if(!window.HeroMotion.readyHero(id))throw Error("Incomplete motion group");
+   pending=null;hero=id;heroSelect(true);
+  }).catch(()=>{if(ticket===generation&&state==="heroes"){pending=null;failed=id;heroSelect(true);}});
+  return true;
+ }
+ function status(){
+  if(pending!==null)return '<p class="gold" role="status">Загрузка модели: '+heroes[pending][0]+'…</p>';
+  if(failed!==null)return '<p class="gold" role="status">Не удалось загрузить модель: '+heroes[failed][0]+'. <button class="full" onclick="'+(window.HeroMotion?.ensureHero?'selectHero('+failed+')':'location.reload()')+'">ПОВТОРИТЬ</button></p>';
+  return "";
+ }
+ return Object.freeze({choose,cancel,status});
+})();
+function selectHero(id){return HeroSelectionLoad.choose(id);}
+function heroSelect(keepLoad=false){
+ if(!keepLoad)HeroSelectionLoad.cancel();
  window.NocturnePrewarm?.menu(hero,map);
  state="heroes";
  const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","Когти, плевок и паутина","Человеческий герой · круговой крик-эхо"];
@@ -163,7 +191,7 @@ function heroSelect(){
  lockedHeroes.filter(name=>!names.has(name)).forEach((name,i)=>cards.push({name,desc:"Герой пока недоступен",index:heroes.length+i,open:false}));
  const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
 
- panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+(hero===8?Archanit.description():'')+(HeroProfiles.valid(hero)?'<button class="full" onclick="HeroProfiles.open('+hero+',0)"><b>'+heroes[hero][0]+' · ИСТОРИЯ И АРТ</b><small>Личная история и стиль боя ›</small></button>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+HeroSelectionLoad.status()+(hero===8?Archanit.description():'')+(HeroProfiles.valid(hero)?'<button class="full" onclick="HeroProfiles.open('+hero+',0)"><b>'+heroes[hero][0]+' · ИСТОРИЯ И АРТ</b><small>Личная история и стиль боя ›</small></button>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
 function shop(){
  const items=[

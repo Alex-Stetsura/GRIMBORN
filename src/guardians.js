@@ -173,7 +173,11 @@ function beginGuardianWarning(e){
   const resonance=cathedralResonance(e,serial,e.specialDuration);e.cathedralResonance=resonance;
   if(resonance){e.specialKind="guardianCathedralResonance";e.specialName=resonance.reverse?"ОБРАТНОЕ ЭХО":"ЗВОН СВОДА";e.specialZones=resonance.zones;}
  }
- if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind))e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
+ if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind)){
+  const gates=FortressSiege.fireGates(e,p,serial,e.specialDuration);
+  if(gates){e.specialKind="guardianFortressGates";e.specialName="ОГНЕННЫЕ ВОРОТА";e.specialZones=gates;}
+  else e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
+ }
  e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
  e.warnMax=1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }

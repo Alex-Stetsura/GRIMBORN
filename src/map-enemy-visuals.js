@@ -370,7 +370,9 @@ function drawCaveCreature(e,x,y,opacity=1,deadPose=false){
 const CaveWarningColors={rock:"#d6c29d",dive:"#9baad6",web:"#e4d7cc",hunt:"#ee9a88",beam:"#71e7eb",spore:"#e4c57c"};
 function drawCaveWarning(e){
  if(e.type<13||e.type>18||!e.caveKind)return;
- const warn=e.caveWarn>0,beam=e.caveKind==="beam",flash=beam&&!warn&&e.attackAnim>0;
+ // Only the beam cast itself may replay its locked flash. A later
+ // ordinary contact swing uses attackAnim too, but is not a new beam.
+ const warn=e.caveWarn>0,beam=e.caveKind==="beam",flash=beam&&!warn&&e.attackKind==="cave-beam"&&e.attackAnim>0;
  if(!warn&&!flash)return;
  const col=CaveWarningColors[e.caveKind]||"#e2bf9e",progress=warn?Math.max(0,Math.min(1,1-e.caveWarn/(e.caveWarnMax||1))):1,
   alpha=warn?.62+.26*progress:Math.min(1,e.attackAnim/.44);

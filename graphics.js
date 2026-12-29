@@ -1846,8 +1846,20 @@ function drawActor(x,y,type,color,scale=1,e){
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   const authored=window.HeroMotion,artId=hero===8?80+Archanit.stage(p):hero;
   const dead=state==="over"&&p.hp<=0?authored?.deathPose(p,artId,AnimationState.direction):null;
-  const ultimatePose=whirl?authored?.action(0,Math.floor((time-p.ultimateState.started)*7)%4,12):
-   authored?.has(artId)&&p.ultimateState&&time-p.ultimateState.started<.28&&progress<0?authored.action(artId,AnimationState.direction,12):null;
+  const u=p.ultimateState,pulse=u?.pulses.at(-1),pulseAge=pulse?time-pulse.born:Infinity;
+  // Sustained body actions follow the *accepted* native pulse, not a second
+  // animation timer. Keep actual ordinary casts and the Arachnid spit/web
+  // readable if they overlap; their independent ultimate FX remains visible.
+  let pulsePose=null;
+  if(authored?.has(artId)&&[4,5,8,9].includes(hero)&&pulseAge>=0&&pulseAge<.22&&progress<0&&!spit&&web<0){
+   const angle=hero===8?pulse.angle:undefined,cos=Math.cos(angle),sin=Math.sin(angle);
+   const dir=Number.isFinite(angle)?Math.abs(cos)>=Math.abs(sin)?cos>=0?1:3:sin>=0?0:2:AnimationState.direction;
+   const slot=hero===8?(pulseAge<.12?7:pulseAge<.18?8:9):
+    hero===5?(pulseAge<.16?12:9):pulseAge<.12?12:pulseAge<.18?8:9;
+   pulsePose=authored.action(artId,dir,slot);
+  }
+  const ultimatePose=whirl?authored?.action(0,Math.floor((time-u.started)*7)%4,12):pulsePose||
+   (authored?.has(artId)&&u&&time-u.started<.28&&progress<0?authored.action(artId,AnimationState.direction,12):null);
   sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage));
   if(moving&&!dead&&(!authored?.has(artId)||hero===0||hero===7)){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===8&&!dead&&!ultimatePose){
