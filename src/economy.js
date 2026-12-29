@@ -12,8 +12,8 @@ const Economy=(()=>{
  let paid=new Set(),guardianPaid=false,settled=false;
  function reset(){paid=new Set();guardianPaid=false;settled=false;}
  function beginSettlement(){if(settled)return false;settled=true;return true;}
- function grant(base){const gain=amount(base);gold+=gain;return gain;}
- function tick(from,to){const elapsed=Math.max(0,Math.min(1800,to)-Math.max(0,Math.min(1800,from)));gold+=income[tier(level)]*multiplier()*(portalMode?2:1)*elapsed/1800;}
+ function grant(base){if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return 0;const gain=amount(base);gold+=gain;return gain;}
+ function tick(from,to){if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return;const elapsed=Math.max(0,Math.min(1800,to)-Math.max(0,Math.min(1800,from)));gold+=income[tier(level)]*multiplier()*(portalMode?2:1)*elapsed/1800;}
  function waveReward(e){
   if(map<0||!e?.big||!e.dead||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||!Number.isInteger(e.economyWave)||e.economyWave<1||e.economyWave>9||paid.has(e.economyWave))return 0;
   paid.add(e.economyWave);return grant(boss[tier(level)]);

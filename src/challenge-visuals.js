@@ -1,5 +1,6 @@
 // Standalone procedural art for the Obelisk and its judge.
 function drawChallengeSite(){
+ if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()){GuardianEcho.draw();return;}
  const q=challengeDiscovery;if(!q||q.defeated||q.enemy)return;
  const x=X(q.x),y=Y(q.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
  c.save();c.translate(x,y);

@@ -9,7 +9,7 @@ $("toast").classList.add("hidden");
 }
 
 function award(i){
-if(save.awards.includes(i))return;
+if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()||save.awards.includes(i))return;
 save.awards.push(i);
 const persisted=store();
 toast("🏆 "+awards[i]+(persisted?"":" · НЕ СОХРАНЕНО"));
@@ -55,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.72</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.73</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -173,14 +173,14 @@ function main(showDifficulty=false,keepMapLoad=false){
  <div class="dashboard-difficulty">${diff.map((d,i)=>`<div class="difficulty-tile ${level===i?"difficulty-active":""}"><button class="${level===i?"selected":""}" onclick="selectDifficulty(${i})" aria-expanded="${i===level&&showDifficulty===true&&i>0}">${["Ⅰ","Ⅱ","Ⅲ"][i]} <b>${d[0]}</b></button></div>`).join("")}</div>
  <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ ${Math.floor(Economy.amount(Economy.fullVictory(level),map,save.midas,false))} ◈ (все 9 боссов + Хранитель)</small>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
- <div class="dashboard-actions"><button class="dashboard-start" ${CampaignMapLoad.active()?"disabled":""} onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked?"›":"🔒"}</i></button></div>
+ <div class="dashboard-actions"><button class="dashboard-start" ${CampaignMapLoad.active()?"disabled":""} onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked||GuardianEcho.unlocked()?"›":"🔒"}</i></button></div>
  ${map===0?`<button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>`:""}
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.72</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.73</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -790,6 +790,7 @@ function victory(){return completeGuardianVictory();}
 function finish(win){
 if(Expedition.active())return Expedition.settle(win);
 if(state==="over"||win&&(!guardianRun.defeated||!challengeCanFinish())||!Economy.beginSettlement())return;
+const echo=GuardianEcho.active();
 const deathOutcome=win?"win":p.hp<=0?"dead":"exit";
 const deathReport=window.DeathReview?.finish(deathOutcome);
 const trialReward=settleChallenge(win);
@@ -806,22 +807,22 @@ GuardianArena.reset();
 DragonCompanion.reset();
 release();
 
-const {earned,lost}=Economy.payout(gold,win);
-const cached=Economy.rememberLoss(lost,!win&&p.hp<=0);
-const firstSeal=win&&!CampaignProgress.isCleared(map);
-const opened=win&&map<7&&!CampaignProgress.isUnlocked(map+1);
-if(win&&map===1&&level===2){save.ruinsClears=(Number(save.ruinsClears)||0)+1;}
-if(win)CampaignProgress.recordClear(map);
-save.gold+=earned;
-save.best=Math.max(save.best,Math.floor(time));
-
-if(win&&time>=1800)award(5+level);
-if(save.gold>=1000)award(8);
-
-store();
+const {earned,lost}=echo?{earned:0,lost:0}:Economy.payout(gold,win);
+const cached=!echo&&Economy.rememberLoss(lost,!win&&p.hp<=0);
+const firstSeal=!echo&&win&&!CampaignProgress.isCleared(map);
+const opened=!echo&&win&&map<7&&!CampaignProgress.isUnlocked(map+1);
+if(!echo){
+ if(win&&map===1&&level===2){save.ruinsClears=(Number(save.ruinsClears)||0)+1;}
+ if(win)CampaignProgress.recordClear(map);
+ save.gold+=earned;
+ save.best=Math.max(save.best,Math.floor(time));
+ if(win&&time>=1800)award(5+level);
+ if(save.gold>=1000)award(8);
+ store();
+}
 const report=RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:earned,duration:time,hp:p.hp,maxHp:p.max,outcome:win?"win":p.hp<=0?"dead":"exit",player:p});
 const reportPlayer=report?.players.find(r=>r.ownerId==="solo");
-const mastered=RecipeArchive.settle(win,report);
+const mastered=echo?[]:RecipeArchive.settle(win,report);
 if(mastered.length)store();
 
 const summaryHtml=`
@@ -832,14 +833,14 @@ const summaryHtml=`
 Убийств: ${kills}<br>
 Уровень: ${p.lv}
 </p>
-<p class="gold">+${earned} золота</p>
+<p class="gold">${echo?"ЭХО · БЕЗ ЗОЛОТА И НАГРАД КАМПАНИИ":"+"+earned+" золота"}</p>
 ${mastered.length?`<p class="gold">✦ ГРИМУАР · ${mastered.length===1?"ЗАПИСАНА ФОРМУЛА: "+evolutionPresentationName(mastered[0]):"ЗАПИСАНО ФОРМУЛ: "+mastered.length} · ${RecipeArchive.count()}/${Object.keys(allRunSynergies).length}</p>`:""}
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
 ${opened?`<p class="gold">✦ ПЕЧАТЬ ХРАНИТЕЛЯ · ОТКРЫТА ЗЕМЛЯ: ${CampaignProgress.maps[map+1].name}</p>`:""}
 ${win&&guardianRun.unlocked?`<p class="gold">НОВАЯ РЕЛИКВИЯ · ${RelicDefinitions[guardianRun.unlocked].name}</p>`:""}
-${win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</p>`:""}
-${win?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
-${cached?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Вернись к тайнику в этой земле.</p>`:!win&&save.pendingSoul?`<p>Предыдущий тайник (${save.pendingSoul.gold} золота) сохранён; новый тайник не создан.</p>`:""}
+${!echo&&win&&map===1&&level===2?`<p>Победа в Пещере засчитана.</p>`:""}
+${win||echo?"":`<p style="color:#e77373">Потеряно ${lost} золота · кошель уменьшает потери</p>`}
+${cached?`<p class="gold">Камень души сохранил ${save.pendingSoul.gold} золота. Вернись к тайнику в этой земле.</p>`:!echo&&!win&&save.pendingSoul?`<p>Предыдущий тайник (${save.pendingSoul.gold} золота) сохранён; новый тайник не создан.</p>`:""}
 ${reportPlayer?`<div class="report-result-mini"><div><span>Нанесено</span><b>${RunReportUI.number(reportPlayer.damage)} HP</b></div><div><span>Получено</span><b>${RunReportUI.number(reportPlayer.incoming)} HP</b></div></div><button class="full report-open" onclick="showRunAnalytics()">✧ РАЗБОР ЗАБЕГА · ГРАФИКИ И БОССЫ</button>`:""}
 ${deathReport?'<button class="full death-open" onclick="showDeathReview()">☠ РАЗБОР СМЕРТИ · ПОСЛЕДНИЕ 10 СЕКУНД</button>':""}
 ${activeVowCard()}
@@ -848,14 +849,14 @@ ${witnessRecord.length?`<p class="gold">✦ ПАМЯТЬ ДЕРЕВНИ · ВО�
 <button class="full start" onclick="retryStoryRun()">
 ЕЩЁ РАЗ
 </button>
-${win&&map<CampaignProgress.maps.length-1?`<button class="full" onclick="main();openCampaignMaps()">➤ СЛЕДУЮЩАЯ ГЛАВА · ${CampaignProgress.maps[map+1].name}</button>`:""}
+${!echo&&win&&map<CampaignProgress.maps.length-1?`<button class="full" onclick="main();openCampaignMaps()">➤ СЛЕДУЮЩАЯ ГЛАВА · ${CampaignProgress.maps[map+1].name}</button>`:""}
 <button class="full" onclick="openStoryJournal()">✧ ЛЕТОПИСЬ</button>
 <button class="full" onclick="main()">В МЕНЮ</button>
 `;
 RunAnalytics.setSummary(summaryHtml);
 panel(summaryHtml);
-if(win){if(firstSeal)GuardianCinematic.play({map,hero,guardian:guardianRun.enemy});CampaignStory.victory({map,ownerId:"solo"});}
-else if(p.hp<=0)CampaignStory.fallen({map,ownerId:"solo"});
+if(!echo&&win){if(firstSeal)GuardianCinematic.play({map,hero,guardian:guardianRun.enemy});CampaignStory.victory({map,ownerId:"solo"});}
+else if(!echo&&p.hp<=0)CampaignStory.fallen({map,ownerId:"solo"});
 }
 
 function pause(){

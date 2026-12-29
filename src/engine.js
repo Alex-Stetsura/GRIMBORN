@@ -26,18 +26,19 @@ if(completeGuardianVictory())return;
 updatePlayer(dt);
 if(!Expedition.active()&&typeof StoryConsequences!=="undefined")StoryConsequences.tick();
 if(!Expedition.active())challengeUpdate();
+if(state!=="play")return;
 atlasTravel();
 spawnCD-=dt;
 const bp=balanceProfile();
 if(!morbiusFight&&spawnCD<=0&&enemies.length<Math.min(130,Math.floor(bp.capStart+time/bp.capRamp))){
 spawn();
-spawnCD=Math.max(time>=1800?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
+spawnCD=Math.max((time>=1800||GuardianEcho.active()&&guardianRun.spawned)?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 }
 
 // The clock is independent of boss deaths. An isolated secret duel
 // defers scheduled waves, which resume immediately outside the arena.
 if(!Expedition.active()&&!morbiusFight){
- while(time>=nextBoss&&nextBoss<1800){spawn(true);if(boss?.big&&!boss.finalGuardian)boss.economyWave=Math.round(nextBoss/180);nextBoss+=180;}
+ while(time>=nextBoss&&(GuardianEcho.active()?!guardianRun.spawned&&nextBoss<GuardianEcho.END:nextBoss<1800)){spawn(true);if(boss?.big&&!boss.finalGuardian)boss.economyWave=Math.round(nextBoss/180);nextBoss+=180;}
 }
 if(!Expedition.active()){updateGuardianClock();GuardianArena.tick();}updateRunRelic();
 if(completeGuardianVictory())return;
