@@ -54,7 +54,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.40</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.41</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -144,7 +144,7 @@ function main(showDifficulty=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.40</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.41</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -617,13 +617,13 @@ resume();
 panel(`
 <h2>УРОВЕНЬ ${p.lv}</h2>
 ${RunWeaponPath.active()?`<p class="gold">${RunWeaponPath.text()}</p>`:""}
-<p>Здоровье: ${Math.ceil(p.hp)} / ${Math.ceil(p.max)} · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</p>
+<p>Здоровье: ${Math.ceil(p.hp)} / ${Math.ceil(p.max)} · Синергии ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}${RunWeaponPath.available()?'<br><span class="gold">Цель эволюции — пауза → Арсенал</span>':""}</p>
 ${RunShop.canReroll()?'<button class="full" onclick="RunShop.reroll()">⚄ КОСТИ СУДЬБЫ · ОБНОВИТЬ ВЫБОР (1/1)</button>':""}
 
 ${choices.map((o,i)=>`
 <button class="full upgrade-option ${o[4]?.category==="evolution"?"upgrade-evolved":""}" onclick="selectSkill(${i})">
 ${MenuIcons.option(o)}<span class="upgrade-copy"><b>${o[0]}</b>
-<small>${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ ЦЕЛЬ ЗАБЕГА · </span>':""}${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${runUpgradeDescription(o)}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:""}</small></span>
+<small>${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ ЦЕЛЬ ЗАБЕГА · </span>':""}${o[4]?.category==="weapon"?`Оружие · ${(p[o[4].id]||0)>0?"ур. "+p[o[4].id]+" → "+(p[o[4].id]+1):"новое"} · `:o[0].startsWith("Эволюция:")?"":"Пассивка · "}${runUpgradeDescription(o)}${o[4]?.category==="weapon"&&weaponSynergies[o[4].id]?`<br>Синергия: ${weaponSynergies[o[4].id].name} · ${runPassiveDefinitions.find(d=>d.id===weaponSynergies[o[4].id].passive)?.name} ${weaponSynergies[o[4].id].rank} ур. + оружие 5 ур.`:o[4]?.category==="weapon"&&RunWeaponPath.legacyRecipe(o[4].id)?`<br>${RunWeaponPath.legacyRecipe(o[4].id)}`:""}</small></span>
 </button>`).join("")}
 `);
 }
@@ -775,7 +775,7 @@ const loss=Math.round(Economy.lossRate()*100);
 content=`<h2>ПОКИНУТЬ ЗАБЕГ?</h2><p>${Expedition.active()?"Экспедиция будет прервана. Награда за возвращение не выплачивается.":`Бой будет завершён. Ты потеряешь ${loss}% добытого золота согласно уровню кошеля.`}</p><button class="full start" onclick="pauseTab('game')">ОСТАТЬСЯ</button><button class="full pause-exit" onclick="finish(false)">ПОКИНУТЬ ЗАБЕГ</button>`;
 }else{
 const loss=Math.round(Economy.lossRate()*100);
-content=`<h2>ТРЕК ЗАБЕГА</h2><p>${heroes[hero][0]} · ${diff[level][0]}</p>
+content=`<h2>ТРЕК ЗАБЕГА</h2><p>${heroes[hero][0]} · ${diff[level][0]}${RunWeaponPath.available()?'<br><span class="gold">Цель эволюции — в Арсенале</span>':""}</p>
 <div class="pause-overview"><div><b>${clock(time)}</b><span>ВРЕМЯ</span></div><div><b>${p.lv}</b><span>УРОВЕНЬ</span></div><div><b>${kills}</b><span>УБИЙСТВ</span></div><div><b>${Math.ceil(p.hp)}/${Math.ceil(p.max)}</b><span>ЗДОРОВЬЕ</span></div><div><b>${Math.floor(gold)}</b><span>ЗОЛОТО</span></div><div><b>${Math.max(0,Math.ceil(p.need-p.xp))}</b><span>ДО УРОВНЯ</span></div></div>
 ${activeVowCard()}
 ${RunShop.pauseItems()}

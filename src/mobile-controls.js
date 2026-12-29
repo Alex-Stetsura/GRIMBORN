@@ -20,6 +20,67 @@ const MobileControls=(()=>{
  }
  let config;try{config=normalize(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("grimborn_test3_mobile_layout_v1")||"null"));}catch(_){config=defaults();}
  let draft=null,selected="joystick",drag=null,overlay=null,frame=null,origin=null;
+ const promptIds=["sideQuestInteract","portalEnter"],promptMemory=new Map();
+ let lastGeometry=null,observer=null,promptSignature="";
+ const geometryKey=b=>[innerWidth,innerHeight,b.left,b.top,b.width,b.height].join(":");
+ function shown(el){return !!el&&getComputedStyle(el).display!=="none";}
+ function rect(el){const b=el.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right??b.left+b.width,bottom:b.bottom??b.top+b.height,width:b.width,height:b.height};}
+ function setPromptPosition(el,pos){
+  // Preserve the existing translateX transform. Changing it to none
+  // triggers the global button transition and briefly slides the prompt
+  // off-screen while its new left coordinate takes effect.
+  Object.assign(el.style,{left:(pos.left+pos.width/2)+"px",top:pos.top+"px",right:"auto",bottom:"auto",transform:"translateX(-50%)"});
+ }
+ function resetPromptPosition(el){for(const k of ["left","top","right","bottom","transform","width"])el.style[k]="";}
+ function overlaps(a,b,pad=8){return a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;}
+ function placePrompts(force=false){
+  if(typeof getComputedStyle!=="function")return;
+  const b=safeRect(),pad=7,bounds={left:b.left+pad,top:b.top+pad,right:b.left+b.width-pad,bottom:b.top+b.height-pad},blockers=[];
+  for(const id of ["dash","ultimate","pause"]){const el=document.getElementById(id);if(shown(el)){const r=rect(el);if(r.width&&r.height)blockers.push(r);}}
+  const j=document.getElementById("mobileStick");
+  if(origin){const r=origin.size/2;blockers.push({left:origin.visualX-r,top:origin.visualY-r,right:origin.visualX+r,bottom:origin.visualY+r});}
+  else if(config.mode==="fixed"){
+   // Hidden fixed joystick still has a real activation area.
+   const r=shown(j)?rect(j):null;if(r?.width&&r?.height)blockers.push(r);else{const q=layout(config,b.width,b.height).joystick,rr=q.size/2,x=q.x+b.left,y=q.y+b.top;blockers.push({left:x-rr,top:y-rr,right:x+rr,bottom:y+rr});}
+  }
+  const valid=r=>r.left>=bounds.left-.01&&r.top>=bounds.top-.01&&r.right<=bounds.right+.01&&r.bottom<=bounds.bottom+.01&&!blockers.some(q=>overlaps(r,q));
+  // Existing shown prompts take precedence over newly arriving ones; do not
+  // move a safe current target merely because another prompt disappears.
+  const order=[...promptIds].sort((a,b)=>Number(promptMemory.has(b))-Number(promptMemory.has(a)));
+  for(const id of order){const el=document.getElementById(id);if(!shown(el)){if(el&&promptMemory.has(id))resetPromptPosition(el);promptMemory.delete(id);continue;}
+   if(force||!promptMemory.has(id)){resetPromptPosition(el);const preferred=rect(el);promptMemory.set(id,{preferred});}
+   let r=rect(el),mem=promptMemory.get(id);
+   if(!r.width||!r.height)continue;
+   if(!valid(r)){
+    const find=()=>{
+     const size=rect(el),w=size.width,h=size.height,loX=bounds.left,hiX=bounds.right-w,loY=bounds.top,hiY=bounds.bottom-h;
+     if(hiX<loX||hiY<loY)return null;
+     const natural=mem.preferred,px=clamp(natural.left+(natural.width-w)/2,loX,hiX),py=clamp(natural.top+(natural.height-h)/2,loY,hiY);
+     const xs=[px,loX,hiX],ys=[py,loY,hiY];
+     for(const q of blockers){xs.push(clamp(q.left-w-8,loX,hiX),clamp(q.right+8,loX,hiX));ys.push(clamp(q.top-h-8,loY,hiY),clamp(q.bottom+8,loY,hiY));}
+     for(let i=1;i<16;i++){xs.push(loX+(hiX-loX)*i/16);ys.push(loY+(hiY-loY)*i/16);}
+     let best=null,dist=Infinity;
+     for(const x of xs)for(const y of ys){const q={left:x,top:y,right:x+w,bottom:y+h,width:w,height:h},d=(x-px)**2+(y-py)**2;if(d<dist&&valid(q)){best=q;dist=d;}}
+     return best;
+    };
+    let best=find();
+    // Compact only the temporary prompt if an unusually cramped custom
+    // layout needs it; the four primary controls are never moved.
+    if(!best){const previousWidth=el.style.width;for(const fraction of [.86,.72,.58]){el.style.width=Math.max(120,Math.floor(r.width*fraction))+"px";best=find();if(best)break;}if(!best)el.style.width=previousWidth;}
+    if(best){setPromptPosition(el,best);r=rect(el);}
+   }
+   blockers.push(r);
+  }
+ }
+ function watchPrompts(){
+  if(observer||typeof MutationObserver==="undefined")return;
+  const ids=[...promptIds,"ultimate"];
+  const signature=()=>ids.map(id=>{const el=document.getElementById(id);return (el&&!el.classList.contains("hidden")?1:0)+":"+(promptIds.includes(id)?el?.textContent||"": "");}).join("|");
+  promptSignature=signature();
+  observer=new MutationObserver(()=>{const s=signature();if(s===promptSignature)return;promptSignature=s;placePrompts();});
+  for(const id of ids){const el=document.getElementById(id);if(el)observer.observe(el,{attributes:true,attributeFilter:["class"],childList:promptIds.includes(id),characterData:promptIds.includes(id),subtree:promptIds.includes(id)});}
+ }
+
  // Place every target inside a measured safe rectangle. Resolve collisions against
  // a deterministic search grid, with actual CSS-pixel distances on this viewport.
  function layout(settings,w,h,preferred=null){
@@ -47,13 +108,14 @@ const MobileControls=(()=>{
   return b&&b.width>180&&b.height>180?{left:b.left,top:b.top,width:b.width,height:b.height}:{left:0,top:0,width:innerWidth,height:innerHeight};
  }
  function apply(){
-  const b=safeRect(),l=layout(config,b.width,b.height);
+  const b=safeRect(),l=layout(config,b.width,b.height),now=geometryKey(b),changed=now!==lastGeometry;lastGeometry=now;
   for(const id of ids){
    const el=document.getElementById(id==="joystick"?"mobileStick":id);
    if(!el)continue;const pos=l[id];Object.assign(el.style,{left:(pos.x+b.left)+"px",top:(pos.y+b.top)+"px",right:"auto",bottom:"auto",width:pos.size+"px",height:pos.size+"px",minWidth:"0",minHeight:"0",transform:"translate(-50%,-50%)",padding:"0"});
   }
   const el=document.getElementById("mobileStick");
   if(el)el.classList.toggle("fixed",config.mode==="fixed");
+  placePrompts(changed);
   return {b,l};
  }
  function start(x,y){
@@ -69,9 +131,10 @@ const MobileControls=(()=>{
   }
   // The visible ring is inset at edges, but a floating joystick measures from
   // the actual first touch: there is no surprise motion from the visual clamp.
-  origin={x:config.mode==="floating"?x:xx+b.left,y:config.mode==="floating"?y:yy+b.top,size:j.size};
+  origin={x:config.mode==="floating"?x:xx+b.left,y:config.mode==="floating"?y:yy+b.top,size:j.size,visualX:xx+b.left,visualY:yy+b.top};
   const el=document.getElementById("mobileStick");
   if(el){el.style.left=(xx+b.left)+"px";el.style.top=(yy+b.top)+"px";el.classList.add("held");}
+  placePrompts();
   return origin;
  }
  function move(x,y){
@@ -81,7 +144,7 @@ const MobileControls=(()=>{
   origin=null;const el=document.getElementById("mobileStick");
   if(el)el.classList.remove("held");
   const n=document.getElementById("mobileStickKnob");if(n)n.style.transform="";
-  if(config.mode==="fixed")apply();
+  if(config.mode==="fixed")apply();else placePrompts();
  }
  function radius(){return origin?Math.max(32,origin.size*.37):40;}
  function visibility(){
@@ -144,8 +207,8 @@ const MobileControls=(()=>{
   overlay.remove();overlay=null;frame=null;draft=null;drag=null;
   if(focus)document.getElementById(focus)?.focus();
  }
- function init(){apply();visibility();}
- addEventListener("resize",()=>{if(origin)release();apply();redraw();});
- return {KEY,defaults,normalize,layout,open,close,init,apply,start,move,end,radius,visibility,active:()=>!!overlay,getConfig:()=>copy(config),usesDom:()=>!!document.getElementById("mobileStick")};
+ function init(){apply();visibility();watchPrompts();}
+ addEventListener("resize",()=>{if(geometryKey(safeRect())===lastGeometry)return;if(origin)release();apply();redraw();});
+ return {KEY,defaults,normalize,layout,open,close,init,apply,start,move,end,radius,visibility,active:()=>!!overlay,getConfig:()=>copy(config),placePrompts,usesDom:()=>!!document.getElementById("mobileStick")};
 })();
 window.MobileControls=MobileControls;

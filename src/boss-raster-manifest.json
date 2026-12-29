@@ -204,6 +204,18 @@
           "bytes": 1642634
         }
       ]
+    },
+    {
+      "name": "recurringChariotKnightRaster",
+      "frames": 192,
+      "sha256": "7c433e6047743dfa6dd70f0be135df215722cc503969d17cfa67d76528bae33a",
+      "files": [
+        {
+          "path": "boss-raster/recurringChariotKnightRaster-000.js",
+          "sha256": "313213f9f9f6eac542f107c72156e3811a5f27a555346f31666d05f9af8b992a",
+          "bytes": 1582986
+        }
+      ]
     }
   ]
 }

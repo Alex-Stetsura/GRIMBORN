@@ -9,8 +9,9 @@ let W,H;
 
 function resize(){
 let s=Math.min(innerWidth,innerHeight)<600?2:3;
-W=Math.ceil(innerWidth/s);
-H=Math.ceil(innerHeight/s);
+const w=Math.ceil(innerWidth/s),h=Math.ceil(innerHeight/s);
+if(W===w&&H===h)return;
+W=w;H=h;
 canvas.width=dark.width=W;
 canvas.height=dark.height=H;
 c.imageSmoothingEnabled=false;

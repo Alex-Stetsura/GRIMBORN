@@ -1,0 +1,13 @@
+COMBINED TEST.41 actual Chrome full-game controlled smoke, isolated copy exact root index and play artifact, no root writes.
+index.html SHA256 97fc44df0d4838bd47156a157bf969242c3dd7f3d73d384f7459560dae5622b4
+play.html SHA256 d57b8813c108c9823653f2dd4a5504d19bafb61745adf612b7a7ed87e01d08ab
+src/mobile-controls.js 0ad58444c3f1c064af781bd89024b9ca3c21265af7805edcd7593365b54d4608
+src/state.js 374884185fa748259f57829e7c1eff78fe57fd763ce503de833adf688fe6c3bc
+src/ui.js db4e706c50e7aca5aabb193657504c055021b1ea11628e1486ac00a88b951d8e
+src/boss-art-v2.js 7bb296ad7c1f3b413d88e7f7a3c0c81ff22ad5751dc0c5860fd46392af72bde9
+Actual 320×568 game: portal spawned through real engine stage, portal prompt rect38,308,245,61 and all primary 17/17 hits. CUA coordinate tap ultimate activated Blood Fury (active true, ready false, portal false) then separate portal tap changed portalMode=true, actual gold×2 HUD and toast, no misfire.
+Actual game no-op with heldPointer id991 through real DOM pointer events: before/after mx=.5591798695246971, my0, backing160×284 unchanged, samePixel=true. Actual frame resize 844×390 resized backing422×195, released stick null/mx0, all 17/17 hits.
+Actual 390×844 quest 'Последний дозор': rect80,662,230,44; 17/17 all primary. Coordinate click actual target sideQuestInteract; state sideQuest, real offer 35 gold/16 XP.
+Actual pause panel with run weapon eligible: 'Цель эволюции — в Арсенале'; clicked Arsenal, display 'Можно выбрать одну цель эволюции на забег... Сменить цель нельзя.' Real recipes Fire (2/5 + crit2.5), Bolt (2/6 + hunter instinct265), Blades (2/7 + armor14%). Actual upgrade level7: 'Цель эволюции — пауза → Арсенал' and Blades option recipe 'Клинки жнеца · оружие 7 ур. + Броня 14%'.
+Actual new recurring boss type34 map6 wave2 via spawn(true): BossArtV2 key34, native label109, fresh dark volumetric rider/chariot model with two wheels visible in actual game renderer and live warning strips; UI shows ВЕЛИКИЙ КОСТЯНАЯ КОЛЕСНИЦА.
+All observed state CSS scroll coordinates [0,0], errors empty. Desktop Chrome viewport-size iframe, no real physical iPhone/Safari claim. Port stopped and root notified.

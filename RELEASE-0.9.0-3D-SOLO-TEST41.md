@@ -1,0 +1,7 @@
+# GRIMBORN 0.9.0 — 3D SOLO TEST.41
+- Mobile: the situational portal and side-quest buttons avoid actual occupied primary-control bounds (including fixed/held joystick) without moving the dash, ultimate, pause or base joystick itself. A no-op viewport resize neither reinitializes the canvas nor releases a held pointer; actual screen rotation updates backing dimensions and releases stale movement. Game area continues suppressing browser scroll/zoom; menus remain scrollable. Native 24 layouts, 120 adversarial custom configurations and lifecycle checks; actual Chrome exact candidate verified at 320×568, 390×844, 844×390. Real iPhone yet untested.
+- Arsenal discoverability: eligible run focus link now shown as a concise existing menu/upgrade hint; four basic weapon rows show exact evolution recipe already in engine. 3,200 paired menu comparisons across ten heroes and four viewports without any changes to available options, order, RNG, stats or saves. The actual level-up, selection, menu scroll and pause Arsenal were checked in Chrome.
+- Original Bone Chariot and Abyss Knight recurring models: 192 distinct directional/action poses; 432 native target states match original atlas, 10,368 unrelated states unchanged. Footprint, attack mechanics and timings unchanged.
+- Single player only. Existing original branches untouched. No new combat advantage or change to approved balance.
+
+- 180/180 native regression suites; combined exact TEST.41 actual Chrome: coordinate taps, no-scroll/orientation, Arsenal and real new chariot model.

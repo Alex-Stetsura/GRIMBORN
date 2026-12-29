@@ -17,6 +17,12 @@ const RunWeaponPath=(()=>{
  function selected(player=p){return focus.get(player)||null;}
  function active(player=p){const id=selected(player);return id&&enabled(player)&&legal(id,player)?id:null;}
  function canChoose(id,player=p){return enabled(player)&&!focus.has(player)&&heroUnlocked(hero)&&legal(id,player);}
+ function available(){return Object.keys(allRunSynergies).some(id=>canChoose(id));}
+ function legacyRecipe(id){
+  if(!Object.hasOwn(LegacyWeaponSynergies,id))return "";
+  const q=requirement(id);
+  return q?"Синергия: "+q.name+" · оружие "+q.target+" ур. + "+q.label+" "+q.need:"";
+ }
  function requirement(id,player=p){
   const evo=allRunSynergies[id];if(!evo)return null;
   const legacy=LegacyWeaponSynergies[id],def=weaponDefinitions.get(id);
@@ -57,12 +63,12 @@ const RunWeaponPath=(()=>{
   const choice=selected();
   if(choice)return '<p class="gold">'+text(choice)+'</p>';
   if(evolutionCount()>=MAX_RUN_EVOLUTIONS)return '<p class="gold">Лимит эволюций достигнут.</p>';
-  const hasCandidate=Object.keys(allRunSynergies).some(id=>canChoose(id));
+  const hasCandidate=available();
   return '<p class="gold">'+(hasCandidate?"Можно выбрать одну цель эволюции на забег. Оружие и нужная пассивка будут чаще появляться в обычном выборе. Сменить цель нельзя.":"Получи оружие, чтобы выбрать одну цель эволюции на забег.")+'</p>';
  }
  function optionPartner(o,id=active()){const q=partner(id);return !!q&&(q.id?o[4]?.id===q.id:o[0]===q.name);}
  function matchesOption(o){const id=active();return !!id&&((o[4]?.id===id&&["weapon","evolution"].includes(o[4]?.category))||optionPartner(o,id));}
- return Object.freeze({enabled,legal,choose,selected,active,canChoose,requirement,partner,text,note,card,optionPartner,matchesOption});
+ return Object.freeze({enabled,legal,choose,selected,active,canChoose,available,legacyRecipe,requirement,partner,text,note,card,optionPartner,matchesOption});
 })();
 function selectWeaponPath(id){if(RunWeaponPath.choose(id)){pauseTab("build");return true;}return false;}
 
