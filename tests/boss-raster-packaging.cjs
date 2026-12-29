@@ -6,10 +6,14 @@ const raw=fs.readFileSync(baseline,'utf8');
 assert.equal(joinBossArtSource(file),raw,'Reconstructed source exact byte-for-byte');
 assert.equal(readBossArtSource(baseline),raw,'Older baseline monolith works unchanged');
 const {manifest}=manifestFor(file);
-const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),tags=[...index.matchAll(/<script src="(src\/boss-raster\/[^"?]+)\?v=([^"]+)"><\/script>/g)];
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),tags=[...index.matchAll(/<script (?:type="application\/grimborn-guardian" data-region-id="\d+" )?src="(src\/boss-raster\/[^"?]+)\?v=([^"]+)"><\/script>/g)];
 assert.deepEqual(tags.map(t=>t[1]),manifest.assets.flatMap(a=>a.files).map(f=>'src/'+f.path));
 assert.deepEqual(tags.map(t=>t[2]),manifest.assets.flatMap(a=>a.files).map(f=>f.sha256.slice(0,16)));
 assert(tags.at(-1).index<index.indexOf('<script src="src/boss-art-v2.js'));
+const inert=[...index.matchAll(/<script type="application\/grimborn-guardian" data-region-id="(\d+)" src="(src\/boss-raster\/[^"?]+)/g)];
+assert.deepEqual(inert.map(m=>+m[1]),[1,2,3,4,5,6,7]);
+assert(inert.every(m=>!m[2].includes("Forest")&&m[2].includes("ancient")));
+
 const hash=cv=>crypto.createHash('sha256').update(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data).digest('hex');
 function make(mode){
  let decodes=0,canvas=createCanvas(450,450),g=canvas.getContext('2d');
@@ -58,5 +62,13 @@ try{
  const smaller=synthetic.replace(JSON.stringify(Array.from({length:11},()=>['A'.repeat(1024),'A'.repeat(420000)])),JSON.stringify([['AAAA','BBBB']]));
  fs.writeFileSync(path.join(tmp,'raw.js'),smaller);run('--source',path.join(tmp,'raw.js'));assert.equal(manifestFor(tfile).manifest.assets[0].files.length,1);
  assert.equal(fs.readdirSync(path.join(tmp,'src/boss-raster')).length,1);assert.equal(joinBossArtSource(tfile),smaller);
+ const regional=smaller.replaceAll("giantRaster","ancientCaveGuardianRaster").replace(" return ancientCaveGuardianRaster.length;"," function ensureRegion(){} function registerRegion(){} return ancientCaveGuardianRaster.length;");
+ const oldRegional=smaller.replaceAll("giantRaster","ancientCaveGuardianRaster");
+ fs.writeFileSync(path.join(tmp,"raw.js"),oldRegional);run("--source",path.join(tmp,"raw.js"));
+ assert.doesNotMatch(fs.readFileSync(path.join(tmp,"index.html"),"utf8"),/application\/grimborn-guardian/);
+ fs.writeFileSync(path.join(tmp,"raw.js"),regional);run("--source",path.join(tmp,"raw.js"));
+ let tagText=fs.readFileSync(path.join(tmp,"index.html"),"utf8");assert.match(tagText,/type="application\/grimborn-guardian" data-region-id="1" src="src\/boss-raster\/ancientCaveGuardianRaster-000.js/);
+ run("--source",path.join(tmp,"raw.js"));assert.equal(fs.readFileSync(path.join(tmp,"index.html"),"utf8"),tagText);
+
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 console.log(JSON.stringify({profiles:now.B.profiles.length,exactPoses:total,pixelDigest:digest.digest('hex'),decodes:now.decodes(),cache:now.B.cacheSize(),chunks:chunkSizes,byteExactRejoin:true,legacyHelper:true,syntheticOversizeSplit:true,staleCleanup:true},null,2));

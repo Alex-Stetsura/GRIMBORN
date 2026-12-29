@@ -1,0 +1,80 @@
+const A=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto"),{createCanvas}=require("@napi-rs/canvas");
+const root=path.resolve(__dirname,".."),baseline=process.argv[2]&&path.resolve(process.argv[2]),raw=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8"),tags=new Map([...html.matchAll(/<script type="application\/grimborn-guardian" data-region-id="(\d+)" src="([^"]+)"><\/script>/g)].map(m=>[+m[1],m[2]])),queue=[];
+A.deepEqual([...tags.keys()],[1,2,3,4,5,6,7]);
+let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():t==='script'?{attrs:{},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]??null},remove(){}}:el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-region-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:()=>[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion")||match[1].includes("application/grimborn-guardian"))continue;');
+const a=new Function("require","__dirname","canvas","tags","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,queue)(root,[390,844]),r=a.run;
+const id=s=>Number(s.getAttribute("data-region-id")),isRegistration=s=>s.src.includes("guardian-region-register.js"),flush=()=>new Promise(setImmediate);
+async function complete(id0,ok=true,registrationOk=true){
+ const i=queue.findIndex(s=>id(s)===id0);A(i>=0,"expected queued "+id0);const s=queue.splice(i,1)[0];
+ if(isRegistration(s)){A(ok);await register(s,registrationOk);return;}
+ if(ok){r(fs.readFileSync(path.join(root,s.src.split("?")[0]),"utf8"));s.onload();}else s.onerror();
+ await flush();await flush();
+ if(ok){const j=queue.findIndex(s=>id(s)===id0&&isRegistration(s));A(j>=0);await register(queue.splice(j,1)[0],registrationOk);}
+}
+async function register(s,ok){if(ok){r('document.currentScript={getAttribute:k=>k==="data-region-id"?'+JSON.stringify(String(id(s)))+':null}');r(fs.readFileSync(path.join(root,s.src.split("?")[0]),"utf8"));r("delete document.currentScript");s.onload();}else s.onerror();await flush();await flush();}
+const queued=()=>queue.map(id).sort((a,b)=>a-b);
+const allReady=()=>JSON.parse(r('JSON.stringify(Array.from({length:8},(_,i)=>BossArtV2.readyRegion(i)))'));
+const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+const pixels=cv=>sha(cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data);
+(async()=>{
+ A.deepEqual(allReady(),[true,false,false,false,false,false,false,false]);A.equal(queue.length,0);
+ A.equal(r('BossArtV2.sprite("village")'),null);A.equal(r('BossArtV2.sprite("12")'),null);A.equal(r('BossArtV2.cacheSize()'),0);
+ r('enterOpening();main();start()');A.equal(r('state'),'play');A.equal(queue.length,0);
+ r('main();save.campaign.unlocked.fill(true);save.campaign.unlocked[7]=false;main();selectCampaignMap(1)');A.deepEqual(queued(),[1]);A.equal(r('map'),0);A.match(a.get("panel").innerHTML,/Загрузка модели хранителя: Пещера/);A.equal(r('startStoryRun()'),false);
+ r('selectCampaignMap(1)');A.deepEqual(queued(),[1]); // duplicate pending request
+ r('selectCampaignMap(2)');A.deepEqual(queued(),[1,2]);A.equal(r('map'),0);
+ await complete(1);A.equal(r('map'),0);A(r('BossArtV2.readyRegion(1)'));A.match(a.get("panel").innerHTML,/Кровавая деревня/);
+ await complete(2,false);A.equal(r('map'),0);A.match(a.get("panel").innerHTML,/Не удалось загрузить модель хранителя: Кровавая деревня/);A.equal(r('start()'),false);
+ r('selectCampaignMap(2)');A.deepEqual(queued(),[2]);await complete(2,true,false);A.equal(r('map'),0);A(!r('BossArtV2.readyRegion(2)'));A.match(a.get("panel").innerHTML,/Не удалось загрузить модель хранителя/);
+ r('selectCampaignMap(2)');A.deepEqual(queued(),[2]);A(isRegistration(queue[0]),"registration retry must not redeclare authored payload");await complete(2);A.equal(r('map'),2);A(r('BossArtV2.readyRegion(2)'));A(!r('CampaignMapLoad.active()'));A.equal(r('state'),'menu');
+ // Actual legal selected land run, final spawn, phase threshold and real detached hand.
+ r('start();time=1800;var g=spawnFinalGuardian();');A.equal(r('state'),'play');A.equal(r('g.guardianId'),'village');
+ r('hit(g,g.max*.35,"melee")');A(r('g.armDetached&&guardianRun.arm.type===12'));A.equal(r('BossArtV2.sprite("village",2,3,0,1,true).width'),112);A.equal(r('BossArtV2.sprite("12",2,3,0,1).width'),112);A.equal(queue.length,0);
+ // Navigation away to a shop keeping state=menu cannot allow stale select.
+ r('main();selectCampaignMap(3);shop()');A.deepEqual(queued(),[3]);const shop=a.get("panel").innerHTML;await complete(3);A.equal(r('map'),2);A.equal(a.get("panel").innerHTML,shop);
+ r('main();selectCampaignMap(3)');A.equal(r('map'),3);A.equal(queue.length,0);
+ // Defensive direct entry before an unavailable region: no trial mode mutation.
+ r('main();map=4;save.challengeUnlocked=true;openChallenges()');A.equal(r('trialBegin("hunterCount")'),false);A.equal(r('chosenChallenge'),null);A.deepEqual(queued(),[4]);await complete(4);
+ r('openChallenges();trialBegin("hunterCount",false)');A.equal(r('state'),'play');A.equal(r('p.challenge.id'),'hunterCount');A.equal(queue.length,0);
+ r('main();map=5;state="over"');A.equal(r('retryStoryRun()'),false);A.deepEqual(queued(),[5]);await complete(5);A.equal(r('state'),'menu');
+ r('startStoryRun()');A.notEqual(r('state'),'over');A(r('BossArtV2.readyRegion(5)'));A.equal(queue.length,0);
+ // Cancel/back on a delayed choice; selecting current loaded map keeps it.
+ r('main();selectCampaignMap(6);main()');A.deepEqual(queued(),[6]);const oldMap=r('map');await complete(6);A.equal(r('map'),oldMap);A(!r('CampaignMapLoad.active()'));
+ r('selectCampaignMap(6)');A.equal(r('map'),6);A.equal(queue.length,0);
+ // Legacy seal-purchase (zero gold): unlock stored once even if art fails;
+ // no silent loss or duplicate charge and previous land remains selected.
+ r('save.campaign.cleared[6]=true;save.campaign.unlocked[7]=false;main();var beforeGold=save.gold;buyCampaignMap(7)');A.deepEqual(queued(),[7]);
+ const saveKey="grimborn_3d_solo_save_v1";const purchased=JSON.parse(a.storage.get(saveKey));A.equal(purchased.campaign.unlocked[7],true);A.equal(purchased.gold,r('beforeGold'));A.equal(r('map'),6);A.equal(r('buyCampaignMap(7)'),false);A.deepEqual(queued(),[7]);
+ await complete(7,false);A.equal(JSON.parse(a.storage.get(saveKey)).campaign.unlocked[7],true);A.equal(r('map'),6);
+ r('selectCampaignMap(7)');await complete(7);A.equal(r('map'),7);A.deepEqual(allReady(),Array(8).fill(true));
+ r('main();selectCampaignMap(0);Expedition.open();Expedition.begin();if(state==="story")StoryUI.skip()');A(r('Expedition.active()'));A.equal(r('state'),'play');A.equal(queue.length,0);
+ // Every exact deferred raster is checked against the former eager source.
+ // Even without a baseline, prove all 864 poses are actual native 112px art.
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,"src/boss-raster-manifest.json"),"utf8"));
+ for(const asset of manifest.assets)for(const f of asset.files)A.equal(sha(fs.readFileSync(path.join(root,"src",f.path))),f.sha256);
+ let prior=null;
+ if(baseline){
+  const c=vm.createContext({atob,Uint8ClampedArray,document:{createElement:()=>createCanvas(112,112)},c:createCanvas(450,450).getContext("2d"),anim:0,p:{x:0,y:0},Math});
+  const old=JSON.parse(fs.readFileSync(path.join(baseline,"src/boss-raster-manifest.json"),"utf8"));A.deepEqual(manifest,old);
+  for(const asset of old.assets)for(const f of asset.files)vm.runInContext(fs.readFileSync(path.join(baseline,"src",f.path),"utf8"),c);
+  vm.runInContext(fs.readFileSync(path.join(baseline,"src/boss-art-v2.js"),"utf8"),c);prior=vm.runInContext("BossArtV2",c);
+ }
+ const B=r("BossArtV2");let count=0;const digest=crypto.createHash("sha256");
+ for(const [key,detached] of [["cave",false],["village",false],["village",true],["12",false],["swamp",false],["fortress",false],["cathedral",false],["necropolis",false],["abyss",false]])
+  for(let phase=1;phase<=3;phase++)for(let d=0;d<4;d++)for(let slot=0;slot<8;slot++){
+   const action=slot<6?0:slot===6?1:2,frame=slot<6?slot:0,cv=B.sprite(key,phase,d,frame,action,detached);A.equal(cv.width,112);const hash=pixels(cv);digest.update(hash);
+   if(prior)A.equal(hash,pixels(prior.sprite(key,phase,d,frame,action,detached)),[key,detached,phase,d,slot].join(":"));count++;
+  }
+ A.equal(count,864);A(B.cacheSize()<=B.MAX_CACHE);
+ // Corrupt registered declaration: fail closed with explicit reload, not
+ // a second attempt to redeclare a const or an inherited procedural body.
+ const bad=new Function("require","__dirname","canvas","tags","queue",h+";return load;")(require,__dirname,()=>createCanvas(160,160),tags,queue)(root,[390,844]),br=bad.run;
+ br("enterOpening();main();save.campaign.unlocked[1]=true;main();selectCampaignMap(1)");
+ A.deepEqual(queued(),[1]);const chunk=queue.shift();br("const ancientCaveGuardianRaster=[];");chunk.onload();await flush();await flush();
+ A.equal(queue.length,1);const registrar=queue.shift();A(isRegistration(registrar));br('document.currentScript={getAttribute:k=>k==="data-region-id"?"1":null}');br(fs.readFileSync(path.join(root,registrar.src.split("?")[0]),"utf8"));registrar.onload();await flush();await flush();
+ A(br("BossArtV2.brokenRegion(1)"));A(!br("BossArtV2.readyRegion(1)"));A.equal(br('BossArtV2.sprite("cave")'),null);A.equal(br("map"),0);A.equal(br("startStoryRun()"),false);
+ A.match(bad.get("panel").innerHTML,/location.reload\(\)/);br("selectCampaignMap(1)");await flush();await flush();A.equal(queue.length,0);
+
+ console.log(JSON.stringify({parserInert:true,readyOnlySelected:true,staleCancellation:true,errorRetry:true,trialRetryExpedition:true,purchaseOnce:true,villageArm:true,exactFrames:count,pixelDigest:digest.digest("hex"),exactBaseline:!!baseline,cache:B.cacheSize()},null,2));
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -41,8 +41,12 @@ if(!assets.length){
 }
 if(/^[ \t]*const\s+[A-Za-z_$][\w$]*Raster\s*=\s*\[\[/m.test(core))throw Error('Unparsed boss raster declaration');
 let index=fs.readFileSync(indexFile,'utf8');
-const tags=assets.flatMap(a=>a.files).map(entry=>'<script src="src/'+entry.path+'?v='+entry.sha256.slice(0,16)+'"></script>').join('\n');
-index=index.replace(/^[ \t]*<script src="src\/boss-raster\/[^"]+"><\/script>\r?\n/gm,'');
+// Single-chunk final packs may be deferred. If a future art import grows
+// into multiple chunks it remains eager, preserving ordered declarations.
+const regions={ancientCaveGuardianRaster:1,ancientVillageGuardianRaster:2,ancientSwampGuardianRaster:3,ancientFortressGuardianRaster:4,ancientCathedralGuardianRaster:5,ancientNecropolisGuardianRaster:6,ancientAbyssGuardianRaster:7};
+const deferredSupported=core.includes("function ensureRegion(")&&core.includes("registerRegion");
+const tags=assets.flatMap(a=>a.files.map(entry=>'<script '+(deferredSupported&&a.files.length===1&&regions[a.name]?'type="application/grimborn-guardian" data-region-id="'+regions[a.name]+'" ':'')+'src="src/'+entry.path+'?v='+entry.sha256.slice(0,16)+'"></script>')).join('\n');
+index=index.replace(/^[ \t]*<script (?:type="application\/grimborn-guardian" data-region-id="\d+" )?src="src\/boss-raster\/[^"]+"><\/script>\r?\n/gm,'');
 const target=/<script src="src\/boss-art-v2\.js(?:\?[^"]*)?"><\/script>/;
 if(!target.test(index))throw Error('Missing BossArtV2 entry');
 index=index.replace(target,tag=>tags+'\n'+tag.replace(/\?[^"]*/, '?v='+sha(core).slice(0,16)).replace('boss-art-v2.js"','boss-art-v2.js?v='+sha(core).slice(0,16)+'"'));

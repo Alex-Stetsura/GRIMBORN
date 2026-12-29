@@ -89,11 +89,11 @@ const StoryUI=(()=>{
 })();
 function openStoryJournal(){return StoryUI.openJournal();}
 function startStoryRun(){
- if(state!=="menu"||!CampaignProgress.isUnlocked(map)||!readyToStartHero())return false;
+ if(state!=="menu"||!CampaignProgress.isUnlocked(map)||!readyToStartRun())return false;
  CampaignStory.requestJourney();startNormalRun();return true;
 }
 
 function retryStoryRun(){
- if(state!=="over"||!readyToStartHero())return false;
+ if(state!=="over"||!readyToStartRun())return false;
  CampaignStory.prepareRetry();start({cinematic:true});return true;
 }

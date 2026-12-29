@@ -489,7 +489,7 @@ const WeaponVisuals=(()=>{
  function add(kind,x,y,angle,evo,stage,radius,halfArc,castHero){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
   const max=window.gameSettings?.graphics==="low"?20:window.gameSettings?.graphics==="medium"?42:68;
-  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&kind!=="hammer"&&stage!=="cast")return;
+  if(window.gameSettings?.particles===false&&kind!=="gust"&&kind!=="leinadWeb"&&kind!=="hammer"&&kind!=="funeralLantern"&&stage!=="cast")return;
   const life=["gust","hammer","runeMine","vortex","boneShield","voidBeam","dawnWard","graveChain","funeralLantern"].includes(kind)?.50:kind==="poison"?.65:kind==="chapaEcho"?.44:kind==="leinadClaw"?.30:kind==="leinadWeb"?(stage==="cast"?.46:.38):kind==="ashasArc"?.28:kind==="hex"?.42:kind==="ice"?.48:stage==="cast"?.19:.29;
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
@@ -503,8 +503,15 @@ const WeaponVisuals=(()=>{
   add("graveChain",v.origin.x,v.origin.y,Math.atan2(dy,dx),v.evolution,"cast",Math.hypot(dx,dy));
   const e=events[events.length-1];e.chainEcho=!!v.echo;e.life=v.echo?.20:.27;e.targetX=v.target.x;e.targetY=v.target.y;
  });
+ // The actual timed lantern pulse is one readable ground light; placement
+ // is represented by its real armed zone, not another fake wave.
+ GameEvents.on("weapon:lanternVisual",v=>{
+  if(!v||![v.x,v.y,v.radius].every(Number.isFinite)||v.radius<=0)return;
+  add("funeralLantern",v.x,v.y,0,v.evolution,"pulse",v.radius);
+  const e=events[events.length-1];e.life=.32;e.finalLantern=!!v.final;
+ });
  GameEvents.on("weapon:cast",v=>{
-  if(!v||!known.has(v.kind)||v.kind==="graveChain")return;
+  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern")return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
@@ -522,7 +529,7 @@ const WeaponVisuals=(()=>{
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
  });
  GameEvents.on("weapon:impact",v=>{
-  if(!v||v.kind==="hammer")return; // exact center/radius shown once by the strike cue; native HP/text still renders per hit
+  if(!v||v.kind==="hammer"||v.kind==="funeralLantern")return; // one actual area cue; native HP/text still renders per hit
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
   add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
@@ -533,7 +540,7 @@ const WeaponVisuals=(()=>{
    const e=events[i],age=anim-e.born;
    if(age>e.life||age<0)continue;
    events[w++]=e;
-   if(e.kind==="hammer"&&window.WeaponArtV2?.cue)continue; // ground layer before damage text
+   if((e.kind==="hammer"||e.kind==="funeralLantern")&&window.WeaponArtV2?.cue)continue; // ground layer before damage text
    const x=X(e.x),y=Y(e.y),t=age/e.life,fade=1-t;
    if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
    c.save();c.globalAlpha=fade;
@@ -717,7 +724,15 @@ const WeaponVisuals=(()=>{
    const t=age/e.life;c.save();c.globalAlpha=1-t;window.WeaponArtV2.cue(c,e,x,y,t);c.restore();
   }
  }
- return Object.freeze({draw,drawHammer,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+ function drawLantern(){
+  if(!window.WeaponArtV2?.cue)return;
+  for(const e of events){if(e.kind!=="funeralLantern")continue;
+   const age=anim-e.born;if(age<0||age>e.life)continue;
+   const x=X(e.x),y=Y(e.y);if(!weaponVisible(x,y,Math.max(45,e.radius||0)))continue;
+   c.save();window.WeaponArtV2.cue(c,e,x,y,age/e.life);c.restore();
+  }
+ }
+ return Object.freeze({draw,drawHammer,drawLantern,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
 // Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
@@ -1257,7 +1272,7 @@ rect(x-10,y-hpHeight,
 
 AnimationState.drawEnemyAttacks?.();
 drawCaveHealEffects();
-drawRunWeaponZones();WeaponVisuals.drawHammer();
+WeaponVisuals.drawLantern();drawRunWeaponZones();WeaponVisuals.drawHammer();
 for(const pool of poisonPools)drawPoisonPool(pool);
 for(const b of shots)if(b.kind!=="spiderSpit")drawWeaponProjectile(b);
 for(const b of enemyShots){
