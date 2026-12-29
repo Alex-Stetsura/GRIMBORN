@@ -226,7 +226,7 @@ function spawnTrialJudge(q){
 function trialJudgeWarning(e){
  const phase=e.phase,tx=p.x,ty=p.y,a=Math.atan2(ty-e.y,tx-e.x),z=[];
  e.specialKind="trialJudge";e.specialName=["Печать покаяния","Раскол обета","Последний приговор"][phase-1];
- e.specialOX=e.x;e.specialOY=e.y;e.specialDamage=27+(phase-1)*6;
+ e.specialOX=e.x;e.specialOY=e.y;e.tx=tx;e.ty=ty;e.specialAngle=a;e.specialDamage=27+(phase-1)*6;
  if(phase===1){
   for(let i=0;i<5;i++){let b=a+i*Math.PI*2/5;z.push({shape:"disc",x:tx+Math.cos(b)*42,y:ty+Math.sin(b)*42,r:23,t:i*.09,d:.25});}
   z.push({shape:"disc",x:tx,y:ty,r:23,t:.52,d:.24});

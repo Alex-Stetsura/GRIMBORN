@@ -103,7 +103,7 @@ BossTypes.register("sideQuest",(e,dt,n)=>{
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  if((e.attack-=dt)<=0&&n<210){
   e.specialKind="sideQuest";e.specialName=phase===2?"ПОСЛЕДНИЙ ОБЕТ":q.def.boss;
-  e.specialOX=e.x;e.specialOY=e.y;e.specialDamage=e.damage*1.35;e.specialZones=SideQuestRules.zones(q.def.pattern,phase,e,p,e.serial++);
+  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);e.specialDamage=e.damage*1.35;e.specialZones=SideQuestRules.zones(q.def.pattern,phase,e,p,e.serial++);
   e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.specialActive=0;e.warnMax=1.15;e.warn=e.warnMax;GameEvents.emit("boss:warn",e);
  }
 });

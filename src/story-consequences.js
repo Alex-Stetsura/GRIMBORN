@@ -79,7 +79,7 @@ BossTypes.register("storyConsequence",(e,dt,n)=>{
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  if((e.attack-=dt)>0||n>210)return;
  e.specialKind="storyConsequence";e.specialName=d.id==="edric"?"ПИСЬМО БЕЗ ИМЕНИ":"ПРОКЛЯТЫЙ ЗВОН";
- e.specialOX=e.x;e.specialOY=e.y;e.specialDamage=e.damage*1.25;e.specialZones=SideQuestRules.zones(d.pattern,1,e,p,e.serial++);
+ e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);e.specialDamage=e.damage*1.25;e.specialZones=SideQuestRules.zones(d.pattern,1,e,p,e.serial++);
  e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));e.specialElapsed=0;e.specialHit=false;e.warnMax=1.1;e.warn=e.warnMax;GameEvents.emit("boss:warn",e);
 });
 function draw(){

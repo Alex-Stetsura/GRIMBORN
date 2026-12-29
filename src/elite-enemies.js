@@ -33,8 +33,18 @@ const EliteEnemies=(()=>{
   if(e.frozen>0){q.warning=null;return;}
   const def=EliteAffixes[q.index];
   if(q.warning){
+   const w=q.warning;
+   // Ward is self-cast, but offensive affixes follow a reachable opponent
+   // only through preparation. Keep the final .48s as a fixed ground sign.
+   if(def.kind!=="ward"&&OrdinaryAim.tracking(w.left-dt)){
+    const range=def.kind==="mark"?w.length:145;
+    if(!OrdinaryAim.reachable(e,p,range)){q.warning=null;q.cd=OrdinaryAim.retry;return;}
+    const dx=p.x-e.x,dy=p.y-e.y,len=Math.hypot(dx,dy)||1;
+    w.ux=dx/len;w.uy=dy/len;
+    if(def.kind==="rupture"){w.x=p.x;w.y=p.y;}else{w.x=e.x;w.y=e.y;}
+   }
    q.warning.left-=dt;if(q.warning.left>0)return;
-   const w=q.warning;q.warning=null;q.cd=q.rank===2?5:6.5;
+   q.warning=null;q.cd=q.rank===2?5:6.5;
    if(def.kind==="ward"){q.wardUntil=time+2.25;q.flashUntil=time+.27;}
    else {
     q.flashUntil=time+.25;q.last=w;
@@ -96,12 +106,13 @@ const EliteEnemies=(()=>{
   c.save();
   const w=q.warning||(q.flashUntil>time?q.last:null);
   if(w&&def.kind!=="ward"){
+   const tracking=!!q.warning&&OrdinaryAim.tracking(w.left);
    const xx=X(w.x),yy=Y(w.y);c.globalAlpha=.23;
-   if(def.kind==="rupture"){weaponEllipse(xx,yy,w.radius,w.radius*.72,col,1,true);c.globalAlpha=.95;weaponEllipse(xx,yy,w.radius,w.radius*.72,col,1.5);}
+   if(def.kind==="rupture"){weaponEllipse(xx,yy,w.radius,w.radius*.72,col,1,true);c.globalAlpha=tracking?.60:.95;c.setLineDash(tracking?[4,3]:[]);weaponEllipse(xx,yy,w.radius,w.radius*.72,col,1.5);c.setLineDash([]);}
    else {const perpX=-w.uy*w.width,perpY=w.ux*w.width;
     const x1=w.x+perpX,y1=w.y+perpY,x2=w.x-perpX,y2=w.y-perpY,dx=w.ux*w.length,dy=w.uy*w.length;
     c.fillStyle=col;c.beginPath();c.moveTo(X(x1),Y(y1));c.lineTo(X(x1+dx),Y(y1+dy));c.lineTo(X(x2+dx),Y(y2+dy));c.lineTo(X(x2),Y(y2));c.closePath();c.fill();
-    c.globalAlpha=.95;c.strokeStyle=col;c.lineWidth=1.5;c.stroke();
+    c.globalAlpha=tracking?.60:.95;c.strokeStyle=col;c.lineWidth=1.5;c.setLineDash(tracking?[4,3]:[]);c.stroke();c.setLineDash([]);
    }
    c.globalAlpha=1;
   }

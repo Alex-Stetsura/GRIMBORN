@@ -762,9 +762,13 @@ const BossArtV2=(()=>{
  const cardinal=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
  function pose(e,key){
   const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind);
-  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0,active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
+  const basicArrow=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.shootWarn>0,
+  basicRelease=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.attackKind==="ranged"&&e.attackAnim>0;
+  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow,active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
-  const angle=e.morbiusBoss?e.mDashAngle:e.specialAngle;
+  const j=e.specialKind==="guardianAbyssJudgment"?e.abyssJudgment:null;
+  const angle=e.morbiusBoss?e.mDashAngle:basicArrow?Math.atan2(e.shotTY-e.y,e.shotTX-e.x):basicRelease?Math.atan2(e.attackTY-e.y,e.attackTX-e.x):
+   j&&e.specialActive>0&&j.echo&&e.specialElapsed>=j.duration*.56?j.angle+j.side*Math.PI/2:e.specialAngle;
   // An accepted body contact has its own recorded target. A previous
   // special's locked angle must not turn this new attack away from the hit.
   const contact=!e.morbiusBoss&&!warning&&!(e.specialActive>0)&&e.attackKind==="contact"&&e.attackAnim>0&&Number.isFinite(e.attackTX)&&Number.isFinite(e.attackTY);
