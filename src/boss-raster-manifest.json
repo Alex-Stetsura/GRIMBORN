@@ -156,6 +156,30 @@
           "bytes": 1766837
         }
       ]
+    },
+    {
+      "name": "recurringGhoulTrapperRaster",
+      "frames": 192,
+      "sha256": "0a9ddd00e1b94bd96edbd089c83be4e23910364305542370645e6f2f66fcbffb",
+      "files": [
+        {
+          "path": "boss-raster/recurringGhoulTrapperRaster-000.js",
+          "sha256": "280a9f40f8475b27f0ed7b8ba7d45bc4ca020f05f0db31bc26c3dbd973aed050",
+          "bytes": 1441173
+        }
+      ]
+    },
+    {
+      "name": "recurringDrownedLegionaryRaster",
+      "frames": 192,
+      "sha256": "4dbfe716fbe1673b0ac7e45ee706a8f3f9c6a57f64fc59764ade7d7f77658dde",
+      "files": [
+        {
+          "path": "boss-raster/recurringDrownedLegionaryRaster-000.js",
+          "sha256": "49847b0d4bb1f191d552a2f6d1fa044e146e8771ef82cd700c457500d9046e3c",
+          "bytes": 1560965
+        }
+      ]
     }
   ]
 }
