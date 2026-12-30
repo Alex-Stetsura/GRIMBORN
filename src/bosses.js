@@ -2,6 +2,15 @@
 // Custom boss behavior remains registered independently; built-in recurring
 // encounters follow a named archetype with its own three-phase attack set.
 // Geometries are world-space and locked when the corresponding warning starts.
+// A one-off phase turn can remain armed even while its boss resumes normal
+// movement. Reserve one such turn for the whole field, not just one boss.
+function RecurringTurnBusy(){
+ return (typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.active())||
+  (typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.active())||
+  (typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())||
+  (typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.active())||
+  (typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.active());
+}
 const RecurringBossProfiles=Object.freeze({
  0:{title:"КОСТЯНОЙ МАРШАЛ",color:"#e4d3a6",kind:"bones",names:["Костяной хребет","Раздвоенный хребет","Лес костей"],damage:30},
  1:{title:"ПРИЗРАЧНЫЙ АББАТ",color:"#84e7ef",kind:"spirits",names:["Шествие душ","Сбор призраков","Последняя литания"],damage:28},
@@ -498,6 +507,6 @@ const BossTypes=(()=>{
  }],["morbius",updateMorbiusWithBounds]]);
  return Object.freeze({
   register(id,update){if(defs.has(id)||typeof update!=="function")throw Error("Invalid boss: "+id);defs.set(id,update);},
-  update(e,dt,n){if(typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.update(e,dt))return;if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.update(e,dt))return;if(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.update(e,dt))return;const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.begin(e);if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.begin(e);if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.begin(e);}
+  update(e,dt,n){if(typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.update(e,dt))return;if(typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.update(e,dt))return;if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.update(e,dt))return;if(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.update(e,dt))return;const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.begin(e);if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.begin(e);if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.begin(e);if(typeof RecurringSiegeShell!=="undefined")RecurringSiegeShell.begin(e);}
  });
 })();
