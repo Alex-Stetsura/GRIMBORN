@@ -32,6 +32,82 @@ function initNightBoss(e,wave){
  const d=NightRecurringProfiles[e.type];if(!d)return false;
  Object.assign(e,{wave,phase:1,bossKind:"mapRecurring",bossTitle:d.title,guardianProfile:{kind:d.kind,damage:30*diff[level][2],color:d.color,names:d.names},guardianAttackSerial:0,specialZones:[],specialActive:0,specialColor:d.color,warn:0,attackAnim:0});return true;
 }
+// The recurring Cathedral gargoyle is a flying body, not a lane projectile.
+// It climbs along a committed curved flight and strikes only at the visibly
+// marked landing point. The original short choir dive is still its close cast.
+const GargoyleIntercept=(()=>{
+ const R=Object.freeze({warn:1.04,lock:.50,retreat:.52,flight:.56,impact:.16,range:515,radius:31,bend:37});
+ const eligible=e=>map===5&&e?.type===30&&e.big&&e.bossKind==="mapRecurring"&&e.wave>=2&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!morbiusFight&&!portalMode&&!Expedition.active()&&!GuardianArena.active()&&!window.CampaignCoop?.active;
+ function sample(e,dt){
+  if(e?.type!==30||e.bossKind!=="mapRecurring"||e.wave<2)return;
+  if(!eligible(e)){e.gargoyleRetreat=0;return;}
+  e.gargoyleRetreat=recurringRetreat(e)?Math.min(R.retreat,(e.gargoyleRetreat||0)+dt):0;
+ }
+ function point(q,t){const u=1-t;return {x:u*u*q.ox+2*u*t*q.cx+t*t*q.tx,y:u*u*q.oy+2*u*t*q.cy+t*t*q.ty};}
+ function safe(e,q,a,remaining){
+  // At least one real walking exit must be open before the strike lands.
+  const length=Math.min(68,p.speed*nightSlowFactor()*CursedVows.movement()*(Math.max(R.lock,remaining)+R.flight));
+  for(const sign of [-1,1]){
+   const x=p.x-Math.sin(a)*length*sign,y=p.y+Math.cos(a)*length*sign;
+   if(length<40||Math.hypot(x-q.tx,y-q.ty)<=R.radius+12||LocationGeometry.blocked(map,x,y,12)||LocationGeometry.firstBlock(map,p.x,p.y,x-p.x,y-p.y,12))continue;
+   if(enemies.some(o=>o!==e&&!o.dead&&o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(z=>insideBossZone(z,x,y))))continue;
+   return {x,y};
+  }
+  return null;
+ }
+ function plan(e,v,remaining){
+  if(!eligible(e)||!v||v.n<155||v.n>390)return null;
+  const a=Math.atan2(v.y,v.x),speed=Math.hypot(v.x,v.y)*nightSlowFactor()*CursedVows.movement(),lead=Math.min(190,speed*(remaining+R.flight+.025));
+  const tx=p.x+Math.cos(a)*lead,ty=p.y+Math.sin(a)*lead,ox=e.x,oy=e.y,far=Math.hypot(tx-ox,ty-oy);
+  if(far>R.range||far<160||!pressureAllowed(e,a)||LocationGeometry.blocked(map,tx,ty,R.radius))return null;
+  // A ground shadow marks the exact landing; masonry is never hit through.
+  // Curve both sides to find one physically legal air path. Ground-only
+  // gaps may be overflown, but solid projectile cover clips the attempt.
+  for(const sign of [e.wave%2?1:-1,e.wave%2?-1:1]){
+   const heading=Math.atan2(ty-oy,tx-ox),q={ox,oy,tx,ty,cx:(ox+tx)/2-Math.sin(heading)*R.bend*sign,cy:(oy+ty)/2+Math.cos(heading)*R.bend*sign,angle:heading,locked:false};
+   let prior=point(q,0),clear=true;
+   for(let i=1;i<=16;i++){const at=point(q,i/16);if(LocationGeometry.projectileBlock(map,prior.x,prior.y,at.x-prior.x,at.y-prior.y,12)){clear=false;break;}prior=at;}
+   if(!clear)continue;
+   q.safe=safe(e,q,a,remaining);if(q.safe)return q;
+  }
+  return null;
+ }
+ function commit(e,q){e.gargoyleIntercept=q;e.tx=q.tx;e.ty=q.ty;e.specialAngle=q.angle;e.specialOX=q.ox;e.specialOY=q.oy;e.specialZones=[{shape:"disc",x:q.tx,y:q.ty,r:R.radius,t:R.flight,d:R.impact}];}
+ function begin(e){
+  if((e.gargoyleRetreat||0)<R.retreat)return false;
+  const q=plan(e,recurringRetreat(e),R.warn);if(!q)return false;
+  commit(e,q);e.specialKind="gargoyleIntercept";e.specialName="КАМЕННОЕ ПИКЕ · ПЕРЕХВАТ";e.specialType=e.phase;
+  e.specialDamage=e.guardianProfile.damage*(1+(e.phase-1)*.12);e.specialColor=e.guardianProfile.color;e.specialDuration=R.flight+R.impact;e.specialElapsed=0;e.specialHit=false;e.specialActive=0;e.warnMax=e.warn=R.warn;e.attackAnim=0;e.gargoyleRetreat=0;e.gargoyleLift=0;
+  e.guardianAttackSerial++;GameEvents.emit("boss:warn",e);return true;
+ }
+ function cancel(e){e.gargoyleIntercept=null;e.gargoyleLift=0;e.warn=e.specialActive=e.attackAnim=0;e.specialZones=[];e.attack=.9;}
+ function aim(e,remaining){
+  if(!eligible(e)){cancel(e);return false;}
+  if(e.gargoyleIntercept.locked)return true;
+  const q=plan(e,recurringRetreat(e),Math.max(R.lock,remaining));
+  if(q)commit(e,q);
+  if(remaining<=R.lock)e.gargoyleIntercept.locked=true;
+  return true;
+ }
+ function advance(e,dt){
+  if(!eligible(e)||!e.gargoyleIntercept){cancel(e);return;}
+  const q=e.gargoyleIntercept,to=Math.min(e.specialDuration,e.specialElapsed+dt),t=Math.min(1,to/R.flight),next=point(q,t);
+  // Same real airborne body; do not jump across newly obstructed masonry.
+  if(LocationGeometry.projectileBlock(map,e.x,e.y,next.x-e.x,next.y-e.y,12)){cancel(e);return;}
+  e.x=next.x;e.y=next.y;e.gargoyleLift=52*Math.sin(Math.PI*t);
+  const zone=e.specialZones[0];
+  if(to>=R.flight){
+   if(!zone.fired){zone.fired=true;particle(q.tx,q.ty,e.specialColor,9);}
+   if(!e.specialHit&&insideBossZone(zone,p.x,p.y)&&!LocationGeometry.firstBlock(map,q.tx,q.ty,p.x-q.tx,p.y-q.ty,0)){
+    e.specialHit=true;takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:q.tx,y:q.ty,kind:"boss-special",sourceBoss:e});
+   }
+  }
+  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
+  if(e.specialActive===0){e.gargoyleLift=0;e.gargoyleIntercept=null;}
+ }
+ GameEvents.on("guardian:arena",()=>{for(const e of enemies)if(e.gargoyleIntercept){e.gargoyleIntercept=null;e.gargoyleLift=0;}});
+ return Object.freeze({eligible,sample,begin,aim,advance,plan,point});
+})();
 // The incense is a physical world field, not a lingering player debuff.
 function nightCenserFieldFactor(player=p){
  if(map!==5||morbiusFight||!player)return 1;
