@@ -11,7 +11,6 @@ const RegionalGuardianPhases=(()=>{
  const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
  const angleWrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
  const isDry=(q,at)=>q.islands.some(pt=>dist(pt,at)<=pt.radius);
- const usableMob=e=>!e.dead&&!e.big&&!e.boneGuard&&(!e.royalRetainer||e.regionalEscort)&&!e.encounterId&&!e.questBoss&&!e.immortalBy&&!e.nightDash&&!e.caveDash&&!e.pursuitDash;
  function wetLand(e){
   const ar=GuardianArena.snapshot(),base=angle(p,e),islands=[];
   // Windup leaves movement unchanged. Raised dry rocks are selected from
@@ -31,26 +30,6 @@ const RegionalGuardianPhases=(()=>{
   }
   return islands;
  }
- function formation(e){
-  const ar=GuardianArena.snapshot(),a=angle(e,p),candidates=enemies.filter(o=>o!==e&&usableMob(o)&&dist(o,e)<350&&inside(o,ar,11)).sort((a,b)=>dist(a,e)-dist(b,e));
-  // A fixed forward direction with distinct real soldier positions; never
-  // magically teleport or select a special encounter body.
-  const forward=Math.min(100,Math.max(58,dist(p,e)*.42)),origin=pos(e,a,forward),slots=[];
-  for(const offset of [-66,-22,22,66]){
-   const to=pos(origin,a+Math.PI/2,offset);if(!inside(to,ar,18)||dist(to,p)<34||!clear(e,to,11))continue;
-   const mob=candidates.filter(m=>!slots.some(s=>s.mob===m)&&clear(m,to,11)).sort((a,b)=>dist(a,to)-dist(b,to))[0];
-   if(mob)slots.push({mob,to,offset});
-   else if(candidates.length<2&&slots.length<2){
-    // Sparse arenas still see a genuine edict. Two temporary honor guards
-    // use existing no-reward retainer lifecycle, not the native ritual/tombs.
-    const from=pos(to,a+Math.PI,45);if(!inside(from,ar,15)||!clear(from,to,11))continue;
-    const type=33,bp=balanceProfile(),v=EnemyTypes.get(type).stats(time),hp=v[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat();
-    const escort={...from,type,hp,max:hp,speed:enemyMovementSpeed(type,false,v),damage:.5*v[2]*diff[level][2]*bp.damageStart*(1+Math.max(0,time-300)/1500*bp.damageLate)*(1+(mapThreat()-1)*.35),dead:false,big:false,royalRetainer:true,regionalEscort:true,royalUntil:time+windup+duration,frozen:windup,hit:0,bladeCD:0,shootCD:1.8,nightCD:2.4,warn:0,attackAnim:0,shieldFlash:0};
-    EnemyTypes.get(type).init?.(escort,{big:false,time,level,map});enemies.push(escort);GameEvents.emit("enemy:spawn",escort);slots.push({mob:escort,to,offset});
-   }
-  }
-  return {a,slots,origin};
- }
  function caveWeak(e){
   const ar=GuardianArena.snapshot(),base=angle(e,p);
   for(const d of [Math.PI*.60,-Math.PI*.60,Math.PI*.85,-Math.PI*.85,Math.PI]){
@@ -61,12 +40,12 @@ const RegionalGuardianPhases=(()=>{
   return base;
  }
  function hit(e,oldHp){
-  if(e.regionalUsed||!valid(e)||!(e.hp>0)||oldHp<=e.max*.67||e.hp>e.max*.67||!["cave","swamp","necropolis"].includes(e.guardianId))return;
+  if(e.regionalUsed||e.regionalRetry&&time<e.regionalRetry||!valid(e)||!(e.hp>0)||oldHp<=e.max*.67&&!e.regionalRetry||e.hp>e.max*.67||!["cave","swamp","necropolis"].includes(e.guardianId))return;
   e.regionalUsed=true;
   const q={kind:e.guardianId,ready:time+windup,until:time+windup+duration};
   if(q.kind==="cave"){q.a=caveWeak(e);toast("ПАНЦИРЬ ТРЕСНУЛ · СВЕТЯЩИЙСЯ БОК УЯЗВИМ");}
   if(q.kind==="swamp"){q.islands=wetLand(e);toast("ПОДЪЁМ ВОДЫ · СУХИЕ КАМНИ СОХРАНЯЮТ СКОРОСТЬ");}
-  if(q.kind==="necropolis"){Object.assign(q,formation(e));toast("ЦАРСКИЙ УКАЗ · ВОИНЫ СТЯГИВАЮТСЯ В СТРОЙ");}
+  if(q.kind==="necropolis"){q.crypt=NecropolisShift.plan(e);if(!q.crypt){e.regionalUsed=false;e.regionalRetry=time+.8;return;}e.regionalRetry=0;toast("СДВИГ ГРОБНИЦ · КАМЕНЬ МЕНЯЕТ ПРОХОД");}
   e.regionalPhase=q;
   particle(e.x,e.y,e.specialColor,22);
   GameEvents.emit("guardian:regionalPhase",{guardian:e,kind:q.kind});
@@ -84,24 +63,16 @@ const RegionalGuardianPhases=(()=>{
   return Math.min(1,.86/Math.max(.01,nightSlowFactor()));
 
  }
- function goal(mob){
-  const q=active();if(!q||q.kind!=="necropolis"||!now(q))return null;
-  const s=q.slots.find(s=>s.mob===mob);if(!s||!usableMob(mob))return null;
-  const elapsed=time-q.ready;
-  // Advance as a line after gathering, over actual terrain; stop at a safe
-  // blocked slot instead of dragging a soldier through masonry or arena rim.
-  const reach=Math.min(112,Math.max(0,elapsed-2.2)*16),ar=GuardianArena.snapshot(),target=pos(s.to,q.a,reach);
-  return inside(target,ar,15)&&clear(s.to,target,11)?target:s.to;
- }
  function status(){
   const q=active();if(!q)return "";
   const sec=Math.ceil(q.until-time);
   if(q.kind==="cave")return "ПАНЦИРЬ · "+(!now(q)?"ТРЕСК":factor(guardianRun.enemy)>1?"СЛАБОЕ МЕСТО":"КРЕПКИЙ БОК")+" · "+sec+"с";
   if(q.kind==="swamp")return "ПАВОДОК · "+(!now(q)?"ВОДА ПОДНИМАЕТСЯ":isDry(q,p)?"СУША":"ВОДА −14%")+" · "+sec+"с";
-  return "ЦАРСКИЙ СТРОЙ · "+q.slots.filter(s=>usableMob(s.mob)).length+" · "+sec+"с";
+  return NecropolisShift.status(q.crypt,sec);
  }
- function advance(e){
+ function advance(e,dt){
   if(e.regionalPhase&&!active(e))e.regionalPhase=null;
+  if(e.regionalPhase?.kind==="necropolis")NecropolisShift.advance(e.regionalPhase.crypt,dt);
  }
  GameEvents.on("enemy:death",e=>{if(e===guardianRun.enemy&&e.regionalPhase)e.regionalPhase=null;});
  function tag(pt,label,color,height=0){
@@ -143,15 +114,7 @@ const RegionalGuardianPhases=(()=>{
     c.restore();
    }
   }
-  if(q.kind==="necropolis"){
-   const living=q.slots.filter(s=>usableMob(s.mob));
-   c.globalAlpha=now(q)?.70:.36;
-   for(const s of living){const to=goal(s.mob)||s.to;c.lineWidth=1.5;c.strokeStyle="#c1a477";c.setLineDash?.([5,6]);c.beginPath();c.moveTo(X(s.mob.x),Y(s.mob.y));c.lineTo(X(to.x),Y(to.y));c.stroke();c.setLineDash?.([]);
-    ellipse(to,17,"#bfa36b31");ellipse(to,17,"#d4ba87",true);
-    const x=X(to.x),y=Y(to.y);c.beginPath();c.moveTo(x-6,y-2);c.lineTo(x,y-8);c.lineTo(x+6,y-2);c.lineTo(x,y+5);c.closePath();c.fillStyle="#d6b98b";c.fill();
-   }
-   if(living.length>1){c.beginPath();for(let i=0;i<living.length;i++){const pt=goal(living[i].mob)||living[i].to;if(i===0)c.moveTo(X(pt.x),Y(pt.y));else c.lineTo(X(pt.x),Y(pt.y));}c.strokeStyle="#6c5434";c.lineWidth=5;c.stroke();c.strokeStyle="#d7bb83";c.lineWidth=1.7;c.stroke();}
-  }
+  if(q.kind==="necropolis")NecropolisShift.draw(q.crypt);
   c.restore();
  }
  // Body fracture uses the live pose's native raster alpha as a mask. It
@@ -159,12 +122,6 @@ const RegionalGuardianPhases=(()=>{
  // constrained to stone, with render-only fragments below beside the feet.
  const fractureCache=new WeakMap();
  function body(e,x,y){
-  const q0=active();
-  if(q0?.kind==="necropolis"&&usableMob(e)&&q0.slots.some(s=>s.mob===e)){
-   // Attached heraldic pennant, moving with the real soldier rather than a
-   // row of repeated floating labels. No imitation placeholder enemies.
-   c.save();const ay=y-31;c.lineWidth=1;c.fillStyle="#413329";c.strokeStyle="#ddc088";c.beginPath();c.moveTo(x-6,ay-6);c.lineTo(x+6,ay-6);c.lineTo(x+6,ay+3);c.lineTo(x,ay+7);c.lineTo(x-6,ay+3);c.closePath();c.fill();c.stroke();c.strokeStyle="#f1d39a";c.beginPath();c.moveTo(x-3.5,ay-2);c.lineTo(x-2,ay+1);c.lineTo(x,ay-3);c.lineTo(x+2,ay+1);c.lineTo(x+3.5,ay-2);c.moveTo(x-3,ay+2.5);c.lineTo(x+3,ay+2.5);c.stroke();c.restore();return;
-  }
   const q=active(e);if(!q||q.kind!=="cave"||!now(q))return;
   const shot=BossArtV2.deathSnapshot(e),source=shot&&BossArtV2.spriteForSnapshot(shot);
   if(!source)return;
@@ -188,8 +145,8 @@ const RegionalGuardianPhases=(()=>{
   c.save();c.font="bold 7.5px sans-serif";c.textAlign="center";c.textBaseline="middle";
   if(q.kind==="cave")tag(pos(e,q.a,55),"ТРЕЩИНА","#ffe0a4",24);
   if(q.kind==="swamp")for(const pt of q.islands)tag(pt,"СУША","#dce6b6",19);
-  if(q.kind==="necropolis"){const live=q.slots.filter(s=>usableMob(s.mob));if(live.length){const pt={x:live.reduce((sum,s)=>sum+s.mob.x,0)/live.length,y:live.reduce((sum,s)=>sum+s.mob.y,0)/live.length};tag(pt,"ЦАРСКИЙ СТРОЙ","#e7cda0",46);}}
+  if(q.kind==="necropolis")NecropolisShift.label(q.crypt,tag);
   c.restore();
  }
- return Object.freeze({hit,factor,movement,goal,status,advance,draw,body,labels,active,duration,windup});
+ return Object.freeze({hit,factor,movement,status,advance,draw,body,labels,active,duration,windup});
 })();

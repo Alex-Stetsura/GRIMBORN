@@ -14,7 +14,7 @@ const a=load(root,[390,844]),r=a.run;
 const sheet=createCanvas(6*220,8*300),g=sheet.getContext("2d");g.imageSmoothingEnabled=false;
 const keys=new Set();
 for(let m=0;m<8;m++){
- r("main();save.forest=true;save.ashlands=true;save.campaign.unlocked.fill(true);save.campaign.cleared["+m+"]=false;map="+m+";hero="+(m%3)+";start();time=1800;nextBoss=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9);completeGuardianVictory()");
+ r("main();save.forest=true;save.ashlands=true;save.campaign.unlocked.fill(true);save.campaign.cleared["+m+"]=false;map="+m+";hero="+(m%3)+";start();time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9);completeGuardianVictory()");
  assert.equal(r("GuardianCinematic.active"),"seal");const shot=r("globalThis.__shot");assert(shot&&shot.width>=64);const pixels=shot.getContext("2d").getImageData(0,0,shot.width,shot.height).data;let opaque=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i])opaque++;assert(opaque>800,"guardian captured as visible pixels: "+m+" ("+opaque+")");
  for(const [j,t] of [0,650,2100,3650,4900,7400].entries()){
   r("GuardianCinematic.update("+String(t+10000)+")");

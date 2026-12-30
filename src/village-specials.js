@@ -10,8 +10,8 @@ const VillageSpecials=(()=>{
  const recruit=e=>freeOrdinary(e)&&(e.type===10||e.type===11)&&!(e.frozen>0||e.villageGrabWarn>0||e.villageGrabFX>0)&&!RecurringTurningPoints.hold(e)&&!(typeof GuardianBattleShifts!=="undefined"&&GuardianBattleShifts.marshalGoal(e));
  function visible(e,margin=15){return Math.abs(e.x-p.x)<W/2-margin&&Math.abs((e.y-p.y)*.72)<H/2-margin;}
  function clear(a,b,r=11){return !LocationGeometry.blocked(map,b.x,b.y,r)&&!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,r);}
- function spawnCap(id){const cap=id===C.id?C.cap:id===S.id?S.cap:Infinity;return enemies.filter(e=>!e.dead&&!e.big&&e.type===id).length>=cap?10:id;}
- function forced(id){return map===2&&(id===C.id||id===S.id)&&spawnCap(id)===id;}
+ function spawnCap(id){if(id===43||id===44)return VillageHunters.spawnCap(id);const cap=id===C.id?C.cap:id===S.id?S.cap:Infinity;return cap!==Infinity&&enemies.filter(e=>!e.dead&&!e.big&&e.type===id).length>=cap?10:id;}
+ function forced(id){return map===2&&(id===C.id||id===S.id)&&spawnCap(id)===id||VillageHunters.forced(id);}
  function stopCall(){if(!call)return;call.source.villageCallWarn=0;call.source.attackAnim=0;call.source.villageCallCD=C.cool;call=null;}
  function reset(){stopCall();orders=[];stopSlab();}
  function alive(o){return crier(o.source)&&recruit(o.mob)&&enemies.includes(o.source)&&enemies.includes(o.mob);}

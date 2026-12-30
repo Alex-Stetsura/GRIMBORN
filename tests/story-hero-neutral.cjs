@@ -57,7 +57,7 @@ const before='JSON.stringify({time,hp:p.hp,gold,kills,save})';
   }
   // Actual final guardian collapse/approach/pickup/route. Gait is permitted
   // only during the two existing physical interpolations.
-  r("main();map=0;hero=0;save.campaign.cleared[0]=false;start();time=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);completeGuardianVictory()");
+  r("main();map=0;hero=0;save.campaign.cleared[0]=false;start();time=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);completeGuardianVictory()");
   A.equal(r("GuardianCinematic.active"),"seal");const state=r(before);
   const ts=[0,800,2100,2800,3500,4100,6500,6570,7200,7850,8500],traces=[];
   for(const t of ts){r(`__trace=[];GuardianCinematic.update(${10000+t})`);const q=r("__trace.at(-1)");A(q);traces.push(q);}

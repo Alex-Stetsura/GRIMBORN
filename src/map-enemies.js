@@ -1,11 +1,11 @@
 // Themed enemy pool and bounded environmental damage for cave/village.
-const MapEnemyNames=Object.freeze({8:"Пещерный тролль",9:"Кислотный слизень",10:"Кровавый зомби",11:"Голодный мертвец",12:"Оторванная рука",13:"Каменный голем-метатель",14:"Пещерная горгулья",15:"Пещерный паук",16:"Слепой охотник",17:"Кристальный страж",18:"Грибной заразитель",20:"Грибной шаман-целитель",41:"Звонарь могил",42:"Гробовщик-заслонщик",...Object.fromEntries(Object.entries(NightRules.defs).map(([id,d])=>[id,d.name]))});
+const MapEnemyNames=Object.freeze({8:"Пещерный тролль",9:"Кислотный слизень",10:"Кровавый зомби",11:"Голодный мертвец",12:"Оторванная рука",13:"Каменный голем-метатель",14:"Пещерная горгулья",15:"Пещерный паук",16:"Слепой охотник",17:"Кристальный страж",18:"Грибной заразитель",20:"Грибной шаман-целитель",41:"Звонарь могил",42:"Гробовщик-заслонщик",43:"Праховик",44:"Ночной вылазчик",...Object.fromEntries(Object.entries(NightRules.defs).map(([id,d])=>[id,d.name]))});
 const AcidTrails=[];
 let acidNextHit=0;
 function resetMapEnemyHazards(){AcidTrails.length=0;acidNextHit=0;}
 GameEvents.on("run:beforeStart",resetMapEnemyHazards);
 GameEvents.on("boss:spawn",e=>{if(e.morbiusBoss)resetMapEnemyHazards();});
-function mapMobType(area,roll){return area===1?caveMobType(roll,time):area===2?(time<150?(roll<.72?10:11):(time<240?(roll<.61?10:roll<.85?11:41):(roll<.52?10:roll<.75?11:roll<.87?41:42))):area>=3?nightMapType(area,roll):null;}
+function mapMobType(area,roll){return area===1?caveMobType(roll,time):area===2?(time<150?(roll<.72?10:11):(time<240?(roll<.61?10:roll<.85?11:41):(time<360?(roll<.52?10:roll<.75?11:roll<.87?41:42):time<480?(roll<.45?10:roll<.67?11:roll<.78?41:roll<.89?42:43):(roll<.39?10:roll<.60?11:roll<.70?41:roll<.80?42:roll<.90?43:44)))):area>=3?nightMapType(area,roll):null;}
 function mapBossType(area,wave){return area===1?[8,9][(wave-1)%2]:area===2?[10,11][(wave-1)%2]:area>=3?nightBossType(area,wave):null;}
 function localMove(e,dt,n,vx,vy){
  if(e.big){if(n>24){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}return;}
@@ -197,3 +197,6 @@ EnemyTypes.register(12,{stats:()=>[100,65,13],bossSpeed:65,move:localMove});
 EnemyTypes.register(41,{stats:()=>[34,47,7],move:VillageSpecials.move,tick:VillageSpecials.tick});
 
 EnemyTypes.register(42,{stats:()=>[62,40,9],move:VillageSpecials.moveSlab,tick:VillageSpecials.tick});
+
+EnemyTypes.register(43,{stats:()=>[36,49,9],move:VillageHunters.moveBone,tick:VillageHunters.tick});
+EnemyTypes.register(44,{stats:()=>[32,68,9],move:VillageHunters.moveStalk,tick:VillageHunters.tick});

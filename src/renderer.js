@@ -1359,6 +1359,7 @@ if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
 GoldAltar.draw();
+if(typeof VillageHunters!=="undefined")VillageHunters.drawWorld();
 
 for(let g of gems){
 let x=X(g.x),y=Y(g.y);
@@ -1375,6 +1376,7 @@ let x=X(e.x),y=Y(e.y);
 EliteEnemies.drawWarning(e);
 drawMapMobWarning(e);
 if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
+if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);

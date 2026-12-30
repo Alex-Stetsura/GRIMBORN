@@ -32,7 +32,7 @@ def compile_atlas(path, target):
         a=pix[:,:,3]
         yy,xx=np.where(a>18)
         foot_y=yy.max()
-        foot=xx[yy>=foot_y-20]
+        foot=xx[yy>=foot_y-(40 if "village44" in str(path) and i%4==3 else 20)]
         foot_x=(foot.min()+foot.max())/2
         crop=Image.fromarray(pix).resize((round(pix.shape[1]*scale),round(pix.shape[0]*scale)),Image.Resampling.LANCZOS)
         at=(round(56-foot_x*scale),round(105-(foot_y+1)*scale))

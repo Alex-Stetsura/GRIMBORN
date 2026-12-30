@@ -125,11 +125,12 @@ const GuardianTransformations=(()=>{
  }
  function prompt(){return nearest()?"РАЗОРВАТЬ КОРЕНЬ · E":"";}
  function targets(){const q=rootState(guardianRun.enemy);return q?q.points.filter(pt=>!pt.cut):[];}
- // Only the ordinary ranged primary opts in, preserving auto-selection for
- // all secondary weapons and the player's explicit Guardian focus setting.
+ // Only the ordinary ranged primary opts in. Secondary auto-selection stays
+ // unchanged. Guardian focus avoids the shielded body during the mandatory
+ // root stage, then returns to its normal implementation.
  function rangedTarget(fallback){
   const shielded=!!(fallback?.finalGuardian&&protectedRoot(fallback));
-  if(isMeleeHero(hero)||p.guardianPrimaryFocus&&!shielded)return fallback;
+  if(isMeleeHero(hero))return fallback;
   const reach=basicAttackReach(),limit=Math.min(reach,fallback&&!shielded?dist(p,fallback):Infinity);
   return targets().filter(pt=>dist(p,pt)<limit&&visible(pt,12)&&clear(p,pt,0)&&!LocationGeometry.projectileBlock(map,p.x,p.y,pt.x-p.x,pt.y-p.y,1)).sort((a,b)=>dist(p,a)-dist(p,b))[0]||fallback;
  }
@@ -142,7 +143,7 @@ const GuardianTransformations=(()=>{
   const e=guardianRun.enemy;
   pt.cut=pt.dead=true;pt.hp=0;pt.cutAt=time;particle(pt.x,pt.y,"#a8edb7",14);
   GameEvents.emit("guardian:rootCut",{guardian:e,id:pt.id,x:pt.x,y:pt.y,method});
-  if(!rootState(e)){toast("СВЯЗЬ РАЗОРВАНА · ДРЕВО ОГОЛЕНО");e.rootHearts=null;e.rootPending=false;}
+  if(!rootState(e)){toast("СВЯЗЬ РАЗОРВАНА · ДРЕВО ОГОЛЕНО");e.rootHearts=null;e.rootPending=false;for(const f of fx)if(f.text==="НЕУЯЗВИМ")f.life=0;}
   else toast("КОРЕНЬ РАЗОРВАН · ОСТАЛСЯ ОДИН");
   $("sideQuestInteract").classList.add("hidden");return true;
  }

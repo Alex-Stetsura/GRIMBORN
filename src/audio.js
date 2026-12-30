@@ -681,6 +681,13 @@ const soundtrack = (() => {
    const now=beginCue("regional:guardian:death:"+e.guardianMap,.25,2);if(now!==null)regionGuardianCue(now,e.guardianMap,"death",Math.max(.35,gain),e.phase||1,e.specialType||0);
    return;
   }
+  if(e.type===43||e.type===44){
+   const wind=event==="attack"&&/-warn$/.test(e.attackKind||""),attack=event==="attack"&&!wind;
+   const now=beginCue("village-hunter:"+e.type+":"+(wind?"wind":event),wind?.3:attack?.22:1.55,wind?2:1);if(now===null)return;
+   if(e.type===43){hiss(now,.10*gain,wind?900:1600,.13,"bandpass",1);sweep(now+.03,wind?340:170,85,"triangle",.1*gain,.2,900,1);}
+   else{hiss(now,.07*gain,wind?700:3200,.12,wind?"lowpass":"highpass",1);sweep(now+.04,wind?250:930,wind?115:240,"triangle",.075*gain,.12,1900,1);}
+   return;
+  }
   if(e.type===42){
    const plant=event==="attack"&&e.attackKind==="village-coffin-planted",wind=event==="attack"&&e.attackKind==="village-coffin-warn";
    const now=beginCue("village-coffin:"+(plant?"plant":wind?"wind":event),plant?.4:wind?.25:1.4,plant||wind?2:1);if(now===null)return;
