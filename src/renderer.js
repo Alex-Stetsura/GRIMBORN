@@ -1374,6 +1374,7 @@ if(e.dead)continue;
 let x=X(e.x),y=Y(e.y);
 EliteEnemies.drawWarning(e);
 drawMapMobWarning(e);
+if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);

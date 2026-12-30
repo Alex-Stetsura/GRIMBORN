@@ -55,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.92</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.93</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -181,7 +181,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.92</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.93</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -430,9 +430,9 @@ function bestiary(){
  if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
  const entries=[...["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"].map((name,id)=>[id,name]),...Object.entries(MapEnemyNames).map(([id,name])=>[Number(id),name])];
  const caveNotes={13:"Бросает камни, которые катятся и рикошетят от породы.",14:"Меняет маршрут полёта и внезапно пикирует после предупреждения.",15:"Оставляет липкую паутину, замедляющую передвижение.",16:"Выслеживает движение и бросается на зафиксированный источник шума.",17:"Использует преломляющиеся кристаллические лучи.",18:"Оставляет ограниченные облака токсичных спор.",20:"Редкий целитель проводит ритуал восстановления раненого союзника."};
- Object.assign(caveNotes,{21:"Грязевой рывок по зафиксированной траектории.",22:"Ставит трясинную ловушку, замедляющую героя.",23:"Три плевка яда оставляют опасные зоны.",24:"Накладывает оберег на союзников.",25:"Предупреждает о щитовом наскоке.",26:"Даёт осадный залп по линии.",27:"Последовательно разжигает перед собой угли.",28:"Воодушевляет соседних врагов.",29:"Вызывает ряд ударов по земле.",30:"Каменное пике с резким разворотом.",31:"Выпускает веер осколков.",32:"Лечит раненого союзника.",33:"Закрывает проход ударом плиты.",34:"Разгоняет костяную колесницу.",35:"Создаёт опасный рой скарабеев.",36:"Накладывает щит на союзника.",37:"Создаёт ломаный разлом.",38:"Ведёт взглядом Бездны по фиксированным направлениям.",39:"Натиск тени с ударом в конце.",40:"Проклятие уменьшает наносимый героем урон."});
+ Object.assign(caveNotes,{21:"Грязевой рывок по зафиксированной траектории.",22:"Ставит трясинную ловушку, замедляющую героя.",23:"Три плевка яда оставляют опасные зоны.",24:"Накладывает оберег на союзников.",25:"Предупреждает о щитовом наскоке.",26:"Даёт осадный залп по линии.",27:"Последовательно разжигает перед собой угли.",28:"Воодушевляет соседних врагов.",29:"Вызывает ряд ударов по земле.",30:"Каменное пике с резким разворотом.",31:"Выпускает веер осколков.",32:"Лечит раненого союзника.",33:"Закрывает проход ударом плиты.",34:"Разгоняет костяную колесницу.",35:"Создаёт опасный рой скарабеев.",36:"Накладывает щит на союзника.",37:"Создаёт ломаный разлом.",38:"Ведёт взглядом Бездны по фиксированным направлениям.",39:"Натиск тени с ударом в конце.",40:"Проклятие уменьшает наносимый героем урон.",41:"Звонком направляет до двух уже живых мертвецов на обозначенный фланг. Другой путь остаётся открытым.",42:"Устанавливает настоящий короткий заслон из крышки гроба. Он преграждает путь и стрелы; его можно обойти."});
  const total=entries.reduce((n,[id])=>n+(Number(save.bestiaryKills[id])||0),0);
- const groups=[["ЛЕС ПРОКЛЯТЫХ",id=>id<8],["ПЕЩЕРА",id=>id===8||id===9||id>=13&&id<=18||id===20],["КРОВАВАЯ ДЕРЕВНЯ",id=>id>=10&&id<=12],...CampaignProgress.maps.slice(3).map(d=>[d.name.toUpperCase(),id=>id>=21+(d.id-3)*4&&id<25+(d.id-3)*4])];
+ const groups=[["ЛЕС ПРОКЛЯТЫХ",id=>id<8],["ПЕЩЕРА",id=>id===8||id===9||id>=13&&id<=18||id===20],["КРОВАВАЯ ДЕРЕВНЯ",id=>id>=10&&id<=12||id===41||id===42],...CampaignProgress.maps.slice(3).map(d=>[d.name.toUpperCase(),id=>id>=21+(d.id-3)*4&&id<25+(d.id-3)*4])];
  panel(`<div class="title-kicker">Полевые записи охотника</div><h2>БЕСТИАРИЙ</h2><p class="gold">Всего повержено: ${total}</p>
  ${GuardianFieldNotes.markup()}
  ${groups.map(([label,filter])=>`<div class="section-label">${label}</div>${entries.filter(([id])=>filter(id)).map(([id,name])=>{const killed=Number(save.bestiaryKills[id])||0;return '<div class="bestiary-entry"><div><span>'+name+'</span>'+(caveNotes[id]&&killed?'<small>'+caveNotes[id]+'</small>':"")+'</div><b class="gold">'+killed+'</b></div>';}).join("")}`).join("")}

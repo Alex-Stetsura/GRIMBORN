@@ -67,6 +67,7 @@ const LocationGeometry=(()=>{
   for(let cy=Math.floor(y1/CELL);cy<=Math.floor(y2/CELL);cy++)for(let cx=Math.floor(x1/CELL);cx<=Math.floor(x2/CELL);cx++){
    for(const o of (solid?cell(mapId,cx,cy).blocks:cell(mapId,cx,cy).objects))if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
   }
+  if(solid&&mapId===2&&typeof VillageSpecials!=="undefined")for(const o of VillageSpecials.coverObjects())if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
   return list;
  }
  function overlaps(o,x,y,r){return x>o.x-r&&x<o.x+o.w+r&&y>o.y-r&&y<o.y+o.h+r;}

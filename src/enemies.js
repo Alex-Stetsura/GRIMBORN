@@ -40,7 +40,7 @@ function spawnBoneGuard(caster,x,y){
 function retireBoneGuard(e){if(!e.dead){retireEnemy(e);GameEvents.emit("boneGuard:death",e);}}
 function spawn(big=false,forcedType=null){
 if(morbiusFight)return;
-if(forcedType!==null&&(big||!(map===1&&CaveEnemyRules[forcedType]&&!(Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20))||nightForcedAllowed(Number(forcedType)))))return;
+if(forcedType!==null&&(big||!(map===1&&CaveEnemyRules[forcedType]&&!(Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20))||VillageSpecials.forced(Number(forcedType))||nightForcedAllowed(Number(forcedType)))))return;
 const bp=balanceProfile();
 const forward=Math.atan2(p.dy??0,p.dx??1);
 // Strannik retains its existing stochastic spawn distribution. Higher
@@ -57,7 +57,7 @@ if(big){
 }else if(forcedType!==null){
  type=Number(forcedType);
 }else if(map!==0){
- type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);if(map===1)type=capCaveSpawn(type);else if(map>=3)type=nightSpawnCap(type);
+ type=EnemyTypes.chooseExtra(mapMobType(map,Math.random())??0,time);if(map===1)type=capCaveSpawn(type);else if(map===2)type=VillageSpecials.spawnCap(type);else if(map>=3)type=nightSpawnCap(type);
 }else{
  const guardianAlive=enemies.some(e=>!e.dead&&e.type===6);
  const roll=Math.random();
@@ -226,6 +226,7 @@ function separateBossStep(e,dx,dy,dt,n){
  const len=Math.max(1,Math.hypot(vx,vy));return {dx:vx/len*budget,dy:vy/len*budget};
 }
 function updateEnemies(dt){
+if(typeof VillageSpecials!=="undefined")VillageSpecials.sweep();
 if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.sweep();
 rebuildMeleeGrid();
 for(let e of enemies){
@@ -249,7 +250,7 @@ if(!(e.frozen>0)&&!(e.big&&(e.warn>0||(e.specialKind==="charge"||e.specialKind==
  const oldX=e.x,oldY=e.y,lockedMovement=!e.big&&(e.nightDash>0||e.type===1&&e.pursuitDash>0||(e.type===14||e.type===16)&&e.caveDash>0);
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
- const eventGoal=GuardianBattleShifts.marshalGoal(e)||encounterMobGoal(e)||(map===2&&typeof VillageWitnesses!=="undefined"?VillageWitnesses.goal(e):null);
+ const eventGoal=GuardianBattleShifts.marshalGoal(e)||VillageSpecials.goal(e)||encounterMobGoal(e)||(map===2&&typeof VillageWitnesses!=="undefined"?VillageWitnesses.goal(e):null);
  const regionalGoal=RegionalGuardianPhases.goal(e);
  if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
  else if(regionalGoal){const ad=dist(e,regionalGoal);if(ad>5){const step=Math.min(ad-5,e.speed*dt);e.x+=(regionalGoal.x-e.x)/ad*step;e.y+=(regionalGoal.y-e.y)/ad*step;}}
@@ -270,7 +271,7 @@ if(e.type===9)trackAcidTrail(e,dt);
 // actual post-movement overlap (including retreat) with the unchanged reach.
 // Keep the special large-boss contact cadence, existing projectiles and fields.
 const contactReach=size+3,contactInRange=n<contactReach&&(e.big||(e.x-p.x)**2+(e.y-p.y)**2<contactReach*contactReach);
-if(!e.dead&&!e.morbiusBoss&&!GuardianTransformations.noContact(e)&&!(e.big&&typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e))&&(e.big||!(e.frozen>0))&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!(e.villageGrabWarn>0||e.villageGrabFX>0)&&!ghostPhased(e)&&!(e.big&&(e.warn>0||(e.specialKind==="pursuitCharge"||e.specialKind==="gargoyleIntercept")&&e.specialActive>0))&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+if(!e.dead&&!e.morbiusBoss&&!GuardianTransformations.noContact(e)&&!VillageSpecials.noContact(e)&&!(e.big&&typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e))&&(e.big||!(e.frozen>0))&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!(e.villageGrabWarn>0||e.villageGrabFX>0)&&!ghostPhased(e)&&!(e.big&&(e.warn>0||(e.specialKind==="pursuitCharge"||e.specialKind==="gargoyleIntercept")&&e.specialActive>0))&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
  if(p.hp<=0)return;
