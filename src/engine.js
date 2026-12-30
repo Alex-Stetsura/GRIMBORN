@@ -131,8 +131,9 @@ $("timer").textContent=clock(time);
 
 // All bosses are represented, even when off-screen. A compact, short
 // label leaves room for the playfield on narrow phones.
+const recurringFocusTarget=RecurringPrimaryFocus.current();
 const bossHud=activeBosses().map(e=>
- (e.finalGuardian&&GuardianPrimaryFocus.selected()?"◎ ":"☠ ")+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":e.expeditionId?e.bossTitle:"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
+ (e.finalGuardian&&GuardianPrimaryFocus.selected()||e===recurringFocusTarget?"◎ ":"☠ ")+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":e.expeditionId?e.bossTitle:"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?(e.morbiusBoss?" ⚠ "+e.specialName:" ⚠"):"")
 ).concat(GuardianTransformations.status()?[GuardianTransformations.status()]:[],RegionalGuardianPhases.status()?[RegionalGuardianPhases.status()]:[],ChapterJourney.status()?[ChapterJourney.status()]:[],Expedition.active()?[Expedition.status()]:[],sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],hero===8?[Archanit.hud(p)]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");

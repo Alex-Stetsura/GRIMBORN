@@ -11,7 +11,8 @@ function RecurringTurnBusy(){
   (typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.active())||
   (typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.active())||
   (typeof RecurringDistinctTurns!=="undefined"&&RecurringDistinctTurns.active())||
-  (typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.active());
+  (typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.active())||
+  (typeof LateRecurringPursuit!=="undefined"&&LateRecurringPursuit.active());
 }
 const RecurringBossProfiles=Object.freeze({
  0:{title:"КОСТЯНОЙ МАРШАЛ",color:"#e4d3a6",kind:"bones",names:["Костяной хребет","Раздвоенный хребет","Лес костей"],damage:30},
@@ -162,7 +163,7 @@ function executionerFrontPlan(e,v,warning){
  if(z.length<7)return null;
  return {ember:true,charge:false,sigils:false,spirit:false,tx,ty,angle,travel:limit,z,duration:Math.max(...z.map(q=>q.t+q.d)),profile:recurringProfile(e),ox,oy};
 }
-function recurringPressureKind(e){return e.specialKind==="gargoyleIntercept"||e.specialKind==="acidColossusTrack"||e.specialKind==="emberFront"||e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
+function recurringPressureKind(e){return e.specialKind==="cryptChariotIntercept"||e.specialKind==="abyssKnightIntercept"||e.specialKind==="abyssEyeIntercept"||e.specialKind==="gargoyleIntercept"||e.specialKind==="acidColossusTrack"||e.specialKind==="emberFront"||e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
 function recurringRetreat(e){
  // Use current controls, not stale last facing or invisible player state.
  let x=(typeof mx==="number"?mx:0)+(typeof keys!=="undefined"&&(keys.KeyD||keys.ArrowRight)?1:0)-(typeof keys!=="undefined"&&(keys.KeyA||keys.ArrowLeft)?1:0),
@@ -309,6 +310,7 @@ function finishRecurringSpecial(e){
  advanceRecurringSpecial(e,0);
 }
 function advanceRecurringSpecial(e,dt){
+ if(e.latePursuit&&typeof LateRecurringPursuit!=="undefined"){LateRecurringPursuit.advance(e,dt);return;}
  if(e.specialKind==="gargoyleIntercept"){GargoyleIntercept.advance(e,dt);return;}
  if(e.specialKind==="acidColossusTrack"){AcidColossus.advance(e,dt);return;}
  if(e.specialKind==="boneMuster"){advanceBoneMuster(e,dt);return;}

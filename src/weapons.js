@@ -50,12 +50,30 @@ const GuardianPrimaryFocus=(()=>{
   pauseTab("build");return true;
  }
  function panel(){
-  if(!guardian())return "";
+  if(!guardian())return RecurringPrimaryFocus.panel();
   return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="GuardianPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ ХРАНИТЕЛЬ · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Только основная атака. Если хранитель вне дальности или за укрытием, удар по ближайшей доступной цели. Доп. оружие не меняется.</small></div>';
  }
  function reset(){if(p?.guardianPrimaryFocus)delete p.guardianPrimaryFocus;}
  GameEvents.on("enemy:death",e=>{if(e?.finalGuardian&&e===guardianRun.enemy)reset();});
  return Object.freeze({selected,choose,toggle,panel,reset});
+})();
+// Optional extension of the existing arsenal target preference. Only the
+// closest visible, legally reachable recurring boss gets primary priority.
+// A real closer body can still intercept a physical projectile; no secondary
+// targeting, damage, reach, loot or stored character data is changed.
+const RecurringPrimaryFocus=(()=>{
+ const open=()=>!window.CampaignCoop?.active&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianArena.active()&&!morbiusFight&&!portalMode&&!sideQuestActive()&&!encounterActive();
+ const recurring=e=>!!(e?.big&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss&&(e.bossKind==="martyr"||e.bossKind==="mapRecurring"));
+ const available=()=>enemies.some(recurring),selected=()=>open()&&p.recurringPrimaryFocus===true;
+ function current(){if(!selected()||state!=="play")return null;const range=basicAttackReach(),line=hero===7||isMeleeHero(hero)?true:"projectile";
+  return autoTarget(p,[],range,line,e=>recurring(e)&&Malkar.visibleEnemy(e)&&!(e.immortalBy&&!e.immortalBy.dead));
+ }
+ function choose(fallback){return fallback&&current()||fallback;}
+ function toggle(on){if(state!=="pause"||typeof on!=="boolean"||!open()||!available()&&!p.recurringPrimaryFocus)return false;if(on)p.recurringPrimaryFocus=true;else delete p.recurringPrimaryFocus;pauseTab("build");return true;}
+ function panel(){if(!open()||!available()&&!p.recurringPrimaryFocus)return "";return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="RecurringPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ БОСС · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Ради фокуса выбирай видимого босса в настоящей дальности оружия. Если он скрыт или за стеной, атака вернётся к ближайшему врагу. Обычные мобы продолжают перехватывать физические снаряды; дополнительное оружие не меняется.</small></div>';}
+ function reset(){if(p?.recurringPrimaryFocus)delete p.recurringPrimaryFocus;}
+ GameEvents.on("run:beforeStart",reset);
+ return Object.freeze({current,selected,choose,toggle,panel,reset});
 })();
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
@@ -498,7 +516,7 @@ for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
 const ordinaryBasicTarget=hero===7?Malkar.target(p,[],p.range):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
-const basicTarget=GuardianTransformations.rangedTarget(GuardianPrimaryFocus.choose(ordinaryBasicTarget));
+const basicTarget=GuardianTransformations.rangedTarget(GuardianPrimaryFocus.choose(RecurringPrimaryFocus.choose(ordinaryBasicTarget)));
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate*(hero===8?Archanit.rate(p):1);
