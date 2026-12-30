@@ -736,7 +736,7 @@ function rankCard(o,i){
  const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",n=p[id]||0,
  limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:0,
  evo=w&&weaponSynergies[id],pass=evo&&runPassiveDefinitions.find(x=>x.id===evo.passive),
- recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):"",
+ recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):RunWeaponPath.linkHint(o),
  title=e?evolutionPresentationName(id):weaponPresentationName(id,o[0]),origin=e?weaponPresentationName(id,({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name)):"";
  return `<button class="full upgrade-option ${k} ${e?"upgrade-evolved":""}" style="--delay:${i*45}ms" onclick="selectSkill(${i})">
  ${MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
