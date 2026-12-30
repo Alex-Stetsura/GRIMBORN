@@ -2,7 +2,7 @@ const assert=require("node:assert/strict"),fs=require("fs"),path=require("path")
 const root=path.resolve(__dirname,".."),h=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0].replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')");
 const load=new Function("require","__dirname",h+";return load;")(require,__dirname),a=load(root);
 (async()=>{for(const id of [41,42,43,44]){
- const src=await loadImage(path.join(root,"art/source-raster/village"+id+"-native112-atlas.png")),hashes=new Set();
+ const src=await loadImage(path.join(root,"art/source-raster/village"+id+"-unified-native112-atlas.png")),hashes=new Set();
  for(let d=0;d<4;d++)for(let s=0;s<4;s++){
   const cv=a.run(`MobArtV2.sprite(${id},${d},${s===1?4:0},${s<2?0:s===2?1:2})`);
   assert.equal(cv.width,112);const bytes=cv.getContext("2d").getImageData(0,0,112,112).data,ref=createCanvas(112,112),ctx=ref.getContext("2d");ctx.drawImage(src,s*112,d*112,112,112,0,0,112,112);const expected=ctx.getImageData(0,0,112,112).data;

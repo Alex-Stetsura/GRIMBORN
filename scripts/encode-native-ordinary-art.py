@@ -10,8 +10,8 @@ import sys,base64,struct,hashlib,json
 import numpy as np
 from scipy.ndimage import label,find_objects,binary_dilation
 root=Path(__file__).parent.parent
-kind=sys.argv[1];assert kind in ['cat30','aby38','fort25','fort26','fort27','fort28','nec33','nec35','nec36']
-full=kind.startswith('fort') or kind in ['nec33','nec36'];rows=4 if full else 3
+kind=sys.argv[1];assert kind in ['cat30','aby38','fort25','fort26','fort27','fort28','nec33','nec35','nec36','aby37','aby39','aby40']
+full=kind.startswith('fort') or kind in ['nec33','nec36','aby37','aby40'];rows=4 if full else 3
 N=112;atlas=Image.new('RGBA',(8*N,rows*N));result=[];meta=[]
 src1=Image.open(root/f'art/source-raster/{kind}-native112-motion-original.png').convert('RGBA')
 src2=Image.open(root/f'art/source-raster/{kind}-native112-actions-original.png').convert('RGBA')
@@ -40,6 +40,10 @@ def components(src,cols,rows):
   out.append((c.crop(bbox),(x0+bbox[0],y0+bbox[1],x0+bbox[2],y0+bbox[3])))
  return out
 motion=components(src1,5,3);actions=components(src2,3,3)
+# The original rear gait repeated the same raised boot. The separately authored
+# corrected rear strip alternates boots, preserving weapon handedness.
+if kind=='aby37':
+ motion[10:15]=components(Image.open(root/'art/source-raster/aby37-native112-rear-motion-original.png').convert('RGBA'),5,1)
 # The first true rear cast incorrectly switched the priest's rod hand. Use
 # the separately authored corrected rear-view pose, normalized only to the
 # same visible body scale as the sheet. No synthetic mirror or pose mixing.
@@ -60,7 +64,7 @@ for row in range(rows):
  else:
   # Infantry stay the exact old 59 logical drawing scale with a believable
   # body-height/foot anchor, diverse width from authored anatomy/equipment.
-  target=90 if kind=='fort28' else 87 if kind=='nec36' else 85 if kind in ['fort25','fort26','nec33'] else 83
+  target=81 if kind=='aby37' else 82 if kind in ['aby39','aby40'] else 90 if kind=='fort28' else 87 if kind in ['nec36','aby40'] else 85 if kind in ['fort25','fort26','nec33'] else 83
   scale1=min(target/median(z[0].height for z in p),100/max(z[0].width for z in p),98/max(z[0].height for z in p));scale2=min(target/q[0][0].height,100/max(z[0].width for z in q),98/max(z[0].height for z in q))
   if row==3:scale1=scale2=min(scale1,scale2)
  group=[(*z,scale1) for z in p]+[(*z,scale2) for z in q]
@@ -83,7 +87,7 @@ for row in range(rows):
 assert len(set(q[0] for q in result))==rows*8
 atlas.save(root/f'art/source-raster/{kind}-native112-v2-atlas.png',compress_level=9)
 (root/f'art/source-raster/{kind}-native112-v2-manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
-name={'cat30':'ChoirGargoyleArt','aby38':'AbyssEyeArt','fort25':'CharcoalLegionaryArt','fort26':'SiegeCrossbowArt','fort27':'AshSmithArt','fort28':'CinderBannerArt','nec33':'SarcophagusGuardArt','nec35':'BurialScarabArt','nec36':'TombPriestArt'}[kind];filename={'cat30':'choir-gargoyle-art','aby38':'abyss-eye-art','fort25':'charcoal-legionary-art','fort26':'siege-crossbow-art','fort27':'ash-smith-art','fort28':'cinder-banner-art','nec33':'sarcophagus-guard-art','nec35':'burial-scarab-art','nec36':'tomb-priest-art'}[kind];js='''// GRIMBORN | Original authored native-alpha creature poses, ordinary species only.
+name={'cat30':'ChoirGargoyleArt','aby38':'AbyssEyeArt','fort25':'CharcoalLegionaryArt','fort26':'SiegeCrossbowArt','fort27':'AshSmithArt','fort28':'CinderBannerArt','nec33':'SarcophagusGuardArt','nec35':'BurialScarabArt','nec36':'TombPriestArt','aby37':'ObsidianKnightArt','aby39':'CrownShadowArt','aby40':'AbyssHeraldArt'}[kind];filename={'cat30':'choir-gargoyle-art','aby38':'abyss-eye-art','fort25':'charcoal-legionary-art','fort26':'siege-crossbow-art','fort27':'ash-smith-art','fort28':'cinder-banner-art','nec33':'sarcophagus-guard-art','nec35':'burial-scarab-art','nec36':'tomb-priest-art','aby37':'obsidian-knight-art','aby39':'crown-shadow-art','aby40':'abyss-herald-art'}[kind];js='''// GRIMBORN | Original authored native-alpha creature poses, ordinary species only.
 // Five motion poses + warning, actual strike and recovery. No gameplay changes.
 const __NAME__=(()=>{
  const N=112,packed=__DATA__,cache=new Map(),walk=[0,1,2,3,4,0];

@@ -35,5 +35,5 @@ for(const [w,h] of [[390,844],[844,390]]){
  }
  fs.writeFileSync(output+`-${w}x${h}.png`,cv.toBuffer('image/png'));
 }
-console.log(JSON.stringify({nativeStates:72,uniqueAuthored:32,solidFraction:opaque/visible,otherMobsUnchanged:40,actualHz:[22,60],worldDisplay:59,physicalIPhone:false}));
+console.log(JSON.stringify({nativeStates:72,uniqueAuthored:32,solidFraction:opaque/visible,otherMobsUnchanged:r("MobArtV2.ids.length")-1,actualHz:[22,60],worldDisplay:r("MobArtV2.displaySize(34)"),physicalIPhone:false}));
 })().catch(e=>{console.error(e);process.exit(1)});
