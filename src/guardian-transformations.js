@@ -35,6 +35,7 @@ const GuardianTransformations=(()=>{
   return null;
  }
  function hit(e,oldHp){
+  GuardianBattleShifts.hit(e,oldHp);
   if(e.transformUsed||!valid(e)||!(e.hp>0)||oldHp<=e.max*.67||e.hp>e.max*.67||!["forest","cathedral"].includes(e.guardianId))return;
   e.transformUsed=true;
   if(e.guardianId==="forest"){
@@ -91,6 +92,7 @@ const GuardianTransformations=(()=>{
  // body location. Existing lock, damage, field notes, wall and escape checks
  // remain authoritative. There is no travel contact damage.
  function advance(e,dt){
+  GuardianBattleShifts.advance(e);
   if(e.rootHearts&&!rootState(e)){e.rootHearts=null;if(valid(e))toast("КОРНИ УСОХЛИ · ДРЕВО ОСВОБОЖДЕНО");}
   const q=relayState(e);
   if(!q){if(e.choirRelay)e.choirRelay=null;return false;}
@@ -128,10 +130,11 @@ const GuardianTransformations=(()=>{
   const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);
   if(q)return "КОРНИ "+q.points.filter(pt=>!pt.cut).length+"/2 · "+Math.ceil(q.until-time)+"с";
   if(rel)return "ХОР "+(rel.index+1)+"/2 · "+(rel.stage==="conduct"?"ЗВОН":rel.stage==="signal"?"СИГНАЛ":"ПЕРЕХОД");
-  return "";
+  return GuardianBattleShifts.status();
  }
  const circle=(x,y,r,color,fill=false)=>{c.beginPath();c.ellipse(x,y,r,r*.72,0,0,Math.PI*2);if(fill){c.fillStyle=color;c.fill();}else{c.strokeStyle=color;c.stroke();}};
  function draw(){
+  GuardianBattleShifts.draw();
   const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel)return;
   c.save();
   if(q)for(const pt of q.points){
@@ -160,6 +163,7 @@ const GuardianTransformations=(()=>{
  // Small labels above the crowd, after lighting. If an objective is just off
  // screen the label stays at its real bearing instead of vanishing.
  function labels(){
+  GuardianBattleShifts.labels();
   const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel)return;
   c.save();c.globalAlpha=1;c.font="bold 8px sans-serif";c.textAlign="center";c.textBaseline="middle";
   const tag=(pt,label,color,height)=>{

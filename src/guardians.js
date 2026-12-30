@@ -176,8 +176,9 @@ function retireRoyalRetainers(){if(guardianRun.enemy?.royalTombs)guardianRun.ene
 // locks a visible ray. Parallel strips give a broad beam a true stone shadow.
 function abyssJudgment(e,serial,duration){
  if(map!==7||!e.finalGuardian||e.guardianId!=="abyss"||e.phase<2||serial%2!==1||!GuardianArena.active()||dist(e,p)<48)return null;
- if(LocationGeometry.projectileBlock(7,e.x,e.y,0,0,1))return null;
- return {ox:e.x,oy:e.y,angle:Math.atan2(p.y-e.y,p.x-e.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1};
+ const fold=GuardianBattleShifts.foldOrigin(e),origin=fold||e;
+ if(LocationGeometry.projectileBlock(7,origin.x,origin.y,0,0,1))return null;
+ return {ox:origin.x,oy:origin.y,angle:Math.atan2(p.y-origin.y,p.x-origin.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1,fold:!!fold};
 }
 function abyssJudgeZones(j,a){
  const ar=GuardianArena.snapshot(),zones=[],mainDuration=j.echo?j.duration*.56:j.duration;
@@ -772,7 +773,7 @@ function beginGuardianWarning(e){
  if(e.guardianId==="abyss"&&e.finalGuardian){
   e.abyssRift=null;
   const judgment=abyssJudgment(e,serial,e.specialDuration);e.abyssJudgment=judgment;
-  if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName="ВЗГЛЯД · НАВЕДЕНИЕ";e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
+  if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName=judgment.fold?"ВЗГЛЯД ИЗ ВРАТ":"ВЗГЛЯД · НАВЕДЕНИЕ";if(judgment.fold){e.specialOX=judgment.ox;e.specialOY=judgment.oy;}e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
   else if(AbyssFarRift.distant(e,serial)&&!AbyssFarRift.begin(e,serial)){e.guardianAttackSerial--;e.specialZones=[];e.attack=.75;return;}
  }
  const tombs=necropolisRitual(e);

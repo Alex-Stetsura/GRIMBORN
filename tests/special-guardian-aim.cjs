@@ -26,7 +26,7 @@ function appFor(land,view=[390,844],hz=60){
   if(n>=1000)throw Error("no actual warning");
   const phase=g.phase,serial=g.guardianAttackSerial,startWarn=g.warn,kindAtStart=g.specialKind;let contactAttempt=false,beltAttempt=false,tracked=0,locked=0,lockGeometry=isLocked()?geometry():null;
   const beltTest=kindAtStart==="guardianForestSiege"&&phase>=2&&mode==="hit";
-  function isLocked(){return (!g.abyssJudgment||g.abyssJudgment.locked)&&(!g.forestSiege||g.forestSiege.locked);}
+  function isLocked(){return (!g.abyssJudgment||g.abyssJudgment.locked)&&(!g.forestSiege||g.forestSiege.locked)&&(!g.cathedralResonance?.far||g.cathedralResonance.locked);}
   function geometry(){return JSON.stringify(g.specialZones.map(({fired,...q})=>q));}
   const priorHp=p.hp;let beforeAim=g.specialAngle;
   while(g.warn>0&&n++<1300){

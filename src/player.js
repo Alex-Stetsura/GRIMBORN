@@ -171,18 +171,19 @@ const burstDt=Math.min(dt,Math.max(0,p.burst||0)),walkDt=dt-burstDt;
 p.burst=Math.max(0,(p.burst||0)-burstDt);
 const webFactor=caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
 const traitOldX=p.x,traitOldY=p.y;
-function moveSlice(sx,sy,duration){
+function moveSlice(sx,sy,duration,burst=false){
  if(duration<=0)return;
  const oldX=p.x,oldY=p.y;
  LocationGeometry.move(map,p,sx*p.speed*duration*webFactor,sy*p.speed*duration*webFactor,12);
  GuardianArena.constrain(p,oldX,oldY);
+ if(burst)GuardianBattleShifts.dashCross(oldX,oldY);
  boundEncounterArena();
  // Каменная арена Морбиуса — физическая граница, а не декорация.
  if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}
 }
 if(burstDt>0){
  particle(p.x,p.y,["#b99b6c","#aa79ca","#7fa97d","#c5689a"][hero]||"#75ccc6",1);
- moveSlice(p.dx*4,p.dy*4,burstDt);
+ moveSlice(p.dx*4,p.dy*4,burstDt,true);
 }
 moveSlice(dx,dy,walkDt);
 
