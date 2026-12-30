@@ -472,6 +472,150 @@ const VillageGuardianPressure=(()=>{
  return Object.freeze({eligible,warning,plan,begin,update,observe,outerThreat});
 })();
 
+const NecropolisGuardianPressure=(()=>{
+ const eligible=e=>map===6&&e===guardianRun.enemy&&e.finalGuardian&&e.guardianId==="necropolis"&&e.phase>=2&&e.royalRitualUsed===true&&GuardianArena.active();
+ const outerThreat=e=>eligible(e)&&dist(e,p)>=365;
+ const warning=()=>1.76,lockAt=()=>1.14;
+ function observe(e,dt){
+  if(map!==6||e!==guardianRun.enemy)return;
+  const prev=e.royalMarchMotion,dx=prev?p.x-prev.x:0,dy=prev?p.y-prev.y:0,step=Math.hypot(dx,dy),max=Math.max(1,p.speed||70);
+  const measured=dt>0&&step<=max*dt*1.9;
+  e.royalMarchMotion={x:p.x,y:p.y,vx:measured?dx/dt:0,vy:measured?dy/dt:0};
+ }
+ function band(x,y,a,w,ar,half,t,beat){
+  const rr=ar.radius-w-2,rx=x-ar.x,ry=y-ar.y,ux=Math.cos(a),uy=Math.sin(a);
+  if(rx*rx+ry*ry>=rr*rr||LocationGeometry.blocked(6,x,y,w+1))return null;
+  const b=rx*ux+ry*uy,root=Math.sqrt(b*b+rr*rr-rx*rx-ry*ry);
+  function extent(sign,limit){
+   let len=Math.min(half,limit);const wall=LocationGeometry.firstBlock(6,x,y,ux*len*sign,uy*len*sign,w+1);
+   return wall?Math.max(0,wall.t*len-.25):len;
+  }
+  const back=extent(-1,b+root),fore=extent(1,-b+root);
+  return back+fore>=54?{shape:"strip",x:x-ux*back,y:y-uy*back,a,len:back+fore,w,t,d:.27,marchBeat:beat}:null;
+ }
+ function hazards(e){
+  const out=[];
+  for(const mob of enemies){
+   if(mob.dead||mob===e)continue;
+   if(mob.nightWarn>0||mob.nightActive>0)for(const z of mob.nightZones||[])if(mob.nightWarn>0||z.t+z.d>=mob.nightElapsed)out.push(z);
+   if(mob.warn>0||mob.specialActive>0)for(const z of mob.specialZones||[])if(mob.warn>0||z.t+z.d>=mob.specialElapsed)out.push(z);
+  }
+  for(const q of NightHazards)if(q.life>0&&q.damage>0)out.push({shape:"disc",x:q.x,y:q.y,r:q.radius});
+  return out;
+ }
+ function findSafe(e,target,zones,ar){
+  const budget=Math.max(0,target.speed||0)*caveSlowFactor()*nightSlowFactor()*CursedVows.movement()*(lockAt()-.12)-4;
+  if(budget<20)return null;
+  const threats=hazards(e),royals=enemies.filter(o=>!o.dead&&o.royalRetainer),bodies=enemies.filter(o=>!o.dead&&o!==e&&dist(o,target)<budget+35);
+  const inside=(q,x,y)=>insideBossZone(q,x,y),near=(q,x,y)=>inside(q,x,y)||[0,Math.PI/2,Math.PI,-Math.PI/2].some(a=>inside(q,x+Math.cos(a)*7,y+Math.sin(a)*7));
+  const toward=Math.atan2(ar.y-target.y,ar.x-target.x);
+  for(const len of [Math.min(38,budget),Math.min(52,budget),budget])for(let i=0;i<32;i++){
+   const a=toward+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/16,dx=Math.cos(a)*len,dy=Math.sin(a)*len,x=target.x+dx,y=target.y+dy;
+   if(Math.hypot(x-ar.x,y-ar.y)>ar.radius-13||LocationGeometry.blocked(6,x,y,12)||LocationGeometry.firstBlock(6,target.x,target.y,dx,dy,12))continue;
+   if(zones.some(q=>near(q,x,y))||threats.some(q=>near(q,x,y))||bodies.some(o=>dist(o,{x,y})<(o.big?29:19))||royals.some(o=>dist(o,{x,y})<42))continue;
+   const path=Array.from({length:6},(_,k)=>({x:target.x+dx*(k+1)/6,y:target.y+dy*(k+1)/6}));
+   if(path.some(v=>royals.some(o=>dist(o,v)<25)||threats.some(q=>inside(q,v.x,v.y)&&!inside(q,target.x,target.y))))continue;
+   return{x,y};
+  }
+  return null;
+ }
+ function plan(e,target,serial){
+  if(!eligible(e))return null;
+  const ar=GuardianArena.snapshot(),m=e.royalMarchMotion,v=Math.hypot(m?.vx||0,m?.vy||0),dir=v>8?Math.atan2(m.vy,m.vx):Math.atan2(target.y-e.y,target.x-e.x),count=e.phase===3?3:2,w=e.phase===3?17:15;
+  for(const offset of [0,.24,-.24,.48,-.48]){
+   const advance=dir+offset,cross=advance+Math.PI/2;
+   for(const step of [Math.max(65,v*1.20),Math.max(50,v*.92),46]){
+    const zones=[];let ok=true;
+    for(let i=0;i<count;i++){
+     const x=target.x+Math.cos(advance)*step*i,y=target.y+Math.sin(advance)*step*i;
+     const q=band(x,y,cross,w,ar,e.phase===3?112:92,.05+i*.46,i);
+     if(!q||!insideBossZone(q,x,y)){ok=false;break;}zones.push(q);
+    }
+    if(!ok)continue;
+    const safe=findSafe(e,target,zones,ar);if(safe)return{zones,safe,aim:advance,serial,targetX:target.x,targetY:target.y,locked:false,lockAt:lockAt()};
+   }
+  }
+  return null;
+ }
+ function apply(e,q){e.royalMarch=q;e.specialZones=q.zones;e.specialAngle=q.aim;e.specialDuration=Math.max(...q.zones.map(z=>z.t+z.d));}
+ function cancel(e){e.royalMarch=null;e.specialZones=[];e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.8;return false;}
+ function begin(e,serial){
+  if(!eligible(e)||dist(e,p)<205||dist(e,p)<365&&serial%2===0)return true;
+  const q=plan(e,p,serial);if(!q)return cancel(e);
+  apply(e,q);e.specialKind="guardianNecropolisMarch";e.specialName="ПОГРЕБАЛЬНЫЙ МАРШ · НАВЕДЕНИЕ";return true;
+ }
+ function update(e,nextWarn){
+  const q=e.royalMarch;if(!q||q.locked)return true;
+  const next=plan(e,p,q.serial);if(!next)return cancel(e);
+  apply(e,next);
+  if(nextWarn<=next.lockAt){next.locked=true;e.specialName="ПОГРЕБАЛЬНЫЙ МАРШ · ПРОХОД";}
+  return true;
+ }
+ return Object.freeze({eligible,warning,plan,begin,update,observe,outerThreat});
+})();
+
+const AbyssFarRift=(()=>{
+ const eligible=e=>map===7&&e.finalGuardian&&e.guardianId==="abyss"&&e.phase>=2&&GuardianArena.active()&&!window.CampaignCoop?.active;
+ const distant=(e,serial)=>eligible(e)&&serial%2===0&&dist(p,e)>=185;
+ const warning=()=>1.68,lockAt=()=>1.13;
+ function sample(e,dt){
+  if(!eligible(e))return;
+  const old=e.abyssRiftMotion,m={x:p.x,y:p.y,vx:0,vy:0};
+  if(old&&dt>0&&!(p.burst>0)){
+   const dx=p.x-old.x,dy=p.y-old.y;
+   if(Math.hypot(dx,dy)<=(p.speed||0)*dt*1.35){m.vx=.32*old.vx+.68*dx/dt;m.vy=.32*old.vy+.68*dy/dt;}
+  }
+  e.abyssRiftMotion=m;
+ }
+ function safePoint(e,zones,target,ar,seconds){
+  const budget=Math.max(0,p.speed||0)*Math.min(.70,nightSlowFactor())*CursedVows.movement()*Math.max(0,seconds-.08)-3;
+  if(budget<28)return null;
+  const clear=(x,y)=>!zones.some(q=>insideBossZone(q,x,y)||[0,Math.PI/2,Math.PI,Math.PI*1.5].some(a=>insideBossZone(q,x+Math.cos(a)*7,y+Math.sin(a)*7)));
+  const opts=[],a=Math.atan2(e.y-target.y,e.x-target.x);
+  for(const d of [Math.min(31,budget),Math.min(42,budget),budget])for(let i=0;i<24;i++){
+   const b=a+i*Math.PI/12,dx=Math.cos(b)*d,dy=Math.sin(b)*d,x=target.x+dx,y=target.y+dy;
+   if(Math.hypot(x-ar.x,y-ar.y)>ar.radius-13||LocationGeometry.blocked(7,x,y,12)||LocationGeometry.firstBlock(7,target.x,target.y,dx,dy,12)||!clear(x,y))continue;
+   if(enemies.some(o=>o!==e&&!o.dead&&o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(z=>insideBossZone(z,x,y))))continue;
+   let crowd=0;
+   for(const body of enemies)if(body!==e&&!body.dead){const fx=body.x+(target.x-body.x)*.15,fy=body.y+(target.y-body.y)*.15;if(Math.min(Math.hypot(x-fx,y-fy),Math.hypot(x-body.x,y-body.y))<(body.big?37:22))crowd+=body.big?8:2;}
+   opts.push({x,y,score:crowd+Math.abs(d-34)/60});
+  }
+  opts.sort((a,b)=>a.score-b.score);
+  return opts[0]&&opts[0].score<2?{x:opts[0].x,y:opts[0].y}:null;
+ }
+ function plan(e,target,serial,ar=GuardianArena.snapshot()){
+  if(!distant(e,serial)||ar.map!==7)return null;
+  const m=e.abyssRiftMotion||{},speed=Math.min(Math.hypot(m.vx||0,m.vy||0),p.speed||0),moving=speed>8;
+  const heading=moving?Math.atan2(m.vy,m.vx):Math.atan2(target.y-e.y,target.x-e.x),rad=Math.hypot(target.x-ar.x,target.y-ar.y),axis=Math.atan2(target.y-ar.y,target.x-ar.x);
+  const tangent=rad>95&&moving&&Math.abs(Math.sin(heading-axis))>.82,side=Math.sin(heading-axis)>=0?1:-1;
+  function projected(t){const d=moving?Math.min(200,speed*(lockAt()+t)):0;if(tangent){const u=axis+side*d/rad;return{x:ar.x+Math.cos(u)*rad,y:ar.y+Math.sin(u)*rad,a:u+side*Math.PI/2};}return{x:target.x+Math.cos(heading)*d,y:target.y+Math.sin(heading)*d,a:heading};}
+  const legal=(x,y,r)=>Math.hypot(x-ar.x,y-ar.y)<=ar.radius-r-3&&!LocationGeometry.blocked(7,x,y,r);
+  function mouth(q,t,beat){
+   if(!legal(q.x,q.y,16))return null;
+   // A narrow tear, not omnidirectional rings: the actual rectangle and
+   // open jaws have the same endpoints; terrain truncates its length.
+   const ux=Math.cos(q.a),uy=Math.sin(q.a),half=beat===0?22:30,w=beat===0?18:16;
+   let left=half,right=half;
+   const l=LocationGeometry.firstBlock(7,q.x,q.y,-ux*left,-uy*left,w),r=LocationGeometry.firstBlock(7,q.x,q.y,ux*right,uy*right,w);
+   if(l)left*=Math.max(0,l.t-.02);if(r)right*=Math.max(0,r.t-.02);
+   while(left>4&&!legal(q.x-ux*left,q.y-uy*left,w))left-=4;
+   while(right>4&&!legal(q.x+ux*right,q.y+uy*right,w))right-=4;
+   if(left+right<18)return null;
+   return {shape:"strip",x:q.x-ux*left,y:q.y-uy*left,a:q.a,len:left+right,w,t,d:.28,riftMouth:beat};
+  }
+  const first=mouth({x:target.x,y:target.y,a:heading},.08,0);if(!first)return null;
+  const zones=[first];for(const [i,t] of (e.phase===3?[.48,.84]:[.48]).entries()){
+   let q=projected(t);if(!moving){const a=heading+(i?-.72:.72);q={x:target.x+Math.cos(a)*(42+i*28),y:target.y+Math.sin(a)*(42+i*28),a};}
+   const z=mouth(q,t,i+1);if(z)zones.push(z);
+  }
+  const safe=safePoint(e,zones,target,ar,lockAt());return safe?{zones,safe,locked:false,lockAt:lockAt(),serial}:null;
+ }
+ function apply(e,q){e.abyssRift=q;e.specialZones=q.zones;e.specialKind="guardianAbyssRift";e.specialName="РАЗЛОМ ТЕНИ · НАВЕДЕНИЕ";e.specialDuration=Math.max(...q.zones.map(z=>z.t+z.d));}
+ function begin(e,serial){if(!distant(e,serial))return false;const q=plan(e,p,serial);if(!q)return false;apply(e,q);return true;}
+ function update(e,nextWarn){const q=e.abyssRift;if(!q||q.locked)return true;const next=plan(e,p,q.serial);if(next)apply(e,next);else{const safe=safePoint(e,q.zones,p,GuardianArena.snapshot(),Math.min(q.lockAt,nextWarn));if(!safe){e.abyssRift=null;e.specialZones=[];e.warn=e.specialActive=e.attackAnim=0;e.attack=.75;return false;}q.safe=safe;}if(!next||nextWarn<=e.abyssRift.lockAt){e.abyssRift.locked=true;e.specialName="РАЗЛОМ ТЕНИ · ПРОХОД";}return true;}
+ return Object.freeze({eligible,distant,sample,warning,begin,update,plan});
+})();
+
 // Earned tactical observations in the existing Bestiary. One bounded record
 // per actual map/phase/variant, nothing granted for merely opening a menu,
 // skipping a phase, killing during wind-up or being protected by invulnerability.
@@ -479,7 +623,7 @@ const GuardianFieldNotes=(()=>{
  const ordinaryKinds=["guardianForest","guardianCave","guardianVillage","guardianSwamp","guardianFortress","guardianCathedral","guardianNecropolis","guardianAbyss"];
  const alternatives=Object.freeze({
   0:["guardianForestSiege"],1:["guardianCaveFall"],2:["guardianVillageRift"],3:["guardianSwampDive","guardianSwampPressure"],4:["guardianFortressGates","guardianFortressShutters"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
-  6:["guardianNecropolisRitual"],7:["guardianAbyssJudgment"]
+  6:["guardianNecropolisRitual","guardianNecropolisMarch"],7:["guardianAbyssJudgment","guardianAbyssRift"]
  });
  const tips=Object.freeze({
   guardianForest:[
@@ -534,15 +678,17 @@ const GuardianFieldNotes=(()=>{
   guardianNecropolisRitual:[
    "", "Два саркофага выпускают временную свиту после предупреждения. Отмеченные точки — места появления, а не обычный круг урона. Сохрани дистанцию и время для реакции.",
    "Свита появляется из отмеченных саркофагов и исчезнет спустя время, если не убить раньше. Не стой у места появления; прочитанное имя из раннего задания может запечатать один."],
+  guardianNecropolisMarch:["","Каменные плиты поднимаются поперёк пути отхода и затем фиксируются. Уходи в чистый проход между ними, учитывая живую свиту.","Третья плита замыкает путь продолжительного отхода. Не беги по прежнему маршруту; смещайся в открытый проход, обходя саркофаги и свиту."],
   guardianAbyss:[
    "Дуги разлома проходят по отмеченным направлениям, затем круги вокруг исходной точки. Выбирай промежуток, а не преследуй босса по дуге.",
    "Дуги длиннее и поздних кругов больше. Дождись последней отметки прежде, чем менять сторону.",
    "Последняя тень расширяет серию. Уходи через чистый участок и береги рывок для поздних кругов."],
+  guardianAbyssRift:["","Разломы тени возникают поперёк пути отхода. После светлой фиксации сместись к свободной отметке.","Третий разлом перекрывает продолжение маршрута; выбирай новый путь после фиксации."],
   guardianAbyssJudgment:[
    "", "Луч недолго наводится, затем фиксируется. Дождись явной фиксации, сместись поперёк луча или используй реальную каменную тень.",
    "После зафиксированного луча приходит второе эхо поперёк первого. Проверяй обе полосы; тень каменной колонны действует лишь там, где действительно перекрывает луч."]
  });
- const names=Object.freeze({guardianForestSiege:"Терновая осада",guardianCaveFall:"Камнепад по маршруту",guardianVillageRift:"Кровавый разлом",guardianSwampDive:"Погружение · всплытие",guardianSwampPressure:"Голод трясины",guardianFortressGates:"Огненные ворота",guardianFortressShutters:"Печные затворы",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianAbyssJudgment:"Приговор · луч / эхо"});
+ const names=Object.freeze({guardianForestSiege:"Терновая осада",guardianCaveFall:"Камнепад по маршруту",guardianVillageRift:"Кровавый разлом",guardianSwampDive:"Погружение · всплытие",guardianSwampPressure:"Голод трясины",guardianFortressGates:"Огненные ворота",guardianFortressShutters:"Печные затворы",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianNecropolisMarch:"Погребальный марш",guardianAbyssJudgment:"Приговор · луч / эхо",guardianAbyssRift:"Разлом тени"});
  const valid=(m,phase,k)=>Number.isInteger(m)&&m>=0&&m<8&&Number.isInteger(phase)&&phase>=1&&phase<=3&&typeof k==="string"&&Object.hasOwn(tips,k)&&!!tips[k][phase-1]&&(ordinaryKinds[m]===k||(alternatives[m]||[]).includes(k));
  const ritual=k=>k==="guardianNecropolisRitual";
  function variant(e){return e.specialKind==="guardianCathedralResonance"&&e.cathedralResonance?.reverse?"guardianCathedralResonanceReverse":e.specialKind;}
@@ -608,7 +754,7 @@ const GuardianFieldNotes=(()=>{
 })();
 
 function beginGuardianWarning(e){
- e.villageRift=null;
+ e.villageRift=null;e.royalMarch=null;
  const q=e.guardianProfile;e.specialKind=q.kind;e.specialName=q.names[e.phase-1];e.specialType=e.phase;
  e.specialOX=e.x;e.specialOY=e.y;e.tx=p.x;e.ty=p.y;e.specialAngle=Math.atan2(p.y-e.y,p.x-e.x);
  e.specialDamage=q.damage*(1+(e.phase-1)*.12);
@@ -624,11 +770,14 @@ function beginGuardianWarning(e){
  if(CaveFinalPressure.distant(e)&&dist(p,e)>=365&&!e.caveFall){e.guardianAttackSerial--;e.specialZones=[];e.attack=.75;return;}
  if(!VillageGuardianPressure.begin(e,serial))return;
  if(e.guardianId==="abyss"&&e.finalGuardian){
+  e.abyssRift=null;
   const judgment=abyssJudgment(e,serial,e.specialDuration);e.abyssJudgment=judgment;
   if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName="ВЗГЛЯД · НАВЕДЕНИЕ";e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
+  else if(AbyssFarRift.distant(e,serial)&&!AbyssFarRift.begin(e,serial)){e.guardianAttackSerial--;e.specialZones=[];e.attack=.75;return;}
  }
  const tombs=necropolisRitual(e);
  if(tombs){e.royalTombs=tombs;e.specialKind="guardianNecropolisRitual";e.specialName="ЦАРСКАЯ СВИТА";e.specialZones=[];}
+ else if(!NecropolisGuardianPressure.begin(e,serial))return;
 
  if(e.guardianId==="cathedral"&&e.finalGuardian){
   const resonance=cathedralResonance(e,serial,e.specialDuration);e.cathedralResonance=resonance;
@@ -643,21 +792,24 @@ function beginGuardianWarning(e){
   else if(!shutters){if(dist(e,p)>=365){e.warn=0;e.specialActive=0;e.specialZones=[];e.attack=.9;return;}e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);}
  }
  e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
- e.warnMax=e.swampPressure?.warning??(e.villageRift?VillageGuardianPressure.warning():e.caveFall?CaveFinalPressure.warning():e.forestSiege?ForestGuardianPressure.warning(e.phase):1.30-(e.phase-1)*.04);e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
+ e.warnMax=e.swampPressure?.warning??(e.royalMarch?NecropolisGuardianPressure.warning():e.abyssRift?AbyssFarRift.warning():e.villageRift?VillageGuardianPressure.warning():e.caveFall?CaveFinalPressure.warning():e.forestSiege?ForestGuardianPressure.warning(e.phase):1.30-(e.phase-1)*.04);e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }
 function updateFinalGuardian(e,dt,n){
  if(e.dead||e.frozen>0)return;
  CaveFinalPressure.sample(e,dt);
  VillageGuardianPressure.observe(e,dt);
+ NecropolisGuardianPressure.observe(e,dt);
+ AbyssFarRift.sample(e,dt);
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
  if(e.guardianId==="fortress"&&phase!==e.phase)e.fortressShutters=null;
- if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.villageRift=null;e.caveFall=null;e.forestSiege=null;e.swampPressure=null;if(e.cathedralResonance?.far)e.cathedralResonance=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.royalMarch=null;e.abyssRift=null;e.villageRift=null;e.caveFall=null;e.forestSiege=null;e.swampPressure=null;if(e.cathedralResonance?.far)e.cathedralResonance=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
  if(e.warn>0&&e.fortressShutters&&!FortressSiege.trackShutters(e,dt,Math.max(0,e.warn-dt)))return;
- if(e.warn>0){if(e.villageRift&&!VillageGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.swampPressure&&!SwampPatriarch.updatePressure(e,Math.max(0,e.warn-dt)))return;if(!CathedralFarResonance.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
+ if(e.warn>0){if(e.royalMarch&&!NecropolisGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssRift&&!AbyssFarRift.update(e,Math.max(0,e.warn-dt)))return;if(e.villageRift&&!VillageGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.swampPressure&&!SwampPatriarch.updatePressure(e,Math.max(0,e.warn-dt)))return;if(!CathedralFarResonance.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0){if(e.royalTombs)releaseRoyalRetainers(e);GuardianFieldNotes.complete(e);}return;}
  e.attack-=dt;if(e.attack<=0&&n>=365&&map===4&&e.guardianId==="fortress"&&e.phase>=2&&GuardianArena.snapshot().active){beginGuardianWarning(e);return;}
- if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)||VillageGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)||CathedralFarResonance.outerThreat(e)||typeof SwampPatriarch!=="undefined"&&SwampPatriarch.pressureEligible(e,n)))beginGuardianWarning(e);
+ if(e.attack<=0&&n>=365&&AbyssFarRift.eligible(e)&&e.guardianAttackSerial%2===1)e.guardianAttackSerial++;
+ if(e.attack<=0&&(n<365||NecropolisGuardianPressure.outerThreat(e)||AbyssFarRift.distant(e,e.guardianAttackSerial)||ForestGuardianPressure.outerThreat(e)||VillageGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)||CathedralFarResonance.outerThreat(e)||typeof SwampPatriarch!=="undefined"&&SwampPatriarch.pressureEligible(e,n)))beginGuardianWarning(e);
 }
 BossTypes.register("finalGuardian",updateFinalGuardian);
 function updateGuardianClock(){if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return;if(GuardianRules.due(time,guardianRun.spawned)&&!morbiusFight)spawnFinalGuardian();}
