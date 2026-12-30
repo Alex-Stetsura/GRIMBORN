@@ -4,7 +4,8 @@ const DeathReview=(()=>{
  const WINDOW=10,SAMPLE_DT=.125,MAX_SAMPLES=88,MAX_EVENTS=160,MAX_NEAR=6;
  let active=false,events=[],samples=[],lastSample=-Infinity,droppedAt=-Infinity,report=null;
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
- const kinds={contact:"Контакт",ranged:"Снаряд",pursuit:"Рывок преследования","boss-special":"Спецприём","troll-slam":"Удар о землю",acid:"Кислотный след","blood-rain":"Кровавый дождь","cave-rock":"Каменный снаряд","cave-beam":"Кристальный луч","cave-dive":"Пикирование","cave-hunt":"Рывок охотника","cave-spore":"Облако спор","cave-collapse":"Обвал кристалла",forestLog:"Катящееся бревно","elite-rupture":"Кровавый разлом","elite-mark":"Метка охотника","night-venom":"Ядовитая зона","night-ember":"Огненная зона","night-scarab":"Рой скарабеев","encounter-strike":"Удар элиты события"};
+ const kinds={contact:"Контакт",ranged:"Снаряд",pursuit:"Рывок преследования","boss-special":"Спецприём","troll-slam":"Удар о землю",acid:"Кислотный след","blood-rain":"Кровавый дождь","cave-rock":"Каменный снаряд","cave-beam":"Кристальный луч","cave-dive":"Пикирование","cave-hunt":"Рывок охотника","cave-spore":"Облако спор","cave-collapse":"Обвал кристалла",forestLog:"Катящееся бревно","elite-rupture":"Кровавый разлом","elite-mark":"Метка охотника","night-venom":"Ядовитая зона","night-ember":"Огненная зона","night-scarab":"Рой скарабеев","encounter-strike":"Удар элиты события","reed-emerge":"Атака из трясины","fortress-chain":"Железная цепь","organ-pulse":"Волна органа","sand-rewind":"Удар после отмотки","abyss-cross-step":"Двойной перехват","abyss-seeker":"Преследующий осколок","village-bone-roll":"Катящиеся кости"};
+ const newWarnings=new Set(["reed-emerge","fortress-chain","organ-pulse","sand-rewind","abyss-cross-step","village-bone-roll"]);
  const defenseNames={dawnWard:"Страж рассвета",silentBell:"Колокол Безмолвия",dodge:"Уклонение",reflect:"Отражение",boneShield:"Костяной заслон",caveShelter:"Опора штольни"};
  const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const finite=(v,f=0)=>Number.isFinite(v)?v:f, n=v=>Math.max(0,finite(v));
@@ -21,15 +22,16 @@ const DeathReview=(()=>{
  function sourceInfo(source,forcedKind){
   const s=source||{}, type=Number.isInteger(s.sourceType)?s.sourceType:Number.isInteger(s.type)?s.type:-1;
   const big=!!(s.sourceBig??s.big),kind=forcedKind||s.kind||s.attackKind||(type>=0?"contact":"unknown");
-  const kindLabel=kinds[kind]||(kind.startsWith("night-")?"Особая атака":kind==="unknown"?"Неизвестный приём":"Атака");
+  const kindLabel=kind==="ranged"&&type===49?"Отражённый витражом снаряд":kinds[kind]||(kind.startsWith("night-")?"Особая атака":kind==="unknown"?"Неизвестный приём":"Атака");
   let title=s.sourceTitle||s.bossTitle||s.sourceBoss?.bossTitle||"";
   if(!title&&big)title=(typeof MapRecurringProfiles!=="undefined"&&MapRecurringProfiles[type]?.title)||RecurringBossProfiles[type]?.title||"Босс";
   if(!title)title=kind==="blood-rain"?"Кровавый дождь":type>=0?(mobNames[type]||(typeof MapEnemyNames!=="undefined"&&MapEnemyNames[type])||"Враг "+type):"Источник неизвестен";
   const special=kind==="boss-special"?(s.attackTitle||s.specialName||s.sourceBoss?.specialName||""):s.attackTitle||"";
-  const warned=!!s.reviewWarned||kind==="boss-special"&&!!(s.sourceBoss?.warnMax||s.sourceBoss?.mWarnMax)||["pursuit","troll-slam","cave-beam","cave-dive","cave-hunt","cave-collapse","elite-rupture","elite-mark","blood-rain","encounter-strike"].includes(kind)||(kind.startsWith("night-")&&!["night-venom","night-ember","night-scarab"].includes(kind));
+  const warned=!!s.reviewWarned||newWarnings.has(kind)||kind==="boss-special"&&!!(s.sourceBoss?.warnMax||s.sourceBoss?.mWarnMax)||["pursuit","troll-slam","cave-beam","cave-dive","cave-hunt","cave-collapse","elite-rupture","elite-mark","blood-rain","encounter-strike"].includes(kind)||(kind.startsWith("night-")&&!["night-venom","night-ember","night-scarab"].includes(kind));
   let tip="Источник или приём не определён достаточно точно. Причину уклонения установить нельзя.",mode="unknown";
   if(kind==="contact"){tip="Контактный урон: держи дистанцию до врага. Запись не доказывает, что в эту секунду был доступен безопасный путь.";mode="contact";}
   else if(warned){tip="Эта атака имеет предупреждение. Следи за выделенной зоной или линией и уходи до её активации. Запись не доказывает, что уклонение было возможно в любой позиции.";mode="warning";}
+  else if(kind==="abyss-seeker"){tip="Преследующий осколок имеет ограниченный поворот. Сменить курс или укрыться за препятствием может помочь; запись не гарантирует, что выход был свободным.";mode="projectile";}
   else if(kind==="ranged"||kind==="cave-rock"){tip="Летящий снаряд: следи за направлением и смещайся поперёк траектории. Не обещает безопасного выхода, если враги перекрыли путь.";mode="projectile";}
   else if(["acid","cave-spore","night-venom","night-ember","night-scarab"].includes(kind)){tip="Опасная область: старайся выходить из неё до следующего тика урона.";mode="zone";}
   const icon=big?"♜":mode==="contact"?"⚔":mode==="projectile"?"➶":mode==="warning"?"!":mode==="zone"?"◇":"?";

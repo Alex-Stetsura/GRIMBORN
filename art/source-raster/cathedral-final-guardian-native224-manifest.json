@@ -1,0 +1,2792 @@
+{
+  "acceptedUnique": 96,
+  "nativeFrameSize": 224,
+  "atlasWidth": 1792,
+  "atlasHeight": 2688,
+  "frames": [
+    {
+      "slot": 0,
+      "phase": 1,
+      "direction": 0,
+      "pose": 0,
+      "source": "approved individual front master",
+      "sourceRect": [
+        75,
+        27,
+        254,
+        268
+      ],
+      "sourceAspectRatioVsLegacy": 0.956,
+      "oldBounds": [
+        21,
+        8,
+        97,
+        105
+      ],
+      "newBounds": [
+        42,
+        16,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.967,
+      "sha256": "e0669853d002118643091cac0d8496e2c9e91212388ebd6809fa28fcfa44c97c"
+    },
+    {
+      "slot": 1,
+      "phase": 1,
+      "direction": 0,
+      "pose": 1,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        378,
+        27,
+        569,
+        268
+      ],
+      "sourceAspectRatioVsLegacy": 0.999,
+      "oldBounds": [
+        18,
+        8,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        16,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9536,
+      "sha256": "f9ca2f0ec327db4684d4071904dd931c4b599bc829f6b7ff93a804aaed6a9f6d"
+    },
+    {
+      "slot": 2,
+      "phase": 1,
+      "direction": 0,
+      "pose": 2,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        702,
+        27,
+        869,
+        268
+      ],
+      "sourceAspectRatioVsLegacy": 0.926,
+      "oldBounds": [
+        20,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        40,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.951,
+      "sha256": "015710bc1197789e3d211e0594994b1e91653fd228a83c07f625931bf9660cd9"
+    },
+    {
+      "slot": 3,
+      "phase": 1,
+      "direction": 0,
+      "pose": 3,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        1007,
+        27,
+        1188,
+        268
+      ],
+      "sourceAspectRatioVsLegacy": 1.008,
+      "oldBounds": [
+        20,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        40,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9494,
+      "sha256": "94f6e0b062fb392e49d1287fb297f6fa7ac5c7bace4cae7c74cc8adf2a67ae5f"
+    },
+    {
+      "slot": 4,
+      "phase": 1,
+      "direction": 0,
+      "pose": 4,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        62,
+        339,
+        248,
+        579
+      ],
+      "sourceAspectRatioVsLegacy": 1.008,
+      "oldBounds": [
+        18,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        36,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.948,
+      "sha256": "7b7d521195b53b30370c8c6bb084238c37ea868b8cd3ae87c4e3fcd041a45bec"
+    },
+    {
+      "slot": 5,
+      "phase": 1,
+      "direction": 0,
+      "pose": 5,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        386,
+        339,
+        566,
+        579
+      ],
+      "sourceAspectRatioVsLegacy": 0.947,
+      "oldBounds": [
+        19,
+        8,
+        97,
+        105
+      ],
+      "newBounds": [
+        38,
+        16,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9528,
+      "sha256": "7ebaa4b4d1ee45f27a479c9e0dc7e2d2eecfa4b2caee47b3c4e3c1db873d012e"
+    },
+    {
+      "slot": 6,
+      "phase": 1,
+      "direction": 0,
+      "pose": 6,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        698,
+        339,
+        871,
+        579
+      ],
+      "sourceAspectRatioVsLegacy": 0.938,
+      "oldBounds": [
+        19,
+        8,
+        94,
+        105
+      ],
+      "newBounds": [
+        38,
+        16,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9537,
+      "sha256": "47ae2b7e0fd3412ab49904b641b33b51f4ecd58220c8f6a3051126bed623e1b1"
+    },
+    {
+      "slot": 7,
+      "phase": 1,
+      "direction": 0,
+      "pose": 7,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        992,
+        339,
+        1203,
+        579
+      ],
+      "sourceAspectRatioVsLegacy": 0.92,
+      "oldBounds": [
+        13,
+        11,
+        104,
+        105
+      ],
+      "newBounds": [
+        26,
+        22,
+        208,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9527,
+      "sha256": "eb9193f86825cdd429966e878c639cce5018acc36467c17b67cbb431fc94ea28"
+    },
+    {
+      "slot": 8,
+      "phase": 1,
+      "direction": 1,
+      "pose": 0,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        68,
+        646,
+        255,
+        889
+      ],
+      "sourceAspectRatioVsLegacy": 0.939,
+      "oldBounds": [
+        18,
+        7,
+        98,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9345,
+      "sha256": "147d83c198c9624c25253aaa62709120ab42ef1e070ed005a8324691de24fa65"
+    },
+    {
+      "slot": 9,
+      "phase": 1,
+      "direction": 1,
+      "pose": 1,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        378,
+        646,
+        567,
+        889
+      ],
+      "sourceAspectRatioVsLegacy": 0.955,
+      "oldBounds": [
+        16,
+        8,
+        95,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.924,
+      "sha256": "ee675ff8e552225defb20f060c6f48681ed3c8e923ad606ee0374714c8d5f667"
+    },
+    {
+      "slot": 10,
+      "phase": 1,
+      "direction": 1,
+      "pose": 2,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        691,
+        646,
+        881,
+        889
+      ],
+      "sourceAspectRatioVsLegacy": 0.999,
+      "oldBounds": [
+        18,
+        7,
+        95,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9268,
+      "sha256": "ad9d5f768fb6b7f257bf7fd72ad3dba1c61bb1249e882ce89d2fcf078de4c588"
+    },
+    {
+      "slot": 11,
+      "phase": 1,
+      "direction": 1,
+      "pose": 3,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        1007,
+        646,
+        1190,
+        889
+      ],
+      "sourceAspectRatioVsLegacy": 0.975,
+      "oldBounds": [
+        17,
+        7,
+        94,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9313,
+      "sha256": "dbdf5a1bae06b1e1a97172507f567010ed7b15b862a55606ee4124f2e55bf0df"
+    },
+    {
+      "slot": 12,
+      "phase": 1,
+      "direction": 1,
+      "pose": 4,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        59,
+        959,
+        250,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.991,
+      "oldBounds": [
+        16,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9338,
+      "sha256": "b0440a7896b6eba48810949984780258a42619c8e5481e358ad918477e4a1ca3"
+    },
+    {
+      "slot": 13,
+      "phase": 1,
+      "direction": 1,
+      "pose": 5,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        371,
+        959,
+        561,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.994,
+      "oldBounds": [
+        17,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        34,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9236,
+      "sha256": "8c19d8611bdb84ad3a8c9787f1d5d0eb7fdcf8e0ad19ca51f0e52c58fe711487"
+    },
+    {
+      "slot": 14,
+      "phase": 1,
+      "direction": 1,
+      "pose": 6,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        680,
+        959,
+        872,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.985,
+      "oldBounds": [
+        16,
+        7,
+        93,
+        105
+      ],
+      "newBounds": [
+        32,
+        14,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9509,
+      "sha256": "5848a644a9f8c948b1d8495f7fe957273dc317a50a4a884275d9f2306b5f8c2e"
+    },
+    {
+      "slot": 15,
+      "phase": 1,
+      "direction": 1,
+      "pose": 7,
+      "source": "exec-835ef96a-4ca3-41ed-beba-e45400169a06.png",
+      "sourceRect": [
+        999,
+        959,
+        1205,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.969,
+      "oldBounds": [
+        22,
+        7,
+        107,
+        105
+      ],
+      "newBounds": [
+        44,
+        14,
+        214,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9374,
+      "sha256": "61b83cacd748b57c0498f5d4e6e47389ea27983c6ca6011d70e65178d697222b"
+    },
+    {
+      "slot": 16,
+      "phase": 1,
+      "direction": 2,
+      "pose": 0,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        59,
+        15,
+        249,
+        272
+      ],
+      "sourceAspectRatioVsLegacy": 0.947,
+      "oldBounds": [
+        16,
+        8,
+        92,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        184,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9512,
+      "sha256": "6989382e7494d45b412f8ea29ad8874156864990a2aa413022801e4de9c23725"
+    },
+    {
+      "slot": 17,
+      "phase": 1,
+      "direction": 2,
+      "pose": 1,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        369,
+        15,
+        565,
+        272
+      ],
+      "sourceAspectRatioVsLegacy": 0.977,
+      "oldBounds": [
+        16,
+        8,
+        92,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        184,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9512,
+      "sha256": "4e4a620348b1b4b382e80d333b08e271944aa1c0a48b14f2695a44bf945372d2"
+    },
+    {
+      "slot": 18,
+      "phase": 1,
+      "direction": 2,
+      "pose": 2,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        682,
+        15,
+        883,
+        272
+      ],
+      "sourceAspectRatioVsLegacy": 0.994,
+      "oldBounds": [
+        18,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9466,
+      "sha256": "68f0aa8bfa300c0c1ef7531ec33c8b17a67bd109fba5722e5af64322540b62db"
+    },
+    {
+      "slot": 19,
+      "phase": 1,
+      "direction": 2,
+      "pose": 3,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        989,
+        15,
+        1186,
+        272
+      ],
+      "sourceAspectRatioVsLegacy": 0.953,
+      "oldBounds": [
+        16,
+        8,
+        94,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9466,
+      "sha256": "75d97ff17517cf74ad0abad0382037f391e2b701604156841472a234b10df2f7"
+    },
+    {
+      "slot": 20,
+      "phase": 1,
+      "direction": 2,
+      "pose": 4,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        60,
+        321,
+        257,
+        576
+      ],
+      "sourceAspectRatioVsLegacy": 0.996,
+      "oldBounds": [
+        17,
+        7,
+        94,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9475,
+      "sha256": "a0bb7420d58d63ed45695774c4587eaa88027e8d2f652a62969a41f1e383babc"
+    },
+    {
+      "slot": 21,
+      "phase": 1,
+      "direction": 2,
+      "pose": 5,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        366,
+        321,
+        566,
+        576
+      ],
+      "sourceAspectRatioVsLegacy": 0.985,
+      "oldBounds": [
+        16,
+        7,
+        95,
+        105
+      ],
+      "newBounds": [
+        32,
+        14,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9492,
+      "sha256": "fd08b76eda0cd80d72215d29c35c7e7249ed9c777da747f93d2e044d37ef0472"
+    },
+    {
+      "slot": 22,
+      "phase": 1,
+      "direction": 2,
+      "pose": 6,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        677,
+        321,
+        888,
+        576
+      ],
+      "sourceAspectRatioVsLegacy": 0.992,
+      "oldBounds": [
+        19,
+        8,
+        100,
+        105
+      ],
+      "newBounds": [
+        38,
+        16,
+        200,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9466,
+      "sha256": "31a9c941e2c4900792c0917297ddfbc163a57a289693c55612ea144961cce026"
+    },
+    {
+      "slot": 23,
+      "phase": 1,
+      "direction": 2,
+      "pose": 7,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        988,
+        321,
+        1212,
+        576
+      ],
+      "sourceAspectRatioVsLegacy": 0.997,
+      "oldBounds": [
+        12,
+        7,
+        99,
+        105
+      ],
+      "newBounds": [
+        24,
+        14,
+        198,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9443,
+      "sha256": "3ab7e90cf09c9f5ab8ef707fe1e11e3f09fc1f2080dc98107a0bb5e7c4553f05"
+    },
+    {
+      "slot": 24,
+      "phase": 1,
+      "direction": 3,
+      "pose": 0,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        59,
+        612,
+        244,
+        865
+      ],
+      "sourceAspectRatioVsLegacy": 0.928,
+      "oldBounds": [
+        16,
+        6,
+        94,
+        105
+      ],
+      "newBounds": [
+        32,
+        12,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9377,
+      "sha256": "8e98eefe3a6281811ef24696930b1d3efc52bcc22f44bf6d21a5d685204c1e58"
+    },
+    {
+      "slot": 25,
+      "phase": 1,
+      "direction": 3,
+      "pose": 1,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        373,
+        612,
+        566,
+        865
+      ],
+      "sourceAspectRatioVsLegacy": 0.937,
+      "oldBounds": [
+        18,
+        8,
+        97,
+        105
+      ],
+      "newBounds": [
+        36,
+        16,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.932,
+      "sha256": "ffdf292c5f832290522b3df4bff6de4ae652e4a15b790fe77a02e751c4d2614a"
+    },
+    {
+      "slot": 26,
+      "phase": 1,
+      "direction": 3,
+      "pose": 2,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        680,
+        612,
+        870,
+        865
+      ],
+      "sourceAspectRatioVsLegacy": 0.969,
+      "oldBounds": [
+        16,
+        6,
+        93,
+        105
+      ],
+      "newBounds": [
+        32,
+        12,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.941,
+      "sha256": "f7ab83668f928687dc08ee74bbce80de8c17b400f9a705f1892f0e1941372c4e"
+    },
+    {
+      "slot": 27,
+      "phase": 1,
+      "direction": 3,
+      "pose": 3,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        993,
+        612,
+        1194,
+        865
+      ],
+      "sourceAspectRatioVsLegacy": 1.032,
+      "oldBounds": [
+        18,
+        5,
+        95,
+        105
+      ],
+      "newBounds": [
+        36,
+        10,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9424,
+      "sha256": "ec100eac51b339e36c78168658992ceb6ba95ab3dc79a6d0e94770f72b7d7cff"
+    },
+    {
+      "slot": 28,
+      "phase": 1,
+      "direction": 3,
+      "pose": 4,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        63,
+        911,
+        248,
+        1166
+      ],
+      "sourceAspectRatioVsLegacy": 0.941,
+      "oldBounds": [
+        17,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        34,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.938,
+      "sha256": "edd88a196b3636068f8da1b0cc895c13a1375e18b150675b5a727371885c150b"
+    },
+    {
+      "slot": 29,
+      "phase": 1,
+      "direction": 3,
+      "pose": 5,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        374,
+        911,
+        558,
+        1166
+      ],
+      "sourceAspectRatioVsLegacy": 0.981,
+      "oldBounds": [
+        17,
+        5,
+        92,
+        105
+      ],
+      "newBounds": [
+        34,
+        10,
+        184,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9386,
+      "sha256": "255a969086a9c1d5b52e8a9ab1f7eae4381633b426f026cc52d4a96fa57ed700"
+    },
+    {
+      "slot": 30,
+      "phase": 1,
+      "direction": 3,
+      "pose": 6,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        675,
+        911,
+        880,
+        1166
+      ],
+      "sourceAspectRatioVsLegacy": 1.04,
+      "oldBounds": [
+        18,
+        5,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        10,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9507,
+      "sha256": "b3a5289514f0abf65701ae4a2c501f2359588957371e05cbd329b5da6593f5eb"
+    },
+    {
+      "slot": 31,
+      "phase": 1,
+      "direction": 3,
+      "pose": 7,
+      "source": "exec-c2c4e3c0-756d-43b4-bb44-c5bf93c77ee1.png",
+      "sourceRect": [
+        983,
+        911,
+        1192,
+        1166
+      ],
+      "sourceAspectRatioVsLegacy": 0.972,
+      "oldBounds": [
+        7,
+        5,
+        91,
+        105
+      ],
+      "newBounds": [
+        14,
+        10,
+        182,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9412,
+      "sha256": "02b3ea1fb8ae3ec5b365230180d2d9fcae4ee9fc9d6837615e31417fbb29ca80"
+    },
+    {
+      "slot": 32,
+      "phase": 2,
+      "direction": 0,
+      "pose": 0,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        57,
+        15,
+        255,
+        276
+      ],
+      "sourceAspectRatioVsLegacy": 0.966,
+      "oldBounds": [
+        19,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        38,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9595,
+      "sha256": "5cc50767e36219ef2b70ab0e9713b7af66663770b7d5819e8b3bc78f4be775d5"
+    },
+    {
+      "slot": 33,
+      "phase": 2,
+      "direction": 0,
+      "pose": 1,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        362,
+        15,
+        569,
+        276
+      ],
+      "sourceAspectRatioVsLegacy": 0.979,
+      "oldBounds": [
+        17,
+        8,
+        96,
+        105
+      ],
+      "newBounds": [
+        34,
+        16,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9599,
+      "sha256": "d36184f22c9d1b9220b7b8b15637baf3fd922fb988c5d8e111e99eb6358ad722"
+    },
+    {
+      "slot": 34,
+      "phase": 2,
+      "direction": 0,
+      "pose": 2,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        676,
+        15,
+        881,
+        276
+      ],
+      "sourceAspectRatioVsLegacy": 1.018,
+      "oldBounds": [
+        18,
+        7,
+        94,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9596,
+      "sha256": "b5672a38c3f19ab8e1a8024e1e4519f41c8fae32a0022f870deba3cf6b6ae280"
+    },
+    {
+      "slot": 35,
+      "phase": 2,
+      "direction": 0,
+      "pose": 3,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        995,
+        15,
+        1197,
+        276
+      ],
+      "sourceAspectRatioVsLegacy": 1.025,
+      "oldBounds": [
+        19,
+        7,
+        93,
+        105
+      ],
+      "newBounds": [
+        38,
+        14,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9593,
+      "sha256": "3d9aac825ce4bf6d7e71c000819b96b8510ffb67ca8dbbff9ba750b27e40df45"
+    },
+    {
+      "slot": 36,
+      "phase": 2,
+      "direction": 0,
+      "pose": 4,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        49,
+        328,
+        254,
+        590
+      ],
+      "sourceAspectRatioVsLegacy": 1.018,
+      "oldBounds": [
+        17,
+        7,
+        93,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9589,
+      "sha256": "f36df090fbb2e0ad0d163b1f074a002862aad2cb0f0191eda42037046b7ae2d7"
+    },
+    {
+      "slot": 37,
+      "phase": 2,
+      "direction": 0,
+      "pose": 5,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        359,
+        328,
+        568,
+        590
+      ],
+      "sourceAspectRatioVsLegacy": 1.006,
+      "oldBounds": [
+        18,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9597,
+      "sha256": "5275b03d5d7272073592b858c448f9f811e1e7bb7b1f59908814689e7673a59c"
+    },
+    {
+      "slot": 38,
+      "phase": 2,
+      "direction": 0,
+      "pose": 6,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        676,
+        328,
+        880,
+        590
+      ],
+      "sourceAspectRatioVsLegacy": 0.987,
+      "oldBounds": [
+        18,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9598,
+      "sha256": "d6a05545b9aec4822df4cb9d7e1f9a1e68af75cb73e6c5372056072a5f6039bc"
+    },
+    {
+      "slot": 39,
+      "phase": 2,
+      "direction": 0,
+      "pose": 7,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        974,
+        328,
+        1215,
+        590
+      ],
+      "sourceAspectRatioVsLegacy": 0.976,
+      "oldBounds": [
+        13,
+        7,
+        105,
+        105
+      ],
+      "newBounds": [
+        26,
+        14,
+        210,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9571,
+      "sha256": "65636800e13f1fa9dadcb7765119c0ca961c3e48ea2cbe7e87a02244ef9ba43d"
+    },
+    {
+      "slot": 40,
+      "phase": 2,
+      "direction": 1,
+      "pose": 0,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        49,
+        640,
+        246,
+        901
+      ],
+      "sourceAspectRatioVsLegacy": 0.944,
+      "oldBounds": [
+        17,
+        6,
+        97,
+        105
+      ],
+      "newBounds": [
+        34,
+        12,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.952,
+      "sha256": "b08f93dd169a553b166b57321f81c5b207c9450de1e729ea3a88b1ceaeb667b6"
+    },
+    {
+      "slot": 41,
+      "phase": 2,
+      "direction": 1,
+      "pose": 1,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        359,
+        640,
+        561,
+        901
+      ],
+      "sourceAspectRatioVsLegacy": 0.948,
+      "oldBounds": [
+        16,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        32,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9455,
+      "sha256": "1d1aba454c22b01e46666090970b53a8acd8a0ece191b52191ccea3e6a4dced6"
+    },
+    {
+      "slot": 42,
+      "phase": 2,
+      "direction": 1,
+      "pose": 2,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        677,
+        640,
+        876,
+        901
+      ],
+      "sourceAspectRatioVsLegacy": 0.97,
+      "oldBounds": [
+        17,
+        7,
+        95,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9496,
+      "sha256": "a2137e923af9cf6af44ee53f2ba110025e0fe89df37e947eb44cde89de5a5c0c"
+    },
+    {
+      "slot": 43,
+      "phase": 2,
+      "direction": 1,
+      "pose": 3,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        991,
+        640,
+        1190,
+        901
+      ],
+      "sourceAspectRatioVsLegacy": 0.958,
+      "oldBounds": [
+        17,
+        7,
+        95,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9477,
+      "sha256": "8de35a236f8f2d43bd8249ccbb1c1292f127a053e8c17086bdb1e0b6a0c794f9"
+    },
+    {
+      "slot": 44,
+      "phase": 2,
+      "direction": 1,
+      "pose": 4,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        45,
+        953,
+        248,
+        1214
+      ],
+      "sourceAspectRatioVsLegacy": 0.975,
+      "oldBounds": [
+        16,
+        6,
+        95,
+        105
+      ],
+      "newBounds": [
+        32,
+        12,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9476,
+      "sha256": "40934f784d268526be59cf1a8dde8ace0aede5375aed5bbd1fcbb431db70c232"
+    },
+    {
+      "slot": 45,
+      "phase": 2,
+      "direction": 1,
+      "pose": 5,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        353,
+        953,
+        562,
+        1214
+      ],
+      "sourceAspectRatioVsLegacy": 1.033,
+      "oldBounds": [
+        17,
+        7,
+        93,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9478,
+      "sha256": "f6ec79faa7821fcaffa4f0fa1f694345f8f83280cf7b1d5b34dda77bb9a52ee3"
+    },
+    {
+      "slot": 46,
+      "phase": 2,
+      "direction": 1,
+      "pose": 6,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        676,
+        953,
+        876,
+        1214
+      ],
+      "sourceAspectRatioVsLegacy": 0.963,
+      "oldBounds": [
+        15,
+        7,
+        93,
+        105
+      ],
+      "newBounds": [
+        30,
+        14,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9578,
+      "sha256": "056479b0a209dfbb00c27918f154197bb19137faf7a556c33f0742afb6cbb969"
+    },
+    {
+      "slot": 47,
+      "phase": 2,
+      "direction": 1,
+      "pose": 7,
+      "source": "exec-6b3cee8f-8261-411e-be01-2cf882148a43.png",
+      "sourceRect": [
+        983,
+        953,
+        1215,
+        1214
+      ],
+      "sourceAspectRatioVsLegacy": 1.023,
+      "oldBounds": [
+        21,
+        6,
+        107,
+        105
+      ],
+      "newBounds": [
+        42,
+        12,
+        214,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.939,
+      "sha256": "979dbf164734ed0cf56aaab5cad6e5bbf9f21e978d8f0335685a91f6e619cd19"
+    },
+    {
+      "slot": 48,
+      "phase": 2,
+      "direction": 2,
+      "pose": 0,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        55,
+        19,
+        244,
+        289
+      ],
+      "sourceAspectRatioVsLegacy": 0.871,
+      "oldBounds": [
+        15,
+        8,
+        93,
+        105
+      ],
+      "newBounds": [
+        30,
+        16,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9561,
+      "sha256": "2a75373885e625f235a7206d9a07399fd2c84c536579efc336020e8f5300dd81"
+    },
+    {
+      "slot": 49,
+      "phase": 2,
+      "direction": 2,
+      "pose": 1,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        369,
+        19,
+        558,
+        289
+      ],
+      "sourceAspectRatioVsLegacy": 0.874,
+      "oldBounds": [
+        16,
+        8,
+        94,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9571,
+      "sha256": "d8396a9df6fb075404c46c48a5225734c41e36792db8c5b84c07c6ece881ce75"
+    },
+    {
+      "slot": 50,
+      "phase": 2,
+      "direction": 2,
+      "pose": 2,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        682,
+        19,
+        872,
+        289
+      ],
+      "sourceAspectRatioVsLegacy": 0.884,
+      "oldBounds": [
+        17,
+        7,
+        95,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9565,
+      "sha256": "980886d9dcedb6543cca27ce50a5c7431f6ead4a131eb70a39615e287402d0c2"
+    },
+    {
+      "slot": 51,
+      "phase": 2,
+      "direction": 2,
+      "pose": 3,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        996,
+        19,
+        1185,
+        289
+      ],
+      "sourceAspectRatioVsLegacy": 0.872,
+      "oldBounds": [
+        16,
+        8,
+        95,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9563,
+      "sha256": "26a9d589999ce2de5cf20e5c1852be1f9d9e9132d6440f0f154c6f8331c6897a"
+    },
+    {
+      "slot": 52,
+      "phase": 2,
+      "direction": 2,
+      "pose": 4,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        56,
+        332,
+        246,
+        599
+      ],
+      "sourceAspectRatioVsLegacy": 0.896,
+      "oldBounds": [
+        17,
+        8,
+        95,
+        105
+      ],
+      "newBounds": [
+        34,
+        16,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9548,
+      "sha256": "b27fbd42a2243d26a86ec4c5f97bd61c4c99c2bf75afcc15d70859364476796b"
+    },
+    {
+      "slot": 53,
+      "phase": 2,
+      "direction": 2,
+      "pose": 5,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        369,
+        332,
+        558,
+        599
+      ],
+      "sourceAspectRatioVsLegacy": 0.866,
+      "oldBounds": [
+        16,
+        8,
+        96,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9573,
+      "sha256": "402fe25a9826bb5c91fc757c72056adcb87efb1a0a2b0602e9396822a3c168cc"
+    },
+    {
+      "slot": 54,
+      "phase": 2,
+      "direction": 2,
+      "pose": 6,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        684,
+        332,
+        888,
+        599
+      ],
+      "sourceAspectRatioVsLegacy": 0.904,
+      "oldBounds": [
+        18,
+        8,
+        101,
+        105
+      ],
+      "newBounds": [
+        36,
+        16,
+        202,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9557,
+      "sha256": "0fc1c6363a9bf27a66febb999f17a17c3128671914443cc486a9ae9ba4a17ea4"
+    },
+    {
+      "slot": 55,
+      "phase": 2,
+      "direction": 2,
+      "pose": 7,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        989,
+        332,
+        1210,
+        599
+      ],
+      "sourceAspectRatioVsLegacy": 0.959,
+      "oldBounds": [
+        12,
+        7,
+        97,
+        105
+      ],
+      "newBounds": [
+        24,
+        14,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9511,
+      "sha256": "b9f220ac08dcd6821cc0305b34c19079f904d806dfdbb0a39ef822abb087c925"
+    },
+    {
+      "slot": 56,
+      "phase": 2,
+      "direction": 3,
+      "pose": 0,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        61,
+        645,
+        238,
+        900
+      ],
+      "sourceAspectRatioVsLegacy": 0.88,
+      "oldBounds": [
+        16,
+        5,
+        95,
+        105
+      ],
+      "newBounds": [
+        32,
+        10,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.944,
+      "sha256": "5b098576445c0fa3beebc3af6967ad834bd3d4e10a80f0e43bb1d4f8710be757"
+    },
+    {
+      "slot": 57,
+      "phase": 2,
+      "direction": 3,
+      "pose": 1,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        375,
+        645,
+        556,
+        900
+      ],
+      "sourceAspectRatioVsLegacy": 0.881,
+      "oldBounds": [
+        17,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        34,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9442,
+      "sha256": "7ed28dfded138173d4be2e3a24a4b22be7f1c3cbb3a2fac070790b79bbd671fd"
+    },
+    {
+      "slot": 58,
+      "phase": 2,
+      "direction": 3,
+      "pose": 2,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        691,
+        645,
+        875,
+        900
+      ],
+      "sourceAspectRatioVsLegacy": 0.937,
+      "oldBounds": [
+        16,
+        5,
+        93,
+        105
+      ],
+      "newBounds": [
+        32,
+        10,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9444,
+      "sha256": "c39f0eb356cf7cc26416dfa8b54e120d4d2124383c01bac2f2afe46c219afa61"
+    },
+    {
+      "slot": 59,
+      "phase": 2,
+      "direction": 3,
+      "pose": 3,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        1003,
+        645,
+        1188,
+        900
+      ],
+      "sourceAspectRatioVsLegacy": 0.93,
+      "oldBounds": [
+        18,
+        5,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        10,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9431,
+      "sha256": "d4e63ac8d2588408fe80d041ede8c407503ecb0d3db8b59bcbfb6a53e02339ea"
+    },
+    {
+      "slot": 60,
+      "phase": 2,
+      "direction": 3,
+      "pose": 4,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        61,
+        959,
+        245,
+        1216
+      ],
+      "sourceAspectRatioVsLegacy": 0.913,
+      "oldBounds": [
+        18,
+        7,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        14,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9447,
+      "sha256": "b9a76c0460bb4ada8b97c5c1d6b22dc77637877a9b6add279c95a7fff11088f2"
+    },
+    {
+      "slot": 61,
+      "phase": 2,
+      "direction": 3,
+      "pose": 5,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        376,
+        959,
+        543,
+        1216
+      ],
+      "sourceAspectRatioVsLegacy": 0.842,
+      "oldBounds": [
+        16,
+        6,
+        93,
+        105
+      ],
+      "newBounds": [
+        32,
+        12,
+        186,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9455,
+      "sha256": "94f8ba802732ea4d221fcc98ca3fc73c3574b05f051468dca63a67722b5ec4ce"
+    },
+    {
+      "slot": 62,
+      "phase": 2,
+      "direction": 3,
+      "pose": 6,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        673,
+        959,
+        868,
+        1216
+      ],
+      "sourceAspectRatioVsLegacy": 0.964,
+      "oldBounds": [
+        19,
+        5,
+        98,
+        105
+      ],
+      "newBounds": [
+        38,
+        10,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9475,
+      "sha256": "6eb5363dfb826f0cb19c8dff512d5834b4d2e52da0ad31684ffdd270a7f13e76"
+    },
+    {
+      "slot": 63,
+      "phase": 2,
+      "direction": 3,
+      "pose": 7,
+      "source": "exec-eb968b12-56ad-4c3c-842c-b2abbdf6dd75.png",
+      "sourceRect": [
+        980,
+        959,
+        1191,
+        1216
+      ],
+      "sourceAspectRatioVsLegacy": 0.951,
+      "oldBounds": [
+        6,
+        5,
+        92,
+        105
+      ],
+      "newBounds": [
+        12,
+        10,
+        184,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9408,
+      "sha256": "f9fd13862010a9fcb0b9926c7ec200ae6b7d21d9653900447d17c56c45c768de"
+    },
+    {
+      "slot": 64,
+      "phase": 3,
+      "direction": 0,
+      "pose": 0,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        70,
+        4,
+        252,
+        269
+      ],
+      "sourceAspectRatioVsLegacy": 0.865,
+      "oldBounds": [
+        21,
+        8,
+        98,
+        105
+      ],
+      "newBounds": [
+        42,
+        16,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9441,
+      "sha256": "caebc234a01ea73b19c03023bc8cf93912c6f83721abea1a313a819352d15485"
+    },
+    {
+      "slot": 65,
+      "phase": 3,
+      "direction": 0,
+      "pose": 1,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        370,
+        4,
+        565,
+        269
+      ],
+      "sourceAspectRatioVsLegacy": 0.888,
+      "oldBounds": [
+        18,
+        9,
+        98,
+        105
+      ],
+      "newBounds": [
+        36,
+        18,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9426,
+      "sha256": "cd8c570bc066875c47e5a42049b73829f64fa43b59227fee56f41ca17efb6f7e"
+    },
+    {
+      "slot": 66,
+      "phase": 3,
+      "direction": 0,
+      "pose": 2,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        679,
+        4,
+        879,
+        269
+      ],
+      "sourceAspectRatioVsLegacy": 0.922,
+      "oldBounds": [
+        17,
+        9,
+        96,
+        105
+      ],
+      "newBounds": [
+        34,
+        18,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9433,
+      "sha256": "e61c74540103daca551110138945ef4c4bbcf6f0d96433c811297e88e8ae491e"
+    },
+    {
+      "slot": 67,
+      "phase": 3,
+      "direction": 0,
+      "pose": 3,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        988,
+        4,
+        1192,
+        269
+      ],
+      "sourceAspectRatioVsLegacy": 0.928,
+      "oldBounds": [
+        17,
+        9,
+        97,
+        105
+      ],
+      "newBounds": [
+        34,
+        18,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9432,
+      "sha256": "643540f13018823fb34208a031b5d9dee37fb48deda8c4044b867590c59b5bbe"
+    },
+    {
+      "slot": 68,
+      "phase": 3,
+      "direction": 0,
+      "pose": 4,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        58,
+        317,
+        252,
+        581
+      ],
+      "sourceAspectRatioVsLegacy": 0.904,
+      "oldBounds": [
+        18,
+        9,
+        96,
+        105
+      ],
+      "newBounds": [
+        36,
+        18,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9393,
+      "sha256": "3b36788cec06e8ee803184fa55c2aa12f82a5e9ba25f75093ef7259fd5a362f7"
+    },
+    {
+      "slot": 69,
+      "phase": 3,
+      "direction": 0,
+      "pose": 5,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        367,
+        317,
+        565,
+        581
+      ],
+      "sourceAspectRatioVsLegacy": 0.914,
+      "oldBounds": [
+        17,
+        8,
+        97,
+        105
+      ],
+      "newBounds": [
+        34,
+        16,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9426,
+      "sha256": "3502c364d4dbe898a680c566f0ad398c6da68a572cbf392976edb9bf25a5b096"
+    },
+    {
+      "slot": 70,
+      "phase": 3,
+      "direction": 0,
+      "pose": 6,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        671,
+        317,
+        877,
+        581
+      ],
+      "sourceAspectRatioVsLegacy": 0.971,
+      "oldBounds": [
+        14,
+        8,
+        92,
+        105
+      ],
+      "newBounds": [
+        28,
+        16,
+        184,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9415,
+      "sha256": "d0322b643eccbd4b7c573b87388068bb5b09a404eda1279d66e2fcd0f2d9c95d"
+    },
+    {
+      "slot": 71,
+      "phase": 3,
+      "direction": 0,
+      "pose": 7,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        970,
+        317,
+        1216,
+        581
+      ],
+      "sourceAspectRatioVsLegacy": 0.998,
+      "oldBounds": [
+        14,
+        9,
+        104,
+        105
+      ],
+      "newBounds": [
+        28,
+        18,
+        208,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9373,
+      "sha256": "71e4e860d33d94baf999b615b6db346b90630a1f30c761a8baea64bb4a4997a6"
+    },
+    {
+      "slot": 72,
+      "phase": 3,
+      "direction": 1,
+      "pose": 0,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        61,
+        628,
+        245,
+        893
+      ],
+      "sourceAspectRatioVsLegacy": 0.833,
+      "oldBounds": [
+        22,
+        9,
+        102,
+        105
+      ],
+      "newBounds": [
+        44,
+        18,
+        204,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.936,
+      "sha256": "0e9f4ad466fce3b94ee5f0707ca0f63bceef259f1282cbd7190c44ab2b166b29"
+    },
+    {
+      "slot": 73,
+      "phase": 3,
+      "direction": 1,
+      "pose": 1,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        354,
+        628,
+        560,
+        893
+      ],
+      "sourceAspectRatioVsLegacy": 0.878,
+      "oldBounds": [
+        15,
+        9,
+        100,
+        105
+      ],
+      "newBounds": [
+        30,
+        18,
+        200,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9367,
+      "sha256": "6cda58f162eb9af3addcf485f02bcb1ffaeef9fe08f159249798709b4727d5a3"
+    },
+    {
+      "slot": 74,
+      "phase": 3,
+      "direction": 1,
+      "pose": 2,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        668,
+        628,
+        873,
+        893
+      ],
+      "sourceAspectRatioVsLegacy": 0.895,
+      "oldBounds": [
+        16,
+        9,
+        99,
+        105
+      ],
+      "newBounds": [
+        32,
+        18,
+        198,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9366,
+      "sha256": "a65fe24b352e311c35ecc8e24c9d5a9a5141b8583b4457baacec1ac00b547956"
+    },
+    {
+      "slot": 75,
+      "phase": 3,
+      "direction": 1,
+      "pose": 3,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        983,
+        628,
+        1187,
+        893
+      ],
+      "sourceAspectRatioVsLegacy": 0.89,
+      "oldBounds": [
+        16,
+        9,
+        99,
+        105
+      ],
+      "newBounds": [
+        32,
+        18,
+        198,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9357,
+      "sha256": "f6c904a35121d489e4184d6013890ccec5c4f3cb1991517fa2c9730d110edab2"
+    },
+    {
+      "slot": 76,
+      "phase": 3,
+      "direction": 1,
+      "pose": 4,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        42,
+        942,
+        246,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.89,
+      "oldBounds": [
+        15,
+        9,
+        98,
+        105
+      ],
+      "newBounds": [
+        30,
+        18,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9374,
+      "sha256": "e0195c06b5dc364dc868180282cbf6d3aef629856efa17de03bd32024aa1260b"
+    },
+    {
+      "slot": 77,
+      "phase": 3,
+      "direction": 1,
+      "pose": 5,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        352,
+        942,
+        560,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.921,
+      "oldBounds": [
+        15,
+        8,
+        98,
+        105
+      ],
+      "newBounds": [
+        30,
+        16,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9346,
+      "sha256": "eed2d8de75aaadd9d57a0d858019bf81182b2a78bf91671c2284c14c3f242f36"
+    },
+    {
+      "slot": 78,
+      "phase": 3,
+      "direction": 1,
+      "pose": 6,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        664,
+        942,
+        878,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.917,
+      "oldBounds": [
+        12,
+        10,
+        96,
+        105
+      ],
+      "newBounds": [
+        24,
+        20,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9441,
+      "sha256": "62612fe11df735cdc572114b89371e3cecdae9b90e70141263e9a33d53f5b5fe"
+    },
+    {
+      "slot": 79,
+      "phase": 3,
+      "direction": 1,
+      "pose": 7,
+      "source": "exec-2e6eeb48-690c-4c5d-8976-4f9f9a474e8c.png",
+      "sourceRect": [
+        974,
+        942,
+        1205,
+        1206
+      ],
+      "sourceAspectRatioVsLegacy": 0.943,
+      "oldBounds": [
+        17,
+        8,
+        107,
+        105
+      ],
+      "newBounds": [
+        34,
+        16,
+        214,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9352,
+      "sha256": "ea586aa90aac6b97194bfc5f05c93b76653dbad911e828b91e5b60b030e24283"
+    },
+    {
+      "slot": 80,
+      "phase": 3,
+      "direction": 2,
+      "pose": 0,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        63,
+        12,
+        237,
+        293
+      ],
+      "sourceAspectRatioVsLegacy": 0.765,
+      "oldBounds": [
+        15,
+        8,
+        94,
+        105
+      ],
+      "newBounds": [
+        30,
+        16,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9471,
+      "sha256": "8115306c9de43ad458e33210b92236f5d04d563204a4f6cb2ece8815137bb569"
+    },
+    {
+      "slot": 81,
+      "phase": 3,
+      "direction": 2,
+      "pose": 1,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        377,
+        12,
+        575,
+        293
+      ],
+      "sourceAspectRatioVsLegacy": 0.828,
+      "oldBounds": [
+        16,
+        8,
+        99,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        198,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9465,
+      "sha256": "a3f23eb82a94e854ca516cdc5bf2a9fc0b4d3a639df12ace3d48a4782612250c"
+    },
+    {
+      "slot": 82,
+      "phase": 3,
+      "direction": 2,
+      "pose": 2,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        690,
+        12,
+        900,
+        293
+      ],
+      "sourceAspectRatioVsLegacy": 0.873,
+      "oldBounds": [
+        16,
+        8,
+        99,
+        105
+      ],
+      "newBounds": [
+        32,
+        16,
+        198,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9438,
+      "sha256": "a02ab8a93ee7be6cc653aebfcf5b5a38fa4c3f5ebd5b0e1b2c868d8c7bf927b8"
+    },
+    {
+      "slot": 83,
+      "phase": 3,
+      "direction": 2,
+      "pose": 3,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        1004,
+        12,
+        1205,
+        293
+      ],
+      "sourceAspectRatioVsLegacy": 0.83,
+      "oldBounds": [
+        14,
+        8,
+        98,
+        105
+      ],
+      "newBounds": [
+        28,
+        16,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9441,
+      "sha256": "c066931d107a62f06653136fb5ea75642289981ca1764d980254a013b0da1031"
+    },
+    {
+      "slot": 84,
+      "phase": 3,
+      "direction": 2,
+      "pose": 4,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        63,
+        325,
+        249,
+        607
+      ],
+      "sourceAspectRatioVsLegacy": 0.775,
+      "oldBounds": [
+        15,
+        8,
+        98,
+        105
+      ],
+      "newBounds": [
+        30,
+        16,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9481,
+      "sha256": "ab1f627ee87a83dce186b38aa6006bb5c60ac97d5b475070af19f8355553ebef"
+    },
+    {
+      "slot": 85,
+      "phase": 3,
+      "direction": 2,
+      "pose": 5,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        377,
+        325,
+        551,
+        607
+      ],
+      "sourceAspectRatioVsLegacy": 0.734,
+      "oldBounds": [
+        15,
+        8,
+        97,
+        105
+      ],
+      "newBounds": [
+        30,
+        16,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9484,
+      "sha256": "b14c45d2f292ee1dd1405a35453b7a1b0b73f37a9b046893ccdf7fb10ed2b9b0"
+    },
+    {
+      "slot": 86,
+      "phase": 3,
+      "direction": 2,
+      "pose": 6,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        685,
+        325,
+        889,
+        607
+      ],
+      "sourceAspectRatioVsLegacy": 0.88,
+      "oldBounds": [
+        16,
+        7,
+        97,
+        105
+      ],
+      "newBounds": [
+        32,
+        14,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9442,
+      "sha256": "4e1e4df55bc0f989256cf2e656d161077d0bb2bcb1e581e6d49e3d47e91fb1a9"
+    },
+    {
+      "slot": 87,
+      "phase": 3,
+      "direction": 2,
+      "pose": 7,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        997,
+        325,
+        1222,
+        607
+      ],
+      "sourceAspectRatioVsLegacy": 0.899,
+      "oldBounds": [
+        11,
+        7,
+        98,
+        105
+      ],
+      "newBounds": [
+        22,
+        14,
+        196,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9405,
+      "sha256": "ceae4b7cbaff20b4fffdfa570a0bffab8cee1b2d13db5faac229a59f6dc31fb8"
+    },
+    {
+      "slot": 88,
+      "phase": 3,
+      "direction": 3,
+      "pose": 0,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        69,
+        636,
+        250,
+        908
+      ],
+      "sourceAspectRatioVsLegacy": 0.798,
+      "oldBounds": [
+        13,
+        6,
+        96,
+        105
+      ],
+      "newBounds": [
+        26,
+        12,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9411,
+      "sha256": "3174b7782163704f01cb49c1b15c78e73118a754df0de64463684b7f400aabdb"
+    },
+    {
+      "slot": 89,
+      "phase": 3,
+      "direction": 3,
+      "pose": 1,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        382,
+        636,
+        575,
+        908
+      ],
+      "sourceAspectRatioVsLegacy": 0.858,
+      "oldBounds": [
+        14,
+        7,
+        95,
+        105
+      ],
+      "newBounds": [
+        28,
+        14,
+        190,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9415,
+      "sha256": "9a5e63cacf8a43ba17f0c3f9dbfa2e213c88c63918790b285c5018df27228a51"
+    },
+    {
+      "slot": 90,
+      "phase": 3,
+      "direction": 3,
+      "pose": 2,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        694,
+        636,
+        899,
+        908
+      ],
+      "sourceAspectRatioVsLegacy": 0.903,
+      "oldBounds": [
+        13,
+        6,
+        96,
+        105
+      ],
+      "newBounds": [
+        26,
+        12,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9413,
+      "sha256": "66e4f83c8a07b0c343d8b7dafbd1828eb828d334c3fffc71530d0bb87c1d0ae4"
+    },
+    {
+      "slot": 91,
+      "phase": 3,
+      "direction": 3,
+      "pose": 3,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        1006,
+        636,
+        1215,
+        908
+      ],
+      "sourceAspectRatioVsLegacy": 0.913,
+      "oldBounds": [
+        13,
+        6,
+        96,
+        105
+      ],
+      "newBounds": [
+        26,
+        12,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9402,
+      "sha256": "1feda7cb92ca7a82aaa8c55b621fd1b204f6d290acdfbfab45aa5979a68ad0f4"
+    },
+    {
+      "slot": 92,
+      "phase": 3,
+      "direction": 3,
+      "pose": 4,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        67,
+        951,
+        259,
+        1222
+      ],
+      "sourceAspectRatioVsLegacy": 0.826,
+      "oldBounds": [
+        12,
+        6,
+        97,
+        105
+      ],
+      "newBounds": [
+        24,
+        12,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9426,
+      "sha256": "7e448de11b940d8f92a6c84488bc63aa71873843450440ebf8d566072872a12b"
+    },
+    {
+      "slot": 93,
+      "phase": 3,
+      "direction": 3,
+      "pose": 5,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        380,
+        951,
+        567,
+        1222
+      ],
+      "sourceAspectRatioVsLegacy": 0.833,
+      "oldBounds": [
+        14,
+        6,
+        96,
+        105
+      ],
+      "newBounds": [
+        28,
+        12,
+        192,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9418,
+      "sha256": "333d8fc974cf0a6512e84c3a94d4bfe105a01050f8316f9669f3f165347bc8fd"
+    },
+    {
+      "slot": 94,
+      "phase": 3,
+      "direction": 3,
+      "pose": 6,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        698,
+        951,
+        884,
+        1222
+      ],
+      "sourceAspectRatioVsLegacy": 0.839,
+      "oldBounds": [
+        16,
+        6,
+        97,
+        105
+      ],
+      "newBounds": [
+        32,
+        12,
+        194,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9412,
+      "sha256": "054af1ea9c3b06dae50001d6f81e9eb231c7c1dee79440906c384fca1d37a4f5"
+    },
+    {
+      "slot": 95,
+      "phase": 3,
+      "direction": 3,
+      "pose": 7,
+      "source": "exec-48e14fae-c94d-4e1e-9088-b62e78201b72.png",
+      "sourceRect": [
+        999,
+        951,
+        1213,
+        1222
+      ],
+      "sourceAspectRatioVsLegacy": 0.897,
+      "oldBounds": [
+        6,
+        5,
+        94,
+        105
+      ],
+      "newBounds": [
+        12,
+        10,
+        188,
+        210
+      ],
+      "nativePixels": 224,
+      "opaqueFraction": 0.9438,
+      "sha256": "1e8dfd79fbd552a571a682137444395c7de87ee789d646df036ae5da7089c367"
+    }
+  ]
+}

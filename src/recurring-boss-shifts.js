@@ -101,7 +101,7 @@ const RecurringBossShifts=(()=>{
   const block=LocationGeometry.firstBlock(map,from.x,from.y,to.x-from.x,to.y-from.y,24),f=block?.t??1;
   to.x=from.x+(to.x-from.x)*Math.max(0,f-.0001*(block?1:0));to.y=from.y+(to.y-from.y)*Math.max(0,f-.0001*(block?1:0));
   if(!q.hit&&pointSegment(p.x,p.y,from,to)<=26&&!LocationGeometry.firstBlock(map,from.x,from.y,p.x-from.x,p.y-from.y,0)){
-   q.hit=true;takeDamage(e.guardianProfile.damage,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:from.x,y:from.y,kind:"boss-special",sourceBoss:e});
+   q.hit=true;takeDamage(e.guardianProfile.damage,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:from.x,y:from.y,kind:"boss-special",attackTitle:"Рывок к стене",reviewWarned:true,sourceBoss:e});
   }
   if(!shift)return true; // lethal player hit reset the transformation
   e.x=to.x;e.y=to.y;q.travel+=step*f;e.attackAnim=.16;
@@ -133,7 +133,7 @@ const RecurringBossShifts=(()=>{
   // The actual moving body consumes the spring, not the warned position.
   // A dash can avoid its damage via the native invulnerability rules.
   if(pointSegment(q.point.x,q.point.y,q.previous,now)<=S.radius&&!LocationGeometry.firstBlock(map,q.previous.x,q.previous.y,now.x-q.previous.x,now.y-q.previous.y,12)){
-   const hp=p.hp;takeDamage(e.guardianProfile.damage*.65,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:q.point.x,y:q.point.y,kind:"boss-special",sourceBoss:e});
+   const hp=p.hp;takeDamage(e.guardianProfile.damage*.65,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:q.point.x,y:q.point.y,kind:"boss-special",attackTitle:"Капкан ловчего",reviewWarned:true,sourceBoss:e});
    if(p.hp<hp)p.nightSlowUntil=Math.max(p.nightSlowUntil||0,time+.9);
    if(shift){shift.hit=p.hp<hp;finish("hero-sprung");}return;
   }

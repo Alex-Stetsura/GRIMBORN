@@ -42,3 +42,10 @@ run("start();p.hp=p.max=10000;p.armor=0;p.relic=null;for(let i=0;i<1000;i++){tim
 run("start();p.hp=p.max=10;p.inv=0;p.armor=0;p.relic=null;time=9;enemyShots.push({x:p.x,y:p.y,vx:0,vy:0,life:1,damage:50,sourceType:5,kind:'ranged'});update(.01)");
 assert.equal(run("state"),"over");assert.equal(run("DeathReview.getReport().events[DeathReview.getReport().fatal].kind"),"ranged");
 console.log("PASS exact 10s record, armor/overkill/defense, true lethal after revive, actual projectile death, report, exit/reset/limits");
+// Newly introduced attacks must display their real names and actionable mode.
+for(const [id,kind,label,mode] of [[45,'reed-emerge','Атака из трясины','warning'],[47,'fortress-chain','Железная цепь','warning'],[49,'ranged','Отражённый витражом снаряд','projectile'],[50,'organ-pulse','Волна органа','warning'],[52,'sand-rewind','Удар после отмотки','warning'],[53,'abyss-cross-step','Двойной перехват','warning'],[54,'abyss-seeker','Преследующий осколок','projectile'],[43,'village-bone-roll','Катящиеся кости','warning']]){
+ run(`main();start();p.hp=p.max=10;p.inv=0;p.armor=0;p.relic=null;time=9;takeDamage(50,{sourceType:${id},kind:${JSON.stringify(kind)},x:p.x,y:p.y});if(p.hp<=0)finish(false);`);
+ const ev=JSON.parse(run('JSON.stringify(DeathReview.getReport().events[DeathReview.getReport().fatal])'));assert.equal(ev.kindLabel,label);assert.equal(ev.mode,mode);assert.equal(ev.sourceType,id);assert(ev.title!=='Источник неизвестен');run('showDeathReview()');assert(a.get('panel').innerHTML.includes(label));
+}
+for(const [id,label] of [[8,'Рывок к стене'],[22,'Капкан ловчего']]){run(`main();start();p.hp=p.max=10;p.inv=0;p.armor=0;p.relic=null;time=9;takeDamage(50,{sourceType:${id},sourceBig:true,sourceTitle:'Тестовый босс',kind:'boss-special',attackTitle:${JSON.stringify(label)},reviewWarned:true});if(p.hp<=0)finish(false);`);const ev=JSON.parse(run('JSON.stringify(DeathReview.getReport().events[DeathReview.getReport().fatal])'));assert.equal(ev.attack,label);assert.equal(ev.mode,'warning');}
+console.log('PASS 8 new ordinary attack names, 2 recurring attack names, real fatal event and truthful counterplay modes');

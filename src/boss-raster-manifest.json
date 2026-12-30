@@ -134,12 +134,22 @@
     {
       "name": "ancientCathedralGuardianRaster",
       "frames": 96,
-      "sha256": "14f89bb136d0e181eed1b3dc97f100a91e21697cff10f6bb11ce8d6d5b654775",
+      "sha256": "d9daf20ee689f94c62e761b52f41223194c76949f50ee3635f9f4c5f19cbc8d7",
       "files": [
         {
           "path": "boss-raster/ancientCathedralGuardianRaster-000.js",
-          "sha256": "1cb552786bca3f130802bf5125e795534cf0194be9a9afd05115a8a2c472eff2",
-          "bytes": 1082208
+          "sha256": "2e8b00e236ca837d53abca9ad7d02214a8d12f149f56fa9c60186a677a473f1d",
+          "bytes": 4171364
+        },
+        {
+          "path": "boss-raster/ancientCathedralGuardianRaster-001.js",
+          "sha256": "c4e0029a56336efc8d516c30622a7dd1e879ef9470c8adcd424ec956af549b1d",
+          "bytes": 4159851
+        },
+        {
+          "path": "boss-raster/ancientCathedralGuardianRaster-002.js",
+          "sha256": "0b584617b435393d037a6affb8d461dc7238e45a82a17c411c1db8510b4d56a3",
+          "bytes": 1775463
         }
       ]
     },
