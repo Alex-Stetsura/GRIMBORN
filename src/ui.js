@@ -592,10 +592,12 @@ for(const [id,evo] of Object.entries(weaponSynergies)){
 for(const def of runPassiveDefinitions){
  if(p[def.id]<def.max)options.push([def.name,def.description,()=>p[def.id]++,true,{category:"passive",id:def.id}]);
 }
+const signature=HeroBuilds.signatureOption();if(signature)options.push(signature);
 return challengeRunOptions(options);
 }
 function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
- const pool=challengeRunOptions(opts).filter(o=>o[4]?.category!=="evolution"||canEvolveWeapon(o[4].id)),choices=[];
+ const signature=opts.find(o=>o[4]?.category==="signature"&&HeroBuilds.signatureReady()&&o[4].id===HeroBuilds.active().id);
+ const pool=challengeRunOptions(opts).filter(o=>o[4]?.category!=="signature"&&(o[4]?.category!=="evolution"||canEvolveWeapon(o[4].id))),choices=[];
  const take=(predicate)=>{
   const matching=pool.filter(predicate);if(!matching.length)return false;
   const selected=matching[Math.floor(Math.random()*matching.length)];choices.push(selected);pool.splice(pool.indexOf(selected),1);return true;
@@ -648,6 +650,13 @@ function rollRunUpgradeChoices(opts=getRunUpgradeOptions()){
  if(pathId&&RunWeaponPath.pending(pathId)&&discovery){
   const wanted=pool.find(o=>fresh(o)&&o[4]?.id===pathId);
   if(wanted)choices[choices.indexOf(discovery)]=wanted;
+ }
+ // One optional signature card can replace an ordinary non-protected
+ // discovery/passive slot once every third rank. Existing defense/evolution,
+ // owned weapon and chosen recipe offers are never displaced. No extra RNG.
+ if(signature&&p.lv%3===2){
+  const replace=choices.find(o=>fresh(o)&&!RunWeaponPath.matchesOption(o))||choices.find(o=>passive(o)&&!RunWeaponPath.matchesOption(o)&&!["Живучесть","Закалка","Регенерация","Броня","Страж рассвета","Шаг тени","Лёгкая поступь","Вампиризм"].includes(o[0]));
+  if(replace)choices[choices.indexOf(replace)]=signature;
  }
  // Randomize positions; no slot is a predictable 'correct' choice.
  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
@@ -734,13 +743,13 @@ function rankFlash(i){
  v.animate([{transform:"scale(.6)"},{transform:"scale(1.7)",opacity:0}],{duration:320,easing:"ease-out"}).onfinish=()=>v.remove();
 }
 function rankCard(o,i){
- const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",n=p[id]||0,
+ const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",sig=k==="signature",n=p[id]||0,
  limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:0,
  evo=w&&weaponSynergies[id],pass=evo&&runPassiveDefinitions.find(x=>x.id===evo.passive),
  recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):RunWeaponPath.linkHint(o),
  title=e?evolutionPresentationName(id):weaponPresentationName(id,o[0]),origin=e?weaponPresentationName(id,({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name)):"";
  return `<button class="full upgrade-option ${k} ${e?"upgrade-evolved":""}" style="--delay:${i*45}ms" onclick="selectSkill(${i})">
- ${MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
+ ${sig?MenuIcons.arm(o[4].weapon,false,hero):MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${sig?"ЛИЧНЫЙ ПРИЁМ · ОДИН РАЗ":e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
  ${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ Цель забега</span>':""}
  <b>${origin?`<em>${origin} → </em>`:""}${title}</b>
  ${limit?`<span class="pips" aria-hidden="true">${Array.from({length:limit},(_,j)=>`<i class="${j<n?"lit":j===n?"next":""}"></i>`).join("")}</span>`:""}
@@ -753,6 +762,7 @@ function rankPanel(choices){
  .relics header{font-size:12px;color:#e3d8c3;margin-bottom:12px}
  #panel .relics button.upgrade-option{--hue:167,223,204;overflow:hidden;padding:13px 12px!important;border-radius:6px;border:1px solid rgba(var(--hue),.44)!important;background:radial-gradient(ellipse at left,rgba(var(--hue),.15),transparent 74%),linear-gradient(125deg,#191a25,#110f17)!important;box-shadow:inset 0 0 0 3px #0e0b1066,0 3px 8px #0005;width:100%;margin:8px 0;letter-spacing:0}
  #panel .relics button.weapon{--hue:245,175,113}
+ #panel .relics button.signature{--hue:193,225,172}
  #panel .relics button.passive{--hue:192,164,255}
  #panel .relics button.evolution{--hue:255,213,101;box-shadow:inset 0 0 28px #ff8c1933,0 0 10px #feac2633}
  #panel .relics button:is(:hover,:focus-visible){border-color:rgb(var(--hue))!important}
@@ -926,6 +936,7 @@ content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
 <button class="full" onclick="openGrimoires()">✧ ГРИМУАРЫ · СПРАВОЧНИКИ</button>
 ${GuardianPrimaryFocus.panel()}
+${HeroBuilds.signatureCard()}
 <div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>
 ${RunWeaponPath.note()}
 ${RunWeaponPath.planControl()}
