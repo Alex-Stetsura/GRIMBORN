@@ -53,10 +53,19 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="acidColossusTrack"?"КИСЛОТА":e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(kind==="acidColossusTrack"){
+  const t=e.specialElapsed||0,locked=e.acidTrack?.locked;
+  for(const q of zones){if(impact&&q.fired)continue;
+   const x=X(q.x),y=Y(q.y);c.save();c.globalAlpha=.25;c.fillStyle="#82be48";c.beginPath();c.ellipse(x,y,q.r,q.r*.72,0,0,Math.PI*2);c.fill();
+   c.globalAlpha=locked?.95:.70;c.strokeStyle=locked?"#e0ffab":"#b9ec79";c.lineWidth=2;c.setLineDash(locked?[]:[4,4]);c.stroke();c.setLineDash([]);
+   c.globalAlpha=.7;c.fillStyle="#d6fa9b";c.beginPath();c.ellipse(x,y-8-4*Math.sin(anim*4+q.acidBeat),4,6,0,0,Math.PI*2);c.fill();
+   c.font="bold 9px monospace";c.textAlign="center";c.fillText(String(q.acidBeat+1),x,y+3);c.restore();
+  }return;
+ }
  if(kind==="guardianCaveFall"&&e.caveFall){
   const q=e.caveFall,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
   c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
@@ -1469,6 +1478,7 @@ if(hero===3)glow(W/2,H/2-25,27,"#b64c72",0);
 
 c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);
+if(map===2)VillageCart.drawCarry(sideQuest);
 // The actual safe point is drawn after bodies so the floor cue remains
 // readable when the hero and the surrounding crowd overlap the gap.
 for(const e of enemies){
