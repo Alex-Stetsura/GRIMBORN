@@ -1,9 +1,9 @@
 // Authored late-map species: bounded physical actions with independent timing.
 const LateSpecies=(()=>{
- const R=Object.freeze({ambushLead:60,ambushRadius:25,ambushTravel:.48,carryLife:7,carryMaxDistance:330,gatherLife:.64,gatherCadence:.12,gatherRange:45,gatherMax:5,releaseRange:25,returnProtection:10,chainHalf:48,chainReach:9,chainLife:1.65,guardLife:3.3,guardGap:29,mirrorLife:1.9,mirrorCone:.80,reflectWarn:.52,reflectSpeed:160,reflectRange:140,waveStart:18,waveMax:142,waveSpeed:95,waveWidth:8,waveGap:1.0});
+ const R=Object.freeze({ambushLead:60,ambushRadius:25,ambushTravel:.48,carryLife:7,carryMaxDistance:330,gatherLife:.64,gatherCadence:.12,gatherRange:45,gatherMax:5,releaseRange:25,returnProtection:10,chainHalf:48,chainReach:9,chainLife:1.65,guardLife:3.3,guardGap:29,mirrorLife:1.9,mirrorCone:.80,reflectWarn:.52,reflectSpeed:160,reflectRange:140,waveStart:18,waveMax:142,waveSpeed:95,waveWidth:8,waveGap:1.0,barrierRadius:15,barrierLife:5,barrierHits:2,rewindRecord:1.55,rewindSample:.12,rewindBack:.58,rewindRadius:23});
  const carrying=new Set();
  function valid(e){return !e.dead&&!e.big&&NightRules.defs[e.type]?.late&&NightRules.areaFor(e.type)===map;}
- function cancel(e){e.lateWarn=0;e.lateMark=null;e.lateTarget=null;e.attackAnim=0;e.lateCD=.9;e.lateChain=null;e.lateGuardTarget=null;e.lateGuard=0;e.lateGuardBraced=false;e.lateMirror=0;e.lateMirrorReady=false;e.lateReflect=null;e.lateWave=null;}
+ function cancel(e){e.lateWarn=0;e.lateMark=null;e.lateTarget=null;e.attackAnim=0;e.lateCD=.9;e.lateChain=null;e.lateGuardTarget=null;e.lateGuard=0;e.lateGuardBraced=false;e.lateMirror=0;e.lateMirrorReady=false;e.lateReflect=null;e.lateWave=null;e.lateBarrierMark=null;e.lateRewind=null;} 
  // The original gem objects stay in the shared array. No new resource is
  // created by collecting or dropping; held entries bypass ordinary magnet and
  // old-distance/cap pruning until the carrier resolves.
@@ -69,11 +69,29 @@ const LateSpecies=(()=>{
   if(!q.hit&&n>=from-R.waveWidth&&n<=q.r+R.waveWidth&&angleGap(angle,q.gap)>R.waveGap&&!LocationGeometry.firstBlock(map,q.x,q.y,dx,dy,0)&&p.inv<=0&&p.burst<=0){q.hit=true;takeDamage(e.damage*1.10,{sourceType:50,x:q.x,y:q.y,kind:'organ-pulse'});}
   if(q.r>=R.waveMax)e.lateWave=null;
  }
+ function barrierAim(e){const dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy)||1,s=Math.min(35,n-18),x=e.x+dx/n*s,y=e.y+dy/n*s;
+  if(s<15||LocationGeometry.blocked(map,x,y,R.barrierRadius)||LocationGeometry.firstBlock(map,e.x,e.y,x-e.x,y-e.y,0))return null;return {x,y};}
+ function projectileBarrier(x,y,dx,dy,stop){if(map!==6)return null;let out=null,best=stop;
+  for(const e of enemies){const q=e.lateBarrier;if(e.dead||e.type!==51||!q||q.life<=0)continue;const t=shotCircleT(x,y,dx,dy,q,R.barrierRadius);if(t<best){best=t;out={e,q,t};}}
+  return out;
+ }
+ function hitBarrier(o,b,x,y,dx,dy){if(!o||o.e.dead||o.e.lateBarrier!==o.q)return false;const q=o.q;q.hits--;b.x=x+dx*o.t;b.y=y+dy*o.t;b.life=0;b.pierce=0;particle(b.x,b.y,'#baae8f',4);GameEvents.emit('enemy:bone-screen-hit',{source:o.e,x:b.x,y:b.y,remaining:q.hits});if(q.hits<=0){o.e.lateBarrier=null;particle(q.x,q.y,'#b3a68a',8);}return true;}
+ function rewindLength(q){let n=0;for(let i=1;i<q.points.length;i++)n+=dist(q.points[i],q.points[i-1]);return n;}
+ function rewindStep(e,q,dt){let budget=Math.min(dt,q.back)*q.speed;
+  while(budget>1e-5&&q.index>=0){const target=q.points[q.index],dx=target.x-e.x,dy=target.y-e.y,n=Math.hypot(dx,dy);if(n<.01){q.index--;continue;}const step=Math.min(n,budget),ox=e.x,oy=e.y;LocationGeometry.move(map,e,dx/n*step,dy/n*step,11);budget-=step;if(Math.hypot(e.x-ox,e.y-oy)<step-.01){q.index=-1;break;}if(step>=n-.01)q.index--;}
+  q.back=Math.max(0,q.back-dt);e.nightDash=q.back;
+  if(!q.back||q.index<0){e.nightDash=0;e.lateRewind=null;e.lateCD=NightRules.defs[e.type].cool;e.lateFX=.28;e.attackAnim=.28;e.attackKind='sand-rewind-impact';GameEvents.emit('enemy:attack',e);
+   if(dist(e,q.origin)<6&&dist(e,p)<R.rewindRadius&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0))takeDamage(e.damage*1.12,{sourceType:52,x:e.x,y:e.y,kind:'sand-rewind'});}
+ }
  function moveTo(e,dt,g,f=1){const dx=g.x-e.x,dy=g.y-e.y,n=Math.hypot(dx,dy)||1,t=Math.min(n,e.speed*dt*f);e.x+=dx/n*t;e.y+=dy/n*t;}
  function tick(e,dt){if(!valid(e)){release(e,true);return;}
   for(const z of carrying)if(z.dead||!enemies.includes(z))release(z,true);
   e.lateCD=Math.max(0,(e.lateCD??(1.7+(e.shootCD||0)))-dt);e.lateFX=Math.max(0,(e.lateFX||0)-dt);
-  if(e.frozen>0){if(e.lateWarn>0||e.lateChain?.life>0||e.lateGuard>0||e.lateMirror>0||e.lateWave||e.lateReflect)cancel(e);if(e.lateTravel>0){e.lateTravel=0;e.nightDash=0;e.lateMark=null;}release(e);return;}
+  if(e.type===51&&e.lateBarrier){e.lateBarrier.life=Math.max(0,e.lateBarrier.life-dt);if(!e.lateBarrier.life)e.lateBarrier=null;}
+  if(e.type===52&&e.lateRewind?.stage==='record'){const q=e.lateRewind;q.record=Math.max(0,q.record-dt);q.sample-=dt;if(q.sample<=0){q.points.push({x:e.x,y:e.y});q.sample+=R.rewindSample;}
+   if(!q.record){q.points.push({x:e.x,y:e.y});if(rewindLength(q)<18){e.lateRewind=null;e.lateCD=2;}else{q.stage='warn';q.warn=NightRules.defs[e.type].warn;e.attackAnim=q.warn;e.attackKind='sand-rewind-warn';GameEvents.emit('enemy:attack',e);}}}
+
+  if(e.frozen>0){if(e.lateWarn>0||e.lateChain?.life>0||e.lateGuard>0||e.lateMirror>0||e.lateWave||e.lateReflect||e.lateBarrierMark||e.lateRewind)cancel(e);if(e.lateTravel>0||e.type===52){e.lateTravel=0;e.nightDash=0;e.lateMark=null;}release(e);return;}
   if(e.type===47&&e.lateChain?.life>0){e.lateChain.life=Math.max(0,e.lateChain.life-dt);if(e.lateChain.life>0)chainContact(e);else e.lateChain=null;}
   if(e.type===48&&e.lateGuard>0){e.lateGuard=Math.max(0,e.lateGuard-dt);if(!e.lateGuard||!guardGoal(e,e.lateGuardTarget)){e.lateGuard=0;e.lateGuardTarget=null;e.lateGuardBraced=false;e.lateCD=NightRules.defs[e.type].cool;}}
   if(e.type===49){e.lateMirror=Math.max(0,(e.lateMirror||0)-dt);if(e.lateMirror===0)e.lateMirrorReady=false;if(e.lateReflect){e.lateReflect.left=Math.max(0,e.lateReflect.left-dt);if(e.lateReflect.left===0)fireReflection(e);}}
@@ -142,6 +160,19 @@ const LateSpecies=(()=>{
    if(e.lateCD<=0&&n>34&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===50&&(o.lateWarn>0||o.lateWave?.live))){const q=waveAim(e);if(q){e.lateWave=q;e.lateWarn=d.warn;e.attackAnim=d.warn;e.attackKind='organ-pulse-warn';GameEvents.emit('enemy:attack',e);return;}}
    localMove(e,dt,n,vx,vy);
   }
+  if(e.type===51){
+   if(e.lateWarn>0){if(OrdinaryAim.tracking(e.lateWarn)){if(!OrdinaryAim.reachable(e,p,d.range)){cancel(e);return;}const q=barrierAim(e);if(!q){cancel(e);return;}e.lateBarrierMark=q;}
+    e.lateWarn=Math.max(0,e.lateWarn-dt);if(!e.lateWarn){e.lateBarrier={...e.lateBarrierMark,hits:R.barrierHits,life:R.barrierLife};e.lateBarrierMark=null;e.lateCD=d.cool;e.attackAnim=.4;e.attackKind='bone-screen';GameEvents.emit('enemy:attack',e);}return;}
+   if(e.lateCD<=0&&!e.lateBarrier&&n>40&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===51&&(o.lateWarn>0||o.lateBarrier))){const q=barrierAim(e);if(q){e.lateBarrierMark=q;e.lateWarn=d.warn;e.attackAnim=d.warn;e.attackKind='bone-screen-warn';GameEvents.emit('enemy:attack',e);return;}}
+   localMove(e,dt,n,vx,vy);return;
+  }
+  if(e.type===52){const q=e.lateRewind;
+   if(q){if(q.stage==='record'){localMove(e,dt,n,vx,vy);return;}
+    if(q.stage==='warn'){q.warn=Math.max(0,q.warn-dt);if(!q.warn){q.stage='back';q.back=R.rewindBack;q.speed=rewindLength(q)/R.rewindBack;q.index=q.points.length-2;e.nightDash=q.back;e.attackAnim=q.back;e.attackKind='sand-rewind';}return;}
+    if(q.stage==='back'){rewindStep(e,q,dt);return;}}
+   if(e.lateCD<=0&&n>50&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===52&&o.lateRewind)){const origin={x:e.x,y:e.y};e.lateRewind={origin,stage:'record',record:R.rewindRecord,sample:R.rewindSample,points:[origin]};e.lateCD=d.cool;e.attackKind='sand-record';GameEvents.emit('enemy:attack',e);return;}
+   localMove(e,dt,n,vx,vy);return;
+  }
 
  }
  function drawWarning(e){if(!valid(e))return;
@@ -155,6 +186,8 @@ const LateSpecies=(()=>{
    c.stroke();c.globalAlpha=.78;c.lineWidth=2;c.stroke();c.setLineDash([]);
    if(!q.live){c.strokeStyle='#9293aa';c.globalAlpha=.48;c.setLineDash([5,4]);for(const a of [start,end]){const dx=Math.cos(a)*rr,dy=Math.sin(a)*rr,wall=LocationGeometry.firstBlock(map,q.x,q.y,dx,dy,0),f=wall?.t??1;c.beginPath();c.moveTo(0,0);c.lineTo(dx*f,dy*f);c.stroke();}}c.restore();}
 
+  if(e.type===51){const q=e.lateBarrierMark||e.lateBarrier;if(q){const x=X(q.x),y=Y(q.y);c.save();c.translate(x,y);c.scale(1,.72);c.strokeStyle='#c9b797';c.lineWidth=1.4;c.globalAlpha=e.lateBarrier?.life>0?.8:.6;if(e.lateWarn>0)c.setLineDash([4,3]);c.beginPath();c.arc(0,0,R.barrierRadius,0,Math.PI*2);c.stroke();c.restore();if(e.lateBarrier&&typeof LateSpeciesArt!=="undefined")LateSpeciesArt.drawBarrier(q,x,y);}}
+  if(e.type===52&&e.lateRewind){const q=e.lateRewind;c.save();c.strokeStyle='#d2bd94';c.lineWidth=1.3;c.globalAlpha=q.stage==='record'?.46:.8;c.setLineDash([3,5]);c.beginPath();c.moveTo(X(q.origin.x),Y(q.origin.y));for(const p of q.points)c.lineTo(X(p.x),Y(p.y));c.lineTo(X(e.x),Y(e.y));c.stroke();c.setLineDash([]);c.translate(X(q.origin.x),Y(q.origin.y));c.scale(1,.72);c.beginPath();c.arc(0,0,R.rewindRadius,0,6.283);c.stroke();c.beginPath();c.moveTo(-5,-6);c.lineTo(5,-6);c.lineTo(-5,6);c.lineTo(5,6);c.closePath();c.stroke();c.restore();}
   if(e.type===46&&(e.lateWarn>0||e.lateGems?.length)){c.save();const x=X(e.x),y=Y(e.y);c.strokeStyle='#c1c6a9';c.lineWidth=1.2;c.globalAlpha=.76;c.setLineDash([3,3]);
    for(const g of (e.lateTarget?[e.lateTarget]:(e.lateGems||[]).map(q=>q.g))){c.beginPath();c.moveTo(x,y-12);c.lineTo(X(g.x),Y(g.y));c.stroke();}
    c.restore();}
@@ -162,5 +195,5 @@ const LateSpecies=(()=>{
  function drawCarried(e,x,y){const n=e.lateGems?.length||0;if(e.type!==46||!n||e.dead)return;c.save();c.globalAlpha=.92;c.fillStyle='#252823';c.fillRect(x-14,y-43,28,12);c.strokeStyle='#7898a2';c.lineWidth=.8;c.strokeRect(x-14,y-43,28,12);c.fillStyle='#8bdde7';c.beginPath();c.moveTo(x-9,y-37);c.lineTo(x-5,y-41);c.lineTo(x-1,y-37);c.lineTo(x-5,y-33);c.closePath();c.fill();c.font='bold 9px sans-serif';c.textAlign='left';c.fillStyle='#e2e8d1';c.fillText('×'+n,x+1,y-34);c.restore();
 
  }
- return Object.freeze({R,move,tick,drawWarning,drawCarried,reflectShot,release});
+ return Object.freeze({R,move,tick,drawWarning,drawCarried,reflectShot,projectileBarrier,hitBarrier,release});
 })();

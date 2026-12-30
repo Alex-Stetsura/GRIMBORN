@@ -10,8 +10,9 @@ import sys,base64,struct,hashlib,json
 import numpy as np
 from scipy.ndimage import label,find_objects,binary_dilation
 root=Path(__file__).parent.parent
-kind=sys.argv[1];assert kind in ['cat30','aby38']
-N=112;atlas=Image.new('RGBA',(8*N,3*N));result=[];meta=[]
+kind=sys.argv[1];assert kind in ['cat30','aby38','fort25','fort26','fort27','fort28']
+full=kind.startswith('fort');rows=4 if full else 3
+N=112;atlas=Image.new('RGBA',(8*N,rows*N));result=[];meta=[]
 src1=Image.open(root/f'art/source-raster/{kind}-native112-motion-original.png').convert('RGBA')
 src2=Image.open(root/f'art/source-raster/{kind}-native112-actions-original.png').convert('RGBA')
 def components(src,cols,rows):
@@ -39,14 +40,21 @@ def components(src,cols,rows):
   out.append((c.crop(bbox),(x0+bbox[0],y0+bbox[1],x0+bbox[2],y0+bbox[3])))
  return out
 motion=components(src1,5,3);actions=components(src2,3,3)
-for row in range(3):
- p=motion[row*5:(row+1)*5];q=actions[row*3:(row+1)*3]
+left=components(Image.open(root/f'art/source-raster/{kind}-native112-left-original.png').convert('RGBA'),4,2) if full else None
+for row in range(rows):
+ p=left[:5] if row==3 else motion[row*5:(row+1)*5];q=left[5:] if row==3 else actions[row*3:(row+1)*3]
  # Normalize both sheets using the same body silhouette bounds, not stretched
  # separately per frame. Actions may tuck/diving or close the iris naturally.
  if kind=='cat30':
   scale1=min(84/median(z[0].height for z in p),95/max(z[0].width for z in p),99/max(z[0].height for z in p));scale2=min(82/max(z[0].height for z in q),96/max(z[0].width for z in q))
- else:
+ elif kind=='aby38':
   scale1=min(89/median(z[0].width for z in p),74/max(z[0].height for z in p));scale2=min(89/max(z[0].width for z in q),74/max(z[0].height for z in q))
+ else:
+  # Infantry stay the exact old 59 logical drawing scale with a believable
+  # body-height/foot anchor, diverse width from authored anatomy/equipment.
+  target=85 if kind in ['fort25','fort26'] else 83
+  scale1=min(target/median(z[0].height for z in p),100/max(z[0].width for z in p),98/max(z[0].height for z in p));scale2=min(target/q[0][0].height,100/max(z[0].width for z in q),98/max(z[0].height for z in q))
+  if row==3:scale1=scale2=min(scale1,scale2)
  group=[(*z,scale1) for z in p]+[(*z,scale2) for z in q]
  for col,(im,box,scale) in enumerate(group):
   w,h=round(im.width*scale),round(im.height*scale);assert w<=104 and h<=99 and w>20 and h>20,(row,col,w,h)
@@ -64,22 +72,22 @@ for row in range(3):
    if not skip:raw.extend(rgba[4*i:4*j])
    i=j
   digest=hashlib.sha256(rgba).hexdigest();result.append([digest,base64.b64encode(raw).decode()]);meta.append({'row':row,'col':col,'bbox':b,'sha256':digest})
-assert len(set(q[0] for q in result))==24
+assert len(set(q[0] for q in result))==rows*8
 atlas.save(root/f'art/source-raster/{kind}-native112-v2-atlas.png',compress_level=9)
 (root/f'art/source-raster/{kind}-native112-v2-manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
-name='ChoirGargoyleArt' if kind=='cat30' else 'AbyssEyeArt';js='''// GRIMBORN | Original 24 authored native-alpha creature poses, ordinary species only.
+name={'cat30':'ChoirGargoyleArt','aby38':'AbyssEyeArt','fort25':'CharcoalLegionaryArt','fort26':'SiegeCrossbowArt','fort27':'AshSmithArt','fort28':'CinderBannerArt'}[kind];filename={'cat30':'choir-gargoyle-art','aby38':'abyss-eye-art','fort25':'charcoal-legionary-art','fort26':'siege-crossbow-art','fort27':'ash-smith-art','fort28':'cinder-banner-art'}[kind];js='''// GRIMBORN | Original authored native-alpha creature poses, ordinary species only.
 // Five motion poses + warning, actual strike and recovery. No gameplay changes.
 const __NAME__=(()=>{
  const N=112,packed=__DATA__,cache=new Map(),walk=[0,1,2,3,4,0];
- function slot(dir,frame,action){const row=dir===0?0:dir===2?2:1;return row*8+(action===1?5:action===2?(frame>=4?7:6):walk[frame]);}
+ function slot(dir,frame,action){const row=__FULL__?dir:dir===0?0:dir===2?2:1;return row*8+(action===1?5:action===2?(frame>=4?7:6):walk[frame]);}
  function sprite(dir=0,frame=0,action=0){
-  dir=((dir%4)+4)%4;const id=slot(dir,((frame%6)+6)%6,Math.max(0,Math.min(2,action|0))),mirror=dir===3,key=id+":"+mirror;if(cache.has(key))return cache.get(key);
+  dir=((dir%4)+4)%4;const id=slot(dir,((frame%6)+6)%6,Math.max(0,Math.min(2,action|0))),mirror=!__FULL__&&dir===3,key=id+":"+mirror;if(cache.has(key))return cache.get(key);
   const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),im=g.createImageData(N,N),raw=atob(packed[id][1]);let i=0,px=0;
   while(i<raw.length){const count=raw.charCodeAt(i++)|(raw.charCodeAt(i++)<<8),n=(count&32767)*4;if(count&32768){px+=n;continue;}for(let j=0;j<n;j++,px++){const dst=mirror?(Math.floor(px/4/N)*N+(N-1-Math.floor(px/4)%N))*4+px%4:px;im.data[dst]=raw.charCodeAt(i++);}}
   if(px!==N*N*4)throw Error('Native creature alpha damaged');g.putImageData(im,0,0);cache.set(key,cv);return cv;
  }
  return Object.freeze({N,sprite,slot,cacheSize:()=>cache.size,sourceDigest:id=>packed[id]?.[0]});
 })();
-'''.replace('__NAME__',name).replace('__DATA__',json.dumps(result,separators=(',',':')))
-(root/('src/choir-gargoyle-art.js' if kind=='cat30' else 'src/abyss-eye-art.js')).write_text(js)
-print(f'PASS {kind}: 24 unique 112px original RGBA poses, three independent views + mirrored fourth')
+'''.replace('__NAME__',name).replace('__FULL__','true' if full else 'false').replace('__DATA__',json.dumps(result,separators=(',',':')))
+(root/f'src/{filename}.js').write_text(js)
+print(f'PASS {kind}: {rows*8} unique 112px RGBA poses, {rows} true directions'+('' if full else ' + mirrored fourth'))

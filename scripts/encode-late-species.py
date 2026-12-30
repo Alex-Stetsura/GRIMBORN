@@ -20,6 +20,9 @@ def poses(path,rows=2):
  assert len(parts)==rows*4, f'{path}: expected {rows*4} isolated silhouettes, got {len(parts)}'
  parts.sort(key=lambda t:t[0]);return [z[2] for i in range(rows) for z in sorted(parts[i*4:i*4+4],key=lambda t:t[1])]
 
+def prop(path):
+ a=np.array(Image.open(path).convert('RGBA'));labels,n=ndi.label(a[:,:,3]>128);size=np.bincount(labels.flatten());size[0]=0;mask=ndi.binary_dilation(labels==int(size.argmax()),iterations=3);a[:,:,3]*=mask;a[a[:,:,3]==0]=0;ys,xs=np.where(a[:,:,3]>8);z=Image.fromarray(a).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1));scale=116/max(z.size);z=z.resize((round(z.width*scale),round(z.height*scale)),Image.Resampling.LANCZOS);cell=Image.new('RGBA',(N,N));cell.alpha_composite(z,((N-z.width)//2,N-6-z.height));return cell
+
 def encode(im):
  a=np.asarray(im).reshape(-1,4);b=bytearray();i=0
  while i<len(a):
@@ -32,6 +35,8 @@ def encode(im):
 root=Path(__file__).resolve().parents[1];r={}
 for t in sys.argv[1:]:
  id=int(t);master=root/'art/source-raster'/f'late{id}-master.png'
+ if id==510:
+  cell=prop(master);cell.save(root/'art/source-raster'/f'late{id}-atlas.png');r[id]=[encode(cell)];continue
  if master.exists():
   ordered=poses(master,4)
   if id==47:ordered=[ordered[d*4+f] for f in range(4) for d in range(4)]  # source has orientation rows

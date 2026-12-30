@@ -5,7 +5,7 @@ for(let m=3;m<=7;m++){
  assert.equal(r('enemies.length'),400);assert(r(`enemies.every(e=>NightRules.roster(${m}).includes(e.type))`));
  assert(r(`NightRules.roster(${m}).every(id=>enemies.some(e=>e.type===id))`));
  r('enemies=[];spawn(true);spawn(true)');assert.equal(r('enemies.map(e=>e.type).join()'),`${first},${first+1}`);
- r('enemies=[];spawn(false,45);spawn(false,46)');assert.equal(r('enemies.length'),m===3?2:0);r('enemies=[];spawn(false,47);spawn(false,48)');assert.equal(r('enemies.length'),m===4?2:0);r('enemies=[];spawn(false,49);spawn(false,50)');assert.equal(r('enemies.length'),m===5?2:0);
+ r('enemies=[];spawn(false,45);spawn(false,46)');assert.equal(r('enemies.length'),m===3?2:0);r('enemies=[];spawn(false,47);spawn(false,48)');assert.equal(r('enemies.length'),m===4?2:0);r('enemies=[];spawn(false,49);spawn(false,50)');assert.equal(r('enemies.length'),m===5?2:0);r('enemies=[];spawn(false,51);spawn(false,52)');assert.equal(r('enemies.length'),m===6?2:0);
 }
 assert(r('Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,84)).every(id=>id!==45&&id!==46)'));
 assert(r('Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,100)).includes(45)&&!Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,100)).includes(46)'));
@@ -78,6 +78,22 @@ for(const hz of [22,60]){
  r(`qaReset();map=5;var cw=LocationGeometry.cell(5,1,1).blocks.find(q=>q.kind==='cathedralWall');e50=qaMob(50,cw.x+cw.w/2,cw.y-25);e50.flankLane=0;p.x=e50.x+65;p.y=e50.y;qaFrame(${hz});while(e50.lateWarn>.48)qaFrame(${hz});wave=e50.lateWave;p.x=e50.x;p.y=cw.y+cw.h+25;while(e50.lateWarn>0)qaFrame(${hz});while(e50.lateWave)qaFrame(${hz});`);assert(r('!wave.hit&&p.hp===1000'));
  r(`qaReset();map=5;cw=LocationGeometry.cell(5,1,1).blocks.find(q=>q.kind==='cathedralWall');e49=qaMob(49,cw.x+cw.w/2,cw.y-25);p.x=e49.x;p.y=cw.y+cw.h+25;qaFrame(${hz});`);assert(r('!e49.lateWarn&&!e49.lateMirror'));
  r(`qaReset();map=5;p.hp=p.max=1000000;e49=qaMob(49,-85,0);e50=qaMob(50,65,58);for(let i=0;i<34;i++){const a=i*Math.PI*2/34;qaMob(29+i%4,Math.cos(a)*150,Math.sin(a)*150);}for(let i=0;i<${hz*8};i++){p.dx=Math.cos(i/${hz});p.dy=Math.sin(i/${hz});p.x+=p.dx*70/${hz};p.y+=p.dy*70/${hz};qaFrame(${hz});}`);assert(r('enemies.length<=36&&enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y))&&p.hp>0'));
+ // Necropolis: a real low bone barrier catches exactly two physical shots,
+ // has no artificial enemy/XP reward, and can be crossed by actual movement.
+ r(`qaReset();map=6;var e51=qaMob(51,80,0);e51.hp=e51.max=1000;qaFrame(${hz});while(e51.lateWarn>0)qaFrame(${hz});var screen=e51.lateBarrier,oldBone=e51.hp,oldCount=enemies.length,oldGold=kills;`);assert(r('screen&&screen.hits===2&&screen.x>0&&screen.x<80'));
+ r(`arrowAt(0,0,e51);`);assert(r('screen.hits===1&&e51.hp===oldBone'));
+ r(`arrowAt(0,0,e51);`);assert(r('screen.hits===0&&!e51.lateBarrier&&e51.hp===oldBone&&enemies.length===oldCount&&kills===oldGold&&gems.length===0'));
+ r(`arrowAt(0,0,e51);`);assert(r('e51.hp<oldBone'));
+ r(`qaReset();map=6;e51=qaMob(51,80,0);qaFrame(${hz});while(e51.lateWarn>0)qaFrame(${hz});screen=e51.lateBarrier;var foot={x:screen.x-30,y:screen.y};LocationGeometry.move(map,foot,60,0,12);`);assert(r('Math.abs(foot.x-screen.x-30)<.01'));
+ r(`var spell={x:0,y:0,vx:2600,vy:0,life:1,damage:12,pierce:1,kind:'magic',hitTargets:[]};var hpBefore=e51.hp;advancePlayerDirectShot(spell,.1,buildEnemyGrid(enemies,[]),false);`);assert(r('e51.hp<hpBefore&&screen.hits===2'));
+ r(`for(let i=0;i<${Math.ceil(hz*5.2)};i++)qaFrame(${hz});`);assert(r('!e51.lateBarrier'));
+ // Hourglass records actual body path and retraces it, attacking only at its
+ // recorded origin. Each reverse step uses physical movement, not teleport.
+ r(`qaReset();map=6;var e52=qaMob(52,-100,0);qaFrame(${hz});while(e52.lateRewind?.stage==='record')qaFrame(${hz});var rewind=e52.lateRewind;`);assert(r('rewind&&rewind.warn>0&&rewind.points.length>4&&Math.hypot(e52.x-rewind.origin.x,e52.y-rewind.origin.y)>18'));
+ r(`p.x=rewind.origin.x;p.y=rewind.origin.y;p.hp=p.max=1000;p.inv=0;while(e52.lateRewind?.stage==='warn')qaFrame(${hz});var maxStep=0;while(e52.lateRewind){const x=e52.x,y=e52.y;qaFrame(${hz});maxStep=Math.max(maxStep,Math.hypot(e52.x-x,e52.y-y));}`);assert(r('Math.hypot(e52.x-rewind.origin.x,e52.y-rewind.origin.y)<2&&maxStep<=rewind.speed/'+hz+'+.01&&p.hp<1000&&p.hp>975'));
+ r(`qaReset();map=6;e52=qaMob(52,-100,0);qaFrame(${hz});while(e52.lateRewind?.stage==='record')qaFrame(${hz});rewind=e52.lateRewind;p.x=rewind.origin.x;p.y=rewind.origin.y+45;p.hp=p.max=1000;p.inv=0;while(e52.lateRewind)qaFrame(${hz});`);assert(r('p.hp===1000&&Math.hypot(e52.x-rewind.origin.x,e52.y-rewind.origin.y)<2'));
+ r(`qaReset();map=6;e52=qaMob(52,-100,0);qaFrame(${hz});e52.frozen=2;qaFrame(${hz});`);assert(r('!e52.lateRewind&&!e52.nightDash'));
+ r(`qaReset();map=6;p.hp=p.max=1000000;e51=qaMob(51,-85,0);e52=qaMob(52,65,58);for(let i=0;i<34;i++){const a=i*Math.PI*2/34;qaMob(33+i%4,Math.cos(a)*150,Math.sin(a)*150);}for(let i=0;i<${hz*8};i++){p.dx=Math.cos(i/${hz});p.dy=Math.sin(i/${hz});p.x+=p.dx*70/${hz};p.y+=p.dy*70/${hz};qaFrame(${hz});}`);assert(r('enemies.length<=36&&enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y))&&p.hp>0'));
  results.push(hz+'Hz');
 }
-console.log('PASS '+results.join(', ')+': staged roster; no cross-map IDs; unchanged boss pools/spawn budget; tracked warning, locked dodge/hit, real gem release/retire, actual chain crossing/expiry and projectile interposition, real reflection/frontal+flank and traveling wave/gap, 36-enemy crowd native update');
+console.log('PASS '+results.join(', ')+': staged roster; no cross-map IDs; unchanged boss pools/spawn budget; tracked warning, locked dodge/hit, real gem release/retire, actual chain crossing/expiry and projectile interposition, real reflection/frontal+flank and traveling wave/gap, bone screen projectile/expiry, physical rewind/hit/dodge, 36-enemy crowd native update');
