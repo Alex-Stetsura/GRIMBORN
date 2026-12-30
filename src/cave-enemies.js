@@ -35,6 +35,9 @@ function capCaveSpawn(type){
  return count>=cap?(type%2?8:9):type;
 }
 function caveMovementNoise(){return Math.hypot(mx||0,my||0)>.05||keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight||p.burst>0;}
+// The blind Hunter may listen to current footsteps or to a recent actual
+// weapon/dash event, never to the silent current position by itself.
+function caveHeardPoint(){return caveMovementNoise()?{x:p.x,y:p.y}:time<caveNoiseUntil?{x:caveNoiseX,y:caveNoiseY}:null;}
 function caveSlowFactor(){return map===1&&time<(p.caveWebUntil||0)&&!(p.burst>0)?.70:1;}
 function cavePointSegment(x,y,a,b,c,d){const dx=c-a,dy=d-b,len=dx*dx+dy*dy;const t=clamp(((x-a)*dx+(y-b)*dy)/(len||1),0,1);return Math.hypot(x-a-dx*t,y-b-dy*t);}
 // Use the true swept-box impact point, not the slightly recessed safety
@@ -100,7 +103,8 @@ function caveCast(e,d){
 function caveDashStep(e,dt,d){
  const step=Math.min(dt,e.caveDash)*e.caveDashSpeed,ox=e.x,oy=e.y,dx=Math.cos(e.caveAngle)*step,dy=Math.sin(e.caveAngle)*step;
  if(d.kind==="dive"){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,11);
- if(!e.caveDashHit&&cavePointSegment(p.x,p.y,ox,oy,e.x,e.y)<15){e.caveDashHit=true;takeDamage(e.damage*1.35,{sourceType:e.type,x:ox,y:oy,kind:"cave-"+d.kind});}
+ const vx=e.x-ox,vy=e.y-oy,at=clamp(((p.x-ox)*vx+(p.y-oy)*vy)/(vx*vx+vy*vy||1),0,1),hx=ox+vx*at,hy=oy+vy*at;
+ if(!e.caveDashHit&&Math.hypot(p.x-hx,p.y-hy)<15&&(d.kind!=="hunt"||!LocationGeometry.firstBlock(map,hx,hy,p.x-hx,p.y-hy,0))){e.caveDashHit=true;takeDamage(e.damage*1.35,{sourceType:e.type,x:ox,y:oy,kind:"cave-"+d.kind});}
  e.caveDash=Math.max(0,e.caveDash-dt);
 }
 function moveCaveEnemy(e,dt,n,vx,vy){
@@ -108,18 +112,24 @@ function moveCaveEnemy(e,dt,n,vx,vy){
  e.caveKind=d.kind;
  if(e.caveDash>0){caveDashStep(e,dt,d);return;}
  if(e.caveWarn>0){
-  // The blind hunter keeps its genuine audio-locked hunting behavior.
-  if(d.kind!=="hunt"&&OrdinaryAim.tracking(e.caveWarn)){
+  // Early listening updates only on actual ongoing noise. Quiet movement
+  // is never read by the blind Hunter; the final .48 s are a fixed lane.
+  if(d.kind==="hunt"){
+   const listening=OrdinaryAim.tracking(e.caveWarn-dt),heard=listening?caveHeardPoint():null;
+   const moved=Math.hypot(e.x-e.caveOX,e.y-e.caveOY)>1.5;
+   // If a committed caster is displaced, abandon its old ground lane.
+   if((moved&&!heard)||(heard&&!caveAimReachable(e,d,heard))){e.caveWarn=0;e.attackAnim=0;e.caveCD=OrdinaryAim.retry;return;}
+   if(heard&&(heard.x!==e.caveAimX||heard.y!==e.caveAimY||moved))caveAim(e,d,heard);
+  }else if(OrdinaryAim.tracking(e.caveWarn)){
    if(!caveAimReachable(e,d,p)){e.caveWarn=0;e.attackAnim=0;e.caveCD=OrdinaryAim.retry;return;}
    if(e.caveAimX!==p.x||e.caveAimY!==p.y||e.caveOX!==e.x||e.caveOY!==e.y)caveAim(e,d,p);
   }
   e.caveWarn=Math.max(0,e.caveWarn-dt);if(e.caveWarn===0)caveCast(e,d);return;
  }
  e.caveCD=Math.max(0,(e.caveCD??(1.7+(e.shootCD||1.5)))-dt);
- const noisy=d.kind!=="hunt"||caveMovementNoise()||time<caveNoiseUntil;
- if(e.caveCD<=0&&n<d.range&&n>22&&noisy&&caveAimReachable(e,d,p)&&enemies.reduce((count,m)=>count+(!m.dead&&m.type===e.type&&(m.caveWarn>0||m.caveDash>0)?1:0),0)<2){
-  const target=d.kind==="hunt"&&!caveMovementNoise()?{x:caveNoiseX,y:caveNoiseY}:p;
-  caveWarn(e,d,target);return;
+ const heard=d.kind==="hunt"?caveHeardPoint():p,noisy=!!heard,reach=d.kind==="hunt"?(heard?dist(e,heard):Infinity):n;
+ if(e.caveCD<=0&&reach<d.range&&reach>22&&noisy&&caveAimReachable(e,d,heard)&&enemies.reduce((count,m)=>count+(!m.dead&&m.type===e.type&&(m.caveWarn>0||m.caveDash>0)?1:0),0)<2){
+  caveWarn(e,d,heard);return;
  }
  if(d.kind==="dive"){
   // Irregular individual flight tacks (deterministic per spawn, never an

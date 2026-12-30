@@ -394,7 +394,7 @@ function drawCaveWarning(e){
  const warn=e.caveWarn>0,beam=e.caveKind==="beam",flash=beam&&!warn&&e.attackKind==="cave-beam"&&e.attackAnim>0;
  if(!warn&&!flash)return;
  const col=CaveWarningColors[e.caveKind]||"#e2bf9e",progress=warn?Math.max(0,Math.min(1,1-e.caveWarn/(e.caveWarnMax||1))):1,
-  alpha=warn?.62+.26*progress:Math.min(1,e.attackAnim/.44),tracking=warn&&e.caveKind!=="hunt"&&OrdinaryAim.tracking(e.caveWarn),locked=warn&&e.caveKind!=="hunt"&&!tracking;
+  alpha=warn?.62+.26*progress:Math.min(1,e.attackAnim/.44),tracking=warn&&OrdinaryAim.tracking(e.caveWarn),locked=warn&&!tracking;
  const ox=e.caveOX??e.x,oy=e.caveOY??e.y,tx=e.caveTX??e.x,ty=e.caveTY??e.y,rad=e.caveRadius||14;
  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.strokeStyle=col;c.fillStyle=col;
  const strip=(x,y,ex,ey,width)=>{
@@ -416,7 +416,7 @@ function drawCaveWarning(e){
   for(const q of e.caveRays)strip(q.x,q.y,q.tx,q.ty,q.width??rad);
  }else{
   strip(ox,oy,tx,ty,rad);
-  if(e.caveKind==="hunt"&&warn){
+  if(e.caveKind==="hunt"&&tracking){
    // Sound-hunter's listening rings are decorative and deliberately inside
    // the marked origin, never presented as a larger damage area.
    c.globalAlpha=.5;c.setLineDash([2,4]);for(let i=0;i<2;i++){c.beginPath();c.arc(ox,oy,4+progress*6+i*3,0,Math.PI*2);c.stroke();}c.setLineDash([]);

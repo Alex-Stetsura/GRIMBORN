@@ -53,10 +53,22 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="acidColossusTrack"?"КИСЛОТА":e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="gargoyleIntercept"?"ПИКЕ":e.specialKind==="acidColossusTrack"?"КИСЛОТА":e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(kind==="gargoyleIntercept"&&e.gargoyleIntercept){
+  const q=e.gargoyleIntercept,zone=zones[0],x=X(q.tx),y=Y(q.ty),active=impact&&e.specialElapsed>=zone.t;
+  c.save();
+  // Thin wing path is guidance only; the stone landing ring is the sole
+  // damage footprint. Its color becomes solid on the immutable lock.
+  if(!impact){c.strokeStyle="#c7dce0";c.lineWidth=1.5;c.globalAlpha=.72;c.setLineDash([6,6]);c.beginPath();c.moveTo(X(q.ox),Y(q.oy));c.quadraticCurveTo(X(q.cx),Y(q.cy),x,y);c.stroke();c.setLineDash([]);}
+  c.globalAlpha=active?.60:.20;c.fillStyle=active?"#e6c6a0":"#b9d1db";c.beginPath();c.ellipse(x,y,zone.r,zone.r*.72,0,0,Math.PI*2);c.fill();
+  c.globalAlpha=.95;c.strokeStyle=active?"#fff0c1":q.locked?"#f7ddb7":"#c7dee5";c.lineWidth=active?3:2;c.setLineDash(q.locked?[]:[4,4]);c.stroke();c.setLineDash([]);
+  c.globalAlpha=.92;c.fillStyle="#f1dfbf";c.font="bold 9px monospace";c.textAlign="center";c.fillText("ПИКЕ",x,y-24);
+  if(active){c.globalAlpha=.8;c.strokeStyle="#f1e4d3";c.lineWidth=2;for(let i=0;i<6;i++){const a=i*Math.PI/3;c.beginPath();c.moveTo(x+Math.cos(a)*10,y+Math.sin(a)*7);c.lineTo(x+Math.cos(a)*zone.r,y+Math.sin(a)*zone.r*.72);c.stroke();}}
+  c.restore();return;
+ }
  if(kind==="acidColossusTrack"){
   const t=e.specialElapsed||0,locked=e.acidTrack?.locked;
   for(const q of zones){if(impact&&q.fired)continue;
