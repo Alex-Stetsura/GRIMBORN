@@ -250,13 +250,13 @@ if(!(e.frozen>0)&&!(e.big&&(e.warn>0||(e.specialKind==="charge"||e.specialKind==
  const definition=EnemyTypes.get(e.type);
  const eventGoal=encounterMobGoal(e)||(map===2&&typeof VillageWitnesses!=="undefined"?VillageWitnesses.goal(e):null);
  if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
- else if(e.big&&typeof FortressSiege!=="undefined"&&FortressSiege.hold(e)){}
+ else if(e.big&&(GuardianTransformations.hold(e)||typeof FortressSiege!=="undefined"&&FortressSiege.hold(e))){}
  else if(definition?.move)definition.move(e,dt,n,vx,vy);
  else if(!e.big&&e.type<5)moveFlankingMelee(e,dt,n,vx,vy);
  else if(n>size&&!e.morbiusBoss){e.x+=vx*e.speed*dt;e.y+=vy*e.speed*dt;}
  if(!lockedMovement){let stepX=e.x-oldX,stepY=e.y-oldY;e.x=oldX;e.y=oldY;
  if(!e.big){const slow=Math.min(time<Math.max(e.chainSlowUntil||0,e.webSlowUntil||0)?LEINAD_WEB.slow:1,time<(e.relicSlowUntil||0)?.65:1);stepX*=slow;stepY*=slow;}
- if(e.big){const step=separateBossStep(e,stepX,stepY,dt,n);stepX=step.dx*GuardianArena.speedFactor(e);stepY=step.dy*GuardianArena.speedFactor(e);}
+ if(e.big&&GuardianTransformations.hold(e)){stepX=stepY=0;}else if(e.big){const step=separateBossStep(e,stepX,stepY,dt,n);stepX=step.dx*GuardianArena.speedFactor(e);stepY=step.dy*GuardianArena.speedFactor(e);}
  if(stepX||stepY){if(enemyFlies(e)){e.x+=stepX;e.y+=stepY;}else LocationGeometry.steer(map,e,stepX,stepY,e.big?24:11,level>0?((e.flankLane??e.wave??0)%2?1:-1):0);}
  if(GuardianArena.boundBoss(e))GuardianArena.constrain(e,oldX,oldY,24,enemyFlies(e));}
 }
@@ -266,7 +266,7 @@ if(e.type===9)trackAcidTrail(e,dt);
 // actual post-movement overlap (including retreat) with the unchanged reach.
 // Keep the special large-boss contact cadence, existing projectiles and fields.
 const contactReach=size+3,contactInRange=n<contactReach&&(e.big||(e.x-p.x)**2+(e.y-p.y)**2<contactReach*contactReach);
-if(!e.dead&&!e.morbiusBoss&&(e.big||!(e.frozen>0))&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!(e.villageGrabWarn>0||e.villageGrabFX>0)&&!ghostPhased(e)&&!(e.big&&(e.warn>0||(e.specialKind==="pursuitCharge"||e.specialKind==="gargoyleIntercept")&&e.specialActive>0))&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+if(!e.dead&&!e.morbiusBoss&&!GuardianTransformations.noContact(e)&&(e.big||!(e.frozen>0))&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!(e.villageGrabWarn>0||e.villageGrabFX>0)&&!ghostPhased(e)&&!(e.big&&(e.warn>0||(e.specialKind==="pursuitCharge"||e.specialKind==="gargoyleIntercept")&&e.specialActive>0))&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
  if(p.hp<=0)return;

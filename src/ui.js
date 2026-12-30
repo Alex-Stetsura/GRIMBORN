@@ -231,7 +231,7 @@ function heroSelect(keepLoad=false){
 }
 function shop(){
  const items=[
-  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта в меню паузы: пройденный путь, метки объектов и алый След крови.",price:Economy.prices.mapChart,owned:save.mapChart},
+  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта в меню паузы: путь, объекты, направление к золотым алтарям и алый След крови.",price:Economy.prices.mapChart,owned:save.mapChart},
   {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:Economy.prices.bestiary,owned:save.bestiary},
   {id:"purse",name:"Кошель",desc:"Потери при смерти: 20% → 15% → 10% → 5%. До 3 рангов.",price:Economy.pursePrices[save.purse]??0,owned:save.purse>=3,level:save.purse},
   {id:"soulStone",name:"Камень души",desc:"Постоянный. Хранит одну потерю золота при гибели: вернись в ту же землю к месту гибели. Новый тайник не заменяет старый.",price:Economy.prices.soulStone,owned:save.soulStone},
@@ -292,7 +292,7 @@ function atlasMarkers(active){
   const rare=encounterEventMarker();if(rare)points.push(rare);
   points.push(...sideQuestMarkers(),...RouteChoices.markers(),...Expedition.markers());
   const chapter=ChapterJourney.target(true);if(chapter&&!points.some(q=>q.x===chapter.x&&q.y===chapter.y))points.push(chapter);
-  if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
+  const goldAltar=GoldAltar.marker();if(goldAltar)points.push(goldAltar);
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
   for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge||e.questBoss?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});

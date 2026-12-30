@@ -1334,6 +1334,7 @@ ArchanitArt.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 if(typeof CaveSupports!=="undefined")CaveSupports.draw();
+GuardianTransformations.draw();
 drawFuneralCamp();
 Expedition.draw();
 drawRandomEncounter();
@@ -1356,15 +1357,7 @@ if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
 }
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
-if(altar&&!altar.used){
-let x=X(altar.x),y=Y(altar.y);
-
-rect(x-10,y-5,20,6,"#75603a");
-rect(x-7,y-12,14,8,"#b58a43");
-rect(x-4,y-22,8,9,"#f2c66d");
-rect(x-2,y-19,4,4,"#fff0b0");
-glow(x,y-15,48,"#e8b94f");
-}
+GoldAltar.draw();
 
 for(let g of gems){
 let x=X(g.x),y=Y(g.y);
@@ -1541,6 +1534,8 @@ g.addColorStop(1,"#acbccc00");
 c.fillStyle=g;
 c.fillRect(x-80,y-80,160,160);
 }
+
+GoldAltar.drawGuide();
 
 if(stick && window.gameSettings?.joystick!==false&&!window.MobileControls?.usesDom()){
 let x=stick.x*W/innerWidth;
