@@ -206,3 +206,104 @@ const CampaignStory=(()=>{
  return Object.freeze({chapters:Object.freeze(chapters),voices,endings,scene:memoryScene,
   requestJourney,prepareRetry,emitScene,complete,isSeen,isCleared,available,victory,fallen,choose,ending:()=>save.story.ending});
 })();
+
+// One optional chapter commission in ordinary solo play: start with a real
+// landmark, complete the region's existing native objective, bring that
+// evidence home by beating the actual Guardian. This is not a second quest
+// engine, timer, combat system or unlock requirement. The first commission
+// per chapter is paid in the ordinary run settlement and saved atomically.
+const ChapterJourney=(()=>{
+ const BASE=30;
+ const defs=Object.freeze([
+  {source:"quest",id:"lostWatch",site:"Дозорный знак",goal:"Вернуть жетон последнего дозора",lore:"Свидетельство солдат, оставленных в лесу.",outcomes:{watch:"Жетон последнего дозора возвращён"}},
+  {source:"route",site:"Развилка штольни",goal:"Разведать путь к глубинам",lore:"Найди кристалл или разведай укрытие для финального боя.",outcomes:{crystal:"Кристальный путь разведан",cover:"Безопасная выработка разведана"}},
+  {source:"route",site:"Двор могильщика",goal:"Вывести свидетелей деревни",lore:"Проведи Марту и Савву к мемориалу. Выбор пути остаётся за тобой.",outcomes:{both:"Марта и Савва спасены",marta:"Марта спасена",savva:"Савва спасён"}},
+  {source:"route",site:"Затонувший знак",goal:"Поднять цепь болотника",lore:"Пройди топкую дамбу, одолей засаду и подними цепь для встречи с Хранителем.",outcomes:{chain:"Цепь болотника поднята"}},
+  {source:"quest",id:"ashenBanner",site:"Обугленный штандарт",goal:"Вернуть знамя павшего легиона",lore:"Прорви ворота или обойди стену, одолей гарнизон и забери знамя.",outcomes:{banner:"Знамя павшего легиона возвращено"}},
+  {source:"route",site:"Ветхий аналой",goal:"Вернуть голос Собора",lore:"Восстанови три звона или прочти последнюю летопись и вернись к знаку.",outcomes:{chimes:"Три звона восстановлены",chronicle:"Последняя летопись прочитана"}},
+  {source:"quest",id:"royalNames",site:"Погребальный свиток",goal:"Вспомнить имена трёх царей",lore:"Прочитай подлинные надписи у саркофагов и обелиска, одолей хранителей склепа.",outcomes:{epitaphs:"Три царских имени восстановлены"}},
+  {source:"route",site:"Разбитая печать",goal:"Разрушить печать Бездны",lore:"Перейди мост, одолей засаду, расколи печать и доберись до выхода.",outcomes:{seal:"Печать Бездны разрушена"}}
+ ].map(d=>Object.freeze({...d,outcomes:Object.freeze(d.outcomes)})));
+ let run=null;
+ function clean(raw){const entries={};if(raw?.version===1&&raw.entries&&typeof raw.entries==="object"&&!Array.isArray(raw.entries))for(const [i,d] of defs.entries()){
+  const q=raw.entries[i];if(q&&Object.hasOwn(d.outcomes,q.outcome)&&Number.isInteger(q.hero)&&q.hero>=0&&q.hero<heroes.length&&Number.isInteger(q.tier)&&q.tier>=0&&q.tier<3)entries[i]={outcome:q.outcome,hero:q.hero,tier:q.tier};
+ }return {version:1,entries};}
+ if(Object.hasOwn(save.story,"chapterJourney"))save.story.chapterJourney=clean(save.story.chapterJourney);
+ const record=i=>clean(save.story.chapterJourney).entries[i]||null;
+ const amount=i=>Math.floor(Economy.amount(BASE,i,save.midas,false));
+ const definition=i=>defs[i]||null;
+ const recordedLabel=i=>{const r=record(i);return r?defs[i].outcomes[r.outcome]:"";};
+ const enabled=()=>!!p&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active()&&!window.CampaignCoop?.active&&CampaignProgress.isUnlocked(map);
+ function reset(){
+  run=null;if(!enabled())return;
+  const def=defs[map],q=def.source==="quest"?sideQuest:RouteChoices.current;
+  if(!q||def.source==="quest"&&q.def.id!==def.id||def.source==="route"&&q.map!==map)return;
+  // If an authored layout cannot be placed, never promise an impossible
+  // payout for its generic fallback. Existing event behaviour remains valid.
+  if(map===2&&!q.village||map===3&&!q.swamp||map===4&&!q.fortress||map===5&&!q.cathedral||map===6&&!q.necropolis||map===7&&!q.abyss)return;
+  run={player:p,map,def,q,outcome:null,settled:false};
+ }
+ const same=()=>!!run&&run.player===p&&run.map===map&&enabled();
+ const kills=(q,field)=>q.targets?.length===3&&q.targets.every(e=>e.dead&&e[field]&&e.killOwnerId==="solo");
+ function proof(r=run){
+  if(!same()||r!==run)return null;const {q,def}=r;
+  if(q.phase!=="done"||!q.rewarded)return null;
+  if(def.source==="quest"){
+   if(q!==sideQuest||q.def.id!==def.id||!q.spawned||!kills(q,"questKilled"))return null;
+   if(map===0)return "watch";
+   if(map===4)return q.fortress?.cap?"banner":null;
+   if(map===6)return q.necropolis&&q.points.length===3&&q.points.every(a=>a.done)?"epitaphs":null;
+   return null;
+  }
+  if(q!==RouteChoices.current||q.map!==map||!q[q.selected]||q.index!==q[q.selected].length)return null;
+  if(q.selected==="risk"&&(!q.spawned||!kills(q,"routeKilled")))return null;
+  if(map===1)return q.selected==="risk"?"crystal":q.selected==="safe"?"cover":null;
+  if(map===2){
+   const v=q.village;if(!v||!VillageWitnesses.allResolved(q))return null;
+   const ids=v.witnesses.filter(w=>w.phase==="arrived"&&v.delivered.includes(w.id)).map(w=>w.id);
+   return ids.length===2?"both":ids.length===1&&["marta","savva"].includes(ids[0])?ids[0]:null;
+  }
+  if(map===3)return q.selected==="risk"&&q.swamp?.chainRecovered?"chain":null;
+  if(map===5)return q.selected==="risk"&&q.cathedral?.completed?"chimes":q.selected==="safe"&&q.cathedral?.read?"chronicle":null;
+  if(map===7)return q.selected==="risk"&&q.abyss?.broken?"seal":null;
+  return null;
+ }
+ function observe(event){
+  if(!same()||run.outcome||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==map)return;
+  if(run.def.source==="quest"&&(event.id!==run.def.id||event.secret!==false)||run.def.source==="route"&&event.path!==run.q.selected)return;
+  const code=proof();if(!code)return;run.outcome=code;
+  GameEvents.emit("chapter:field-complete",{ownerId:"solo",map,outcome:code});
+ }
+ GameEvents.on("run:beforeStart",()=>{run=null;});
+ GameEvents.on("run:started",e=>{if(e?.ownerId==="solo")reset();});
+ GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);});
+ GameEvents.on("route:complete",e=>{if(run?.def.source==="route")observe(e);});
+ function settle(win){
+  if(!same()||run.settled)return null;run.settled=true;
+  const outcome=run.outcome&&proof()===run.outcome?run.outcome:null;
+  const result={field:!!outcome,label:outcome?run.def.outcomes[outcome]:run.def.goal,earned:0,already:!!record(map)};
+  if(!win||!outcome||result.already||p.hp<=0||time<1800||!guardianRun.defeated)return result;
+  const e=guardianRun.enemy,arm=guardianRun.arm;
+  if(!e?.finalGuardian||e.guardianMap!==map||e.guardianId!==GuardianRules.profiles[map].id||!e.dead||e.killOwnerId!=="solo"||map===2&&(!arm?.dead||arm.killOwnerId!=="solo"))return result;
+  const data=clean(save.story.chapterJourney);data.entries[map]={outcome,hero,tier:level};
+  result.earned=amount(map);save.story.chapterJourney=data;gold+=result.earned;
+  // The caller pays gold and stores it in the same ordinary run settlement.
+  return result;
+ }
+ function quiet(paused=false){return same()&&(state==="play"||paused&&state==="pause")&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!sideQuestActive()&&!RouteChoices.active()&&!encounterActive()&&!portalMode&&p.hp>0;}
+ function target(paused=false){if(!quiet(paused)||run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
+ function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+run.def.goal+" · "+Math.ceil(dist(p,a)/10)*10+" м";
+  if(run.outcome)return "✧ ПОРУЧЕНИЕ ✓ · ХРАНИТЕЛЬ В 30:00";
+  if(["done","failed","declined"].includes(run.q.phase))return "✧ ПОРУЧЕНИЕ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";
+  return "";
+ }
+ function draw(){const a=target();if(!a)return;const x=X(a.x),y=Y(a.y);if(x>35&&x<W-35&&y>95&&y<H-120)return;
+  const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-30)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-100)/Math.max(1,Math.abs(dy)));
+  const px=W/2+dx*k,py=Math.max(95,Math.min(H-105,H/2+dy*k));c.save();c.translate(px,py);c.rotate(Math.atan2(dy,dx));c.fillStyle="#e8c996";c.strokeStyle="#3b2e23";c.lineWidth=1.5;c.beginPath();c.moveTo(9,0);c.lineTo(-6,-5);c.lineTo(-3,0);c.lineTo(-6,5);c.closePath();c.fill();c.stroke();c.restore();
+ }
+ function summary(q,win){if(!q)return "";if(q.earned)return `<p class="gold">✧ ПОРУЧЕНИЕ ГЛАВЫ · ${q.label} · +${q.earned} золота (в итоговой сумме)</p>`;
+  if(q.field)return `<p>✧ ${q.label} · ${q.already?"летопись уже записана":win?"без нового поручения":"награда только после победы над Хранителем"}</p>`;
+  return win&&!q.already?'<p>Поручение главы не выполнено. Можно вернуться за ним в следующем забеге.</p>':"";
+ }
+ return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw});
+})();

@@ -1492,6 +1492,7 @@ c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);
 if(map===2)VillageCart.drawCarry(sideQuest);
 if(map===6)NecropolisPassage.drawCarry(RouteChoices.current);
+ChapterJourney.draw();
 // The actual safe point is drawn after bodies so the floor cue remains
 // readable when the hero and the surrounding crowd overlap the gap.
 for(const e of enemies){
