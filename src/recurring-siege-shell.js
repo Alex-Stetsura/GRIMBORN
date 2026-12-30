@@ -52,7 +52,7 @@ const RecurringSiegeShell=(()=>{
  function reset(){finish("cancelled");}
  function sweep(){if(turn&&(!valid()||turn.boss.frozen>0))reset();}
  function stage(q,s){q.stage=s;q.elapsed=0;q.boss.siegeShellState=s;GameEvents.emit("boss:siege-shell-stage",{boss:q.boss,kind:q.kind,stage:s});}
- function hurt(q,a,title){if(q.hit)return;q.hit=true;takeDamage(q.boss.guardianProfile.damage,{sourceType:q.boss.type,sourceTitle:q.boss.bossTitle,sourceBig:true,x:a.x,y:a.y,kind:"boss-special",attackTitle:title,sourceBoss:q.boss});}
+ function hurt(q,a,title){if(q.hit)return;q.hit=true;takeDamage(q.boss.guardianProfile.damage,{sourceType:q.boss.type,sourceTitle:q.boss.bossTitle,sourceBig:true,x:a.x,y:a.y,kind:"boss-special",reviewWarned:true,attackTitle:title,sourceBoss:q.boss});}
  function bolt(q,a,b){if(near(p,a,b)<=R.boltRadius&&clear(a,p,0))hurt(q,a,"Тяжёлый осадный болт");}
  function cable(q,t){return [lerp(q.a,q.origin,t),lerp(q.b,q.origin,t)];}
  function update(e,dt){

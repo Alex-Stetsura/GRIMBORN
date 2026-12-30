@@ -1380,6 +1380,8 @@ if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.draw(e,x,y);
 if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.draw(e,x,y);
 if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.draw(e,x,y);
 if(typeof RecurringSiegeShell!=="undefined")RecurringSiegeShell.draw(e,x,y);
+if(typeof RecurringDistinctTurns!=="undefined")RecurringDistinctTurns.draw(e,x,y);
+if(typeof CryptRecurringTurns!=="undefined")CryptRecurringTurns.draw(e,x,y);
 if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
 if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
 drawCaveWarning(e);
