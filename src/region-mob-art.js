@@ -4,14 +4,16 @@ window.RegionMobArt=(()=>{
  const module=(name,probe)=>Object.freeze({name,src:'src/'+name+'.js',probe});
  const data=(id)=>Object.freeze({name:'late-'+id,src:'src/late-species/region-'+id+'.js',probe:()=>typeof LateSpeciesArtRegistry!=='undefined'&&LateSpeciesArtRegistry.ready(id)});
  const hasSprite=v=>typeof v?.sprite==='function';
+ const hd=(id,p)=>module('recurring-hd-boss-'+id+'-p'+p,()=>typeof RecurringMarksmanGargoyleHD!=='undefined'&&RecurringMarksmanGargoyleHD.phaseReady(id,p));
+ const props=id=>module('interior-world-props-'+id,()=>typeof InteriorWorldPropsArt!=='undefined'&&InteriorWorldPropsArt.ready(id));
  const groups=Object.freeze([
   [],[],
-  [module('village-special-art',()=>typeof VillageSpecialArt!=='undefined'&&typeof VillageSpecialArt.draw==='function'),module('hungry-corpse-art',()=>typeof HungryCorpseArt!=='undefined'&&hasSprite(HungryCorpseArt))],
-  [module('swamp-drowned-art',()=>typeof SwampDrownedArt!=='undefined'&&hasSprite(SwampDrownedArt)),module('swamp-trapper-art',()=>typeof SwampTrapperArt!=='undefined'&&hasSprite(SwampTrapperArt)),module('swamp-witch-art',()=>typeof SwampWitchArt!=='undefined'&&hasSprite(SwampWitchArt)),module('swamp-scavenger-art',()=>typeof SwampScavengerArt!=='undefined'&&hasSprite(SwampScavengerArt)),data(3)],
-  [module('charcoal-legionary-art',()=>typeof CharcoalLegionaryArt!=='undefined'&&hasSprite(CharcoalLegionaryArt)),module('siege-crossbow-art',()=>typeof SiegeCrossbowArt!=='undefined'&&hasSprite(SiegeCrossbowArt)),module('ash-smith-art',()=>typeof AshSmithArt!=='undefined'&&hasSprite(AshSmithArt)),module('cinder-banner-art',()=>typeof CinderBannerArt!=='undefined'&&hasSprite(CinderBannerArt)),module('fortress-floor-art',()=>typeof FortressFloorArt!=='undefined'&&typeof FortressFloorArt.drawChunk==='function'),data(4)],
-  [module('silent-monk-art',()=>typeof SilentMonkArt!=='undefined'&&hasSprite(SilentMonkArt)),module('choir-gargoyle-art',()=>typeof ChoirGargoyleArt!=='undefined'&&hasSprite(ChoirGargoyleArt)),module('glass-cantor-art',()=>typeof GlassCantorArt!=='undefined'&&hasSprite(GlassCantorArt)),module('cathedral-floor-art',()=>typeof CathedralFloorArt!=='undefined'&&typeof CathedralFloorArt.drawChunk==='function'),data(5)],
+  [module('village-special-art',()=>typeof VillageSpecialArt!=='undefined'&&typeof VillageSpecialArt.draw==='function'),module('hungry-corpse-art',()=>typeof HungryCorpseArt!=='undefined'&&hasSprite(HungryCorpseArt)),module('village-floor-art',()=>typeof VillageFloorArt!=='undefined'&&typeof VillageFloorArt.drawChunk==='function')],
+  [module('swamp-drowned-art',()=>typeof SwampDrownedArt!=='undefined'&&hasSprite(SwampDrownedArt)),module('swamp-trapper-art',()=>typeof SwampTrapperArt!=='undefined'&&hasSprite(SwampTrapperArt)),module('swamp-witch-art',()=>typeof SwampWitchArt!=='undefined'&&hasSprite(SwampWitchArt)),module('swamp-scavenger-art',()=>typeof SwampScavengerArt!=='undefined'&&hasSprite(SwampScavengerArt)),data(3),module('swamp-floor-art',()=>typeof SwampFloorArt!=='undefined'&&typeof SwampFloorArt.drawChunk==='function')],
+  [module('charcoal-legionary-art',()=>typeof CharcoalLegionaryArt!=='undefined'&&hasSprite(CharcoalLegionaryArt)),module('siege-crossbow-art',()=>typeof SiegeCrossbowArt!=='undefined'&&hasSprite(SiegeCrossbowArt)),module('ash-smith-art',()=>typeof AshSmithArt!=='undefined'&&hasSprite(AshSmithArt)),module('cinder-banner-art',()=>typeof CinderBannerArt!=='undefined'&&hasSprite(CinderBannerArt)),hd(26,1),hd(26,2),hd(26,3),module('fortress-floor-art',()=>typeof FortressFloorArt!=='undefined'&&typeof FortressFloorArt.drawChunk==='function'),data(4),props(4)],
+  [module('silent-monk-art',()=>typeof SilentMonkArt!=='undefined'&&hasSprite(SilentMonkArt)),module('choir-gargoyle-art',()=>typeof ChoirGargoyleArt!=='undefined'&&hasSprite(ChoirGargoyleArt)),module('glass-cantor-art',()=>typeof GlassCantorArt!=='undefined'&&hasSprite(GlassCantorArt)),hd(30,1),hd(30,2),hd(30,3),module('cathedral-floor-art',()=>typeof CathedralFloorArt!=='undefined'&&typeof CathedralFloorArt.drawChunk==='function'),data(5),props(5)],
   [module('sarcophagus-guard-art',()=>typeof SarcophagusGuardArt!=='undefined'&&hasSprite(SarcophagusGuardArt)),module('bone-chariot-art',()=>typeof BoneChariotArt!=='undefined'&&hasSprite(BoneChariotArt)),module('burial-scarab-art',()=>typeof BurialScarabArt!=='undefined'&&hasSprite(BurialScarabArt)),module('tomb-priest-art',()=>typeof TombPriestArt!=='undefined'&&hasSprite(TombPriestArt)),module('necropolis-floor-art',()=>typeof NecropolisFloorArt!=='undefined'&&typeof NecropolisFloorArt.drawChunk==='function'),data(6)],
-  [module('obsidian-knight-art',()=>typeof ObsidianKnightArt!=='undefined'&&hasSprite(ObsidianKnightArt)),module('abyss-eye-art',()=>typeof AbyssEyeArt!=='undefined'&&hasSprite(AbyssEyeArt)),module('crown-shadow-art',()=>typeof CrownShadowArt!=='undefined'&&hasSprite(CrownShadowArt)),module('abyss-herald-art',()=>typeof AbyssHeraldArt!=='undefined'&&hasSprite(AbyssHeraldArt)),module('abyss-floor-art',()=>typeof AbyssFloorArt!=='undefined'&&typeof AbyssFloorArt.drawChunk==='function'),data(7)]
+  [module('obsidian-knight-art',()=>typeof ObsidianKnightArt!=='undefined'&&hasSprite(ObsidianKnightArt)),module('abyss-eye-art',()=>typeof AbyssEyeArt!=='undefined'&&hasSprite(AbyssEyeArt)),module('crown-shadow-art',()=>typeof CrownShadowArt!=='undefined'&&hasSprite(CrownShadowArt)),module('abyss-herald-art',()=>typeof AbyssHeraldArt!=='undefined'&&hasSprite(AbyssHeraldArt)),module('abyss-floor-art',()=>typeof AbyssFloorArt!=='undefined'&&typeof AbyssFloorArt.drawChunk==='function'),data(7),props(7)]
  ].map(Object.freeze));
  const types=Object.freeze([[],[],[10,11,41,42,43,44],[21,22,24],[25,26,27,28],[29,30,31],[33,34,35,36],[37,38,39,40]].map(Object.freeze));
  const pending=new Map(),complete=new Set(),broken=new Set();
@@ -19,11 +21,12 @@ window.RegionMobArt=(()=>{
  const present=part=>{try{return part.probe()===true;}catch(_){return false;}};
  function ready(id){
   if(!valid(id)||broken.has(id)||!groups[id].every(present))return false;
+  if(typeof BossArtV2!=="undefined"&&BossArtV2.recurringReady?.(id)!==true)return false;
   if(!complete.has(id)){
    // A conservative stale-cache repair: if a display-only request touched a
    // fallback before this region was ready, don't keep it after authored load.
    if(typeof MobArtV2!=='undefined')MobArtV2.invalidateAuthored?.(types[id]);
-   if(id>=4)window.clearTerrainCache?.();
+   if(id>=2)window.clearTerrainCache?.();
    complete.add(id);
   }
   return true;
@@ -56,8 +59,8 @@ window.RegionMobArt=(()=>{
   if(ready(id))return Promise.resolve(true);
   if(!valid(id)||broken.has(id))return Promise.reject(Error('Mob region unavailable: '+id));
   if(pending.has(id))return pending.get(id);
-  const task=(async()=>{for(const part of groups[id])await loadPart(id,part);if(!ready(id))throw Error('Incomplete mob art: '+id);return true;})().finally(()=>pending.delete(id));
+  const task=(async()=>{for(const part of groups[id])await loadPart(id,part);if(typeof BossArtV2!=="undefined")await BossArtV2.ensureRecurring(id);if(!ready(id))throw Error('Incomplete mob art: '+id);return true;})().finally(()=>pending.delete(id));
   pending.set(id,task);return task;
  }
- return Object.freeze({ready,ensureRegion,brokenRegion:id=>broken.has(id)});
+ return Object.freeze({ready,ensureRegion,brokenRegion:id=>broken.has(id)||(typeof BossArtV2!=="undefined"&&BossArtV2.recurringBrokenRegion?.(id)===true)});
 })();

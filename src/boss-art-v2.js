@@ -68,8 +68,8 @@ const BossArtV2=(()=>{
  const gait=[0,3,5,0,-3,-5],flights=[-5,-2,3,7,3,-2];
  const profiles=Object.freeze(Object.keys(specs).map(id=>({id,name:specs[id][0]})));
 
- // The Forest and recurring actors are parser-loaded; the seven other
- // final guardians may be deferred until a land is actually selected.
+ // Global/Forest recurring actors are eager; regional recurring pairs and
+ // all final guardians defer until a land is actually selected.
  // Every pack is still the exact authored lexical array. Village includes
  // intact/capped bodies and its separate hand (288 poses) in one group.
  const regionKeys=Object.freeze(["forest","cave","village","swamp","fortress","cathedral","necropolis","abyss"]),regionPending=new Map(),regionAssets=new Map(),regionFetched=new Set(),regionBroken=new Set();
@@ -182,6 +182,80 @@ const BossArtV2=(()=>{
    return true;
   })().finally(()=>regionPending.delete(id));
   regionPending.set(id,task);return task;
+ }
+
+// Recurring raster pairs shared by adjacent lands. The single global lexical
+// pack is registered once; requests from either land share the same in-flight
+// promise. No partially loaded pair can become a playable procedural body.
+ const recurringDefs=Object.freeze({
+  "troll-executioner":Object.freeze({name:"recurringTrollExecutionerRaster",keys:Object.freeze(["8", "10"])}),
+  "ghoul-trapper":Object.freeze({name:"recurringGhoulTrapperRaster",keys:Object.freeze(["11", "22"])}),
+  "drowned-legionary":Object.freeze({name:"recurringDrownedLegionaryRaster",keys:Object.freeze(["21", "25"])}),
+  "marksman-gargoyle":Object.freeze({name:"recurringMarksmanGargoyleRaster",keys:Object.freeze(["26", "30"])}),
+  "monk-guard":Object.freeze({name:"recurringMonkGuardRaster",keys:Object.freeze(["29", "33"])}),
+  "chariot-knight":Object.freeze({name:"recurringChariotKnightRaster",keys:Object.freeze(["34", "37"])}),
+ });
+ const recurringLandPairs=Object.freeze([[],["troll-executioner"],["troll-executioner","ghoul-trapper"],["ghoul-trapper","drowned-legionary"],["drowned-legionary","marksman-gargoyle"],["marksman-gargoyle","monk-guard"],["monk-guard","chariot-knight"],["chariot-knight"]].map(Object.freeze));
+ const recurringKeyPair=new Map(Object.entries(recurringDefs).flatMap(([id,def])=>def.keys.map(key=>[key,id])));
+ const recurringAssets=new Map(),recurringPending=new Map(),recurringFetched=new Map(),recurringBroken=new Set();
+ function validRecurringPayload(data){
+  // Fetched shape alone is insufficient: syntactically valid base64 can
+  // carry an invalid palette/run count. Validate just the selected pair,
+  // without retaining decoded buffers or touching eager/offline decode cost.
+  try{
+   for(const [p,r] of data){
+    const pal=atob(p),rle=atob(r);let pixels=0;
+    if(!pal.length||pal.length%4||pal.length>1024||rle.length%2)return false;
+    for(let i=0;i<rle.length;i+=2){
+     const n=rle.charCodeAt(i),index=rle.charCodeAt(i+1);
+     if(!n||index*4+3>=pal.length)return false;
+     pixels+=n;if(pixels>SIZE*SIZE)return false;
+    }
+    if(pixels!==SIZE*SIZE)return false;
+   }
+   return true;
+  }catch(_){return false;}
+ }
+ function registerRecurring(id,data,fetched=false){
+  if(!Object.prototype.hasOwnProperty.call(recurringDefs,id)||recurringBroken.has(id))return false;
+  if(recurringAssets.has(id))return recurringAssets.get(id)===data;
+  if(!Array.isArray(data)||data.length!==192||!data.every(f=>Array.isArray(f)&&f.length===2&&f.every(v=>typeof v==="string"&&v.length>0&&/^[A-Za-z0-9+/]+={0,2}$/.test(v)))){recurringBroken.add(id);return false;}
+  if(fetched&&!validRecurringPayload(data)){recurringBroken.add(id);return false;}
+  recurringAssets.set(id,data);return true;
+ }
+ function recurringReady(id){return Array.isArray(recurringLandPairs[id])&&recurringLandPairs[id].every(pair=>recurringAssets.has(pair)&&!recurringBroken.has(pair));}
+ function recurringBrokenRegion(id){return !!recurringLandPairs[id]?.some(pair=>recurringBroken.has(pair));}
+ function recurringScript(url,id){
+  return new Promise((resolve,reject)=>{
+   if(!url||!document.head){reject(Error("Recurring pack unavailable: "+id));return;}
+   const script=document.createElement("script");script.async=true;script.src=url;script.setAttribute?.("data-recurring-pair",id);
+   const finish=ok=>{script.remove?.();if(ok)resolve(true);else reject(Error("Recurring pack failed: "+id));};
+   script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.appendChild(script);
+  });
+ }
+ function ensureRecurringPair(id){
+  if(recurringBroken.has(id))return Promise.reject(Error("Invalid recurring pair; reload "+id));
+  if(recurringAssets.has(id))return Promise.resolve(true);
+  if(recurringPending.has(id))return recurringPending.get(id);
+  const task=(async()=>{
+   const def=recurringDefs[id],parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-recurring"][data-recurring-pair="'+id+'"]')||[]);
+   const total=Number(parts[0]?.getAttribute("data-recurring-parts"));
+   if(!def||!Number.isInteger(total)||total<1||total>16||parts.length!==total||parts.some((part,i)=>part.getAttribute("data-recurring-part")!==String(i)||part.getAttribute("data-recurring-parts")!==String(total)||part.getAttribute("src")?.split("?")[0]!=="src/boss-raster/"+def.name+"-"+String(i).padStart(3,"0")+".js"))throw Error("Incomplete recurring art manifest: "+id);
+   while((recurringFetched.get(id)||0)<total){
+    const i=recurringFetched.get(id)||0;await recurringScript(parts[i].getAttribute("src"),id);recurringFetched.set(id,i+1);
+   }
+   // The registrar is compiled after the classic-script lexical declaration,
+   // so even late lexical bindings are explicit and retry never redeclares.
+   await recurringScript("src/recurring-region-register.js?v=pair192v1",id);
+   if(!recurringAssets.has(id)){recurringBroken.add(id);throw Error("Incomplete recurring art: "+id);}
+   return true;
+  })().finally(()=>recurringPending.delete(id));
+  recurringPending.set(id,task);return task;
+ }
+ function ensureRecurring(id){
+  if(recurringReady(id))return Promise.resolve(true);
+  if(!Array.isArray(recurringLandPairs[id])||recurringBrokenRegion(id))return Promise.reject(Error("Recurring land unavailable: "+id));
+  return Promise.all(recurringLandPairs[id].map(ensureRecurringPair)).then(()=>{if(!recurringReady(id))throw Error("Incomplete recurring land: "+id);return true;});
  }
  function regionForKey(key){return key==="12"?2:regionKeys.indexOf(key);}
  const finite=(v,d=0)=>Number.isFinite(v)?v:d;
@@ -504,7 +578,7 @@ const BossArtV2=(()=>{
  function rasterRecurringTrollExecutioner(g,key,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=(((key==="8"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringTrollExecutionerDecoded.get(index);
-  if(!img){const [p,r]=recurringTrollExecutionerRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=recurringAssets.get("troll-executioner")[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    recurringTrollExecutionerDecoded.set(index,img);while(recurringTrollExecutionerDecoded.size>48)recurringTrollExecutionerDecoded.delete(recurringTrollExecutionerDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -516,7 +590,7 @@ const BossArtV2=(()=>{
  function rasterRecurringGhoulTrapper(g,key,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=(((key==="11"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringGhoulTrapperDecoded.get(index);
-  if(!img){const [p,r]=recurringGhoulTrapperRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=recurringAssets.get("ghoul-trapper")[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    recurringGhoulTrapperDecoded.set(index,img);while(recurringGhoulTrapperDecoded.size>48)recurringGhoulTrapperDecoded.delete(recurringGhoulTrapperDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -528,7 +602,7 @@ const BossArtV2=(()=>{
  function rasterRecurringDrownedLegionary(g,key,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=(((key==="21"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringDrownedLegionaryDecoded.get(index);
-  if(!img){const [p,r]=recurringDrownedLegionaryRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=recurringAssets.get("drowned-legionary")[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    recurringDrownedLegionaryDecoded.set(index,img);while(recurringDrownedLegionaryDecoded.size>48)recurringDrownedLegionaryDecoded.delete(recurringDrownedLegionaryDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -540,7 +614,7 @@ const BossArtV2=(()=>{
  function rasterRecurringMarksmanGargoyle(g,key,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=(((key==="26"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMarksmanGargoyleDecoded.get(index);
-  if(!img){const [p,r]=recurringMarksmanGargoyleRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=recurringAssets.get("marksman-gargoyle")[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    recurringMarksmanGargoyleDecoded.set(index,img);while(recurringMarksmanGargoyleDecoded.size>48)recurringMarksmanGargoyleDecoded.delete(recurringMarksmanGargoyleDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -552,7 +626,7 @@ const BossArtV2=(()=>{
  function rasterRecurringMonkGuard(g,key,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=(((key==="29"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringMonkGuardDecoded.get(index);
-  if(!img){const [p,r]=recurringMonkGuardRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=recurringAssets.get("monk-guard")[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    recurringMonkGuardDecoded.set(index,img);while(recurringMonkGuardDecoded.size>48)recurringMonkGuardDecoded.delete(recurringMonkGuardDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -564,7 +638,7 @@ const BossArtV2=(()=>{
  function rasterRecurringChariotKnight(g,key,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
   const index=(((key==="34"?0:3)+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);let img=recurringChariotKnightDecoded.get(index);
-  if(!img){const [p,r]=recurringChariotKnightRaster[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
+  if(!img){const [p,r]=recurringAssets.get("chariot-knight")[index],pal=atob(p),rle=atob(r);img=g.createImageData(SIZE,SIZE);let pos=0;
    for(let i=0;i<rle.length;i+=2){const n=rle.charCodeAt(i),k=rle.charCodeAt(i+1)*4;for(let j=0;j<n;j++){img.data[pos++]=pal.charCodeAt(k);img.data[pos++]=pal.charCodeAt(k+1);img.data[pos++]=pal.charCodeAt(k+2);img.data[pos++]=pal.charCodeAt(k+3);}}
    recurringChariotKnightDecoded.set(index,img);while(recurringChariotKnightDecoded.size>48)recurringChariotKnightDecoded.delete(recurringChariotKnightDecoded.keys().next().value);
   }g.putImageData(img,0,0);return true;
@@ -596,8 +670,15 @@ const BossArtV2=(()=>{
  // Keep this after every authored declaration marker so the reversible
  // monolithic art source works as well as the split browser source.
  for(let id=0;id<regionKeys.length;id++)registerRegion(id,eagerRegionData(id));
+ if(typeof recurringTrollExecutionerRaster!=="undefined")registerRecurring("troll-executioner",recurringTrollExecutionerRaster);
+ if(typeof recurringGhoulTrapperRaster!=="undefined")registerRecurring("ghoul-trapper",recurringGhoulTrapperRaster);
+ if(typeof recurringDrownedLegionaryRaster!=="undefined")registerRecurring("drowned-legionary",recurringDrownedLegionaryRaster);
+ if(typeof recurringMarksmanGargoyleRaster!=="undefined")registerRecurring("marksman-gargoyle",recurringMarksmanGargoyleRaster);
+ if(typeof recurringMonkGuardRaster!=="undefined")registerRecurring("monk-guard",recurringMonkGuardRaster);
+ if(typeof recurringChariotKnightRaster!=="undefined")registerRecurring("chariot-knight",recurringChariotKnightRaster);
+
  function sprite(key,phase=1,dir=0,frame=0,action=0,detached=false){
-  key=String(key);if(!specs[key])return null;const region=regionForKey(key);if(region>=0&&!readyRegion(region))return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
+  key=String(key);if(!specs[key])return null;const region=regionForKey(key);if(region>=0&&!readyRegion(region))return null;const pair=recurringKeyPair.get(key);if(pair&&(!recurringAssets.has(pair)||recurringBroken.has(pair)))return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   if(key==="forest"&&forestHighReady())return forestHighSprite(phase,dir,frame,action);
   if(key==="cave"&&caveHighReady())return caveHighSprite(phase,dir,frame,action);
   if((key==="village"||key==="12")&&villageHighReady())return villageHighSprite(key,phase,dir,frame,action,detached);
@@ -606,6 +687,7 @@ const BossArtV2=(()=>{
   if(key==="cathedral"&&cathedralHighReady())return cathedralHighSprite(phase,dir,frame,action);
   if(key==="necropolis"&&necropolisHighReady())return necropolisHighSprite(phase,dir,frame,action);
   if(key==="abyss"&&abyssHighReady())return abyssHighSprite(phase,dir,frame,action);
+  if((key==="26"||key==="30")&&typeof RecurringMarksmanGargoyleHD!=="undefined"&&RecurringMarksmanGargoyleHD.ready(key))return RecurringMarksmanGargoyleHD.sprite(key,phase,dir,frame,action);
   if(key==="11"&&typeof HungryCorpseArt!=="undefined")return HungryCorpseArt.sprite(phase,dir,frame,action);
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
@@ -959,5 +1041,5 @@ const BossArtV2=(()=>{
   }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:String(key)==="cave"&&caveHighReady()?CAVE_HD_SIZE:(String(key)==="village"||String(key)==="12")&&villageHighReady()?VILLAGE_HD_SIZE:String(key)==="swamp"&&swampHighReady()?SWAMP_HD_SIZE:String(key)==="fortress"&&fortressHighReady()?FORTRESS_HD_SIZE:String(key)==="necropolis"&&necropolisHighReady()?NECROPOLIS_HD_SIZE:String(key)==="cathedral"&&cathedralHighReady()?CATHEDRAL_HD_SIZE:String(key)==="abyss"&&abyssHighReady()?ABYSS_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP,caveHighCacheSize:()=>caveHighCache.size,CAVE_HD_CAP,villageHighCacheSize:()=>villageHighCache.size,VILLAGE_HD_CAP,swampHighCacheSize:()=>swampHighCache.size,SWAMP_HD_CAP,fortressHighCacheSize:()=>fortressHighCache.size,FORTRESS_HD_CAP,necropolisHighCacheSize:()=>necropolisHighCache.size,NECROPOLIS_HD_CAP,cathedralHighCacheSize:()=>cathedralHighCache.size,CATHEDRAL_HD_CAP,abyssHighCacheSize:()=>abyssHighCache.size,ABYSS_HD_CAP});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,recurringReady,recurringBrokenRegion,ensureRecurring,registerRecurring,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>(String(key)==="26"||String(key)==="30")&&typeof RecurringMarksmanGargoyleHD!=="undefined"&&RecurringMarksmanGargoyleHD.ready(key)?192:String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:String(key)==="cave"&&caveHighReady()?CAVE_HD_SIZE:(String(key)==="village"||String(key)==="12")&&villageHighReady()?VILLAGE_HD_SIZE:String(key)==="swamp"&&swampHighReady()?SWAMP_HD_SIZE:String(key)==="fortress"&&fortressHighReady()?FORTRESS_HD_SIZE:String(key)==="necropolis"&&necropolisHighReady()?NECROPOLIS_HD_SIZE:String(key)==="cathedral"&&cathedralHighReady()?CATHEDRAL_HD_SIZE:String(key)==="abyss"&&abyssHighReady()?ABYSS_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP,caveHighCacheSize:()=>caveHighCache.size,CAVE_HD_CAP,villageHighCacheSize:()=>villageHighCache.size,VILLAGE_HD_CAP,swampHighCacheSize:()=>swampHighCache.size,SWAMP_HD_CAP,fortressHighCacheSize:()=>fortressHighCache.size,FORTRESS_HD_CAP,necropolisHighCacheSize:()=>necropolisHighCache.size,NECROPOLIS_HD_CAP,cathedralHighCacheSize:()=>cathedralHighCache.size,CATHEDRAL_HD_CAP,abyssHighCacheSize:()=>abyssHighCache.size,ABYSS_HD_CAP});
 })();

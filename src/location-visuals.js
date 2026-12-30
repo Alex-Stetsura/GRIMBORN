@@ -351,6 +351,7 @@ const LocationVisuals=(()=>{
   // enlarging a low-density architectural wall sprite on high quality.
   if(window.gameSettings?.graphics==="high"&&o.map===6&&o.solid&&o.kind==="cryptWall"){drawStatic(o);return;}
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
+  if(window.gameSettings?.graphics==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h)){live(o,x,y,w,h);return;}
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
  function world(){
