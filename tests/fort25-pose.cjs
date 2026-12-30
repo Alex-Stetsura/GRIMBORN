@@ -5,7 +5,7 @@ function load(quality){let got=null;const fake={globalAlpha:1,save(){},restore()
 const b=load('high'),low=load('low'),dirs=[[0,150,Math.PI/2],[150,0,0],[0,-150,-Math.PI/2],[-150,0,Math.PI]];
 for(let dir=0;dir<4;dir++){
  const [dx,dy,angle]=dirs[dir],e={type:25,x:0,y:0,nightKind:'shieldRush',nightAngle:angle,nightWarn:1.02,nightDash:0,nightActive:0,attackAnim:1.02,attackKind:'night-shieldRush-warn',nightTX:dx,nightTY:dy,attackTX:dx,attackTY:dy};
- const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(25,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(25,dir,4,1)));assert.equal(wind.w,59);assert.equal(wind.h,59);
+ const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(25,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(25,dir,4,1)));assert.equal(wind.w,46);assert.equal(wind.h,46);
  e.nightWarn=0;e.nightDash=.55;e.nightActive=.55;e.attackKind='night-shieldRush';e.attackAnim=.35;e.x=dx;e.y=dy;
  const dash=b.draw(e);assert.equal(hash(dash.cv),hash(b.a.sprite(25,dir,0,2)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(25,dir,0,2)));
  e.nightDash=.1;e.nightActive=.1;e.attackAnim=0;assert.equal(hash(b.draw(e).cv),hash(b.a.sprite(25,dir,0,2)));
@@ -13,4 +13,4 @@ for(let dir=0;dir<4;dir++){
  e.attackAnim=0;assert.equal(hash(b.draw(e).cv),hash(b.a.sprite(25,dir,0,0)));
 }
 assert.equal(b.a.owns({type:25,big:true}),false);
-console.log('PASS actual shield rush locked warning, active dash outlasts attack timer, recovery, all directions high/low; native 59px, no big-boss alias, entity untouched');
+console.log('PASS actual shield rush locked warning, active dash outlasts attack timer, recovery, all directions high/low; 46px visual display, no big-boss alias, entity untouched');

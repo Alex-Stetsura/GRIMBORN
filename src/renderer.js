@@ -1334,6 +1334,8 @@ ArchanitArt.ground();
 WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 if(typeof CaveSupports!=="undefined")CaveSupports.draw();
+GuardianTransformations.draw();
+RegionalGuardianPhases.draw();
 drawFuneralCamp();
 Expedition.draw();
 drawRandomEncounter();
@@ -1348,6 +1350,7 @@ drawRelicVisuals();
 drawMapHazards();
 drawCaveHazards();
 if(typeof NightVisuals!=="undefined")NightVisuals.hazards();
+if(typeof LateSpecies!=="undefined")LateSpecies.drawDarkFields();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
  if(sx<10||sx>W-10||sy<18||sy>H-25){const dx=sx-W/2,dy=sy-H/2,k=Math.min((W/2-13)/Math.max(1,Math.abs(dx)),(H/2-28)/Math.max(1,Math.abs(dy))),ax=W/2+dx*k,ay=H/2+dy*k;
@@ -1356,15 +1359,8 @@ if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
 }
 if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Math.sin(anim*5);c.strokeStyle="#d49aff";c.lineWidth=5;c.beginPath();c.ellipse(px,py-12,19+Math.sin(anim*3)*2,31+Math.sin(anim*3)*3,0,0,Math.PI*2);c.stroke();c.strokeStyle="#7846a6";c.lineWidth=2;c.beginPath();c.ellipse(px,py-12,12,24,0,0,Math.PI*2);c.stroke();c.restore();glow(px,py-12,58,"#a34be8");}
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
-if(altar&&!altar.used){
-let x=X(altar.x),y=Y(altar.y);
-
-rect(x-10,y-5,20,6,"#75603a");
-rect(x-7,y-12,14,8,"#b58a43");
-rect(x-4,y-22,8,9,"#f2c66d");
-rect(x-2,y-19,4,4,"#fff0b0");
-glow(x,y-15,48,"#e8b94f");
-}
+GoldAltar.draw();
+if(typeof VillageHunters!=="undefined")VillageHunters.drawWorld();
 
 for(let g of gems){
 let x=X(g.x),y=Y(g.y);
@@ -1380,9 +1376,15 @@ if(e.dead)continue;
 let x=X(e.x),y=Y(e.y);
 EliteEnemies.drawWarning(e);
 drawMapMobWarning(e);
+if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.draw(e,x,y);
+if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.draw(e,x,y);
+if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.draw(e,x,y);
+if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
+if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
+if(typeof LateSpecies!=="undefined")LateSpecies.drawWarning(e);
 
 if(typeof SwampPatriarch!=="undefined")SwampPatriarch.warning(e);
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
@@ -1413,6 +1415,7 @@ if(e.boneGuard&&time<e.boneRiseUntil){const f=clamp(1-(e.boneRiseUntil-time)/Bon
 if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
 else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
 else if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(typeof LateSpeciesArt!=="undefined"&&LateSpeciesArt.draw(e,x,y)){}
 else if(typeof MobArtV2!=="undefined"&&MobArtV2.draw(e,x,y)){}
 else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
 else if(e.finalGuardian)drawFinalGuardian(e,x,y);
@@ -1421,11 +1424,15 @@ else if(e.type>=8&&e.type<=12)drawMapCreature(e,x,y);
 else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
+RegionalGuardianPhases.body(e,x,y);
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
+if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.draw(e,x,y);
+
 FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
+if(typeof LateSpecies!=="undefined")LateSpecies.drawCarried(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");
@@ -1462,6 +1469,10 @@ for(const b of enemyShots){
   weaponPolygon(c,"#461f39",-11,-3,3,-6,8,0,3,6,-11,3,-4,0);
   weaponPolygon(c,"#cf3e66",-6,-2,2,-4,6,0,2,4,-6,2);circle(3,0,1.5,"#fbd0c4");
   c.restore();glow(x,y,21,"#dc4269");
+ }else if(b.sourceType===54){
+  weaponPolygon(c,"#46334f",-9,-3,1,-6,8,0,1,6,-9,3,-4,0);circle(0,0,4,"#a68ac8");circle(2,0,2,"#e2cbf1");c.restore();glow(x,y,14,"#9d78c5");
+ }else if(b.sourceType===49){
+  weaponPolygon(c,"#455363",-9,-3,1,-5,9,0,1,5,-9,3,-4,0);weaponPolygon(c,"#c2d5ee",-6,-1,2,-3,6,0,2,3,-6,1);c.restore();glow(x,y,13,"#adbfdc");
  }else if(b.sourceType===5){
   const col=b.sourceBig?"#f49b5b":"#d99151";
   line(-16,0,8,0,"#68402c",2.5);line(-15,0,8,0,col,1.4);
@@ -1490,6 +1501,7 @@ if(hero===3)glow(W/2,H/2-25,27,"#b64c72",0);
 
 c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);
+GoldAltar.drawActivationMotes();
 if(map===2)VillageCart.drawCarry(sideQuest);
 if(map===6)NecropolisPassage.drawCarry(RouteChoices.current);
 ChapterJourney.draw();
@@ -1509,6 +1521,8 @@ if(window.gameSettings?.lighting!==false){
  lighting();
 }
 WeatherState.draw(time,map,"air");
+GuardianTransformations.labels();
+RegionalGuardianPhases.labels();
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);
@@ -1541,6 +1555,8 @@ g.addColorStop(1,"#acbccc00");
 c.fillStyle=g;
 c.fillRect(x-80,y-80,160,160);
 }
+
+GoldAltar.drawGuide();
 
 if(stick && window.gameSettings?.joystick!==false&&!window.MobileControls?.usesDom()){
 let x=stick.x*W/innerWidth;

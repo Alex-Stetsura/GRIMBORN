@@ -24,7 +24,7 @@ function cast(id){
  else r(`weaponDefinitions.get(${JSON.stringify(id)}).fire(realTarget)`);
 }
 function win(){
- r("time=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);if(guardianRun.arm)hit(guardianRun.arm,1e9);completeGuardianVictory()");
+ r("time=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);if(guardianRun.arm)hit(guardianRun.arm,1e9);completeGuardianVictory()");
  assert(r("guardianRun.defeated&&state==='over'"));
 }
 start();evolve("spear");cast("spear");evolve("poison"); // no actual poison cast
@@ -50,7 +50,7 @@ r("save.challengeUnlocked=true");start(0,1,"dash");evolve("fire");cast("fire");w
  assert(r("state==='over'"));assert.equal(r("JSON.stringify(save.recipeArchive)"),best);
  // Village two-body guardian must actually finish; the main body's death
  // cannot cause a partial victory record before defeating the detached arm.
- start(2,1);evolve("fire");cast("fire");r("time=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);completeGuardianVictory()");
+ start(2,1);evolve("fire");cast("fire");r("time=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);completeGuardianVictory()");
  assert(r("guardianRun.arm&&!guardianRun.arm.dead&&!guardianRun.defeated"));assert.equal(r("JSON.stringify(save.recipeArchive)"),best);
  r("hit(guardianRun.arm,1e9);completeGuardianVictory()");assert(r("RecipeArchive.record('fire').map===2&&RecipeArchive.count()===3"));
  r("main();save.grimoireSynergy=true;openGrimoires('grimoireSynergy')");

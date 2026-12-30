@@ -1,0 +1,178 @@
+[
+  {
+    "direction": 0,
+    "slot": 0,
+    "bbox": [
+      25,
+      16,
+      102,
+      122
+    ],
+    "sha256": "f1d3db1bc473f952b0671dc42102576f0359137751af3ae3c8322d3cbc58afec"
+  },
+  {
+    "direction": 1,
+    "slot": 0,
+    "bbox": [
+      21,
+      19,
+      106,
+      122
+    ],
+    "sha256": "217d6fca67a1fc4a933988feec0a03829cb8661cc47d7c0685999df50baa2145"
+  },
+  {
+    "direction": 2,
+    "slot": 0,
+    "bbox": [
+      24,
+      16,
+      104,
+      122
+    ],
+    "sha256": "132c93c9cc3af6104c5b0147515a255881649b8b030e3dbd8fc8c559b38bd0e7"
+  },
+  {
+    "direction": 3,
+    "slot": 0,
+    "bbox": [
+      20,
+      18,
+      108,
+      122
+    ],
+    "sha256": "0cf068085afa428785f16edf4780633a86203fdf6231fd6b4b715615ed159ea8"
+  },
+  {
+    "direction": 0,
+    "slot": 1,
+    "bbox": [
+      22,
+      15,
+      105,
+      122
+    ],
+    "sha256": "b79ac957807c30e45f13215baca9678d5091899c5870bfc21b4f3cc5ef663517"
+  },
+  {
+    "direction": 1,
+    "slot": 1,
+    "bbox": [
+      17,
+      19,
+      110,
+      122
+    ],
+    "sha256": "883b63f08b7b37c26e65b661cf563ac4a896cf83c04935c084c0168dc4cbdd49"
+  },
+  {
+    "direction": 2,
+    "slot": 1,
+    "bbox": [
+      22,
+      10,
+      106,
+      122
+    ],
+    "sha256": "92e4a542d430825da48d764009d9ed1e883ad29e0623d9afbb594d0867f66788"
+  },
+  {
+    "direction": 3,
+    "slot": 1,
+    "bbox": [
+      17,
+      20,
+      111,
+      122
+    ],
+    "sha256": "64f8124a595e84f613b9d2934b768bf7775ac5644ef95906bea677bb2d63a70e"
+  },
+  {
+    "direction": 0,
+    "slot": 2,
+    "bbox": [
+      24,
+      13,
+      103,
+      122
+    ],
+    "sha256": "2074406fbbbde3ca4010727ea1bb47071e60ecbfd3b208ac5f7343ce18014b9b"
+  },
+  {
+    "direction": 1,
+    "slot": 2,
+    "bbox": [
+      17,
+      18,
+      111,
+      122
+    ],
+    "sha256": "9577482ab67ff32f371083895b939dc99f2a410f799919ed7889133f1b6f8f72"
+  },
+  {
+    "direction": 2,
+    "slot": 2,
+    "bbox": [
+      20,
+      10,
+      107,
+      122
+    ],
+    "sha256": "3cd6f8fa680b77cb50d96ecb2bd335e8bd15bdc7401b598b25129652a4d87fc4"
+  },
+  {
+    "direction": 3,
+    "slot": 2,
+    "bbox": [
+      17,
+      21,
+      111,
+      122
+    ],
+    "sha256": "1dfe451513fd31317ca9bd06051a65d796b9db95ca1f6b953960b61a77478bd8"
+  },
+  {
+    "direction": 0,
+    "slot": 3,
+    "bbox": [
+      21,
+      28,
+      107,
+      122
+    ],
+    "sha256": "14f59f86f35f64011dbf2834d9aa6ee323c3b3a8869652eb4f27934342af4687"
+  },
+  {
+    "direction": 1,
+    "slot": 3,
+    "bbox": [
+      14,
+      33,
+      113,
+      122
+    ],
+    "sha256": "2f7055e3a65a7229dd798f05cbde7da3401922869b93ff9b0f4ec9781953939b"
+  },
+  {
+    "direction": 2,
+    "slot": 3,
+    "bbox": [
+      19,
+      26,
+      108,
+      122
+    ],
+    "sha256": "c1011ac51aaaf2a0d1f8c534d94118ae1ede702343965b446a7a2c76c7d0a925"
+  },
+  {
+    "direction": 3,
+    "slot": 3,
+    "bbox": [
+      12,
+      38,
+      115,
+      122
+    ],
+    "sha256": "20c9de71d9cde4bfc1ca47937215620fecf5bc7b79d181e7062b7af588cb53ff"
+  }
+]

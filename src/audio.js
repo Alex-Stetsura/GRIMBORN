@@ -681,6 +681,27 @@ const soundtrack = (() => {
    const now=beginCue("regional:guardian:death:"+e.guardianMap,.25,2);if(now!==null)regionGuardianCue(now,e.guardianMap,"death",Math.max(.35,gain),e.phase||1,e.specialType||0);
    return;
   }
+  if(e.type===43||e.type===44){
+   const wind=event==="attack"&&/-warn$/.test(e.attackKind||""),attack=event==="attack"&&!wind;
+   const now=beginCue("village-hunter:"+e.type+":"+(wind?"wind":event),wind?.3:attack?.22:1.55,wind?2:1);if(now===null)return;
+   if(e.type===43){hiss(now,.10*gain,wind?900:1600,.13,"bandpass",1);sweep(now+.03,wind?340:170,85,"triangle",.1*gain,.2,900,1);}
+   else{hiss(now,.07*gain,wind?700:3200,.12,wind?"lowpass":"highpass",1);sweep(now+.04,wind?250:930,wind?115:240,"triangle",.075*gain,.12,1900,1);}
+   return;
+  }
+  if(e.type===42){
+   const plant=event==="attack"&&e.attackKind==="village-coffin-planted",wind=event==="attack"&&e.attackKind==="village-coffin-warn";
+   const now=beginCue("village-coffin:"+(plant?"plant":wind?"wind":event),plant?.4:wind?.25:1.4,plant||wind?2:1);if(now===null)return;
+   sweep(now,plant?93:wind?220:145,plant?44:wind?95:55,"triangle",.12*gain,.20,650,2);
+   hiss(now+.035,.12*gain,plant?580:1100,.16,"lowpass",1);if(plant)sweep(now+.045,520,170,"square",.038*gain,.14,1300,1);return;
+  }
+  if(e.type===41){
+   const wind=e.attackKind==="village-bell-warn",ring=event==="attack"&&e.attackKind==="village-bell-call",part=event==="death"?"death":wind?"wind":ring?"ring":event;
+   const now=beginCue("village-bell:"+part,part==="ring"?.4:part==="wind"?.25:1.75,ring||wind?2:1);if(now===null)return;
+   if(ring){sweep(now,510,468,"sine",.16*gain,.48,1400,2);sweep(now,1177,1109,"sine",.085*gain,.3,2600,2);sweep(now+.025,2240,2090,"triangle",.047*gain,.17,3500,2);}
+   else if(wind){hiss(now,.07*gain,1450,.1,"bandpass",2);sweep(now+.04,930,640,"triangle",.08*gain,.15,2400,2);}
+   else{hiss(now,.065*gain,530,.16,"lowpass",1);sweep(now+.04,220,72,"triangle",.065*gain,.23,790,1);}
+   return;
+  }
   if(id>=21){
    const warning=event==="attack"&&(/(?:-warn|-warning)$/.test(String(e.attackKind||"")));
    const part=event==="death"?5:event==="attack"?warning?2:3:0;

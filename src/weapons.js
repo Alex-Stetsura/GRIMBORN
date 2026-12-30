@@ -498,8 +498,8 @@ for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
 const ordinaryBasicTarget=hero===7?Malkar.target(p,[],p.range):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
-if(ordinaryBasicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
-const basicTarget=GuardianPrimaryFocus.choose(ordinaryBasicTarget);
+const basicTarget=GuardianTransformations.rangedTarget(GuardianPrimaryFocus.choose(ordinaryBasicTarget));
+if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate*(hero===8?Archanit.rate(p):1);
 }

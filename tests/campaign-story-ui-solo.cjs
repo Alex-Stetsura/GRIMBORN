@@ -23,7 +23,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  r("StoryUI.backJournal();resume()");assert.equal(r("state"),"play");
  // Actual first guardian victory produces story evidence, without replacing
  // or re-crediting the existing result. Once dismissed, the normal result is shown.
- r("time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()");
+ r("time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(boss,1e9);completeGuardianVictory()");
  assert.equal(r("state"),"story");assert.equal(r("StoryUI.active"),"m0-clear");assert(r("save.story.cleared[0]"));
  r("StoryUI.skip()");assert.equal(r("state"),"over");assert.match(a.get("panel").innerHTML,/ПОБЕДА/);assert.match(a.get("panel").innerHTML,/ЛЕТОПИСЬ/);
  const gold=r("save.gold");r("openStoryJournal();StoryUI.read('m0-clear');StoryUI.skip();StoryUI.backJournal()");assert.equal(r("save.gold"),gold);assert.equal(r("state"),"over");
@@ -34,7 +34,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  r("selectCampaignMap(1);startStoryRun();skipRunIntroduction();StoryUI.skip()");
  r("p.hp=0;finish(false)");assert.equal(r("state"),"over");
  r("retryStoryRun();skipRunIntroduction()");assert.equal(r("state"),"play");
- r("time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()");
+ r("time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(boss,1e9);completeGuardianVictory()");
  assert.equal(r("StoryUI.active"),"m1-clear");r("StoryUI.skip();main()");
 
  assert(!r("CampaignStory.choose('release')"));

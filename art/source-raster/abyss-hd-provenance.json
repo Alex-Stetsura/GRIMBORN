@@ -1,0 +1,3124 @@
+{
+  "base": "64c8170855fa809c11c90ef7243d51a8b5c05fac",
+  "acceptedUnique": 96,
+  "exactMirrorDuplicates": 0,
+  "size": [
+    1792,
+    2688
+  ],
+  "cellSize": 224,
+  "oldLogicalSize": 112,
+  "atlasSHA256": "4ee8935f51236110e3edc0f259f63567374504a09bfb489f18c47ef685fba6aa",
+  "phaseLibraries": [
+    "libfile_fde3_f-cc4ca4f5e214819188238b50e86d2ecf_e24bbebcc08881919420e7c2dcece6ef",
+    "libfile_fde3_f-420f32bb81f88191b4d79258c11ff254_e24bbebcc08881919420e7c2dcece6ef",
+    "libfile_fde3_f-0a33f1f4c9fc8191b815d9064f5c371e_e24bbebcc08881919420e7c2dcece6ef"
+  ],
+  "rawIdleLibrary": "libfile_fde3_f-94ceffc766f881919d8379c9c3150c67_e24bbebcc08881919420e7c2dcece6ef",
+  "cells": [
+    {
+      "phase": 1,
+      "direction": 0,
+      "oldBBox": [
+        22,
+        16,
+        201,
+        209
+      ],
+      "newBBox": [
+        30,
+        18,
+        193,
+        209
+      ],
+      "widthRatio": 0.9111111111111111,
+      "heightRatio": 0.9896907216494846,
+      "solid": 0.9014530283412459,
+      "accepted": true,
+      "digest": "5878e5da966b7a0492541646803756cb43741e7daa6a904c488e0e2192c6036c",
+      "slot": 0,
+      "index": 0,
+      "sourceRGBA": "5878e5da966b7a0492541646803756cb43741e7daa6a904c488e0e2192c6036c",
+      "rgbaSHA256": "46887f33ef757b3691ea31a756b3f699a8697a735a816cb8a33ada1532c30186",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8747120820827807
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 1,
+      "oldBBox": [
+        26,
+        18,
+        201,
+        209
+      ],
+      "newBBox": [
+        33,
+        19,
+        194,
+        209
+      ],
+      "widthRatio": 0.9204545454545454,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9100111700642278,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "b7e589068abaeb0297db613c1c135f4b5f98ea11866fd532c1535fad3ceff7ea",
+      "index": 1,
+      "sourceRGBA": "b7e589068abaeb0297db613c1c135f4b5f98ea11866fd532c1535fad3ceff7ea",
+      "rgbaSHA256": "b7e589068abaeb0297db613c1c135f4b5f98ea11866fd532c1535fad3ceff7ea",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.886614066113454
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 2,
+      "oldBBox": [
+        24,
+        16,
+        197,
+        209
+      ],
+      "newBBox": [
+        34,
+        17,
+        187,
+        209
+      ],
+      "widthRatio": 0.8850574712643678,
+      "heightRatio": 0.9948453608247423,
+      "solid": 0.908626242823134,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "f4d7a0ed62d24f420ea4744752201a5a186d4ee8427247dde91d257ed20b514c",
+      "index": 2,
+      "sourceRGBA": "f4d7a0ed62d24f420ea4744752201a5a186d4ee8427247dde91d257ed20b514c",
+      "rgbaSHA256": "f4d7a0ed62d24f420ea4744752201a5a186d4ee8427247dde91d257ed20b514c",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8855602565852327
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 3,
+      "oldBBox": [
+        24,
+        18,
+        193,
+        209
+      ],
+      "newBBox": [
+        37,
+        19,
+        180,
+        209
+      ],
+      "widthRatio": 0.8470588235294118,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9060302259464312,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "e4ce411ad55450faba90b3c2c3c31754a8044a39e6f84d71d7c26146c57f0ec8",
+      "index": 3,
+      "sourceRGBA": "e4ce411ad55450faba90b3c2c3c31754a8044a39e6f84d71d7c26146c57f0ec8",
+      "rgbaSHA256": "e4ce411ad55450faba90b3c2c3c31754a8044a39e6f84d71d7c26146c57f0ec8",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8807272727272727
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 4,
+      "oldBBox": [
+        22,
+        18,
+        203,
+        209
+      ],
+      "newBBox": [
+        39,
+        18,
+        186,
+        209
+      ],
+      "widthRatio": 0.8131868131868132,
+      "heightRatio": 1.0,
+      "solid": 0.9063768115942029,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "d2da496e54a3a6f53192b28cff1135f9920a18f76ff84a212a509625191db028",
+      "index": 4,
+      "sourceRGBA": "d2da496e54a3a6f53192b28cff1135f9920a18f76ff84a212a509625191db028",
+      "rgbaSHA256": "d2da496e54a3a6f53192b28cff1135f9920a18f76ff84a212a509625191db028",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.882523107316729
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 5,
+      "oldBBox": [
+        24,
+        18,
+        199,
+        209
+      ],
+      "newBBox": [
+        35,
+        19,
+        188,
+        209
+      ],
+      "widthRatio": 0.875,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9124364573637861,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "fd497311709833c27437673117518e9d4513970d1dea674a0ebe543a9dbe446a",
+      "index": 5,
+      "sourceRGBA": "fd497311709833c27437673117518e9d4513970d1dea674a0ebe543a9dbe446a",
+      "rgbaSHA256": "fd497311709833c27437673117518e9d4513970d1dea674a0ebe543a9dbe446a",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.889136956673411
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 6,
+      "oldBBox": [
+        34,
+        18,
+        187,
+        209
+      ],
+      "newBBox": [
+        39,
+        19,
+        182,
+        209
+      ],
+      "widthRatio": 0.935064935064935,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9154541601921176,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "83a11852eb1b90028373d72235f278358980b9ecf0fbb178f3258ccb444443fb",
+      "index": 6,
+      "sourceRGBA": "83a11852eb1b90028373d72235f278358980b9ecf0fbb178f3258ccb444443fb",
+      "rgbaSHA256": "83a11852eb1b90028373d72235f278358980b9ecf0fbb178f3258ccb444443fb",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8911578657865786
+    },
+    {
+      "phase": 1,
+      "direction": 0,
+      "slot": 7,
+      "oldBBox": [
+        22,
+        18,
+        205,
+        209
+      ],
+      "newBBox": [
+        34,
+        20,
+        193,
+        209
+      ],
+      "widthRatio": 0.8695652173913043,
+      "heightRatio": 0.9895833333333334,
+      "solid": 0.9074321004982806,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "24a285f32326914f8a6e5539b1ead9a5001b60e91f88e8eaee60e4001e3a2792",
+      "index": 7,
+      "sourceRGBA": "24a285f32326914f8a6e5539b1ead9a5001b60e91f88e8eaee60e4001e3a2792",
+      "rgbaSHA256": "24a285f32326914f8a6e5539b1ead9a5001b60e91f88e8eaee60e4001e3a2792",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.880970225522927
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "oldBBox": [
+        26,
+        14,
+        187,
+        209
+      ],
+      "newBBox": [
+        31,
+        16,
+        182,
+        209
+      ],
+      "widthRatio": 0.9382716049382716,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.9044285609019233,
+      "accepted": true,
+      "digest": "c5ed111bb49ad0e17399d05f8dfa7ea40f4a2cf8407205468d9eed03919bde81",
+      "slot": 0,
+      "index": 8,
+      "sourceRGBA": "c5ed111bb49ad0e17399d05f8dfa7ea40f4a2cf8407205468d9eed03919bde81",
+      "rgbaSHA256": "e96aa101c8cc17a9e3bb36581d507602a57c37105da04840c7943393f45ca469",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8760885082084225
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 1,
+      "oldBBox": [
+        30,
+        14,
+        181,
+        209
+      ],
+      "newBBox": [
+        37,
+        15,
+        174,
+        209
+      ],
+      "widthRatio": 0.9078947368421053,
+      "heightRatio": 0.9948979591836735,
+      "solid": 0.9104926374219413,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "44d62e0b559b5b48f8c49b5c18a76206c3c5126463167283419131e2ca6ffdd6",
+      "index": 9,
+      "sourceRGBA": "44d62e0b559b5b48f8c49b5c18a76206c3c5126463167283419131e2ca6ffdd6",
+      "rgbaSHA256": "44d62e0b559b5b48f8c49b5c18a76206c3c5126463167283419131e2ca6ffdd6",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8891063765715577
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 2,
+      "oldBBox": [
+        28,
+        16,
+        181,
+        209
+      ],
+      "newBBox": [
+        39,
+        17,
+        170,
+        209
+      ],
+      "widthRatio": 0.8571428571428571,
+      "heightRatio": 0.9948453608247423,
+      "solid": 0.9120168329177057,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "7d8e90b208f4e30f1c8646be5c8f05b4581815c908f93ebf5fe4feb6c53299b2",
+      "index": 10,
+      "sourceRGBA": "7d8e90b208f4e30f1c8646be5c8f05b4581815c908f93ebf5fe4feb6c53299b2",
+      "rgbaSHA256": "7d8e90b208f4e30f1c8646be5c8f05b4581815c908f93ebf5fe4feb6c53299b2",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8903682288496653
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 3,
+      "oldBBox": [
+        30,
+        14,
+        183,
+        209
+      ],
+      "newBBox": [
+        40,
+        15,
+        173,
+        209
+      ],
+      "widthRatio": 0.8701298701298701,
+      "heightRatio": 0.9948979591836735,
+      "solid": 0.910641253183116,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "de95b5ead4b465674def040d80ae44684fdf3419ecacc2b89d50eec541c3c0b7",
+      "index": 11,
+      "sourceRGBA": "de95b5ead4b465674def040d80ae44684fdf3419ecacc2b89d50eec541c3c0b7",
+      "rgbaSHA256": "de95b5ead4b465674def040d80ae44684fdf3419ecacc2b89d50eec541c3c0b7",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8892991710625471
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 4,
+      "oldBBox": [
+        26,
+        18,
+        187,
+        209
+      ],
+      "newBBox": [
+        40,
+        19,
+        172,
+        209
+      ],
+      "widthRatio": 0.8209876543209876,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9060822181264524,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "032f74c814592979c6e27896fb113b2c4f373843a2fe73c801e300a6de7a89fb",
+      "index": 12,
+      "sourceRGBA": "032f74c814592979c6e27896fb113b2c4f373843a2fe73c801e300a6de7a89fb",
+      "rgbaSHA256": "032f74c814592979c6e27896fb113b2c4f373843a2fe73c801e300a6de7a89fb",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8836355110972178
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 5,
+      "oldBBox": [
+        26,
+        14,
+        187,
+        207
+      ],
+      "newBBox": [
+        35,
+        16,
+        179,
+        207
+      ],
+      "widthRatio": 0.8950617283950617,
+      "heightRatio": 0.9896907216494846,
+      "solid": 0.908126951848355,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "7c570d485d1d423fb35f6dbcf30b368061f7e62eb67518a55ab56db9a89eb1d1",
+      "index": 13,
+      "sourceRGBA": "7c570d485d1d423fb35f6dbcf30b368061f7e62eb67518a55ab56db9a89eb1d1",
+      "rgbaSHA256": "7c570d485d1d423fb35f6dbcf30b368061f7e62eb67518a55ab56db9a89eb1d1",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8853642993698223
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 6,
+      "oldBBox": [
+        38,
+        22,
+        181,
+        209
+      ],
+      "newBBox": [
+        48,
+        24,
+        170,
+        209
+      ],
+      "widthRatio": 0.8541666666666666,
+      "heightRatio": 0.9893617021276596,
+      "solid": 0.9140857533585391,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "dd344894c62bda998c0f4020b38244f48c14af53d030b31c95e3400d9f67d46b",
+      "index": 14,
+      "sourceRGBA": "dd344894c62bda998c0f4020b38244f48c14af53d030b31c95e3400d9f67d46b",
+      "rgbaSHA256": "dd344894c62bda998c0f4020b38244f48c14af53d030b31c95e3400d9f67d46b",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8916352793471437
+    },
+    {
+      "phase": 1,
+      "direction": 1,
+      "slot": 7,
+      "oldBBox": [
+        28,
+        18,
+        193,
+        209
+      ],
+      "newBBox": [
+        34,
+        19,
+        186,
+        209
+      ],
+      "widthRatio": 0.9216867469879518,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.906623869273417,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "19ef1f961da95687a2cec0894eef24d14200f8917c64ea24adf7120db5f518c0",
+      "index": 15,
+      "sourceRGBA": "19ef1f961da95687a2cec0894eef24d14200f8917c64ea24adf7120db5f518c0",
+      "rgbaSHA256": "19ef1f961da95687a2cec0894eef24d14200f8917c64ea24adf7120db5f518c0",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8836746302616609
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "oldBBox": [
+        18,
+        22,
+        205,
+        209
+      ],
+      "newBBox": [
+        30,
+        23,
+        194,
+        209
+      ],
+      "widthRatio": 0.8776595744680851,
+      "heightRatio": 0.9946808510638298,
+      "solid": 0.8946489563567362,
+      "accepted": true,
+      "digest": "a49fa9f01145a1a2be7c567ccaef32eb6550e5c5a73253951e24a8d7e703fb80",
+      "slot": 0,
+      "index": 16,
+      "sourceRGBA": "a49fa9f01145a1a2be7c567ccaef32eb6550e5c5a73253951e24a8d7e703fb80",
+      "rgbaSHA256": "9c0755c1a9f6503799b23190eedb57f8a9b0d8de3a27541bec4c9509869c0e8d",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8675842779331665
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 1,
+      "oldBBox": [
+        18,
+        22,
+        197,
+        209
+      ],
+      "newBBox": [
+        26,
+        23,
+        189,
+        209
+      ],
+      "widthRatio": 0.9111111111111111,
+      "heightRatio": 0.9946808510638298,
+      "solid": 0.8970145969339104,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "f107925e14eb57d80e7faf2949bb439f91458971e7729b1acf6bc141439614e4",
+      "index": 17,
+      "sourceRGBA": "f107925e14eb57d80e7faf2949bb439f91458971e7729b1acf6bc141439614e4",
+      "rgbaSHA256": "f107925e14eb57d80e7faf2949bb439f91458971e7729b1acf6bc141439614e4",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8644235526966848
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 2,
+      "oldBBox": [
+        26,
+        20,
+        205,
+        209
+      ],
+      "newBBox": [
+        30,
+        22,
+        202,
+        209
+      ],
+      "widthRatio": 0.9611111111111111,
+      "heightRatio": 0.9894736842105263,
+      "solid": 0.8933211601938338,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "7a7d291cea5b21b8756f4fb41cd147f721b158e4f5e291eee12003ab47592f95",
+      "index": 18,
+      "sourceRGBA": "7a7d291cea5b21b8756f4fb41cd147f721b158e4f5e291eee12003ab47592f95",
+      "rgbaSHA256": "7a7d291cea5b21b8756f4fb41cd147f721b158e4f5e291eee12003ab47592f95",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8575473606148453
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 3,
+      "oldBBox": [
+        26,
+        22,
+        197,
+        209
+      ],
+      "newBBox": [
+        33,
+        22,
+        189,
+        209
+      ],
+      "widthRatio": 0.9127906976744186,
+      "heightRatio": 1.0,
+      "solid": 0.892530155500654,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "c86a0dd9689ae75436da1fe22a3af8aa96f126f5f8540bf68203448790058870",
+      "index": 19,
+      "sourceRGBA": "c86a0dd9689ae75436da1fe22a3af8aa96f126f5f8540bf68203448790058870",
+      "rgbaSHA256": "c86a0dd9689ae75436da1fe22a3af8aa96f126f5f8540bf68203448790058870",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8590711987690586
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 4,
+      "oldBBox": [
+        22,
+        22,
+        203,
+        209
+      ],
+      "newBBox": [
+        40,
+        23,
+        186,
+        209
+      ],
+      "widthRatio": 0.8076923076923077,
+      "heightRatio": 0.9946808510638298,
+      "solid": 0.8991608901860635,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "8542936bd0e93c819798f6f1ec35475eaa987df776675c30364708b2cfada08b",
+      "index": 20,
+      "sourceRGBA": "8542936bd0e93c819798f6f1ec35475eaa987df776675c30364708b2cfada08b",
+      "rgbaSHA256": "8542936bd0e93c819798f6f1ec35475eaa987df776675c30364708b2cfada08b",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8643473381496809
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 5,
+      "oldBBox": [
+        22,
+        22,
+        201,
+        209
+      ],
+      "newBBox": [
+        31,
+        24,
+        192,
+        209
+      ],
+      "widthRatio": 0.9,
+      "heightRatio": 0.9893617021276596,
+      "solid": 0.8972977019237967,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "beb66608b0774c5963f270f422108648d3b5adf3210a6ff7a0e291f57b4c5163",
+      "index": 21,
+      "sourceRGBA": "beb66608b0774c5963f270f422108648d3b5adf3210a6ff7a0e291f57b4c5163",
+      "rgbaSHA256": "beb66608b0774c5963f270f422108648d3b5adf3210a6ff7a0e291f57b4c5163",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8657999277717587
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 6,
+      "oldBBox": [
+        40,
+        22,
+        183,
+        209
+      ],
+      "newBBox": [
+        47,
+        23,
+        176,
+        209
+      ],
+      "widthRatio": 0.9027777777777778,
+      "heightRatio": 0.9946808510638298,
+      "solid": 0.9410227196568595,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "3aff20e7aa4c7ecdfc7819ddbfa53762a67767a074ba6ac864c6d15328d1652f",
+      "replacementRaw": "phase1-dir2-windup4.png",
+      "replacementLibraryId": "libfile_fde3_f-294e32156afc819187e7fcf3000b45bc_e24bbebcc08881919420e7c2dcece6ef",
+      "index": 22,
+      "sourceRGBA": "3aff20e7aa4c7ecdfc7819ddbfa53762a67767a074ba6ac864c6d15328d1652f",
+      "rgbaSHA256": "3aff20e7aa4c7ecdfc7819ddbfa53762a67767a074ba6ac864c6d15328d1652f",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9271658742736397
+    },
+    {
+      "phase": 1,
+      "direction": 2,
+      "slot": 7,
+      "oldBBox": [
+        20,
+        22,
+        199,
+        209
+      ],
+      "newBBox": [
+        26,
+        24,
+        193,
+        209
+      ],
+      "widthRatio": 0.9333333333333333,
+      "heightRatio": 0.9893617021276596,
+      "solid": 0.8915801614763552,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "2cfbd2be8cfee4369f90dc627ce9ef0b47c38e4945286a13afc9431be121f1ce",
+      "index": 23,
+      "sourceRGBA": "2cfbd2be8cfee4369f90dc627ce9ef0b47c38e4945286a13afc9431be121f1ce",
+      "rgbaSHA256": "2cfbd2be8cfee4369f90dc627ce9ef0b47c38e4945286a13afc9431be121f1ce",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.857578699209541
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "oldBBox": [
+        38,
+        14,
+        195,
+        209
+      ],
+      "newBBox": [
+        40,
+        16,
+        193,
+        209
+      ],
+      "widthRatio": 0.9746835443037974,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.9040017654847727,
+      "accepted": true,
+      "digest": "ce10bacafdc9585525cf897a2f267cb4b60a763c81a52a0586111eeccf9751fc",
+      "slot": 0,
+      "index": 24,
+      "sourceRGBA": "ce10bacafdc9585525cf897a2f267cb4b60a763c81a52a0586111eeccf9751fc",
+      "rgbaSHA256": "1102d394c30afb337080cc7ab7d1bec7db264255643419b85a5e20b6f965e674",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8778484177441246
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 1,
+      "oldBBox": [
+        38,
+        16,
+        197,
+        209
+      ],
+      "newBBox": [
+        38,
+        22,
+        197,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9690721649484536,
+      "solid": 0.8944378872823842,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "f267e37006b169aa91865a06463a7f674e6bef22f72a69cb5636c5e5699269e6",
+      "index": 25,
+      "sourceRGBA": "f267e37006b169aa91865a06463a7f674e6bef22f72a69cb5636c5e5699269e6",
+      "rgbaSHA256": "f267e37006b169aa91865a06463a7f674e6bef22f72a69cb5636c5e5699269e6",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8597461533007161
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 2,
+      "oldBBox": [
+        38,
+        14,
+        197,
+        209
+      ],
+      "newBBox": [
+        40,
+        15,
+        196,
+        209
+      ],
+      "widthRatio": 0.98125,
+      "heightRatio": 0.9948979591836735,
+      "solid": 0.8931876696124139,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "10bbef2942e7b916d5d8c16c0036a1af4e62013ed175b493ea0bddf180587fe9",
+      "index": 26,
+      "sourceRGBA": "10bbef2942e7b916d5d8c16c0036a1af4e62013ed175b493ea0bddf180587fe9",
+      "rgbaSHA256": "10bbef2942e7b916d5d8c16c0036a1af4e62013ed175b493ea0bddf180587fe9",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8560186728909637
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 3,
+      "oldBBox": [
+        38,
+        14,
+        197,
+        209
+      ],
+      "newBBox": [
+        45,
+        16,
+        189,
+        209
+      ],
+      "widthRatio": 0.90625,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.8988928807097295,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "2bf308fec5f5aa65959b10733198855f5d0505320f81e8562c6b5b7778ec3b87",
+      "index": 27,
+      "sourceRGBA": "2bf308fec5f5aa65959b10733198855f5d0505320f81e8562c6b5b7778ec3b87",
+      "rgbaSHA256": "2bf308fec5f5aa65959b10733198855f5d0505320f81e8562c6b5b7778ec3b87",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8671051700968951
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 4,
+      "oldBBox": [
+        38,
+        18,
+        199,
+        209
+      ],
+      "newBBox": [
+        52,
+        20,
+        185,
+        209
+      ],
+      "widthRatio": 0.8271604938271605,
+      "heightRatio": 0.9895833333333334,
+      "solid": 0.9087640808500439,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "35c6742fbce442244ddeba9a45cb0223a4f095db000b15e7075203a918f77d6a",
+      "index": 28,
+      "sourceRGBA": "35c6742fbce442244ddeba9a45cb0223a4f095db000b15e7075203a918f77d6a",
+      "rgbaSHA256": "35c6742fbce442244ddeba9a45cb0223a4f095db000b15e7075203a918f77d6a",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8774298056155507
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 5,
+      "oldBBox": [
+        38,
+        16,
+        199,
+        209
+      ],
+      "newBBox": [
+        39,
+        19,
+        198,
+        209
+      ],
+      "widthRatio": 0.9876543209876543,
+      "heightRatio": 0.9845360824742269,
+      "solid": 0.895014245014245,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "5674a77a86447cb279183968975c9cd23f2630dfbab69e1663e404414e348c11",
+      "index": 29,
+      "sourceRGBA": "5674a77a86447cb279183968975c9cd23f2630dfbab69e1663e404414e348c11",
+      "rgbaSHA256": "5674a77a86447cb279183968975c9cd23f2630dfbab69e1663e404414e348c11",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8632866172025282
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 6,
+      "oldBBox": [
+        44,
+        20,
+        177,
+        209
+      ],
+      "newBBox": [
+        52,
+        21,
+        169,
+        209
+      ],
+      "widthRatio": 0.8805970149253731,
+      "heightRatio": 0.9947368421052631,
+      "solid": 0.9425437640735091,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "8a81f379de52fadb39b49c7d8fc31617d8c86e91e110c6c935fcf3962deb81a2",
+      "replacementRaw": "phase1-dir3-windup3.png",
+      "replacementLibraryId": "libfile_fde3_f-f122251e9f888191b174a07e6ef69838_e24bbebcc08881919420e7c2dcece6ef",
+      "index": 30,
+      "sourceRGBA": "8a81f379de52fadb39b49c7d8fc31617d8c86e91e110c6c935fcf3962deb81a2",
+      "rgbaSHA256": "8a81f379de52fadb39b49c7d8fc31617d8c86e91e110c6c935fcf3962deb81a2",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9313809933964973
+    },
+    {
+      "phase": 1,
+      "direction": 3,
+      "slot": 7,
+      "oldBBox": [
+        22,
+        18,
+        199,
+        209
+      ],
+      "newBBox": [
+        29,
+        20,
+        193,
+        209
+      ],
+      "widthRatio": 0.9269662921348315,
+      "heightRatio": 0.9895833333333334,
+      "solid": 0.8960735762292182,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "36f9894a1e1af9b26cb43131230f542cf51d677e2e9bd6de4ae6d9c12dccd27d",
+      "index": 31,
+      "sourceRGBA": "36f9894a1e1af9b26cb43131230f542cf51d677e2e9bd6de4ae6d9c12dccd27d",
+      "rgbaSHA256": "36f9894a1e1af9b26cb43131230f542cf51d677e2e9bd6de4ae6d9c12dccd27d",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.863159329426196
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "oldBBox": [
+        18,
+        12,
+        205,
+        209
+      ],
+      "newBBox": [
+        26,
+        13,
+        198,
+        209
+      ],
+      "widthRatio": 0.9202127659574468,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.9259497746297489,
+      "accepted": true,
+      "digest": "5449ff97791963b6880e48faba8c423eb3ebfb63ddc221bb5b0310c3421c4bc7",
+      "slot": 0,
+      "index": 32,
+      "sourceRGBA": "5449ff97791963b6880e48faba8c423eb3ebfb63ddc221bb5b0310c3421c4bc7",
+      "rgbaSHA256": "172451e3a1226456bf6b6c22b11898eade528c2babe6db00070fad1df6707be1",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9035028011937798
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 1,
+      "oldBBox": [
+        22,
+        12,
+        201,
+        209
+      ],
+      "newBBox": [
+        30,
+        13,
+        194,
+        209
+      ],
+      "widthRatio": 0.9166666666666666,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.9164467433759105,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "0173b27f4c563330129108d960aafb3fbb3cd62ae64585b4277bb24643a0ec31",
+      "index": 33,
+      "sourceRGBA": "0173b27f4c563330129108d960aafb3fbb3cd62ae64585b4277bb24643a0ec31",
+      "rgbaSHA256": "0173b27f4c563330129108d960aafb3fbb3cd62ae64585b4277bb24643a0ec31",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8912786817925158
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 2,
+      "oldBBox": [
+        24,
+        12,
+        193,
+        209
+      ],
+      "newBBox": [
+        27,
+        13,
+        191,
+        209
+      ],
+      "widthRatio": 0.9705882352941176,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.9171309568886244,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "199ec9e67792a900a389746bb3d55a8dc664131950542c1131f0bfe230d19b07",
+      "index": 34,
+      "sourceRGBA": "199ec9e67792a900a389746bb3d55a8dc664131950542c1131f0bfe230d19b07",
+      "rgbaSHA256": "199ec9e67792a900a389746bb3d55a8dc664131950542c1131f0bfe230d19b07",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8915706999000894
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 3,
+      "oldBBox": [
+        24,
+        12,
+        189,
+        209
+      ],
+      "newBBox": [
+        26,
+        14,
+        188,
+        209
+      ],
+      "widthRatio": 0.9819277108433735,
+      "heightRatio": 0.98989898989899,
+      "solid": 0.9161778411271312,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "8d15c88b2b57f9e2adaf17a2f4ecdccebf0f4f680aabdcdd2fcc0b70bf56be35",
+      "index": 35,
+      "sourceRGBA": "8d15c88b2b57f9e2adaf17a2f4ecdccebf0f4f680aabdcdd2fcc0b70bf56be35",
+      "rgbaSHA256": "8d15c88b2b57f9e2adaf17a2f4ecdccebf0f4f680aabdcdd2fcc0b70bf56be35",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8896933560477002
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 4,
+      "oldBBox": [
+        20,
+        12,
+        203,
+        209
+      ],
+      "newBBox": [
+        29,
+        13,
+        194,
+        209
+      ],
+      "widthRatio": 0.9021739130434783,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.917681467694762,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "c71a4d38c92c1ff56ffa7127beebc88a595fb1d2d72302512197bbfe4419a797",
+      "index": 36,
+      "sourceRGBA": "c71a4d38c92c1ff56ffa7127beebc88a595fb1d2d72302512197bbfe4419a797",
+      "rgbaSHA256": "c71a4d38c92c1ff56ffa7127beebc88a595fb1d2d72302512197bbfe4419a797",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8919268141409965
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 5,
+      "oldBBox": [
+        28,
+        14,
+        199,
+        209
+      ],
+      "newBBox": [
+        30,
+        15,
+        197,
+        209
+      ],
+      "widthRatio": 0.9767441860465116,
+      "heightRatio": 0.9948979591836735,
+      "solid": 0.9145477511120874,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "39ef8e7b9e52a456baa8cd61c92acf42cebd167bf1a375bfe283cbe3b6447f2b",
+      "index": 37,
+      "sourceRGBA": "39ef8e7b9e52a456baa8cd61c92acf42cebd167bf1a375bfe283cbe3b6447f2b",
+      "rgbaSHA256": "39ef8e7b9e52a456baa8cd61c92acf42cebd167bf1a375bfe283cbe3b6447f2b",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8880179171332587
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 6,
+      "oldBBox": [
+        36,
+        16,
+        187,
+        209
+      ],
+      "newBBox": [
+        46,
+        18,
+        178,
+        209
+      ],
+      "widthRatio": 0.875,
+      "heightRatio": 0.9896907216494846,
+      "solid": 0.9366786871218141,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "b2bbb87e5cd107503e33ee3073c6e64661903acd4b398c39d87d7cd91dcbb35c",
+      "index": 38,
+      "sourceRGBA": "b2bbb87e5cd107503e33ee3073c6e64661903acd4b398c39d87d7cd91dcbb35c",
+      "rgbaSHA256": "b2bbb87e5cd107503e33ee3073c6e64661903acd4b398c39d87d7cd91dcbb35c",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9185447134979621
+    },
+    {
+      "phase": 2,
+      "direction": 0,
+      "slot": 7,
+      "oldBBox": [
+        16,
+        12,
+        205,
+        209
+      ],
+      "newBBox": [
+        17,
+        20,
+        205,
+        209
+      ],
+      "widthRatio": 0.9947368421052631,
+      "heightRatio": 0.9595959595959596,
+      "solid": 0.9102704965206927,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "230d8a72f344f2f82a78bba593a7e4e1bcf9ae7519d34329186e65c698cf6e32",
+      "index": 39,
+      "sourceRGBA": "230d8a72f344f2f82a78bba593a7e4e1bcf9ae7519d34329186e65c698cf6e32",
+      "rgbaSHA256": "230d8a72f344f2f82a78bba593a7e4e1bcf9ae7519d34329186e65c698cf6e32",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8829679252943565
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "oldBBox": [
+        24,
+        10,
+        185,
+        209
+      ],
+      "newBBox": [
+        27,
+        11,
+        182,
+        209
+      ],
+      "widthRatio": 0.9629629629629629,
+      "heightRatio": 0.995,
+      "solid": 0.9352194455513179,
+      "accepted": true,
+      "digest": "fcc820fd27a1b460951c908fa003b8f12cbff05ad1d4855334065b8c6d363b50",
+      "slot": 0,
+      "index": 40,
+      "sourceRGBA": "fcc820fd27a1b460951c908fa003b8f12cbff05ad1d4855334065b8c6d363b50",
+      "rgbaSHA256": "7a964c2cfd3f6ea7ab895370450fd10a6f0505ad3b17e7a2233088de4ebc3796",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.915111680499081
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 1,
+      "oldBBox": [
+        26,
+        10,
+        187,
+        209
+      ],
+      "newBBox": [
+        35,
+        11,
+        178,
+        209
+      ],
+      "widthRatio": 0.8888888888888888,
+      "heightRatio": 0.995,
+      "solid": 0.9308477635512438,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "64f91ebe0ca572e5403ed6fc68c4b4c8a5b7badeb1469b1137a915cf8ea4f286",
+      "index": 41,
+      "sourceRGBA": "64f91ebe0ca572e5403ed6fc68c4b4c8a5b7badeb1469b1137a915cf8ea4f286",
+      "rgbaSHA256": "64f91ebe0ca572e5403ed6fc68c4b4c8a5b7badeb1469b1137a915cf8ea4f286",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9095568783068783
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 2,
+      "oldBBox": [
+        28,
+        10,
+        183,
+        209
+      ],
+      "newBBox": [
+        28,
+        13,
+        182,
+        209
+      ],
+      "widthRatio": 0.9935897435897436,
+      "heightRatio": 0.985,
+      "solid": 0.9248478140564471,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "e5589616aba8288b839268b855e894afda37a56c07197f4c530ce8bc978743df",
+      "index": 42,
+      "sourceRGBA": "e5589616aba8288b839268b855e894afda37a56c07197f4c530ce8bc978743df",
+      "rgbaSHA256": "e5589616aba8288b839268b855e894afda37a56c07197f4c530ce8bc978743df",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9009650115909213
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 3,
+      "oldBBox": [
+        30,
+        12,
+        185,
+        209
+      ],
+      "newBBox": [
+        33,
+        13,
+        182,
+        209
+      ],
+      "widthRatio": 0.9615384615384616,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.9289718608828171,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "79083b866586afd38acc8a5a0d9e946c0e7d8ead37fa7bd91ae370be87536e81",
+      "index": 43,
+      "sourceRGBA": "79083b866586afd38acc8a5a0d9e946c0e7d8ead37fa7bd91ae370be87536e81",
+      "rgbaSHA256": "79083b866586afd38acc8a5a0d9e946c0e7d8ead37fa7bd91ae370be87536e81",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9080172367931053
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 4,
+      "oldBBox": [
+        22,
+        12,
+        189,
+        209
+      ],
+      "newBBox": [
+        31,
+        12,
+        180,
+        209
+      ],
+      "widthRatio": 0.8928571428571429,
+      "heightRatio": 1.0,
+      "solid": 0.9277248560035445,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "430adaee52186ba8d19ed8d6540ec53eba836184905d0f68432a87ee692d57f4",
+      "index": 44,
+      "sourceRGBA": "430adaee52186ba8d19ed8d6540ec53eba836184905d0f68432a87ee692d57f4",
+      "rgbaSHA256": "430adaee52186ba8d19ed8d6540ec53eba836184905d0f68432a87ee692d57f4",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.905802195425296
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 5,
+      "oldBBox": [
+        22,
+        10,
+        191,
+        209
+      ],
+      "newBBox": [
+        31,
+        11,
+        182,
+        209
+      ],
+      "widthRatio": 0.8941176470588236,
+      "heightRatio": 0.995,
+      "solid": 0.9295029191902657,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "31c978888434b0a27dd695d55a53702b48a6aa448cf052c5f43869034efde6f2",
+      "index": 45,
+      "sourceRGBA": "31c978888434b0a27dd695d55a53702b48a6aa448cf052c5f43869034efde6f2",
+      "rgbaSHA256": "31c978888434b0a27dd695d55a53702b48a6aa448cf052c5f43869034efde6f2",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.906165221554338
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 6,
+      "oldBBox": [
+        38,
+        14,
+        183,
+        209
+      ],
+      "newBBox": [
+        51,
+        14,
+        170,
+        209
+      ],
+      "widthRatio": 0.821917808219178,
+      "heightRatio": 1.0,
+      "solid": 0.9451692191340518,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "0d9f872a0ef1adfd1283556ac253022c0860bb6099eb5e13563f4b3414ea9b5c",
+      "index": 46,
+      "sourceRGBA": "0d9f872a0ef1adfd1283556ac253022c0860bb6099eb5e13563f4b3414ea9b5c",
+      "rgbaSHA256": "0d9f872a0ef1adfd1283556ac253022c0860bb6099eb5e13563f4b3414ea9b5c",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9257407407407408
+    },
+    {
+      "phase": 2,
+      "direction": 1,
+      "slot": 7,
+      "oldBBox": [
+        22,
+        12,
+        199,
+        209
+      ],
+      "newBBox": [
+        23,
+        13,
+        198,
+        209
+      ],
+      "widthRatio": 0.9887640449438202,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.9195664286076077,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "217b59a54c23ee0cfa2c237d2dcba85b79559b2a7c69df6af91b7b4bc2dddd29",
+      "index": 47,
+      "sourceRGBA": "217b59a54c23ee0cfa2c237d2dcba85b79559b2a7c69df6af91b7b4bc2dddd29",
+      "rgbaSHA256": "217b59a54c23ee0cfa2c237d2dcba85b79559b2a7c69df6af91b7b4bc2dddd29",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8947316544280716
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "oldBBox": [
+        18,
+        16,
+        205,
+        209
+      ],
+      "newBBox": [
+        24,
+        17,
+        198,
+        209
+      ],
+      "widthRatio": 0.9308510638297872,
+      "heightRatio": 0.9948453608247423,
+      "solid": 0.9266644693473962,
+      "accepted": true,
+      "digest": "4316cc327e7540f77475cf7ed608314104aca27a4810c0363f98de9fa8e1e36a",
+      "slot": 0,
+      "index": 48,
+      "sourceRGBA": "4316cc327e7540f77475cf7ed608314104aca27a4810c0363f98de9fa8e1e36a",
+      "rgbaSHA256": "d47480ea6d24a3e7d622b9e6b8ea9869a16fa97212b4b3ffe06b6b8666088130",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9048921789507564
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 1,
+      "oldBBox": [
+        20,
+        18,
+        199,
+        209
+      ],
+      "newBBox": [
+        24,
+        19,
+        195,
+        209
+      ],
+      "widthRatio": 0.9555555555555556,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9204744003812146,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "b21c1ef6363521bf940e152df6d24d74bb57269cea81ad2b0c749321ed86b5a7",
+      "index": 49,
+      "sourceRGBA": "b21c1ef6363521bf940e152df6d24d74bb57269cea81ad2b0c749321ed86b5a7",
+      "rgbaSHA256": "b21c1ef6363521bf940e152df6d24d74bb57269cea81ad2b0c749321ed86b5a7",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8951189372876119
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 2,
+      "oldBBox": [
+        26,
+        18,
+        199,
+        209
+      ],
+      "newBBox": [
+        27,
+        26,
+        199,
+        209
+      ],
+      "widthRatio": 0.9942528735632183,
+      "heightRatio": 0.9583333333333334,
+      "solid": 0.9144341801385681,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "ac77bdf6177f107ab6ebc0878f331a1a680b776bf86eb1a13719a30bb7746059",
+      "index": 50,
+      "sourceRGBA": "ac77bdf6177f107ab6ebc0878f331a1a680b776bf86eb1a13719a30bb7746059",
+      "rgbaSHA256": "ac77bdf6177f107ab6ebc0878f331a1a680b776bf86eb1a13719a30bb7746059",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8890760076344448
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 3,
+      "oldBBox": [
+        24,
+        18,
+        201,
+        209
+      ],
+      "newBBox": [
+        25,
+        19,
+        200,
+        209
+      ],
+      "widthRatio": 0.9887640449438202,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9174980205859066,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "f24f7b09f0f69e97c042930a313df156b025acf39de8be6eecf735678acb3098",
+      "index": 51,
+      "sourceRGBA": "f24f7b09f0f69e97c042930a313df156b025acf39de8be6eecf735678acb3098",
+      "rgbaSHA256": "f24f7b09f0f69e97c042930a313df156b025acf39de8be6eecf735678acb3098",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8903344772832045
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 4,
+      "oldBBox": [
+        18,
+        18,
+        203,
+        209
+      ],
+      "newBBox": [
+        23,
+        19,
+        198,
+        209
+      ],
+      "widthRatio": 0.946236559139785,
+      "heightRatio": 0.9947916666666666,
+      "solid": 0.9194493735548744,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "6ffc098ec8cd2ab7ed1408db328dcc355b141a32cafe9768957ee9f306e4806a",
+      "index": 52,
+      "sourceRGBA": "6ffc098ec8cd2ab7ed1408db328dcc355b141a32cafe9768957ee9f306e4806a",
+      "rgbaSHA256": "6ffc098ec8cd2ab7ed1408db328dcc355b141a32cafe9768957ee9f306e4806a",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8941588662866705
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 5,
+      "oldBBox": [
+        22,
+        18,
+        199,
+        209
+      ],
+      "newBBox": [
+        23,
+        21,
+        199,
+        209
+      ],
+      "widthRatio": 0.9943820224719101,
+      "heightRatio": 0.984375,
+      "solid": 0.919716452357402,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "b4ca384652f92a10bc2bcfb84f8378d7c3e7643e37ab7f22b0c2f2d0fa414fbe",
+      "index": 53,
+      "sourceRGBA": "b4ca384652f92a10bc2bcfb84f8378d7c3e7643e37ab7f22b0c2f2d0fa414fbe",
+      "rgbaSHA256": "b4ca384652f92a10bc2bcfb84f8378d7c3e7643e37ab7f22b0c2f2d0fa414fbe",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8922593026975157
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 6,
+      "oldBBox": [
+        38,
+        20,
+        187,
+        209
+      ],
+      "newBBox": [
+        39,
+        21,
+        185,
+        209
+      ],
+      "widthRatio": 0.98,
+      "heightRatio": 0.9947368421052631,
+      "solid": 0.9232023289665211,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "01437d8f0182d998cfe6e6835206ebf7677eddd34763fdc59b2ff5caee5bc02a",
+      "index": 54,
+      "sourceRGBA": "01437d8f0182d998cfe6e6835206ebf7677eddd34763fdc59b2ff5caee5bc02a",
+      "rgbaSHA256": "01437d8f0182d998cfe6e6835206ebf7677eddd34763fdc59b2ff5caee5bc02a",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8997843604585177
+    },
+    {
+      "phase": 2,
+      "direction": 2,
+      "slot": 7,
+      "oldBBox": [
+        14,
+        18,
+        205,
+        209
+      ],
+      "newBBox": [
+        29,
+        20,
+        191,
+        209
+      ],
+      "widthRatio": 0.8489583333333334,
+      "heightRatio": 0.9895833333333334,
+      "solid": 0.9363899735483059,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "12e2b3882b0045f941e051f2003376b461aaced4adb10e6042955a488f3ed6d9",
+      "replacementRaw": "phase2-dirs23-release.png",
+      "replacementLibraryId": "libfile_fde3_f-15d1d063bcfc8191aa4aa69cd23e25dd_e24bbebcc08881919420e7c2dcece6ef",
+      "index": 55,
+      "sourceRGBA": "12e2b3882b0045f941e051f2003376b461aaced4adb10e6042955a488f3ed6d9",
+      "rgbaSHA256": "12e2b3882b0045f941e051f2003376b461aaced4adb10e6042955a488f3ed6d9",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9227904667328699
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "oldBBox": [
+        30,
+        10,
+        203,
+        209
+      ],
+      "newBBox": [
+        37,
+        11,
+        196,
+        209
+      ],
+      "widthRatio": 0.9195402298850575,
+      "heightRatio": 0.995,
+      "solid": 0.9340263662233579,
+      "accepted": true,
+      "digest": "322aeffe61fe6e9742ccb3ac500e9d2cb8a38fa1e817cf76a93beef567b802ae",
+      "slot": 0,
+      "index": 56,
+      "sourceRGBA": "322aeffe61fe6e9742ccb3ac500e9d2cb8a38fa1e817cf76a93beef567b802ae",
+      "rgbaSHA256": "3e8cca46f655af4efce2297108b654c7331b03d8319fe4476532ed4086b08265",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9145342886386899
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 1,
+      "oldBBox": [
+        30,
+        12,
+        199,
+        209
+      ],
+      "newBBox": [
+        30,
+        18,
+        200,
+        209
+      ],
+      "widthRatio": 1.0058823529411764,
+      "heightRatio": 0.9696969696969697,
+      "solid": 0.9266239409081034,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "8747741d3147509c0f408f61e1f85d803bf1c3b1dca79728ace2c179d9dd5ece",
+      "index": 57,
+      "sourceRGBA": "8747741d3147509c0f408f61e1f85d803bf1c3b1dca79728ace2c179d9dd5ece",
+      "rgbaSHA256": "8747741d3147509c0f408f61e1f85d803bf1c3b1dca79728ace2c179d9dd5ece",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9021733382687325
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 2,
+      "oldBBox": [
+        32,
+        10,
+        199,
+        209
+      ],
+      "newBBox": [
+        32,
+        22,
+        199,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.94,
+      "solid": 0.9215242735340178,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "6e15331b0149f994820f6f71046a2b7c402f8abaefd9844685d638ddff02bdf8",
+      "index": 58,
+      "sourceRGBA": "6e15331b0149f994820f6f71046a2b7c402f8abaefd9844685d638ddff02bdf8",
+      "rgbaSHA256": "6e15331b0149f994820f6f71046a2b7c402f8abaefd9844685d638ddff02bdf8",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8960577519598444
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 3,
+      "oldBBox": [
+        32,
+        12,
+        201,
+        209
+      ],
+      "newBBox": [
+        32,
+        26,
+        202,
+        209
+      ],
+      "widthRatio": 1.0058823529411764,
+      "heightRatio": 0.9292929292929293,
+      "solid": 0.9193097581723174,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "407d806b8a900115a7831bb3333e7fef3a67118324f8f5e8c1cceba4fd9c0827",
+      "index": 59,
+      "sourceRGBA": "407d806b8a900115a7831bb3333e7fef3a67118324f8f5e8c1cceba4fd9c0827",
+      "rgbaSHA256": "407d806b8a900115a7831bb3333e7fef3a67118324f8f5e8c1cceba4fd9c0827",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8951073773886292
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 4,
+      "oldBBox": [
+        28,
+        10,
+        203,
+        209
+      ],
+      "newBBox": [
+        29,
+        16,
+        203,
+        209
+      ],
+      "widthRatio": 0.9943181818181818,
+      "heightRatio": 0.97,
+      "solid": 0.9211053686320009,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "087ecf122e480ef2ef820c6e8bccff6ad4f48009655af2c335b7b845699b3dce",
+      "index": 60,
+      "sourceRGBA": "087ecf122e480ef2ef820c6e8bccff6ad4f48009655af2c335b7b845699b3dce",
+      "rgbaSHA256": "087ecf122e480ef2ef820c6e8bccff6ad4f48009655af2c335b7b845699b3dce",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8944996415036361
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 5,
+      "oldBBox": [
+        30,
+        12,
+        199,
+        209
+      ],
+      "newBBox": [
+        30,
+        28,
+        200,
+        209
+      ],
+      "widthRatio": 1.0058823529411764,
+      "heightRatio": 0.9191919191919192,
+      "solid": 0.9193491124260355,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "b7253be66de1fe4d99586a9d7ad718dafe0b898dce28a9293c019547683e9a02",
+      "index": 61,
+      "sourceRGBA": "b7253be66de1fe4d99586a9d7ad718dafe0b898dce28a9293c019547683e9a02",
+      "rgbaSHA256": "b7253be66de1fe4d99586a9d7ad718dafe0b898dce28a9293c019547683e9a02",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8950916004147943
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 6,
+      "oldBBox": [
+        38,
+        16,
+        179,
+        209
+      ],
+      "newBBox": [
+        43,
+        17,
+        175,
+        209
+      ],
+      "widthRatio": 0.9366197183098591,
+      "heightRatio": 0.9948453608247423,
+      "solid": 0.9288929440389294,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "579169301f791d3148441820744fa7bf5dfaf5d7af468a8c29ffc34c440f46f3",
+      "index": 62,
+      "sourceRGBA": "579169301f791d3148441820744fa7bf5dfaf5d7af468a8c29ffc34c440f46f3",
+      "rgbaSHA256": "579169301f791d3148441820744fa7bf5dfaf5d7af468a8c29ffc34c440f46f3",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9062370185745653
+    },
+    {
+      "phase": 2,
+      "direction": 3,
+      "slot": 7,
+      "oldBBox": [
+        20,
+        12,
+        205,
+        209
+      ],
+      "newBBox": [
+        31,
+        14,
+        195,
+        209
+      ],
+      "widthRatio": 0.8870967741935484,
+      "heightRatio": 0.98989898989899,
+      "solid": 0.9394486577585169,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "ba893adfb08dedaab41d85dbbf20b33a6b70cb99518f33bda3bedc1cab0ee0df",
+      "replacementRaw": "phase2-dirs23-release.png",
+      "replacementLibraryId": "libfile_fde3_f-15d1d063bcfc8191aa4aa69cd23e25dd_e24bbebcc08881919420e7c2dcece6ef",
+      "index": 63,
+      "sourceRGBA": "ba893adfb08dedaab41d85dbbf20b33a6b70cb99518f33bda3bedc1cab0ee0df",
+      "rgbaSHA256": "ba893adfb08dedaab41d85dbbf20b33a6b70cb99518f33bda3bedc1cab0ee0df",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9264007597340931
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "oldBBox": [
+        22,
+        12,
+        203,
+        209
+      ],
+      "newBBox": [
+        26,
+        13,
+        200,
+        209
+      ],
+      "widthRatio": 0.9615384615384616,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.9195895834495065,
+      "accepted": true,
+      "digest": "8d7f26cb46474783a1f566f3f15e2e692cbf337c4612a98384178ea8f3c6358f",
+      "slot": 0,
+      "index": 64,
+      "sourceRGBA": "8d7f26cb46474783a1f566f3f15e2e692cbf337c4612a98384178ea8f3c6358f",
+      "rgbaSHA256": "6319bae7fd634d4fa2edc1f9b4b1f9d988a7ba45c5e3005285273920412068c9",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8969812347022029
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 1,
+      "oldBBox": [
+        26,
+        12,
+        201,
+        209
+      ],
+      "newBBox": [
+        27,
+        18,
+        201,
+        209
+      ],
+      "widthRatio": 0.9943181818181818,
+      "heightRatio": 0.9696969696969697,
+      "solid": 0.9043796800086193,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "2aebee7ae1a8d1da4c6c4aab42df66492c8cf070930446087815df5f31531cfe",
+      "index": 65,
+      "sourceRGBA": "2aebee7ae1a8d1da4c6c4aab42df66492c8cf070930446087815df5f31531cfe",
+      "rgbaSHA256": "2aebee7ae1a8d1da4c6c4aab42df66492c8cf070930446087815df5f31531cfe",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8755606550537186
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 2,
+      "oldBBox": [
+        20,
+        12,
+        197,
+        209
+      ],
+      "newBBox": [
+        21,
+        17,
+        197,
+        209
+      ],
+      "widthRatio": 0.9943820224719101,
+      "heightRatio": 0.9747474747474747,
+      "solid": 0.9062687872328797,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "e545a3f306116ecd7b1ac20597eeb27d49be9c77dc28397c27547ac47c53e4e4",
+      "index": 66,
+      "sourceRGBA": "e545a3f306116ecd7b1ac20597eeb27d49be9c77dc28397c27547ac47c53e4e4",
+      "rgbaSHA256": "e545a3f306116ecd7b1ac20597eeb27d49be9c77dc28397c27547ac47c53e4e4",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8775402201524132
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 3,
+      "oldBBox": [
+        24,
+        14,
+        193,
+        209
+      ],
+      "newBBox": [
+        24,
+        33,
+        193,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9030612244897959,
+      "solid": 0.8997219647822058,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "c000919791c034d6b46993647caee34427a33518431a4c03c3e5e20593b1c7ec",
+      "index": 67,
+      "sourceRGBA": "c000919791c034d6b46993647caee34427a33518431a4c03c3e5e20593b1c7ec",
+      "rgbaSHA256": "c000919791c034d6b46993647caee34427a33518431a4c03c3e5e20593b1c7ec",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8680257510729614
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 4,
+      "oldBBox": [
+        22,
+        14,
+        203,
+        209
+      ],
+      "newBBox": [
+        22,
+        20,
+        203,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9693877551020408,
+      "solid": 0.9040387366567624,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "08c25690a72fc28ebc72ceafd0ce3d2d373eee88586db68f0fe633eb02702361",
+      "index": 68,
+      "sourceRGBA": "08c25690a72fc28ebc72ceafd0ce3d2d373eee88586db68f0fe633eb02702361",
+      "rgbaSHA256": "08c25690a72fc28ebc72ceafd0ce3d2d373eee88586db68f0fe633eb02702361",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8745874587458746
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 5,
+      "oldBBox": [
+        24,
+        14,
+        199,
+        209
+      ],
+      "newBBox": [
+        25,
+        28,
+        199,
+        209
+      ],
+      "widthRatio": 0.9943181818181818,
+      "heightRatio": 0.9285714285714286,
+      "solid": 0.9056427066260829,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "ea8a21aa10085b01451b32349f8a55a2e7bfb3928e31a5c0459b0085cd205561",
+      "index": 69,
+      "sourceRGBA": "ea8a21aa10085b01451b32349f8a55a2e7bfb3928e31a5c0459b0085cd205561",
+      "rgbaSHA256": "ea8a21aa10085b01451b32349f8a55a2e7bfb3928e31a5c0459b0085cd205561",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8768986624348221
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 6,
+      "oldBBox": [
+        36,
+        12,
+        187,
+        209
+      ],
+      "newBBox": [
+        37,
+        42,
+        186,
+        209
+      ],
+      "widthRatio": 0.9868421052631579,
+      "heightRatio": 0.8484848484848485,
+      "solid": 0.907944766860116,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "2b410a3e7f86250da435920821c51bbdaeac3c2218157e50a438f3b9850a89d4",
+      "index": 70,
+      "sourceRGBA": "2b410a3e7f86250da435920821c51bbdaeac3c2218157e50a438f3b9850a89d4",
+      "rgbaSHA256": "2b410a3e7f86250da435920821c51bbdaeac3c2218157e50a438f3b9850a89d4",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8806858621805241
+    },
+    {
+      "phase": 3,
+      "direction": 0,
+      "slot": 7,
+      "oldBBox": [
+        18,
+        12,
+        209,
+        207
+      ],
+      "newBBox": [
+        20,
+        13,
+        207,
+        207
+      ],
+      "widthRatio": 0.9791666666666666,
+      "heightRatio": 0.9948979591836735,
+      "solid": 0.9057303197240385,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "59bca5b2ef4a24bb39b400e791bb7f5e7686795649c0025b89a153821a720414",
+      "index": 71,
+      "sourceRGBA": "59bca5b2ef4a24bb39b400e791bb7f5e7686795649c0025b89a153821a720414",
+      "rgbaSHA256": "59bca5b2ef4a24bb39b400e791bb7f5e7686795649c0025b89a153821a720414",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8765321375186846
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "oldBBox": [
+        24,
+        10,
+        191,
+        209
+      ],
+      "newBBox": [
+        24,
+        11,
+        190,
+        209
+      ],
+      "widthRatio": 0.9940476190476191,
+      "heightRatio": 0.995,
+      "solid": 0.9263686763686764,
+      "accepted": true,
+      "digest": "57260846b1a6c9325e5fff15d75ffd85589ff6e57895cbe07a3dda69977819c8",
+      "slot": 0,
+      "index": 72,
+      "sourceRGBA": "57260846b1a6c9325e5fff15d75ffd85589ff6e57895cbe07a3dda69977819c8",
+      "rgbaSHA256": "6a0a559e75fb2edb59ddbd929a81a9f414e9bbdb28ddaffe4ee9d1ff7a0ad52c",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9064760397830018
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 1,
+      "oldBBox": [
+        28,
+        10,
+        187,
+        209
+      ],
+      "newBBox": [
+        28,
+        22,
+        188,
+        209
+      ],
+      "widthRatio": 1.00625,
+      "heightRatio": 0.94,
+      "solid": 0.9184702410231186,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "5c7909a1cfb7a1c7816ca97bfc798dd1fabcd6fe35d9cca1c6bd33f8e4d0aa71",
+      "index": 73,
+      "sourceRGBA": "5c7909a1cfb7a1c7816ca97bfc798dd1fabcd6fe35d9cca1c6bd33f8e4d0aa71",
+      "rgbaSHA256": "5c7909a1cfb7a1c7816ca97bfc798dd1fabcd6fe35d9cca1c6bd33f8e4d0aa71",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8926735986614079
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 2,
+      "oldBBox": [
+        26,
+        10,
+        187,
+        209
+      ],
+      "newBBox": [
+        26,
+        30,
+        187,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9,
+      "solid": 0.9104089727807414,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "3fcfec777107a71a8528cc74ac2970c97ab04ff2ba6db28c78336c4a10505848",
+      "index": 74,
+      "sourceRGBA": "3fcfec777107a71a8528cc74ac2970c97ab04ff2ba6db28c78336c4a10505848",
+      "rgbaSHA256": "3fcfec777107a71a8528cc74ac2970c97ab04ff2ba6db28c78336c4a10505848",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.883403012807751
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 3,
+      "oldBBox": [
+        28,
+        10,
+        189,
+        209
+      ],
+      "newBBox": [
+        28,
+        30,
+        189,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9,
+      "solid": 0.9098750339581635,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "c133a88a632069996cb4049f941ec140e2cc60074b802bc1a56a04d4f08ec708",
+      "index": 75,
+      "sourceRGBA": "c133a88a632069996cb4049f941ec140e2cc60074b802bc1a56a04d4f08ec708",
+      "rgbaSHA256": "c133a88a632069996cb4049f941ec140e2cc60074b802bc1a56a04d4f08ec708",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8827172695526125
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 4,
+      "oldBBox": [
+        22,
+        16,
+        191,
+        209
+      ],
+      "newBBox": [
+        22,
+        25,
+        191,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9536082474226805,
+      "solid": 0.9075651460659978,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "43ec18fc93a7211b9a5bcac74e3b2220155c24c3afdd5990956f0432329ab8e7",
+      "index": 76,
+      "sourceRGBA": "43ec18fc93a7211b9a5bcac74e3b2220155c24c3afdd5990956f0432329ab8e7",
+      "rgbaSHA256": "43ec18fc93a7211b9a5bcac74e3b2220155c24c3afdd5990956f0432329ab8e7",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8800783162016642
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 5,
+      "oldBBox": [
+        26,
+        12,
+        193,
+        209
+      ],
+      "newBBox": [
+        26,
+        26,
+        194,
+        209
+      ],
+      "widthRatio": 1.005952380952381,
+      "heightRatio": 0.9292929292929293,
+      "solid": 0.9116986779745573,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "f1bc1974476be68fb751d3bcf091ce06011ba2fac3f4978bc4a4030549c31c01",
+      "index": 77,
+      "sourceRGBA": "f1bc1974476be68fb751d3bcf091ce06011ba2fac3f4978bc4a4030549c31c01",
+      "rgbaSHA256": "f1bc1974476be68fb751d3bcf091ce06011ba2fac3f4978bc4a4030549c31c01",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8872435975239713
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 6,
+      "oldBBox": [
+        36,
+        12,
+        181,
+        209
+      ],
+      "newBBox": [
+        37,
+        29,
+        180,
+        209
+      ],
+      "widthRatio": 0.9863013698630136,
+      "heightRatio": 0.9141414141414141,
+      "solid": 0.9298211508553654,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "ee3937f2c2acf903c0fdf336edcfe7c6b40b9f22316f467172c7bb6501ecb02f",
+      "index": 78,
+      "sourceRGBA": "ee3937f2c2acf903c0fdf336edcfe7c6b40b9f22316f467172c7bb6501ecb02f",
+      "rgbaSHA256": "ee3937f2c2acf903c0fdf336edcfe7c6b40b9f22316f467172c7bb6501ecb02f",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9082220393695803
+    },
+    {
+      "phase": 3,
+      "direction": 1,
+      "slot": 7,
+      "oldBBox": [
+        24,
+        12,
+        199,
+        209
+      ],
+      "newBBox": [
+        25,
+        20,
+        199,
+        209
+      ],
+      "widthRatio": 0.9943181818181818,
+      "heightRatio": 0.9595959595959596,
+      "solid": 0.911610268378063,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "d4abc27b478c1a173751e0e9d4bdb5d74c1c49f7fd21261d323e2bd5817925f5",
+      "index": 79,
+      "sourceRGBA": "d4abc27b478c1a173751e0e9d4bdb5d74c1c49f7fd21261d323e2bd5817925f5",
+      "rgbaSHA256": "d4abc27b478c1a173751e0e9d4bdb5d74c1c49f7fd21261d323e2bd5817925f5",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8855199773306885
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "oldBBox": [
+        18,
+        14,
+        207,
+        209
+      ],
+      "newBBox": [
+        22,
+        16,
+        202,
+        209
+      ],
+      "widthRatio": 0.9526315789473684,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.9185172433580077,
+      "accepted": true,
+      "digest": "b74b58e033cb8bcc1ac6a7b259420c94fd9c0e853561cb675819a7f8e5fb0f82",
+      "slot": 0,
+      "index": 80,
+      "sourceRGBA": "b74b58e033cb8bcc1ac6a7b259420c94fd9c0e853561cb675819a7f8e5fb0f82",
+      "rgbaSHA256": "b53650b36c242adb3760b694c67e47dea1ee6073f24ca3b679f2acf6ce42c958",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.896348975249188
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 1,
+      "oldBBox": [
+        22,
+        16,
+        201,
+        209
+      ],
+      "newBBox": [
+        24,
+        18,
+        199,
+        209
+      ],
+      "widthRatio": 0.9777777777777777,
+      "heightRatio": 0.9896907216494846,
+      "solid": 0.8879492600422833,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "ace13c6182a7e62890f1a762964606bcd2728d1da3335b2b01222ca9a1a35dd1",
+      "index": 81,
+      "sourceRGBA": "ace13c6182a7e62890f1a762964606bcd2728d1da3335b2b01222ca9a1a35dd1",
+      "rgbaSHA256": "ace13c6182a7e62890f1a762964606bcd2728d1da3335b2b01222ca9a1a35dd1",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8547854785478548
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 2,
+      "oldBBox": [
+        22,
+        14,
+        207,
+        209
+      ],
+      "newBBox": [
+        26,
+        16,
+        202,
+        209
+      ],
+      "widthRatio": 0.9516129032258065,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.8909142212189616,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "2e7cb80e28bbd9a369478a87d97dcd492d6e0684336587e7aae9bc291f2e5b7b",
+      "index": 82,
+      "sourceRGBA": "2e7cb80e28bbd9a369478a87d97dcd492d6e0684336587e7aae9bc291f2e5b7b",
+      "rgbaSHA256": "2e7cb80e28bbd9a369478a87d97dcd492d6e0684336587e7aae9bc291f2e5b7b",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8554784870488783
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 3,
+      "oldBBox": [
+        26,
+        16,
+        199,
+        209
+      ],
+      "newBBox": [
+        27,
+        25,
+        198,
+        209
+      ],
+      "widthRatio": 0.9885057471264368,
+      "heightRatio": 0.9536082474226805,
+      "solid": 0.888460124954061,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "8da36045d0fe5eb8afbf2fe5a1688e42b6b4b03413e6cdceee67af50aeffd187",
+      "index": 83,
+      "sourceRGBA": "8da36045d0fe5eb8afbf2fe5a1688e42b6b4b03413e6cdceee67af50aeffd187",
+      "rgbaSHA256": "8da36045d0fe5eb8afbf2fe5a1688e42b6b4b03413e6cdceee67af50aeffd187",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8531349253029056
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 4,
+      "oldBBox": [
+        18,
+        16,
+        205,
+        209
+      ],
+      "newBBox": [
+        24,
+        17,
+        200,
+        209
+      ],
+      "widthRatio": 0.9414893617021277,
+      "heightRatio": 0.9948453608247423,
+      "solid": 0.8897214436881542,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "1f01d45cf2868169e8956593adf9dafd86a07e607e495dca73b548dc7a5d5b20",
+      "index": 84,
+      "sourceRGBA": "1f01d45cf2868169e8956593adf9dafd86a07e607e495dca73b548dc7a5d5b20",
+      "rgbaSHA256": "1f01d45cf2868169e8956593adf9dafd86a07e607e495dca73b548dc7a5d5b20",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8542948154657294
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 5,
+      "oldBBox": [
+        22,
+        16,
+        197,
+        209
+      ],
+      "newBBox": [
+        23,
+        22,
+        196,
+        209
+      ],
+      "widthRatio": 0.9886363636363636,
+      "heightRatio": 0.9690721649484536,
+      "solid": 0.8887697348823355,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "badbe7a95723ef0d0a7667ae4f173d250657d282a5656c568096a9defe591707",
+      "index": 85,
+      "sourceRGBA": "badbe7a95723ef0d0a7667ae4f173d250657d282a5656c568096a9defe591707",
+      "rgbaSHA256": "badbe7a95723ef0d0a7667ae4f173d250657d282a5656c568096a9defe591707",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8533348587118179
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 6,
+      "oldBBox": [
+        36,
+        16,
+        187,
+        209
+      ],
+      "newBBox": [
+        36,
+        31,
+        187,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9226804123711341,
+      "solid": 0.8875515143586054,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "5f0bea7c5119dafc8502e8456f93e14a16b98a6a6fdd4f1c08c53bead134dba2",
+      "index": 86,
+      "sourceRGBA": "5f0bea7c5119dafc8502e8456f93e14a16b98a6a6fdd4f1c08c53bead134dba2",
+      "rgbaSHA256": "5f0bea7c5119dafc8502e8456f93e14a16b98a6a6fdd4f1c08c53bead134dba2",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8524754963558683
+    },
+    {
+      "phase": 3,
+      "direction": 2,
+      "slot": 7,
+      "oldBBox": [
+        16,
+        16,
+        203,
+        209
+      ],
+      "newBBox": [
+        18,
+        18,
+        202,
+        209
+      ],
+      "widthRatio": 0.9840425531914894,
+      "heightRatio": 0.9896907216494846,
+      "solid": 0.8869675010979359,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "08a677d37d70ef7559d26e3655bd8bb26be24bcfb05421b01720ecabadf8e91b",
+      "index": 87,
+      "sourceRGBA": "08a677d37d70ef7559d26e3655bd8bb26be24bcfb05421b01720ecabadf8e91b",
+      "rgbaSHA256": "08a677d37d70ef7559d26e3655bd8bb26be24bcfb05421b01720ecabadf8e91b",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8530172641360013
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "oldBBox": [
+        30,
+        12,
+        199,
+        209
+      ],
+      "newBBox": [
+        33,
+        13,
+        196,
+        209
+      ],
+      "widthRatio": 0.9647058823529412,
+      "heightRatio": 0.9949494949494949,
+      "solid": 0.92371072910492,
+      "accepted": true,
+      "digest": "1e37e49b84aa14f16aa20fea158cf529d59416420de1181b2b9e62aa037be95a",
+      "slot": 0,
+      "index": 88,
+      "sourceRGBA": "1e37e49b84aa14f16aa20fea158cf529d59416420de1181b2b9e62aa037be95a",
+      "rgbaSHA256": "fc7c43177d53671c381c65245507b3c064f1de8133b809d0f110786f4fd66c5d",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.9020027784209308
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 1,
+      "oldBBox": [
+        30,
+        12,
+        201,
+        209
+      ],
+      "newBBox": [
+        31,
+        14,
+        200,
+        209
+      ],
+      "widthRatio": 0.9883720930232558,
+      "heightRatio": 0.98989898989899,
+      "solid": 0.8953730480046269,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "8a135717a1c4e2972467adc37cbc67833d8c3e88e6b3e4d5863ec06f2cf2643c",
+      "index": 89,
+      "sourceRGBA": "8a135717a1c4e2972467adc37cbc67833d8c3e88e6b3e4d5863ec06f2cf2643c",
+      "rgbaSHA256": "8a135717a1c4e2972467adc37cbc67833d8c3e88e6b3e4d5863ec06f2cf2643c",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8607728662774534
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 2,
+      "oldBBox": [
+        30,
+        12,
+        197,
+        209
+      ],
+      "newBBox": [
+        33,
+        14,
+        193,
+        209
+      ],
+      "widthRatio": 0.9583333333333334,
+      "heightRatio": 0.98989898989899,
+      "solid": 0.8945832573408717,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "aa1c49a5d1aacd55fb88b3cb9f85c002873f01ff535b413dc6728c9d5607b706",
+      "index": 90,
+      "sourceRGBA": "aa1c49a5d1aacd55fb88b3cb9f85c002873f01ff535b413dc6728c9d5607b706",
+      "rgbaSHA256": "aa1c49a5d1aacd55fb88b3cb9f85c002873f01ff535b413dc6728c9d5607b706",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8600736454497633
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 3,
+      "oldBBox": [
+        30,
+        12,
+        201,
+        209
+      ],
+      "newBBox": [
+        30,
+        14,
+        200,
+        209
+      ],
+      "widthRatio": 0.9941860465116279,
+      "heightRatio": 0.98989898989899,
+      "solid": 0.892198747585884,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "f2b500fbe53b6685cacb9c6912848e12bd2172f145275b6360cc00f957046e69",
+      "index": 91,
+      "sourceRGBA": "f2b500fbe53b6685cacb9c6912848e12bd2172f145275b6360cc00f957046e69",
+      "rgbaSHA256": "f2b500fbe53b6685cacb9c6912848e12bd2172f145275b6360cc00f957046e69",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8571830193983694
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 4,
+      "oldBBox": [
+        32,
+        14,
+        205,
+        209
+      ],
+      "newBBox": [
+        33,
+        16,
+        205,
+        209
+      ],
+      "widthRatio": 0.9942528735632183,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.898606354080548,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "7edcb8da279d8808d993b8c5a139145d7d04e310a450e6d2c60e822d2a5eb831",
+      "index": 92,
+      "sourceRGBA": "7edcb8da279d8808d993b8c5a139145d7d04e310a450e6d2c60e822d2a5eb831",
+      "rgbaSHA256": "7edcb8da279d8808d993b8c5a139145d7d04e310a450e6d2c60e822d2a5eb831",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8647005341516082
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 5,
+      "oldBBox": [
+        32,
+        12,
+        203,
+        209
+      ],
+      "newBBox": [
+        33,
+        17,
+        202,
+        209
+      ],
+      "widthRatio": 0.9883720930232558,
+      "heightRatio": 0.9747474747474747,
+      "solid": 0.892242144505592,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "0f835af2908ebcaa8836f99120f9a88357683193af6f96a466967bb48d02f0e9",
+      "index": 93,
+      "sourceRGBA": "0f835af2908ebcaa8836f99120f9a88357683193af6f96a466967bb48d02f0e9",
+      "rgbaSHA256": "0f835af2908ebcaa8836f99120f9a88357683193af6f96a466967bb48d02f0e9",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8590963477864509
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 6,
+      "oldBBox": [
+        42,
+        12,
+        181,
+        209
+      ],
+      "newBBox": [
+        42,
+        25,
+        181,
+        209
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 0.9343434343434344,
+      "solid": 0.9011970107797104,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "ff987fc6c9c8ffbf8450d30fb136f0410ab7900804df35bbbffb02fa8a555e39",
+      "index": 94,
+      "sourceRGBA": "ff987fc6c9c8ffbf8450d30fb136f0410ab7900804df35bbbffb02fa8a555e39",
+      "rgbaSHA256": "ff987fc6c9c8ffbf8450d30fb136f0410ab7900804df35bbbffb02fa8a555e39",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8709017703074071
+    },
+    {
+      "phase": 3,
+      "direction": 3,
+      "slot": 7,
+      "oldBBox": [
+        20,
+        14,
+        203,
+        209
+      ],
+      "newBBox": [
+        23,
+        16,
+        199,
+        209
+      ],
+      "widthRatio": 0.9619565217391305,
+      "heightRatio": 0.9897959183673469,
+      "solid": 0.8886345427492274,
+      "accepted": true,
+      "checks": {
+        "anchor": true,
+        "padding": true,
+        "size": true,
+        "opacity": true
+      },
+      "digest": "828b92bcb7f02915f478d20acf3ac1763a17dcb4915e2f4964c67c573cd31fb9",
+      "index": 95,
+      "sourceRGBA": "828b92bcb7f02915f478d20acf3ac1763a17dcb4915e2f4964c67c573cd31fb9",
+      "rgbaSHA256": "828b92bcb7f02915f478d20acf3ac1763a17dcb4915e2f4964c67c573cd31fb9",
+      "bottomDrift": 0,
+      "solidRatioAllAlpha": 0.8537966679496344
+    }
+  ]
+}

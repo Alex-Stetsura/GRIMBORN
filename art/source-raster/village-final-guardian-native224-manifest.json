@@ -1,0 +1,6452 @@
+{
+  "acceptedUnique": 288,
+  "nativeFrameSize": 224,
+  "atlasWidth": 1792,
+  "atlasHeight": 8064,
+  "archives": [
+    {
+      "slotStart": 0,
+      "slotEnd": 15,
+      "cells": [
+        {
+          "slot": 0,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "5c27e99f1670aa2443d7a8bea51db56443b21707e99d83de4a6a6b0e781870a1",
+          "rgbaSHA256": "a5d7a97586d649e988d5e72d77a4e1de34a0a485be57f81e40795b8c107a74bb",
+          "oldBounds": [
+            22,
+            17,
+            100,
+            105
+          ],
+          "newBounds": [
+            50,
+            34,
+            194,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 1,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "6729affec0d8bda866e37edb12a93cc2f426fd95bae9899ae8a72d1a47bfbb8d",
+          "rgbaSHA256": "5c932789f37fe114c57bab273dbf6d7d84ca2523748655481e0aea654c4ddaae",
+          "oldBounds": [
+            22,
+            17,
+            94,
+            105
+          ],
+          "newBounds": [
+            48,
+            34,
+            183,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 2,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "043b9510c13f7ccd7e27cf2e830d291c0394906b3ad954f40dd0fcfa2484d0a0",
+          "rgbaSHA256": "a17415c79affcd52e1d3e3e28c42826ef5dfdd465ef787766195cc03c563fd95",
+          "oldBounds": [
+            24,
+            18,
+            92,
+            105
+          ],
+          "newBounds": [
+            52,
+            36,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 3,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "6e26d485b530713c0e257d3101428cd09a5a835505ee8cf1367b474c99cde051",
+          "rgbaSHA256": "1bd8f8532c4e30a373d30738222b0c141ec1a494aef7f16932e6f9fc9cd58b88",
+          "oldBounds": [
+            24,
+            18,
+            88,
+            105
+          ],
+          "newBounds": [
+            48,
+            39,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 4,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "6c753dd4563cb978f003d23ef8d4388d89634f68546134cd457aa458d397033f",
+          "rgbaSHA256": "5aa3b953618d3259636d6c828ad87f4fb75bda630df273df60c91be9943d6216",
+          "oldBounds": [
+            22,
+            18,
+            89,
+            105
+          ],
+          "newBounds": [
+            46,
+            36,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 5,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "05d26ea5cedf4c325bdbc1a5e2c242b38389b8bfa314a68529b9cd4941c677af",
+          "rgbaSHA256": "96d048f5807eb54ee299af30f8138afbc0e99b3f93a5a4075687f2412c6636ac",
+          "oldBounds": [
+            24,
+            20,
+            91,
+            105
+          ],
+          "newBounds": [
+            50,
+            40,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 6,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "b40f454f5d4591357ab01eff71765594125554b12b1cf3ccabd38486725a608c",
+          "rgbaSHA256": "e6026b26ee68770a58ebffe7c59562a3c99df99700cb0744c2e4da731de9d072",
+          "oldBounds": [
+            24,
+            9,
+            103,
+            105
+          ],
+          "newBounds": [
+            48,
+            22,
+            206,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 7,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "ba3d0655108a4aac31604590f544606b88691530f124f93e0eae2db94c3a2023",
+          "rgbaSHA256": "6ec403f3d3768b3930276180847d7be3cd513179fbf75aa4cf7d6bd676d7ebad",
+          "oldBounds": [
+            15,
+            25,
+            110,
+            105
+          ],
+          "newBounds": [
+            35,
+            50,
+            215,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 8,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "55fee4fe6d52dfc3747da7da624f6145af29ba8b30ba29ae1c76cfb6f1711dac",
+          "rgbaSHA256": "4cc1b2a0f676da65f716c4357f9f6bd1a90ec46e2d155a1315fe14750b752fae",
+          "oldBounds": [
+            30,
+            13,
+            97,
+            105
+          ],
+          "newBounds": [
+            60,
+            26,
+            193,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 9,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "0f81eed7fc4e29d4544f3d05e95412647fc76c5892a0f3d1480a39a7c64db7bb",
+          "rgbaSHA256": "865ab234470bec759d77a9e2143276600bc768f5700ccef9397d265588e740f0",
+          "oldBounds": [
+            31,
+            14,
+            95,
+            105
+          ],
+          "newBounds": [
+            62,
+            32,
+            190,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 10,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "04b903f08d7461c6435472d7e2830b33d9594e338df7b550a5fa9ebfce1d9ec7",
+          "rgbaSHA256": "b66949e8bab61ac7f87ba7293bfa18970e89670aa9430355eeb19d4489297f3f",
+          "oldBounds": [
+            29,
+            16,
+            95,
+            105
+          ],
+          "newBounds": [
+            60,
+            32,
+            187,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 11,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "1c96a475550918826ff67cd2656bdbf73582e31fb98968a63fb1b9232dc703b7",
+          "rgbaSHA256": "b01e97859e45608c74ec49c449747f209be66e9fa2219edbff9a8aa2e5af4cd7",
+          "oldBounds": [
+            28,
+            16,
+            96,
+            105
+          ],
+          "newBounds": [
+            58,
+            32,
+            189,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 12,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "fd711feca58ce3d8e51036587de47626d8ef1864723ddb3abea95924ffc8a178",
+          "rgbaSHA256": "9a1fde224a89b9ffc353a5927b338b11c345264fda280cee89579790e0f7cb2a",
+          "oldBounds": [
+            25,
+            15,
+            95,
+            105
+          ],
+          "newBounds": [
+            52,
+            30,
+            189,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 13,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "fc4433488af456c67eecf39b6fd86d9fd1fdd2fb78f30c42663fd1b83455decc",
+          "rgbaSHA256": "79f42d86e0e23957645c12c8047129ba51fd56e1c205f5ea88b1a20107fb1bdd",
+          "oldBounds": [
+            30,
+            18,
+            94,
+            105
+          ],
+          "newBounds": [
+            62,
+            36,
+            185,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 14,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "c4387302e9dd17ee9bdabb172430c6d8796cd982a5594d5a8a13cb64c939a954",
+          "rgbaSHA256": "05039a7b2221eed0e6241096f7a5f6fbb0f0bbd6db109a34d047148fd59ec06c",
+          "oldBounds": [
+            27,
+            8,
+            99,
+            105
+          ],
+          "newBounds": [
+            54,
+            16,
+            198,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 15,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "28298280268ed888e8f29a7fbcad8b60dccfd897b3347f1b63a31b88666b8d4a",
+          "rgbaSHA256": "8a735d07b673a7e54c4504467c58388df00444e584d841ae27b3870a62061fe9",
+          "oldBounds": [
+            16,
+            24,
+            109,
+            105
+          ],
+          "newBounds": [
+            35,
+            48,
+            215,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 16,
+      "slotEnd": 31,
+      "cells": [
+        {
+          "slot": 16,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "09c7fafb9563ea26ad14f57e154aedb00283981e0a983dc00a283835f6f7609b",
+          "rgbaSHA256": "6f933e49c239c6169a6695ca6aaebe9a9b73140e9970bc2476b49fd811828634",
+          "oldBounds": [
+            15,
+            15,
+            91,
+            105
+          ],
+          "newBounds": [
+            32,
+            30,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 17,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "0ae608a91de4d896a11017c22128bc2c6dea419b2932fa534b210c6441587da7",
+          "rgbaSHA256": "692a720f433e08818669afca8031e2eef1e9a5221febc6f2569a872a8ca23ce1",
+          "oldBounds": [
+            19,
+            15,
+            92,
+            105
+          ],
+          "newBounds": [
+            40,
+            30,
+            183,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 18,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "662b8ed8c66ffb4dd1660b494ec0c18fbcf854e6f87640c315149b95aef61cf4",
+          "rgbaSHA256": "93729bda1f08e79730fc1f96232a457e7c3833f1734758b43efd7a306217edbf",
+          "oldBounds": [
+            22,
+            19,
+            90,
+            105
+          ],
+          "newBounds": [
+            44,
+            41,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 19,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "727f14944223a0ae982c26deb4f3d66d2d8eebbe94047481e9c62a128e192ea4",
+          "rgbaSHA256": "12cba65ae6681a12e42e092691697d62899a87a9eba87e5d6d7ecac77bfdba81",
+          "oldBounds": [
+            22,
+            16,
+            89,
+            105
+          ],
+          "newBounds": [
+            44,
+            33,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 20,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "760616f603d764d5d20fe21022e91a4a37a4b0ae342c89053b1130005ccd549c",
+          "rgbaSHA256": "98441a1e091e8bb89f8c0edefb028ddc0b74fd209dbe3639a6261613657acd43",
+          "oldBounds": [
+            24,
+            18,
+            92,
+            105
+          ],
+          "newBounds": [
+            48,
+            39,
+            184,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 21,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "4d7a4774d1b88e62aa40656004a1a246d2bf811c692cb0374a293e8b2d7a88dc",
+          "rgbaSHA256": "2965fa1c1406c872f7340d993952fc014d5a852b8032ccd61f888abfbd95399b",
+          "oldBounds": [
+            23,
+            20,
+            92,
+            105
+          ],
+          "newBounds": [
+            48,
+            40,
+            183,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 22,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "b222511caf529a7e907634dfcc83cfd856958d182d8ae392ba803dcda77fec41",
+          "rgbaSHA256": "125d3259ee28f642d98eaa34c7e17b90b6f17d3fec0fbac668754faf4b69bd8f",
+          "oldBounds": [
+            13,
+            8,
+            96,
+            105
+          ],
+          "newBounds": [
+            26,
+            20,
+            192,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 23,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "1d340b125853fc3da81f3d928270bc3932dfead5fc1e515ea0281b6a4e42254f",
+          "rgbaSHA256": "94ab7f848db54af037d8ac26352d2d1dc760f27f0f392e056a5b1ea4aeeabcb8",
+          "oldBounds": [
+            2,
+            28,
+            102,
+            105
+          ],
+          "newBounds": [
+            16,
+            56,
+            193,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 24,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "92dbbfe54352ed22480576ba1606acc6db6089d1ec367a3da97ac5fa48131689",
+          "rgbaSHA256": "4eec23d1bcf3792b7772436091ab7813e90d1a4296714b3656da7331b153d572",
+          "oldBounds": [
+            15,
+            13,
+            82,
+            105
+          ],
+          "newBounds": [
+            34,
+            26,
+            159,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 25,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "478e62e0c802c99d0e05d6c419f0523a426788c32e41bfe5f0e545cd34a4db8d",
+          "rgbaSHA256": "dd5211a2823aa3f430a18385fd0edadc387b729edfc1f8c1fda6cef85c6f4cbd",
+          "oldBounds": [
+            17,
+            13,
+            86,
+            105
+          ],
+          "newBounds": [
+            36,
+            26,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 26,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "b8f39f996fab845f452f0142082c3e4ac38aeacac9ad706ade8f79236dfc4f81",
+          "rgbaSHA256": "215767a4536f348d4a930af3f4d4e7a1da9a6788c262d75589bab4e1f8d5eff3",
+          "oldBounds": [
+            15,
+            15,
+            85,
+            105
+          ],
+          "newBounds": [
+            34,
+            30,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 27,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "ae31d8826a0d2ff02833e50dbc28df77fb7c5eaa8dd1f64aa3d785c1308eb6bd",
+          "rgbaSHA256": "bd2981f08c68349bf5cc7c84c562efa636070844c8236900574aa9f257dedb12",
+          "oldBounds": [
+            18,
+            15,
+            87,
+            105
+          ],
+          "newBounds": [
+            40,
+            30,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 28,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "e3b82ea3e49776478e75804e031fd1f052e5c48bd54d1be07e808f260da5d2a6",
+          "rgbaSHA256": "dde4800b72fef787c9b071e718c1c7fee33811f28ad287ccc67be7c9732b8a8a",
+          "oldBounds": [
+            17,
+            14,
+            89,
+            105
+          ],
+          "newBounds": [
+            34,
+            28,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 29,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "d674c75f050ee20107c0cf29efd39e25062a51960526827721a964b6bb1feef5",
+          "rgbaSHA256": "005d96a52662988efe3a8f943fb4f86deaa2b19c140da1e56672c466a14468ab",
+          "oldBounds": [
+            16,
+            17,
+            84,
+            105
+          ],
+          "newBounds": [
+            35,
+            34,
+            165,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 30,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "03b5e775fb3efacb0b93ef9b16a7a72005cd76fa2e58157b4beccd573004bb3f",
+          "rgbaSHA256": "96f6ee846ca34363e6638a2e72bef229d3a1f7b7e51b354f8649628373c38665",
+          "oldBounds": [
+            6,
+            7,
+            93,
+            105
+          ],
+          "newBounds": [
+            12,
+            20,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 31,
+          "kind": "intact",
+          "phase": 1,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "264ee7dc2181feae4b48c233f12b01b2ec600342f9c85c662a8f56bdcf45ed49",
+          "rgbaSHA256": "6147f0dd424dcb9248a39b7c7f66f1c2f254b78aa73957eedd22b8bd0f3700f2",
+          "oldBounds": [
+            2,
+            24,
+            95,
+            105
+          ],
+          "newBounds": [
+            4,
+            50,
+            190,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 32,
+      "slotEnd": 47,
+      "cells": [
+        {
+          "slot": 32,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "7ed7011729d5fec674fdb0d06eff26277b4d20b7f7e586a06aecebd0ff33c543",
+          "rgbaSHA256": "184bc7e958734f22d0e314b3025f8b2b6fcbf06ebc87918eb7e830233cef5f84",
+          "oldBounds": [
+            22,
+            7,
+            102,
+            105
+          ],
+          "newBounds": [
+            46,
+            14,
+            201,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 33,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "411377357a8562d79696cc8ec1e68651b15ffe9ddba27ee39604af8dd5aef0bc",
+          "rgbaSHA256": "b3b686325f65a98e3387795539ee23a4602e64d2731d7d267b4e9cecb59c70bb",
+          "oldBounds": [
+            22,
+            7,
+            96,
+            105
+          ],
+          "newBounds": [
+            44,
+            18,
+            192,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 34,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "e9f5d4572299576848ed08f9a6a8dc951220816c7e72bbbdb3adf2586bb83980",
+          "rgbaSHA256": "d04241fbf0678ddff0495abc9752f26988858775c1c758b26ece759bea3d8795",
+          "oldBounds": [
+            23,
+            9,
+            95,
+            105
+          ],
+          "newBounds": [
+            46,
+            18,
+            190,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 35,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "088f63338659c18044753ed5829e8baf059be50a21818ea3a2c726ee681fb06e",
+          "rgbaSHA256": "43ed638d5c633092e90890c23a5e88a506808be5cbd43d9d01ea2669c9fa8639",
+          "oldBounds": [
+            23,
+            9,
+            90,
+            105
+          ],
+          "newBounds": [
+            46,
+            26,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 36,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "c8aefa44dc7b5a455b4444970781527cafbf3b4af0e882d50bbb14fda884b998",
+          "rgbaSHA256": "d99bbefd15fc0942a8881f5c9fc5aebc97b0d3eb77776da70ec072ab972eee64",
+          "oldBounds": [
+            21,
+            9,
+            92,
+            105
+          ],
+          "newBounds": [
+            42,
+            21,
+            184,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 37,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "39e0e78fb0c0fdeced5d6ca1f45a59cebbed45d0f743d38e84f2abd48304c1a5",
+          "rgbaSHA256": "75d20816122f473b93f5f8a22ad2ee6df0569bfd324c04828b674cccc39d7d31",
+          "oldBounds": [
+            23,
+            10,
+            92,
+            105
+          ],
+          "newBounds": [
+            46,
+            25,
+            184,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 38,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "14e00fe37b551a5f6895394575c5c4dbb4b67d266d32764cdd8016080c853971",
+          "rgbaSHA256": "2c22a7896906a0c3cd0519f1528241d61449d4df5c21b8bdb395ddda6bafa190",
+          "oldBounds": [
+            24,
+            7,
+            105,
+            105
+          ],
+          "newBounds": [
+            48,
+            24,
+            210,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 39,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "5800434e12701b737aa0c7489fdd29144c87ccb55b6c69cd80f81f8ed52a39aa",
+          "rgbaSHA256": "62543965bb209d05b18c05b5eff6f62c0503243604b228429ff8f452cf03e4d6",
+          "oldBounds": [
+            13,
+            17,
+            111,
+            105
+          ],
+          "newBounds": [
+            30,
+            34,
+            218,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 40,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "eeeb9cb8a83b12e57f22ec0312f47953d8e1631a306ec748b45819395867f476",
+          "rgbaSHA256": "90398a085b0b14cb903b8e08ca56b8acf996adcda76c92355392c8c9d4f04ef5",
+          "oldBounds": [
+            29,
+            9,
+            98,
+            105
+          ],
+          "newBounds": [
+            60,
+            18,
+            195,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 41,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "7249b4cafe36ea935a7fac26b2621281e47c9c9f46f38256f945a98b6d33c7a1",
+          "rgbaSHA256": "0254dacb63ac20a1dcec9a1a3af9c393ff3dbb8ceb1a96364270ac2646413f9e",
+          "oldBounds": [
+            30,
+            9,
+            97,
+            105
+          ],
+          "newBounds": [
+            60,
+            23,
+            194,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 42,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "a16a080d6bd0583541cc13b20076837423eb520d03a99f46ea0e5fbe9a4bae9f",
+          "rgbaSHA256": "01113cdf3792a6815c0d4e67bfc8900273ce062c253f3d9e639133ceec846355",
+          "oldBounds": [
+            29,
+            11,
+            98,
+            105
+          ],
+          "newBounds": [
+            60,
+            22,
+            193,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 43,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "8cf37c27ffdd3d6f82c26e24b6a46766834fe2d07433b6e043e80f868863bafa",
+          "rgbaSHA256": "2af27c536cb3d21992587adbaad720f14499d9403d043c9a69dfa1ecadd21dc0",
+          "oldBounds": [
+            27,
+            12,
+            99,
+            105
+          ],
+          "newBounds": [
+            60,
+            24,
+            193,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 44,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "87897eff0f145500f165d04c07bdf48f7227d5e18799682746dda04e733b1e94",
+          "rgbaSHA256": "b9fc9d4b0e4ce0e942c2cdc765af63acda07d19da4b7aa0b69ffda0ebd73bbda",
+          "oldBounds": [
+            24,
+            11,
+            96,
+            105
+          ],
+          "newBounds": [
+            53,
+            22,
+            187,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 45,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "df76bc0bddfc73a12caf6cdecd5c52b24ea5784c701b8f12549be680bb023083",
+          "rgbaSHA256": "1051fa112829c013ce67e6dd1cbfb6a14d79a91d85f87e29a594d95e66d02487",
+          "oldBounds": [
+            29,
+            14,
+            96,
+            105
+          ],
+          "newBounds": [
+            62,
+            28,
+            189,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 46,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "83cbff20705a4e49751c0f2fa16830f78343fadd24d25900deb2891cd4f0fc60",
+          "rgbaSHA256": "786e05071685c807098e255d9def2a50c15b557969e2e7f037728ce6fcc0636d",
+          "oldBounds": [
+            25,
+            5,
+            99,
+            105
+          ],
+          "newBounds": [
+            50,
+            26,
+            198,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 47,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "467a5187c8e4662f2b5726397913ca5c5103a389b784cb4e8069054cbdb62b97",
+          "rgbaSHA256": "9893b896f5ce5978deb950fb075c85f2e1d6ed2dfbfc292d86df43ff6468cb1c",
+          "oldBounds": [
+            15,
+            21,
+            109,
+            105
+          ],
+          "newBounds": [
+            30,
+            44,
+            218,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 48,
+      "slotEnd": 63,
+      "cells": [
+        {
+          "slot": 48,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "0e2eb7930386e29c78875177e7caacd32462f9f9f362aa79a8d7d39adf53e057",
+          "rgbaSHA256": "fe0ebeffbf1d60920a35202d904a52ead67341198f669299f8fe940e91d3f60e",
+          "oldBounds": [
+            13,
+            10,
+            92,
+            105
+          ],
+          "newBounds": [
+            32,
+            20,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 49,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "e6d860cf4153cb68e4bd8ec1d1da6398c80e014e19275fe65f8cd11802bb9bf6",
+          "rgbaSHA256": "73ec52b886d27401a609b244ea9279b17faa0fa32a2fefd8bac8d0eade55eca2",
+          "oldBounds": [
+            17,
+            10,
+            92,
+            105
+          ],
+          "newBounds": [
+            35,
+            20,
+            183,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 50,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "e63f1bc9dc8d19a538192b2f650ba27c58a1a7f45d4505020b237256f4b8d4a7",
+          "rgbaSHA256": "da86656f0c375b46172e215fa2b907063b11c776533474175946e7d423531348",
+          "oldBounds": [
+            21,
+            11,
+            92,
+            105
+          ],
+          "newBounds": [
+            42,
+            29,
+            184,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 51,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "598286d2c530dbe44d37779102077f2d983369695281ad6183b6e7895a80141c",
+          "rgbaSHA256": "0ad9e9209eee9172300ff4a9a6de55f43bc58f0c915c1625fc876b5a22b01941",
+          "oldBounds": [
+            21,
+            10,
+            91,
+            105
+          ],
+          "newBounds": [
+            42,
+            23,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 52,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "ad7e76708db80f871210ce99f34509fbee604f49ad22111fb670ad8f096df277",
+          "rgbaSHA256": "05083e9b283a1e441f8b351941efa273bf747e53466bc47b534d9c728f5ff751",
+          "oldBounds": [
+            22,
+            11,
+            94,
+            105
+          ],
+          "newBounds": [
+            44,
+            25,
+            188,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 53,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "45c7ce7f9744e442d1cb8b23614f4883541a97af770ef69e1156fed635ab3f78",
+          "rgbaSHA256": "a080a71d874499e3f8fe5b77e577da57c947db3bfcdff4c45a57a54e0a1288d9",
+          "oldBounds": [
+            22,
+            13,
+            93,
+            105
+          ],
+          "newBounds": [
+            44,
+            28,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 54,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "bdc80b0ed47a79296d2df6155a98cd5a1714903055c1f9e8212ad91bd9ab716c",
+          "rgbaSHA256": "fd255ccd2dfc67125f70daba44ddecb7775a16cfc2f8af47403a5125e389ef5c",
+          "oldBounds": [
+            10,
+            7,
+            96,
+            105
+          ],
+          "newBounds": [
+            22,
+            14,
+            189,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 55,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "543c6279dd35353d355537cabb0e8eb959f839259150883830bd8ddb2ebb372a",
+          "rgbaSHA256": "b92994bda3353cc59ef3f98e7664a96c1d561a1859702630ba2eeb4e595bb32a",
+          "oldBounds": [
+            1,
+            20,
+            102,
+            105
+          ],
+          "newBounds": [
+            6,
+            40,
+            201,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 56,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "e4491e6557ebadee6149daf14f1ea6386339e3f5e0f115413c14ca27f265d8e9",
+          "rgbaSHA256": "352a2ffc71952cf333a1239908aec765e2e538480191c9d1c339f9dc8ed4e75e",
+          "oldBounds": [
+            15,
+            8,
+            83,
+            105
+          ],
+          "newBounds": [
+            33,
+            16,
+            163,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 57,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "7c6721d2d720885039d999b484b3cf93f35776f66a1d1345c4032217ce0baecb",
+          "rgbaSHA256": "ee40a437756b104c0ad49ececd6061c3d4b3e037cf284797ccc9221e452465de",
+          "oldBounds": [
+            15,
+            9,
+            87,
+            105
+          ],
+          "newBounds": [
+            33,
+            18,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 58,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "be83de1808af4b7e3523d1a864661967222df510908abbd92774b6d3979df212",
+          "rgbaSHA256": "e5933db75376da62ce7584770e472dbba157c0e23b571ca52d7ee899fdd8383b",
+          "oldBounds": [
+            13,
+            10,
+            86,
+            105
+          ],
+          "newBounds": [
+            32,
+            20,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 59,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "6dc3b63e6a74a77d7b16997af9b22b1761b98b5f0dbda75785fe59c35e52181a",
+          "rgbaSHA256": "483f8b3979826bae281328fcc915b6c201bf8bc8c27dcb208f756639a6cf284b",
+          "oldBounds": [
+            17,
+            10,
+            88,
+            105
+          ],
+          "newBounds": [
+            36,
+            20,
+            173,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 60,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "0decd8ff0fe8fcfde05879b1a81ded1c80298b5320e401c828acefa93560dd27",
+          "rgbaSHA256": "364b931a08c2ac94e601b2f1580a4cde183c0c9b2b065d61562c740c8f2b9d55",
+          "oldBounds": [
+            13,
+            10,
+            90,
+            105
+          ],
+          "newBounds": [
+            32,
+            20,
+            175,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 61,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "804acf0a8f52787b977f662a8b3919036459a9b5bbec487ef040152fe6ae6639",
+          "rgbaSHA256": "c68dd241156d978e05c8ae37a600b14026bd89b9394813ac588fa43152d4dacb",
+          "oldBounds": [
+            15,
+            13,
+            85,
+            105
+          ],
+          "newBounds": [
+            32,
+            26,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 62,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "a60a326424a6882b00b6e005e5b5999e878d5b14f0000f1b8227b346c8d03556",
+          "rgbaSHA256": "cdb3a49f04fc28abba0136be5ed12d4cf6258864837a45f9e265e9946f2bd9bc",
+          "oldBounds": [
+            4,
+            5,
+            95,
+            105
+          ],
+          "newBounds": [
+            9,
+            10,
+            189,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 63,
+          "kind": "intact",
+          "phase": 2,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "6873fec22ac99d279dd2d5110ab1643bd51411f7b14325cb417cdeba6ca40861",
+          "rgbaSHA256": "8b09c174836deddf8c17d699133936c899e4a39cacfa7a3df82b50bde45a182e",
+          "oldBounds": [
+            2,
+            22,
+            98,
+            105
+          ],
+          "newBounds": [
+            4,
+            49,
+            196,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 64,
+      "slotEnd": 79,
+      "cells": [
+        {
+          "slot": 64,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "e6d2d53174ad56759d6fa5c04b6b72fb1a31ba68e21fab22092052ea5d2c9e4f",
+          "rgbaSHA256": "5d21c238a7d64c42cdefbabc6c01ffea1773e609f38bdb633ea58f2a91c4c79c",
+          "oldBounds": [
+            21,
+            5,
+            102,
+            105
+          ],
+          "newBounds": [
+            46,
+            10,
+            200,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 65,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "23b150de3e86bd5a721b9777bd67364f507bc326c09621fd5140a42aaa8de9fa",
+          "rgbaSHA256": "f08bf85ae35830122147150adf345431a8261f7922e4d99270c4cb71bdeeee21",
+          "oldBounds": [
+            20,
+            5,
+            97,
+            105
+          ],
+          "newBounds": [
+            41,
+            10,
+            193,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 66,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "2df9380d6477e60992bf8d3cb7e3278ddc9d7cd0ee7f3693254fcb213c562b3a",
+          "rgbaSHA256": "8e2422b56413ddb4009c68481bde3dd41f826a91db8ed8698d573dc92d8fa4ba",
+          "oldBounds": [
+            21,
+            5,
+            98,
+            105
+          ],
+          "newBounds": [
+            44,
+            10,
+            194,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 67,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "b7924f76fc2235335147c523fae20c002aafad52fe9f558d0bf4326b3edcc8d0",
+          "rgbaSHA256": "10a6f7918104c727f4a1ca9d6dbe6a915307316888074cc3dbe6d91545573c70",
+          "oldBounds": [
+            21,
+            5,
+            93,
+            105
+          ],
+          "newBounds": [
+            42,
+            12,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 68,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "4374622a8b03d3475e27d5f5bc8b18a2ea6dbe060c1cadd030c6157b81292270",
+          "rgbaSHA256": "a820e2c27d0ecbf63eaaa7b9ea0d44e5d8e2ba01cf790eb73063bdc13da9c832",
+          "oldBounds": [
+            20,
+            4,
+            94,
+            105
+          ],
+          "newBounds": [
+            40,
+            11,
+            188,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 69,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "015ec2e18c38f431baa77a140f86df4b85cd7717e2943768a7bdfcc20f622921",
+          "rgbaSHA256": "6ea6b6cf02d372bbe033f16982f3994a28eecf7bfba5c60ba6c70e16c6ae1f44",
+          "oldBounds": [
+            21,
+            6,
+            92,
+            105
+          ],
+          "newBounds": [
+            42,
+            21,
+            184,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 70,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "c83098241d06e163694fbde4de16ad7cb564f96e0674b27b9db92f0d69c4bf57",
+          "rgbaSHA256": "d773b84c8d8c26430b7a96ca9ce81aa3600537172709dbfa16dd3c774c6d24ef",
+          "oldBounds": [
+            23,
+            6,
+            107,
+            105
+          ],
+          "newBounds": [
+            46,
+            16,
+            214,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 71,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "2711958454758b2d6de24aada61670634e7a0f9f78d0e716776de3c5a80c4ad7",
+          "rgbaSHA256": "bc13f4f1bf272f3cbed2d7a36bef22b0e2a0e75204f62509c16496f2e2b6503d",
+          "oldBounds": [
+            10,
+            13,
+            109,
+            105
+          ],
+          "newBounds": [
+            22,
+            26,
+            217,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 72,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "22caf2c198637b66a3d403b976ad6ac9e155364095863e5aab0142845d205849",
+          "rgbaSHA256": "b55b47c335f4e3654f3730d9ffdb758134ec566bb9a3a0cd051beb3615cf7855",
+          "oldBounds": [
+            28,
+            5,
+            99,
+            105
+          ],
+          "newBounds": [
+            58,
+            10,
+            197,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 73,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "1332b420f0449ef28fd251401cc1aee18a453c5a0546a2a699feb288c8036e47",
+          "rgbaSHA256": "0a13963e47e7bb31dfb0fcd8b427fd622aa693bb141d07304bf8dbb331c87f1d",
+          "oldBounds": [
+            29,
+            6,
+            98,
+            105
+          ],
+          "newBounds": [
+            58,
+            17,
+            196,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 74,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "963a03210c8c286ecac050410b3fa4e933c463e10adbd25ff1e48a77b905ce44",
+          "rgbaSHA256": "90e00312219bdd15956f5b9ae2a75943c17f870eed642f9cba7b42a850c5d46b",
+          "oldBounds": [
+            27,
+            6,
+            99,
+            105
+          ],
+          "newBounds": [
+            56,
+            12,
+            197,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 75,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "d94cf113298b978c1871570e03e113a7c84d3c1932c999222f38f4f0cf30f58c",
+          "rgbaSHA256": "504cffb29d777a002dc1a639e7d6194509a4ffccb1cb5955395bedb693a918df",
+          "oldBounds": [
+            25,
+            6,
+            99,
+            105
+          ],
+          "newBounds": [
+            52,
+            12,
+            196,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 76,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "b2bfdb08b1cd8b094c96e53889bc86a454c96d37d8bcf1e3b29583ec3ca00254",
+          "rgbaSHA256": "4f5d4f30949147a6567d8f09b2ff741734f19e0106f86c19ffc7cb516a765cfc",
+          "oldBounds": [
+            23,
+            6,
+            99,
+            105
+          ],
+          "newBounds": [
+            50,
+            12,
+            195,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 77,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "d2bd6f41b3fae4bf803815a8e3c8bc0d0bf6a7755b5c39647268ebd9d45ee599",
+          "rgbaSHA256": "c178c51cf8d803ea4152983d1674d2142ae657aa939f99e9dd5004cc4af4e28b",
+          "oldBounds": [
+            29,
+            9,
+            99,
+            105
+          ],
+          "newBounds": [
+            60,
+            18,
+            196,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 78,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "ad4d7e08cb0b586f95459cc1786390f83b591a4334ca131a4922bb749a7d9f93",
+          "rgbaSHA256": "98651641b25bb7de270efa0165aca90416795831477fcc20624a62c8b72596a6",
+          "oldBounds": [
+            24,
+            4,
+            102,
+            105
+          ],
+          "newBounds": [
+            48,
+            13,
+            204,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 79,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "3f250de38cc06959fe758eb596d239e38df61fa7932884e21989c7ed1937eaed",
+          "rgbaSHA256": "9858edab4c492b443654e002a80d6fca3a1c09db61e819d7bd01ea2c1f76690d",
+          "oldBounds": [
+            11,
+            14,
+            107,
+            105
+          ],
+          "newBounds": [
+            22,
+            38,
+            214,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 80,
+      "slotEnd": 95,
+      "cells": [
+        {
+          "slot": 80,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "716af27b8fdf8ef8dfdbd8f3b1d2bc422ea8718a450737bc30ba1506573bcdde",
+          "rgbaSHA256": "c9d13eb45e4a46b94074005f7ba7a321fefd714dc75ae337a97672702a922b4a",
+          "oldBounds": [
+            13,
+            6,
+            92,
+            105
+          ],
+          "newBounds": [
+            27,
+            12,
+            183,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 81,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "7c99e0f06a5bfb7ff6926640564e8084ebb78f99a7b62efdd7d7ff212dd62bb6",
+          "rgbaSHA256": "cc73079249fa750a4eb5202d26f6e99a87e2e82de167fefd38fb591c15770ac0",
+          "oldBounds": [
+            15,
+            6,
+            93,
+            105
+          ],
+          "newBounds": [
+            30,
+            12,
+            185,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 82,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "152e3e93672140eadcebf81e586492c470e2442003286aad746bddf953ed1a75",
+          "rgbaSHA256": "e9541199c36dcf6ada7cafafea63030fd9bfb9a6e6e2dbba8449325019fd933b",
+          "oldBounds": [
+            19,
+            6,
+            93,
+            105
+          ],
+          "newBounds": [
+            38,
+            19,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 83,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "e416fc8729e4c4e8ea96fb71578c1e179f4c48978915d6418c2fa88bd3ff71a0",
+          "rgbaSHA256": "1a7cd94bbcd1fdf3377b050b0a8eb59d334ae12e709fb0fa503ece3f88bd753b",
+          "oldBounds": [
+            19,
+            7,
+            93,
+            105
+          ],
+          "newBounds": [
+            38,
+            19,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 84,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "40f0530cf0f7855954bfa86cb13a625b13d547d8da59d5c131db7344375e978b",
+          "rgbaSHA256": "df2576e69eb4ad92ab6d1dffb3f7e9b6cf434f00821935b75ec4073816a8f32c",
+          "oldBounds": [
+            20,
+            6,
+            96,
+            105
+          ],
+          "newBounds": [
+            40,
+            25,
+            192,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 85,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "a8e74c62cfed95b79a30517d0c2017f73f2e796e1ae8a1ada20ec6f0f04f4e09",
+          "rgbaSHA256": "50887fe94997f01a520ca0cbc3548baa8c870c43c98ff0be238ecbb332503efe",
+          "oldBounds": [
+            20,
+            9,
+            93,
+            105
+          ],
+          "newBounds": [
+            40,
+            25,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 86,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "2cd1ea657bf1c5ce7cba37c02c07ac632219d1c8b075a06614502e8ba411d676",
+          "rgbaSHA256": "6ba3a0b0bf26ee575707e7d3695fa662f5e6c67cd8c949bfdfc85b95c50bbd7a",
+          "oldBounds": [
+            11,
+            7,
+            99,
+            105
+          ],
+          "newBounds": [
+            26,
+            14,
+            194,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 87,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "cbf0555d565fd7198edb753c1a2b1e2cfff7ce257dbc8a6aaad39fe8a828d792",
+          "rgbaSHA256": "60f366424cb34db9686d78ca5b477ebb0da9944bb10194a8b14228c265820a93",
+          "oldBounds": [
+            2,
+            13,
+            104,
+            105
+          ],
+          "newBounds": [
+            4,
+            32,
+            208,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 88,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "b88613aef01c9222a79ed4c0902874991637c4df59814fa18996f61d761b18d1",
+          "rgbaSHA256": "23984836688b434ce1a983941030031a88092e98112c075ebd90195bc0ac74a0",
+          "oldBounds": [
+            16,
+            6,
+            87,
+            105
+          ],
+          "newBounds": [
+            32,
+            12,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 89,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "deb12dbb303326ab21e696d0d5077dbdca6a2cd206b7ff3f42fe5cb92be67f1a",
+          "rgbaSHA256": "dc76c43b041c76082d3e805f2191e2d72bde2fcabc57f2cd6cc801f25f97ec27",
+          "oldBounds": [
+            14,
+            6,
+            87,
+            105
+          ],
+          "newBounds": [
+            28,
+            12,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 90,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "bb0b68b55d9fd347971e5233eb3f941cb26a1e9f939d84f6e997ef205276bf0f",
+          "rgbaSHA256": "98421373ebfc744db4c06d570a7188e9c72ffab8196a2cd82cedf117953bd9b4",
+          "oldBounds": [
+            11,
+            6,
+            88,
+            105
+          ],
+          "newBounds": [
+            24,
+            12,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 91,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "e81bb1e8741b1c1fce9873704785d333a200eb4d25236d60a5f5a0e5f107e9a9",
+          "rgbaSHA256": "dd6c5bc7616c6c4cc6a483e42b82b645e2f40425b6dbdf6a5264722a0b21fffc",
+          "oldBounds": [
+            13,
+            6,
+            88,
+            105
+          ],
+          "newBounds": [
+            26,
+            15,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 92,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "52d22fd9049932fab506dec849c617d619781a1c06b011cd9524626a0347cf1b",
+          "rgbaSHA256": "36037a06a0710f258b53ce257ac6dcec90cd9a39371a8b9d768c31815e1fdf5a",
+          "oldBounds": [
+            13,
+            6,
+            91,
+            105
+          ],
+          "newBounds": [
+            27,
+            12,
+            181,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 93,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "d1333e00bbe0bb0594c934114675e9c4671f0379640e5a9ddff9bd4103a2ec02",
+          "rgbaSHA256": "2222220b393e2d431b0970c41075d0d27223f8a513889b58a844e2d4fde595a3",
+          "oldBounds": [
+            14,
+            9,
+            87,
+            105
+          ],
+          "newBounds": [
+            29,
+            18,
+            173,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 94,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "7d2ea2cad3b238c1e54aa6fa32dc3879b2d7cce2969ef2f77b648015a27666f3",
+          "rgbaSHA256": "a2b388d1c156b235cacb01f23468351078d674d66a7d54a4366ce0ca164beb23",
+          "oldBounds": [
+            3,
+            4,
+            98,
+            105
+          ],
+          "newBounds": [
+            6,
+            10,
+            196,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 95,
+          "kind": "intact",
+          "phase": 3,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "509b28e582ced0092000ff73beaef14336ecaa7666dc8b764789ae6d5cba381b",
+          "rgbaSHA256": "4340b5f1134c920614ec5621c11a30037fca754fdaf659a08134dcd8d7e84e6b",
+          "oldBounds": [
+            2,
+            16,
+            100,
+            105
+          ],
+          "newBounds": [
+            4,
+            54,
+            200,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 96,
+      "slotEnd": 111,
+      "cells": [
+        {
+          "slot": 96,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "a35acf1160026942d0f843314f5e69f4b46579987636b3116933015220d9e158",
+          "rgbaSHA256": "6dd89aa065a12408b69bc042a7d7027d59d9bd645ce84879f21333069fdf0a20",
+          "oldBounds": [
+            25,
+            14,
+            89,
+            105
+          ],
+          "newBounds": [
+            54,
+            28,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 97,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "68b130a7b36ed85d9e58e9779d3c76eb3c1c29270fb978ac6c77cba728a4ed43",
+          "rgbaSHA256": "6831a8f46789f16e70be5fbbbc2472a35900a53a6a7b7a9bd855c9309d2017f3",
+          "oldBounds": [
+            23,
+            15,
+            83,
+            105
+          ],
+          "newBounds": [
+            50,
+            30,
+            162,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 98,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "458160a0833c5928b69bc04924333519e25b383ad2d01dbfeaaee5ff24289597",
+          "rgbaSHA256": "23031e10183669266a7f3c83f986022e80c6b6b3cab79ea51940668ee179e53a",
+          "oldBounds": [
+            25,
+            16,
+            87,
+            105
+          ],
+          "newBounds": [
+            54,
+            32,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 99,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "0fb79e60886a22a40eaf28ba2865230c79d69a6e75a344dc43821554c355f333",
+          "rgbaSHA256": "76f34fc5fb48ce7fe74cd321f2c4451f406f865da2a0bb833ec1d0892e8c8ae0",
+          "oldBounds": [
+            25,
+            16,
+            87,
+            105
+          ],
+          "newBounds": [
+            54,
+            32,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 100,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "fd0b01a8f31c30951827671da097eeb5605840f2dc564a594ec7fecc11f51b7e",
+          "rgbaSHA256": "3f05a682d7be9511a3fa220208c9118bb65aea700c6aca753687674359a8258d",
+          "oldBounds": [
+            22,
+            16,
+            85,
+            105
+          ],
+          "newBounds": [
+            48,
+            32,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 101,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "b3506ea7851bd11241717f59aa0e7cf44602ddef202ec8b394dc19e6ec811da1",
+          "rgbaSHA256": "48c4b9b854c5041ca74f1ebebf42a152e934f5d80d3cbfc58b49e866490fa1b7",
+          "oldBounds": [
+            26,
+            18,
+            89,
+            105
+          ],
+          "newBounds": [
+            52,
+            36,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 102,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "4eb0f461d57410eb268aad391f2d3d079414a436c2c52522e5f2dba82e22bbae",
+          "rgbaSHA256": "8b00377a37125247f7aea8fac67941fdf6dd23e1134dd9833747a10550e22468",
+          "oldBounds": [
+            19,
+            16,
+            90,
+            105
+          ],
+          "newBounds": [
+            40,
+            32,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 103,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "c995148c0eb1b9d008473a3da44012128979b5bf72043ceb944b0d8e987e9f2d",
+          "rgbaSHA256": "3e76b6596669b5fc5cf902e0014dd60aa0207eb998b6369c2ac1a40e10926cbf",
+          "oldBounds": [
+            17,
+            20,
+            92,
+            105
+          ],
+          "newBounds": [
+            34,
+            48,
+            184,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 104,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "a2e3f985e38a3c55d7c107dddc0ecfc4623c5ef61ef0a0ddc9ce40f98139b62d",
+          "rgbaSHA256": "5b41001708901c5f36d188616e035c076a1ea5c42a9c7c699c37390f4050d01f",
+          "oldBounds": [
+            31,
+            11,
+            81,
+            105
+          ],
+          "newBounds": [
+            62,
+            26,
+            162,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 105,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "71308449a10f041152be8185022c33c564985c932240fab9ed74aa7b79857c25",
+          "rgbaSHA256": "2969abae38828cff67abaea258eed2b4891a2578083ddcf266cd472e16cf8e44",
+          "oldBounds": [
+            30,
+            11,
+            83,
+            105
+          ],
+          "newBounds": [
+            60,
+            26,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 106,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "80d98c666b3eb8548647d694710a67b6f09c0534639a5e77bd45e32e319caae7",
+          "rgbaSHA256": "bc015f8e64858ead1dda77c11dced9571c712fa5b82983120d38c99fcef0dafb",
+          "oldBounds": [
+            30,
+            13,
+            84,
+            105
+          ],
+          "newBounds": [
+            60,
+            32,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 107,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "190ae152f2344433f2982cd74206d0679ed9a9bc27b41cfc6a21f049f2b99ead",
+          "rgbaSHA256": "3b9847d5f7f4e39bc103fd6dadde42e0297310cb01fa79eb78cc1ddfd9416b90",
+          "oldBounds": [
+            29,
+            14,
+            81,
+            105
+          ],
+          "newBounds": [
+            58,
+            38,
+            162,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 108,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "4b8b32e3431517ee29c996255ccdf981c346be7ca625b82b7abed33e6277f28c",
+          "rgbaSHA256": "b0e48fb3a5b6239c6654ceb351aa264dc38839049dc561635c53e37844211817",
+          "oldBounds": [
+            27,
+            14,
+            80,
+            105
+          ],
+          "newBounds": [
+            54,
+            30,
+            160,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 109,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "dac5e388442d114077a454df8e8dd97413c06a9e18c86a91a18fd8b2266dfaac",
+          "rgbaSHA256": "cb5b8b30ad0cd28da343a2fe96b0a7d2cb92a7b2cd9e010a8ac26b2d26b360cb",
+          "oldBounds": [
+            32,
+            14,
+            82,
+            105
+          ],
+          "newBounds": [
+            67,
+            28,
+            161,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 110,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "35e2430988267adc852b20937cfe99457773cd80bc0bbc5e1b14e199f34ab3cb",
+          "rgbaSHA256": "c94c8a8f7d6039b371c204f3823bd4841000cebb5a05983f64462d81b1712561",
+          "oldBounds": [
+            19,
+            16,
+            100,
+            105
+          ],
+          "newBounds": [
+            48,
+            32,
+            190,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 111,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "e5a66cf234c56833ba94b35f5d494517817dba8bc653308f0aa22e4e6b93428c",
+          "rgbaSHA256": "c524158f085efceeea4d640e32a957e5ec16346b316ede78976835600f928b34",
+          "oldBounds": [
+            18,
+            21,
+            91,
+            105
+          ],
+          "newBounds": [
+            36,
+            48,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 112,
+      "slotEnd": 127,
+      "cells": [
+        {
+          "slot": 112,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "e29919d156fa5b57843f41a5644aac1ec4152538f63b4d372596ea3ee32fbb1e",
+          "rgbaSHA256": "fb2e1026000b0c7fea03bcefe85c661507dbfd8b38046d6f5276459442314a48",
+          "oldBounds": [
+            26,
+            14,
+            88,
+            105
+          ],
+          "newBounds": [
+            60,
+            28,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 113,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "b685dfb32df12c527dcb5840b933e6f07a234aeddfdaa9e164750c41b11ef41f",
+          "rgbaSHA256": "fae7634161224a1d3a0217187228e9c91cf0a8a63547a3ad9b781752a17ae11a",
+          "oldBounds": [
+            23,
+            14,
+            85,
+            105
+          ],
+          "newBounds": [
+            52,
+            28,
+            165,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 114,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "ba2beec6d006d13691928887b6c6470390464cbff366a8dc1517a3dd7812627b",
+          "rgbaSHA256": "c311e5cd3172bec8b8a1a6ba716c3712a6da1992354d9268d5fbf06acaf19fa3",
+          "oldBounds": [
+            26,
+            15,
+            88,
+            105
+          ],
+          "newBounds": [
+            60,
+            30,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 115,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "dd73a2cd3baa1d4d215a63de141aa1eb017a105d8ce2843ba2bf0166249cf9e0",
+          "rgbaSHA256": "c8daa1a76733106c7bdb48699251eb039acb8e8ad095fbcc012fd030f1b8510c",
+          "oldBounds": [
+            26,
+            15,
+            88,
+            105
+          ],
+          "newBounds": [
+            58,
+            30,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 116,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "967824e7810e97c800e6922868408b7051c042511a3110540089dc9604b6885f",
+          "rgbaSHA256": "d6e3cb56ed2fb209095c8a09e661422adf1869f23c8dbea311c075352223c57f",
+          "oldBounds": [
+            25,
+            17,
+            89,
+            105
+          ],
+          "newBounds": [
+            60,
+            34,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 117,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "c8e00807752bf97836514b862adf5ea19eb3fd6bad36433f0684df59452ee822",
+          "rgbaSHA256": "3810a2c19d2cf5be80a887315dafa0964d81c5c1649fc0beb0ae1b811a21880e",
+          "oldBounds": [
+            23,
+            18,
+            88,
+            105
+          ],
+          "newBounds": [
+            58,
+            36,
+            164,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 118,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "98a51ff77427a60fc88bc6bd423a7a489da02fbba15c609bc88394dc2f0c869d",
+          "rgbaSHA256": "b0dd861b358503ca0eda288a26dda685286184942e62b5350c0a7ba7736a5bc4",
+          "oldBounds": [
+            19,
+            18,
+            93,
+            105
+          ],
+          "newBounds": [
+            44,
+            36,
+            181,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 119,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "ba7b45803d0682372f4d8f18a0a4ac6bafbfe298d3040917ba56e8ad0ee0ac7b",
+          "rgbaSHA256": "46725eeef9183f233aa0e6f8f25026543aba9372118a736be80b454c08f5db51",
+          "oldBounds": [
+            13,
+            22,
+            99,
+            105
+          ],
+          "newBounds": [
+            36,
+            44,
+            189,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 120,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "05a0317bcf3a64b7057f9eb006efa16cbb56076ae8b2b407dcf7edb1644f7b7c",
+          "rgbaSHA256": "76896207678e68c55f788be7b2b4b2bc6d1b3b06bcbcc2f4c35ac794f3cd8671",
+          "oldBounds": [
+            23,
+            13,
+            77,
+            105
+          ],
+          "newBounds": [
+            50,
+            26,
+            151,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 121,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "ab4c6fbd3321aacb3ac2513b6fa89cd6c4d725a38c7cc80419a5d1f8c36bcce2",
+          "rgbaSHA256": "e5fa519a77e1796ee028ee7e338a056f78e959b1ef4459d97644e4828dfe802d",
+          "oldBounds": [
+            25,
+            13,
+            80,
+            105
+          ],
+          "newBounds": [
+            52,
+            26,
+            158,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 122,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "3d97be0dd798a1ee25d1842137b76b0671e63ea98e748f4e0ca778c9d36586c0",
+          "rgbaSHA256": "02d7d4cfebaa11fbcddff68ab011c8bf73c92d6e70a671b76caaff7154421ea9",
+          "oldBounds": [
+            25,
+            14,
+            80,
+            105
+          ],
+          "newBounds": [
+            50,
+            32,
+            160,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 123,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "f2d1d1213b39fda5624fa3c2c0a684d0d144d6bdf72ecdf4bf55cdbb462f2d9f",
+          "rgbaSHA256": "ba1fea37d4fe78f5698fcd391b73f782b05f012805f50bed8cf2d8ec981d39b0",
+          "oldBounds": [
+            30,
+            13,
+            80,
+            105
+          ],
+          "newBounds": [
+            60,
+            33,
+            160,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 124,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "e4e31e70d31cc70dbaf6bb89ec1f8fdc2c9a22ec5029922bf1a5806e54af620c",
+          "rgbaSHA256": "11a4e6cc8cc2f5196867280d55e8c80d29e5955b635d3ab487d2d47d01d9f484",
+          "oldBounds": [
+            26,
+            14,
+            80,
+            105
+          ],
+          "newBounds": [
+            52,
+            31,
+            160,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 125,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "ec89396096d172a75f02bb14d916f65914ee7b22b7cdc23c79c801abd4a7a15d",
+          "rgbaSHA256": "e095da973883a8cf589a1c6e25dfd58575fa745b5ddf0f21756d5ed710b42d86",
+          "oldBounds": [
+            25,
+            16,
+            80,
+            105
+          ],
+          "newBounds": [
+            55,
+            32,
+            155,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 126,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "e07f346825e983b28814f2eaf432c52dfa1a0a39cb40d81156725b0e5c29ed05",
+          "rgbaSHA256": "00734dadaa3583138dd4d1a2d3cecbb09952f086adcd31240fe14ee41d62f883",
+          "oldBounds": [
+            12,
+            16,
+            93,
+            105
+          ],
+          "newBounds": [
+            36,
+            32,
+            175,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 127,
+          "kind": "capped",
+          "phase": 1,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "142c1fc09c0d3526a2eb6b05084953f83a188e6974efed064acea9802f637b9b",
+          "rgbaSHA256": "6b482a4a99863d7b1ff9c2d5352d6563fe88d4df89feff3355b635746de4b644",
+          "oldBounds": [
+            12,
+            18,
+            95,
+            105
+          ],
+          "newBounds": [
+            24,
+            37,
+            190,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 128,
+      "slotEnd": 143,
+      "cells": [
+        {
+          "slot": 128,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "016f74466306dfac8fca9c4d612cda2186c0bf2bd419f14aaf88b4a0d6cbb147",
+          "rgbaSHA256": "9671fe5ab0a5b92835cab0222a1dd11204f3e11c947ba14de3adc5c4db6f7c10",
+          "oldBounds": [
+            24,
+            7,
+            89,
+            105
+          ],
+          "newBounds": [
+            48,
+            16,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 129,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "a2484e7175145b04510970555cd8f66297fec5e8dcb608fc755f1fdd200f0b52",
+          "rgbaSHA256": "18d142c84d4f81610f97cbebab1729968cba149d9552e47b0851fb8e6288cba8",
+          "oldBounds": [
+            25,
+            7,
+            86,
+            105
+          ],
+          "newBounds": [
+            50,
+            18,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 130,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "b03fd43068c3319477ec6e224788f59b1814de91b5893c42bb864c7a688e6fb0",
+          "rgbaSHA256": "c79c913a68c22b9dd21df9ab435ddab7acd51e7b7b9d1ab5b6cfb49d94b1f2f9",
+          "oldBounds": [
+            27,
+            7,
+            88,
+            105
+          ],
+          "newBounds": [
+            54,
+            21,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 131,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "72508192da5a07eb118de01ceddb7139edb16efbdc21b1e442a38c31cfc6d98b",
+          "rgbaSHA256": "6c62480bdbf9c3de12c2bb4eb57ef9b19470c3d61d02d60d9e32ee56d523350c",
+          "oldBounds": [
+            25,
+            8,
+            88,
+            105
+          ],
+          "newBounds": [
+            50,
+            20,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 132,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "0fda96ecbbfdedccc957b85dc175244cd903163aba8563cbaa3f88eff5cbf94a",
+          "rgbaSHA256": "7d5c6d4406da9b33e65ac2fc859ac1dfef5b777e525fe34ca34990b921231355",
+          "oldBounds": [
+            23,
+            7,
+            87,
+            105
+          ],
+          "newBounds": [
+            46,
+            23,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 133,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "8da62b78a7cdddede4e1b7cd555bb47e545f29064049ac6753a14a945aea2426",
+          "rgbaSHA256": "5c2a6b2b68fc143112457ad0076282f8edc1677b93eaa9882c23e80b7e2f8030",
+          "oldBounds": [
+            26,
+            9,
+            89,
+            105
+          ],
+          "newBounds": [
+            52,
+            32,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 134,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "b49470d01ac4be29d4ffc7221c426b6031d20f6038a0de18adadedef97684107",
+          "rgbaSHA256": "3ab3f7738c733e1e7e35660c9d27d315675e75a77473f570508ca485503859dc",
+          "oldBounds": [
+            18,
+            7,
+            89,
+            105
+          ],
+          "newBounds": [
+            36,
+            29,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 135,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "81e55166810d0ac173869c4a89ad3ea8cae3a1e1d33c39af21db2b0aebbfb4f5",
+          "rgbaSHA256": "c426b5eb8e56958b55b1ef2e7c7f11eb8948c107f1f90238b1518ab32778a65d",
+          "oldBounds": [
+            17,
+            15,
+            93,
+            105
+          ],
+          "newBounds": [
+            34,
+            52,
+            186,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 136,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "5e858ea1365cb22a587874ecbde5ca09c75645769131af1bcfc5e5199756cabc",
+          "rgbaSHA256": "947f977716e9ea0eac02fccb9dd4a9facc68b80e02dd5902323599e07da22cd1",
+          "oldBounds": [
+            32,
+            6,
+            82,
+            105
+          ],
+          "newBounds": [
+            64,
+            19,
+            164,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 137,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "0ead6bae4d40166d3a5ccabc3f8249731cca90e753d5e9845a42e7cab01c5d2d",
+          "rgbaSHA256": "17943d4ce42832acc2e12d33808f7af83a24c15e34377b4a9f64ad65d437940f",
+          "oldBounds": [
+            31,
+            6,
+            84,
+            105
+          ],
+          "newBounds": [
+            62,
+            30,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 138,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "30af7f3bdfde50959c546e4593bb4eebe1a6ee9ef5a3b92193e0d2e0b773c759",
+          "rgbaSHA256": "600f660ebaed222509de51a101913d35b5f980afc55ff23b246eab22aefa04a8",
+          "oldBounds": [
+            31,
+            7,
+            84,
+            105
+          ],
+          "newBounds": [
+            62,
+            28,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 139,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "2a5f7e72bb8a4dc5354d3680974a36d0337165d8915dcdbe703d8c5feb614d84",
+          "rgbaSHA256": "44c1116967d32b8c8b2ebaec24540b05bcee8ccc7f489b5c7464905737d36ce9",
+          "oldBounds": [
+            28,
+            7,
+            82,
+            105
+          ],
+          "newBounds": [
+            56,
+            20,
+            164,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 140,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "c3bb6a81ca8ff71f7c4a335e951c3cef9668b9c450eead2093655cacdcfbb0b6",
+          "rgbaSHA256": "8fa58bedda2acc9f2b22f787b37892be18faa61c451250d23179e7676c05d81e",
+          "oldBounds": [
+            26,
+            8,
+            79,
+            105
+          ],
+          "newBounds": [
+            52,
+            16,
+            157,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 141,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "d06406fe555611b42f9819ec24bdde10f2f6369e9c907f1d0200385a2473f90e",
+          "rgbaSHA256": "579f899f1db9a0defbe0071ca2fb081bb9544c0270662f0db5bb0b58f0bf0f19",
+          "oldBounds": [
+            31,
+            9,
+            81,
+            105
+          ],
+          "newBounds": [
+            63,
+            18,
+            161,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 142,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "16a19e5cd5487ce7aa0cf7ae31ecdc2b80c60b1460e13d01d53dc55e17426009",
+          "rgbaSHA256": "3eec83c46e35fa51964d73f2846698093e25f5b21f843ebb3396a3926023b928",
+          "oldBounds": [
+            19,
+            9,
+            100,
+            105
+          ],
+          "newBounds": [
+            40,
+            18,
+            198,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 143,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "2f832ba7b286ec770ac2fc0105d7dc21e0fcdd5408cb8a68bff1ab505dba77a9",
+          "rgbaSHA256": "4115bd5bded3ed88c1707ec5a736acb0553288e2b23103fa569dabe70dd3e746",
+          "oldBounds": [
+            17,
+            13,
+            88,
+            105
+          ],
+          "newBounds": [
+            26,
+            49,
+            183,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 144,
+      "slotEnd": 159,
+      "cells": [
+        {
+          "slot": 144,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "676524b9e79010f50441bc37c9ab63c67968d4c05317139fac5bc57654735c49",
+          "rgbaSHA256": "95911d45500b10bab1ded5b8260cf92884524add327f490c4c4d3de790f0ab92",
+          "oldBounds": [
+            24,
+            8,
+            89,
+            105
+          ],
+          "newBounds": [
+            54,
+            16,
+            173,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 145,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "5295f00c88afa91ee3093feefcd050c77f7d9aa9116118d2e00cd0ead7e4ee64",
+          "rgbaSHA256": "e9d255660619392ad4fec8cf4f2e9463cb9b1fc04a48907b60f72bc6b6a48eb4",
+          "oldBounds": [
+            26,
+            8,
+            89,
+            105
+          ],
+          "newBounds": [
+            58,
+            16,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 146,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "ba65c1d150bbc45da0e28ed80e037719be689e2d07beca8899825fe9bd315c0c",
+          "rgbaSHA256": "58c4a0fcffae4ca15391e975267faefea5eadad08c62f129a7c9e90138163194",
+          "oldBounds": [
+            25,
+            8,
+            88,
+            105
+          ],
+          "newBounds": [
+            56,
+            16,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 147,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "1a296881ff493925e7081576c62b2be01ec1f4389646bcb8d3791fbc516782c2",
+          "rgbaSHA256": "bdd32744bc7df22f0f9dff4de81558c1fed1dec5fa466d350403e5845fbf2327",
+          "oldBounds": [
+            24,
+            7,
+            89,
+            105
+          ],
+          "newBounds": [
+            54,
+            14,
+            173,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 148,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "2ffa9e65e350dfd566448bb79a17e4a1e48a1ab7060c84adcf591f459ef478b5",
+          "rgbaSHA256": "aad7f2a6db1644afdaa407ed1aa9074aa95c1a1065cefccd7a0c0a6f3c0eac10",
+          "oldBounds": [
+            26,
+            8,
+            92,
+            105
+          ],
+          "newBounds": [
+            60,
+            16,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 149,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "87f32c8224d43a1411e3ba9200669549859670d8037632fa92536e19267cd79c",
+          "rgbaSHA256": "bdb0edac02725f822cf6b29bc6322230ab65b076601594738aa7dcf3a5409f50",
+          "oldBounds": [
+            25,
+            8,
+            89,
+            105
+          ],
+          "newBounds": [
+            56,
+            16,
+            173,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 150,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "6a42d00e1923f1231d2c988a16030c1cccd599e4c9267fb412e6154211058a09",
+          "rgbaSHA256": "e2f290d1329b328b7c2fff72fbd126ee13677db184881975609c5f5799a5f1c0",
+          "oldBounds": [
+            24,
+            8,
+            103,
+            105
+          ],
+          "newBounds": [
+            52,
+            16,
+            202,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 151,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "7320bd39d67434c0354556f10fa5951034dd101badfc83db3b52e2c2b109f421",
+          "rgbaSHA256": "926c69c1b9bbf6db1929a06e4b26e27776335d762dfbf5e1063327a8dda21c14",
+          "oldBounds": [
+            15,
+            13,
+            100,
+            105
+          ],
+          "newBounds": [
+            30,
+            26,
+            200,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 152,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "712b9f60129ead6af3f8b0987cc61c9e5a7b5ac9a9fcea35ce9fcded55ea40ad",
+          "rgbaSHA256": "ee9326f8d5527de6c7940a9e04db5500a7e2f464b14bcde92319b598a5cb34f9",
+          "oldBounds": [
+            23,
+            8,
+            79,
+            105
+          ],
+          "newBounds": [
+            50,
+            16,
+            153,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 153,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "afa2bf3d06a9dcd83a0acb5d3d91a8e85880a1a7ba9be165d418d36b1655fe19",
+          "rgbaSHA256": "ce757383c336b38978180187e41e85f663b7073a26bffdadfd5aed2c3604ae89",
+          "oldBounds": [
+            25,
+            7,
+            83,
+            105
+          ],
+          "newBounds": [
+            52,
+            14,
+            165,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 154,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "bcec52ee7681346c80f36eeeedbf616eacc35fa2286acb1daa09baafd6e3f54b",
+          "rgbaSHA256": "0ca645e586be0bab8f1001ef041d262ec129f558e19e6c0de9dc62d5ce35d320",
+          "oldBounds": [
+            26,
+            7,
+            84,
+            105
+          ],
+          "newBounds": [
+            52,
+            14,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 155,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "87c030decc2db2768812fbb3d77ddbd4768751a24674c5e47c325d27b859880d",
+          "rgbaSHA256": "89593a426857db212df93110aa27df35019334e829448ea3c6b5e5bd9231f49b",
+          "oldBounds": [
+            31,
+            8,
+            81,
+            105
+          ],
+          "newBounds": [
+            56,
+            16,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 156,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "4c6311175102aed9f2e69733b54ba1b109fb531e6884ff4a587ae8492aaa34ea",
+          "rgbaSHA256": "e10e1e17a3dcaf768adad530b9378bdb4b0506c30c2738c3b15ec6a88df69313",
+          "oldBounds": [
+            26,
+            8,
+            83,
+            105
+          ],
+          "newBounds": [
+            56,
+            16,
+            163,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 157,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "21791f0ba3505c38487244457e1eb5c264bafab8ae04ead5b9e9a0ccae3cf82d",
+          "rgbaSHA256": "adadd493d38543e5eae504841b9d5439eb7c0e099cba60b47173920616a7d3b5",
+          "oldBounds": [
+            24,
+            9,
+            80,
+            105
+          ],
+          "newBounds": [
+            51,
+            18,
+            157,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 158,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "d99a746d9e7fccbe41da32012e9d69194183deacb31ff7a4ceacf82f22c6a8ab",
+          "rgbaSHA256": "f9e993ac4d9d297a315e9f8eae1eec47a6dabc4b32b0ad212b14e232beb08cb2",
+          "oldBounds": [
+            12,
+            9,
+            93,
+            105
+          ],
+          "newBounds": [
+            34,
+            18,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 159,
+          "kind": "capped",
+          "phase": 2,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "782eef9b7cb8504a2162ba5e628acdc477d8da059eeffb746afaab0b7a73d7b0",
+          "rgbaSHA256": "1b3922f2ae3de3d22837cb99990bdd8f67487588bc1d8fd932487c774b34891f",
+          "oldBounds": [
+            9,
+            12,
+            95,
+            105
+          ],
+          "newBounds": [
+            21,
+            24,
+            187,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 256,
+      "slotEnd": 271,
+      "cells": [
+        {
+          "slot": 256,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "2536181d2e8c813a904b8b735cef9c0c09cd1df68be7a9715a054c798d6c32ce",
+          "rgbaSHA256": "0e8432d8b9d46399bf010f271514dbcb1fb5cfbb9d4ae3e92f8bb9566af4fa8b",
+          "oldBounds": [
+            27,
+            44,
+            84,
+            105
+          ],
+          "newBounds": [
+            54,
+            94,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 257,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "5b48a7c0d5ec77e15a3237fe859d267a10a2124031960201b28699ec83f7fed7",
+          "rgbaSHA256": "a7411f8df407e6338e5839613337f1d139fedc4cbb45a5ff995d113f68049e74",
+          "oldBounds": [
+            30,
+            44,
+            83,
+            105
+          ],
+          "newBounds": [
+            60,
+            94,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 258,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "7276bd3e5eaf2e724697d53240e34656fdc3a26fcf77ee3367ed1e33a2bc78b5",
+          "rgbaSHA256": "abe885c6f82a4aec8f494c1bf58d38dfc3c4cd6923eb0dc97967bb6c19ea999b",
+          "oldBounds": [
+            28,
+            44,
+            83,
+            105
+          ],
+          "newBounds": [
+            56,
+            91,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 259,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "a30b90732ec33b3e3b4cc78c3dce469a0e1c6ed951972dd4cc93a01e9d88e311",
+          "rgbaSHA256": "d10a27cde4c152d5667e05f373c9c6fc396cecd5fecc6b192a3a47f8165e2fb8",
+          "oldBounds": [
+            27,
+            45,
+            82,
+            105
+          ],
+          "newBounds": [
+            54,
+            93,
+            164,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 260,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "77ade06341679071ece891aee2dc7c760ad783409df64fa7552240a64589add5",
+          "rgbaSHA256": "43a8661e6a8eab6846473a723d940847f14b6245f8d2a6ed2e6a468677097625",
+          "oldBounds": [
+            27,
+            45,
+            84,
+            106
+          ],
+          "newBounds": [
+            54,
+            93,
+            168,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 261,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "fa4271f0193438a6a835dca273484174f0d4ec59e71b714c94d7cadd9ea11539",
+          "rgbaSHA256": "20c000aff7c0cba57ae787e6688411621934aed54ec8d7efb1894f037beb3b6b",
+          "oldBounds": [
+            29,
+            45,
+            85,
+            106
+          ],
+          "newBounds": [
+            58,
+            95,
+            170,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 262,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "f9c1cbe70c18b78ea2b3ea9bb17f05598bfaec46fb0eb3fbae0ce8cb5921694a",
+          "rgbaSHA256": "ff9660aedb992fad516d38d08bd40502662979c3575f10fd7c6eb16eff21fc3e",
+          "oldBounds": [
+            28,
+            48,
+            86,
+            106
+          ],
+          "newBounds": [
+            58,
+            96,
+            169,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 263,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "bb62c8d8ab47957359f3efa2cb2d2b3957fbe0a8b6f7fa6f1f2921e62ad1c88c",
+          "rgbaSHA256": "cf326be2374b857c9c174a63aa48d26c884774e10d86b00b01087b9b0ce91641",
+          "oldBounds": [
+            21,
+            46,
+            91,
+            105
+          ],
+          "newBounds": [
+            42,
+            92,
+            181,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 264,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "667aaf9331b5ce5a8828a6aff02c11d1b66cd54cbd7c3875c91c037c46959373",
+          "rgbaSHA256": "0e7129274c33bbfd4782cca6681b17edf6fb59942e3223c635182db759fa6023",
+          "oldBounds": [
+            25,
+            48,
+            85,
+            105
+          ],
+          "newBounds": [
+            50,
+            99,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 265,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "974e70af6a038ccf8f66937fabeea09d71686532dd038c9dc127b6509fd0ddde",
+          "rgbaSHA256": "10468079e489a8d2b73c497a7b17b40b2a5e02bffc9e46b86dac9683e149f627",
+          "oldBounds": [
+            27,
+            50,
+            86,
+            106
+          ],
+          "newBounds": [
+            54,
+            106,
+            172,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 266,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "b1de6a7c2ad43226961888cc37f666a965855c51b816b5e240bf40086271d50f",
+          "rgbaSHA256": "93332c310b593c18034548a5c5298d50d093c075a81020efba88ffc0621bdaa2",
+          "oldBounds": [
+            28,
+            47,
+            88,
+            105
+          ],
+          "newBounds": [
+            56,
+            100,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 267,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "67bce897070b5f288d284782a112cadfff7c804355a3d7f4c2f1602d4b47b42e",
+          "rgbaSHA256": "8f5c6ada01b748d8753259e7a39cc387006c8cd76afe5ad67e7a6deee620aa6b",
+          "oldBounds": [
+            25,
+            49,
+            88,
+            105
+          ],
+          "newBounds": [
+            51,
+            98,
+            175,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 268,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "74d36051d3c840c3206f70e72306d8b13a3c416a1e3835ab79e1bfe71313c67d",
+          "rgbaSHA256": "908604ad1e6bb8ed4b71bff5181f9757f880fdfc1da3321ca84cf9f9d3feff0f",
+          "oldBounds": [
+            25,
+            49,
+            86,
+            105
+          ],
+          "newBounds": [
+            50,
+            98,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 269,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "a05077a0bb2c549196e63e92f75aef75ad1f6be164fd64a69b26d52f0163764d",
+          "rgbaSHA256": "75bdddba898382e2bd42671d0cf0ab0efd7dce4c57b6ac6c75d6518568b772be",
+          "oldBounds": [
+            23,
+            48,
+            86,
+            105
+          ],
+          "newBounds": [
+            48,
+            96,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 270,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "a82ef412f83923afd58bf8911b7be9a5696981da0e7a382755e535620c504cc4",
+          "rgbaSHA256": "364ab8a1b623c2da50b1f6b43b5cd00f06954ec2407e90d34ae60938b2fc13bf",
+          "oldBounds": [
+            21,
+            50,
+            83,
+            106
+          ],
+          "newBounds": [
+            45,
+            100,
+            163,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 271,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "bf1601f7ed53082d140dc94a763d3da8a2661c3c287944a6871aaa1b5e916870",
+          "rgbaSHA256": "d0520807071c922928e107608fb59522cf998d1a464080a9e58346d1ef6f7b8e",
+          "oldBounds": [
+            21,
+            50,
+            91,
+            106
+          ],
+          "newBounds": [
+            44,
+            100,
+            181,
+            212
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 272,
+      "slotEnd": 287,
+      "cells": [
+        {
+          "slot": 272,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "675628ade6589e3ec3cefa0c97228d726d64ee6263afb5f7f6d4f685179abc69",
+          "rgbaSHA256": "b01ad3b917e59f71c3d1229fecef5d41b716b04ae2796813468dd436d274da33",
+          "oldBounds": [
+            27,
+            48,
+            85,
+            105
+          ],
+          "newBounds": [
+            58,
+            96,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 273,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "4907f34d30a609b8030753cf132d90ccb73dd0265b9525d944020bae564473ec",
+          "rgbaSHA256": "473d7b3cebd8dc605d82e05f11a09f0187ac380f299f5b1f83644230c8418b66",
+          "oldBounds": [
+            27,
+            49,
+            85,
+            105
+          ],
+          "newBounds": [
+            58,
+            98,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 274,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "993bb71849acb88f7cc440e8714b3a2a863e26152ca0f8d295dd6e0f510b9ad7",
+          "rgbaSHA256": "0152a7d42a789278b4699d00128cb6fa05016e90a63342b735bb5bad7b88e733",
+          "oldBounds": [
+            28,
+            49,
+            84,
+            105
+          ],
+          "newBounds": [
+            56,
+            98,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 275,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "a0e036e17438390ef27e1a7557f980e7d78b4d74d3ea1291fedc57f4e980cf1c",
+          "rgbaSHA256": "eec5959591c857bd64d083a766cb0e78cd8082f72d5ff76d7d077d8931ccb963",
+          "oldBounds": [
+            27,
+            48,
+            86,
+            106
+          ],
+          "newBounds": [
+            54,
+            96,
+            172,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 276,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "240979e53ff36aa0353b907fa029e3526acbdd5a9fd153c92435494c19025bf0",
+          "rgbaSHA256": "f9d487a1e294452dec89fba0925745b065841dd07d95ef85d6ab4125e4c4f86b",
+          "oldBounds": [
+            25,
+            47,
+            86,
+            105
+          ],
+          "newBounds": [
+            52,
+            94,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 277,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "2e070f18c316667c8ce754d4e249d08265d561fd6f9914ce5a8fbd99c7ff5905",
+          "rgbaSHA256": "6d333cc43ccdfb71e693c9eb2c5e592f956e6a6c7a6df3f8f2054644f5c5e4bf",
+          "oldBounds": [
+            28,
+            48,
+            84,
+            105
+          ],
+          "newBounds": [
+            58,
+            96,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 278,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "3e5b9c7f60bf906b9756aeb826157e178e6a5a3a6a7b21219b48c3a5ddc46ad0",
+          "rgbaSHA256": "4623b883fb348c62cd4e8e0513359ea6da98e397f9ff06e0d4b4b0c5a2ce0112",
+          "oldBounds": [
+            28,
+            48,
+            85,
+            106
+          ],
+          "newBounds": [
+            56,
+            100,
+            170,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 279,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "a642ddad6b9d8abc86472dcd3be822a7ade90e4ef3729127ca64262c5a53087b",
+          "rgbaSHA256": "dbbef5d3de458474ea277aad65911b9cb1c3ade4a7c195c0f9272b73d77c968c",
+          "oldBounds": [
+            20,
+            48,
+            90,
+            106
+          ],
+          "newBounds": [
+            40,
+            96,
+            179,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 280,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "05589be622cee187c490a1da407344612c5d4712f222bd6655eaee58213af85e",
+          "rgbaSHA256": "9f336a1e5615610f82b190f391446fa7328e7e4d4c93f18c779ea24f19ee08c8",
+          "oldBounds": [
+            28,
+            49,
+            87,
+            105
+          ],
+          "newBounds": [
+            56,
+            104,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 281,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "093861b2ec89b6f32496d5597c8b7f03dfc1ba43906527572ab2f4f55ac5d635",
+          "rgbaSHA256": "7d50d4060c5c4be27d50fe2ae9e0de62ad182e9e1205af68504fe382ddc57758",
+          "oldBounds": [
+            27,
+            51,
+            88,
+            105
+          ],
+          "newBounds": [
+            55,
+            102,
+            175,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 282,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "1efb798adf4fb97740f1a908fede0d4f8184dd5686bc58abf409e85c8e738668",
+          "rgbaSHA256": "65b24cb4143a428609d2821f9c16837b02081abb2b41a7d184758c576dad75ec",
+          "oldBounds": [
+            24,
+            50,
+            86,
+            105
+          ],
+          "newBounds": [
+            48,
+            102,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 283,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "8f950f189e8eb975e85ecb0e728d6531959d1adcd0d686033d14597148143d0e",
+          "rgbaSHA256": "5061f326c52a7fff393b07c539f48ba2107dd21b97d7325da2fc3b547a81c4d8",
+          "oldBounds": [
+            23,
+            52,
+            87,
+            105
+          ],
+          "newBounds": [
+            48,
+            104,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 284,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "f904f04f7d8b5696748c0840e3504b9b33d5a3c831975372749d9acd15a362dd",
+          "rgbaSHA256": "1806631f5ddc463e535f87726c16f1d9fcb664eb27b09d2d5aa5ca6a673c31bf",
+          "oldBounds": [
+            26,
+            52,
+            89,
+            106
+          ],
+          "newBounds": [
+            52,
+            109,
+            178,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 285,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "98dd19942ac6ec565d76221c684af5b9ba31a694c2d7666bdfb5ff077ab71d1e",
+          "rgbaSHA256": "107b36c531985cf437f070a8717c13210bec6fe051b5e773d4668234f673ae54",
+          "oldBounds": [
+            27,
+            50,
+            88,
+            105
+          ],
+          "newBounds": [
+            54,
+            105,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 286,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "46193fee271696f68b171fd5d6f2d182a3e6a5c32ccdf526695add50bf4faf9b",
+          "rgbaSHA256": "085952381e550efcf36f6231796daa9779edb8aba1e887c3db536687d9261927",
+          "oldBounds": [
+            28,
+            51,
+            92,
+            105
+          ],
+          "newBounds": [
+            62,
+            102,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 287,
+          "kind": "hand",
+          "phase": 3,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "fda2570f54e857a0dc6b2605cd033455956ed7930fd36942dbecf721846e201f",
+          "rgbaSHA256": "cd572867e5b29f30455b9a5cd5542b84b3b9913f4852b3cf57ae6acb5c6bfc37",
+          "oldBounds": [
+            20,
+            51,
+            91,
+            105
+          ],
+          "newBounds": [
+            40,
+            102,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 160,
+      "slotEnd": 175,
+      "cells": [
+        {
+          "slot": 160,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "13ca09043e178887bebc1658edf4668aa44cfe2d0d9a23163b304284223cd227",
+          "rgbaSHA256": "a4052e9365ca730ef9b282ce3f16dbf8eac05982cbd18574a839604cb414cb73",
+          "oldBounds": [
+            24,
+            3,
+            91,
+            105
+          ],
+          "newBounds": [
+            48,
+            9,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 161,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "c2e864b271e61765e9008e519ea5860334b56a3b55c854e99a7c9f97e94342e1",
+          "rgbaSHA256": "273e43207b19e7f038dcd4e3afd6a7a573cb88fdb7cd89d317d282ef9c0553a1",
+          "oldBounds": [
+            24,
+            3,
+            88,
+            105
+          ],
+          "newBounds": [
+            48,
+            13,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 162,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "62b3ae20822cf2d3ae5907d004e06e6d5750b4ff649a28873945db4b325fc9e6",
+          "rgbaSHA256": "fa11e1245745b88dff1631ccc4e35a8090bac8b98615a76acd8ce7952148a844",
+          "oldBounds": [
+            25,
+            3,
+            90,
+            105
+          ],
+          "newBounds": [
+            50,
+            10,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 163,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "812ff8b1e8998ded71b03f8f61edf4119968aa9a5239e11aee66d450f27c61a7",
+          "rgbaSHA256": "54541626b3ef854ca4467fb19e5189e0c86a9ef09bd8fe75f22303b47c690de1",
+          "oldBounds": [
+            25,
+            3,
+            91,
+            105
+          ],
+          "newBounds": [
+            50,
+            6,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 164,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "7bf4548ac1054586c2ec6559bc5e596cb4ea08ca6ecf6255ad6ee80d82bfb612",
+          "rgbaSHA256": "839f10963b8f9f6bebb865afc6be5b53c7ddfc4f7c6f22030d8010d186f44fc1",
+          "oldBounds": [
+            23,
+            2,
+            89,
+            105
+          ],
+          "newBounds": [
+            46,
+            10,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 165,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "ca7df2997861f77a53932efc1966233817038cea25d7c77885bed86e6cd51133",
+          "rgbaSHA256": "4fcdaa8761c4bd464e449bc4a3611f8367d28501ee1fd66057cca0b930ca09bd",
+          "oldBounds": [
+            25,
+            4,
+            91,
+            105
+          ],
+          "newBounds": [
+            50,
+            11,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 166,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "ef83695da3b11e532608e895454134c4a2780949c24e18a0417ebe650919e67a",
+          "rgbaSHA256": "dfea8aecbc99b3bd6513ec922a47a7cb5893e63a8eec757888faffb888584e8e",
+          "oldBounds": [
+            17,
+            3,
+            89,
+            105
+          ],
+          "newBounds": [
+            34,
+            18,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 167,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "6de945f2fd86b4008e644a243a8024b4ad589745529024f0f1164580dcab3ed8",
+          "rgbaSHA256": "99cf8bf37c66c9f49c615bd55fab3c40184977420264e5f15fbab6179f7c88d6",
+          "oldBounds": [
+            16,
+            9,
+            96,
+            105
+          ],
+          "newBounds": [
+            32,
+            21,
+            192,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 168,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "65c0c6e21196d6cad00017f270fe59db3fa3105cef5774010677aa9c1778041f",
+          "rgbaSHA256": "9999f6cca60e780f938f756e3096804ee7e42867830e9ec10005080a8156b3b2",
+          "oldBounds": [
+            31,
+            3,
+            83,
+            105
+          ],
+          "newBounds": [
+            62,
+            24,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 169,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "17381fe9522d3a7dd719de1553e82e1fd3c4dbd38e09be8603a075812bdee6ec",
+          "rgbaSHA256": "2281bf254e93816f6d309005e986cc92ef8d3ac675f6ca45e70ebb1428ad2183",
+          "oldBounds": [
+            30,
+            3,
+            85,
+            105
+          ],
+          "newBounds": [
+            60,
+            21,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 170,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "415a505b0e35584cc1db270f5224c93735a06c8d77d5f3b6e7b3f9a064d817c5",
+          "rgbaSHA256": "d8926ba5325a1a936448ef60bce0e3e1e5e65bcc3643ddb778558e9316d1c881",
+          "oldBounds": [
+            29,
+            3,
+            84,
+            105
+          ],
+          "newBounds": [
+            58,
+            19,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 171,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "17e8cd73da868ac3909231904973a09ace782c8392300a257e060b6feeeb7485",
+          "rgbaSHA256": "a4e0a4c17109df559b27e90aa9a58148474006dc89235ee141a33901a77b042f",
+          "oldBounds": [
+            27,
+            3,
+            85,
+            105
+          ],
+          "newBounds": [
+            54,
+            14,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 172,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "8e2012a0e5961eae6860b7833ff2689dc381bf2dd1976480824e92f683bff863",
+          "rgbaSHA256": "1676f52c01e113d2cf47f709d2806d76c99c0ed86991d5a5625f1d78427fa5c8",
+          "oldBounds": [
+            27,
+            3,
+            83,
+            105
+          ],
+          "newBounds": [
+            54,
+            10,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 173,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "46b4319f9761f80c59b1e2e4bef1169e1c15ab7ae23309c1d929f6a597b4869d",
+          "rgbaSHA256": "39933f6b9692eb6ed788317caf4ccf5ede219802401d8ade4f68f8df7d62720d",
+          "oldBounds": [
+            31,
+            5,
+            82,
+            105
+          ],
+          "newBounds": [
+            62,
+            13,
+            164,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 174,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "ced27d8e8515df513a86b85da051bd4745f806a69d74c7d88c90eb7efa30a482",
+          "rgbaSHA256": "f5e48bdb3c74b92ed5e72ad83ee32c52003ac824de5442274f993472168ccfe9",
+          "oldBounds": [
+            18,
+            5,
+            100,
+            105
+          ],
+          "newBounds": [
+            37,
+            10,
+            199,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 175,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "7113a9ff715b7d400c1ac1ed17575222f26b899a3b37bdacb5d65f849152b2dd",
+          "rgbaSHA256": "3ba473982605c9022ad06912b54d2069b67380276f2453b03b9266ef9eb97483",
+          "oldBounds": [
+            17,
+            8,
+            90,
+            105
+          ],
+          "newBounds": [
+            28,
+            40,
+            185,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 176,
+      "slotEnd": 191,
+      "cells": [
+        {
+          "slot": 176,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "b7aa17bd9c04cb146bbcd78137938d97b9559497f52e0a30a331bc2a35736e7c",
+          "rgbaSHA256": "37283424d1a5ffa412a5001ad36d3e48ec2e2d5666fcaaa224d0bf63ef5270b6",
+          "oldBounds": [
+            23,
+            4,
+            90,
+            105
+          ],
+          "newBounds": [
+            48,
+            8,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 177,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "db00de7436e57ee2f0e3e51968db444346922651b758e2a24c9e7415cc6f190f",
+          "rgbaSHA256": "b468de590788fa848d538414b8522a725c2fa499f44af5d216128c13d72d33eb",
+          "oldBounds": [
+            24,
+            4,
+            90,
+            105
+          ],
+          "newBounds": [
+            48,
+            8,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 178,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "9c7d23d38e35dfdc1939378a1f8703d7d76ceece3498f517df041962fbc6a00a",
+          "rgbaSHA256": "d454985ee3a41181f4947f8396e712cfb66f4696f1826dea827f1f4fe258fae6",
+          "oldBounds": [
+            24,
+            3,
+            90,
+            105
+          ],
+          "newBounds": [
+            50,
+            6,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 179,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "8d6c78be1626c4bcdd2107dd4d1859a8985b36175c1bb4b4bd2f7802fe1e4107",
+          "rgbaSHA256": "259d30b08b818a3e78469898b79557c0a2721b84897550b5e70c5ecc6614f4ed",
+          "oldBounds": [
+            23,
+            3,
+            89,
+            105
+          ],
+          "newBounds": [
+            47,
+            6,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 180,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "49e5c0b07ae1ba90b6f51018ef618939b00e14f9f14e534eb0a3cefd6d1069f3",
+          "rgbaSHA256": "dc7e594f433e95d0cb726ecda1df716792b0f941debf64f2ab567107e2cddbfc",
+          "oldBounds": [
+            24,
+            4,
+            93,
+            105
+          ],
+          "newBounds": [
+            52,
+            8,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 181,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "0757751e10ddf8970662bf1ba46e17f673bd15c258a9c6dce5225868dd952885",
+          "rgbaSHA256": "12b41fae68c86dfd63d3a7d62deaa6bf38ff9ce4093596d743094e98cfe862d4",
+          "oldBounds": [
+            23,
+            4,
+            89,
+            105
+          ],
+          "newBounds": [
+            47,
+            8,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 182,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "cdc79de2df52385ac1f96bf65088b422645ed88dcece6d047dd4391b0aa7c943",
+          "rgbaSHA256": "0c4636e44f84a1a2c30dd734ed4192f9e67a553f02990a4c49ccb5af4903c47c",
+          "oldBounds": [
+            23,
+            5,
+            105,
+            105
+          ],
+          "newBounds": [
+            49,
+            10,
+            207,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 183,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "ce322b482da78bbea3dd0e851846e93dc77632506ec76581e257f9d125f89a2e",
+          "rgbaSHA256": "db3f2c6270108bd7209f66cea4b1bd646eee8d5746a9a2bb74566dd6c301ab56",
+          "oldBounds": [
+            12,
+            8,
+            100,
+            105
+          ],
+          "newBounds": [
+            24,
+            18,
+            200,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 184,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "c69bef0f376faf8a9241259656d784b0a75f0822094bd9bfa85cdbec7ed83054",
+          "rgbaSHA256": "c64d0a6780d22728663ae72ef07161c35b35931c4f308114b21e7f5553b881e7",
+          "oldBounds": [
+            21,
+            5,
+            81,
+            105
+          ],
+          "newBounds": [
+            46,
+            10,
+            159,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 185,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "7764cfd7919ba3adf26bcc5cbbdbc253d313d2b19e37a38c1ee4d035b547564e",
+          "rgbaSHA256": "6a95ae0bc43d8fb2bdc57debc8f9ec09d77ffc34579c246f653577b1953e2531",
+          "oldBounds": [
+            24,
+            4,
+            84,
+            105
+          ],
+          "newBounds": [
+            50,
+            8,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 186,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "14523bc27c1a14c4fba832b176cfe1a3b07089d7dc2b2371959518f02e8e9706",
+          "rgbaSHA256": "baf66d5b143a5a99b6674fec6876a51699476a4af9a48e7b4c8f492c4b33b1f7",
+          "oldBounds": [
+            24,
+            4,
+            85,
+            105
+          ],
+          "newBounds": [
+            49,
+            8,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 187,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "271ea172c60cec8b50093eeb0f8e011cfedc616ddaab90f371de3c531e3a963e",
+          "rgbaSHA256": "4613e6c18d33add88826d5bb66f94053fd36d56876488a0716db7d94aeaf125f",
+          "oldBounds": [
+            29,
+            5,
+            83,
+            105
+          ],
+          "newBounds": [
+            53,
+            10,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 188,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "679b570f0de37afc3c580418f189440e93fb99ec4c89a8c1c6c954be27bba012",
+          "rgbaSHA256": "3ae955da225ece2aae9f9dc8eed349ec46d69ea09b80d91688405edbdb082731",
+          "oldBounds": [
+            24,
+            4,
+            85,
+            105
+          ],
+          "newBounds": [
+            48,
+            8,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 189,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "f6a715c8306c73d8d9596f990dd9ff16ce84640c0e8c608b8f92d6124c710862",
+          "rgbaSHA256": "f969fc1513808936a18d4fd69d74b543a354930a2c6e53932411fa5ab43c98bd",
+          "oldBounds": [
+            23,
+            5,
+            82,
+            105
+          ],
+          "newBounds": [
+            48,
+            10,
+            162,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 190,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "abce770e111f1e035607b76c64d8b812a0d6beb162e47ac476c399b9d26f76d0",
+          "rgbaSHA256": "bf936504c23d620545fc7a3465f5a2a69e85be8f3af3b144f92fe7814bc7de7d",
+          "oldBounds": [
+            12,
+            5,
+            94,
+            105
+          ],
+          "newBounds": [
+            27,
+            10,
+            185,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 191,
+          "kind": "capped",
+          "phase": 3,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "8c9b7712a68062e1ccbf79b00421774fc9ec2d8e7d7bd06ad28ad5a3e5185feb",
+          "rgbaSHA256": "91935296d91383479559050e759c948f9ff2e8c879cb58db67cde58cb53a134e",
+          "oldBounds": [
+            9,
+            6,
+            97,
+            105
+          ],
+          "newBounds": [
+            18,
+            12,
+            194,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 192,
+      "slotEnd": 207,
+      "cells": [
+        {
+          "slot": 192,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "ba37019b4bb10814209f69d9b4861f2bb7280eb4c840abaf45d51e75ea055a2c",
+          "rgbaSHA256": "5d9be6bb86acebbe9d74d3823d1123fad38fe71aca67c4e7d803bfdaadb22b5c",
+          "oldBounds": [
+            29,
+            51,
+            83,
+            105
+          ],
+          "newBounds": [
+            54,
+            113,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 193,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "b8c4ed3f111b4b93b26c5d058f105cc157484572ca4d4698dc5dbdc039651afa",
+          "rgbaSHA256": "481d9722b04874564d3522198b71e981240cb7760436016432ec28ff499617cd",
+          "oldBounds": [
+            31,
+            52,
+            82,
+            106
+          ],
+          "newBounds": [
+            58,
+            115,
+            169,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 194,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "90a236c993a22dca34e3feb8bfb2dae462938c0e7eb11e9949ef6a1ee89febdc",
+          "rgbaSHA256": "982836213dde95b6cb513e9b6ae84869aa83ff083b3fa4bb8c0962d85e0a97ea",
+          "oldBounds": [
+            29,
+            52,
+            81,
+            105
+          ],
+          "newBounds": [
+            54,
+            114,
+            165,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 195,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "191fa88e8b6b944572340f117159a0394df359b0b98f20a4b2314a73422391a6",
+          "rgbaSHA256": "c2c82136446f57bd7cc21f7669fabf1dc0d61857a558525a3b772b8b2c03a7bc",
+          "oldBounds": [
+            29,
+            51,
+            81,
+            105
+          ],
+          "newBounds": [
+            52,
+            113,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 196,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "5948c6c8ebd7e3e6287d8dda4eed7675fa62dceef543f5ccb519934496565142",
+          "rgbaSHA256": "94324502d66c8e7ed812c935e1d938312fec6d7fd38ba51da55493fb54ea8aae",
+          "oldBounds": [
+            28,
+            52,
+            83,
+            105
+          ],
+          "newBounds": [
+            54,
+            114,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 197,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "a1edfa9442101ba327f380fd00d8959e20441bbe9b47aa4e2c407a3c3280f35c",
+          "rgbaSHA256": "2e8314ba098a9a7cebfa55dd2bf7d38723bda1295dab309e80d4cc0a5fdcd875",
+          "oldBounds": [
+            30,
+            52,
+            82,
+            106
+          ],
+          "newBounds": [
+            56,
+            115,
+            169,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 198,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "6493dda3c9026d2de3cf5384ef5f891f2eb493c894b913d5ee3e3db756c5da7b",
+          "rgbaSHA256": "bc0cdc1b73132b888beae88c144c45246dfe63ec1fa4e530888480cd48c293af",
+          "oldBounds": [
+            32,
+            55,
+            85,
+            106
+          ],
+          "newBounds": [
+            62,
+            120,
+            171,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 199,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "6e0b0b5d1da9aa4432f5d134bef122a13ce531270157db058c3d9b1a65c9d59a",
+          "rgbaSHA256": "1f4376ba51d3174e70cf24977f57fcfdc1c75afb156176cd860feaf3e6481a38",
+          "oldBounds": [
+            23,
+            53,
+            90,
+            105
+          ],
+          "newBounds": [
+            46,
+            116,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 200,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "4016a0465db5aaf195a276e9e6ab99180ff067bfc1087d0ccb7ecf686fedd712",
+          "rgbaSHA256": "42a379ee8b2b002518e86943f51941eb50530ac71969d1d890ea4e1ac436fd8d",
+          "oldBounds": [
+            27,
+            52,
+            84,
+            106
+          ],
+          "newBounds": [
+            51,
+            115,
+            171,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 201,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "7eacc9bbefbd0aff8a8eafce1edbb6237b126c1e971630d28b9374f069582882",
+          "rgbaSHA256": "99c9059f46966727296d0449b7a4baa8b535cbea4669ac64eeb0018056e85dcf",
+          "oldBounds": [
+            29,
+            54,
+            85,
+            105
+          ],
+          "newBounds": [
+            58,
+            118,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 202,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "ceaa17a5b0230959c41c7f017f903e4964533c1c02623f118ab78dc0e374d127",
+          "rgbaSHA256": "c41343bb757d294231a7e354b24687dd9220ce50e34be7ea89b707dea960af26",
+          "oldBounds": [
+            30,
+            53,
+            89,
+            105
+          ],
+          "newBounds": [
+            60,
+            113,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 203,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "1ff48c23467c7c6ff0526472f0219d94f13f5c6000f9a5a2422bef9145afc71c",
+          "rgbaSHA256": "52eed3c238991e99b2a9777169e8b9dfd7bff7f17d4ceeab3501a59d6fd333ff",
+          "oldBounds": [
+            25,
+            55,
+            89,
+            105
+          ],
+          "newBounds": [
+            50,
+            110,
+            177,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 204,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "13cb07d9adc188c6f36f6bcd009d8108178c37a72e4888726b92e4f6fc830bda",
+          "rgbaSHA256": "013841bf720bdc0dfb1f0f87e5fe05842b90e5ba41542d0bd9d44a3cad4823ef",
+          "oldBounds": [
+            25,
+            54,
+            84,
+            105
+          ],
+          "newBounds": [
+            50,
+            115,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 205,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "2754ee4385020ec79dfffaed5b8082229012623b393a07fe1cb81cc1e246849c",
+          "rgbaSHA256": "86c2f272ed30d736bd9cccc1201e481d05d397806e22b5ae3291d3510b4c7cf7",
+          "oldBounds": [
+            24,
+            54,
+            84,
+            105
+          ],
+          "newBounds": [
+            48,
+            115,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 206,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "6d5d243491d9bb3f4181a1b49fb3418fb0da8864343e2abfef1ccbb2f10d5e3a",
+          "rgbaSHA256": "5760a79e820a68cb2e722c6abf3fb2ea1c12053dfad922060bf8b86fe309eb71",
+          "oldBounds": [
+            25,
+            54,
+            83,
+            105
+          ],
+          "newBounds": [
+            50,
+            110,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 207,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "0161fb498c8eb5d9220a95343f541dc03eab35d494b0397275846e7947845cca",
+          "rgbaSHA256": "721d94956ad87ec7c30cf57c2f841a13ed261d1833c3428f83e29b063df02ed5",
+          "oldBounds": [
+            22,
+            55,
+            91,
+            105
+          ],
+          "newBounds": [
+            44,
+            123,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 208,
+      "slotEnd": 223,
+      "cells": [
+        {
+          "slot": 208,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "678b3737899bf68d7771a3335040d6fb54bb7e2d273850d1cc854a2d1d33f4a0",
+          "rgbaSHA256": "abf7905ca97c878c88d7f9e15a222d19eb9c18a302a7a710895f5c0b78049b16",
+          "oldBounds": [
+            29,
+            53,
+            84,
+            105
+          ],
+          "newBounds": [
+            58,
+            110,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 209,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "a0c3efd459f071ca534d2761f5937bf3c30f31f264424db2598113bebb0549e7",
+          "rgbaSHA256": "d14edad832f4ec5a8f44d91a1b411221c610d41e92b5870d991ad6bee1f0018c",
+          "oldBounds": [
+            28,
+            54,
+            83,
+            106
+          ],
+          "newBounds": [
+            56,
+            118,
+            167,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 210,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "a50c2e2ecff425d6ba56865e3987a52fd2efba956ff11f90d3c3b9ef6125a418",
+          "rgbaSHA256": "f48bf32fdb4607b0a38c5138da0f705abce11f2866e3e90f5f4f9a7b5bf19561",
+          "oldBounds": [
+            29,
+            53,
+            84,
+            105
+          ],
+          "newBounds": [
+            58,
+            116,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 211,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "dfed4b3c7701e521add1935add7be14e0d09f75c1d637522e52acb231fe06304",
+          "rgbaSHA256": "dd5b5a773cc1c01dbe4486d3dfbf83b4d884e2f97fadbb7d2f33492e1270bdd6",
+          "oldBounds": [
+            28,
+            53,
+            84,
+            105
+          ],
+          "newBounds": [
+            56,
+            115,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 212,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "a2433e885b02cab36b3b1f0dfe15b0096ffb2c268d0015ad15b77026911f2e8f",
+          "rgbaSHA256": "40e8044fc78f79d64263bb6b04b146294ecae0d7ba674f9971c366fe8786fdd2",
+          "oldBounds": [
+            27,
+            53,
+            85,
+            105
+          ],
+          "newBounds": [
+            54,
+            112,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 213,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "7c0cf1b9857bd6756e7ce12d35cd2bc5ef125e540a39d072b1c33e3096447a4e",
+          "rgbaSHA256": "c85bae2d7cfd0bc4b9cab334bfab3c53a5d80dc6f82892a74fe3c4548a5fd71b",
+          "oldBounds": [
+            28,
+            53,
+            83,
+            105
+          ],
+          "newBounds": [
+            56,
+            114,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 214,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "8922030d9f5e41318d0668c67bee2d5bf93eca2fae78b5771e0ef4e367a9a23b",
+          "rgbaSHA256": "4685cc7ff9e0c33f1e92c34e70a2fcc8f728c512065656166f3f1ea4bb3b0afb",
+          "oldBounds": [
+            29,
+            53,
+            83,
+            105
+          ],
+          "newBounds": [
+            57,
+            116,
+            167,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 215,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "483665488096baecbb74a90617c6622885d200309e2abf7dbc550343000d78a0",
+          "rgbaSHA256": "62e20695eaa65e6e7871d8c6e72c9697a2c6b811c55c8754ae8b18e3206ae6d7",
+          "oldBounds": [
+            21,
+            54,
+            90,
+            105
+          ],
+          "newBounds": [
+            42,
+            111,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 216,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "744295ebf368e1293f7dba06501e5e1ecd5b99ed0be3268f383440d52e8e556e",
+          "rgbaSHA256": "829d8860416f0a2f94c309a4b230129e46baba8044233a271585c8d1a7d319a2",
+          "oldBounds": [
+            28,
+            54,
+            83,
+            105
+          ],
+          "newBounds": [
+            56,
+            113,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 217,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "327a799c5f7d530cc7bbc7d24db06badeddaef337b18d66dc4f35e83df471955",
+          "rgbaSHA256": "b92dacd3c950693ca8b28bdbc3db7f1e73e92fa077c3d0566188421bf09848fa",
+          "oldBounds": [
+            28,
+            54,
+            86,
+            105
+          ],
+          "newBounds": [
+            56,
+            117,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 218,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "6a284ea2267b223e589d57df61449784283cfbdec3ac0511a76db967dc18bb3a",
+          "rgbaSHA256": "7608116b49fe6f719f3a73e95084a9025de7e52e9a116d98d3702e6fa1afae07",
+          "oldBounds": [
+            25,
+            55,
+            85,
+            106
+          ],
+          "newBounds": [
+            50,
+            114,
+            170,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 219,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "1788852b813972a6d20af094ea5c47b191294178cdcab8e166e94c34606c7fb6",
+          "rgbaSHA256": "2971a33c761fa682ce3b196d9d4d4343c1a41491762ed178572582846ebed0a7",
+          "oldBounds": [
+            25,
+            56,
+            85,
+            105
+          ],
+          "newBounds": [
+            50,
+            114,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 220,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "44b9e8bba38157081781fb2fc0634b001a227f14877bef96de648b7a3e3bdc7c",
+          "rgbaSHA256": "2d9c42587d9d91fa090d82ef0e6717b114161946ac97e0754b7beedd94217349",
+          "oldBounds": [
+            27,
+            56,
+            88,
+            105
+          ],
+          "newBounds": [
+            55,
+            112,
+            175,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 221,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "a2ba9f029e9f5c7c643d3e172e2b047bb21d5dc4d0d657d2f233daaa5e2aecc2",
+          "rgbaSHA256": "524da04f941ab34c8011a67e0e603e928769836a8597a2567d6867cb9d9dd932",
+          "oldBounds": [
+            29,
+            54,
+            85,
+            105
+          ],
+          "newBounds": [
+            58,
+            116,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 222,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "f84d841a142177b23f5c8ddd41c5ab1c1025d06aa7e8b693e78b292fea502fd2",
+          "rgbaSHA256": "0c84159713a399969073580ec84fe146d1e0630d66f33747ca18ee14d6b78b00",
+          "oldBounds": [
+            31,
+            54,
+            88,
+            105
+          ],
+          "newBounds": [
+            62,
+            116,
+            176,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 223,
+          "kind": "hand",
+          "phase": 1,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "f44b1b9adb5d098fdb74a2d1db015c2d3bdca5a3ba036acc9344ad3fd7fa68e8",
+          "rgbaSHA256": "c6d5ebbea7f50f447126b856a2d3febfd6a027dae6f7bd187fcc43364cc44803",
+          "oldBounds": [
+            20,
+            56,
+            90,
+            105
+          ],
+          "newBounds": [
+            42,
+            112,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 224,
+      "slotEnd": 239,
+      "cells": [
+        {
+          "slot": 224,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-0",
+          "pngSHA256": "3c43bcfc1c7de9d545fd1c29868a54b698c324aaa59e8d7a5ea130152f3b7916",
+          "rgbaSHA256": "b263ccc270cd32d8c93bc1f3300eedc7eacf2eac96d8de529bbfd33d3cdb12c7",
+          "oldBounds": [
+            28,
+            48,
+            84,
+            105
+          ],
+          "newBounds": [
+            56,
+            103,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 225,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-1",
+          "pngSHA256": "a254283275764fd4284fcd08ff5c242a3622c9ea76ba3c114e041ee422632e84",
+          "rgbaSHA256": "f940bdd372ff15229bbc5b61d329c5afeb75a7d330705fcc1c322765ee6b5deb",
+          "oldBounds": [
+            31,
+            47,
+            83,
+            106
+          ],
+          "newBounds": [
+            62,
+            106,
+            167,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 226,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-2",
+          "pngSHA256": "46d2e87aea193f744cad001bee93370c27454daff75bc3bda359f2bcfc66aa8d",
+          "rgbaSHA256": "7f2100b43d614d68c177cf1ef94da38fca72a1fa7a65f4db0529c9a63ada6fc2",
+          "oldBounds": [
+            28,
+            48,
+            83,
+            105
+          ],
+          "newBounds": [
+            56,
+            102,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 227,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-3",
+          "pngSHA256": "1f1f19e060759e1d99c31746a0e8afca0cc7e60bfc8d051c137e1433fbfb8618",
+          "rgbaSHA256": "a48c462233d90798f7761319f1605de4c87c68e44149b7fab4d7cb51ad922718",
+          "oldBounds": [
+            28,
+            49,
+            83,
+            105
+          ],
+          "newBounds": [
+            56,
+            104,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 228,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-4",
+          "pngSHA256": "5685bc75f304b485515e6a0a10b73f802c2c41b0792667286ad72b42930cf953",
+          "rgbaSHA256": "527d6bcb8a97a8b925e005e7384f42169082ad38cf40c8571dc36ab7cea8a0d3",
+          "oldBounds": [
+            27,
+            49,
+            85,
+            105
+          ],
+          "newBounds": [
+            54,
+            98,
+            169,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 229,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "walk-5",
+          "pngSHA256": "292fcee93904ea3682204fc6926da5cf39766be29f5c98dc39757e7792a057b4",
+          "rgbaSHA256": "df0698837c992886121613671e1c8487103599a5252b16ec80c8f76f4d36f650",
+          "oldBounds": [
+            29,
+            50,
+            84,
+            105
+          ],
+          "newBounds": [
+            58,
+            106,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 230,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "warning",
+          "pngSHA256": "4ff3eef589702d17d433d532ab73c77299b203370a7b6abbac530daaa55c82d2",
+          "rgbaSHA256": "85e27ead47c285909c90d93ee6a6379edfcf8082ef5b1973cf89b4f60eb42c0c",
+          "oldBounds": [
+            30,
+            52,
+            85,
+            106
+          ],
+          "newBounds": [
+            60,
+            107,
+            170,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 231,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 0,
+          "pose": "active",
+          "pngSHA256": "9907e662c7c65b80986242264e769a48b3fa222dc98e6ad0425b2fbd4c6f0cdc",
+          "rgbaSHA256": "c069e1b79f95d08fcf657aa73da5ffefa6b2080aaf0a080b93494c29ce1e154f",
+          "oldBounds": [
+            21,
+            50,
+            91,
+            105
+          ],
+          "newBounds": [
+            42,
+            102,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 232,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-0",
+          "pngSHA256": "4021de85e6daeb040bcd550a75ebd234e10e0e1b09d08e21cbba0a2d8aa661e6",
+          "rgbaSHA256": "7bfd19973fcba38facae5234891689299a39830268865973d2447e8b22f6fe63",
+          "oldBounds": [
+            26,
+            50,
+            83,
+            105
+          ],
+          "newBounds": [
+            52,
+            107,
+            166,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 233,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-1",
+          "pngSHA256": "c70343b461fd55442a747db146ab83279a259e6e49f580e0def95ca0342a1542",
+          "rgbaSHA256": "9487dcc41bcd1e459df3b875f3b45d72fb9f2aa48612ab1afae7005616035e1e",
+          "oldBounds": [
+            28,
+            53,
+            87,
+            105
+          ],
+          "newBounds": [
+            56,
+            110,
+            174,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 234,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-2",
+          "pngSHA256": "7cc1cebb619f07ba092ae8ba3059f7220abeb6110f3adc14b9117776e233c5f8",
+          "rgbaSHA256": "03a36ebc9ada4bbc986296fe74e08f46c7c1b2375e6e62dd67bbcbfc68a0c57a",
+          "oldBounds": [
+            29,
+            51,
+            88,
+            106
+          ],
+          "newBounds": [
+            58,
+            110,
+            176,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 235,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-3",
+          "pngSHA256": "f86d0575ebacf715b98a1af3a4aecf88424e6ee86118e36c6f90e8a6f57536d2",
+          "rgbaSHA256": "f5fb30daeaae5e5ab4fb9fc8996da6ac4566f3eef22d694643b9ecfe91ea2018",
+          "oldBounds": [
+            25,
+            53,
+            89,
+            105
+          ],
+          "newBounds": [
+            50,
+            107,
+            178,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 236,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-4",
+          "pngSHA256": "51bdffc7bf00a412db991bd418b16c9dcb8ba6a70a185ce7c8a79ee499ee3b42",
+          "rgbaSHA256": "397f51bf1ee6cb0332c57c3b85cf6d44b2bdcdba15c01b9057b1748658536694",
+          "oldBounds": [
+            23,
+            52,
+            85,
+            106
+          ],
+          "newBounds": [
+            46,
+            104,
+            169,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 237,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "walk-5",
+          "pngSHA256": "7232ef3ff56c72d0898e433b424f2360a77f30689a8563c89f5bc3e4b7ebc74b",
+          "rgbaSHA256": "95914a0952fba98d093a8f7bdec5ad0ff19ff9393ea48efa948627e54725dfb1",
+          "oldBounds": [
+            23,
+            52,
+            85,
+            106
+          ],
+          "newBounds": [
+            46,
+            107,
+            170,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 238,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "warning",
+          "pngSHA256": "fc852e40f21e15b3ef8f4dc2bc01e5fedff04d3ee78b4036b549252e976ad0f6",
+          "rgbaSHA256": "6c0dcb776f134fa9178c544add69d85ecc6e3e15cab4312eccacfbdd430cc6de",
+          "oldBounds": [
+            24,
+            52,
+            82,
+            105
+          ],
+          "newBounds": [
+            48,
+            105,
+            164,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 239,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 1,
+          "pose": "active",
+          "pngSHA256": "2058d1a35d5eaddb700f1740611c074706b3dc1c410aab85b6f6bf6c9f87d3fa",
+          "rgbaSHA256": "89fc243996fde055f08e55d5967c891aced79bb39756155a16cec22651640124",
+          "oldBounds": [
+            20,
+            54,
+            90,
+            105
+          ],
+          "newBounds": [
+            40,
+            108,
+            179,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    },
+    {
+      "slotStart": 240,
+      "slotEnd": 255,
+      "cells": [
+        {
+          "slot": 240,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-0",
+          "pngSHA256": "521668e7df0b20d0db2b8cb091158a9a15d462018f62a036fdaddc744ef83858",
+          "rgbaSHA256": "8ad713d06aa6f55739e34fd5d7dd39f3f6e77657361efb39c39f52f4b6831cc6",
+          "oldBounds": [
+            27,
+            52,
+            85,
+            105
+          ],
+          "newBounds": [
+            54,
+            104,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 241,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-1",
+          "pngSHA256": "352d6a630d6924a7ae3804009b57be72b4569e79b904e46a96143258b92bf418",
+          "rgbaSHA256": "9f28c405b180c9c0cc7a654a3f19f43143d757d9687065be1a1fae24173ce20c",
+          "oldBounds": [
+            27,
+            54,
+            84,
+            105
+          ],
+          "newBounds": [
+            54,
+            109,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 242,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-2",
+          "pngSHA256": "1260dcc343f2201575e05a1da2a49b8454f596b75b76ec391963d2b28f9f5924",
+          "rgbaSHA256": "2844efb28c7fafed421726983ff588625d067528c04882c7b113db05502160d7",
+          "oldBounds": [
+            28,
+            53,
+            85,
+            105
+          ],
+          "newBounds": [
+            56,
+            109,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 243,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-3",
+          "pngSHA256": "76656660673ec8e2eac69a8197b130ff9c5d1965e71beac14240f09e9b4eee12",
+          "rgbaSHA256": "aec97697720be09297d202c2abb36d23a64bfe181e1077e3533dc80f30cec9ec",
+          "oldBounds": [
+            27,
+            53,
+            86,
+            105
+          ],
+          "newBounds": [
+            54,
+            106,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 244,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-4",
+          "pngSHA256": "d34dd4f31b224d074c0961dfad4d5868d40290bb24636f91ab2ca6171f2529e4",
+          "rgbaSHA256": "adb65606d2b963f29ecbe11568cf17fd96fdc414a25bb5b5a75ec26abdd83d91",
+          "oldBounds": [
+            25,
+            52,
+            87,
+            106
+          ],
+          "newBounds": [
+            51,
+            104,
+            173,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 245,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "walk-5",
+          "pngSHA256": "98e8238daeea19504c91151f7f006e8c1427c28eaa0abf69c6e1f100e7ae3044",
+          "rgbaSHA256": "d8000674e6a4f0a8d7fbb6a496c65991d3234a17062206e750d1b3eb93538a78",
+          "oldBounds": [
+            28,
+            53,
+            85,
+            105
+          ],
+          "newBounds": [
+            56,
+            106,
+            170,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 246,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "warning",
+          "pngSHA256": "0af83394b7f73abdfca52e95327ceb197657eeef8bce197f57118ae3b95492c9",
+          "rgbaSHA256": "089c0b00d564e55ec87521e8f02da75c99822b82d4b9c8f7ac57319f3ac7e859",
+          "oldBounds": [
+            29,
+            52,
+            85,
+            106
+          ],
+          "newBounds": [
+            58,
+            113,
+            170,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 247,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 2,
+          "pose": "active",
+          "pngSHA256": "a9710c6df804e4722e4e409e2284782c70ee0e6bfe86b12f78b0d6a3c1588803",
+          "rgbaSHA256": "6ba591859c6a7034c1a22800c356201f0d6149cb3bf1c864a75263d03c38d91e",
+          "oldBounds": [
+            20,
+            53,
+            90,
+            105
+          ],
+          "newBounds": [
+            40,
+            108,
+            180,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 248,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-0",
+          "pngSHA256": "1320106b944d45bd6c9558c8dfa2e825be43a362e1d5600fb3568bad21bea65c",
+          "rgbaSHA256": "c582152126e675f0006fc354612b4cfd07f0a5c9a5717cf32d81655a829fea37",
+          "oldBounds": [
+            28,
+            52,
+            85,
+            105
+          ],
+          "newBounds": [
+            58,
+            104,
+            168,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 249,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-1",
+          "pngSHA256": "1a732b48da31be317f4f3576ffa3b5ecd59aec0c825a70eaee833a57aac3faf5",
+          "rgbaSHA256": "913139325ffbc47c932ffde5d27aedf39bad5af22d35334bab9762267eac71f8",
+          "oldBounds": [
+            28,
+            54,
+            87,
+            105
+          ],
+          "newBounds": [
+            58,
+            108,
+            171,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 250,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-2",
+          "pngSHA256": "6b75f27d67f5d0ce7a38297c36fbaa619e419857b470f56f3da7ca0bb26879e3",
+          "rgbaSHA256": "0c5f1214a84071a900ca0f248a6388368dd1d87791df06213a034b41bacbb873",
+          "oldBounds": [
+            25,
+            54,
+            86,
+            105
+          ],
+          "newBounds": [
+            50,
+            110,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 251,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-3",
+          "pngSHA256": "6fdc29034973f617250056b3c694bf65447a412c83b58c2bc402bc9efa64664c",
+          "rgbaSHA256": "0aa67f5e0ba00765048e9265affeabdc8fba2439e49c39b515a5ace4cbc4e7ca",
+          "oldBounds": [
+            25,
+            56,
+            87,
+            105
+          ],
+          "newBounds": [
+            51,
+            112,
+            173,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 252,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-4",
+          "pngSHA256": "40c67431701381bd0f6be420924f62f8028316e01d0215c0c3d7ffb10f98caa9",
+          "rgbaSHA256": "b01f1e5045f59455e5ede312cf95f5bb0e8fa250a3a78e6b7a8137905b541a2b",
+          "oldBounds": [
+            27,
+            55,
+            90,
+            106
+          ],
+          "newBounds": [
+            54,
+            113,
+            180,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 253,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "walk-5",
+          "pngSHA256": "bc67b3704a82e44fb7375f2fdd18554c0d99b267ea284ae183a227b3e46ecf9d",
+          "rgbaSHA256": "a1a16610bc2c7eb0a66e0f96754c66a5fd7c8b4001412ae147ba2d57598d8911",
+          "oldBounds": [
+            28,
+            54,
+            86,
+            105
+          ],
+          "newBounds": [
+            56,
+            108,
+            172,
+            210
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 254,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "warning",
+          "pngSHA256": "420bfa46c0d9f28b700378827e3eac9681e7308d959770819e152a6346743704",
+          "rgbaSHA256": "805c8b8590f8df19bcaf4b04a2ddb60268fe525711dc359efdc22210dc9ee6df",
+          "oldBounds": [
+            29,
+            53,
+            89,
+            106
+          ],
+          "newBounds": [
+            58,
+            113,
+            178,
+            212
+          ],
+          "footDrift": 0.0
+        },
+        {
+          "slot": 255,
+          "kind": "hand",
+          "phase": 2,
+          "direction": 3,
+          "pose": "active",
+          "pngSHA256": "525b3bf43f402b21b99397fcf33c9dcba75a44cc042aa94fdfdea79bd74fe6ce",
+          "rgbaSHA256": "a17e0190747d1004ca16e20db4cb1a669f709aac4d4c3f9cee94d6765c860f0d",
+          "oldBounds": [
+            19,
+            56,
+            91,
+            105
+          ],
+          "newBounds": [
+            38,
+            115,
+            182,
+            210
+          ],
+          "footDrift": 0.0
+        }
+      ]
+    }
+  ]
+}

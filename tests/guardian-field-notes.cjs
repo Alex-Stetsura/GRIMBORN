@@ -30,7 +30,7 @@ function appFor(land,view=[390,844]){
   const kind=g.specialKind==="guardianCathedralResonance"&&g.cathedralResonance?.reverse?"guardianCathedralResonanceReverse":g.specialKind;
   return {phase,kind,serial,hit:g.specialHit,contactAttempt,completed:g.specialActive===0&&g.specialElapsed>=g.specialDuration};
  }
- function phaseTo(target){const want=target===2?.55:.25;hit(g,Math.max(1,g.hp-g.max*want),"normal",{terrainDamage:true});while(g.phase<target)step();}
+ function phaseTo(target){if(target===3&&g.rootHearts)for(const pt of GuardianTransformations.targets().slice())hit(pt,pt.hp,"normal");const want=target===2?.55:.25;hit(g,Math.max(1,g.hp-g.max*want),"normal",{terrainDamage:true});while(g.phase<target)step();}
  `);assert(r('state==="play"&&g===guardianRun.enemy&&g.finalGuardian&&GuardianArena.active()'));return {a,r};
 }
 const results=[];
@@ -41,7 +41,7 @@ for(let m=0;m<8;m++){
   for(let i=0;i<4;i++){const c=JSON.parse(r("JSON.stringify(cast('clear'))"));assert(c.completed&&c.phase===phase,`actual finished phase ${m} ${phase}`);trace.push(c);}
  }
  // Nothing persisted until normal settlement; actual controlled guardian victory.
- assert(r('!save.guardianFieldNotes'));r('hit(g,1e9,"normal",{terrainDamage:true});if(guardianRun.arm)hit(guardianRun.arm,1e9,"normal",{terrainDamage:true});completeGuardianVictory()');
+ assert(r('!save.guardianFieldNotes'));r('fixtureFinalHit(g,1e9,"normal",{terrainDamage:true});if(guardianRun.arm)hit(guardianRun.arm,1e9,"normal",{terrainDamage:true});completeGuardianVictory()');
  assert(r('state==="over"&&GuardianFieldNotes.count()===3'));
  const rows=JSON.parse(r('JSON.stringify(GuardianFieldNotes.current())'));
  for(const phase of [1,2,3])assert(Object.keys(rows[phase]).length>0);
@@ -60,7 +60,7 @@ function reload(saveData){const h=harness.replace(harness.split('\n').find(x=>x.
 const again=appFor(0),x=again.r;x("save.guardianFieldNotes="+JSON.stringify(savedShield.guardianFieldNotes));x("cast('shield');finish(false)");assert(!again.a.get('panel').innerHTML.includes("НОВЫЕ ПРИЁМЫ")&&!again.a.get('panel').innerHTML.includes("БЕЗ КОНТАКТА С ЗОНОЙ"));
 const improve=appFor(0),y=improve.r;y("save.guardianFieldNotes="+JSON.stringify(savedShield.guardianFieldNotes));const clean=JSON.parse(y("JSON.stringify(cast('clear'))"));assert(!clean.hit);y("finish(false)");assert(y("GuardianFieldNotes.current()[1].guardianForest===2"));assert(improve.a.get('panel').innerHTML.includes("БЕЗ КОНТАКТА С ЗОНОЙ: 1")&&!improve.a.get('panel').innerHTML.includes("НОВЫЕ ПРИЁМЫ"));
 const dead=appFor(0),z=dead.r;z("cast('clear');phaseTo(2);var n=0;while(g.warn<=0&&n++<1000)step();p.hp=1;while(state==='play'&&n++<1500){if(g.warn>0)moveInside();else {const next=Math.min(g.specialDuration,g.specialElapsed+dt),actual=g.specialZones.filter(v=>v.t<=next&&v.t+v.d>=g.specialElapsed),q=actual.find(v=>legal(pointIn(v)));if(q)Object.assign(p,pointIn(q));}step()}");assert(z('state==="over"&&p.hp<=0&&GuardianFieldNotes.current()[1].guardianForest===2&&!GuardianFieldNotes.current()[2]'));
-const skipped=appFor(0),u=skipped.r;u("var n=0;while(g.warn<=0&&n++<1000)step();hit(g,1e9,'normal',{terrainDamage:true});completeGuardianVictory()");assert(u('state==="over"&&!save.guardianFieldNotes&&GuardianFieldNotes.count()===0'));
+const skipped=appFor(0),u=skipped.r;u("var n=0;while(g.warn<=0&&n++<1000)step();fixtureFinalHit(g,1e9,'normal',{terrainDamage:true});completeGuardianVictory()");assert(u('state==="over"&&!save.guardianFieldNotes&&GuardianFieldNotes.count()===0'));
 const bad=reload(savedShield);assert(bad.run('GuardianFieldNotes.count()===1&&GuardianFieldNotes.current(0)[1].guardianForest===1'));bad.run("save.guardianFieldNotes={version:1,maps:{0:{1:{guardianForest:99,guardianCave:2},4:{guardianForest:2}},5:{1:{guardianCathedralResonanceReverse:2}},6:{2:{guardianNecropolisRitual:2}}}}");assert(bad.run('GuardianFieldNotes.count()===0'));
 const echo=load(root),e=echo.run;e("main();save.campaign.unlocked.fill(true);save.campaign.cleared.fill(true);save.challengeUnlocked=true;hero=0;map=0;level=1;openChallenges();trialBegin('dash',false);time=1799.99;p.hp=p.max=3000;p.need=p.cool=1e9;spawnCD=nextBoss=9999;update(.04);var g=guardianRun.enemy,n=0;while(n++<250)update(.04);finish(false)");assert(e("!save.guardianFieldNotes"));
 const fail=appFor(2),f=fail.r;f("cast('clear')");const setter=fail.a.storage.set.bind(fail.a.storage);fail.a.storage.set=()=>{throw Error('quota')};f("finish(false)");assert(f("saveWriteFailed&&GuardianFieldNotes.count()===1"));assert(fail.a.get('panel').innerHTML.includes("НЕ СОХРАНЕНО"));fail.a.storage.set=setter;assert(f("store()&&!saveWriteFailed"));assert(JSON.parse(fail.a.storage.get("grimborn_3d_solo_save_v1")).guardianFieldNotes);

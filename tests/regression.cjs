@@ -29,6 +29,9 @@ function load(dir, viewport=[390,844]){
   const src=match[1].match(/src="([^"]+)"/);
   run(src?fs.readFileSync(path.join(dir,src[1].split('?')[0]),'utf8'):match[2]);
  }
+ // Settlement fixtures explicitly complete the mandatory Forest objective.
+ // Dedicated barrier tests still use genuine walking, attacks and timing.
+ run(`function fixtureFinalHit(e,damage=1e9,kind="normal",effect=null){hit(e,damage,kind,effect);if(e===guardianRun.enemy&&e?.rootHearts){for(const root of GuardianTransformations.targets().slice())hit(root,root.hp,"normal");hit(e,damage,kind,effect);}}`);
  return {run,get,storage,events,frames,resetSeed(){seed=12345678},capture(fn){calls.length=0;capture=true;fn();capture=false;return JSON.stringify(calls)}};
 }
 function menuTest(app){
@@ -47,7 +50,7 @@ function menuTest(app){
  get('dash').handlers.pointerdown({preventDefault(){}});assert(run('p.dash')>0);
  run('pause()');assert.equal(run('state'),'pause');run('resume()');assert.equal(run('state'),'play');
  run('openWorldMap()');assert.equal(run('state'),'play');run('pause();pauseTab("map")');assert.equal(run('state'),'pause');assert.match(get('panel').innerHTML,/КАРТА|Карта|ЛЕС ПРОКЛЯТЫХ|СЛЕД КРОВИ/);run('resume()');
- run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('grimborn_3d_solo_save_v1'));assert.equal(save.gold,937);assert.equal(save.customField,123);
+ run('gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(boss,1e9);completeGuardianVictory()');const save=JSON.parse(app.storage.get('grimborn_3d_solo_save_v1'));assert.equal(save.gold,937);assert.equal(save.customField,123);
 }
 const snapshot='JSON.stringify({p,enemies:enemies.map(({bossKind,immortalBy,shieldTarget,...e})=>({...e,immortalBy:immortalBy?enemies.indexOf(immortalBy):null,shieldTarget:shieldTarget?enemies.indexOf(shieldTarget):null})),shots:shots.map(({hitTargets,...b})=>({...b,hitTargets:hitTargets.map(e=>enemies.indexOf(e))})),enemyShots,gems,poisonPools,time,kills,gold,save,spawnCD,nextBoss,state})';
 function trace(app,heroId){
@@ -248,7 +251,7 @@ console.log('Species-specific actual hits, projectile provenance/reset, cast ori
 // remain intact; future ones are earned only through a full successful run.
 const victories=load(root);
 victories.run('level=0;start();spawn(true);hit(boss,1e9,"normal");');assert(victories.run('!save.awards.includes(5)'));
-victories.run('time=1800;finish(true)');assert(victories.run('state==="play"&&!save.awards.includes(5)'));victories.run('spawnFinalGuardian();hit(boss,1e9);completeGuardianVictory()');assert(victories.run('save.awards.includes(5)'));
+victories.run('time=1800;finish(true)');assert(victories.run('state==="play"&&!save.awards.includes(5)'));victories.run('spawnFinalGuardian();fixtureFinalHit(boss,1e9);completeGuardianVictory()');assert(victories.run('save.awards.includes(5)'));
 console.log('Full-run victory trophy (not boss kill) PASS');
 // A normal ghost fades before a brief, strictly bounded intangible window.
 // Direct attacks, targeting, projectiles, and status effects all respect it.

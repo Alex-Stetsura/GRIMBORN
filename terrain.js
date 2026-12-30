@@ -40,6 +40,15 @@ function createChunk(cx,cy,area,quality){
  const path=(x,y)=>a<=3&&roadDist(x,y)<roadWidth+4;
  // Organic continuous light and soil erosion. Coarse grade is deterministic
  // across chunks; fine grain is anchored to world pixels, never tile RNG.
+ // The new authored high-detail Necropolis material is a single cached
+ // native source crop. It covers the whole chunk, so skip the procedural
+ // base tint work rather than adding an expensive extra surface pass.
+ const authoredNecropolis=a===6&&q===3&&typeof NecropolisFloorArt!=="undefined"&&NecropolisFloorArt.drawChunk(g,cx,cy);
+ const authoredAbyss=a===7&&q===3&&typeof AbyssFloorArt!=="undefined"&&AbyssFloorArt.drawChunk(g,cx,cy);
+ const authoredCathedral=a===5&&q===3&&typeof CathedralFloorArt!=="undefined"&&CathedralFloorArt.drawChunk(g,cx,cy);
+ const authoredFortress=a===4&&q===3&&typeof FortressFloorArt!=="undefined"&&FortressFloorArt.drawChunk(g,cx,cy);
+ const authoredFloor=authoredNecropolis||authoredAbyss||authoredCathedral||authoredFortress;
+ if(!authoredFloor){
  r(0,0,SIZE,SIZE,rgba(P.base,0));
  const step=q===1?8:q===2?8:4,shade=Array.from({length:65},(_,i)=>P.base.map((v,k)=>Math.round(Math.max(0,Math.min(255,v+(i-32)*(k===2?.86:1))))));
  // Bake the smooth ground tint with one upload, rather than a thousand
@@ -72,6 +81,7 @@ function createChunk(cx,cy,area,quality){
   else r(x,y,step,step,"rgb("+col.join(",")+")");
  }
  if(hasPixels)g.putImageData(pixels,0,0);
+ }
 
  // Worn irregular stones with chips, weathered side facets and upper-left rim.
  function rock(x,y,w,h,n){
@@ -144,6 +154,11 @@ function createChunk(cx,cy,area,quality){
     else if(a===3&&n>.42)stroke([[x,y],[x+4,y+.5],[x+7,y-.5]],P.roadL,.75);
     else r(x,y,2+Math.floor(n*4),1,n>.52?P.roadL:P.roadD);
   }
+ }else if(authoredFloor){
+  // Sparse little loose fragments are still original ground decorations.
+  // The detailed stone and engravings are in the authored texture, so do
+  // not pile the old repetitive flecks on top of it.
+  for(let i=0;i<4*q;i++){const x=rnd(i,81)*128,y=rnd(i,82)*128,n=rnd(i,83);if(n>.78)rock(x,y,3+n*5,2+n*2,n);else if(n>.50)stroke([[x,y],[x+2.5,y-1.5],[x+4.5,y+.2]],rgba(P.base,-5),.6);}
  }else{
   // Architectural floors with biome-specific stone types, alternating
   // masonry, individual beveled tiles and interrupted inlay/engraving.
@@ -178,7 +193,7 @@ function createChunk(cx,cy,area,quality){
  }
  // Sparse material-specific grain, subtle fern blades, soot or flakes.
  // Never create a large solid-looking prop on walkable terrain.
- for(let i=0;i<30*q;i++){
+ for(let i=0;i<(authoredFloor?8:30)*q;i++){
    const x=rnd(i,92)*128,y=rnd(i,93)*128,n=rnd(i,94);
    if(a===0||a===3){
     if(n<.27&&!path(x,y)){stroke([[x,y+3],[x-3,y-2],[x,y],[x+3,y-4]],P.accent,.7);}
@@ -189,7 +204,7 @@ function createChunk(cx,cy,area,quality){
  }
  // Small thematic debris is baked into the ground, below actors. Size
  // stays below the hero's collision radius and never implies a solid wall.
- for(let i=0;i<(q===1?1:q===2?2:3);i++){
+ for(let i=0;i<(authoredFloor?2:q===1?1:q===2?2:3);i++){
   const x=12+rnd(i,133)*104,y=12+rnd(i,134)*104,n=rnd(i,135);
   if(path(x,y))continue;
   if(a===0){

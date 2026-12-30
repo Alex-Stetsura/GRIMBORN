@@ -1,0 +1,194 @@
+[
+  {
+    "row": 0,
+    "col": 0,
+    "bbox": [
+      17,
+      17,
+      110,
+      122
+    ],
+    "sha256": "10ca55b773a3a04c7220b3b45e39b08a2fd4b6965880695c23329829c0f58913",
+    "opaqueRatio": 0.93424
+  },
+  {
+    "row": 0,
+    "col": 1,
+    "bbox": [
+      25,
+      15,
+      103,
+      122
+    ],
+    "sha256": "1f36d942469aff4ccc44995c83502c347c5bfb9186b0ae7ff3f28126810a797d",
+    "opaqueRatio": 0.93302
+  },
+  {
+    "row": 0,
+    "col": 2,
+    "bbox": [
+      20,
+      12,
+      107,
+      122
+    ],
+    "sha256": "5df6731a6301eaa3508680856141f1fc531c979219fb42e8d93dfc2b1e4835b1",
+    "opaqueRatio": 0.93532
+  },
+  {
+    "row": 0,
+    "col": 3,
+    "bbox": [
+      27,
+      10,
+      101,
+      122
+    ],
+    "sha256": "4feebadbfda24da2869ea482a8be23803b625c3911c139a8844b94660ab0fb7b",
+    "opaqueRatio": 0.9279
+  },
+  {
+    "row": 1,
+    "col": 0,
+    "bbox": [
+      16,
+      16,
+      111,
+      122
+    ],
+    "sha256": "d30074706562c0eeeafb32db87cad54b238580995ffafd78fb77140009d72bda",
+    "opaqueRatio": 0.92993
+  },
+  {
+    "row": 1,
+    "col": 1,
+    "bbox": [
+      21,
+      13,
+      106,
+      122
+    ],
+    "sha256": "7f8a7a35b9c7e9e2c4bdfc1c117bd40d06bbd3eb92d7f3cb8aea628898ede183",
+    "opaqueRatio": 0.9349
+  },
+  {
+    "row": 1,
+    "col": 2,
+    "bbox": [
+      17,
+      10,
+      110,
+      122
+    ],
+    "sha256": "22250a14401faa60c0522c420d222595e834259a3871f71d26a7b8887d0407e4",
+    "opaqueRatio": 0.93239
+  },
+  {
+    "row": 1,
+    "col": 3,
+    "bbox": [
+      22,
+      7,
+      105,
+      122
+    ],
+    "sha256": "f1b6da6375e2f7db4e618a17f273ae47cc5f17d6e77d42fa3717c7eed2e3e950",
+    "opaqueRatio": 0.9298
+  },
+  {
+    "row": 2,
+    "col": 0,
+    "bbox": [
+      17,
+      13,
+      110,
+      122
+    ],
+    "sha256": "de0afce1e465a3e8d3d60c06455fb97a06813a8b167d64743109479472346d12",
+    "opaqueRatio": 0.93591
+  },
+  {
+    "row": 2,
+    "col": 1,
+    "bbox": [
+      19,
+      18,
+      108,
+      122
+    ],
+    "sha256": "d86210e45bb321c965e35fd28f88891f3d7b5126e2fca71cfd77feac2181c66b",
+    "opaqueRatio": 0.92719
+  },
+  {
+    "row": 2,
+    "col": 2,
+    "bbox": [
+      19,
+      10,
+      108,
+      122
+    ],
+    "sha256": "b2dea4880f3cbd8f4011a5051c1b5fb3529bcb23bc0330f9e78a28606b7211e5",
+    "opaqueRatio": 0.92508
+  },
+  {
+    "row": 2,
+    "col": 3,
+    "bbox": [
+      19,
+      12,
+      108,
+      122
+    ],
+    "sha256": "4119f96274bb5307084eadcd2746a1d5c71b0ccdf1fa584bf0d4baaa378fec09",
+    "opaqueRatio": 0.93688
+  },
+  {
+    "row": 3,
+    "col": 0,
+    "bbox": [
+      11,
+      24,
+      116,
+      122
+    ],
+    "sha256": "4bd05019ab009ca3969b3c358ba4ecb55c38fff1c91318a87e7992deb9f8566b",
+    "opaqueRatio": 0.93044
+  },
+  {
+    "row": 3,
+    "col": 1,
+    "bbox": [
+      10,
+      27,
+      117,
+      122
+    ],
+    "sha256": "5aed27a0e814deaaa1f1f3883bec448a1fcb0780ae7fdbd185477fcf00f10b17",
+    "opaqueRatio": 0.92694
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "bbox": [
+      13,
+      18,
+      115,
+      122
+    ],
+    "sha256": "52cfdc45d492507a8fca298c8e0e5ee5c2beb227856cdc2103290f59adeb8973",
+    "opaqueRatio": 0.93042
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "bbox": [
+      8,
+      18,
+      120,
+      122
+    ],
+    "sha256": "82b28afaa2cd1aa824985b01cad78e58b974dce4f9c393099ca5736c44023a66",
+    "opaqueRatio": 0.92905
+  }
+]

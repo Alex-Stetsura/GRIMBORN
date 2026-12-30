@@ -176,8 +176,9 @@ function retireRoyalRetainers(){if(guardianRun.enemy?.royalTombs)guardianRun.ene
 // locks a visible ray. Parallel strips give a broad beam a true stone shadow.
 function abyssJudgment(e,serial,duration){
  if(map!==7||!e.finalGuardian||e.guardianId!=="abyss"||e.phase<2||serial%2!==1||!GuardianArena.active()||dist(e,p)<48)return null;
- if(LocationGeometry.projectileBlock(7,e.x,e.y,0,0,1))return null;
- return {ox:e.x,oy:e.y,angle:Math.atan2(p.y-e.y,p.x-e.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1};
+ const fold=GuardianBattleShifts.foldOrigin(e),origin=fold||e;
+ if(LocationGeometry.projectileBlock(7,origin.x,origin.y,0,0,1))return null;
+ return {ox:origin.x,oy:origin.y,angle:Math.atan2(p.y-origin.y,p.x-origin.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1,fold:!!fold};
 }
 function abyssJudgeZones(j,a){
  const ar=GuardianArena.snapshot(),zones=[],mainDuration=j.echo?j.duration*.56:j.duration;
@@ -772,7 +773,7 @@ function beginGuardianWarning(e){
  if(e.guardianId==="abyss"&&e.finalGuardian){
   e.abyssRift=null;
   const judgment=abyssJudgment(e,serial,e.specialDuration);e.abyssJudgment=judgment;
-  if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName="ВЗГЛЯД · НАВЕДЕНИЕ";e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
+  if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName=judgment.fold?"ВЗГЛЯД ИЗ ВРАТ":"ВЗГЛЯД · НАВЕДЕНИЕ";if(judgment.fold){e.specialOX=judgment.ox;e.specialOY=judgment.oy;}e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
   else if(AbyssFarRift.distant(e,serial)&&!AbyssFarRift.begin(e,serial)){e.guardianAttackSerial--;e.specialZones=[];e.attack=.75;return;}
  }
  const tombs=necropolisRitual(e);
@@ -805,6 +806,8 @@ function updateFinalGuardian(e,dt,n){
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
  if(e.guardianId==="fortress"&&phase!==e.phase)e.fortressShutters=null;
  if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;if(e.gargoyleIntercept){e.gargoyleIntercept=null;e.gargoyleLift=0;}e.acidTrack=null;e.royalMarch=null;e.abyssRift=null;e.villageRift=null;e.caveFall=null;e.forestSiege=null;e.swampPressure=null;if(e.cathedralResonance?.far)e.cathedralResonance=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ RegionalGuardianPhases.advance(e,dt);
+ if(GuardianTransformations.advance(e,dt))return;
  if(e.warn>0&&e.fortressShutters&&!FortressSiege.trackShutters(e,dt,Math.max(0,e.warn-dt)))return;
  if(e.warn>0){if(e.gargoyleIntercept&&!GargoyleIntercept.aim(e,Math.max(0,e.warn-dt)))return;if(e.acidTrack&&!AcidColossus.aim(e,Math.max(0,e.warn-dt)))return;if(e.royalMarch&&!NecropolisGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssRift&&!AbyssFarRift.update(e,Math.max(0,e.warn-dt)))return;if(e.villageRift&&!VillageGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.swampPressure&&!SwampPatriarch.updatePressure(e,Math.max(0,e.warn-dt)))return;if(!CathedralFarResonance.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0){if(e.royalTombs)releaseRoyalRetainers(e);GuardianFieldNotes.complete(e);}return;}

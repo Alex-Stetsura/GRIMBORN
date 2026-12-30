@@ -5,7 +5,7 @@ function load(quality){let got=null;const fake={globalAlpha:1,save(){},restore()
 const b=load('high'),low=load('low'),dirs=[[0,150,Math.PI/2],[150,0,0],[0,-150,-Math.PI/2],[-150,0,Math.PI]];
 for(let dir=0;dir<4;dir++){
  const [dx,dy,angle]=dirs[dir],e={type:37,x:0,y:0,nightKind:'voidFissure',nightAngle:angle,nightWarn:1.08,nightDash:0,nightActive:0,attackAnim:1.08,attackKind:'night-voidFissure-warn',nightTX:dx,nightTY:dy,attackTX:dx,attackTY:dy};
- const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(37,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(37,dir,4,1)));assert.equal(wind.w,59);assert.equal(wind.h,59);
+ const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(37,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(37,dir,4,1)));assert.equal(wind.w,47);assert.equal(wind.h,47);
  e.nightWarn=0;e.nightActive=.53;e.attackKind='night-voidFissure';e.attackAnim=.42;
  const release=b.draw(e);assert.equal(hash(release.cv),hash(b.a.sprite(37,dir,0,2)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(37,dir,0,2)));
  e.nightActive=.27;e.attackAnim=.17;assert.equal(hash(b.draw(e).cv),hash(b.a.sprite(37,dir,0,2)),'early staggered field remains under existing active state');
