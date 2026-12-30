@@ -1,0 +1,33 @@
+{
+  "source": "exec-c0289b2f-b2a6-4e47-a583-f36881fe0e38.png",
+  "bodySize": [
+    232,
+    448
+  ],
+  "portraitSize": [
+    328,
+    328
+  ],
+  "bodyBBox": [
+    8,
+    40,
+    224,
+    440
+  ],
+  "stageDraw": [
+    -16,
+    -53,
+    32,
+    56
+  ],
+  "lanternNative": [
+    166,
+    300
+  ],
+  "lanternStage": [
+    6.9,
+    -15.5
+  ],
+  "shaBody": "ebcd7335108045f9c3312a8979cfafc721e4242a3d3ac5820d57c6fb19a4dc17",
+  "shaPortrait": "51e91e232ebc55c57f228b08a24a87c8af76cdbf097b0808c20db7e88d066230"
+}

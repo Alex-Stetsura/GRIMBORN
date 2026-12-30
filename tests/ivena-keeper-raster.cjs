@@ -1,7 +1,7 @@
 /* Native real intro, original keeper data decoded by the production renderer. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{createCanvas,loadImage}=require("@napi-rs/canvas"),root=path.resolve(__dirname,"..");
 let h=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
-h=h.replace("function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}","function canvasEl(id){const cv=createCanvas(1,1),stub=el(id);for(const [k,v] of Object.entries(stub))if(!['width','height','getContext'].includes(k))cv[k]=v;return cv;}function get(id){if(!elements.has(id))elements.set(id,['game','gcCanvas','storySceneCanvas'].includes(id)?canvasEl(id):el(id));return elements.get(id);}");
+h=h.replace("function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}","function canvasEl(id){const cv=createCanvas(1,1),stub=el(id);for(const [k,v] of Object.entries(stub))if(!['width','height','getContext','toDataURL'].includes(k))cv[k]=v;return cv;}function get(id){if(!elements.has(id))elements.set(id,['game','gcCanvas','storySceneCanvas'].includes(id)?canvasEl(id):el(id));return elements.get(id);}");
 h=h.replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?canvasEl('new'):el('new')");
 const load=new Function("require","__dirname","createCanvas",h+";return load;")(require,__dirname,createCanvas);
 (async()=>{
@@ -17,7 +17,7 @@ const load=new Function("require","__dirname","createCanvas",h+";return load;")(
    const k=i*4,x=i%232,y=Math.floor(i/232);
    if(rgba[k+3]){visible++;if(seed<0)seed=i;if(y>=430)lower++;}
    if(rgba[k+3]===255)opaque++;
-   if(x>=146&&x<=164&&y>=262&&y<=284&&rgba[k]>200&&rgba[k+1]>100&&rgba[k+2]<150&&rgba[k+3]>200)amber++;
+   if(x>=150&&x<=180&&y>=286&&y<=315&&rgba[k]>200&&rgba[k+1]>100&&rgba[k+2]<150&&rgba[k+3]>200)amber++;
   }
   assert(opaque/visible>.92&&lower>100&&amber>50,"opaque grounded silhouette and original amber lantern at measured position");
   const visited=new Uint8Array(232*448),stack=[seed];visited[seed]=1;let count=0;

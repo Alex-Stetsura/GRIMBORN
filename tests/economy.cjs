@@ -18,7 +18,7 @@ for(let d=0;d<3;d++){
   assert(!r('CampaignProgress.isUnlocked(1)'));
  }
  // Add exactly the remaining time entitlement; cross 1800 once, cap forever.
- r('portalMode=false;Economy.tick(0,1800-.009);time=1800;nextBoss=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);');
+ r('portalMode=false;Economy.tick(0,1800-.009);time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);');
  almost(r('gold'),[378,522,695][d]);
  r('Economy.tick(1800,3600);Economy.guardianReward();GameEvents.emit("enemy:death",guardianRun.enemy);completeGuardianVictory();');
  assert.equal(r("save.gold"),[378,522,695][d]);assert(r('CampaignProgress.isUnlocked(1)&&CampaignProgress.isCleared(0)&&!CampaignProgress.isUnlocked(2)'));
@@ -38,11 +38,11 @@ pr('portal={x:p.x,y:p.y};enterPortal();');assert(pr('portalMode&&gold===early'))
 pr('Economy.tick(1500,1800);const preBoss=gold;Economy.grant(25);const afterAltar=gold;');
 almost(pr('afterAltar-preBoss'),25*1.25*2);almost(pr('preBoss-early'),55*1.25*2);
 pr('time=1619;nextBoss=1620;p.hp=p.max=1e9;p.need=1e9;spawnCD=1e9;update(1);const afterTime=gold;hit(boss,1e9);');
-almost(pr('gold-afterTime'),25*1.25*2);pr('time=1800;nextBoss=1800;spawnFinalGuardian();const beforeFinal=gold;hit(guardianRun.enemy,1e9);');
+almost(pr('gold-afterTime'),25*1.25*2);pr('time=1800;nextBoss=1800;spawnFinalGuardian();const beforeFinal=gold;fixtureFinalHit(guardianRun.enemy,1e9);');
 almost(pr('gold-beforeFinal'),140*1.25*2);pr('Economy.guardianReward();');almost(pr('gold-beforeFinal'),140*1.25*2);
 console.log("PASS actual portal entry, old gold unchanged, all subsequent reward types multiplied exactly once.");
 const village=make({gold:0,forest:true,ashlands:true}),v=village.run;
-v('map=2;start();time=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);');assert(v('guardianRun.arm&&!guardianRun.defeated'));assert.equal(v('gold'),0);
+v('map=2;start();time=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);');assert(v('guardianRun.arm&&!guardianRun.defeated'));assert.equal(v('gold'),0);
 v('hit(guardianRun.arm,1e9);Economy.guardianReward();completeGuardianVictory()');assert.equal(v('save.gold'),78);assert(v('CampaignProgress.isUnlocked(3)'));
 console.log("PASS map multipliers, +25% Midas on all new earnings, two-part Village guardian single payout.");
 const a=make({gold:5000}),r=a.run;

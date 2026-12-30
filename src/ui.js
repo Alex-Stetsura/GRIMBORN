@@ -55,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.91</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.97</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -99,16 +99,17 @@ function campaignMapStatus(id){
 const CampaignMapLoad=(()=>{
  let generation=0,pending=null,failed=null;
  const art=()=>typeof BossArtV2!=="undefined"?BossArtV2:null;
+ const mobs=()=>window.RegionMobArt;
  function cancel(){generation++;pending=failed=null;}
  function active(){return pending!==null||failed!==null;}
- function ready(id){return art()?.readyRegion?.(id)===true;}
+ function ready(id){return art()?.readyRegion?.(id)===true&&mobs()?.ready?.(id)===true;}
  function choose(id){
   if(state!=="menu"||!CampaignProgress.isUnlocked(id))return false;
   cancel();
   if(ready(id)){map=id;main();return true;}
-  if(!art()?.ensureRegion){failed=id;main(false,true);return false;}
+  if(!art()?.ensureRegion||!mobs()?.ensureRegion){failed=id;main(false,true);return false;}
   const ticket=generation;pending=id;main(false,true);
-  art().ensureRegion(id).then(()=>{
+  Promise.all([art().ensureRegion(id),mobs().ensureRegion(id)]).then(()=>{
    if(ticket!==generation||state!=="menu"||!CampaignProgress.isUnlocked(id))return;
    if(!ready(id))throw Error("Incomplete region art");
    pending=null;map=id;main();
@@ -117,11 +118,11 @@ const CampaignMapLoad=(()=>{
  }
  function status(){
   const cancelButton='<button class="full" onclick="main()">ОТМЕНА</button>';
-  if(pending!==null)return '<div class="gold" role="status">Загрузка модели хранителя: '+CampaignProgress.maps[pending].name+'…'+cancelButton+'</div>';
+  if(pending!==null)return '<div class="gold" role="status">Загрузка модели хранителя: '+CampaignProgress.maps[pending].name+' и местных противников…'+cancelButton+'</div>';
   if(failed!==null){
    const forestMissing=failed===0&&(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="0"]')||[]).length!==3;
-   const reload=!art()?.ensureRegion||forestMissing||art().brokenRegion(failed);
-   return '<div class="gold" role="status">Не удалось загрузить модель хранителя: '+CampaignProgress.maps[failed].name+'. <button class="full" onclick="'+(reload?'location.reload()':'selectCampaignMap('+failed+')')+'">'+(reload?'ПЕРЕЗАГРУЗИТЬ':'ПОВТОРИТЬ')+'</button>'+cancelButton+'</div>';
+   const reload=!art()?.ensureRegion||!mobs()?.ensureRegion||forestMissing||art().brokenRegion(failed)||mobs().brokenRegion(failed);
+   return '<div class="gold" role="status">Не удалось загрузить модель хранителя: '+CampaignProgress.maps[failed].name+' или противников. <button class="full" onclick="'+(reload?'location.reload()':'selectCampaignMap('+failed+')')+'">'+(reload?'ПЕРЕЗАГРУЗИТЬ':'ПОВТОРИТЬ')+'</button>'+cancelButton+'</div>';
   }
   return "";
  }
@@ -155,7 +156,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  resetRunIntroduction();
  chosenChallenge=null;chosenEchoRule="legacy";challengeDiscovery=null;
  Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
- resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();resetCaveHazards();bossSpawnCount=0;altar=null;
+ resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();resetCaveHazards();bossSpawnCount=0;altar=null;GoldAltar.reset();
  p={x:0,y:0,inv:0};
  if(openingEntered)soundtrack.startMenu?.();
  const info=MainHeroInfo[hero]||MainHeroInfo[0],h=heroes[hero]||heroes[0];
@@ -181,7 +182,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.91</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.97</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -231,7 +232,7 @@ function heroSelect(keepLoad=false){
 }
 function shop(){
  const items=[
-  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта в меню паузы: пройденный путь, метки объектов и алый След крови.",price:Economy.prices.mapChart,owned:save.mapChart},
+  {id:"mapChart",name:"Карта Леса проклятых",desc:"Карта в меню паузы: путь, объекты, направление к золотым алтарям и алый След крови.",price:Economy.prices.mapChart,owned:save.mapChart},
   {id:"bestiary",name:"Бестиарий",desc:"Статистика убийств по каждому типу врагов и боссов.",price:Economy.prices.bestiary,owned:save.bestiary},
   {id:"purse",name:"Кошель",desc:"Потери при смерти: 20% → 15% → 10% → 5%. До 3 рангов.",price:Economy.pursePrices[save.purse]??0,owned:save.purse>=3,level:save.purse},
   {id:"soulStone",name:"Камень души",desc:"Постоянный. Хранит одну потерю золота при гибели: вернись в ту же землю к месту гибели. Новый тайник не заменяет старый.",price:Economy.prices.soulStone,owned:save.soulStone},
@@ -292,7 +293,7 @@ function atlasMarkers(active){
   const rare=encounterEventMarker();if(rare)points.push(rare);
   points.push(...sideQuestMarkers(),...RouteChoices.markers(),...Expedition.markers());
   const chapter=ChapterJourney.target(true);if(chapter&&!points.some(q=>q.x===chapter.x&&q.y===chapter.y))points.push(chapter);
-  if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
+  const goldAltar=GoldAltar.marker();if(goldAltar)points.push(goldAltar);
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
   for(const e of activeBosses())points.push({x:e.x,y:e.y,color:e.finalGuardian?e.specialColor:"#df7767",symbol:e.finalGuardian?"♛":"✕",name:e.finalGuardian||e.trialJudge||e.questBoss?e.bossTitle:e.morbiusBoss?"Морбиус":"Босс "+e.wave,track:!!(e.finalGuardian||e.trialJudge)});
@@ -430,11 +431,11 @@ function bestiary(){
  if(!save.bestiary){panel(`<h2>БЕСТИАРИЙ ЗАКРЫТ</h2><p>Купи Бестиарий в магазине, чтобы вести летопись поверженных существ.</p><button class="full" onclick="shop()">В МАГАЗИН</button><button class="full" onclick="main()">НАЗАД</button>`);return;}
  const entries=[...["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"].map((name,id)=>[id,name]),...Object.entries(MapEnemyNames).map(([id,name])=>[Number(id),name])];
  const caveNotes={13:"Бросает камни, которые катятся и рикошетят от породы.",14:"Меняет маршрут полёта и внезапно пикирует после предупреждения.",15:"Оставляет липкую паутину, замедляющую передвижение.",16:"Выслеживает движение и бросается на зафиксированный источник шума.",17:"Использует преломляющиеся кристаллические лучи.",18:"Оставляет ограниченные облака токсичных спор.",20:"Редкий целитель проводит ритуал восстановления раненого союзника."};
- Object.assign(caveNotes,{21:"Грязевой рывок по зафиксированной траектории.",22:"Ставит трясинную ловушку, замедляющую героя.",23:"Три плевка яда оставляют опасные зоны.",24:"Накладывает оберег на союзников.",25:"Предупреждает о щитовом наскоке.",26:"Даёт осадный залп по линии.",27:"Последовательно разжигает перед собой угли.",28:"Воодушевляет соседних врагов.",29:"Вызывает ряд ударов по земле.",30:"Каменное пике с резким разворотом.",31:"Выпускает веер осколков.",32:"Лечит раненого союзника.",33:"Закрывает проход ударом плиты.",34:"Разгоняет костяную колесницу.",35:"Создаёт опасный рой скарабеев.",36:"Накладывает щит на союзника.",37:"Создаёт ломаный разлом.",38:"Ведёт взглядом Бездны по фиксированным направлениям.",39:"Натиск тени с ударом в конце.",40:"Проклятие уменьшает наносимый героем урон."});
+ Object.assign(caveNotes,{21:"Грязевой рывок по зафиксированной траектории.",22:"Ставит трясинную ловушку, замедляющую героя.",23:"Три плевка яда оставляют опасные зоны.",24:"Накладывает оберег на союзников.",25:"Предупреждает о щитовом наскоке.",26:"Даёт осадный залп по линии.",27:"Последовательно разжигает перед собой угли.",28:"Воодушевляет соседних врагов.",29:"Вызывает ряд ударов по земле.",30:"Каменное пике с резким разворотом.",31:"Выпускает веер осколков.",32:"Лечит раненого союзника.",33:"Закрывает проход ударом плиты.",34:"Разгоняет костяную колесницу.",35:"Создаёт опасный рой скарабеев.",36:"Накладывает щит на союзника.",37:"Создаёт ломаный разлом.",38:"Ведёт взглядом Бездны по фиксированным направлениям.",39:"Натиск тени с ударом в конце.",40:"Проклятие уменьшает наносимый героем урон.",41:"Звонком направляет до двух уже живых мертвецов на обозначенный фланг. Другой путь остаётся открытым.",42:"Устанавливает настоящий короткий заслон из крышки гроба. Он преграждает путь и стрелы; его можно обойти.",43:"Ищет настоящие останки убитого мертвеца, собирает кости и катит по заметной траектории. Добычу героя не трогает.",44:"Готовит засаду и идёт по отмеченному флангу, не телепортируется; бьёт только с обычной дистанции.",45:"Ныряет к отмеченной трясине на пути героя; уходит в сторону после появления ряби.",46:"Быстро собирает до пяти близких кристаллов опыта, затем убегает. При перехвате или через семь секунд бросает всю добычу.",47:"Натягивает поперёк пути железную цепь: пройти можно за её концом, а рывок помогает пересечь.",48:"Закрывает стрелка или кузнеца собственным телом и щитом; обойдите его сбоку.",49:"Поднимает витражное зеркало, однократно отражающее фронтальный снаряд. Удар сбоку проходит свободно.",50:"Раздувает орган и выпускает движущуюся волну с видимым широким разрывом; пройдите через него или укройтесь.",51:"Устанавливает низкий костяной заслон: он задерживает два физических снаряда, но его можно обойти или перешагнуть.",52:"Отмечает исходное место, преследует героя и отматывает собственный путь назад к метке; обойдите отмеченную точку.",53:"Пересекает направление бега двумя боковыми рывками по видимому маршруту. Смените курс после фиксации.",54:"Затмевает землю; если задержаться внутри, выпускает один медленный поворачивающий осколок. Выйдите, смените курс или укройтесь."});
  const total=entries.reduce((n,[id])=>n+(Number(save.bestiaryKills[id])||0),0);
- const groups=[["ЛЕС ПРОКЛЯТЫХ",id=>id<8],["ПЕЩЕРА",id=>id===8||id===9||id>=13&&id<=18||id===20],["КРОВАВАЯ ДЕРЕВНЯ",id=>id>=10&&id<=12],...CampaignProgress.maps.slice(3).map(d=>[d.name.toUpperCase(),id=>id>=21+(d.id-3)*4&&id<25+(d.id-3)*4])];
+ const groups=[["ЛЕС ПРОКЛЯТЫХ",id=>id<8],["ПЕЩЕРА",id=>id===8||id===9||id>=13&&id<=18||id===20],["КРОВАВАЯ ДЕРЕВНЯ",id=>id>=10&&id<=12||id>=41&&id<=44],...CampaignProgress.maps.slice(3).map(d=>[d.name.toUpperCase(),id=>NightRules.roster(d.id).includes(id)])];
  panel(`<div class="title-kicker">Полевые записи охотника</div><h2>БЕСТИАРИЙ</h2><p class="gold">Всего повержено: ${total}</p>
- ${GuardianFieldNotes.markup()}
+ ${GuardianFieldNotes.markup()}${GuardianFieldNotes.recurringMarkup()}
  ${groups.map(([label,filter])=>`<div class="section-label">${label}</div>${entries.filter(([id])=>filter(id)).map(([id,name])=>{const killed=Number(save.bestiaryKills[id])||0;return '<div class="bestiary-entry"><div><span>'+name+'</span>'+(caveNotes[id]&&killed?'<small>'+caveNotes[id]+'</small>':"")+'</div><b class="gold">'+killed+'</b></div>';}).join("")}`).join("")}
 
  <button class="full" onclick="main()">НАЗАД</button>`);
@@ -816,7 +817,9 @@ sideQuestCancel();RouteChoices.cancel();
 soundtrack.pause();
 
 state="over";
+GoldAltar.reset();
 GuardianPrimaryFocus.reset();
+RecurringPrimaryFocus.reset();
 if(map===6)retireRoyalRetainers();
 GuardianArena.reset();
 DragonCompanion.reset();
@@ -850,6 +853,7 @@ const summaryHtml=`
 </p>
 <p class="gold">${echo?(GuardianEcho.equal()?"ЭХО · РАВНЫЕ УСЛОВИЯ · БЕЗ НАГРАД КАМПАНИИ":"ЭХО · БЕЗ ЗОЛОТА И НАГРАД КАМПАНИИ"):"+"+earned+" золота"}</p>
 ${ChapterJourney.summary(chapterJourneyResult,win)}
+${fieldNotes.recurringNew||fieldNotes.recurringRead?`<p class="gold">♜ ОСОБЫЕ ПРИЁМЫ · ${fieldNotes.recurringNew?"НОВЫЕ ЗАПИСИ: "+fieldNotes.recurringNew:""}${fieldNotes.recurringNew&&fieldNotes.recurringRead?" · ":""}${fieldNotes.recurringRead?"УСПЕШНО ПРОЧИТАНО: "+fieldNotes.recurringRead:""}${saveWriteFailed?" · НЕ СОХРАНЕНО":""}</p>`:""}
 ${fieldNotes.newCount||fieldNotes.clearCount?`<p class="gold">♛ БЕСТИАРИЙ · ${fieldNotes.newCount?"НОВЫЕ ПРИЁМЫ: "+fieldNotes.newCount:""}${fieldNotes.newCount&&fieldNotes.clearCount?" · ":""}${fieldNotes.clearCount?"БЕЗ КОНТАКТА С ЗОНОЙ: "+fieldNotes.clearCount:""}${saveWriteFailed?" · НЕ СОХРАНЕНО":""}</p>`:""}
 ${mastered.length?`<p class="gold">✦ ГРИМУАР · ${mastered.length===1?"ЗАПИСАНА ФОРМУЛА: "+evolutionPresentationName(mastered[0]):"ЗАПИСАНО ФОРМУЛ: "+mastered.length} · ${RecipeArchive.count()}/${Object.keys(allRunSynergies).length}</p>`:""}
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}

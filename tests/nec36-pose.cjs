@@ -5,7 +5,7 @@ function load(quality){let got=null;const fake={globalAlpha:1,save(){},restore()
 const b=load('high'),low=load('low'),dirs=[[0,150,Math.PI/2],[150,0,0],[0,-150,-Math.PI/2],[-150,0,Math.PI]];
 for(let dir=0;dir<4;dir++){
  const [dx,dy,angle]=dirs[dir],e={type:36,x:0,y:0,nightKind:'graveShield',nightAngle:angle+Math.PI,nightWarn:1.15,nightSupportFX:0,nightActive:0,attackAnim:1.15,attackKind:'night-graveShield-warn',nightTX:dx,nightTY:dy,attackTX:-dx,attackTY:-dy};
- const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(36,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(36,dir,4,1)));assert.equal(wind.w,59);assert.equal(wind.h,59);
+ const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(36,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(36,dir,4,1)));assert.equal(wind.w,44);assert.equal(wind.h,44);
  const [nx,ny]=dirs[(dir+1)%4];e.nightTX=nx;e.nightTY=ny;assert.equal(hash(b.draw(e).cv),hash(b.a.sprite(36,(dir+1)%4,5,1)),'existing moving shield ally bearing retained');
  e.nightTX=dx;e.nightTY=dy;e.nightWarn=0;e.nightSupportFX=.45;e.attackKind='night-graveShield';e.attackAnim=.45;
  const shield=b.draw(e);assert.equal(hash(shield.cv),hash(b.a.sprite(36,dir,0,2)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(36,dir,0,2)));

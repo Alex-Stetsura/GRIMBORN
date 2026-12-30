@@ -4,6 +4,7 @@ window.NocturnePrewarm=(()=>{
  let generation=0,signature="";
  const early=[[0,1,2],[8,9,13],[10,11,0],[21,22,23],[25,26,27],[29,30,31],[33,34,35],[37,38,39]];
  function menu(heroId,mapId){
+  if(window.RegionMobArt&&window.RegionMobArt.ready(mapId)!==true)return;
   if(window.HeroMotion?.readyHero?.(heroId)!==true||typeof GraphicsPacks==="undefined"||typeof GraphicsPacks.heroSprite!=="function"||typeof MobArtV2==="undefined")return;
   const key=heroId+":"+mapId+":"+(window.gameSettings?.graphics||"high")+":"+W+":"+H;if(key===signature)return;signature=key;const g=++generation,jobs=window.terrainWarmJobs?.(mapId)||[];
   for(let d=0;d<4;d++)for(let f=0;f<6;f++)jobs.push(()=>GraphicsPacks.heroSprite(heroId,d,f,-1));

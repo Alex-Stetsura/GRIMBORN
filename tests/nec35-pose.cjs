@@ -5,7 +5,7 @@ function load(quality){let got=null;const fake={globalAlpha:1,save(){},restore()
 const b=load('high'),low=load('low'),dirs=[[0,150,Math.PI/2],[150,0,0],[0,-150,-Math.PI/2],[-150,0,Math.PI]];
 for(let dir=0;dir<4;dir++){
  const [dx,dy,angle]=dirs[dir],e={type:35,x:0,y:0,nightKind:'scarabSwarm',nightAngle:angle,nightWarn:.85,nightDash:0,nightActive:0,attackAnim:.85,attackKind:'night-scarabSwarm-warn',nightTX:dx,nightTY:dy,attackTX:dx,attackTY:dy};
- const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(35,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(35,dir,4,1)));assert.equal(wind.w,59);assert.equal(wind.h,59);
+ const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(35,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(35,dir,4,1)));assert.equal(wind.w,48);assert.equal(wind.h,48);
  e.nightWarn=0;e.nightActive=.66;e.attackKind='night-scarabSwarm';e.attackAnim=.42;
  const release=b.draw(e);assert.equal(hash(release.cv),hash(b.a.sprite(35,dir,0,2)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(35,dir,0,2)));
  e.nightActive=.40;e.attackAnim=.17;assert.equal(hash(b.draw(e).cv),hash(b.a.sprite(35,dir,0,2)),'early staggered field remains under existing active state');

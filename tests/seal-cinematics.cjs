@@ -5,7 +5,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
  const a=load(root,viewport),r=a.run;
  r('main();save.forest=true;save.ashlands=true;save.campaign.unlocked.fill(true);save.campaign.cleared.fill(false);');
  for(let i=0;i<8;i++){
-  r('main();map='+i+';start();time=1800;nextBoss=1800;gold=100;spawnFinalGuardian();hit(guardianRun.enemy,1e9);');
+  r('main();map='+i+';start();time=1800;nextBoss=1800;gold=100;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);');
   if(i===2){assert(!r("guardianRun.defeated"));assert.equal(r("GuardianCinematic.active"),null);r("hit(guardianRun.arm,1e9)");}
   assert(r("guardianRun.defeated"));assert(r("completeGuardianVictory()"));
   assert.equal(r("GuardianCinematic.active"),"seal");
@@ -24,7 +24,7 @@ for(const viewport of [[320,568],[390,844],[1024,768]]){
   assert(!r("GuardianCinematic.active"));
   assert.equal(r("completeGuardianVictory()"),false);
   assert.equal(r("state"),"over");
-  r("main();map="+i+";start();time=1800;nextBoss=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9);if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9);completeGuardianVictory()");
+  r("main();map="+i+";start();time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9);if(guardianRun.arm&&!guardianRun.arm.dead)hit(guardianRun.arm,1e9);completeGuardianVictory()");
   assert(!r("GuardianCinematic.active"),"repeat victory does not force cinematic");
  }
  // Actual first narrative scenes and first death, plus explicit ending choice.

@@ -40,6 +40,16 @@ function createChunk(cx,cy,area,quality){
  const path=(x,y)=>a<=3&&roadDist(x,y)<roadWidth+4;
  // Organic continuous light and soil erosion. Coarse grade is deterministic
  // across chunks; fine grain is anchored to world pixels, never tile RNG.
+ // The new authored high-detail Necropolis material is a single cached
+ // native source crop. It covers the whole chunk, so skip the procedural
+ // base tint work rather than adding an expensive extra surface pass.
+ const authoredNecropolis=a===6&&q===3&&typeof NecropolisFloorArt!=="undefined"&&NecropolisFloorArt.drawChunk(g,cx,cy);
+ const authoredAbyss=a===7&&q===3&&typeof AbyssFloorArt!=="undefined"&&AbyssFloorArt.drawChunk(g,cx,cy);
+ const authoredCathedral=a===5&&q===3&&typeof CathedralFloorArt!=="undefined"&&CathedralFloorArt.drawChunk(g,cx,cy);
+ const authoredFortress=a===4&&q===3&&typeof FortressFloorArt!=="undefined"&&FortressFloorArt.drawChunk(g,cx,cy);
+ const authoredFloor=authoredNecropolis||authoredAbyss||authoredCathedral||authoredFortress;
+ const authoredOutdoor=a===2&&q===3&&typeof VillageFloorArt!=="undefined"&&VillageFloorArt.drawChunk(g,cx,cy)||a===3&&q===3&&typeof SwampFloorArt!=="undefined"&&SwampFloorArt.drawChunk(g,cx,cy);
+ if(!authoredFloor&&!authoredOutdoor){
  r(0,0,SIZE,SIZE,rgba(P.base,0));
  const step=q===1?8:q===2?8:4,shade=Array.from({length:65},(_,i)=>P.base.map((v,k)=>Math.round(Math.max(0,Math.min(255,v+(i-32)*(k===2?.86:1))))));
  // Bake the smooth ground tint with one upload, rather than a thousand
@@ -72,6 +82,7 @@ function createChunk(cx,cy,area,quality){
   else r(x,y,step,step,"rgb("+col.join(",")+")");
  }
  if(hasPixels)g.putImageData(pixels,0,0);
+ }
 
  // Worn irregular stones with chips, weathered side facets and upper-left rim.
  function rock(x,y,w,h,n){
@@ -94,7 +105,7 @@ function createChunk(cx,cy,area,quality){
  }
  // Natural ground cover: moss clumps, silt, loose slate and leaf litter.
  if(a<=3){
-  for(let i=0;i<14*q;i++){
+  for(let i=0;i<(authoredOutdoor?5:14)*q;i++){
     const x=rnd(i,1)*128,y=rnd(i,2)*128,w=5+rnd(i,3)*18,h=2+rnd(i,4)*10,n=rnd(i,5);
     if(path(x,y))continue;
     if(a===0||a===3){
@@ -125,9 +136,10 @@ function createChunk(cx,cy,area,quality){
     const w=roadWidth+(noise(ox+x,oy,18,a+11)-.5)*8;road.push({x,mid,w});
    }
    const strip=(lo,hi,col)=>poly(road.map(v=>[v.x,lo(v)]).concat(road.slice().reverse().map(v=>[v.x,hi(v)])),col);
-   strip(v=>v.mid-v.w-3,v=>v.mid+v.w+3,P.roadD);strip(v=>v.mid-v.w,v=>v.mid+v.w,P.road);
-   strip(v=>v.mid-v.w,v=>v.mid-v.w+1,P.roadL);strip(v=>v.mid+v.w-2,v=>v.mid+v.w,P.roadD);
-   if(a===0||a===2||a===3){strip(v=>v.mid-6,v=>v.mid-5,P.roadD);strip(v=>v.mid+5,v=>v.mid+6,P.roadD);}
+   const roadTone=(col,alpha)=>authoredOutdoor?col+alpha:col;
+   strip(v=>v.mid-v.w-3,v=>v.mid+v.w+3,roadTone(P.roadD,"B0"));strip(v=>v.mid-v.w,v=>v.mid+v.w,roadTone(P.road,"95"));
+   strip(v=>v.mid-v.w,v=>v.mid-v.w+1,roadTone(P.roadL,"85"));strip(v=>v.mid+v.w-2,v=>v.mid+v.w,roadTone(P.roadD,"A0"));
+   if(a===0||a===2||a===3){strip(v=>v.mid-6,v=>v.mid-5,roadTone(P.roadD,"80"));strip(v=>v.mid+5,v=>v.mid+6,roadTone(P.roadD,"80"));}
   }else for(let x=0;x<SIZE;x+=2){
     let mid=roadCenter(ox+x,a),period=a===1?350:420;mid+=Math.round((oy+64-mid)/period)*period;mid-=oy;
     const w=roadWidth+Math.round((noise(ox+x,oy,18,a+11)-.5)*8);
@@ -136,7 +148,7 @@ function createChunk(cx,cy,area,quality){
     r(x,mid-w,2,1,P.roadL);r(x,mid+w-2,2,2,P.roadD);
     if(a===0||a===2||a===3){r(x,mid-6,2,1,P.roadD);r(x,mid+5,2,1,P.roadD);}
   }
-  for(let i=0;i<20*q;i++){
+  for(let i=0;i<(authoredOutdoor?7:20)*q;i++){
     const x=rnd(i,62)*128,y=rnd(i,63)*128;if(!path(x,y))continue;
     const n=rnd(i,64),rr=roadDist(x,y);if(rr>roadWidth-3)continue;
     if(a===2&&n>.3)rock(x,y,5+n*5,3+n*2,n);
@@ -144,6 +156,11 @@ function createChunk(cx,cy,area,quality){
     else if(a===3&&n>.42)stroke([[x,y],[x+4,y+.5],[x+7,y-.5]],P.roadL,.75);
     else r(x,y,2+Math.floor(n*4),1,n>.52?P.roadL:P.roadD);
   }
+ }else if(authoredFloor){
+  // Sparse little loose fragments are still original ground decorations.
+  // The detailed stone and engravings are in the authored texture, so do
+  // not pile the old repetitive flecks on top of it.
+  for(let i=0;i<4*q;i++){const x=rnd(i,81)*128,y=rnd(i,82)*128,n=rnd(i,83);if(n>.78)rock(x,y,3+n*5,2+n*2,n);else if(n>.50)stroke([[x,y],[x+2.5,y-1.5],[x+4.5,y+.2]],rgba(P.base,-5),.6);}
  }else{
   // Architectural floors with biome-specific stone types, alternating
   // masonry, individual beveled tiles and interrupted inlay/engraving.
@@ -178,7 +195,7 @@ function createChunk(cx,cy,area,quality){
  }
  // Sparse material-specific grain, subtle fern blades, soot or flakes.
  // Never create a large solid-looking prop on walkable terrain.
- for(let i=0;i<30*q;i++){
+ for(let i=0;i<(authoredFloor||authoredOutdoor?8:30)*q;i++){
    const x=rnd(i,92)*128,y=rnd(i,93)*128,n=rnd(i,94);
    if(a===0||a===3){
     if(n<.27&&!path(x,y)){stroke([[x,y+3],[x-3,y-2],[x,y],[x+3,y-4]],P.accent,.7);}
@@ -189,7 +206,7 @@ function createChunk(cx,cy,area,quality){
  }
  // Small thematic debris is baked into the ground, below actors. Size
  // stays below the hero's collision radius and never implies a solid wall.
- for(let i=0;i<(q===1?1:q===2?2:3);i++){
+ for(let i=0;i<(authoredFloor?2:q===1?1:q===2?2:3);i++){
   const x=12+rnd(i,133)*104,y=12+rnd(i,134)*104,n=rnd(i,135);
   if(path(x,y))continue;
   if(a===0){

@@ -280,9 +280,11 @@ const LocationVisuals=(()=>{
   const kind=o.kind,q=window.gameSettings?.graphics||"high",k=o.variant||0;
   if(kind==="stream"||kind==="dripPool"||kind==="bogPool"){
    const {line}=painter(c),n=q==="low"?2:4;
-   c.save();c.globalAlpha=.5;
-   for(let j=0;j<n;j++){const b=y+4+((anim*6+j*(h-8)/n+k*7)%(Math.max(3,h-8))),xx=x+w*(.23+rnSafe(j)*.25);
-    line([[xx,b],[Math.min(x+w-4,xx+w*.25),b+.7]],kind==="stream"?"#78908c":"#789078",.72);}
+   const natural=kind==="bogPool"&&q==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.ready(3);
+   c.save();c.globalAlpha=natural?.25:.5;
+   for(let j=0;j<n;j++){const b=y+4+((anim*6+j*(h-8)/n+k*7)%(Math.max(3,h-8))),xx=x+w*(.23+rnSafe(j)*.25),end=Math.min(x+w-4,xx+w*.25);
+    if(natural){c.beginPath();c.moveTo(xx,b);c.quadraticCurveTo((xx+end)*.5,b-1.6,end,b+.7);c.strokeStyle="#91a193";c.lineWidth=.72;c.stroke();}
+    else line([[xx,b],[end,b+.7]],kind==="stream"?"#78908c":"#789078",.72);}
    c.restore();
   }else if(kind==="minersLantern"||kind==="villageCandle"||kind==="cathedralCandle"){
    const n=kind==="cathedralCandle"?3:1;
@@ -318,9 +320,40 @@ const LocationVisuals=(()=>{
   }
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);c.restore();
  }
+ // The map's own authored high-resolution sarcophagus/obelisk sprite is
+ // already lazily available for its final arena. Reuse its exact native alpha
+ // here for the corresponding STATIC world props, without new texture files
+ // or dynamic collision. Only high detail Necropolis is affected.
+ function necropolisNative(o,x,y,w,h){
+  if(window.gameSettings?.graphics!=="high"||o.map!==6||!o.solid||typeof ArenaStageArt==="undefined")return false;
+  if(o.kind!=="sarcophagus"&&o.kind!=="burialObelisk")return false;
+  const sw0=Math.max(1,Math.round(o.w)),sh0=Math.max(1,Math.round(o.h*.72)),key="necro-native:"+o.kind+":"+sw0+":"+sh0;
+  let cv=stageAtlas.get(key);
+  if(cv){stageAtlas.delete(key);stageAtlas.set(key,cv);}
+  else{
+   const art=ArenaStageArt.sprite(6);if(!art)return false;
+   let sx,sy,sw,sh,dw,dh;
+   if(o.kind==="sarcophagus"){sx=Math.round(art.width*.29);sy=Math.round(art.height*.17);sw=art.width-sx;sh=art.height-sy;dw=sw0+10;dh=dw*sh/sw;}
+   else{sx=0;sy=0;sw=Math.round(art.width*.285);sh=art.height;dw=Math.min(sw0+7,82*sw/sh);dh=dw*sh/sw;}
+   cv=document.createElement("canvas");cv.width=(sw0+PAD*2)*2;cv.height=(sh0+HEAD+FOOT)*2;
+   const g=cv.getContext("2d");g.scale(2,2);g.translate(PAD,HEAD);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+   const base=sh0+3,xx=(sw0-dw)*.5;
+   g.fillStyle="#15121772";g.beginPath();g.ellipse(sw0*.5,base-3,sw0*.47,Math.min(8,sh0*.28),0,0,Math.PI*2);g.fill();
+   g.drawImage(art,sx,sy,sw,sh,xx,base-dh,dw,dh);
+   stageAtlas.set(key,cv);while(stageAtlas.size>STAGE_MAX)stageAtlas.delete(stageAtlas.keys().next().value);
+  }
+  // Exactly one cached draw per visible prop, just as on the old path.
+  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);c.restore();
+  return true;
+ }
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(necropolisNative(o,x,y,w,h))return;
+  // Same authored world masonry, but native double-density rather than
+  // enlarging a low-density architectural wall sprite on high quality.
+  if(window.gameSettings?.graphics==="high"&&o.map===6&&o.solid&&o.kind==="cryptWall"){drawStatic(o);return;}
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
+  if(window.gameSettings?.graphics==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h)){live(o,x,y,w,h);return;}
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
  function world(){

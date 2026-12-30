@@ -7,7 +7,7 @@ const paths=new Set();
 for(let m=3;m<=7;m++){
  const first=21+(m-3)*4;
  r(`main();map=${m};level=0;start();encounterPlan=null;time=300;for(let i=0;i<100;i++)spawn();`);
- assert(r(`enemies.every(e=>e.type>=${first}&&e.type<=${first+3})&&enemies.filter(e=>e.type===${first+3}).length<=1`));
+ assert(r(`enemies.every(e=>NightRules.roster(${m}).includes(e.type))&&enemies.filter(e=>e.type===${first+3}).length<=1`));
  r(`enemies=[];for(let i=${first};i<=${first+3};i++)spawn(false,i);spawn(false,${first+3});`);
  assert(r('enemies.length===4'));assert(r(`enemies.every(e=>e.speed===NightRules.defs[e.type].stats[1])`));
  r('spawn(true);spawn(true)');assert(r(`activeBosses().map(e=>e.type).join(",")==="${first},${first+1}"`));

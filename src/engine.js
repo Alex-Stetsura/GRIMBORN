@@ -16,8 +16,7 @@ time+=dt;
 window.DeathReview?.sample();
 if(Math.floor(time*2)!==Math.floor((time-dt)*2))RunAnalytics.sample("solo",time,p.hp,p.max,hero);
 if(!Expedition.active()&&level===2&&time>=1500&&!portal&&!portalMode&&!guardianRun.spawned){portal={x:p.x+Math.cos(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135,y:p.y+Math.sin(Math.atan2(p.dy||0,p.dx||1)+Math.PI/2)*135};Object.assign(portal,LocationGeometry.free(map,portal.x,portal.y,30));toast("ПОРТАЛ ОТКРЫТ · КОШМАР");}
-const currentMinute=Math.floor(time/60);
-if(!Expedition.active()&&currentMinute>altarRollMinute){altarRollMinute=currentMinute;if(currentMinute>0&&!altar&&Math.random()<.09){const angle=rnd(0,Math.PI*2),radius=rnd(115,175);altar={x:p.x+Math.cos(angle)*radius,y:p.y+Math.sin(angle)*radius,used:false};Object.assign(altar,LocationGeometry.free(map,altar.x,altar.y,30));toast("НАЙДЕН ЗОЛОТОЙ АЛТАРЬ");}}
+GoldAltar.tick();
 if(portal){const nearPortal=dist(p,portal)<62;$("portalEnter").classList.toggle("hidden",!nearPortal);}
 if(!Expedition.active())Economy.tick(time-dt,time);
 if(!Expedition.active()&&time>=600)award(9);
@@ -65,6 +64,7 @@ if(completeGuardianVictory())return;
 if(state!=="play")return;
 
 for(let g of gems){
+if(g.lateHolder)continue;
 let n=dist(p,g);
 
 if(n<RunShop.magnet()){
@@ -89,16 +89,16 @@ p.hp=p.max;
 p.damage*=1.15;
 Economy.grant(Economy.altar);
 award(4);
-particle(altar.x,altar.y,"#c481ff",30);
+GoldAltar.activate(altar);
 altar=null;
 }
 
 enemies=enemies.filter(e=>!e.dead);
 recycleExpired(shots,shotPool);
 recycleExpired(enemyShots,enemyShotPool);
-gems=gems.filter(g=>!g.used&&dist(p,g)<900);
+gems=gems.filter(g=>!g.used&&(g.lateHolder||g.lateReturnUntil>time||dist(p,g)<900));
 
-if(gems.length>350)gems.shift();
+if(gems.length>350){const trim=gems.findIndex(g=>!g.lateHolder&&!(g.lateReturnUntil>time));if(trim>=0)gems.splice(trim,1);}
 
 if(resolvePlayerLethal())return;
 
@@ -131,11 +131,12 @@ $("timer").textContent=clock(time);
 
 // All bosses are represented, even when off-screen. A compact, short
 // label leaves room for the playfield on narrow phones.
+const recurringFocusTarget=RecurringPrimaryFocus.current();
 const bossHud=activeBosses().map(e=>
- (e.finalGuardian&&GuardianPrimaryFocus.selected()?"◎ ":"☠ ")+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":e.expeditionId?e.bossTitle:"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
+ (e.finalGuardian&&GuardianPrimaryFocus.selected()||e===recurringFocusTarget?"◎ ":"☠ ")+(e.finalGuardian?"ФИНАЛ · "+e.bossTitle:e.trialJudge?e.bossTitle:e.morbiusBoss?"МОРБИУС":e.expeditionId?e.bossTitle:"#"+e.wave+" "+(e.bossTitle||EnemyTypes.get(e.type)?.bossName||"БОСС"))+
  " · Ф"+(e.phase||1)+" · "+Math.ceil(Math.max(0,e.hp/e.max)*100)+"%"+
  ((e.warn>0||e.mWarn>0)&&e.specialName?(e.morbiusBoss?" ⚠ "+e.specialName:" ⚠"):"")
-).concat(ChapterJourney.status()?[ChapterJourney.status()]:[],Expedition.active()?[Expedition.status()]:[],sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],hero===8?[Archanit.hud(p)]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
+).concat(GuardianTransformations.status()?[GuardianTransformations.status()]:[],RegionalGuardianPhases.status()?[RegionalGuardianPhases.status()]:[],ChapterJourney.status()?[ChapterJourney.status()]:[],Expedition.active()?[Expedition.status()]:[],sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],hero===8?[Archanit.hud(p)]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
 const echoReady=!!Malkar.echo();

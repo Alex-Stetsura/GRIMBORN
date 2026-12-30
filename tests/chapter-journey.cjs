@@ -19,7 +19,7 @@ for(const hz of [22,60]){
   if(m===7){choose('risk');r('killTargets(q);for(const v of q.risk.slice(1,4))go(v);frame();if(!sideQuestInteraction())throw Error("seal");idle(2);go(q.risk[4]);');}
   assert(r('fields===1&&ChapterJourney.status().includes("ПОРУЧЕНИЕ ✓")'),`field map ${m}: ${r('JSON.stringify({f:fields,status:ChapterJourney.status(),route:RouteChoices.current?.phase,side:sideQuest?.phase,idx:q?.index,p:[p.x,p.y]})')}`);
  }
- function win(m){r('var beforeGold=save.gold,live=gold,commission=ChapterJourney.amount(map),was=!!ChapterJourney.record(map);time=1800;nextBoss=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9,"normal");');if(m===2){assert(r('guardianRun.arm&&!guardianRun.defeated&&!guardianRun.arm.dead'));r('hit(guardianRun.arm,1e9,"normal")');}r('completeGuardianVictory()');assert(r('state==="over"&&guardianRun.defeated&&CampaignProgress.isCleared(map)'));const delta=r('save.gold-beforeGold');const expected=r('Math.floor(live+Economy.amount(Economy.guardian[level],map,save.midas,false)+(was?0:commission)+1e-8)');assert.equal(delta,expected,'settlement '+m);assert(r('!!ChapterJourney.record(map)'));assert(!r('ChapterJourney.settle(true)'));return delta;}
+ function win(m){r('var beforeGold=save.gold,live=gold,commission=ChapterJourney.amount(map),was=!!ChapterJourney.record(map);time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9,"normal");');if(m===2){assert(r('guardianRun.arm&&!guardianRun.defeated&&!guardianRun.arm.dead'));r('hit(guardianRun.arm,1e9,"normal")');}r('completeGuardianVictory()');assert(r('state==="over"&&guardianRun.defeated&&CampaignProgress.isCleared(map)'));const delta=r('save.gold-beforeGold');const expected=r('Math.floor(live+Economy.amount(Economy.guardian[level],map,save.midas,false)+(was?0:commission)+1e-8)');assert.equal(delta,expected,'settlement '+m);assert(r('!!ChapterJourney.record(map)'));assert(!r('ChapterJourney.settle(true)'));return delta;}
  for(let m=0;m<8;m++){
   init(m);if(hz===22){r('pause();save.mapChart=true;');assert(r('atlasMarkers(true).some(a=>a.x===ChapterJourney.target(true).x&&a.y===ChapterJourney.target(true).y)'));r('resume();');}
   field(m,hz===60);assert(!r('ChapterJourney.record(map)'));
@@ -33,14 +33,14 @@ for(const hz of [22,60]){
  // chapter still clears normally by killing the Guardian without doing it.
  r('delete save.story.chapterJourney;');init(0);field(0);r('p.hp=0;finish(false)');assert(!r('ChapterJourney.record(0)'));
  init(0);offer();r('time=sq.deadline+.01;sideQuestUpdate(dt);');assert(r('sq.phase==="failed"&&fields===0&&!ChapterJourney.record(0)'));
- r('var old=save.gold,pre=gold;time=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9,"normal");completeGuardianVictory();');assert(!r('ChapterJourney.record(0)'));assert(r('save.gold-old===Math.floor(pre+Economy.amount(Economy.guardian[level],map,save.midas,false))&&CampaignProgress.isCleared(0)'));
+ r('var old=save.gold,pre=gold;time=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9,"normal");completeGuardianVictory();');assert(!r('ChapterJourney.record(0)'));assert(r('save.gold-old===Math.floor(pre+Economy.amount(Economy.guardian[level],map,save.midas,false))&&CampaignProgress.isCleared(0)'));
  init(3);choose('safe');r('for(const v of q.safe.slice(1))go(v)');assert(r('q.phase==="done"&&fields===0&&!ChapterJourney.record(3)&&ChapterJourney.status().includes("НЕ ЗАСЧИТАНО")'));
  // The optional commission is not a new progression gate. The field only
  // cannot open the next land; the same authentic Guardian rule does.
  init(0);r('save.campaign.unlocked[1]=false;save.forest=false;save.campaign.cleared[0]=false;');field(0);assert(!r('CampaignProgress.isUnlocked(1)||ChapterJourney.record(0)'));win(0);assert(r('CampaignProgress.isUnlocked(1)'));
  // A genuinely killed guardian owned by another origin is not evidence for
  // this solo commission, even if the legacy victory handler permits a clear.
- r('delete save.story.chapterJourney');init(0);field(0);r('time=1800;spawnFinalGuardian();hit(guardianRun.enemy,1e9,"normal",{ownerId:"foreign"});completeGuardianVictory()');assert(!r('ChapterJourney.record(0)'));
+ r('delete save.story.chapterJourney');init(0);field(0);r('time=1800;spawnFinalGuardian();fixtureFinalHit(guardianRun.enemy,1e9,"normal",{ownerId:"foreign"});completeGuardianVictory()');assert(!r('ChapterJourney.record(0)'));
  r('main();map=0;save.challengeUnlocked=true;chosenChallenge="dash";start();');assert(!r('ChapterJourney.target()||ChapterJourney.status()'));
  r('main();map=0;start({expedition:true});');assert(!r('ChapterJourney.target()||ChapterJourney.status()'));
 }

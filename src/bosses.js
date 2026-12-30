@@ -2,6 +2,18 @@
 // Custom boss behavior remains registered independently; built-in recurring
 // encounters follow a named archetype with its own three-phase attack set.
 // Geometries are world-space and locked when the corresponding warning starts.
+// A one-off phase turn can remain armed even while its boss resumes normal
+// movement. Reserve one such turn for the whole field, not just one boss.
+function RecurringTurnBusy(){
+ return (typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.active())||
+  (typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.active())||
+  (typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())||
+  (typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.active())||
+  (typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.active())||
+  (typeof RecurringDistinctTurns!=="undefined"&&RecurringDistinctTurns.active())||
+  (typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.active())||
+  (typeof LateRecurringPursuit!=="undefined"&&LateRecurringPursuit.active());
+}
 const RecurringBossProfiles=Object.freeze({
  0:{title:"КОСТЯНОЙ МАРШАЛ",color:"#e4d3a6",kind:"bones",names:["Костяной хребет","Раздвоенный хребет","Лес костей"],damage:30},
  1:{title:"ПРИЗРАЧНЫЙ АББАТ",color:"#84e7ef",kind:"spirits",names:["Шествие душ","Сбор призраков","Последняя литания"],damage:28},
@@ -151,7 +163,7 @@ function executionerFrontPlan(e,v,warning){
  if(z.length<7)return null;
  return {ember:true,charge:false,sigils:false,spirit:false,tx,ty,angle,travel:limit,z,duration:Math.max(...z.map(q=>q.t+q.d)),profile:recurringProfile(e),ox,oy};
 }
-function recurringPressureKind(e){return e.specialKind==="gargoyleIntercept"||e.specialKind==="acidColossusTrack"||e.specialKind==="emberFront"||e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
+function recurringPressureKind(e){return e.specialKind==="cryptChariotIntercept"||e.specialKind==="abyssKnightIntercept"||e.specialKind==="abyssEyeIntercept"||e.specialKind==="gargoyleIntercept"||e.specialKind==="acidColossusTrack"||e.specialKind==="emberFront"||e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
 function recurringRetreat(e){
  // Use current controls, not stale last facing or invisible player state.
  let x=(typeof mx==="number"?mx:0)+(typeof keys!=="undefined"&&(keys.KeyD||keys.ArrowRight)?1:0)-(typeof keys!=="undefined"&&(keys.KeyA||keys.ArrowLeft)?1:0),
@@ -298,6 +310,7 @@ function finishRecurringSpecial(e){
  advanceRecurringSpecial(e,0);
 }
 function advanceRecurringSpecial(e,dt){
+ if(e.latePursuit&&typeof LateRecurringPursuit!=="undefined"){LateRecurringPursuit.advance(e,dt);return;}
  if(e.specialKind==="gargoyleIntercept"){GargoyleIntercept.advance(e,dt);return;}
  if(e.specialKind==="acidColossusTrack"){AcidColossus.advance(e,dt);return;}
  if(e.specialKind==="boneMuster"){advanceBoneMuster(e,dt);return;}
@@ -491,9 +504,13 @@ function updateMorbiusWithBounds(e,dt,n){
  if(bd>limit){e.x=morbiusPoint.x+bx/bd*limit;e.y=morbiusPoint.y+by/bd*limit;}
 }
 const BossTypes=(()=>{
- const defs=new Map([["martyr",updateMartyrBoss],["morbius",updateMorbiusWithBounds]]);
+ const defs=new Map([["martyr",(e,dt,n)=>{
+  if(typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.updateGate(e,dt))return;
+  updateMartyrBoss(e,dt,n);
+  if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.beginGate(e);
+ }],["morbius",updateMorbiusWithBounds]]);
  return Object.freeze({
   register(id,update){if(defs.has(id)||typeof update!=="function")throw Error("Invalid boss: "+id);defs.set(id,update);},
-  update(e,dt,n){const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);}
+  update(e,dt,n){if(typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.update(e,dt))return;if(typeof RecurringDistinctTurns!=="undefined"&&RecurringDistinctTurns.update(e,dt))return;if(typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.update(e,dt))return;if(typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.update(e,dt))return;if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.update(e,dt))return;if(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.update(e,dt))return;const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.begin(e);if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.begin(e);if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.begin(e);if(typeof RecurringSiegeShell!=="undefined")RecurringSiegeShell.begin(e);if(typeof RecurringDistinctTurns!=="undefined")RecurringDistinctTurns.begin(e);if(typeof CryptRecurringTurns!=="undefined")CryptRecurringTurns.begin(e);}
  });
 })();

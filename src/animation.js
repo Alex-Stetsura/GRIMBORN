@@ -287,6 +287,7 @@ function drawUniqueDeath(s){
  const x=X(s.x),y=Y(s.y);
  if(x<-100||x>W+100||y<-100||y>H+100)return;
  if(typeof BossArtV2!=="undefined"&&BossArtV2.death(s,t,x,y))return;
+ if(typeof LateSpeciesArt!=="undefined"&&LateSpeciesArt.death(s,t,x,y))return;
  if(typeof MobArtV2!=="undefined"&&MobArtV2.drawDeath(s,t,x,y))return;
  if(typeof NightVisuals!=="undefined"&&NightVisuals.death(s,t,x,y))return;
  if(((s.type>=13&&s.type<=18)||s.type===20)&&typeof caveCreatureSprite==="function"){drawCaveDeath(s,t,x,y);return;}
@@ -477,9 +478,10 @@ function drawEnemyAttacks(){
 function recordEnemyDeath(enemy){
  const type=Math.max(0,Number(enemy.type)||0),big=!!enemy.big,
   duration=(deathDurations[type]||1.1)*(big?1.18:1),seed=seedAt(enemy.x,enemy.y,type);
+ const lateSpeciesVisual=typeof LateSpeciesArt!=="undefined"?LateSpeciesArt.snapshot(enemy):null;
  const mobVisual=typeof MobArtV2!=="undefined"&&typeof MobArtV2.deathSnapshot==="function"?MobArtV2.deathSnapshot(enemy):null;
  const bossVisual=typeof BossArtV2!=="undefined"&&typeof BossArtV2.deathSnapshot==="function"?BossArtV2.deathSnapshot(enemy):null;
- capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,trialJudge:!!enemy.trialJudge,morbiusBoss:!!enemy.morbiusBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,...(mobVisual?{mobVisual}:{}),...(bossVisual?{bossVisual}:{})},DEATH_CAP);
+ capPush(corpses,{x:enemy.x,y:enemy.y,type,big,miniBoss:!!enemy.miniBoss,trialJudge:!!enemy.trialJudge,morbiusBoss:!!enemy.morbiusBoss,finalGuardian:!!enemy.finalGuardian,guardianId:enemy.guardianId,armDetached:!!enemy.armDetached,phase:enemy.phase||1,born:anim,duration,seed,...(lateSpeciesVisual?{lateSpeciesVisual}:{}),...(mobVisual?{mobVisual}:{}),...(bossVisual?{bossVisual}:{})},DEATH_CAP);
  const remain=residueDuration[type]??12;
  if(remain>0)capPush(stains,{x:enemy.x,y:enemy.y,type,born:anim,duration:remain,seed},STAIN_CAP);
  if(big&&window.gameSettings?.shake!==false&&typeof screenShake!=="undefined")screenShake=7;

@@ -20,7 +20,17 @@ const NightRules=(()=>{
  37:{name:"Бездонный рыцарь",kind:"voidFissure",stats:[45,48,11],range:150,warn:1.08,cool:4.8,color:"#a995dd"},
  38:{name:"Глаз Бездны",kind:"voidGaze",stats:[34,47,9],range:210,warn:1.16,cool:5.4,ranged:true,fly:true,color:"#c4a4ff"},
  39:{name:"Тень короны",kind:"shadowLunge",stats:[32,64,9],range:160,warn:.95,cool:4.5,dash:true,color:"#b59bd4"},
- 40:{name:"Глашатай Бездны",kind:"voidWeakness",stats:[38,45,7],range:140,warn:1.15,cool:7,support:"weak",color:"#cf87ce"}
+ 40:{name:"Глашатай Бездны",kind:"voidWeakness",stats:[38,45,7],range:140,warn:1.15,cool:7,support:"weak",color:"#cf87ce"},
+ 45:{name:"Камышовый ныряльщик",kind:"reedAmbush",stats:[34,55,8],range:165,warn:1.06,cool:5.7,color:"#b8b675",area:3,late:true},
+ 46:{name:"Болотный мародёр",kind:"marshScavenge",stats:[26,65,6],range:90,warn:.45,cool:8.5,color:"#d6a86a",area:3,late:true},
+ 47:{name:"Цепной надзиратель",kind:"chainGate",stats:[41,48,9],range:145,warn:1.04,cool:7.2,color:"#dba56f",area:4,late:true},
+ 48:{name:"Щитовой перехватчик",kind:"paviseInterpose",stats:[44,51,9],range:170,warn:.72,cool:5.5,color:"#c7af86",area:4,late:true},
+ 49:{name:"Витражный отражатель",kind:"glassMirror",stats:[35,48,8],range:155,warn:1.04,cool:7.3,color:"#b7b7da",area:5,late:true},
+ 50:{name:"Криптовый органист",kind:"organPulse",stats:[37,45,8],range:145,warn:1.10,cool:7.2,color:"#b5b3cc",area:5,late:true},
+ 51:{name:"Погребальный сборщик",kind:"boneScreen",stats:[42,46,8],range:130,warn:.95,cool:7.7,color:"#b7a785",area:6,late:true},
+ 52:{name:"Песочный часовщик",kind:"sandRewind",stats:[34,56,9],range:145,warn:.70,cool:6.7,color:"#c8af85",area:6,late:true},
+ 53:{name:"Обратная тень",kind:"crossStep",stats:[32,63,9],range:170,warn:.92,cool:6.2,color:"#b7a3d8",area:7,late:true},
+ 54:{name:"Пожиратель света",kind:"lightDevour",stats:[41,48,8],range:155,warn:1.04,cool:7.8,color:"#b29dcd",area:7,late:true}
  });
  const guardians=Object.freeze([
   {id:"swamp",relic:"bogLantern",title:"УТОНУВШИЙ ПАТРИАРХ",type:21,kind:"guardianSwamp",color:"#98c781",hp:21000,speed:53,contact:27,damage:34,names:["Погружение","Мёртвая заводь","Голод трясины"]},
@@ -29,8 +39,13 @@ const NightRules=(()=>{
   {id:"necropolis",relic:"graveCrown",title:"ЦАРЬ САРКОФАГОВ",type:33,kind:"guardianNecropolis",color:"#d8c29a",hp:25500,speed:57,contact:30,damage:37,names:["Печать гробницы","Костяная армия","Погребальный марш"]},
   {id:"abyss",relic:"firstEmber",title:"ВЛАДЫКА ТРОНА БЕЗДНЫ",type:38,kind:"guardianAbyss",color:"#ce98ed",hp:27000,speed:59,contact:31,damage:38,names:["Трещина трона","Взгляд Бездны","Последняя тень"]}
  ]);
+ function roster(area){const first=21+(area-3)*4;if(first<21||first>37)return [];return [first,first+1,first+2,first+3,...Object.keys(defs).map(Number).filter(id=>defs[id].late&&defs[id].area===area)];}
+ function areaFor(id){return defs[id]?.late?defs[id].area:defs[id]?3+Math.floor((id-21)/4):-1;}
  function typeFor(area,roll,elapsed){
   const first=21+(area-3)*4;if(first<21||first>37)return null;
+  const extra=roster(area).slice(4),a=elapsed>=85&&extra[0]!==undefined?.105:0,b=elapsed>=140&&extra[1]!==undefined?.085:0;
+  if(roll<a)return extra[0];if(roll<a+b)return extra[1];
+  roll=(roll-a-b)/(1-a-b);
   if(elapsed>=150&&roll<.045)return first+3;
   const r=elapsed>=150?(roll-.045)/.955:roll;
   if(elapsed>=55&&r<.28)return first+2;
@@ -66,5 +81,5 @@ const NightRules=(()=>{
   else if(kind==="guardianAbyss"){for(let k=0;k<5+phase;k++){const b=a+k*.41;arc(x,y,b,52+k*20,24,1.05,k*.095,.28);}for(let j=0;j<phase;j++)disc(tx+Math.cos(a+j*2.094)*47,ty+Math.sin(a+j*2.094)*47,22,.80+j*.1);}
   return z;
  }
- return Object.freeze({defs,guardians,typeFor,attack});
+ return Object.freeze({defs,guardians,roster,areaFor,typeFor,attack});
 })();

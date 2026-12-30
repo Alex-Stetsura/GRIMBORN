@@ -5,7 +5,7 @@ function load(quality){let got=null;const fake={globalAlpha:1,save(){},restore()
 const b=load('high'),low=load('low'),dirs=[[0,150,Math.PI/2],[150,0,0],[0,-150,-Math.PI/2],[-150,0,Math.PI]];
 for(let dir=0;dir<4;dir++){
  const [dx,dy,angle]=dirs[dir],e={type:34,x:0,y:0,nightKind:'chariotCharge',nightAngle:angle,nightWarn:1.02,nightDash:0,nightActive:0,attackAnim:1.02,attackKind:'night-chariotCharge-warn',nightTX:dx,nightTY:dy,attackTX:dx,attackTY:dy};
- const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(34,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(34,dir,4,1)));assert.equal(wind.w,59);assert.equal(wind.h,59);assert.equal(hash(wind.cv),hash(b.draw({...e,royalRetainer:true,encounterId:"royal-test"}).cv));
+ const wind=b.draw(e);assert.equal(hash(wind.cv),hash(b.a.sprite(34,dir,5,1)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(34,dir,4,1)));assert.equal(wind.w,52);assert.equal(wind.h,52);assert.equal(hash(wind.cv),hash(b.draw({...e,royalRetainer:true,encounterId:"royal-test"}).cv));
  e.nightWarn=0;e.nightDash=.55;e.nightActive=.55;e.attackKind='night-chariotCharge';e.attackAnim=.35;e.x=dx;e.y=dy;
  const dash=b.draw(e);assert.equal(hash(dash.cv),hash(b.a.sprite(34,dir,0,2)));assert.equal(hash(low.draw({...e}).cv),hash(low.a.sprite(34,dir,0,2)));
  e.nightDash=.1;e.nightActive=.1;e.attackAnim=0;assert.equal(hash(b.draw(e).cv),hash(b.a.sprite(34,dir,0,2)));

@@ -1,0 +1,610 @@
+[
+  {
+    "row": 0,
+    "col": 0,
+    "source": "motion",
+    "sourceCell": 0,
+    "sourceBounds": [
+      90,
+      26,
+      256,
+      254
+    ],
+    "bbox": [
+      25,
+      15,
+      88,
+      103
+    ],
+    "sha256": "924c37a05672a4154ea46771665f31808ed1b9bd3aca912f5b083fb8e599b85c"
+  },
+  {
+    "row": 0,
+    "col": 1,
+    "source": "motion",
+    "sourceCell": 1,
+    "sourceBounds": [
+      360,
+      25,
+      518,
+      253
+    ],
+    "bbox": [
+      26,
+      15,
+      86,
+      103
+    ],
+    "sha256": "f2542db2937cb6628a7a76bca68cd78059e6b62c91fa621ffdb3d5210b210540"
+  },
+  {
+    "row": 0,
+    "col": 2,
+    "source": "motion",
+    "sourceCell": 2,
+    "sourceBounds": [
+      628,
+      28,
+      779,
+      253
+    ],
+    "bbox": [
+      27,
+      16,
+      84,
+      103
+    ],
+    "sha256": "bf0f322488f9b254089f2a470829747f660b79ee2298ada73800680fd1329383"
+  },
+  {
+    "row": 0,
+    "col": 3,
+    "source": "action",
+    "sourceCell": 3,
+    "sourceBounds": [
+      1043,
+      10,
+      1237,
+      299
+    ],
+    "bbox": [
+      25,
+      11,
+      87,
+      103
+    ],
+    "sha256": "73fd1e90ca0981011fca55c74ce4d0d948bd09356abc2d33c75eb4484f8aa4d7"
+  },
+  {
+    "row": 0,
+    "col": 4,
+    "source": "action",
+    "sourceCell": 2,
+    "sourceBounds": [
+      708,
+      20,
+      919,
+      296
+    ],
+    "bbox": [
+      22,
+      15,
+      89,
+      103
+    ],
+    "sha256": "c2bcbb3bf263dd054613f30d2efaf7b43f756a992b5e20b956a963384be994e4"
+  },
+  {
+    "row": 0,
+    "col": 5,
+    "source": "action",
+    "sourceCell": 0,
+    "sourceBounds": [
+      57,
+      44,
+      279,
+      296
+    ],
+    "bbox": [
+      20,
+      23,
+      91,
+      103
+    ],
+    "sha256": "075401e1ef04bee398d0340b25dc4b8716017cfa717317132bbc3917e81b2a6b"
+  },
+  {
+    "row": 0,
+    "col": 6,
+    "source": "action",
+    "sourceCell": 1,
+    "sourceBounds": [
+      388,
+      40,
+      610,
+      299
+    ],
+    "bbox": [
+      20,
+      20,
+      91,
+      103
+    ],
+    "sha256": "a4cd077eaf7c2137db653f6a0946ee0941ec05f4294b5d3fad81e9068d24b248"
+  },
+  {
+    "row": 0,
+    "col": 7,
+    "source": "motion",
+    "sourceCell": 3,
+    "sourceBounds": [
+      891,
+      27,
+      1044,
+      255
+    ],
+    "bbox": [
+      26,
+      16,
+      84,
+      103
+    ],
+    "sha256": "7a35402a34c39cc0e31bde55ce2d18bea662debe2ecd9c70f4e799bfc7ddbe05"
+  },
+  {
+    "row": 1,
+    "col": 0,
+    "source": "motion",
+    "sourceCell": 0,
+    "sourceBounds": [
+      115,
+      294,
+      226,
+      535
+    ],
+    "bbox": [
+      36,
+      14,
+      76,
+      102
+    ],
+    "sha256": "befba8531db1959cb80e9d5268fd3567a17147640123dfd3d814927cd6ce913c"
+  },
+  {
+    "row": 1,
+    "col": 1,
+    "source": "motion",
+    "sourceCell": 1,
+    "sourceBounds": [
+      370,
+      295,
+      512,
+      531
+    ],
+    "bbox": [
+      29,
+      16,
+      81,
+      103
+    ],
+    "sha256": "eea03524044e5e486e9d4d2c55b65aad0c9938759344f8dbc4f1e8e8fc0684d9"
+  },
+  {
+    "row": 1,
+    "col": 2,
+    "source": "motion",
+    "sourceCell": 2,
+    "sourceBounds": [
+      657,
+      294,
+      771,
+      531
+    ],
+    "bbox": [
+      35,
+      15,
+      77,
+      103
+    ],
+    "sha256": "543401f497fb6603d8bbea29177cc99ae7f35d8f97ca144f995bd5270c8019ee"
+  },
+  {
+    "row": 1,
+    "col": 3,
+    "source": "motion",
+    "sourceCell": 3,
+    "sourceBounds": [
+      895,
+      297,
+      1042,
+      535
+    ],
+    "bbox": [
+      29,
+      16,
+      82,
+      103
+    ],
+    "sha256": "de0d4cdd212eb4b9d883a836e98c69dfd44192e6206caccee624136e53162440"
+  },
+  {
+    "row": 1,
+    "col": 4,
+    "source": "motion",
+    "sourceCell": 4,
+    "sourceBounds": [
+      1182,
+      294,
+      1304,
+      532
+    ],
+    "bbox": [
+      33,
+      16,
+      78,
+      103
+    ],
+    "sha256": "fde91f51d5e6be2c0952e10c711c75a6165472a56650a76e21aff6709d76c55f"
+  },
+  {
+    "row": 1,
+    "col": 5,
+    "source": "action",
+    "sourceCell": 0,
+    "sourceBounds": [
+      68,
+      346,
+      256,
+      575
+    ],
+    "bbox": [
+      23,
+      23,
+      89,
+      103
+    ],
+    "sha256": "5b8a7ff68c1c6a6b987145649039db4ab8eff2a1e4e216d111d23db7e3c0a954"
+  },
+  {
+    "row": 1,
+    "col": 6,
+    "source": "action",
+    "sourceCell": 1,
+    "sourceBounds": [
+      351,
+      340,
+      627,
+      574
+    ],
+    "bbox": [
+      8,
+      21,
+      104,
+      103
+    ],
+    "sha256": "1f694b4bb66b580b5b45877cf13f636f5f40c8bf91ad11ff9646e27037c902eb"
+  },
+  {
+    "row": 1,
+    "col": 7,
+    "source": "action",
+    "sourceCell": 2,
+    "sourceBounds": [
+      730,
+      324,
+      887,
+      576
+    ],
+    "bbox": [
+      28,
+      15,
+      83,
+      103
+    ],
+    "sha256": "462d07ae0503948bdc97d1a1a7d1155e4a2f014a120878ea909788da1bcf18d4"
+  },
+  {
+    "row": 2,
+    "col": 0,
+    "source": "motion",
+    "sourceCell": 0,
+    "sourceBounds": [
+      92,
+      577,
+      255,
+      816
+    ],
+    "bbox": [
+      25,
+      14,
+      85,
+      103
+    ],
+    "sha256": "67767d664cc91fd14f87e407fc40f4e8e8b8b78b9cd881a1959c243452fca6d5"
+  },
+  {
+    "row": 2,
+    "col": 1,
+    "source": "motion",
+    "sourceCell": 1,
+    "sourceBounds": [
+      357,
+      579,
+      516,
+      815
+    ],
+    "bbox": [
+      26,
+      15,
+      85,
+      103
+    ],
+    "sha256": "e25e778dbcb777ce0b7fc0bf8a66217ed77c46cd468665a967e6ab2fc21ca4ba"
+  },
+  {
+    "row": 2,
+    "col": 2,
+    "source": "motion",
+    "sourceCell": 2,
+    "sourceBounds": [
+      622,
+      577,
+      776,
+      816
+    ],
+    "bbox": [
+      27,
+      14,
+      84,
+      103
+    ],
+    "sha256": "33d991741d1efc17d51891f8f96ddec80bbf374fc27b6573739eeaaa9daca85e"
+  },
+  {
+    "row": 2,
+    "col": 3,
+    "source": "action",
+    "sourceCell": 3,
+    "sourceBounds": [
+      1044,
+      613,
+      1235,
+      880
+    ],
+    "bbox": [
+      24,
+      14,
+      87,
+      103
+    ],
+    "sha256": "c00557f712295c4bec622dcb830d4b0eaa008465419a6348186af5324f0f4f6c"
+  },
+  {
+    "row": 2,
+    "col": 4,
+    "source": "action",
+    "sourceCell": 2,
+    "sourceBounds": [
+      714,
+      612,
+      919,
+      877
+    ],
+    "bbox": [
+      22,
+      15,
+      90,
+      103
+    ],
+    "sha256": "bbf98457247af56f4d67e84cfe33f5a982321512264df50e9d8702df19c90ec1"
+  },
+  {
+    "row": 2,
+    "col": 5,
+    "source": "action",
+    "sourceCell": 0,
+    "sourceBounds": [
+      66,
+      633,
+      286,
+      878
+    ],
+    "bbox": [
+      19,
+      22,
+      92,
+      103
+    ],
+    "sha256": "d72a8c8071a4275548fc56d31eaff7cf398040cf8fc4837118872645730f9acb"
+  },
+  {
+    "row": 2,
+    "col": 6,
+    "source": "action",
+    "sourceCell": 1,
+    "sourceBounds": [
+      372,
+      629,
+      617,
+      879
+    ],
+    "bbox": [
+      15,
+      20,
+      96,
+      103
+    ],
+    "sha256": "bad9560c5d5b20f5d1997feb816f5a897e6599a23cd9f133c9997f2d098f8998"
+  },
+  {
+    "row": 2,
+    "col": 7,
+    "source": "motion",
+    "sourceCell": 3,
+    "sourceBounds": [
+      881,
+      579,
+      1039,
+      815
+    ],
+    "bbox": [
+      27,
+      15,
+      85,
+      103
+    ],
+    "sha256": "f2c7c2a15c106d623b425f07b5be20b5a46a0b01e46f6e48f899144e13135867"
+  },
+  {
+    "row": 3,
+    "col": 0,
+    "source": "motion",
+    "sourceCell": 0,
+    "sourceBounds": [
+      108,
+      858,
+      232,
+      1102
+    ],
+    "bbox": [
+      34,
+      14,
+      79,
+      102
+    ],
+    "sha256": "59eba43771ca578557293f60bcd6175357176c5e53d5a9d2fb1309622d895d1c"
+  },
+  {
+    "row": 3,
+    "col": 1,
+    "source": "motion",
+    "sourceCell": 1,
+    "sourceBounds": [
+      366,
+      859,
+      512,
+      1098
+    ],
+    "bbox": [
+      29,
+      16,
+      82,
+      103
+    ],
+    "sha256": "3e649c7aafb761cc70da352edc056e88b3746c58dca5ad6bc2eb7beddb56c863"
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "source": "motion",
+    "sourceCell": 2,
+    "sourceBounds": [
+      629,
+      859,
+      773,
+      1102
+    ],
+    "bbox": [
+      29,
+      15,
+      82,
+      102
+    ],
+    "sha256": "46902785c652ad8e8d839dbad20b9a8490a92fe9a78bceca30575e171ecfdb6b"
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "source": "motion",
+    "sourceCell": 3,
+    "sourceBounds": [
+      892,
+      863,
+      1046,
+      1100
+    ],
+    "bbox": [
+      28,
+      16,
+      84,
+      103
+    ],
+    "sha256": "17bdc35929898c52bbfd1f93d7de41f5690a6c58bfad55a95a3be8f964ddae4b"
+  },
+  {
+    "row": 3,
+    "col": 4,
+    "source": "motion",
+    "sourceCell": 4,
+    "sourceBounds": [
+      1158,
+      861,
+      1293,
+      1099
+    ],
+    "bbox": [
+      31,
+      16,
+      81,
+      103
+    ],
+    "sha256": "3b8e24ca70da6736c93865e2f0ef03e6e611e5e054a1966e3c4ecfc262747dab"
+  },
+  {
+    "row": 3,
+    "col": 5,
+    "source": "action",
+    "sourceCell": 0,
+    "sourceBounds": [
+      69,
+      927,
+      266,
+      1168
+    ],
+    "bbox": [
+      21,
+      19,
+      90,
+      103
+    ],
+    "sha256": "54a53be34dd69831dab1463e42697ddd66ada45169a0ca50d6dc71977998da38"
+  },
+  {
+    "row": 3,
+    "col": 6,
+    "source": "action",
+    "sourceCell": 1,
+    "sourceBounds": [
+      347,
+      924,
+      630,
+      1164
+    ],
+    "bbox": [
+      6,
+      19,
+      105,
+      103
+    ],
+    "sha256": "44f0f948631efa75c1e0c69f27d5a011524576879420d126f8bb9d4236421db4"
+  },
+  {
+    "row": 3,
+    "col": 7,
+    "source": "action",
+    "sourceCell": 2,
+    "sourceBounds": [
+      728,
+      915,
+      894,
+      1167
+    ],
+    "bbox": [
+      27,
+      15,
+      85,
+      103
+    ],
+    "sha256": "e2ca412d8627ecdff6b21700bcdc892d4a98ecd0077f87ac14606eba377a2add"
+  }
+]
