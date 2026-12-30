@@ -2,6 +2,7 @@
 
 const gameSettings = {
  graphics: "high",
+ renderResolution: "auto",
  damageNumbers: true,
  fog: true,
  lighting: true,
@@ -25,6 +26,7 @@ try {
  );
 } catch(e) {}
 
+if(gameSettings.renderResolution!=="sharp")gameSettings.renderResolution="auto";
 resetArtDensity();
 
 function saveGameSettings() {
@@ -49,6 +51,19 @@ function changeGraphics(value) {
  resetArtDensity();
  saveGameSettings();
  openSettings();
+}
+
+// This is an explicit high-quality raster option, not a change to the
+// existing graphics preset, camera zoom, or adaptive medium/low policy.
+function changeRenderResolution(value){
+ if(gameSettings.graphics!=="high"||!["auto","sharp"].includes(value))return;
+ gameSettings.renderResolution=value;resetArtDensity();saveGameSettings();
+ if(state==="pause")pauseTab("settings");else openSettings();
+}
+function renderResolutionOptions(){
+ if(gameSettings.graphics!=="high")return "";
+ const sharp=gameSettings.renderResolution==="sharp";
+ return `<p>Разрешение экрана · ${canvas.width}×${canvas.height}</p><div class="row"><button id="resolutionAuto" class="${!sharp?"selected":""}" onclick="changeRenderResolution('auto')">Авто</button><button id="resolutionSharp" class="${sharp?"selected":""}" onclick="changeRenderResolution('sharp')">Чётко</button></div><small>Чётко: до 145% на экранах высокой плотности. Выше нагрузка; при падении FPS верни Авто.</small>`;
 }
 
 function toggleMusic() {
@@ -97,6 +112,7 @@ function openSettings() {
 
  </div>
 
+ ${renderResolutionOptions()}
  ${settingButton("damageNumbers","Цифры урона")}
  ${settingButton("fog","Туман")}
  ${settingButton("lighting","Освещение")}

@@ -142,7 +142,7 @@ function openCampaignMaps(){
  panel(`<section class="campaign-route"><div class="title-kicker">Восемь земель · печати Хранителей</div><h2>ПУТЬ ПРОКЛЯТОГО</h2><p>Каждая печать финального Хранителя открывает следующую землю бесплатно. Все открытые земли и победы сохраняются.</p>
  ${blocks.map((group,j)=>`<div class="campaign-route-group"><h3>${titles[j]}</h3>${group.map(id=>{
  const d=CampaignProgress.maps[id],unlocked=CampaignProgress.isUnlocked(id),purchasable=CampaignProgress.canPurchase(id);
- return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p><small>${campaignMapStatus(id)} · Золото ×${Economy.format(Economy.maps[id])}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${purchasable?"ОТКРЫТЬ ПО ПЕЧАТИ":"НУЖНА ПЕЧАТЬ"}</button>`}</article>`;
+ return `<article class="campaign-route-card ${map===id?"route-selected":""}" style="--map-color:${CampaignMapColors[id]}"><div class="campaign-art art-${id}"><span>${d.mark}</span><small>${id+1}/8</small></div><div><h4>${d.name}</h4><p>${CampaignStory.chapters[id].title}</p>${unlocked?`<p style="color:#e8c996">✧ ${ChapterJourney.definition(id).goal} · ${ChapterJourney.record(id)?"записано":"+"+ChapterJourney.amount(id)+" ◈ после победы"}</p>`:""}<small>${campaignMapStatus(id)} · Золото ×${Economy.format(Economy.maps[id])}</small></div>${unlocked?`<button onclick="selectCampaignMap(${id})">${map===id?"ВЫБРАНА":"ВЫБРАТЬ"} ›</button>`:`<button ${purchasable?"":"disabled"} onclick="buyCampaignMap(${id})">${purchasable?"ОТКРЫТЬ ПО ПЕЧАТИ":"НУЖНА ПЕЧАТЬ"}</button>`}</article>`;
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false,keepMapLoad=false){
@@ -167,7 +167,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <button class="full" onclick="openCursedVows()"><b>Клятва: ${CursedVows.selected().name}</b><small>Добровольный договор · цена за силу ›</small></button>
  <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
  <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
- <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
+ <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em><em style="color:#e8c996">✧ ${ChapterJourney.definition(map).goal}${ChapterJourney.record(map)?" · ✓":" · +"+ChapterJourney.amount(map)+" ◈ при победе"}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
  <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
  ${CampaignMapLoad.status()}
  <div class="dashboard-label">СЛОЖНОСТЬ <small>${level===0?diff[level][0]:level===1?"Прогресс важен":"Ранения замедляют лечение"}</small></div>
@@ -291,6 +291,7 @@ function atlasMarkers(active){
   const trial=trialMapMarker();if(trial)points.push(trial);
   const rare=encounterEventMarker();if(rare)points.push(rare);
   points.push(...sideQuestMarkers(),...RouteChoices.markers(),...Expedition.markers());
+  const chapter=ChapterJourney.target(true);if(chapter&&!points.some(q=>q.x===chapter.x&&q.y===chapter.y))points.push(chapter);
   if(altar&&!altar.used)points.push({x:altar.x,y:altar.y,color:"#efc46d",symbol:"✦",name:"Золотой алтарь",track:true});
   if(portal&&!portalMode)points.push({x:portal.x,y:portal.y,color:"#c080ee",symbol:"◎",name:"Портал",track:true});
   if(soulCache)points.push({x:soulCache.x,y:soulCache.y,color:"#7fd7e6",symbol:"◇",name:"Камень души",track:true});
@@ -798,6 +799,7 @@ const deathReport=window.DeathReview?.finish(deathOutcome);
 const trialReward=settleChallenge(win);
 const vowRecord=CursedVows.settle(win);
 const fieldNotes=GuardianFieldNotes.settle();
+const chapterJourneyResult=ChapterJourney.settle(win);
 const witnessRecord=typeof VillageWitnesses!=="undefined"?VillageWitnesses.settle(win):[];
 cancelEncounterOnFinish();
 sideQuestCancel();RouteChoices.cancel();
@@ -837,6 +839,7 @@ const summaryHtml=`
 Уровень: ${p.lv}
 </p>
 <p class="gold">${echo?(GuardianEcho.equal()?"ЭХО · РАВНЫЕ УСЛОВИЯ · БЕЗ НАГРАД КАМПАНИИ":"ЭХО · БЕЗ ЗОЛОТА И НАГРАД КАМПАНИИ"):"+"+earned+" золота"}</p>
+${ChapterJourney.summary(chapterJourneyResult,win)}
 ${fieldNotes.newCount||fieldNotes.clearCount?`<p class="gold">♛ БЕСТИАРИЙ · ${fieldNotes.newCount?"НОВЫЕ ПРИЁМЫ: "+fieldNotes.newCount:""}${fieldNotes.newCount&&fieldNotes.clearCount?" · ":""}${fieldNotes.clearCount?"БЕЗ КОНТАКТА С ЗОНОЙ: "+fieldNotes.clearCount:""}${saveWriteFailed?" · НЕ СОХРАНЕНО":""}</p>`:""}
 ${mastered.length?`<p class="gold">✦ ГРИМУАР · ${mastered.length===1?"ЗАПИСАНА ФОРМУЛА: "+evolutionPresentationName(mastered[0]):"ЗАПИСАНО ФОРМУЛ: "+mastered.length} · ${RecipeArchive.count()}/${Object.keys(allRunSynergies).length}</p>`:""}
 ${p.challenge?`<p class="gold">${p.challenge.completed?"ИСПЫТАНИЕ ПРОЙДЕНО":"ИСПЫТАНИЕ НЕ ПРОЙДЕНО"}${trialReward?(ChallengeDefinitions[p.challenge.id]?.hero!=null?" · НОВЫЙ ГЕРОЙ: ":" · НАГРАДА: ")+trialReward:""}<br>${trialStatus()}</p>`:""}
@@ -934,6 +937,7 @@ ${RunWeaponPath.planControl()}
 }else if(tab==="settings"){
 const labels=[["music","Музыка"],["sfx","Звуковые эффекты"],["damageNumbers","Цифры урона"],["fog","Туман"],["lighting","Освещение"],["particles","Частицы"],["shake","Тряска"],["joystick","Джойстик"],["fps","Счётчик FPS"]];
 content=`<div class="pause-settings"><h2>НАСТРОЙКИ</h2><button id="mobilePauseSettings" class="full" onclick="MobileControls.open()">✥ УПРАВЛЕНИЕ · НАСТРОИТЬ КНОПКИ</button><div class="row">${[["low","Низкое"],["medium","Среднее"],["high","Высокое"]].map(([key,name])=>`<button class="${gameSettings.graphics===key?"selected":""}" onclick="pauseGraphics('${key}')">${name}</button>`).join("")}</div>
+ ${renderResolutionOptions()}
 ${labels.map(([key,label])=>`<button class="full" onclick="pauseSetting('${key}')">${label}: <span class="gold">${gameSettings[key]?"ВКЛ":"ВЫКЛ"}</span></button>`).join("")}</div>`;
 }else if(tab==="exit"){
 const loss=Math.round(Economy.lossRate()*100);

@@ -10,11 +10,27 @@ let W,H;
 // Logical view and input coordinates never change when visual density changes.
 // Only main canvas is sharper; darkness and terrain caches retain logical size.
 let artDensity=1,artLowSamples=0,artHighSamples=0;
-function desiredArtDensity(){const q=window.gameSettings?.graphics;return q==="high"?2:q==="medium"?1.5:1;}
+const ART_PIXEL_CAP=700000;
+function desiredArtDensity(){
+ const q=window.gameSettings?.graphics;
+ if(q==="high"&&window.gameSettings?.renderResolution==="sharp"){
+  // DPR is a presentation limit, never a world/camera or pointer scale.
+  // Optional sharp view raises backing density to at most 145% of CSS
+  // on a high-DPR screen, while the existing Auto remains unchanged.
+  const dpr=Math.max(1,Number(window.devicePixelRatio)||1),cssScale=Math.min(innerWidth/W,innerHeight/H);
+  return Math.max(2,cssScale*Math.min(dpr,1.45));
+ }
+ return q==="high"?2:q==="medium"?1.5:1;
+}
 function applyArtDensity(next){
- const before=artDensity;const cap=Math.sqrt(700000/Math.max(1,W*H));artDensity=Math.max(1,Math.min(next,cap));
+ const before=artDensity,cap=Math.sqrt(ART_PIXEL_CAP/Math.max(1,W*H));
+ artDensity=Math.min(Math.max(1,next),cap);
  if((before>1.01)!==(artDensity>1.01))window.clearTerrainCache?.();
- const bw=Math.ceil(W*artDensity),bh=Math.ceil(H*artDensity);
+ let bw=Math.max(1,Math.ceil(W*artDensity)),bh=Math.max(1,Math.ceil(H*artDensity));
+ // Rounding up both axes can exceed a square-root cap. Round down only
+ // in that boundary case; even very large logical displays respect it.
+ if(bw*bh>ART_PIXEL_CAP){bw=Math.max(1,Math.floor(W*artDensity));bh=Math.max(1,Math.floor(H*artDensity));}
+ if(bw*bh>ART_PIXEL_CAP){if(bw>=bh)bw=Math.max(1,Math.floor(ART_PIXEL_CAP/bh));else bh=Math.max(1,Math.floor(ART_PIXEL_CAP/bw));}
  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
  c.setTransform?.(bw/W,0,0,bh/H,0,0);c.imageSmoothingEnabled=window.gameSettings?.graphics!=="low";
  if(canvas.style)canvas.style.imageRendering=window.gameSettings?.graphics==="low"?"pixelated":"auto";
