@@ -53,7 +53,7 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
@@ -121,6 +121,26 @@ function bossSpecialShape(e,alpha,impact=false){
   for(const q of zones){if(impact&&q.fired)continue;const x=X(q.x),y=Y(q.y);c.save();c.globalAlpha=.7+.2*alpha;c.strokeStyle="#f1dcb0";c.fillStyle="#a690603b";c.lineWidth=2;c.setLineDash(e.warn>RecurringPressure.lock?[3,5]:[]);c.beginPath();c.ellipse(x,y,q.r,q.r*.72,0,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f1dcb0";c.fillText("СТРАЖА",x,y-15);c.restore();}
   return;
  }
+ if(kind==="guardianNecropolisMarch"&&e.royalMarch){
+  const r=e.royalMarch,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const q of zones){
+   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
+   if(impact&&!active&&elapsed>q.t+q.d)continue;
+   c.save();c.translate(q.x,q.y);c.rotate(q.a);
+   c.beginPath();c.rect(0,-q.w,q.len,q.w*2);
+   bossZoneSurface("#d6b77c",alpha,progress,impact,active,.93,r.locked);
+   c.clip();const count=Math.max(2,Math.ceil(q.len/25));
+   for(let j=0;j<count;j++){
+    const x=q.len*j/count,len=q.len/count;c.globalAlpha=active?.88:.46;c.fillStyle=active?"#8b7770":"#4d4840";c.fillRect(x+1,-q.w+2,len-2,q.w*2-4);
+    c.strokeStyle=active?"#f6dfb4":"#b9a17c";c.lineWidth=1.4;c.strokeRect(x+3,-q.w+4,len-6,q.w*2-8);
+    c.beginPath();c.moveTo(x+len*.5,-q.w*.5);c.lineTo(x+len*.68,0);c.lineTo(x+len*.5,q.w*.5);c.lineTo(x+len*.32,0);c.closePath();c.stroke();
+   }
+   c.restore();
+  }
+  if(!impact&&r.locked&&r.safe){const a=r.safe;c.strokeStyle="#e1dfb2";c.lineWidth=2;c.globalAlpha=.84;c.beginPath();c.arc(a.x,a.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(a.x-4,a.y);c.lineTo(a.x,a.y+4);c.lineTo(a.x+6,a.y-5);c.stroke();}
+  c.restore();return;
+ }
  if(kind==="guardianNecropolisRitual"&&e.royalTombs){
   const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
   for(const tomb of e.royalTombs){
@@ -132,6 +152,21 @@ function bossSpecialShape(e,alpha,impact=false){
    c.font="bold 9px monospace";c.textAlign="center";c.fillStyle=sealed?"#b7dfb0":"#f0dcc1";c.fillText(sealed?"ИМЯ ВСПОМНЕНО":known?tomb.type===33?"СТРАЖ · ИМЯ":"КОЛЕСНИЦА · ИМЯ":"САРКОФАГ",x,y+27);c.restore();
   }
   return;
+ }
+ if(kind==="guardianAbyssRift"&&e.abyssRift){
+  const r=e.abyssRift,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const z of zones){const active=impact&&elapsed>=z.t&&elapsed<=z.t+z.d;if(impact&&!active&&elapsed>z.t+z.d)continue;
+   c.save();c.translate(z.x,z.y);c.rotate(z.a);c.beginPath();c.rect(0,-z.w,z.len,z.w*2);bossZoneSurface("#ac82df",alpha,progress,impact,active,.93,r.locked);
+   c.clip();const spread=active?z.w*.88:r.locked?z.w*.55:z.w*.28;
+   c.globalAlpha=active?.98:.78;c.fillStyle="#150c26";c.beginPath();c.moveTo(0,0);
+   c.lineTo(z.len*.20,-spread*.54);c.lineTo(z.len*.36,-spread);c.lineTo(z.len*.55,-spread*.62);c.lineTo(z.len*.78,-spread*.83);c.lineTo(z.len,0);c.lineTo(z.len*.75,spread*.68);c.lineTo(z.len*.51,spread);c.lineTo(z.len*.28,spread*.58);c.closePath();c.fill();
+   c.strokeStyle=active?"#f0cbff":"#a179de";c.lineWidth=active?3:1.6;c.stroke();c.strokeStyle="#d3b3ed";c.lineWidth=1;
+   for(let j=1;j<=4;j++){let x=z.len*j/5;c.beginPath();c.moveTo(x-3,-spread*.80);c.lineTo(x+2,0);c.lineTo(x-2,spread*.75);c.stroke();}
+   c.restore();
+  }
+  if(!impact&&r.locked&&r.safe){const a=r.safe;c.globalAlpha=.95;c.strokeStyle="#d9f3dc";c.lineWidth=2;c.beginPath();c.arc(a.x,a.y,8,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(a.x-4,a.y);c.lineTo(a.x-1,a.y+4);c.lineTo(a.x+6,a.y-6);c.stroke();}
+  c.restore();return;
  }
  if(kind==="guardianAbyssJudgment"&&e.abyssJudgment){
   const j=e.abyssJudgment,elapsed=e.specialElapsed||0;
@@ -217,7 +252,7 @@ function bossSpecialShape(e,alpha,impact=false){
   }else if(kind==="spirits"||kind==="spiritCrossing"||kind==="interceptSpirits"){
    const y=q.y-14-12*f;c.fillStyle="#d6ffff";c.beginPath();c.arc(q.x,y,8,Math.PI,0);c.lineTo(q.x+8,y+12);c.lineTo(q.x+2,y+7);c.lineTo(q.x-3,y+13);c.lineTo(q.x-8,y+8);c.closePath();c.fill();
    c.fillStyle="#14343c";c.fillRect(q.x-5,y-2,3,3);c.fillRect(q.x+2,y-2,3,3);
-  }else if(kind==="flame"){
+  }else if(kind==="flame"||kind==="emberFront"){
    for(let j=0;j<7;j++){const a=q.a-q.arc+(j+.5)*2*q.arc/7,r=q.r-q.w*.4,x=q.x+Math.cos(a)*r,y=q.y+Math.sin(a)*r,h=14+10*Math.sin(f*5+j*2);c.fillStyle="#ff9d42";c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y);c.lineTo(x+3,y-h*.6);c.lineTo(x-2,y-h);c.closePath();c.fill();c.fillStyle="#ffe5a0";c.fillRect(x-2,y-6,4,6);}
   }else if(kind==="volley"||kind==="interceptVolley"){
    const x=q.x+Math.cos(q.a)*q.len*f,y=q.y+Math.sin(q.a)*q.len*f;
