@@ -185,12 +185,174 @@ const FinalArenaVisuals=(()=>{
    }
   }
  }
+ // The arena is a place, not a row of HUD strokes. Use the same native
+ // environment atlas as the rest of each region for large weathered,
+ // separated scenery. All footprints remain outside the actual one-way
+ // seal; ordinary mobs render after scenery and may cross these gaps.
+ const stageThemes=Object.freeze([
+  null,
+  {major:["caveWall",78,42],minor:["crystalClump",53,33],accent:["stalagmite",38,30]},
+  {major:["villageFence",92,32],minor:["brokenCart",54,29],accent:["villageCandle",20,18]},
+  {major:["deadRoot",58,38],minor:["bogReeds",57,34],accent:["deadRoot",36,27]},
+  {major:["fortWall",86,43],minor:["fortTower",52,48],accent:["fortBanner",24,22]},
+  {major:["cathedralWall",85,34],minor:["cathedralPillar",45,42],accent:["cathedralCandle",20,16]},
+  {major:["cryptWall",84,41],minor:["sarcophagus",57,34],accent:["graveSeal",36,26]},
+  {major:["abyssColumn",53,44],minor:["voidObelisk",43,37],accent:["voidRune",34,26]}
+ ].map(t=>t&&Object.freeze(t)));
+ const richStage=()=>typeof LocationVisuals!=="undefined"&&typeof LocationVisuals.drawStatic==="function"&&typeof LocationGeometry!=="undefined";
+ const crestCache=new Map(),crestW=216,crestH=132;
+ function drawStageCrest(a,wx,wy,size){
+  if(LocationGeometry.blocked(a.map,wx,wy,size*.42)||!onScreen(X(wx),Y(wy),size))return;
+  const cv=crest(a.map);c.save();c.globalAlpha=.68;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+  c.drawImage(cv,X(wx)-size*.5,Y(wy)-size*.5*crestH/crestW,size,size*crestH/crestW);c.restore();
+ }
+ // Eight non-emissive medieval floor crests. All texture is deterministic
+ // and rasterized once, then reused at fixed scales; no per-frame particles
+ // or procedural gameplay RNG. Worn inlays are never attack/safe-area cues.
+ function crest(m){
+  if(crestCache.has(m))return crestCache.get(m);
+  const t=themes[m]||themes[0],cv=document.createElement("canvas");cv.width=crestW;cv.height=crestH;
+  const g=cv.getContext("2d");g.translate(crestW/2,crestH/2);g.scale(1,.66);
+  const path=(pts,fill,edge=null,lw=1)=>{g.beginPath();g.moveTo(...pts[0]);for(const pt of pts.slice(1))g.lineTo(...pt);g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(edge){g.strokeStyle=edge;g.lineWidth=lw;g.stroke();}};
+  const line=(pts,col,w=1)=>{g.beginPath();g.moveTo(...pts[0]);for(const pt of pts.slice(1))g.lineTo(...pt);g.strokeStyle=col;g.lineWidth=w;g.lineJoin="round";g.stroke();};
+  const diamond=(x,y,r,s,col)=>path([[x,y-r],[x+s,y],[x,y+r],[x-s,y]],col);
+  const hex=[
+   [[-61,-49],[-26,-76],[41,-68],[72,-42],[67,31],[20,78],[-28,66],[-74,32]],
+   [[-69,-35],[-28,-74],[20,-75],[68,-36],[73,30],[24,70],[-22,68],[-73,25]],
+   [[-79,-43],[-47,-62],[48,-62],[77,-35],[72,45],[33,58],[-45,61],[-79,34]],
+   [[-65,-46],[-28,-69],[40,-65],[75,-26],[58,39],[22,68],[-44,63],[-72,19]],
+   [[-72,-60],[-30,-63],[30,-63],[72,-60],[61,32],[17,70],[-17,70],[-61,32]],
+   [[-66,-39],[-31,-76],[31,-76],[66,-39],[66,39],[31,76],[-31,76],[-66,39]],
+   [[-75,-53],[-46,-70],[46,-70],[75,-53],[75,48],[40,61],[-40,61],[-75,48]],
+   [[-76,-36],[-34,-71],[33,-55],[73,-47],[59,29],[33,71],[-32,57],[-76,34]]
+  ][m]||[[-69,-45],[-20,-78],[36,-70],[75,-41],[77,21],[31,71],[-31,73],[-76,38]];
+  path(hex,t.ink,t.mid,2.4);path(hex.map(([x,y])=>[x*.89,y*.89]),t.dark,t.light,1.3);
+  // Split polygon floor tiles, irregular etched seams, and muted grain.
+  for(let i=0;i<8;i++){
+   const a=hex[i],b=hex[(i+1)%8],n=[a[0]*.85,a[1]*.85],o=[b[0]*.85,b[1]*.85],p=[a[0]*.56,a[1]*.56],q=[b[0]*.56,b[1]*.56];
+   path([n,o,q,p],i%2?t.dark:t.mid,t.ink,1.3);
+   line([[n[0]*.98,n[1]*.98],[o[0]*.96,o[1]*.96]],t.light,.7);
+   diamond((n[0]+o[0])*.42,(n[1]+o[1])*.42,5,4,t.ink);
+  }
+  g.save();g.globalAlpha=.55;
+  // Region-specific emblems are shapes from the actual story landmarks;
+  // they are aged carved stone/wood, never circles of warning light.
+  const col=t.light,shade=t.mid,edge=t.ink;
+  if(m===0){
+   line([[0,37],[0,2],[5,-26],[1,-38]],col,9);
+   for(const s of [-1,1]){line([[0,5],[s*16,-7],[s*28,-31],[s*42,-37]],shade,7);line([[0,15],[s*17,20],[s*34,38],[s*46,41]],col,4);path([[s*13,-11],[s*17,-28],[s*27,-20],[s*26,-7]],col,edge);}
+  }else if(m===1){
+   path([[-37,18],[-19,-26],[0,-43],[18,-23],[37,18],[0,39]],shade,edge,2);path([[0,-43],[0,39],[-19,7]],col,edge);path([[0,-43],[18,-23],[37,18],[0,39],[17,0]],t.dark,col);line([[-35,18],[0,8],[35,18]],col,2);
+  }else if(m===2){
+   path([[-40,15],[-43,-24],[-20,-12],[-7,-31],[4,-9],[23,-28],[43,-24],[38,16],[22,31],[-22,31]],shade,edge,2);line([[-36,15],[-16,22],[16,22],[36,15]],col,5);line([[-4,-28],[-9,-8],[9,0],[-8,28]],col,3);
+  }else if(m===3){
+   for(const s of [-1,1]){line([[s*35,34],[s*27,12],[s*20,-8],[s*25,-36]],col,4);line([[s*27,14],[s*40,1],[s*43,-12]],shade,6);}
+   line([[-24,26],[-12,19],[0,26],[12,19],[24,26]],col,3);diamond(0,-6,32,12,shade);line([[0,-29],[0,23]],col,2);
+  }else if(m===4){
+   path([[-33,-30],[33,-30],[35,8],[24,26],[0,43],[-24,26],[-35,8]],shade,col,3);line([[-23,-18],[22,21]],col,8);line([[23,-18],[-22,21]],col,8);line([[-29,-15],[-16,-26]],edge,3);line([[29,-15],[16,-26]],edge,3);
+  }else if(m===5){
+   for(let j=0;j<8;j++){const a=j*Math.PI/4,u=Math.cos(a),v=Math.sin(a),s=Math.sin(a),z=Math.cos(a);path([[u*7,v*7],[u*27-s*12,v*27+z*12],[u*42,v*42],[u*27+s*12,v*27-z*12]],j%2?shade:col,edge,1.4);}
+   diamond(0,0,13,13,edge);diamond(0,0,7,7,col);
+  }else if(m===6){
+   path([[-25,-15],[0,-36],[25,-15],[35,18],[19,36],[-19,36],[-35,18]],shade,col,2);line([[0,-30],[0,34]],col,3);
+   for(const s of [-1,1])for(let j=0;j<3;j++)line([[s*17,-13+j*16],[s*38,-23+j*20],[s*46,-19+j*20]],col,3);
+   diamond(0,-20,11,11,col);
+  }else{
+   for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2,u=Math.cos(a),v=Math.sin(a),s=Math.sin(a),z=Math.cos(a);path([[u*15,v*15],[u*48,v*48],[u*30+s*12,v*30-z*12],[u*21,v*21]],i%2?shade:col,edge);}
+   path([[-13,-16],[11,-19],[19,12],[-3,23],[-22,5]],t.ink,col,1.7);line([[-13,-16],[3,0],[-4,12],[19,12]],col,2);
+  }
+  g.restore();
+  // Worn chipped grain without random generators; every visible grain is
+  // part of the small memoized raster tile.
+  g.save();g.globalAlpha=.35;
+  for(let i=0;i<240;i++){const x=((Math.imul(i+3,15641)>>>0)%131)-65,y=((Math.imul(i+7,36871)>>>0)%121)-60;if(Math.hypot(x,y)>68)continue;g.fillStyle=i%3?t.ink:t.light;g.fillRect(x,y,1+(i%3)*.65,.8+(i%2));}
+  g.restore();crestCache.set(m,cv);return cv;
+ }
+ function rimFooting(a){
+  const t=theme(a);if(!intersects(a.x,a.y,a.radius,85))return;
+  // Irregular blocks in one broken footprint rather than a second
+  // perfect ring. Exact luminous seal is drawn separately at real R.
+  c.save();
+  for(let i=0;i<SEGMENTS;i++){
+   if(i%12===5||i%12===6)continue;const j=(i+1)%SEGMENTS;
+   const lo=a.radius-12-(i%3)*2,hi=a.radius+26+(i%4)*2;
+   const a0=point(a,i,lo),a1=point(a,j,lo),b1=point(a,j,hi),b0=point(a,i,hi);
+   if(!segmentVisible(a0.x,a0.y,b1.x,b1.y,45))continue;
+   c.globalAlpha=.58;poly(t.ink,[a0.x,a0.y,a1.x,a1.y,b1.x,b1.y,b0.x,b0.y]);
+   const j0={x:(a0.x+b0.x)*.5,y:(a0.y+b0.y)*.5},j1={x:(a1.x+b1.x)*.5,y:(a1.y+b1.y)*.5};
+   c.globalAlpha=.52;poly(i%3===0?t.mid:t.dark,[j0.x,j0.y,j1.x,j1.y,b1.x,b1.y,b0.x,b0.y]);
+   c.globalAlpha=.42;stroke(t.light,1,b0.x,b0.y,b1.x,b1.y);
+   c.globalAlpha=.6;stroke(t.ink,2,a0.x,a0.y,b0.x,b0.y);
+   if(i%2===0){const u=(j0.x+j1.x)*.5,v=(j0.y+j1.y)*.5;c.globalAlpha=.48;
+    switch(a.map){case 0:case 3:stroke(t.mid,2,j0.x,j0.y,u,v-4,b1.x,b1.y);stroke(t.light,1,u,v-4,u-4,v-8);break;
+     case 1:case 7:poly(t.light,[u-5,v,u,v-5,u+6,v+1,u,v+5]);break;
+     case 2:case 4:stroke(t.light,1,j0.x,j0.y,j1.x,j1.y);stroke(t.mid,2,u-5,v+2,u+4,v-2);break;
+     case 5:case 6:poly(t.light,[u-5,v,u,v-3,u+5,v,u,v+3]);stroke(t.ink,1,u-2,v,u+2,v);break;
+    }
+   }
+  }
+  c.restore();
+ }
+ function stageModules(a){
+  const plan=stageThemes[a.map];if(!plan||!intersects(a.x,a.y,a.radius+66,180))return;
+  if(typeof ArenaStageArt!=="undefined"){
+   const props=[],n=36;
+   // Large ornate fragments at staggered intervals. Their actual feet are
+   // outside the existing seal, and gaps remain broad. The prop is always
+   // behind combat actors; it neither claims nor inserts solid geometry.
+   for(let i=0;i<n;i++){
+    if(i%6===2||i%6===5)continue;
+    const theta=i*TAU/n,small=i%6===4,width=small?84:120+(i%3)*6;
+    const r=a.radius+(small?34:52),wx=a.x+Math.cos(theta)*r,wy=a.y+Math.sin(theta)*r;
+    if(!onScreen(X(wx),Y(wy),145)||LocationGeometry.blocked(a.map,wx,wy,small?25:38))continue;
+    props.push({x:X(wx),y:Y(wy),width,flip:i%2===1});
+   }
+   props.sort((a,b)=>a.y-b.y);
+   for(const q of props)ArenaStageArt.draw(c,a.map,q.x,q.y,q.width,q.flip);
+   if(typeof glow==="function"&&window.gameSettings?.lighting!==false&&window.gameSettings?.graphics!=="low"){
+    const t=theme(a);for(const q of props.slice().sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2)).slice(0,4))glow(q.x,q.y-34,64,t.magic,.13);
+   }return;
+  }
+  const props=[],n=24;
+  function add(spec,theta,r,varId){
+   const [kind,w,h]=spec,wx=a.x+Math.cos(theta)*r,wy=a.y+Math.sin(theta)*r;
+   if(!onScreen(X(wx),Y(wy),145)||LocationGeometry.blocked(a.map,wx,wy,Math.min(w,h)*.40))return;
+   props.push({kind,map:a.map,variant:varId%2,x:wx-w/2,y:wy-h/2,w,h,solid:false});
+  }
+  for(let i=0;i<n;i++){
+   const angle=i*TAU/n;
+   // Long broken arc sections with generous intervals for incoming mobs.
+   if(i%6===2||i%6===5){add(plan.minor,angle,a.radius+46,i);continue;}
+   add(plan.major,angle,a.radius+52,i);
+   if(i%3===0) add(plan.accent,angle+.066,a.radius+37,i+1);
+  }
+  // Painter ordering, but the entire scene is behind enemies/hero and
+  // attack telegraphs. These props never join LocationGeometry's queries.
+  props.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
+  for(const o of props)LocationVisuals.drawStatic(o);
+  stageLights(a);
+ }
+ function stageLights(a){
+  if(typeof glow!=="function"||window.gameSettings?.lighting===false||window.gameSettings?.graphics==="low")return;
+  const t=theme(a),lit=[];
+  for(let i=0;i<16;i++){const angle=i*TAU/16,x=X(a.x+Math.cos(angle)*(a.radius+36)),y=Y(a.y+Math.sin(angle)*(a.radius+36));if(onScreen(x,y,48))lit.push({x,y,n:Math.hypot(x-W/2,y-H/2)});}
+  lit.sort((a,b)=>a.n-b.n);
+  for(const q of lit.slice(0,4)){glow(q.x,q.y-16,52,t.magic,.19);}
+ }
+ function stageFloor(a){
+  rimFooting(a);
+  drawStageCrest(a,a.x,a.y,156);
+  // Four ritual inlays on real accessible ground, away from the border.
+  // They are purely dull decorations; no arrow saying a route is safe.
+  for(let i=0;i<4;i++){const t=i*TAU/4,rr=a.radius-92;drawStageCrest(a,a.x+Math.cos(t)*rr,a.y+Math.sin(t)*rr,85);}
+ }
  function ground(a){
   if(!valid(a))return false;
   const t=theme(a);
+  if(richStage()){stageFloor(a);if(a.map!==0){stageModules(a);ring(a,a.radius,t.magic,.8,.42);return true;}}
   if(a.map===0&&typeof ForestArenaArt!=="undefined"){
    ring(a,a.radius+13,t.ink,28,.76);ring(a,a.radius+16,"#4c4130",12,.75);ring(a,a.radius+4,t.dark,6,.78);
-   forestPosts(a);ring(a,a.radius,t.magic,1.2,.60);ring(a,a.radius-7,t.light,.65,.27,4);return true;
+   forestPosts(a);if(richStage())stageLights(a);ring(a,a.radius,t.magic,.85,.42);return true;
   }
   ring(a,a.radius,t.ink,11,.52);ring(a,a.radius-6,t.dark,3,.6);ring(a,a.radius+6,t.dark,2,.48);
   ring(a,a.radius,t.magic,2,.82);ring(a,a.radius-10,t.light,1,.48,4);
@@ -201,7 +363,7 @@ const FinalArenaVisuals=(()=>{
   const t=theme(a),tm=clock(),forest=a.map===0&&typeof ForestArenaArt!=="undefined";
   // Forest's physical-looking boundary and inner seal are already on the
   // ground pass. Never paint a foreground line across the hero's body.
-  if(!forest){
+  if(!forest&&!richStage()){
    posts(a,true);ring(a,a.radius+1,t.magic,4,.12+.07*Math.sin(tm*3));ring(a,a.radius,t.mark,1,.9);
    ring(a,a.radius-3,t.magic,2,.60,5,Math.floor(tm*7));
   }
@@ -229,5 +391,5 @@ const FinalArenaVisuals=(()=>{
   for(const s of [-1,1]){const xx=x+s*27;stroke(t.aura,1.8,xx-3,y-19,xx,y-24,xx+3,y-19);stroke(t.mark,1,xx-2,y-15,xx,y-19,xx+2,y-15);}
   c.restore();return true;
  }
- return Object.freeze({ground,overlay,buffed,themes});
+ return Object.freeze({ground,overlay,buffed,themes,stageCacheSize:()=>crestCache.size});
 })();

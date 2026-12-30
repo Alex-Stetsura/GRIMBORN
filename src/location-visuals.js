@@ -4,7 +4,7 @@
 // Each static prop is painted once into a bounded atlas; only water, candles,
 // rune glints and flame lighting receive a tiny per-frame overlay.
 const LocationVisuals=(()=>{
- const atlas=new Map(),MAX=116,PAD=34,HEAD=104,FOOT=18;
+ const atlas=new Map(),stageAtlas=new Map(),MAX=116,STAGE_MAX=24,PAD=34,HEAD=104,FOOT=18;
  const D="#191a1c";
  const stone=[
   ["#364039","#596056","#777d6b","#282f2a","#4e583e"],
@@ -295,6 +295,29 @@ const LocationVisuals=(()=>{
   }
   function rnSafe(j){return hash(j,k,10);}
  }
+ // Rendering-only arena scenery uses the same authored landmark atlas,
+ // without emitting dynamic lights or registering collision records.
+ function drawStatic(o){
+  const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
+  const sw=Math.max(1,Math.round(o.w)),sh=Math.max(1,Math.round(o.h*.72)),key=o.map+":"+o.kind+":"+o.variant+":"+sw+":"+sh;
+  let cv=stageAtlas.get(key);
+  if(cv){stageAtlas.delete(key);stageAtlas.set(key,cv);}
+  else{
+   // Native double-density repaint, not enlargement of the existing
+   // low-density world atlas. Keep supersampled geometry/static texture
+   // separate so a final never evicts ordinary map landmark art.
+   cv=document.createElement("canvas");cv.width=(sw+PAD*2)*2;cv.height=(sh+HEAD+FOOT)*2;
+   const g=cv.getContext("2d");g.scale(2,2);g.translate(PAD,HEAD);paint(g,o,sw,sh);
+   // Subtle opacity-clipped material patina: masonry/wood/crystal stay
+   // dimensional on phones. No pixels outside the authored alpha.
+   g.save();g.globalCompositeOperation="source-atop";g.globalAlpha=.12;
+   const grad=g.createLinearGradient(0,-85,sw,sh+15);grad.addColorStop(0,"#c4bcb0");grad.addColorStop(.52,"#82796c");grad.addColorStop(1,"#1b1820");
+   g.fillStyle=grad;g.fillRect(-PAD,-HEAD,sw+PAD*2,sh+HEAD+FOOT);g.restore();
+   stageAtlas.set(key,cv);while(stageAtlas.size>STAGE_MAX)stageAtlas.delete(stageAtlas.keys().next().value);
+  }
+  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);c.restore();
+ }
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
@@ -307,5 +330,5 @@ const LocationVisuals=(()=>{
   visible.sort((a,b)=>(a.y+a.h)-(b.y+b.h));
   for(const o of visible)draw(o);
  }
- return Object.freeze({world,draw,cacheSize:()=>atlas.size,clearCache:()=>atlas.clear()});
+ return Object.freeze({world,draw,drawStatic,cacheSize:()=>atlas.size,stageCacheSize:()=>stageAtlas.size,clearCache:()=>{atlas.clear();stageAtlas.clear();}});
 })();
