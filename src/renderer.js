@@ -53,7 +53,7 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="pursuitCharge"?"ТАРАН":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
@@ -149,7 +149,7 @@ function bossSpecialShape(e,alpha,impact=false){
   else if(kind==="bones"){
    // Ivory blades erupt from the ground, black roots remain inside the ring.
    for(let j=-1;j<=1;j++){const x=q.x+j*8,y=q.y+Math.abs(j)*4,h=(14+10*(1-Math.abs(j)))*Math.sin(Math.PI*(.17+.75*f));c.fillStyle="#3b2b21";c.beginPath();c.moveTo(x-6,y+5);c.lineTo(x+7,y+5);c.lineTo(x+2,y-h);c.closePath();c.fill();c.fillStyle="#e9dcc0";c.beginPath();c.moveTo(x-4,y);c.lineTo(x+4,y);c.lineTo(x+1,y-h);c.closePath();c.fill();}
-  }else if(kind==="spirits"){
+  }else if(kind==="spirits"||kind==="spiritCrossing"||kind==="interceptSpirits"){
    const y=q.y-14-12*f;c.fillStyle="#d6ffff";c.beginPath();c.arc(q.x,y,8,Math.PI,0);c.lineTo(q.x+8,y+12);c.lineTo(q.x+2,y+7);c.lineTo(q.x-3,y+13);c.lineTo(q.x-8,y+8);c.closePath();c.fill();
    c.fillStyle="#14343c";c.fillRect(q.x-5,y-2,3,3);c.fillRect(q.x+2,y-2,3,3);
   }else if(kind==="flame"){
@@ -549,8 +549,14 @@ const WeaponVisuals=(()=>{
   const event=events[events.length-1];event.boneIntercept=true;event.life=.32;
   if(v.target&&[v.target.x,v.target.y].every(Number.isFinite)){event.targetX=v.target.x;event.targetY=v.target.y;}
  });
+ // The actual impact owns the splash; direct-hit sparks remain separate.
+ GameEvents.on("weapon:elementSplashVisual",v=>{
+  if(!v||!(v.kind==="fire"||v.kind==="ice")||![v.x,v.y,v.radius].every(Number.isFinite)||v.radius<=0)return;
+  add(v.kind,v.x,v.y,0,v.evolution,"cast",v.radius);
+  const event=events[events.length-1];event.elementSplash=true;event.life=v.kind==="fire"?.36:.43;
+ });
  GameEvents.on("weapon:cast",v=>{
-  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex"||areaSourceKinds.has(v.kind))return;
+  if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex"||areaSourceKinds.has(v.kind)||(v.kind==="ice"&&v.radius>0))return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
   const y=v.origin?.y??(v.kind==="dragon"?p.y+Math.sin(orbit)*25:p.y);
@@ -566,6 +572,7 @@ const WeaponVisuals=(()=>{
    return;
   }
   add(v.kind,x,y,a,v.evolution,"cast",v.radius??(v.kind==="gust"?72+(p.gust||0)*9:0),v.halfArc,v.hero);
+  if(v.kind==="voidBeam"&&Number.isFinite(v.width)&&v.width>0)events[events.length-1].width=v.width;
  });
  GameEvents.on("weapon:impact",v=>{
   if(!v||v.kind==="hammer"||v.kind==="funeralLantern"||v.kind==="vortex"||(areaSourceKinds.has(v.kind)&&(!v.baseKind||v.baseKind===v.kind)))return; // one actual area cue; native HP/text still renders per hit
@@ -1382,6 +1389,7 @@ VisualPolish.spark(f,x,y);
 
 c.globalAlpha=1;
 WeaponVisuals.draw();ArsenalFX.draw();for(const b of shots)if(b.kind==="spiderSpit")drawWeaponProjectile(b);HeroBuilds.draw();ElementReactions.draw();
+if(typeof NightVisuals!=="undefined")NightVisuals.playerMark(W/2,H/2);
 
 // The cave keeps its original underground ambience. Outdoor fog now follows
 // the run schedule and is drawn under combat effects.

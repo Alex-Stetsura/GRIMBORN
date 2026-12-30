@@ -34,8 +34,13 @@ function beginRecurringWarning(e){
  if(profile.kind==="bones"){
   for(let k=1;k<=8;k++){const a=rotation===0?[angle]:rotation===1?[angle-.18,angle+.18]:[angle-.27,angle,angle+.27];for(const dir of a){const [x,y]=polar(k*30,dir);circle(x,y,18,(k-1)*.075);}}
  }else if(profile.kind==="spirits"){
-  // Procession of ghosts in offset lanes; opposite directions in phase III.
-  for(let k=0;k<6;k++){for(let j=0;j<2+(rotation===2?1:0);j++){const dir=angle+Math.PI/2+j*Math.PI*2/(2+(rotation===2?1:0));const a=dir+Math.PI/2;const x=tx+Math.cos(dir)*((k-2.5)*34)+Math.cos(a)*(rotation===1?52:35),y=ty+Math.sin(dir)*((k-2.5)*34)+Math.sin(a)*(rotation===1?52:35);circle(x,y,20,k*.10,.24);}}
+  // The original offset procession remains intact on alternate casts. Its
+  // center is deliberately empty; the crossing version makes standing on
+  // that same center unsafe without turning the whole field into a trap.
+  const serial=e.spiritSerial||0;e.spiritSerial=serial+1;
+  const crossing=serial%2===0?recurringSpiritPlan(e,null,Math.max(1.05,1.27-(phase-1)*.04),false):null;
+  if(crossing){e.specialKind="spiritCrossing";e.specialName="ПЕРЕКРЁСТ ДУШ";e.tx=crossing.tx;e.ty=crossing.ty;e.specialAngle=crossing.angle;z.push(...crossing.z);}
+  else for(let k=0;k<6;k++){for(let j=0;j<2+(rotation===2?1:0);j++){const dir=angle+Math.PI/2+j*Math.PI*2/(2+(rotation===2?1:0));const a=dir+Math.PI/2;const x=tx+Math.cos(dir)*((k-2.5)*34)+Math.cos(a)*(rotation===1?52:35),y=ty+Math.sin(dir)*((k-2.5)*34)+Math.sin(a)*(rotation===1?52:35);circle(x,y,20,k*.10,.24);}}
  }else if(profile.kind==="flame"){
   for(let k=1;k<=6;k++)wave(k*27,(k-1)*.085,angle,.72+rotation*.12);
   if(rotation>0)for(let k=1;k<=5;k++)wave(k*27,.48+(k-1)*.085,angle+(rotation===1?Math.PI/2:Math.PI),.68);
@@ -82,11 +87,11 @@ function beginRecurringWarning(e){
  e.warnMax=Math.max(1.05,1.27-(phase-1)*.04);e.warn=e.warnMax;e.attackAnim=0;
  GameEvents.emit("boss:warn",e);
 }
-// Two recurring archetypes can punish sustained straight retreat without a
+// Four recurring archetypes can punish sustained straight retreat without a
 // universal speed increase or arena. A single pressure action is allowed at a
 // time; its committed warning and physical attack never retarget.
-const RecurringPressure=Object.freeze({marshalWarn:.76,marshalDuration:.9,marshalMax:440,marshalRange:1600,archerWarn:.95,archerSpeed:560,archerMax:620,archerRange:440,retreatTime:.52,lock:.50});
-function recurringPressureKind(e){return e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley";}
+const RecurringPressure=Object.freeze({marshalWarn:.76,marshalDuration:.9,marshalMax:440,marshalRange:1600,archerWarn:.95,archerSpeed:560,archerMax:620,archerRange:440,mageWarn:1.04,mageRange:520,mageMax:650,spiritWarn:1.04,spiritRange:430,spiritMax:550,retreatTime:.52,lock:.50});
+function recurringPressureKind(e){return e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
 function recurringRetreat(e){
  // Use current controls, not stale last facing or invisible player state.
  let x=(typeof mx==="number"?mx:0)+(typeof keys!=="undefined"&&(keys.KeyD||keys.ArrowRight)?1:0)-(typeof keys!=="undefined"&&(keys.KeyA||keys.ArrowLeft)?1:0),
@@ -106,17 +111,43 @@ function pressureAllowed(e,angle){
  const danger=(x,y)=>enemies.some(o=>o!==e&&!o.dead&&o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(z=>insideBossZone(z,x,y)));
  return !(danger(p.x+nx,p.y+ny)&&danger(p.x-nx,p.y-ny));
 }
+function recurringSpiritPlan(e,v,warning,intercept){
+ // The final arena already provides pressure. Keep its original offset
+ // spirit pattern and never introduce the open-world crossing there.
+ if(map!==0||e.type!==1||e.bossKind!=="martyr"||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||typeof GuardianArena!=="undefined"&&GuardianArena.active()&&GuardianArena.boundBoss(e))return null;
+ const r=RecurringPressure,profile=recurringProfile(e),scale=1+Math.min(.15,(e.wave-1)*.025),ox=e.x,oy=e.y,phase=e.phase;
+ const count=phase===3?9:7,mid=(count-1)/2,spacing=28*scale,step=.12,radius=20*scale;
+ let tx=p.x,ty=p.y,heading=Math.atan2(p.y-oy,p.x-ox);
+ if(intercept){if(!v||v.n<140||v.n>r.spiritRange)return null;heading=Math.atan2(v.y,v.x);const lead=Math.min(warning+mid*step,165/Math.max(1,Math.hypot(v.x,v.y)));tx+=v.x*lead;ty+=v.y*lead;}
+ const angle=Math.atan2(ty-oy,tx-ox),lane=heading+Math.PI/2+((e.spiritSerial||e.wave)%2?Math.PI:0),co=Math.cos(lane),si=Math.sin(lane),z=[];
+ if(Math.hypot(tx-ox,ty-oy)>r.spiritMax||LocationGeometry.projectileBlock(map,ox,oy,tx-ox,ty-oy,1)||!pressureAllowed(e,lane))return null;
+ // A real continuous procession: successive overlapping ghost-head discs
+ // advance across one visible lateral lane, including the marked center.
+ // Reject obstructed paths rather than showing an impossible half attack.
+ for(let k=0;k<count;k++){
+  const off=(k-mid)*spacing,x=tx+co*off,y=ty+si*off;
+  if(Math.hypot(x-ox,y-oy)>r.spiritMax||LocationGeometry.projectileBlock(map,x,y,0,0,radius)||LocationGeometry.projectileBlock(map,ox,oy,x-ox,y-oy,1))return null;
+  z.push({shape:"disc",x,y,r:radius,t:k*step,d:.20});
+ }
+ return {spirit:true,charge:false,sigils:false,tx,ty,angle,travel:0,z,duration:(count-1)*step+.20,profile,ox,oy};
+}
 function recurringPressurePlan(e,v,remaining){
  // These are open-world pursuit actions. The final arena already confines
  // both actors; its circular projection must never bend a locked dash lane.
  if(typeof GuardianArena!=="undefined"&&GuardianArena.active()&&GuardianArena.boundBoss(e))return false;
- if(!v||!(e.type===3||e.type===5)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
- const profile=recurringProfile(e),scale=1+Math.min(.15,(e.wave-1)*.025),r=RecurringPressure,charge=e.type===3;
- if(v.n<(charge?145:155)||v.n>(charge?r.marshalRange:r.archerRange))return false;
- const ox=e.x,oy=e.y,warning=remaining??(charge?r.marshalWarn:r.archerWarn),z=[];
+ if(!v||!(e.type===1||e.type===3||e.type===5||e.type===6)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
+ const profile=recurringProfile(e),scale=1+Math.min(.15,(e.wave-1)*.025),r=RecurringPressure,charge=e.type===3,sigils=e.type===6;
+ if(e.type===1)return recurringSpiritPlan(e,v,remaining??r.spiritWarn,true);
+ if(v.n<(charge?145:155)||v.n>(charge?r.marshalRange:sigils?r.mageRange:r.archerRange))return false;
+ const ox=e.x,oy=e.y,warning=remaining??(charge?r.marshalWarn:sigils?r.mageWarn:r.archerWarn),z=[];
  let tx=p.x,ty=p.y,travel=0,duration=0;
  if(charge){
   const lead=Math.min(warning+r.marshalDuration,190/Math.max(1,Math.hypot(v.x,v.y)));
+  tx+=v.x*lead;ty+=v.y*lead;
+ }else if(sigils){
+  // First marked seal predicts the same actual movement that can be changed
+  // during the initial preparation. Later beats form a short ground path.
+  const lead=Math.min(warning+.08,200/Math.max(1,Math.hypot(v.x,v.y)));
   tx+=v.x*lead;ty+=v.y*lead;
  }else{
   // Solve the intercept for the existing finite advancing arrow speed.
@@ -127,7 +158,7 @@ function recurringPressurePlan(e,v,remaining){
   tx+=v.x*lead;ty+=v.y*lead;
  }
  const angle=Math.atan2(ty-oy,tx-ox),co=Math.cos(angle),si=Math.sin(angle),distance=Math.hypot(tx-ox,ty-oy);
- if(!pressureAllowed(e,angle))return false;
+ if(!pressureAllowed(e,sigils?Math.atan2(v.y,v.x):angle))return false;
  if(charge){
   const width=25*scale,nominal=Math.min(r.marshalMax,Math.max(250,distance+25));
   const wall=LocationGeometry.firstBlock(map,ox,oy,co*nominal,si*nominal,Math.max(24,width));
@@ -136,6 +167,18 @@ function recurringPressurePlan(e,v,remaining){
   if(travel<150)return false;
   duration=r.marshalDuration;
   for(let i=0;i<8;i++){const start=travel*i/8;z.push({shape:"strip",x:ox+co*start,y:oy+si*start,a:angle,len:travel/8,w:width,t:duration*i/8,d:duration/8});}
+ }else if(sigils){
+  // Three separately telegraphed native-radius circles, deliberately not
+  // a wall or encircling ring. Lateral escape remains open and each circle
+  // must be on real accessible ground within the finite casting range.
+  if(LocationGeometry.projectileBlock(map,ox,oy,p.x-ox,p.y-oy,1))return false;
+  for(const t of [0,.42,.84]){
+   const lead=Math.min(warning+t+.08,200/Math.max(1,Math.hypot(v.x,v.y))),x=p.x+v.x*lead,y=p.y+v.y*lead;
+   if(Math.hypot(x-ox,y-oy)>r.mageMax||LocationGeometry.blocked(map,x,y,29*scale)||LocationGeometry.projectileBlock(map,ox,oy,x-ox,y-oy,1))continue;
+   z.push({shape:"disc",x,y,r:29*scale,t,d:.25});
+  }
+  if(z.length<2||Math.hypot(z[0].x-z[z.length-1].x,z[0].y-z[z.length-1].y)<35)return false;
+  duration=Math.max(...z.map(q=>q.t+q.d));
  }else{
   if(distance>r.archerMax-12||LocationGeometry.projectileBlock(map,ox,oy,p.x-ox,p.y-oy,1)||LocationGeometry.projectileBlock(map,ox,oy,tx-ox,ty-oy,9*scale))return false;
   const nominal=Math.max(310,Math.min(r.archerMax,distance+25)),segment=51*scale,width=9*scale;
@@ -145,21 +188,21 @@ function recurringPressurePlan(e,v,remaining){
   }
   if(!z.length)return false;duration=Math.max(...z.map(q=>q.t+q.d));
  }
- return {charge,tx,ty,angle,travel,z,duration,profile,ox,oy};
+ return {charge,sigils,tx,ty,angle,travel,z,duration,profile,ox,oy};
 }
 function commitRecurringPressurePlan(e,plan){
  e.specialOX=plan.ox;e.specialOY=plan.oy;e.tx=plan.tx;e.ty=plan.ty;e.specialAngle=plan.angle;e.specialTravel=plan.travel;
  e.specialZones=plan.z;e.specialDuration=plan.duration;
 }
 function beginRecurringPressure(e,v){
- const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,profile}=plan,r=RecurringPressure;
- e.specialType=e.phase;e.specialKind=charge?"pursuitCharge":"interceptVolley";e.specialName=charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
+ const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,sigils,spirit,profile}=plan,r=RecurringPressure;
+ e.specialType=e.phase;e.specialKind=charge?"pursuitCharge":sigils?"interceptSigils":spirit?"interceptSpirits":"interceptVolley";e.specialName=charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":sigils?"ПЕЧАТИ НА ПЕРЕХВАТ":spirit?"ПЕРЕКРЁСТ ДУШ · ПЕРЕХВАТ":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
  commitRecurringPressurePlan(e,plan);e.specialDamage=profile.damage*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));e.specialElapsed=0;e.specialActive=0;e.specialHit=false;
- e.warnMax=charge?r.marshalWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
+ e.warnMax=charge?r.marshalWarn:sigils?r.mageWarn:spirit?r.spiritWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
 }
 function updateRecurringPressureAim(e,dt){
  if(!recurringPressureKind(e)||e.warn<=RecurringPressure.lock)return;
- const retreat=recurringRetreat(e),plan=recurringPressurePlan(e,retreat,Math.max(RecurringPressure.lock,e.warn-dt));
+ const remaining=Math.max(RecurringPressure.lock,e.warn-dt),retreat=recurringRetreat(e),plan=e.specialKind==="spiritCrossing"?recurringSpiritPlan(e,null,remaining,false):recurringPressurePlan(e,retreat,remaining);
  // A candidate that encounters newly intervening cover is abandoned; the
  // previous marked path stays legal. The final .50s cannot bend or retarget.
  if(plan)commitRecurringPressurePlan(e,plan);
@@ -188,7 +231,7 @@ function insideBossZone(q,x,y){
 function insideBossSpecial(e,x,y){return (e.specialZones||[]).some(q=>insideBossZone(q,x,y));}
 function finishRecurringSpecial(e){
  e.warn=0;e.specialActive=e.specialDuration;e.specialElapsed=0;e.attackAnim=e.specialDuration;e.lunge=.16;e.attack=4.05-(e.phase-1)*.42;
- if(recurringPressureKind(e))e.attack=4.05; // preserve an actual recovery opportunity
+ if(recurringPressureKind(e)&&e.specialKind!=="spiritCrossing")e.attack=4.05; // preserve an actual recovery opportunity
  GameEvents.emit("boss:attack",e);
  advanceRecurringSpecial(e,0);
 }
@@ -218,7 +261,7 @@ function updateMartyrBoss(e,dt,n){
  if(e.warn>0){updateRecurringPressureAim(e,dt);e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  e.attack-=dt;
- if(map===0&&(e.type===3||e.type===5)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
+ if(map===0&&(e.type===1||e.type===3||e.type===5||e.type===6)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
   const retreat=recurringRetreat(e);e.pressureRetreat=retreat?Math.min(RecurringPressure.retreatTime,(e.pressureRetreat||0)+dt):0;
   if(e.attack<=0&&e.pressureRetreat>=RecurringPressure.retreatTime&&beginRecurringPressure(e,retreat))return;
  }

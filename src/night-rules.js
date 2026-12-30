@@ -12,7 +12,7 @@ const NightRules=(()=>{
  29:{name:"Безгласный монах",kind:"silentProcession",stats:[34,51,9],range:150,warn:1.05,cool:4.5,color:"#aca8d8"},
  30:{name:"Горгулья хора",kind:"choirDive",stats:[33,65,8],range:155,warn:.95,cool:4.5,dash:true,fly:true,color:"#a7c7da"},
  31:{name:"Стеклянный кантор",kind:"glassFan",stats:[37,43,9],range:190,warn:1.12,cool:5.0,ranged:true,color:"#d5d9ff"},
- 32:{name:"Кадильщик",kind:"incenseHeal",stats:[38,44,6],range:135,warn:1.2,cool:7,support:"heal",color:"#c8e5bb"},
+ 32:{name:"Кадильщик",kind:"incenseHeal",stats:[38,44,6],range:135,warn:1.2,cool:7,support:"incense",field:"incense",color:"#b7b1d1"},
  33:{name:"Саркофажный страж",kind:"tombSlab",stats:[46,43,11],range:120,warn:1.08,cool:4.5,color:"#b9a784"},
  34:{name:"Костяная колесница",kind:"chariotCharge",stats:[37,56,10],range:160,warn:1.02,cool:4.6,dash:true,color:"#d5cab3"},
  35:{name:"Погребальный скарабей",kind:"scarabSwarm",stats:[23,68,6],range:125,warn:.85,cool:4.8,field:"scarab",color:"#bf9e5e"},
@@ -57,6 +57,7 @@ const NightRules=(()=>{
   else if(kind==="voidFissure"){for(let k=0;k<4;k++){const b=a+(k%2?-.20:.20);strip(...pt(k*32,b),b,36,13,k*.1);}}
   else if(kind==="voidGaze"){strip(x,y,a,200,11,.05,.35);strip(x,y,a+.21,160,8,.35,.2);}
   else if(kind==="shadowLunge"){strip(x,y,a,146,11,.05);disc(...pt(146),20,.28);}
+  else if(kind==="incenseHeal"){disc(tx,ty,38,0,.1);}
   else if(kind==="voidWeakness"){disc(tx,ty,38,0,.35);}
   else if(kind==="guardianSwamp"){for(let j=0;j<phase+3;j++){const b=serial*.4+j*Math.PI*2/(phase+3);disc(tx+Math.cos(b)*68,ty+Math.sin(b)*68,23,j*.10,.33);}for(let k=1;k<=phase+2;k++)arc(x,y,a,k*35,24,.82,k*.14);}
   else if(kind==="guardianFortress"){for(let j=0;j<phase+2;j++){const b=a+(j-(phase+1)/2)*.44;strip(x,y,b,205,15,j*.12,.3);}if(phase>=2)for(let k=0;k<5;k++)disc(tx+Math.cos(a+Math.PI/2)*(k-2)*31,ty+Math.sin(a+Math.PI/2)*(k-2)*31,20,.62+k*.08);}

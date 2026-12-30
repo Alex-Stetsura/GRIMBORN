@@ -8,6 +8,15 @@ function setup(r,hero,build='default',upgrade=false){
  if(upgrade)r("while(p.range<365){const u=getRunUpgradeOptions().find(q=>q[0]==='Охотничий инстинкт');if(!u)break;u[2]();upgrades++;}");
 }
 function target(r,d,big=false){r(`var target={x:${d},y:0,hp:1e6,max:1e6,type:0,dead:false,big:${big},speed:0,bladeCD:0};enemies=[target];p.cool=0;clearProjectiles();casts=[];updateWeapons(.016);`);}
+// Malkar's primary is an instantaneous thread, not an ordinary projectile.
+ // The diagonal is the farthest valid screen-space direction; purchased
+ // range can exceed that on portrait, and must not unlock hidden enemies.
+function malkarTarget(r,d){r('var sx=W/2+7,sy=(H/2+18)/.72,diag=Math.hypot(sx,sy);var target={x:'+d+'*sx/diag,y:'+d+'*sy/diag,hp:1e6,max:1e6,type:0,dead:false,big:false,speed:0,bladeCD:0};enemies=[target];p.cool=0;clearProjectiles();casts=[];updateWeapons(.016);');}
+const malkarVisibleReach=r=>r('Math.min(p.range-1,Math.hypot(W/2+7,(H/2+18)/.72)-1)');
+
+const malkarDigest='JSON.stringify({hp:target.hp,casts:casts.map(v=>[v.kind,v.target,v.evolution]),threads:p.sealFx,shots:shots.length,cool:p.cool})';
+function exactDamage(r,expected){assert(Math.abs(r("target.max-target.hp")-expected)<1e-7);}
+function realMalkarDash(r){r('p.dx=1;p.dy=0;mx=1;my=0;dash();for(let i=0;i<6;i++)updatePlayer(.035);release();');assert(r('Malkar.echo()&&Malkar.echo().x===0&&p.x>0'));}
 function impact(r,dt=.045){r(`for(let i=0;i<200;i++)updatePlayerShots(${dt})`);}
 for(const viewport of [[390,844],[1024,768]]){
  const a=load(root,viewport),b=load(baseline,viewport),r=a.run,s=b.run;
@@ -34,12 +43,49 @@ for(const viewport of [[390,844],[1024,768]]){
    assert(r("basicRangeCardText().includes('дополнительного оружия')&&basicRangeCardText().includes('предел')"));
    r('p.bolt=6');assert(r("canEvolveWeapon('bolt')"));
    r("pause();pauseTab('build')");assert.match(a.get('panel').innerHTML,/Дальность основной атаки/);assert.match(a.get('panel').innerHTML,/Выбор цели другого оружия/);
+  }else if(hero===7){
+   assert.equal(row.actualReach,row.statRange);
+   for(let count=1;count<=6;count++)for(const dt of [.016,.045]){
+    setup(r,hero,'default',true);setup(s,hero,'default',true);r('p.multi='+count);s('p.multi='+count);
+    const limit=malkarVisibleReach(r);malkarTarget(r,limit);malkarTarget(s,limit);
+    assert(r('Malkar.visibleEnemy(target)&&shots.length===0&&casts.length===1&&casts[0].kind==="ashasArc"&&p.cool===p.rate'),r('JSON.stringify({W,H,target,pRange:p.range,visible:Malkar.visibleEnemy(target),blocked:!!LocationGeometry.firstBlock(map,p.x,p.y,target.x-p.x,target.y-p.y,0),casts,shots:shots.length,cool:p.cool,rate:p.rate})'));
+    assert.equal(r(malkarDigest),s(malkarDigest));
+    exactDamage(r,r('p.damage*.83*(1+.12*(p.multi-1))'));
+    const before=r('target.hp');impact(r,dt);assert.equal(r('target.hp'),before,'instant thread cannot hit twice in projectile updates');
+    // Actual nearest-first link count, with an extra target to detect
+    // overruns. Every distinct link is immediate and exactly bounded.
+    setup(r,hero,'default',true);r('p.multi='+count+';var target={x:35,y:0,hp:1e6,max:1e6,type:0,dead:false};enemies=[target,...Array.from({length:6},(_,i)=>({x:48+i*8,y:20,hp:1e6,max:1e6,type:0,dead:false}))];p.cool=0;updateWeapons(.016);');
+    assert.equal(r('enemies.filter(e=>e.hp<e.max).length'),count);
+    assert(r('enemies.slice(1,p.multi).every(e=>Math.abs(e.max-e.hp-p.damage*.56*.83)<1e-7)&&shots.length===0'));
+   }
+   setup(r,hero,'default',true);malkarTarget(r,r('p.range')+1);assert(r('shots.length===0&&p.cool<=0&&target.hp===target.max'));
+   setup(r,hero,'default');malkarTarget(r,r('p.range')+1);assert(r('Malkar.visibleEnemy(target)&&target.hp===target.max&&p.cool<=0'));
+   setup(r,hero,'default',true);r('p.evoMulti=true');malkarTarget(r,malkarVisibleReach(r));exactDamage(r,r('p.damage*.83*1.35'));
+   setup(r,hero,'default');r('p.multi=6;p.projectileSpeed=224;');assert(r('canEvolveWeapon("multi")&&evolveRunWeapon("multi")'));
+   r('var target={x:35,y:0,hp:1e6,max:1e6,type:0,dead:false};enemies=[target,...Array.from({length:7},(_,i)=>({x:48+i*7,y:20,hp:1e6,max:1e6,type:0,dead:false}))];var sx=W/2+7,sy=(H/2+18)/.72,diag=Math.hypot(sx,sy);var outside={x:(p.range+1)*sx/diag,y:(p.range+1)*sy/diag,hp:1e6,max:1e6,type:0,dead:false};enemies.push(outside);p.cool=0;updateWeapons(.016);');
+   assert(r('Malkar.visibleEnemy(outside)&&outside.hp===outside.max&&enemies.filter(e=>e.hp<e.max).length===7&&enemies[7].hp===enemies[7].max&&shots.length===0'));
+   exactDamage(r,r('p.damage*.83*1.35*(1+.12*5)'));
+   assert(r('enemies.slice(1,7).every(e=>Math.abs(e.max-e.hp-p.damage*.56*.83)<1e-7)'));
+   // Fully hidden horizontal target within purchased range on portrait.
+   setup(r,hero,'default',true);if(r('W/2+12<p.range')){r('var target={x:W/2+12,y:0,hp:1e6,max:1e6,type:0,dead:false};enemies=[target];p.cool=0;p.multi=6;p.evoMulti=true;updateWeapons(.016);');assert(r('!Malkar.visibleEnemy(target)&&target.hp===target.max&&p.cool<=0&&casts.length===0'));}
+   setup(r,hero,'default',true);r('var target={x:W/2+8,y:0,hp:1e6,max:1e6,type:0,dead:false},hidden={x:W/2+12,y:0,hp:1e6,max:1e6,type:0,dead:false};enemies=[target,hidden];p.multi=6;p.evoMulti=true;p.threadCount=2;p.cool=0;updateWeapons(.016);');
+   assert(r('Malkar.visibleEnemy(target)&&!Malkar.visibleEnemy(hidden)&&target.hp<target.max&&hidden.hp===hidden.max&&p.threadCount===3&&shots.length===0'));
+   // Real dash creates a fixed copy. The same visible target just inside
+   // its 90% radius receives the independent .60 thread; just outside
+   // still gets the full primary but no invisible/long-range echo.
+   for(const margin of [-.1,.1]){
+    setup(r,hero,'default');r('getRunUpgradeOptions().find(q=>q[0]==="Охотничий инстинкт")[2]();');assert.equal(r('p.range'),265);realMalkarDash(r);r('var echoDistance=p.range*.90+'+margin+',axisX=echoDistance-p.x<W/2+8;var target={x:axisX?echoDistance:0,y:axisX?0:echoDistance,hp:1e6,max:1e6,type:0,dead:false};enemies=[target];p.cool=0;updateWeapons(.016);');
+    assert(r('Malkar.visibleEnemy(target)&&shots.length===0'),r('JSON.stringify({W,H,target,pX:p.x,pY:p.y,pRange:p.range,visible:Malkar.visibleEnemy(target),shots:shots.length,echo:Malkar.echo()})'));
+    exactDamage(r,r('p.damage*.83')*(margin<0?1.6:1));
+    assert.equal(r('p.sealFx.filter(f=>f.color==="#7cffed"&&f.r===0).length'),margin<0?1:0);
+    const trace=JSON.parse(a.capture(()=>r('Malkar.draw()')));assert(trace.some(q=>q[0]==='drawImage'),'actual copy renders from existing sprite adapter');
+   }
   }else{
    assert.equal(row.actualReach,row.statRange);
    for(let count=1;count<=6;count++)for(const dt of [.016,.045]){
     setup(r,hero,'default',true);setup(s,hero,'default',true);r(`p.multi=${count}`);s(`p.multi=${count}`);
     const limit=r('p.range');target(r,limit-1);target(s,limit-1);
-    assert.equal(r('shots.length'),hero===7?2*count:count);
+    assert.equal(r('shots.length'),count);
     const signature="JSON.stringify(shots.map(q=>[q.kind,Math.round(Math.hypot(q.vx,q.vy)*1e7),q.damage,q.pierce]))";
     assert.equal(r(signature),s(signature));assert(r('shots.every(q=>q.life>=1.4&&q.basicReach.r2===p.range*p.range)'));
     impact(r,dt);assert(r('target.hp<target.max'),`hero ${hero} count ${count} dt ${dt}`);
@@ -56,9 +102,12 @@ for(const viewport of [[390,844],[1024,768]]){
    if(melee.includes(hero)){
     target(r,caps[hero]-1);assert(r('target.hp<target.max'));
     target(r,caps[hero]+1);assert(r('target.hp===target.max&&p.cool<=0'));
+   }else if(hero===7){
+    malkarTarget(r,malkarVisibleReach(r));assert(r('target.hp<target.max&&shots.length===0'));
+    if(id==='twinconverge'){const before=r('target.hp');r('casts=[];p.cool=0;updateWeapons(.016);');assert(r('shots.length===0&&casts.length===1&&p.buildCasts===2'));assert(Math.abs(before-r('target.hp')-r('p.damage*(.78*.83+.55)'))<1e-7);}
+    malkarTarget(r,r('p.range')+1);assert(r('target.hp===target.max&&p.cool<=0&&shots.length===0'));
    }else{
     target(r,r('p.range')-1);impact(r);assert(r('target.hp<target.max'));
-    if(id==='twinconverge'){r('clearProjectiles();casts=[];p.cool=0;updateWeapons(.016);');assert(r('shots.length===3&&shots.at(-1).basicReach.r2===p.range*p.range'));impact(r);}
    }
    row.builds.push(id);
   }

@@ -1,6 +1,9 @@
 // Late-map combat adapters. All attacks use locked world-space warnings;
 // effects are bounded and ordinary support never targets a boss or itself.
 const NightHazards=[];
+const CenserRules=Object.freeze({radius:38,life:3.8,healing:.45});
+const AbyssMarkRules=Object.freeze({duration:2.5,damage:.75});
+function nightAllySupport(d){return !!d.support&&d.support!=="weak"&&d.support!=="incense";}
 let nightFieldCD=0;
 function resetNightHazards(){NightHazards.length=0;nightFieldCD=0;if(p){p.nightSlowUntil=0;p.nightWeakUntil=0;}}
 GameEvents.on("run:beforeStart",resetNightHazards);
@@ -29,8 +32,13 @@ function initNightBoss(e,wave){
  const d=NightRecurringProfiles[e.type];if(!d)return false;
  Object.assign(e,{wave,phase:1,bossKind:"mapRecurring",bossTitle:d.title,guardianProfile:{kind:d.kind,damage:30*diff[level][2],color:d.color,names:d.names},guardianAttackSerial:0,specialZones:[],specialActive:0,specialColor:d.color,warn:0,attackAnim:0});return true;
 }
+// The incense is a physical world field, not a lingering player debuff.
+function nightCenserFieldFactor(player=p){
+ if(map!==5||morbiusFight||!player)return 1;
+ return NightHazards.some(q=>q.kind==="incense"&&q.life>0&&dist(player,q)<=q.radius&&!LocationGeometry.firstBlock(map,q.x,q.y,player.x-q.x,player.y-q.y,0))?CenserRules.healing:1;
+}
 function nightSlowFactor(){return map>=3&&time<(p.nightSlowUntil||0)&&!(p.burst>0)?.76:1;}
-function nightPlayerDamageFactor(){return map>=3&&time<(p.nightWeakUntil||0)?.88:1;}
+function nightPlayerDamageFactor(){return map===7&&time<(p.nightWeakUntil||0)?AbyssMarkRules.damage:1;}
 function nightEnemyDamageFactor(e){return e&&!e.big&&time<(e.nightRallyUntil||0)?1.20:1;}
 function nightEnemyProtection(e,damage){
  if(!e||e.big)return damage;
@@ -64,7 +72,7 @@ GameEvents.on("enemy:death",e=>{if(map<3)return;for(const s of enemies)if(s.nigh
 function nightAim(e,d,target,serial){
  e.nightOX=e.x;e.nightOY=e.y;e.nightAimX=target.x;e.nightAimY=target.y;e.nightTX=target.x;e.nightTY=target.y;
  e.nightAngle=Math.atan2(target.y-e.y,target.x-e.x);
- if(d.support&&d.support!=="weak"){e.nightSupportTarget=target;e.nightZones=[];}
+ if(nightAllySupport(d)){e.nightSupportTarget=target;e.nightZones=[];}
  else if(d.dash){
   const [length,width]=({mudLunge:[112,16],shieldRush:[115,22],choirDive:[143,13],chariotCharge:[147,19],shadowLunge:[146,11]})[d.kind];
   const dx=Math.cos(e.nightAngle)*length,dy=Math.sin(e.nightAngle)*length,wall=d.fly?null:LocationGeometry.firstBlock(map,e.x,e.y,dx,dy,11),f=wall?Math.max(0,wall.t-.002):1;
@@ -90,12 +98,27 @@ function nightAimReachable(e,d){
  return OrdinaryAim.reachable(e,p,d.range,!d.fly&&d.kind!=="siegeBolt");
 }
 function nightField(q,d,e){
- if(!d.field)return;const radius=q.r||18,life=d.field==="bog"?2.7:d.field==="venom"?2.5:d.field==="ember"?2.8:2.1;
+ if(!d.field)return;
+ if(d.field==="incense"){
+  if(map!==5||e.dead||e.big||LocationGeometry.firstBlock(map,e.x,e.y,q.x-e.x,q.y-e.y,0)||dist(e,q)>d.range)return;
+  for(let i=NightHazards.length-1;i>=0;i--)if(NightHazards[i].kind==="incense")NightHazards.splice(i,1);
+  if(NightHazards.length>=24)NightHazards.shift();
+  NightHazards.push({kind:"incense",x:q.x,y:q.y,radius:CenserRules.radius,life:CenserRules.life,maxLife:CenserRules.life,damage:0,color:d.color});
+  GameEvents.emit("enemy:incense",{source:e,x:q.x,y:q.y,radius:CenserRules.radius,life:CenserRules.life});return;
+ }
+ const radius=q.r||18,life=d.field==="bog"?2.7:d.field==="venom"?2.5:d.field==="ember"?2.8:2.1;
  if(NightHazards.length>=24)NightHazards.shift();
  NightHazards.push({kind:d.field,x:q.x,y:q.y,radius,life,maxLife:life,damage:d.field==="bog"?0:e.damage*.43});
 }
 function nightHurt(e,d){
- if(d.support==="weak"){p.nightWeakUntil=Math.max(p.nightWeakUntil||0,time+2);return;}
+ if(d.support==="incense")return;
+ if(d.support==="weak"){
+  // The actual locked sign was hit. A dash/protected frame avoids this one
+  // attempt, and an existing mark never stacks or renews its remaining time.
+  if(map!==7||e.dead||p.hp<=0||p.inv>0||p.burst>0||time<(p.nightWeakUntil||0))return;
+  if(!Number.isFinite(e.nightTX)||!Number.isFinite(e.nightTY)||Math.hypot(e.nightTX-e.x,e.nightTY-e.y)>d.range||LocationGeometry.firstBlock(map,e.x,e.y,e.nightTX-e.x,e.nightTY-e.y,0))return;
+  p.nightWeakUntil=time+AbyssMarkRules.duration;GameEvents.emit("enemy:void-mark",{source:e,until:p.nightWeakUntil,damage:AbyssMarkRules.damage});return;
+ }
  takeDamage(e.damage*(d.dash?1.18:1.04)*nightEnemyDamageFactor(e),{sourceType:e.type,x:e.nightOX,y:e.nightOY,kind:"night-"+d.kind});
 }
 function nightAdvance(e,d,dt){
@@ -111,8 +134,9 @@ function nightAdvance(e,d,dt){
 }
 function nightCast(e,d){
  e.nightWarn=0;e.nightCD=d.cool;e.attackAnim=.42;e.attackKind="night-"+d.kind;
- if(d.support&&d.support!=="weak"){nightSupportCast(e,d);return;}
+ if(nightAllySupport(d)){nightSupportCast(e,d);return;}
  GameEvents.emit("enemy:attack",e);
+ if(d.support==="incense"){e.nightSupportFX=.45;e.attackAnim=.45;}
  if(d.dash){
   const q=e.nightZones[0];e.nightDashSpeed=e.speed*2.45;e.nightDash=q.len/e.nightDashSpeed;e.nightDashHit=false;
   e.nightActive=e.nightDash;e.nightDuration=e.nightDash;return;
@@ -128,7 +152,8 @@ function nightDashStep(e,d,dt){
 function nightTick(e,dt){
  const d=NightRules.defs[e.type];if(e.dead||e.big||!d||map<3)return;
  e.nightCD=Math.max(0,(e.nightCD??(1.8+(e.shootCD||1.5)))-dt);e.nightSupportFX=Math.max(0,(e.nightSupportFX||0)-dt);
- if(e.nightWarn>0&&d.support&&d.support!=="weak"){
+ if(e.nightWarn>0&&(d.support==="incense"||d.support==="weak")&&e.frozen>0){nightSupportCancel(e);e.nightZones=[];return;}
+ if(e.nightWarn>0&&nightAllySupport(d)){
   const o=e.nightSupportTarget;if(e.frozen>0||!enemies.includes(o)||!nightValidAlly(e,o,d)){nightSupportCancel(e);return;}
   e.nightTX=o.x;e.nightTY=o.y;
  }else if(!e.nightWarn&&!e.nightSupportFX)e.nightSupportTarget=null;
@@ -138,7 +163,7 @@ function moveNight(e,dt,n,vx,vy){
  e.nightKind=d.kind;
  if(e.nightDash>0){nightDashStep(e,d,dt);return;}
  if(e.nightWarn>0){
-  if((!d.support||d.support==="weak")&&OrdinaryAim.tracking(e.nightWarn)){
+  if(!nightAllySupport(d)&&OrdinaryAim.tracking(e.nightWarn)){
    if(!nightAimReachable(e,d)){e.nightWarn=0;e.attackAnim=0;e.nightZones=[];e.nightCD=OrdinaryAim.retry;return;}
    if(e.nightAimX!==p.x||e.nightAimY!==p.y||e.nightOX!==e.x||e.nightOY!==e.y)nightAim(e,d,p,(e.nightSerial||1)-1);
   }
@@ -146,12 +171,12 @@ function moveNight(e,dt,n,vx,vy){
  }
  if(e.nightActive>0){nightAdvance(e,d,dt);return;}
  if(e.nightCD<=0){
-  if(d.support&&d.support!=="weak"){let ally=nightChooseAlly(e,d);if(ally){nightStart(e,d,ally);return;}}
+  if(nightAllySupport(d)){let ally=nightChooseAlly(e,d);if(ally){nightStart(e,d,ally);return;}}
   else if(n<d.range&&n>22&&nightAimReachable(e,d)&&enemies.reduce((s,o)=>s+(!o.dead&&o.type===e.type&&(o.nightWarn>0||o.nightActive>0)?1:0),0)<2){nightStart(e,d,p);return;}
  }
  if(typeof FortressSiege!=="undefined"&&FortressSiege.hold(e))return;
- if(d.support&&d.support!=="weak"){
-  const ally=nightChooseAlly(e,d,220);
+ if(nightAllySupport(d)||d.support==="incense"){
+  const ally=nightAllySupport(d)?nightChooseAlly(e,d,220):null;
   if(ally&&dist(e,ally)>100){const dx=ally.x-e.x,dy=ally.y-e.y,len=Math.hypot(dx,dy)||1;e.x+=dx/len*e.speed*dt;e.y+=dy/len*e.speed*dt;}
   else if(n<90){e.x-=vx*e.speed*dt*.8;e.y-=vy*e.speed*dt*.8;}else if(n>150){e.x+=vx*e.speed*dt*.65;e.y+=vy*e.speed*dt*.65;}
  }else if(d.ranged){const gap=Math.min(135,d.range*.72),f=n>gap?1:n<gap-26?-.6:0;e.x+=vx*e.speed*dt*f;e.y+=vy*e.speed*dt*f;}
@@ -164,6 +189,7 @@ function updateNightHazards(dt){
  for(const q of NightHazards){
   q.life-=dt;if(q.life<=0)continue;NightHazards[write++]=q;
   if(dist(p,q)<q.radius&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){
+   if(q.kind==="incense")continue;
    if(q.kind==="bog")p.nightSlowUntil=Math.max(p.nightSlowUntil||0,time+.4);
    else if(!strongest||q.damage>strongest.damage)strongest=q;
   }

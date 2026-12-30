@@ -105,9 +105,9 @@ const NightVisuals=(()=>{
  function guardianBurst(q,e,col,f){const type=guardianTypes[e.guardianId];if(!type)return false;burst(q,type,col,f);return true;}
  function warnings(e){
   if(e.type<21||e.type>40||e.finalGuardian)return;
-  const col=colors[e.type-21][2],swept=!!NightRules.defs[e.type]?.dash;
+  const col=e.type===32?NightRules.defs[32].color:colors[e.type-21][2],swept=!!NightRules.defs[e.type]?.dash;
   if(e.nightDash>0){const q=e.nightZones?.[0];if(q){zone({...q,x:e.x,y:e.y,len:Math.hypot(e.nightTX-e.x,e.nightTY-e.y)},col,.9,true,swept);}}
-  if(e.nightWarn>0||e.nightActive>0&&!e.nightDash){for(const q of e.nightZones||[]){const active=e.nightActive>0,elapsed=e.nightElapsed||0;if(active&&elapsed>q.t+q.d)continue;const live=active&&elapsed>=q.t;zone(q,col,live?1:.75+.15*Math.sin(anim*12),live,swept&&e.nightWarn>0&&q===e.nightZones[0],!e.big&&e.nightWarn>0&&!OrdinaryAim.tracking(e.nightWarn));if(live){c.save();c.translate(X(0),Y(0));c.scale(1,.72);burst(q,e.type,col,Math.min(1,(elapsed-q.t)/(q.d||.2)));c.restore();}}}
+  if(e.nightWarn>0||e.type!==32&&e.nightActive>0&&!e.nightDash){for(const q of e.nightZones||[]){const active=e.nightActive>0,elapsed=e.nightElapsed||0;if(active&&elapsed>q.t+q.d)continue;const live=active&&elapsed>=q.t;zone(q,col,live?1:.75+.15*Math.sin(anim*12),live,swept&&e.nightWarn>0&&q===e.nightZones[0],!e.big&&e.nightWarn>0&&!OrdinaryAim.tracking(e.nightWarn));if(live&&e.type!==32){c.save();c.translate(X(0),Y(0));c.scale(1,.72);burst(q,e.type,col,Math.min(1,(elapsed-q.t)/(q.d||.2)));c.restore();}}}
   const ally=e.nightSupportTarget;if(ally&&!ally.dead&&(e.nightWarn>0||e.nightSupportFX>0)){
    c.save();c.strokeStyle=col;c.globalAlpha=e.nightSupportFX>0?.95:.65;c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(e.x),Y(e.y)-25);c.lineTo(X(ally.x),Y(ally.y)-12);c.stroke();c.setLineDash([]);c.beginPath();c.ellipse(X(ally.x),Y(ally.y),15+Math.sin(anim*7)*2,7,0,0,Math.PI*2);c.stroke();c.restore();
   }
@@ -122,6 +122,18 @@ const NightVisuals=(()=>{
    c.restore();
   }
  }
- function hazards(){if(typeof NightHazards==="undefined")return;for(const h of NightHazards){if(!Number.isFinite(h.x)||!Number.isFinite(h.y))continue;const x=X(h.x),y=Y(h.y);if(x<-100||x>W+100||y<-100||y>H+100)continue;const rr=h.radius||h.r||8,col=h.color||({bog:"#75ae69",venom:"#b8bd65",ember:"#f68a54",scarab:"#bf9e5e"})[h.kind]||colors[Math.max(0,Math.min(19,(h.sourceType||21)-21))][2];zone({shape:"disc",x:h.x,y:h.y,r:rr},col,Math.min(1,h.life/.25),true);c.save();c.globalAlpha=.7;c.fillStyle=col;for(let j=0;j<4;j++){const a=j*Math.PI/2+anim*1.4;c.fillRect(x+Math.cos(a)*rr*.63,y+Math.sin(a)*rr*.45-3,3,3);}c.restore();}}
- return Object.freeze({draw,death,warnings,hazards,statuses,sprite,guardianBurst,guardianTypes,colors,cacheSize:()=>atlas.size});
+ function drawCenserField(h,x,y,r,col){
+  const f=Math.min(1,h.life/.35);c.save();c.translate(x,y);c.scale(1,.72);c.globalAlpha=.16*f;c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();c.globalAlpha=.82*f;c.strokeStyle=col;c.lineWidth=1.5;c.stroke();c.restore();
+  c.save();c.strokeStyle=col;c.lineCap="round";c.lineWidth=2;for(let i=0;i<5;i++){const a=i*2.399+anim*.38,xx=x+Math.cos(a)*r*.58,yy=y+Math.sin(a)*r*.42;const w=Math.sin(anim*2+i)*6;c.globalAlpha=(.12+.05*(i%2))*f;c.beginPath();c.moveTo(xx,yy);c.bezierCurveTo(xx-7+w,yy-7,xx+9-w,yy-13,xx+w,yy-22-i%3*3);c.stroke();}
+  if(nightCenserFieldFactor()<1){c.globalAlpha=f;c.fillStyle="#191724";c.textAlign="center";c.font="bold 9px sans-serif";c.fillRect(x-48,y+r*.72+3,96,12);c.fillStyle="#ddd9ed";c.fillText("ИСЦЕЛЕНИЕ −55%",x,y+r*.72+12);}c.restore();
+ }
+ function hazards(){if(typeof NightHazards==="undefined")return;for(const h of NightHazards){if(!Number.isFinite(h.x)||!Number.isFinite(h.y))continue;const x=X(h.x),y=Y(h.y);if(x<-100||x>W+100||y<-100||y>H+100)continue;const rr=h.radius||h.r||8,col=h.color||({bog:"#75ae69",venom:"#b8bd65",ember:"#f68a54",scarab:"#bf9e5e"})[h.kind]||colors[Math.max(0,Math.min(19,(h.sourceType||21)-21))][2];if(h.kind==="incense"){drawCenserField(h,x,y,rr,col);continue;}zone({shape:"disc",x:h.x,y:h.y,r:rr},col,Math.min(1,h.life/.25),true);c.save();c.globalAlpha=.7;c.fillStyle=col;for(let j=0;j<4;j++){const a=j*Math.PI/2+anim*1.4;c.fillRect(x+Math.cos(a)*rr*.63,y+Math.sin(a)*rr*.45-3,3,3);}c.restore();}}
+ function playerMark(x,y){
+  if(state!=="play"||nightPlayerDamageFactor()===1)return;
+  const f=Math.min(1,Math.max(0,(p.nightWeakUntil-time)/.25));c.save();c.globalAlpha=.88*f;c.strokeStyle="#d6a0d8";c.lineWidth=1.5;c.beginPath();c.ellipse(x,y+3,14,6,0,0,Math.PI*2);c.stroke();
+  // Pointed sigil follows the marked body, not the original attack field.
+  c.beginPath();c.moveTo(x-14,y-2);c.lineTo(x-8,y+5);c.lineTo(x,y+10);c.lineTo(x+8,y+5);c.lineTo(x+14,y-2);c.stroke();
+  c.globalAlpha=f;c.fillStyle="#1a1220";c.fillRect(x-35,y+13,70,12);c.textAlign="center";c.font="bold 9px sans-serif";c.fillStyle="#ead2eb";c.fillText("УРОН −25%",x,y+22);c.restore();
+ }
+ return Object.freeze({draw,death,warnings,hazards,statuses,sprite,guardianBurst,guardianTypes,playerMark,colors,cacheSize:()=>atlas.size});
 })();

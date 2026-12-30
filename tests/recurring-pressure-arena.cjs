@@ -8,7 +8,7 @@ function qaTick(dt){time+=dt;updatePlayer(dt);updateEnemies(dt);}
 function qaBegin(dt){for(let i=0;i<200&&!qaE.warn;i++)qaTick(dt);if(!qaE.warn)throw Error('no real boss warning');}
 `);
 let arena=0,settle=0;
-for(const hz of [22,60])for(const type of [3,5]){
+for(const hz of [22,60])for(const type of [1,3,5,6]){
  const dt=1/hz;
  // Exact real arena path which before correction bent a Marshal 63 units
  // out of its 26.875-unit warned strip. New pressure may not start at all.
@@ -16,7 +16,7 @@ for(const hz of [22,60])for(const type of [3,5]){
  assert(r('GuardianArena.active()&&GuardianArena.boundBoss(qaE)'));
  assert(!r('beginRecurringPressure(qaE,recurringRetreat(qaE))'));
  r(`qaBegin(${dt})`);assert(!r('recurringPressureKind(qaE)'));
- assert.equal(r('qaE.specialKind'),({3:'charge',5:'volley',6:'sigils'})[type]);
+ assert.equal(r('qaE.specialKind'),({1:'spirits',3:'charge',5:'volley',6:'sigils'})[type]);
  assert(r('qaE.hp===stats[0]&&qaE.max===stats[1]&&qaE.speed===stats[2]&&qaE.damage===stats[3]'));
  arena++;
  // Actual arena entry interrupts a pre-existing new warning or active move,
