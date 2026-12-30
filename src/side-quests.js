@@ -2,14 +2,53 @@
 // adapter here; a future authoritative host owns decisions and reward grants.
 let sideQuest=null,sideSecret=null,sideQuestSerial=0;
 const SIDE_QUEST_REWARD=Object.freeze({gold:35,xp:16,secretGold:20,secretXP:8});
+// The village cart ritual now uses a real well and street geometry. The
+// existing quest reward is unchanged. Carrying water is exposed to actual
+// accepted damage; no invulnerability, speed changes or special combat actor.
+const VillageCart=(()=>{
+ const REACH=28, RANGE=510;
+ function layout(origin){
+  const cx=Math.floor(origin.x/800),cy=Math.floor(origin.y/800),options=[];
+  const clear=path=>path.every((a,i)=>!LocationGeometry.blocked(2,a.x,a.y,12)&&(!i||!LocationGeometry.firstBlock(2,path[i-1].x,path[i-1].y,a.x-path[i-1].x,a.y-path[i-1].y,12)));
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   const cell=LocationGeometry.cell(2,cx+dx,cy+dy),well=cell.objects.find(o=>o.kind==="villageWell"),cart=cell.objects.find(o=>o.kind==="brokenCart"),lane=cell.objects.find(o=>o.kind==="villageLane"),houses=cell.objects.filter(o=>o.kind==="plagueHouse");
+   if(!well||!cart||!lane||houses.length!==2)continue;
+   const load={x:well.x+well.w+25,y:well.y+well.h/2},pour={x:cart.x+cart.w*.5,y:cart.y+cart.h+25};
+   const street=lane.x+lane.w/2,north=Math.min(...houses.map(h=>h.y))-27,east=Math.max(...houses.map(h=>h.x+h.w))+31;
+   const short=[pour,{x:street,y:pour.y},{x:street,y:north},{x:load.x,y:north},load];
+   const long=[pour,{x:east,y:pour.y},{x:east,y:north},{x:load.x,y:north},load];
+   if(!clear(short)||!clear(long)||[...short,...long].some(a=>dist(a,pour)>RANGE-8)||dist(load,pour)<230)continue;
+   options.push({x:pour.x,y:pour.y,load,pour,well,cart,short,long,water:0,cleansed:false,distance:dist(pour,origin)});
+  }
+  return options.sort((a,b)=>a.distance-b.distance)[0]||null;
+ }
+ function active(q=sideQuest){return map===2&&q?.phase==="active"&&!!q.cart&&!q.cart.cleansed&&state==="play"&&!sideQuestBusy()&&p.hp>0&&time<=q.deadline&&dist(p,q)<=RANGE;}
+ const target=q=>q.cart.water>0?q.cart.pour:q.cart.load;
+ function near(q=sideQuest){return active(q)&&dist(p,target(q))<=REACH&&!LocationGeometry.firstBlock(2,p.x,p.y,target(q).x-p.x,target(q).y-p.y,0);}
+ function prompt(){return near()?sideQuest.cart.water>0?"ОБМЫТЬ ПОВОЗКУ · E":"НАБРАТЬ ВОДУ · E":"";}
+ function interact(){
+  if(!near())return false;const q=sideQuest,s=q.cart;
+  if(s.water>0){s.cleansed=true;s.water=0;particle(s.pour.x,s.pour.y,"#a8c9bc",14);toast("ПОВОЗКА ОЧИЩЕНА · УПОКОЙ СТРАЖУ");GameEvents.emit("village:cart-cleansed",{id:q.id});}
+  else{s.water=2;particle(s.load.x,s.load.y,"#a8c9bc",10);toast("ВЕДРО ПОЛНО · ВЕРНИСЬ К ПОВОЗКЕ. ДВА УДАРА ПРОЛЬЮТ ВОДУ");GameEvents.emit("village:water-filled",{id:q.id});}
+  $("sideQuestInteract").classList.add("hidden");return true;
+ }
+ GameEvents.on("player:hurt",e=>{if(!active()||!sideQuest.cart.water||!(e.appliedDamage>0))return;const q=sideQuest;splash(q);});
+ function splash(q){q.cart.water--;particle(p.x,p.y,"#94b5af",8);toast(q.cart.water?"ВОДА ПРОЛИЛАСЬ · ПОЛОВИНА ВЕДРА":"ВЕДРО ПУСТО · ВЕРНИСЬ К КОЛОДЦУ");GameEvents.emit("village:water-spilled",{id:q.id,remaining:q.cart.water});}
+ function markers(q){if(q.cart.cleansed)return [{...q.cart.pour,color:q.def.color,symbol:"⚑",name:"Долг могильщика",track:true}];const t=target(q);return [{...t,color:"#b1cebf",symbol:"◇",name:q.cart.water?"Очистить повозку":"Набрать воду",track:true}];}
+ function status(q){const s=q.cart;return s.cleansed?"ВОДА · ✓":s.water?"НЕСИ ВОДУ · "+s.water+"/2":"НАБЕРИ ВОДУ У КОЛОДЦА";}
+ function draw(q){if(q.phase!=="active")return;const s=q.cart,t=target(q),x=X(t.x),y=Y(t.y);if(!s.cleansed&&x>-60&&x<W+60&&y>-60&&y<H+60){c.save();c.strokeStyle="#b1cebf";c.globalAlpha=.78;c.lineWidth=2;c.beginPath();c.ellipse(x,y,18,8,0,0,Math.PI*2);c.stroke();c.fillStyle="#cfddd0";c.font="bold 11px sans-serif";c.textAlign="center";c.fillText(s.water?"ОБМЫТЬ · E":"КОЛОДЕЦ · E",x,y-18);c.restore();}}
+ function drawCarry(q){if(q?.phase!=="active"||!q.cart?.water)return;const x=X(p.x)+13,y=Y(p.y)-13;c.save();c.translate(x,y);c.fillStyle="#453c32";c.beginPath();c.moveTo(-5,-4);c.lineTo(5,-4);c.lineTo(3,5);c.lineTo(-3,5);c.closePath();c.fill();c.strokeStyle="#b29a71";c.lineWidth=1.3;c.stroke();c.strokeStyle="#759e98";c.beginPath();c.ellipse(0,-3,4,safeWater(q),0,0,Math.PI*2);c.stroke();c.strokeStyle="#caaf88";c.beginPath();c.arc(0,-4,4,Math.PI,0);c.stroke();c.restore();}
+ const safeWater=q=>q.cart.water===2?2:1;
+ return Object.freeze({layout,prompt,interact,markers,status,draw,drawCarry,RANGE});
+})();
 function sideQuestParticipants(){return [{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
 function sideQuestActive(){return sideQuest?.phase==="active";}
 function sideQuestReset(){
  const def=SideQuestRules.defs[map];sideQuest=sideSecret=null;
  $("sideQuestInteract").classList.add("hidden");
  if(!def||p.challenge||chosenChallenge)return;
- const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,necropolis=map===6&&!window.CampaignCoop?.active&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.layout(ps.quest):null,q=fortress?{x:fortress.x,y:fortress.y}:necropolis?{x:necropolis.x,y:necropolis.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
- sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};if(fortress)sideQuest.fortress=fortress;if(necropolis)sideQuest.necropolis=necropolis;
+ const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,necropolis=map===6&&!window.CampaignCoop?.active&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.layout(ps.quest):null,cart=map===2&&!window.CampaignCoop?.active?VillageCart.layout(ps.quest):null,q=cart?{x:cart.x,y:cart.y}:fortress?{x:fortress.x,y:fortress.y}:necropolis?{x:necropolis.x,y:necropolis.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
+ sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};if(fortress)sideQuest.fortress=fortress;if(necropolis)sideQuest.necropolis=necropolis;if(cart)sideQuest.cart=cart;
  sideSecret={id:++sideQuestSerial,...s,def,phase:"waiting",discovered:false,rewarded:false};
 }
 function sideQuestBusy(){return morbiusFight||encounterActive()||randomEncounter?.phase==="offer"||guardianRun?.spawned||p.challenge||portalMode||time>=1730;}
@@ -22,6 +61,7 @@ function sideQuestNearby(){
 function sideQuestInteraction(){
  if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return GuardianEcho.interact();
  if(Expedition.active())return Expedition.offer();
+ if(map===2&&VillageCart.prompt())return VillageCart.interact();
  if(map===0&&typeof ForestWatch!=="undefined"&&ForestWatch.prompt())return ForestWatch.interact();
  if(map===7&&typeof AbyssSeal!=="undefined"&&AbyssSeal.prompt())return AbyssSeal.interact();
  if(map===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.prompt())return NecropolisEpitaphs.interact();
@@ -31,7 +71,7 @@ function sideQuestInteraction(){
  if(!q)return false;
  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
  const secret=q===sideSecret,d=q.def;
- panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:q.necropolis?"Пройди в царский склеп. Прочитай три надписи у саркофагов и обелиска (E), одолей хранителя, колесницу и жреца. Можно сражаться до чтения или читать во время боя. Если встретишь Царя, вспомненное имя позволит запечатать один саркофаг его Свиты.":d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
+ panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:q.cart?"Набери воду в деревенском колодце (E), принеси её к повозке и обмой (E). Переулок короче, обход вокруг дома безопаснее. Два полученных удара прольют воду; можно наполнить ведро снова. Одолей могильщика и двух заражённых. Очищение и победа нужны для прежней награды.":q.necropolis?"Пройди в царский склеп. Прочитай три надписи у саркофагов и обелиска (E), одолей хранителя, колесницу и жреца. Можно сражаться до чтения или читать во время боя. Если встретишь Царя, вспомненное имя позволит запечатать один саркофаг его Свиты.":d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
  return true;
 }
 function sideQuestGrant(q){
@@ -76,24 +116,24 @@ function sideQuestFinish(success){
 }
 function sideQuestUpdate(dt){
  if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()){const btn=$("sideQuestInteract"),prompt=GuardianEcho.prompt();btn.classList.toggle("hidden",!prompt);if(prompt)btn.textContent=prompt;return;}
- const btn=$("sideQuestInteract"),routePrompt=map===0&&typeof ForestWatch!=="undefined"?ForestWatch.prompt():map===7&&typeof AbyssSeal!=="undefined"?AbyssSeal.prompt():map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
+ const btn=$("sideQuestInteract"),routePrompt=map===2&&VillageCart.prompt()?VillageCart.prompt():map===0&&typeof ForestWatch!=="undefined"?ForestWatch.prompt():map===7&&typeof AbyssSeal!=="undefined"?AbyssSeal.prompt():map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.prompt():"",near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
  if(routePrompt)btn.textContent=routePrompt;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
  }
  const q=sideQuest;if(q?.phase!=="active")return;
- if(sideQuestBusy()||time>q.deadline||dist(p,q)>(q.fortress?440:330)||p.hp<=0){sideQuestFinish(false);return;}
+ if(sideQuestBusy()||time>q.deadline||dist(p,q)>(q.cart?VillageCart.RANGE:q.fortress?440:330)||p.hp<=0){sideQuestFinish(false);return;}
  if(!q.spawned){sideQuestSpawn(q);return;}
  if(q.def.mode==="collect"&&!q.necropolis)for(const a of q.points)if(!a.done){a.hold=dist(p,a)<22?a.hold+dt:0;if(a.hold>=1.2){a.done=true;particle(a.x,a.y,q.def.color,8);}}
- if(q.def.mode==="hold"&&dist(p,q)<55)q.hold+=dt;
+ if(q.def.mode==="hold"&&!q.cart&&dist(p,q)<55)q.hold+=dt;
  if(q.fortress)FortressSiege.update(q,dt);
- if(q.boss?.questKilled&&q.targets.every(e=>e.questKilled)&&(q.def.mode!=="collect"||q.points.every(a=>a.done))&&(q.def.mode!=="hold"||q.hold>=12)&&(!q.fortress||q.fortress.cap))sideQuestFinish(true);
+ if(q.boss?.questKilled&&q.targets.every(e=>e.questKilled)&&(q.def.mode!=="collect"||q.points.every(a=>a.done))&&(q.def.mode!=="hold"||(q.cart?q.cart.cleansed:q.hold>=12))&&(!q.fortress||q.fortress.cap))sideQuestFinish(true);
 }
 function sideQuestCancel(){if(sideQuestActive())sideQuestFinish(false);$("sideQuestInteract").classList.add("hidden");}
 function sideQuestMarkers(){
- const points=[];if(sideQuest?.necropolis&&sideQuest.phase==="active")points.push(...NecropolisEpitaphs.markers(sideQuest));if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!((q?.fortress||q?.necropolis)&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
+ const points=[];if(sideQuest?.cart&&sideQuest.phase==="active")points.push(...VillageCart.markers(sideQuest));if(sideQuest?.necropolis&&sideQuest.phase==="active")points.push(...NecropolisEpitaphs.markers(sideQuest));if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!((q?.fortress||q?.necropolis||q?.cart)&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
 }
-function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.fortress?" · "+FortressSiege.status(q):q.necropolis?" · "+NecropolisEpitaphs.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
+function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.cart?" · "+VillageCart.status(q):q.fortress?" · "+FortressSiege.status(q):q.necropolis?" · "+NecropolisEpitaphs.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
 BossTypes.register("sideQuest",(e,dt,n)=>{
  if(e.dead||e.frozen>0)return;
  const q=sideQuest;if(q?.phase!=="active"||q.id!==e.questId)return;

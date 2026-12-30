@@ -17,6 +17,8 @@ function drawSideQuestSites(){
    r(-3,-43,6,43,"#574437");r(-17,-44,34,4,"#9f825b");r(-14,-40,28,23,map===0?"#3a5544":"#783d3f");r(-12,-38,24,2,col);r(-2,-36,4,16,col);r(-7,-31,14,3,col);
   }else if(map===1||map===3){
    r(-10,-19,20,20,"#3d3a33");r(-8,-16,16,12,"#5d6554");r(-6,-14,12,8,col);r(-3,-17,6,13,"#37352f");r(-11,-22,22,4,"#7f785f");r(-4,-27,8,7,"#625d51");
+  }else if(q.cart){
+   r(-9,-25,18,22,"#57493b");r(-10,-25,20,3,"#a68a62");r(-6,-18,12,8,col);
   }else if(map===2){
    r(-18,-23,36,21,"#543e36");r(-16,-24,32,4,"#896952");for(let j=0;j<4;j++)r(-15,-20+j*4,30,1,"#34262d");for(const a of [-13,13]){r(a-6,-12,12,12,"#29262c");r(a-3,-9,6,6,col);}
   }else if(map===5){
@@ -29,9 +31,10 @@ function drawSideQuestSites(){
  }
  draw(q,false);draw(s,true);if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
  if(q?.necropolis)NecropolisEpitaphs.draw(q);
+ if(q?.cart)VillageCart.draw(q);
  if(q?.phase==="active"){
   const col=q.def.color;
-  if(q.def.mode==="hold"){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
+  if(q.def.mode==="hold"&&!q.cart){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
   for(const a of q.necropolis?[]:q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;rect(x-8,y-7,16,8,"#514a44");rect(x-5,y-14,10,8,a.done?col:"#777169");c.save();c.strokeStyle=col;c.globalAlpha=.75;c.beginPath();c.ellipse(x,y,22,22*.72,0,0,Math.PI*2);c.stroke();c.beginPath();c.lineWidth=3;c.ellipse(x,y,22,22*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,a.done?1:a.hold/1.2)*Math.PI*2);c.stroke();c.restore();}
  }
 }
