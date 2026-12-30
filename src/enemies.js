@@ -155,7 +155,10 @@ function rebuildMeleeGrid(){
  }
 }
 function moveFlankingMelee(e,dt,n,vx,vy){
- if(n<=10)return;
+ // The first-map Fallen Knight is an armoured body. When it is embedded
+ // in at least two other bodies, release only the overlapping stack.
+ const closeKnight=map===0&&e.type===3&&!e.big&&n<36;
+ if(n<=10&&!closeKnight)return;
  if(e.flankLane===undefined)e.flankLane=(mobFlankSerial++)%8;
  const lane=e.flankLane,heading=Math.atan2(p.dy||0,p.dx||1);
  const a=level===0?heading+lane*Math.PI/4:(e.flankWorldAngle??(lane*Math.PI/4));
@@ -166,7 +169,7 @@ function moveFlankingMelee(e,dt,n,vx,vy){
  const lead=level>0&&moving?Math.min(level===2?55:34,p.speed*.44)*clamp((n-35)/100,0,1):0;
  let dx=p.x+Math.cos(a)*radius+(p.dx||0)*lead-e.x,dy=p.y+Math.sin(a)*radius+(p.dy||0)*lead-e.y,len=Math.hypot(dx,dy)||1;
  dx/=len;dy/=len;
- let sx=0,sy=0;
+ let sx=0,sy=0,overlapBodies=0;
  const gx=Math.floor(e.x/MELEE_CELL),gy=Math.floor(e.y/MELEE_CELL);
  for(let iy=-1;iy<=1;iy++)for(let ix=-1;ix<=1;ix++){
   const cell=meleeGrid.get(gridKey(gx+ix,gy+iy));if(!cell)continue;
@@ -175,12 +178,23 @@ function moveFlankingMelee(e,dt,n,vx,vy){
    let ox=e.x-other.x,oy=e.y-other.y,d=Math.hypot(ox,oy);
    const gap=other.big?35:22;
    if(d>=gap)continue;
+   if(closeKnight&&d<10)overlapBodies++;
    if(d<.01){ox=Math.cos(a);oy=Math.sin(a);d=1;}
    const force=(1-d/gap)*(other.big?.85:.46);sx+=ox/d*force;sy+=oy/d*force;
   }
  }
  const rep=Math.hypot(sx,sy);
  if(rep>.65){sx*=.65/rep;sy*=.65/rep;}
+ if(closeKnight&&overlapBodies>=2){
+  // Reposition a packed body along separation, keeping its ordinary
+  // contact reach and speed cap. Never drag it further into the player.
+  let rx=sx,ry=sy;
+  if(-rx*vx-ry*vy<.20){rx-=vx*.75;ry-=vy*.75;}
+  if(Math.hypot(rx,ry)<.001){rx=Math.cos(a);ry=Math.sin(a);}
+  const step=.65*e.speed*dt,scale=step/Math.hypot(rx,ry);
+  e.x+=rx*scale;e.y+=ry*scale;return;
+ }
+ if(n<=10)return;
  const fade=clamp((n-14)/30,.15,1);
  dx+=sx*fade;dy+=sy*fade;
  len=Math.hypot(dx,dy)||1;

@@ -55,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.87</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.88</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -181,7 +181,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.87</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.88</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
@@ -736,7 +736,7 @@ function rankCard(o,i){
  const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",n=p[id]||0,
  limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:0,
  evo=w&&weaponSynergies[id],pass=evo&&runPassiveDefinitions.find(x=>x.id===evo.passive),
- recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):"",
+ recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):RunWeaponPath.linkHint(o),
  title=e?evolutionPresentationName(id):weaponPresentationName(id,o[0]),origin=e?weaponPresentationName(id,({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name)):"";
  return `<button class="full upgrade-option ${k} ${e?"upgrade-evolved":""}" style="--delay:${i*45}ms" onclick="selectSkill(${i})">
  ${MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
