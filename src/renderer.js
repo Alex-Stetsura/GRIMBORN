@@ -86,6 +86,23 @@ function bossSpecialShape(e,alpha,impact=false){
   }
   c.restore();return;
  }
+ if(kind==="guardianVillageRift"&&e.villageRift){
+  const r=e.villageRift,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const q of zones){
+   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
+   if(impact&&!active&&elapsed>q.t+q.d)continue;
+   c.save();c.translate(q.x,q.y);c.rotate(q.a);
+   c.beginPath();c.rect(0,-q.w,q.len,q.w*2);
+   bossZoneSurface("#d16b68",alpha,progress,impact,active,.93,r.locked);
+   c.clip();c.lineWidth=active?5:3;c.globalAlpha=active?.98:.75;c.strokeStyle="#29151a";c.beginPath();c.moveTo(0,0);
+   const count=Math.max(2,Math.ceil(q.len/17));
+   for(let j=1;j<=count;j++)c.lineTo(q.len*j/count,j===count?0:Math.sin(j*2.7+q.riftBeat)*q.w*.53);
+   c.stroke();c.lineWidth=active?2:1;c.strokeStyle=active?"#ffc3a0":"#d98979";c.stroke();c.restore();
+  }
+  if(!impact&&r.locked&&r.safe){const a=r.safe;c.strokeStyle="#e1dfb2";c.lineWidth=2;c.globalAlpha=.84;c.beginPath();c.arc(a.x,a.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(a.x-4,a.y);c.lineTo(a.x,a.y+4);c.lineTo(a.x+6,a.y-5);c.stroke();}
+  c.restore();return;
+ }
  if(kind==="guardianNecropolisRitual"&&e.royalTombs){
   const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
   for(const tomb of e.royalTombs){
