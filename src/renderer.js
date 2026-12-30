@@ -53,10 +53,18 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="gargoyleIntercept"?"ПИКЕ":e.specialKind==="acidColossusTrack"?"КИСЛОТА":e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="gargoyleIntercept"?"ПИКЕ":e.specialKind==="acidColossusTrack"?"КИСЛОТА":e.specialKind==="emberFront"?"ПЕПЕЛ":e.specialKind==="boneMuster"?"СТРАЖА":(e.specialKind==="pursuitCharge"||e.specialKind==="cryptChariotIntercept")?"ТАРАН":e.specialKind==="abyssKnightIntercept"?"ШАГ":e.specialKind==="abyssEyeIntercept"?"ЛУЧ":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(e.latePursuit){
+  const q=e.latePursuit,progress=1-clamp(e.warn/(e.warnMax||1),0,1);c.save();c.translate(X(0),Y(0));c.scale(1,.72);
+  function path(z,active,guide=false){c.save();c.translate(z.x,z.y);c.rotate(z.a);c.beginPath();c.moveTo(0,z.w);c.lineTo(z.len,z.w);c.arc(z.len,0,z.w,Math.PI/2,-Math.PI/2,true);c.lineTo(0,-z.w);c.arc(0,0,z.w,-Math.PI/2,Math.PI/2,true);c.closePath();if(guide){c.strokeStyle=col;c.lineWidth=1;c.globalAlpha=.35;c.setLineDash([5,6]);c.stroke();c.setLineDash([]);}else bossZoneSurface(col,alpha,progress,impact,active,1,q.locked);c.restore();}
+  if(!impact||kind==="abyssEyeIntercept"){for(const z of zones)path(z,impact&&e.specialElapsed>=z.t);}
+  else{for(const z of zones)if(e.specialElapsed<=z.t+z.d)path(z,false,true);const width=zones[0]?.w||18;for(const {a,b} of q.lastSegments||[]){path({x:a.x,y:a.y,a:Math.atan2(b.y-a.y,b.x-a.x),len:dist(a,b),w:width},true);}}
+  c.restore();return;
+ }
+
  if(kind==="gargoyleIntercept"&&e.gargoyleIntercept){
   const q=e.gargoyleIntercept,zone=zones[0],x=X(q.tx),y=Y(q.ty),active=impact&&e.specialElapsed>=zone.t;
   c.save();
