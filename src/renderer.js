@@ -53,7 +53,7 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
@@ -116,6 +116,10 @@ function bossSpecialShape(e,alpha,impact=false){
   }
   if(!impact&&s.locked&&s.safe){const q=s.safe;c.globalAlpha=.9;c.strokeStyle="#f4d197";c.lineWidth=1.5;c.beginPath();c.arc(q.x,q.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(q.x-4,q.y);c.lineTo(q.x-1,q.y+4);c.lineTo(q.x+5,q.y-4);c.stroke();}
   c.restore();return;
+ }
+ if(kind==="boneMuster"){
+  for(const q of zones){if(impact&&q.fired)continue;const x=X(q.x),y=Y(q.y);c.save();c.globalAlpha=.7+.2*alpha;c.strokeStyle="#f1dcb0";c.fillStyle="#a690603b";c.lineWidth=2;c.setLineDash(e.warn>RecurringPressure.lock?[3,5]:[]);c.beginPath();c.ellipse(x,y,q.r,q.r*.72,0,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f1dcb0";c.fillText("СТРАЖА",x,y-15);c.restore();}
+  return;
  }
  if(kind==="guardianNecropolisRitual"&&e.royalTombs){
   const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
@@ -1347,6 +1351,8 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 // Preserve the genuine spectral ghost states, but do not erase solid enemy
 // models and their contact shadows on every accepted damage event.
 c.globalAlpha=ghostPhased(e)?.13:e.type===1?(e.hit>0?.35:.58):1;
+if(e.boneGuard&&time<e.boneRiseUntil){const f=clamp(1-(e.boneRiseUntil-time)/BoneMuster.rise,0,1);c.save();c.lineWidth=2;c.strokeStyle="#f1dcb0";c.globalAlpha=1-f*.6;c.beginPath();c.ellipse(x,y,15+f*6,11+f*4,0,0,Math.PI*2);c.stroke();c.restore();c.globalAlpha=.45+.55*f;}
+
 
 if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
 else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
