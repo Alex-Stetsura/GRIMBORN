@@ -134,8 +134,9 @@ function bossSpecialShape(e,alpha,impact=false){
   }
  }
  const forestSiege=kind==="guardianForestSiege"?e.forestSiege:null;
- if(forestSiege&&!impact&&forestSiege.locked){
-  const q=forestSiege,at=q.safe;
+ const swampPressure=kind==="guardianSwampPressure"?e.swampPressure:null;
+ if((forestSiege?.locked||swampPressure?.locked)&&!impact){
+  const q=forestSiege||swampPressure,at=q.safe;
   if(at&&Math.hypot(at.x-p.x,at.y-p.y)>8){
    // A real reachable clear point in the final geometry, not an added HUD.
    c.save();c.strokeStyle="#d8e6ab";c.fillStyle="#d8e6ab";c.globalAlpha=.78;c.lineWidth=1.7;
@@ -157,7 +158,7 @@ function bossSpecialShape(e,alpha,impact=false){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
-  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!forestSiege?.locked||!!resonance?.far&&resonance.locked);
+  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!(forestSiege?.locked||swampPressure?.locked||resonance?.far&&resonance.locked));
   if(kind==="guardianFortressGates"){
    // Overhead fire: numbered beats would clutter a phone. Nested rings and
    // short downward streaks show the fixed landing points and arrival order.
