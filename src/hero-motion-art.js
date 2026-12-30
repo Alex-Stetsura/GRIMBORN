@@ -82,9 +82,11 @@ window.HeroMotion=(()=>{
   if(id===1&&has(id))return (dashing?[{x:-1,y:-20},{x:12,y:-19},{x:9,y:-19},{x:-12,y:-19}]:[{x:-1,y:-16},{x:11,y:-16},{x:11,y:-18},{x:-13,y:-16}])[dir&3];
   if(id===2&&has(id))return (dashing?[{x:3,y:-19},{x:16,y:-19},{x:0,y:-24},{x:-16,y:-19}]:[{x:1,y:-20},{x:11,y:-20},{x:-2,y:-22},{x:-10,y:-20}])[dir&3];
   if(id!==7)return null;
-  // Screen-space hand offsets measured on the accepted cast rasters at
+  // Screen-space hand offsets measured on the compact release/recovery rasters at
   // the existing 36px world display size. No effect on logical origin.
-  return (dashing?[{x:10,y:-18},{x:14,y:-18},{x:11,y:-21},{x:-14,y:-18}]:[{x:-10,y:-18},{x:10,y:-19},{x:-11,y:-20},{x:-11,y:-19}])[dir&3];
+  return (dashing?[{x:10,y:-18},{x:14,y:-18},{x:11,y:-21},{x:-14,y:-18}]:
+   progress>=.5?[{x:-5,y:-15.5},{x:7.5,y:-16},{x:-11,y:-20},{x:-9,y:-19.5}]:
+   [{x:-10.5,y:-21},{x:10,y:-19.5},{x:-10.5,y:-22},{x:-10.5,y:-21}])[dir&3];
  }
  function deathPose(player,id,dir){
   if(!has(id))return null;

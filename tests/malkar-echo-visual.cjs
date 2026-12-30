@@ -16,11 +16,11 @@ function install(app){
 }
 for(const app of [old,a])install(app);
 function same(){assert.equal(a.run('snapshot()'),old.run('snapshot()'),'all authoritative player/copy/target/cast state identical');}
-const headings=[[0,1],[1,0],[0,-1],[-1,0]],hand=[[-10,-18],[10,-19],[-11,-20],[-11,-19]];
+const headings=[[0,1],[1,0],[0,-1],[-1,0]],hand=[[-10.5,-21],[10,-19.5],[-10.5,-22],[-10.5,-21]];
 const summary=[];
 for(let dir=0;dir<4;dir++){
  const [dx,dy]=headings[dir];for(const app of [old,a]){app.resetSeed();app.run(`fresh(${dx},${dy})`);}
- same();const oldIdle=old.measure().find(v=>v.kind==='body'),idle=a.measure().find(v=>v.kind==='body');assert.equal(oldIdle.alpha>=.67&&oldIdle.alpha<=.69,true);assert.equal(idle.alpha,1);assert(idle.opaque>idle.nonzero*.65);
+ same();const oldIdle=old.measure().find(v=>v.kind==='body'),idle=a.measure().find(v=>v.kind==='body');if(process.argv.includes("--solid-baseline"))assert.equal(oldIdle.alpha,1);else assert.equal(oldIdle.alpha>=.67&&oldIdle.alpha<=.69,true);assert.equal(idle.alpha,1);assert(idle.opaque>idle.nonzero*.65);
  // The actual copy is initially idle and remains at its accepted fixed dash anchor.
  const anchor=JSON.parse(a.run('JSON.stringify(p.echo)'));for(const app of [old,a])app.run(`addEnemy(${dx*55},${dy*55},"echo");tick(.016)`);
  same();const cast=a.measure(),body=cast.find(v=>v.kind==='body');old.measure();same();assert.equal(body.alpha,1);assert.notEqual(body.hash,idle.hash);assert(a.run('taken.filter(x=>x.label==="echo").length')>=2,'primary and actual echo bind both damage');

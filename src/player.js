@@ -215,7 +215,7 @@ const Malkar=(()=>{
   g.putImageData(im,0,0);opaqueEchoSprites.set(sprite,cv);return cv;
  }
  const facing=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);
- const hand=(dir)=>window.HeroMotion?.castHand?.(7,dir,.5,false)||[{x:-10,y:-18},{x:10,y:-19},{x:-11,y:-20},{x:-11,y:-19}][dir&3];
+ const hand=(dir,progress)=>window.HeroMotion?.castHand?.(7,dir,progress,false)||[{x:-10,y:-18},{x:10,y:-19},{x:-11,y:-20},{x:-11,y:-19}][dir&3];
  function fx(a,b,color,r=0,life=.35){
   const list=p.sealFx??=[]; if(list.length>=60)list.shift();
   list.push({x:a.x,y:a.y,tx:b.x,ty:b.y,color,r,time,life});
@@ -308,7 +308,7 @@ const Malkar=(()=>{
     for(let i=0;i<=6;i++){const angle=i*Math.PI/3+t*1.3;c.lineTo(x+r*Math.cos(angle),y+r*.72*Math.sin(angle));}
     c.stroke();weaponEllipse(x,y,r*.8,r*.57,ice,1);
    }else if(a.r)weaponEllipse(X(a.x),Y(a.y),a.r*(.35+.65*t),a.r*(.35+.65*t)*.72,a.color,2);
-   else {const b={x:a.tx,y:a.ty},dir=echoThreads.get(a),origin=dir===undefined?null:hand(dir);line(a,b,a.color,4*(1-t),origin);line(a,b,"#fff9d9",1,origin);
+   else {const b={x:a.tx,y:a.ty},dir=echoThreads.get(a),origin=dir===undefined?null:hand(dir,t);line(a,b,a.color,4*(1-t),origin);line(a,b,"#fff9d9",1,origin);
     if(origin&&t<.62){c.save();c.fillStyle="#ffdc8c";c.globalAlpha*=1-t/.62;c.beginPath();c.arc(X(a.x)+origin.x,Y(a.y)+origin.y,1.8-1.1*t,0,Math.PI*2);c.fill();c.restore();}
    }
    return true;
