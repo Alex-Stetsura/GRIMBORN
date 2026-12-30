@@ -4,7 +4,7 @@ const SwampPatriarch=(()=>{
  const BODY=24,MAX_TRAVEL=166,TRAVEL=.72,DURATION=1.02;
  const is=e=>!!(e?.finalGuardian&&e.guardianId==="swamp"&&e.guardianMap===3);
  const active=e=>is(e)&&e.specialKind==="guardianSwampDive"&&e.specialActive>0&&!!e.swampDive;
- const locked=e=>active(e); // no ordinary chase/impact while wind-up or recovery
+ const locked=e=>active(e)||(is(e)&&e.specialKind==="guardianSwampPressure"&&e.specialActive>0&&!!e.swampPressure); // no ordinary chase/impact while wind-up or recovery
  const submerged=e=>active(e)&&e.specialElapsed<TRAVEL;
  function plan(e,target,arena=GuardianArena.snapshot()){
   if(!is(e)||!arena.active||arena.map!==3||LocationGeometry.blocked(3,e.x,e.y,BODY))return null;
@@ -27,6 +27,66 @@ const SwampPatriarch=(()=>{
   const dive=plan(e,target);if(!dive)return false;
   e.swampDive=dive;e.specialKind="guardianSwampDive";e.specialName="ПОГРУЖЕНИЕ · ВСПЛЫТИЕ";
   e.specialAngle=Math.atan2(dive.dy,dive.dx);e.specialZones=[{shape:"disc",x:dive.x,y:dive.y,r:27+e.phase*2,t:TRAVEL,d:DURATION-TRAVEL}];
+  return true;
+ }
+ // A distant retreat calls up mud underfoot and then along its route.
+ // The final terrain-checked way out must be available to a walking hero.
+ function pressureEligible(e,n=dist(e,p)){return is(e)&&map===3&&GuardianArena.active()&&e.phase>=2&&n>=205&&n<=520;}
+ const pressureWarning=phase=>phase===2?1.66:1.75,pressureLock=phase=>phase===2?1.12:1.16;
+ function dry(ar,x,y,r){return Math.hypot(x-ar.x,y-ar.y)<=ar.radius-r-1&&!LocationGeometry.blocked(3,x,y,r);}
+ function findPressureSafe(zones,target,ar,seconds,heading){
+  const budget=target.speed*.76*CursedVows.movement()*Math.max(0,seconds-.1)-3;
+  const clear=(q,x,y)=>![ [0,0],[6,0],[-6,0],[0,6],[0,-6] ].some(([dx,dy])=>insideBossZone(q,x+dx,y+dy));
+  if(budget<20)return null;
+  const nearby=enemies.filter(o=>!o.dead&&o!==target&&dist(o,target)<110);
+  let best=null,score=-Infinity;
+  for(const d of [Math.min(38,budget),Math.min(46,budget),budget])for(let i=0;i<24;i++){
+   const a=heading+Math.PI/2+i*Math.PI/12,dx=Math.cos(a)*d,dy=Math.sin(a)*d,x=target.x+dx,y=target.y+dy;
+   if(!dry(ar,x,y,12)||LocationGeometry.firstBlock(3,target.x,target.y,dx,dy,12)||!zones.every(q=>clear(q,x,y)))continue;
+   if(nearby.some(o=>(o.specialActive>0||o.warn>0)&&o.specialZones?.some(q=>!clear(q,x,y))))continue;
+   const gap=Math.min(110,...nearby.map(o=>Math.hypot(x-o.x,y-o.y)-(o.big?28:13)));
+   if(gap<8)continue;
+   const value=gap*.7+Math.abs(Math.sin(a-heading))*12-d*.10;
+   if(value>score){best={x,y};score=value;}
+  }
+  return best;
+ }
+ function pressurePlan(e,target,serial,heading,ar=GuardianArena.snapshot()){
+  if(!is(e)||!ar.active||ar.map!==3||!dry(ar,target.x,target.y,12))return null;
+  const phase=e.phase,warning=pressureWarning(phase),lockAt=pressureLock(phase);
+  const t=phase===2?.52:.64,w=phase===2?18:22,nominal=phase===2?82:104,r=phase===2?26:30;
+  // A forward row intersects a continuous retreat, not every direction.
+  const forward=Math.max(26,target.speed*CursedVows.movement()*nightSlowFactor()*(lockAt+t*.55)-18);
+  for(const off of [0,.28,-.28,.55,-.55,.9,-.9,1.35,-1.35,Math.PI/2,-Math.PI/2]){
+   const a=heading+off,co=Math.cos(a),si=Math.sin(a),x=target.x+co*forward,y=target.y+si*forward;
+   if(!dry(ar,x,y,w))continue;
+   let len=nominal;
+   while(len>=35&&(!dry(ar,x+co*len,y+si*len,w)||LocationGeometry.firstBlock(3,x,y,co*len,si*len,w)))len-=10;
+   if(len<35)continue;
+   const zones=[{shape:"disc",x:target.x,y:target.y,r,t:.08,d:.25,mudBeat:0},{shape:"strip",x,y,a,len,w,t,d:.30,mudBeat:1}];
+   const safe=findPressureSafe(zones,target,ar,lockAt,heading);
+   if(safe)return {zones,safe,heading,targetX:target.x,targetY:target.y,serial,warning,lockAt,locked:false};
+  }
+  return null;
+ }
+ function applyPressure(e,q){e.swampPressure=q;e.specialZones=q.zones;e.specialAngle=q.heading;e.specialDuration=Math.max(...q.zones.map(z=>z.t+z.d));}
+ function beginPressure(e,target,serial){
+  const heading=Math.hypot(target.dx||0,target.dy||0)>.05?Math.atan2(target.dy,target.dx):Math.atan2(target.y-e.y,target.x-e.x),q=pressurePlan(e,target,serial,heading);
+  if(!q)return false;
+  applyPressure(e,q);e.specialKind="guardianSwampPressure";e.specialName="ГОЛОД ТРЯСИНЫ · НАВЕДЕНИЕ";return true;
+ }
+ function updatePressure(e,nextWarn){
+  const q=e.swampPressure;if(!q||q.locked)return true;
+  const dx=p.x-q.targetX,dy=p.y-q.targetY,moved=Math.hypot(dx,dy)>.05;
+  const next=moved?pressurePlan(e,p,q.serial,Math.atan2(dy,dx)):q;
+  if(next&&next!==q)applyPressure(e,next);
+  // Revalidate against live terrain/crowd at commit, even if stationary.
+  const a=e.swampPressure;
+  if(!next||nextWarn<=a.lockAt){
+   const safe=findPressureSafe(a.zones,p,GuardianArena.snapshot(),Math.min(a.lockAt,nextWarn),a.heading);
+   if(!safe){e.swampPressure=null;e.specialZones=[];e.warn=e.specialActive=e.attackAnim=0;e.attack=.75;return false;}
+   a.safe=safe;a.locked=true;e.specialName="ГОЛОД ТРЯСИНЫ · ПРОХОД";
+  }
   return true;
  }
  // One optional earned ferryman-chain lure. Revalidate the actual plan
@@ -72,5 +132,5 @@ const SwampPatriarch=(()=>{
   c.save();c.beginPath();c.rect(x-74,y-57,148,59);c.clip();const drew=BossArtV2.draw(e,x,y+57);c.restore();
   return drew;
  }
- return Object.freeze({is,plan,begin,redirect,step,commit,active,locked,submerged,warning,drawBody,TRAVEL,DURATION,MAX_TRAVEL});
+ return Object.freeze({is,plan,begin,pressureEligible,pressurePlan,beginPressure,updatePressure,redirect,step,commit,active,locked,submerged,warning,drawBody,TRAVEL,DURATION,MAX_TRAVEL});
 })();

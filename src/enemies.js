@@ -32,6 +32,12 @@ function canSpawnOrdinaryArcher(bp){
  return archers<cap;
 }
 let mobFlankSerial=0;
+function spawnBoneGuard(caster,x,y){
+ const bp=balanceProfile(),values=EnemyTypes.get(0).stats(time),hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat()*(portalMode?1.65:1);
+ const e={x,y,hp,max:hp,type:0,speed:enemyMovementSpeed(0,false,values),damage:values[2]*diff[level][2]*bp.damageStart*(1+Math.max(0,time-300)/1500*bp.damageLate)*(portalMode?1.4:1)*(1+(mapThreat()-1)*.35),hit:0,bladeCD:0,dead:false,big:false,attack:0,warn:0,specialType:0,specialAngle:0,attackAnim:0,shootCD:1.6,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:(mobFlankSerial++)%8,flankWorldAngle:Math.atan2(y-p.y,x-p.x),boneGuard:true,boneRiseUntil:time+BoneMuster.rise,boneUntil:time+BoneMuster.lifetime};
+ Object.defineProperty(e,"boneCaster",{value:caster});EnemyTypes.get(0).init?.(e,{big:false,time,level,map});enemies.push(e);return e;
+}
+function retireBoneGuard(e){if(!e.dead){retireEnemy(e);GameEvents.emit("boneGuard:death",e);}}
 function spawn(big=false,forcedType=null){
 if(morbiusFight)return;
 if(forcedType!==null&&(big||!(map===1&&CaveEnemyRules[forcedType]&&!(Number(forcedType)===20&&enemies.some(e=>!e.dead&&e.type===20))||nightForcedAllowed(Number(forcedType)))))return;
@@ -95,7 +101,7 @@ if(big){if(map===0||!(map>=3?initNightBoss(e,bossSpawnCount):initMapRecurringBos
  enemies.push(e);
 
 if(type===6){
- const candidates=enemies.filter(o=>o!==e&&!o.dead&&!o.big&&o.type!==6&&!o.immortalBy);
+ const candidates=enemies.filter(o=>o!==e&&!o.dead&&!o.big&&o.type!==6&&!o.boneGuard&&!o.immortalBy);
  if(candidates.length){
   const target=candidates[Math.floor(Math.random()*candidates.length)];
   target.immortalBy=e;
@@ -210,6 +216,7 @@ rebuildMeleeGrid();
 for(let e of enemies){
 if(p.hp<=0)return;
 if(e.dead)continue;
+if(e.boneGuard){if(!boneMusterOpen()||e.boneCaster.dead||!enemies.includes(e.boneCaster)||time>=e.boneUntil){retireBoneGuard(e);continue;}if(time<e.boneRiseUntil)continue;}
 if(e.royalRetainer&&time>=e.royalUntil){retireEnemy(e);continue;}
 
 let n=dist(e,p)||.01;
