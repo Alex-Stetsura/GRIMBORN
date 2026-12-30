@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),before=process.argv[2]&&path.resolve(pro
 const H=fs.readFileSync(path.join(root,'tests/regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const parse=dir=>[...fs.readFileSync(path.join(dir,'index.html'),'utf8').matchAll(/<script\b([^>]*)>/g)].map(t=>Object.fromEntries([...t[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]))).filter(t=>t.src);
 
-const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(mobs.length,41);
+const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(mobs.length,43);
 const selectedPairs=[[],["troll-executioner"],["troll-executioner","ghoul-trapper"],["ghoul-trapper","drowned-legionary"],["drowned-legionary","marksman-gargoyle"],["marksman-gargoyle","monk-guard"],["monk-guard","chariot-knight"],["chariot-knight"]];
 const selected=(a,id)=>a.queue.every(s=>kind(s)==='pair'?selectedPairs[id].includes(s.getAttribute('data-recurring-pair')):getId(s)===id);
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),pixels=cv=>sha(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data),flush=()=>new Promise(setImmediate);
