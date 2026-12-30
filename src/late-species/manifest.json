@@ -1,0 +1,73 @@
+{
+  "source": "src/late-species-art-data.js",
+  "sourceSHA256": "7e7f8374376210da3228626c1c7aec1d638efb1cafb8b727f7dc8de7e422cbb9",
+  "frames": 161,
+  "regions": [
+    {
+      "region": 3,
+      "id": 45,
+      "frameCount": 16,
+      "atlasRGBA256": "08c98a87468f4f296af8c84fca32a98fe0c64002574038bf6f047853de6d243a"
+    },
+    {
+      "region": 3,
+      "id": 46,
+      "frameCount": 16,
+      "atlasRGBA256": "a2b06b8c6858f784d4180383c7aad2b1bfa6924556f5f550306b3d0657b20582"
+    },
+    {
+      "region": 4,
+      "id": 47,
+      "frameCount": 16,
+      "atlasRGBA256": "bdbd9f241496d14750c9fcb90dda7b1208dc4b756b189bc6b7108feb4580b411"
+    },
+    {
+      "region": 4,
+      "id": 48,
+      "frameCount": 16,
+      "atlasRGBA256": "ef8c87306b87ba41c13e326d0267857e919e90be15d6cc6ec6eadb858772b998"
+    },
+    {
+      "region": 5,
+      "id": 49,
+      "frameCount": 16,
+      "atlasRGBA256": "00114a00123fb0926335c1ba2677265ec5f4494b7dbf7fca296331b4f28551c9"
+    },
+    {
+      "region": 5,
+      "id": 50,
+      "frameCount": 16,
+      "atlasRGBA256": "d0a245ad7bdcf8229a3e1704fac7acb535dfa55868299a9ea295bf9d9f17254f"
+    },
+    {
+      "region": 6,
+      "id": 51,
+      "frameCount": 16,
+      "atlasRGBA256": "47e4787bf9b02cfdd157d0b2364bdf31d5ff18388bcb7e6235ed6938232a8652"
+    },
+    {
+      "region": 6,
+      "id": 52,
+      "frameCount": 16,
+      "atlasRGBA256": "5987234894e3f6fe74e6b5296f02b3c93d3cf0250e94dbeacebd215cbf1abba5"
+    },
+    {
+      "region": 6,
+      "id": 510,
+      "frameCount": 1,
+      "atlasRGBA256": "0b5b5fedfc46f3ba44671ae52b06bef7b2b49e02d384984bcaf3a416830025e9"
+    },
+    {
+      "region": 7,
+      "id": 53,
+      "frameCount": 16,
+      "atlasRGBA256": "6c07173ef56d9e06b42a8330d20a3e17443cfd1728887ab674155e1d8c9a86c5"
+    },
+    {
+      "region": 7,
+      "id": 54,
+      "frameCount": 16,
+      "atlasRGBA256": "02f39eaaac8651556d885425787a476f7d374bca2f1e86222e1acdf592edbd47"
+    }
+  ]
+}

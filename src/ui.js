@@ -55,7 +55,7 @@ function showOpening(){
  <span class="opening-top"><span class="opening-mark">†</span><small>ПРОКЛЯТЫЕ ЗЕМЛИ</small></span>
  <span class="opening-title"><strong>GRIMBORN</strong><small>Выживание начинается здесь</small></span>
  <span class="opening-enter">КОСНИСЬ, ЧТОБЫ НАЧАТЬ <b>›</b></span>
- <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.93</small></span>
+ <span class="opening-footer">ТЁМНОЕ ФЭНТЕЗИ · SURVIVAL RPG <small>0.9.0 3D SOLO TEST.94</small></span>
  </button><button class="opening-music" onclick="playOpeningMusic()" aria-label="Включить музыку заставки">♫ Музыка</button>`);
 }
 function playOpeningMusic(){
@@ -99,16 +99,17 @@ function campaignMapStatus(id){
 const CampaignMapLoad=(()=>{
  let generation=0,pending=null,failed=null;
  const art=()=>typeof BossArtV2!=="undefined"?BossArtV2:null;
+ const mobs=()=>window.RegionMobArt;
  function cancel(){generation++;pending=failed=null;}
  function active(){return pending!==null||failed!==null;}
- function ready(id){return art()?.readyRegion?.(id)===true;}
+ function ready(id){return art()?.readyRegion?.(id)===true&&mobs()?.ready?.(id)===true;}
  function choose(id){
   if(state!=="menu"||!CampaignProgress.isUnlocked(id))return false;
   cancel();
   if(ready(id)){map=id;main();return true;}
-  if(!art()?.ensureRegion){failed=id;main(false,true);return false;}
+  if(!art()?.ensureRegion||!mobs()?.ensureRegion){failed=id;main(false,true);return false;}
   const ticket=generation;pending=id;main(false,true);
-  art().ensureRegion(id).then(()=>{
+  Promise.all([art().ensureRegion(id),mobs().ensureRegion(id)]).then(()=>{
    if(ticket!==generation||state!=="menu"||!CampaignProgress.isUnlocked(id))return;
    if(!ready(id))throw Error("Incomplete region art");
    pending=null;map=id;main();
@@ -117,11 +118,11 @@ const CampaignMapLoad=(()=>{
  }
  function status(){
   const cancelButton='<button class="full" onclick="main()">ОТМЕНА</button>';
-  if(pending!==null)return '<div class="gold" role="status">Загрузка модели хранителя: '+CampaignProgress.maps[pending].name+'…'+cancelButton+'</div>';
+  if(pending!==null)return '<div class="gold" role="status">Загрузка модели хранителя: '+CampaignProgress.maps[pending].name+' и местных противников…'+cancelButton+'</div>';
   if(failed!==null){
    const forestMissing=failed===0&&(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="0"]')||[]).length!==3;
-   const reload=!art()?.ensureRegion||forestMissing||art().brokenRegion(failed);
-   return '<div class="gold" role="status">Не удалось загрузить модель хранителя: '+CampaignProgress.maps[failed].name+'. <button class="full" onclick="'+(reload?'location.reload()':'selectCampaignMap('+failed+')')+'">'+(reload?'ПЕРЕЗАГРУЗИТЬ':'ПОВТОРИТЬ')+'</button>'+cancelButton+'</div>';
+   const reload=!art()?.ensureRegion||!mobs()?.ensureRegion||forestMissing||art().brokenRegion(failed)||mobs().brokenRegion(failed);
+   return '<div class="gold" role="status">Не удалось загрузить модель хранителя: '+CampaignProgress.maps[failed].name+' или противников. <button class="full" onclick="'+(reload?'location.reload()':'selectCampaignMap('+failed+')')+'">'+(reload?'ПЕРЕЗАГРУЗИТЬ':'ПОВТОРИТЬ')+'</button>'+cancelButton+'</div>';
   }
   return "";
  }
@@ -181,7 +182,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
  <button onclick="book()"><span>♜</span><b>Трофеи <small>${save.awards.length}/10</small></b></button><button onclick="bestiary()"><span>☠</span><b>Бестиарий</b></button><button onclick="openGrimoires()"><span>✧</span><b>Гримуары</b></button><button onclick="openSettings()"><span>⚙</span><b>Настройки</b></button><button onclick="openStoryJournal()"><span>☾</span><b>Летопись</b></button>
  </div>
- <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.93</small></footer>
+ <footer class="dashboard-footer"><span>РЕКОРД ${clock(save.best)} · ☠ ${save.kills}</span><small>0.9.0 3D SOLO TEST.94</small></footer>
  </div>`);
  const rail=$("panel").querySelector?.(".dashboard-map-strip"),selected=rail?.querySelector?.(".selected");
  if(rail&&selected)rail.scrollLeft=Math.max(0,selected.offsetLeft-(rail.offsetLeft||0));
