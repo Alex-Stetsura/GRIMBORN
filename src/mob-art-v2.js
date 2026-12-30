@@ -999,5 +999,6 @@ const MobArtV2=(()=>{
   // crystal fragments, dried mud or cloth strips, without changing damage.
   c.strokeStyle=shadow;c.lineWidth=1.1;for(let j=0;j<2+(e.type%3);j++){const a=e.type*.3+j*2.1,rr=k*(10+j*3);c.beginPath();c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr*.5);c.lineTo(Math.cos(a)*(rr+4),Math.sin(a)*(rr+4)*.5+(air?-k*7:blob?2:0));c.stroke();}
   c.restore();return true;}
- return Object.freeze({ids:IDs,defs,owns,sprite,draw,deathSnapshot,drawDeath,displaySize,cacheSize:()=>cache.size});
+ function invalidateAuthored(types){const selected=new Set(types);for(const key of cache.keys())if(selected.has(Number(key.split(':',1)[0])))cache.delete(key);}
+ return Object.freeze({ids:IDs,defs,owns,sprite,draw,deathSnapshot,drawDeath,displaySize,invalidateAuthored,cacheSize:()=>cache.size});
 })();
