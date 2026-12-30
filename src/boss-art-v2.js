@@ -4,10 +4,11 @@
 const BossArtV2=(()=>{
  "use strict";
  const SIZE=112,CAP=220,cache=new Map(),poses=new WeakMap(),renderedPoses=new WeakMap(),INK="#17151d";
- // Distinct source formats, not rescaled legacy art. Forest, Cave, Swamp and Fortress only.
+ // Distinct source formats, not rescaled legacy art.
  const FOREST_HD_SIZE=224,FOREST_HD_CAP=24,FOREST_HD_TAG="R0JGT1JFU1QyMjR2MQ==",forestHighCache=new Map();
  const CAVE_HD_SIZE=224,CAVE_HD_CAP=24,CAVE_HD_TAG="R0JDQVZFMjI0djE=",caveHighCache=new Map();
  const SWAMP_HD_SIZE=224,SWAMP_HD_CAP=24,SWAMP_HD_TAG="R0JTV0FNUDIyNHYx",swampHighCache=new Map();
+ const VILLAGE_HD_SIZE=224,VILLAGE_HD_CAP=24,VILLAGE_HD_TAG="R0JWSUxMMjI0djE=",villageHighCache=new Map();
  const FORTRESS_HD_SIZE=224,FORTRESS_HD_CAP=24,FORTRESS_HD_TAG="R0JGT1JUMjI0djE=",fortressHighCache=new Map();
  // name, morphology, cloth/skin, steel/bone, edge/light, emission, weapon, heraldry
  const specs={
@@ -69,7 +70,7 @@ const BossArtV2=(()=>{
  // Every pack is still the exact authored lexical array. Village includes
  // intact/capped bodies and its separate hand (288 poses) in one group.
  const regionKeys=Object.freeze(["forest","cave","village","swamp","fortress","cathedral","necropolis","abyss"]),regionPending=new Map(),regionAssets=new Map(),regionFetched=new Set(),regionBroken=new Set();
- let forestFetchedParts=0,caveFetchedParts=0,swampFetchedParts=0,fortressFetchedParts=0;
+ let forestFetchedParts=0,caveFetchedParts=0,villageFetchedParts=0,swampFetchedParts=0,fortressFetchedParts=0;
  function eagerRegionData(id){
   // At module parse time only: classic script declarations that already
   // exist are captured here. A later script must explicitly register.
@@ -90,13 +91,14 @@ const BossArtV2=(()=>{
   if(data===undefined){
    // An already executed Forest const must never be attempted again if
    // registration is inconsistent; force a clean reload, not fallback art.
-   if(id===0&&forestFetchedParts>0||id===1&&caveFetchedParts>0||id===3&&swampFetchedParts>0||id===4&&fortressFetchedParts>0){regionBroken.add(id);return false;}
+   if(id===0&&forestFetchedParts>0||id===1&&caveFetchedParts>0||id===2&&villageFetchedParts>0||id===3&&swampFetchedParts>0||id===4&&fortressFetchedParts>0){regionBroken.add(id);return false;}
    regionFetched.delete(id);return false;
   } // other source failed to declare: safe to retry it
   if(!Array.isArray(data)||data.length!==(id===2?288:96)||!data.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==="string"))){regionBroken.add(id);return false;}
-  const forestTagged=data.some(q=>q[0]===FOREST_HD_TAG),caveTagged=data.some(q=>q[0]===CAVE_HD_TAG),swampTagged=data.some(q=>q[0]===SWAMP_HD_TAG),fortressTagged=data.some(q=>q[0]===FORTRESS_HD_TAG);
+  const forestTagged=data.some(q=>q[0]===FOREST_HD_TAG),caveTagged=data.some(q=>q[0]===CAVE_HD_TAG),villageTagged=data.some(q=>q[0]===VILLAGE_HD_TAG),swampTagged=data.some(q=>q[0]===SWAMP_HD_TAG),fortressTagged=data.some(q=>q[0]===FORTRESS_HD_TAG);
   if((id===0&&forestFetchedParts>0&&!forestTagged)||forestTagged&&(id!==0||!data.every(q=>q[0]===FOREST_HD_TAG&&q[1].length>0))||
      (id===1&&caveFetchedParts>0&&!caveTagged)||caveTagged&&(id!==1||!data.every(q=>q[0]===CAVE_HD_TAG&&q[1].length>0))||
+     (id===2&&villageFetchedParts>0&&!villageTagged)||villageTagged&&(id!==2||!data.every(q=>q[0]===VILLAGE_HD_TAG&&q[1].length>0))||
      (id===3&&swampFetchedParts>0&&!swampTagged)||swampTagged&&(id!==3||!data.every(q=>q[0]===SWAMP_HD_TAG&&q[1].length>0))||
      (id===4&&fortressFetchedParts>0&&!fortressTagged)||fortressTagged&&(id!==4||!data.every(q=>q[0]===FORTRESS_HD_TAG&&q[1].length>0))){regionBroken.add(id);return false;}
   regionAssets.set(id,data);regionBroken.delete(id);return true;
@@ -132,6 +134,11 @@ const BossArtV2=(()=>{
       const parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="1"]')||[]),total=Number(source.getAttribute("data-region-parts"));
       if(!Number.isInteger(total)||total<2||total>4||parts.length!==total||parts.some((part,i)=>part.getAttribute("data-region-part")!==String(i)||part.getAttribute("data-region-parts")!==String(total)||!part.getAttribute("src")))throw Error("Incomplete Cave art manifest");
       while(caveFetchedParts<parts.length){await scriptRegion(parts[caveFetchedParts].getAttribute("src"),id);caveFetchedParts++;}
+      regionFetched.add(id);
+     }else if(id===2&&source?.getAttribute("data-region-part")!==null&&source?.getAttribute("data-region-part")!==undefined){
+      const parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="2"]')||[]),total=Number(source.getAttribute("data-region-parts"));
+      if(!Number.isInteger(total)||total<2||total>12||parts.length!==total||parts.some((part,i)=>part.getAttribute("data-region-part")!==String(i)||part.getAttribute("data-region-parts")!==String(total)||!part.getAttribute("src")))throw Error("Incomplete Village art manifest");
+      while(villageFetchedParts<parts.length){await scriptRegion(parts[villageFetchedParts].getAttribute("src"),id);villageFetchedParts++;}
       regionFetched.add(id);
      }else if(id===3&&source?.getAttribute("data-region-part")!==null&&source?.getAttribute("data-region-part")!==undefined){
       const parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="3"]')||[]),total=Number(source.getAttribute("data-region-parts"));
@@ -239,6 +246,26 @@ const BossArtV2=(()=>{
   }
   g.putImageData(im,0,0);swampHighCache.set(slot,cv);while(swampHighCache.size>SWAMP_HD_CAP)swampHighCache.delete(swampHighCache.keys().next().value);return cv;
  }
+ const villageHighReady=()=>regionData(2)?.[0]?.[0]===VILLAGE_HD_TAG;
+ function villageHighSprite(key,phase,dir,frame,action,detached){
+  const kind=key==="12"?2:detached?1:0;
+  const slot=((kind*3+phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
+  if(villageHighCache.has(slot)){const old=villageHighCache.get(slot);villageHighCache.delete(slot);villageHighCache.set(slot,old);return old;}
+  const cv=document.createElement("canvas");cv.width=cv.height=VILLAGE_HD_SIZE;const g=cv.getContext("2d");
+  if(!g?.createImageData||!g?.putImageData||typeof atob!=="function")throw Error("Village HD raster decoder unavailable");
+  const im=g.createImageData(VILLAGE_HD_SIZE,VILLAGE_HD_SIZE),b=atob(regionData(2)[slot][1]);let n=0,previousEnd=0;
+  if(!b.length)throw Error("Village HD raster empty");
+  // Little-endian uint16 offset/length followed by exactly length*4 RGBA
+  // bytes. Transparent gaps are zero. 224² fits uint16; no lossy palette.
+  while(n<b.length){
+   if(n+4>b.length)throw Error("Village HD raster header damaged");
+   const off=b.charCodeAt(n)+256*b.charCodeAt(n+1),len=b.charCodeAt(n+2)+256*b.charCodeAt(n+3);n+=4;
+   if(!len||off<previousEnd||off+len>VILLAGE_HD_SIZE*VILLAGE_HD_SIZE||n+len*4>b.length)throw Error("Village HD raster span damaged");
+   for(let j=0;j<len*4;j++){const v=b.charCodeAt(n++);if((j&3)===3&&!v)throw Error("Village HD raster transparent span");im.data[off*4+j]=v;}
+   previousEnd=off+len;
+  }
+  g.putImageData(im,0,0);villageHighCache.set(slot,cv);while(villageHighCache.size>VILLAGE_HD_CAP)villageHighCache.delete(villageHighCache.keys().next().value);return cv;
+ }
  const fortressHighReady=()=>regionData(4)?.[0]?.[0]===FORTRESS_HD_TAG;
  function fortressHighSprite(phase,dir,frame,action){
   const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
@@ -271,7 +298,7 @@ const BossArtV2=(()=>{
  // Original Blood Village FINAL Guardian and independent type12 hand automaton.
  // 288 raster poses: intact body, capped one-arm body, separate hand,
  // each 3 phases x 4 directions x 6 movement poses + warning/active.
- // boss-raster:ancientVillageGuardianRaster
+// boss-raster:ancientVillageGuardianRaster
  const villageGuardianDecoded=new Map();
  function rasterAncientVillageGuardian(g,key,phase,dir,frame,action,detached){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
@@ -495,6 +522,7 @@ const BossArtV2=(()=>{
   key=String(key);if(!specs[key])return null;const region=regionForKey(key);if(region>=0&&!readyRegion(region))return null;phase=Math.max(1,Math.min(3,phase|0));dir=((dir|0)%4+4)%4;frame=((frame|0)%6+6)%6;action=Math.max(0,Math.min(2,action|0));detached=key==="village"&&!!detached;
   if(key==="forest"&&forestHighReady())return forestHighSprite(phase,dir,frame,action);
   if(key==="cave"&&caveHighReady())return caveHighSprite(phase,dir,frame,action);
+  if((key==="village"||key==="12")&&villageHighReady())return villageHighSprite(key,phase,dir,frame,action,detached);
   if(key==="swamp"&&swampHighReady())return swampHighSprite(phase,dir,frame,action);
   if(key==="fortress"&&fortressHighReady())return fortressHighSprite(phase,dir,frame,action);
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
@@ -848,5 +876,5 @@ const BossArtV2=(()=>{
   }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:String(key)==="cave"&&caveHighReady()?CAVE_HD_SIZE:String(key)==="swamp"&&swampHighReady()?SWAMP_HD_SIZE:String(key)==="fortress"&&fortressHighReady()?FORTRESS_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP,caveHighCacheSize:()=>caveHighCache.size,CAVE_HD_CAP,swampHighCacheSize:()=>swampHighCache.size,SWAMP_HD_CAP,fortressHighCacheSize:()=>fortressHighCache.size,FORTRESS_HD_CAP});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:String(key)==="cave"&&caveHighReady()?CAVE_HD_SIZE:(String(key)==="village"||String(key)==="12")&&villageHighReady()?VILLAGE_HD_SIZE:String(key)==="swamp"&&swampHighReady()?SWAMP_HD_SIZE:String(key)==="fortress"&&fortressHighReady()?FORTRESS_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP,caveHighCacheSize:()=>caveHighCache.size,CAVE_HD_CAP,villageHighCacheSize:()=>villageHighCache.size,VILLAGE_HD_CAP,swampHighCacheSize:()=>swampHighCache.size,SWAMP_HD_CAP,fortressHighCacheSize:()=>fortressHighCache.size,FORTRESS_HD_CAP});
 })();

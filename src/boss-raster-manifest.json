@@ -48,12 +48,42 @@
     {
       "name": "ancientVillageGuardianRaster",
       "frames": 288,
-      "sha256": "a7be20ed3ae30df55f52ccd2192c4459e16c89359c031a6e80fb29a62d48961f",
+      "sha256": "e2b42099dc0d2b5709f7f31142a027c32797e6b7d25a4f5d9a59c75c21f38136",
       "files": [
         {
           "path": "boss-raster/ancientVillageGuardianRaster-000.js",
-          "sha256": "447d6ad816e76678faa83d291b5fd9ee30ca4fb1119f7fabcf0db8eaac2532fc",
-          "bytes": 2217470
+          "sha256": "30474f397f6714a12e4084aa7e19963575bd8cc79445d4ec54383d5bf255138b",
+          "bytes": 4106430
+        },
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-001.js",
+          "sha256": "73983f9fd27143956bc9b6d1dbc0d5a8c8705f2718dc1518af43f51799ffac5d",
+          "bytes": 4092637
+        },
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-002.js",
+          "sha256": "4a04e4cde3e82598f1624f6d2ed03fa4c5961a55ddc564456ab524970d47184a",
+          "bytes": 4110801
+        },
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-003.js",
+          "sha256": "1a9c5c9f0c49f5c8f3dd05a087f08e4f2d8cc6317c5751aab2d117d76dd51f64",
+          "bytes": 4128541
+        },
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-004.js",
+          "sha256": "80cf6d5ec92a9f646eebcf436da8767a3d97f8ed8591b30f55fb115bc1a81f1c",
+          "bytes": 4178109
+        },
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-005.js",
+          "sha256": "cb8e94180a93a60a056c31654694903fccbd1f72c3a27420f194b2127ae028c7",
+          "bytes": 4189329
+        },
+        {
+          "path": "boss-raster/ancientVillageGuardianRaster-006.js",
+          "sha256": "6bdf365c73240ab0f44bd4d09d3859a3451adee92d66558f4b91ca46eba54f91",
+          "bytes": 360409
         }
       ]
     },
