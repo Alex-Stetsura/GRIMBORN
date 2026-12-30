@@ -498,6 +498,6 @@ const BossTypes=(()=>{
  }],["morbius",updateMorbiusWithBounds]]);
  return Object.freeze({
   register(id,update){if(defs.has(id)||typeof update!=="function")throw Error("Invalid boss: "+id);defs.set(id,update);},
-  update(e,dt,n){const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);}
+  update(e,dt,n){if(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.update(e,dt))return;const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.begin(e);}
  });
 })();

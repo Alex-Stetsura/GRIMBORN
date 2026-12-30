@@ -2,26 +2,28 @@
 // Independent 4-direction standing, opposite strides, and action cells;
 // preserve the existing renderer's feet-floor geometry, no interpolation bob.
 const LateSpeciesArt=(()=>{
- const N=128,atlas=new Map(),poses=new WeakMap();
+ const N=128,MAX_CACHED=64,atlas=new Map(),poses=new WeakMap();
  function owns(e){return !!e&&!e.big&&!!LateSpeciesArtData[e.type];}
- function sprite(id,dir,slot){const key=[id,dir,slot].join(':');if(atlas.has(key))return atlas.get(key);const data=LateSpeciesArtData[id]?.[slot*4+dir];if(!data)return null;
+ function sprite(id,dir,slot){const key=[id,dir,slot].join(':');if(atlas.has(key)){const hit=atlas.get(key);atlas.delete(key);atlas.set(key,hit);return hit;}const data=LateSpeciesArtData[id]?.[slot*4+dir];if(!data)return null;
   const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
   if(typeof g.createImageData!=='function'||typeof g.putImageData!=='function'||typeof atob!=='function')return null;
-  const src=atob(data),im=g.createImageData(N,N);let k=0;
-  while(k<src.length){const first=src.charCodeAt(k)+(src.charCodeAt(k+1)<<8),n=src.charCodeAt(k+2)+(src.charCodeAt(k+3)<<8);k+=4;for(let i=0;i<n*4;i++)im.data[first*4+i]=src.charCodeAt(k++);}
-  g.putImageData(im,0,0);atlas.set(key,cv);return cv;
+  const compressed=data[0]==='~';if(compressed&&!window.fflate?.unzlibSync)throw new Error('Late species lossless decoder unavailable');
+  const packed=Uint8Array.from(atob(compressed?data.slice(1):data),ch=>ch.charCodeAt(0)),src=compressed?window.fflate.unzlibSync(packed):packed,im=g.createImageData(N,N);let k=0;
+  while(k<src.length){const first=src[k]+(src[k+1]<<8),n=src[k+2]+(src[k+3]<<8);k+=4;const end=k+n*4;if(!n||end>src.length||first+n>N*N)throw new Error('Late species atlas data damaged');im.data.set(src.subarray(k,end),first*4);k=end;}
+  g.putImageData(im,0,0);atlas.set(key,cv);while(atlas.size>MAX_CACHED)atlas.delete(atlas.keys().next().value);return cv;
+
  }
  function card(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);}
  function pose(e){const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),m=Math.hypot(dx,dy)>.015;
   let dir=m?card(dx,dy):old?.dir??card(p.x-e.x,p.y-e.y),gait=(old?.gait??0)+(m?Math.min(16,Math.hypot(dx,dy)):0),slot=m?[1,0,2,0][Math.floor(gait/(e.type===45?6:8))%4]:0;
   if(e.frozen>0)slot=0;
-  else if(e.lateWarn>0||e.lateTravel>0||e.lateFX>0||e.lateGather>0||e.lateChain?.life>0||e.lateGuardBraced||e.lateMirror>0||e.lateWave?.live||e.lateBarrierMark||e.lateRewind?.stage==='warn'||e.lateRewind?.stage==='back'||e.attackAnim>0&&e.attackKind==='contact'){
-   const q=e.type===45?e.lateMark:e.type===47?e.lateChain:e.type===48?p:e.type===49?{x:e.x+Math.cos(e.lateMirrorAngle),y:e.y+Math.sin(e.lateMirrorAngle)}:e.type===50?p:e.type===51?e.lateBarrierMark:e.type===52?e.lateRewind?.origin:e.lateTarget;if(q&&dist(e,q)>.1)dir=card(q.x-e.x,q.y-e.y);else if(e.attackKind==='contact')dir=card(p.x-e.x,p.y-e.y);
+  else if(e.lateWarn>0||e.lateTravel>0||e.lateFX>0||e.lateGather>0||e.lateChain?.life>0||e.lateGuardBraced||e.lateMirror>0||e.lateWave?.live||e.lateBarrierMark||e.lateRewind?.stage==='warn'||e.lateRewind?.stage==='back'||e.lateCross?.active||e.lateSeekWarn>0||e.attackAnim>0&&e.attackKind==='contact'){
+   const q=e.type===45?e.lateMark:e.type===47?e.lateChain:e.type===48?p:e.type===49?{x:e.x+Math.cos(e.lateMirrorAngle),y:e.y+Math.sin(e.lateMirrorAngle)}:e.type===50?p:e.type===51?e.lateBarrierMark:e.type===52?e.lateRewind?.origin:e.type===53?e.lateCross?.points[e.lateCross?.index||0]:e.type===54?e.lateSeekWarn>0?{x:e.x+Math.cos(e.lateSeekAngle),y:e.y+Math.sin(e.lateSeekAngle)}:e.lateDarkMark||p:e.lateTarget;if(q&&dist(e,q)>.1)dir=card(q.x-e.x,q.y-e.y);else if(e.attackKind==='contact')dir=card(p.x-e.x,p.y-e.y);
    slot=e.lateWarn>.38?0:3;
   }
   const v={x:e.x,y:e.y,dir,gait,slot};poses.set(e,v);return v;
  }
- function size(id){return id===45?53:id===46?50:id===47?54:id===48?51:id===49?52:id===50?54:id===51?54:52;}
+ function size(id){return id===45?53:id===46?50:id===47?54:id===48?51:id===49?52:id===50?54:id===51?54:id===52?52:id===53?54:54;}
  function draw(e,x,y){if(!owns(e))return false;const v=pose(e),body=sprite(e.type,v.dir,v.slot);if(!body)return false;const z=size(e.type);
   c.save();c.fillStyle='#19161b';c.globalAlpha*=.55;c.beginPath();c.ellipse(x,y, e.type===45?18:12,e.type===45?7:4,0,0,Math.PI*2);c.fill();c.restore();
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(body,x-z/2,y-z*(N-6)/N,z,z);c.restore();return true;
@@ -31,5 +33,5 @@ const LateSpeciesArt=(()=>{
   c.save();c.translate(x,y);c.globalAlpha=Math.max(0,Math.min(1,(1-t)*3));c.rotate(flip*Math.min(.55,t*1.1));c.scale(1+Math.min(.16,t*.25),1-Math.min(.50,t*.72));c.drawImage(body,-z/2,-z*(N-6)/N,z,z);c.restore();return true;
  }
  function drawBarrier(q,x,y){const body=sprite(510,0,0);if(!body)return;const z=39;c.save();c.globalAlpha=q.life<.35?q.life/.35:1;c.imageSmoothingEnabled=true;c.drawImage(body,x-z/2,y-z*(N-6)/N,z,z);if(q.hits===1){c.strokeStyle="#3b3028";c.lineWidth=1.5;c.beginPath();c.moveTo(x,y-20);c.lineTo(x-3,y-14);c.lineTo(x+2,y-9);c.stroke();}c.restore();}
- return Object.freeze({draw,death,snapshot,sprite,pose,size,drawBarrier});
+ return Object.freeze({draw,death,snapshot,sprite,pose,size,drawBarrier,cacheSize:()=>atlas.size});
 })();

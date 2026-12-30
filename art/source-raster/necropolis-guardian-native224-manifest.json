@@ -1,0 +1,3756 @@
+{
+  "schema": 1,
+  "kind": "96 independently produced authored native 224px Necropolis cells",
+  "atlasSize": [
+    1792,
+    2688
+  ],
+  "phaseParts": [
+    {
+      "file": "phase-1.png",
+      "sha256": "f68e5451dc7fbd9a347f267eb6aa078a046f15c44e19524a6b21ea38153f1f47"
+    },
+    {
+      "file": "phase-2.png",
+      "sha256": "8434783cb13ae2b2d4b56fec8b4889c07cf06f8e1a39b470d977317d32efcc8c"
+    },
+    {
+      "file": "phase-3.png",
+      "sha256": "2c618ae738a2cc88a7570af666a48bfd8d6e3834be5e1e0cb19bc62b780b0337"
+    }
+  ],
+  "frames": [
+    {
+      "slot": 0,
+      "sourceBBox": [
+        100,
+        33,
+        375,
+        394
+      ],
+      "sourcePixels": 64477,
+      "hash": "e9dbfed87ad882bb5587a3323dae454c9b1927d59000680a3dccb87801d38b19",
+      "oldBBox": [
+        26,
+        15,
+        100,
+        105
+      ],
+      "nativeBBox": [
+        49,
+        30,
+        186,
+        210
+      ],
+      "widthRatio": 0.9256756756756757,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9389473684210526,
+      "visible": 16150,
+      "inputWH": [
+        137,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        541,
+        33,
+        821,
+        402
+      ],
+      "sourcePixels": 60425,
+      "hash": "bba6571d805da4c78b5c582de97fbfdac131b62acaee188dac4b406d8e3e7d5e",
+      "oldBBox": [
+        23,
+        15,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        48,
+        30,
+        185,
+        210
+      ],
+      "widthRatio": 0.8782051282051282,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 115.5,
+      "solidRatio": 0.949014744384732,
+      "visible": 14514,
+      "inputWH": [
+        137,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        985,
+        33,
+        1233,
+        403
+      ],
+      "sourcePixels": 62255,
+      "hash": "d83ecd0f5b3191053e0780d6ec93f2b2cdcf1e6095bfb6354046a436d41d1457",
+      "oldBBox": [
+        27,
+        15,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        49,
+        30,
+        170,
+        210
+      ],
+      "widthRatio": 0.9453125,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 122.0,
+      "newFootX": 122.0,
+      "solidRatio": 0.9412633416124052,
+      "visible": 14897,
+      "inputWH": [
+        121,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1424,
+        33,
+        1705,
+        402
+      ],
+      "sourcePixels": 59028,
+      "hash": "55f2c3b8b18cae1a72b3827aea1ef9ad007c62a6f2a7f338628fb817d23b976b",
+      "oldBBox": [
+        23,
+        15,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        40,
+        30,
+        177,
+        210
+      ],
+      "widthRatio": 0.9133333333333333,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9518481801444555,
+      "visible": 14122,
+      "inputWH": [
+        137,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        99,
+        477,
+        354,
+        839
+      ],
+      "sourcePixels": 60638,
+      "hash": "eef36eb16b46912e650ad9ea12e71b64627fc9f986fa6b0aae3df723f886dd44",
+      "oldBBox": [
+        29,
+        15,
+        93,
+        105
+      ],
+      "nativeBBox": [
+        53,
+        30,
+        180,
+        210
+      ],
+      "widthRatio": 0.9921875,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 114.0,
+      "solidRatio": 0.943724375082661,
+      "visible": 15122,
+      "inputWH": [
+        127,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        541,
+        477,
+        820,
+        841
+      ],
+      "sourcePixels": 58016,
+      "hash": "fdb2ee90c1d77d6fd087e370d66909ec37a665aa505de9c5aa840ae8885d1bd0",
+      "oldBBox": [
+        25,
+        15,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        51,
+        30,
+        189,
+        210
+      ],
+      "widthRatio": 0.9452054794520548,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 106.0,
+      "newFootX": 106.0,
+      "solidRatio": 0.9538925092845632,
+      "visible": 14271,
+      "inputWH": [
+        138,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        947,
+        478,
+        1283,
+        842
+      ],
+      "sourcePixels": 60629,
+      "hash": "bab9539b701159a53d3d57b342e4fb32469411404d6fcdba60db093fdd13520c",
+      "oldBBox": [
+        25,
+        15,
+        109,
+        105
+      ],
+      "nativeBBox": [
+        55,
+        30,
+        221,
+        210
+      ],
+      "widthRatio": 0.9880952380952381,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9448797803228183,
+      "visible": 14931,
+      "inputWH": [
+        166,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1339,
+        479,
+        1739,
+        841
+      ],
+      "sourcePixels": 62947,
+      "hash": "c06d1d128c14ef689eeaee7a0e93f6dd3fc4f74be5d6eb6f77b60405a16729e0",
+      "oldBBox": [
+        11,
+        15,
+        109,
+        105
+      ],
+      "nativeBBox": [
+        24,
+        30,
+        223,
+        210
+      ],
+      "widthRatio": 1.0153061224489797,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 102.0,
+      "newFootX": 101.0,
+      "solidRatio": 0.9380655027399006,
+      "visible": 15694,
+      "inputWH": [
+        199,
+        180
+      ],
+      "phase": 1,
+      "direction": 0,
+      "source": "p1d0.png",
+      "sourceSHA256": "3a215b5c8e9ba678c20e75f54aac04fdc436aab040b8c9ba496c6e1825ba88d7"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        133,
+        27,
+        379,
+        379
+      ],
+      "sourcePixels": 54416,
+      "hash": "1792bdf4ba59396a1ee5078ba3acae5b3eb22799406e7070608a8a0e0c814245",
+      "oldBBox": [
+        29,
+        13,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        59,
+        26,
+        188,
+        210
+      ],
+      "widthRatio": 0.9347826086956522,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9439600665557404,
+      "visible": 15025,
+      "inputWH": [
+        129,
+        184
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        559,
+        30,
+        830,
+        379
+      ],
+      "sourcePixels": 50812,
+      "hash": "fed06dc98634fe3a73ef6402f6217740f614f37e6ea8a6f6b36a5f649ae9b65c",
+      "oldBBox": [
+        27,
+        14,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        56,
+        28,
+        197,
+        210
+      ],
+      "widthRatio": 0.9527027027027027,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 114.0,
+      "solidRatio": 0.9426719481454807,
+      "visible": 13885,
+      "inputWH": [
+        141,
+        182
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        1017,
+        27,
+        1233,
+        379
+      ],
+      "sourcePixels": 50480,
+      "hash": "a6f435f3146847f2be951287d4b50c3230d788745fde367022c52837c285d1a9",
+      "oldBBox": [
+        31,
+        13,
+        88,
+        105
+      ],
+      "nativeBBox": [
+        63,
+        26,
+        176,
+        210
+      ],
+      "widthRatio": 0.9912280701754386,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 113.0,
+      "newFootX": 113.0,
+      "solidRatio": 0.9379761391404341,
+      "visible": 13914,
+      "inputWH": [
+        113,
+        184
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1444,
+        34,
+        1701,
+        379
+      ],
+      "sourcePixels": 44824,
+      "hash": "715ea7a8526c8d8c7bff7ab05114a84b638063bae7d0f770b76804986c01caa6",
+      "oldBBox": [
+        27,
+        15,
+        97,
+        105
+      ],
+      "nativeBBox": [
+        55,
+        30,
+        189,
+        210
+      ],
+      "widthRatio": 0.9571428571428572,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9440143427593514,
+      "visible": 12271,
+      "inputWH": [
+        134,
+        180
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        132,
+        476,
+        343,
+        827
+      ],
+      "sourcePixels": 46503,
+      "hash": "1b208a4774570084b6c0c2a6840a48c607c31da439280f995dae2d761c69fb08",
+      "oldBBox": [
+        32,
+        15,
+        89,
+        105
+      ],
+      "nativeBBox": [
+        66,
+        30,
+        174,
+        210
+      ],
+      "widthRatio": 0.9473684210526315,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9388667588000975,
+      "visible": 12301,
+      "inputWH": [
+        108,
+        180
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        568,
+        476,
+        806,
+        826
+      ],
+      "sourcePixels": 47421,
+      "hash": "36a8c4165451726df280bc7c53c33ae5a5ab93ee8534110e7f08950f024878e2",
+      "oldBBox": [
+        29,
+        13,
+        97,
+        105
+      ],
+      "nativeBBox": [
+        65,
+        26,
+        190,
+        210
+      ],
+      "widthRatio": 0.9191176470588235,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9404843239960525,
+      "visible": 13173,
+      "inputWH": [
+        125,
+        184
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        969,
+        477,
+        1282,
+        827
+      ],
+      "sourcePixels": 53913,
+      "hash": "9bd928c4e8bc0c275e3d496ce470c03c2b54097a6fc8b04071a776c0f39ddbe2",
+      "oldBBox": [
+        31,
+        14,
+        105,
+        105
+      ],
+      "nativeBBox": [
+        41,
+        28,
+        204,
+        210
+      ],
+      "widthRatio": 1.1013513513513513,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 104.0,
+      "newFootX": 104.0,
+      "solidRatio": 0.9456721289182022,
+      "visible": 14707,
+      "inputWH": [
+        163,
+        182
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1380,
+        478,
+        1740,
+        828
+      ],
+      "sourcePixels": 55929,
+      "hash": "046266fc70b1209ddfe32eaa609cb5bb2e5733fc91af2c79b400393e12df94d9",
+      "oldBBox": [
+        15,
+        13,
+        109,
+        105
+      ],
+      "nativeBBox": [
+        34,
+        26,
+        223,
+        210
+      ],
+      "widthRatio": 1.0053191489361701,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 78.0,
+      "newFootX": 73.0,
+      "solidRatio": 0.9395869523258058,
+      "visible": 15543,
+      "inputWH": [
+        189,
+        184
+      ],
+      "phase": 1,
+      "direction": 1,
+      "source": "p1d1.png",
+      "sourceSHA256": "3d80a5da01bf204e5d52fde68eb55a7fbd436900726d2226f84c2e293c8d6a4c"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        68,
+        19,
+        331,
+        374
+      ],
+      "sourcePixels": 60052,
+      "hash": "c81c7d1bc2a751fa4d14244a683702021a2517d479c863ee031c3f8aaaf7e8c6",
+      "oldBBox": [
+        14,
+        17,
+        86,
+        105
+      ],
+      "nativeBBox": [
+        34,
+        34,
+        164,
+        210
+      ],
+      "widthRatio": 0.9027777777777778,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 104.0,
+      "newFootX": 104.0,
+      "solidRatio": 0.9349088453747468,
+      "visible": 14810,
+      "inputWH": [
+        130,
+        176
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        518,
+        20,
+        776,
+        381
+      ],
+      "sourcePixels": 54230,
+      "hash": "defe86b0125380f6a829dac4a3f78b45b6a535a3937fe5449d5456a51d0cd4c5",
+      "oldBBox": [
+        13,
+        16,
+        87,
+        105
+      ],
+      "nativeBBox": [
+        41,
+        32,
+        168,
+        210
+      ],
+      "widthRatio": 0.8581081081081081,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9403808372374187,
+      "visible": 13234,
+      "inputWH": [
+        127,
+        178
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        981,
+        19,
+        1220,
+        378
+      ],
+      "sourcePixels": 57234,
+      "hash": "b4ddf256b958dba13857c582fd5e25f9acde4faf3e5a3aff76392be13f28d9d1",
+      "oldBBox": [
+        21,
+        16,
+        85,
+        105
+      ],
+      "nativeBBox": [
+        47,
+        32,
+        166,
+        210
+      ],
+      "widthRatio": 0.9296875,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 101.0,
+      "newFootX": 101.0,
+      "solidRatio": 0.942652329749104,
+      "visible": 14229,
+      "inputWH": [
+        119,
+        178
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1412,
+        28,
+        1666,
+        374
+      ],
+      "sourcePixels": 52224,
+      "hash": "35f356b5dfd0645cf9464d59845dab202e3e8d17077a5224587a102049b15fdf",
+      "oldBBox": [
+        15,
+        17,
+        87,
+        105
+      ],
+      "nativeBBox": [
+        41,
+        34,
+        170,
+        210
+      ],
+      "widthRatio": 0.8958333333333334,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 120.0,
+      "newFootX": 120.0,
+      "solidRatio": 0.9382506816004716,
+      "visible": 13571,
+      "inputWH": [
+        129,
+        176
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        86,
+        470,
+        331,
+        819
+      ],
+      "sourcePixels": 57262,
+      "hash": "4a6a6a2119a4b59443a1bc5aae419ac410b422170e4e7a022ed2fdc8024c07ca",
+      "oldBBox": [
+        19,
+        17,
+        85,
+        105
+      ],
+      "nativeBBox": [
+        48,
+        34,
+        172,
+        210
+      ],
+      "widthRatio": 0.9393939393939394,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9372872123110445,
+      "visible": 14686,
+      "inputWH": [
+        124,
+        176
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        521,
+        472,
+        774,
+        822
+      ],
+      "sourcePixels": 52198,
+      "hash": "ebf9e955eb92be1935027498f797002070040deae48b3201d052b63a0ae88ba2",
+      "oldBBox": [
+        15,
+        17,
+        89,
+        105
+      ],
+      "nativeBBox": [
+        43,
+        34,
+        170,
+        210
+      ],
+      "widthRatio": 0.8581081081081081,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 118.0,
+      "newFootX": 118.0,
+      "solidRatio": 0.9367356182998641,
+      "visible": 13246,
+      "inputWH": [
+        127,
+        176
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        906,
+        470,
+        1227,
+        824
+      ],
+      "sourcePixels": 57647,
+      "hash": "8e72fdd33faf149ad93be1a60a7ce32e83b305ece43308f251bf1061444aa2a5",
+      "oldBBox": [
+        5,
+        17,
+        85,
+        105
+      ],
+      "nativeBBox": [
+        4,
+        34,
+        164,
+        210
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9417989417989417,
+      "visible": 14364,
+      "inputWH": [
+        160,
+        176
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2.png",
+      "sourceSHA256": "01a90b1bdc7c4ffa0168821ab9c85584579d836c87fd58fd16a0c5d667d76836"
+    },
+    {
+      "slot": 7,
+      "correctedStrike": true,
+      "hash": "e9971ebc28410e0bcdce47866723d7712996239bb28b99c05938deea02a755c0",
+      "oldBBox": [
+        6,
+        17,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        1,
+        50,
+        223,
+        210
+      ],
+      "widthRatio": 1.168421052631579,
+      "heightRatio": 0.9090909090909091,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 109.0,
+      "solidRatio": 0.9246868316529178,
+      "visible": 13092,
+      "inputWH": [
+        222,
+        160
+      ],
+      "phase": 1,
+      "direction": 2,
+      "source": "p1d2-slot7.png",
+      "sourceSHA256": "b7b2d5d3302dde1c0b1c08a84d21eb473fe8ffe53c4ff48bc4e64cf676072735"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        119,
+        19,
+        387,
+        390
+      ],
+      "sourcePixels": 61770,
+      "hash": "0728537a78a463058d1003a76f372d9e275f131be8850b5797e7aa8903186b5e",
+      "oldBBox": [
+        27,
+        15,
+        97,
+        105
+      ],
+      "nativeBBox": [
+        58,
+        30,
+        188,
+        210
+      ],
+      "widthRatio": 0.9285714285714286,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9448129658756753,
+      "visible": 14623,
+      "inputWH": [
+        130,
+        180
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        542,
+        19,
+        820,
+        389
+      ],
+      "sourcePixels": 57679,
+      "hash": "f2cb6173b4525704da6eff9913b1e8deb6502abcc202e1f8815c65fb9aef061a",
+      "oldBBox": [
+        25,
+        16,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        52,
+        32,
+        186,
+        210
+      ],
+      "widthRatio": 0.9178082191780822,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9368084948392367,
+      "visible": 13467,
+      "inputWH": [
+        134,
+        178
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        981,
+        19,
+        1237,
+        390
+      ],
+      "sourcePixels": 56859,
+      "hash": "a9eeb2f4dfdb3e4f1fdec44c73823c56f89c87bd9e9e33b924255edc06b69a97",
+      "oldBBox": [
+        26,
+        15,
+        90,
+        105
+      ],
+      "nativeBBox": [
+        52,
+        30,
+        176,
+        210
+      ],
+      "widthRatio": 0.96875,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9338879809835091,
+      "visible": 13462,
+      "inputWH": [
+        124,
+        180
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1431,
+        23,
+        1689,
+        388
+      ],
+      "sourcePixels": 54037,
+      "hash": "6466ce548ad46044409e593223c08446dec3f7a611ae2868d19e762cb119147e",
+      "oldBBox": [
+        25,
+        16,
+        89,
+        105
+      ],
+      "nativeBBox": [
+        50,
+        32,
+        176,
+        210
+      ],
+      "widthRatio": 0.984375,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 104.0,
+      "newFootX": 104.0,
+      "solidRatio": 0.9443243243243243,
+      "visible": 12950,
+      "inputWH": [
+        126,
+        178
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        117,
+        464,
+        369,
+        839
+      ],
+      "sourcePixels": 55144,
+      "hash": "cd5a3c5276075058cf16e3a9077469150b06a991dc8c861c9e62cb79ffbf5f62",
+      "oldBBox": [
+        27,
+        15,
+        93,
+        105
+      ],
+      "nativeBBox": [
+        61,
+        30,
+        182,
+        210
+      ],
+      "widthRatio": 0.9166666666666666,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9407355352541579,
+      "visible": 12807,
+      "inputWH": [
+        121,
+        180
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        546,
+        468,
+        816,
+        839
+      ],
+      "sourcePixels": 57430,
+      "hash": "b3a1ad27d9af371f9c2631a1f19f62be4979c3c6820adacb35ed4641b809bd0d",
+      "oldBBox": [
+        23,
+        15,
+        93,
+        105
+      ],
+      "nativeBBox": [
+        50,
+        30,
+        181,
+        210
+      ],
+      "widthRatio": 0.9357142857142857,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 102.0,
+      "newFootX": 102.0,
+      "solidRatio": 0.9472252848217567,
+      "visible": 13605,
+      "inputWH": [
+        131,
+        180
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        963,
+        464,
+        1271,
+        833
+      ],
+      "sourcePixels": 61708,
+      "hash": "042517ae3c6cdf6df1aace7210d6b5e01bb21875381ac97bd552327d12ef09cf",
+      "oldBBox": [
+        25,
+        15,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        51,
+        30,
+        201,
+        210
+      ],
+      "widthRatio": 0.9868421052631579,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 130.0,
+      "newFootX": 130.0,
+      "solidRatio": 0.9455076004343105,
+      "visible": 14736,
+      "inputWH": [
+        150,
+        180
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1291,
+        465,
+        1726,
+        831
+      ],
+      "sourcePixels": 63124,
+      "hash": "aba43b8f38737661dbd7ea767851778686d6095aad1d19d0ef35fa8b30884437",
+      "oldBBox": [
+        2,
+        15,
+        104,
+        105
+      ],
+      "nativeBBox": [
+        1,
+        30,
+        215,
+        210
+      ],
+      "widthRatio": 1.0490196078431373,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 142.0,
+      "solidRatio": 0.9349762663372131,
+      "visible": 15379,
+      "inputWH": [
+        214,
+        180
+      ],
+      "phase": 1,
+      "direction": 3,
+      "source": "p1d3.png",
+      "sourceSHA256": "3c18a41d234cba91efcb2fb8855334fb71adfc4b8cc5a1ecf2ba9cc0ab92f3a1"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        92,
+        24,
+        372,
+        397
+      ],
+      "sourcePixels": 67664,
+      "hash": "d7b5b3d607e5d48fcd853675416674bafa21704d2b8de13d4aa86388ad80ceec",
+      "oldBBox": [
+        23,
+        11,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        45,
+        22,
+        186,
+        210
+      ],
+      "widthRatio": 0.9038461538461539,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9561266423568907,
+      "visible": 17277,
+      "inputWH": [
+        141,
+        188
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        536,
+        24,
+        817,
+        404
+      ],
+      "sourcePixels": 64428,
+      "hash": "1c19077cd4bf09784e0e638cb0b081c15937ee6cff6c5cdacc456de9ae94301b",
+      "oldBBox": [
+        21,
+        11,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        45,
+        22,
+        184,
+        210
+      ],
+      "widthRatio": 0.86875,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9497857862903226,
+      "visible": 15872,
+      "inputWH": [
+        139,
+        188
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        980,
+        24,
+        1251,
+        409
+      ],
+      "sourcePixels": 66801,
+      "hash": "855012bb0b322bfb92876fab536979a3a21d499425a73a9ef34ece4a6e9ee2a1",
+      "oldBBox": [
+        25,
+        12,
+        93,
+        105
+      ],
+      "nativeBBox": [
+        49,
+        24,
+        180,
+        210
+      ],
+      "widthRatio": 0.9632352941176471,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 124.0,
+      "newFootX": 124.0,
+      "solidRatio": 0.9473583947167894,
+      "visible": 15748,
+      "inputWH": [
+        131,
+        186
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1423,
+        24,
+        1699,
+        395
+      ],
+      "sourcePixels": 64423,
+      "hash": "2f52c157656809a8801cc5923fbff233932832156c004548ddc8326538139b5c",
+      "oldBBox": [
+        21,
+        12,
+        99,
+        105
+      ],
+      "nativeBBox": [
+        37,
+        24,
+        175,
+        210
+      ],
+      "widthRatio": 0.8846153846153846,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9556825865142295,
+      "visible": 16269,
+      "inputWH": [
+        138,
+        186
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        93,
+        468,
+        367,
+        842
+      ],
+      "sourcePixels": 66281,
+      "hash": "9670b37e6509e6aa61d4ea9ebea9896dc6103b42caaa973fda98f87bc83541e6",
+      "oldBBox": [
+        25,
+        11,
+        94,
+        105
+      ],
+      "nativeBBox": [
+        49,
+        22,
+        187,
+        210
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9520113750814622,
+      "visible": 16879,
+      "inputWH": [
+        138,
+        188
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        537,
+        468,
+        817,
+        851
+      ],
+      "sourcePixels": 63602,
+      "hash": "21489c2854f3aeda2330388fcc0924b5e4009bb16e1f2a01e7c7558a4fe95366",
+      "oldBBox": [
+        23,
+        11,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        50,
+        22,
+        187,
+        210
+      ],
+      "widthRatio": 0.8782051282051282,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9547614398229513,
+      "visible": 15363,
+      "inputWH": [
+        137,
+        188
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        952,
+        468,
+        1281,
+        853
+      ],
+      "sourcePixels": 65598,
+      "hash": "4ad048eb6bad3bd515b05cc7b0708c55c882c6cdebd35714e3f7389cee68ce6a",
+      "oldBBox": [
+        24,
+        11,
+        110,
+        105
+      ],
+      "nativeBBox": [
+        54,
+        22,
+        215,
+        210
+      ],
+      "widthRatio": 0.936046511627907,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9515454775779073,
+      "visible": 15788,
+      "inputWH": [
+        161,
+        188
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1340,
+        468,
+        1752,
+        853
+      ],
+      "sourcePixels": 66675,
+      "hash": "6f31e1c76ded4253b28ea4a737a15c54b0d287e96b52be0680be1103bcfdd676",
+      "oldBBox": [
+        7,
+        11,
+        110,
+        105
+      ],
+      "nativeBBox": [
+        16,
+        22,
+        217,
+        210
+      ],
+      "widthRatio": 0.9757281553398058,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 98.0,
+      "newFootX": 97.5,
+      "solidRatio": 0.9423184967850677,
+      "visible": 16019,
+      "inputWH": [
+        201,
+        188
+      ],
+      "phase": 2,
+      "direction": 0,
+      "source": "p2d0.png",
+      "sourceSHA256": "146a9889c235482324d77e5d4b176fdbc6a792caee1d61b662de71fc62a51c20"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        106,
+        17,
+        353,
+        381
+      ],
+      "sourcePixels": 58810,
+      "hash": "ffcd9cc8842f815745186f5ec2b485d601a5db8489bb4ef91f1338ec5ccbe899",
+      "oldBBox": [
+        27,
+        11,
+        97,
+        105
+      ],
+      "nativeBBox": [
+        53,
+        22,
+        181,
+        210
+      ],
+      "widthRatio": 0.9142857142857143,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9410762727903602,
+      "visible": 15851,
+      "inputWH": [
+        128,
+        188
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        545,
+        20,
+        808,
+        386
+      ],
+      "sourcePixels": 53379,
+      "hash": "a9008be7bd0190d2cd98253a95cdecba355a36d9109864109ba2d62d875c4199",
+      "oldBBox": [
+        25,
+        11,
+        101,
+        105
+      ],
+      "nativeBBox": [
+        48,
+        22,
+        183,
+        210
+      ],
+      "widthRatio": 0.8881578947368421,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9469076532053092,
+      "visible": 14164,
+      "inputWH": [
+        135,
+        188
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        996,
+        19,
+        1217,
+        383
+      ],
+      "sourcePixels": 54946,
+      "hash": "667461b68a02f2d075cc3368a9768cfdc3cbc6c4eef5c4f5990f55d65aa81cd4",
+      "oldBBox": [
+        31,
+        10,
+        89,
+        105
+      ],
+      "nativeBBox": [
+        63,
+        20,
+        178,
+        210
+      ],
+      "widthRatio": 0.9913793103448276,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 118.0,
+      "newFootX": 118.0,
+      "solidRatio": 0.9357432387534056,
+      "visible": 15049,
+      "inputWH": [
+        115,
+        190
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1432,
+        21,
+        1695,
+        379
+      ],
+      "sourcePixels": 49570,
+      "hash": "1e708af7bb1e51d9b249ea34fe2cb69e0712084bae05ee971473bd4c7866cfd3",
+      "oldBBox": [
+        25,
+        9,
+        99,
+        105
+      ],
+      "nativeBBox": [
+        59,
+        18,
+        200,
+        210
+      ],
+      "widthRatio": 0.9527027027027027,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9475409836065574,
+      "visible": 14335,
+      "inputWH": [
+        141,
+        192
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        101,
+        466,
+        319,
+        829
+      ],
+      "sourcePixels": 53507,
+      "hash": "4b131ed0aad94c253b5fb431afcc6f7c1928508195472f1a15c99629d83ae5ff",
+      "oldBBox": [
+        30,
+        13,
+        90,
+        105
+      ],
+      "nativeBBox": [
+        62,
+        26,
+        173,
+        210
+      ],
+      "widthRatio": 0.925,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.937540337038365,
+      "visible": 13945,
+      "inputWH": [
+        111,
+        184
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        546,
+        466,
+        778,
+        831
+      ],
+      "sourcePixels": 50585,
+      "hash": "c4fc2fc131a12984db8a33bd4f6339d4c8a278f75bded91d97575620a8b525a1",
+      "oldBBox": [
+        27,
+        11,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        59,
+        22,
+        178,
+        210
+      ],
+      "widthRatio": 0.8623188405797102,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9459861617439178,
+      "visible": 13441,
+      "inputWH": [
+        119,
+        188
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        953,
+        469,
+        1283,
+        835
+      ],
+      "sourcePixels": 59982,
+      "hash": "4486bb8615a348811c1bd876f4028f8d026cbad1a4c801f0ff9b20b67c8eca48",
+      "oldBBox": [
+        29,
+        11,
+        110,
+        105
+      ],
+      "nativeBBox": [
+        53,
+        22,
+        223,
+        210
+      ],
+      "widthRatio": 1.0493827160493827,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 104.0,
+      "newFootX": 102.0,
+      "solidRatio": 0.9513641755634639,
+      "visible": 16017,
+      "inputWH": [
+        170,
+        188
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1358,
+        468,
+        1755,
+        834
+      ],
+      "sourcePixels": 63470,
+      "hash": "2d7317b7712c35ddc40b1be963b2590c6cea8b2e1543d0163da659ad8c55e2f0",
+      "oldBBox": [
+        14,
+        11,
+        110,
+        105
+      ],
+      "nativeBBox": [
+        19,
+        22,
+        223,
+        210
+      ],
+      "widthRatio": 1.0625,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 88.0,
+      "newFootX": 70.0,
+      "solidRatio": 0.943127962085308,
+      "visible": 16880,
+      "inputWH": [
+        204,
+        188
+      ],
+      "phase": 2,
+      "direction": 1,
+      "source": "p2d1.png",
+      "sourceSHA256": "526a88aa67ec379d71a1795ef809e23dd7ed0b0c75faae458fa98942feff50d4"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        91,
+        0,
+        521,
+        385
+      ],
+      "sourcePixels": 70886,
+      "hash": "40128545049bdd67f3199ada64f659f169a35d51152aa279ee8b5046a9ae11a6",
+      "oldBBox": [
+        13,
+        13,
+        89,
+        105
+      ],
+      "nativeBBox": [
+        41,
+        26,
+        173,
+        210
+      ],
+      "widthRatio": 0.868421052631579,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9367830581116854,
+      "visible": 15866,
+      "inputWH": [
+        132,
+        184
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        534,
+        24,
+        791,
+        395
+      ],
+      "sourcePixels": 57840,
+      "hash": "058dff98fbf4dce74f66e7376c8702d9205c10bc39100921447bdb241abaca04",
+      "oldBBox": [
+        13,
+        12,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        45,
+        24,
+        174,
+        210
+      ],
+      "widthRatio": 0.8269230769230769,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9347811147000206,
+      "visible": 14551,
+      "inputWH": [
+        129,
+        186
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        986,
+        18,
+        1326,
+        389
+      ],
+      "sourcePixels": 61761,
+      "hash": "59874d8995f3673047fc81b95606f82b68447cde8fe95a4e873ef07d387583ae",
+      "oldBBox": [
+        19,
+        13,
+        87,
+        105
+      ],
+      "nativeBBox": [
+        37,
+        26,
+        163,
+        210
+      ],
+      "widthRatio": 0.9264705882352942,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 100.0,
+      "newFootX": 100.0,
+      "solidRatio": 0.9378221439290142,
+      "visible": 15327,
+      "inputWH": [
+        126,
+        184
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1420,
+        24,
+        1730,
+        436
+      ],
+      "sourcePixels": 59755,
+      "hash": "96a6174fd06825d035fc666ad9cda273ec95842dc726db483cc1cfc005e215a3",
+      "oldBBox": [
+        14,
+        13,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        41,
+        26,
+        170,
+        210
+      ],
+      "widthRatio": 0.8376623376623377,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 122.0,
+      "newFootX": 122.0,
+      "solidRatio": 0.9378527137183864,
+      "visible": 14353,
+      "inputWH": [
+        129,
+        184
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        0,
+        386,
+        422,
+        887
+      ],
+      "sourcePixels": 72172,
+      "hash": "d769ba1d5d6e0711805fbc495b1a94a9b798d44b11377f30e12b2b541bf64ba1",
+      "oldBBox": [
+        17,
+        12,
+        88,
+        105
+      ],
+      "nativeBBox": [
+        32,
+        24,
+        162,
+        210
+      ],
+      "widthRatio": 0.9154929577464789,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9362429087158329,
+      "visible": 15512,
+      "inputWH": [
+        130,
+        186
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        536,
+        468,
+        798,
+        836
+      ],
+      "sourcePixels": 58341,
+      "hash": "b5b00dc7720bf6b8da26b694bc5270ebb9d0ca9806a0e869c7d74f802d0f6026",
+      "oldBBox": [
+        13,
+        13,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        36,
+        26,
+        166,
+        210
+      ],
+      "widthRatio": 0.8333333333333334,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 118.0,
+      "newFootX": 118.0,
+      "solidRatio": 0.9349610317952962,
+      "visible": 14499,
+      "inputWH": [
+        130,
+        184
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        919,
+        436,
+        1323,
+        835
+      ],
+      "sourcePixels": 61629,
+      "hash": "5630c1041e252bcee8c3e808ca5d9977bd4de43d84dd612d21e128c4004595fc",
+      "oldBBox": [
+        4,
+        13,
+        88,
+        105
+      ],
+      "nativeBBox": [
+        4,
+        26,
+        163,
+        210
+      ],
+      "widthRatio": 0.9464285714285714,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 120.0,
+      "newFootX": 120.0,
+      "solidRatio": 0.94196041847138,
+      "visible": 15007,
+      "inputWH": [
+        159,
+        184
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1355,
+        432,
+        1774,
+        831
+      ],
+      "sourcePixels": 63575,
+      "hash": "228573706a66c92625ce8ad7383f882039e39e9b5cac4c3f361d247fec8f6137",
+      "oldBBox": [
+        2,
+        13,
+        108,
+        105
+      ],
+      "nativeBBox": [
+        24,
+        26,
+        221,
+        210
+      ],
+      "widthRatio": 0.9292452830188679,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 118.0,
+      "newFootX": 118.0,
+      "solidRatio": 0.9318748441785091,
+      "visible": 16044,
+      "inputWH": [
+        197,
+        184
+      ],
+      "phase": 2,
+      "direction": 2,
+      "source": "p2d2.png",
+      "sourceSHA256": "91b7891e7c51d3d321f9af255c75058ffcf690ab071cf73bbcac5b7652f94509"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        115,
+        38,
+        375,
+        390
+      ],
+      "sourcePixels": 55682,
+      "hash": "430119b391ccfa201b6730a5715d7b5b8c1045ade9968bf829d6453e5809dc77",
+      "oldBBox": [
+        25,
+        11,
+        95,
+        105
+      ],
+      "nativeBBox": [
+        53,
+        22,
+        192,
+        210
+      ],
+      "widthRatio": 0.9928571428571429,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 114.0,
+      "solidRatio": 0.9523392544408307,
+      "visible": 15988,
+      "inputWH": [
+        139,
+        188
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        555,
+        41,
+        805,
+        391
+      ],
+      "sourcePixels": 50026,
+      "hash": "3429f97a78c966437fe2d5973c0d27d8ae2d922e555cde9f8b1fdd7b8be72c68",
+      "oldBBox": [
+        22,
+        12,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        58,
+        24,
+        191,
+        210
+      ],
+      "widthRatio": 0.875,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9460808435852373,
+      "visible": 14225,
+      "inputWH": [
+        133,
+        186
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        1005,
+        42,
+        1243,
+        393
+      ],
+      "sourcePixels": 50503,
+      "hash": "80e8371e0408d1171ad9c943b56096162e8d0f4792221af75f25df80dd9ce8e1",
+      "oldBBox": [
+        25,
+        12,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        55,
+        24,
+        181,
+        210
+      ],
+      "widthRatio": 0.9545454545454546,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 114.0,
+      "solidRatio": 0.9453207150368034,
+      "visible": 14265,
+      "inputWH": [
+        126,
+        186
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1452,
+        43,
+        1684,
+        392
+      ],
+      "sourcePixels": 49487,
+      "hash": "0579fde20e60ba79027c9e954f86889752a6b9b2a4a552bfa0b9815fed00c675",
+      "oldBBox": [
+        23,
+        12,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        52,
+        24,
+        176,
+        210
+      ],
+      "widthRatio": 0.9117647058823529,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 104.0,
+      "newFootX": 104.0,
+      "solidRatio": 0.9492482529822828,
+      "visible": 14167,
+      "inputWH": [
+        124,
+        186
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        121,
+        485,
+        357,
+        836
+      ],
+      "sourcePixels": 50317,
+      "hash": "a74dd3a4ef4e2992e112cce2c0935335ede13a17e0ec8a6b0fb799f80ebf83be",
+      "oldBBox": [
+        24,
+        12,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        60,
+        24,
+        185,
+        210
+      ],
+      "widthRatio": 0.8680555555555556,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9495952129531855,
+      "visible": 14205,
+      "inputWH": [
+        125,
+        186
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        562,
+        486,
+        805,
+        832
+      ],
+      "sourcePixels": 49286,
+      "hash": "c5a854b93ff75166e8571849f6b204f5b23db013ae61e56a5feef94336d9da35",
+      "oldBBox": [
+        24,
+        12,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        48,
+        24,
+        179,
+        210
+      ],
+      "widthRatio": 0.9097222222222222,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 102.0,
+      "newFootX": 102.0,
+      "solidRatio": 0.9497179469322377,
+      "visible": 14359,
+      "inputWH": [
+        131,
+        186
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        972,
+        490,
+        1271,
+        831
+      ],
+      "sourcePixels": 54897,
+      "hash": "3cabf9d257521605183ef87389d9e8e4cbd3181cfa631c2ffa1557e90abe5e4b",
+      "oldBBox": [
+        25,
+        13,
+        103,
+        105
+      ],
+      "nativeBBox": [
+        42,
+        26,
+        203,
+        210
+      ],
+      "widthRatio": 1.0320512820512822,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 126.0,
+      "newFootX": 126.0,
+      "solidRatio": 0.9506111249688202,
+      "visible": 16036,
+      "inputWH": [
+        161,
+        184
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1316,
+        489,
+        1719,
+        837
+      ],
+      "sourcePixels": 58162,
+      "hash": "caec5e26995a9784035a8b543c87f84ff3bc58f16953d6ff2aa7c16a3b8b2694",
+      "oldBBox": [
+        2,
+        11,
+        107,
+        105
+      ],
+      "nativeBBox": [
+        1,
+        22,
+        219,
+        210
+      ],
+      "widthRatio": 1.0380952380952382,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 138.0,
+      "newFootX": 146.0,
+      "solidRatio": 0.940705221916847,
+      "visible": 17101,
+      "inputWH": [
+        218,
+        188
+      ],
+      "phase": 2,
+      "direction": 3,
+      "source": "p2d3.png",
+      "sourceSHA256": "f98a5eac244fea55c47e0fadf9cccd22c207d4d30849b3b6b3a5b8870fdf9776"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        108,
+        23,
+        372,
+        376
+      ],
+      "sourcePixels": 59202,
+      "hash": "8b694e845c30e647c851122485ca0c351cfe9f3a6c7732c197b268f23555216f",
+      "oldBBox": [
+        25,
+        13,
+        99,
+        105
+      ],
+      "nativeBBox": [
+        47,
+        26,
+        185,
+        210
+      ],
+      "widthRatio": 0.9324324324324325,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9400024639645189,
+      "visible": 16234,
+      "inputWH": [
+        138,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        553,
+        24,
+        812,
+        379
+      ],
+      "sourcePixels": 57145,
+      "hash": "8186ebdef02a1c34cee8e3cca0595fd891ff02c0f46ab520cfaeba65c6697d54",
+      "oldBBox": [
+        24,
+        13,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        50,
+        26,
+        184,
+        210
+      ],
+      "widthRatio": 0.9054054054054054,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 117.0,
+      "newFootX": 117.0,
+      "solidRatio": 0.9427255626905364,
+      "visible": 15417,
+      "inputWH": [
+        134,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        996,
+        24,
+        1255,
+        381
+      ],
+      "sourcePixels": 57700,
+      "hash": "2bd0b2126554026bb79d02010e1567772594c9b397d4081104f0a218c25bce1d",
+      "oldBBox": [
+        25,
+        13,
+        95,
+        105
+      ],
+      "nativeBBox": [
+        54,
+        26,
+        188,
+        210
+      ],
+      "widthRatio": 0.9571428571428572,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 118.0,
+      "newFootX": 118.0,
+      "solidRatio": 0.9429802005656981,
+      "visible": 15556,
+      "inputWH": [
+        134,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1440,
+        24,
+        1695,
+        379
+      ],
+      "sourcePixels": 54849,
+      "hash": "1f60612403ee5a58bb5bdaab42d0f226534d1546355c8de0a0c6619c5d390dbe",
+      "oldBBox": [
+        23,
+        13,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        39,
+        26,
+        171,
+        210
+      ],
+      "widthRatio": 0.88,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9423479376223587,
+      "visible": 14813,
+      "inputWH": [
+        132,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        109,
+        467,
+        368,
+        818
+      ],
+      "sourcePixels": 57198,
+      "hash": "c51918423fba9ba874c2348bc667f3453a1b90183f0daae50e386b0c4bf8a990",
+      "oldBBox": [
+        25,
+        13,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        49,
+        26,
+        185,
+        210
+      ],
+      "widthRatio": 0.9577464788732394,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9439818319454958,
+      "visible": 15852,
+      "inputWH": [
+        136,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        548,
+        467,
+        810,
+        822
+      ],
+      "sourcePixels": 56821,
+      "hash": "c647507209c461634bfb03f4116531e7e93db5707ceaf070539060895eee78f6",
+      "oldBBox": [
+        22,
+        13,
+        97,
+        105
+      ],
+      "nativeBBox": [
+        43,
+        26,
+        179,
+        210
+      ],
+      "widthRatio": 0.9066666666666666,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 100.0,
+      "newFootX": 100.0,
+      "solidRatio": 0.9450042254436716,
+      "visible": 15383,
+      "inputWH": [
+        136,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        947,
+        468,
+        1265,
+        822
+      ],
+      "sourcePixels": 60694,
+      "hash": "8e76a7239a51b226d54446d950e3f8d30f4ef032d1d2941934d54c91e62b44b4",
+      "oldBBox": [
+        24,
+        13,
+        107,
+        105
+      ],
+      "nativeBBox": [
+        38,
+        26,
+        203,
+        210
+      ],
+      "widthRatio": 0.9939759036144579,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 118.0,
+      "newFootX": 118.0,
+      "solidRatio": 0.945625759416768,
+      "visible": 16460,
+      "inputWH": [
+        165,
+        184
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1333,
+        472,
+        1735,
+        821
+      ],
+      "sourcePixels": 60783,
+      "hash": "b7988056825a8d78fceb9ec7a402b374dad246589d4e364f64f7032bf6792037",
+      "oldBBox": [
+        12,
+        14,
+        110,
+        105
+      ],
+      "nativeBBox": [
+        13,
+        28,
+        223,
+        210
+      ],
+      "widthRatio": 1.0714285714285714,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 97.0,
+      "solidRatio": 0.9372600767754319,
+      "visible": 16672,
+      "inputWH": [
+        210,
+        182
+      ],
+      "phase": 3,
+      "direction": 0,
+      "source": "p3d0.png",
+      "sourceSHA256": "177cf814f28888262e9e330d0379bc86d6225deb1ee025941502d5b5d568ade4"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        85,
+        17,
+        353,
+        375
+      ],
+      "sourcePixels": 57723,
+      "hash": "7ae77ba4cee07a79adcffa6fc5dd4cb38b59f50ba270f75c28acb330e31c2751",
+      "oldBBox": [
+        27,
+        14,
+        99,
+        105
+      ],
+      "nativeBBox": [
+        52,
+        28,
+        188,
+        210
+      ],
+      "widthRatio": 0.9444444444444444,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9398656289496441,
+      "visible": 15033,
+      "inputWH": [
+        136,
+        182
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        529,
+        18,
+        792,
+        374
+      ],
+      "sourcePixels": 54184,
+      "hash": "e0d2a8103e4fccac414264236e8bd7d8b7ca795b026928779426a5dc8c1bae91",
+      "oldBBox": [
+        25,
+        15,
+        99,
+        105
+      ],
+      "nativeBBox": [
+        51,
+        30,
+        184,
+        210
+      ],
+      "widthRatio": 0.8986486486486487,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 110.0,
+      "newFootX": 110.0,
+      "solidRatio": 0.9386617100371747,
+      "visible": 13988,
+      "inputWH": [
+        133,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        973,
+        18,
+        1214,
+        374
+      ],
+      "sourcePixels": 54468,
+      "hash": "1e400b170291f79833e739929baa88f8ca41c17e4b2c4104673ef4446994e6e2",
+      "oldBBox": [
+        27,
+        15,
+        90,
+        105
+      ],
+      "nativeBBox": [
+        52,
+        30,
+        174,
+        210
+      ],
+      "widthRatio": 0.9682539682539683,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9389508057073898,
+      "visible": 14087,
+      "inputWH": [
+        122,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1418,
+        17,
+        1690,
+        373
+      ],
+      "sourcePixels": 54769,
+      "hash": "91a8f4c2847d532c03d75b597bac5eb7a975faed26febfc048ba637d27fcc61c",
+      "oldBBox": [
+        25,
+        15,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        50,
+        30,
+        188,
+        210
+      ],
+      "widthRatio": 0.971830985915493,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 106.0,
+      "newFootX": 106.0,
+      "solidRatio": 0.9401775648252536,
+      "visible": 14192,
+      "inputWH": [
+        138,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        86,
+        460,
+        351,
+        820
+      ],
+      "sourcePixels": 56964,
+      "hash": "51d28050dffe6d8d5b24146100c2178b6a27642a41a45e231677729eff7cfc55",
+      "oldBBox": [
+        28,
+        15,
+        94,
+        105
+      ],
+      "nativeBBox": [
+        52,
+        30,
+        184,
+        210
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9375957654269397,
+      "visible": 14358,
+      "inputWH": [
+        132,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        530,
+        461,
+        796,
+        821
+      ],
+      "sourcePixels": 55811,
+      "hash": "9ceb8201c4317ccd1f65c41746030efecfbc13fffe1e921591fb5b6ce4d2b810",
+      "oldBBox": [
+        25,
+        15,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        51,
+        30,
+        184,
+        210
+      ],
+      "widthRatio": 0.9366197183098591,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 106.0,
+      "newFootX": 106.0,
+      "solidRatio": 0.9414353659402286,
+      "visible": 14087,
+      "inputWH": [
+        133,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        934,
+        461,
+        1256,
+        823
+      ],
+      "sourcePixels": 59755,
+      "hash": "d13bc8fd3d06f9d97114cdaf6b7b5ba91c6473a01c302d0451cb29618a6b3d75",
+      "oldBBox": [
+        28,
+        15,
+        108,
+        105
+      ],
+      "nativeBBox": [
+        63,
+        30,
+        223,
+        210
+      ],
+      "widthRatio": 1.0,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 110.5,
+      "solidRatio": 0.9454545454545454,
+      "visible": 14905,
+      "inputWH": [
+        160,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1353,
+        461,
+        1749,
+        823
+      ],
+      "sourcePixels": 66421,
+      "hash": "2c056c08a9dbb1d8e6cf99e07b5819e031ca656296518998e6033400175ab677",
+      "oldBBox": [
+        17,
+        15,
+        111,
+        105
+      ],
+      "nativeBBox": [
+        26,
+        30,
+        223,
+        210
+      ],
+      "widthRatio": 1.047872340425532,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 99.0,
+      "newFootX": 74.0,
+      "solidRatio": 0.9399759181216135,
+      "visible": 16610,
+      "inputWH": [
+        197,
+        180
+      ],
+      "phase": 3,
+      "direction": 1,
+      "source": "p3d1-retry.png",
+      "sourceSHA256": "5bd7650973022d399ec49b5ae330459905ea7f45ec33ea942a6771d87b981e2e"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        99,
+        11,
+        356,
+        401
+      ],
+      "sourcePixels": 63589,
+      "hash": "857632581ece786d408cc5eef46da094de1f157cb4647cb81ff45170933b2503",
+      "oldBBox": [
+        15,
+        16,
+        89,
+        105
+      ],
+      "nativeBBox": [
+        46,
+        32,
+        164,
+        210
+      ],
+      "widthRatio": 0.7972972972972973,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 108.0,
+      "newFootX": 108.0,
+      "solidRatio": 0.9319642461402083,
+      "visible": 13537,
+      "inputWH": [
+        118,
+        178
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        543,
+        11,
+        800,
+        401
+      ],
+      "sourcePixels": 59935,
+      "hash": "5240a967548818632e68ae79fa25e50eedf2012b6dd9cbb2a85ab227e133adea",
+      "oldBBox": [
+        15,
+        15,
+        90,
+        105
+      ],
+      "nativeBBox": [
+        53,
+        30,
+        173,
+        210
+      ],
+      "widthRatio": 0.8,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9373083997547517,
+      "visible": 13048,
+      "inputWH": [
+        120,
+        180
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        988,
+        11,
+        1242,
+        402
+      ],
+      "sourcePixels": 61796,
+      "hash": "6e746cf1977e41b946a83e24ae762967f258987e12f347a10ac5025881249dc2",
+      "oldBBox": [
+        18,
+        15,
+        88,
+        105
+      ],
+      "nativeBBox": [
+        44,
+        30,
+        161,
+        210
+      ],
+      "widthRatio": 0.8357142857142857,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 100.0,
+      "newFootX": 100.0,
+      "solidRatio": 0.9346661637118069,
+      "visible": 13255,
+      "inputWH": [
+        117,
+        180
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1429,
+        10,
+        1684,
+        400
+      ],
+      "sourcePixels": 59708,
+      "hash": "cf89ee2c87554359c5fc052b6b64e90aa620b3d10136a06c2b16ed5dc54b8564",
+      "oldBBox": [
+        16,
+        15,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        62,
+        30,
+        182,
+        210
+      ],
+      "widthRatio": 0.8,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 122.0,
+      "newFootX": 122.0,
+      "solidRatio": 0.9410465381978825,
+      "visible": 13129,
+      "inputWH": [
+        120,
+        180
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        100,
+        455,
+        356,
+        842
+      ],
+      "sourcePixels": 61870,
+      "hash": "deaf7c2fd4687fa7da2413454f36f36fa012385130a51aa82302c8cd06f36f06",
+      "oldBBox": [
+        16,
+        15,
+        88,
+        105
+      ],
+      "nativeBBox": [
+        56,
+        30,
+        176,
+        210
+      ],
+      "widthRatio": 0.8333333333333334,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9312559293585346,
+      "visible": 13703,
+      "inputWH": [
+        120,
+        180
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        536,
+        456,
+        797,
+        843
+      ],
+      "sourcePixels": 59980,
+      "hash": "5eeee8cd94e7c8ec8d9543b4194c5204ce0c13a8eba03d465a41d565d11bd07c",
+      "oldBBox": [
+        16,
+        15,
+        91,
+        105
+      ],
+      "nativeBBox": [
+        46,
+        30,
+        168,
+        210
+      ],
+      "widthRatio": 0.8133333333333334,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 122.0,
+      "newFootX": 122.0,
+      "solidRatio": 0.9313324238290132,
+      "visible": 13194,
+      "inputWH": [
+        122,
+        180
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        919,
+        456,
+        1241,
+        838
+      ],
+      "sourcePixels": 63723,
+      "hash": "b29cdb5de4e91b2a7f4e0ec2645ac29baa4a1d5b9cd2106e778e84b2d01965db",
+      "oldBBox": [
+        6,
+        15,
+        88,
+        105
+      ],
+      "nativeBBox": [
+        27,
+        30,
+        180,
+        210
+      ],
+      "widthRatio": 0.9329268292682927,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 114.0,
+      "solidRatio": 0.9381314878892734,
+      "visible": 14450,
+      "inputWH": [
+        153,
+        180
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2.png",
+      "sourceSHA256": "fdceb4f81492d48b7e5be5b8ed06ddb2c6b07554167fbdd3b53cef6f282e9137"
+    },
+    {
+      "slot": 7,
+      "correctedStrike": true,
+      "hash": "2772c82b3c89c32dff405c05a2e0c5690adca69ce000fca0f2f9c13ebcf28e79",
+      "oldBBox": [
+        5,
+        16,
+        105,
+        105
+      ],
+      "nativeBBox": [
+        1,
+        32,
+        209,
+        210
+      ],
+      "widthRatio": 1.04,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 115.0,
+      "solidRatio": 0.9247078902455035,
+      "visible": 15234,
+      "inputWH": [
+        208,
+        178
+      ],
+      "phase": 3,
+      "direction": 2,
+      "source": "p3d2-slot7.png",
+      "sourceSHA256": "8cf51af80b495abf0790bafd6ebf2bbc5c102922c87307d52b9714b112ec5746"
+    },
+    {
+      "slot": 0,
+      "sourceBBox": [
+        99,
+        9,
+        354,
+        366
+      ],
+      "sourcePixels": 57103,
+      "hash": "b2bda301049403222430b64107ca5b70d67022dae6812906f5787cd73b4a8129",
+      "oldBBox": [
+        25,
+        15,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        55,
+        30,
+        184,
+        210
+      ],
+      "widthRatio": 0.9084507042253521,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9485113357006283,
+      "visible": 14644,
+      "inputWH": [
+        129,
+        180
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 1,
+      "sourceBBox": [
+        536,
+        9,
+        799,
+        367
+      ],
+      "sourcePixels": 54277,
+      "hash": "0e63e31c03e465225af2f4b0fb28b4351aafef6ca1e76cfa79dfd111ebac703e",
+      "oldBBox": [
+        23,
+        16,
+        98,
+        105
+      ],
+      "nativeBBox": [
+        55,
+        32,
+        186,
+        210
+      ],
+      "widthRatio": 0.8733333333333333,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 116.0,
+      "newFootX": 116.0,
+      "solidRatio": 0.9432582194311045,
+      "visible": 13535,
+      "inputWH": [
+        131,
+        178
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 2,
+      "sourceBBox": [
+        984,
+        10,
+        1242,
+        371
+      ],
+      "sourcePixels": 56228,
+      "hash": "ba267722885e47c07df34306672e06d4bac62676f6940e8f810a313d5fdc92d1",
+      "oldBBox": [
+        27,
+        16,
+        95,
+        105
+      ],
+      "nativeBBox": [
+        57,
+        32,
+        184,
+        210
+      ],
+      "widthRatio": 0.9338235294117647,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 114.0,
+      "newFootX": 114.0,
+      "solidRatio": 0.9436035511570369,
+      "visible": 13742,
+      "inputWH": [
+        127,
+        178
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 3,
+      "sourceBBox": [
+        1436,
+        9,
+        1688,
+        368
+      ],
+      "sourcePixels": 53821,
+      "hash": "066ac7b53acdb62d5c783b025085cd1f1d93b16952c2ff48c56cbf39b9677289",
+      "oldBBox": [
+        23,
+        15,
+        92,
+        105
+      ],
+      "nativeBBox": [
+        48,
+        30,
+        174,
+        210
+      ],
+      "widthRatio": 0.9130434782608695,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 102.0,
+      "newFootX": 102.0,
+      "solidRatio": 0.9424153166421207,
+      "visible": 13580,
+      "inputWH": [
+        126,
+        180
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 4,
+      "sourceBBox": [
+        102,
+        456,
+        355,
+        810
+      ],
+      "sourcePixels": 53695,
+      "hash": "082475b547a1533e60b58c90b6d8c56e69ea37e34bb4856d7d269526763463f8",
+      "oldBBox": [
+        26,
+        15,
+        95,
+        105
+      ],
+      "nativeBBox": [
+        56,
+        30,
+        185,
+        210
+      ],
+      "widthRatio": 0.9347826086956522,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 112.0,
+      "newFootX": 112.0,
+      "solidRatio": 0.9442501249196945,
+      "visible": 14009,
+      "inputWH": [
+        129,
+        180
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 5,
+      "sourceBBox": [
+        545,
+        457,
+        798,
+        813
+      ],
+      "sourcePixels": 54844,
+      "hash": "df7bba81e6ff7aa2824fa27c6a29ad235064bb03e85afd54916b86cd0f9e185b",
+      "oldBBox": [
+        23,
+        16,
+        96,
+        105
+      ],
+      "nativeBBox": [
+        47,
+        32,
+        173,
+        210
+      ],
+      "widthRatio": 0.863013698630137,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 104.0,
+      "newFootX": 104.0,
+      "solidRatio": 0.945474372955289,
+      "visible": 13755,
+      "inputWH": [
+        126,
+        178
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 6,
+      "sourceBBox": [
+        977,
+        459,
+        1242,
+        812
+      ],
+      "sourcePixels": 55790,
+      "hash": "5284551684b320f54cea7f10ff523f06270e40eef730af624d3d6ab6493e3ee6",
+      "oldBBox": [
+        26,
+        17,
+        102,
+        105
+      ],
+      "nativeBBox": [
+        61,
+        34,
+        193,
+        210
+      ],
+      "widthRatio": 0.868421052631579,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 124.0,
+      "newFootX": 124.0,
+      "solidRatio": 0.9465730860130345,
+      "visible": 13963,
+      "inputWH": [
+        132,
+        176
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    },
+    {
+      "slot": 7,
+      "sourceBBox": [
+        1298,
+        457,
+        1716,
+        811
+      ],
+      "sourcePixels": 61224,
+      "hash": "8571590fbb2130bc320a3b397e0322644102b68dee48015ba8c1ec31c50d32e9",
+      "oldBBox": [
+        2,
+        16,
+        109,
+        105
+      ],
+      "nativeBBox": [
+        11,
+        32,
+        221,
+        210
+      ],
+      "widthRatio": 0.9813084112149533,
+      "heightRatio": 1.0,
+      "foot": 105.0,
+      "oldFoot": 105,
+      "oldFootX": 138.0,
+      "newFootX": 138.0,
+      "solidRatio": 0.9339701262901468,
+      "visible": 15599,
+      "inputWH": [
+        210,
+        178
+      ],
+      "phase": 3,
+      "direction": 3,
+      "source": "p3d3-retry.png",
+      "sourceSHA256": "dc5cfa7a2d9cb5ddd1efc2c6fd7f9f166d82d9bf4b78693b7451fe75dc2f62d0"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 // Authored late-map species: bounded physical actions with independent timing.
 const LateSpecies=(()=>{
- const R=Object.freeze({ambushLead:60,ambushRadius:25,ambushTravel:.48,carryLife:7,carryMaxDistance:330,gatherLife:.64,gatherCadence:.12,gatherRange:45,gatherMax:5,releaseRange:25,returnProtection:10,chainHalf:48,chainReach:9,chainLife:1.65,guardLife:3.3,guardGap:29,mirrorLife:1.9,mirrorCone:.80,reflectWarn:.52,reflectSpeed:160,reflectRange:140,waveStart:18,waveMax:142,waveSpeed:95,waveWidth:8,waveGap:1.0,barrierRadius:15,barrierLife:5,barrierHits:2,rewindRecord:1.55,rewindSample:.12,rewindBack:.58,rewindRadius:23});
+ const R=Object.freeze({ambushLead:60,ambushRadius:25,ambushTravel:.48,carryLife:7,carryMaxDistance:330,gatherLife:.64,gatherCadence:.12,gatherRange:45,gatherMax:5,releaseRange:25,returnProtection:10,chainHalf:48,chainReach:9,chainLife:1.65,guardLife:3.3,guardGap:29,mirrorLife:1.9,mirrorCone:.80,reflectWarn:.52,reflectSpeed:160,reflectRange:140,waveStart:18,waveMax:142,waveSpeed:95,waveWidth:8,waveGap:1.0,barrierRadius:15,barrierLife:5,barrierHits:2,rewindRecord:1.55,rewindSample:.12,rewindBack:.58,rewindRadius:23,crossLead:42,crossSide:34,crossPause:.16,crossRadius:13,crossSpeed:2.7,darkRadius:64,darkLife:3.7,darkExposure:.95,seekWarn:.60,seekSpeed:90,seekLife:2.6,seekTurn:1.55});
  const carrying=new Set();
  function valid(e){return !e.dead&&!e.big&&NightRules.defs[e.type]?.late&&NightRules.areaFor(e.type)===map;}
- function cancel(e){e.lateWarn=0;e.lateMark=null;e.lateTarget=null;e.attackAnim=0;e.lateCD=.9;e.lateChain=null;e.lateGuardTarget=null;e.lateGuard=0;e.lateGuardBraced=false;e.lateMirror=0;e.lateMirrorReady=false;e.lateReflect=null;e.lateWave=null;e.lateBarrierMark=null;e.lateRewind=null;} 
+ function cancel(e){e.lateWarn=0;e.lateMark=null;e.lateTarget=null;e.attackAnim=0;e.lateCD=.9;e.lateChain=null;e.lateGuardTarget=null;e.lateGuard=0;e.lateGuardBraced=false;e.lateMirror=0;e.lateMirrorReady=false;e.lateReflect=null;e.lateWave=null;e.lateBarrierMark=null;e.lateRewind=null;e.lateCross=null;e.lateDarkMark=null;e.lateDark=null;e.lateSeekWarn=0;} 
  // The original gem objects stay in the shared array. No new resource is
  // created by collecting or dropping; held entries bypass ordinary magnet and
  // old-distance/cap pruning until the carrier resolves.
@@ -83,6 +83,29 @@ const LateSpecies=(()=>{
   if(!q.back||q.index<0){e.nightDash=0;e.lateRewind=null;e.lateCD=NightRules.defs[e.type].cool;e.lateFX=.28;e.attackAnim=.28;e.attackKind='sand-rewind-impact';GameEvents.emit('enemy:attack',e);
    if(dist(e,q.origin)<6&&dist(e,p)<R.rewindRadius&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0))takeDamage(e.damage*1.12,{sourceType:52,x:e.x,y:e.y,kind:'sand-rewind'});}
  }
+ function crossAim(e){if(!(e.lateMotion>.18))return null;const ux=e.lateMoveX,uy=e.lateMoveY,x=p.x+ux*R.crossLead,y=p.y+uy*R.crossLead,side=(e.flankLane||0)%2?1:-1;
+  for(const s of [side,-side]){const a={x:x-uy*R.crossSide*s,y:y+ux*R.crossSide*s},b={x:x+uy*R.crossSide*s,y:y-ux*R.crossSide*s};
+   if(dist(e,a)>155||LocationGeometry.blocked(map,a.x,a.y,11)||LocationGeometry.blocked(map,b.x,b.y,11)||LocationGeometry.firstBlock(map,e.x,e.y,a.x-e.x,a.y-e.y,11)||LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,11))continue;
+   if(![-1,1].some(k=>!LocationGeometry.firstBlock(map,p.x,p.y,-ux*42-uy*k*22,-uy*42+ux*k*22,12)))continue;
+   return {ox:e.x,oy:e.y,points:[a,b],active:false,index:0,pause:0,hit:false};
+  }return null;
+ }
+ function crossStep(e,q,dt){if(q.pause>0){q.pause=Math.max(0,q.pause-dt);return;}const target=q.points[q.index],dx=target.x-e.x,dy=target.y-e.y,n=Math.hypot(dx,dy),step=Math.min(n,e.speed*R.crossSpeed*dt),ox=e.x,oy=e.y;
+  if(n>1e-5)LocationGeometry.move(map,e,dx/n*step,dy/n*step,11);
+  if(!q.hit&&cavePointSegment(p.x,p.y,ox,oy,e.x,e.y)<=R.crossRadius&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)&&p.inv<=0&&p.burst<=0){q.hit=true;takeDamage(e.damage*1.10,{sourceType:53,x:e.x,y:e.y,kind:'abyss-cross-step'});}
+  if(n<=step+.02||Math.hypot(e.x-ox,e.y-oy)<step-.01){if(q.index===0&&dist(e,target)<2){q.index=1;q.pause=R.crossPause;}else{e.lateCross=null;e.nightDash=0;e.lateCD=NightRules.defs[e.type].cool;e.lateFX=.27;e.attackAnim=.27;e.attackKind='cross-step-end';}}
+ }
+ function darkInside(q){return q&&q.life>0&&dist(p,q)<R.darkRadius&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0);}
+ function darknessAim(e){if(!OrdinaryAim.reachable(e,p,NightRules.defs[e.type].range)||LocationGeometry.blocked(map,p.x,p.y,4))return null;return {x:p.x,y:p.y};}
+ function darkTick(e,dt){const q=e.lateDark;if(!q)return;q.life=Math.max(0,q.life-dt);if(!q.life){e.lateDark=null;e.lateSeekWarn=0;return;}
+  const inside=darkInside(q)&&OrdinaryAim.reachable(e,p,170);
+  if(q.fired)return;
+  if(!inside){q.exposure=0;e.lateSeekWarn=0;return;}
+  if(e.lateSeekWarn>0){e.lateSeekWarn=Math.max(0,e.lateSeekWarn-dt);if(!e.lateSeekWarn){const a=e.lateSeekAngle,dx=Math.cos(a),dy=Math.sin(a),x=e.x+dx*12,y=e.y+dy*12;if(!LocationGeometry.firstBlock(map,e.x,e.y,x-e.x,y-e.y,1)){addEnemyShot({x,y,vx:dx*R.seekSpeed,vy:dy*R.seekSpeed,life:R.seekLife,damage:e.damage*1.10,sourceType:54,sourceX:e.x,sourceY:e.y,sourceBig:false,kind:'abyss-seeker'});q.fired=true;e.attackAnim=.3;e.attackKind='light-seeker';GameEvents.emit('enemy:attack',e);}else q.exposure=0;}return;}
+  q.exposure=Math.min(R.darkExposure,q.exposure+dt);
+  if(q.exposure>=R.darkExposure){e.lateSeekWarn=R.seekWarn;e.lateSeekAngle=Math.atan2(p.y-e.y,p.x-e.x);e.attackAnim=R.seekWarn;e.attackKind='light-seeker-warn';GameEvents.emit('enemy:attack',e);}
+ }
+ function steerSeeker(b,dt){if(!(b.life>0))return;const a=Math.atan2(b.vy,b.vx),want=Math.atan2(p.y-b.y,p.x-b.x),delta=Math.atan2(Math.sin(want-a),Math.cos(want-a)),step=R.seekTurn*Math.min(dt,b.life),next=a+clamp(delta,-step,step);b.vx=Math.cos(next)*R.seekSpeed;b.vy=Math.sin(next)*R.seekSpeed;}
  function moveTo(e,dt,g,f=1){const dx=g.x-e.x,dy=g.y-e.y,n=Math.hypot(dx,dy)||1,t=Math.min(n,e.speed*dt*f);e.x+=dx/n*t;e.y+=dy/n*t;}
  function tick(e,dt){if(!valid(e)){release(e,true);return;}
   for(const z of carrying)if(z.dead||!enemies.includes(z))release(z,true);
@@ -91,11 +114,14 @@ const LateSpecies=(()=>{
   if(e.type===52&&e.lateRewind?.stage==='record'){const q=e.lateRewind;q.record=Math.max(0,q.record-dt);q.sample-=dt;if(q.sample<=0){q.points.push({x:e.x,y:e.y});q.sample+=R.rewindSample;}
    if(!q.record){q.points.push({x:e.x,y:e.y});if(rewindLength(q)<18){e.lateRewind=null;e.lateCD=2;}else{q.stage='warn';q.warn=NightRules.defs[e.type].warn;e.attackAnim=q.warn;e.attackKind='sand-rewind-warn';GameEvents.emit('enemy:attack',e);}}}
 
-  if(e.frozen>0){if(e.lateWarn>0||e.lateChain?.life>0||e.lateGuard>0||e.lateMirror>0||e.lateWave||e.lateReflect||e.lateBarrierMark||e.lateRewind)cancel(e);if(e.lateTravel>0||e.type===52){e.lateTravel=0;e.nightDash=0;e.lateMark=null;}release(e);return;}
+  if(e.frozen>0){if(e.lateWarn>0||e.lateChain?.life>0||e.lateGuard>0||e.lateMirror>0||e.lateWave||e.lateReflect||e.lateBarrierMark||e.lateRewind||e.lateCross||e.lateDark||e.lateDarkMark)cancel(e);if(e.lateTravel>0||e.type===52||e.type===53){e.lateTravel=0;e.nightDash=0;e.lateMark=null;}release(e);return;}
   if(e.type===47&&e.lateChain?.life>0){e.lateChain.life=Math.max(0,e.lateChain.life-dt);if(e.lateChain.life>0)chainContact(e);else e.lateChain=null;}
   if(e.type===48&&e.lateGuard>0){e.lateGuard=Math.max(0,e.lateGuard-dt);if(!e.lateGuard||!guardGoal(e,e.lateGuardTarget)){e.lateGuard=0;e.lateGuardTarget=null;e.lateGuardBraced=false;e.lateCD=NightRules.defs[e.type].cool;}}
   if(e.type===49){e.lateMirror=Math.max(0,(e.lateMirror||0)-dt);if(e.lateMirror===0)e.lateMirrorReady=false;if(e.lateReflect){e.lateReflect.left=Math.max(0,e.lateReflect.left-dt);if(e.lateReflect.left===0)fireReflection(e);}}
   if(e.type===50&&e.lateWave?.live)waveStep(e,dt);
+  if(e.type===53){const dx=p.x-(e.latePlayerX??p.x),dy=p.y-(e.latePlayerY??p.y),n=Math.hypot(dx,dy);e.latePlayerX=p.x;e.latePlayerY=p.y;
+   if(n>.035){e.lateMoveX=dx/n;e.lateMoveY=dy/n;e.lateMotion=Math.min(.40,(e.lateMotion||0)+dt);}else e.lateMotion=Math.max(0,(e.lateMotion||0)-dt*2);}
+  if(e.type===54&&e.lateDark)darkTick(e,dt);
   if(e.lateGems?.length){
    if(dist(e,p)>R.carryMaxDistance||dist(e,p)<R.releaseRange){release(e,dist(e,p)>R.carryMaxDistance);return;}
    carryPositions(e,dt);
@@ -173,6 +199,20 @@ const LateSpecies=(()=>{
    if(e.lateCD<=0&&n>50&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===52&&o.lateRewind)){const origin={x:e.x,y:e.y};e.lateRewind={origin,stage:'record',record:R.rewindRecord,sample:R.rewindSample,points:[origin]};e.lateCD=d.cool;e.attackKind='sand-record';GameEvents.emit('enemy:attack',e);return;}
    localMove(e,dt,n,vx,vy);return;
   }
+  if(e.type===53){const q=e.lateCross;
+   if(q?.active){crossStep(e,q,dt);return;}
+   if(e.lateWarn>0){if(OrdinaryAim.tracking(e.lateWarn)){if(!OrdinaryAim.reachable(e,p,d.range)){cancel(e);return;}const z=crossAim(e);if(!z){cancel(e);return;}e.lateCross=z;}
+    e.lateWarn=Math.max(0,e.lateWarn-dt);if(!e.lateWarn){e.lateCross.active=true;e.nightDash=1;e.attackAnim=1;e.attackKind='abyss-cross-step';GameEvents.emit('enemy:attack',e);}return;}
+   if(e.lateCD<=0&&n>40&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===53&&o.lateCross)){const z=crossAim(e);if(z){e.lateCross=z;e.lateWarn=d.warn;e.attackAnim=d.warn;e.attackKind='cross-step-warn';GameEvents.emit('enemy:attack',e);return;}}
+   localMove(e,dt,n,vx,vy);return;
+  }
+  if(e.type===54){
+   if(e.lateSeekWarn>0)return;
+   if(e.lateWarn>0){if(OrdinaryAim.tracking(e.lateWarn)){const q=darknessAim(e);if(!q){cancel(e);return;}e.lateDarkMark=q;}e.lateWarn=Math.max(0,e.lateWarn-dt);if(!e.lateWarn){e.lateDark={...e.lateDarkMark,life:R.darkLife,exposure:0,fired:false};e.lateDarkMark=null;e.lateCD=d.cool;e.attackAnim=.4;e.attackKind='dark-field';GameEvents.emit('enemy:attack',e);}return;}
+   if(e.lateCD<=0&&!e.lateDark&&n>38&&n<d.range&&!enemies.some(o=>o!==e&&!o.dead&&o.type===54&&(o.lateWarn>0||o.lateDark))){const q=darknessAim(e);if(q){e.lateDarkMark=q;e.lateWarn=d.warn;e.attackAnim=d.warn;e.attackKind='dark-field-warn';GameEvents.emit('enemy:attack',e);return;}}
+   if(e.lateDark&&!e.lateDark.fired&&darkInside(e.lateDark)){const f=n<62?-.65:n>90?.65:0;e.x+=vx*e.speed*dt*f;e.y+=vy*e.speed*dt*f;return;}
+   localMove(e,dt,n,vx,vy);
+  }
 
  }
  function drawWarning(e){if(!valid(e))return;
@@ -188,12 +228,18 @@ const LateSpecies=(()=>{
 
   if(e.type===51){const q=e.lateBarrierMark||e.lateBarrier;if(q){const x=X(q.x),y=Y(q.y);c.save();c.translate(x,y);c.scale(1,.72);c.strokeStyle='#c9b797';c.lineWidth=1.4;c.globalAlpha=e.lateBarrier?.life>0?.8:.6;if(e.lateWarn>0)c.setLineDash([4,3]);c.beginPath();c.arc(0,0,R.barrierRadius,0,Math.PI*2);c.stroke();c.restore();if(e.lateBarrier&&typeof LateSpeciesArt!=="undefined")LateSpeciesArt.drawBarrier(q,x,y);}}
   if(e.type===52&&e.lateRewind){const q=e.lateRewind;c.save();c.strokeStyle='#d2bd94';c.lineWidth=1.3;c.globalAlpha=q.stage==='record'?.46:.8;c.setLineDash([3,5]);c.beginPath();c.moveTo(X(q.origin.x),Y(q.origin.y));for(const p of q.points)c.lineTo(X(p.x),Y(p.y));c.lineTo(X(e.x),Y(e.y));c.stroke();c.setLineDash([]);c.translate(X(q.origin.x),Y(q.origin.y));c.scale(1,.72);c.beginPath();c.arc(0,0,R.rewindRadius,0,6.283);c.stroke();c.beginPath();c.moveTo(-5,-6);c.lineTo(5,-6);c.lineTo(-5,6);c.lineTo(5,6);c.closePath();c.stroke();c.restore();}
+  if(e.type===53&&e.lateCross){const q=e.lateCross,points=q.active?[{x:e.x,y:e.y},...q.points.slice(q.index)]:[{x:q.ox,y:q.oy},...q.points];c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.strokeStyle='#c1a8e1';c.globalAlpha=.16;c.lineWidth=R.crossRadius*2;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(points[0].x,points[0].y);for(const p of points.slice(1))c.lineTo(p.x,p.y);c.stroke();c.lineWidth=2;c.globalAlpha=.78;if(e.lateWarn>0&&OrdinaryAim.tracking(e.lateWarn))c.setLineDash([6,4]);c.stroke();c.setLineDash([]);c.restore();}
+  if(e.type===54&&e.lateDarkMark){const q=e.lateDarkMark;c.save();c.translate(X(q.x),Y(q.y));c.scale(1,.72);c.strokeStyle='#c7b0df';c.lineWidth=1.5;c.globalAlpha=.72;if(OrdinaryAim.tracking(e.lateWarn))c.setLineDash([6,4]);c.beginPath();c.arc(0,0,R.darkRadius,0,6.283);c.stroke();c.restore();}
+  if(e.type===54&&e.lateSeekWarn>0){const a=e.lateSeekAngle,x=X(e.x),y=Y(e.y)-13;c.save();c.strokeStyle='#c5b2e3';c.globalAlpha=.86;c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.moveTo(x,y);c.lineTo(X(e.x+Math.cos(a)*62),Y(e.y+Math.sin(a)*62)-13);c.stroke();c.setLineDash([]);c.fillStyle='#d5c7ee';c.beginPath();c.arc(x,y,3.8,0,6.283);c.fill();c.restore();}
   if(e.type===46&&(e.lateWarn>0||e.lateGems?.length)){c.save();const x=X(e.x),y=Y(e.y);c.strokeStyle='#c1c6a9';c.lineWidth=1.2;c.globalAlpha=.76;c.setLineDash([3,3]);
    for(const g of (e.lateTarget?[e.lateTarget]:(e.lateGems||[]).map(q=>q.g))){c.beginPath();c.moveTo(x,y-12);c.lineTo(X(g.x),Y(g.y));c.stroke();}
    c.restore();}
  }
+ // This localized terrain-only shadow is drawn before gems, warnings, bodies,
+ // UI and the hero, so the spell never conceals a real hit telegraph.
+ function drawDarkFields(){if(map!==7)return;for(const e of enemies){const q=e.lateDark;if(e.dead||e.type!==54||!q||q.life<=0)continue;const x=X(q.x),y=Y(q.y),r=R.darkRadius,f=Math.min(1,q.life/.4);c.save();c.translate(x,y);c.scale(1,.72);const g=c.createRadialGradient(0,0,r*.12,0,0,r);g.addColorStop(0,'rgba(14,9,25,.38)');g.addColorStop(.7,'rgba(22,12,34,.31)');g.addColorStop(1,'rgba(36,20,47,.0)');c.globalAlpha=f;c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.strokeStyle=q.exposure>0?'#ab91ce':'#745985';c.globalAlpha=.62*f;c.lineWidth=1.4;c.stroke();if(q.exposure>0&&!q.fired){c.strokeStyle='#d4b8ef';c.lineWidth=2;c.beginPath();c.arc(0,0,r,0,Math.PI*2*q.exposure/R.darkExposure);c.stroke();}c.restore();}}
  function drawCarried(e,x,y){const n=e.lateGems?.length||0;if(e.type!==46||!n||e.dead)return;c.save();c.globalAlpha=.92;c.fillStyle='#252823';c.fillRect(x-14,y-43,28,12);c.strokeStyle='#7898a2';c.lineWidth=.8;c.strokeRect(x-14,y-43,28,12);c.fillStyle='#8bdde7';c.beginPath();c.moveTo(x-9,y-37);c.lineTo(x-5,y-41);c.lineTo(x-1,y-37);c.lineTo(x-5,y-33);c.closePath();c.fill();c.font='bold 9px sans-serif';c.textAlign='left';c.fillStyle='#e2e8d1';c.fillText('×'+n,x+1,y-34);c.restore();
 
  }
- return Object.freeze({R,move,tick,drawWarning,drawCarried,reflectShot,projectileBarrier,hitBarrier,release});
+ return Object.freeze({R,move,tick,drawWarning,drawCarried,drawDarkFields,reflectShot,projectileBarrier,hitBarrier,steerSeeker,release});
 })();

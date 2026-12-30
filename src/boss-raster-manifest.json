@@ -146,12 +146,17 @@
     {
       "name": "ancientNecropolisGuardianRaster",
       "frames": 96,
-      "sha256": "e088bc8012a6c3bc3323772c66d6e8b032adb283bf8c0fce8b2cd6b674eebe68",
+      "sha256": "968ffbc7b4ab1ed606c06f7d20194e27d440147df23fd34747d4a915d02c96b3",
       "files": [
         {
           "path": "boss-raster/ancientNecropolisGuardianRaster-000.js",
-          "sha256": "ce962314187eeec0c419a9b3276ba10e710c1567eccac3dea6d99f33b2ee6067",
-          "bytes": 921293
+          "sha256": "b54dc4a64d001e348ccb6922d6aabb929becd41c2beac1dec8c29844cfa0fb87",
+          "bytes": 4162253
+        },
+        {
+          "path": "boss-raster/ancientNecropolisGuardianRaster-001.js",
+          "sha256": "996705f188d8d635f8e2147cb88472135b8838b7ac1121f261414c140842467a",
+          "bytes": 3537612
         }
       ]
     },

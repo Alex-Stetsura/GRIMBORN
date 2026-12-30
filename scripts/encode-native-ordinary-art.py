@@ -52,7 +52,7 @@ for row in range(rows):
  else:
   # Infantry stay the exact old 59 logical drawing scale with a believable
   # body-height/foot anchor, diverse width from authored anatomy/equipment.
-  target=85 if kind in ['fort25','fort26'] else 83
+  target=90 if kind=='fort28' else 85 if kind in ['fort25','fort26'] else 83
   scale1=min(target/median(z[0].height for z in p),100/max(z[0].width for z in p),98/max(z[0].height for z in p));scale2=min(target/q[0][0].height,100/max(z[0].width for z in q),98/max(z[0].height for z in q))
   if row==3:scale1=scale2=min(scale1,scale2)
  group=[(*z,scale1) for z in p]+[(*z,scale2) for z in q]

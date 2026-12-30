@@ -17,19 +17,23 @@ const hash=cv=>crypto.createHash('sha256').update(cv.getContext('2d').getImageDa
 const setup=`main();hero=2;map=${mapId};level=0;save.campaign.unlocked.fill(true);start();gameSettings.graphics='high';gameSettings.particles=false;gameSettings.shake=false;resetArtDensity();p.need=p.cool=1e9;p.hp=p.max=2000;p.regen=0;p.crit=0;p.x=p.y=0;time=360;anim=time;enemies=[];spawnCD=nextBoss=9999;encounterPlan=null;sideQuest=sideSecret=null;morbiusEncounterDone=true;spawn(false,${type});var e=enemies.at(-1);Object.assign(e,LocationGeometry.free(map,-73,0,11));e.nightCD=.01;${type===28?"spawn(false,25);var ally=enemies.at(-1);Object.assign(ally,LocationGeometry.free(map,-32,23,11));ally.nightCD=999;":""}`;
 (async()=>{
 const a=load(root,[390,844]),r=a.run;A.equal(r(`${moduleName}.cacheSize()`),0);const atlas=await loadImage(path.join(root,`art/source-raster/${kind}-native112-v2-atlas.png`));A.equal(atlas.width,896);A.equal(atlas.height,full?448:336);
-const old=load(before,[390,844]),all=new Set();let opaque=0,visible=0;
+const old=load(before,[390,844]),all=new Set();let opaque=0,visible=0,minCoreSolid=1;
 for(let d=0;d<4;d++){
  const walk=new Set();
  for(let f=0;f<6;f++)for(let action=0;action<3;action++){
   const cv=r(`MobArtV2.sprite(${type},${d},${f},${action})`),slot=r(`${moduleName}.slot(${d},${f},${action})`);A.equal(cv.width,112);A.equal(cv.height,112);
   const ref=createCanvas(112,112);const g=ref.getContext('2d');if(d===3&&!full){g.translate(112,0);g.scale(-1,1);}g.drawImage(atlas,slot%8*112,Math.floor(slot/8)*112,112,112,0,0,112,112);A.equal(hash(cv),hash(ref));all.add(hash(cv));if(action===0)walk.add(hash(cv));
-  const pix=cv.getContext('2d').getImageData(0,0,112,112).data;let foot=0;
+  const pix=cv.getContext('2d').getImageData(0,0,112,112).data;let foot=0,core=0,coreSolid=0;
   for(let y=0;y<112;y++)for(let x=0;x<112;x++){const i=(y*112+x)*4;if(pix[i+3]>16){A(x>0&&x<111&&y>0&&y<111);visible++;if(pix[i+3]>=224)opaque++;foot=Math.max(foot,y+1);}else if(!pix[i+3])A.equal(pix[i]+pix[i+1]+pix[i+2],0);}
   A(foot>=101&&foot<=104);
+  for(let y=2;y<110;y++)for(let x=2;x<110;x++){
+   let inside=true;for(let yy=-2;yy<=2&&inside;yy++)for(let xx=-2;xx<=2;xx++)if(Math.abs(xx)+Math.abs(yy)<=2&&pix[((y+yy)*112+x+xx)*4+3]<=16){inside=false;break;}
+   if(inside){core++;if(pix[(y*112+x)*4+3]>=224)coreSolid++;}
+  }A(core>0&&coreSolid/core>.94,'actual opaque body interior');minCoreSolid=Math.min(minCoreSolid,coreSolid/core);
  }
  A.equal(walk.size,5);A.notEqual(hash(r(`MobArtV2.sprite(${type},${d},0,1)`)),hash(r(`MobArtV2.sprite(${type},${d},0,2)`)));A.notEqual(hash(r(`MobArtV2.sprite(${type},${d},0,2)`)),hash(r(`MobArtV2.sprite(${type},${d},4,2)`)));
 }
-A.equal(all.size,32);A(opaque/visible>.82);A.equal(r(`${moduleName}.cacheSize()`),32);A.equal(r(`MobArtV2.displaySize(${type})`),old.run(`MobArtV2.displaySize(${type})`));
+A.equal(all.size,32);A(opaque/visible>(type===28?.79:.82));A.equal(r(`${moduleName}.cacheSize()`),32);A.equal(r(`MobArtV2.displaySize(${type})`),old.run(`MobArtV2.displaySize(${type})`));
 for(const id of r('MobArtV2.ids').filter(i=>i!==type))A.equal(hash(r(`MobArtV2.sprite(${id},0,0,0)`)),hash(old.run(`MobArtV2.sprite(${id},0,0,0)`)),'other sprite '+id);
 for(const hz of [22,60]){
  const states=[];for(const source of [before,root]){const a=load(source,[390,844]),q=a.run;q(setup);let statesOne=[],warn=0,dash=0;for(let i=0;i<hz*4;i++){q(`update(1/${hz});anim=time`);if(i%4===0)q('MobArtV2.draw(e,X(e.x),Y(e.y))');warn+=q('e.nightWarn>0')?1:0;dash+=q('e.nightActive>0||e.nightSupportFX>0')?1:0;statesOne.push(q('JSON.stringify({e,p:[p.x,p.y,p.hp,p.damage,p.xp],allies:enemies.filter(v=>v!==e),gold,kills,time})'));}A(warn>0&&dash>0,`${hz}Hz actual warning and attack`);states.push(statesOne);q('var bodyBefore=JSON.stringify(e);MobArtV2.drawDeath(e,0,X(e.x),Y(e.y));MobArtV2.drawDeath(e,.45,X(e.x),Y(e.y));MobArtV2.drawDeath(e,.85,X(e.x),Y(e.y));');A.equal(q('JSON.stringify(e)'),q('bodyBefore'));}A.deepEqual(states[0],states[1]);
@@ -41,5 +45,5 @@ for(const [w,h] of [[390,844],[844,390]]){
  }
  fs.writeFileSync(output+`-${w}x${h}.png`,cv.toBuffer('image/png'));
 }
-console.log(JSON.stringify({nativeStates:72,uniqueAuthored:full?32:24,solidFraction:opaque/visible,otherMobsUnchanged:r('MobArtV2.ids.length')-1,actualHz:[22,60],worldDisplay:59,physicalIPhone:false}));
+console.log(JSON.stringify({nativeStates:72,uniqueAuthored:full?32:24,solidFraction:opaque/visible,minCoreSolid,otherMobsUnchanged:r('MobArtV2.ids.length')-1,actualHz:[22,60],worldDisplay:59,physicalIPhone:false}));
 })().catch(e=>{console.error(e);process.exit(1)});

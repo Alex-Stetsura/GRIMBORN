@@ -1350,6 +1350,7 @@ drawRelicVisuals();
 drawMapHazards();
 drawCaveHazards();
 if(typeof NightVisuals!=="undefined")NightVisuals.hazards();
+if(typeof LateSpecies!=="undefined")LateSpecies.drawDarkFields();
 for(const s of bossSouls)drawBossSoul(s);
 if(soulCache){let sx=X(soulCache.x),sy=Y(soulCache.y);
  if(sx<10||sx>W-10||sy<18||sy>H-25){const dx=sx-W/2,dy=sy-H/2,k=Math.min((W/2-13)/Math.max(1,Math.abs(dx)),(H/2-28)/Math.max(1,Math.abs(dy))),ax=W/2+dx*k,ay=H/2+dy*k;
@@ -1375,6 +1376,7 @@ if(e.dead)continue;
 let x=X(e.x),y=Y(e.y);
 EliteEnemies.drawWarning(e);
 drawMapMobWarning(e);
+if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.draw(e,x,y);
 if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
 if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
 drawCaveWarning(e);
@@ -1425,6 +1427,7 @@ drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
 if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.draw(e,x,y);
+
 FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
 if(typeof LateSpecies!=="undefined")LateSpecies.drawCarried(e,x,y);
@@ -1464,6 +1467,8 @@ for(const b of enemyShots){
   weaponPolygon(c,"#461f39",-11,-3,3,-6,8,0,3,6,-11,3,-4,0);
   weaponPolygon(c,"#cf3e66",-6,-2,2,-4,6,0,2,4,-6,2);circle(3,0,1.5,"#fbd0c4");
   c.restore();glow(x,y,21,"#dc4269");
+ }else if(b.sourceType===54){
+  weaponPolygon(c,"#46334f",-9,-3,1,-6,8,0,1,6,-9,3,-4,0);circle(0,0,4,"#a68ac8");circle(2,0,2,"#e2cbf1");c.restore();glow(x,y,14,"#9d78c5");
  }else if(b.sourceType===49){
   weaponPolygon(c,"#455363",-9,-3,1,-5,9,0,1,5,-9,3,-4,0);weaponPolygon(c,"#c2d5ee",-6,-1,2,-3,6,0,2,3,-6,1);c.restore();glow(x,y,13,"#adbfdc");
  }else if(b.sourceType===5){

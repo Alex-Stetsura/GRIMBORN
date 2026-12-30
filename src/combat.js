@@ -160,6 +160,7 @@ function advanceEnemyArrow(b,dt){
 }
 function updateEnemyShots(dt){
 for(let b of enemyShots){
+ if(b.kind==="abyss-seeker"){if(typeof LateSpecies!=="undefined")LateSpecies.steerSeeker(b,dt);advanceEnemyArrow(b,dt);continue;}
  if(b.kind==="ranged"){advanceEnemyArrow(b,dt);continue;}
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
  if(b.life>0&&interceptBoneShot(b))continue;

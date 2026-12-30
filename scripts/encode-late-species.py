@@ -3,7 +3,7 @@
 from PIL import Image
 from scipy import ndimage as ndi
 from pathlib import Path
-import numpy as np, base64, json, struct, sys
+import numpy as np, base64, json, struct, sys, zlib
 N=128
 
 def poses(path,rows=2):
@@ -30,7 +30,7 @@ def encode(im):
   j=i+1
   while j<len(a) and a[j,3]:j+=1
   b.extend(struct.pack('<HH',i,j-i));b.extend(a[i:j].tobytes());i=j
- return base64.b64encode(b).decode()
+ return "~"+base64.b64encode(zlib.compress(b,9)).decode()
 
 root=Path(__file__).resolve().parents[1];r={}
 for t in sys.argv[1:]:
@@ -47,4 +47,4 @@ for t in sys.argv[1:]:
   # One scale for all directions/actions; no per-frame resizing/stretch.
   z=z.resize((round(z.width*scale),round(z.height*scale)),Image.Resampling.LANCZOS);cell=Image.new('RGBA',(N,N));cell.alpha_composite(z,((N-z.width)//2,N-6-z.height));atlas.alpha_composite(cell,((i%4)*N,(i//4)*N));cells.append(encode(cell))
  atlas.save(root/'art/source-raster'/f'late{id}-atlas.png');r[id]=cells
-(root/'src'/'late-species-art-data.js').write_text('// Original generated master poses: synchronous RGBA spans, 128px, four true orientations.\nconst LateSpeciesArtData='+json.dumps(r,separators=(',',':'))+';\n')
+(root/'src'/'late-species-art-data.js').write_text('// Original generated master poses: synchronous lossless zlib RGBA spans, 128px, four true orientations.\nconst LateSpeciesArtData='+json.dumps(r,separators=(',',':'))+';\n')
