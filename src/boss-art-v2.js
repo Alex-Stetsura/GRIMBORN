@@ -606,6 +606,7 @@ const BossArtV2=(()=>{
   if(key==="cathedral"&&cathedralHighReady())return cathedralHighSprite(phase,dir,frame,action);
   if(key==="necropolis"&&necropolisHighReady())return necropolisHighSprite(phase,dir,frame,action);
   if(key==="abyss"&&abyssHighReady())return abyssHighSprite(phase,dir,frame,action);
+  if(key==="11"&&typeof HungryCorpseArt!=="undefined")return HungryCorpseArt.sprite(phase,dir,frame,action);
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
   if((key==="7"||key==="13")&&rasterRecurringMorbiusStone(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
