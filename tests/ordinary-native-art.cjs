@@ -16,7 +16,7 @@ const load=new Function('require','__dirname','readQA',h+';return load;')(requir
 const hash=cv=>crypto.createHash('sha256').update(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data).digest('hex');
 const setup=`main();hero=2;map=${mapId};level=0;save.campaign.unlocked.fill(true);start();gameSettings.graphics='high';gameSettings.particles=false;gameSettings.shake=false;resetArtDensity();p.need=p.cool=1e9;p.hp=p.max=2000;p.regen=0;p.crit=0;p.x=p.y=0;time=360;anim=time;enemies=[];spawnCD=nextBoss=9999;encounterPlan=null;sideQuest=sideSecret=null;morbiusEncounterDone=true;spawn(false,${type});var e=enemies.at(-1);Object.assign(e,LocationGeometry.free(map,-73,0,11));e.nightCD=.01;${type===28||type===36?`spawn(false,${type===28?25:33});var ally=enemies.at(-1);Object.assign(ally,LocationGeometry.free(map,-32,23,11));ally.nightCD=999;`:''}`;
 (async()=>{
-const a=load(root,[390,844]),r=a.run;A.equal(r(`${moduleName}.cacheSize()`),0);const atlas=await loadImage(path.join(root,`art/source-raster/${kind}-native112-v2-atlas.png`));A.equal(atlas.width,896);A.equal(atlas.height,full?448:336);
+const a=load(root,[390,844]),r=a.run;A.equal(r(`${moduleName}.cacheSize()`),0);const revised=path.join(root,`art/source-raster/${kind}-unified-native112-atlas.png`),atlas=await loadImage(fs.existsSync(revised)?revised:path.join(root,`art/source-raster/${kind}-native112-v2-atlas.png`));A.equal(atlas.width,896);A.equal(atlas.height,full?448:336);
 const old=load(before,[390,844]),all=new Set();let opaque=0,visible=0,minCoreSolid=1;
 for(let d=0;d<4;d++){
  const walk=new Set();

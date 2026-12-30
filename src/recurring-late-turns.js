@@ -57,7 +57,7 @@ const RecurringLateTurns=(()=>{
  const hold=e=>!!valid()&&(turn.boss===e||turn.kind==="procession"&&turn.stage==="warn"&&turn.a===e);
  function hurt(q,from){
   if(q.hit)return;
-  q.hit=true;takeDamage(q.boss.guardianProfile.damage,{sourceType:q.boss.type,sourceTitle:q.boss.bossTitle,sourceBig:true,x:from.x,y:from.y,kind:"boss-special",sourceBoss:q.boss});
+  q.hit=true;takeDamage(q.boss.guardianProfile.damage,{sourceType:q.boss.type,sourceTitle:q.boss.bossTitle,sourceBig:true,x:from.x,y:from.y,kind:"boss-special",attackTitle:q.kind==="pavise"?"Рывок к щиту":q.kind==="procession"?"Звон процессии":"Осколок доспеха",reviewWarned:true,sourceBoss:q.boss});
  }
  function update(e,dt){
   if(!turn||turn.boss!==e)return false;

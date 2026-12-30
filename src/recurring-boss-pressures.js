@@ -99,7 +99,7 @@ const RecurringBossPressures=(()=>{
  function hold(e){return !!turn&&turn.boss===e&&valid()&&!(turn.kind==="acid"&&turn.stage==="split");}
  function damage(q,x,y,amount){
   if(q.hit)return;q.hit=true;
-  const e=q.boss;takeDamage(amount,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x,y,kind:"boss-special",sourceBoss:e});
+  const e=q.boss;takeDamage(amount,{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x,y,kind:"boss-special",attackTitle:q.kind==="abbot"?"Цепь панихиды":q.kind==="acid"?"Катящаяся кислотная оболочка":"Подтягивание к крюку",reviewWarned:true,sourceBoss:e});
  }
  function abbotDamage(e){return recurringProfile(e).damage*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));}
  function tetherEnd(a,b){
