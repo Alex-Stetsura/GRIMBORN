@@ -478,7 +478,7 @@ const VillageGuardianPressure=(()=>{
 const GuardianFieldNotes=(()=>{
  const ordinaryKinds=["guardianForest","guardianCave","guardianVillage","guardianSwamp","guardianFortress","guardianCathedral","guardianNecropolis","guardianAbyss"];
  const alternatives=Object.freeze({
-  0:["guardianForestSiege"],1:["guardianCaveFall"],2:["guardianVillageRift"],3:["guardianSwampDive","guardianSwampPressure"],4:["guardianFortressGates"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
+  0:["guardianForestSiege"],1:["guardianCaveFall"],2:["guardianVillageRift"],3:["guardianSwampDive","guardianSwampPressure"],4:["guardianFortressGates","guardianFortressShutters"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
   6:["guardianNecropolisRitual"],7:["guardianAbyssJudgment"]
  });
  const tips=Object.freeze({
@@ -513,6 +513,7 @@ const GuardianFieldNotes=(()=>{
    "Осадные линии расходятся веером. Каменная кладка останавливает наземные линии; можно уйти в видимую тень стены.",
    "После веера добавляется ряд кругов на земле. Стена не спасает от круга под ногами: смещайся в чистую область.",
    "Веер шире и поздний залп плотнее. Сначала покинь направление огня, затем проверь круги перед следующим движением."],
+  guardianFortressShutters:["","Поперечные печные швы следуют за движением до фиксации. После неё уходи в отмеченный свободный проход.","Три шва пересекают путь отхода. Меняй направление до удара, не пробегай вдоль раскалённых следов."],
   guardianFortressGates:[
    "", "Огненные ряды сходятся с двух сторон к исходной точке. Размеченные круги неподвижны; выходи в свободную боковую полосу до последнего удара.",
    "Ворота закрываются тремя сериями. Не жди у стены в отмеченном последнем ряду; выбирай видимую свободную полосу."],
@@ -541,7 +542,7 @@ const GuardianFieldNotes=(()=>{
    "", "Луч недолго наводится, затем фиксируется. Дождись явной фиксации, сместись поперёк луча или используй реальную каменную тень.",
    "После зафиксированного луча приходит второе эхо поперёк первого. Проверяй обе полосы; тень каменной колонны действует лишь там, где действительно перекрывает луч."]
  });
- const names=Object.freeze({guardianForestSiege:"Терновая осада",guardianCaveFall:"Камнепад по маршруту",guardianVillageRift:"Кровавый разлом",guardianSwampDive:"Погружение · всплытие",guardianSwampPressure:"Голод трясины",guardianFortressGates:"Огненные ворота",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianAbyssJudgment:"Приговор · луч / эхо"});
+ const names=Object.freeze({guardianForestSiege:"Терновая осада",guardianCaveFall:"Камнепад по маршруту",guardianVillageRift:"Кровавый разлом",guardianSwampDive:"Погружение · всплытие",guardianSwampPressure:"Голод трясины",guardianFortressGates:"Огненные ворота",guardianFortressShutters:"Печные затворы",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianAbyssJudgment:"Приговор · луч / эхо"});
  const valid=(m,phase,k)=>Number.isInteger(m)&&m>=0&&m<8&&Number.isInteger(phase)&&phase>=1&&phase<=3&&typeof k==="string"&&Object.hasOwn(tips,k)&&!!tips[k][phase-1]&&(ordinaryKinds[m]===k||(alternatives[m]||[]).includes(k));
  const ritual=k=>k==="guardianNecropolisRitual";
  function variant(e){return e.specialKind==="guardianCathedralResonance"&&e.cathedralResonance?.reverse?"guardianCathedralResonanceReverse":e.specialKind;}
@@ -635,9 +636,11 @@ function beginGuardianWarning(e){
   else if(CathedralFarResonance.eligible(e,serial)&&dist(e,p)>=185){e.specialZones=[];e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.75;if(dist(e,p)>=365)e.guardianAttackSerial=serial;return;}
  }
  if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind)){
-  const gates=FortressSiege.fireGates(e,p,serial,e.specialDuration);
+  e.fortressShutters=null;
+  const shutters=FortressSiege.beginShutters(e,serial);
+  const gates=shutters?null:FortressSiege.fireGates(e,p,serial,e.specialDuration);
   if(gates){e.specialKind="guardianFortressGates";e.specialName="ОГНЕННЫЕ ВОРОТА";e.specialZones=gates;}
-  else e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
+  else if(!shutters){if(dist(e,p)>=365){e.warn=0;e.specialActive=0;e.specialZones=[];e.attack=.9;return;}e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);}
  }
  e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
  e.warnMax=e.swampPressure?.warning??(e.villageRift?VillageGuardianPressure.warning():e.caveFall?CaveFinalPressure.warning():e.forestSiege?ForestGuardianPressure.warning(e.phase):1.30-(e.phase-1)*.04);e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
@@ -648,10 +651,13 @@ function updateFinalGuardian(e,dt,n){
  VillageGuardianPressure.observe(e,dt);
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
+ if(e.guardianId==="fortress"&&phase!==e.phase)e.fortressShutters=null;
  if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.villageRift=null;e.caveFall=null;e.forestSiege=null;e.swampPressure=null;if(e.cathedralResonance?.far)e.cathedralResonance=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(e.warn>0&&e.fortressShutters&&!FortressSiege.trackShutters(e,dt,Math.max(0,e.warn-dt)))return;
  if(e.warn>0){if(e.villageRift&&!VillageGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.swampPressure&&!SwampPatriarch.updatePressure(e,Math.max(0,e.warn-dt)))return;if(!CathedralFarResonance.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0){if(e.royalTombs)releaseRoyalRetainers(e);GuardianFieldNotes.complete(e);}return;}
- e.attack-=dt;if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)||VillageGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)||CathedralFarResonance.outerThreat(e)||typeof SwampPatriarch!=="undefined"&&SwampPatriarch.pressureEligible(e,n)))beginGuardianWarning(e);
+ e.attack-=dt;if(e.attack<=0&&n>=365&&map===4&&e.guardianId==="fortress"&&e.phase>=2&&GuardianArena.snapshot().active){beginGuardianWarning(e);return;}
+ if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)||VillageGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)||CathedralFarResonance.outerThreat(e)||typeof SwampPatriarch!=="undefined"&&SwampPatriarch.pressureEligible(e,n)))beginGuardianWarning(e);
 }
 BossTypes.register("finalGuardian",updateFinalGuardian);
 function updateGuardianClock(){if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return;if(GuardianRules.due(time,guardianRun.spawned)&&!morbiusFight)spawnFinalGuardian();}

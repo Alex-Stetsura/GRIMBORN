@@ -103,6 +103,20 @@ function bossSpecialShape(e,alpha,impact=false){
   if(!impact&&r.locked&&r.safe){const a=r.safe;c.strokeStyle="#e1dfb2";c.lineWidth=2;c.globalAlpha=.84;c.beginPath();c.arc(a.x,a.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(a.x-4,a.y);c.lineTo(a.x,a.y+4);c.lineTo(a.x+6,a.y-5);c.stroke();}
   c.restore();return;
  }
+ if(kind==="guardianFortressShutters"&&e.fortressShutters){
+  const s=e.fortressShutters,elapsed=e.specialElapsed||0;
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);
+  for(const q of zones){
+   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;if(impact&&elapsed>q.t+q.d)continue;
+   c.save();c.translate(q.x,q.y);c.rotate(q.a);
+   c.globalAlpha=active?.85:s.locked?.45:.24;c.fillStyle=active?"#ffc16b":"#b95d32";c.fillRect(0,-q.w,q.len,q.w*2);
+   c.globalAlpha=.9;c.strokeStyle=active?"#fff1c8":"#e7a361";c.lineWidth=active?2:1.2;
+   c.setLineDash(active?[]:s.locked?[8,3]:[3,5]);c.strokeRect(0,-q.w,q.len,q.w*2);c.setLineDash([]);
+   c.beginPath();for(let x=6;x<q.len-3;x+=13){c.moveTo(x,-q.w+3);c.lineTo(x+3,0);c.lineTo(x,q.w-3);}c.stroke();c.restore();
+  }
+  if(!impact&&s.locked&&s.safe){const q=s.safe;c.globalAlpha=.9;c.strokeStyle="#f4d197";c.lineWidth=1.5;c.beginPath();c.arc(q.x,q.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(q.x-4,q.y);c.lineTo(q.x-1,q.y+4);c.lineTo(q.x+5,q.y-4);c.stroke();}
+  c.restore();return;
+ }
  if(kind==="guardianNecropolisRitual"&&e.royalTombs){
   const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
   for(const tomb of e.royalTombs){
