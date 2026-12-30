@@ -491,7 +491,11 @@ function updateMorbiusWithBounds(e,dt,n){
  if(bd>limit){e.x=morbiusPoint.x+bx/bd*limit;e.y=morbiusPoint.y+by/bd*limit;}
 }
 const BossTypes=(()=>{
- const defs=new Map([["martyr",updateMartyrBoss],["morbius",updateMorbiusWithBounds]]);
+ const defs=new Map([["martyr",(e,dt,n)=>{
+  if(typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.updateGate(e,dt))return;
+  updateMartyrBoss(e,dt,n);
+  if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.beginGate(e);
+ }],["morbius",updateMorbiusWithBounds]]);
  return Object.freeze({
   register(id,update){if(defs.has(id)||typeof update!=="function")throw Error("Invalid boss: "+id);defs.set(id,update);},
   update(e,dt,n){const fn=defs.get(e.bossKind||(e.morbiusBoss?"morbius":"martyr"));if(fn)fn(e,dt,n);}

@@ -2,8 +2,9 @@
    no extra spawns: the Hungry Corpse tries to consume an actual ordinary mob. */
 const RecurringTurningPoints=(()=>{
  const R=Object.freeze({warn:1.55,travel:2.6,feed:.85,reach:30,heal:.055});
- let feast=null;
- const open=()=>p.hp>0&&map===2&&!morbiusFight&&!portalMode&&!Expedition.active()&&!GuardianArena.active()&&!window.CampaignCoop?.active;
+ let feast=null,gate=null;
+ const commonOpen=()=>p.hp>0&&!morbiusFight&&!portalMode&&!Expedition.active()&&!GuardianArena.active()&&!window.CampaignCoop?.active;
+ const open=()=>map===2&&commonOpen();
  const eligible=e=>open()&&e?.type===11&&e.big&&e.bossKind==="mapRecurring"&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss;
  const valid=()=>!!feast&&eligible(feast.boss)&&!feast.prey.dead&&enemies.includes(feast.boss)&&enemies.includes(feast.prey)&&feast.boss.hp/feast.boss.max>=.34;
  const ordinary=o=>!o.dead&&!o.big&&(o.type===10||o.type===11)&&!o.elite&&!o.encounterId&&!o.storyConsequence&&o.witnessIndex==null&&!o.boneGuard&&!o.royalRetainer&&!o.immortalBy&&!(o.frozen>0)&&!(o.villageGrabWarn>0||o.villageGrabFX>0);
@@ -29,7 +30,76 @@ const RecurringTurningPoints=(()=>{
   if(!boss.dead){boss.attack=Math.max(boss.attack||0,result==="denied"?1.25:.9);}
   GameEvents.emit("boss:feast-end",{boss,prey,result,heal});
  }
- function reset(){settle("cancelled");}
+ function reset(){settle("cancelled");settleGate("cancelled");}
+ function sweep(){
+  if(feast&&!valid())settle(feast.prey.dead?"denied":"cancelled");
+  if(gate&&!validGate())settleGate("cancelled");
+ }
+ const gateR=Object.freeze({warn:2.05,offset:46,half:44});
+ const mage=e=>map===0&&commonOpen()&&e?.type===6&&e.big&&e.bossKind==="martyr"&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss;
+ const validGate=()=>!!gate&&mage(gate.boss)&&enemies.includes(gate.boss)&&gate.boss.hp/gate.boss.max>=.34;
+ function settleGate(result){
+  if(!gate)return;
+  const {boss,a,b}=gate;gate=null;boss.sealGateState=null;boss.attackAnim=0;
+  if(!boss.dead)boss.attack=Math.max(boss.attack||0,result==="broken"?1.5:.9);
+  GameEvents.emit("boss:seal-gate-end",{boss,a,b,result});
+ }
+ function gatePlan(e){
+  const n=dist(e,p);if(n<70||n>145||!visible(e,38))return null;
+  const ux=(p.x-e.x)/n,uy=(p.y-e.y)/n;
+  // Parallel to the current retreat direction but offset sideways. A
+  // deliberate sidestep interrupts it; just running forward will not.
+  for(const sign of [e.wave%2?1:-1,e.wave%2?-1:1]){
+   const m={x:p.x-uy*gateR.offset*sign,y:p.y+ux*gateR.offset*sign},
+    a={x:m.x-ux*gateR.half,y:m.y-uy*gateR.half},b={x:m.x+ux*gateR.half,y:m.y+uy*gateR.half};
+   if(!visible(a,32)||!visible(b,32)||LocationGeometry.blocked(map,a.x,a.y,24)||LocationGeometry.blocked(map,b.x,b.y,24)||LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,12))continue;
+   const beyond={x:m.x-uy*14*sign,y:m.y+ux*14*sign};
+   if(LocationGeometry.firstBlock(map,p.x,p.y,beyond.x-p.x,beyond.y-p.y,12)||!pressureAllowed(e,Math.atan2(b.y-e.y,b.x-e.x)))continue;
+   if(enemies.some(o=>o!==e&&!o.dead&&o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(z=>insideBossZone(z,m.x,m.y)||insideBossZone(z,beyond.x,beyond.y))))continue;
+   return {a,b,m,beyond};
+  }
+  return null;
+ }
+ function beginGate(e){
+  if(gate||!mage(e)||e.sealGateUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
+  const plan=gatePlan(e);if(!plan)return;
+  gate={...plan,boss:e,left:gateR.warn,previous:{x:p.x,y:p.y}};
+  e.sealGateUsed=true;e.sealGateState="warn";e.specialAngle=Math.atan2(gate.b.y-e.y,gate.b.x-e.x);
+  toast("МАГ ПЕЧАТЕЙ · ПЕРЕСЕКИ ПЕЧАТЬ");
+  GameEvents.emit("boss:seal-gate-start",{boss:e,...plan});
+ }
+ function crossesGate(q,from,to){
+  const dx=q.b.x-q.a.x,dy=q.b.y-q.a.y,len=Math.hypot(dx,dy);
+  const ax=from.x-q.a.x,ay=from.y-q.a.y,bx=to.x-q.a.x,by=to.y-q.a.y;
+  const u=(dx*ay-dy*ax)/len,v=(dx*by-dy*bx)/len;
+  if(Math.abs(u-v)<1e-8||u*v>0)return false;
+  const t=u/(u-v);if(t<0||t>1)return false;
+  const along=((ax+(bx-ax)*t)*dx+(ay+(by-ay)*t)*dy)/(len*len);
+  return along>=0&&along<=1;
+ }
+ function updateGate(e,dt){
+  if(!gate||e!==gate.boss)return false;
+  if(!validGate()||e.frozen>0){settleGate("cancelled");return false;}
+  const at={x:p.x,y:p.y};
+  if(crossesGate(gate,gate.previous,at)&&!LocationGeometry.firstBlock(map,gate.previous.x,gate.previous.y,at.x-gate.previous.x,at.y-gate.previous.y,12)){
+   particle(gate.m.x,gate.m.y,"#a4dfcd",16);settleGate("broken");toast("ПЕЧАТЬ РАЗОРВАНА");return true;
+  }
+  gate.previous=at;gate.left-=dt;
+  if(gate.left<=0){
+   if(dist(gate.b,p)<42||LocationGeometry.blocked(map,gate.b.x,gate.b.y,24)){settleGate("cancelled");return true;}
+   particle(e.x,e.y,"#a4dfcd",8);e.x=gate.b.x;e.y=gate.b.y;particle(e.x,e.y,"#a4dfcd",12);settleGate("relocated");return true;
+  }
+  return true;
+ }
+ function drawGate(e){
+  if(!gate||e!==gate.boss||!validGate())return;
+  const a=gate.a,b=gate.b,m=gate.m;
+  c.save();c.strokeStyle="#a6e8d7";c.fillStyle="#15322d";c.lineWidth=2;
+  c.beginPath();c.moveTo(X(a.x),Y(a.y));c.lineTo(X(b.x),Y(b.y));c.stroke();
+  for(const q of [a,b]){const x=X(q.x),y=Y(q.y);c.beginPath();c.moveTo(x,y-11);c.lineTo(x+10,y);c.lineTo(x,y+11);c.lineTo(x-10,y);c.closePath();c.fill();c.stroke();if(q===b){c.fillStyle="#a6e8d7";c.beginPath();c.moveTo(x,y-25);c.lineTo(x+6,y-17);c.lineTo(x-6,y-17);c.closePath();c.fill();}}
+  const x=X(m.x),y=Y(m.y);c.fillStyle="#172621";c.fillRect(x-48,y-31,96,12);c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#b7f5e1";c.fillText("ПЕРЕСЕКИ ПЕЧАТЬ",x,y-22);
+  c.fillStyle="#194137";c.fillRect(x-24,y-17,48,3);c.fillStyle="#b7f5e1";c.fillRect(x-24,y-17,48*clamp(gate.left/gateR.warn,0,1),3);c.restore();
+ }
  function begin(e){
   if(feast||!eligible(e)||e.feastUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.65)return;
   const prey=select(e);if(!prey)return;
@@ -38,7 +108,7 @@ const RecurringTurningPoints=(()=>{
   toast("НЕСЫТЫЙ МЕРТВЕЦ · СОРВИ ПИР");
   GameEvents.emit("boss:feast-start",{boss:e,prey});
  }
- function hold(e){return !!feast&&(e===feast.boss||e===feast.prey)&&valid();}
+ function hold(e){return !!feast&&(e===feast.boss||e===feast.prey)&&valid()||!!gate&&e===gate.boss&&validGate();}
  function update(e,dt){
   if(!feast||e!==feast.boss)return false;
   if(!valid()){settle(feast.prey.dead?"denied":"cancelled");return false;}
@@ -67,6 +137,7 @@ const RecurringTurningPoints=(()=>{
   return true;
  }
  function draw(e,x,y){
+  drawGate(e);
   if(!feast||(e!==feast.boss&&e!==feast.prey)||!valid())return;
   const q=feast.prey,b=feast.boss;
   c.save();
@@ -83,8 +154,8 @@ const RecurringTurningPoints=(()=>{
   }
   c.restore();
  }
- GameEvents.on("enemy:death",e=>{if(feast&&(e===feast.boss||e===feast.prey))settle(e===feast.prey?"denied":"cancelled");});
+ GameEvents.on("enemy:death",e=>{if(feast&&(e===feast.boss||e===feast.prey))settle(e===feast.prey?"denied":"cancelled");if(gate&&e===gate.boss)settleGate("cancelled");});
  GameEvents.on("player:hurt",ev=>{if(ev.hpAfter<=0)reset();});
  GameEvents.on("run:beforeStart",reset);GameEvents.on("guardian:arena",reset);
- return {R,begin,hold,update,draw,reset};
+ return {R,begin,hold,update,draw,reset,sweep,beginGate,updateGate};
 })();

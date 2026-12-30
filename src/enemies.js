@@ -226,6 +226,7 @@ function separateBossStep(e,dx,dy,dt,n){
  const len=Math.max(1,Math.hypot(vx,vy));return {dx:vx/len*budget,dy:vy/len*budget};
 }
 function updateEnemies(dt){
+if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.sweep();
 rebuildMeleeGrid();
 for(let e of enemies){
 if(p.hp<=0)return;

@@ -792,7 +792,7 @@ const BossArtV2=(()=>{
   const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind);
   const basicArrow=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.shootWarn>0,
   basicRelease=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.attackKind==="ranged"&&e.attackAnim>0;
-  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow||e.feastState==="warn",active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
+  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow||e.feastState==="warn"||e.sealGateState==="warn",active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
   const j=e.specialKind==="guardianAbyssJudgment"?e.abyssJudgment:null;
   const angle=e.morbiusBoss?e.mDashAngle:basicArrow?Math.atan2(e.shotTY-e.y,e.shotTX-e.x):basicRelease?Math.atan2(e.attackTY-e.y,e.attackTX-e.x):

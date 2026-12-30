@@ -15,7 +15,8 @@ const GuardianTransformations=(()=>{
    search: for(const preferVisible of [true,false])for(const length of [90,112,70,145])for(const offset of [.55,.9,1.12,1.48,1.88,2.4]){
     const a=base+side*offset,pt={x:p.x+Math.cos(a)*length,y:p.y+Math.sin(a)*length};
     if(preferVisible&&!visible(pt,36)||!inside(pt,ar,18)||dist(pt,e)<48||dist(pt,e)>Math.min(660,ar.radius*1.6)||!clear(p,pt,12)||!clear(e,pt,1)||out.some(x=>dist(x,pt)<68))continue;
-    choice={...pt,cut:false,id:out.length+1};break search;
+    const hp=Math.max(24,Math.min(e.max*.025,p.damage*2.7));
+    choice={...pt,cut:false,dead:false,rootHeart:true,type:-1,big:false,id:out.length+1,hp,max:hp};break search;
    }
    if(!choice)return null;
    out.push(choice);
@@ -58,14 +59,28 @@ const GuardianTransformations=(()=>{
   return q?.points.filter(pt=>!pt.cut&&dist(pt,p)<=rootReach&&clear(p,pt,0)).sort((a,b)=>dist(p,a)-dist(p,b))[0]||null;
  }
  function prompt(){return nearest()?"РАЗОРВАТЬ КОРЕНЬ · E":"";}
- function interact(){
-  const e=guardianRun.enemy,pt=nearest();if(!pt)return false;
-  pt.cut=true;pt.cutAt=time;particle(pt.x,pt.y,"#a8edb7",14);
-  GameEvents.emit("guardian:rootCut",{guardian:e,id:pt.id,x:pt.x,y:pt.y});
+ function targets(){const q=rootState(guardianRun.enemy);return q?q.points.filter(pt=>!pt.cut):[];}
+ // Only the ordinary ranged primary opts in, preserving auto-selection for
+ // all secondary weapons and the player's explicit Guardian focus setting.
+ function rangedTarget(fallback){
+  if(isMeleeHero(hero)||p.guardianPrimaryFocus)return fallback;
+  const reach=basicAttackReach(),limit=Math.min(reach,fallback?dist(p,fallback):Infinity);
+  return targets().filter(pt=>dist(p,pt)<limit&&visible(pt,12)&&clear(p,pt,0)&&!LocationGeometry.projectileBlock(map,p.x,p.y,pt.x-p.x,pt.y-p.y,1)).sort((a,b)=>dist(p,a)-dist(p,b))[0]||fallback;
+ }
+ function hitRoot(pt,damage){
+  if(!targets().includes(pt)||!Number.isFinite(damage)||damage<=0)return false;
+  pt.hp=Math.max(0,pt.hp-damage);particle(pt.x,pt.y,"#a8edb7",3);
+  if(pt.hp===0)cut(pt,"range");return true;
+ }
+ function cut(pt,method){
+  const e=guardianRun.enemy;
+  pt.cut=pt.dead=true;pt.hp=0;pt.cutAt=time;particle(pt.x,pt.y,"#a8edb7",14);
+  GameEvents.emit("guardian:rootCut",{guardian:e,id:pt.id,x:pt.x,y:pt.y,method});
   if(!rootState(e)){toast("СВЯЗЬ РАЗОРВАНА · ДРЕВО ОГОЛЕНО");e.rootHearts=null;}
   else toast("КОРЕНЬ РАЗОРВАН · ОСТАЛСЯ ОДИН");
   $("sideQuestInteract").classList.add("hidden");return true;
  }
+ function interact(){const pt=nearest();return pt?cut(pt,"interact"):false;}
  function next(e,q){
   q.index++;q.castAttempted=false;q.stage="signal";q.remaining=.95;
   if(q.index>=q.points.length){e.choirRelay=null;toast("ХОР УМОЛК · АРХИЕПИСКОП ВОЗВРАЩАЕТСЯ");}
@@ -155,9 +170,9 @@ const GuardianTransformations=(()=>{
    c.fillStyle="#111b20de";c.fillRect(x-width/2,y-6,width,12);
    c.strokeStyle=color;c.lineWidth=.6;c.strokeRect(x-width/2,y-6,width,12);c.fillStyle=color;c.fillText(label,x,y+.5);
   };
-  if(q)for(const pt of q.points)if(!pt.cut)tag(pt,"КОРЕНЬ "+pt.id,"#d0edb6",31);
+  if(q)for(const pt of q.points)if(!pt.cut){tag(pt,"КОРЕНЬ "+pt.id,"#d0edb6",31);const x=X(pt.x),y=Y(pt.y)-23;if(visible(pt,8)){c.fillStyle="#141e1b";c.fillRect(x-13,y,26,3);c.fillStyle="#a8d58d";c.fillRect(x-13,y,26*pt.hp/pt.max,3);}}
   if(rel)for(let i=0;i<rel.points.length;i++){const active=i===rel.index;if(i<rel.index)continue;tag(rel.points[i],"ХОР "+(i+1)+(active?rel.stage==="conduct"?" · ЗВОН":" · ПУТЬ":""),active?"#f0dfff":"#b3a5cc",36);}
   c.restore();
  }
- return Object.freeze({hit,factor,hold,noContact,advance,prompt,interact,status,draw,labels,rootReach,forestDuration,relayLimit});
+ return Object.freeze({hit,factor,hold,noContact,advance,prompt,interact,status,draw,labels,targets,rangedTarget,hitRoot,rootReach,forestDuration,relayLimit});
 })();

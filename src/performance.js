@@ -23,10 +23,10 @@ function clearEnemyShots(){enemyShots=[];}
 function clearProjectiles(){clearPoolList(shots,shotPool);clearPoolList(enemyShots,enemyShotPool);}
 function clearEffects(){clearPoolList(fx,effectPool);}
 // Spatial index built after enemies move. Candidate order equals original array order.
-function buildEnemyGrid(source){
- const size=64,cells=new Map();
- for(let i=0;i<source.length;i++){
-  const e=source[i];if(e.dead)continue;
+function buildEnemyGrid(source,extra=[]){
+ const size=64,cells=new Map(),items=extra.length?source.concat(extra):source;
+ for(let i=0;i<items.length;i++){
+  const e=items[i];if(e.dead)continue;
   const key=Math.floor(e.x/size)+":"+Math.floor(e.y/size);
   let cell=cells.get(key);if(!cell)cells.set(key,cell=[]);cell.push(i);
  }
@@ -37,7 +37,7 @@ function buildEnemyGrid(source){
     const cell=cells.get(cx+":"+cy);if(cell)for(const i of cell)indices.push(i);
    }
   indices.sort((a,b)=>a-b);
-  return indices.map(i=>source[i]);
+  return indices.map(i=>items[i]);
  }};
 }
 const worldTileCache=new Map();

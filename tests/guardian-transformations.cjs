@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const load=new Function('require','__dirname',h+';return load;')(require,__dirname);
-const report={rootCases:0,rootCuts:0,rootTimeout:0,choirCases:0,choirActual:0,choirMoved:0,killCleanup:0,crowd:0,activeDeath:0,playerDeath:0,render:0};
+const report={rootCases:0,rootCuts:0,rootTimeout:0,choirCases:0,choirActual:0,choirMoved:0,killCleanup:0,crowd:0,activeDeath:0,playerDeath:0,render:0,rangedCuts:0,rangedCrowd:0,nearerOrdinary:0};
 for(const hz of [22,60])for(const heroId of [0,2])for(const radius of [150,285,400]){
  const app=load(root,[390,844]),r=app.run,dt=1/hz;
  function setup(m,crowd){
@@ -22,5 +22,14 @@ for(const hz of [22,60])for(const heroId of [0,2])for(const radius of [150,285,4
  const res=JSON.parse(r('JSON.stringify({conduct,stations,wasTravel,walked,hurts,finished:!g.choirRelay})'));assert(res.finished&&res.wasTravel&&res.walked>=100,JSON.stringify(res));assert.equal(res.conduct.length,2,JSON.stringify(res));assert(res.conduct.every((q,i)=>Math.hypot(q.x-res.stations[i].x,q.y-res.stations[i].y)<4),JSON.stringify(res));report.choirActual+=res.conduct.filter(q=>q.actual).length;report.choirMoved+=res.conduct.length;
  r(`hit(g,g.max*3,'normal',{terrainDamage:true});`);assert(r('guardianRun.defeated&&!GuardianArena.active()&&!GuardianTransformations.status()'));report.killCleanup++;
  for(const m of [0,5]){setup(m,false);assert(r('!!GuardianTransformations.status()'));r(`hit(g,g.max*3,'normal',{terrainDamage:true});`);assert(r('guardianRun.defeated&&!GuardianArena.active()&&!GuardianTransformations.status()&&Economy.guardianReward()===0'));report.activeDeath++;setup(m,false);r('p.hp=0');assert(r('!GuardianTransformations.status()&&!GuardianTransformations.prompt()'));report.playerDeath++;}
+}
+// Real primary ranged targeting and swept physical impact. Keep the 36 bodies
+// alive, but on a different legal flank so the marked root has a clear lane.
+for(const hz of [22,60])for(const heroId of [1,2,7]){
+ const app=load(root,[390,844]),r=app.run,dt=1/hz;
+ r(`main();hero=${heroId};map=0;level=0;save.campaign.unlocked.fill(true);start();spawnCD=nextBoss=9999;p.need=1e9;p.hp=p.max=20000;p.regen=0;p.crit=0;enemies=[];time=1800;var g=spawnFinalGuardian(),ar=GuardianArena.snapshot();Object.assign(g,{x:ar.x,y:ar.y,hp:g.max*.69,attack:999});var a0=Math.PI;for(let i=0;i<32;i++){const a=i*Math.PI/16,x=ar.x+Math.cos(a)*150,y=ar.y+Math.sin(a)*150;if(!LocationGeometry.blocked(map,x,y,12)){a0=a;break;}}Object.assign(p,{x:ar.x+Math.cos(a0)*150,y:ar.y+Math.sin(a0)*150});hit(g,g.max*.03,'normal',{terrainDamage:true});updateEnemies(${dt});var hearts=g.rootHearts.points.slice(),first=hearts[0],rootCuts=0;GameEvents.on('guardian:rootCut',q=>{if(q.method==='range')rootCuts++});var initialGold=gold,initialKills=kills,initialXp=p.xp;for(let i=0;i<36;i++){spawn();const e=enemies.at(-1),a=Math.atan2(p.y-first.y,p.x-first.x)+(i%5-2)*.10;Object.assign(e,LocationGeometry.free(map,p.x+Math.cos(a)*(140+i%4*10),p.y+Math.sin(a)*(140+i%4*10),11));e.speed=0;}p.range=Math.max(p.range,190);p.cool=999;var closer=enemies.at(-1),old={x:closer.x,y:closer.y};Object.assign(closer,LocationGeometry.free(map,p.x+12,p.y,11));`);
+ assert(r('GuardianTransformations.rangedTarget(closer)===closer'));report.nearerOrdinary++;
+ r(`Object.assign(closer,old);var beforeRoot=first.hp;var target=GuardianTransformations.rangedTarget(autoTarget(p,[],p.range,'projectile'));if(!target?.rootHeart)throw Error('real ranged root not selected');p.cool=0;for(let i=0;i<${Math.ceil(12/dt)}&&!first.cut;i++){time+=${dt};updateWeapons(${dt});updatePlayerShots(${dt});}if(!first.cut||rootCuts<1)throw Error('real projectile never cut root');`);
+ assert(r('rootCuts>=1&&gold===initialGold&&kills===initialKills&&p.xp===initialXp&&enemies.filter(e=>!e.dead&&!e.big).length===36'));report.rangedCuts++;report.rangedCrowd++;
 }
 assert(report.choirActual>=4,JSON.stringify(report));console.log(JSON.stringify(report,null,2));

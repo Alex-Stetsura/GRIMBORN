@@ -37,6 +37,7 @@ return best;
 }
 
 function hit(e,damage,kind="normal",effect=null){
+if(e.rootHeart){GuardianTransformations.hitRoot(e,damage);return;}
 if(e.dead||ghostPhased(e))return;
 if(e.immortalBy&&!e.immortalBy.dead){
  e.shieldFlash=.14;
@@ -202,7 +203,7 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
   if(e.dead||ghostPhased(e))continue;
   b.x=x+dx*t;b.y=y+dy*t;if(b.kind==="spiderSpit")ArsenalFX.impact(b.kind,b);hit(e,b.damage,b.kind,b);
   particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":b.kind==="fire"?"#ff8b41":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":"#96caff");
-  weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);if(b.kind==="fire")fireSplash(b,e);if(b.kind==="ice"||b.kind==="poison")icePoisonImpact(b,e);b.hitTargets.push(e);b.pierce--;
+  if(!e.rootHeart){weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);if(b.kind==="fire")fireSplash(b,e);if(b.kind==="ice"||b.kind==="poison")icePoisonImpact(b,e);}b.hitTargets.push(e);b.pierce--;
   if(b.pierce<=0){b.life=0;return;}
  }
  b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;
@@ -218,7 +219,7 @@ function advanceLeinadWeb(b,dt,grid){
  const mx=x+dx*stop*.5,my=y+dy*stop*.5,r=Math.hypot(dx,dy)*stop*.5+23;
  let first=null,best=Infinity;
  for(const e of grid.query(mx,my,r)){
-  if(e.dead||ghostPhased(e)||b.hitTargets.includes(e)||b.webHits?.has(e))continue;
+  if(e.dead||e.rootHeart||ghostPhased(e)||b.hitTargets.includes(e)||b.webHits?.has(e))continue;
   const t=shotCircleT(x,y,dx,dy,e,e.big?23:10);
   if(t>stop||wall&&t>=stop||t>=best)continue;
   const sx=x+dx*t,sy=y+dy*t;
@@ -237,19 +238,19 @@ function advanceLeinadWeb(b,dt,grid){
  b.x=x+dx*stop;b.y=y+dy*stop;b.life-=step;if(wall)b.life=0;
 }
 function updatePlayerShots(dt){
-let grid=shots.length?buildEnemyGrid(enemies):null;
+let grid=shots.length?buildEnemyGrid(enemies,GuardianTransformations.targets()):null;
 for(let b of shots){
 const definition=weaponDefinitions.get(b.kind);definition?.updateProjectile?.(b,dt);
 if(b.life<=0)continue;
 if(b.kind==="leinadWeb"){
- if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+ if(grid.source!==enemies)grid=buildEnemyGrid(enemies,GuardianTransformations.targets());
  advanceLeinadWeb(b,dt,grid);continue;
 }
 // Direct magical bolts, curses, spectral bats, fireballs, ice, poison and dragon bolts use a swept hit path.
 // Their inherited terrain traversal, radius, speed, damage and pierce stay unchanged.
 const physical=b.kind==="arrow"||b.kind==="spear"||b.kind==="spiderSpit";
 if(physical||b.kind==="magic"||b.kind==="ashasArc"||b.kind==="bat"||b.kind==="hex"||b.kind==="fire"||b.kind==="ice"||b.kind==="poison"||b.kind==="dragon"){
- if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+ if(grid.source!==enemies)grid=buildEnemyGrid(enemies,GuardianTransformations.targets());
  advancePlayerDirectShot(b,dt,grid,physical);continue;
 }
 const travelDT=Math.min(dt,b.life);
@@ -257,14 +258,14 @@ b.x+=b.vx*travelDT;
 b.y+=b.vy*travelDT;
 b.life-=travelDT;
 
-if(grid.source!==enemies)grid=buildEnemyGrid(enemies);
+if(grid.source!==enemies)grid=buildEnemyGrid(enemies,GuardianTransformations.targets());
 for(let e of grid.query(b.x,b.y,23)){
 if(e.dead||ghostPhased(e))continue;
 
 if(!b.hitTargets.includes(e)&&(!definition?.canHit||definition.canHit(b,e))&&dist(b,e)<(e.big?23:10)){
 hit(e,b.damage,b.kind|| (b.fire?"fire":"normal"),b);
 particle(b.x,b.y,b.kind==="bat"?"#a43d63":b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":b.fire?"#ff8b41":"#96caff");
-weaponDefinitions.get(b.kind)?.onHit?.(b,e);
+if(!e.rootHeart)weaponDefinitions.get(b.kind)?.onHit?.(b,e);
 b.hitTargets.push(e);
 b.pierce--;
 if(b.pierce<=0)b.life=0;
