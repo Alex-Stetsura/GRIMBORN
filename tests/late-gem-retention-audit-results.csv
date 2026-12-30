@@ -1,0 +1,3 @@
+map,seed,time_s,generated_raw_xp,raw_collected,distance_removed_raw,distance_removed_gems,cap_removed_raw,cap_removed_gems,remaining_raw,remaining_gems
+7,12345678,1841.72,1056,430,618,571,0,0,8,8
+8,12345678,1821.72,2406,1277,1113,1066,0,0,16,16

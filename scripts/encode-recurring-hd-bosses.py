@@ -4,8 +4,7 @@ from PIL import Image
 import numpy as np
 from scipy import ndimage as ndi
 root=Path(__file__).resolve().parents[1];src=root/'art/source-raster'; N=192
-old=Image.open(src/'recurring-2630-atlas.png').convert('RGBA')
-def author_frames(path,m,p):
+def author_frames(path,m,p,old):
  raw=np.array(Image.open(path).convert('RGBA')); labels,n=ndi.label(raw[:,:,3]>64);boxes=ndi.find_objects(labels);sizes=np.bincount(labels.flatten());ids=sorted(range(1,n+1),key=lambda j:sizes[j],reverse=True)[:32];assert len(ids)==32 and min(sizes[i] for i in ids)>2000
  assert max([sizes[j] for j in range(1,n+1) if j not in ids] or [0])<min(sizes[i] for i in ids)*.2
  def center(i,axis):b=boxes[i-1][axis];return (b.start+b.stop)/2
@@ -27,9 +26,9 @@ def author_frames(path,m,p):
 if __name__=='__main__':
  import sys
  for id in ([int(x) for x in sys.argv[1:]] or [26,30]):
-  m={26:0,30:1}[id]; atlas=Image.new('RGBA',(8*N,12*N));meta=[];packed=[]
+  m={26:0,30:1,34:0}[id]; old=Image.open(src/('recurring-3437-atlas.png' if id==34 else 'recurring-2630-atlas.png')).convert('RGBA'); atlas=Image.new('RGBA',(8*N,12*N));meta=[];packed=[]
   for p in (1,2,3):
-   source=src/f'recurring-hd-{id}-phase{p}-original.png';frames=author_frames(source,m,p)
+   source=src/f'recurring-hd-{id}-phase{p}-original.png';frames=author_frames(source,m,p,old)
    for i,(cv,v) in enumerate(frames):
     atlas.paste(cv,(i%8*N,((p-1)*4+i//8)*N));raw=bytearray();a=np.array(cv);flat=a.reshape(-1,4);j=0
     while j<len(flat):

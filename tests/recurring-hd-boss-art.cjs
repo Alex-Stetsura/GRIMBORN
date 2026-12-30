@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict"),fs=require("fs"),path=require("path"),crypto=require("crypto"),zlib=require("zlib"),{createCanvas,loadImage}=require("@napi-rs/canvas");
 const root=path.resolve(__dirname,".."),BASE="qa-recurring-hd-baseline";
-function readQA(dir,f){let s=fs.readFileSync(path.join(root,f),"utf8");if(dir===BASE&&f==="src/boss-art-v2.js")s=s.replaceAll("&&RecurringMarksmanGargoyleHD.ready(key)","&&false");return s;}
+function readQA(dir,f){let s=fs.readFileSync(path.join(root,f),"utf8");if(dir===BASE&&f==="src/boss-art-v2.js")s=s.replaceAll("&&RecurringMarksmanGargoyleHD.ready(key)",'&&(String(key)==="34"&&RecurringMarksmanGargoyleHD.ready(key))');return s;}
 const raw=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const h=raw.replace("let capture=false;","let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(844,390);")
 .replace("id,width:0,height:0,style:{}", "id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}")
