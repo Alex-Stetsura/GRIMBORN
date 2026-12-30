@@ -18,6 +18,15 @@ const GuardianTransformations=(()=>{
     const hp=Math.max(24,Math.min(e.max*.025,p.damage*2.7));
     choice={...pt,cut:false,dead:false,rootHeart:true,type:-1,big:false,id:out.length+1,hp,max:hp};break search;
    }
+   if(!choice){
+    // Arena edge/obstacle can rule out a mirror pair: search independent
+    // reachable positions, still keeping the two roots visibly separate.
+    rescue: for(const length of [70,90,112,145,55])for(let i=0;i<32;i++){
+     const a=base+i*Math.PI/16,pt={x:p.x+Math.cos(a)*length,y:p.y+Math.sin(a)*length};
+     if(!inside(pt,ar,18)||dist(pt,e)<48||dist(pt,e)>Math.min(660,ar.radius*1.6)||!clear(p,pt,12)||!clear(e,pt,1)||out.some(x=>dist(x,pt)<68))continue;
+     const hp=Math.max(24,Math.min(e.max*.025,p.damage*2.7));choice={...pt,cut:false,dead:false,rootHeart:true,type:-1,big:false,id:out.length+1,hp,max:hp};break rescue;
+    }
+   }
    if(!choice)return null;
    out.push(choice);
   }
@@ -138,25 +147,33 @@ const GuardianTransformations=(()=>{
   const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel)return;
   c.save();
   if(q)for(const pt of q.points){
-   if(pt.cut)continue;
    const x=X(pt.x),y=Y(pt.y),gx=X(e.x),gy=Y(e.y);
-   c.globalAlpha=.73;c.strokeStyle="#4a5541";c.lineWidth=7;c.beginPath();c.moveTo(gx,gy);c.lineTo(x,y);c.stroke();
-   c.strokeStyle="#9fce89";c.lineWidth=2;c.stroke();
+   // The live tether conveys the same guardian/object link; its bark is
+   // solid, with a thin muted sap seam rather than a neon rope.
+   if(!pt.cut){
+    const dx=x-gx,dy=y-gy,n=Math.max(1,Math.hypot(dx,dy)),bend=Math.min(9,n*.08)*(pt.id===2?1:-1),bx=-dy/n*bend,by=dx/n*bend;
+    c.globalAlpha=.82;c.lineCap="round";c.strokeStyle="#241913";c.lineWidth=7;c.beginPath();c.moveTo(gx,gy);c.bezierCurveTo(gx+dx*.33+bx,gy+dy*.33+by,gx+dx*.67-bx,gy+dy*.67-by,x,y);c.stroke();
+    c.strokeStyle="#62513b";c.lineWidth=4;c.stroke();c.strokeStyle="#9eae68";c.lineWidth=1.1;c.stroke();c.lineCap="butt";
+   }
    if(x<-85||y<-85||x>W+85||y>H+85)continue;
    c.globalAlpha=1;
-   if(typeof ForestArenaArt!=="undefined")ForestArenaArt.draw(c,2,x,y,52,pt.id===2);
-   glow(x,y-14,35,"#80d599");c.lineWidth=1.5;circle(x,y,rootReach,"#a9dc95");
+   GuardianObjectiveArt.draw(c,pt.cut?1:0,x,y,pt.id===2);
+   if(!pt.cut){
+    const pulse=.5+.5*Math.sin(time*5+pt.id);glow(x,y-27,24,"#b9bd6c",.18+pulse*.10);
+    // Exact existing interaction reach, low-key and dashed, not a damage zone.
+    c.globalAlpha=.70;c.lineWidth=1.2;c.setLineDash?.([4,5]);circle(x,y,rootReach,"#b6c58d");c.setLineDash?.([]);
+   }
   }
   if(rel)for(let i=0;i<rel.points.length;i++){
    const pt=rel.points[i],x=X(pt.x),y=Y(pt.y),active=i===rel.index;
    if(active&&rel.stage!=="conduct"){
-    c.globalAlpha=.62;c.strokeStyle="#d4b8ff";c.lineWidth=2;c.setLineDash?.([7,6]);c.beginPath();c.moveTo(X(e.x),Y(e.y));c.lineTo(x,y);c.stroke();c.setLineDash?.([]);
+    c.globalAlpha=.50;c.strokeStyle="#c5b6dd";c.lineWidth=1.5;c.setLineDash?.([7,6]);c.beginPath();c.moveTo(X(e.x),Y(e.y));c.lineTo(x,y);c.stroke();c.setLineDash?.([]);
    }
    if(x<-90||y<-90||x>W+90||y>H+90)continue;
-   c.globalAlpha=active?1:.42;
-   if(typeof ArenaStageArt!=="undefined")ArenaStageArt.draw(c,5,x,y,57,i===1);
-   c.lineWidth=active?2:1;circle(x,y,25,active?"#ead8ff":"#8274a0");
-   if(active)glow(x,y-18,34,"#c6b5ec");
+   // Inactive is a full solid unlit sculpture, not a transparent ghost.
+   c.globalAlpha=1;GuardianObjectiveArt.draw(c,active?2:3,x,y,i===1);
+   c.globalAlpha=active?.55:.24;c.lineWidth=active?1.2:.7;c.setLineDash?.([4,5]);circle(x,y,25,active?"#d7c7ed":"#92859d");c.setLineDash?.([]);
+   if(active){const pulse=.5+.5*Math.sin(time*6);glow(x,y-31,28,"#c6b5ec",.20+pulse*.13);}
   }
   c.restore();
  }
@@ -174,8 +191,8 @@ const GuardianTransformations=(()=>{
    c.fillStyle="#111b20de";c.fillRect(x-width/2,y-6,width,12);
    c.strokeStyle=color;c.lineWidth=.6;c.strokeRect(x-width/2,y-6,width,12);c.fillStyle=color;c.fillText(label,x,y+.5);
   };
-  if(q)for(const pt of q.points)if(!pt.cut){tag(pt,"КОРЕНЬ "+pt.id,"#d0edb6",31);const x=X(pt.x),y=Y(pt.y)-23;if(visible(pt,8)){c.fillStyle="#141e1b";c.fillRect(x-13,y,26,3);c.fillStyle="#a8d58d";c.fillRect(x-13,y,26*pt.hp/pt.max,3);}}
-  if(rel)for(let i=0;i<rel.points.length;i++){const active=i===rel.index;if(i<rel.index)continue;tag(rel.points[i],"ХОР "+(i+1)+(active?rel.stage==="conduct"?" · ЗВОН":" · ПУТЬ":""),active?"#f0dfff":"#b3a5cc",36);}
+  if(q)for(const pt of q.points)if(!pt.cut){tag(pt,"КОРЕНЬ "+pt.id,"#d0edb6",65);const x=X(pt.x),y=Y(pt.y)-56;if(visible(pt,8)){c.fillStyle="#141e1b";c.fillRect(x-13,y,26,3);c.fillStyle="#a8d58d";c.fillRect(x-13,y,26*pt.hp/pt.max,3);}}
+  if(rel)for(let i=0;i<rel.points.length;i++){const active=i===rel.index;if(i<rel.index)continue;tag(rel.points[i],"ХОР "+(i+1)+(active?rel.stage==="conduct"?" · ЗВОН":" · ПУТЬ":""),active?"#f0dfff":"#b3a5cc",67);}
   c.restore();
  }
  return Object.freeze({hit,factor,hold,noContact,advance,prompt,interact,status,draw,labels,targets,rangedTarget,hitRoot,rootReach,forestDuration,relayLimit});

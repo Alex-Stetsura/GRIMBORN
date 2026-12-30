@@ -13,6 +13,16 @@ const GuardianBattleShifts=(()=>{
    if(kind==='fold'&&pair.some(pt=>!clear(pt,pt,1)))continue;
    return pair;
   }
+  // At a curved arena edge a perfectly mirrored pair may be impossible.
+  // Use two independently reachable points rather than silently skipping
+  // the fight phase; retain separation and the ordinary path requirement.
+  const candidates=[];
+  for(const d of [90,112,72,145,55])for(let i=0;i<32;i++){
+   const b=a+i*Math.PI/16,pt={x:p.x+d*Math.cos(b),y:p.y+d*Math.sin(b)};
+   if(!legal(pt,ar,kind==='fold'?20:12)||!clear(p,pt,12)||dist(pt,e)<45)continue;
+   candidates.push(pt);
+  }
+  for(const one of candidates)for(const two of candidates)if(dist(one,two)>=92)return [one,two];
   return null;
  }
  function marshalState(e){const q=e?.marshalCommand;return valid(e)&&q&&time<q.until?q:null;}
