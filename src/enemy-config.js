@@ -143,7 +143,12 @@ const EnemyTypes = (()=>{
  defs.get(6).move=(e,dt,n,vx,vy)=>{
   const bp=balanceProfile(),retreat=e.big?bp.guardRetreat:165,close=e.big?bp.bossGap:215;
   if(n<retreat){e.x-=vx*e.speed*.72*dt;e.y-=vy*e.speed*.72*dt;}
-  else if(n>close){e.x+=vx*e.speed*.38*dt;e.y+=vy*e.speed*.38*dt;}
+  else if(n>close){
+   // The recurring Seal Mage has its own native boss speed. The .38
+   // support-formation movement belongs only to ordinary shield casters.
+   const factor=e.big&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge?1:.38;
+   e.x+=vx*e.speed*factor*dt;e.y+=vy*e.speed*factor*dt;
+  }
  };
  return Object.freeze({
   register(id,def){if(!Number.isInteger(id)||id<8||defs.has(id)||typeof def.stats!=="function")throw Error("Invalid enemy: "+id);const entry={...def};defs.set(id,entry);custom.push([id,entry]);},

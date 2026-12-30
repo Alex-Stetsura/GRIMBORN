@@ -187,7 +187,7 @@ if(burstDt>0){
 moveSlice(dx,dy,walkDt);
 
 window.ClassTraits?.tick(p,time,dt,Math.hypot(p.x-traitOldX,p.y-traitOldY)>.05||length>.05||burstDt>0);
-p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt);
+p.hp=Math.min(p.max,p.hp+effectiveRegen()*dt*nightCenserFieldFactor());
 {
  const recovery=leechRecoveryRate();
  p.leechBudget=Math.min(recovery*1.5,(p.leechBudget||0)+recovery*dt);

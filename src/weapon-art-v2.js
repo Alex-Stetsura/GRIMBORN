@@ -528,9 +528,56 @@ function nativeAreaCue(c,e,x,y,t){
  }
  c.restore();return true;
 }
+// Instant impacts have a full native footprint at birth. No extra
+// expanding damage disks; the fading flames/ice are only material effects.
+function elementSplashCue(c,e,x,y,t){
+ const r=e.radius,fade=1-t,fire=e.kind==="fire",
+ p=fire?(e.evo?P.void:P.flame):P.ice,n=quality()===0?8:14;
+ c.save();
+ const aura=c.createRadialGradient(0,0,0,0,0,r);
+ aura.addColorStop(0,p[3]+"9e");aura.addColorStop(.24,p[2]+"55");aura.addColorStop(.72,p[1]+"24");aura.addColorStop(1,p[0]+"00");
+ c.save();c.translate(x,y);c.scale(1,.72);c.fillStyle=aura;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.restore();
+ for(let i=0;i<n;i++){
+  const a=i*TAU/n+.13+(i%3)*.018,dx=Math.cos(a),dy=Math.sin(a)*.72,nx=-Math.sin(a),ny=Math.cos(a)*.72;
+  const tipX=x+dx*r,tipY=y+dy*r,baseX=x+dx*r*(.30+.23*t),baseY=y+dy*r*(.30+.23*t),w=(fire?3.2:3.8)*fade+.45;
+  if(fire){
+   // Broad soft-edged tongues: curve and taper rather than rigid
+   // triangles. The glimmering ground ends still reach the tested edge.
+   const h=(8+(i%4)*3)*fade,midX=x+dx*r*.72,midY=y+dy*r*.72;
+   c.save();c.globalAlpha*=.50+.10*(i%3);
+   const flame=c.createLinearGradient(baseX,baseY,tipX,tipY);flame.addColorStop(0,p[0]+"22");flame.addColorStop(.28,p[1]+"c8");flame.addColorStop(.54,p[2]+"df");flame.addColorStop(.82,p[1]+"8c");flame.addColorStop(1,p[3]+"00");
+   c.fillStyle=flame;c.beginPath();c.moveTo(baseX+nx*w*1.6,baseY+ny*w);
+   c.bezierCurveTo(midX+nx*w*1.7,midY+ny*w*1.7-h*.6,midX+nx*w*.6,midY+ny*w-h,tipX,tipY);
+   c.bezierCurveTo(midX-nx*w*1.1,midY-ny*w-h*.4,midX-nx*w*.5,midY-ny*w*.5,baseX-nx*w*.7,baseY-ny*w*.7);
+   c.closePath();c.fill();
+   c.globalAlpha*=.68;line(c,[midX-nx*w*.2,midY-h*.70,midX+dx*3,midY+dy*3-h*.6],p[3],.65);
+   // A dim hot fragment lands on the actual outer footprint, without
+   // implying another projectile or a larger radius.
+   oval(c,tipX,tipY,1.1*fade+.2,.55*fade+.1,p[2]);
+   c.restore();
+  }else{
+   // Ice fracture: a fine frozen fissure on the ground, small raised
+   // crystal facets along it. Nothing becomes a giant flat spike.
+   const mx=x+dx*r*.69,my=y+dy*r*.69,high=(5+i%4)*fade;
+   c.save();c.globalAlpha*=.43+.13*(i%3);
+   const kinkX=mx+nx*w*.45,kinkY=my+ny*w*.45;
+   line(c,[baseX,baseY,kinkX,kinkY,tipX,tipY],p[0],2.1*fade+.4);
+   line(c,[baseX,baseY,kinkX,kinkY,tipX,tipY],p[2],.80);
+   for(const k of [.52,.82]){
+    const xx=x+dx*r*k,yy=y+dy*r*k,v=w*(.62+.15*(i%3)),z=high*(k<.6?1:.64);
+    poly(c,[xx-nx*v,yy-ny*v,xx,yy-z,xx+dx*v,yy+dy*v,xx+nx*v,yy+ny*v],p[1],p[0],.45);
+    poly(c,[xx,yy-z,xx+dx*v,yy+dy*v,xx+nx*v,yy+ny*v],p[2],p[0],.35);
+    line(c,[xx,yy-z,xx+dx*v,yy+dy*v],p[3],.55);
+   }c.restore();
+  }
+ }
+ if(window.gameSettings?.particles!==false)fragments(c,x,y,p,t,0,fire?"ember":"steel",e.evo,fire?9:7);
+ c.restore();return true;
+}
 const areaKinds=new Set(["gust","chapaEcho","runeMine","hammer","vortex","boneShield","dawnWard","funeralLantern"]);
 function cue(c,e,x,y,t){
  const p=material(e.kind,e.evo),a=e.angle||0,kind=e.kind,cast=e.stage==="cast",r=e.radius||24;
+ if(e.elementSplash)return elementSplashCue(c,e,x,y,t);
  if(e.areaSource||e.boneIntercept)return nativeAreaCue(c,e,x,y,t);
  if(kind==="hammer")return hammerImpact(c,e,x,y,t);
  if(kind==="funeralLantern")return lanternPulse(c,e,x,y,t);
@@ -540,7 +587,23 @@ function cue(c,e,x,y,t){
  if(kind==="chapaEcho"&&cast)return false;
  if(kind==="voidBeam"&&cast){
   // A ragged fold in space, turbulent ink and slashes, rather than a laser.
-  const length=e.radius||120;c.save();c.translate(x,y-12);c.scale(1,.72);c.rotate(a);
+  const length=e.radius||120;
+  // The actual world-space width is the half-width tested by native
+  // combat. Only the ground penumbra depicts it; the original raised
+  // narrow tear retains its identity and actors keep their own hit size.
+  if(Number.isFinite(e.width)&&e.width>0){
+   const b=e.width;c.save();c.translate(x,y);c.scale(1,.72);c.rotate(a);
+   const shade=c.createLinearGradient(0,-b,0,b);
+   shade.addColorStop(0,"#a897be14");shade.addColorStop(.17,"#4c3b653d");shade.addColorStop(.5,"#20162e72");shade.addColorStop(.83,"#4c3b653d");shade.addColorStop(1,"#a897be14");
+   c.fillStyle=shade;c.beginPath();c.moveTo(0,0);c.lineTo(Math.min(length*.08,14),-b);c.lineTo(length,-b);c.lineTo(length,b);c.lineTo(Math.min(length*.08,14),b);c.closePath();c.fill();
+   const n=quality()===0?5:9;
+   for(const sign of [-1,1]){c.save();c.globalAlpha*=.50;line(c,[0,sign*b,length,sign*b],p[2],.55);c.globalAlpha*=.85;
+    for(let i=0;i<n;i++){const at=(i+.2)*length/n,end=Math.min(length,at+length/n*.68),inset=b*(.13+.09*(i%3));
+     poly(c,[at,sign*b,end,sign*b,end-length/n*.16,sign*(b-inset),at+length/n*.18,sign*(b-inset*.43)],p[1]);
+    }c.restore();}
+   c.restore();
+  }
+  c.save();c.translate(x,y-12);c.scale(1,.72);c.rotate(a);
   const w=e.evo?7:4,steps=quality()===0?5:8;
   const path=[];for(let i=0;i<=steps;i++){const xx=i*length/steps,yy=Math.sin(i*2.3+t*10)*w*.36;path.push(xx,yy+(i%2?w*.7:w));}
   for(let i=steps;i>=0;i--){const xx=i*length/steps,yy=Math.sin(i*2.3+t*10)*w*.36;path.push(xx,yy-(i%2?w*.7:w));}
@@ -581,7 +644,7 @@ function cue(c,e,x,y,t){
  }else{
   const style=kind==="fire"||kind==="dragon"?"ember":kind==="poison"?"smoke":kind==="bat"?"blood":"steel";
   fragments(c,x,y-8,p,t,a,style,e.evo,kind==="raven"?5:kind==="spear"?4:kind==="arrow"?3:kind==="multishot"?6:8);
-  if(kind==="ice"){groundedRing(c,x,y-4,14+t*5,p,t,"ripple",e.evo);for(let i=0;i<4;i++){const u=i*PI/2+a,xx=x+Math.cos(u)*(9+7*t),yy=y-6+Math.sin(u)*(7+4*t);poly(c,[xx,yy-5,xx+3,yy,xx,yy+2,xx-2,yy],p[2],p[0],.55);}}
+  if(kind==="ice"){if(!e.evo)groundedRing(c,x,y-4,14+t*5,p,t,"ripple",false);for(let i=0;i<4;i++){const u=i*PI/2+a,xx=x+Math.cos(u)*(9+7*t),yy=y-6+Math.sin(u)*(7+4*t);poly(c,[xx,yy-5,xx+3,yy,xx,yy+2,xx-2,yy],p[2],p[0],.55);}}
   else if(kind==="poison"){oval(c,x,y-4,7+t*16,3+t*8,p[1],true,2);}
   else if(kind==="lightning"){for(let i=0;i<4;i++){const u=i*PI/2+a,xx=x+Math.cos(u)*15*t,yy=y-8+Math.sin(u)*15*t*.72;line(c,[x,y-8,xx+4,yy-3,xx,yy],p[3],1.25);}}
   else if(kind==="magic"||kind==="hex"){const q=5+11*t;line(c,[x,y-q-8,x+q,y-8,x,y+q-8,x-q,y-8,x,y-q-8],p[2],1.2);}

@@ -60,7 +60,7 @@ const GuardianPrimaryFocus=(()=>{
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
  const origin=options.origin||{x:p.x,y:p.y};
- GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,halfArc:options.halfArc,baseKind:options.baseKind,...(options.hammerPhase?{hammerPhase:options.hammerPhase}:{})});
+ GameEvents.emit("weapon:cast",{kind,hero,evolution:!!evolution,origin,target:target?{x:target.x,y:target.y}:null,angle:options.angle??aimAngle(target,origin),radius:options.radius,halfArc:options.halfArc,baseKind:options.baseKind,...(Number.isFinite(options.width)?{width:options.width}:{}),...(options.hammerPhase?{hammerPhase:options.hammerPhase}:{})});
  if(animate)GameEvents.emit("player:shoot",{x:target?.x??p.x,y:target?.y??p.y,angle:options.angle??aimAngle(target,origin)});
 }
 // Reach of the visible primary weapon, separate from the existing arsenal
@@ -392,7 +392,7 @@ registerWeapon("voidBeam",{
    const angle=a+offset,vx=Math.cos(angle),vy=Math.sin(angle),targets=[];
    for(const e of enemies){if(e.dead||ghostPhased(e)||used.has(e))continue;const dx=e.x-p.x,dy=e.y-p.y,along=dx*vx+dy*vy,across=Math.abs(dx*vy-dy*vx);if(along>=0&&along<=reach&&across<=width+(e.big?12:5))targets.push([e,along]);}
    targets.sort((a,b)=>a[1]-b[1]);for(const [e] of targets.slice(0,3+r)){used.add(e);hit(e,p.damage*(.78+r*.18)*(evo?1.08:1),"voidBeam",{evolution:evo});}
-   castCue("voidBeam",target,offset<=0,{angle,radius:reach,evolution:evo});
+   castCue("voidBeam",target,offset<=0,{angle,radius:reach,width,evolution:evo});
   }
   p.voidBeamCD=Math.max(2.15,3.65-r*.23);
  }

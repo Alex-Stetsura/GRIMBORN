@@ -30,15 +30,20 @@ start(5,"shieldvow");r("for(let i=0;i<4;i++)shoot(enemies[0]);let hpBefore=p.hp;
 start(5,"gravejudgment");r("shoot(enemies[0]);let singleDamage=5000-enemies[0].hp;enemies[0].hp=5000;shoot(enemies[0])");assert(r("5000-enemies[0].hp>singleDamage"));
 start(6,"witchbrew");r("for(let i=0;i<3;i++)shoot(enemies[0])");assert(r("enemies.some(e=>e.hp<5000)"));
 start(6,"moonhex");r("shoot(enemies[0]);shoot(enemies[0])");assert(r("enemies.some(e=>e.chainSlowUntil>time)"));
-start(7,"twinconverge");r("shoot(enemies[0]);shoot(enemies[0])");assert.equal(r("shots.length"),5);
+start(7,"twinconverge");r("var target=enemies[0],linked=Malkar.target(p,[],p.range);var beforeTwin=target.hp,beforeLink=linked.hp;shoot(target);var firstTwin=beforeTwin-target.hp,firstLink=beforeLink-linked.hp;shoot(target);var secondTwin=beforeTwin-target.hp-firstTwin,secondLink=beforeLink-linked.hp-firstLink");assert.equal(r("shots.length"),0);
+assert(r("linked!==target&&firstLink===0"));
+assert(Math.abs(r("firstTwin-p.damage*.78*.83"))<1e-7);
+assert(Math.abs(r("secondTwin-p.damage*.78*.83"))<1e-7);
+assert(Math.abs(r("secondLink-p.damage*.55"))<1e-7);
+assert(r("p.buildCasts===2&&p.sealFx.filter(f=>f.r===0).length===3"));
 start(7,"veilward");r("let veilBefore=enemies[0].x;for(let i=0;i<3;i++)shoot(enemies[0])");assert(r("enemies[0].x>veilBefore"));
-start(8,"silkweaver");r("shootLeinadWeb()");assert.equal(r("p.leinadWebCD"),2);
-start(8,"spiderhunter");r("shootLeinadWeb()");assert.equal(r("p.leinadWebCD"),3.55);
+start(8,"silkweaver");assert.equal(r("shootLeinadWeb()"),false);r("time=270;Archanit.update(0)");assert.equal(r("Archanit.stage(p)"),2);r("shootLeinadWeb()");assert.equal(r("p.leinadWebCD"),2);
+start(8,"spiderhunter");assert.equal(r("shootLeinadWeb()"),false);r("time=270;Archanit.update(0)");assert.equal(r("Archanit.stage(p)"),2);r("shootLeinadWeb()");assert.equal(r("p.leinadWebCD"),3.55);
 start(9,"echoquake");r("let echoBefore=enemies[0].x;for(let i=0;i<3;i++)shoot(enemies[0])");assert(r("enemies[0].x>echoBefore"));
 start(9,"echohymn");r("shoot(enemies[0]);shoot(enemies[0]);let echoDamage=5000-enemies[0].hp;shoot(enemies[0])");assert(r("5000-enemies[0].hp>echoDamage"));
 const drawn=[];
 for(const [h,id,act] of [[0,"axebreaker","shoot(enemies[0])"],[1,"bonechain","shoot(enemies[0]);shoot(enemies[0])"],[2,"eagleeye","shoot(enemies[5])"],[5,"shieldvow","for(let i=0;i<4;i++)shoot(enemies[0])"],[6,"witchbrew","for(let i=0;i<3;i++)shoot(enemies[0])"],[7,"twinconverge","shoot(enemies[0]);shoot(enemies[0])"],[8,"silkweaver","shootLeinadWeb()"],[9,"echohymn","for(let i=0;i<3;i++)shoot(enemies[0])"]]){
- start(h,id);r(act);const draw=a.capture(()=>r("HeroBuilds.draw()"));assert(draw.length>2,id+" rendered");drawn.push(draw);
+ start(h,id);if(h===8){r("time=270;Archanit.update(0)");assert.equal(r("Archanit.stage(p)"),2);}r(act);const draw=a.capture(()=>r("HeroBuilds.draw()"));assert(draw.length>2,id+" rendered");drawn.push(draw);
 }
 assert.equal(new Set(drawn).size,drawn.length);
 start(0,"axebreaker");assert.equal(r("HeroBuilds.active().id"),"axebreaker");assert.equal(JSON.parse(a.storage.get("grimborn_3d_solo_save_v1")).heroBuilds["0"],"axebreaker");

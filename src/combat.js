@@ -72,7 +72,7 @@ let healed=terrain?0:Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
 }
 const beforeLeech=p.hp;
-p.hp=Math.min(p.max,p.hp+healed);
+p.hp=Math.min(p.max,p.hp+healed*nightCenserFieldFactor());
 if(p.hp>beforeLeech&&!challengeNoHeal())window.ClassTraits?.leech(p,p.hp-beforeLeech,time);
 
 if(fx.length<180){
@@ -175,11 +175,12 @@ function fireSplash(b,e){
  const radius=weaponRadius(p.evoFire?52:32);
  for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&dist(b,other)<radius)
   hit(other,b.damage*(p.evoFire?.75:.5),"fire",b);
+ GameEvents.emit("weapon:elementSplashVisual",{kind:"fire",x:b.x,y:b.y,radius,evolution:!!p.evoFire});
 }
 function icePoisonImpact(b,e){
  if(b.kind==="ice"){
   e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
-  if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true,ownerId:b.ownerId});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
+  if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});GameEvents.emit("weapon:elementSplashVisual",{kind:"ice",x:e.x,y:e.y,radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true,ownerId:b.ownerId});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
  }
  if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution,ownerId:b.ownerId});
 }
