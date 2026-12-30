@@ -4,6 +4,7 @@ const GuardianTransformations=(()=>{
  const forestDuration=15,rootReach=38,relayLimit=14,relaySpeed=108;
  const valid=e=>!!(state==="play"&&p.hp>0&&e===guardianRun.enemy&&e?.finalGuardian&&!e.dead&&e.guardianMap===map&&GuardianArena.active()&&!e.echoTrial&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active);
  const clear=(a,b,r)=>!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,r);
+ const visible=(pt,margin)=>Math.abs(pt.x-p.x)<=Math.max(20,W/2-margin)&&Math.abs((pt.y-p.y)*.72)<=H/2-margin-12;
  const inside=(a,ar,r)=>dist(a,ar)<ar.radius-r-5&&!LocationGeometry.blocked(map,a.x,a.y,r);
  function rootPoints(e){
   const ar=GuardianArena.snapshot(),base=Math.atan2(p.y-e.y,p.x-e.x),out=[];
@@ -11,9 +12,9 @@ const GuardianTransformations=(()=>{
    let choice=null;
    // Direct walking access from the current real player position; no
    // generated pickup behind masonry or outside the final boundary.
-   search: for(const length of [112,90,145,70])for(const offset of [1.12,1.48,.9,1.88,2.4,.55]){
+   search: for(const preferVisible of [true,false])for(const length of [90,112,70,145])for(const offset of [.55,.9,1.12,1.48,1.88,2.4]){
     const a=base+side*offset,pt={x:p.x+Math.cos(a)*length,y:p.y+Math.sin(a)*length};
-    if(!inside(pt,ar,18)||dist(pt,e)<48||dist(pt,e)>Math.min(660,ar.radius*1.6)||!clear(p,pt,12)||!clear(e,pt,1)||out.some(x=>dist(x,pt)<68))continue;
+    if(preferVisible&&!visible(pt,36)||!inside(pt,ar,18)||dist(pt,e)<48||dist(pt,e)>Math.min(660,ar.radius*1.6)||!clear(p,pt,12)||!clear(e,pt,1)||out.some(x=>dist(x,pt)<68))continue;
     choice={...pt,cut:false,id:out.length+1};break search;
    }
    if(!choice)return null;
@@ -23,10 +24,10 @@ const GuardianTransformations=(()=>{
  }
  function choirPoints(e){
   const ar=GuardianArena.snapshot(),base=Math.atan2(p.y-e.y,p.x-e.x)+Math.PI/2;
-  for(const offset of [0,.45,-.45,.9,-.9,1.4,-1.4,Math.PI/2]){
+  for(const preferVisible of [true,false])for(const offset of [0,.45,-.45,.9,-.9,1.4,-1.4,Math.PI/2]){
    for(const radius of [108,132,88,68]){
     const a=base+offset,one={x:e.x+Math.cos(a)*radius,y:e.y+Math.sin(a)*radius},two={x:e.x-Math.cos(a)*radius,y:e.y-Math.sin(a)*radius};
-    if(!inside(one,ar,25)||!inside(two,ar,25)||dist(one,p)<48||dist(two,p)<48||!clear(e,one,24)||!clear(one,two,24))continue;
+    if(preferVisible&&(!visible(one,40)||!visible(two,40))||!inside(one,ar,25)||!inside(two,ar,25)||dist(one,p)<48||dist(two,p)<48||!clear(e,one,24)||!clear(one,two,24))continue;
     return [one,two];
    }
   }
@@ -125,9 +126,8 @@ const GuardianTransformations=(()=>{
    c.strokeStyle="#9fce89";c.lineWidth=2;c.stroke();
    if(x<-85||y<-85||x>W+85||y>H+85)continue;
    c.globalAlpha=1;
-   if(typeof ForestArenaArt!=="undefined")ForestArenaArt.draw(c,2,x,y,68,pt.id===2);
+   if(typeof ForestArenaArt!=="undefined")ForestArenaArt.draw(c,2,x,y,52,pt.id===2);
    glow(x,y-14,35,"#80d599");c.lineWidth=1.5;circle(x,y,rootReach,"#a9dc95");
-   c.font="bold 11px sans-serif";c.textAlign="center";c.fillStyle="#d0edb6";c.fillText("ЖИВОЙ КОРЕНЬ "+pt.id,x,y-46);
   }
   if(rel)for(let i=0;i<rel.points.length;i++){
    const pt=rel.points[i],x=X(pt.x),y=Y(pt.y),active=i===rel.index;
@@ -136,12 +136,28 @@ const GuardianTransformations=(()=>{
    }
    if(x<-90||y<-90||x>W+90||y>H+90)continue;
    c.globalAlpha=active?1:.42;
-   if(typeof ArenaStageArt!=="undefined")ArenaStageArt.draw(c,5,x,y,78,i===1);
+   if(typeof ArenaStageArt!=="undefined")ArenaStageArt.draw(c,5,x,y,57,i===1);
    c.lineWidth=active?2:1;circle(x,y,25,active?"#ead8ff":"#8274a0");
-   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle=active?"#ead8ff":"#b3a5cc";c.fillText(active?"ХОР · "+(rel.stage==="signal"?"ПРИЗЫВ":rel.stage==="travel"?"ПЕРЕХОД":"ЗВОН"):"ХОР "+(i+1),x,y-55);
    if(active)glow(x,y-18,34,"#c6b5ec");
   }
   c.restore();
  }
- return Object.freeze({hit,factor,hold,noContact,advance,prompt,interact,status,draw,rootReach,forestDuration,relayLimit});
+ // Small labels above the crowd, after lighting. If an objective is just off
+ // screen the label stays at its real bearing instead of vanishing.
+ function labels(){
+  const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel)return;
+  c.save();c.globalAlpha=1;c.font="bold 8px sans-serif";c.textAlign="center";c.textBaseline="middle";
+  const tag=(pt,label,color,height)=>{
+   const width=Math.min(W-12,(c.measureText(label)?.width??label.length*5)+8),margin=Math.max(28,width/2+3);
+   const sx=X(pt.x),sy=Y(pt.y)-height,x=Math.max(margin,Math.min(W-margin,sx)),y=Math.max(32,Math.min(H-38,sy));
+   const off=Math.abs(x-sx)>2||Math.abs(y-sy)>2;
+   if(off){const a=Math.atan2(sy-y,sx-x);c.fillStyle=color;c.beginPath();c.moveTo(x+Math.cos(a)*13,y+Math.sin(a)*13);c.lineTo(x+Math.cos(a+.50)*7,y+Math.sin(a+.50)*7);c.lineTo(x+Math.cos(a-.50)*7,y+Math.sin(a-.50)*7);c.fill();}
+   c.fillStyle="#111b20de";c.fillRect(x-width/2,y-6,width,12);
+   c.strokeStyle=color;c.lineWidth=.6;c.strokeRect(x-width/2,y-6,width,12);c.fillStyle=color;c.fillText(label,x,y+.5);
+  };
+  if(q)for(const pt of q.points)if(!pt.cut)tag(pt,"КОРЕНЬ "+pt.id,"#d0edb6",31);
+  if(rel)for(let i=0;i<rel.points.length;i++){const active=i===rel.index;if(i<rel.index)continue;tag(rel.points[i],"ХОР "+(i+1)+(active?rel.stage==="conduct"?" · ЗВОН":" · ПУТЬ":""),active?"#f0dfff":"#b3a5cc",36);}
+  c.restore();
+ }
+ return Object.freeze({hit,factor,hold,noContact,advance,prompt,interact,status,draw,labels,rootReach,forestDuration,relayLimit});
 })();

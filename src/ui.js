@@ -155,7 +155,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  resetRunIntroduction();
  chosenChallenge=null;chosenEchoRule="legacy";challengeDiscovery=null;
  Atlas.reset();enemies=[];clearProjectiles();gems=[];clearEffects();
- resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();resetCaveHazards();bossSpawnCount=0;altar=null;
+ resetBossEncounter();resetBossGifts();resetGuardians();resetMapEnemyHazards();resetCaveHazards();bossSpawnCount=0;altar=null;GoldAltar.reset();
  p={x:0,y:0,inv:0};
  if(openingEntered)soundtrack.startMenu?.();
  const info=MainHeroInfo[hero]||MainHeroInfo[0],h=heroes[hero]||heroes[0];
@@ -816,6 +816,7 @@ sideQuestCancel();RouteChoices.cancel();
 soundtrack.pause();
 
 state="over";
+GoldAltar.reset();
 GuardianPrimaryFocus.reset();
 if(map===6)retireRoyalRetainers();
 GuardianArena.reset();

@@ -183,7 +183,10 @@ function initMapRecurringBoss(e,wave){
  const d=MapRecurringProfiles[e.type];if(!d)return false;
  Object.assign(e,{wave,phase:1,bossKind:"mapRecurring",bossTitle:d.title,guardianProfile:{...d,damage:d.damage*diff[level][2]},guardianAttackSerial:0,specialZones:[],specialActive:0,specialColor:d.color,warn:0,attackAnim:0});return true;
 }
-BossTypes.register("mapRecurring",updateFinalGuardian);
+BossTypes.register("mapRecurring",(e,dt,n)=>{
+ if(RecurringTurningPoints.update(e,dt))return;
+ updateFinalGuardian(e,dt,n);RecurringTurningPoints.begin(e);
+});
 BossTypes.register("detachedArm",updateFinalGuardian);
 EnemyTypes.register(8,{stats:t=>[35+22*clamp(t/900,0,1),43,9+3*clamp(t/900,0,1)],bossSpeed:51,move:moveTroll});
 EnemyTypes.register(9,{stats:t=>[22+12*clamp(t/900,0,1),49,5.5+1.5*clamp(t/900,0,1)],bossSpeed:55,move:localMove});

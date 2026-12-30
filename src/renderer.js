@@ -1417,6 +1417,7 @@ c.globalAlpha=1;
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
+if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.draw(e,x,y);
 FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
@@ -1483,6 +1484,7 @@ if(hero===3)glow(W/2,H/2-25,27,"#b64c72",0);
 
 c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);
+GoldAltar.drawActivationMotes();
 if(map===2)VillageCart.drawCarry(sideQuest);
 if(map===6)NecropolisPassage.drawCarry(RouteChoices.current);
 ChapterJourney.draw();
@@ -1502,6 +1504,7 @@ if(window.gameSettings?.lighting!==false){
  lighting();
 }
 WeatherState.draw(time,map,"air");
+GuardianTransformations.labels();
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);

@@ -1,0 +1,90 @@
+/* A recurring boss's optional, one-off turning point. No persistent rewards,
+   no extra spawns: the Hungry Corpse tries to consume an actual ordinary mob. */
+const RecurringTurningPoints=(()=>{
+ const R=Object.freeze({warn:1.55,travel:2.6,feed:.85,reach:30,heal:.055});
+ let feast=null;
+ const open=()=>p.hp>0&&map===2&&!morbiusFight&&!portalMode&&!Expedition.active()&&!GuardianArena.active()&&!window.CampaignCoop?.active;
+ const eligible=e=>open()&&e?.type===11&&e.big&&e.bossKind==="mapRecurring"&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss;
+ const valid=()=>!!feast&&eligible(feast.boss)&&!feast.prey.dead&&enemies.includes(feast.boss)&&enemies.includes(feast.prey)&&feast.boss.hp/feast.boss.max>=.34;
+ const ordinary=o=>!o.dead&&!o.big&&(o.type===10||o.type===11)&&!o.elite&&!o.encounterId&&!o.storyConsequence&&o.witnessIndex==null&&!o.boneGuard&&!o.royalRetainer&&!o.immortalBy&&!(o.frozen>0)&&!(o.villageGrabWarn>0||o.villageGrabFX>0);
+ const visible=(o,margin)=>Math.abs(o.x-p.x)<W/2-margin&&Math.abs((o.y-p.y)*.72)<H/2-margin;
+ function select(e){
+  let prey=null,best=Infinity;
+  // Both bodies and the intervening prey must be visible and genuinely
+  // reachable without threading through walls. Ordinary enemies stay live.
+  if(!visible(e,42))return null;
+  for(const o of enemies){
+   if(!ordinary(o)||!visible(o,35))continue;
+   const d=dist(e,o),q=dist(p,o);
+   if(d<48||d>112||q<38||q>130||LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,24)||LocationGeometry.firstBlock(map,p.x,p.y,o.x-p.x,o.y-p.y,12))continue;
+   if(enemies.some(b=>b!==e&&!b.dead&&b.big&&(b.warn>0||b.specialActive>0)&&(b.specialZones||[]).some(z=>insideBossZone(z,o.x,o.y))))continue;
+   if(d<best){best=d;prey=o;}
+  }
+  return prey;
+ }
+ function settle(result,heal=0){
+  if(!feast)return;
+  const {boss,prey}=feast;feast=null;
+  boss.feastState=null;boss.attackAnim=0;
+  if(!boss.dead){boss.attack=Math.max(boss.attack||0,result==="denied"?1.25:.9);}
+  GameEvents.emit("boss:feast-end",{boss,prey,result,heal});
+ }
+ function reset(){settle("cancelled");}
+ function begin(e){
+  if(feast||!eligible(e)||e.feastUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.65)return;
+  const prey=select(e);if(!prey)return;
+  e.feastUsed=true;e.feastState="warn";e.specialAngle=Math.atan2(prey.y-e.y,prey.x-e.x);
+  feast={boss:e,prey,left:R.warn};
+  toast("НЕСЫТЫЙ МЕРТВЕЦ · СОРВИ ПИР");
+  GameEvents.emit("boss:feast-start",{boss:e,prey});
+ }
+ function hold(e){return !!feast&&(e===feast.boss||e===feast.prey)&&valid();}
+ function update(e,dt){
+  if(!feast||e!==feast.boss)return false;
+  if(!valid()){settle(feast.prey.dead?"denied":"cancelled");return false;}
+  if(e.frozen>0){settle("denied");return false;}
+  const q=feast.prey;
+  e.specialAngle=Math.atan2(q.y-e.y,q.x-e.x);
+  if(e.feastState==="warn"){
+   feast.left-=dt;if(feast.left<=0){e.feastState="travel";feast.left=R.travel;}return true;
+  }
+  if(e.feastState==="travel"){
+   const dx=q.x-e.x,dy=q.y-e.y,d=Math.hypot(dx,dy);
+   if(d<=R.reach+.01){e.feastState="feed";feast.left=R.feed;e.attackAnim=R.feed;return true;}
+   feast.left-=dt;
+   const step=Math.min(d-R.reach,e.speed*dt);
+   if(feast.left<=0||LocationGeometry.firstBlock(map,e.x,e.y,dx/d*step,dy/d*step,24)){settle("denied");return true;}
+   // Existing updateEnemies applies the final physical ground move.
+   e.x+=dx/d*step;e.y+=dy/d*step;return true;
+  }
+  feast.left-=dt;e.attackAnim=Math.max(.04,feast.left);
+  if(feast.left<=0){
+   if(dist(e,q)>R.reach+1||LocationGeometry.firstBlock(map,e.x,e.y,q.x-e.x,q.y-e.y,0)){settle("denied");return true;}
+   const hp=Math.min(e.max*.665,e.hp+e.max*R.heal),healed=Math.max(0,hp-e.hp);
+   if(healed>0)e.hp=hp;
+   retireEnemy(q);particle(e.x,e.y,"#d28b68",12);settle("fed",healed);toast("МЕРТВЕЦ ПОЖРАЛ ДОБЫЧУ");
+  }
+  return true;
+ }
+ function draw(e,x,y){
+  if(!feast||(e!==feast.boss&&e!==feast.prey)||!valid())return;
+  const q=feast.prey,b=feast.boss;
+  c.save();
+  if(e===b){
+   c.strokeStyle="#b98462";c.lineWidth=1.5;c.setLineDash([6,5]);
+   c.beginPath();c.moveTo(x,y-6);c.lineTo(X(q.x),Y(q.y)-6);c.stroke();c.setLineDash([]);
+  }else{
+   // This is a target marker, not a damage circle. Paint a bracket/signet
+   // over the ordinary prey so the action is understandable in a crowd.
+   const lift=47;c.strokeStyle="#ffe0a0";c.fillStyle="#2e2018";c.lineWidth=2;
+   c.beginPath();c.moveTo(x,y-lift+4);c.lineTo(x+7,y-lift-3);c.lineTo(x,y-lift-10);c.lineTo(x-7,y-lift-3);c.closePath();c.fill();c.stroke();
+   c.fillStyle="#1a1516";c.fillRect(x-31,y-lift-23,62,11);c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#fff0b5";c.fillText("ДОБЫЧА",x,y-lift-14);
+   c.beginPath();c.moveTo(x-12,y-8);c.lineTo(x-12,y+4);c.lineTo(x-6,y+4);c.moveTo(x+12,y-8);c.lineTo(x+12,y+4);c.lineTo(x+6,y+4);c.stroke();
+  }
+  c.restore();
+ }
+ GameEvents.on("enemy:death",e=>{if(feast&&(e===feast.boss||e===feast.prey))settle(e===feast.prey?"denied":"cancelled");});
+ GameEvents.on("player:hurt",ev=>{if(ev.hpAfter<=0)reset();});
+ GameEvents.on("run:beforeStart",reset);GameEvents.on("guardian:arena",reset);
+ return {R,begin,hold,update,draw,reset};
+})();

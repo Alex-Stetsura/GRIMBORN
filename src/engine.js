@@ -88,7 +88,7 @@ p.hp=p.max;
 p.damage*=1.15;
 Economy.grant(Economy.altar);
 award(4);
-particle(altar.x,altar.y,"#e8c67d",30);
+GoldAltar.activate(altar);
 altar=null;
 }
 
