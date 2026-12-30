@@ -318,8 +318,38 @@ const LocationVisuals=(()=>{
   }
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);c.restore();
  }
+ // The map's own authored high-resolution sarcophagus/obelisk sprite is
+ // already lazily available for its final arena. Reuse its exact native alpha
+ // here for the corresponding STATIC world props, without new texture files
+ // or dynamic collision. Only high detail Necropolis is affected.
+ function necropolisNative(o,x,y,w,h){
+  if(window.gameSettings?.graphics!=="high"||o.map!==6||!o.solid||typeof ArenaStageArt==="undefined")return false;
+  if(o.kind!=="sarcophagus"&&o.kind!=="burialObelisk")return false;
+  const sw0=Math.max(1,Math.round(o.w)),sh0=Math.max(1,Math.round(o.h*.72)),key="necro-native:"+o.kind+":"+sw0+":"+sh0;
+  let cv=stageAtlas.get(key);
+  if(cv){stageAtlas.delete(key);stageAtlas.set(key,cv);}
+  else{
+   const art=ArenaStageArt.sprite(6);if(!art)return false;
+   let sx,sy,sw,sh,dw,dh;
+   if(o.kind==="sarcophagus"){sx=Math.round(art.width*.29);sy=Math.round(art.height*.17);sw=art.width-sx;sh=art.height-sy;dw=sw0+10;dh=dw*sh/sw;}
+   else{sx=0;sy=0;sw=Math.round(art.width*.285);sh=art.height;dw=Math.min(sw0+7,82*sw/sh);dh=dw*sh/sw;}
+   cv=document.createElement("canvas");cv.width=(sw0+PAD*2)*2;cv.height=(sh0+HEAD+FOOT)*2;
+   const g=cv.getContext("2d");g.scale(2,2);g.translate(PAD,HEAD);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+   const base=sh0+3,xx=(sw0-dw)*.5;
+   g.fillStyle="#15121772";g.beginPath();g.ellipse(sw0*.5,base-3,sw0*.47,Math.min(8,sh0*.28),0,0,Math.PI*2);g.fill();
+   g.drawImage(art,sx,sy,sw,sh,xx,base-dh,dw,dh);
+   stageAtlas.set(key,cv);while(stageAtlas.size>STAGE_MAX)stageAtlas.delete(stageAtlas.keys().next().value);
+  }
+  // Exactly one cached draw per visible prop, just as on the old path.
+  c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);c.restore();
+  return true;
+ }
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(necropolisNative(o,x,y,w,h))return;
+  // Same authored world masonry, but native double-density rather than
+  // enlarging a low-density architectural wall sprite on high quality.
+  if(window.gameSettings?.graphics==="high"&&o.map===6&&o.solid&&o.kind==="cryptWall"){drawStatic(o);return;}
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }

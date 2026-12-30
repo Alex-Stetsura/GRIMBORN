@@ -1,11 +1,12 @@
 // Simulate actual parser semantics: inert motion script tags are not executed.
 // A controllable dynamic script queue exercises load/retry/cancel races.
+// The separate Forest HD pack is pre-evaluated to isolate hero loading.
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{createCanvas}=require('@napi-rs/canvas');
 const root=path.resolve(__dirname,'..'),raw=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),tags=new Map([...html.matchAll(/<script type="application\/grimborn-motion" data-motion-id="(\d+)" src="([^"]+)"><\/script>/g)].map(m=>[+m[1],m[2]])),queue=[];
 A.equal(tags.size,13); // all non-default groups, including four Arachnid forms and bat
 function canvas(){return createCanvas(160,160);}
-let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-motion-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:()=>[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion")||match[1].includes("application/grimborn-guardian"))continue;');
+let h=raw.replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?canvas():el(t)").replace('querySelector:()=>null,querySelectorAll:()=>[],body:',`querySelector:s=>{const m=s.match(/data-motion-id="(\\d+)"/);return m&&tags.has(+m[1])?{getAttribute:k=>k==='src'?tags.get(+m[1]):null}:null},querySelectorAll:()=>[],head:{appendChild:s=>queue.push(s)},body:`).replace('for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){','for(const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/g)){if(match[1].includes("application/grimborn-motion")||(match[1].includes("application/grimborn-guardian")&&!match[1].includes(`data-region-id="0"`)))continue;');
 const a=new Function('require','__dirname','canvas','tags','queue',h+';return load;')(require,__dirname,canvas,tags,queue)(root,[390,844]),r=a.run;
 const id=s=>[...tags].find(([,url])=>url===s.src)?.[0],flush=()=>new Promise(setImmediate);
 async function complete(id0,ok=true){const i=queue.findIndex(s=>id(s)===id0);A(i>=0,'expected queued '+id0);const s=queue.splice(i,1)[0];if(ok){r(fs.readFileSync(path.join(root,s.src.split('?')[0]),'utf8'));s.onload();}else s.onerror();await flush();await flush();}

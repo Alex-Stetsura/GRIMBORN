@@ -23,9 +23,11 @@ const LateSpeciesArt=(()=>{
   }
   const v={x:e.x,y:e.y,dir,gait,slot};poses.set(e,v);return v;
  }
- function size(id){return id===45?53:id===46?50:id===47?54:id===48?51:id===49?52:id===50?54:id===51?54:id===52?52:id===53?54:54;}
+ // Shared regional display scale; this is only presentation, never body collision.
+ function size(id){return MobArtV2.displaySize(id);}
+ const originalShadowScale=Object.freeze({45:53,46:50,47:54,48:51,49:52,50:54,51:54,52:52,53:54,54:54});
  function draw(e,x,y){if(!owns(e))return false;const v=pose(e),body=sprite(e.type,v.dir,v.slot);if(!body)return false;const z=size(e.type);
-  c.save();c.fillStyle='#19161b';c.globalAlpha*=.55;c.beginPath();c.ellipse(x,y, e.type===45?18:12,e.type===45?7:4,0,0,Math.PI*2);c.fill();c.restore();
+  c.save();c.fillStyle='#19161b';c.globalAlpha*=.55;c.beginPath();c.ellipse(x,y,(e.type===45?18:12)*z/originalShadowScale[e.type],(e.type===45?7:4)*z/originalShadowScale[e.type],0,0,Math.PI*2);c.fill();c.restore();
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(body,x-z/2,y-z*(N-6)/N,z,z);c.restore();return true;
  }
  function snapshot(e){if(!owns(e))return null;const p=poses.get(e)||pose(e);return {dir:p.dir,slot:p.slot};}

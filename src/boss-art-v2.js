@@ -12,6 +12,7 @@ const BossArtV2=(()=>{
  const CATHEDRAL_HD_SIZE=224,CATHEDRAL_HD_CAP=24,CATHEDRAL_HD_TAG="R0JDQVRIMjI0djE=",cathedralHighCache=new Map();
  const FORTRESS_HD_SIZE=224,FORTRESS_HD_CAP=24,FORTRESS_HD_TAG="R0JGT1JUMjI0djE=",fortressHighCache=new Map();
  const NECROPOLIS_HD_SIZE=224,NECROPOLIS_HD_CAP=24,NECROPOLIS_HD_TAG="R0JORUNSMjI0djE=",necropolisHighCache=new Map();
+ const ABYSS_HD_SIZE=224,ABYSS_HD_CAP=24,ABYSS_HD_TAG="R0JBQlkyMjR2MQ==",abyssHighCache=new Map();
  // name, morphology, cloth/skin, steel/bone, edge/light, emission, weapon, heraldry
  const specs={
   0:["Костяной маршал","bone","#4c4040","#a69a7f","#e4d7b6","#edb86a","halberd","bonecrown"],
@@ -72,7 +73,7 @@ const BossArtV2=(()=>{
  // Every pack is still the exact authored lexical array. Village includes
  // intact/capped bodies and its separate hand (288 poses) in one group.
  const regionKeys=Object.freeze(["forest","cave","village","swamp","fortress","cathedral","necropolis","abyss"]),regionPending=new Map(),regionAssets=new Map(),regionFetched=new Set(),regionBroken=new Set();
- let forestFetchedParts=0,caveFetchedParts=0,villageFetchedParts=0,swampFetchedParts=0,fortressFetchedParts=0,necropolisFetchedParts=0,cathedralFetchedParts=0;
+ let forestFetchedParts=0,caveFetchedParts=0,villageFetchedParts=0,swampFetchedParts=0,fortressFetchedParts=0,necropolisFetchedParts=0,cathedralFetchedParts=0,abyssFetchedParts=0;
  function eagerRegionData(id){
   // At module parse time only: classic script declarations that already
   // exist are captured here. A later script must explicitly register.
@@ -93,18 +94,19 @@ const BossArtV2=(()=>{
   if(data===undefined){
    // An already executed Forest const must never be attempted again if
    // registration is inconsistent; force a clean reload, not fallback art.
-   if(id===0&&forestFetchedParts>0||id===1&&caveFetchedParts>0||id===2&&villageFetchedParts>0||id===3&&swampFetchedParts>0||id===4&&fortressFetchedParts>0||id===6&&necropolisFetchedParts>0||id===5&&cathedralFetchedParts>0){regionBroken.add(id);return false;}
+   if(id===0&&forestFetchedParts>0||id===1&&caveFetchedParts>0||id===2&&villageFetchedParts>0||id===3&&swampFetchedParts>0||id===4&&fortressFetchedParts>0||id===6&&necropolisFetchedParts>0||id===5&&cathedralFetchedParts>0||id===7&&abyssFetchedParts>0){regionBroken.add(id);return false;}
    regionFetched.delete(id);return false;
   } // other source failed to declare: safe to retry it
   if(!Array.isArray(data)||data.length!==(id===2?288:96)||!data.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==="string"))){regionBroken.add(id);return false;}
-  const forestTagged=data.some(q=>q[0]===FOREST_HD_TAG),caveTagged=data.some(q=>q[0]===CAVE_HD_TAG),villageTagged=data.some(q=>q[0]===VILLAGE_HD_TAG),swampTagged=data.some(q=>q[0]===SWAMP_HD_TAG),fortressTagged=data.some(q=>q[0]===FORTRESS_HD_TAG),necropolisTagged=data.some(q=>q[0]===NECROPOLIS_HD_TAG),cathedralTagged=data.some(q=>q[0]===CATHEDRAL_HD_TAG);
+  const forestTagged=data.some(q=>q[0]===FOREST_HD_TAG),caveTagged=data.some(q=>q[0]===CAVE_HD_TAG),villageTagged=data.some(q=>q[0]===VILLAGE_HD_TAG),swampTagged=data.some(q=>q[0]===SWAMP_HD_TAG),fortressTagged=data.some(q=>q[0]===FORTRESS_HD_TAG),necropolisTagged=data.some(q=>q[0]===NECROPOLIS_HD_TAG),cathedralTagged=data.some(q=>q[0]===CATHEDRAL_HD_TAG),abyssTagged=data.some(q=>q[0]===ABYSS_HD_TAG);
   if((id===0&&forestFetchedParts>0&&!forestTagged)||forestTagged&&(id!==0||!data.every(q=>q[0]===FOREST_HD_TAG&&q[1].length>0))||
      (id===1&&caveFetchedParts>0&&!caveTagged)||caveTagged&&(id!==1||!data.every(q=>q[0]===CAVE_HD_TAG&&q[1].length>0))||
      (id===2&&villageFetchedParts>0&&!villageTagged)||villageTagged&&(id!==2||!data.every(q=>q[0]===VILLAGE_HD_TAG&&q[1].length>0))||
      (id===3&&swampFetchedParts>0&&!swampTagged)||swampTagged&&(id!==3||!data.every(q=>q[0]===SWAMP_HD_TAG&&q[1].length>0))||
      (id===4&&fortressFetchedParts>0&&!fortressTagged)||fortressTagged&&(id!==4||!data.every(q=>q[0]===FORTRESS_HD_TAG&&q[1].length>0))||
      (id===6&&necropolisFetchedParts>0&&!necropolisTagged)||necropolisTagged&&(id!==6||!data.every(q=>q[0]===NECROPOLIS_HD_TAG&&q[1].length>0))||
-     (id===5&&cathedralFetchedParts>0&&!cathedralTagged)||cathedralTagged&&(id!==5||!data.every(q=>q[0]===CATHEDRAL_HD_TAG&&q[1].length>0))){regionBroken.add(id);return false;}
+     (id===5&&cathedralFetchedParts>0&&!cathedralTagged)||cathedralTagged&&(id!==5||!data.every(q=>q[0]===CATHEDRAL_HD_TAG&&q[1].length>0))||
+     (id===7&&abyssFetchedParts>0&&!abyssTagged)||abyssTagged&&(id!==7||!data.every(q=>q[0]===ABYSS_HD_TAG&&q[1].length>0))){regionBroken.add(id);return false;}
   regionAssets.set(id,data);regionBroken.delete(id);return true;
  }
  const regionData=id=>regionAssets.get(id),readyRegion=id=>regionAssets.has(id),brokenRegion=id=>regionBroken.has(id);
@@ -163,6 +165,11 @@ const BossArtV2=(()=>{
       const parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="5"]')||[]),total=Number(source.getAttribute("data-region-parts"));
       if(!Number.isInteger(total)||total<2||total>4||parts.length!==total||parts.some((part,i)=>part.getAttribute("data-region-part")!==String(i)||part.getAttribute("data-region-parts")!==String(total)||!part.getAttribute("src")))throw Error("Incomplete Cathedral art manifest");
       while(cathedralFetchedParts<parts.length){await scriptRegion(parts[cathedralFetchedParts].getAttribute("src"),id);cathedralFetchedParts++;}
+      regionFetched.add(id);
+     }else if(id===7&&source?.getAttribute("data-region-part")!==null&&source?.getAttribute("data-region-part")!==undefined){
+      const parts=Array.from(document.querySelectorAll?.('script[type="application/grimborn-guardian"][data-region-id="7"]')||[]),total=Number(source.getAttribute("data-region-parts"));
+      if(!Number.isInteger(total)||total<2||total>4||parts.length!==total||parts.some((part,i)=>part.getAttribute("data-region-part")!==String(i)||part.getAttribute("data-region-parts")!==String(total)||!part.getAttribute("src")))throw Error("Incomplete Abyss art manifest");
+      while(abyssFetchedParts<parts.length){await scriptRegion(parts[abyssFetchedParts].getAttribute("src"),id);abyssFetchedParts++;}
       regionFetched.add(id);
      }else{await scriptRegion(source?.getAttribute("src"),id);regionFetched.add(id);}
     }
@@ -336,6 +343,25 @@ const BossArtV2=(()=>{
    previousEnd=off+len;
   }
   g.putImageData(im,0,0);cathedralHighCache.set(slot,cv);while(cathedralHighCache.size>CATHEDRAL_HD_CAP)cathedralHighCache.delete(cathedralHighCache.keys().next().value);return cv;
+ }
+ const abyssHighReady=()=>regionData(7)?.[0]?.[0]===ABYSS_HD_TAG;
+ function abyssHighSprite(phase,dir,frame,action){
+  const slot=((phase-1)*4+dir)*8+(action===0?frame:action===1?6:7);
+  if(abyssHighCache.has(slot)){const old=abyssHighCache.get(slot);abyssHighCache.delete(slot);abyssHighCache.set(slot,old);return old;}
+  const cv=document.createElement("canvas");cv.width=cv.height=ABYSS_HD_SIZE;const g=cv.getContext("2d");
+  if(!g?.createImageData||!g?.putImageData||typeof atob!=="function")throw Error("Abyss HD raster decoder unavailable");
+  const im=g.createImageData(ABYSS_HD_SIZE,ABYSS_HD_SIZE),b=atob(regionData(7)[slot][1]);let n=0,previousEnd=0;
+  if(!b.length)throw Error("Abyss HD raster empty");
+  // Little-endian uint16 offset/length followed by exactly length*4 RGBA
+  // bytes. Transparent gaps are zero. 224² fits uint16; no lossy palette.
+  while(n<b.length){
+   if(n+4>b.length)throw Error("Abyss HD raster header damaged");
+   const off=b.charCodeAt(n)+256*b.charCodeAt(n+1),len=b.charCodeAt(n+2)+256*b.charCodeAt(n+3);n+=4;
+   if(!len||off<previousEnd||off+len>ABYSS_HD_SIZE*ABYSS_HD_SIZE||n+len*4>b.length)throw Error("Abyss HD raster span damaged");
+   for(let j=0;j<len*4;j++){const v=b.charCodeAt(n++);if((j&3)===3&&!v)throw Error("Abyss HD raster transparent span");im.data[off*4+j]=v;}
+   previousEnd=off+len;
+  }
+  g.putImageData(im,0,0);abyssHighCache.set(slot,cv);while(abyssHighCache.size>ABYSS_HD_CAP)abyssHighCache.delete(abyssHighCache.keys().next().value);return cv;
  }
  function rasterAncientForestGuardian(g,phase,dir,frame,action){
   if(typeof g.createImageData!=="function"||typeof g.putImageData!=="function"||typeof atob!=="function")return false;
@@ -579,6 +605,7 @@ const BossArtV2=(()=>{
   if(key==="fortress"&&fortressHighReady())return fortressHighSprite(phase,dir,frame,action);
   if(key==="cathedral"&&cathedralHighReady())return cathedralHighSprite(phase,dir,frame,action);
   if(key==="necropolis"&&necropolisHighReady())return necropolisHighSprite(phase,dir,frame,action);
+  if(key==="abyss"&&abyssHighReady())return abyssHighSprite(phase,dir,frame,action);
   const tag=[key,phase,dir,frame,action,detached?1:0].join(":");if(cache.has(tag)){const cv=cache.get(tag);cache.delete(tag);cache.set(tag,cv);return cv;}
   const cv=document.createElement("canvas");cv.width=cv.height=SIZE;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;
   if((key==="7"||key==="13")&&rasterRecurringMorbiusStone(g,key,phase,dir,frame,action)){cache.set(tag,cv);while(cache.size>CAP)cache.delete(cache.keys().next().value);return cv;}
@@ -846,7 +873,7 @@ const BossArtV2=(()=>{
   const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind);
   const basicArrow=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.shootWarn>0,
   basicRelease=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.attackKind==="ranged"&&e.attackAnim>0;
-  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow||e.feastState==="warn"||e.sealGateState==="warn"||e.recurringShiftState==="warn",active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
+  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow||e.feastState==="warn"||e.sealGateState==="warn"||e.recurringShiftState==="warn"||e.recurringPressureState==="warn",active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
   const j=e.specialKind==="guardianAbyssJudgment"?e.abyssJudgment:null;
   const angle=e.morbiusBoss?e.mDashAngle:basicArrow?Math.atan2(e.shotTY-e.y,e.shotTX-e.x):basicRelease?Math.atan2(e.attackTY-e.y,e.attackTX-e.x):
@@ -862,19 +889,19 @@ const BossArtV2=(()=>{
  function sizeFor(e){const key=pickKey(e),phase=e.phase||1;return e.finalGuardian?key==="forest"?125:key==="abyss"||key==="cathedral"?137:116:e.morbiusBoss?phase===3?110:92:e.type===12?75:e.trialJudge?107:e.miniBoss?92:e.type>=21?106:96;}
  function labelHeight(e){return pickKey(e)?Math.ceil(sizeFor(e)*106/SIZE)+8:0;}
  function draw(e,x,y){
-  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,stuckClub=key==="8"&&phase===2&&e.bossKind==="mapRecurring"&&e.recurringShiftState==="stuck"&&typeof RecurringShiftArt!=="undefined",v=stuckClub?RecurringShiftArt.troll(q.dir):sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
+  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,stuckClub=key==="8"&&phase===2&&e.bossKind==="mapRecurring"&&e.recurringShiftState==="stuck"&&typeof RecurringShiftArt!=="undefined",pressureForm=phase===2&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss&&typeof RecurringPressureArt!=="undefined"&&((key==="1"&&e.bossKind==="martyr"&&e.recurringPressureForm==="abbot")||(key==="9"&&e.bossKind==="mapRecurring"&&e.recurringPressureForm==="acid")||(key==="10"&&e.bossKind==="mapRecurring"&&e.recurringPressureForm==="executioner"))?e.recurringPressureForm:null,v=pressureForm?RecurringPressureArt.get(pressureForm,q.dir):stuckClub?RecurringShiftArt.troll(q.dir):sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
   if(!v)return true; // impossible during a ready run; never substitute an old body
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
   c.globalAlpha=e.type===1&&e.hit>0?a*.77:a;const bob=(q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24)+(e.gargoyleLift||0);c.imageSmoothingEnabled=globalThis.gameSettings?.graphics!=="low";c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
   // Record only actual drawn visuals, separate from public pose() lookups.
   const submerged=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.submerged(e);
-  renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged,...(stuckClub?{stuckClub:true}:{})});
+  renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged,...(stuckClub?{stuckClub:true}:{}),...(pressureForm?{pressureForm}:{})});
   return true;
  }
  // The record is scalar-only; no canvas or entity retained by the corpse.
  function deathSnapshot(e){const q=renderedPoses.get(e);return q?{...q}:null;}
- function spriteForSnapshot(q){return q&&specs[q.key]?q.stuckClub&&typeof RecurringShiftArt!=="undefined"?RecurringShiftArt.troll(q.dir):sprite(q.key,q.phase,q.dir,q.frame,q.action,q.armDetached):null;}
+ function spriteForSnapshot(q){return q&&specs[q.key]?q.pressureForm&&typeof RecurringPressureArt!=="undefined"?RecurringPressureArt.get(q.pressureForm,q.dir):q.stuckClub&&typeof RecurringShiftArt!=="undefined"?RecurringShiftArt.troll(q.dir):sprite(q.key,q.phase,q.dir,q.frame,q.action,q.armDetached):null;}
  // Convex opaque hull is cached with each actual raster, so a toppled
  // grounded boss never sinks or hangs above its visible contact plane.
  const deathHulls=new WeakMap();
@@ -930,5 +957,5 @@ const BossArtV2=(()=>{
   }
   c.fillStyle=specs[key][4];for(let j=0;j<5;j++){const a=j*2.399,rr=t*(12+j*4);c.fillRect(Math.cos(a)*rr-1,Math.sin(a)*rr*.3-20*Math.sin(Math.PI*t),2,3);}c.restore();return true;
  }
- return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:String(key)==="cave"&&caveHighReady()?CAVE_HD_SIZE:(String(key)==="village"||String(key)==="12")&&villageHighReady()?VILLAGE_HD_SIZE:String(key)==="swamp"&&swampHighReady()?SWAMP_HD_SIZE:String(key)==="fortress"&&fortressHighReady()?FORTRESS_HD_SIZE:String(key)==="necropolis"&&necropolisHighReady()?NECROPOLIS_HD_SIZE:String(key)==="cathedral"&&cathedralHighReady()?CATHEDRAL_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP,caveHighCacheSize:()=>caveHighCache.size,CAVE_HD_CAP,villageHighCacheSize:()=>villageHighCache.size,VILLAGE_HD_CAP,swampHighCacheSize:()=>swampHighCache.size,SWAMP_HD_CAP,fortressHighCacheSize:()=>fortressHighCache.size,FORTRESS_HD_CAP,necropolisHighCacheSize:()=>necropolisHighCache.size,NECROPOLIS_HD_CAP,cathedralHighCacheSize:()=>cathedralHighCache.size,CATHEDRAL_HD_CAP});
+ return Object.freeze({profiles,sprite,draw,death,deathSnapshot,spriteForSnapshot,pose,pickKey,labelHeight,readyRegion,brokenRegion,ensureRegion,registerRegion,cacheSize:()=>cache.size,MAX_CACHE:CAP,SIZE,sourceSize:key=>String(key)==="forest"&&forestHighReady()?FOREST_HD_SIZE:String(key)==="cave"&&caveHighReady()?CAVE_HD_SIZE:(String(key)==="village"||String(key)==="12")&&villageHighReady()?VILLAGE_HD_SIZE:String(key)==="swamp"&&swampHighReady()?SWAMP_HD_SIZE:String(key)==="fortress"&&fortressHighReady()?FORTRESS_HD_SIZE:String(key)==="necropolis"&&necropolisHighReady()?NECROPOLIS_HD_SIZE:String(key)==="cathedral"&&cathedralHighReady()?CATHEDRAL_HD_SIZE:String(key)==="abyss"&&abyssHighReady()?ABYSS_HD_SIZE:SIZE,forestHighCacheSize:()=>forestHighCache.size,FOREST_HD_CAP,caveHighCacheSize:()=>caveHighCache.size,CAVE_HD_CAP,villageHighCacheSize:()=>villageHighCache.size,VILLAGE_HD_CAP,swampHighCacheSize:()=>swampHighCache.size,SWAMP_HD_CAP,fortressHighCacheSize:()=>fortressHighCache.size,FORTRESS_HD_CAP,necropolisHighCacheSize:()=>necropolisHighCache.size,NECROPOLIS_HD_CAP,cathedralHighCacheSize:()=>cathedralHighCache.size,CATHEDRAL_HD_CAP,abyssHighCacheSize:()=>abyssHighCache.size,ABYSS_HD_CAP});
 })();

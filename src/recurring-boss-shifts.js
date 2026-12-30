@@ -63,7 +63,7 @@ const RecurringBossShifts=(()=>{
   return null;
  }
  function begin(e){
-  const id=kind(e);if(shift||!id||e.recurringShiftUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
+  const id=kind(e);if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())return;if(shift||!id||e.recurringShiftUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
   if(enemies.some(o=>o!==e&&RecurringTurningPoints.hold(o)))return;
   const plan=id==="quiver"?quiverPlan(e):id==="troll"?trollPlan(e):snarePlan(e);if(!plan)return;
   shift={...plan,dropOrigin:{x:e.x,y:e.y},boss:e,kind:id,stage:"warn",left:id==="quiver"?Q.warn:id==="troll"?T.warn:S.warn,previous:{x:p.x,y:p.y}};
@@ -190,5 +190,5 @@ const RecurringBossShifts=(()=>{
  GameEvents.on("enemy:death",e=>{if(shift?.boss===e)reset();});
  GameEvents.on("player:hurt",ev=>{if(ev.hpAfter<=0)reset();});
  GameEvents.on("run:beforeStart",reset);GameEvents.on("guardian:arena",reset);
- return {Q,T,S,begin,hold,update,sweep,draw,reset};
+ return {Q,T,S,begin,hold,update,sweep,draw,reset,active:()=>!!shift&&valid()};
 })();

@@ -1377,6 +1377,8 @@ let x=X(e.x),y=Y(e.y);
 EliteEnemies.drawWarning(e);
 drawMapMobWarning(e);
 if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.draw(e,x,y);
+if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.draw(e,x,y);
+if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.draw(e,x,y);
 if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
 if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
 drawCaveWarning(e);

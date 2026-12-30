@@ -61,6 +61,7 @@ const RecurringTurningPoints=(()=>{
   return null;
  }
  function beginGate(e){
+  if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())return;
   if(gate||!mage(e)||e.sealGateUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
   const plan=gatePlan(e);if(!plan)return;
   gate={...plan,boss:e,left:gateR.warn,previous:{x:p.x,y:p.y}};
@@ -101,6 +102,7 @@ const RecurringTurningPoints=(()=>{
   c.fillStyle="#194137";c.fillRect(x-24,y-17,48,3);c.fillStyle="#b7f5e1";c.fillRect(x-24,y-17,48*clamp(gate.left/gateR.warn,0,1),3);c.restore();
  }
  function begin(e){
+  if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())return;
   if(feast||!eligible(e)||e.feastUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.65)return;
   const prey=select(e);if(!prey)return;
   e.feastUsed=true;e.feastState="warn";e.specialAngle=Math.atan2(prey.y-e.y,prey.x-e.x);

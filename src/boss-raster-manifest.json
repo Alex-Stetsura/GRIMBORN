@@ -173,12 +173,22 @@
     {
       "name": "ancientAbyssGuardianRaster",
       "frames": 96,
-      "sha256": "45d6783109e1ac31c9f9fc323acf05d58ddb4e31f16c7e8a326f49f1a104e1e9",
+      "sha256": "ff20d326dba8ff553984429f71db26fc8a6023f62436226ec84f94efbfc19598",
       "files": [
         {
           "path": "boss-raster/ancientAbyssGuardianRaster-000.js",
-          "sha256": "c1ebd683050c562492ca43461cc0412b9c30d189731a514dd97c0a172ef2bef5",
-          "bytes": 884752
+          "sha256": "866ce012e96e3134402546c616b5d237bf50777fab9ff6b8b208302d6fa6e6e3",
+          "bytes": 4188484
+        },
+        {
+          "path": "boss-raster/ancientAbyssGuardianRaster-001.js",
+          "sha256": "e5d2583467a1adcd6206c13a1dec8f57add375edfae3832940b3a9c02ca876d7",
+          "bytes": 4129379
+        },
+        {
+          "path": "boss-raster/ancientAbyssGuardianRaster-002.js",
+          "sha256": "a3f5bead9766b56c3e32c5de16a17b10c2e6d6f04e4868bdee00e9c51ca0b041",
+          "bytes": 375171
         }
       ]
     },
