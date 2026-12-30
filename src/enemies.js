@@ -205,7 +205,7 @@ function moveFlankingMelee(e,dt,n,vx,vy){
  // cave/village bosses and the trial judge remain bound to solid geometry.
 function enemyFlies(e){return !!(nightFlies(e)||(!e.big&&e.type===14)||e.big&&!e.finalGuardian&&!e.miniBoss&&(e.morbiusBoss||e.type===1||e.type===2||e.type===6));}
 function separateBossStep(e,dx,dy,dt,n){
- if(!e.big||e.morbiusBoss||typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.hold(e)||typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.hold(e)||typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.hold(e)||typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e)||e.warn>0||e.specialActive>0||e.mWarn>0||e.mMove>0)return {dx,dy};
+ if(!e.big||e.morbiusBoss||typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.hold(e)||typeof RecurringDistinctTurns!=="undefined"&&RecurringDistinctTurns.hold(e)||typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.hold(e)||typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.hold(e)||typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.hold(e)||typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.hold(e)||typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e)||e.warn>0||e.specialActive>0||e.mWarn>0||e.mMove>0)return {dx,dy};
  let sx=0,sy=0;
  for(const o of enemies){
   if(o===e||o.dead||!o.big||o.morbiusBoss)continue;
@@ -233,6 +233,9 @@ if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.sweep();
 if(typeof RecurringBossShifts!=="undefined")RecurringBossShifts.sweep(dt);
 if(typeof RecurringBossPressures!=="undefined")RecurringBossPressures.sweep(dt);
 if(typeof RecurringLateTurns!=="undefined")RecurringLateTurns.sweep();
+if(typeof RecurringSiegeShell!=="undefined")RecurringSiegeShell.sweep();
+if(typeof RecurringDistinctTurns!=="undefined")RecurringDistinctTurns.sweep(dt);
+if(typeof CryptRecurringTurns!=="undefined")CryptRecurringTurns.sweep();
 rebuildMeleeGrid();
 for(let e of enemies){
 if(p.hp<=0)return;
@@ -260,6 +263,9 @@ if(!(e.frozen>0)&&!(e.big&&(e.warn>0||(e.specialKind==="charge"||e.specialKind==
  else if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.hold(e)){}
  else if(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.hold(e)){}
  else if(typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.hold(e)){}
+ else if(typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.hold(e)){}
+ else if(typeof RecurringDistinctTurns!=="undefined"&&RecurringDistinctTurns.hold(e)){}
+ else if(typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.hold(e)){}
  else if(typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e)){}
  else if(e.big&&(GuardianTransformations.hold(e)||typeof FortressSiege!=="undefined"&&FortressSiege.hold(e))){}
  else if(definition?.move)definition.move(e,dt,n,vx,vy);
@@ -277,7 +283,7 @@ if(e.type===9)trackAcidTrail(e,dt);
 // actual post-movement overlap (including retreat) with the unchanged reach.
 // Keep the special large-boss contact cadence, existing projectiles and fields.
 const contactReach=size+3,contactInRange=n<contactReach&&(e.big||(e.x-p.x)**2+(e.y-p.y)**2<contactReach*contactReach);
-if(!e.dead&&!e.morbiusBoss&&!(typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.hold(e))&&!(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.hold(e))&&!(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.hold(e))&&!GuardianTransformations.noContact(e)&&!VillageSpecials.noContact(e)&&!VillageHunters.noContact(e)&&!(e.big&&typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e))&&(e.big||!(e.frozen>0))&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!(e.villageGrabWarn>0||e.villageGrabFX>0)&&!ghostPhased(e)&&!(e.big&&(e.warn>0||(e.specialKind==="pursuitCharge"||e.specialKind==="gargoyleIntercept")&&e.specialActive>0))&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
+if(!e.dead&&!e.morbiusBoss&&!(typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.hold(e))&&!(typeof RecurringDistinctTurns!=="undefined"&&RecurringDistinctTurns.hold(e))&&!(typeof RecurringSiegeShell!=="undefined"&&RecurringSiegeShell.hold(e))&&!(typeof RecurringLateTurns!=="undefined"&&RecurringLateTurns.hold(e))&&!(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.hold(e))&&!(typeof RecurringBossShifts!=="undefined"&&RecurringBossShifts.hold(e))&&!GuardianTransformations.noContact(e)&&!VillageSpecials.noContact(e)&&!VillageHunters.noContact(e)&&!(e.big&&typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e))&&(e.big||!(e.frozen>0))&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))&&contactInRange&&!(e.caveDash>0)&&!(e.nightDash>0)&&!(e.villageGrabWarn>0||e.villageGrabFX>0)&&!ghostPhased(e)&&!(e.big&&(e.warn>0||(e.specialKind==="pursuitCharge"||e.specialKind==="gargoyleIntercept")&&e.specialActive>0))&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){
  if(p.inv<=0){e.attackAnim=e.big?.36:.28;e.attackKind="contact";e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit("enemy:attack",e);}
  takeDamage(e.damage,e);
  if(p.hp<=0)return;

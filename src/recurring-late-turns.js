@@ -46,6 +46,7 @@ const RecurringLateTurns=(()=>{
  }
  function reset(){finish("cancelled");}
  function begin(e){
+  if(RecurringTurnBusy())return;
   const id=kind(e);if(turn||!id||!open()||e.lateTurnUsed||e.phase<2||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
   if(enemies.some(o=>o!==e&&(RecurringBossShifts.hold(o)||RecurringTurningPoints.hold(o))))return;
   const q=plan(e,id);if(!q)return;
@@ -152,5 +153,5 @@ const RecurringLateTurns=(()=>{
  GameEvents.on("enemy:death",e=>{if(turn?.boss===e)reset();else if(turn?.kind==="procession"&&turn.a===e)finish("silenced");});
  GameEvents.on("player:hurt",ev=>{if(ev.hpAfter<=0)reset();});
  GameEvents.on("run:beforeStart",reset);GameEvents.on("guardian:arena",reset);
- return Object.freeze({R,begin,hold,update,sweep,draw,reset,projectileBarrier,hitBarrier});
+ return Object.freeze({R,begin,hold,update,sweep,draw,reset,projectileBarrier,hitBarrier,active:()=>!!turn&&valid()});
 })();

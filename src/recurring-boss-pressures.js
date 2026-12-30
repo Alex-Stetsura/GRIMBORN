@@ -84,6 +84,7 @@ const RecurringBossPressures=(()=>{
  }
  function reset(){finish("cancelled");}
  function begin(e){
+  if(RecurringTurnBusy())return;
   const id=kind(e);if(turn||!id||e.recurringPressureUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
   if(RecurringBossShifts.active()||enemies.some(o=>o!==e&&RecurringTurningPoints.hold(o)))return;
   const plan=id==="abbot"?abbotPlan(e):id==="acid"?acidPlan(e):executionerPlan(e);

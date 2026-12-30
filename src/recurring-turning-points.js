@@ -61,6 +61,7 @@ const RecurringTurningPoints=(()=>{
   return null;
  }
  function beginGate(e){
+  if(RecurringTurnBusy())return;
   if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())return;
   if(gate||!mage(e)||e.sealGateUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.58)return;
   const plan=gatePlan(e);if(!plan)return;
@@ -102,6 +103,7 @@ const RecurringTurningPoints=(()=>{
   c.fillStyle="#194137";c.fillRect(x-24,y-17,48,3);c.fillStyle="#b7f5e1";c.fillRect(x-24,y-17,48*clamp(gate.left/gateR.warn,0,1),3);c.restore();
  }
  function begin(e){
+  if(RecurringTurnBusy())return;
   if(typeof RecurringBossPressures!=="undefined"&&RecurringBossPressures.active())return;
   if(feast||!eligible(e)||e.feastUsed||e.phase!==2||e.hp/e.max<.34||e.warn>0||e.specialActive>0||e.frozen>0||e.attack<.65)return;
   const prey=select(e);if(!prey)return;
@@ -159,5 +161,5 @@ const RecurringTurningPoints=(()=>{
  GameEvents.on("enemy:death",e=>{if(feast&&(e===feast.boss||e===feast.prey))settle(e===feast.prey?"denied":"cancelled");if(gate&&e===gate.boss)settleGate("cancelled");});
  GameEvents.on("player:hurt",ev=>{if(ev.hpAfter<=0)reset();});
  GameEvents.on("run:beforeStart",reset);GameEvents.on("guardian:arena",reset);
- return {R,begin,hold,update,draw,reset,sweep,beginGate,updateGate};
+ return {R,begin,hold,update,draw,reset,sweep,beginGate,updateGate,active:()=>!!feast&&valid()||!!gate&&validGate()};
 })();

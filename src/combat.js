@@ -204,8 +204,9 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  targets.sort((a,b)=>a.t-b.t);
  const speciesBarrier=physical&&typeof LateSpecies!=="undefined"?LateSpecies.projectileBarrier(x,y,dx,dy,stop):null;
  const armorBarrier=physical&&typeof RecurringLateTurns!=="undefined"?RecurringLateTurns.projectileBarrier(x,y,dx,dy,stop):null;
- const barrier=armorBarrier&&(!speciesBarrier||armorBarrier.t<speciesBarrier.t)?armorBarrier:speciesBarrier,
-  hitBarrier=()=>barrier===armorBarrier?RecurringLateTurns.hitBarrier(barrier,b,x,y,dx,dy):LateSpecies.hitBarrier(barrier,b,x,y,dx,dy);
+ const distinctBarrier=physical&&typeof RecurringDistinctTurns!=="undefined"?RecurringDistinctTurns.projectileBarrier(x,y,dx,dy,stop):null;
+ const baseBarrier=armorBarrier&&(!speciesBarrier||armorBarrier.t<speciesBarrier.t)?armorBarrier:speciesBarrier,barrier=distinctBarrier&&(!baseBarrier||distinctBarrier.t<baseBarrier.t)?distinctBarrier:baseBarrier,
+  hitBarrier=()=>barrier===distinctBarrier?RecurringDistinctTurns.hitBarrier(barrier,b,x,y,dx,dy):barrier===armorBarrier?RecurringLateTurns.hitBarrier(barrier,b,x,y,dx,dy):LateSpecies.hitBarrier(barrier,b,x,y,dx,dy);
  for(const {e,t} of targets){
   if(e.dead||ghostPhased(e))continue;
   if(barrier&&barrier.t<=t&&hitBarrier())return;

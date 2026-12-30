@@ -177,7 +177,7 @@ function moveSlice(sx,sy,duration,burst=false){
  const regionalFactor=burst?1:RegionalGuardianPhases.movement();
  LocationGeometry.move(map,p,sx*p.speed*duration*webFactor*regionalFactor,sy*p.speed*duration*webFactor*regionalFactor,12);
  GuardianArena.constrain(p,oldX,oldY);
- if(burst)GuardianBattleShifts.dashCross(oldX,oldY);
+ if(burst){GuardianBattleShifts.dashCross(oldX,oldY);if(typeof RecurringDistinctTurns!=="undefined")RecurringDistinctTurns.dashCross(oldX,oldY,p.x,p.y);}
  boundEncounterArena();
  // Каменная арена Морбиуса — физическая граница, а не декорация.
  if(morbiusFight){const ax=p.x-morbiusPoint.x,ay=p.y-morbiusPoint.y,ad=Math.hypot(ax,ay)||1,limit=morbiusArenaRadius-28;if(ad>limit){p.x=morbiusPoint.x+ax/ad*limit;p.y=morbiusPoint.y+ay/ad*limit;}}

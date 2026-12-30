@@ -874,7 +874,7 @@ const BossArtV2=(()=>{
   const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),d=Math.hypot(dx,dy),kind=specs[key][1],air=["wraith","vampire","demon","eye","bishop"].includes(kind);
   const basicArrow=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.shootWarn>0,
   basicRelease=e.type===5&&!e.morbiusBoss&&!(e.warn>0)&&!(e.specialActive>0)&&e.attackKind==="ranged"&&e.attackAnim>0;
-  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow||e.feastState==="warn"||e.sealGateState==="warn"||e.recurringShiftState==="warn"||e.recurringPressureState==="warn",active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
+  const warning=e.morbiusBoss?e.mWarn>0:e.warn>0||e.nightWarn>0||basicArrow||e.feastState==="warn"||e.sealGateState==="warn"||e.recurringShiftState==="warn"||e.recurringPressureState==="warn"||e.distinctTurnState==="warn"||e.siegeShellState==="warn"||e.cryptTurnState==="warn",active=e.morbiusBoss?e.mAnim>0||e.mMove>0:e.specialActive>0||e.attackAnim>0||e.nightActive>0;
   let dir=old?.dir??cardinal(p.x-e.x,p.y-e.y),gaitAt=old?.gait||0;if(d>.025){dir=cardinal(dx,dy);gaitAt=(gaitAt+Math.min(28,d))%36;}
   const j=e.specialKind==="guardianAbyssJudgment"?e.abyssJudgment:null;
   const angle=e.morbiusBoss?e.mDashAngle:basicArrow?Math.atan2(e.shotTY-e.y,e.shotTX-e.x):basicRelease?Math.atan2(e.attackTY-e.y,e.attackTX-e.x):
@@ -890,19 +890,20 @@ const BossArtV2=(()=>{
  function sizeFor(e){const key=pickKey(e),phase=e.phase||1;return e.finalGuardian?key==="forest"?125:key==="abyss"||key==="cathedral"?137:116:e.morbiusBoss?phase===3?110:92:e.type===12?75:e.trialJudge?107:e.miniBoss?92:e.type>=21?106:96;}
  function labelHeight(e){return pickKey(e)?Math.ceil(sizeFor(e)*106/SIZE)+8:0;}
  function draw(e,x,y){
-  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,stuckClub=key==="8"&&phase===2&&e.bossKind==="mapRecurring"&&e.recurringShiftState==="stuck"&&typeof RecurringShiftArt!=="undefined",pressureForm=phase===2&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss&&typeof RecurringPressureArt!=="undefined"&&((key==="1"&&e.bossKind==="martyr"&&e.recurringPressureForm==="abbot")||(key==="9"&&e.bossKind==="mapRecurring"&&e.recurringPressureForm==="acid")||(key==="10"&&e.bossKind==="mapRecurring"&&e.recurringPressureForm==="executioner"))?e.recurringPressureForm:null,v=pressureForm?RecurringPressureArt.get(pressureForm,q.dir):stuckClub?RecurringShiftArt.troll(q.dir):sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
+  const key=pickKey(e);if(!key)return false;const phase=e.phase||1,q=pose(e,key),frame=globalThis.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,stuckClub=key==="8"&&phase===2&&e.bossKind==="mapRecurring"&&e.recurringShiftState==="stuck"&&typeof RecurringShiftArt!=="undefined",pressureForm=phase===2&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss&&typeof RecurringPressureArt!=="undefined"&&((key==="1"&&e.bossKind==="martyr"&&e.recurringPressureForm==="abbot")||(key==="9"&&e.bossKind==="mapRecurring"&&e.recurringPressureForm==="acid")||(key==="10"&&e.bossKind==="mapRecurring"&&e.recurringPressureForm==="executioner"))?e.recurringPressureForm:null,raw=pressureForm?RecurringPressureArt.get(pressureForm,q.dir):stuckClub?RecurringShiftArt.troll(q.dir):sprite(key,phase,q.dir,frame,q.action,!!e.armDetached);
+  const cryptForm=typeof CryptRecurringTurns!=="undefined"?CryptRecurringTurns.visualForm(e):null,v=cryptForm?CryptRecurringTurns.formSprite(raw,cryptForm,q.dir):raw;
   if(!v)return true; // impossible during a ready run; never substitute an old body
   const size=sizeFor(e);
   c.save();const a=Number.isFinite(c.globalAlpha)?c.globalAlpha:1;c.globalAlpha=a*.74;c.fillStyle="#151217";c.beginPath();c.ellipse(x,y+1,size*.21,size*.073,0,0,Math.PI*2);c.fill();
   c.globalAlpha=e.type===1&&e.hit>0?a*.77:a;const bob=(q.air?4+Math.sin(anim*4+q.dir*.5)*2:Math.abs(gait[q.frame])*.24)+(e.gargoyleLift||0);c.imageSmoothingEnabled=globalThis.gameSettings?.graphics!=="low";c.drawImage(v,Math.round(x-size*.5),Math.round(y-size*106/SIZE-bob),size,size);c.restore();
   // Record only actual drawn visuals, separate from public pose() lookups.
   const submerged=typeof SwampPatriarch!=="undefined"&&SwampPatriarch.submerged(e);
-  renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged,...(stuckClub?{stuckClub:true}:{}),...(pressureForm?{pressureForm}:{})});
+  renderedPoses.set(e,{key,phase,dir:q.dir,frame,action:q.action,armDetached:!!e.armDetached,size,bob,submerged:!!submerged,...(stuckClub?{stuckClub:true}:{}),...(pressureForm?{pressureForm}:{}),...(cryptForm?{cryptForm}:{})});
   return true;
  }
  // The record is scalar-only; no canvas or entity retained by the corpse.
  function deathSnapshot(e){const q=renderedPoses.get(e);return q?{...q}:null;}
- function spriteForSnapshot(q){return q&&specs[q.key]?q.pressureForm&&typeof RecurringPressureArt!=="undefined"?RecurringPressureArt.get(q.pressureForm,q.dir):q.stuckClub&&typeof RecurringShiftArt!=="undefined"?RecurringShiftArt.troll(q.dir):sprite(q.key,q.phase,q.dir,q.frame,q.action,q.armDetached):null;}
+ function spriteForSnapshot(q){const v=q&&specs[q.key]?q.pressureForm&&typeof RecurringPressureArt!=="undefined"?RecurringPressureArt.get(q.pressureForm,q.dir):q.stuckClub&&typeof RecurringShiftArt!=="undefined"?RecurringShiftArt.troll(q.dir):sprite(q.key,q.phase,q.dir,q.frame,q.action,q.armDetached):null;return q?.cryptForm&&typeof CryptRecurringTurns!=="undefined"?CryptRecurringTurns.formSprite(v,q.cryptForm,q.dir):v;}
  // Convex opaque hull is cached with each actual raster, so a toppled
  // grounded boss never sinks or hangs above its visible contact plane.
  const deathHulls=new WeakMap();

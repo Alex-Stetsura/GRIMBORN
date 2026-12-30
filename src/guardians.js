@@ -621,6 +621,30 @@ const AbyssFarRift=(()=>{
 // per actual map/phase/variant, nothing granted for merely opening a menu,
 // skipping a phase, killing during wind-up or being protected by invulnerability.
 const GuardianFieldNotes=(()=>{
+ // The same bestiary dossier records actual one-off turns, never an
+ // ordinary enemy kill with a reused model ID, nor acquired knowledge for gold.
+ const recurringTips=Object.freeze({
+  feast:[2,11,"Несытый мертвец · Пир","Следи за отмеченной добычей. Перехвати живого мертвеца раньше босса.",["fed","denied"],["denied"]],
+  gate:[0,6,"Маг печатей · Врата","Пересеки светящуюся печать до её закрытия; иначе маг переместится к отмеченной точке.",["broken","relocated"],["broken"]],
+  quiver:[0,5,"Багровый стрелок · Запасной колчан","Перехвати упавший колчан раньше стрелка, чтобы на время задержать его огонь.",["intercepted","retrieved"],["intercepted"]],
+  troll:[1,8,"Каменный тролль · Таран опоры","Уйди поперёк предупреждения. После столкновения с опорой тролль ненадолго застрянет.",["freed"],null],
+  snare:[3,22,"Трясинный ловчий · Капкан","Обойди поставленный капкан или заведи в него самого ловчего, не наступая первым.",["pinned","hero-sprung","expired"],["pinned","expired"]],
+  abbot:[0,1,"Призрачный аббат · Цепь панихиды","Уйди из обозначенного пути живой цепи, а не только из круга под собой.",["procession-complete"],null],
+  acid:[1,9,"Кислотный колосс · Сброшенная оболочка","Следи за физической оболочкой отдельно от движущегося колосса и обходи место её приземления.",["shell-landed"],null],
+  executioner:[2,10,"Палач · Крюк к опоре","Ориентируйся на опору и дугу тела; смещайся в открытый боковой проход.",["hook-released"],null],
+  pavise:[4,25,"Легионер · Щит-заслон","Уйди вбок от щита или за его пределы; легионер остановится о настоящий заслон.",["shattered"],null],
+  procession:[5,29,"Монах · Мёртвая процессия","Ищи отмеченного носителя колокола. Его гибель прерывает шествие; иначе уклоняйся от фронтов звука.",["silenced","completed"],null],
+  armor:[7,37,"Обсидиановый рыцарь · Раскол доспеха","Две пластины перехватывают снаряды. Обойди их сбоку или разбей, не подходя к вращающемуся железу.",["stripped","completed"],null],
+  chain:[4,26,"Осадный арбалетчик · Осадный трос","Уйди вбок от двух болтов до натяжения троса. Возвращающаяся цепь опасна только между движущимися грузами.",["completed"],null],
+  shell:[5,30,"Горгулья · Каменная оболочка","После взлёта опасна оставленная оболочка. Уходи поперёк обозначенного каменного пути и не возвращайся к обломкам.",["completed"],null],
+  ember:[0,2,"Пепельный палач · Живой уголёк","Пересекай отмеченный уголёк рывком, чтобы отбить его и потушить. Уходи вбок от расходящихся искр.",["quenched","burned-out"],null],
+  shield:[0,3,"Падший маршал · Стальной марш","Щит закрывает только переднюю сторону. Уходи вбок и атакуй с открытого фланга либо магией.",["march-ended"],null],
+  current:[3,21,"Утопленник · Течение","Не стой в водном канале. Уходи поперёк потока: он толкает и тебя, и обычных врагов.",["water-settled"],null],
+  lid:[6,33,"Страж саркофага · Каменная крышка","Крышка действительно перекрывает проход и стрелы. Обойди её по открытому краю, следя за движением стража.",["lid-lowered"],null],
+  axle:[6,34,"Костяная колесница · Сломанная ось","Отделившееся колесо становится опорой. Следи за дугой поворачивающей колесницы и уходи за её пределы.",["axle-rejoined"],null],
+  lens:[7,38,"Око Бездны · Отделившийся глаз","Луч начинается у видимой линзы на колонне, а не у тела босса. Укройся за реальной кладкой либо выйди из полосы.",["lens-rejoined","occluded"],null]
+ });
+ function recurringRecords(){const raw=save.guardianFieldNotes?.version===1&&save.guardianFieldNotes.recurring,out={};if(!raw||typeof raw!=="object"||Array.isArray(raw))return out;for(const k of Object.keys(recurringTips)){const rank=Object.hasOwn(raw,k)&&raw[k];if(rank===1||rank===2)out[k]=rank;}return out;}
  const ordinaryKinds=["guardianForest","guardianCave","guardianVillage","guardianSwamp","guardianFortress","guardianCathedral","guardianNecropolis","guardianAbyss"];
  const alternatives=Object.freeze({
   0:["guardianForestSiege"],1:["guardianCaveFall"],2:["guardianVillageRift"],3:["guardianSwampDive","guardianSwampPressure"],4:["guardianFortressGates","guardianFortressShutters"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
@@ -708,9 +732,9 @@ const GuardianFieldNotes=(()=>{
  const current=(m=map)=>records()[m]||{};
  const ownCount=(rows,m)=>[1,2,3].filter(phase=>Object.keys(rows[m]?.[phase]||{}).length).length;
  const count=(rows=records())=>Array.from({length:8},(_,m)=>ownCount(rows,m)).reduce((a,b)=>a+b,0);
- let run=null,pending=null;
+ let run=null,pending=null;const recurringPending=new Map();
  const ordinary=()=>!window.CampaignCoop?.active&&!p?.challenge&&!chosenChallenge&&!Expedition.active();
- function begin(data){run=data.ownerId==="solo"&&ordinary()&&CampaignProgress.valid(data.map)?{map:data.map,hero:data.hero,difficulty:data.difficulty,learned:{},settled:false}:null;pending=null;}
+ function begin(data){run=data.ownerId==="solo"&&ordinary()&&CampaignProgress.valid(data.map)?{map:data.map,hero:data.hero,difficulty:data.difficulty,learned:{},recurring:{},settled:false}:null;pending=null;recurringPending.clear();}
  const sameRun=()=>!!(run&&!run.settled&&ordinary()&&run.map===map&&run.hero===hero&&run.difficulty===level);
  function genuine(e){return sameRun()&&state==="play"&&p.hp>0&&e===guardianRun.enemy&&!e.dead&&!e.echoTrial&&e.finalGuardian&&e.guardianMap===map&&GuardianArena.active();}
  function warned(e){
@@ -728,18 +752,23 @@ const GuardianFieldNotes=(()=>{
   const rank=!isRitual&&!e.specialHit?2:1,phase=run.learned[q.phase]??={};
   if((phase[q.k]||0)<rank)phase[q.k]=rank;return true;
  }
+ function recurringGenuine(e,k){const d=recurringTips[k];return !!(d&&sameRun()&&state==="play"&&p.hp>0&&e?.big&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss&&enemies.includes(e)&&map===d[0]&&e.type===d[1]&&(e.bossKind==="martyr"||e.bossKind==="mapRecurring"));}
+ function recurringStarted(v,fixed){const e=v?.boss,k=fixed||v?.kind;if(recurringGenuine(e,k))recurringPending.set(e,k);}
+ function recurringEnded(v,fixed){const e=v?.boss,k=fixed||v?.kind,seen=recurringPending.get(e);if(seen!==k)return;recurringPending.delete(e);if(!recurringGenuine(e,k))return;const d=recurringTips[k];if(!d[4].includes(v.result))return;const rank=(k==="current"?v.pushed===0:["lid","axle","lens"].includes(k)?v.contact===false:d[5]?d[5].includes(v.result):v.hit===false)?2:1;run.recurring[k]=Math.max(run.recurring[k]||0,rank);}
  function settle(){
-  const result={newCount:0,clearCount:0};
-  if(!sameRun())return result;run.settled=true;pending=null;
+  const result={newCount:0,clearCount:0,recurringNew:0,recurringRead:0};
+  if(!sameRun())return result;run.settled=true;pending=null;recurringPending.clear();
   const out=records();
   for(const [phase,row] of Object.entries(run.learned))for(const [k,rank] of Object.entries(row)){
    if(!valid(map,Number(phase),k)||rank!==1&&rank!==2||ritual(k)&&rank===2)continue;
    const dest=(out[map]??={})[phase]??={},old=dest[k]||0;
    if(rank>old){if(!old)result.newCount++;if(rank===2)result.clearCount++;dest[k]=rank;}
   }
-  if(result.newCount||result.clearCount)save.guardianFieldNotes={version:1,maps:out};
+  const recurring=recurringRecords();for(const [k,rank] of Object.entries(run.recurring)){const old=recurring[k]||0;if(rank>old){if(!old)result.recurringNew++;if(rank===2)result.recurringRead++;recurring[k]=rank;}}
+  if(result.newCount||result.clearCount||result.recurringNew||result.recurringRead){save.guardianFieldNotes={version:1,maps:out};if(Object.keys(recurring).length)save.guardianFieldNotes.recurring=recurring;}
   return result;
  }
+ function recurringMarkup(){const rows=recurringRecords();return `<details class="pause-build-card" style="border-color:#a6895e;margin:8px 0 15px;padding:8px 12px"><summary style="cursor:pointer;min-height:44px;font-weight:bold;color:#efd3a7">♜ ОСОБЫЕ ПРИЁМЫ БОССОВ · ${Object.keys(rows).length}/${Object.keys(recurringTips).length}</summary><p style="font-size:12px">Записи открываются после реально пережитого или сорванного приёма в обычном забеге. Не дают усилений.</p>${Object.entries(recurringTips).filter(([k])=>rows[k]).map(([k,d])=>`<div style="border-top:1px solid #62523a;margin:5px 0;padding:7px 0"><b>${d[2]}</b><small style="display:block;line-height:1.45">${d[3]}</small><small style="color:${rows[k]===2?"#9ac394":"#b9aa94"}">${rows[k]===2?"✓ УСПЕШНО ПРОЧИТАН":"ПРИЁМ НАБЛЮДАЛСЯ"}</small></div>`).join("")||"<small>Пока нет полевых записей.</small>"}</details>`;}
  function markup(){
   const rows=records(),learned=count(rows);
   return `<details class="pause-build-card" style="border-color:#a6895e;margin:8px 0 15px;padding:8px 12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:bold;color:#efd3a7"><span>♛ ДОСЬЕ ХРАНИТЕЛЕЙ · ${learned}/24 ФАЗ</span><span>›</span></summary><p style="font-size:12px">Заметки появляются после реально завершённых приёмов в обычном забеге, даже если ты погиб позже. Не дают усилений. «Не задела разметка» означает отсутствие контакта с зоной, а не поглощение удара щитом.</p>${CampaignProgress.maps.map(m=>{
@@ -749,9 +778,10 @@ const GuardianFieldNotes=(()=>{
    }).join("")}</details>`;
   }).join("")}</details>`;
  }
- GameEvents.on("run:beforeStart",()=>{run=pending=null;});GameEvents.on("run:started",begin);
+ GameEvents.on("run:beforeStart",()=>{run=pending=null;recurringPending.clear();});GameEvents.on("run:started",begin);
+ for(const [event,key] of [["feast","feast"],["seal-gate","gate"],["shift",null],["pressure-turn",null],["late",null],["siege-shell",null],["distinct",null],["crypt-turn",null]]){GameEvents.on("boss:"+event+"-start",v=>recurringStarted(v,key));GameEvents.on("boss:"+event+"-end",v=>recurringEnded(v,key));}
  GameEvents.on("boss:warn",warned);GameEvents.on("boss:attack",activated);GameEvents.on("boss:phase",e=>{if(pending?.e===e)pending=null;});
- return Object.freeze({records,current,count,complete,settle,markup});
+ return Object.freeze({records,current,count,complete,settle,markup,recurringMarkup,recurringRecords});
 })();
 
 function beginGuardianWarning(e){
