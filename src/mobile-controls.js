@@ -21,7 +21,7 @@ const MobileControls=(()=>{
  let config;try{config=normalize(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("grimborn_test3_mobile_layout_v1")||"null"));}catch(_){config=defaults();}
  let draft=null,selected="joystick",drag=null,overlay=null,frame=null,origin=null;
  const promptIds=["sideQuestInteract","portalEnter"],promptMemory=new Map();
- let lastGeometry=null,observer=null,promptSignature="";
+ let lastGeometry=null,lastLayoutWidth=0,lastLayoutHeight=0,observer=null,promptSignature="";
  const geometryKey=b=>[innerWidth,innerHeight,b.left,b.top,b.width,b.height].join(":");
  function shown(el){return !!el&&getComputedStyle(el).display!=="none";}
  function rect(el){const b=el.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right??b.left+b.width,bottom:b.bottom??b.top+b.height,width:b.width,height:b.height};}
@@ -115,11 +115,11 @@ const MobileControls=(()=>{
   const width=Math.min(safe.left+safe.width,v.offsetLeft+v.width)-left,height=Math.min(safe.top+safe.height,v.offsetTop+v.height)-top;
   return width>180&&height>180?{left,top,width,height}:safe;
  }
- function apply(){
-  const b=safeRect(),l=layout(config,b.width,b.height),now=geometryKey(b),changed=now!==lastGeometry;lastGeometry=now;
+ function apply(keepFloating=false){
+  const b=safeRect(),l=layout(config,b.width,b.height),now=geometryKey(b),changed=now!==lastGeometry;lastGeometry=now;lastLayoutWidth=innerWidth;lastLayoutHeight=innerHeight;
   for(const id of ids){
    const el=document.getElementById(id==="joystick"?"mobileStick":id);
-   if(!el)continue;const pos=l[id];Object.assign(el.style,{left:(pos.x+b.left)+"px",top:(pos.y+b.top)+"px",right:"auto",bottom:"auto",width:pos.size+"px",height:pos.size+"px",minWidth:"0",minHeight:"0",transform:"translate(-50%,-50%)",padding:"0"});
+   if(!el||id==="joystick"&&keepFloating&&origin)continue;const pos=l[id];Object.assign(el.style,{left:(pos.x+b.left)+"px",top:(pos.y+b.top)+"px",right:"auto",bottom:"auto",width:pos.size+"px",height:pos.size+"px",minWidth:"0",minHeight:"0",transform:"translate(-50%,-50%)",padding:"0"});
   }
   const el=document.getElementById("mobileStick");
   if(el)el.classList.toggle("fixed",config.mode==="fixed");
@@ -216,9 +216,25 @@ const MobileControls=(()=>{
   if(focus)document.getElementById(focus)?.focus();
  }
  function init(){apply();visibility();watchPrompts();}
- // One path for window/orientation and viewport-only resize/scroll. Duplicate
- // Safari events leave an active touch untouched when geometry is unchanged.
- function viewportChanged(){if(geometryKey(safeRect())===lastGeometry)return;if(origin)release();apply();redraw();}
+ // A moving browser bar must not silently end an otherwise safe captured
+ // floating touch. Its origin is the real first finger position, not the
+ // default layout slot. Keep it when browser bars alter the height in
+ // the same orientation/width and the ring plus new controls remain clear.
+ function canKeepFloating(b){
+  if(!origin||config.mode!=="floating"||innerWidth!==lastLayoutWidth||
+    (innerWidth>innerHeight)!==(lastLayoutWidth>lastLayoutHeight))return false;
+  const l=layout(config,b.width,b.height),r=origin.size/2,pad=7,x=origin.visualX,y=origin.visualY;
+  if(l.joystick.size!==origin.size||x-r<b.left+pad||x+r>b.left+b.width-pad||y-r<b.top+pad||y+r>b.top+b.height-pad)return false;
+  if(origin.x<b.left||origin.x>b.left+b.width||origin.y<b.top||origin.y>b.top+b.height)return false;
+  return ids.slice(1).every(id=>{const t=l[id];return Math.hypot(x-t.x-b.left,y-t.y-b.top)>=r+t.size/2+8;});
+ }
+ // Width/orientation changes always release; a clipped or displaced
+ // ring also releases instead of jumping to an invented touch. Duplicate
+ // events remain no-ops, and a safe visual-only change keeps the owner.
+ function viewportChanged(){
+  const b=safeRect();if(geometryKey(b)===lastGeometry)return;
+  const keep=canKeepFloating(b);if(origin&&!keep)release();apply(keep);redraw();
+ }
  addEventListener("resize",viewportChanged);
  window.visualViewport?.addEventListener?.("resize",viewportChanged);
  window.visualViewport?.addEventListener?.("scroll",viewportChanged);
