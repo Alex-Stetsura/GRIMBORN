@@ -229,13 +229,108 @@ const ForestGuardianPressure=(()=>{
  return Object.freeze({eligible,alternate,warning,lockAt,plan,begin,update,outerThreat});
 })();
 
+// Cave finale II–III: actual fall route, never a disc-only aim at the
+// hero's old position. A preview follows measured movement; a white safe
+// marker appears only once every impact is committed. Existing geology,
+// contact damage and close-range attacks still use their original rules.
+const CaveFinalPressure=(()=>{
+ const eligible=e=>map===1&&e.finalGuardian&&e.guardianId==="cave"&&e.phase>=2&&GuardianArena.active()&&!window.CampaignCoop?.active;
+ const distant=e=>eligible(e)&&dist(p,e)>=185;
+ const warning=()=>1.62,lockAt=()=>1.08;
+ function sample(e,dt){
+  if(!eligible(e))return;
+  const last=e.caveRouteMotion,now={x:p.x,y:p.y,vx:0,vy:0};
+  if(last&&dt>0){
+   const dx=p.x-last.x,dy=p.y-last.y,limit=Math.max(0,p.speed||0)*dt*1.35;
+   if(Math.hypot(dx,dy)<=limit&&!(p.burst>0)){
+    now.vx=(last.vx||0)*.32+dx/dt*.68;now.vy=(last.vy||0)*.32+dy/dt*.68;
+   }
+  }
+  e.caveRouteMotion=now;
+ }
+ function pointClear(zones,x,y){
+  return !zones.some(q=>insideBossZone(q,x,y)||[0,Math.PI/2,Math.PI,Math.PI*1.5].some(a=>insideBossZone(q,x+Math.cos(a)*7,y+Math.sin(a)*7)));
+ }
+ function walkSafe(e,zones,target,ar,seconds){
+  // Assume the worst ordinary cave-web slowdown even if the hero is dry
+  // now. Never count a dash, invulnerability or attack damage as escape.
+  const speed=Math.max(0,p.speed||0)*.70*CursedVows.movement(),budget=speed*Math.max(0,seconds-.08)-3;
+  if(budget<30)return null;
+  const motion=e.caveRouteMotion||{},a=Math.atan2(motion.vy||p.dy||0,motion.vx||p.dx||1);
+  const deposits=typeof CaveSupports!=="undefined"?CaveSupports.points():[];
+  const valid=(x,y)=>Math.hypot(x-ar.x,y-ar.y)<=ar.radius-13&&!LocationGeometry.blocked(1,x,y,12);
+  const opts=[];
+  for(const d of [Math.min(32,budget),Math.min(40,budget),budget])for(let i=0;i<24;i++){
+   const angle=a+Math.PI/2+i*Math.PI/12,dx=Math.cos(angle)*d,dy=Math.sin(angle)*d,x=target.x+dx,y=target.y+dy;
+   if(!valid(x,y)||LocationGeometry.firstBlock(1,target.x,target.y,dx,dy,12)||!pointClear(zones,x,y))continue;
+   if(deposits.some(q=>q.kind==="crystal"&&q.phase!=="spent"&&(q.phase==="warning"||zones.some(z=>insideBossZone(z,q.x,q.y)))&&Math.hypot(x-q.x,y-q.y)<CaveSupports.radius+10&& !LocationGeometry.firstBlock(1,q.x,q.y,x-q.x,y-q.y,0)))continue;
+   let crowd=0;
+   for(const body of enemies)if(body!==e&&!body.dead){
+    const futureX=body.x+(target.x-body.x)*.15,futureY=body.y+(target.y-body.y)*.15;
+    const d0=Math.hypot(x-body.x,y-body.y),d1=Math.hypot(x-futureX,y-futureY);
+    if(Math.min(d0,d1)<(body.big?37:22))crowd+=body.big?8:2;
+   }
+   opts.push({x,y,score:crowd+Math.abs(d-34)/60});
+  }
+  opts.sort((a,b)=>a.score-b.score);
+  // A marker already occupied by a dense enemy body is not a fair exit.
+  return opts[0]&&opts[0].score<2?{x:opts[0].x,y:opts[0].y}:null;
+ }
+ function plan(e,target,ar=GuardianArena.snapshot()){
+  if(!distant(e)||ar.map!==1)return null;
+  const m=e.caveRouteMotion||{},v=Math.hypot(m.vx||0,m.vy||0),speed=Math.min(v,Math.max(0,p.speed||0));
+  const moving=speed>8,heading=moving?Math.atan2(m.vy,m.vx):Math.atan2(target.y-e.y,target.x-e.x);
+  const rx=target.x-ar.x,ry=target.y-ar.y,rad=Math.hypot(rx,ry),radial=Math.atan2(ry,rx);
+  const tangent=rad>95&&moving&&Math.abs(Math.sin(heading-radial))>.82,side=Math.sin(heading-radial)>=0?1:-1;
+  function predicted(t){
+   const distance=moving?Math.min(200,speed*(lockAt()+t)):0;
+   if(tangent){const angle=radial+side*distance/rad;return{x:ar.x+Math.cos(angle)*rad,y:ar.y+Math.sin(angle)*rad};}
+   return{x:target.x+Math.cos(heading)*distance,y:target.y+Math.sin(heading)*distance};
+  }
+  const inArena=(x,y,r)=>Math.hypot(x-ar.x,y-ar.y)<=ar.radius-r-3&&!LocationGeometry.blocked(1,x,y,r);
+  const zones=[{shape:"disc",x:target.x,y:target.y,r:25,t:.08,d:.24,caveFall:true}];
+  // Three short committed strips approximate the actual curved retreat at
+  // medium/far distance. A wall clips each strip; later poses never home.
+  const times=e.phase===3?[.29,.53,.78]:[.30,.60];
+  for(let i=0;i<times.length;i++){
+   const t=times[i],q=predicted(t-.22),r=predicted(t+.28);
+   const dx=r.x-q.x,dy=r.y-q.y,len=Math.hypot(dx,dy);
+   if(len<5||!inArena(q.x,q.y,15))continue;
+   let length=len;
+   const hit=LocationGeometry.firstBlock(1,q.x,q.y,dx,dy,15);if(hit)length=Math.max(0,len*hit.t-1);
+   while(length>8&&!inArena(q.x+dx/len*length,q.y+dy/len*length,15))length-=4;
+   if(length>=8)zones.push({shape:"strip",x:q.x,y:q.y,a:Math.atan2(dy,dx),len:length,w:15,t,d:.28,caveFall:true});
+  }
+  const safe=walkSafe(e,zones,target,ar,lockAt());if(!safe)return null;
+  return {zones,safe,locked:false,lockAt:lockAt(),x:target.x,y:target.y};
+ }
+ function apply(e,q){
+  e.caveFall=q;e.specialZones=q.zones;e.specialKind="guardianCaveFall";e.specialName="КАМНЕПАД · НАВЕДЕНИЕ";
+  e.specialDuration=Math.max(...q.zones.map(z=>z.t+z.d));
+ }
+ function begin(e){if(!distant(e))return false;const q=plan(e,p);if(!q)return false;apply(e,q);return true;}
+ function update(e,nextWarn){
+  const q=e.caveFall;if(!q||q.locked)return true;
+  const next=plan(e,p);
+  if(next)apply(e,next);
+  else{
+   const safe=walkSafe(e,q.zones,p,GuardianArena.snapshot(),Math.min(q.lockAt,nextWarn));
+   if(!safe){e.caveFall=null;e.specialZones=[];e.warn=e.specialActive=e.attackAnim=0;e.attack=.75;return false;}
+   q.safe=safe;
+  }
+  if(!next||nextWarn<=e.caveFall.lockAt){e.caveFall.locked=true;e.specialName="КАМНЕПАД · ПРОХОД";}
+  return true;
+ }
+ return Object.freeze({sample,distant,begin,update,warning,plan});
+})();
+
 // Earned tactical observations in the existing Bestiary. One bounded record
 // per actual map/phase/variant, nothing granted for merely opening a menu,
 // skipping a phase, killing during wind-up or being protected by invulnerability.
 const GuardianFieldNotes=(()=>{
  const ordinaryKinds=["guardianForest","guardianCave","guardianVillage","guardianSwamp","guardianFortress","guardianCathedral","guardianNecropolis","guardianAbyss"];
  const alternatives=Object.freeze({
-  0:["guardianForestSiege"],3:["guardianSwampDive"],4:["guardianFortressGates"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
+  0:["guardianForestSiege"],1:["guardianCaveFall"],3:["guardianSwampDive"],4:["guardianFortressGates"],5:["guardianCathedralResonance","guardianCathedralResonanceReverse"],
   6:["guardianNecropolisRitual"],7:["guardianAbyssJudgment"]
  });
  const tips=Object.freeze({
@@ -251,6 +346,7 @@ const GuardianFieldNotes=(()=>{
    "Сталактиты падают вокруг зафиксированной точки, не следуют за героем. Держись в промежутках между кругами.",
    "К кругам добавляется продольный разлом от тролля. Уходи поперёк линии, учитывая каменные стены.",
    "После кругов и разлома ударит исходный центр. Не возвращайся туда до последнего взрыва."],
+  guardianCaveFall:["","Камнепад наводится по маршруту отхода. После светлой фиксации сместись к свободной отметке обычным шагом.","Дольше осыпается маршрут, в том числе по дуге. Не возвращайся к отмеченным камням до последнего удара."],
   guardianVillage:[
    "Два размаха охватывают расходящиеся сектора. Смотри на границы секторов, а не только на тушу старосты.",
    "После потери руки сектор шире, затем идёт ряд кровавых кругов. Пройди между разметкой и не теряй из виду отдельную руку.",
@@ -295,7 +391,7 @@ const GuardianFieldNotes=(()=>{
    "", "Луч недолго наводится, затем фиксируется. Дождись явной фиксации, сместись поперёк луча или используй реальную каменную тень.",
    "После зафиксированного луча приходит второе эхо поперёк первого. Проверяй обе полосы; тень каменной колонны действует лишь там, где действительно перекрывает луч."]
  });
- const names=Object.freeze({guardianForestSiege:"Терновая осада",guardianSwampDive:"Погружение · всплытие",guardianFortressGates:"Огненные ворота",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianAbyssJudgment:"Приговор · луч / эхо"});
+ const names=Object.freeze({guardianForestSiege:"Терновая осада",guardianCaveFall:"Камнепад по маршруту",guardianSwampDive:"Погружение · всплытие",guardianFortressGates:"Огненные ворота",guardianCathedralResonance:"Звон свода",guardianCathedralResonanceReverse:"Обратное эхо",guardianNecropolisRitual:"Царская свита",guardianAbyssJudgment:"Приговор · луч / эхо"});
  const valid=(m,phase,k)=>Number.isInteger(m)&&m>=0&&m<8&&Number.isInteger(phase)&&phase>=1&&phase<=3&&typeof k==="string"&&Object.hasOwn(tips,k)&&!!tips[k][phase-1]&&(ordinaryKinds[m]===k||(alternatives[m]||[]).includes(k));
  const ritual=k=>k==="guardianNecropolisRitual";
  function variant(e){return e.specialKind==="guardianCathedralResonance"&&e.cathedralResonance?.reverse?"guardianCathedralResonanceReverse":e.specialKind;}
@@ -370,6 +466,8 @@ function beginGuardianWarning(e){
  if(!diving){e.specialZones=GuardianRules.attack(q.kind,e.phase,e,p,serial);if(swamp&&e.phase===1)e.specialName=q.names[1];}
  e.specialDuration=Math.max(...e.specialZones.map(z=>z.t+z.d));
  ForestGuardianPressure.begin(e,serial);
+ e.caveFall=null;CaveFinalPressure.begin(e);
+ if(CaveFinalPressure.distant(e)&&dist(p,e)>=365&&!e.caveFall){e.guardianAttackSerial--;e.specialZones=[];e.attack=.75;return;}
  if(e.guardianId==="abyss"&&e.finalGuardian){
   const judgment=abyssJudgment(e,serial,e.specialDuration);e.abyssJudgment=judgment;
   if(judgment){e.specialKind="guardianAbyssJudgment";e.specialName="ВЗГЛЯД · НАВЕДЕНИЕ";e.specialZones=abyssJudgeZones(judgment,judgment.angle);}
@@ -387,16 +485,17 @@ function beginGuardianWarning(e){
   else e.specialZones=FortressSiege.clip(q.kind,e.specialZones,e,map);
  }
  e.specialElapsed=0;e.specialHit=false;e.specialActive=0;
- e.warnMax=e.forestSiege?ForestGuardianPressure.warning(e.phase):1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
+ e.warnMax=e.caveFall?CaveFinalPressure.warning():e.forestSiege?ForestGuardianPressure.warning(e.phase):1.30-(e.phase-1)*.04;e.warn=e.warnMax;e.attackAnim=0;GameEvents.emit("boss:warn",e);
 }
 function updateFinalGuardian(e,dt,n){
  if(e.dead||e.frozen>0)return;
+ CaveFinalPressure.sample(e,dt);
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
- if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.forestSiege=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
- if(e.warn>0){if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
+ if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.caveFall=null;e.forestSiege=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(e.warn>0){if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0){if(e.royalTombs)releaseRoyalRetainers(e);GuardianFieldNotes.complete(e);}return;}
- e.attack-=dt;if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)))beginGuardianWarning(e);
+ e.attack-=dt;if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)))beginGuardianWarning(e);
 }
 BossTypes.register("finalGuardian",updateFinalGuardian);
 function updateGuardianClock(){if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return;if(GuardianRules.due(time,guardianRun.spawned)&&!morbiusFight)spawnFinalGuardian();}

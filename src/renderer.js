@@ -57,6 +57,35 @@ function drawRecurringPressureHint(e){
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(kind==="guardianCaveFall"&&e.caveFall){
+  const q=e.caveFall,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const z of zones){
+   const active=impact&&elapsed>=z.t&&elapsed<=z.t+z.d;
+   if(impact&&!active&&elapsed>z.t+z.d)continue;
+   c.beginPath();const co=Math.cos(z.a||0),si=Math.sin(z.a||0),nx=-si*(z.w||0),ny=co*(z.w||0);
+   if(z.shape==="disc")c.arc(z.x,z.y,z.r,0,Math.PI*2);
+   else{const tx=z.x+co*z.len,ty=z.y+si*z.len;c.moveTo(z.x+nx,z.y+ny);c.lineTo(tx+nx,ty+ny);c.lineTo(tx-nx,ty-ny);c.lineTo(z.x-nx,z.y-ny);c.closePath();}
+   const f=active?clamp((elapsed-z.t)/z.d,0,1):0;
+   bossZoneSurface("#b6c4a4",alpha,progress,impact,active,1-f*.4,q.locked);
+   // Faceted stalactites move down towards the fixed landing marks.
+   const count=z.shape==="disc"?3:Math.max(1,Math.ceil(z.len/24));
+   for(let i=0;i<count;i++){
+    const u=z.shape==="disc"?0:(i+.5)*z.len/count,x=z.x+co*u+(z.shape==="disc"?(i-1)*11:0),y=z.y+si*u;
+    const h=active?Math.max(4,48*(1-f)):24+10*(1-progress);
+    c.globalAlpha=active?.92:.65;
+    c.strokeStyle="#b7c8b7";c.lineWidth=1.5;
+    c.beginPath();c.moveTo(x,y-h-10);c.lineTo(x,y-h+5);c.stroke();
+    c.fillStyle="#778477";c.beginPath();c.moveTo(x-7,y-h-1);c.lineTo(x+2,y-h-5);c.lineTo(x+7,y-h-1);c.lineTo(x+1,y-h+12);c.closePath();c.fill();
+    c.fillStyle="#d6ddd1";c.beginPath();c.moveTo(x-7,y-h-1);c.lineTo(x+2,y-h-5);c.lineTo(x+1,y-h+12);c.closePath();c.fill();
+   }
+  }
+  if(!impact&&q.locked&&q.safe){
+   const at=q.safe;c.globalAlpha=.95;c.lineWidth=2;c.strokeStyle="#e0f2c8";
+   c.beginPath();c.arc(at.x,at.y,8,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(at.x-4,at.y);c.lineTo(at.x-1,at.y+4);c.lineTo(at.x+6,at.y-6);c.stroke();
+  }
+  c.restore();return;
+ }
  if(kind==="guardianNecropolisRitual"&&e.royalTombs){
   const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
   for(const tomb of e.royalTombs){
