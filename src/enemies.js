@@ -250,7 +250,9 @@ if(!(e.frozen>0)&&!(e.big&&(e.warn>0||(e.specialKind==="charge"||e.specialKind==
  const vx=(p.x-e.x)/n,vy=(p.y-e.y)/n;
  const definition=EnemyTypes.get(e.type);
  const eventGoal=GuardianBattleShifts.marshalGoal(e)||encounterMobGoal(e)||(map===2&&typeof VillageWitnesses!=="undefined"?VillageWitnesses.goal(e):null);
+ const regionalGoal=RegionalGuardianPhases.goal(e);
  if(eventGoal){const ad=dist(e,eventGoal);if(ad>19){const step=Math.min(ad-19,e.speed*dt);e.x+=(eventGoal.x-e.x)/ad*step;e.y+=(eventGoal.y-e.y)/ad*step;}}
+ else if(regionalGoal){const ad=dist(e,regionalGoal);if(ad>5){const step=Math.min(ad-5,e.speed*dt);e.x+=(regionalGoal.x-e.x)/ad*step;e.y+=(regionalGoal.y-e.y)/ad*step;}}
  else if(typeof RecurringTurningPoints!=="undefined"&&RecurringTurningPoints.hold(e)){}
  else if(e.big&&(GuardianTransformations.hold(e)||typeof FortressSiege!=="undefined"&&FortressSiege.hold(e))){}
  else if(definition?.move)definition.move(e,dt,n,vx,vy);

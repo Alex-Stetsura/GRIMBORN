@@ -60,11 +60,11 @@ damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage));
 const enemyHpBefore=Math.max(0,e.hp);
 const reaction=terrain?null:ElementReactions.accepted(e,damage,kind,effect);
 if(reaction)damage+=reaction.bonus;
-if(e.finalGuardian&&!terrain)damage*=GuardianTransformations.factor(e);
+if(e.finalGuardian&&!terrain)damage*=GuardianTransformations.factor(e)*RegionalGuardianPhases.factor(e);
 e.hp-=damage;
 if(!e.boneGuard&&kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
 if(!e.boneGuard)GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
-if(e.finalGuardian){maybeDetachGuardianArm(e);GuardianTransformations.hit(e,enemyHpBefore);}
+if(e.finalGuardian){maybeDetachGuardianArm(e);GuardianTransformations.hit(e,enemyHpBefore);RegionalGuardianPhases.hit(e,enemyHpBefore);}
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
 

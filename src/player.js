@@ -174,7 +174,8 @@ const traitOldX=p.x,traitOldY=p.y;
 function moveSlice(sx,sy,duration,burst=false){
  if(duration<=0)return;
  const oldX=p.x,oldY=p.y;
- LocationGeometry.move(map,p,sx*p.speed*duration*webFactor,sy*p.speed*duration*webFactor,12);
+ const regionalFactor=burst?1:RegionalGuardianPhases.movement();
+ LocationGeometry.move(map,p,sx*p.speed*duration*webFactor*regionalFactor,sy*p.speed*duration*webFactor*regionalFactor,12);
  GuardianArena.constrain(p,oldX,oldY);
  if(burst)GuardianBattleShifts.dashCross(oldX,oldY);
  boundEncounterArena();

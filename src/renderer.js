@@ -1335,6 +1335,7 @@ WeatherState.draw(time,map,"ground");
 const finalArena=GuardianArena.snapshot();FinalArenaVisuals.ground(finalArena);
 if(typeof CaveSupports!=="undefined")CaveSupports.draw();
 GuardianTransformations.draw();
+RegionalGuardianPhases.draw();
 drawFuneralCamp();
 Expedition.draw();
 drawRandomEncounter();
@@ -1414,6 +1415,7 @@ else if(e.type>=8&&e.type<=12)drawMapCreature(e,x,y);
 else if(!e.morbiusBoss&&EnemyTypes.get(e.type)?.drawBoss&&e.big)EnemyTypes.get(e.type).drawBoss(e,x,y);
 else if(!e.morbiusBoss)actor(x+(e.big&&e.lunge>0?Math.cos(e.specialAngle||0)*8:0),y-(e.big&&e.lunge>0?5:0),e.type,enemyColors[e.type]||"#9e453c",e.big?2.2:1,e);
 c.globalAlpha=1;
+RegionalGuardianPhases.body(e,x,y);
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
@@ -1505,6 +1507,7 @@ if(window.gameSettings?.lighting!==false){
 }
 WeatherState.draw(time,map,"air");
 GuardianTransformations.labels();
+RegionalGuardianPhases.labels();
 
 for(let f of fx){
 let x=X(f.x),y=Y(f.y);
