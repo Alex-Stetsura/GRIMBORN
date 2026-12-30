@@ -24,7 +24,9 @@ const NightRules=(()=>{
  45:{name:"Камышовый ныряльщик",kind:"reedAmbush",stats:[34,55,8],range:165,warn:1.06,cool:5.7,color:"#b8b675",area:3,late:true},
  46:{name:"Болотный мародёр",kind:"marshScavenge",stats:[26,65,6],range:90,warn:.45,cool:8.5,color:"#d6a86a",area:3,late:true},
  47:{name:"Цепной надзиратель",kind:"chainGate",stats:[41,48,9],range:145,warn:1.04,cool:7.2,color:"#dba56f",area:4,late:true},
- 48:{name:"Щитовой перехватчик",kind:"paviseInterpose",stats:[44,51,9],range:170,warn:.72,cool:5.5,color:"#c7af86",area:4,late:true}
+ 48:{name:"Щитовой перехватчик",kind:"paviseInterpose",stats:[44,51,9],range:170,warn:.72,cool:5.5,color:"#c7af86",area:4,late:true},
+ 49:{name:"Витражный отражатель",kind:"glassMirror",stats:[35,48,8],range:155,warn:1.04,cool:7.3,color:"#b7b7da",area:5,late:true},
+ 50:{name:"Криптовый органист",kind:"organPulse",stats:[37,45,8],range:145,warn:1.10,cool:7.2,color:"#b5b3cc",area:5,late:true}
  });
  const guardians=Object.freeze([
   {id:"swamp",relic:"bogLantern",title:"УТОНУВШИЙ ПАТРИАРХ",type:21,kind:"guardianSwamp",color:"#98c781",hp:21000,speed:53,contact:27,damage:34,names:["Погружение","Мёртвая заводь","Голод трясины"]},

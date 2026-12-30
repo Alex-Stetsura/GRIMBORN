@@ -51,10 +51,18 @@ window.HeroMotion=(()=>{
  function decode(key,span){
   if(cache.has(key)){const q=cache.get(key);cache.delete(key);cache.set(key,q);return q;}
   const cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d");if(!g?.createImageData||!g?.putImageData)return null;
-  const im=g.createImageData(N,N),b=atob(span);let n=0;
-  while(n<b.length){const off=b.charCodeAt(n)+256*b.charCodeAt(n+1),len=b.charCodeAt(n+2)+256*b.charCodeAt(n+3);n+=4;
+  const im=g.createImageData(N,N);let b,byte;
+  if(span[0]==="!"){
+   // Lossless, independently compressed spans; decode only the requested
+   // native frame, retaining the existing bounded bitmap cache.
+   if(!window.fflate?.unzlibSync)throw Error("Authored motion decoder unavailable");
+   b=window.fflate.unzlibSync(Uint8Array.from(atob(span.slice(1)),ch=>ch.charCodeAt(0)));
+   if(b.length>N*N*8)throw Error("Oversized authored hero span");byte=i=>b[i];
+  }else{b=atob(span);byte=i=>b.charCodeAt(i);}
+  let n=0;
+  while(n<b.length){const off=byte(n)+256*byte(n+1),len=byte(n+2)+256*byte(n+3);n+=4;
    if(!len||off+len>N*N||n+len*4>b.length)throw Error("Invalid authored hero span");
-   for(let j=0;j<len*4;j++)im.data[off*4+j]=b.charCodeAt(n++);
+   for(let j=0;j<len*4;j++)im.data[off*4+j]=byte(n++);
   }
   g.putImageData(im,0,0);cache.set(key,cv);while(cache.size>MAX)cache.delete(cache.keys().next().value);return cv;
  }

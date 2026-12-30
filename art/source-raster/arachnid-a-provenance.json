@@ -1,0 +1,3409 @@
+{
+  "sourcePackageSHA256": "a1600a4d005c79dc03e47f4d33879889b6c07353f4f1565a6ac4bcf2ac21441a",
+  "sourceAcceptedFrames": 336,
+  "coreMatte": ">=224 ->255; alpha<=16 outside one-pixel edge feather ->0; otherwise visible RGB and alpha unchanged",
+  "encoding": "! + base64(zlib(sparse RGBA spans))",
+  "canonicalFrames": 336,
+  "forms": [
+    {
+      "form": 1,
+      "count": 80,
+      "sourceAtlasSHA256": "1b2b4f414745ffcb4867daee2c2f78690dda0bd62cc74c284193dbf920262cb9",
+      "canonicalAtlasSHA256": "89f581a704aa1e642b93e89c6ef7c451b07fbec7a54abb7e553c772bf1f996d4",
+      "packSHA256": "c7dc36b39c12e44dc7112fd1ca378991be0bac63cd6a5a8578f629023190f027",
+      "packBytes": 2175219,
+      "frames": [
+        {
+          "dir": 0,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "700489d8b3e604fd325c1e85774fd10b4c7f66b95b95fe34a5bd868f55ba694f",
+          "canonicalRGBA": "c485f125d1f905280863cf6ebd0375c763c95f9eeb481806a593a234385f611f",
+          "opaqueCorePixelsAdjusted": 5846,
+          "backgroundFringePixelsRemoved": 392,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "d7bd308724c8e5083663daa3a361c5a5991167fb8ca972a011b1792a27aa13e4",
+          "canonicalRGBA": "43e412f10c2c1a62f8e26be31a4fc819a00d4988d6f0c75fceb20aa5055fbc25",
+          "opaqueCorePixelsAdjusted": 5184,
+          "backgroundFringePixelsRemoved": 420,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "35ededbd77c25bca5ecacc11d1ffc854c6a8a82780016b06d653f4732cc289da",
+          "canonicalRGBA": "fc08b06021c8183cd5fde15ac14f0d3ea5e3cc78599950e8e951516b830edd04",
+          "opaqueCorePixelsAdjusted": 5814,
+          "backgroundFringePixelsRemoved": 589,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "5df8752d5f9a85d714b61c742c21927619cf61e8c6f6b065f2f9fe9b0c1224d4",
+          "canonicalRGBA": "53543a55b8ba62aa2c99921a2851f145af8923a7b0d477c2aad1a3af046044b4",
+          "opaqueCorePixelsAdjusted": 5383,
+          "backgroundFringePixelsRemoved": 383,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "38a095e7220e57ff4113f209ca82e6dbdc66f5b9a721214f938058659bb76398",
+          "canonicalRGBA": "7b5427859800b639607f5b6470e5708e6f4f523811e6aeb0da4cce9cdd000e75",
+          "opaqueCorePixelsAdjusted": 6112,
+          "backgroundFringePixelsRemoved": 425,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "a644a93528ff3c876d5e8c9e8ad9738eaf64aabbdc301796a629b31f4b9712f4",
+          "canonicalRGBA": "ddb026c5883a51323964faff1c4c94df7cb652e7de797a2d9110d4826816afca",
+          "opaqueCorePixelsAdjusted": 5729,
+          "backgroundFringePixelsRemoved": 404,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "76dc34610d53d136af82d2d6a62b60de4bc437c40fba76c0e885c883e9da1766",
+          "canonicalRGBA": "58a227b4cee0b50ffbe26dc1b942985dec3205dddc32a7ca927d46ae3de66159",
+          "opaqueCorePixelsAdjusted": 5227,
+          "backgroundFringePixelsRemoved": 461,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "6645ada2f2ce73164d35682c0db01b02cff3f6319202db51d8daac64d1fbca6d",
+          "canonicalRGBA": "e8ac0d0911f25e33bb0e4ba36f4a9826a98bd00eb93d9cae57d05eb7bb05c5d4",
+          "opaqueCorePixelsAdjusted": 6790,
+          "backgroundFringePixelsRemoved": 713,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "336c42da26c96421df07ef0941be9ff88515608facb6b947aaaa75da01123b7e",
+          "canonicalRGBA": "37a5a2d6557a96ac526d6da649ff0f8536d717eeb7778d1b14578bdde6997b3a",
+          "opaqueCorePixelsAdjusted": 7350,
+          "backgroundFringePixelsRemoved": 809,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "4d3e5c989bf3fcd69152273aa155da68c866385a05c0f40484d1d9c225a60e93",
+          "canonicalRGBA": "1d32b241bfda5a6e648cd6c135d34e3ee0046843dfa888e89fb83816f38e0d4c",
+          "opaqueCorePixelsAdjusted": 6080,
+          "backgroundFringePixelsRemoved": 497,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "c36d707e50ff6b64af21bb52aeb2a537210e2c8a38562aaf8b1171b09bfe644f",
+          "canonicalRGBA": "082bd02782a42edf63e6a1373b49d29f7c7ad43c4ce985ad1d9bb372b6b161db",
+          "opaqueCorePixelsAdjusted": 4778,
+          "backgroundFringePixelsRemoved": 679,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "ff51aea637c641e2f1e9d05c6904f02028ea010d866a361e7a58f6a0a519ffcd",
+          "canonicalRGBA": "1efe130b788c39d08a8249815c39bb05458327a07d47e5926712dfc963910def",
+          "opaqueCorePixelsAdjusted": 5261,
+          "backgroundFringePixelsRemoved": 709,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "f4af3d301583d98ffa1649086b1ea192260bc0697d477fe1124a3fea2657ca16",
+          "canonicalRGBA": "e3eaec031bb4b0ca14aba3c006d8cfe90fa68e95d3b6ae26095b3617945ef401",
+          "opaqueCorePixelsAdjusted": 5655,
+          "backgroundFringePixelsRemoved": 704,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "b6c965f3ef87ba70ccbf48a7058e4ff7e76d4dd42d795acb4fe8e192e88623a3",
+          "canonicalRGBA": "1c7801dfae1eeef8c7e5717aea94c1b047b8fa4645e3321f331ea502029a547e",
+          "opaqueCorePixelsAdjusted": 6703,
+          "backgroundFringePixelsRemoved": 528,
+          "anchor": 149
+        },
+        {
+          "dir": 0,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "9e5c8d0348a8a7634eb7a24e6e49a0df4ba3b8163b4a1eb391d1f1010473d2ef",
+          "canonicalRGBA": "db83cb9741695c8b9ff176c03ebf04f1723c3f0546ddec05cb9856e7da38949e",
+          "opaqueCorePixelsAdjusted": 5910,
+          "backgroundFringePixelsRemoved": 319,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "e8fdf6da3e58212e62acc29541e188213ca57a8ba58c3315fa57f6dcf5369c45",
+          "canonicalRGBA": "f1cea35dab181fb30cbecb489c0b74bd1d7a607502689f2feac7f453a8919ffb",
+          "opaqueCorePixelsAdjusted": 3839,
+          "backgroundFringePixelsRemoved": 282,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "93134233e43829abb00fd5f2614d779ab3b3c8c961f30d9439a7a9a6872dc1ee",
+          "canonicalRGBA": "64ab8e008f1ac9582d8c0df95da5b95e99a5874001117cce98dc7d1e5809e9ca",
+          "opaqueCorePixelsAdjusted": 6155,
+          "backgroundFringePixelsRemoved": 661,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "1457578c6d6fa57862e8c3e483b53376cd98afe04720c34c5004415417bf8935",
+          "canonicalRGBA": "747a7a43affe3816758606111313b45cc71f7129058c13a5e6161a85f6a2a0d2",
+          "opaqueCorePixelsAdjusted": 5848,
+          "backgroundFringePixelsRemoved": 531,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "bc2eb6dc12a52627c9b8c8925ae933f1fd643a8903e15a9c45013eee7e47fb76",
+          "canonicalRGBA": "e02bb2b1f103275080ce1864a9ed518ff1b81abc8f176520740f21e510019d56",
+          "opaqueCorePixelsAdjusted": 5718,
+          "backgroundFringePixelsRemoved": 598,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "cfacd87c352387e30295a3cc1dd4a3c89141938820ff6d421e27c325a518f6d1",
+          "canonicalRGBA": "6991d4ea12a43e76f93e234b881f7dfc9c6b31ce4b22157c57a2b8c87d8ad5d7",
+          "opaqueCorePixelsAdjusted": 6079,
+          "backgroundFringePixelsRemoved": 722,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "2c3a25e03d39fdcb5ec1579bc198b22f9320417f8bef6e4d2b45164b0af843d4",
+          "canonicalRGBA": "ea937c059382323f7b0e734c37ca83cc6f2822503db27b27e80ac61645b4b9d5",
+          "opaqueCorePixelsAdjusted": 3465,
+          "backgroundFringePixelsRemoved": 250,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "43c9a3904c7cc2ebdc1021d2898ddf490352b36dc7ce88c1e9eccfa52e12774c",
+          "canonicalRGBA": "f111f799f98c13225f308a16b33939b24493e06e61edc4233db9b7263f498b48",
+          "opaqueCorePixelsAdjusted": 5446,
+          "backgroundFringePixelsRemoved": 623,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "cbe0a2100aa021c8f3e72e82c0d6489f3b9e327f7f73ebab3d0b91a397e139ba",
+          "canonicalRGBA": "258777f8205b0d7833a5f298517c517ea3718ab909ec59abdbd2e5a06542655f",
+          "opaqueCorePixelsAdjusted": 5815,
+          "backgroundFringePixelsRemoved": 829,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "45fa17a335934172adeaa2844e8f4f7322eae34288db724f014bb0fddacd9514",
+          "canonicalRGBA": "6a091bd1e97c28b674dfd09b5f916f4c1d28e7d276b6eed65aa207195b8118ee",
+          "opaqueCorePixelsAdjusted": 3831,
+          "backgroundFringePixelsRemoved": 273,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "8fbc6dceba8f5cdde7d616274d9ddd720d050c2373beccd20c79ca7280bfa36a",
+          "canonicalRGBA": "5926271ac2184f42239dfa87ffbbe60bcdec085e0a3585d65530766d4d547a94",
+          "opaqueCorePixelsAdjusted": 5767,
+          "backgroundFringePixelsRemoved": 686,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "b8ea5cd3e6a430fda1bebe6309cb41a6639312a78d7c76e756fcb0dfaca8120c",
+          "canonicalRGBA": "6ba8d36cb96aa8a4a85786d4c585fc87e2a95c9676813868eeb484b527c18cb2",
+          "opaqueCorePixelsAdjusted": 5091,
+          "backgroundFringePixelsRemoved": 754,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "b1264b820486d4a708b20a215a0ecc646cf32cb8a9426e85b675dbff7ead8772",
+          "canonicalRGBA": "473b1a6ba595a7b6d64b8796328754c14a22b989577596e737c3f206d997da60",
+          "opaqueCorePixelsAdjusted": 3405,
+          "backgroundFringePixelsRemoved": 231,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "4813a446bb9b555d0036030e02a992b47320293d003ab1ae0616902805799943",
+          "canonicalRGBA": "58038b3a6f5a58a34c7d450c8d1b358b69cc50598469d45e642d149fa1377ca2",
+          "opaqueCorePixelsAdjusted": 5239,
+          "backgroundFringePixelsRemoved": 703,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "f09bdaaf1888706e7522fae53b9c3056a631b0805ff13ec4d0d76620ca72bb8b",
+          "canonicalRGBA": "04b6d42ccdbebfd26bd60f1574bdc0f978f069750993bc380b63c72437fc4ee3",
+          "opaqueCorePixelsAdjusted": 5609,
+          "backgroundFringePixelsRemoved": 601,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "d1b62e4ba0e165c613cb34401b529ce5fa26ac029d1d5c1e61fb0f79ceb5686d",
+          "canonicalRGBA": "a3450f52cbcac99cc1c8a987cb47f12e4d2fcc124ad5ff16849bf6bb2a0591dd",
+          "opaqueCorePixelsAdjusted": 3235,
+          "backgroundFringePixelsRemoved": 325,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "58b3c53c4b108782ae5a27a8ab368ba6fef18e4147c8229f231cffa2947cabe2",
+          "canonicalRGBA": "2ff79504c79f2238cc2f3a9ca8713b47aa608f3eea4f4cc18eeebbe1442f7b9a",
+          "opaqueCorePixelsAdjusted": 5123,
+          "backgroundFringePixelsRemoved": 781,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "48ecafab2f704c09368980c601f25d3c50d477e981b7274469c61287c755fba9",
+          "canonicalRGBA": "592b83b5ce1ace464f2906bca8fd98d066ad9c2bb2eaa3c829a984d37f5888b7",
+          "opaqueCorePixelsAdjusted": 3781,
+          "backgroundFringePixelsRemoved": 380,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "bbc4ee3b110c88d1e6d86b926d4a9c0cbc46bd60b1fdba867001352890f1ec2e",
+          "canonicalRGBA": "7e7b05cc7cc7616b40e12d9a54fc5be458ef50b1fa34c350c0e1251773197520",
+          "opaqueCorePixelsAdjusted": 4724,
+          "backgroundFringePixelsRemoved": 718,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "59f5308a29d59b802c348a46525de4a23d090feaef8412b1b7bbd9775e1d58df",
+          "canonicalRGBA": "23086329e40669f0be098280b7990b7b2343ca293d9dd93a1f8eca4db881efb5",
+          "opaqueCorePixelsAdjusted": 6030,
+          "backgroundFringePixelsRemoved": 564,
+          "anchor": 149
+        },
+        {
+          "dir": 1,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "1aded1acac6533f9b381b7e86bb026b7b36452a7651348949a3bd4e057e75e1b",
+          "canonicalRGBA": "f4c822ac627730c4610b9d3426e87fd3fe4cbfb82f4ddf588dfa4355dae8fc58",
+          "opaqueCorePixelsAdjusted": 4917,
+          "backgroundFringePixelsRemoved": 339,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "0190573f8f94428d07a69bdd12b3f393a89b914cbfb660dfbbc405f668a75b8d",
+          "canonicalRGBA": "f492fb8b53e59e7f3c2a84fff6f6e2da3a2954579213641d968be69ee3819430",
+          "opaqueCorePixelsAdjusted": 3181,
+          "backgroundFringePixelsRemoved": 287,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "21a55143e03a3fde414ff89384fd37239d8c55a8edd87f4f0f3c4ee747b72fbb",
+          "canonicalRGBA": "7ae7350575f1c3609101ecc79a76ce5c51162a3c171ddfab4077f8bfb7dc0184",
+          "opaqueCorePixelsAdjusted": 5830,
+          "backgroundFringePixelsRemoved": 794,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "61df4e4fe64d02202f3904f6f23b49ca696486e61f349706b8b34c4ee659b1b1",
+          "canonicalRGBA": "5857b300ded3db4895c97bc9819e5f2e14258a3466911b865d4b5627a65d9894",
+          "opaqueCorePixelsAdjusted": 5947,
+          "backgroundFringePixelsRemoved": 846,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "caabf5ac8a28ff202eaa20b8961a38b6059bdcc3efa0adf32b3fb8f36fa3e04d",
+          "canonicalRGBA": "a199442b206b3c19f767deeb768d621e7fbb11d5b03cc24e40aec7c7aa9c6fff",
+          "opaqueCorePixelsAdjusted": 4835,
+          "backgroundFringePixelsRemoved": 386,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "d20d7cd431a3b7a5051c5501e40fe07c601a40564eb608b181fa283f1d2e56b2",
+          "canonicalRGBA": "2abae36b616b6d25424fc0fb21cf4f2d94fa16dbe0f06d6e9e8497a79ffec3a0",
+          "opaqueCorePixelsAdjusted": 3753,
+          "backgroundFringePixelsRemoved": 415,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "2b5c4b6a147c0e796c85fa354f38ffc92802fb4e02fbec3e316deeb809ef71de",
+          "canonicalRGBA": "45bf6b34556a75a1cca8a49f4133e9298ab93e471184ddc6698aaa5e891814a2",
+          "opaqueCorePixelsAdjusted": 5824,
+          "backgroundFringePixelsRemoved": 417,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "fd0bcb105a71ce85d37a8897dbe316dca4608f5b4835a617ce9df605e2631264",
+          "canonicalRGBA": "dbfc0da57cde3dd29f9a2e616afa0d3d88841935972cb07343d6e0fd0cb55d4f",
+          "opaqueCorePixelsAdjusted": 4875,
+          "backgroundFringePixelsRemoved": 489,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "6fc3e7a6079fe1f3c9dba111941475bf3410c487182a7d4b2daf37a0770b32fa",
+          "canonicalRGBA": "86abf71b8ee7265f7e544489c2b9ad2d9f678799167456164b89386962b0819f",
+          "opaqueCorePixelsAdjusted": 5231,
+          "backgroundFringePixelsRemoved": 549,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "67579d74e1271678abf8ede6fecc62e9fbd8f32844b2040e2dfffb107c55843a",
+          "canonicalRGBA": "965a9ddb7c650220c97a7fc9294d1e21c0fa9e67cb060aa3e0e385f5d315356c",
+          "opaqueCorePixelsAdjusted": 5604,
+          "backgroundFringePixelsRemoved": 401,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "8360f0a5c532e03d4d0af2598b3c6e08fb892f0557517dd25f61393160ae0b95",
+          "canonicalRGBA": "62bec573a6d224029ecc5657ab0529c4363ddca2fe0caefc4ccd007a6be5160f",
+          "opaqueCorePixelsAdjusted": 5451,
+          "backgroundFringePixelsRemoved": 463,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "38de694bbf4693cce05bddb767c7dd9599af3aa3dfdb56478fb7821f80bdffcd",
+          "canonicalRGBA": "e963d7bd8559ff97d75000d0dbb7edf89c408471b2ee1d127053dc2c2041dbcd",
+          "opaqueCorePixelsAdjusted": 6002,
+          "backgroundFringePixelsRemoved": 451,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "044aeb42434f7bb75f9cc859557c49455fe60542d0554ce8f370eb0f286fd12d",
+          "canonicalRGBA": "c06dabf1e078da654f0519c8f87c1c6a652fe8480494f32ad66066bdfee8bbd4",
+          "opaqueCorePixelsAdjusted": 3661,
+          "backgroundFringePixelsRemoved": 460,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "17e45138dd245a8aea604094cfb4b4bcafa13cc41442940ae2d4660ad71bd17e",
+          "canonicalRGBA": "4e8f9580cb7f4b54341e9ca1675e285314a8babb8c0a3503ddf585f58ff1128a",
+          "opaqueCorePixelsAdjusted": 6851,
+          "backgroundFringePixelsRemoved": 653,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "8bf0a2b6dece76b6320694baca6d59f876de68ec5d252a720957ad46210ff606",
+          "canonicalRGBA": "038e04738aaacbd47a333f204937338b3ddffb8882bece8c061a443d58e46094",
+          "opaqueCorePixelsAdjusted": 6855,
+          "backgroundFringePixelsRemoved": 792,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "6a6d3c178476213e0239ff36ab47422e2e9aeac7d0d3991c4b65effe7d13489d",
+          "canonicalRGBA": "c8993c2e63e9adcfbe70fb68d54a5b8a5970d566276c3b6f8252b76598d99dba",
+          "opaqueCorePixelsAdjusted": 6102,
+          "backgroundFringePixelsRemoved": 414,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "d8ed7a38681da8d84b336a134647539ea1763730a9a014753a188a61f2fd6085",
+          "canonicalRGBA": "c4a1e691b14fcc7a704effaf72bfaf703f68c0f3c235da151f90ad713e2d2c42",
+          "opaqueCorePixelsAdjusted": 4376,
+          "backgroundFringePixelsRemoved": 512,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "a87a3899132bba6712ec5876c5aff6a4b7b62f707545ed9da53c59f176af69a1",
+          "canonicalRGBA": "90b02d2817b266e433dd7a14e87c17f11c08969af6936bd4eec148ebf5db75f0",
+          "opaqueCorePixelsAdjusted": 4911,
+          "backgroundFringePixelsRemoved": 664,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "1b7c37b5912cb63db66818ff0594b0a67c2324437e9726cda5672bafe5124785",
+          "canonicalRGBA": "6caed7a36b82c20dac7aa9baf3cbbee17f258020be60e6b532a8462ff6136bfd",
+          "opaqueCorePixelsAdjusted": 6946,
+          "backgroundFringePixelsRemoved": 744,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "3aa192e3f9467939407bb91eeeba5bf121555722bde9659780897b9f956b6759",
+          "canonicalRGBA": "3482b6a7b9df160d6a2a9774dcec5ba56f395d1ad1abba10c53e02dfb462df9a",
+          "opaqueCorePixelsAdjusted": 7843,
+          "backgroundFringePixelsRemoved": 493,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "107d741952ac0d2d4e6ef72f7362197543023b2541deee9d7b26920563b2336b",
+          "canonicalRGBA": "0db3620ea031dc2d024a9e34abe31d0f1a2c543ba73728e5229736920406ce9b",
+          "opaqueCorePixelsAdjusted": 6025,
+          "backgroundFringePixelsRemoved": 340,
+          "anchor": 149
+        },
+        {
+          "dir": 2,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "5f238427273b1082c63f1e7ea80fc5579892523d26b923207cbe8186e5f17b1b",
+          "canonicalRGBA": "d84f6727e850b45e5f777c87fcda38e73fd93cee25833edc1947bc97310638c6",
+          "opaqueCorePixelsAdjusted": 3127,
+          "backgroundFringePixelsRemoved": 215,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "d2f737934b0e758afa0a4154642e7286e45a1dc279ebc901b0c3722097a10426",
+          "canonicalRGBA": "c355945ee8a3120a6fe15d86344bf07cec9001b038aff959f1287b487c35b59c",
+          "opaqueCorePixelsAdjusted": 6608,
+          "backgroundFringePixelsRemoved": 594,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "173393b63ca95a4fa7bdb8d3079878374723e0831b83f4bd672b659f17e6c496",
+          "canonicalRGBA": "76a536e5bfad8e076e87e0fecc207886e313795e1131c1e0a1a58089a2fcc110",
+          "opaqueCorePixelsAdjusted": 3923,
+          "backgroundFringePixelsRemoved": 387,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "6d737b455346f1b961cfb89f72ab04803249fec1960c45a9b73d286ba8d6c6b1",
+          "canonicalRGBA": "2c7828e068b0f5725414d26c08bbe0d4f97a77529f1ddda97a6f2ce710a0fa17",
+          "opaqueCorePixelsAdjusted": 5745,
+          "backgroundFringePixelsRemoved": 485,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "c7c68868aa19accdbf20c01c59dc2598e1ec57fe209693440f7276c0148a45bc",
+          "canonicalRGBA": "c64cb6118126f3e2ee0d2b0e2ed6b58421f4ed12f288282282ec453aaf5c7923",
+          "opaqueCorePixelsAdjusted": 5508,
+          "backgroundFringePixelsRemoved": 669,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "b01b9ce1b3fdd2d7b63cd972632adecab37f68efa618648bfb636747154e6bcc",
+          "canonicalRGBA": "84cd9824a9f81fce4bcd86c0b161cff52ca7643eb5070895699bd3d546e1a741",
+          "opaqueCorePixelsAdjusted": 3304,
+          "backgroundFringePixelsRemoved": 310,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "640f1399cf735551f40748b3c3a31358bf7291390bb61925963a6cec315fc137",
+          "canonicalRGBA": "5b091d8c8d192ea5764575899de790ff86e9b35e4d97cfb1853680bb7ff9032c",
+          "opaqueCorePixelsAdjusted": 5649,
+          "backgroundFringePixelsRemoved": 789,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "07b6f23661e7c3395dcccc14d7d651f9392d1af062d794e5504814d25f10de62",
+          "canonicalRGBA": "7c888c06a3103341cf1d382239397c24fe662f2d23b6b0c4de2be436ef876e82",
+          "opaqueCorePixelsAdjusted": 5264,
+          "backgroundFringePixelsRemoved": 720,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "dad97b53ff0634a53f6cf0bec2d262ea129263e16ab5c25101a4fb2d91abbc77",
+          "canonicalRGBA": "4f003ae1ebc87050c48642a6459fa29f7eea8df708b9a60540806be090de5509",
+          "opaqueCorePixelsAdjusted": 3301,
+          "backgroundFringePixelsRemoved": 398,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "d79d647c1bea3f3e5c0ae76d29ddedb357bfa76b59dffded75a3d8dc12971251",
+          "canonicalRGBA": "11230ff32e3930fc2c5169eca0353c09c5d016e1eabdb1001bc29ade13abe82b",
+          "opaqueCorePixelsAdjusted": 5682,
+          "backgroundFringePixelsRemoved": 882,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "3449f4eeb56f11e72eb1929f79ce39825e97c3d707c33fdffd598063ec5c651d",
+          "canonicalRGBA": "560880d600a9a532b7d3257b516e55bbe80b6aa653df3c64fb78050edcc1f7e8",
+          "opaqueCorePixelsAdjusted": 5811,
+          "backgroundFringePixelsRemoved": 719,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "5037bd8dac64b03cb9181b7a848c3aaed8332f5dea43df882648f6e812eea6f6",
+          "canonicalRGBA": "96f66730fc4a0a5efa2f09b8fab043f877df468e46c50be326fc9e78dfa46d43",
+          "opaqueCorePixelsAdjusted": 3643,
+          "backgroundFringePixelsRemoved": 384,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "491d632ce7ce37d31508da61c3b18197b419453bb228f614f6aa65ff5fdc5f2d",
+          "canonicalRGBA": "20962093a710cc9053c995b8b3d6296eb871ebd0710c1638aa410576fc252463",
+          "opaqueCorePixelsAdjusted": 5123,
+          "backgroundFringePixelsRemoved": 789,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "925078bd75adab94dabe0a6aee60ee60e0529dfdcad51d21f0c03295e382d8bb",
+          "canonicalRGBA": "2b5a46463ebf10496672a1d5537e9c284744b5f0182128c638c561ea118ac4b3",
+          "opaqueCorePixelsAdjusted": 6131,
+          "backgroundFringePixelsRemoved": 858,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "c805dc9c500d5d3420286a744e1ec4e9dd22c1cd314a2e9ec36a8e96ed06487e",
+          "canonicalRGBA": "6d3206cb6b07ad6ab4aca778a66f992d772d4ac23810b44a918003bb0b1a8c2c",
+          "opaqueCorePixelsAdjusted": 3763,
+          "backgroundFringePixelsRemoved": 331,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "41c633dcfbc1d90b51bb77867f85ad1d60b0217fc51f1dc4a4c304bac63189f8",
+          "canonicalRGBA": "506713025ba4afe94fe069ffaf0ba0ac830ff706c227fe31686da924533942e4",
+          "opaqueCorePixelsAdjusted": 4544,
+          "backgroundFringePixelsRemoved": 610,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "35489b951d6e9e2e237b2adc9fdd37bb09adf0075df2249460f2e8885a85f0ec",
+          "canonicalRGBA": "02f9b84a653a7e74d3d0a2b9e53c94530870d6862c2f5812037ffdec25349d1a",
+          "opaqueCorePixelsAdjusted": 4064,
+          "backgroundFringePixelsRemoved": 501,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "baa39d4be692489c3d89938fa8e5fe45c5267f3e8cd2ffb8bb172d6329d17735",
+          "canonicalRGBA": "cac2a1f6c87e07f1d5feb20c9ac7531a63d14ad99369299aa9ac8a5e4975c97d",
+          "opaqueCorePixelsAdjusted": 4438,
+          "backgroundFringePixelsRemoved": 686,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "c303b96582c4a511766cfad8f9da938c6f2cad3d633f4dd76110c80ed44014c7",
+          "canonicalRGBA": "43ddefc953a908b8edd0c800a25d051ff03c20635ebb39ab98a55a2e29f1b917",
+          "opaqueCorePixelsAdjusted": 5715,
+          "backgroundFringePixelsRemoved": 568,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "88ad172a4b2cfc0c54814e669bd017b1405aaff0fb06628ba2157c255ca230fe",
+          "canonicalRGBA": "c80f7c18fc4b201f9dca149a265f93b1d81a2587ea59d9c5bae484e1773d1092",
+          "opaqueCorePixelsAdjusted": 5120,
+          "backgroundFringePixelsRemoved": 559,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "bb2af5287aee4f8dc9161d8d61153c678a8cce49100419e49ccb58bbe4a05d27",
+          "canonicalRGBA": "a051ba5d90e694ffb5d931ce1b3fe3ea4b4fb41fa36133c8689fe78d5c6e13c1",
+          "opaqueCorePixelsAdjusted": 3697,
+          "backgroundFringePixelsRemoved": 340,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "b33d97f14ae75c123133995cae07e8423c03cf04624f8ecdca646a1de2e06ec5",
+          "canonicalRGBA": "e5d9e132963e766be649cd56602ceb32e3aaeead00fac0bedd2ebb4a8ca08123",
+          "opaqueCorePixelsAdjusted": 7558,
+          "backgroundFringePixelsRemoved": 1396,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "98f3b154bd42578427b6f01120efc634a135a78816f58767171f164c6f635a68",
+          "canonicalRGBA": "fe157220674ccdc6adafd07d3ca09c37d821e46ac7d0f94c1a095b3f2018759b",
+          "opaqueCorePixelsAdjusted": 6935,
+          "backgroundFringePixelsRemoved": 1022,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "d8583548c0d5b3ca05f52ac5010beb4276313de470bbc0d5650c8fcba15e525d",
+          "canonicalRGBA": "ff80f109a8b25ac61e00547d48ada2ca4f1b21fc9db77f4458caf40c01e06fe9",
+          "opaqueCorePixelsAdjusted": 5288,
+          "backgroundFringePixelsRemoved": 550,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "b3a80b746f1e5cb8d04a45094bd83bc7d0228517d813fd6862268c74ea052147",
+          "canonicalRGBA": "21cbf15fbac9e19534f81a221c6870da88168f71c49ce01119999612d9fcbc52",
+          "opaqueCorePixelsAdjusted": 4189,
+          "backgroundFringePixelsRemoved": 333,
+          "anchor": 148
+        }
+      ]
+    },
+    {
+      "form": 2,
+      "count": 80,
+      "sourceAtlasSHA256": "c87416955e57c724f67099827473ca18df67eb02d207cb2c000cf68bb8235925",
+      "canonicalAtlasSHA256": "8ea5e83dc40f3fcc45b8a7ea22264dbd5b1e94d37f92e7e13ea4d55fec9b14d4",
+      "packSHA256": "1cb3c9ce5c1386d752abf82768a6ef9d83d9a6eda2496f03fb3fc2122f7ac8cb",
+      "packBytes": 2604083,
+      "frames": [
+        {
+          "dir": 0,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "80b7bdd848b9d916b949d4843084353cf34c3d57ed487dac814474ac71db831e",
+          "canonicalRGBA": "3594d0272ea383d8eca07fb762980c9b1453a4bbe19eac6fb61a86316b5b9d6f",
+          "opaqueCorePixelsAdjusted": 6555,
+          "backgroundFringePixelsRemoved": 821,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "4fd5dfb4d53ec4d58cf8d65df98dee80e5e2ed044adc490df1379abb872016e6",
+          "canonicalRGBA": "dbc6df1ad3170228057d67a438f1c13cc18d3b1e550faa6707062c3ac59befc5",
+          "opaqueCorePixelsAdjusted": 5935,
+          "backgroundFringePixelsRemoved": 765,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "5fcb2187ce466e1085988af927c4af77357f4ddcfbd0835f9a8ad3ca1c78e068",
+          "canonicalRGBA": "a38633f10d6c4af295474595e35440be03655995951e86c1a835b5327c79e9d9",
+          "opaqueCorePixelsAdjusted": 5962,
+          "backgroundFringePixelsRemoved": 616,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "3492350508be043218027a9eb059ad7a059b683d1255a0e3247b62121e2bb643",
+          "canonicalRGBA": "1f991b37efd7b1ed8450e44a42f85fb5fdf2511465d6d96673325ca2994da56e",
+          "opaqueCorePixelsAdjusted": 5000,
+          "backgroundFringePixelsRemoved": 617,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "0dd99da3226d0448d23a123ffaf2fd84cfc74e94b0cf0940dacf22795ac53d0a",
+          "canonicalRGBA": "aa8f8fef9194bc4f610c887c685c1b0092d63072f9ba6ac5a2722abc443b288e",
+          "opaqueCorePixelsAdjusted": 5658,
+          "backgroundFringePixelsRemoved": 603,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "aa8bb7d2693472e941ab40256cba4abbee80802402a97dd15e71d2e30f11ff84",
+          "canonicalRGBA": "a0fa1b8672e3f9967b9915db248bae1266bd38cf1be8f8ee01000a3e5037e495",
+          "opaqueCorePixelsAdjusted": 5978,
+          "backgroundFringePixelsRemoved": 566,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "3bcee2b9a3b08b176d780566cfa2554fa839cec0de312da0e82d73f528c8c362",
+          "canonicalRGBA": "08e42259bc82eb30ac27fc68c3c1123e14a44a8fa57f1b31a14690e53d6ad1dd",
+          "opaqueCorePixelsAdjusted": 5896,
+          "backgroundFringePixelsRemoved": 1097,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "2658ed84c87d2df22ec460ce49603fc9dcb0b80f77b1a5e7645ad5fd41558ccc",
+          "canonicalRGBA": "a12ad1d4d5fe03cf94b17b760cc4ce22bdd9401de1482c6b9ee2293e8f527e01",
+          "opaqueCorePixelsAdjusted": 7604,
+          "backgroundFringePixelsRemoved": 1082,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "4c13aecfa6fe0d621549c2201ffc159ebb3340bb68e5f498efe0082ae91f228a",
+          "canonicalRGBA": "fddd998785b93d4e27166fb019fa4c5420295bcbcf7107940ec78b001fca5ee7",
+          "opaqueCorePixelsAdjusted": 7466,
+          "backgroundFringePixelsRemoved": 956,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "10972b3fa92cc3cebf5aa4f911d857845564b47dafc28512dfc50700d93d47fd",
+          "canonicalRGBA": "b495cacae03b0c3509a89a800925fe3966720352ded9ae66727b60ab546366c4",
+          "opaqueCorePixelsAdjusted": 7103,
+          "backgroundFringePixelsRemoved": 812,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "c623c7674378b18f58fbcf6e33a073d164ab931f9d63c488c1cf66fdeadfa37c",
+          "canonicalRGBA": "964a6b66dcd07e8790eb76040afa4537ad0f6af1656a378689ea694470c92e67",
+          "opaqueCorePixelsAdjusted": 4709,
+          "backgroundFringePixelsRemoved": 829,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "b7e3ae15ca57d6bb8cac82959f3a71b543c35c63ff22fdb645ee13d2795109e8",
+          "canonicalRGBA": "036eea24e7991399a087189f801746b39030f925956997f02c532defe05d2310",
+          "opaqueCorePixelsAdjusted": 5405,
+          "backgroundFringePixelsRemoved": 957,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "8b5560b53e2584613f40a473bfe23bd3fe2ff23a74d4cb5766e7d134c7d187b3",
+          "canonicalRGBA": "ce034a49ceac9f9abbf9ecdd17d2b3cbdf771aecd0607909386d69945939b104",
+          "opaqueCorePixelsAdjusted": 7686,
+          "backgroundFringePixelsRemoved": 1075,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "9e0d3450863724da0755c031d5b4316681b95b03a0cac187339d23e84c49b89e",
+          "canonicalRGBA": "3b3bf7eaa906686f5e967a088c3c80aadcd53cc55e3771fbe671df3439cf01a5",
+          "opaqueCorePixelsAdjusted": 8858,
+          "backgroundFringePixelsRemoved": 1037,
+          "anchor": 149
+        },
+        {
+          "dir": 0,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "8cbd5b9257001ba2dd71ce22bf101668b70b06b99bf9cee9ec68fcbff709a3c4",
+          "canonicalRGBA": "f414f1d4b3ee243eb70b64544b3b7d3ef3762e75b2bb6da5f460098c1da5c1f9",
+          "opaqueCorePixelsAdjusted": 7153,
+          "backgroundFringePixelsRemoved": 809,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "c40f5cef0f8cf00218138bb034c506d1ec68baf0dea3f0b8d5cbc84858041f9d",
+          "canonicalRGBA": "8bf814db919bbb7c24e3f8658d241f67b5fc30f42666437b43fd42f15dd87e39",
+          "opaqueCorePixelsAdjusted": 4828,
+          "backgroundFringePixelsRemoved": 416,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "969e7a5416276197cce680032722149636bf24407847fcec488afd24224e6604",
+          "canonicalRGBA": "e09f661ff768c5d13591b822ceafd83400867d14fdafdb8c7eb6efd40778d126",
+          "opaqueCorePixelsAdjusted": 6602,
+          "backgroundFringePixelsRemoved": 657,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "49de656415642ea87f2705ffa6e141ae88460c60b207d11a686f2843fe8d8dc8",
+          "canonicalRGBA": "4ba92f619fedc15307e8839c2ffe781826b38c8810b22af371cfcaf42d72ed28",
+          "opaqueCorePixelsAdjusted": 6458,
+          "backgroundFringePixelsRemoved": 845,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "85e73d971ab16dde89f26429f35b764c746cb5a531ca0700b08ff466dddf4ba6",
+          "canonicalRGBA": "fb07b631dd96cd5828a7f9633c4328364a885ae2dd9b16d2d4f3f713bccb4c86",
+          "opaqueCorePixelsAdjusted": 7169,
+          "backgroundFringePixelsRemoved": 889,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "ef7387b24a6c18b5255a54c509b3ecf04325f3d049b0c5305e77e0f775c00921",
+          "canonicalRGBA": "2a0061ffd7d50bf5454faf1384ea72edc978fd6a2e32be8492b07e5b719e9324",
+          "opaqueCorePixelsAdjusted": 7029,
+          "backgroundFringePixelsRemoved": 1080,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "685394d5bb4e3669c57d8417adaa65cf2ffb79c33e658737436d65f75ca05d0c",
+          "canonicalRGBA": "f921b1630c220f0ee8e4622ba80bd1a817511bec4ea8c6c1fac3b002687ed2a6",
+          "opaqueCorePixelsAdjusted": 4601,
+          "backgroundFringePixelsRemoved": 393,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "ad5ca9af41f066639b5518c3a22069d0d298648e8fb0c19d4e5f87e2d2a5e521",
+          "canonicalRGBA": "72dee200cf22c50d25db56a7901df4fb2ef92619d8e8fe7017eb0f14e21aafe8",
+          "opaqueCorePixelsAdjusted": 5798,
+          "backgroundFringePixelsRemoved": 575,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "553917b8922bcd55df9d5ad100ae0191e1a79f5eac65157948f1047ffaf0ea1b",
+          "canonicalRGBA": "babd8879d755ed074dd5aabdcfd5fb4afac5279ab13ed684cfd00575a4c05439",
+          "opaqueCorePixelsAdjusted": 6276,
+          "backgroundFringePixelsRemoved": 608,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "0d2f500acb175f964dacc5df0cecbdccf63f158cd6af1cfc157b24b40caee453",
+          "canonicalRGBA": "7ccb0daa8e3bf34c4ac67084c5ce24e170d623fb829f1bee22d7f0e09c72c989",
+          "opaqueCorePixelsAdjusted": 4206,
+          "backgroundFringePixelsRemoved": 358,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "efed7c363043647a3f80a94aa8cadaf40cbd90621118075a48cec6319e4fdca1",
+          "canonicalRGBA": "88376a5d88775f2bf45f0116cffc313603d0e035b6094f4e7099102f920d587f",
+          "opaqueCorePixelsAdjusted": 5638,
+          "backgroundFringePixelsRemoved": 515,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "11cbb06cb69aae3026b9705a4dc01da0e2afdf0bdb8149867d18a8b84fb84a46",
+          "canonicalRGBA": "dc4d6cb39bd0e7821c3d5e8ceaa75a523ee6341a4091c32770446368e74c3ada",
+          "opaqueCorePixelsAdjusted": 5491,
+          "backgroundFringePixelsRemoved": 633,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "021b2408ea9784c5b48e65b245100cf0b0f1716e04251ebb153bbe09c2f4fad5",
+          "canonicalRGBA": "9c88d00b09a5d19b50588b438f471c6a843f44d3499494b7c985022fa052761c",
+          "opaqueCorePixelsAdjusted": 5543,
+          "backgroundFringePixelsRemoved": 512,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "94d4bd28ef94f2f93bad3cb3889ed7c044971cea5fd69908b66b124ab32b5049",
+          "canonicalRGBA": "e03cf73497690fd7af810e7b17c898e00ad02218a1aa81dd910526a5536a0b28",
+          "opaqueCorePixelsAdjusted": 5527,
+          "backgroundFringePixelsRemoved": 548,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "032c4a0be62df45784eb01aaffccbe65bafffc41024753d14c818c056c93641a",
+          "canonicalRGBA": "f77d34748ed6254a29a332600702240071bd1a976c7d7b2c4b1dddcf0e5a5433",
+          "opaqueCorePixelsAdjusted": 6065,
+          "backgroundFringePixelsRemoved": 603,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "ac57a9862649f16cf1c8f93a36f22052431fb7625645c22620b4389c2d130f45",
+          "canonicalRGBA": "f521362a4e51fb2933746849ddc4db3e5afc1bff9ccffa43d6b2a033ec327222",
+          "opaqueCorePixelsAdjusted": 5267,
+          "backgroundFringePixelsRemoved": 485,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "1ba5992e69c36632eebde518fbbde3c7c564cc7b50114dde36521d32b4cc6936",
+          "canonicalRGBA": "becfafcc2dfd02f1c631921189f69b19c2afffea47a46d648fd556075237068a",
+          "opaqueCorePixelsAdjusted": 4947,
+          "backgroundFringePixelsRemoved": 589,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "72858e169093e29a9057797e3f72f43a12a545c6c89bd290006854a16316eb57",
+          "canonicalRGBA": "d87f9b9ec2b27c261f968631ac64dc62ea38e7c0b79e0e1ca6ac7acf37c2ce6a",
+          "opaqueCorePixelsAdjusted": 4937,
+          "backgroundFringePixelsRemoved": 407,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "073ed75807a5b00e6036350294298bcee7fb7d8436ae8a64e25ac9400b727603",
+          "canonicalRGBA": "43896b1fb98dbc76cdf0884c1f72c2599d6794f6931f1dbcd86e98adbe18ad34",
+          "opaqueCorePixelsAdjusted": 8126,
+          "backgroundFringePixelsRemoved": 709,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "ecc824b7e7873b63682477205a37a420a59b259f50fe91d9aac864538422580f",
+          "canonicalRGBA": "1a0915b96cedccc3c0293b1568a678ffceb4a9a571e271647e60360267b76f70",
+          "opaqueCorePixelsAdjusted": 6717,
+          "backgroundFringePixelsRemoved": 567,
+          "anchor": 149
+        },
+        {
+          "dir": 1,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "46bee335a5aaecf768283ccbb204f71daee17ceb8ebbe1b6973a633d3d7ba20c",
+          "canonicalRGBA": "b3e5ae214a84a2f389b5e18962a7ddb54e98fc2f436e588978a51096dd146a0a",
+          "opaqueCorePixelsAdjusted": 5509,
+          "backgroundFringePixelsRemoved": 489,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "3001e1c2ad41272daef67224b27c4331292c73ce7b121efeae884ca55194c00d",
+          "canonicalRGBA": "ba85758bf47ff5f26f3a940871bedc129952b8764a7a0ece36e5913be78d62cb",
+          "opaqueCorePixelsAdjusted": 4059,
+          "backgroundFringePixelsRemoved": 285,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "4495678a59a9101fb09e1d18812b9b5b629b7f09f48ecc23b35f7b046b95f109",
+          "canonicalRGBA": "6270f0cf83f5766d140d65281387736fed7d7a2fe1f9b5ecff8c0de0877264f7",
+          "opaqueCorePixelsAdjusted": 6731,
+          "backgroundFringePixelsRemoved": 725,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "24361bbc2fdf4109330e605595934440db54cf5bbf2de45f738238d8af4e1f5f",
+          "canonicalRGBA": "a2d1b8c21ee2ffb56082df2d0b17015bbddef67afcc4cb43ff749eb0943aabe6",
+          "opaqueCorePixelsAdjusted": 6154,
+          "backgroundFringePixelsRemoved": 712,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "c6fe9008b85e0b4d0293fcdfb7999459f120403a9a09a6d80cae98d610ae7b34",
+          "canonicalRGBA": "b16c2fff52c68d43d5661234b785746c85154e2c58f0879926e0359c70b7cfdc",
+          "opaqueCorePixelsAdjusted": 5532,
+          "backgroundFringePixelsRemoved": 451,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "2b768eec0073cf55b6e36d5babb6f937bf1c6f4929b60345b296c2cd0eca7060",
+          "canonicalRGBA": "18a3d8eb91f49ca44450cd183fdb492fb6b0ffa3eb46b016f98e33cf4be3450a",
+          "opaqueCorePixelsAdjusted": 5537,
+          "backgroundFringePixelsRemoved": 516,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "150ffe30820e3e6976480fd60242c36db26c69cd2e772f8ef9c6ad4dbc7dce81",
+          "canonicalRGBA": "bd2c342acee732dcd965587314110f958c1c4b55426b85025132d88effe3f311",
+          "opaqueCorePixelsAdjusted": 5789,
+          "backgroundFringePixelsRemoved": 1028,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "f45428a40b30c88ccdae0d07885e83196de5eda50c9f2ea993713af54b96505d",
+          "canonicalRGBA": "74d28d83edf8fc69c606124835668b41eb78ecb39ec5ad35c030fdf6cd160d70",
+          "opaqueCorePixelsAdjusted": 6640,
+          "backgroundFringePixelsRemoved": 1082,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "140be1a260721777a74b9dbeccfec42367b4050e2c08c7eb296703ae18d6dd00",
+          "canonicalRGBA": "1b99883b2e2f00c4ba3d4902c5ed0782e19713aa52f67e42b051978949aa65c6",
+          "opaqueCorePixelsAdjusted": 6701,
+          "backgroundFringePixelsRemoved": 887,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "40844b889abfed98a05147eb2c3bc11ed2f04c2462b6aee31748801877646268",
+          "canonicalRGBA": "ad80d59e03116ab6d3732baecd60e7370905ce6cf0a82e8a35c7679cee9181e2",
+          "opaqueCorePixelsAdjusted": 5614,
+          "backgroundFringePixelsRemoved": 839,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "099d0fed3b895db7d7ec89cbbba96231f83f98f3c976328aa9e8dcd3b8cfdf25",
+          "canonicalRGBA": "4482cb6d5a1aa87f143f749b91294976bdb1792975730a26c9596b8cb71f7ed8",
+          "opaqueCorePixelsAdjusted": 5471,
+          "backgroundFringePixelsRemoved": 889,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "bbd4cdfa4aa82e9a48f17c78cfe3935211d4705390f20d010d994a12ac1dda3a",
+          "canonicalRGBA": "1d53ca38115ea5163278af9ec8705bfd06fdec0f5c298429d986438b356a328a",
+          "opaqueCorePixelsAdjusted": 5083,
+          "backgroundFringePixelsRemoved": 594,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "1bb5ccc172f2cc2c2e4c6eb2a8620189bcf81eb4fcf31d2b5490468a9f9a34ac",
+          "canonicalRGBA": "41d72c19d27cd9c5a30d2d2b09ac1b3b5039704e646002cd14edef76f0bde813",
+          "opaqueCorePixelsAdjusted": 5266,
+          "backgroundFringePixelsRemoved": 906,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "131adf8dd96eba27123cd40d6a18fa3701224d9135e2b277d64b26dc92dcde9c",
+          "canonicalRGBA": "25540545269484cd553a71f806876770f589e4cc667378718bfc0c3730d5ae93",
+          "opaqueCorePixelsAdjusted": 6243,
+          "backgroundFringePixelsRemoved": 989,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "f1500a08fd5b4ea968403b19b2b9651da99e80f1a8fa5311ae29153a92e92ba9",
+          "canonicalRGBA": "570b2efc2dfcda0130339b994290bba1971983c21e57ad668fbf254276db6ad2",
+          "opaqueCorePixelsAdjusted": 6238,
+          "backgroundFringePixelsRemoved": 1085,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "cfc2cf367aeffcddc2da5437e8beda4e4d0c5e4061b1415fcf5d60812fcf732c",
+          "canonicalRGBA": "9fdd4fa9454e77562fbf2c6129667502cd17df76948a34db99e194103ceb155a",
+          "opaqueCorePixelsAdjusted": 6669,
+          "backgroundFringePixelsRemoved": 1096,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "c47f513a26d11c4b5ef9b833e79ad4d64596ec5e5132d4753879cceede8e9371",
+          "canonicalRGBA": "bc1856e3937d135aa049fc59d172cbe73737951e973d5f20cd0335bda57abb1f",
+          "opaqueCorePixelsAdjusted": 4742,
+          "backgroundFringePixelsRemoved": 699,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "734efda534bc8d3474184b58f84fbc9604d232154435e8cddf10c7e7a4c39056",
+          "canonicalRGBA": "8d82bdbcd1dd9d63287182ab0b9b0b235d2f7d3aff3cb15bda5ac4510a41d5bd",
+          "opaqueCorePixelsAdjusted": 5255,
+          "backgroundFringePixelsRemoved": 974,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "2a2706067a3a11042a5dbe2eb11b7e79cceec9d49ed30baba09c95d2e41d359c",
+          "canonicalRGBA": "3ca3770ded7f4de08f20704cd1d2928145d1585802862b14f2bf61191bae063c",
+          "opaqueCorePixelsAdjusted": 6955,
+          "backgroundFringePixelsRemoved": 915,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "0247c9bba46da967ab6640a1af873b31a46f5d56b97b5650c8adcc3c4f48bf34",
+          "canonicalRGBA": "5401a947d2aeb9c762a1e545ced892f64438c465587b21ca2ff893d983e99a3e",
+          "opaqueCorePixelsAdjusted": 7411,
+          "backgroundFringePixelsRemoved": 990,
+          "anchor": 149
+        },
+        {
+          "dir": 2,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "f03cb4c4fadbd83003a2cd00c9486b13300d9bae3148829378e7d17adc0459c5",
+          "canonicalRGBA": "bf39904f5c476c54cceb20ad2bbe9db4f9ad046719ea4ac5ad5ec0ae3bd775cf",
+          "opaqueCorePixelsAdjusted": 7949,
+          "backgroundFringePixelsRemoved": 1046,
+          "anchor": 149
+        },
+        {
+          "dir": 2,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "16dc6c282416af0a1e003c724febb4f65b918339aa77d7de183b7e9eed9342ed",
+          "canonicalRGBA": "4e267aede99fea7d735c4a80e4a543e77b35efc7787101f4a996c58344381d20",
+          "opaqueCorePixelsAdjusted": 3678,
+          "backgroundFringePixelsRemoved": 506,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "52f592d98e33a2d85435a46cac2af7103e6685db5a2ecab30162925de86549ae",
+          "canonicalRGBA": "d8c59cc0a66cfb142e90d78ef2489a3b3b75da08a984b9b3974e3c643e6bd339",
+          "opaqueCorePixelsAdjusted": 5616,
+          "backgroundFringePixelsRemoved": 990,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "0f122c0c05223b2482c14ce85b4b713155ba77b5ea17856488f3bdfde81f12bb",
+          "canonicalRGBA": "71d716c826c15fd9911b7ad06296ff08e5d93573958dbfdef1ec9d70718483c5",
+          "opaqueCorePixelsAdjusted": 4274,
+          "backgroundFringePixelsRemoved": 494,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "b929fe726229d2e671459f8a7fca1406c5293c2496ddc8c3254059500762e67d",
+          "canonicalRGBA": "7367878bd3f4275147cf5df1fe4528856fc334a67e644c5c067c5c0cbd64ef2b",
+          "opaqueCorePixelsAdjusted": 7363,
+          "backgroundFringePixelsRemoved": 1105,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "66fe7457e11b3bc0b9cc4ad2c12f64325b89b87f11590084b96a1846339336a4",
+          "canonicalRGBA": "8beb634b7aec1ae6a5b49e8089e15693bb24376effaa373474ac7e73324f1a8e",
+          "opaqueCorePixelsAdjusted": 6182,
+          "backgroundFringePixelsRemoved": 1036,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "35df8170826f27afeff041b7ec59b6cac9226d0bdee74becb3e2a786c0efa9b7",
+          "canonicalRGBA": "d0d65e747e0af7d2c3382537fdfc5b36aefc43bed8f619ef8212e1d63cc9daed",
+          "opaqueCorePixelsAdjusted": 4670,
+          "backgroundFringePixelsRemoved": 661,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "b2f7908be4cb2acce0e4f17ad63f9075febf60911764a393c25fade69e0723c1",
+          "canonicalRGBA": "27b585add814ed4b1333849f913685d2fa537c538decbb5d25ed76bcd8e83ba5",
+          "opaqueCorePixelsAdjusted": 5517,
+          "backgroundFringePixelsRemoved": 907,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "39d599af71ff16cd7b587b05ab880b5857fb58e2edb768d6e3ed4e8c9f3657dd",
+          "canonicalRGBA": "a35ae30f743cc92bda6ea32db412427363e699557413d1ceb72cc2115a39bc48",
+          "opaqueCorePixelsAdjusted": 5673,
+          "backgroundFringePixelsRemoved": 883,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "1d98ebc58b6f23ea998b292952bd854549169e09c0e8a4820ea39d8657b79aa4",
+          "canonicalRGBA": "037e2993ff2452f2b799ac062536041df51733b8a8d8e1143bc4219b9bbf839e",
+          "opaqueCorePixelsAdjusted": 4629,
+          "backgroundFringePixelsRemoved": 613,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "509a0284292906c97102e8f791f6a5b1c59af9f26fe52ae611a2e57f77b1395a",
+          "canonicalRGBA": "dc8bfaeba36fe284c34f915e26057eb10782b2570da6181f6c18de151fa63e20",
+          "opaqueCorePixelsAdjusted": 6608,
+          "backgroundFringePixelsRemoved": 1029,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "167839fff11a3ed9fa825d1ab99f4a9bda913e30a024b1283372035d247447af",
+          "canonicalRGBA": "877bbe2550c0945700315527bedbfb4e4af071d8286bbeee8fbbec770136e230",
+          "opaqueCorePixelsAdjusted": 5983,
+          "backgroundFringePixelsRemoved": 1001,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "239651dbf864d194b0bee37dd6b47b33fa42db9c3259186f0991345b5cc1c5c6",
+          "canonicalRGBA": "e106734f4b6e14406d91421e44af4d2c4462772f3f3c36d83da2fd08b5abd956",
+          "opaqueCorePixelsAdjusted": 5078,
+          "backgroundFringePixelsRemoved": 900,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "3fbdac1d7d5bac549d51c2741ef9a084a84443834ae8db491fcc496bfb6a4fb2",
+          "canonicalRGBA": "bcf7adbc29211de3c0f68dea3251d350d53573a010b109750e94c0c9c9e4393e",
+          "opaqueCorePixelsAdjusted": 5982,
+          "backgroundFringePixelsRemoved": 448,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "761d40c29ce1a72c6c63684c2f1cd8a9bcf1da1419cad42c302c111cf661790a",
+          "canonicalRGBA": "ddaf0b11559e526b431d0cbadfaf8971041a2cfff37c0411edd34007d6fcf216",
+          "opaqueCorePixelsAdjusted": 6534,
+          "backgroundFringePixelsRemoved": 1012,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "64594be2cc3f1ca8af0baf9d0c49ac24e49750f10d9982ae1d89cd16b3bac5fa",
+          "canonicalRGBA": "2ab3b382d541f4b62ecec5ef7209664a0d6c96fff4dea4f18b855803b7dae473",
+          "opaqueCorePixelsAdjusted": 5313,
+          "backgroundFringePixelsRemoved": 709,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "b45bfaacdf022cf25e961350795809aceec92c3e554e7e0b22ae233bea489da0",
+          "canonicalRGBA": "e7cdf146ad6d0d9833e229e0b1fe0f0f6d6d77f7d4218d89bb3f49a19787e481",
+          "opaqueCorePixelsAdjusted": 4621,
+          "backgroundFringePixelsRemoved": 606,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "53a7e2f934bb15f965f45a16654cd02bf55a41769ea0d383ca3fc317bcf587af",
+          "canonicalRGBA": "dc61fe656c468c1ae0629760b00c0d157d1e480d4d430dbc992769c01fbf4923",
+          "opaqueCorePixelsAdjusted": 4882,
+          "backgroundFringePixelsRemoved": 987,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "ec4c4c72c9f7981908d4b9c71e348969f311d4feaceca6f21e907c8010c5ff41",
+          "canonicalRGBA": "489b3c38823e1dcaad78cd10d1b5926ac9101e4498071c2bab1d5f11f03ea84d",
+          "opaqueCorePixelsAdjusted": 6686,
+          "backgroundFringePixelsRemoved": 1100,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "96653caa2966a7df404bfa0d4a1a8f3695fa32b4d8a12b4f07dbdbe21f2cea9a",
+          "canonicalRGBA": "6a1555e8e89f8e7c7cc4784f3dfe752861ee0b6cb858d0d7601564ea9570b093",
+          "opaqueCorePixelsAdjusted": 7387,
+          "backgroundFringePixelsRemoved": 1037,
+          "anchor": 149
+        },
+        {
+          "dir": 3,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "990b9cc0e9d4f7c40b5acbd5aa27c00fe771410b7346167c9357ff08cf480012",
+          "canonicalRGBA": "5f7b72459a077bd51ab01d8ce5cb234c63fc11be12b34d0ef10414dc1a46bc52",
+          "opaqueCorePixelsAdjusted": 5414,
+          "backgroundFringePixelsRemoved": 666,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "abe6461f9e9d2facae25ef3009459b90c13170ff79c99189786a7ab08fb4d3b2",
+          "canonicalRGBA": "9a230c28bade25985fc386f7e43917868a5835e53a2fffffc2d5e5c443225a4e",
+          "opaqueCorePixelsAdjusted": 4153,
+          "backgroundFringePixelsRemoved": 463,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "af1d238dc66ec05d1fdf30c136c00464fa06272123ca3829d36563fe581cc7d5",
+          "canonicalRGBA": "84a483f51cd7595ef8fd5e29dc9de41e96fbdc3d343bf784fd82a83a2dc9f39c",
+          "opaqueCorePixelsAdjusted": 6940,
+          "backgroundFringePixelsRemoved": 1098,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "ca4374fa20eaa043c0b60ad269fa98ffabfe6582d1109c84b6a12b3ff0dffd98",
+          "canonicalRGBA": "666c1e4a7166bf03118468fafe0bcecf57952d1299383d92907a2da06391d981",
+          "opaqueCorePixelsAdjusted": 6346,
+          "backgroundFringePixelsRemoved": 1190,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "e1bdccc3c34d24b31c2f7a7fd4efd327a58b63ad2070d7aff710a9067b21d911",
+          "canonicalRGBA": "1f0c53b90e20fbc4ddd6ac302b7b51c99596cc609b82e61e5fc658fce550cfb8",
+          "opaqueCorePixelsAdjusted": 6207,
+          "backgroundFringePixelsRemoved": 882,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "edee3de9b73dd37074e0c3ad16c6d803dfd9a753df05cf344035f6b93fd281c2",
+          "canonicalRGBA": "a86cc96a70b50fe1e5cab8499ab1b639766137587a44306d45e88ff731cf7f2e",
+          "opaqueCorePixelsAdjusted": 6581,
+          "backgroundFringePixelsRemoved": 869,
+          "anchor": 148
+        }
+      ]
+    },
+    {
+      "form": 3,
+      "count": 88,
+      "sourceAtlasSHA256": "0afe4040d7ab3589e174ba45a50b69cb3b379617e21daa9d1c0d91530699f85f",
+      "canonicalAtlasSHA256": "edc828330e658847e32d07a349b525b66a5982d31f83a6f1cf4e3a6e01bc5403",
+      "packSHA256": "b8681a45be8a213076ad535a502b97c0259ffa19bee0bc75a1e69c6fa5b88e04",
+      "packBytes": 3160259,
+      "frames": [
+        {
+          "dir": 0,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "0d492d9e013d2cb782136255c1302014c171c34a08f7972004084670837da26f",
+          "canonicalRGBA": "0dc774347ca017e8243670161533cf10f24e02e09f0b9c905ec5461a3242a258",
+          "opaqueCorePixelsAdjusted": 8601,
+          "backgroundFringePixelsRemoved": 892,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "84f29317447abc6293a044988d573c71ef9cf59f60f794a62e5d90ae558164a1",
+          "canonicalRGBA": "40db64cb90eb5347d1ab647ff1a7a22f660bff5c8ac8301d9610931130e22738",
+          "opaqueCorePixelsAdjusted": 6903,
+          "backgroundFringePixelsRemoved": 955,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "498357927aeb2b1a62e32661c170a35753eea880772a7281dc9c497b78261963",
+          "canonicalRGBA": "fa8fd56b0e6cf2bf90dd319ecb8b4fd88eae0fad5ea389b24585e97692c1a8c0",
+          "opaqueCorePixelsAdjusted": 7372,
+          "backgroundFringePixelsRemoved": 826,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "335e813565a6f2689b5987be0c8cf91d2fe1a1d6f061930cc29b06eb921308ba",
+          "canonicalRGBA": "261cb036bfbcd8150a764d38b70a040e27126c9f8d8d1f445923f51a32004560",
+          "opaqueCorePixelsAdjusted": 8362,
+          "backgroundFringePixelsRemoved": 770,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "24d41936a21e863ec213a97f46f64d041aaf95643c588337bc586d8abb465930",
+          "canonicalRGBA": "fe4ac01cf98585adc8016fc0bce027e512819e28d42abee7b6a6ea114d59f278",
+          "opaqueCorePixelsAdjusted": 7026,
+          "backgroundFringePixelsRemoved": 874,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "af5c339b00d9ab32821b9c0fd8f84b86efa9c693906667ab92f6cea9b981a1bb",
+          "canonicalRGBA": "6a5386619d26d3d6be252986d2414adba3850ac3279a2e91e77865ab82a673a3",
+          "opaqueCorePixelsAdjusted": 7239,
+          "backgroundFringePixelsRemoved": 804,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "3725ddf67970a2236721c0ef563f9ba62731dc19de01c0655a7104a5cf8674f4",
+          "canonicalRGBA": "06157dbab6a68440c8ca9fb8d376beaf66cffa020e7e34804b13ae95b9cfc790",
+          "opaqueCorePixelsAdjusted": 8342,
+          "backgroundFringePixelsRemoved": 1018,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "51013eb96802ca1851f0677cffb54401675660283296c3958986ab92926c2aa1",
+          "canonicalRGBA": "3450424d73a938aa9f171ff8d62463ea94fe215ba58813d7514cd64339d4b15c",
+          "opaqueCorePixelsAdjusted": 9069,
+          "backgroundFringePixelsRemoved": 991,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "b66a4154d5710a97c70fa1a1b9dd537ad76f19d5f4f7759bdfdc8a71e8461ead",
+          "canonicalRGBA": "3ed4b3eb603b412c0d3fcf35c3c3b7457a2f2eef3c8b7963cde2a45111b69e2b",
+          "opaqueCorePixelsAdjusted": 8579,
+          "backgroundFringePixelsRemoved": 1001,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "d27a0d1cede4f4c6d9e88bacfb40a0742ce196dd0b10b59015d2487d3b2f5724",
+          "canonicalRGBA": "3047facd5a9db473853517f266937688aa1d7f5bc26d69437585ac5fbb53c208",
+          "opaqueCorePixelsAdjusted": 9172,
+          "backgroundFringePixelsRemoved": 790,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "1a71eb53bf141412224d78132339a1bde2b7549cb16cae667c37de4d4adb5d6c",
+          "canonicalRGBA": "a5a5973033f2127d0f32256d9d5e427b2332b91d72dd515fd700b54f73c45069",
+          "opaqueCorePixelsAdjusted": 5589,
+          "backgroundFringePixelsRemoved": 599,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "615796277298a41ae68ab285f28960a4519a5e755c776418bfe346a39a129d55",
+          "canonicalRGBA": "505503e3efb5d02dd0605d9ab171b3d6024862dfdc152eb897bc170fdc3df351",
+          "opaqueCorePixelsAdjusted": 5573,
+          "backgroundFringePixelsRemoved": 677,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "588b61c1fb8f1bcbc6d633024527dd3b836ccdda0ab2d6d24999be747230f79d",
+          "canonicalRGBA": "3889b55695c7b44ec9101234190df3c71841f7acdcd6d0328c4b9e0ddc1c3a47",
+          "opaqueCorePixelsAdjusted": 5771,
+          "backgroundFringePixelsRemoved": 783,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "cd983492f5045a0d62fbd71db67645fee006f554966eba3fae2e4d8d4095ecc0",
+          "canonicalRGBA": "fcad0de716b6db8dfbcb3e0a3e1b9a327c1bbaee3acbc146f5ecb910597dfa16",
+          "opaqueCorePixelsAdjusted": 9933,
+          "backgroundFringePixelsRemoved": 949,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "c259115e2a7947a8808df81297ae27f436e6729ed6fd1e27fa0ffac76a7ed19f",
+          "canonicalRGBA": "75df64a4ae87f8aa6be775e22036d1673f3dd7d79a98d36a338158f336eae9d5",
+          "opaqueCorePixelsAdjusted": 7189,
+          "backgroundFringePixelsRemoved": 624,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "bc223b1298b3b65085c1056ae144185bfcaef23087ee53e9e95c6cbe6b0778be",
+          "canonicalRGBA": "f01b1b3f4335842cf4e0e3cf74ef21534791ccd7be5c7c0fb4a77620870e73e5",
+          "opaqueCorePixelsAdjusted": 5647,
+          "backgroundFringePixelsRemoved": 536,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "83617499961aa8b10f98757266ea1b622b04c2b2aef3420178b6fccde3cb6d5a",
+          "canonicalRGBA": "73bbfb7a81043e8f10fec07f9531eb5db432dbe89c8c0f3d52ee86c6248c2ae1",
+          "opaqueCorePixelsAdjusted": 6176,
+          "backgroundFringePixelsRemoved": 916,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "2740c5f9a80c285c6d4f905f016526808b1c2d2bbe6092c96247a7838697ac6b",
+          "canonicalRGBA": "188411a4f77a8d3c3d7ecb327bcea52ce8c0095d008e9f6f4a1d33cb11a49ce7",
+          "opaqueCorePixelsAdjusted": 8473,
+          "backgroundFringePixelsRemoved": 1158,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "47b0abfe9c272c7cc31cdc9d787e2f52c37453ad89a196a07d57f2dad49f4076",
+          "canonicalRGBA": "1cf99dac5b92f5d3ee1cc9cb0f17b257ab28cdce89891a6f1002466142bd398c",
+          "opaqueCorePixelsAdjusted": 7470,
+          "backgroundFringePixelsRemoved": 909,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "a8384710aad1df37dd052df14458c964bb556edf9d840c2153f735584f6b5d19",
+          "canonicalRGBA": "7e3afe77823dff6cab3422681fc280e4aa5af10ae7a15024b148437745f589ab",
+          "opaqueCorePixelsAdjusted": 6845,
+          "backgroundFringePixelsRemoved": 824,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "addd123ac20d1aee8c5197c52c122884b48624e76cffbf2fe1d0e789c6ad7999",
+          "canonicalRGBA": "46de65f8838086b7001d5d5fb19746b5eaee19ad15e52697f9eabc4c3060850b",
+          "opaqueCorePixelsAdjusted": 7124,
+          "backgroundFringePixelsRemoved": 758,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "8b087a19f8dabf2b2a98ea2d57883dd7cf3f9ddd343f151e46e091bdf6a5e281",
+          "canonicalRGBA": "e04277b3558adf982f26e6f56285801c09e99c23ae076f10d62061d00ec61ebe",
+          "opaqueCorePixelsAdjusted": 7129,
+          "backgroundFringePixelsRemoved": 780,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "3e7167afabcf3d5869befc7c57b9bfbdc0982c653c66981ef47e23bb92343470",
+          "canonicalRGBA": "7fe075e7dc848b04f393b3137cef4215a3880456feced1882cf56a3f42dff630",
+          "opaqueCorePixelsAdjusted": 8792,
+          "backgroundFringePixelsRemoved": 5638,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "7649ce2b71d9df2fbc803e13783a26b1a47bad097470171fdfad7795bbf8ad90",
+          "canonicalRGBA": "d74373a7bfe062bab74ae762e3209418d8201a2c3e8a8d6f864c5e49bd628b33",
+          "opaqueCorePixelsAdjusted": 7279,
+          "backgroundFringePixelsRemoved": 6307,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "656f665767cbfe587c8d57a6783ca8405d7062a566e85e18435f9b5960d57252",
+          "canonicalRGBA": "b43b4c36f1dda159c4a27a00096c8c5a614ea319e6f3a6c0fea08a99733c7e8e",
+          "opaqueCorePixelsAdjusted": 7578,
+          "backgroundFringePixelsRemoved": 6883,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "25710f54614d016f2f3e37e01833d7608bae11db13b463c62306a82fa83d3c76",
+          "canonicalRGBA": "896ec823c08971354a59991ee1a0755e9ee405cb9fa7403f78794888b1d9dc77",
+          "opaqueCorePixelsAdjusted": 7597,
+          "backgroundFringePixelsRemoved": 7167,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "071a779582b0d684877c04e6b508cde36364d74cb3d3dcc447f96a7c6c8b8733",
+          "canonicalRGBA": "680ffc46ea407e08e241b52750a6355ade43309228c22cfc4ea3cff2cdcaa400",
+          "opaqueCorePixelsAdjusted": 7180,
+          "backgroundFringePixelsRemoved": 7184,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "159f8a13c6ba65a6cf81b7d83a878b8deac6a70a2fdb13c01e8b655551a1837a",
+          "canonicalRGBA": "8f578043bf57cd6667c1cbe7e7e4dcd4b4fd59c18f547cee197ef109c352f577",
+          "opaqueCorePixelsAdjusted": 6706,
+          "backgroundFringePixelsRemoved": 7851,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "cbdf1bbac8f6752e27b7760afab89400ed806859a736e0d564152afc04ff29d5",
+          "canonicalRGBA": "092368fbbf7b79ef5838880ae4f371b9d06266b3bd2984772c197a9b1a2f53f1",
+          "opaqueCorePixelsAdjusted": 7093,
+          "backgroundFringePixelsRemoved": 7774,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "e4abdb131bef02fd5b36062172d9fa3c88aa74476ddbd264d6795f7d576ef6ea",
+          "canonicalRGBA": "3d71219270f8ebee909253e110228fa4f157524d428caf1a734ec6f0c9060be0",
+          "opaqueCorePixelsAdjusted": 6733,
+          "backgroundFringePixelsRemoved": 8185,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "b631b14f130772081ca5d05d4c6a8a98d7a529a6021ec6072dc22efd2bd57bc4",
+          "canonicalRGBA": "343a2ce73a7aa33b78a82b52407491f0fdf98d74c3cb46004efbfe4eba18079b",
+          "opaqueCorePixelsAdjusted": 6999,
+          "backgroundFringePixelsRemoved": 7851,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "45169ec37412fe844b412ad077580ccfa741aaa521bf562e38cedbca22a3f20f",
+          "canonicalRGBA": "c2b47df2875d5c476cac2f0d7147fa26fbde5f23a6bee2ee2875f145572a6ed6",
+          "opaqueCorePixelsAdjusted": 7356,
+          "backgroundFringePixelsRemoved": 6703,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "ba220a02ff4a1fb4baa4f7e99e8e147ecf4e926290863bc8ee976d80cdf46b63",
+          "canonicalRGBA": "87de67b211a7f94c30a39b1692fbb6ac50051a93f15ccf1ab7eddafd0e2c07b9",
+          "opaqueCorePixelsAdjusted": 5392,
+          "backgroundFringePixelsRemoved": 4879,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "f950008c0a358283fe1b26d8c830ccbf1e57e0a7949694f067056c585b85163e",
+          "canonicalRGBA": "250adc900d4fc2dbc2a1059de22d628c3c6925b50ca84043aa41aae74ea706ac",
+          "opaqueCorePixelsAdjusted": 5297,
+          "backgroundFringePixelsRemoved": 5564,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "31af131b57ecf60ea3c6f7d4c3da2c842e9d6830c932baeee75a778e69287059",
+          "canonicalRGBA": "6601395f1b758f8d451ff87b2fda4451708769cab2d0ac618b7ec0d8aba2d382",
+          "opaqueCorePixelsAdjusted": 6162,
+          "backgroundFringePixelsRemoved": 5255,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "6352732689642e16f3229340e54d3fd1d46e48c7b29a4816e94fb56e343abdb4",
+          "canonicalRGBA": "0183423684d668a706a5d5394e9311967d834ff00dd208c7aea64517fede5446",
+          "opaqueCorePixelsAdjusted": 8709,
+          "backgroundFringePixelsRemoved": 7095,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "da19ea8552f7a06d43523379adf996e90f0899ea07a8bcbb68a344bc1dddbe7b",
+          "canonicalRGBA": "256b29d1af2b05f1cdb13eb636c36edf546b93d48784505fa9a571344b17af7b",
+          "opaqueCorePixelsAdjusted": 7018,
+          "backgroundFringePixelsRemoved": 2918,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "7108f49e055e88d6139197ae6733fa85ecd57ea1d405c86c67090ff94045e9f3",
+          "canonicalRGBA": "add2345899123b26cf11e5e8e3cfeb34367d74ac8f8f56756cca831a165b6c03",
+          "opaqueCorePixelsAdjusted": 6563,
+          "backgroundFringePixelsRemoved": 2189,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "bacac5be7ed93ed4471ee9c3f011d94a5497ab240940533cac985f7485e6fd83",
+          "canonicalRGBA": "e3e42d61ee71b467599d769990b9adc7830818cc57db4da39c8564012c2c0fcb",
+          "opaqueCorePixelsAdjusted": 6039,
+          "backgroundFringePixelsRemoved": 4489,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "2d3967d480cf465f0ff09c363f33d9255902b96ad8ee49bfe2189a14a3beb2f3",
+          "canonicalRGBA": "d55f3e84c39c320dbc6c7b238701072ae2dab7e81043b8113ad6eb923ef8a2cf",
+          "opaqueCorePixelsAdjusted": 7352,
+          "backgroundFringePixelsRemoved": 6640,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "19e47630228c876ade7ec188c2307c7f9314fe20abbcbb7038f4034d00486f23",
+          "canonicalRGBA": "8b3d73fa760efe20c8b304a48f8dcaf1ddc76199b15eeb8559225cb92eb3553a",
+          "opaqueCorePixelsAdjusted": 6780,
+          "backgroundFringePixelsRemoved": 5528,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "528a8d9c9195a168060893d83c74ef5b6ff3dd8419ab2dc888d40033ece65daa",
+          "canonicalRGBA": "c8fa329ccb43cdd24c723efa98912aa4d4e5222a053181c6a28e524faadeb1a6",
+          "opaqueCorePixelsAdjusted": 6628,
+          "backgroundFringePixelsRemoved": 5507,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "f521c26422d2636915ad860bc44292667072613a10f01528780483e2cccb4719",
+          "canonicalRGBA": "d2b4aa66a5cc1f3bf7d9811514b458cd13c648fa2131434ced9510f09b28351f",
+          "opaqueCorePixelsAdjusted": 6477,
+          "backgroundFringePixelsRemoved": 5772,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "47e50a99477dac24e395f0828a94d95d4af5f500a0abd683097ac07577bd18df",
+          "canonicalRGBA": "f4aaa740201cd3b9fd0caabed202fa73e7169504f0fae12a3e555b9d6d5dfa3b",
+          "opaqueCorePixelsAdjusted": 6579,
+          "backgroundFringePixelsRemoved": 5724,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "d51dadfb7cde04b2aaccfbee690e30dac7aa36c4edeee2cff32d5da0f74a2714",
+          "canonicalRGBA": "e7b6652ebfea616c7efe9c258ca4b18b50cfbb19de1a397a5f3eec9db725fa81",
+          "opaqueCorePixelsAdjusted": 9015,
+          "backgroundFringePixelsRemoved": 819,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "a64864582c59bbf0519cad6037880cd345591c5d34f0eff7f2722372adacb89d",
+          "canonicalRGBA": "8fbc006a2a63353d397e9f0cf6b73d33e5c3e3074d504648e7b6c1ab18983b63",
+          "opaqueCorePixelsAdjusted": 7540,
+          "backgroundFringePixelsRemoved": 1123,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "ce92715664b9d5d89b42a38055424526511fdd4a73769fea33805c103c307233",
+          "canonicalRGBA": "5d5591b610d35aa4248d53bfc9b78da8a9bff416d9b76122f2ac59f3ffdff51d",
+          "opaqueCorePixelsAdjusted": 6740,
+          "backgroundFringePixelsRemoved": 755,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "649fd8195cb5244be9cb2495577c1ef7b78fe80d3e307a42be80eff1e68477db",
+          "canonicalRGBA": "bbd4290a7a25fbe7683e4b302bad68f90a8752f9c742500f0a0307e6f92293c0",
+          "opaqueCorePixelsAdjusted": 7989,
+          "backgroundFringePixelsRemoved": 580,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "b17d2a3dd8bb2d7092f2ed543c6f0dad4436da676c82f43f3f74f37010d6179d",
+          "canonicalRGBA": "ecea1f434a03ea99c1d687cb128d89b9f2d0f5404b10563ec778bf9c2dd14b2b",
+          "opaqueCorePixelsAdjusted": 6030,
+          "backgroundFringePixelsRemoved": 815,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "b44c9cbaa610699dd6c0f4b26abdaaf5005bb9359b232cc70df1dc7ffd57efe8",
+          "canonicalRGBA": "d954abd60f3d0272b4b5ffca6f39c61d92ee93ad6838d062242136f556ba1288",
+          "opaqueCorePixelsAdjusted": 6615,
+          "backgroundFringePixelsRemoved": 694,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "276b1234784696686afe2a6efd8349bb4863ee17c5895ddba7fe358d9fb52a44",
+          "canonicalRGBA": "faa74c5791113dcf262ef443edb919b69fb8729449f3a0e1134fea6040d4d5a2",
+          "opaqueCorePixelsAdjusted": 7866,
+          "backgroundFringePixelsRemoved": 973,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "43136b68ba6eaa59a861e0c37187708e0c02496c6a81097c44e462c0d60728b8",
+          "canonicalRGBA": "ae589472055499856d8b3d12abe5556f6288c628e8bd6cff125b437e30eba03d",
+          "opaqueCorePixelsAdjusted": 7311,
+          "backgroundFringePixelsRemoved": 799,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "fca05c50022ab95fe30b1501319e476b2fba9524935005bf213b720404271390",
+          "canonicalRGBA": "b9b29dc2ded82fbcefe703ce5b2f80994e4f2ff582fc243dab2b0c94749d64a4",
+          "opaqueCorePixelsAdjusted": 6794,
+          "backgroundFringePixelsRemoved": 783,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "d684f322fa93548af438772dafc765f946e2e6f06894cabe669aa0691948d0cf",
+          "canonicalRGBA": "54fa8b1466da5cfe8e978c2322c7a891a25ccff202c955f96b2ac2b0434fdba4",
+          "opaqueCorePixelsAdjusted": 8391,
+          "backgroundFringePixelsRemoved": 990,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "cf079c02cc80ac97026d89c221f704a5abc75a81479368bc2197113b790336af",
+          "canonicalRGBA": "6d0fd5e037e1bbf792a682fa2bd77fdb18679cb8f84f4ab8f42331c429bd0d48",
+          "opaqueCorePixelsAdjusted": 5070,
+          "backgroundFringePixelsRemoved": 591,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "2c199ed66ac9841ac52fbd62cbe3a07e5c618aac140b3d80a82c4e711682652e",
+          "canonicalRGBA": "2b7bbf5504719a1fb9612f214c7248d688543fafff2463d63f61ffe8abbdfc66",
+          "opaqueCorePixelsAdjusted": 5296,
+          "backgroundFringePixelsRemoved": 555,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "f76a273bd3caf6e779aa5375e39b166ffdb3132219b7cbb10811f328cda66a94",
+          "canonicalRGBA": "87c00986afe36ea4115b67d90a1d23c830268b1da9817c8553d97f1a073f6308",
+          "opaqueCorePixelsAdjusted": 5605,
+          "backgroundFringePixelsRemoved": 766,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "fb2af2d99c69d5af053a236adaed4b2fe8fc4f8a240a7a2c1a2b2bc3d638882d",
+          "canonicalRGBA": "b4346416124034b9868702c6acea62f822fea002304e90bb083ed90037018932",
+          "opaqueCorePixelsAdjusted": 9934,
+          "backgroundFringePixelsRemoved": 877,
+          "anchor": 149
+        },
+        {
+          "dir": 2,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "f11aa77efeb8b77646f211317f283053ba61675c89cbdf751db4eeac33d3eb75",
+          "canonicalRGBA": "a9f45039680a8d0a3da7e740779ed4bfd83275146d926f5d9be7e639beaa1011",
+          "opaqueCorePixelsAdjusted": 6852,
+          "backgroundFringePixelsRemoved": 493,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "c14329fee949c15b7941ccdaeca069bfb96cff80cf944b2f695921a2a4bdcfe2",
+          "canonicalRGBA": "f9a30292975bd9afa37a031058533fb5310b95047cff963dd7bbc7dba339b53b",
+          "opaqueCorePixelsAdjusted": 5192,
+          "backgroundFringePixelsRemoved": 294,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "83e2ef2175ed8bf9d3f54a79f0c35b81632a803f63e1a6b2e1d2bf98a41a15a3",
+          "canonicalRGBA": "e50cf7fd7c29e742516539ca707a6227290d5f621e858865e739a14d0e861618",
+          "opaqueCorePixelsAdjusted": 6686,
+          "backgroundFringePixelsRemoved": 467,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "7ebb0f079d7a91fbbee8b75bbec87dca7f19186c9b602172903e98f5b1f22bbf",
+          "canonicalRGBA": "7fcfc5ca6f552af9a8682f6c2eebd3ca405335f3cee59407b1d6e2dee4afde06",
+          "opaqueCorePixelsAdjusted": 8132,
+          "backgroundFringePixelsRemoved": 1135,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "d95ace25cc437e736ccdd226a6ebf957fb6a074af023d30363f3c79a52185bae",
+          "canonicalRGBA": "f89798b9ca538a4b1f4cb94acff3e620f32cc01e65a395801730bdfb33fede74",
+          "opaqueCorePixelsAdjusted": 8025,
+          "backgroundFringePixelsRemoved": 689,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "512b6bc30c1571afc59a03f552f9aac3b081c297215980893dfcd4d4b1c6e714",
+          "canonicalRGBA": "b53b177c0006cec8d4ddab903052b18dc1fb742cd3688cce9414501b091cda5a",
+          "opaqueCorePixelsAdjusted": 7187,
+          "backgroundFringePixelsRemoved": 809,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "b3cfb3ebf792d4797cd5cdb8f563af4e237010a926d758cf28d95b967164da9d",
+          "canonicalRGBA": "7e734d17d02b5edbd38bccd5ff13fe75422dbcac1cf9d94a9b794252d71881c2",
+          "opaqueCorePixelsAdjusted": 6894,
+          "backgroundFringePixelsRemoved": 600,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "91295166380a825fd292afb7cdc0b6316426f575cd1122a0b22f055889fd72b1",
+          "canonicalRGBA": "e8ffcc4cf025bf02791f048653e2e82130ab7645de9bc73c75c62e5d2803a7a1",
+          "opaqueCorePixelsAdjusted": 7077,
+          "backgroundFringePixelsRemoved": 560,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "18ee76693db67ff12356594b498261bbc0c8e4ee3e64e1eef69ad4e4dcea95bd",
+          "canonicalRGBA": "7136f27928182f02a438f2c31e69c75c4f5bef11b1d39ffcd07f840a81eef6b9",
+          "opaqueCorePixelsAdjusted": 6746,
+          "backgroundFringePixelsRemoved": 957,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "3c989686e2d4fd73f1089ff7333b50da9b79f08f650063b047cec26cfa82a1cd",
+          "canonicalRGBA": "84a617ba22aae0a6be00678468970581c1c9f186a14d4c46e280d2804ce0e4ce",
+          "opaqueCorePixelsAdjusted": 5990,
+          "backgroundFringePixelsRemoved": 751,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "a00f19c14d94f3e05aa4d4e41147b723acb34f03557ef2a849362384ba9d8a84",
+          "canonicalRGBA": "84e6628d5a425d66f6d8529d7278af8d0631a2c81115236a6a0e2abc78bb76a4",
+          "opaqueCorePixelsAdjusted": 6092,
+          "backgroundFringePixelsRemoved": 773,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "7239b7a51cb8a1612de5309e9b36a4f508bfc57f82b0dd8f7e60f27c81323247",
+          "canonicalRGBA": "c3dbf9248a7b8e2ed115915349af181cdb047519e1cacefc456e609f79ea1289",
+          "opaqueCorePixelsAdjusted": 6496,
+          "backgroundFringePixelsRemoved": 772,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "55fb791b522bd54388c7fe68bffd9ad466a4804f4879330ce3bdf1f587ee739d",
+          "canonicalRGBA": "64288cd6e03e37e9f9f8e602242947184e718b8f3169048d398303bbe2c5f61e",
+          "opaqueCorePixelsAdjusted": 5620,
+          "backgroundFringePixelsRemoved": 840,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "05f4bce5a63675199b5ce2a95c4fc963fe0d2e33b9e3291f4dd6a21b3a0baabb",
+          "canonicalRGBA": "ffd2526b1abedd4979f30886a569a544b41e2320e1679a8da4536f1af8063333",
+          "opaqueCorePixelsAdjusted": 5966,
+          "backgroundFringePixelsRemoved": 1026,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "feb49b3f3112dac1498e456026772c0f18bb7630d4a8518650aa5fad08af0ab3",
+          "canonicalRGBA": "752b315bdc29549506436f0c71c73a601c509f49535e0ae5355cd07169a05a8f",
+          "opaqueCorePixelsAdjusted": 6806,
+          "backgroundFringePixelsRemoved": 934,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "94093246f0cfbfb64136ab12c87f7cfdc5110af7331e37037cb3a5d9db405c29",
+          "canonicalRGBA": "15dd613af64880cda1bffdf8c31249bad510bc94f1dff6dd529cea4684bffb32",
+          "opaqueCorePixelsAdjusted": 5682,
+          "backgroundFringePixelsRemoved": 900,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "136fe80b154898ce37d1429c78f3a455786aaa88d52da7a4d1b9719cdaad0d8e",
+          "canonicalRGBA": "70cfe881cc4925b00ce73771d4b2f94abc0972bd84a17cf3318f0ad8a784cfef",
+          "opaqueCorePixelsAdjusted": 6447,
+          "backgroundFringePixelsRemoved": 1101,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "abc18ef65358eb2995f88251193edc2ae9986f79310789143002c61336659089",
+          "canonicalRGBA": "e6ae6b9302d32056acd1c7b33304997fb429d6fea33aa958dea60f839b11ba97",
+          "opaqueCorePixelsAdjusted": 6921,
+          "backgroundFringePixelsRemoved": 953,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "f3980f22cfbcdda66668c34fc44526d5ef670f7d98a4efd9696029d1ddbbb5a2",
+          "canonicalRGBA": "a7cb4c8b64104eca27da7eae59867c43035e55a87b6b8110a3966f25cfabbe67",
+          "opaqueCorePixelsAdjusted": 5119,
+          "backgroundFringePixelsRemoved": 744,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "0e7a0ff4d1edf1c362ab3e05e5df410abf3fc54be3ce1eedd7f40fde13c017c0",
+          "canonicalRGBA": "156d1717dab0bcea9358789064ed28f8a0e2aeee37896eb79c82ffbacc0e5a30",
+          "opaqueCorePixelsAdjusted": 4944,
+          "backgroundFringePixelsRemoved": 683,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "6a024dda931cee210a4406e333e57667440c1266d165c5925c6bcee583b9907c",
+          "canonicalRGBA": "1b460632338df42cdd630c647864f613efa950d5fb84a3edd733d5fdb6be1575",
+          "opaqueCorePixelsAdjusted": 5199,
+          "backgroundFringePixelsRemoved": 857,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "238fd2b726c2ca3de9b79c04fa9ecdc79c66e8387176092e267e328b760f8455",
+          "canonicalRGBA": "136523c60d050cfde33450b051f235444d8272a2b206273a99c1bb63c7c55964",
+          "opaqueCorePixelsAdjusted": 7795,
+          "backgroundFringePixelsRemoved": 942,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "55dc46dec6782219eb65a9d9d38d64d0c1dc008380e54a25d05d574077066e79",
+          "canonicalRGBA": "c1ed29e3abcf192f9d8acf8dc760bfc18b0f300533d0c4349c38a236ea97ff3a",
+          "opaqueCorePixelsAdjusted": 7150,
+          "backgroundFringePixelsRemoved": 669,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "fcc63969df989555c9c8b92d32eff01c559a8830de6a04163c6a484cb1197a0f",
+          "canonicalRGBA": "faa5bf53faa41395e2da0c4bbe3b02fdedb0638a707edb1e1a4352ab73614262",
+          "opaqueCorePixelsAdjusted": 6205,
+          "backgroundFringePixelsRemoved": 619,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "ea90f60d235454fa33e93f2b411daa63aa4d36dacedbfcea83f82185edf83a52",
+          "canonicalRGBA": "8b179ca106c9832c74586d4d028867d01549e9d5db254948031fb5fe74dde36a",
+          "opaqueCorePixelsAdjusted": 6147,
+          "backgroundFringePixelsRemoved": 883,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "d9b0d87d53feac155b28afbfe4557f8043aa16b1e9f26814666c618bed1c501f",
+          "canonicalRGBA": "384703c3a512d417e492e6d8960e532d5b17a837515db5de8ff93c7796a4a984",
+          "opaqueCorePixelsAdjusted": 5710,
+          "backgroundFringePixelsRemoved": 975,
+          "anchor": 146
+        },
+        {
+          "dir": 3,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "ce420877a2d9e877afe05c7badb252ef35784b6b604a8546b173fa6b96c94877",
+          "canonicalRGBA": "99ec58981903c8f49b0f0ccfdd95c1f9de5e402dd58b0fdabfc61007e8530388",
+          "opaqueCorePixelsAdjusted": 6900,
+          "backgroundFringePixelsRemoved": 1171,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "092f2f0b43ddb44f337a4e57afc568ebd802ec1ab035b018f26a92f44dcb3d8b",
+          "canonicalRGBA": "c2134e98d60d5c5b1017cb271eda6274bf7f7800a5174fcfd60244e3ddebd713",
+          "opaqueCorePixelsAdjusted": 7229,
+          "backgroundFringePixelsRemoved": 925,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "064d3286cb6f02f211ec2bd5c797ac4e49498be3de28418921748f9cb7a78dee",
+          "canonicalRGBA": "64462c0661a6d5870f2ec21429bf139014be085fddf33871ea5633e34694769c",
+          "opaqueCorePixelsAdjusted": 6683,
+          "backgroundFringePixelsRemoved": 1040,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "535b4f6de6b5659ac21836e9cd4917c39a005f044d9d3941a6571748e723d04b",
+          "canonicalRGBA": "2647f4cc869db099c0d402d4b26ac9addf3852cc1c773f13b264d11b5d4313ed",
+          "opaqueCorePixelsAdjusted": 6700,
+          "backgroundFringePixelsRemoved": 966,
+          "anchor": 147
+        }
+      ]
+    },
+    {
+      "form": 4,
+      "count": 88,
+      "sourceAtlasSHA256": "f4697221808c76495d328f8b68a6b2fcfbf82ac85ac4e7c86526a5324ad686d4",
+      "canonicalAtlasSHA256": "dea7c9bb750f2e06ac66b365a74f4854193f34db47252ff9cdc67e8d708ee662",
+      "packSHA256": "b348164893ee63500eca992ca71f2076113e48ead752e8f4d7bad6d9b0fb7d59",
+      "packBytes": 3163391,
+      "frames": [
+        {
+          "dir": 0,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "90d99aa153be79ba207c0bad52dcf21bbaea5f6851feca5105778dae58fadbe5",
+          "canonicalRGBA": "13d40b045398364dc5328ba92f45892332eccc2422ada82885566cd0efb8f920",
+          "opaqueCorePixelsAdjusted": 8300,
+          "backgroundFringePixelsRemoved": 763,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "7a5636a1ed108fda6bac09e0a583c0e564518f14017b8642df55f59c4026e31f",
+          "canonicalRGBA": "3120f421664f1887de67b511dcebd5f9adfcc78d9cb800dca686ff4ed1eb6a4a",
+          "opaqueCorePixelsAdjusted": 6696,
+          "backgroundFringePixelsRemoved": 767,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "2b8b27b60618af6a0eed171081cd99e00a331134c917f62a8fff80a05924e178",
+          "canonicalRGBA": "d313cb7144b06c718da37c9a4cd3264cb7fdcb92c9bc01b11fb59294f3fd4a13",
+          "opaqueCorePixelsAdjusted": 8954,
+          "backgroundFringePixelsRemoved": 974,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "d3ed916689dce13965fdafb9ab84f53658c61bbe9a5a602888f9355514791843",
+          "canonicalRGBA": "bf75d8747613d28120528b0d31f59b2d6cf29ad594e306943432fceeb9c3a2e9",
+          "opaqueCorePixelsAdjusted": 7041,
+          "backgroundFringePixelsRemoved": 688,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "e50748002466bb9674dbb805760615809ba3965f6682dd802cc8ff0a5aec4e30",
+          "canonicalRGBA": "acc41644c14292d4029439e8952653d2685cfbbf954572f2ad00932cc3f0c2be",
+          "opaqueCorePixelsAdjusted": 6285,
+          "backgroundFringePixelsRemoved": 624,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "94d343558351782b5d816f1160924827ffc80ddcc3a75c3b9ad703c88c7b6361",
+          "canonicalRGBA": "e4a1bb160c97a0d93cee51ce301b2285a77393a016be83d40f3b6528c4bb476c",
+          "opaqueCorePixelsAdjusted": 7700,
+          "backgroundFringePixelsRemoved": 956,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "8365f26959a56918de21baed1dbb8f018cbc6047dd4253016dad85976ecb8945",
+          "canonicalRGBA": "f79004723d1bb3e2775e917520ba3a6704d12dba1f9e1e46c018dcad473b68cb",
+          "opaqueCorePixelsAdjusted": 5488,
+          "backgroundFringePixelsRemoved": 663,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "3430fda5324c7e3e9990945d6d854e06aec0864000c771b30ea4228503e0ae67",
+          "canonicalRGBA": "8ef61b240e555146eeb8f115a1476ad1b9a51c82aab538047981fde0a8266eb7",
+          "opaqueCorePixelsAdjusted": 8465,
+          "backgroundFringePixelsRemoved": 1023,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "43dbbe4057fd6f0da8a3496053824589dbef8dbefd84868d47b9bffcce978ac3",
+          "canonicalRGBA": "5969df1291b34824214a4a5d38ba2475422b0ad6cef67c8884cb5100d49036ca",
+          "opaqueCorePixelsAdjusted": 7636,
+          "backgroundFringePixelsRemoved": 1041,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "b6dd651f1730a313a5b50c35e1d5cd59f8b81406e14a36fd44e6f82d31c32a0f",
+          "canonicalRGBA": "363301dfaa4345693eed8ba2fdecf4dd6197eb14f827371749197a0a181374aa",
+          "opaqueCorePixelsAdjusted": 7767,
+          "backgroundFringePixelsRemoved": 880,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "bc78296a70699602d60eacb4d71baa5096b591bf830f31327d556db2a7675d7f",
+          "canonicalRGBA": "4e6d55a0fcd9a98f393d0859a928b636442ddd93428634dad39097ed6c7a5cce",
+          "opaqueCorePixelsAdjusted": 6996,
+          "backgroundFringePixelsRemoved": 775,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "5f794e9d28ffe02fff3fce655db200eeb61cec877a918d1d0dd52ebb37d94fae",
+          "canonicalRGBA": "849c2ab9479a00d38838010dd16925ec08879b3bf9ceedf3cf70f6c0bffb4a68",
+          "opaqueCorePixelsAdjusted": 5965,
+          "backgroundFringePixelsRemoved": 746,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "0c568fa89eef91d296e328938e4a44bfa7726077df3f1405d885b2f6205745db",
+          "canonicalRGBA": "3fb0ebe8b6778c5b3b52b9b5859dc3429044a1fb1738d77d77af265c791bec9c",
+          "opaqueCorePixelsAdjusted": 6681,
+          "backgroundFringePixelsRemoved": 921,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "55022c4067e4b37cd395cc8b46e9a5ae246a02a1122dfa05e0fdf1eae8c64152",
+          "canonicalRGBA": "b49c1f6af3b3fafd4a6ffbbf1261097860057375fd93cbce1fb95bd91e0217a8",
+          "opaqueCorePixelsAdjusted": 6437,
+          "backgroundFringePixelsRemoved": 606,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "836f3ac3f53122f468a790c9475fda5bdb15e9b9c85fdef2904a899e1cc03275",
+          "canonicalRGBA": "726e2a42dfd47ac5c69bdf58ce91cf43eb26f65de6e3e6a3b15da919e0961d80",
+          "opaqueCorePixelsAdjusted": 7283,
+          "backgroundFringePixelsRemoved": 615,
+          "anchor": 147
+        },
+        {
+          "dir": 0,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "e975ea0268e18d3e21c52de2b9d10aa94f40c25bd095f096a437ddd2fefaaab0",
+          "canonicalRGBA": "ef77baecb310056a76ae0dc7af19794295658587b539f7e3a75d03c090d6aaa9",
+          "opaqueCorePixelsAdjusted": 7516,
+          "backgroundFringePixelsRemoved": 603,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "93ba941a454741c838f876fa3f3f07d9508b7afb19851acfa807c6a5c276b91c",
+          "canonicalRGBA": "7b9d5a7612c013068c5aa29d90e0a47d38b581f2ad06479a4eca15a8ff58baef",
+          "opaqueCorePixelsAdjusted": 5655,
+          "backgroundFringePixelsRemoved": 378,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "c63dd10e42d4ae1e744b5284124470a0e33b3a19b63c64a1a7600bec3b0378f9",
+          "canonicalRGBA": "cfee33dd3a11f1110547ba42bba7c0134f697e0097ba29f38731e29ce6de8ebc",
+          "opaqueCorePixelsAdjusted": 7498,
+          "backgroundFringePixelsRemoved": 987,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "0aa1b31be26c8cb44bf6b42f7c5ccfa9629005b7dc3e430b640a64f3093b4324",
+          "canonicalRGBA": "c73fe60420facfd7738a419e6d3db3416e7f6867771e49d501eb9150d92d3275",
+          "opaqueCorePixelsAdjusted": 7209,
+          "backgroundFringePixelsRemoved": 906,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "a16d3762bbc4f9e835e05eebcf279f6e138768259bdafe450301624f0b557832",
+          "canonicalRGBA": "d546545cb9e8879349f44c01275278e850f22e0949aef78e5d2f0fe37b83500a",
+          "opaqueCorePixelsAdjusted": 6662,
+          "backgroundFringePixelsRemoved": 819,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "78c8a07e6b46cca281fead7e6008a17b76cd2ba0cdfaacc2c99bd26320b8adb0",
+          "canonicalRGBA": "8dbc5b8d49fc05e51080f42f55118296e4dfc4b7b63f4770799d1c15044b3923",
+          "opaqueCorePixelsAdjusted": 8270,
+          "backgroundFringePixelsRemoved": 914,
+          "anchor": 148
+        },
+        {
+          "dir": 0,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "7cb1b0567d413a07ad08ee1104405de78086fe5d91868804f04af7e3c4a12698",
+          "canonicalRGBA": "34f64ebc9b16f6bf9b7d9bd42036abf4f3a0b942a2d6ea594711848501fd6662",
+          "opaqueCorePixelsAdjusted": 6413,
+          "backgroundFringePixelsRemoved": 914,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "7603415b1f75d2c280868a36ff679c854e934715a3a897ae3d0e8dbcaf9de14c",
+          "canonicalRGBA": "9cfb5419eed69dcfd3f575d6fc54712678660b055a8ae91f260d6342818ad03c",
+          "opaqueCorePixelsAdjusted": 7904,
+          "backgroundFringePixelsRemoved": 560,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "a6d3f8df9334cd58c570227c7b010b14ab92966aada2f4dee0a3ecb160eb2e27",
+          "canonicalRGBA": "7e887606dee6bedba7912c0497cebe72dcf8c4e4e94544d80c96927c52f27fa4",
+          "opaqueCorePixelsAdjusted": 6465,
+          "backgroundFringePixelsRemoved": 591,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "91d197aedb8f067b10ab4ec0672eb81ab2e33d844873d6b4264d9a670637037f",
+          "canonicalRGBA": "2ce1d4d94dcdf0f3e9e9d470cb5dc495308388f11d160cbb349a4ca3b39d3f82",
+          "opaqueCorePixelsAdjusted": 5835,
+          "backgroundFringePixelsRemoved": 483,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "7ee6a73ba9f0554322b43aa08f6f5a73042ebe2f94d2a5edb1361ed3526843c0",
+          "canonicalRGBA": "2b112535049c09e4e2273000a5a0c2c5e47bb56135026dabf667609c918b5b8d",
+          "opaqueCorePixelsAdjusted": 7096,
+          "backgroundFringePixelsRemoved": 559,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "37d6c849dcc9ea798d8407e217dc5b95bb80beca2b0d6b09649082acddf55fbf",
+          "canonicalRGBA": "b150d3ac7ab3639f60aabd774e409b8cc65f6acc31dac5a8d0e0056debd97e20",
+          "opaqueCorePixelsAdjusted": 7300,
+          "backgroundFringePixelsRemoved": 726,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "452f7ef0380bab9e979e40bedecd1e4289d6cc70e357b17b21bd70ceff61738e",
+          "canonicalRGBA": "2dbff948c6242b7899aac8be8eb10b2d514d69a6874dc8e78349fe168c8c716e",
+          "opaqueCorePixelsAdjusted": 6226,
+          "backgroundFringePixelsRemoved": 482,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "c152f6c495841c9a36cf602e890b03d5cfc672955045b24fa29f895a18934f12",
+          "canonicalRGBA": "8df9ed363118625fd849fbb45218b21412280dc7cc6dc6a32db57f2928466333",
+          "opaqueCorePixelsAdjusted": 7031,
+          "backgroundFringePixelsRemoved": 520,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "59b49850b5b85ad7a82e6d99e4ff2da52979714018d769963b9e8f4674f19e31",
+          "canonicalRGBA": "f9401fba471f09b1f81ee591ed0b1433bf7cec72e0cc3cc9e4a4bba64be44fb6",
+          "opaqueCorePixelsAdjusted": 7329,
+          "backgroundFringePixelsRemoved": 778,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "c786c63e1c4a48e84ab50a491f4bf3b81795d330e2e934e9e7da9f4f4a65de0f",
+          "canonicalRGBA": "01e558e754f8f6cc728d0c6a9edfa575767ded3bf4390caf33d8480e51d94d4a",
+          "opaqueCorePixelsAdjusted": 8263,
+          "backgroundFringePixelsRemoved": 693,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "dc22ab7e53a677c7fc8adea746467580c5609fe687b9f91760e520624ed23f15",
+          "canonicalRGBA": "d6485aba5718e7fe804366810f66e3ea696f97f725b07586e2a11a3a6427b347",
+          "opaqueCorePixelsAdjusted": 7314,
+          "backgroundFringePixelsRemoved": 533,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "c0d4e60712a03bdbe63ca1129c11707ef68de86548bad1781df72f588926d6f1",
+          "canonicalRGBA": "ad7763974b508c743649e16422846ab676b62626c02ca419c92011466c5ea04f",
+          "opaqueCorePixelsAdjusted": 6610,
+          "backgroundFringePixelsRemoved": 655,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "97b62647937d72530a5549771a58e5608eac79fb55e3001165ec7288d2681bf6",
+          "canonicalRGBA": "c66d5c1fba5e10b9e75e4b5e2d0c44efd8cf55286d21932f471b3db28f8ddb23",
+          "opaqueCorePixelsAdjusted": 6485,
+          "backgroundFringePixelsRemoved": 559,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "427a2de3ccba267e42d3d4917e87373b27cb193ab2aaf798db84dfa1d1716315",
+          "canonicalRGBA": "9e2a6b86157a71cbeb0d36a486b91e5e618a2ea5433b295300fecbab2d687b42",
+          "opaqueCorePixelsAdjusted": 6813,
+          "backgroundFringePixelsRemoved": 565,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "15ae7eab7d4ad52da67bfe79c3fce650f88ec568f210a6f67c1ae190886d0a92",
+          "canonicalRGBA": "e0ddfad72fa56f383988489f0a5a1e122a9f1eb7112ba66a34cec2266662906a",
+          "opaqueCorePixelsAdjusted": 7115,
+          "backgroundFringePixelsRemoved": 537,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "0552763ccf9cd29ec715322326aa3fd1a872f55f035f6338a8fb2dd8f30feb0a",
+          "canonicalRGBA": "53bf2a39bee9962cae56158bd0c1b4d5fa372b26d39e25c7e69344583b056f0f",
+          "opaqueCorePixelsAdjusted": 7154,
+          "backgroundFringePixelsRemoved": 395,
+          "anchor": 147
+        },
+        {
+          "dir": 1,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "a8505b503daa48f119d49e2839165232c132e11c42cfc145e4544251939110d9",
+          "canonicalRGBA": "a110ddf77b627ca47544704c9f8612f8abffc5277bbb66a7742d3ed88c26d86c",
+          "opaqueCorePixelsAdjusted": 6786,
+          "backgroundFringePixelsRemoved": 490,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "f76799cd1a785ce65d6f398ca420744d688022bcb1ff5e154a955a7d2f1ed0f4",
+          "canonicalRGBA": "003babda2cfad4cda05c24d7e5c6a252f6d7f53d6605920ad42cefa648690af5",
+          "opaqueCorePixelsAdjusted": 6539,
+          "backgroundFringePixelsRemoved": 546,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "03ad10eaa397a0f48c65bbd5be0fa6ce33ace81dec10b3b8ae0ae8d9ea744e66",
+          "canonicalRGBA": "3b12ecb55f2cf986b97422d57b44b993d1e158fdd064ac19f0226004e28f4b49",
+          "opaqueCorePixelsAdjusted": 6194,
+          "backgroundFringePixelsRemoved": 821,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "6a979d5d2386624e9c3993df37218a706b8631cb1cb9bdd707a1be791da87515",
+          "canonicalRGBA": "88d4ade5bc3ed8c87fc6df7b446d05bc3f63a085889a383c2dd0daf370f86cc7",
+          "opaqueCorePixelsAdjusted": 8605,
+          "backgroundFringePixelsRemoved": 696,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "a39216e64c4fbc6dc03e999566af918e25b13d37004befa497c8f64f63d772ee",
+          "canonicalRGBA": "4514636acb96ef3bbe0b84a91cb5f3604b3198acace3eb73d73accac75ba745c",
+          "opaqueCorePixelsAdjusted": 7581,
+          "backgroundFringePixelsRemoved": 564,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "6cb1778245bb7b44115fc97040afd925606141228d211637d89b4352facc56a4",
+          "canonicalRGBA": "e49be80cbd2680c9cc937339a4cc3320e3db9a0433a323b9ec38c66393184b49",
+          "opaqueCorePixelsAdjusted": 9478,
+          "backgroundFringePixelsRemoved": 802,
+          "anchor": 148
+        },
+        {
+          "dir": 1,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "b980fa32f6ea8d919daeb9178c7d37a47736a05e1f73ca2037d3f1b2943f4b20",
+          "canonicalRGBA": "e3a9f9151f218b8aaeecfde13044740987724ac53afbad0cffc928bf9ecae551",
+          "opaqueCorePixelsAdjusted": 7561,
+          "backgroundFringePixelsRemoved": 621,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "4ba9c3ca959645e18675c0ea9bd1b619415029e933139ad4afe950df65f4407a",
+          "canonicalRGBA": "70244d986f75673e3d567c4d02cd425bcab4849016f4dda6c36bb31d4b9cb3fd",
+          "opaqueCorePixelsAdjusted": 7551,
+          "backgroundFringePixelsRemoved": 783,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "7215f310c0ae4a6a0d8457e505d3b290b78b0e7d793cc8f579e8e116c088a0b8",
+          "canonicalRGBA": "ccd4ac16c041e28aaf96b5bd1d5d1a05f73111c5f8a33183ede53a4240fdf612",
+          "opaqueCorePixelsAdjusted": 6777,
+          "backgroundFringePixelsRemoved": 762,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "e659144f05607e8ccce62517938346f0ad27445675a46d17038a12da1577a52f",
+          "canonicalRGBA": "136b40ba8c7c126aaca5060c254ef7dc7fdf6c63e8a575777394882161b1f48c",
+          "opaqueCorePixelsAdjusted": 7218,
+          "backgroundFringePixelsRemoved": 786,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "94c771c1a9c9a048b08d7a51c329657c82e1cd972cc6dfbcbb8136f6ce43a37a",
+          "canonicalRGBA": "31aba43b8c959f9b818263c35126b804c139dbde07c3a84c9d27a7121b17ee8d",
+          "opaqueCorePixelsAdjusted": 7723,
+          "backgroundFringePixelsRemoved": 865,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "1184197d2934868ba169097fbbff1c93a1f6b626eb0226dda23a24f1e0eaeccc",
+          "canonicalRGBA": "87643f572d33116884720e86b8c28dc48220dc022351f1a027d6e594db9fda42",
+          "opaqueCorePixelsAdjusted": 7007,
+          "backgroundFringePixelsRemoved": 718,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "1eb78821be43e4692e99fbd9a9a295469c54d080d42c8fd7f164e2911b9ab59a",
+          "canonicalRGBA": "70b10edeec0fa534164914a0a9838da7f1afba8126f93a97c31d0ac606d9f3a0",
+          "opaqueCorePixelsAdjusted": 7132,
+          "backgroundFringePixelsRemoved": 735,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "54db2efaaf8015c187830847331d163855577b75bff57c8854fa100c059eb0d9",
+          "canonicalRGBA": "a3a9891783089648dc41a349e30281b2ef6a3abaa886a5fc2b11c3060abcfa40",
+          "opaqueCorePixelsAdjusted": 7978,
+          "backgroundFringePixelsRemoved": 778,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "2abd628aa5844de7414b5bba2c14a9f725a791299da9b22f1a1ce73648ffc691",
+          "canonicalRGBA": "5a638c4d0ae5b8e4ff16df02ae1aa7fcc36267e95b2cf5b0026861f689f90a7f",
+          "opaqueCorePixelsAdjusted": 9126,
+          "backgroundFringePixelsRemoved": 1656,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "5026d0219a9046de4d6e71f486986319d29ba9cf5f032ebeb7dc749bec7db5cf",
+          "canonicalRGBA": "052a2ac4e35fe96b81d0ebbfdf0e4849c2d74bae473bfb6a75ce6194b1c787ea",
+          "opaqueCorePixelsAdjusted": 8751,
+          "backgroundFringePixelsRemoved": 1658,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "89f244f28d0b220fba0728a2528811b70c1cf76f0bf54d5c584c3ab071db9594",
+          "canonicalRGBA": "f21d7d83d1e5254542009f7db2c62d489bced6fcd6c1db738b4ef86eb9d52e9d",
+          "opaqueCorePixelsAdjusted": 8034,
+          "backgroundFringePixelsRemoved": 837,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "67e712252badb8a457b9bdf299ea1c36cf8b7d78c65627e71b5738a0b7ecd914",
+          "canonicalRGBA": "7e49ac4723797290d42233ddd38c3fc9cb3df79c2090753d61a959d7d11bca0e",
+          "opaqueCorePixelsAdjusted": 5869,
+          "backgroundFringePixelsRemoved": 858,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "19658ee6d9a079ccea946408067ac6e4e825b2a2feb2bae965c8c619634e7875",
+          "canonicalRGBA": "d2085de342aae12e65382cef609eade919327ade1ff577069b1e017f1a7f23c9",
+          "opaqueCorePixelsAdjusted": 6388,
+          "backgroundFringePixelsRemoved": 653,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "b4a441c2c9922897b372ad327471fffa23feb14709ff38848d193675df46776f",
+          "canonicalRGBA": "cdd4f4e34fc98dbfc881ebd310163adecde5cc83ec75d50d6f09ac6b4a8ddfa6",
+          "opaqueCorePixelsAdjusted": 7611,
+          "backgroundFringePixelsRemoved": 862,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "d806f91958ebb21638502b5aa2dd7fb1105a55df81c8ac0d9e50c8956d4d5a28",
+          "canonicalRGBA": "3376288681b5c074f68ae76a8f1b757a867fdd0d8cf897cf57ec24ab11ccf17a",
+          "opaqueCorePixelsAdjusted": 7907,
+          "backgroundFringePixelsRemoved": 830,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "aaefd6a289f2645d67f0ec7188f616e75825b74ce845fe964596cee8f7371e73",
+          "canonicalRGBA": "bad5950673f6edf4dd5353c6d3e64057ae431e66989bb1a1cb1b5eccecfaf312",
+          "opaqueCorePixelsAdjusted": 7997,
+          "backgroundFringePixelsRemoved": 668,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "c6572337b5771f74423dc96b58502d1714ce60b6a4e8fc449b4873a26b7b01cf",
+          "canonicalRGBA": "cfe0c9c61012e64602dd55aa0fae9def4f154d2dd001525f8901abd4b0b6eac8",
+          "opaqueCorePixelsAdjusted": 6566,
+          "backgroundFringePixelsRemoved": 615,
+          "anchor": 147
+        },
+        {
+          "dir": 2,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "1c6f6842ba60ec45e9cd9145a1427840d990acee149cb109b51826ae19e44c51",
+          "canonicalRGBA": "750dee3ee354044eb0de32fe3ad64c99d363cebfc38720acdb679df7ce3e9d5c",
+          "opaqueCorePixelsAdjusted": 6374,
+          "backgroundFringePixelsRemoved": 814,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "ae4aa1849a49cb2ec664dcc04a170f3a2f4b4a24ab4a71329e1204c0ab37e11d",
+          "canonicalRGBA": "8d5f904c6ac3fb05b5a97e5fc9ec6ccb757458dba04f686ddf98e0959c160185",
+          "opaqueCorePixelsAdjusted": 6965,
+          "backgroundFringePixelsRemoved": 945,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "56e7355b619cfc40325fd7234a0672095030ac7f699f9e898edc63f29a01f7fa",
+          "canonicalRGBA": "8ccf802695c23f12a743137f3a71f6032c432d68a88214a5745d7ac79cac97de",
+          "opaqueCorePixelsAdjusted": 8359,
+          "backgroundFringePixelsRemoved": 1108,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "2847ef67d8505838f513ac15b38d1e3be53d6335ba538cafd6e1ef2bf6beb796",
+          "canonicalRGBA": "95df8f96a4d5d5199f8bd0e756b7dc2d94357e3df181afce7ce5d62bd23080a0",
+          "opaqueCorePixelsAdjusted": 8426,
+          "backgroundFringePixelsRemoved": 1046,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "5f39aed5dc48098543e8da5d646e9fe7593050825a91f427974e5d8262e75684",
+          "canonicalRGBA": "fcdbb3356afddbe06c12fcb4fd0a54a4999d158e47d35691a44e3d96f64967bc",
+          "opaqueCorePixelsAdjusted": 9123,
+          "backgroundFringePixelsRemoved": 781,
+          "anchor": 148
+        },
+        {
+          "dir": 2,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "247b76c0339564e8946bbad85cdfbe096c0f4a2ac0c7d2e84fd8907467b7dffb",
+          "canonicalRGBA": "2e0e557170d32bb0086f71490e12a750730281bd492f006aaff9deb6e33f400b",
+          "opaqueCorePixelsAdjusted": 6973,
+          "backgroundFringePixelsRemoved": 820,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 0,
+          "name": "idle/neutral",
+          "sourceRGBA": "d5b6c0d591feea740cd2e884b7d54307c0eeadd66969c95de5d5ff56cd74f9cd",
+          "canonicalRGBA": "62bc2abdeb3a3bdf998c215e0521996484f0900bdf6bca69f8e254025e88f6ef",
+          "opaqueCorePixelsAdjusted": 8760,
+          "backgroundFringePixelsRemoved": 667,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 1,
+          "name": "walk1",
+          "sourceRGBA": "f09f2cf788318b795a301017ab1160e50370f2053e47f03f8659a0c92ad9376b",
+          "canonicalRGBA": "85f78d4780b705e0042effdda7a76ecab4eb7763cfaa38a6d8fa5c92483da25c",
+          "opaqueCorePixelsAdjusted": 7114,
+          "backgroundFringePixelsRemoved": 595,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 2,
+          "name": "walk2",
+          "sourceRGBA": "4d75c53d866e90d83ea865fc680bb4088ef2317e6fc52e2758e6753892cf52f7",
+          "canonicalRGBA": "3c857f668bcf7aeed75413d1516d176f629edbb22fd9bfa4cc298207f0d1857d",
+          "opaqueCorePixelsAdjusted": 7237,
+          "backgroundFringePixelsRemoved": 562,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 3,
+          "name": "walk3",
+          "sourceRGBA": "b716a5112957016a9f4cd9d8bf9a3f9752b2348e5f7c79451a38e6f75dde8f3c",
+          "canonicalRGBA": "bfd6afdcb5feb90b205789dd20553cbb7ae994e7ff23dac3d7187014c27cee8c",
+          "opaqueCorePixelsAdjusted": 7698,
+          "backgroundFringePixelsRemoved": 566,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 4,
+          "name": "walk4",
+          "sourceRGBA": "4a8f1200e2dc0135c9ad67f44330deeb8a5368024eefb52d741b41006d3a2df1",
+          "canonicalRGBA": "3730fc09ad10c7d1818373c2ba0e9b6c0ff28a9e0602f65156794dda96992d62",
+          "opaqueCorePixelsAdjusted": 7463,
+          "backgroundFringePixelsRemoved": 623,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 5,
+          "name": "walk5",
+          "sourceRGBA": "5841e3af5a6f9ddb27a6d439c9f124ac437bbef3712cf70b8ebd5c560e632c82",
+          "canonicalRGBA": "52986dc3511459fd4832276e209062fa0d77cadd89f8480238b59c0f34e369eb",
+          "opaqueCorePixelsAdjusted": 7725,
+          "backgroundFringePixelsRemoved": 514,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 6,
+          "name": "claw windup",
+          "sourceRGBA": "88cc8c1eeedcf5ad25624c0c4252a61e6e6468acc49396f82743997b22d15701",
+          "canonicalRGBA": "b2555c466b88fc83aeee0c7963dc56eb32d3399b6cadc1b4b9160083375a3ae1",
+          "opaqueCorePixelsAdjusted": 8184,
+          "backgroundFringePixelsRemoved": 727,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 7,
+          "name": "claw strike",
+          "sourceRGBA": "8dbccd95d83bceb1edf225428481a406a44dbf6c12742aa6766b54487528f45d",
+          "canonicalRGBA": "7b74219fe3884b88143fd3d5d81034241f0624fa93bc056110e21d308974edf1",
+          "opaqueCorePixelsAdjusted": 7988,
+          "backgroundFringePixelsRemoved": 713,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 8,
+          "name": "claw follow-through",
+          "sourceRGBA": "125515175b51356bed728c33f2db4f20cb17b347f95f01b0b51dc7009d5def37",
+          "canonicalRGBA": "adbd7dfe20dbcc940c8335ec61cec423c3a51fd82eac3e3196188679295d4af9",
+          "opaqueCorePixelsAdjusted": 8357,
+          "backgroundFringePixelsRemoved": 635,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 9,
+          "name": "claw recovery",
+          "sourceRGBA": "26298219cd3aced0ed5e411ed9d5256a589b103e93642154d9db447aabc73502",
+          "canonicalRGBA": "d1f958f68454bc21cd8d4c82865209b66fc9eb4f42aee37f1a32e2c89029f879",
+          "opaqueCorePixelsAdjusted": 8484,
+          "backgroundFringePixelsRemoved": 632,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 10,
+          "name": "dash launch",
+          "sourceRGBA": "b322014888113ded4607ed1c15ef82c538461bb2879d52fdbe82598edde32e8c",
+          "canonicalRGBA": "d098cb396ea47f5a74797dc310f5a0abdd6bde8d1c872f82efbc6b3ddf782e6c",
+          "opaqueCorePixelsAdjusted": 6141,
+          "backgroundFringePixelsRemoved": 432,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 11,
+          "name": "dash braking",
+          "sourceRGBA": "65ccdb5089d14ed0e5409838324c898c8310772ad62a32b35b6f606ab8455c7c",
+          "canonicalRGBA": "776ca52e84753f127278fe9ee8224647650535df4ab5ece40cda32cfe7d86e2a",
+          "opaqueCorePixelsAdjusted": 6677,
+          "backgroundFringePixelsRemoved": 574,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 12,
+          "name": "ultimate",
+          "sourceRGBA": "b71b32aab6412a660399766d8bc769a52d92ec6f7011a536bae2ff8b8dd0aa5d",
+          "canonicalRGBA": "f6088e084703c469a6fbb3b04b97b3e269647ba78d06ec5baeffbefa83e768f3",
+          "opaqueCorePixelsAdjusted": 7277,
+          "backgroundFringePixelsRemoved": 565,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 13,
+          "name": "fall1",
+          "sourceRGBA": "eaf3db98b52e045bf9262e81c5c7131041792b8f467a8ef660c1d7c94e38ed9d",
+          "canonicalRGBA": "14958005b1943c591861d1c19231bad98176e6566092967f08eaffe85738c573",
+          "opaqueCorePixelsAdjusted": 7290,
+          "backgroundFringePixelsRemoved": 537,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 14,
+          "name": "fall2",
+          "sourceRGBA": "ea5f62039c802978039fa75fc7ece0439ebe970945f7214463306eca29d7979a",
+          "canonicalRGBA": "469882e3fb2c3e274460af29b92fe5b8dc15ff750471d1b26610d678de85a7bc",
+          "opaqueCorePixelsAdjusted": 7282,
+          "backgroundFringePixelsRemoved": 475,
+          "anchor": 147
+        },
+        {
+          "dir": 3,
+          "slot": 15,
+          "name": "fall3",
+          "sourceRGBA": "299c0176bdac50883bf3004b0776dc56c298c9709b66ba653f3bb8d2bfd781e3",
+          "canonicalRGBA": "e21d5a5c38ad044dadc35496871f277e0eeeec81cf6271d0d073ebfeb72b847c",
+          "opaqueCorePixelsAdjusted": 7018,
+          "backgroundFringePixelsRemoved": 386,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 16,
+          "name": "dash claw windup",
+          "sourceRGBA": "47c0fa646db836600275ac1034b9a5f62c95c1fceb40c8f62c17808dc6e9b86c",
+          "canonicalRGBA": "3be9a58933297064725cf0c884a2df9d04518b6a80258aab4f25d6cdfcc8f701",
+          "opaqueCorePixelsAdjusted": 6443,
+          "backgroundFringePixelsRemoved": 608,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 17,
+          "name": "dash claw release",
+          "sourceRGBA": "996f13d031968ceece972dab7e3c6c6cb5af0805a4036c9a9baa10b81d7b9771",
+          "canonicalRGBA": "307fcd797cce33fa464429451479a62022362039b0877bbeeb2de4ea25bbafc8",
+          "opaqueCorePixelsAdjusted": 5962,
+          "backgroundFringePixelsRemoved": 717,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 18,
+          "name": "spit preparation",
+          "sourceRGBA": "5126e7091ffc0f49878f8073abdb17cdd1dd81cded23fd81b7e17550007f3b87",
+          "canonicalRGBA": "5396a445b0a4f5a3e40cb56c7489633e47703f39641bd1f4768ffa4b65294f1b",
+          "opaqueCorePixelsAdjusted": 8390,
+          "backgroundFringePixelsRemoved": 776,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 19,
+          "name": "spit release",
+          "sourceRGBA": "f2b875fdec8b8c8e3fe27932cb7f6284df6e67a7a56445ae555e7b8e7d3a4a67",
+          "canonicalRGBA": "d3d572e866cbc5a711512e6147587d2c3e1b40e69b86342119cbf66b6f0a0f8c",
+          "opaqueCorePixelsAdjusted": 7353,
+          "backgroundFringePixelsRemoved": 621,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 20,
+          "name": "web spinneret prep",
+          "sourceRGBA": "fd78eebcc1b76db5bf50917cd5561ec0256ec14a17eee7c0bd2f4359a260e07f",
+          "canonicalRGBA": "8031d962e99387a6ccc75993622110e9937e6451996e1fa388b2ee9c2c64dea5",
+          "opaqueCorePixelsAdjusted": 9508,
+          "backgroundFringePixelsRemoved": 896,
+          "anchor": 148
+        },
+        {
+          "dir": 3,
+          "slot": 21,
+          "name": "web spinneret release",
+          "sourceRGBA": "b6357cc1ea751f175165d97f9a9dd32fedd2f7a2441e0b50a601acc736337828",
+          "canonicalRGBA": "1bf0f0d9fcaab04599acbbf8325000a21def643d8b366eca503693c91b44ed7f",
+          "opaqueCorePixelsAdjusted": 8106,
+          "backgroundFringePixelsRemoved": 661,
+          "anchor": 148
+        }
+      ]
+    }
+  ]
+}

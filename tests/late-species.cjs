@@ -5,7 +5,7 @@ for(let m=3;m<=7;m++){
  assert.equal(r('enemies.length'),400);assert(r(`enemies.every(e=>NightRules.roster(${m}).includes(e.type))`));
  assert(r(`NightRules.roster(${m}).every(id=>enemies.some(e=>e.type===id))`));
  r('enemies=[];spawn(true);spawn(true)');assert.equal(r('enemies.map(e=>e.type).join()'),`${first},${first+1}`);
- r('enemies=[];spawn(false,45);spawn(false,46)');assert.equal(r('enemies.length'),m===3?2:0);r('enemies=[];spawn(false,47);spawn(false,48)');assert.equal(r('enemies.length'),m===4?2:0);
+ r('enemies=[];spawn(false,45);spawn(false,46)');assert.equal(r('enemies.length'),m===3?2:0);r('enemies=[];spawn(false,47);spawn(false,48)');assert.equal(r('enemies.length'),m===4?2:0);r('enemies=[];spawn(false,49);spawn(false,50)');assert.equal(r('enemies.length'),m===5?2:0);
 }
 assert(r('Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,84)).every(id=>id!==45&&id!==46)'));
 assert(r('Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,100)).includes(45)&&!Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,100)).includes(46)'));
@@ -60,6 +60,24 @@ for(const hz of [22,60]){
  // Walls cancel the new chain before it can threaten a hidden player.
  r(`qaReset();map=4;var wall=LocationGeometry.cell(4,1,1).blocks.find(q=>q.kind==='fortWall');e47=qaMob(47,wall.x+wall.w/2,wall.y-14);p.x=wall.x+wall.w/2;p.y=wall.y+wall.h+14;qaFrame(${hz});`);assert(r('!e47.lateWarn&&!e47.lateChain'));
  r(`qaReset();map=4;p.hp=p.max=1000000;e47=qaMob(47,-90,0);e48=qaMob(48,65,58);for(let i=0;i<34;i++){const a=i*Math.PI*2/34;qaMob(25+i%4,Math.cos(a)*150,Math.sin(a)*150);}for(let i=0;i<${hz*8};i++){p.dx=Math.cos(i/${hz});p.dy=Math.sin(i/${hz});p.x+=p.dx*70/${hz};p.y+=p.dy*70/${hz};qaFrame(${hz});}`);assert(r('enemies.length<=36&&enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y))&&p.hp>0'));
+ // Cathedral: actual physical projectile is reflected once from the mirror's
+ // committed front; the second shot and side shot can hit the actual body.
+ r(`qaReset();map=5;p.x=-90;var e49=qaMob(49,0,0);e49.hp=e49.max=1000;qaFrame(${hz});while(e49.lateWarn>0)qaFrame(${hz});var oldMirror=e49.hp;var arrowAt=(x,y,target,pierce=1)=>{const dx=target.x-x,dy=target.y-y;const b={x,y,vx:dx*30,vy:dy*30,life:1,damage:12,pierce,kind:'arrow',hitTargets:[]};advancePlayerDirectShot(b,.1,buildEnemyGrid(enemies,[]),true);return b;};var reflected=arrowAt(-90,0,e49,3);`);
+ assert(r('e49.hp===oldMirror&&!e49.lateMirrorReady&&e49.lateReflect&&reflected.life===0&&enemyShots.length===0'));
+ r(`arrowAt(-90,0,e49);`);assert(r('e49.hp<oldMirror'));
+ r(`while(e49.lateReflect)qaFrame(${hz});var bolt=enemyShots.find(q=>q.sourceType===49);`);assert(r('bolt&&bolt.vx<0&&Math.abs(bolt.vy)<.01'));
+ r(`p.hp=p.max=1000;p.inv=0;for(let i=0;i<${Math.ceil(hz*.9)};i++)updateEnemyShots(1/${hz});`);assert(r('p.hp<1000&&p.hp>975'));
+ r(`qaReset();map=5;p.x=-90;e49=qaMob(49,0,0);e49.hp=e49.max=1000;qaFrame(${hz});while(e49.lateWarn>0)qaFrame(${hz});oldMirror=e49.hp;arrowAt(0,90,e49);`);assert(r('e49.hp<oldMirror&&e49.lateMirrorReady&&!e49.lateReflect'));
+ r(`arrowAt(-90,0,e49);p.y=35;while(e49.lateReflect)qaFrame(${hz});for(let i=0;i<${Math.ceil(hz*.9)};i++)updateEnemyShots(1/${hz});`);assert(r('p.hp===1000'));
+ // Expanding real wave: warning locks, a standing player outside the gap is
+ // struck once; stepping into the visible gap avoids the entire travelling ring.
+ r(`qaReset();map=5;p.x=80;var e50=qaMob(50,0,0);qaFrame(${hz});while(e50.lateWarn>.48)qaFrame(${hz});var wave=e50.lateWave;var lockedGap=wave.gap;while(e50.lateWarn>0)qaFrame(${hz});while(e50.lateWave)qaFrame(${hz});`);assert(r('wave.hit&&wave.gap===lockedGap&&p.hp<1000&&p.hp>975'));
+ r(`qaReset();map=5;p.x=80;e50=qaMob(50,0,0);qaFrame(${hz});while(e50.lateWarn>.48)qaFrame(${hz});wave=e50.lateWave;lockedGap=wave.gap;p.x=Math.cos(lockedGap)*75;p.y=Math.sin(lockedGap)*75;while(e50.lateWarn>0)qaFrame(${hz});while(e50.lateWave)qaFrame(${hz});`);assert(r('!wave.hit&&p.hp===1000&&wave.gap===lockedGap'));
+ r(`qaReset();map=5;p.x=80;e50=qaMob(50,0,0);qaFrame(${hz});e50.frozen=2;qaFrame(${hz});`);assert(r('!e50.lateWave&&!e50.lateWarn'));
+ // Cathedral physical cover protects against a committed wave through stone.
+ r(`qaReset();map=5;var cw=LocationGeometry.cell(5,1,1).blocks.find(q=>q.kind==='cathedralWall');e50=qaMob(50,cw.x+cw.w/2,cw.y-25);e50.flankLane=0;p.x=e50.x+65;p.y=e50.y;qaFrame(${hz});while(e50.lateWarn>.48)qaFrame(${hz});wave=e50.lateWave;p.x=e50.x;p.y=cw.y+cw.h+25;while(e50.lateWarn>0)qaFrame(${hz});while(e50.lateWave)qaFrame(${hz});`);assert(r('!wave.hit&&p.hp===1000'));
+ r(`qaReset();map=5;cw=LocationGeometry.cell(5,1,1).blocks.find(q=>q.kind==='cathedralWall');e49=qaMob(49,cw.x+cw.w/2,cw.y-25);p.x=e49.x;p.y=cw.y+cw.h+25;qaFrame(${hz});`);assert(r('!e49.lateWarn&&!e49.lateMirror'));
+ r(`qaReset();map=5;p.hp=p.max=1000000;e49=qaMob(49,-85,0);e50=qaMob(50,65,58);for(let i=0;i<34;i++){const a=i*Math.PI*2/34;qaMob(29+i%4,Math.cos(a)*150,Math.sin(a)*150);}for(let i=0;i<${hz*8};i++){p.dx=Math.cos(i/${hz});p.dy=Math.sin(i/${hz});p.x+=p.dx*70/${hz};p.y+=p.dy*70/${hz};qaFrame(${hz});}`);assert(r('enemies.length<=36&&enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y))&&p.hp>0'));
  results.push(hz+'Hz');
 }
-console.log('PASS '+results.join(', ')+': staged roster; no cross-map IDs; unchanged boss pools/spawn budget; tracked warning, locked dodge/hit, real gem release/retire, actual chain crossing/expiry and projectile interposition, 36-enemy crowd native update');
+console.log('PASS '+results.join(', ')+': staged roster; no cross-map IDs; unchanged boss pools/spawn budget; tracked warning, locked dodge/hit, real gem release/retire, actual chain crossing/expiry and projectile interposition, real reflection/frontal+flank and traveling wave/gap, 36-enemy crowd native update');

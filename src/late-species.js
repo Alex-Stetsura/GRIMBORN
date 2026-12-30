@@ -1,9 +1,9 @@
 // Authored late-map species: bounded physical actions with independent timing.
 const LateSpecies=(()=>{
- const R=Object.freeze({ambushLead:60,ambushRadius:25,ambushTravel:.48,carryLife:7,carryMaxDistance:330,gatherLife:.64,gatherCadence:.12,gatherRange:45,gatherMax:5,releaseRange:25,returnProtection:10,chainHalf:48,chainReach:9,chainLife:1.65,guardLife:3.3,guardGap:29});
+ const R=Object.freeze({ambushLead:60,ambushRadius:25,ambushTravel:.48,carryLife:7,carryMaxDistance:330,gatherLife:.64,gatherCadence:.12,gatherRange:45,gatherMax:5,releaseRange:25,returnProtection:10,chainHalf:48,chainReach:9,chainLife:1.65,guardLife:3.3,guardGap:29,mirrorLife:1.9,mirrorCone:.80,reflectWarn:.52,reflectSpeed:160,reflectRange:140,waveStart:18,waveMax:142,waveSpeed:95,waveWidth:8,waveGap:1.0});
  const carrying=new Set();
  function valid(e){return !e.dead&&!e.big&&NightRules.defs[e.type]?.late&&NightRules.areaFor(e.type)===map;}
- function cancel(e){e.lateWarn=0;e.lateMark=null;e.lateTarget=null;e.attackAnim=0;e.lateCD=.9;e.lateChain=null;e.lateGuardTarget=null;e.lateGuard=0;e.lateGuardBraced=false;}
+ function cancel(e){e.lateWarn=0;e.lateMark=null;e.lateTarget=null;e.attackAnim=0;e.lateCD=.9;e.lateChain=null;e.lateGuardTarget=null;e.lateGuard=0;e.lateGuardBraced=false;e.lateMirror=0;e.lateMirrorReady=false;e.lateReflect=null;e.lateWave=null;}
  // The original gem objects stay in the shared array. No new resource is
  // created by collecting or dropping; held entries bypass ordinary magnet and
  // old-distance/cap pruning until the carrier resolves.
@@ -48,13 +48,36 @@ const LateSpecies=(()=>{
  }
  function guardAlly(e,o){return o&&o!==e&&!o.dead&&!o.big&&!o.encounterId&&[26,27].includes(o.type)&&dist(e,o)<=NightRules.defs[e.type].range&&!LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,0);}
  function guardGoal(e,o){if(!guardAlly(e,o))return null;const dx=p.x-o.x,dy=p.y-o.y,n=Math.hypot(dx,dy)||1;if(n<50)return null;const x=o.x+dx/n*R.guardGap,y=o.y+dy/n*R.guardGap;if(LocationGeometry.blocked(map,x,y,11)||LocationGeometry.firstBlock(map,x,y,o.x-x,o.y-y,0))return null;return {x,y};}
+ function mirrorAim(e){return Math.atan2(p.y-e.y,p.x-e.x);}
+ function reflectShot(e,b){
+  if(!valid(e)||e.type!==49||!e.lateMirrorReady||!(e.lateMirror>0)||e.frozen>0||dist(e,p)<38)return false;
+  const n=Math.hypot(b.vx,b.vy);if(n<1||!Number.isFinite(n))return false;
+  const ax=Math.cos(e.lateMirrorAngle),ay=Math.sin(e.lateMirrorAngle),vx=b.vx/n,vy=b.vy/n,dot=vx*ax+vy*ay;
+  if(dot>-Math.cos(R.mirrorCone))return false;
+  const rx=vx-2*dot*ax,ry=vy-2*dot*ay;
+  e.lateMirrorReady=false;e.lateReflect={x:e.x,y:e.y,vx:rx,vy:ry,left:R.reflectWarn};e.attackAnim=R.reflectWarn;e.attackKind='glass-reflect';GameEvents.emit('enemy:attack',e);return true;
+ }
+ function fireReflection(e){const q=e.lateReflect;e.lateReflect=null;if(!q||e.dead)return;const x=e.x+q.vx*12,y=e.y+q.vy*12;
+  if(LocationGeometry.firstBlock(map,e.x,e.y,x-e.x,y-e.y,1))return;
+  addEnemyShot({x,y,vx:q.vx*R.reflectSpeed,vy:q.vy*R.reflectSpeed,life:R.reflectRange/R.reflectSpeed,damage:e.damage*.9,sourceType:49,sourceX:e.x,sourceY:e.y,sourceBig:false,kind:'ranged'});
+ }
+ function angleGap(a,b){return Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));}
+ function waveAim(e){const a=Math.atan2(p.y-e.y,p.x-e.x),side=(e.flankLane||0)%2?1:-1;
+  for(const s of [side,-side]){const angle=a+s*1.25,dx=Math.cos(angle)*62,dy=Math.sin(angle)*62;if(!LocationGeometry.blocked(map,p.x+dx,p.y+dy,12)&&!LocationGeometry.firstBlock(map,p.x,p.y,dx,dy,12))return {x:e.x,y:e.y,gap:angle,r:R.waveStart,live:false,hit:false};}return null;
+ }
+ function waveStep(e,dt){const q=e.lateWave,from=q.r;q.r=Math.min(R.waveMax,q.r+dt*R.waveSpeed);const dx=p.x-q.x,dy=p.y-q.y,n=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+  if(!q.hit&&n>=from-R.waveWidth&&n<=q.r+R.waveWidth&&angleGap(angle,q.gap)>R.waveGap&&!LocationGeometry.firstBlock(map,q.x,q.y,dx,dy,0)&&p.inv<=0&&p.burst<=0){q.hit=true;takeDamage(e.damage*1.10,{sourceType:50,x:q.x,y:q.y,kind:'organ-pulse'});}
+  if(q.r>=R.waveMax)e.lateWave=null;
+ }
  function moveTo(e,dt,g,f=1){const dx=g.x-e.x,dy=g.y-e.y,n=Math.hypot(dx,dy)||1,t=Math.min(n,e.speed*dt*f);e.x+=dx/n*t;e.y+=dy/n*t;}
  function tick(e,dt){if(!valid(e)){release(e,true);return;}
   for(const z of carrying)if(z.dead||!enemies.includes(z))release(z,true);
   e.lateCD=Math.max(0,(e.lateCD??(1.7+(e.shootCD||0)))-dt);e.lateFX=Math.max(0,(e.lateFX||0)-dt);
-  if(e.frozen>0){if(e.lateWarn>0||e.lateChain?.life>0||e.lateGuard>0)cancel(e);if(e.lateTravel>0){e.lateTravel=0;e.nightDash=0;e.lateMark=null;}release(e);return;}
+  if(e.frozen>0){if(e.lateWarn>0||e.lateChain?.life>0||e.lateGuard>0||e.lateMirror>0||e.lateWave||e.lateReflect)cancel(e);if(e.lateTravel>0){e.lateTravel=0;e.nightDash=0;e.lateMark=null;}release(e);return;}
   if(e.type===47&&e.lateChain?.life>0){e.lateChain.life=Math.max(0,e.lateChain.life-dt);if(e.lateChain.life>0)chainContact(e);else e.lateChain=null;}
   if(e.type===48&&e.lateGuard>0){e.lateGuard=Math.max(0,e.lateGuard-dt);if(!e.lateGuard||!guardGoal(e,e.lateGuardTarget)){e.lateGuard=0;e.lateGuardTarget=null;e.lateGuardBraced=false;e.lateCD=NightRules.defs[e.type].cool;}}
+  if(e.type===49){e.lateMirror=Math.max(0,(e.lateMirror||0)-dt);if(e.lateMirror===0)e.lateMirrorReady=false;if(e.lateReflect){e.lateReflect.left=Math.max(0,e.lateReflect.left-dt);if(e.lateReflect.left===0)fireReflection(e);}}
+  if(e.type===50&&e.lateWave?.live)waveStep(e,dt);
   if(e.lateGems?.length){
    if(dist(e,p)>R.carryMaxDistance||dist(e,p)<R.releaseRange){release(e,dist(e,p)>R.carryMaxDistance);return;}
    carryPositions(e,dt);
@@ -106,12 +129,32 @@ const LateSpecies=(()=>{
    if(e.lateCD<=0&&!enemies.some(o=>o!==e&&!o.dead&&o.type===48&&o.lateGuard>0)){let ally=null,best=Infinity;for(const o of enemies){const goal=guardGoal(e,o);if(goal&&dist(e,goal)<best){ally=o;best=dist(e,goal);}}
     if(ally){e.lateGuardTarget=ally;e.lateGuard=R.guardLife;e.lateCD=d.cool;e.attackKind='pavise-guard';GameEvents.emit('enemy:attack',e);return;}}
    localMove(e,dt,n,vx,vy);
+  }  if(e.type===49){
+   if(e.lateWarn>0){if(OrdinaryAim.tracking(e.lateWarn)){if(!OrdinaryAim.reachable(e,p,d.range)){cancel(e);return;}e.lateMirrorAngle=mirrorAim(e);}e.lateWarn=Math.max(0,e.lateWarn-dt);
+    if(!e.lateWarn){e.lateMirror=R.mirrorLife;e.lateMirrorReady=true;e.lateCD=d.cool;e.attackAnim=R.mirrorLife;e.attackKind='glass-mirror';GameEvents.emit('enemy:attack',e);}return;}
+   if(e.lateMirror>0||e.lateReflect)return;
+   if(e.lateCD<=0&&n>55&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===49&&(o.lateWarn>0||o.lateMirror>0))){e.lateWarn=d.warn;e.lateMirrorAngle=mirrorAim(e);e.attackAnim=d.warn;e.attackKind='glass-mirror-warn';GameEvents.emit('enemy:attack',e);return;}
+   localMove(e,dt,n,vx,vy);return;
   }
+  if(e.type===50){
+   if(e.lateWarn>0){if(OrdinaryAim.tracking(e.lateWarn)){if(!OrdinaryAim.reachable(e,p,d.range)){cancel(e);return;}const q=waveAim(e);if(!q){cancel(e);return;}e.lateWave=q;}e.lateWarn=Math.max(0,e.lateWarn-dt);if(!e.lateWarn){e.lateWave.live=true;e.lateCD=d.cool;e.attackAnim=(R.waveMax-R.waveStart)/R.waveSpeed;e.attackKind='organ-pulse';GameEvents.emit('enemy:attack',e);}return;}
+   if(e.lateWave?.live)return;
+   if(e.lateCD<=0&&n>34&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===50&&(o.lateWarn>0||o.lateWave?.live))){const q=waveAim(e);if(q){e.lateWave=q;e.lateWarn=d.warn;e.attackAnim=d.warn;e.attackKind='organ-pulse-warn';GameEvents.emit('enemy:attack',e);return;}}
+   localMove(e,dt,n,vx,vy);
+  }
+
  }
  function drawWarning(e){if(!valid(e))return;
   if(e.type===45&&(e.lateWarn>0||e.lateTravel>0||e.lateFX>0)&&e.lateMark){const q=e.lateMark,x=X(q.x),y=Y(q.y);c.save();c.translate(x,y);c.scale(1,.72);c.strokeStyle='#d5cc92';c.lineWidth=2;c.fillStyle='#6f834b';c.globalAlpha=.22;c.beginPath();c.arc(0,0,R.ambushRadius,0,Math.PI*2);c.fill();c.globalAlpha=.9;if(OrdinaryAim.tracking(e.lateWarn))c.setLineDash([6,4]);c.stroke();c.setLineDash([]);for(let i=0;i<3;i++){const t=((anim*1.6+i/3)%1);c.globalAlpha=(1-t)*.65;c.beginPath();c.arc(0,0,5+t*R.ambushRadius*.8,0,Math.PI*2);c.stroke();}c.restore();}
   if(e.type===47&&e.lateChain&&(e.lateWarn>0||e.lateChain.life>0)){const q=e.lateChain,live=q.life>0,len=dist(q.a,q.b),x=X(q.a.x),y=Y(q.a.y),dx=X(q.b.x)-x,dy=Y(q.b.y)-y;c.save();c.translate(x,y);c.scale(1,.72);c.rotate(Math.atan2(q.b.y-q.a.y,q.b.x-q.a.x));c.fillStyle='#bd8a55';c.globalAlpha=live?.16:.11;c.beginPath();c.moveTo(0,R.chainReach);c.lineTo(len,R.chainReach);c.arc(len,0,R.chainReach,Math.PI/2,-Math.PI/2,true);c.lineTo(0,-R.chainReach);c.arc(0,0,R.chainReach,-Math.PI/2,Math.PI/2,true);c.closePath();c.fill();c.restore();c.save();c.strokeStyle=live?'#dfb678':'#d99151';c.globalAlpha=.88;c.lineWidth=live?4:2;if(!live&&OrdinaryAim.tracking(e.lateWarn))c.setLineDash([6,5]);c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke();c.setLineDash([]);if(live){c.strokeStyle='#372822';c.lineWidth=1.2;const nn=Math.ceil(len/9);for(let i=0;i<nn;i++){c.beginPath();c.ellipse(x+dx*i/nn,y+dy*i/nn,4,2,Math.atan2(dy,dx)+(i%2?.4:-.4),0,6.283);c.stroke();}}for(const k of [q.a,q.b]){c.fillStyle='#be966a';c.fillRect(X(k.x)-2,Y(k.y)-7,4,8);}c.restore();}
   if(e.type===48&&e.lateGuardBraced){const a=Math.atan2(p.y-e.y,p.x-e.x);c.save();c.strokeStyle='#c9ad84';c.lineWidth=1.4;c.globalAlpha=.9;c.translate(X(e.x),Y(e.y));c.scale(1,.72);c.beginPath();c.arc(0,0,13,a-.72,a+.72);c.stroke();c.restore();}
+  if(e.type===49&&(e.lateWarn>0||e.lateMirror>0||e.lateReflect)){const a=e.lateMirrorAngle;c.save();c.translate(X(e.x),Y(e.y));c.scale(1,.72);c.strokeStyle=e.lateMirrorReady?'#d4d8ee':'#a0a4bc';c.lineWidth=e.lateMirrorReady?3:1.5;c.globalAlpha=e.lateMirrorReady?.92:.6;if(e.lateWarn>0)c.setLineDash([3,3]);c.beginPath();c.arc(0,0,15,a-R.mirrorCone,a+R.mirrorCone);c.stroke();c.restore();
+   if(e.lateReflect){const q=e.lateReflect,dx=q.vx*R.reflectRange,dy=q.vy*R.reflectRange,wall=LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1),f=wall?.t??1;c.save();c.strokeStyle='#c9d5ec';c.lineWidth=1.5;c.globalAlpha=.74;c.setLineDash([6,4]);c.beginPath();c.moveTo(X(e.x),Y(e.y)-9);c.lineTo(X(e.x+dx*f),Y(e.y+dy*f)-9);c.stroke();c.restore();}}
+  if(e.type===50&&e.lateWave){const q=e.lateWave,rr=q.live?q.r:R.waveMax,start=q.gap+R.waveGap,end=q.gap+Math.PI*2-R.waveGap;c.save();c.translate(X(q.x),Y(q.y));c.scale(1,.72);c.strokeStyle='#c3bedf';c.globalAlpha=q.live?.24:.28;c.lineWidth=q.live?R.waveWidth*2:2;if(!q.live)c.setLineDash([7,5]);c.beginPath();const count=38;
+   for(let i=0;i<count;i++){const a=start+(end-start)*i/count,b=start+(end-start)*(i+1)/count,mid=(a+b)/2;if(LocationGeometry.firstBlock(map,q.x,q.y,Math.cos(mid)*rr,Math.sin(mid)*rr,0))continue;c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);c.arc(0,0,rr,a,b);}
+   c.stroke();c.globalAlpha=.78;c.lineWidth=2;c.stroke();c.setLineDash([]);
+   if(!q.live){c.strokeStyle='#9293aa';c.globalAlpha=.48;c.setLineDash([5,4]);for(const a of [start,end]){const dx=Math.cos(a)*rr,dy=Math.sin(a)*rr,wall=LocationGeometry.firstBlock(map,q.x,q.y,dx,dy,0),f=wall?.t??1;c.beginPath();c.moveTo(0,0);c.lineTo(dx*f,dy*f);c.stroke();}}c.restore();}
+
   if(e.type===46&&(e.lateWarn>0||e.lateGems?.length)){c.save();const x=X(e.x),y=Y(e.y);c.strokeStyle='#c1c6a9';c.lineWidth=1.2;c.globalAlpha=.76;c.setLineDash([3,3]);
    for(const g of (e.lateTarget?[e.lateTarget]:(e.lateGems||[]).map(q=>q.g))){c.beginPath();c.moveTo(x,y-12);c.lineTo(X(g.x),Y(g.y));c.stroke();}
    c.restore();}
@@ -119,5 +162,5 @@ const LateSpecies=(()=>{
  function drawCarried(e,x,y){const n=e.lateGems?.length||0;if(e.type!==46||!n||e.dead)return;c.save();c.globalAlpha=.92;c.fillStyle='#252823';c.fillRect(x-14,y-43,28,12);c.strokeStyle='#7898a2';c.lineWidth=.8;c.strokeRect(x-14,y-43,28,12);c.fillStyle='#8bdde7';c.beginPath();c.moveTo(x-9,y-37);c.lineTo(x-5,y-41);c.lineTo(x-1,y-37);c.lineTo(x-5,y-33);c.closePath();c.fill();c.font='bold 9px sans-serif';c.textAlign='left';c.fillStyle='#e2e8d1';c.fillText('×'+n,x+1,y-34);c.restore();
 
  }
- return Object.freeze({R,move,tick,drawWarning,drawCarried,release});
+ return Object.freeze({R,move,tick,drawWarning,drawCarried,reflectShot,release});
 })();

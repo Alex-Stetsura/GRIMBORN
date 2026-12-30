@@ -621,6 +621,8 @@ const MobArtV2=(()=>{
   dir=((dir%4)+4)%4;frame=((frame%6)+6)%6;action=clamp(action|0,0,2);
   const key=[type,dir,frame,action].join(':');if(cache.has(key)){const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit;}
   if(type===34&&typeof BoneChariotArt!=='undefined'){const native=BoneChariotArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
+  if(type===30&&typeof ChoirGargoyleArt!=='undefined'){const native=ChoirGargoyleArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
+  if(type===38&&typeof AbyssEyeArt!=='undefined'){const native=AbyssEyeArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   const cv=document.createElement('canvas'),villageNew=typeof VillageSpecialArt!=='undefined'&&VillageSpecialArt.has(type);cv.width=cv.height=villageNew?VillageSpecialArt.N:N;const g=cv.getContext('2d');
   if(villageNew){VillageSpecialArt.draw(g,type,dir,frame,action);cache.set(key,cv);while(cache.size>MAX)cache.delete(cache.keys().next().value);return cv;}
   if(type===40&&rasterAby40(g,dir,frame,action)){cache.set(key,cv);while(cache.size>MAX)cache.delete(cache.keys().next().value);return cv;}
@@ -895,6 +897,8 @@ const MobArtV2=(()=>{
  function draw(e,x,y){if(!owns(e))return false;const q=pose(e),size=displaySize(e.type),air=flying.has(e.type)?-3-Math.sin(anim*(e.type===2?9:4)+(e.flankLane||0))*2:0,cv=sprite(e.type,q.dir,window.gameSettings?.graphics==="low"?Math.floor(q.frame/2)*2:q.frame,q.attack);
   poses.get(e).air=air;
   c.save();const a=c.globalAlpha;c.globalAlpha=a*.65;c.fillStyle='#100c16';c.beginPath();c.ellipse(x,y+1,size*.26,Math.max(2.5,size*.079),0,0,Math.PI*2);c.fill();c.globalAlpha=a;c.imageSmoothingEnabled=true;c.imageSmoothingQuality=window.gameSettings?.graphics==='low'?'low':'medium';c.drawImage(cv,Math.round(x-size/2),Math.round(y-size+3+air),size,size);c.restore();
+  // The actual organic eye emits a restrained local light, not a neon halo.
+  if(e.type===38&&typeof AbyssEyeArt!=='undefined'&&q.dir!==2&&typeof glow==='function')glow(x+(q.dir===1?6:q.dir===3?-6:0),y-size*.36+air,q.attack?20:17,'#9180a7',q.attack?.09:.035);
   if(e.type===6&&e.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){c.save();c.globalAlpha*=.34+.1*Math.sin(anim*7);c.strokeStyle='#a48ae8';c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(X(e.shieldTarget.x),Y(e.shieldTarget.y)-10);c.stroke();c.restore();}return true;}
  // The corpse keeps the last actual rendered animation state, not an idle front view.
  // Only visual scalars cross the existing death event; no enemy or timer mutation.

@@ -1,0 +1,85 @@
+"""Normalize two original authored creature sheets to native 112px RGBA frames.
+Five gait + wind-up, committed strike, recovery per true facing; left is
+mirrored right for the existing symmetric ordinary enemy runtime contract.
+Only technical alpha cleanup/crop including physical bottom anchor.
+"""
+from pathlib import Path
+from PIL import Image
+from statistics import median
+import sys,base64,struct,hashlib,json
+import numpy as np
+from scipy.ndimage import label,find_objects,binary_dilation
+root=Path(__file__).parent.parent
+kind=sys.argv[1];assert kind in ['cat30','aby38']
+N=112;atlas=Image.new('RGBA',(8*N,3*N));result=[];meta=[]
+src1=Image.open(root/f'art/source-raster/{kind}-native112-motion-original.png').convert('RGBA')
+src2=Image.open(root/f'art/source-raster/{kind}-native112-actions-original.png').convert('RGBA')
+def components(src,cols,rows):
+ # Art sheets may contain broad wings beyond an equal-width cell boundary.
+ # Segment the complete alpha-connected silhouettes, preserving real wing tips
+ # rather than cropping a rigid grid. No content generation/repainting.
+ pixels=np.array(src);alpha=pixels[:,:,3];labels,count=label(alpha>64);sizes=np.bincount(labels.ravel());boxes=find_objects(labels)
+ ids=sorted(range(1,count+1),key=lambda j:sizes[j],reverse=True)[:cols*rows]
+ assert len(ids)==cols*rows and min(sizes[i] for i in ids)>1000
+ assert max([sizes[j] for j in range(1,count+1) if j not in ids] or [0]) < min(sizes[i] for i in ids)*.20,('unexpected connected silhouette',cols,rows)
+ def center(i,axis):b=boxes[i-1][axis];return (b.start+b.stop)/2
+ ids=sorted(ids,key=lambda i:center(i,0));ordered=[]
+ for ri in range(rows):ordered.extend(sorted(ids[ri*cols:(ri+1)*cols],key=lambda i:center(i,1)))
+ out=[]
+ for i in ordered:
+  ys,xs=boxes[i-1];y0=max(0,ys.start-5);y1=min(src.height,ys.stop+5);x0=max(0,xs.start-5);x1=min(src.width,xs.stop+5)
+  assert xs.start>1 and ys.start>1 and xs.stop<src.width-1 and ys.stop<src.height-1,('clipped master sprite',i)
+  local=labels[y0:y1,x0:x1];mask=local==i
+  # Include genuinely separate small halo shards contained in the original
+  # local silhouette, never a neighbor's disconnected wing.
+  for j in np.unique(local):
+   if j and j not in ids and sizes[j]>=max(40,sizes[i]*.008):mask|=(local==j)
+  mask=binary_dilation(mask,iterations=4);rgba=pixels[y0:y1,x0:x1].copy();rgba[:,:,3]=np.where(mask&(rgba[:,:,3]>=17),rgba[:,:,3],0);rgba[rgba[:,:,3]==0]=0
+  c=Image.fromarray(rgba,'RGBA');bbox=c.getchannel('A').getbbox();assert bbox
+  out.append((c.crop(bbox),(x0+bbox[0],y0+bbox[1],x0+bbox[2],y0+bbox[3])))
+ return out
+motion=components(src1,5,3);actions=components(src2,3,3)
+for row in range(3):
+ p=motion[row*5:(row+1)*5];q=actions[row*3:(row+1)*3]
+ # Normalize both sheets using the same body silhouette bounds, not stretched
+ # separately per frame. Actions may tuck/diving or close the iris naturally.
+ if kind=='cat30':
+  scale1=min(84/median(z[0].height for z in p),95/max(z[0].width for z in p),99/max(z[0].height for z in p));scale2=min(82/max(z[0].height for z in q),96/max(z[0].width for z in q))
+ else:
+  scale1=min(89/median(z[0].width for z in p),74/max(z[0].height for z in p));scale2=min(89/max(z[0].width for z in q),74/max(z[0].height for z in q))
+ group=[(*z,scale1) for z in p]+[(*z,scale2) for z in q]
+ for col,(im,box,scale) in enumerate(group):
+  w,h=round(im.width*scale),round(im.height*scale);assert w<=104 and h<=99 and w>20 and h>20,(row,col,w,h)
+  im=im.resize((w,h),Image.Resampling.LANCZOS);x=(N-w)//2;y=103-h
+  tile=Image.new('RGBA',(N,N));tile.paste(im,(x,y));rgba=bytearray(tile.tobytes())
+  for i in range(0,len(rgba),4):
+   if rgba[i+3]==0:rgba[i:i+4]=b'\0\0\0\0'
+  tile=Image.frombytes('RGBA',(N,N),bytes(rgba));atlas.paste(tile,(col*N,row*N))
+  b=tile.getchannel('A').point(lambda n:255 if n>16 else 0).getbbox();assert 101<=b[3]<=104,(row,col,b)
+  raw=bytearray();i=0
+  while i<N*N:
+   skip=rgba[4*i+3]==0;j=i+1
+   while j<N*N and j-i<32767 and (rgba[4*j+3]==0)==skip:j+=1
+   raw.extend(struct.pack('<H',(j-i)|(32768 if skip else 0)))
+   if not skip:raw.extend(rgba[4*i:4*j])
+   i=j
+  digest=hashlib.sha256(rgba).hexdigest();result.append([digest,base64.b64encode(raw).decode()]);meta.append({'row':row,'col':col,'bbox':b,'sha256':digest})
+assert len(set(q[0] for q in result))==24
+atlas.save(root/f'art/source-raster/{kind}-native112-v2-atlas.png',compress_level=9)
+(root/f'art/source-raster/{kind}-native112-v2-manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
+name='ChoirGargoyleArt' if kind=='cat30' else 'AbyssEyeArt';js='''// GRIMBORN | Original 24 authored native-alpha creature poses, ordinary species only.
+// Five motion poses + warning, actual strike and recovery. No gameplay changes.
+const __NAME__=(()=>{
+ const N=112,packed=__DATA__,cache=new Map(),walk=[0,1,2,3,4,0];
+ function slot(dir,frame,action){const row=dir===0?0:dir===2?2:1;return row*8+(action===1?5:action===2?(frame>=4?7:6):walk[frame]);}
+ function sprite(dir=0,frame=0,action=0){
+  dir=((dir%4)+4)%4;const id=slot(dir,((frame%6)+6)%6,Math.max(0,Math.min(2,action|0))),mirror=dir===3,key=id+":"+mirror;if(cache.has(key))return cache.get(key);
+  const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d'),im=g.createImageData(N,N),raw=atob(packed[id][1]);let i=0,px=0;
+  while(i<raw.length){const count=raw.charCodeAt(i++)|(raw.charCodeAt(i++)<<8),n=(count&32767)*4;if(count&32768){px+=n;continue;}for(let j=0;j<n;j++,px++){const dst=mirror?(Math.floor(px/4/N)*N+(N-1-Math.floor(px/4)%N))*4+px%4:px;im.data[dst]=raw.charCodeAt(i++);}}
+  if(px!==N*N*4)throw Error('Native creature alpha damaged');g.putImageData(im,0,0);cache.set(key,cv);return cv;
+ }
+ return Object.freeze({N,sprite,slot,cacheSize:()=>cache.size,sourceDigest:id=>packed[id]?.[0]});
+})();
+'''.replace('__NAME__',name).replace('__DATA__',json.dumps(result,separators=(',',':')))
+(root/('src/choir-gargoyle-art.js' if kind=='cat30' else 'src/abyss-eye-art.js')).write_text(js)
+print(f'PASS {kind}: 24 unique 112px original RGBA poses, three independent views + mirrored fourth')

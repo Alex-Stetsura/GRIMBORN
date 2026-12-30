@@ -203,7 +203,7 @@ function advancePlayerDirectShot(b,dt,grid,physical=true){
  targets.sort((a,b)=>a.t-b.t);
  for(const {e,t} of targets){
   if(e.dead||ghostPhased(e))continue;
-  b.x=x+dx*t;b.y=y+dy*t;if(b.kind==="spiderSpit")ArsenalFX.impact(b.kind,b);hit(e,b.damage,b.kind,b);
+  b.x=x+dx*t;b.y=y+dy*t;if(typeof LateSpecies!=="undefined"&&LateSpecies.reflectShot(e,b)){b.hitTargets.push(e);b.pierce=0;b.life=0;return;}if(b.kind==="spiderSpit")ArsenalFX.impact(b.kind,b);hit(e,b.damage,b.kind,b);
   particle(b.x,b.y,b.kind==="arrow"?"#e7bd52":b.kind==="spear"?"#d8d1c0":b.kind==="bat"?"#a43d63":b.kind==="fire"?"#ff8b41":b.kind==="ice"?"#8ceaff":b.kind==="dragon"?"#85858a":(b.kind==="poison"||b.kind==="spiderSpit")?"#82b84e":"#96caff");
   if(!e.rootHeart){weaponDefinitions.get(b.kind)?.onHit?.(b,e);if(b.kind==="hex")hexSplash(b,e);if(b.kind==="fire")fireSplash(b,e);if(b.kind==="ice"||b.kind==="poison")icePoisonImpact(b,e);}b.hitTargets.push(e);b.pierce--;
   if(b.pierce<=0){b.life=0;return;}
