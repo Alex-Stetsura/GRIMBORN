@@ -157,7 +157,7 @@ function bossSpecialShape(e,alpha,impact=false){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
-  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!forestSiege?.locked);
+  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!forestSiege?.locked||!!resonance?.far&&resonance.locked);
   if(kind==="guardianFortressGates"){
    // Overhead fire: numbered beats would clutter a phone. Nested rings and
    // short downward streaks show the fixed landing points and arrival order.
@@ -1396,6 +1396,16 @@ if(hero===3)glow(W/2,H/2-25,27,"#b64c72",0);
 
 c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);
+// The actual safe point is drawn after bodies so the floor cue remains
+// readable when the hero and the surrounding crowd overlap the gap.
+for(const e of enemies){
+ const q=e.cathedralResonance;
+ if(e.dead||e.warn<=0||!q?.far||!q.locked||!q.safe)continue;
+ const x=X(q.safe.x),y=Y(q.safe.y);
+ c.save();c.globalAlpha=.94;c.lineWidth=2;c.strokeStyle="#d8fff0";c.fillStyle="#183a35";
+ c.beginPath();c.ellipse(x,y,10,7,0,0,Math.PI*2);c.fill();c.stroke();
+ c.beginPath();c.moveTo(x-4,y);c.lineTo(x-1,y+3);c.lineTo(x+5,y-3);c.stroke();c.restore();
+}
 FinalArenaVisuals.overlay(finalArena);
 
 if(window.gameSettings?.lighting!==false){

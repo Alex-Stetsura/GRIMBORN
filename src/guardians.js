@@ -69,8 +69,74 @@ function cathedralWavePlan(ox,oy,phase,serial,duration,target,ar){
  for(let i=0;i<3;i++){const j=reverse?2-i:i;zones.push({shape:"sector",x:ox,y:oy,r:radii[j+1],w:radii[j+1]-radii[j],a:direction+Math.PI,arc:Math.PI-gap,t:i*beat,d:i===2?duration-i*beat:beat});}
  return {zones,ox,oy,direction,gap,inner:radii[0],outer:radii[3],reverse};
 }
+// The distant finale uses the same three ordered widths and damage budget,
+// but tunes the resonant floor to the current player before the final lock.
+// The service-chime planner remains the original fixed-radius function.
+const CathedralFarResonance=(()=>{
+ const eligible=(e,serial)=>map===5&&e.finalGuardian&&e.guardianId==="cathedral"&&e.phase>=2&&(serial%2===1||dist(e,p)>=365)&&GuardianArena.active();
+ const outerThreat=e=>eligible(e,e.guardianAttackSerial)&&dist(e,p)>=185;
+ const lockAt=.74,gap=.58;
+ function safeWalk(target,point,zones,ar,seconds){
+  // Conservative actual walking budget; a current burst never makes a plan legal.
+  const slow=time<(target.nightSlowUntil||0)?.76:1;
+  const budget=Math.max(0,target.speed||0)*slow*CursedVows.movement()*Math.max(0,seconds-.07)-3;
+  const dx=point.x-target.x,dy=point.y-target.y,len=Math.hypot(dx,dy);
+  if(len>budget||Math.hypot(point.x-ar.x,point.y-ar.y)>ar.radius-13||LocationGeometry.blocked(5,point.x,point.y,12)||LocationGeometry.firstBlock(5,target.x,target.y,dx,dy,12))return false;
+  for(const a of [null,0,Math.PI/2,Math.PI,-Math.PI/2]){
+   const x=point.x+(a===null?0:Math.cos(a)*7),y=point.y+(a===null?0:Math.sin(a)*7);
+   if(zones.some(q=>insideBossZone(q,x,y)))return false;
+  }
+  // Existing mobs are real hazards, not phantom terrain. Do not select a
+  // marked destination already occupied by an enemy or another warning.
+  for(const other of enemies){
+   if(other.dead||other===guardianRun.enemy)continue;
+   if(Math.hypot(point.x-other.x,point.y-other.y)<(other.big?29:19))return false;
+   if((other.warn>0||other.specialActive>0)&&(other.specialZones||[]).some(q=>insideBossZone(q,point.x,point.y)))return false;
+  }
+  return true;
+ }
+ function plan(e,target,serial,duration,ar=GuardianArena.snapshot(),previous=null){
+  if(!eligible(e,serial)||!ar.active||ar.map!==5)return null;
+  const radius=dist(e,target);if(radius<185)return null;
+  const angle=Math.atan2(target.y-e.y,target.x-e.x),reverse=e.phase===3&&Math.floor(serial/2)%2===1;
+  const inner=radius-90,outer=radius+90,beat=duration/3;
+  const mx0=previous?target.x-previous.targetX:0,my0=previous?target.y-previous.targetY:0;
+  const movement=Math.hypot(mx0,my0)>.01?{x:mx0,y:my0}:{x:target.dx||0,y:target.dy||0};
+  const tangent=-Math.sin(angle)*movement.x+Math.cos(angle)*movement.y;
+  const side=Math.abs(tangent)>.02?(tangent>0?-1:1):(serial%4===1?1:-1);
+  // Keep the hero on the dangerous side of a nearby gap, never in the gap at lock.
+  // Search both lateral exits; prefer the one opposite continued orbital motion.
+  for(const wallSide of [side,-side])for(const offset of [7,11,15,20]){
+   const direction=angle+wallSide*(gap+offset/radius),zones=[];
+   for(let i=0;i<3;i++){const j=reverse?2-i:i;zones.push({shape:"sector",x:e.x,y:e.y,r:inner+(j+1)*60,w:60,a:direction+Math.PI,arc:Math.PI-gap,t:i*beat,d:i===2?duration-i*beat:beat});}
+   if(!zones.some(q=>insideBossZone(q,target.x,target.y)))continue;
+   for(const dr of [0,-5,5,-12,12]){
+    const a=angle+wallSide*(offset+10)/radius,r=radius+dr,safe={x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r};
+    if(safeWalk(target,safe,zones,ar,lockAt))return {zones,ox:e.x,oy:e.y,direction,gap,inner,outer,reverse,far:true,locked:false,lockAt,serial,safe,targetX:target.x,targetY:target.y};
+   }
+  }
+  return null;
+ }
+ function update(e,nextWarn){
+  const q=e.cathedralResonance;if(!q?.far||q.locked)return true;
+  const moved=q.targetX!==p.x||q.targetY!==p.y;
+  const next=moved?plan(e,p,q.serial,e.specialDuration,GuardianArena.snapshot(),q):q;
+  // Never preserve obsolete material when the safe exit has become blocked.
+  if(!next){e.cathedralResonance=null;e.specialZones=[];e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.75;return false;}
+  e.cathedralResonance=next;e.specialZones=next.zones;
+  if(nextWarn<=next.lockAt){
+   if(!safeWalk(p,next.safe,next.zones,GuardianArena.snapshot(),nextWarn)){
+    e.cathedralResonance=null;e.specialZones=[];e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.75;return false;
+   }
+   next.locked=true;e.specialName=next.reverse?"ОБРАТНОЕ ЭХО · ПРОСВЕТ":"ЗВОН СВОДА · ПРОСВЕТ";
+  }
+  return true;
+ }
+ return Object.freeze({eligible,outerThreat,plan,update});
+})();
 function cathedralResonance(e,serial,duration){
- if(map!==5||!e.finalGuardian||e.guardianId!=="cathedral"||serial%2!==1||!GuardianArena.active())return null;
+ if(map!==5||!e.finalGuardian||e.guardianId!=="cathedral"||serial%2!==1&&!CathedralFarResonance.eligible(e,serial)||!GuardianArena.active())return null;
+ if(CathedralFarResonance.eligible(e,serial)&&dist(e,p)>=185)return CathedralFarResonance.plan(e,p,serial,duration);
  return cathedralWavePlan(e.x,e.y,e.phase,serial,duration,p,GuardianArena.snapshot());
 }
 // One ritual replaces an ordinary cast; two visible tombs release ordinary
@@ -477,7 +543,8 @@ function beginGuardianWarning(e){
 
  if(e.guardianId==="cathedral"&&e.finalGuardian){
   const resonance=cathedralResonance(e,serial,e.specialDuration);e.cathedralResonance=resonance;
-  if(resonance){e.specialKind="guardianCathedralResonance";e.specialName=resonance.reverse?"ОБРАТНОЕ ЭХО":"ЗВОН СВОДА";e.specialZones=resonance.zones;}
+  if(resonance){e.specialKind="guardianCathedralResonance";e.specialName=resonance.far?"РЕЗОНАНС · НАВЕДЕНИЕ":resonance.reverse?"ОБРАТНОЕ ЭХО":"ЗВОН СВОДА";e.specialZones=resonance.zones;}
+  else if(CathedralFarResonance.eligible(e,serial)&&dist(e,p)>=185){e.specialZones=[];e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.75;if(dist(e,p)>=365)e.guardianAttackSerial=serial;return;}
  }
  if(map===4&&typeof FortressSiege!=="undefined"&&FortressSiege.physicalKind(q.kind)){
   const gates=FortressSiege.fireGates(e,p,serial,e.specialDuration);
@@ -492,10 +559,10 @@ function updateFinalGuardian(e,dt,n){
  CaveFinalPressure.sample(e,dt);
  maybeDetachGuardianArm(e);
  const phase=e.hp/e.max<.34?3:e.hp/e.max<.67?2:1;
- if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.caveFall=null;e.forestSiege=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
- if(e.warn>0){if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
+ if(phase!==e.phase&&!(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.active(e))){e.phase=phase;e.caveFall=null;e.forestSiege=null;if(e.cathedralResonance?.far)e.cathedralResonance=null;if(e.royalTombs)e.royalTombs=null;if(e.abyssJudgment)e.abyssJudgment=null;e.warn=0;e.specialActive=0;e.attackAnim=0;e.attack=.9;GameEvents.emit("boss:phase",e);toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,22);}
+ if(e.warn>0){if(e.caveFall&&!CaveFinalPressure.update(e,Math.max(0,e.warn-dt)))return;if(e.forestSiege&&!ForestGuardianPressure.update(e,Math.max(0,e.warn-dt)))return;if(!CathedralFarResonance.update(e,Math.max(0,e.warn-dt)))return;if(e.abyssJudgment)updateAbyssJudgment(e,Math.max(0,e.warn-dt));e.warn-=dt;if(e.warn<=0){finishRecurringSpecial(e);e.attack=4.2-(phase-1)*.36;}return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);if(e.specialActive===0){if(e.royalTombs)releaseRoyalRetainers(e);GuardianFieldNotes.complete(e);}return;}
- e.attack-=dt;if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)))beginGuardianWarning(e);
+ e.attack-=dt;if(e.attack<=0&&(n<365||ForestGuardianPressure.outerThreat(e)||CaveFinalPressure.distant(e)||CathedralFarResonance.outerThreat(e)))beginGuardianWarning(e);
 }
 BossTypes.register("finalGuardian",updateFinalGuardian);
 function updateGuardianClock(){if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active())return;if(GuardianRules.due(time,guardianRun.spawned)&&!morbiusFight)spawnFinalGuardian();}
