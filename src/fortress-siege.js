@@ -43,6 +43,87 @@ const FortressSiege=(()=>{
   if(!Array.from({length:16},(_,i)=>a+i*Math.PI/8).some(safe))return null;
   return zones;
  }
+ // The Marshal cuts across the moving hero's route with transverse furnace
+ // seams. Retarget while charging, then lock an escape ordinary walking can reach.
+ const shuttersEligible=(e,target,serial)=>map===4&&e.finalGuardian&&e.guardianId==="fortress"&&e.phase>=2&&serial%2===0&&dist(e,target)>=185&&GuardianArena.snapshot().active;
+ const shutterLock=phase=>phase===3?.82:.76;
+ function shutterPlan(e,s,remaining){
+  const ar=GuardianArena.snapshot(),x=p.x,y=p.y,phase=e.phase,lock=shutterLock(phase);
+  const speed=p.speed*caveSlowFactor()*nightSlowFactor()*CursedVows.movement();
+  if(!ar.active||speed<=0)return null;
+  const heading=s.heading,ux=Math.cos(heading),uy=Math.sin(heading),vx=-uy,vy=ux;
+  // Measure route, including tangential travel around the arena. Project
+  // along its curvature only when the measured direction is tangential.
+  const rx=x-ar.x,ry=y-ar.y,rad=Math.hypot(rx,ry),radial=rad?(rx*ux+ry*uy)/rad:1;
+  const tangent=rad?(rx*uy-ry*ux)/rad:0,turn=rad>95&&Math.abs(radial)<.45?Math.sign(tangent):0;
+  const beats=phase===3?[0,.40,.80]:[0,.48],leadSpeed=Math.max(1,Math.min(190,s.motion||speed));
+  function point(lead){
+   if(turn){const a=Math.atan2(ry,rx)+turn*lead/rad,rr=rad+radial*lead;
+    return {x:ar.x+Math.cos(a)*rr,y:ar.y+Math.sin(a)*rr,a:heading+turn*lead/rad};}
+   return {x:x+ux*lead,y:y+uy*lead,a:heading};
+  }
+  const maxLead=(i,t)=>i?Math.min(200,Math.max(43,leadSpeed*(Math.min(remaining,lock)+beats[1]))+(i-1)*Math.max(43,leadSpeed*(t-beats[1]))):0;
+  const budget=Math.max(0,speed*(Math.min(remaining,lock)-.09)-4);
+  const rows=beats.map((t,i)=>({...point(maxLead(i,t)),t}));
+  if(rows.some((q,i)=>i&&dist(q,rows[i-1])<38))return null;
+  const width=phase===3?10:9,gapHalf=17;
+  const clearance=(q,px,py)=>{const a=q.a,dx=px-q.x,dy=py-q.y,l=dx*Math.cos(a)+dy*Math.sin(a),w=-dx*Math.sin(a)+dy*Math.cos(a);return l< -8||l>q.len+8||Math.abs(w)>q.w+8;};
+  function legal(x1,y1,zones){
+   if(Math.hypot(x1-ar.x,y1-ar.y)>ar.radius-13||dist({x:x1,y:y1},e)<44||LocationGeometry.blocked(4,x1,y1,12)||LocationGeometry.firstBlock(4,x,y,x1-x,y1-y,12)||zones.some(q=>!clearance(q,x1,y1)))return false;
+   // Avoid occupied paths and already telegraphed boss zones.
+   for(const o of enemies){
+    if(o===e||o.dead||ghostPhased(o))continue;
+    if(o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(q=>insideBossZone(q,x1,y1)))return false;
+    const dx=x1-x,dy=y1-y,l2=dx*dx+dy*dy,f=l2?((o.x-x)*dx+(o.y-y)*dy)/l2:0;
+    if(f>0&&f<1.12&&Math.hypot(o.x-x-dx*Math.min(1,f),o.y-y-dy*Math.min(1,f))<(o.big?24:15))return false;
+   }
+   return true;
+  }
+  for(const sign of [s.side,-s.side]){
+   const zones=[],gaps=[];
+   for(let i=0;i<rows.length;i++){
+    const row=rows[i],a=row.a+Math.PI/2,co=Math.cos(a),si=Math.sin(a),gap=sign*(32+i*4),cx=row.x+co*gap,cy=row.y+si*gap;
+    gaps.push({x:cx,y:cy});
+    for(const dir of [-1,1]){
+     const sx=cx+dir*co*gapHalf,sy=cy+dir*si*gapHalf,dx=co*dir,dy=si*dir,r=ar.radius-width-1;
+     const bx=sx-ar.x,by=sy-ar.y,dot=bx*dx+by*dy,c2=bx*bx+by*by-r*r;
+     if(c2>0||LocationGeometry.blocked(4,sx,sy,width+1))continue;
+     let len=Math.min(108,Math.max(0,-dot+Math.sqrt(Math.max(0,dot*dot-c2))));
+     const hit=LocationGeometry.firstBlock(4,sx,sy,dx*len,dy*len,width+1);
+     if(hit)len=Math.max(0,len*hit.t-.08);
+     if(len<5)continue;
+     zones.push({shape:"strip",x:sx,y:sy,a:a+(dir<0?Math.PI:0),len,w:width,t:row.t,d:i===rows.length-1?e.specialDuration-row.t:Math.min(.32,e.specialDuration-row.t),shutterBeat:i});
+    }
+   }
+   if(!zones.some(q=>q.shutterBeat===0&&insideBossZone(q,x,y))||rows.some((q,i)=>!zones.some(z=>z.shutterBeat===i)))continue;
+   // Prefer the bright pass at the split, but allow a lateral escape where
+   // masonry or a crowd closes that path. Never advertise an unreachable pass.
+   const candidates=[gaps[0]];
+   for(const d of [Math.min(budget,48),Math.min(budget,30),Math.min(budget,70)])for(let i=0;i<16;i++){
+    const a=heading+i*Math.PI/8;candidates.push({x:x+Math.cos(a)*d,y:y+Math.sin(a)*d});
+   }
+   const safe=candidates.find(q=>Math.hypot(q.x-x,q.y-y)<=budget&&legal(q.x,q.y,zones));
+   if(safe)return {zones,safe,side:sign};
+  }
+  return null;
+ }
+ function beginShutters(e,serial){
+  if(!shuttersEligible(e,p,serial))return false;
+  const s={x:p.x,y:p.y,heading:Math.atan2(p.y-e.y,p.x-e.x),side:serial%4===0?1:-1,motion:0,locked:false};
+  const trial=shutterPlan(e,s,shutterLock(e.phase));
+  if(!trial)return false;
+  Object.assign(s,trial);e.fortressShutters=s;e.specialKind="guardianFortressShutters";e.specialName="ПЕЧНЫЕ ЗАТВОРЫ · НАВЕДЕНИЕ";e.specialZones=s.zones;return true;
+ }
+ function trackShutters(e,dt,remaining){
+  const s=e.fortressShutters;if(!s||s.locked)return true;
+  const dx=p.x-s.x,dy=p.y-s.y,m=Math.hypot(dx,dy);s.x=p.x;s.y=p.y;
+  if(m>.12){s.heading=Math.atan2(dy,dx);s.motion=m/Math.max(.001,dt);}
+  const trial=shutterPlan(e,s,remaining);
+  if(!trial){e.fortressShutters=null;e.warn=0;e.specialActive=0;e.specialZones=[];e.attack=.9;return false;}
+  Object.assign(s,trial);e.specialZones=s.zones;
+  if(remaining<=shutterLock(e.phase)){s.locked=true;e.specialName="ПЕЧНЫЕ ЗАТВОРЫ · ПРОХОД";}
+  return true;
+ }
  function layout(origin){
   const cellX=Math.floor(origin.x/800),cellY=Math.floor(origin.y/800),list=[];
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
@@ -97,5 +178,5 @@ const FortressSiege=(()=>{
    c.beginPath();c.ellipse(x,y,21,9,0,-Math.PI/2,-Math.PI/2+Math.min(1,s.capture/1.2)*Math.PI*2);c.stroke();c.restore();
   }
  }
- return Object.freeze({clip,physicalKind,fireGates,layout,hold,update,status,markers,draw});
+ return Object.freeze({clip,physicalKind,fireGates,shuttersEligible,beginShutters,trackShutters,layout,hold,update,status,markers,draw});
 })();

@@ -91,7 +91,40 @@ function beginRecurringWarning(e){
 // universal speed increase or arena. A single pressure action is allowed at a
 // time; its committed warning and physical attack never retarget.
 const RecurringPressure=Object.freeze({marshalWarn:.76,marshalDuration:.9,marshalMax:440,marshalRange:1600,archerWarn:.95,archerSpeed:560,archerMax:620,archerRange:440,mageWarn:1.04,mageRange:520,mageMax:650,spiritWarn:1.04,spiritRange:430,spiritMax:550,retreatTime:.52,lock:.50});
-function recurringPressureKind(e){return e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
+// A finite native reinforcement, not a second damaging boss zone.
+const BoneMuster=Object.freeze({warn:1.04,rise:.70,lifetime:12,cap:3,maxRange:550});
+function boneMusterOpen(){return map===0&&!window.CampaignCoop?.active&&!morbiusFight&&!portalMode&&!GuardianArena.active()&&!Expedition.active();}
+function boneMusterReserved(except=null){return enemies.reduce((n,o)=>n+(o!==except&&!o.dead&&o.specialKind==="boneMuster"&&(o.warn>0||o.specialActive>0)?(o.specialZones||[]).filter(q=>!q.fired).length:0),0);}
+GameEvents.on("guardian:arena",()=>{for(const g of enemies)if(g.boneGuard&&!g.dead)retireBoneGuard(g);});
+GameEvents.on("enemy:death",caster=>{if(caster.big)for(const g of enemies)if(g.boneGuard&&!g.dead&&g.boneCaster===caster)retireBoneGuard(g);});
+function boneMusterLive(){return enemies.filter(o=>!o.dead&&o.boneGuard).length;}
+function boneMusterPlan(e,v,remaining){
+ if(!boneMusterOpen()||!v||v.n<140||v.n>390||boneMusterLive()+boneMusterReserved(e)+2>BoneMuster.cap)return null;
+ const cap=Math.min(130,Math.floor(balanceProfile().capStart+time/balanceProfile().capRamp));
+ if(enemies.filter(o=>!o.dead).length+boneMusterReserved(e)+2>cap)return null;
+ const m=Math.hypot(v.x,v.y),ux=v.x/m,uy=v.y/m,angle=Math.atan2(uy,ux),ox=e.x,oy=e.y;
+ if(!pressureAllowed(e,angle))return null;
+ const side=(e.wave%2?1:-1),lead=remaining+BoneMuster.rise+.25,z=[];
+ for(const [offset,lateral,t] of [[0,0,0],[.28,side*46,.22]]){
+  const n=Math.min(190,m*(lead+offset)),x=p.x+ux*n-uy*lateral,y=p.y+uy*n+ux*lateral;
+  if(Math.hypot(x-ox,y-oy)>BoneMuster.maxRange||LocationGeometry.blocked(map,x,y,15)||LocationGeometry.firstBlock(map,p.x,p.y,x-p.x,y-p.y,12)||LocationGeometry.projectileBlock(map,ox,oy,x-ox,y-oy,1))return null;
+  z.push({shape:"disc",x,y,r:15,t,d:BoneMuster.rise});
+ }
+ // Both sockets are on one side at most; retain a clear opposing escape lane.
+ if(LocationGeometry.firstBlock(map,p.x,p.y,uy*side*70,-ux*side*70,12))return null;
+ return {muster:true,charge:false,sigils:false,spirit:false,tx:z[0].x,ty:z[0].y,angle,travel:0,z,duration:.92,profile:recurringProfile(e),ox,oy};
+}
+function advanceBoneMuster(e,dt){
+ if(e.dead||!boneMusterOpen()){e.specialActive=e.warn=0;return;}
+ const to=Math.min(e.specialDuration,e.specialElapsed+dt);
+ for(const q of e.specialZones)if(!q.fired&&q.t<=to){
+  q.fired=true;
+  const cap=Math.min(130,Math.floor(balanceProfile().capStart+time/balanceProfile().capRamp));
+  if(boneMusterLive()<BoneMuster.cap&&enemies.filter(o=>!o.dead).length<cap&&!LocationGeometry.blocked(map,q.x,q.y,15))spawnBoneGuard(e,q.x,q.y);
+ }
+ e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
+}
+function recurringPressureKind(e){return e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
 function recurringRetreat(e){
  // Use current controls, not stale last facing or invisible player state.
  let x=(typeof mx==="number"?mx:0)+(typeof keys!=="undefined"&&(keys.KeyD||keys.ArrowRight)?1:0)-(typeof keys!=="undefined"&&(keys.KeyA||keys.ArrowLeft)?1:0),
@@ -135,8 +168,9 @@ function recurringPressurePlan(e,v,remaining){
  // These are open-world pursuit actions. The final arena already confines
  // both actors; its circular projection must never bend a locked dash lane.
  if(typeof GuardianArena!=="undefined"&&GuardianArena.active()&&GuardianArena.boundBoss(e))return false;
- if(!v||!(e.type===1||e.type===3||e.type===5||e.type===6)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
+ if(!v||!(e.type===0||e.type===1||e.type===3||e.type===5||e.type===6)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
  const profile=recurringProfile(e),scale=1+Math.min(.15,(e.wave-1)*.025),r=RecurringPressure,charge=e.type===3,sigils=e.type===6;
+ if(e.type===0)return boneMusterPlan(e,v,remaining??BoneMuster.warn);
  if(e.type===1)return recurringSpiritPlan(e,v,remaining??r.spiritWarn,true);
  if(v.n<(charge?145:155)||v.n>(charge?r.marshalRange:sigils?r.mageRange:r.archerRange))return false;
  const ox=e.x,oy=e.y,warning=remaining??(charge?r.marshalWarn:sigils?r.mageWarn:r.archerWarn),z=[];
@@ -195,10 +229,10 @@ function commitRecurringPressurePlan(e,plan){
  e.specialZones=plan.z;e.specialDuration=plan.duration;
 }
 function beginRecurringPressure(e,v){
- const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,sigils,spirit,profile}=plan,r=RecurringPressure;
- e.specialType=e.phase;e.specialKind=charge?"pursuitCharge":sigils?"interceptSigils":spirit?"interceptSpirits":"interceptVolley";e.specialName=charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":sigils?"ПЕЧАТИ НА ПЕРЕХВАТ":spirit?"ПЕРЕКРЁСТ ДУШ · ПЕРЕХВАТ":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
- commitRecurringPressurePlan(e,plan);e.specialDamage=profile.damage*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));e.specialElapsed=0;e.specialActive=0;e.specialHit=false;
- e.warnMax=charge?r.marshalWarn:sigils?r.mageWarn:spirit?r.spiritWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
+ const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,sigils,spirit,muster,profile}=plan,r=RecurringPressure;
+ e.specialType=e.phase;e.specialKind=muster?"boneMuster":charge?"pursuitCharge":sigils?"interceptSigils":spirit?"interceptSpirits":"interceptVolley";e.specialName=muster?"ПОДЪЁМ КОСТЯНОЙ СТРАЖИ":charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":sigils?"ПЕЧАТИ НА ПЕРЕХВАТ":spirit?"ПЕРЕКРЁСТ ДУШ · ПЕРЕХВАТ":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
+ commitRecurringPressurePlan(e,plan);e.specialDamage=(muster?0:profile.damage)*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));e.specialElapsed=0;e.specialActive=0;e.specialHit=false;
+ e.warnMax=muster?BoneMuster.warn:charge?r.marshalWarn:sigils?r.mageWarn:spirit?r.spiritWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
 }
 function updateRecurringPressureAim(e,dt){
  if(!recurringPressureKind(e)||e.warn<=RecurringPressure.lock)return;
@@ -236,6 +270,7 @@ function finishRecurringSpecial(e){
  advanceRecurringSpecial(e,0);
 }
 function advanceRecurringSpecial(e,dt){
+ if(e.specialKind==="boneMuster"){advanceBoneMuster(e,dt);return;}
  if(e.specialKind==="pursuitCharge"){advanceRecurringPursuit(e,dt);return;}
  const from=e.specialElapsed,to=Math.min(e.specialDuration,from+dt);
  if(typeof SwampPatriarch!=="undefined"&&e.specialKind==="guardianSwampDive")SwampPatriarch.step(e,to);
@@ -258,10 +293,11 @@ function updateMartyrBoss(e,dt,n){
   GameEvents.emit("boss:phase",e);
   toast(e.bossTitle+" · ФАЗА "+phase);particle(e.x,e.y,e.specialColor,24);
  }
+ if(e.specialKind==="boneMuster"&&(e.warn>0||e.specialActive>0)&&!boneMusterOpen()){e.warn=0;e.specialActive=0;e.attack=Math.max(e.attack,.8);e.pressureRetreat=0;}
  if(e.warn>0){updateRecurringPressureAim(e,dt);e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  e.attack-=dt;
- if(map===0&&(e.type===1||e.type===3||e.type===5||e.type===6)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
+ if(map===0&&(e.type===0||e.type===1||e.type===3||e.type===5||e.type===6)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
   const retreat=recurringRetreat(e);e.pressureRetreat=retreat?Math.min(RecurringPressure.retreatTime,(e.pressureRetreat||0)+dt):0;
   if(e.attack<=0&&e.pressureRetreat>=RecurringPressure.retreatTime&&beginRecurringPressure(e,retreat))return;
  }

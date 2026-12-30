@@ -53,10 +53,74 @@ function drawRecurringPressureHint(e){
  const dx=x-W/2,dy=y-H/2,ang=Math.atan2(dy,dx),f=Math.min((W/2-24)/Math.max(1,Math.abs(dx)),(H/2-65)/Math.max(1,Math.abs(dy)));
  const px=W/2+dx*f,py=H/2+dy*f;
  c.save();c.translate(px,py);c.rotate(ang);c.fillStyle="#211820";c.beginPath();c.moveTo(15,0);c.lineTo(-8,-9);c.lineTo(-8,9);c.closePath();c.fill();c.strokeStyle=e.specialColor;c.lineWidth=2;c.stroke();c.restore();
- c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
+ c.save();c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f3e8d8";c.fillText(e.specialKind==="boneMuster"?"СТРАЖА":e.specialKind==="pursuitCharge"?"ТАРАН":e.specialKind==="interceptSigils"?"ПЕЧАТИ":e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits"?"ДУШИ":"ЗАЛП",clamp(px,30,W-30),py+19);c.restore();
 }
 function bossSpecialShape(e,alpha,impact=false){
  const zones=e.specialZones||[],col=dangerColor(e),kind=e.specialKind;
+ if(kind==="guardianCaveFall"&&e.caveFall){
+  const q=e.caveFall,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const z of zones){
+   const active=impact&&elapsed>=z.t&&elapsed<=z.t+z.d;
+   if(impact&&!active&&elapsed>z.t+z.d)continue;
+   c.beginPath();const co=Math.cos(z.a||0),si=Math.sin(z.a||0),nx=-si*(z.w||0),ny=co*(z.w||0);
+   if(z.shape==="disc")c.arc(z.x,z.y,z.r,0,Math.PI*2);
+   else{const tx=z.x+co*z.len,ty=z.y+si*z.len;c.moveTo(z.x+nx,z.y+ny);c.lineTo(tx+nx,ty+ny);c.lineTo(tx-nx,ty-ny);c.lineTo(z.x-nx,z.y-ny);c.closePath();}
+   const f=active?clamp((elapsed-z.t)/z.d,0,1):0;
+   bossZoneSurface("#b6c4a4",alpha,progress,impact,active,1-f*.4,q.locked);
+   // Faceted stalactites move down towards the fixed landing marks.
+   const count=z.shape==="disc"?3:Math.max(1,Math.ceil(z.len/24));
+   for(let i=0;i<count;i++){
+    const u=z.shape==="disc"?0:(i+.5)*z.len/count,x=z.x+co*u+(z.shape==="disc"?(i-1)*11:0),y=z.y+si*u;
+    const h=active?Math.max(4,48*(1-f)):24+10*(1-progress);
+    c.globalAlpha=active?.92:.65;
+    c.strokeStyle="#b7c8b7";c.lineWidth=1.5;
+    c.beginPath();c.moveTo(x,y-h-10);c.lineTo(x,y-h+5);c.stroke();
+    c.fillStyle="#778477";c.beginPath();c.moveTo(x-7,y-h-1);c.lineTo(x+2,y-h-5);c.lineTo(x+7,y-h-1);c.lineTo(x+1,y-h+12);c.closePath();c.fill();
+    c.fillStyle="#d6ddd1";c.beginPath();c.moveTo(x-7,y-h-1);c.lineTo(x+2,y-h-5);c.lineTo(x+1,y-h+12);c.closePath();c.fill();
+   }
+  }
+  if(!impact&&q.locked&&q.safe){
+   const at=q.safe;c.globalAlpha=.95;c.lineWidth=2;c.strokeStyle="#e0f2c8";
+   c.beginPath();c.arc(at.x,at.y,8,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(at.x-4,at.y);c.lineTo(at.x-1,at.y+4);c.lineTo(at.x+6,at.y-6);c.stroke();
+  }
+  c.restore();return;
+ }
+ if(kind==="guardianVillageRift"&&e.villageRift){
+  const r=e.villageRift,elapsed=e.specialElapsed||0,progress=1-clamp(e.warn/(e.warnMax||1),0,1);
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.lineJoin="round";
+  for(const q of zones){
+   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
+   if(impact&&!active&&elapsed>q.t+q.d)continue;
+   c.save();c.translate(q.x,q.y);c.rotate(q.a);
+   c.beginPath();c.rect(0,-q.w,q.len,q.w*2);
+   bossZoneSurface("#d16b68",alpha,progress,impact,active,.93,r.locked);
+   c.clip();c.lineWidth=active?5:3;c.globalAlpha=active?.98:.75;c.strokeStyle="#29151a";c.beginPath();c.moveTo(0,0);
+   const count=Math.max(2,Math.ceil(q.len/17));
+   for(let j=1;j<=count;j++)c.lineTo(q.len*j/count,j===count?0:Math.sin(j*2.7+q.riftBeat)*q.w*.53);
+   c.stroke();c.lineWidth=active?2:1;c.strokeStyle=active?"#ffc3a0":"#d98979";c.stroke();c.restore();
+  }
+  if(!impact&&r.locked&&r.safe){const a=r.safe;c.strokeStyle="#e1dfb2";c.lineWidth=2;c.globalAlpha=.84;c.beginPath();c.arc(a.x,a.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(a.x-4,a.y);c.lineTo(a.x,a.y+4);c.lineTo(a.x+6,a.y-5);c.stroke();}
+  c.restore();return;
+ }
+ if(kind==="guardianFortressShutters"&&e.fortressShutters){
+  const s=e.fortressShutters,elapsed=e.specialElapsed||0;
+  c.save();c.translate(X(0),Y(0));c.scale(1,.72);
+  for(const q of zones){
+   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;if(impact&&elapsed>q.t+q.d)continue;
+   c.save();c.translate(q.x,q.y);c.rotate(q.a);
+   c.globalAlpha=active?.85:s.locked?.45:.24;c.fillStyle=active?"#ffc16b":"#b95d32";c.fillRect(0,-q.w,q.len,q.w*2);
+   c.globalAlpha=.9;c.strokeStyle=active?"#fff1c8":"#e7a361";c.lineWidth=active?2:1.2;
+   c.setLineDash(active?[]:s.locked?[8,3]:[3,5]);c.strokeRect(0,-q.w,q.len,q.w*2);c.setLineDash([]);
+   c.beginPath();for(let x=6;x<q.len-3;x+=13){c.moveTo(x,-q.w+3);c.lineTo(x+3,0);c.lineTo(x,q.w-3);}c.stroke();c.restore();
+  }
+  if(!impact&&s.locked&&s.safe){const q=s.safe;c.globalAlpha=.9;c.strokeStyle="#f4d197";c.lineWidth=1.5;c.beginPath();c.arc(q.x,q.y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(q.x-4,q.y);c.lineTo(q.x-1,q.y+4);c.lineTo(q.x+5,q.y-4);c.stroke();}
+  c.restore();return;
+ }
+ if(kind==="boneMuster"){
+  for(const q of zones){if(impact&&q.fired)continue;const x=X(q.x),y=Y(q.y);c.save();c.globalAlpha=.7+.2*alpha;c.strokeStyle="#f1dcb0";c.fillStyle="#a690603b";c.lineWidth=2;c.setLineDash(e.warn>RecurringPressure.lock?[3,5]:[]);c.beginPath();c.ellipse(x,y,q.r,q.r*.72,0,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);c.font="bold 9px monospace";c.textAlign="center";c.fillStyle="#f1dcb0";c.fillText("СТРАЖА",x,y-15);c.restore();}
+  return;
+ }
  if(kind==="guardianNecropolisRitual"&&e.royalTombs){
   const f=impact?clamp(e.specialElapsed/e.specialDuration,0,1):0,open=impact?f:0;
   for(const tomb of e.royalTombs){
@@ -105,8 +169,9 @@ function bossSpecialShape(e,alpha,impact=false){
   }
  }
  const forestSiege=kind==="guardianForestSiege"?e.forestSiege:null;
- if(forestSiege&&!impact&&forestSiege.locked){
-  const q=forestSiege,at=q.safe;
+ const swampPressure=kind==="guardianSwampPressure"?e.swampPressure:null;
+ if((forestSiege?.locked||swampPressure?.locked)&&!impact){
+  const q=forestSiege||swampPressure,at=q.safe;
   if(at&&Math.hypot(at.x-p.x,at.y-p.y)>8){
    // A real reachable clear point in the final geometry, not an added HUD.
    c.save();c.strokeStyle="#d8e6ab";c.fillStyle="#d8e6ab";c.globalAlpha=.78;c.lineWidth=1.7;
@@ -128,7 +193,7 @@ function bossSpecialShape(e,alpha,impact=false){
   const active=impact&&elapsed>=q.t&&elapsed<=q.t+q.d;
   if(impact&&!active&&elapsed>q.t+q.d)continue;
   const f=active?clamp((elapsed-q.t)/q.d,0,1):0,fade=active?1-f*.5:1;
-  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!forestSiege?.locked);
+  shape(q);bossZoneSurface(col,alpha,progress,impact,active,fade,!!(forestSiege?.locked||swampPressure?.locked||resonance?.far&&resonance.locked));
   if(kind==="guardianFortressGates"){
    // Overhead fire: numbered beats would clutter a phone. Nested rings and
    // short downward streaks show the fixed landing points and arrival order.
@@ -1286,6 +1351,8 @@ if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
 // Preserve the genuine spectral ghost states, but do not erase solid enemy
 // models and their contact shadows on every accepted damage event.
 c.globalAlpha=ghostPhased(e)?.13:e.type===1?(e.hit>0?.35:.58):1;
+if(e.boneGuard&&time<e.boneRiseUntil){const f=clamp(1-(e.boneRiseUntil-time)/BoneMuster.rise,0,1);c.save();c.lineWidth=2;c.strokeStyle="#f1dcb0";c.globalAlpha=1-f*.6;c.beginPath();c.ellipse(x,y,15+f*6,11+f*4,0,0,Math.PI*2);c.stroke();c.restore();c.globalAlpha=.45+.55*f;}
+
 
 if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
 else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
@@ -1367,6 +1434,16 @@ if(hero===3)glow(W/2,H/2-25,27,"#b64c72",0);
 
 c.globalAlpha=1;
 window.ClassTraits?.draw(p,c,W/2,H/2,time);
+// The actual safe point is drawn after bodies so the floor cue remains
+// readable when the hero and the surrounding crowd overlap the gap.
+for(const e of enemies){
+ const q=e.cathedralResonance;
+ if(e.dead||e.warn<=0||!q?.far||!q.locked||!q.safe)continue;
+ const x=X(q.safe.x),y=Y(q.safe.y);
+ c.save();c.globalAlpha=.94;c.lineWidth=2;c.strokeStyle="#d8fff0";c.fillStyle="#183a35";
+ c.beginPath();c.ellipse(x,y,10,7,0,0,Math.PI*2);c.fill();c.stroke();
+ c.beginPath();c.moveTo(x-4,y);c.lineTo(x-1,y+3);c.lineTo(x+5,y-3);c.stroke();c.restore();
+}
 FinalArenaVisuals.overlay(finalArena);
 
 if(window.gameSettings?.lighting!==false){

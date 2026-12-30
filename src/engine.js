@@ -30,7 +30,7 @@ if(state!=="play")return;
 atlasTravel();
 spawnCD-=dt;
 const bp=balanceProfile();
-if(!morbiusFight&&spawnCD<=0&&enemies.length<Math.min(130,Math.floor(bp.capStart+time/bp.capRamp))){
+if(!morbiusFight&&spawnCD<=0&&enemies.length+boneMusterReserved()<Math.min(130,Math.floor(bp.capStart+time/bp.capRamp))){
 spawn();
 spawnCD=Math.max((time>=1800||GuardianEcho.active()&&guardianRun.spawned)?.65:bp.spawnMin,bp.spawnStart-time*bp.spawnRamp);
 }

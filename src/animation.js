@@ -486,6 +486,7 @@ function recordEnemyDeath(enemy){
 }
 GameEvents.on("enemy:death",recordEnemyDeath);
 GameEvents.on("guardian:retainerDeath",recordEnemyDeath);
+GameEvents.on("boneGuard:death",recordEnemyDeath);
 function updateMovement(){
  const mx=p.x-lastPlayerX,my=p.y-lastPlayerY;
  moving=state==="play"&&Math.abs(mx)+Math.abs(my)>.015;

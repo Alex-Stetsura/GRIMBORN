@@ -60,13 +60,13 @@ const enemyHpBefore=Math.max(0,e.hp);
 const reaction=terrain?null:ElementReactions.accepted(e,damage,kind,effect);
 if(reaction)damage+=reaction.bonus;
 e.hp-=damage;
-if(kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
-GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
+if(!e.boneGuard&&kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
+if(!e.boneGuard)GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
 if(e.finalGuardian)maybeDetachGuardianArm(e);
 e.hit=.1;
 GameEvents.emit("weapon:impact",{kind:effect?.castKind||kind,baseKind:kind,x:e.x,y:e.y,evolution:!!effect?.evolution,critical:crit});
 
-let healed=terrain?0:Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBefore,Math.max(0,damage)))*p.leech);
+let healed=terrain||e.boneGuard?0:Math.min(p.classLeechHitLimit??3,(level===0?damage:Math.min(enemyHpBefore,Math.max(0,damage)))*p.leech);
 {
  healed=Math.min(healed,p.leechBudget||0);
  p.leechBudget=Math.max(0,(p.leechBudget||0)-healed);
@@ -85,6 +85,7 @@ vx:0,vy:-24,life:.45
 }
 
 if(e.hp<=0){
+if(e.boneGuard){retireBoneGuard(e);return;}
 e.dead=true;e.killOwnerId=effect?.ownerId||"solo";e.killedByUltimate=!!effect?.ultimate;
 if(e.killOwnerId==="solo"&&!e.storyConsequence&&!e.royalRetainer)window.ClassTraits?.kill(p,e,time);
 if(e.royalRetainer){GameEvents.emit("guardian:retainerDeath",e);return;}
