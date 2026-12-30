@@ -1,0 +1,9 @@
+/* Native telemetry-only audit: no source mutations or changed decisions. */
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const file=path.join(__dirname,'late-recurring-focus-route.cjs');let s=fs.readFileSync(file,'utf8');
+const needle="  vm.runInContext(src?fs.readFileSync(path.join(gameDir,src[1].split('?')[0]),'utf8'):match[2],ctx,{filename:src?src[1]:'inline.js'});";
+if(!s.includes(needle))throw Error('Route fixture changed');s=s.replace(needle,`  let code=src?fs.readFileSync(path.join(gameDir,src[1].split('?')[0]),'utf8'):match[2];
+  if(src?.[1].startsWith('src/engine.js?')){const a='gems=gems.filter(g=>!g.used&&(g.lateHolder||g.lateReturnUntil>time||dist(p,g)<900));',b='if(trim>=0)gems.splice(trim,1);',c='g.used=true;';if(!code.includes(a)||!code.includes(b)||!code.includes(c))throw Error('gem retention source changed');code=code.replace(a,'for(const g of gems)if(!g.used&&!g.lateHolder&&!(g.lateReturnUntil>time)&&dist(p,g)>=900){globalThis.gemAudit.distanceCount++;globalThis.gemAudit.distanceXP+=g.value;}'+a).replace(b,'if(trim>=0){globalThis.gemAudit.capCount++;globalThis.gemAudit.capXP+=gems[trim].value;gems.splice(trim,1);}').replace(c,'globalThis.gemAudit.collectedCount++;globalThis.gemAudit.collectedXP+=g.value;'+c);}
+  vm.runInContext(code,ctx,{filename:src?src[1]:'inline.js'});`);
+s=s.replace('ctx.window=ctx;','ctx.gemAudit={distanceCount:0,distanceXP:0,capCount:0,capXP:0,collectedCount:0,collectedXP:0};ctx.window=ctx;');
+s=s.replace('return {telemetry,stagedBudget','return {gemAudit:{...globalThis.gemAudit,remainingCount:gems.length,remainingXP:gems.reduce((sum,g)=>sum+(!g.used?g.value:0),0)},telemetry,stagedBudget');if(!s.includes('remainingCount:gems.length'))throw Error('Fixture telemetry return changed');const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(s,file);

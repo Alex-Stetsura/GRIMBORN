@@ -28,7 +28,7 @@ function fixture(dir,lazy){
 }
 (async()=>{
  const a=fixture(root,true),r=a.run;
- A(!r('RecurringMarksmanGargoyleHD.ready(26)'));A(!r('RecurringMarksmanGargoyleHD.ready(30)'));A.equal(a.queue.length,0);
+ A(!r('RecurringMarksmanGargoyleHD.ready(26)'));A(!r('RecurringMarksmanGargoyleHD.ready(30)'));A(!r('RecurringMarksmanGargoyleHD.ready(34)'));A.equal(a.queue.length,0);
  r('main();save.campaign.unlocked.fill(true);selectCampaignMap(4)');A.equal(r('map'),0);A.equal(r('start()'),false);
  A(a.queue.every(s=>kind(s)==='pair'?['drowned-legionary','marksman-gargoyle'].includes(s.getAttribute('data-recurring-pair')):getId(s)===4));
  // Download exactly the first native HD phase, fail next, no partial HD sprite use/start.
@@ -37,6 +37,9 @@ function fixture(dir,lazy){
  q=a.queue.find(s=>s.src.includes('recurring-hd-boss-26-p2'));A(q);await a.step(q,false);await a.drain(4,'guardian');A(!r('CampaignMapLoad.ready(4)'));A.equal(r('start()'),false);
  r('selectCampaignMap(4)');await flush();A(a.queue.some(s=>s.src.includes('recurring-hd-boss-26-p2')));A(!a.queue.some(s=>s.src.includes('recurring-hd-boss-26-p1')));await a.drain(4);A.equal(r('map'),4);A(r('CampaignMapLoad.ready(4)&&RecurringMarksmanGargoyleHD.ready(26)'));A.equal(r('BossArtV2.sprite("26",3,3,5,0).width'),192);A(!r('RecurringMarksmanGargoyleHD.ready(30)'));
  r('main();selectCampaignMap(5)');A(a.queue.every(s=>kind(s)==='pair'?['marksman-gargoyle','monk-guard'].includes(s.getAttribute('data-recurring-pair')):getId(s)===5));await a.drain(5);A.equal(r('map'),5);A(r('CampaignMapLoad.ready(5)&&RecurringMarksmanGargoyleHD.ready(30)'));A.equal(r('BossArtV2.sprite("30",3,3,5,0).width'),192);
- const hd=a.executed.filter(q=>q.src.includes('recurring-hd-boss-'));A.equal(hd.length,6);A.equal(new Set(hd.map(q=>q.src)).size,6);A.equal(a.queue.length,0);A(r('RecurringMarksmanGargoyleHD.cacheSize()<=48'));
- console.log('PASS native HD selected-only region 4/5 delivery, six independently registered packs, initial no HD requests, partial failure blocks run, retries missing phase only, no duplicate execution, both native192 complete');
+ r('main();selectCampaignMap(6)');A(a.queue.every(s=>kind(s)==='pair'?['monk-guard','chariot-knight'].includes(s.getAttribute('data-recurring-pair')):getId(s)===6));
+ let attempts=0;while(!a.queue.some(s=>s.src.includes('recurring-hd-boss-34-p1'))&&attempts++<40){let q=a.queue.find(s=>kind(s)==='mob');A(q);await a.step(q);}
+ let ch=a.queue.find(s=>s.src.includes('recurring-hd-boss-34-p1'));A(ch);await a.step(ch);A(r('RecurringMarksmanGargoyleHD.phaseReady(34,1)'));A(!r('RecurringMarksmanGargoyleHD.ready(34)'));A.equal(r('start()'),false);await a.drain(6);A.equal(r('map'),6);A(r('CampaignMapLoad.ready(6)&&RecurringMarksmanGargoyleHD.ready(34)'));A.equal(r('BossArtV2.sprite("34",2,1,0,2).width'),192);
+ const hd=a.executed.filter(q=>q.src.includes('recurring-hd-boss-'));A.equal(hd.length,9);A.equal(new Set(hd.map(q=>q.src)).size,9);A.equal(a.queue.length,0);A(r('RecurringMarksmanGargoyleHD.cacheSize()<=48'));
+ console.log('PASS native HD selected-only regions 4/5/6 delivery, nine independently registered packs, initial no HD requests, partial failure blocks run, retries missing phase only, no duplicate execution, all three native192 complete');
 })().catch(e=>{console.error(e);process.exit(1)});

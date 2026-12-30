@@ -12,14 +12,14 @@ const id=s=>[...tags].find(([,url])=>url===s.src)?.[0],flush=()=>new Promise(set
 async function complete(id0,ok=true){const i=queue.findIndex(s=>id(s)===id0);A(i>=0,'expected queued '+id0);const s=queue.splice(i,1)[0];if(ok){r(fs.readFileSync(path.join(root,s.src.split('?')[0]),'utf8'));s.onload();}else s.onerror();await flush();await flush();}
 function queued(){return queue.map(id).sort((a,b)=>a-b);}
 async function run(){
- A(r('HeroMotion.readyHero(0)'));A(r('BossArtV2.readyRegion(0)'));A(!r('BossArtV2.readyRegion(1)'));for(let i=1;i<10;i++)A(!r(`HeroMotion.readyHero(${i})`));A.equal(queue.length,0);
+ A(r('HeroMotion.readyHero(0)'));A(r('StoryHeroNeutral.sprite(0,0).width===320'));for(let i=1;i<10;i++){A(!r(`HeroMotion.neutralFrames(${i})`));A(!r(`StoryHeroNeutral.sprite(${i},1)`));}A(r('BossArtV2.readyRegion(0)'));A(!r('BossArtV2.readyRegion(1)'));for(let i=1;i<10;i++)A(!r(`HeroMotion.readyHero(${i})`));A.equal(queue.length,0);
  r('enterOpening();heroSelect();save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true}');const originalSave=r('JSON.stringify(save)');
  // Actual eager exact thumbnails without fetching any missing full pack.
  const thumbs=JSON.parse(r(`JSON.stringify(Array.from({length:10},(_,i)=>({id:i,src:HeroMotion.thumbnail(i).toDataURL('image/png'),width:HeroMotion.thumbnail(i).width,markup:MenuIcons.hero(i)})))`));A(thumbs.every(q=>q.width===160&&q.markup.includes(q.src)));A.equal(queue.length,0);A.equal(new Set(thumbs.map(q=>q.src)).size,10);
  // Default exact body can start immediately, no network queue.
  r('main();start();');A.equal(r('state'),'play');A.equal(queue.length,0);r('main();heroSelect();selectHero(1)');A.deepEqual(queued(),[1]);A.equal(r('hero'),0);A.match(a.get('panel').innerHTML,/Загрузка модели: Некромант/);await complete(1);A.equal(r('hero'),1);A(r('HeroMotion.readyHero(1)'));A.equal(r('state'),'heroes');
  // Slow previous request cannot unexpectedly overwrite later choice.
- r('selectHero(2);selectHero(0)');A.equal(r('hero'),0);A.deepEqual(queued(),[2]);await complete(2);A.equal(r('hero'),0);A(r('HeroMotion.readyHero(2)'));
+ r('selectHero(2);selectHero(0)');A.equal(r('hero'),0);A.deepEqual(queued(),[2]);await complete(2);A.equal(r('hero'),0);A(r('HeroMotion.readyHero(2)'));A(r('StoryHeroNeutral.sprite(2,1).width===320'));
  r('selectHero(9)');A.deepEqual(queued(),[9]);await complete(9,false);A.equal(r('hero'),0);A.match(a.get('panel').innerHTML,/Не удалось загрузить модель: Глашатай/);r('selectHero(9)');A.deepEqual(queued(),[9]);await complete(9);A.equal(r('hero'),9);
  // Locked-profile selection still observes original unlock rules.
  r('save.morbiusHero=false;heroSelect();selectHero(3)');A.equal(queue.length,0);A.equal(r('hero'),9);r('save.morbiusHero=true;selectHero(3)');A.deepEqual(queued(),[3,90]);await complete(3);A.equal(r('hero'),9);A(!r('HeroMotion.readyHero(3)'));await complete(90);A.equal(r('hero'),3);A(r('HeroMotion.readyHero(3)'));A.equal(r('HeroMotion.dashBat(0).width'),160);
@@ -44,6 +44,7 @@ async function run(){
  r('main();hero=5;state="over"');A.equal(r('retryStoryRun()'),false);A.equal(r('state'),'heroes');A.deepEqual(queued(),[5]);await complete(5);A(r('HeroMotion.readyHero(5)'));A.equal(r('hero'),5);r('save.challengeUnlocked=false');
  // Every eager thumbnail stays byte-identical to full loaded pose.
  for(const q of thumbs)if(r(`HeroMotion.readyHero(${q.id})`))A.equal(r(`HeroMotion.thumbnail(${q.id}).toDataURL('image/png')`),q.src);
+ for(let i=0;i<10;i++){A(r(`HeroMotion.readyHero(${i})`));for(const d of [0,1])A(r(`StoryHeroNeutral.sprite(${i},${d}).width===320`));}
  A.equal(r('JSON.stringify(save)'),originalSave);A(r('HeroMotion.cacheSize()<=84'));
  // A failed core download is not permission to expose the old body.
  r('main();delete window.HeroMotion;main()');A.doesNotMatch(r('MenuIcons.hero(0)'),/<img/);A.equal(r('start()'),false);A.equal(r('state'),'heroes');A.match(a.get('panel').innerHTML,/Не удалось загрузить модель/);A.match(a.get('panel').innerHTML,/location.reload\(\)/);
