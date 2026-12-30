@@ -280,9 +280,11 @@ const LocationVisuals=(()=>{
   const kind=o.kind,q=window.gameSettings?.graphics||"high",k=o.variant||0;
   if(kind==="stream"||kind==="dripPool"||kind==="bogPool"){
    const {line}=painter(c),n=q==="low"?2:4;
-   c.save();c.globalAlpha=.5;
-   for(let j=0;j<n;j++){const b=y+4+((anim*6+j*(h-8)/n+k*7)%(Math.max(3,h-8))),xx=x+w*(.23+rnSafe(j)*.25);
-    line([[xx,b],[Math.min(x+w-4,xx+w*.25),b+.7]],kind==="stream"?"#78908c":"#789078",.72);}
+   const natural=kind==="bogPool"&&q==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.ready(3);
+   c.save();c.globalAlpha=natural?.25:.5;
+   for(let j=0;j<n;j++){const b=y+4+((anim*6+j*(h-8)/n+k*7)%(Math.max(3,h-8))),xx=x+w*(.23+rnSafe(j)*.25),end=Math.min(x+w-4,xx+w*.25);
+    if(natural){c.beginPath();c.moveTo(xx,b);c.quadraticCurveTo((xx+end)*.5,b-1.6,end,b+.7);c.strokeStyle="#91a193";c.lineWidth=.72;c.stroke();}
+    else line([[xx,b],[end,b+.7]],kind==="stream"?"#78908c":"#789078",.72);}
    c.restore();
   }else if(kind==="minersLantern"||kind==="villageCandle"||kind==="cathedralCandle"){
    const n=kind==="cathedralCandle"?3:1;
@@ -351,6 +353,7 @@ const LocationVisuals=(()=>{
   // enlarging a low-density architectural wall sprite on high quality.
   if(window.gameSettings?.graphics==="high"&&o.map===6&&o.solid&&o.kind==="cryptWall"){drawStatic(o);return;}
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
+  if(window.gameSettings?.graphics==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h)){live(o,x,y,w,h);return;}
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
  function world(){
