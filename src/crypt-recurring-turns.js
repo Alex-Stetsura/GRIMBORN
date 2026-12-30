@@ -157,7 +157,10 @@ const CryptRecurringTurns=(()=>{
  let lidArt=null,wheelArt=null,lensArt=null;
  function lid(){if(lidArt)return lidArt;const src=typeof ArenaStageArt!=="undefined"?ArenaStageArt.sprite(6):null;if(!src)return null;
   const cv=document.createElement("canvas");cv.width=158;cv.height=51;const g=cv.getContext("2d");g.beginPath();for(const [i,[x,y]] of [[91,62],[120,52],[208,38],[226,43],[240,67],[236,72],[143,85],[130,80],[118,71],[95,70]].entries())i?g.lineTo(x-86,y-36):g.moveTo(x-86,y-36);g.closePath();g.clip();g.drawImage(src,-86,-36);lidArt=cv;return cv;}
- function wheel(){if(wheelArt)return wheelArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("34",2,1,0,2):null;if(!src)return null;const cv=document.createElement("canvas");cv.width=cv.height=28;const g=cv.getContext("2d");g.beginPath();g.ellipse(14,14,13.3,13.3,0,0,Math.PI*2);g.clip();g.drawImage(src,-20,-78);wheelArt=cv;return cv;}
+ // The remodeled native192 war vehicle uses wider, lower wheels than the old gold cart.
+ // Exact authored wheel body pixels are detached; retain the old source mapping for fallback.
+ const wheelSpec=(src,dir)=>src.width===192?[[37,146,12,29],[72,152,25,26],[50,146,13,28],[134,152,25,26]][dir&3]:[dir===0?26.5:dir===2?32:34,91.5,dir===2?12.8:15.5,15.8];
+ function wheel(){if(wheelArt)return wheelArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("34",2,1,0,2):null;if(!src)return null;const [x,y,rx,ry]=wheelSpec(src,1),n=Math.ceil(Math.max(rx,ry)*2+2);const cv=document.createElement("canvas");cv.width=cv.height=n;const g=cv.getContext("2d");g.beginPath();g.ellipse(n/2,n/2,rx,ry,0,0,Math.PI*2);g.clip();g.drawImage(src,n/2-x,n/2-y);wheelArt=cv;return cv;}
  function iris(){if(lensArt)return lensArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("38",2,0,0,0):null;if(!src)return null;const cv=document.createElement("canvas");cv.width=38;cv.height=28;const g=cv.getContext("2d");g.beginPath();g.ellipse(19,14,18.3,13.3,0,0,Math.PI*2);g.clip();g.drawImage(src,-37,-43);lensArt=cv;return cv;}
  // Reuse a cached native-source variant only while a physical piece is gone.
  // Keep original body alpha except the actual missing wheel; no ghost body.
@@ -166,7 +169,7 @@ const CryptRecurringTurns=(()=>{
   if(!src||!form)return src;let cache=forms.get(src);if(!cache){cache=new Map();forms.set(src,cache);}const key=form+":"+dir;if(cache.has(key))return cache.get(key);
   const cv=document.createElement("canvas");cv.width=src.width;cv.height=src.height;const g=cv.getContext("2d");g.drawImage(src,0,0);const s=src.width/112;
   g.save();g.scale(s,s);g.beginPath();
-  if(form==="wheel"){g.globalCompositeOperation="destination-out";const x=dir===0?26.5:dir===2?32:34;g.ellipse(x,91.5,dir===2?12.8:15.5,15.8,0,0,Math.PI*2);g.fill();}
+  if(form==="wheel"){g.globalCompositeOperation="destination-out";const [x,y,rx,ry]=wheelSpec(src,dir);g.ellipse(x/s,y/s,rx/s,ry/s,0,0,Math.PI*2);g.fill();}
   g.restore();
   if(form==="iris"&&dir!==2){
    // Dim only the source iris pixels in that true facing, rather than a
