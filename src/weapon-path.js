@@ -81,7 +81,40 @@ const RunWeaponPath=(()=>{
  }
  function optionPartner(o,id=active()){const q=partner(id);return !!q&&(q.id?o[4]?.id===q.id:o[0]===q.name);}
  function matchesOption(o){const id=active();return !!id&&((o[4]?.id===id&&["weapon","evolution"].includes(o[4]?.category))||optionPartner(o,id));}
- return Object.freeze({enabled,legal,choose,selected,active,pending,canChoose,canPlan,available,legacyRecipe,requirement,partner,text,note,card,planControl,optionPartner,matchesOption});
+ // Expose an already-owned recipe's missing companion in the level-up
+ // choice itself, rather than expecting the player to remember the Arsenal.
+ // Preview only: these formulas match the existing four stat options and
+ // ordinary passive increments. Never call/apply an option to preview it.
+ const legacyNext=Object.freeze({
+  fire:n=>n+.25,bolt:n=>n+25,blades:n=>n+.07,multi:n=>n*1.15
+ });
+ function linkedRecipes(o,player=p,h=hero){
+  const category=o?.[4]?.category||"stat";
+  if(!enabled(player)||!["passive","stat"].includes(category))return [];
+  const result=[];
+  for(const [id,d] of Object.entries(allRunSynergies)){
+   if(!legal(id,player,h))continue;
+   const q=requirement(id,player),legacy=LegacyWeaponSynergies[id];
+   if(!q||q.partnerReady)continue;
+   if(legacy?(category!=="stat"||o[0]!==legacyPartners[id]):(category!=="passive"||o[4].id!==d.passive))continue;
+   const old=Number(player[legacy?.stat||d.passive])||0,next=legacy?legacyNext[id](old):old+1;
+   if(!Number.isFinite(next)||next<=old)continue;
+   const value=legacy?.stat==="armor"?fmt(next*100)+"%":legacy?.stat==="critPower"?fmt(next)+"×":fmt(next);
+   const after=next>=d.rank;
+   result.push({id,name:evolutionPresentationName(id,h),amount:q.amount,target:q.target,value,need:q.need,after,ready:after&&q.weaponReady});
+  }
+  // Stable deterministic order: completed prerequisite first, then the
+  // highest weapon rank. The card adds no choice or reward of its own.
+  return result.sort((a,b)=>Number(b.ready)-Number(a.ready)||(b.amount/b.target)-(a.amount/a.target));
+ }
+ function linkHint(o){
+  const rows=linkedRecipes(o);if(!rows.length)return "";
+  const ready=rows.filter(q=>q.ready),pending=rows.filter(q=>!q.ready);
+  const done=ready.length?"Рецепт готов после выбора: "+ready.map(q=>q.name).join(", "):"";
+  const next=pending.length?"К синергии: "+pending.map(q=>q.name+" (ор. "+q.amount+"/"+q.target+")").join(", ")+" · условие "+pending[0].value+"/"+pending[0].need:"";
+  return [done,next].filter(Boolean).join(" · ");
+ }
+ return Object.freeze({enabled,legal,choose,selected,active,pending,canChoose,canPlan,available,legacyRecipe,requirement,partner,text,note,card,planControl,optionPartner,matchesOption,linkedRecipes,linkHint});
 })();
 function selectWeaponPath(id){if(RunWeaponPath.choose(id)){pauseTab("build");return true;}return false;}
 function selectPlannedWeaponPath(){const id=$("weaponPathPlanned")?.value;if(!id||!RunWeaponPath.canPlan(id))return false;return selectWeaponPath(id);}
