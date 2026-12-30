@@ -635,6 +635,7 @@ const MobArtV2=(()=>{
   if(type===36&&typeof TombPriestArt!=='undefined'){const native=TombPriestArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   if(type===37&&typeof ObsidianKnightArt!=='undefined'){const native=ObsidianKnightArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   if(type===40&&typeof AbyssHeraldArt!=='undefined'){const native=AbyssHeraldArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
+  if(type===39&&typeof CrownShadowArt!=='undefined'){const native=CrownShadowArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   const cv=document.createElement('canvas'),villageNew=typeof VillageSpecialArt!=='undefined'&&VillageSpecialArt.has(type);cv.width=cv.height=villageNew?VillageSpecialArt.N:N;const g=cv.getContext('2d');
   if(villageNew){VillageSpecialArt.draw(g,type,dir,frame,action);cache.set(key,cv);while(cache.size>MAX)cache.delete(cache.keys().next().value);return cv;}
   if(type===40&&rasterAby40(g,dir,frame,action)){cache.set(key,cv);while(cache.size>MAX)cache.delete(cache.keys().next().value);return cv;}

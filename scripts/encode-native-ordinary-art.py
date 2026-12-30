@@ -44,6 +44,15 @@ motion=components(src1,5,3);actions=components(src2,3,3)
 # corrected rear strip alternates boots, preserving weapon handedness.
 if kind=='aby37':
  motion[10:15]=components(Image.open(root/'art/source-raster/aby37-native112-rear-motion-original.png').convert('RGBA'),5,1)
+# Independently authored alternate boot in each heading repairs repeated
+# one-leg poses in the initial Crown Shadow sheet. Preserve master sources,
+# normalize only bounding scale. No mirrored/synthetic front or rear step.
+if kind=='aby39':
+ for n,orientation in [(3,'front'),(13,'rear')]:
+  opposite=components(Image.open(root/f'art/source-raster/aby39-native112-{orientation}-opposite-original.png').convert('RGBA'),1,1)[0][0]
+  oldH=motion[n][0].height
+  opposite=opposite.resize((round(opposite.width*oldH/opposite.height),oldH),Image.Resampling.LANCZOS)
+  motion[n]=(opposite,(0,0,opposite.width,opposite.height))
 # The first true rear cast incorrectly switched the priest's rod hand. Use
 # the separately authored corrected rear-view pose, normalized only to the
 # same visible body scale as the sheet. No synthetic mirror or pose mixing.
