@@ -77,6 +77,80 @@ function moveVillageGhoul(e,dt,n,vx,vy){
  }
  localMove(e,dt,n,vx,vy);
 }
+// Open-world Colossus pressure: a spit deposits three staggered persistent
+// pools in the retreating hero's path. Use the existing acid lifecycle and
+// non-stacking hit cooldown, not an instant overlapping boss damage circle.
+const AcidColossus=(()=>{
+ const R=Object.freeze({warn:1.16,lock:.50,retreat:.52,maxRange:535,radius:24,life:2.7,cool:4.2,maxPools:3});
+ const eligible=e=>map===1&&e?.type===9&&e.big&&e.bossKind==="mapRecurring"&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!morbiusFight&&!portalMode&&!Expedition.active()&&!GuardianArena.active()&&!window.CampaignCoop?.active;
+ const available=e=>eligible(e)&&!AcidTrails.some(q=>q.colossus)&&!enemies.some(o=>o!==e&&!o.dead&&o.specialKind==="acidColossusTrack"&&(o.warn>0||o.specialActive>0));
+ function sample(e,dt){
+  if(!eligible(e)){e.acidRetreat=0;return;}
+  const v=recurringRetreat(e);
+  e.acidRetreat=v?Math.min(R.retreat,(e.acidRetreat||0)+dt):0;
+ }
+ function plan(e,v,remaining){
+  if(!available(e)||!v||v.n<140||v.n>410)return null;
+  const speed=Math.hypot(v.x,v.y)*caveSlowFactor(),a=Math.atan2(v.y,v.x),ux=Math.cos(a),uy=Math.sin(a);
+  if(!pressureAllowed(e,a))return null;
+  const side=e.wave%2?1:-1,z=[];
+  for(const [k,beat,lateral] of [[0,0,0],[1,.24,side*16],[2,.48,side*25]]){
+   const lead=Math.min(170,speed*(remaining+beat+.09))+k*11,x=p.x+ux*lead-uy*lateral,y=p.y+uy*lead+ux*lateral;
+   // Ground cover blocks both spittle and the footprint of a landed pool.
+   if(Math.hypot(x-e.x,y-e.y)>R.maxRange||LocationGeometry.blocked(map,x,y,R.radius)||LocationGeometry.firstBlock(map,e.x,e.y,x-e.x,y-e.y,2))return null;
+   z.push({shape:"disc",x,y,r:R.radius,t:beat,d:.22,acidBeat:k});
+  }
+  // One side must provide a real short walking escape at the final lock,
+  // clear of cover, acid already on the ground, and visible competing marks.
+  let safe=null;
+  for(const sign of [-side,side]){
+   const d=Math.min(54,p.speed*caveSlowFactor()*Math.max(R.lock,remaining)),x=p.x-uy*d*sign,y=p.y+ux*d*sign;
+   if(d<26||LocationGeometry.blocked(map,x,y,12)||LocationGeometry.firstBlock(map,p.x,p.y,x-p.x,y-p.y,12))continue;
+   if(z.some(q=>insideBossZone({...q,r:q.r+3},x,y))||AcidTrails.some(q=>Math.hypot(x-q.x,y-q.y)<q.radius+5)||enemies.some(o=>o!==e&&!o.dead&&o.big&&(o.warn>0||o.specialActive>0)&&(o.specialZones||[]).some(q=>insideBossZone(q,x,y))))continue;
+   safe={x,y};break;
+  }
+  if(!safe)return null;
+  return {z,safe,a};
+ }
+ function commit(e,q){e.acidTrack.safe=q.safe;e.specialZones=q.z;e.specialAngle=q.a;e.tx=q.z[0].x;e.ty=q.z[0].y;}
+ function begin(e){
+  if((e.acidRetreat||0)<R.retreat)return false;
+  const q=plan(e,recurringRetreat(e),R.warn);if(!q)return false;
+  e.acidTrack={locked:false};commit(e,q);
+  e.specialKind="acidColossusTrack";e.specialName="КИСЛОТНЫЙ СЛЕД";e.specialType=e.phase;
+  e.specialOX=e.x;e.specialOY=e.y;e.specialDamage=e.guardianProfile.damage*(1+(e.phase-1)*.12);e.specialColor=e.guardianProfile.color;
+  e.specialDuration=.70;e.specialElapsed=0;e.specialHit=false;e.specialActive=0;e.warnMax=e.warn=R.warn;e.attackAnim=0;e.acidRetreat=0;
+  e.guardianAttackSerial++;GameEvents.emit("boss:warn",e);return true;
+ }
+ function cancel(e){e.acidTrack=null;e.warn=e.specialActive=e.attackAnim=0;e.specialZones=[];e.attack=.9;}
+ function aim(e,remaining){
+  if(!eligible(e)){cancel(e);return false;}
+  if(e.acidTrack.locked)return true;
+  const q=plan(e,recurringRetreat(e),Math.max(R.lock,remaining));
+  // If the player turned out of the predicted route, hold the last legal
+  // marked pools rather than following into a wall or onto the new position.
+  if(q)commit(e,q);
+  if(remaining<=R.lock)e.acidTrack.locked=true;
+  return true;
+ }
+ function advance(e,dt){
+  if(!eligible(e)){cancel(e);return;}
+  const to=Math.min(e.specialDuration,e.specialElapsed+dt);
+  for(const q of e.specialZones)if(!q.fired&&q.t<=to){
+   q.fired=true;
+   if(AcidTrails.filter(a=>a.colossus).length>=R.maxPools||LocationGeometry.blocked(map,q.x,q.y,q.r))continue;
+   while(AcidTrails.length>=36){const i=AcidTrails.findIndex(a=>!a.colossus);if(i<0)break;AcidTrails.splice(i,1);}
+   AcidTrails.push({x:q.x,y:q.y,radius:q.r,life:R.life,maxLife:R.life,damage:7*diff[level][2],colossus:e});
+   particle(q.x,q.y,e.specialColor,4);
+  }
+  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
+  if(e.specialActive===0)e.acidTrack=null;
+ }
+ function remove(caster){for(let i=AcidTrails.length-1;i>=0;i--)if(AcidTrails[i].colossus&&(!caster||AcidTrails[i].colossus===caster))AcidTrails.splice(i,1);}
+ GameEvents.on("guardian:arena",()=>{remove();for(const e of enemies)if(e.acidTrack)e.acidTrack=null;});
+ GameEvents.on("enemy:death",e=>{if(e.type===9&&e.big)remove(e);});
+ return Object.freeze({eligible,sample,begin,aim,advance,cancel,plan});
+})();
 function trackAcidTrail(e,dt){
  if(e.type!==9||e.dead||morbiusFight||map!==1||e.frozen>0)return;
  e.acidCD=Math.max(0,(e.acidCD||0)-dt);
@@ -84,7 +158,7 @@ function trackAcidTrail(e,dt){
  if(e.acidCD>0||before<16)return;
  const maturity=clamp(time/900,0,1);e.acidCD=e.big?.45:.85-.25*maturity;e.acidX=e.x;e.acidY=e.y;
  // Moved spots only; a stationary slime does not repeatedly stack hazards.
- const maxTrails=e.big?36:Math.floor(16+20*maturity);while(AcidTrails.length>=maxTrails)AcidTrails.shift();
+ const maxTrails=e.big?36:Math.floor(16+20*maturity);while(AcidTrails.length>=maxTrails){const i=AcidTrails.findIndex(q=>!q.colossus);if(i<0)return;AcidTrails.splice(i,1);}
  AcidTrails.push({x:e.x,y:e.y,radius:e.big?24:18,life:2.7,maxLife:2.7,damage:(e.big?7:3+1.5*maturity)*diff[level][2]});
 }
 function updateMapEnemyHazards(dt){
@@ -92,12 +166,12 @@ function updateMapEnemyHazards(dt){
  acidNextHit=Math.max(0,acidNextHit-dt);
  let write=0,damage=0,source=null;
  for(const q of AcidTrails){
-  q.life-=dt;if(q.life<=0)continue;AcidTrails[write++]=q;
+  q.life-=dt;if(q.life<=0||q.colossus&&!AcidColossus.eligible(q.colossus))continue;AcidTrails[write++]=q;
   if(dist(p,q)<q.radius&&q.damage>damage&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){damage=q.damage;source=q;}
  }
  AcidTrails.length=write;
  // Overlapping acid trails cannot multiply damage. Normal invulnerability still applies.
- if(damage&&acidNextHit<=0&&p.inv<=0){acidNextHit=.60;takeDamage(damage,{sourceType:9,sourceBig:false,x:source.x,y:source.y,kind:"acid"});}
+ if(damage&&acidNextHit<=0&&p.inv<=0){acidNextHit=.60;takeDamage(damage,{sourceType:9,sourceBig:!!source.colossus,sourceTitle:source.colossus?.bossTitle,sourceBoss:source.colossus,x:source.x,y:source.y,kind:"acid"});}
 }
 const MapRecurringProfiles=Object.freeze({
  8:{title:"КАМЕННЫЙ ТРОЛЛЬ",kind:"caveTroll",color:"#9cc18b",damage:30,names:["Каменный таран","Обрушение свода","Грохот глубин"]},
