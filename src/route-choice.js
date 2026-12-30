@@ -99,6 +99,65 @@ const ForestWatch=(()=>{
  return Object.freeze({layout,canRelease,prompt,interact,tick,extra,status,draw});
 })();
 
+// Necropolis route: the short funeral procession takes the genuine crypt
+// opening and carries a borrowed ember from the grave seal to the obelisk.
+// A longer route around masonry avoids the timed rite entirely. RouteChoices
+// still owns enemy spawns, authentic defeat, deadline and existing rewards.
+const NecropolisPassage=(()=>{
+ const REACH=24,LIFE=5.0,color="#e2bd81",d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ let cached;
+ function layout(){
+  if(cached===undefined){
+   const options=[],other=SideQuestRules.positions(6).quest;
+   const clear=path=>path.every((q,i)=>!LocationGeometry.blocked(6,q.x,q.y,22)&&(!i||!LocationGeometry.firstBlock(6,path[i-1].x,path[i-1].y,q.x-path[i-1].x,q.y-path[i-1].y,15)));
+   for(let cy=-2;cy<=2;cy++)for(let cx=-2;cx<=2;cx++){
+    const cell=LocationGeometry.cell(6,cx,cy),pass=cell.objects.find(o=>o.kind==="cryptPass"),seal=cell.objects.find(o=>o.kind==="graveSeal"),obelisk=cell.blocks.find(o=>o.kind==="burialObelisk"),tombs=cell.blocks.filter(o=>o.kind==="sarcophagus");
+    const walls=cell.blocks.filter(o=>o.kind==="cryptWall").sort((a,b)=>a.x-b.x);
+    if(!pass||!seal||!obelisk||tombs.length!==2||walls.length!==2)continue;
+    const x=pass.x+pass.w/2,y=pass.y,west=walls[0].x-34,fork={x,y:y-75};
+    const light={x:seal.x+seal.w/2,y:seal.y+seal.h/2},offering={x:obelisk.x+obelisk.w/2,y:obelisk.y-29};
+    const risk=[{x,y:y-25},{x,y:y+pass.h+27},light,offering];
+    const safe=[{x:x-52,y:fork.y},{x:west,y:fork.y},{x:west,y:offering.y},{x:x-91,y:offering.y},offering];
+    if(Math.hypot(fork.x,fork.y)<520||d(fork,other)<840||[...risk,...safe].some(a=>d(a,fork)>480)||!clear([fork,...risk])||!clear([fork,...safe])||d(light,offering)>220||d(light,offering)<100)continue;
+    if(!LocationGeometry.firstBlock(6,risk[1].x-150,risk[1].y-90,0,120,12))continue; // actual crypt masonry
+    const distance=Math.hypot(fork.x,fork.y);options.push({fork,risk,safe,pass,seal,obelisk,light,offering,distance});
+   }
+   cached=options.sort((a,b)=>a.distance-b.distance||a.fork.x-b.fork.x||a.fork.y-b.fork.y)[0]||null;
+  }
+  if(!cached)return null;const a=cached;
+  return {fork:{...a.fork},risk:a.risk.map(v=>({...v})),safe:a.safe.map(v=>({...v})),necropolisPass:{pass:a.pass,seal:a.seal,obelisk:a.obelisk,light:{...a.light},offering:{...a.offering},until:null,offered:false}};
+ }
+ function active(q=RouteChoices.current){return !!(map===6&&!window.CampaignCoop?.active&&state==="play"&&p.hp>0&&q?.necropolisPass&&q.phase==="active"&&q.selected==="risk"&&!q.necropolisPass.offered&&!sideQuestActive()&&!sideQuestBusy()&&time<=q.deadline&&d(p,q.fork)<=515);}
+ const lit=s=>s.until!==null&&time<s.until;
+ function near(q=RouteChoices.current){
+  if(!active(q)||q.index<2)return null;const s=q.necropolisPass,a=lit(s)?s.offering:s.light;
+  return d(p,a)<REACH&&!LocationGeometry.firstBlock(6,p.x,p.y,a.x-p.x,a.y-p.y,0)?a:null;
+ }
+ function prompt(){const a=near();return a?(lit(RouteChoices.current.necropolisPass)?"ПЕРЕНЕСТИ ОГОНЬ · E":"ЗАЖЕЧЬ ПОГРЕБАЛЬНЫЙ ОГОНЬ · E"):"";}
+ function interact(){
+  const q=RouteChoices.current,a=near(q);if(!a)return false;const s=q.necropolisPass;
+  if(lit(s)){s.offered=true;s.until=null;particle(a.x,a.y,color,14);toast("ОГОНЬ ДОСТАВЛЕН · ОДОЛЕЙ ЗАСАДУ");GameEvents.emit("necropolis:ember-offered",{map:6});}
+  else{s.until=time+LIFE;q.index=3;particle(a.x,a.y,color,7);toast("ПЛАМЯ ЖИВЁТ 5 С · ПЕРЕНЕСИ К ОБЕЛИСКУ");GameEvents.emit("necropolis:ember-lit",{map:6,until:s.until});}
+  $("sideQuestInteract").classList.add("hidden");return true;
+ }
+ function tick(q){const s=q.necropolisPass;if(q.selected==="risk"&&!s.offered&&s.until!==null&&time>=s.until){s.until=null;q.index=2;toast("ОГОНЬ ПОГАС · ЗАЖГИ СНОВА");GameEvents.emit("necropolis:ember-expired",{map:6});}}
+ function cancel(q){q.necropolisPass.until=null;q.necropolisPass.offered=false;}
+ function status(q){
+  if(q.phase==="choice")return "↔ СКЛЕП · ПЛАМЯ 5 С +"+Economy.format(Economy.amount(28))+" ◈\nОБХОД ВДОЛЬ СТЕНЫ +"+Economy.format(Economy.amount(6))+" ◈";
+  if(q.phase!=="active")return "";const s=q.necropolisPass,tail=" · "+Math.ceil(Math.max(0,q.deadline-time))+" с";
+  if(q.selected==="safe")return "↔ ПУТЬ ФАКЕЛЬЩИКОВ · "+q.index+"/"+q.safe.length+tail;
+  const part=s.offered?"ОГОНЬ ДОСТАВЛЕН":lit(s)?"НЕСИ ОГОНЬ · "+Math.max(0,s.until-time).toFixed(1)+" с":q.index<2?"ВОЙДИ В СКЛЕП":"ЗАЖГИ ОГОНЬ · E";
+  return "✧ "+part+" · СТРАЖИ "+q.targets.filter(e=>e.routeKilled).length+"/3"+tail;
+ }
+ function prop(a,flame){const x=X(a.x),y=Y(a.y);if(x<-60||x>W+60||y<-60||y>H+60)return;c.save();c.translate(x,y);
+  c.globalAlpha=.72;c.fillStyle="#19171c";c.beginPath();c.ellipse(0,3,14,5,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
+  c.fillStyle="#453b32";c.fillRect(-3,-16,6,18);c.fillStyle="#9e8866";c.fillRect(-2,-15,2,15);c.fillStyle="#6f5946";c.beginPath();c.moveTo(-9,-17);c.lineTo(9,-17);c.lineTo(4,-11);c.lineTo(-4,-11);c.closePath();c.fill();c.strokeStyle="#d1b78c";c.lineWidth=1;c.stroke();
+  if(flame){c.fillStyle="#ed934a";c.beginPath();c.moveTo(-5,-17);c.quadraticCurveTo(-8,-24,0,-33-Math.sin(anim*6)*2);c.quadraticCurveTo(8,-24,5,-17);c.fill();c.fillStyle="#ffdeb0";c.beginPath();c.moveTo(-2,-17);c.quadraticCurveTo(-3,-22,1,-26);c.quadraticCurveTo(4,-21,2,-17);c.fill();}c.restore();}
+ function draw(q){if(q.selected!=="risk"||!["active","done"].includes(q.phase))return;const s=q.necropolisPass;prop(s.light,!lit(s)&&!s.offered);prop(s.offering,s.offered);if(q.phase!=="active"||s.offered)return;const a=lit(s)?s.offering:s.light,x=X(a.x),y=Y(a.y);if(x>-40&&x<W+40&&y>-40&&y<H+40){c.save();c.strokeStyle=color;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,18,8,0,0,Math.PI*2);c.stroke();c.restore();}}
+ function drawCarry(q){if(q?.phase!=="active"||q.selected!=="risk"||!q.necropolisPass||!lit(q.necropolisPass))return;c.save();c.translate(X(p.x)+13,Y(p.y)-17);c.strokeStyle="#aa8860";c.lineWidth=2;c.beginPath();c.moveTo(-2,8);c.lineTo(1,-5);c.stroke();c.fillStyle="#ec994f";c.beginPath();c.moveTo(-3,-5);c.quadraticCurveTo(-5,-10,2,-17-Math.sin(anim*7)*2);c.quadraticCurveTo(6,-10,4,-5);c.fill();c.fillStyle="#ffe2a6";c.beginPath();c.moveTo(0,-5);c.quadraticCurveTo(-1,-9,2,-12);c.quadraticCurveTo(4,-8,2,-5);c.fill();c.restore();}
+ return Object.freeze({layout,prompt,interact,tick,cancel,status,draw,drawCarry,LIFE,lit});
+})();
+
 // TEST3 — optional physical expeditions; run-local, solo-authoritative reward.
 const RouteChoices=(()=>{
  const defs=Object.freeze([
@@ -117,6 +176,7 @@ const RouteChoices=(()=>{
   if(mapId===2&&!window.CampaignCoop?.active&&typeof VillageWitnesses!=="undefined"){const authored=VillageWitnesses.layout();if(authored)return authored;}
   if(mapId===3&&!window.CampaignCoop?.active&&typeof SwampCrossing!=="undefined"){const authored=SwampCrossing.layout();if(authored)return authored;}
   if(mapId===5&&!window.CampaignCoop?.active&&typeof CathedralChimes!=="undefined"){const authored=CathedralChimes.layout();if(authored)return authored;}
+  if(mapId===6&&!window.CampaignCoop?.active){const authored=NecropolisPassage.layout();if(authored)return authored;}
   if(mapId===7&&!window.CampaignCoop?.active&&typeof AbyssSeal!=="undefined"){const authored=AbyssSeal.layout();if(authored)return authored;}
   // Deterministically search a genuinely clear fork, both branches and landing.
   // Never create a wall or change an existing obstacle. Paths are optional.
@@ -140,7 +200,7 @@ const RouteChoices=(()=>{
  function cancel(){
   if(!route||!["choice","active"].includes(route.phase))return false;
   for(const e of route.targets)if(!e.dead)retireEnemy(e);
-  route.phase="failed";if(route.village)VillageWitnesses.cancel(route);if(route.swamp)SwampCrossing.cancel(route);if(route.cathedral)CathedralChimes.cancel(route);if(route.abyss)AbyssSeal.cancel(route);return true;
+  route.phase="failed";if(route.village)VillageWitnesses.cancel(route);if(route.swamp)SwampCrossing.cancel(route);if(route.cathedral)CathedralChimes.cancel(route);if(route.abyss)AbyssSeal.cancel(route);if(route.necropolisPass)NecropolisPassage.cancel(route);return true;
  }
  function spawn(q,types=null,origin=null){
   if(enemies.length>126)return false;
@@ -158,7 +218,7 @@ const RouteChoices=(()=>{
   const q=route;
   if(!q||q.phase!=="active"||q.rewarded||q.index!==q[q.selected].length)return false;
   if(dist2(p,q[q.selected].at(-1))>=radius)return false;
-  if(q.selected==="risk"&&(!q.spawned||!q.targets.every(e=>e.routeKilled)||q.swamp&&!q.swamp.chainRecovered||q.cathedral&&!q.cathedral.completed||q.abyss&&!q.abyss.broken))return false;
+  if(q.selected==="risk"&&(!q.spawned||!q.targets.every(e=>e.routeKilled)||q.swamp&&!q.swamp.chainRecovered||q.cathedral&&!q.cathedral.completed||q.abyss&&!q.abyss.broken||q.necropolisPass&&!q.necropolisPass.offered))return false;
   if(q.cathedral&&q.selected==="safe"&&!q.cathedral.read)return false;
   const rescued=q.village?VillageWitnesses.delivered(q):2;
   if(q.village&&(!VillageWitnesses.allResolved(q)||rescued<1))return false;
@@ -186,6 +246,9 @@ const RouteChoices=(()=>{
     }else if(q.cathedral){
      CathedralChimes.begin(q);if(chosen==="risk"&&!spawn(q,null,q.cathedral.origin)){cancel();toast("Развилка закрыта · слишком много врагов");return;}
      toast(chosen==="risk"?"ЗВОН НЕФОВ · ТРИ КАНАТА И ЗАСАДА":"ЛЕТОПИСЬ · ПРОЧИТАЙ И ВЕРНИСЬ");
+    }else if(q.necropolisPass){
+     if(chosen==="risk"&&!spawn(q,null,q.risk[2])){cancel();toast("Развилка закрыта · слишком много врагов");return;}
+     toast(chosen==="risk"?"СКЛЕП · ПЕРЕНЕСИ ОГОНЬ К ОБЕЛИСКУ И ОДОЛЕЙ ЗАСАДУ":"ОБХОД ВДОЛЬ СТЕНЫ");
     }else if(q.abyss){
      if(chosen==="risk"&&!spawn(q,null,q.abyss.ambush)){cancel();toast("Развилка закрыта · слишком много врагов");return;}
      toast(chosen==="risk"?"МОСТ · ОДОЛЕЙ ЗАСАДУ И РАЗРУШЬ ПЕЧАТЬ":"ОБХОД ВДОЛЬ РАЗЛОМА");
@@ -196,15 +259,17 @@ const RouteChoices=(()=>{
   if(q.selected==="risk"&&q.targets.some(e=>e.dead&&!e.routeKilled)){cancel();toast("ПУТЬ ОСТАВЛЕН");return;}
   if(q.cathedral){CathedralChimes.tick(q,dt);if(p.hp<=0){cancel();return;}finish();return;}
   if(q.village){VillageWitnesses.tick(q,dt);if(VillageWitnesses.allResolved(q)&&!VillageWitnesses.delivered(q)){cancel();toast("СВИДЕТЕЛИ УТРАЧЕНЫ");return;}finish();return;}
+  if(q.necropolisPass)NecropolisPassage.tick(q);
   if(q.abyss){AbyssSeal.tick(q,dt);if(p.hp<=0){cancel();return;}}
   if(q.forest){ForestWatch.tick(q);if(p.hp<=0){cancel();return;}}
   const path=q[q.selected];
-  if(q.index<path.length&&dist2(p,path[q.index])<radius&&(!q.swamp||q.selected!=="risk"||q.index!==2||q.swamp.chainRecovered)&&(!q.abyss||q.selected!=="risk"||q.index!==3||q.abyss.broken)){q.index++;particle(p.x,p.y,q.def.color,5);}
+  if(q.index<path.length&&dist2(p,path[q.index])<radius&&(!q.swamp||q.selected!=="risk"||q.index!==2||q.swamp.chainRecovered)&&(!q.abyss||q.selected!=="risk"||q.index!==3||q.abyss.broken)&&(!q.necropolisPass||q.selected!=="risk"||q.index!==2||NecropolisPassage.lit(q.necropolisPass)||q.necropolisPass.offered)){q.index++;particle(p.x,p.y,q.def.color,5);}
   finish();
  }
  GameEvents.on("enemy:death",e=>{if(route?.targets.includes(e)&&e.killOwnerId===route.ownerId)e.routeKilled=true;});
  const status=()=>{
   const q=route;if(!q)return "";
+  if(q.necropolisPass)return NecropolisPassage.status(q);
   if(q.forest)return ForestWatch.status(q);
   if(q.abyss)return AbyssSeal.status(q);
   if(q.swamp)return SwampCrossing.status(q);
@@ -226,17 +291,17 @@ const RouteChoices=(()=>{
   if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?"Звон нефов":"Летопись"):q.def[k],track:true}));
   if(q.swamp&&q.selected==="risk"&&q.index===2&&!q.swamp.chainRecovered)return extra;
   const n=q[q.selected][Math.min(q.index,q[q.selected].length-1)];
-  return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.abyss&&q.selected==="risk"&&q.index===3?"Расколотая печать":q.def[q.selected],track:true},...(q.village?VillageWitnesses.markers(q):[]),...extra];
+  return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.necropolisPass&&q.selected==="risk"&&q.index>=2?(q.necropolisPass.offered?"Обелиск":NecropolisPassage.lit(q.necropolisPass)?"Отнести огонь":"Зажечь огонь"):q.abyss&&q.selected==="risk"&&q.index===3?"Расколотая печать":q.def[q.selected],track:true},...(q.village?VillageWitnesses.markers(q):[]),...extra];
  }
  function draw(){
-  const q=route;if(!q)return;if(q.village)VillageWitnesses.draw(q);if(q.forest){ForestWatch.draw(q);if(q.phase==="active"&&q.selected==="risk"&&q.forest.triggeredAt!==null&&!q.forest.spent)return;}if(q.swamp)SwampCrossing.draw(q);if(q.abyss)AbyssSeal.draw(q);if(q.cathedral){CathedralChimes.draw(q);if(q.phase==="active")return;}if(!["waiting","choice","active"].includes(q.phase))return;
+  const q=route;if(!q)return;if(q.village)VillageWitnesses.draw(q);if(q.forest){ForestWatch.draw(q);if(q.phase==="active"&&q.selected==="risk"&&q.forest.triggeredAt!==null&&!q.forest.spent)return;}if(q.swamp)SwampCrossing.draw(q);if(q.abyss)AbyssSeal.draw(q);if(q.necropolisPass)NecropolisPassage.draw(q);if(q.cathedral){CathedralChimes.draw(q);if(q.phase==="active")return;}if(!["waiting","choice","active"].includes(q.phase))return;
   const col=k=>k==="risk"?"#dc8b76":"#91c7ac";
   function mark(a,color,label){
    const x=X(a.x),y=Y(a.y);if(x<-100||x>W+100||y<-70||y>H+70)return;
    c.save();c.globalAlpha=.88;c.strokeStyle=color;c.lineWidth=2;
    c.beginPath();c.ellipse(x,y,16,8,0,0,Math.PI*2);c.stroke();
    rect(x-3,y-23,6,23,"#403937");rect(x-9,y-27,18,8,color);
-   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";if((q.swamp||q.cathedral||q.abyss)&&q.phase==="choice"){const half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),q.cathedral&&label==="ЗВОН"?y-30:y+15);}else c.fillText(label,x,y-33);c.restore();
+   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";if((q.swamp||q.cathedral||q.abyss||q.necropolisPass)&&q.phase==="choice"){const half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),q.cathedral&&label==="ЗВОН"?y-30:y+15);}else c.fillText(label,x,y-33);c.restore();
   }
   if(q.phase==="waiting"){mark(q.fork,q.def.color,q.def.name+" · ↔");return;}
   for(const k of q.phase==="choice"?["risk","safe"]:[q.selected]){
@@ -245,8 +310,8 @@ const RouteChoices=(()=>{
     const a=path[i-1],b=path[i],n=Math.ceil(dist2(a,b)/14);
     for(let j=0;j<n;j++){const h=j/n,x=X(a.x+(b.x-a.x)*h),y=Y(a.y+(b.y-a.y)*h);if(x>=0&&x<W&&y>=0&&y<H)rect(x-1,y-1,3,2,col(k));}
    }
-   if(q.phase==="choice")mark(q[k][0],col(k),(q.abyss||q.forest)?(k==="risk"?"МОСТ":"ОБХОД"):q.cathedral?(k==="risk"?"ЗВОН":"ЛЕТОПИСЬ"):q.swamp?(k==="risk"?"ДАМБА":"НАСЫПЬ"):q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
-   else{const i=Math.min(q.index,q[k].length-1);if(!(q.swamp&&k==="risk"&&i===2&&!q.swamp.chainRecovered))mark(q[k][i],col(k),i===q[k].length-1?"ВЫХОД":q.abyss&&k==="risk"&&i===3?"ПЕЧАТЬ":"ПУТЬ "+(i+1));}
+   if(q.phase==="choice")mark(q[k][0],col(k),(q.abyss||q.forest)?(k==="risk"?"МОСТ":"ОБХОД"):q.cathedral?(k==="risk"?"ЗВОН":"ЛЕТОПИСЬ"):q.swamp?(k==="risk"?"ДАМБА":"НАСЫПЬ"):q.necropolisPass?(k==="risk"?"СКЛЕП":"ОБХОД"):q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
+   else{const i=Math.min(q.index,q[k].length-1);if(!(q.swamp&&k==="risk"&&i===2&&!q.swamp.chainRecovered))mark(q[k][i],col(k),q.necropolisPass&&k==="risk"&&i===2?"ОГОНЬ":q.necropolisPass&&k==="risk"&&i===3&&!q.necropolisPass.offered?"ОБЕЛИСК":i===q[k].length-1?"ВЫХОД":q.abyss&&k==="risk"&&i===3?"ПЕЧАТЬ":"ПУТЬ "+(i+1));}
   }
  }
  return Object.freeze({defs,layout,reset,update,cancel,active:()=>route?.phase==="active",status,markers,draw,get current(){return route;}});

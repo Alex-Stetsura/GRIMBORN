@@ -47,9 +47,27 @@ function createChunk(cx,cy,area,quality){
  // same deterministic fallback where ImageData isn't implemented.
  let pixels;try{pixels=g.createImageData?.(physical,physical);}catch{}
  const hasPixels=!!pixels?.data;
- for(let y=0;y<SIZE;y+=step)for(let x=0;x<SIZE;x+=step){
-  const wx=ox+x,wy=oy+y,n=(noise(wx,wy,73,a+9)-.5)*22+(noise(wx,wy,23,a+89)-.5)*15+(seed(wx/step,wy/step,a+28)-.5)*5;
-  const col=shade[Math.max(0,Math.min(64,Math.round(n)+32))];
+ const grade=(x,y)=>{const wx=ox+x,wy=oy+y,n=(noise(wx,wy,73,a+9)-.5)*22+(noise(wx,wy,23,a+89)-.5)*15+(seed(wx/step,wy/step,a+28)-.5)*5;
+  return shade[Math.max(0,Math.min(64,Math.round(n)+32))];};
+ // High-quality ground previously copied a tint sample into a solid 8×8
+ // backing-pixel square. Those squares remain visible on a high-DPR phone
+ // even when its CSS canvas and all sprites are correctly smoothed.
+ // Bake only this base tint as a bilinear field at the *same* tile size.
+ // Shared samples at exact world cell boundaries prevent new seam lines;
+ // all original detailed stones/roads/foliage and low/medium pixels remain.
+ if(q===3&&hasPixels){
+  const count=SIZE/step+1,unit=step*density,grid=Array.from({length:count},(_,y)=>Array.from({length:count},(_,x)=>grade(x*step,y*step)));
+  for(let y=0;y<count-1;y++)for(let x=0;x<count-1;x++){
+   const a0=grid[y][x],a1=grid[y][x+1],b0=grid[y+1][x],b1=grid[y+1][x+1];
+   for(let j=0;j<unit;j++){
+    const v=j/unit,rr=a0[0]+(b0[0]-a0[0])*v,gg=a0[1]+(b0[1]-a0[1])*v,bb=a0[2]+(b0[2]-a0[2])*v;
+    const dr=(a1[0]+(b1[0]-a1[0])*v-rr)/unit,dg=(a1[1]+(b1[1]-a1[1])*v-gg)/unit,db=(a1[2]+(b1[2]-a1[2])*v-bb)/unit;
+    let off=((y*unit+j)*physical+x*unit)*4;
+    for(let i=0;i<unit;i++){pixels.data[off++]=rr+dr*i;pixels.data[off++]=gg+dg*i;pixels.data[off++]=bb+db*i;pixels.data[off++]=255;}
+   }
+  }
+ }else for(let y=0;y<SIZE;y+=step)for(let x=0;x<SIZE;x+=step){
+  const col=grade(x,y);
   if(hasPixels){for(let j=y*density;j<(y+step)*density;j++){let off=(j*physical+x*density)*4;for(let i=0;i<step*density;i++){pixels.data[off++]=col[0];pixels.data[off++]=col[1];pixels.data[off++]=col[2];pixels.data[off++]=255;}}}
   else r(x,y,step,step,"rgb("+col.join(",")+")");
  }
