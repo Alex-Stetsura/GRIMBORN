@@ -109,7 +109,7 @@ if(hero===2&&p.rangerReflect>0&&Math.random()<p.rangerReflect){window.DeathRevie
 
 n*=nightEnemyDamageFactor(source)*nightRelicIncomingFactor(source)*GuardianArena.damageFactor(source?.sourceBoss||source);
 n*=(p.curseIncoming||1)*encounterModifier("incoming")*(p.ultimateState?.kind==="bastion"&&time<p.ultimateState.ends?.6:1);
-n=CursedVows.incoming(HeroBuilds.incoming(n));
+n=CursedVows.incoming(HeroBuilds.incoming(n,source));
 const hpBeforeDamage=Math.max(0,p.hp);
 if(p.crowdGuard&&enemies.filter(e=>!e.dead&&!e.big&&!ghostPhased(e)&&dist(e,p)<=65).length>=3)n*=1-p.crowdGuard*.03;
 const acceptedDamage=n*(1-p.armor);
