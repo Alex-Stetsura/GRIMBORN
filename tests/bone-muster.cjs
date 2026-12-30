@@ -31,7 +31,7 @@ for(const hz of [22,60]){
  }
  // Native close attack and other ordinary archetype don't become summons.
  r(`qaRESET();p.x=-100;mx=my=0;qaE.attack=0;qaSTEP(${dt},false)`);assert(r('qaE.specialKind==="bones"&&qaE.warn>0'));native++;
- r(`qaRESET(2);qaE.attack=0;qaSTEP(${dt},false)`);assert(!r('recurringPressureKind(qaE)'));native++;
+ r(`qaRESET(2);mx=my=0;qaE.attack=0;qaSTEP(${dt},false)`);assert(!r('recurringPressureKind(qaE)'));native++;
  // Expiry and regular movement (no artificial rush).
  r(`qaRESET();qaBEGIN(${dt});qaRELEASE(${dt});for(let i=0;i<Math.ceil(.25/${dt});i++)qaSTEP(${dt});var q=qaGUARDS()[0];qaE.attack=1e9;qaE.specialActive=0;p.x=q.x+80;p.y=q.y;p.hp=p.max=1e6;mx=my=0;var x0=q.x,y0=q.y;while(time<q.boneRiseUntil+.03)qaSTEP(${dt},false);qaSTEP(${dt},false);`);assert(r('Math.hypot(q.x-x0,q.y-y0)>0&&Math.hypot(q.x-x0,q.y-y0)<12'));
  r(`while(time<q.boneUntil+${dt})qaSTEP(${dt},false)`);assert(r('q.dead&&qaBoneDeaths>=1'));ttl++;

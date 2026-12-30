@@ -58,6 +58,6 @@ for(const hz of [22,60]){
  // Fully earned movement ranks may still escape with skill. No fixed enemy
  // speed, damage, HP, and ordinary archetype stat or cast changes.
  for(const type of [3,5]){r(`qaReset(${type},1,0,true);var nativeSpeed=qaE.speed;qaBegin(${dt});my=1;mx=0;qaActive(${dt});qaComplete(${dt})`);assert(r('qaHits.length===0&&qaE.speed===nativeSpeed'));dodge++;}
- for(const type of [2]){r(`qaReset(${type});var keys0=[qaE.speed,qaE.damage,qaE.max];for(let i=0;i<300;i++)qaTick(${dt});`);assert(r('!recurringPressureKind(qaE)&&qaWarnings.length===0&&qaE.speed===keys0[0]&&qaE.damage===keys0[1]&&qaE.max===keys0[2]'));unchanged++;}
+ for(const type of [2]){r(`qaReset(${type});mx=my=0;var keys0=[qaE.speed,qaE.damage,qaE.max];for(let i=0;i<300;i++)qaTick(${dt});`);assert(r('!recurringPressureKind(qaE)&&qaWarnings.length===0&&qaE.speed===keys0[0]&&qaE.damage===keys0[1]&&qaE.max===keys0[2]'));unchanged++;}
 }
 console.log('PASS '+JSON.stringify({straight,dodge,tracking,cover,crowd,unchanged,far,metrics}));

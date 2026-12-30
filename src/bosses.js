@@ -124,7 +124,34 @@ function advanceBoneMuster(e,dt){
  }
  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
 }
-function recurringPressureKind(e){return e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
+// A narrow expanding ember front, not the existing short paired flame waves.
+// Sample the entire connected fan against real cover before marking it. The
+// most restrictive ray ends the whole warning and damage geometry together.
+const ExecutionerFront=Object.freeze({warn:1.04,max:420,steps:17,speed:475,arc:.19});
+function executionerFrontPlan(e,v,warning){
+ if(!v||v.n<140||v.n>350||window.CampaignCoop?.active||GuardianArena.active())return null;
+ const r=ExecutionerFront,ox=e.x,oy=e.y,dx=p.x-ox,dy=p.y-oy;
+ const lead=Math.min(warning+.62,180/Math.max(1,Math.hypot(v.x,v.y)));
+ const tx=p.x+v.x*lead,ty=p.y+v.y*lead,angle=Math.atan2(ty-oy,tx-ox);
+ if(!pressureAllowed(e,angle))return null;
+ // The actual moving front catches retreaters only along its clearly marked
+ // heading. Conservatively clip each tested angular ray before cover.
+ let limit=r.max;
+ for(let i=0;i<=12;i++){
+  const a=angle-r.arc+i*2*r.arc/12,wall=LocationGeometry.firstBlock(map,ox,oy,Math.cos(a)*r.max,Math.sin(a)*r.max,4);
+  if(wall)limit=Math.min(limit,Math.max(0,r.max*wall.t-.1));
+ }
+ if(limit<155||Math.hypot(tx-ox,ty-oy)>r.max+35)return null;
+ const z=[],segment=r.max/r.steps;
+ for(let k=0;k<r.steps&&k*segment<limit;k++){
+  const start=k*segment,end=Math.min(limit,(k+1)*segment),w=end-start;
+  if(w<.1)break;
+  z.push({shape:"sector",x:ox,y:oy,a:angle,r:end,w,arc:r.arc,t:start/r.speed,d:.15});
+ }
+ if(z.length<7)return null;
+ return {ember:true,charge:false,sigils:false,spirit:false,tx,ty,angle,travel:limit,z,duration:Math.max(...z.map(q=>q.t+q.d)),profile:recurringProfile(e),ox,oy};
+}
+function recurringPressureKind(e){return e.specialKind==="emberFront"||e.specialKind==="boneMuster"||e.specialKind==="pursuitCharge"||e.specialKind==="interceptVolley"||e.specialKind==="interceptSigils"||e.specialKind==="spiritCrossing"||e.specialKind==="interceptSpirits";}
 function recurringRetreat(e){
  // Use current controls, not stale last facing or invisible player state.
  let x=(typeof mx==="number"?mx:0)+(typeof keys!=="undefined"&&(keys.KeyD||keys.ArrowRight)?1:0)-(typeof keys!=="undefined"&&(keys.KeyA||keys.ArrowLeft)?1:0),
@@ -168,9 +195,10 @@ function recurringPressurePlan(e,v,remaining){
  // These are open-world pursuit actions. The final arena already confines
  // both actors; its circular projection must never bend a locked dash lane.
  if(typeof GuardianArena!=="undefined"&&GuardianArena.active()&&GuardianArena.boundBoss(e))return false;
- if(!v||!(e.type===0||e.type===1||e.type===3||e.type===5||e.type===6)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
+ if(!v||!(e.type===0||e.type===1||e.type===2||e.type===3||e.type===5||e.type===6)||e.finalGuardian||e.miniBoss||e.trialJudge||e.morbiusBoss||e.bossKind!=="martyr"||map!==0)return false;
  const profile=recurringProfile(e),scale=1+Math.min(.15,(e.wave-1)*.025),r=RecurringPressure,charge=e.type===3,sigils=e.type===6;
  if(e.type===0)return boneMusterPlan(e,v,remaining??BoneMuster.warn);
+ if(e.type===2)return executionerFrontPlan(e,v,remaining??ExecutionerFront.warn);
  if(e.type===1)return recurringSpiritPlan(e,v,remaining??r.spiritWarn,true);
  if(v.n<(charge?145:155)||v.n>(charge?r.marshalRange:sigils?r.mageRange:r.archerRange))return false;
  const ox=e.x,oy=e.y,warning=remaining??(charge?r.marshalWarn:sigils?r.mageWarn:r.archerWarn),z=[];
@@ -229,10 +257,10 @@ function commitRecurringPressurePlan(e,plan){
  e.specialZones=plan.z;e.specialDuration=plan.duration;
 }
 function beginRecurringPressure(e,v){
- const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,sigils,spirit,muster,profile}=plan,r=RecurringPressure;
- e.specialType=e.phase;e.specialKind=muster?"boneMuster":charge?"pursuitCharge":sigils?"interceptSigils":spirit?"interceptSpirits":"interceptVolley";e.specialName=muster?"ПОДЪЁМ КОСТЯНОЙ СТРАЖИ":charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":sigils?"ПЕЧАТИ НА ПЕРЕХВАТ":spirit?"ПЕРЕКРЁСТ ДУШ · ПЕРЕХВАТ":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
+ const plan=recurringPressurePlan(e,v);if(!plan)return false;const {charge,sigils,spirit,muster,ember,profile}=plan,r=RecurringPressure;
+ e.specialType=e.phase;e.specialKind=ember?"emberFront":muster?"boneMuster":charge?"pursuitCharge":sigils?"interceptSigils":spirit?"interceptSpirits":"interceptVolley";e.specialName=ember?"ПЕПЕЛЬНЫЙ ФРОНТ":muster?"ПОДЪЁМ КОСТЯНОЙ СТРАЖИ":charge?"ПРЕСЛЕДОВАНИЕ · ТАРАН":sigils?"ПЕЧАТИ НА ПЕРЕХВАТ":spirit?"ПЕРЕКРЁСТ ДУШ · ПЕРЕХВАТ":"ЗАЛП НА УПРЕЖДЕНИЕ";e.specialColor=profile.color;
  commitRecurringPressurePlan(e,plan);e.specialDamage=(muster?0:profile.damage)*diff[level][2]*(1+Math.min(.2,(e.wave-1)*.02));e.specialElapsed=0;e.specialActive=0;e.specialHit=false;
- e.warnMax=muster?BoneMuster.warn:charge?r.marshalWarn:sigils?r.mageWarn:spirit?r.spiritWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
+ e.warnMax=ember?ExecutionerFront.warn:muster?BoneMuster.warn:charge?r.marshalWarn:sigils?r.mageWarn:spirit?r.spiritWarn:r.archerWarn;e.warn=e.warnMax;e.attackAnim=0;e.pressureRetreat=0;GameEvents.emit("boss:warn",e);return true;
 }
 function updateRecurringPressureAim(e,dt){
  if(!recurringPressureKind(e)||e.warn<=RecurringPressure.lock)return;
@@ -277,7 +305,7 @@ function advanceRecurringSpecial(e,dt){
  for(const q of e.specialZones){
   if(q.t>to||q.t+q.d<from)continue;
   if(!q.fired){q.fired=true;if(typeof CaveSupports!=="undefined")CaveSupports.zone(e,q);const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
-  if(!e.specialHit&&insideBossZone(q,p.x,p.y)){e.specialHit=true;if(typeof CaveSupports==="undefined"||!CaveSupports.protect(e,q))takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
+  if(!e.specialHit&&insideBossZone(q,p.x,p.y)&&(e.specialKind!=="emberFront"||!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,1))){e.specialHit=true;if(typeof CaveSupports==="undefined"||!CaveSupports.protect(e,q))takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
  }
  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
  // Actual shield movement is cosmetic-position consistent with its strip.
@@ -297,7 +325,7 @@ function updateMartyrBoss(e,dt,n){
  if(e.warn>0){updateRecurringPressureAim(e,dt);e.warn-=dt;if(e.warn<=0)finishRecurringSpecial(e);return;}
  if(e.specialActive>0){advanceRecurringSpecial(e,dt);return;}
  e.attack-=dt;
- if(map===0&&(e.type===0||e.type===1||e.type===3||e.type===5||e.type===6)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
+ if(map===0&&(e.type===0||e.type===1||e.type===2||e.type===3||e.type===5||e.type===6)&&e.bossKind==="martyr"&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge){
   const retreat=recurringRetreat(e);e.pressureRetreat=retreat?Math.min(RecurringPressure.retreatTime,(e.pressureRetreat||0)+dt):0;
   if(e.attack<=0&&e.pressureRetreat>=RecurringPressure.retreatTime&&beginRecurringPressure(e,retreat))return;
  }
