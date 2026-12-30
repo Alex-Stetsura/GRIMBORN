@@ -70,7 +70,7 @@ const RecurringPrimaryFocus=(()=>{
  }
  function choose(fallback){return fallback&&current()||fallback;}
  function toggle(on){if(state!=="pause"||typeof on!=="boolean"||!open()||!available()&&!p.recurringPrimaryFocus)return false;if(on)p.recurringPrimaryFocus=true;else delete p.recurringPrimaryFocus;pauseTab("build");return true;}
- function panel(){if(!open()||!available()&&!p.recurringPrimaryFocus)return "";return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="RecurringPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ БОСС · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Ради фокуса выбирай видимого босса в настоящей дальности оружия. Если он скрыт или за стеной, атака вернётся к ближайшему врагу. Обычные мобы продолжают перехватывать физические снаряды; дополнительное оружие не меняется.</small></div>';}
+ function panel(){if(!open()||!available()&&!p.recurringPrimaryFocus)return "";return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="RecurringPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ БОСС · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Ради фокуса выбирай видимого босса в настоящей дальности оружия. Если он скрыт или за стеной, атака вернётся к ближайшему врагу. В плотной толпе фокус опасен: ближайшие враги не получат основной удар. Мобы всё ещё могут перехватить снаряд; дополнительное оружие не меняется.</small></div>';}
  function reset(){if(p?.recurringPrimaryFocus)delete p.recurringPrimaryFocus;}
  GameEvents.on("run:beforeStart",reset);
  return Object.freeze({current,selected,choose,toggle,panel,reset});
