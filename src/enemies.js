@@ -130,6 +130,7 @@ GameEvents.emit("boss:spawn",e);
 }
 
 function retireEnemy(e){
+ if(typeof LateSpecies!=="undefined")LateSpecies.release(e,true);
  // A retired enemy is not killed: no rewards, kill counts or death events.
  if(e.type===6){
   for(const other of enemies)if(other.immortalBy===e)other.immortalBy=null;

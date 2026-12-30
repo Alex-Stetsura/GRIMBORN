@@ -1380,6 +1380,7 @@ if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
+if(typeof LateSpecies!=="undefined")LateSpecies.drawWarning(e);
 
 if(typeof SwampPatriarch!=="undefined")SwampPatriarch.warning(e);
 if(e.morbiusBoss){drawMorbiusBoss(e,x,y);}
@@ -1410,6 +1411,7 @@ if(e.boneGuard&&time<e.boneRiseUntil){const f=clamp(1-(e.boneRiseUntil-time)/Bon
 if(typeof SwampPatriarch!=="undefined"&&SwampPatriarch.drawBody(e,x,y)){}
 else if(!e.morbiusBoss&&typeof BossArtV2!=="undefined"&&BossArtV2.draw(e,x,y)){}
 else if(e.trialJudge)drawTrialJudge(e,x,y);
+else if(typeof LateSpeciesArt!=="undefined"&&LateSpeciesArt.draw(e,x,y)){}
 else if(typeof MobArtV2!=="undefined"&&MobArtV2.draw(e,x,y)){}
 else if(typeof NightVisuals!=="undefined"&&NightVisuals.draw(e,x,y)){}
 else if(e.finalGuardian)drawFinalGuardian(e,x,y);
@@ -1425,6 +1427,7 @@ EliteEnemies.drawEnemy(e,x,y);
 if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.draw(e,x,y);
 FinalArenaVisuals.buffed(e,finalArena);
 if(typeof NightVisuals!=="undefined")NightVisuals.statuses(e,x,y);
+if(typeof LateSpecies!=="undefined")LateSpecies.drawCarried(e,x,y);
 if(e.webSlowUntil>time&&!e.big&&!e.dead)drawLeinadWebMesh(x,y-10,10,.48);
 
 if(e.type===1)glow(x,y-12,ghostPhased(e)?9:17,ghostPhased(e)?"#3d8990":"#6ce5ff");

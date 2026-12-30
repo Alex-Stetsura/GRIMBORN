@@ -11,13 +11,14 @@ GameEvents.on("boss:spawn",e=>{if(e.morbiusBoss)resetNightHazards();});
 function nightMapType(area,roll){return NightRules.typeFor(area,roll,time);}
 function nightBossType(area,wave){return 21+(area-3)*4+(wave-1)%2;}
 function nightSpawnCap(type){
- const d=NightRules.defs[type];if(!d)return type;const first=21+Math.floor((type-21)/4)*4;
+ const d=NightRules.defs[type];if(!d)return type;const first=NightRules.roster(NightRules.areaFor(type))[0];
+ if(d.late&&enemies.filter(e=>!e.dead&&!e.big&&e.type===type).length>=Math.max(1,Math.min(4,Math.floor((enemies.length+1)*.075))))return first;
  if(d.support&&enemies.some(e=>!e.dead&&e.type===type))return first;
  if(d.ranged){let count=0,total=0;for(const e of enemies)if(!e.dead&&!e.big){total++;if(NightRules.defs[e.type]?.ranged)count++;}
   if(count>=Math.min(7+level*2,Math.max(1,Math.floor((total+1)*.14))))return first;}
  return type;
 }
-function nightForcedAllowed(type){const d=NightRules.defs[type];return !!d&&map===3+Math.floor((type-21)/4)&&(!d.support||!enemies.some(e=>!e.dead&&e.type===type));}
+function nightForcedAllowed(type){const d=NightRules.defs[type];return !!d&&map===NightRules.areaFor(type)&&(!d.support||!enemies.some(e=>!e.dead&&e.type===type));}
 function nightFlies(e){return !!((NightRules.defs[e.type]?.fly)||(e.finalGuardian&&["cathedral","abyss"].includes(e.guardianId)));}
 const NightRecurringProfiles=Object.freeze(Object.fromEntries([21,22,25,26,29,30,33,34,37,38].map(id=>{
  const d=NightRules.defs[id],moves={
@@ -273,4 +274,4 @@ function updateNightHazards(dt){
  NightHazards.length=write;
  if(strongest&&nightFieldCD<=0&&p.inv<=0){nightFieldCD=.7;takeDamage(strongest.damage,{sourceType:strongest.kind==="venom"?23:strongest.kind==="ember"?27:35,x:strongest.x,y:strongest.y,kind:"night-"+strongest.kind});}
 }
-for(const [id,d] of Object.entries(NightRules.defs))EnemyTypes.register(Number(id),{stats:t=>[d.stats[0]*(1+.28*clamp(t/900,0,1)),d.stats[1],d.stats[2]*(1+.22*clamp(t/900,0,1))],bossSpeed:Math.min(62,d.stats[1]+6),move:moveNight,tick:nightTick});
+for(const [id,d] of Object.entries(NightRules.defs))EnemyTypes.register(Number(id),{stats:t=>[d.stats[0]*(1+.28*clamp(t/900,0,1)),d.stats[1],d.stats[2]*(1+.22*clamp(t/900,0,1))],bossSpeed:Math.min(62,d.stats[1]+6),move:d.late?(...a)=>LateSpecies.move(...a):moveNight,tick:d.late?(...a)=>LateSpecies.tick(...a):nightTick});

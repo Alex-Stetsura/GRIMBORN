@@ -64,6 +64,7 @@ if(completeGuardianVictory())return;
 if(state!=="play")return;
 
 for(let g of gems){
+if(g.lateHolder)continue;
 let n=dist(p,g);
 
 if(n<RunShop.magnet()){
@@ -95,9 +96,9 @@ altar=null;
 enemies=enemies.filter(e=>!e.dead);
 recycleExpired(shots,shotPool);
 recycleExpired(enemyShots,enemyShotPool);
-gems=gems.filter(g=>!g.used&&dist(p,g)<900);
+gems=gems.filter(g=>!g.used&&(g.lateHolder||g.lateReturnUntil>time||dist(p,g)<900));
 
-if(gems.length>350)gems.shift();
+if(gems.length>350){const trim=gems.findIndex(g=>!g.lateHolder&&!(g.lateReturnUntil>time));if(trim>=0)gems.splice(trim,1);}
 
 if(resolvePlayerLethal())return;
 

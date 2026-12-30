@@ -1,0 +1,65 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),harness=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];const load=new Function('require','__dirname',harness+';return load;')(require,__dirname),a=load(root),r=a.run;
+for(let m=3;m<=7;m++){
+ const first=21+(m-3)*4;r(`main();map=${m};start();time=300;enemies=[];for(let i=0;i<400;i++)spawn();`);
+ assert.equal(r('enemies.length'),400);assert(r(`enemies.every(e=>NightRules.roster(${m}).includes(e.type))`));
+ assert(r(`NightRules.roster(${m}).every(id=>enemies.some(e=>e.type===id))`));
+ r('enemies=[];spawn(true);spawn(true)');assert.equal(r('enemies.map(e=>e.type).join()'),`${first},${first+1}`);
+ r('enemies=[];spawn(false,45);spawn(false,46)');assert.equal(r('enemies.length'),m===3?2:0);r('enemies=[];spawn(false,47);spawn(false,48)');assert.equal(r('enemies.length'),m===4?2:0);
+}
+assert(r('Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,84)).every(id=>id!==45&&id!==46)'));
+assert(r('Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,100)).includes(45)&&!Array.from({length:100},(_,j)=>NightRules.typeFor(3,j/100,100)).includes(46)'));
+r(`var qaReset=()=>{main();map=3;start();time=300;p.x=0;p.y=0;p.dx=1;p.dy=0;p.hp=p.max=1000;p.inv=0;p.burst=0;enemies=[];gems=[];};var qaMob=(id,x,y)=>{spawn(false,id);let e=enemies.at(-1);Object.assign(e,{x,y,lateCD:0,frozen:0,damage:10,attackAnim:0});return e;};var qaFrame=(hz)=>{time+=1/hz;p.inv=Math.max(0,p.inv-1/hz);updateEnemies(1/hz);};`);
+let results=[];
+for(const hz of [22,60]){
+ r(`qaReset();var e45=qaMob(45,-85,0);qaFrame(${hz});`);assert(r('e45.lateWarn>0&&e45.lateMark.x===60'));
+ // A retreating player is followed during initial warning, then mark locks.
+ r(`p.x=20;qaFrame(${hz});`);assert.equal(r('e45.lateMark.x'),80);
+ r(`while(e45.lateWarn>.48)qaFrame(${hz});var mark={...e45.lateMark};p.x=mark.x;p.y=mark.y+75;while(e45.lateWarn>0||e45.lateTravel>0)qaFrame(${hz});`);
+ assert.equal(r('p.hp'),1000);assert(r('Math.hypot(e45.x-mark.x,e45.y-mark.y)<2'));assert.equal(r('e45.lateMark.x'),80);
+ r(`qaReset();e45=qaMob(45,-85,0);qaFrame(${hz});while(e45.lateWarn>.48)qaFrame(${hz});p.x=e45.lateMark.x;p.y=e45.lateMark.y;while(e45.lateWarn>0||e45.lateTravel>0)qaFrame(${hz});`);assert(r('p.hp<1000&&p.hp>975'));
+ // The marauder rapidly collects five real objects, not a fictional reward.
+ r(`var lootSetup=()=>{qaReset();p.need=1e9;p.cool=1e9;spawnCD=nextBoss=999999;var e=qaMob(46,70,0);var list=Array.from({length:6},(_,i)=>({x:70+Math.cos(i*1.1)*i*4,y:Math.sin(i*1.1)*i*4,value:1+i%3}));var bossGem={x:72,y:4,value:20};gems=[...list,bossGem];return {e,list,bossGem};};var loot=lootSetup();var e46=loot.e;var initial=time;while((e46.lateGems?.length||0)<5&&time-initial<2)qaFrame(${hz});var pickupSeconds=time-initial;`);
+ assert(r('pickupSeconds<1.2&&e46.lateGems.length===5&&gems.length===7&&!loot.bossGem.lateHolder&&loot.list.filter(g=>g.lateHolder).length===5&&loot.list.every(g=>gems.filter(q=>q===g).length===1)'));
+ assert(r('e46.lateGather===0&&e46.lateCarry===7'));const takeTime=r('pickupSeconds');
+ r(`var beforeEscape=e46.x;for(let i=0;i<${Math.ceil(hz*.65)};i++)qaFrame(${hz});`);assert(r('e46.x>beforeEscape+30&&e46.lateGems.length===5'));
+ // A normal actual game update must not magnet-collect a carried object or
+ // trim it as the oldest entry at the ordinary 350-object cap.
+ r(`p.x=e46.x-35;gems.push(...Array.from({length:351},(_,i)=>({x:500+i%5,y:200,value:1})));var held=e46.lateGems.map(q=>q.g);update(1/${hz});`);assert(r('held.every(g=>gems.includes(g)&&!g.used&&g.lateHolder)'));
+ // Walking chase: a faster actual player approaches, still no duplication.
+ r(`gems=gems.filter(g=>loot.list.includes(g)||g===loot.bossGem);var chaseStart=time;while(e46.lateGems.length&&time-chaseStart<3){const dx=e46.x-p.x,dy=e46.y-p.y,n=Math.hypot(dx,dy)||1;p.x+=dx/n*p.speed/${hz};p.y+=dy/n*p.speed/${hz};qaFrame(${hz});}`);assert(r('!e46.lateGems.length&&held.every(g=>!g.lateHolder&&gems.includes(g)&&g.lateReturnUntil>time)'));
+ // Timeout: follow at a safe 55-unit gap for the entire seven-second escape.
+ r(`loot=lootSetup();e46=loot.e;while((e46.lateGems?.length||0)<5)qaFrame(${hz});held=e46.lateGems.map(q=>q.g);var carryStart=time;while(e46.lateGems.length&&time-carryStart<8){p.x=e46.x-55;p.y=e46.y;qaFrame(${hz});}var carryElapsed=time-carryStart;`);assert(r('carryElapsed>6.9&&carryElapsed<7.15&&!e46.lateGems.length&&held.every(g=>gems.filter(q=>q===g).length===1&&!g.lateHolder)'));
+ // Retirement restores exact original coordinates; freezing drops all objects;
+ // accepted lethal hit adds precisely one normal kill reward as before.
+ for(const mode of ['retire','freeze','kill']){
+  r(`loot=lootSetup();e46=loot.e;while((e46.lateGems?.length||0)<5)qaFrame(${hz});held=e46.lateGems.map(q=>q.g);var origins=e46.lateGems.map(q=>q.origin),oldKills=kills;${mode==='retire'?'retireEnemy(e46)':mode==='freeze'?`e46.frozen=2;qaFrame(${hz})`:'hit(e46,100000)'}`);
+  assert(r('!e46.lateGems.length&&held.every(g=>!g.lateHolder&&gems.filter(q=>q===g).length===1&&g.lateReturnUntil>time)'));
+  if(mode==='retire')assert(r('held.every((g,i)=>g.x===origins[i].x&&g.y===origins[i].y)&&gems.length===7&&kills===oldKills'));
+  if(mode==='kill'){
+   assert(r('e46.dead&&gems.length===8&&kills===oldKills+1'));
+   r(`enemies=[];gems=held.slice();p.xp=0;p.need=1e9;var expectedXP=held.reduce((n,g)=>n+CursedVows.gemXP(g.value*balanceProfile().xpScale*(1+p.xpBonus)*encounterModifier('xp')),0);for(const g of held){p.x=g.x;p.y=g.y;update(1/${hz});}var gained=p.xp;update(1/${hz});`);
+   assert(r('Math.abs(gained-expectedXP)<1e-8&&p.xp===gained&&held.every(g=>g.used)&&gems.length===0'));
+  }
+ }
+ console.log('Marauder '+hz+'Hz: five crystals '+takeTime.toFixed(3)+'s, 7s retreat, chase, cap-safe, freeze/kill/retire all original rewards intact.');
+ // Native crowd loop: 36 live ordinary bodies, switched targets, bounded clocks.
+ r(`qaReset();p.hp=p.max=1000000;e45=qaMob(45,-85,0);e46=qaMob(46,45,0);gems=[{x:45,y:0,value:2}];for(let i=0;i<34;i++){const a=i*Math.PI*2/34;const m=qaMob(21+i%4,Math.cos(a)*160,Math.sin(a)*160);m.lateCD=0;}for(let i=0;i<${hz*8};i++){p.dx=Math.cos(i/${hz});p.dy=Math.sin(i/${hz});p.x+=p.dx*70/${hz};p.y+=p.dy*70/${hz};qaFrame(${hz});}`);
+ assert(r('enemies.length<=36&&enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y))&&p.hp>0'));
+ // Fortress physical chain lock/sidestep and single real crossing hit.
+ r(`qaReset();map=4;var e47=qaMob(47,-90,0);qaFrame(${hz});while(e47.lateWarn>.48){p.x=15;qaFrame(${hz});}var chain=e47.lateChain;`);assert(r('chain&&chain.x>40&&chain.a.y<chain.b.y'));
+ r(`p.x=chain.x;p.y=chain.b.y+34;while(e47.lateWarn>0)qaFrame(${hz});for(let i=0;i<${Math.ceil(hz*.3)};i++)qaFrame(${hz});`);assert.equal(r('p.hp'),1000);assert(r('e47.lateChain===chain&&chain.life>0&&!chain.hit'));
+ r(`p.x=chain.x;p.y=chain.y;qaFrame(${hz});`);assert(r('p.hp<1000&&chain.hit'));r(`var hpOnce=p.hp;for(let i=0;i<${Math.ceil(hz*.5)};i++){p.inv=0;qaFrame(${hz})}`);assert.equal(r('p.hp'),r('hpOnce'));
+ r(`e47.frozen=2;qaFrame(${hz})`);assert(r('!e47.lateChain'));
+ // A real physical projectile hits the intercepting enemy first, not protected
+ // ally; shooting past the shield from a side position reaches the ally again.
+ r(`qaReset();map=4;var archer=qaMob(26,110,0),e48=qaMob(48,65,58);archer.frozen=100;e48.hp=e48.max=1000;archer.hp=archer.max=1000;for(let i=0;i<${Math.ceil(hz*1.7)};i++)qaFrame(${hz});`);assert(r('e48.lateGuardTarget===archer&&e48.lateGuardBraced&&Math.abs(e48.y)<4&&e48.x<archer.x'));
+ r(`var arrowTest=(x,y,target)=>{const dx=target.x-x,dy=target.y-y;const b={x,y,vx:dx*30,vy:dy*30,life:1,damage:12,pierce:1,kind:'arrow',hitTargets:[]};advancePlayerDirectShot(b,.1,buildEnemyGrid(enemies,[]),true);return b.hitTargets[0];};var oldGuard=e48.hp,oldAlly=archer.hp;var got=arrowTest(0,0,archer);`);assert(r('got===e48&&e48.hp<oldGuard&&archer.hp===oldAlly'));
+ r(`got=arrowTest(110,90,archer);`);assert(r('got===archer&&archer.hp<oldAlly'));
+ r(`archer.dead=true;qaFrame(${hz});`);assert(r('!e48.lateGuardTarget&&!e48.lateGuardBraced'));
+ // Walls cancel the new chain before it can threaten a hidden player.
+ r(`qaReset();map=4;var wall=LocationGeometry.cell(4,1,1).blocks.find(q=>q.kind==='fortWall');e47=qaMob(47,wall.x+wall.w/2,wall.y-14);p.x=wall.x+wall.w/2;p.y=wall.y+wall.h+14;qaFrame(${hz});`);assert(r('!e47.lateWarn&&!e47.lateChain'));
+ r(`qaReset();map=4;p.hp=p.max=1000000;e47=qaMob(47,-90,0);e48=qaMob(48,65,58);for(let i=0;i<34;i++){const a=i*Math.PI*2/34;qaMob(25+i%4,Math.cos(a)*150,Math.sin(a)*150);}for(let i=0;i<${hz*8};i++){p.dx=Math.cos(i/${hz});p.dy=Math.sin(i/${hz});p.x+=p.dx*70/${hz};p.y+=p.dy*70/${hz};qaFrame(${hz});}`);assert(r('enemies.length<=36&&enemies.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y))&&p.hp>0'));
+ results.push(hz+'Hz');
+}
+console.log('PASS '+results.join(', ')+': staged roster; no cross-map IDs; unchanged boss pools/spawn budget; tracked warning, locked dodge/hit, real gem release/retire, actual chain crossing/expiry and projectile interposition, 36-enemy crowd native update');
