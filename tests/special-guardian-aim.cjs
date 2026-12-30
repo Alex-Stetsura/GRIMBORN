@@ -53,7 +53,7 @@ function appFor(land,view=[390,844],hz=60){
   const kind=g.specialKind==="guardianCathedralResonance"&&g.cathedralResonance?.reverse?"guardianCathedralResonanceReverse":g.specialKind;
   return {phase,kind,serial,startWarn,tracked,locked,damage:priorHp-p.hp,hit:g.specialHit,contactAttempt,beltAttempt,completed:g.specialActive===0&&g.specialElapsed>=g.specialDuration};
  }
- function phaseTo(target){const want=target===2?.55:.25;hit(g,Math.max(1,g.hp-g.max*want),"normal",{terrainDamage:true});while(g.phase<target)step();}
+ function phaseTo(target){if(target===3&&g.rootHearts)for(const pt of GuardianTransformations.targets().slice())hit(pt,pt.hp,"normal");const want=target===2?.55:.25;hit(g,Math.max(1,g.hp-g.max*want),"normal",{terrainDamage:true});while(g.phase<target)step();}
  `);assert(r('state==="play"&&g===guardianRun.enemy&&g.finalGuardian&&GuardianArena.active()'));return {a,r};
 }
 const all=[],counts={};for(let m=0;m<8;m++){

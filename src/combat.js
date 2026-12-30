@@ -39,6 +39,7 @@ return best;
 function hit(e,damage,kind="normal",effect=null){
 if(e.rootHeart){GuardianTransformations.hitRoot(e,damage);return;}
 if(e.dead||ghostPhased(e))return;
+if(e.finalGuardian&&GuardianTransformations.reject(e,damage))return;
 if(e.immortalBy&&!e.immortalBy.dead){
  e.shieldFlash=.14;
  return;
@@ -60,7 +61,8 @@ damage=EliteEnemies.mitigation(e,nightEnemyProtection(e,damage));
 const enemyHpBefore=Math.max(0,e.hp);
 const reaction=terrain?null:ElementReactions.accepted(e,damage,kind,effect);
 if(reaction)damage+=reaction.bonus;
-if(e.finalGuardian&&!terrain)damage*=GuardianTransformations.factor(e)*RegionalGuardianPhases.factor(e);
+if(e.finalGuardian&&!terrain)damage*=RegionalGuardianPhases.factor(e);
+if(e.finalGuardian)damage=GuardianTransformations.limitHit(e,damage);
 e.hp-=damage;
 if(!e.boneGuard&&kind==="hex")window.ClassTraits?.hexImpact(p,e,Math.max(0,enemyHpBefore-Math.max(0,e.hp)),time);
 if(!e.boneGuard)GameEvents.emit("analytics:damage-dealt",{ownerId:effect?.ownerId||"solo",hero,enemy:e,kind:effect?.analyticsKind||effect?.castKind||kind,baseKind:kind,evolution:!!effect?.evolution,ultimate:!!effect?.ultimate,ultimateKind:effect?.ultimateKind||(effect?.ultimate?p.ultimateState?.kind:undefined),critical:crit,reaction:reaction?.name,lethal:e.hp<=0,appliedDamage:Math.max(0,enemyHpBefore-Math.max(0,e.hp))});
@@ -182,7 +184,7 @@ function fireSplash(b,e){
 }
 function icePoisonImpact(b,e){
  if(b.kind==="ice"){
-  e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
+  if(!e.finalGuardian||GuardianTransformations.factor(e)!==0)e.frozen=Math.max(e.frozen||0,1.1+b.damage*.004+p.ice*.35);
   if(b.evolution){const radius=weaponRadius(34+p.ice*3);castCue("ice",e,false,{origin:{x:e.x,y:e.y},radius,evolution:true});GameEvents.emit("weapon:elementSplashVisual",{kind:"ice",x:e.x,y:e.y,radius,evolution:true});for(const other of enemies.slice())if(other!==e&&!other.dead&&!ghostPhased(other)&&Math.hypot(other.x-e.x,other.y-e.y)<radius){hit(other,b.damage*.38,"ice",{evolution:true,ownerId:b.ownerId});if(!other.big&&!(other.immortalBy&&!other.immortalBy.dead))other.frozen=Math.max(other.frozen||0,.65);}}
  }
  if(b.kind==="poison")poisonPools.push({x:e.x,y:e.y,radius:weaponRadius((34+p.poison*5)*(b.evolution?1.35:1)),life:3.2+p.poison*.45+(b.evolution?1.6:0),damage:b.damage*(b.evolution?.36:.28),acc:0,evolution:!!b.evolution,ownerId:b.ownerId});

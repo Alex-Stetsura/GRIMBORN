@@ -1,11 +1,27 @@
 // Final encounters: real once-per-fight state changes, not alternate AoEs.
 // Active only on a native solo campaign Guardian crossing its first health threshold.
 const GuardianTransformations=(()=>{
- const forestDuration=15,rootReach=38,relayLimit=14,relaySpeed=108;
+ const rootReach=38,relayLimit=14,relaySpeed=108;
  const valid=e=>!!(state==="play"&&p.hp>0&&e===guardianRun.enemy&&e?.finalGuardian&&!e.dead&&e.guardianMap===map&&GuardianArena.active()&&!e.echoTrial&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active);
  const clear=(a,b,r)=>!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,r);
  const visible=(pt,margin)=>Math.abs(pt.x-p.x)<=Math.max(20,W/2-margin)&&Math.abs((pt.y-p.y)*.72)<=H/2-margin-12;
  const inside=(a,ar,r)=>dist(a,ar)<ar.radius-r-5&&!LocationGeometry.blocked(map,a.x,a.y,r);
+ function rootObject(e,pt,id){const hp=Math.max(24,Math.min(e.max*.025,p.damage*2.7));return {...pt,cut:false,dead:false,rootHeart:true,type:-1,big:false,id,hp,max:hp};}
+ // Last-resort geometry search: keep the original objective and HP even
+ // if a changed arena invalidates its location. Never release the barrier
+ // merely because time elapsed, the player is distant, or mobs are nearby.
+ function rescueRoot(e,others=[]){
+  const ar=GuardianArena.snapshot(),base=Math.atan2(p.y-e.y,p.x-e.x);
+  for(const separation of [68,38,12,0])for(const length of [90,70,112,55,38,22,12,0])for(let i=0;i<32;i++){
+   const a=base+i*Math.PI/16,pt={x:p.x+Math.cos(a)*length,y:p.y+Math.sin(a)*length};
+   if(!inside(pt,ar,12)||!clear(p,pt,12)||others.some(o=>dist(o,pt)<separation))continue;
+   return pt;
+  }
+  // P is itself a legal walking location in a normal arena. A point within
+  // interaction reach is enough if cramped geometry has no room for a prop.
+  if(dist(p,ar)<ar.radius-10&&!LocationGeometry.blocked(map,p.x,p.y,12))return {x:p.x,y:p.y};
+  return null;
+ }
  function rootPoints(e){
   const ar=GuardianArena.snapshot(),base=Math.atan2(p.y-e.y,p.x-e.x),out=[];
   for(const side of [-1,1]){
@@ -15,8 +31,7 @@ const GuardianTransformations=(()=>{
    search: for(const preferVisible of [true,false])for(const length of [90,112,70,145])for(const offset of [.55,.9,1.12,1.48,1.88,2.4]){
     const a=base+side*offset,pt={x:p.x+Math.cos(a)*length,y:p.y+Math.sin(a)*length};
     if(preferVisible&&!visible(pt,36)||!inside(pt,ar,18)||dist(pt,e)<48||dist(pt,e)>Math.min(660,ar.radius*1.6)||!clear(p,pt,12)||!clear(e,pt,1)||out.some(x=>dist(x,pt)<68))continue;
-    const hp=Math.max(24,Math.min(e.max*.025,p.damage*2.7));
-    choice={...pt,cut:false,dead:false,rootHeart:true,type:-1,big:false,id:out.length+1,hp,max:hp};break search;
+    choice=rootObject(e,pt,out.length+1);break search;
    }
    if(!choice){
     // Arena edge/obstacle can rule out a mirror pair: search independent
@@ -24,9 +39,10 @@ const GuardianTransformations=(()=>{
     rescue: for(const length of [70,90,112,145,55])for(let i=0;i<32;i++){
      const a=base+i*Math.PI/16,pt={x:p.x+Math.cos(a)*length,y:p.y+Math.sin(a)*length};
      if(!inside(pt,ar,18)||dist(pt,e)<48||dist(pt,e)>Math.min(660,ar.radius*1.6)||!clear(p,pt,12)||!clear(e,pt,1)||out.some(x=>dist(x,pt)<68))continue;
-     const hp=Math.max(24,Math.min(e.max*.025,p.damage*2.7));choice={...pt,cut:false,dead:false,rootHeart:true,type:-1,big:false,id:out.length+1,hp,max:hp};break rescue;
+     choice=rootObject(e,pt,out.length+1);break rescue;
     }
    }
+   if(!choice){const pt=rescueRoot(e,out);if(pt)choice=rootObject(e,pt,out.length+1);}
    if(!choice)return null;
    out.push(choice);
   }
@@ -43,26 +59,65 @@ const GuardianTransformations=(()=>{
   }
   return null;
  }
+ function startRoots(e){
+  const points=rootPoints(e);if(!points){e.rootPending=true;return false;}
+  e.transformUsed=true;e.rootPending=false;e.frozen=0;e.rootHearts={points,checkAt:time+2.5};
+  toast("ЩИТ ДРЕВА · УНИЧТОЖЬ ОБА КОРНЯ");
+  GameEvents.emit("guardian:transformation",{guardian:e,kind:"forestRoots",x:e.x,y:e.y});return true;
+ }
+ function limitHit(e,damage){
+  if(!valid(e)||e.guardianId!=="forest"||e.transformUsed||e.rootPending||e.hp<=e.max*.67||!(damage>0))return damage;
+  // A single lethal/large hit cannot bypass this mandatory state. The small
+  // epsilon commits the actual existing phase-2 threshold, not a third phase.
+  return Math.min(damage,e.hp-(e.max*.67-.000001));
+ }
  function hit(e,oldHp){
   GuardianBattleShifts.hit(e,oldHp);
   if(e.transformUsed||!valid(e)||!(e.hp>0)||oldHp<=e.max*.67||e.hp>e.max*.67||!["forest","cathedral"].includes(e.guardianId))return;
-  e.transformUsed=true;
-  if(e.guardianId==="forest"){
-   const points=rootPoints(e);if(!points)return;
-   e.rootHearts={points,until:time+forestDuration};
-   toast("ДРЕВО ВРАСТАЕТ В ЗЕМЛЮ · РАЗОРВИ ДВА КОРНЯ (E)");
-   GameEvents.emit("guardian:transformation",{guardian:e,kind:"forestRoots",x:e.x,y:e.y});
-  }else{
+  if(e.guardianId==="forest"){startRoots(e);}
+  else{
+   e.transformUsed=true;
    const points=choirPoints(e);if(!points)return;
    e.choirRelay={points,index:0,stage:"signal",remaining:.95,until:time+relayLimit,castAttempted:false};
    toast("АРХИЕПИСКОП ПОКИДАЕТ НЕФ · ДВА АЛТАРЯ ЗВОНА");
    GameEvents.emit("guardian:transformation",{guardian:e,kind:"cathedralRelay",x:e.x,y:e.y});
   }
  }
- function rootState(e){const q=e?.rootHearts;return valid(e)&&q&&time<q.until&&q.points.some(pt=>!pt.cut)?q:null;}
+ function rootState(e){const q=e?.rootHearts;return valid(e)&&q&&q.points.some(pt=>!pt.cut)?q:null;}
  function relayState(e){const q=e?.choirRelay;return valid(e)&&q&&time<q.until&&q.index<q.points.length?q:null;}
- function factor(e){const q=rootState(e);return q?1-q.points.filter(pt=>!pt.cut).length*.18:1;}
- function hold(e){return !!(rootState(e)||relayState(e));}
+ function protectedRoot(e){return !!(rootState(e)||valid(e)&&e.rootPending);}
+ function reject(e,damage){
+  if(!protectedRoot(e)||!(damage>0))return false;
+  e.rootShieldFlash=time+.3;
+  if(time>=(e.rootShieldCueAt||0)){e.rootShieldCueAt=time+.65;particle(e.x,e.y-15,"#c5d19b",6);addEffect({x:e.x,y:e.y-38,text:"НЕУЯЗВИМ",color:"#c6e4a6",vx:0,vy:-19,life:.45});}
+  return true;
+ }
+ function factor(e){return protectedRoot(e)?0:1;}
+ function hold(e){return !!(protectedRoot(e)||relayState(e));}
+ // Real navigation check: do not confuse a single obstructed straight line
+ // with an unreachable heart. The existing walking collision and circle
+ // constrain every sampled segment. A finer pass avoids narrow-gap false
+ // negatives, and relocation keeps objective HP unchanged.
+ function reachable(pt,ar){
+  if(dist(pt,ar)>=ar.radius-12||LocationGeometry.blocked(map,pt.x,pt.y,12))return false;
+  if(dist(p,pt)<=rootReach&&clear(p,pt,0)||clear(p,pt,12))return true;
+  const search=step=>{const queue=[{x:p.x,y:p.y,ix:0,iy:0}],seen=new Set(["0:0"]);for(let n=0;n<queue.length&&queue.length<4000;n++){
+   const a=queue[n];if(dist(a,pt)<=rootReach&&clear(a,pt,0))return true;
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const ix=a.ix+dx,iy=a.iy+dy,key=ix+":"+iy;if(seen.has(key))continue;const b={x:p.x+ix*step,y:p.y+iy*step,ix,iy};if(!inside(b,ar,12)||!clear(a,b,12))continue;seen.add(key);queue.push(b);}
+  }return false;};return search(28)||search(16);
+ }
+ function maintainRoots(e,q){
+  if(time<q.checkAt)return;q.checkAt=time+2.5;const ar=GuardianArena.snapshot();
+  for(const pt of q.points){if(pt.cut)continue;
+   if(reachable(pt,ar)){pt.invalidChecks=0;continue;}
+   // Invalid placement must be confirmed twice unless the actual root is
+   // outside the arena or physically blocked. Do not repair normal distance.
+   pt.invalidChecks=(pt.invalidChecks||0)+1;
+   if(pt.invalidChecks<2&&inside(pt,ar,12))continue;
+   const alternative=rescueRoot(e,q.points.filter(o=>o!==pt&&!o.cut));if(!alternative)continue;
+   Object.assign(pt,alternative,{invalidChecks:0});toast("КОРЕНЬ ПРОРОС НА ДОСТУПНОМ УЧАСТКЕ");GameEvents.emit("guardian:rootRelocated",{guardian:e,id:pt.id,x:pt.x,y:pt.y,hp:pt.hp});
+  }
+ }
  function noContact(e){const q=relayState(e);return !!q&&(q.stage==="signal"||q.stage==="travel");}
  function nearest(){
   const q=rootState(guardianRun.enemy);
@@ -73,8 +128,9 @@ const GuardianTransformations=(()=>{
  // Only the ordinary ranged primary opts in, preserving auto-selection for
  // all secondary weapons and the player's explicit Guardian focus setting.
  function rangedTarget(fallback){
-  if(isMeleeHero(hero)||p.guardianPrimaryFocus)return fallback;
-  const reach=basicAttackReach(),limit=Math.min(reach,fallback?dist(p,fallback):Infinity);
+  const shielded=!!(fallback?.finalGuardian&&protectedRoot(fallback));
+  if(isMeleeHero(hero)||p.guardianPrimaryFocus&&!shielded)return fallback;
+  const reach=basicAttackReach(),limit=Math.min(reach,fallback&&!shielded?dist(p,fallback):Infinity);
   return targets().filter(pt=>dist(p,pt)<limit&&visible(pt,12)&&clear(p,pt,0)&&!LocationGeometry.projectileBlock(map,p.x,p.y,pt.x-p.x,pt.y-p.y,1)).sort((a,b)=>dist(p,a)-dist(p,b))[0]||fallback;
  }
  function hitRoot(pt,damage){
@@ -86,7 +142,7 @@ const GuardianTransformations=(()=>{
   const e=guardianRun.enemy;
   pt.cut=pt.dead=true;pt.hp=0;pt.cutAt=time;particle(pt.x,pt.y,"#a8edb7",14);
   GameEvents.emit("guardian:rootCut",{guardian:e,id:pt.id,x:pt.x,y:pt.y,method});
-  if(!rootState(e)){toast("СВЯЗЬ РАЗОРВАНА · ДРЕВО ОГОЛЕНО");e.rootHearts=null;}
+  if(!rootState(e)){toast("СВЯЗЬ РАЗОРВАНА · ДРЕВО ОГОЛЕНО");e.rootHearts=null;e.rootPending=false;}
   else toast("КОРЕНЬ РАЗОРВАН · ОСТАЛСЯ ОДИН");
   $("sideQuestInteract").classList.add("hidden");return true;
  }
@@ -102,7 +158,9 @@ const GuardianTransformations=(()=>{
  // remain authoritative. There is no travel contact damage.
  function advance(e,dt){
   GuardianBattleShifts.advance(e);
-  if(e.rootHearts&&!rootState(e)){e.rootHearts=null;if(valid(e))toast("КОРНИ УСОХЛИ · ДРЕВО ОСВОБОЖДЕНО");}
+  if(e.rootPending&&valid(e)&&time>=(e.rootRetryAt||0)){e.rootRetryAt=time+.5;startRoots(e);}
+  const roots=rootState(e);if(roots)maintainRoots(e,roots);
+  else if(e.rootHearts&&!valid(e))e.rootHearts=null;
   const q=relayState(e);
   if(!q){if(e.choirRelay)e.choirRelay=null;return false;}
   const at=q.points[q.index];
@@ -137,15 +195,17 @@ const GuardianTransformations=(()=>{
  }
  function status(){
   const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);
-  if(q)return "КОРНИ "+q.points.filter(pt=>!pt.cut).length+"/2 · "+Math.ceil(q.until-time)+"с";
+  if(q)return "ЩИТ ДРЕВА · КОРНИ "+q.points.filter(pt=>!pt.cut).length+"/2 · НЕУЯЗВИМ";
+  if(protectedRoot(e))return "ЩИТ ДРЕВА · КОРНИ ПРОРАСТАЮТ";
   if(rel)return "ХОР "+(rel.index+1)+"/2 · "+(rel.stage==="conduct"?"ЗВОН":rel.stage==="signal"?"СИГНАЛ":"ПЕРЕХОД");
   return GuardianBattleShifts.status();
  }
  const circle=(x,y,r,color,fill=false)=>{c.beginPath();c.ellipse(x,y,r,r*.72,0,0,Math.PI*2);if(fill){c.fillStyle=color;c.fill();}else{c.strokeStyle=color;c.stroke();}};
  function draw(){
   GuardianBattleShifts.draw();
-  const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel)return;
+  const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel&&!protectedRoot(e))return;
   c.save();
+  if(protectedRoot(e)){const x=X(e.x),y=Y(e.y);c.save();c.globalAlpha=.74+(time<(e.rootShieldFlash||0)?.22:0);c.lineWidth=time<(e.rootShieldFlash||0)?3:1.6;c.strokeStyle="#d1dea0";circle(x,y,46,"#d1dea0");c.restore();}
   if(q)for(const pt of q.points){
    const x=X(pt.x),y=Y(pt.y),gx=X(e.x),gy=Y(e.y);
    // The live tether conveys the same guardian/object link; its bark is
@@ -181,7 +241,7 @@ const GuardianTransformations=(()=>{
  // screen the label stays at its real bearing instead of vanishing.
  function labels(){
   GuardianBattleShifts.labels();
-  const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel)return;
+  const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);if(!q&&!rel&&!protectedRoot(e))return;
   c.save();c.globalAlpha=1;c.font="bold 8px sans-serif";c.textAlign="center";c.textBaseline="middle";
   const tag=(pt,label,color,height)=>{
    const width=Math.min(W-12,(c.measureText(label)?.width??label.length*5)+8),margin=Math.max(28,width/2+3);
@@ -191,9 +251,10 @@ const GuardianTransformations=(()=>{
    c.fillStyle="#111b20de";c.fillRect(x-width/2,y-6,width,12);
    c.strokeStyle=color;c.lineWidth=.6;c.strokeRect(x-width/2,y-6,width,12);c.fillStyle=color;c.fillText(label,x,y+.5);
   };
+  if(protectedRoot(e))tag(e,"НЕУЯЗВИМ · ЩИТ КОРНЕЙ","#e4f3b2",83);
   if(q)for(const pt of q.points)if(!pt.cut){tag(pt,"КОРЕНЬ "+pt.id,"#d0edb6",65);const x=X(pt.x),y=Y(pt.y)-56;if(visible(pt,8)){c.fillStyle="#141e1b";c.fillRect(x-13,y,26,3);c.fillStyle="#a8d58d";c.fillRect(x-13,y,26*pt.hp/pt.max,3);}}
   if(rel)for(let i=0;i<rel.points.length;i++){const active=i===rel.index;if(i<rel.index)continue;tag(rel.points[i],"ХОР "+(i+1)+(active?rel.stage==="conduct"?" · ЗВОН":" · ПУТЬ":""),active?"#f0dfff":"#b3a5cc",67);}
   c.restore();
  }
- return Object.freeze({hit,factor,hold,noContact,advance,prompt,interact,status,draw,labels,targets,rangedTarget,hitRoot,rootReach,forestDuration,relayLimit});
+ return Object.freeze({hit,limitHit,reject,factor,hold,noContact,advance,prompt,interact,status,draw,labels,targets,rangedTarget,hitRoot,rootReach,relayLimit});
 })();
