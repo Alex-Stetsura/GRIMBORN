@@ -1,0 +1,125 @@
+{
+  "sourceSHA256": "c553191091f7ed76b2558421f484c50988805b564dc7a7f67662d17950bad53a",
+  "frames": [
+    {
+      "key": "scribe",
+      "body": [
+        232,
+        448
+      ],
+      "portrait": [
+        328,
+        328
+      ],
+      "bodySHA256": "16cef462a2012e3b38ad1a9ef558808d40b4994042ac5435eeacfb64d0c8f6a1",
+      "portraitSHA256": "56e260b39c421df1bd7c846b177ad4c49943006f4aff5a5ff0737c1ad0c5d563",
+      "sourceBoundingBox": [
+        109,
+        55,
+        368,
+        625
+      ],
+      "sourceScale": 0.7368421052631579
+    },
+    {
+      "key": "child",
+      "body": [
+        232,
+        448
+      ],
+      "portrait": [
+        328,
+        328
+      ],
+      "bodySHA256": "8b2633075d34c8bfc45f624eec5c2ea90261320ea8343eb879cdc7f699ebb9ec",
+      "portraitSHA256": "bdecc3bb27ff3001ae9d181a8f95698ebbd2d57881edcafb83b329937ed76967",
+      "sourceBoundingBox": [
+        76,
+        92,
+        305,
+        621
+      ],
+      "sourceScale": 0.7939508506616257
+    },
+    {
+      "key": "warden",
+      "body": [
+        232,
+        448
+      ],
+      "portrait": [
+        328,
+        328
+      ],
+      "bodySHA256": "19e3907c0d6334fc2d4c111fd0bc00eaebc1140c309b386ba3ab957290aef2cc",
+      "portraitSHA256": "4466acc51e3cc78ad69e5748aeb3d3ab6747e32c5d0eda23c9a5fecb019b7f5e",
+      "sourceBoundingBox": [
+        37,
+        63,
+        309,
+        625
+      ],
+      "sourceScale": 0.7473309608540926
+    },
+    {
+      "key": "echo",
+      "body": [
+        232,
+        448
+      ],
+      "portrait": [
+        328,
+        328
+      ],
+      "bodySHA256": "4c0e6594a3e4248bb18a3d77d676541bd29468c7f17dc77352eb9c88b09e0123",
+      "portraitSHA256": "127e617bdeb75596ea82411ca57328b349e2f12515953dbecd8a27023f21704d",
+      "sourceBoundingBox": [
+        112,
+        27,
+        353,
+        618
+      ],
+      "sourceScale": 0.7106598984771574
+    },
+    {
+      "key": "king",
+      "body": [
+        232,
+        448
+      ],
+      "portrait": [
+        328,
+        328
+      ],
+      "bodySHA256": "8c5ce5152cd9c8f68630ccc35e605dd968ae64b109192d5dc7ba13637302734a",
+      "portraitSHA256": "df80de13b6f4a675114fd1139f265c0a1c296cad674e6f3739ba86243ef90731",
+      "sourceBoundingBox": [
+        33,
+        17,
+        350,
+        621
+      ],
+      "sourceScale": 0.6813880126182965
+    },
+    {
+      "key": "regent",
+      "body": [
+        232,
+        448
+      ],
+      "portrait": [
+        328,
+        328
+      ],
+      "bodySHA256": "2509ed082392cb9514f31ca9da5ada4602bb2c826aab2b2be98379e815f390df",
+      "portraitSHA256": "ce10ccd7730e6f0c4f95c3453e65b20ebafda96aff822c6ba2ee2b2b266d591a",
+      "sourceBoundingBox": [
+        14,
+        17,
+        310,
+        620
+      ],
+      "sourceScale": 0.6965174129353234
+    }
+  ]
+}

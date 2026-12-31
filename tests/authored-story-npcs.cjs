@@ -10,7 +10,7 @@ const synthetic=Object.fromEntries(keys.map((k,i)=>[k,[fixture(328,328,[30+i*20,
 if(process.env.REQUIRE_AUTHORED_NPCS==='1')assert.deepEqual(Object.keys(actual).sort(),keys.slice().sort(),'six genuine source pairs required');
 const catalog={...synthetic,...actual};
 let h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
-h=h.replace("function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}","function canvasEl(id){const cv=createCanvas(1,1),stub=el(id);for(const [k,v] of Object.entries(stub))if(!['width','height','getContext'].includes(k))cv[k]=v;return cv;}function get(id){if(!elements.has(id))elements.set(id,id==='game'||id==='storySceneCanvas'?canvasEl(id):el(id));return elements.get(id);}");
+h=h.replace("function get(id){if(!elements.has(id))elements.set(id,el(id));return elements.get(id);}","function canvasEl(id){const cv=createCanvas(1,1),stub=el(id);for(const [k,v] of Object.entries(stub))if(!['width','height','getContext','toDataURL'].includes(k))cv[k]=v;return cv;}function get(id){if(!elements.has(id))elements.set(id,id==='game'||id==='storySceneCanvas'?canvasEl(id):el(id));return elements.get(id);}");
 h=h.replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?canvasEl('new'):el('new')");
 h=h.replace("fs.readFileSync(path.join(dir,src[1].split('?')[0]),'utf8')","readSource(path.join(dir,src[1].split('?')[0]))");
 const readSource=p=>p===file?source.replace(/const authoredNPC=\{.*?\};/,'const authoredNPC='+JSON.stringify(catalog)+';'):fs.readFileSync(p,'utf8');
