@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),before=process.argv[2]&&path.resolve(pro
 const H=fs.readFileSync(path.join(root,'tests/regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const parse=dir=>[...fs.readFileSync(path.join(dir,'index.html'),'utf8').matchAll(/<script\b([^>]*)>/g)].map(t=>Object.fromEntries([...t[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]))).filter(t=>t.src);
 
-const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(new Set(mobs.map(x=>x['data-mob-pack'])).size,mobs.length);A(mobs.some(x=>x['data-mob-pack']==='incense-bearer-art'&&x['data-mob-region']==='5'));const onlyIncense=process.argv.includes('--only-incense');if(onlyIncense)A.equal(mobs.length,parse(before).filter(t=>t.type==='application/grimborn-mob').length+1);
+const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(new Set(mobs.map(x=>x['data-mob-pack'])).size,mobs.length);A(mobs.some(x=>x['data-mob-pack']==='incense-bearer-art'&&x['data-mob-region']==='5'));const onlyIncense=process.argv.includes('--only-incense'),onlyBeacon=process.argv.includes('--only-beacon');if(onlyBeacon)A(mobs.some(x=>x['data-mob-pack']==='swamp-beacon-art'&&x['data-mob-region']==='3'));if(onlyIncense||onlyBeacon)A.equal(mobs.length,parse(before).filter(t=>t.type==='application/grimborn-mob').length+1);
 const selectedPairs=[[],["troll-executioner"],["troll-executioner","ghoul-trapper"],["ghoul-trapper","drowned-legionary"],["drowned-legionary","marksman-gargoyle"],["marksman-gargoyle","monk-guard"],["monk-guard","chariot-knight"],["chariot-knight"]];
 const selected=(a,id)=>a.queue.every(s=>kind(s)==='pair'?selectedPairs[id].includes(s.getAttribute('data-recurring-pair')):getId(s)===id);
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),pixels=cv=>sha(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data),flush=()=>new Promise(setImmediate);
@@ -61,7 +61,17 @@ function scene(a,map){
  A.notEqual(r('MobArtV2.sprite(10,0,0,0)'),stale);A.equal(pixels(r('MobArtV2.sprite(10,0,0,0)')),pixels(b('MobArtV2.sprite(10,0,0,0)')));
  // Cancel while both selected-region chains in flight; fetched bytes retained,
  // but old map remains and no stale delayed menu overwrite.
- r('selectCampaignMap(3);main()');A(selected(a,3));await a.drain(3);A.equal(r('map'),2);A(!r('CampaignMapLoad.active()'));A(r('RegionMobArt.ready(3)'));r('selectCampaignMap(3)');A.equal(r('map'),3);A.equal(a.queue.length,0);
+ if(onlyBeacon){
+  A(!r('window.SwampBeaconArt'));r('selectCampaignMap(3)');A(selected(a,3));A.equal(r('map'),2);let failed=false;
+  for(let j=0;j<90&&!failed;j++){
+   const q=a.queue.find(s=>kind(s)==='mob'&&s.getAttribute('data-mob-pack')==='swamp-beacon-art');
+   if(q){await a.step(q,false);failed=true;break;}
+   if(a.queue.length)await a.step(a.queue[0]);else await flush();
+  }
+  A(failed,'new beacon pack requested lazily');await a.drain(3);A.equal(r('map'),2);A(!r('RegionMobArt.ready(3)'));A.equal(r('start()'),false);A.match(a.get('panel').innerHTML,/ПОВТОРИТЬ/);
+  r('selectCampaignMap(3);main()');await flush();A(selected(a,3));A(a.queue.some(s=>s.getAttribute('data-mob-pack')==='swamp-beacon-art'));await a.drain(3);
+  A.equal(r('map'),2);A(!r('CampaignMapLoad.active()'));A(r('RegionMobArt.ready(3)'));r('selectCampaignMap(3)');A.equal(r('map'),3);A.equal(a.queue.length,0);A.equal(r('SwampBeaconArt.sprite("lit").width'),192);
+ }else{r('selectCampaignMap(3);main()');A(selected(a,3));await a.drain(3);A.equal(r('map'),2);A(!r('CampaignMapLoad.active()'));A(r('RegionMobArt.ready(3)'));r('selectCampaignMap(3)');A.equal(r('map'),3);A.equal(a.queue.length,0);}
  // Remaining four regions, no cross-region speculative requests.
  for(let i=4;i<8;i++){
   const staleIncense=i===5?r('MobArtV2.sprite(32,0,0,0)'):null;if(staleIncense)A.equal(staleIncense.width,80);
@@ -85,13 +95,13 @@ function scene(a,map){
  // Exact runtime actor native frame parity after real selected-only loading.
  let normal=0,late=0,hungry=0;
  for(let map=2;map<8;map++)for(const id of keys[map]){
-  if(id>=45){const n=id===510?1:16;for(let i=0;i<n;i++){const f=`LateSpeciesArt.sprite(${id},${i%4},${Math.floor(i/4)})`;if(!onlyIncense&&(id===53||id===54)){A.equal(r(f).width,192,f);A.notEqual(pixels(r(f)),pixels(b(f)),f);}else A.equal(pixels(r(f)),pixels(b(f)),f);late++;}}
-  else for(let d=0;d<4;d++)for(let f=0;f<6;f++)for(let action=0;action<3;action++){const q=`MobArtV2.sprite(${id},${d},${f},${action})`;if(id===32||!onlyIncense&&[34,37,38].includes(id)){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);}else A.equal(pixels(r(q)),pixels(b(q)),q);normal++;}
+  if(id>=45){const n=id===510?1:16;for(let i=0;i<n;i++){const f=`LateSpeciesArt.sprite(${id},${i%4},${Math.floor(i/4)})`;if(!onlyIncense&&!onlyBeacon&&(id===53||id===54)){A.equal(r(f).width,192,f);A.notEqual(pixels(r(f)),pixels(b(f)),f);}else A.equal(pixels(r(f)),pixels(b(f)),f);late++;}}
+  else for(let d=0;d<4;d++)for(let f=0;f<6;f++)for(let action=0;action<3;action++){const q=`MobArtV2.sprite(${id},${d},${f},${action})`;if(!onlyBeacon&&(id===32||!onlyIncense&&[34,37,38].includes(id))){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);}else A.equal(pixels(r(q)),pixels(b(q)),q);normal++;}
  }
  for(let phase=1;phase<=3;phase++)for(let d=0;d<4;d++)for(let i=0;i<8;i++){const q=`BossArtV2.sprite("11",${phase},${d},${i<6?i:0},${i<6?0:i===6?1:2})`;A.equal(pixels(r(q)),pixels(b(q)),q);hungry++;}
  A(r('MobArtV2.cacheSize()<=288&&LateSpeciesArt.cacheSize()<=64'));
  // Exact actual game world renders + authoritative gameplay state all 8 maps.
- for(let map=0;map<8;map++){const x=scene(old,map),y=scene(a,map);if(onlyIncense?map!==5:![2,3,4,5,6,7].includes(map))A.equal(x.screen,y.screen,'native screen map '+map);else if(onlyIncense&&map===5)A.notEqual(x.screen,y.screen,'native screen Cathedral changes');A.deepEqual(x.state,y.state,'state map '+map);results.push({map,beforeHash:x.screen,afterHash:y.screen,nativePixelsIdentical:x.screen===y.screen,bodyCount:mapTypes[map].length});}
+ for(let map=0;map<8;map++){const x=scene(old,map),y=scene(a,map);if(onlyBeacon||(onlyIncense?map!==5:![2,3,4,5,6,7].includes(map)))A.equal(x.screen,y.screen,'native screen map '+map);else if(onlyIncense&&map===5)A.notEqual(x.screen,y.screen,'native screen Cathedral changes');A.deepEqual(x.state,y.state,'state map '+map);results.push({map,beforeHash:x.screen,afterHash:y.screen,nativePixelsIdentical:x.screen===y.screen,bodyCount:mapTypes[map].length});}
  // Read-only API, no duplicate network and all completed regional assets durable.
  A.equal(a.queue.length,0);A.equal(a.executed.filter(x=>x.kind==='mob').length,mobs.length);
  const out={ordinaryNative:normal,lateNative:late,hungryNative:hungry,world:results,registeredMobParts:seen.size,selectedOnly:true,partialFailureRetry:true,staleCancellation:true,fallbackCacheInvalidation:true,existingHeroGate:true};

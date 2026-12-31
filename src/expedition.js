@@ -5,14 +5,17 @@ const Expedition=(()=>{
  const base=[25,34,44],huntBonus=[15,20,25],extra=[45,56,68];
  let r=null,serial=0;
  const active=()=>!!r&&!r.settled;
- const supported=id=>id===0||[1,2].includes(id)&&CampaignProgress.isUnlocked(id);
+ const supported=id=>id===0||[1,2,3].includes(id)&&CampaignProgress.isUnlocked(id);
  const cave=()=>r?.map===1;
  const village=()=>r?.map===2;
+ const swamp=()=>r?.map===3;
  const caveName="Последний спуск",caveColor="#9cc5d4";
  const caveBase=[38,48,60],caveExtra=[37,48,60],caveRepeat=[12,15,18],caveRepeatExtra=[8,10,12],LEASH=142,ESCORT_SPEED=76;
  const villageName="Пепел жатвы",villageColor="#d7a47d";
  const villageBase=[48,60,74],villageExtra=[42,56,70],villageRepeat=[14,18,22],villageRepeatExtra=[9,12,16];
- const name=id=>id===2?villageName:id===1?caveName:title;
+ const swampName="Огни на насыпи",swampColor="#b5c29a";
+ const swampBase=[20,27,34],swampExtra=[16,22,28],swampRepeat=[4,5,6],swampRepeatExtra=[4,5,6],SWAMP_IGNITE=2.4;
+ const name=id=>id===3?swampName:id===2?villageName:id===1?caveName:title;
  const bit=()=>1<<level;
  const mask=(q,k)=>Math.max(0,Number(q?.[k])||0)&7;
  function regionalReward(key,area,first,bonus,repeat,repeatBonus,risk){
@@ -21,6 +24,7 @@ const Expedition=(()=>{
  }
  const caveReward=(risk=false)=>regionalReward("expeditionCave",1,caveBase,caveExtra,caveRepeat,caveRepeatExtra,risk);
  const villageReward=(risk=false)=>regionalReward("expeditionVillage",2,villageBase,villageExtra,villageRepeat,villageRepeatExtra,risk);
+ const swampReward=(risk=false)=>regionalReward("expeditionSwamp",3,swampBase,swampExtra,swampRepeat,swampRepeatExtra,risk);
  const runLimit=()=>limit;
  function cavePos(x,y,n=40){return LocationGeometry.clearing(1,x,y,n);}
 
@@ -43,10 +47,23 @@ const Expedition=(()=>{
    ].map(([x,y,radius,need,label])=>({...LocationGeometry.clearing(2,x,y,radius+12),radius,need,label,count:0,done:false,wave:false,turnStart:0}));
    r={id:++serial,map:2,phase:"seek",camp,sites,index:0,risk:false,settled:false,targets:[],boss:null,hold:0,wave:false,path:null,riteDone:0};
   }
+  if(enabled&&map===3&&supported(map)){
+   // Use actual bog crossing geometry, not an imaginary alternate world.
+   const cross=SwampCrossing.layout()?.swamp?.crossing, x=cross?cross.x+cross.w/2:400,y=cross?cross.y+cross.h/2:-553;
+   const camp=LocationGeometry.clearing(3,-43,13,35);
+   const lamps=[[x,y-430,"Сторожевой огонь"],[x,y+330,"Маяк у переправы"],[x,y+1100,"Огонь на насыпи"],[x+800,y+1500,"Затерянный маяк"]].map(([x,y,label])=>({...LocationGeometry.clearing(3,x,y,45),label,lit:false,litAt:-1}));
+   const riskPath=[{x:lamps[2].x,y:lamps[2].y+153},{x:x+400,y:lamps[2].y+153}];
+   r={id:++serial,map:3,phase:"source",camp,lamps,riskPath,pathIndex:0,index:0,last:0,flame:0,flameMax:0,finalHold:0,litCount:0,relights:0,hitLoss:0,wetTime:0,wet:false,damageAt:-1e9,waves:[false,false,false,false],risk:false,settled:false,targets:[],boss:null,hold:0,wave:false,path:null};
+  }
   $("sideQuestInteract").classList.add("hidden");
  }
  function open(){
   if(state!=="menu"||!supported(map))return false;
+  if(map===3){
+   const q=save.expeditionSwamp;
+   panel(`<div class="curse-card" style="--soul-color:${swampColor}"><div class="eyebrow">МЁРТВЫЕ ТОПИ · ЭКСПЕДИЦИЯ</div><h2>${swampName}</h2><p>Огни переправы погасли. Возьми пламя у сторожевого фонаря, перенеси его через настоящую переправу к двум маякам. Пламя угасает со временем, быстрее на сыром берегу и после полученных ударов. Если погасло, вернись к последнему зажжённому фонарю и попробуй снова. Второй маяк открывает выбор: возвращение или путь к затерянному огню.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${swampReward(false)} ◈ · с затерянным маяком ${swampReward(true)} ◈</span></div><p>До 12 минут. Первый успех на каждой сложности даёт полную награду, повторный — меньшую. За гибель и уход без возвращения награды нет. Печать Хранителя не открывается.</p>${q?.clears?`<p>Переправ: ${q.clears} · третий маяк: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Запись паромщика:</b> «Когда все три огня горят, путник видит берег. Когда гаснет последний, не ищи короткой дороги по воде».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
+   state="expedition-menu";return true;
+  }
   if(map===2){
    const q=save.expeditionVillage;
    panel(`<div class="curse-card" style="--soul-color:${villageColor}"><div class="eyebrow">КРОВАВАЯ ДЕРЕВНЯ · ЭКСПЕДИЦИЯ</div><h2>${villageName}</h2><p>На пепелище осталось два очага скверны. Зажги каждый и заманивай восставших в отмеченный круг: засчитываются только убитые внутри него. Не стой на месте, отводи толпу и возвращайся к обряду. После двух очагов можно уйти или отыскать парные чаши погребения.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${villageReward(false)} ◈ · с парными чашами ${villageReward(true)} ◈</span></div><p>До 12 минут. Первый успех на каждой сложности даёт полную награду, повторный — меньшую. За гибель и уход без обряда награды нет. Печать Хранителя не открывается.</p>${q?.clears?`<p>Обрядов: ${q.clears} · полный обряд: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Запись из деревенской книги:</b> «Последний колокол замолк. Чаши не спасли живых, но ни одно из имён больше не стереть».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
@@ -66,6 +83,7 @@ const Expedition=(()=>{
  }
  function target(){
   if(!active())return null;
+  if(swamp())return swampTarget();
   if(village())return r.phase==="return"||r.phase==="extract"?r.camp:r.sites[r.index];
   if(cave()){
    if(r.phase==="seek")return r.mine;
@@ -77,6 +95,11 @@ const Expedition=(()=>{
   return null;
  }
  function near(){
+  if(swamp()){
+   if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["source","carrying","recover","choice","return"].includes(r.phase)||r.phase==="carrying"&&r.flame<=0)return false;
+   const dest=r.phase==="return"?r.camp:r.phase==="recover"?r.lamps[r.last]:r.lamps[r.index];
+   return !!dest&&dist(p,dest)<=42&&!LocationGeometry.firstBlock(3,p.x,p.y,dest.x-p.x,dest.y-p.y,0)&&!(r.phase==="carrying"&&r.index===3&&r.finalHold<SWAMP_IGNITE-1e-6);
+  }
   if(village()){
    if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["seek","choice","return"].includes(r.phase))return false;
    const dest=target();return !!dest&&dist(p,dest)<=42&&!LocationGeometry.firstBlock(2,p.x,p.y,dest.x-p.x,dest.y-p.y,0);
@@ -107,6 +130,7 @@ const Expedition=(()=>{
   $("sideQuestInteract").classList.add("hidden");
   if(cave())return caveOffer();
   if(village())return villageOffer();
+  if(swamp())return swampOffer();
   if(r.phase==="hunt"||r.phase==="final"){
    const role=r.phase==="final"?"final":"hunt";
    r.boss=spawnAt(target(),true,role);if(!r.boss)return false;
@@ -123,6 +147,17 @@ const Expedition=(()=>{
  }
  function choose(path){
   if(!active()||state!=="expedition-choice")return false;
+  if(swamp()){
+   if(r.phase==="choice"&&["safe","risk"].includes(path)){
+    r.path=path;r.risk=path==="risk";
+    if(r.risk){r.index=3;swampStartCarry();}
+    else{r.phase="return";toast("МАЯКИ ЗАЖЖЕНЫ · ВЕРНИСЬ К КОСТРУ");}
+   }else if(r.phase==="recover"&&r.risk&&["safe","retry"].includes(path)){
+    if(path==="retry"){swampStartCarry();r.relights++;}
+    else{r.risk=false;r.path="safe";r.phase="return";toast("ТРЕТИЙ МАЯК ОСТАВЛЕН · ВОЗВРАЩЕНИЕ");}
+   }else return false;
+   state="play";resume();return true;
+  }
   if(village()){
    if(r.phase!=="choice"||!["safe","risk"].includes(path))return false;
    r.path=path;r.risk=path==="risk";
@@ -152,6 +187,7 @@ const Expedition=(()=>{
   if(!active()||state!=="play")return;
   if(cave()){caveUpdate(dt);return;}
   if(village()){villageUpdate(dt);return;}
+  if(swamp()){swampUpdate(dt);return;}
   if(time>=limit){r.expired=true;finish(false);return;}
   if(r.phase==="defend"){
    const contested=enemies.some(e=>!e.dead&&dist(e,r.fire)<52);
@@ -166,9 +202,14 @@ const Expedition=(()=>{
   const btn=$("sideQuestInteract");btn.classList.toggle("hidden",!near());
   if(near())btn.textContent=r.phase==="seek"?"ОСМОТРЕТЬ КОСТЁР · E":r.phase==="hunt"?"ВЫЗВАТЬ ДОЗОРНОГО · E":r.phase==="final"?"ВЫЗВАТЬ КАПИТАНА · E":"ВЕРНУТЬСЯ · E";
  }
- function markers(){const t=target();if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
+ function markers(){const t=target();if(swamp())return t?[{x:t.x,y:t.y,color:swampColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label||"Сухой проход",track:true}]:[];if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
  function status(){
   if(!active())return "";
+  if(swamp()){
+   const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
+   const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Последний огонь — реши":r.phase==="recover"?"Огонь погас · вернись к фонарю":r.phase==="carrying"?`Пламя ${Math.ceil(r.flame)} с${r.index===3&&r.finalHold>0?" · Розжиг "+Math.floor(100*r.finalHold/SWAMP_IGNITE)+"%":r.wet?" · СЫРОЙ БЕРЕГ":""}`:"Найди сторожевой огонь";
+   return "✦ "+label+distance+" · "+clock(Math.max(0,runLimit()-time));
+  }
   if(village()){
    const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
    const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Реши судьбу парных чаш":r.phase==="cleanse"?(r.index>=2?`Чаша · ${t.count}/${t.need} · до перехода ${Math.min(t.need-t.count,2-(t.count-t.turnStart))}`:`Очисти круг · ${t.count}/${t.need}`):`Найди: ${t.label}`;
@@ -187,6 +228,7 @@ const Expedition=(()=>{
   if(!active()||!["play","pause","expedition-choice","upgrade"].includes(state))return;
   if(cave()){caveDraw();return;}
   if(village()){villageDraw();return;}
+  if(swamp()){swampDraw();return;}
   // The actual camp and ritual sites are made of the existing native forest
   // gravestones/logs/fire; the objective arrow works even without map purchase.
   const t=target();if(!t)return;
@@ -201,6 +243,7 @@ const Expedition=(()=>{
  function settle(win){
   if(cave())return caveSettle(win);
   if(village())return villageSettle(win);
+  if(swamp())return swampSettle(win);
   if(!active()||state==="over"||win&&(r.phase!=="extract"||p.hp<=0||dist(p,r.camp)>42||time>=limit)||!Economy.beginSettlement())return false;
   r.settled=true;
   const earned=win?reward(r.risk):0;
@@ -365,7 +408,120 @@ const Expedition=(()=>{
   else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
   c.restore();
  }
- GameEvents.on("player:hurt",ev=>{if(cave()&&active()&&r.escort&&ev.appliedDamage>0&&dist(p,r.escort)<=LEASH){r.escort.coverUntil=Math.max(r.escort.coverUntil,time+1.15);}});
+ function swampTarget(){
+  if(r.phase==="return"||r.phase==="extract")return r.camp;
+  if(r.phase==="recover")return r.lamps[r.last];
+  const dest=r.lamps[r.index];
+  if(r.phase==="carrying"&&r.index===3&&r.pathIndex<r.riskPath.length&&LocationGeometry.firstBlock(3,p.x,p.y,dest.x-p.x,dest.y-p.y,12))return r.riskPath[r.pathIndex];
+  return dest;
+ }
+ function swampStartCarry(){
+  // Fixed, visible allowance derived from the verified dry route length and
+  // the slowest original walking speed (70). No hidden time scaling.
+  const source=r.lamps[r.last],dest=r.lamps[r.index],route=r.index===3?[source,...r.riskPath,dest]:[source,dest];
+  const length=route.slice(1).reduce((n,x,i)=>n+dist(x,route[i]),0);
+  r.flameMax=Math.ceil(length/70)+(r.index===3?3:4);r.flame=r.flameMax;
+  r.phase="carrying";r.wet=false;r.pathIndex=0;r.finalHold=0;
+  if(!r.waves[r.index]){
+   r.waves[r.index]=true;
+   for(let i=0;i<(r.index===3?10:4)&&enemies.length<125;i++){
+    // The voluntary final leg is exposed to a pursuit FROM the dry detour,
+    // not simply a pile of enemies waiting beside the final lamp. The
+    // normal enemies still chase and attack using their own map AI.
+    const anchor=r.index===3&&i>=4?r.riskPath[i<7?0:1]:dest;
+    const a=2.399*i+r.index,rr=r.index===3&&i>=4?190:120,spot=LocationGeometry.free(3,anchor.x+Math.cos(a)*rr,anchor.y+Math.sin(a)*rr,13),before=enemies.length;
+    if(dist(p,spot)<105)continue;
+    if(r.index===3&&i===0&&nightForcedAllowed(55))spawn(false,55);else spawn(false);
+    if(enemies.length===before)continue;const enemy=enemies.at(-1);enemy.x=spot.x;enemy.y=spot.y;enemy.expeditionId=r.id;enemy.expeditionRole="beacon";r.targets.push(enemy);
+   }
+  }
+  toast("ПЛАМЯ В ФОНАРЕ · НЕ ДАЙ ЕМУ ПОГАСНУТЬ");
+ }
+ function swampOffer(){
+  if(r.phase==="source"){
+   r.lamps[0].lit=true;r.lamps[0].litAt=time;r.last=0;r.index=1;swampStartCarry();return true;
+  }
+  if(r.phase==="recover"){
+   if(r.risk&&r.index===3){
+    state="expedition-choice";release();soundtrack.pause();
+    panel(`<div class="curse-card" style="--soul-color:${swampColor}"><div class="eyebrow">ПЛАМЯ ПОГАСЛО</div><h2>Последняя попытка?</h2><p>Два маяка уже зажжены. Возьми огонь снова или оставь затерянный маяк и вернись с основной наградой.</p><button class="full start" onclick="Expedition.choose('retry')">Зажечь снова</button><button class="full" onclick="Expedition.choose('safe')">Возвращение · ${swampReward(false)} ◈</button></div>`);return true;
+   }
+   r.relights++;swampStartCarry();return true;
+  }
+  if(r.phase==="carrying"){
+   const lamp=r.lamps[r.index];if(lamp.lit)return false;lamp.lit=true;lamp.litAt=time;r.litCount++;r.last=r.index;r.flame=0;GameEvents.emit("expedition:beacon-lit",{id:r.id,index:r.index});
+   if(r.index===1){r.index=2;swampStartCarry();}
+   else if(r.index===2){r.phase="choice";toast("ДВА МАЯКА ГОРЯТ · ВЫБЕРИ ПУТЬ");}
+   else{r.phase="return";toast("ТРИ МАЯКА ГОРЯТ · ВЕРНИСЬ К КОСТРУ");}
+   return true;
+  }
+  if(r.phase==="choice"){
+   state="expedition-choice";release();soundtrack.pause();
+   panel(`<div class="curse-card" style="--soul-color:${swampColor}"><div class="eyebrow">ДВА МАЯКА ГОРЯТ</div><h2>Затерянный огонь</h2><p>Сухая насыпь ведёт ко входу. Можно перенести пламя дальше, за трясину, к третьему фонарю. Его холодный фитиль разгорается 2,4 секунды: двигайся рядом с ним, полученный удар или уход прерывает розжиг. На сыром берегу огонь угасает быстрее. Если он погаснет, возвращайся к этому маяку.</p><button class="full start" onclick="Expedition.choose('safe')">Возвращение · ${swampReward(false)} ◈</button><button class="full" onclick="Expedition.choose('risk')">Затерянный маяк · ${swampReward(true)} ◈</button></div>`);return true;
+  }
+  if(r.phase==="return"){r.phase="extract";return !!swampSettle(true);}
+  return false;
+ }
+ function swampWet(){
+  // Actual water geometry, not a fictional invisible slow field.
+  return LocationGeometry.query(3,p.x-28,p.y-28,p.x+28,p.y+28,true).some(o=>o.kind==="bogPool"&&Math.hypot(Math.max(o.x-p.x,0,p.x-o.x-o.w),Math.max(o.y-p.y,0,p.y-o.y-o.h))<=28);
+ }
+ function swampUpdate(dt){
+  if(time>=runLimit()){r.expired=true;swampSettle(false);return;}
+  if(r.phase==="carrying"){
+   r.wet=swampWet();if(r.wet)r.wetTime+=dt;
+   r.flame=Math.max(0,r.flame-dt*(r.wet?1.6:1));
+   if(r.index===3&&r.pathIndex<r.riskPath.length){
+    const dest=r.lamps[3];
+    if(!LocationGeometry.firstBlock(3,p.x,p.y,dest.x-p.x,dest.y-p.y,12))r.pathIndex=r.riskPath.length;
+    else if(dist(p,r.riskPath[r.pathIndex])<60)r.pathIndex++;
+   }
+   if(r.index===3){
+    const dest=r.lamps[3];const sheltered=dist(p,dest)<=42&&!LocationGeometry.firstBlock(3,p.x,p.y,dest.x-p.x,dest.y-p.y,0);
+    r.finalHold=sheltered?Math.min(SWAMP_IGNITE,r.finalHold+dt):0;
+   }
+   if(r.flame<=0){r.phase="recover";r.wet=false;r.finalHold=0;toast("ОГОНЬ ПОГАС · ВЕРНИСЬ К ПОСЛЕДНЕМУ МАЯКУ");GameEvents.emit("expedition:beacon-extinguished",{id:r.id,index:r.index});}
+  }
+  const btn=$("sideQuestInteract"),ready=near();btn.classList.toggle("hidden",!ready);
+  if(ready)btn.textContent=r.phase==="source"?"ВЗЯТЬ ОГОНЬ · E":r.phase==="recover"?"ВОССТАНОВИТЬ ОГОНЬ · E":r.phase==="choice"?"ВЫБРАТЬ ПУТЬ · E":r.phase==="return"?"ВЕРНУТЬСЯ · E":"ЗАЖЕЧЬ МАЯК · E";
+ }
+ function swampDraw(){
+  const show=(site,lit,litAt=-1)=>{
+   const x=X(site.x),y=Y(site.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
+   const f=lit?Math.max(0,Math.min(1,(time-litAt)/.38)):0;
+   // Same physical post remains at the fixed point. Only the internal
+   // flame fades in; no teleport, collision change or flash over the body.
+   SwampBeaconArt.draw(c,"unlit",x,y,52);
+   if(f>0){SwampBeaconArt.draw(c,"lit",x,y,52,f);glow(x+9,y-20,25* f,"#d4a669",.08*f);}
+  };
+  show(r.camp,true,-100);
+  for(const [i,s] of r.lamps.entries())if(i<3||r.risk||s.lit)show(s,s.lit,s.litAt);
+  if(r.phase==="carrying"&&r.index===3&&r.finalHold>0){
+   const q=r.lamps[3],x=X(q.x),y=Y(q.y);c.save();c.lineWidth=2;c.strokeStyle="#b9a170";c.beginPath();c.arc(x,y-38,10,-Math.PI/2,-Math.PI/2+Math.PI*2*r.finalHold/SWAMP_IGNITE);c.stroke();c.restore();
+  }
+  if(r.phase==="carrying"&&r.flame>0){
+   const x=X(p.x),y=Y(p.y),side=p.dx<0?1:-1,moving=Math.hypot(mx||0,my||0)>.08,swing=moving?Math.sin(anim*10)*1.3:0;
+   SwampBeaconArt.draw(c,"carry",x+side*9,y-9+swing,15);
+   glow(x+side*9,y-14+swing,16,"#d9aa67",.06);
+  }
+  const t=target();if(!t)return;let x=X(t.x),y=Y(t.y);c.save();c.fillStyle=swampColor;
+  if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("✦",x,y-57);}
+  else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
+  c.restore();
+ }
+ function swampSettle(win){
+  return regionalSettle(win,{key:"expeditionSwamp",rewards:swampReward,valid:()=>r.litCount===(r.risk?3:2)&&r.path!==null,title:swampName,color:swampColor,success:"ОГНИ ВОЗВРАЩЕНЫ",expired:"ТУМАН ЗАКРЫЛ ПЕРЕПРАВУ",detail:()=>r.risk?"Три маяка показывают живой берег.":"Два маяка снова горят.",loss:"Путь остался во тьме."});
+ }
+ GameEvents.on("player:hurt",ev=>{
+  if(cave()&&active()&&r.escort&&ev.appliedDamage>0&&dist(p,r.escort)<=LEASH)r.escort.coverUntil=Math.max(r.escort.coverUntil,time+1.15);
+  if(swamp()&&active()&&r.phase==="carrying"&&ev.appliedDamage>0){
+   r.finalHold=0;
+   if(time-r.damageAt>=.65){
+    r.damageAt=time;const loss=Math.min(r.flame,2.6);r.flame-=loss;r.hitLoss+=loss;
+    toast("УДАР · ПЛАМЯ −"+Math.ceil(loss)+" С");
+   }
+  }
+ });
  GameEvents.on("enemy:death",e=>{if(active()&&e.expeditionId===r.id&&e.killOwnerId==="solo")e.expeditionKilled=true;villageDeath(e);});
  return Object.freeze({active,supported,name,prepare,open,begin,offer,choose,update,markers,status,draw,settle,snapshot:()=>r});
 })();
