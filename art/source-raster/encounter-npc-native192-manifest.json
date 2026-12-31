@@ -1,8 +1,9 @@
 {
   "sources": {
-    "idle": "3fe8eb89266992257d5d8b83939160e1450752ba80841fe487a153e7469f18e2",
-    "stride": "57b0aeee9d8cd25938a173a606b82822e07f2e810d8755e5906001aa198b8298",
-    "passing": "e45a3d57e8c09cfc5cdb48494ad8a4e5634be58f6691d7016ddf0ed96411d604"
+    "a": "c5c473c1ae30999e9a3ba4b2863b76a74e990fa755fd28aa0d22b463417efd94",
+    "b": "86c7ec4343fea0f978938d740544255e07116c4e7a97a26aee4dbff36cbbb481",
+    "left-a": "f361cdb4def8c52cb1cd72aa7beaaf2ba31ecd813f948caa4719302982ed632e",
+    "left-b": "18bd512360f6e4a6df5bb0ed7708a2daa3b729f20cf26285a9a8dbedb1421d44"
   },
   "size": 192,
   "names": [
@@ -21,336 +22,336 @@
       "slot": 0,
       "pose": "idle",
       "bbox": [
-        49,
+        45,
         17,
-        139,
+        145,
         183
       ],
-      "scale": 0.40389294403892945,
-      "sha256": "a3cf084801e86e160cd32c8cea732f1dcf52eac653dca11615c59e26f8e1c4bd",
-      "rawSpanSHA256": "89837e7dde4099a70757dca9742d477c80c34e5504251d779d5c060b55cde529"
+      "scale": 0.6240601503759399,
+      "sha256": "d6f48c44267a346e70304b8a775d096ec4ab75af4d60b1ca4970989849a96d2f",
+      "rawSpanSHA256": "6b72adccc28ced69661bdfc8d31ce6073b2f37288871a41d86b40f653190600d"
     },
     {
       "name": "traveler",
       "slot": 1,
       "pose": "strideA",
       "bbox": [
-        40,
+        47,
         17,
-        148,
+        142,
         183
       ],
-      "scale": 0.5608108108108109,
-      "sha256": "b9e25eaad8a8e835a1a1dd0f77fd3007a167818a708e7598c8c23b7b3f89c2da",
-      "rawSpanSHA256": "fa553a73f728d2c7fe8f46536db39f12ff5ec7f9358990bf54cad72e32a26a01"
+      "scale": 0.6102941176470589,
+      "sha256": "d7ca662ad3c92010e3387dca78d6806a8f2ca88e6273044a372303b780e6bd35",
+      "rawSpanSHA256": "3264cf14c7910a7238d70aa600e9b79f7e5808dcedce6246f10751168dc21708"
     },
     {
       "name": "traveler",
       "slot": 2,
       "pose": "passing",
       "bbox": [
-        45,
+        49,
         17,
-        142,
+        144,
         183
       ],
-      "scale": 0.39243498817966904,
-      "sha256": "3ff9f4203ede2083744c4d908934a6b202a751d1a059dc026ba24b379e2bd77e",
-      "rawSpanSHA256": "70e3a83a021bae25a06350af7207a67b358162c6bb2b46fba0db48ca93bb2c82"
+      "scale": 0.6264150943396226,
+      "sha256": "20694b974f44b4dcb6e8a91c4f378173b6dd29624231f8d3a41032004ef807ad",
+      "rawSpanSHA256": "cb9938b9bd25cad7a70e75733659c38e8b94d5bb57d1c1933e5135f43aa2d5e0"
     },
     {
       "name": "traveler",
       "slot": 3,
       "pose": "strideB",
       "bbox": [
-        39,
+        43,
         17,
-        147,
+        148,
         183
       ],
-      "scale": 0.5763888888888888,
-      "sha256": "42f128bdbff5e12355a7d214ba7394baf0f86b020be6891346af536dac63609b",
-      "rawSpanSHA256": "83571226405432bd731ded7a553bff822b31cc8331a9e80fc625f2ed1f0ffb59"
+      "scale": 0.40096618357487923,
+      "sha256": "1e1f42708fefe0ee56c6db1e2ebcf6a84c96fba7b9bcdc4f55a49a47797654a5",
+      "rawSpanSHA256": "93cb2b7e7d78e497634f26397b2163ca1ce432d14904d4d91f260abeac55ba96"
     },
     {
       "name": "knight",
       "slot": 4,
       "pose": "idle",
       "bbox": [
-        53,
+        46,
         17,
-        134,
+        146,
         183
       ],
-      "scale": 0.39903846153846156,
-      "sha256": "d36114edd20071d680ebc6210a65005841c8f408d1e0ac0cfea897205ffc4240",
-      "rawSpanSHA256": "749b1fb34edb4da47d7851748cd697547ad739e9cd15b35b39a1955bd88dd70e"
+      "scale": 0.6102941176470589,
+      "sha256": "ef3ee17d7a706290796998c1f65ec246bf88da3d3724ab1782f4ada308378f53",
+      "rawSpanSHA256": "d13482303246e499da9838e1a618f80721024264720cd09016238c5be7790802"
     },
     {
       "name": "knight",
       "slot": 5,
       "pose": "strideA",
       "bbox": [
-        36,
+        48,
         17,
-        134,
+        143,
         183
       ],
-      "scale": 0.5608108108108109,
-      "sha256": "f02d9f46e1dffd13a88a4e32391b0b3a6e1765d0dc9eada5d2c4efc77ff1d222",
-      "rawSpanSHA256": "1dd37a1f0e2b477c5d793a12fa571b789929ca91c05d76f919810faace0d427d"
+      "scale": 0.5992779783393501,
+      "sha256": "0bc46368dc27e09c75449cd7711ea62039c4e020f2e048c9a169b3dc58890905",
+      "rawSpanSHA256": "d36461dd5cc6ad3c3b84ceb628549757d1c804e66baa71d4108a794aa01f89ba"
     },
     {
       "name": "knight",
       "slot": 6,
       "pose": "passing",
       "bbox": [
-        46,
+        47,
         17,
-        135,
+        142,
         183
       ],
-      "scale": 0.38875878220140514,
-      "sha256": "6e444a20ecffffcbacda97e4451267e491631d48c6139a8b84d6aea4ab5c2190",
-      "rawSpanSHA256": "feb78ea5d70126645f0019b366c564f7d4834d65a6b19b73089574030fb5eee4"
+      "scale": 0.6125461254612546,
+      "sha256": "da370fb969290584dc957a8adcce81ec371633a1e8eb24c90871c367179c6f03",
+      "rawSpanSHA256": "f42a9a4b5cd77a108b1bc64b98a33d84d69d1b35944a1a77cff92b4f4d79de17"
     },
     {
       "name": "knight",
       "slot": 7,
       "pose": "strideB",
       "bbox": [
-        32,
+        49,
         17,
-        139,
+        144,
         183
       ],
-      "scale": 0.5743944636678201,
-      "sha256": "ffcecbce28241ec3d53be44f6d7df5e914a03e21e42d9fd202df7bfd79a23b35",
-      "rawSpanSHA256": "2a9493492a85c57e5c5ee3efb73ac3e086e5ae3d4996ac0ab24f250616bacfbd"
+      "scale": 0.39903846153846156,
+      "sha256": "f7bd12c36a01463ca1c8b82c5268977c1660b2d78c7bf160989324394f95024c",
+      "rawSpanSHA256": "3f25379150a0c9a1bc3d9717fd0cee096c32c7e99c81289e1017a3bfcacea608"
     },
     {
       "name": "child",
       "slot": 8,
       "pose": "idle",
       "bbox": [
-        49,
+        57,
         17,
-        132,
+        141,
         183
       ],
-      "scale": 0.5,
-      "sha256": "d7b167115eeb1e7fb69d8ddfa14e2db3ddcda56b6511bb90b6046fb26dae4aca",
-      "rawSpanSHA256": "2d43b12bbdaa4f5a123b910c8f0b5098b88e4ced73a0557a3e04523e1007c3ee"
+      "scale": 0.6974789915966386,
+      "sha256": "15daefefa89f552758a506484f2b78aa86d7f2795d333296352470adc8e6ae1f",
+      "rawSpanSHA256": "a9d5893af5064aec7307860ce825132fac0e776186f26db143a0064d680f2340"
     },
     {
       "name": "child",
       "slot": 9,
       "pose": "strideA",
       "bbox": [
-        38,
+        59,
         17,
-        136,
+        137,
         183
       ],
-      "scale": 0.6887966804979253,
-      "sha256": "d9d8ea37d56dc708a4c8fe105ba7ed8c3aa351e5d1902d96f1b7144abc0c86bc",
-      "rawSpanSHA256": "810f149890e4e96e7f84e1f09058d1ebac3493d94178880e8f500bcfd51c4562"
+      "scale": 0.694560669456067,
+      "sha256": "2b7c86891f8dc40772e45c7c8ecf5d69d33ff3c206ae64e6f992711c2e092ced",
+      "rawSpanSHA256": "2abf4cc7ad272ba5ed48f30e9b937cd7156094428a59d22463c168e31dcd3cbb"
     },
     {
       "name": "child",
       "slot": 10,
       "pose": "passing",
       "bbox": [
-        49,
+        59,
         17,
-        136,
+        137,
         183
       ],
-      "scale": 0.48255813953488375,
-      "sha256": "dd330eafec50405a4090e248365366d1d8375b651f46523747b15ab31c5d380c",
-      "rawSpanSHA256": "77e5ac2584d2886473437bf764d4ad7faede1bba12b8477dd10d454c4f959489"
+      "scale": 0.7033898305084746,
+      "sha256": "023a9df056f8357a0c1ae0beeab2c146edffd48a0f63339451206cb86124dca8",
+      "rawSpanSHA256": "6df6e7791191a2b0750022a93fb4c3f933b19e0bbc98a4dfb5aaf95c754b3f05"
     },
     {
       "name": "child",
       "slot": 11,
       "pose": "strideB",
       "bbox": [
-        40,
+        59,
         17,
-        144,
+        138,
         183
       ],
-      "scale": 0.70042194092827,
-      "sha256": "eae40c3da09359a40b9a27016cd2eb7880309c72422fa122e601cf87159ff3fa",
-      "rawSpanSHA256": "305018979286c5412054d0e9cb6695a3b84c4397fb347cbfcf823437f1ae6c5c"
+      "scale": 0.42783505154639173,
+      "sha256": "2f5a76fa4ee7a0dab18c588ea0f2f084f1c15f88db7fd43220ac0d4039af784d",
+      "rawSpanSHA256": "3879548185f215a1f5e0107dfc7230c7d58974c0b3cdd2b06f21fec30a542a8d"
     },
     {
       "name": "merchant",
       "slot": 12,
       "pose": "idle",
       "bbox": [
-        43,
+        41,
         17,
-        148,
+        153,
         183
       ],
-      "scale": 0.40389294403892945,
-      "sha256": "a4f9a95b3e5e03d396f427f7fb34c09981a6c3102be45e74487acac192ccbb42",
-      "rawSpanSHA256": "0f30a16963e7af5b3ca5220acb56c12faf34db2d4624ffac9b9299ba54ef6830"
+      "scale": 0.6102941176470589,
+      "sha256": "fad81e31860aae87a2e204eb88fc829212a78aa626fd19fe658fd93ee8a295a2",
+      "rawSpanSHA256": "f1cabf26a05d9c0d2322534a384173d459caca5f86759813675af547cfb3c793"
     },
     {
       "name": "merchant",
       "slot": 13,
       "pose": "strideA",
       "bbox": [
-        40,
+        47,
         17,
-        150,
+        149,
         183
       ],
-      "scale": 0.5589225589225589,
-      "sha256": "7ff8f9a9f0617213c2ed53f311ebbea5b7223d36003a3bcae368f0a900038ffb",
-      "rawSpanSHA256": "257375416bd727cc272eda33aede03bce1255db3c3a7d9b52d47c4326a1d2966"
+      "scale": 0.6036363636363636,
+      "sha256": "ce36dbea94dc8eb20ee1fb1c998d317ada07c4f891eba687cdcadd34bc50d5a9",
+      "rawSpanSHA256": "9f97d9062de25fdd62eda48d799b14eda91cd6dd1eb99e40747bccf733a603c2"
     },
     {
       "name": "merchant",
       "slot": 14,
       "pose": "passing",
       "bbox": [
-        42,
+        49,
         17,
-        151,
+        147,
         183
       ],
-      "scale": 0.38875878220140514,
-      "sha256": "b0ce1ec5f6254d9e010f563b5b47d7b7ae2f670220e17578f1eea2a65638ef12",
-      "rawSpanSHA256": "e59dfb4bbf8801f6a9ae375a71c9d0b2ffc46dd2bfe0020cb083b55e21ad0896"
+      "scale": 0.6171003717472119,
+      "sha256": "6e962669ac7cb07ad7d8cd04dafccaa30d1a1f03df14a7f9d4e1f738036da14d",
+      "rawSpanSHA256": "e2b33facecc924c50069c83ca4f5097d2abcd2e1988d8a3321192406739c3226"
     },
     {
       "name": "merchant",
       "slot": 15,
       "pose": "strideB",
       "bbox": [
-        40,
+        49,
         17,
-        152,
+        150,
         183
       ],
-      "scale": 0.5724137931034483,
-      "sha256": "72dc96efe401baa921554e2e2ccbe0d9f2b28b011a86dcda9bd540b68d3a6e93",
-      "rawSpanSHA256": "68bb1242cc4b49be6bba20f77386b38492481d6a5418d22a57efca3a484c5745"
+      "scale": 0.4029126213592233,
+      "sha256": "fc27a37fd1b8e0c0fda56949da978424b1eda042f6580f1c60ddf49762c73965",
+      "rawSpanSHA256": "5b2c66bb89b84446ab59ae1881959ee3cb28a5a349ff751ff9d999c0d4967dbf"
     },
     {
       "name": "prisoner",
       "slot": 16,
       "pose": "idle",
       "bbox": [
-        52,
+        61,
         17,
-        130,
+        135,
         183
       ],
-      "scale": 0.40389294403892945,
-      "sha256": "46f67ab928a6e524dc4c21ea4f1cc31ae3cf9cc8e3a7d3137d5e2350c7e4300f",
-      "rawSpanSHA256": "0d71366c841b8981f3f166ebc0b1c0b54802ef967a996bed025b282ceb529152"
+      "scale": 0.5928571428571429,
+      "sha256": "7590e24ffe084757d8097b9bcda8619b7e367736653ae7753b7fe46c69db6297",
+      "rawSpanSHA256": "d548765567016bdc6db66ee7b4e9f455cf706bedbcb4197d3361257485931d7b"
     },
     {
       "name": "prisoner",
       "slot": 17,
       "pose": "strideA",
       "bbox": [
-        34,
+        62,
         17,
-        139,
+        134,
         183
       ],
-      "scale": 0.5627118644067797,
-      "sha256": "bd059f4f268c6390fa3048ba070c3174d81d14b55161e46d687a19e85a487edd",
-      "rawSpanSHA256": "f901deb41d9eed25a0613af7089c656d930082de5f14ddf281884344e34e40ea"
+      "scale": 0.5824561403508772,
+      "sha256": "3de01d4635e5b565606bf538be105038dec235d098087eba49105fce44f764bf",
+      "rawSpanSHA256": "49b79cc233aff982cb41dd16268e679767c9defbccc5dc06fe885903828a55ec"
     },
     {
       "name": "prisoner",
       "slot": 18,
       "pose": "passing",
       "bbox": [
-        49,
+        63,
         17,
-        129,
+        135,
         183
       ],
-      "scale": 0.40096618357487923,
-      "sha256": "86d119ba8e4dab9ecf5c49074dc1ae56598d5ef09af2116f86d08e88f89bf0d8",
-      "rawSpanSHA256": "670a0be2f8178bf6c3ea60acec0967b4924d09f9c022030900b15beac3caff52"
+      "scale": 0.5928571428571429,
+      "sha256": "ba7c203b9d3ba443a44b8c033c7446a00eddc03122741ed2eebc8797d6ba3aa0",
+      "rawSpanSHA256": "b04b89d7bb87243713640e45d2b5befdbc1fc88cfe35d68f78d9a9a57503a8d5"
     },
     {
       "name": "prisoner",
       "slot": 19,
       "pose": "strideB",
       "bbox": [
-        34,
+        60,
         17,
-        148,
+        137,
         183
       ],
-      "scale": 0.5665529010238908,
-      "sha256": "90b7ba9317d4684c8e4289fe7090945a603d1767eebf8e3915556d60e2590b42",
-      "rawSpanSHA256": "4119b22f226bee2223dfda07c5da710fd3fb1778ed959da5382f9ebe7437c948"
+      "scale": 0.24411764705882352,
+      "sha256": "95061b2e821861429fa7e04ecf415449d7c1e3f63a70e9cb6c7cb4315f8154d8",
+      "rawSpanSHA256": "4263b8a95afa3034ba80b1b8a845b21e6d8c4739643b11869b78b460dc76717b"
     },
     {
       "name": "smith",
       "slot": 20,
       "pose": "idle",
       "bbox": [
-        47,
+        44,
         17,
-        147,
+        146,
         183
       ],
-      "scale": 0.40487804878048783,
-      "sha256": "74324b8bcdfdcc10cbc944f5a4852100351e815926364c69550f2f47cb6cad83",
-      "rawSpanSHA256": "4c99ae0736cebbae097d483c46a4b431afe485abb745bc43a1a5ad32ae3b61b1"
+      "scale": 0.5763888888888888,
+      "sha256": "da7dd063ceac18828a4ddc100a912cdda0a021541e20d69a4ab62de3f55e4198",
+      "rawSpanSHA256": "c00bb8a5c586feb135315f10d5b7065aa8cdb73dfbce99b67414c01e35228282"
     },
     {
       "name": "smith",
       "slot": 21,
       "pose": "strideA",
       "bbox": [
-        41,
+        50,
         17,
-        150,
+        144,
         183
       ],
-      "scale": 0.5608108108108109,
-      "sha256": "35b2d0f3bc1a0472dd7e043bf64e92bf15d32ecd008bf28f5fa3bb20daf94d2f",
-      "rawSpanSHA256": "32e9abbac8fd55bceaff1cf070da9018f0ec9cfc2a8f29bb3e4145a8846323d8"
+      "scale": 0.564625850340136,
+      "sha256": "612301beedf2fbc8f11a71e19dc579d6dbb6d98c9ad83b60a8122408ad057a0a",
+      "rawSpanSHA256": "8fbddd0868ba163e360bef709ccd2ea2d9831ba730965184fe12fe1552e9187e"
     },
     {
       "name": "smith",
       "slot": 22,
       "pose": "passing",
       "bbox": [
-        45,
+        51,
         17,
-        151,
+        143,
         183
       ],
-      "scale": 0.3952380952380952,
-      "sha256": "caaf13a9b05033969b0a8b2a9ec97f3ee26c824f552117958ed6634ec9f6e9e6",
-      "rawSpanSHA256": "d319e536366395581dedc29c2c73e09f3902891b612a5e284de2626a6d63f2cc"
+      "scale": 0.5743944636678201,
+      "sha256": "ba69818a97d6370847caf43aef77b247747850497e0e83685de3df7f313eac47",
+      "rawSpanSHA256": "1309870c5ffe1fe9895c2a563122975b7e04ec81ae0199450379bba78000f72b"
     },
     {
       "name": "smith",
       "slot": 23,
       "pose": "strideB",
       "bbox": [
-        41,
+        51,
         17,
-        149,
+        144,
         183
       ],
-      "scale": 0.5589225589225589,
-      "sha256": "64aad70cfbe94c77cce6366b9eb05ab46f36c1a9986c84f0cd5139986c1f7989",
-      "rawSpanSHA256": "cedbca6a7c8ea0c6420e0718dbda47e8328900e5236d328724c38fc79f1e5b42"
+      "scale": 0.2473919523099851,
+      "sha256": "eba94f3c91a1405141a5b132404e43078939344759baf1c3e7c5f04f7ef64d10",
+      "rawSpanSHA256": "e4f83e023c0d58b7a0af3998ede73ec5525763dfe4a892ede7b9756f29791645"
     },
     {
       "name": "saint",
@@ -359,110 +360,110 @@
       "bbox": [
         57,
         17,
-        132,
+        135,
         183
       ],
-      "scale": 0.3915094339622642,
-      "sha256": "902ecc4835e23f4d91d82973a1fcfb8ffe15b680a6a56949ee21dd9f9d357330",
-      "rawSpanSHA256": "3830d09bd42a88903dbe3909bfb0c8d71bdf0161a613af3796c492c7e50ee2e7"
+      "scale": 0.5743944636678201,
+      "sha256": "6646e415f3e35da1879bb1bafc34ccac701a95dd4e35d029b77d9046dbcdbfce",
+      "rawSpanSHA256": "8476237acb48e11e1ee42b3b82c38f2f7de1692a8f668322f2aac847ba7811c7"
     },
     {
       "name": "saint",
       "slot": 25,
       "pose": "strideA",
       "bbox": [
-        40,
+        58,
         17,
-        151,
+        134,
         183
       ],
-      "scale": 0.5514950166112956,
-      "sha256": "ca6775399dad72a47df418e782f5b3479f696c7f961ab85d77ac5fe9fb75d314",
-      "rawSpanSHA256": "c63eb47f14572dd70351cde0b14d38930259f8a6b65744e4648413eb2006f4bb"
+      "scale": 0.5627118644067797,
+      "sha256": "0375f45ef4ad80ec9002dbbbc4a5531dbd312f5c22921220b03d18ff3b7211ae",
+      "rawSpanSHA256": "fa1af14a729bab826aa882a861bccb19ffa53f5dd15affd8a56dc89b6e67ec03"
     },
     {
       "name": "saint",
       "slot": 26,
       "pose": "passing",
       "bbox": [
-        43,
+        59,
         17,
-        128,
+        134,
         183
       ],
-      "scale": 0.38425925925925924,
-      "sha256": "9c28fbf0c4607bd79d0f136f69f41d066b0eed655abc762dd3bcacfe5a952974",
-      "rawSpanSHA256": "a4a5cdb75961b4533254cadf85caa626f4eeb2c8f6c8a38cd1ed6fbecc3a2cd6"
+      "scale": 0.570446735395189,
+      "sha256": "c8ab5e6354af942941984685529c9a895c38bc6f9c9e43889cca1c9b79407984",
+      "rawSpanSHA256": "dea259095bc2a0828e8cfe5ec293469ebd45e4757a906ed0349ef80e4283d65f"
     },
     {
       "name": "saint",
       "slot": 27,
       "pose": "strideB",
       "bbox": [
-        36,
+        56,
         17,
-        147,
+        136,
         183
       ],
-      "scale": 0.5478547854785478,
-      "sha256": "94921a6f83fc3bdac2157c0e50456b268112ef694676b1cda5838b2564a4adb2",
-      "rawSpanSHA256": "50ea06cbf8cccdefa43b941eb31c15556537cc96a6c4d7eb671ea725897d08f2"
+      "scale": 0.24776119402985075,
+      "sha256": "83acf4016714b7ec1e7ada077059f2be720541bb1eefdee8fea450175a69051a",
+      "rawSpanSHA256": "658d3eeb6f6bf13a9e97ca0c0b45f2ad7d487e980038a22eca26c564cb79c673"
     },
     {
       "name": "elder",
       "slot": 28,
       "pose": "idle",
       "bbox": [
-        41,
+        50,
         17,
-        141,
+        143,
         183
       ],
-      "scale": 0.4585635359116022,
-      "sha256": "4b2319b02da46bfc72699aea68583ff78ef6f510e312c7f9834ecb9bfc1cba9c",
-      "rawSpanSHA256": "0e50e0f1206c66f5a5d5ed8944faf55cb2a6155dea8775fa9e88493267b03672"
+      "scale": 0.5992779783393501,
+      "sha256": "9b8d836e3ad549be5d496ac30747709b70a3d7129c4262c46a2c72f24d63988c",
+      "rawSpanSHA256": "22390307736c8cfe9d9e2fe31095cc83c1931be78970a8856e44f03d252f7ec1"
     },
     {
       "name": "elder",
       "slot": 29,
       "pose": "strideA",
       "bbox": [
-        33,
+        54,
         17,
-        161,
+        141,
         183
       ],
-      "scale": 0.6335877862595419,
-      "sha256": "eb9565025914f0bd62098fbf59f43a254a32c24b20558cb000bd4932d34ea3e2",
-      "rawSpanSHA256": "9e116e9a10fa54791267cd48abedfd0b3b2e6c46139d39ccc4541cc028099150"
+      "scale": 0.5992779783393501,
+      "sha256": "25f94930470e798a809c89307d86defadec024d60be57d933b0f3e5966f52695",
+      "rawSpanSHA256": "4a1789e9a7978cb39066011a3377166523d570aae64d2531e87414f47fa5c4e1"
     },
     {
       "name": "elder",
       "slot": 30,
       "pose": "passing",
       "bbox": [
-        41,
+        53,
         17,
-        146,
+        142,
         183
       ],
-      "scale": 0.4356955380577428,
-      "sha256": "7e85e1211f171895bf0a0074b0d601faace7d7bc336fb13bb0f8a7e546c9447c",
-      "rawSpanSHA256": "dcecb860150da5438a64cf86a101ba98eb5a66805c58c2246c7f9e2afc094a4e"
+      "scale": 0.6102941176470589,
+      "sha256": "d5a0d58916b6fa29e494d085552799e49e7542f9c7b30b16dc36c72de6a0278a",
+      "rawSpanSHA256": "b76c15061f0a5acd578e839b1dc6321e9795fcec2c2daf7865929008a31e5101"
     },
     {
       "name": "elder",
       "slot": 31,
       "pose": "strideB",
       "bbox": [
-        32,
+        55,
         17,
-        163,
+        139,
         183
       ],
-      "scale": 0.6217228464419475,
-      "sha256": "56e620b63f4e0ff6a16b794707100cbe6f1dfdf50f5854b6a588c6af6d4b121c",
-      "rawSpanSHA256": "128820b85ff7ed7d14e32ef0a906c4ec0cb318c4a35704a2f865bf9ac9afe2e1"
+      "scale": 0.24776119402985075,
+      "sha256": "759da56488410f42c56422c184e0a1907e541bb7f426506dfee77fc7a5fffc86",
+      "rawSpanSHA256": "d0e4b7227a8ac753c8d60a37d4982b5a61495e557ab022825dd0541a3865ef53"
     }
   ]
 }
