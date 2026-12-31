@@ -2,7 +2,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
 const baseline=process.env.GRIMBORN_BASELINE;
-const hint="Цель эволюции — пауза → Арсенал",pauseHint="Цель эволюции — в Арсенале";
+const hint="Цель эволюции (необязательно)",pauseHint="Цель эволюции — в Арсенале";
 const labels={fire:["Пламя","Адское пламя · оружие 5 ур. + Смертельный удар 2,5×"],bolt:["Молния","Грозовой разряд · оружие 6 ур. + Охотничий инстинкт 265"],blades:["Клинки","Клинки жнеца · оружие 7 ур. + Броня 14%"],multi:["Нити","Тайное сплетение · оружие 6 ур. + Ускоренные снаряды 224"]};
 function choiceSignature(app){const cards=Array.from(app.get("panel").innerHTML.matchAll(/<button\b[^>]*onclick="selectSkill\((\d+)\)"[^>]*>([\s\S]*?)<\/button>/g),m=>{const title=m[2].match(/<b>(?:<em>[^<]+<\/em>)?([^<]+)<\/b>/);assert(title);return [m[1],(/<span class="rank-line">Эволюция/.test(m[2])?"Эволюция: ":"")+({"Нити":"Мультивыстрел","Тайное сплетение":"Тайная очередь"}[title[1]]||title[1])];});assert.equal(cards.length,3);return cards;}
 function init(app,h){app.run(`main();hero=${h};level=0;map=0;save.morbiusHero=true;save.challengeHeroes={4:true,5:true,6:true};start();`)}

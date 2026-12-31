@@ -1,5 +1,5 @@
-const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict'),{createCanvas}=require('@napi-rs/canvas');
-const root=path.resolve(__dirname,'..'),before=path.resolve(process.argv[2]||root),output=path.resolve(process.argv[3]||'guardian-objectives');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),A=require('node:assert/strict'),{createCanvas}=require('@napi-rs/canvas');
+const root=path.resolve(__dirname,'..'),before=path.resolve(process.argv[2]||root),output=path.resolve(process.argv[3]||'guardian-objectives'),hudOnly=process.argv.includes('--hud-only');
 const raw=fs.readFileSync(path.join(root,'tests/regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const h=raw.replace('let capture=false;',"let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(844,390);")
 .replace('id,width:0,height:0,style:{}',"id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}")
@@ -19,15 +19,15 @@ for(const hz of [22,60])for(const map of [0,5]){
   A(r(map===0?'g.rootHearts?.points[0].cut&&g.rootHearts.points.filter(pt=>!pt.cut).length===1':'g.choirRelay?.index===1'));
   const s1=r(snapshot);r('GuardianTransformations.draw();GuardianTransformations.labels()');A.equal(r(snapshot),s1);states.push([s0,s1]);
  }
- A.deepEqual(states[0],states[1]);
+ if(hudOnly&&map===0){for(let i=0;i<2;i++){const a=JSON.parse(states[0][i]),b=JSON.parse(states[1][i]);A.match(b.status,/НЕУЯЗВИМ · КОРНИ/);A.notEqual(a.status,b.status);delete a.status;delete b.status;A.deepEqual(a,b);}}else A.deepEqual(states[0],states[1]);
 }
 for(const [w,h] of [[390,844],[844,390]]){
  for(const map of [0,5]){
-  const cv=createCanvas(w*2,(h+28)*2),ctx=cv.getContext('2d');
+  const cv=createCanvas(w*2,(h+28)*2),ctx=cv.getContext('2d'),frames=[];
   for(const [col,source] of [[0,before],[1,root]]){
    const a=load(source,[w,h]),r=a.run;r(setup(map,60));if(map===5)r("Object.assign(p,LocationGeometry.free(map,65,0,12));");r('render()');A.equal(a.nativeGame.width,w);A.equal(a.nativeGame.height,h);
    for(let row=0;row<2;row++){
-    const x=col*w,y=row*(h+28);ctx.fillStyle='#15161b';ctx.fillRect(x,y,w,h+28);ctx.fillStyle='#ead8b9';ctx.font='bold 14px sans-serif';ctx.fillText(`${col?'NEW':'OLD'} / ${map===0?(row?'one heart cut':'two live hearts'):(row?'second station activated':'first choir station active')}`,x+8,y+18);ctx.drawImage(a.nativeGame,x,y+28,w,h);
+    if(hudOnly){const digest=crypto.createHash('sha256').update(a.nativeGame.getContext('2d').getImageData(0,0,w,h).data).digest('hex');if(col===0)frames[row]=digest;else A.equal(digest,frames[row],'actual native root/choir art changed');}const x=col*w,y=row*(h+28);ctx.fillStyle='#15161b';ctx.fillRect(x,y,w,h+28);ctx.fillStyle='#ead8b9';ctx.font='bold 14px sans-serif';ctx.fillText(`${col?'NEW':'OLD'} / ${map===0?(row?'one heart cut':'two live hearts'):(row?'second station activated':'first choir station active')}`,x+8,y+18);ctx.drawImage(a.nativeGame,x,y+28,w,h);
     if(row===0){if(map===0)r('var target=g.rootHearts.points[0];GuardianTransformations.hitRoot(target,target.hp)');else r('for(let n=0;n<840&&g.choirRelay&&g.choirRelay.index===0;n++){time+=1/60;updateEnemies(1/60);}for(let n=0;n<150&&g.choirRelay&&g.choirRelay.index===1&&g.y>45;n++){time+=1/60;updateEnemies(1/60);}');r('anim=time;render()');}
    }
   }

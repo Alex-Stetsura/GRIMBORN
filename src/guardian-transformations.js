@@ -196,7 +196,12 @@ const GuardianTransformations=(()=>{
  }
  function status(){
   const e=guardianRun.enemy,q=rootState(e),rel=relayState(e);
-  if(q)return "ЩИТ ДРЕВА · КОРНИ "+q.points.filter(pt=>!pt.cut).length+"/2 · НЕУЯЗВИМ";
+  if(q){
+   const live=q.points.filter(pt=>!pt.cut),distance=Math.ceil(Math.min(...live.map(pt=>dist(p,pt)))/10)*10;
+   // Mandatory objectives already have a world-space bearing. Put actionable
+   // distance or the actual existing interaction in the short mobile HUD.
+   return "НЕУЯЗВИМ · КОРНИ "+live.length+"/2 · "+(nearest()?"РАЗОРВИ · E":"ДО КОРНЯ "+distance+" м");
+  }
   if(protectedRoot(e))return "ЩИТ ДРЕВА · КОРНИ ПРОРАСТАЮТ";
   if(rel)return "ХОР "+(rel.index+1)+"/2 · "+(rel.stage==="conduct"?"ЗВОН":rel.stage==="signal"?"СИГНАЛ":"ПЕРЕХОД");
   return GuardianBattleShifts.status();
