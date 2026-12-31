@@ -1,4 +1,4 @@
-// CHAOSBOUND — SETTINGS 0.3.1
+// GRIMBORN · Настройки
 
 const gameSettings = {
  graphics: "high",
@@ -121,6 +121,9 @@ function openSettings() {
  ${settingButton("joystick","Показывать джойстик")}
  ${settingButton("fps","Счётчик FPS")}
 
+ ${state==="menu"?`<div class="section-label">ПРИЛОЖЕНИЕ И ПРОГРЕСС</div>
+ <button class="full" onclick="SaveTransfer.open()">⇄ ПЕРЕНЕСТИ / СОХРАНИТЬ ПРОГРЕСС</button>
+ <details class="pause-build-card"><summary>GRIMBORN на экране «Домой»</summary><p>${window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator?.standalone===true?'Игра уже открыта отдельно от браузера.':'На iPhone: открой страницу в Safari → Поделиться → На экран «Домой» → Открыть как веб-приложение. На других устройствах используй пункт установки браузера, если он доступен.'}</p><small>Сначала скопируй код прогресса. Отдельное приложение может иметь другое локальное сохранение; при необходимости восстанови код. Для загрузки обновлений нужен интернет.</small></details>`:''}
  <button class="full start" onclick="main()">
  НАЗАД
  </button>
