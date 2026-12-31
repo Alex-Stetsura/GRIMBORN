@@ -1,10 +1,10 @@
-// The two authored Swamp creatures use original 128px alpha raster poses.
+// Authored regional creatures use original alpha raster poses; the broodkeeper has its own native192 decoder.
 // Independent 4-direction standing, opposite strides, and action cells;
 // preserve the existing renderer's feet-floor geometry, no interpolation bob.
 const LateSpeciesArt=(()=>{
  const N=128,MAX_CACHED=64,atlas=new Map(),poses=new WeakMap();
- function owns(e){return !!e&&!e.big&&!!LateSpeciesArtData[e.type];}
- function sprite(id,dir,slot){if((id===53||id===54)&&typeof AbyssLateHD!=='undefined')return AbyssLateHD.sprite(id,dir,slot);if(id===46&&typeof SwampScavengerArt!=="undefined")return SwampScavengerArt.sprite(dir,slot);const key=[id,dir,slot].join(':');if(atlas.has(key)){const hit=atlas.get(key);atlas.delete(key);atlas.set(key,hit);return hit;}const data=LateSpeciesArtData[id]?.[slot*4+dir];if(!data)return null;
+ function owns(e){return !!e&&!e.big&&(e.type===55?typeof SwampBroodArt!=='undefined':!!LateSpeciesArtData[e.type]);}
+ function sprite(id,dir,slot){if(id===55&&typeof SwampBroodArt!=='undefined')return SwampBroodArt.sprite(dir,slot);if((id===53||id===54)&&typeof AbyssLateHD!=='undefined')return AbyssLateHD.sprite(id,dir,slot);if(id===46&&typeof SwampScavengerArt!=="undefined")return SwampScavengerArt.sprite(dir,slot);const key=[id,dir,slot].join(':');if(atlas.has(key)){const hit=atlas.get(key);atlas.delete(key);atlas.set(key,hit);return hit;}const data=LateSpeciesArtData[id]?.[slot*4+dir];if(!data)return null;
   const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
   if(typeof g.createImageData!=='function'||typeof g.putImageData!=='function'||typeof atob!=='function')return null;
   const compressed=data[0]==='~';if(compressed&&!window.fflate?.unzlibSync)throw new Error('Late species lossless decoder unavailable');
@@ -16,6 +16,7 @@ const LateSpeciesArt=(()=>{
  function card(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);}
  function pose(e){const old=poses.get(e),dx=e.x-(old?.x??e.x),dy=e.y-(old?.y??e.y),m=Math.hypot(dx,dy)>.015;
   let dir=m?card(dx,dy):old?.dir??card(p.x-e.x,p.y-e.y),gait=(old?.gait??0)+(m?Math.min(16,Math.hypot(dx,dy)):0),slot=m?[1,0,2,0][Math.floor(gait/(e.type===45?6:8))%4]:0;
+  if(e.type===55){if(e.frozen>0)slot=0;else if(e.broodWarn>0||e.broodHold>0){slot=e.broodWarn>0?6:7;dir=card((e.attackTX??p.x)-e.x,(e.attackTY??p.y)-e.y);}else slot=m?Math.floor(gait/7)%6:0;const v={x:e.x,y:e.y,dir,gait,slot};poses.set(e,v);return v;}
   if(e.frozen>0)slot=0;
   else if(e.lateWarn>0||e.lateTravel>0||e.lateFX>0||e.lateGather>0||e.lateChain?.life>0||e.lateGuardBraced||e.lateMirror>0||e.lateWave?.live||e.lateBarrierMark||e.lateRewind?.stage==='warn'||e.lateRewind?.stage==='back'||e.lateCross?.active||e.lateSeekWarn>0||e.attackAnim>0&&e.attackKind==='contact'){
    const q=e.type===45?e.lateMark:e.type===47?e.lateChain:e.type===48?p:e.type===49?{x:e.x+Math.cos(e.lateMirrorAngle),y:e.y+Math.sin(e.lateMirrorAngle)}:e.type===50?p:e.type===51?e.lateBarrierMark:e.type===52?e.lateRewind?.origin:e.type===53?e.lateCross?.points[e.lateCross?.index||0]:e.type===54?e.lateSeekWarn>0?{x:e.x+Math.cos(e.lateSeekAngle),y:e.y+Math.sin(e.lateSeekAngle)}:e.lateDarkMark||p:e.lateTarget;if(q&&dist(e,q)>.1)dir=card(q.x-e.x,q.y-e.y);else if(e.attackKind==='contact')dir=card(p.x-e.x,p.y-e.y);
@@ -24,10 +25,10 @@ const LateSpeciesArt=(()=>{
   const v={x:e.x,y:e.y,dir,gait,slot};poses.set(e,v);return v;
  }
  // Shared regional display scale; this is only presentation, never body collision.
- function size(id){return MobArtV2.displaySize(id);}
- const originalShadowScale=Object.freeze({45:53,46:50,47:54,48:51,49:52,50:54,51:54,52:52,53:54,54:54});
+ function size(id){return id===55?53:MobArtV2.displaySize(id);}
+ const originalShadowScale=Object.freeze({45:53,46:50,47:54,48:51,49:52,50:54,51:54,52:52,53:54,54:54,55:53});
  function draw(e,x,y){if(!owns(e))return false;const v=pose(e),body=sprite(e.type,v.dir,v.slot);if(!body)return false;const z=size(e.type);
-  c.save();c.fillStyle='#19161b';c.globalAlpha*=.55;c.beginPath();c.ellipse(x,y,(e.type===45?18:12)*z/originalShadowScale[e.type],(e.type===45?7:4)*z/originalShadowScale[e.type],0,0,Math.PI*2);c.fill();c.restore();
+  c.save();c.fillStyle='#19161b';c.globalAlpha*=.55;c.beginPath();c.ellipse(x,y,(e.type===45?18:e.type===55?16:12)*z/originalShadowScale[e.type],(e.type===45?7:e.type===55?6:4)*z/originalShadowScale[e.type],0,0,Math.PI*2);c.fill();c.restore();
   c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(body,x-z/2,y-z*(N-6)/N,z,z);c.restore();return true;
  }
  function snapshot(e){if(!owns(e))return null;const p=poses.get(e)||pose(e);return {dir:p.dir,slot:p.slot};}
