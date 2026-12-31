@@ -1,0 +1,7 @@
+# TEST.137 — разбор гибели учитывает живую цель
+
+A fourth legal Abyss audit (Barbarian, 3090 purchased gold, seed 12450407, real selected Hammer goal and boss focus) killed all nine recurring bosses; died at 1794.32s before final spawn, level 35, 9041 kills, two evolutions (Молот титанов, Руническая засада), 2.6% minimum alive HP. Fatal ordinary Abyss Knight contact. The recurring focus preference intentionally remains enabled between waves. The old death hint implied focus was relevant even when no living boss could be targeted.
+
+The contextual contact note now uses the existing real recurring/Guardian target eligibility (visibility, range, line and live/active state) before including the priority advice. No change to the selected mode itself, primary targeting, contact damage, enemies, stats, saves, geometry, controls or art. No claim that focus caused a death or a path was guaranteed.
+
+Paired native actual damage and settlement in 10 cases (five in portrait and landscape): alive selectable recurring boss and Guardian preserve exact previous note; dead recurring, hidden recurring and hidden Guardian use ordinary contact guidance. Every recorded damage field and game state exact except the note. Existing 15 warning tips, 11 final Guardian patterns, actual recipe/unknown cause tests pass. No class buff or blanket decrease based on four fixed-policy runs. Physical iPhone untested.
