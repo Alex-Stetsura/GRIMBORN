@@ -283,6 +283,7 @@ for(let j=0;j<12;j++){
  const n=osc.length;
  const event=(e,k=kind)=>`GameEvents.emit('enemy:${e}',{type:${type},x:0,y:0,attackKind:'${k}'})`;
  const attack=cueShape(event('attack')),warn=cueShape(event([46,55,56].includes(type)?'telegraph':'attack',warning));
+ if([49,52].includes(type))assert.equal(cueShape(event('release-sound',warning)),attack,'physical release does not replay warning');
  const damage=cueShape(`GameEvents.emit('player:hurt',{hero:0,sourceType:${type},kind:'${kind}',enemy:null})`);
  const die=cueShape(event('death')),voice=cueShape(event('spawn'));
  run(`soundtrack.resume();enemies=[{type:${type},x:0,y:0}];soundtrack.updateScene(.53);enemies[0].x=5`);

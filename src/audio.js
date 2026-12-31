@@ -710,7 +710,7 @@ const soundtrack = (() => {
   }
   if(id>=45&&id<=56){
    const warning=event==="telegraph"||event==="attack"&&(/(?:-warn|-warning)$/.test(String(e.attackKind||""))||e.attackKind==="reed-ambush"||e.attackKind==="glass-reflect");
-   const part=event==="death"?5:warning?2:event==="attack"?3:0;
+   const part=event==="death"?5:warning?2:event==="attack"||event==="release"?3:0;
    const priority=part===5||part===2?2:part===3;
    const now=beginCue("late:"+part+":"+id,part===0?1.75:part===5?.22:.19,priority);
    if(now!==null)lateMobCue(now,id,part,part===5?Math.min(1,gain+.26):part===0?gain*.62:gain*.94,priority);
@@ -947,6 +947,7 @@ const soundtrack = (() => {
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:telegraph",e=>{if(e?.type>=45&&e.type<=56)mobCue(e,"telegraph");});
+ GameEvents.on("enemy:release-sound",e=>{if(e?.type>=45&&e.type<=56)mobCue(e,"release");});
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
  GameEvents.on("guardian:retainerDeath",e=>mobCue(e,"death"));
  GameEvents.on("enemy:heal",v=>{confirmedHeal(v);regionalSupport(v,"heal");});

@@ -59,7 +59,7 @@ const LateSpecies=(()=>{
  }
  function fireReflection(e){const q=e.lateReflect;e.lateReflect=null;if(!q||e.dead)return;const x=e.x+q.vx*12,y=e.y+q.vy*12;
   if(LocationGeometry.firstBlock(map,e.x,e.y,x-e.x,y-e.y,1))return;
-  addEnemyShot({x,y,vx:q.vx*R.reflectSpeed,vy:q.vy*R.reflectSpeed,life:R.reflectRange/R.reflectSpeed,damage:e.damage*.9,sourceType:49,sourceX:e.x,sourceY:e.y,sourceBig:false,kind:'ranged'});
+  addEnemyShot({x,y,vx:q.vx*R.reflectSpeed,vy:q.vy*R.reflectSpeed,life:R.reflectRange/R.reflectSpeed,damage:e.damage*.9,sourceType:49,sourceX:e.x,sourceY:e.y,sourceBig:false,kind:'ranged'});GameEvents.emit('enemy:release-sound',e);
  }
  function angleGap(a,b){return Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));}
  function waveAim(e){const a=Math.atan2(p.y-e.y,p.x-e.x),side=(e.flankLane||0)%2?1:-1;
@@ -194,7 +194,7 @@ const LateSpecies=(()=>{
   }
   if(e.type===52){const q=e.lateRewind;
    if(q){if(q.stage==='record'){localMove(e,dt,n,vx,vy);return;}
-    if(q.stage==='warn'){q.warn=Math.max(0,q.warn-dt);if(!q.warn){q.stage='back';q.back=R.rewindBack;q.speed=rewindLength(q)/R.rewindBack;q.index=q.points.length-2;e.nightDash=q.back;e.attackAnim=q.back;e.attackKind='sand-rewind';}return;}
+    if(q.stage==='warn'){q.warn=Math.max(0,q.warn-dt);if(!q.warn){q.stage='back';q.back=R.rewindBack;q.speed=rewindLength(q)/R.rewindBack;q.index=q.points.length-2;e.nightDash=q.back;e.attackAnim=q.back;e.attackKind='sand-rewind';GameEvents.emit('enemy:release-sound',e);}return;}
     if(q.stage==='back'){rewindStep(e,q,dt);return;}}
    if(e.lateCD<=0&&n>50&&n<d.range&&OrdinaryAim.reachable(e,p,d.range)&&!enemies.some(o=>o!==e&&!o.dead&&o.type===52&&o.lateRewind)){const origin={x:e.x,y:e.y};e.lateRewind={origin,stage:'record',record:R.rewindRecord,sample:R.rewindSample,points:[origin]};e.lateCD=d.cool;e.attackKind='sand-record';GameEvents.emit('enemy:attack',e);return;}
    localMove(e,dt,n,vx,vy);return;
