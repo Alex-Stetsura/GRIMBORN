@@ -150,6 +150,7 @@ function openCampaignMaps(){
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false,keepMapLoad=false){
+ runDevelopmentReturn=null;
  if(!keepMapLoad)CampaignMapLoad.cancel();
  HeroSelectionLoad.cancel();
  window.NocturnePrewarm?.menu(hero,map);
@@ -467,6 +468,26 @@ ${save.awards.includes(i)?"🏆":"🔒"} ${a}
 `);
 }
 
+// Post-run shortcut uses the existing class shop and confirmed settlement.
+var runDevelopmentReturn=null;
+function runDevelopmentClass(){
+ if(!heroUnlocked(hero))return null;
+ return hero===2?"ranger":Object.keys(permanentClassDefinitions).find(id=>permanentClassDefinitions[id].hero===hero)||null;
+}
+function openRunDevelopment(){
+ const report=RunAnalytics.getReport(),id=runDevelopmentClass();
+ if(state!=="over"||!report||Math.abs(report.duration-time)>1e-6||report.map!==map||report.hero!==hero||!RunAnalytics.getSummary()||!id||p.challenge||GuardianEcho.active()||Expedition.active()||window.CampaignCoop?.active)return false;
+ runDevelopmentReturn=report;state="progression";
+ if(id==="ranger")rangerPermanentMenu();else classPermanentMenu(id);
+ return true;
+}
+function postRunBackControl(){
+ return state==="progression"&&runDevelopmentReturn&&runDevelopmentReturn===RunAnalytics.getReport()?'<button class="full" onclick="backPostRunDevelopment()">← ВЕРНУТЬСЯ К ИТОГУ ЗАБЕГА</button>':"";
+}
+function backPostRunDevelopment(){
+ if(state!=="progression"||!runDevelopmentReturn||runDevelopmentReturn!==RunAnalytics.getReport())return false;
+ runDevelopmentReturn=null;state="over";backRunSummary();return true;
+}
 function characterProgression(){
  state="progression";
  const cards=[
@@ -489,7 +510,7 @@ function characterProgression(){
   const unlocked=id==="ranger"||classProgressionUnlocked(getClassProgression(id));
   const handler=id==="ranger"?"rangerPermanentMenu()":`classPermanentMenu('${id}')`;
   return `<button class="hero-card ${unlocked?(hero===n?"selected":""):"locked"}" ${unlocked?`onclick="${handler}"`:"disabled"}><span class="hero-card-symbol">${MenuIcons.hero(n)}</span><b>${name}</b><small>${unlocked?desc:n===3?"Победи Морбиуса, чтобы открыть его навыки":Object.values(ChallengeDefinitions).some(d=>d.hero===n)?"Пройди обет · "+Object.values(ChallengeDefinitions).find(d=>d.hero===n).title:"Герой пока недоступен"}</small><em>${unlocked?"ОТКРЫТ":"ЗАБЛОКИРОВАН"}</em></button>`;
- }).join("")}</div><p class="gold">🪙 ${save.gold} золота</p><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
+ }).join("")}</div><p class="gold">🪙 ${save.gold} золота</p>${postRunBackControl()}<button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>`);
 }
 function classPermanentMenu(id){
  if(state!=="progression")return;
@@ -498,7 +519,7 @@ function classPermanentMenu(id){
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · ${def.name}</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${Object.entries(def.branches).map(([key,b])=>{
   const acquired=b.nodes.reduce((sum,[node])=>sum+ranks[node],0),max=b.nodes.reduce((sum,[,,,cap])=>sum+cap,0);
   return `<button class="hero-card" onclick="classPermanentBranch('${id}','${key}')"><span class="hero-card-symbol">${b.symbol}</span><b>${b.name}</b><small>${b.summary}</small><em>${acquired}/${max} РАНГОВ</em></button>`;
- }).join("")}</div><button class="full mastery-open" onclick="openChapterMastery(${def.hero})">✧ ОСВОЕНИЕ ЗЕМЕЛЬ · РАНГИ 9–64<small>Три новых узла на каждой следующей карте</small></button><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
+ }).join("")}</div><button class="full mastery-open" onclick="openChapterMastery(${def.hero})">✧ ОСВОЕНИЕ ЗЕМЕЛЬ · РАНГИ 9–64<small>Три новых узла на каждой следующей карте</small></button>${postRunBackControl()}<button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
 }
 function classPermanentBranch(id,key){
  if(state!=="progression")return;
@@ -541,7 +562,7 @@ function rangerPermanentMenu(){
  panel(`<div class="hero-select-screen"><div class="title-kicker">Постоянное развитие · Охотница</div><h2>ВЕТКИ ПРОКАЧКИ</h2><p class="gold">🪙 ${save.gold} золота</p><div class="hero-grid">${Object.entries(HuntressBranches).map(([key,b])=>{
   const acquired=b.nodes.reduce((sum,[id])=>sum+(save.ranger[id]||0),0),max=b.nodes.reduce((sum,[,,,cap])=>sum+cap,0);
   return `<button class="hero-card" onclick="rangerPermanentBranch('${key}')"><span class="hero-card-symbol">${b.symbol}</span><b>${b.name}</b><small>${b.summary}</small><em>${acquired}/${max} РАНГОВ</em></button>`;
- }).join("")}</div><button class="full mastery-open" onclick="openChapterMastery(2)">✧ ОСВОЕНИЕ ЗЕМЕЛЬ · РАНГИ 9–64<small>Три новых узла на каждой следующей карте</small></button><button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
+ }).join("")}</div><button class="full mastery-open" onclick="openChapterMastery(2)">✧ ОСВОЕНИЕ ЗЕМЕЛЬ · РАНГИ 9–64<small>Три новых узла на каждой следующей карте</small></button>${postRunBackControl()}<button class="title-start" onclick="characterProgression()">НАЗАД</button></div>`);
 }
 function rangerPermanentBranch(k){
  if(!Object.hasOwn(HuntressBranches,k))return;
@@ -728,6 +749,13 @@ choices[i][2]();
 rankFlash(i);
 resume();
 };
+window.selectUpgradeWeaponPath=()=>{
+ if(state!=="upgrade")return false;
+ const id=$("upgradeWeaponPath")?.value;
+ if(!id||!RunWeaponPath.chooseDuringUpgrade(id))return false;
+ // Keep this exact captured legal choice set; no RNG, re-selection or rank.
+ panel(rankPanel(choices));return true;
+};
 
 panel(rankPanel(choices));
 }
@@ -789,6 +817,13 @@ function rankPanel(choices){
  .pips .lit{background:rgb(var(--hue))}.pips .next{background:#fffae4;box-shadow:0 0 6px rgb(var(--hue))}
  .relics .bones{display:flex;justify-content:center;align-items:center;width:100%;gap:8px;color:#efd7a7;padding:6px!important}
  .bones img{width:34px;height:34px}
+ .upgrade-goal{margin:5px 0 0;border:1px solid #69563d;border-radius:6px;padding:0 10px;background:#17151e;text-align:left}
+ .upgrade-goal summary{min-height:44px;display:list-item;padding:12px 0 8px;box-sizing:border-box;color:#e5ca9d;cursor:pointer;font:600 12px/1.35 system-ui}
+ .goal-controls{display:grid;gap:7px;padding:0 0 8px}
+ .goal-controls label{font-size:11px;color:#c3b9ab;line-height:1.35}
+ .goal-controls select{width:100%;min-height:44px;border:1px solid #90704a;border-radius:5px;background:#211e27;color:#f0e2c4;padding:7px;font:13px system-ui}
+ #panel .goal-confirm{min-height:44px;padding:7px!important;margin:0;font:600 12px system-ui;letter-spacing:.04em}
+
  @media(max-width:370px),(max-height:540px){#panel:has(.relics){padding:8px!important}#panel .relics button.upgrade-option{padding:9px!important;gap:9px}.relics .upgrade-copy small{font-size:12px}}
  @media(prefers-reduced-motion:no-preference){
  .pips .next{transform-origin:left;animation:rankFill .36s ease-out calc(var(--delay) + 120ms) backwards}
@@ -800,7 +835,7 @@ function rankPanel(choices){
  @keyframes rankIn{from{opacity:.55;transform:translateY(7px)}}
  @keyframes relicIn{from{transform:rotate(-14deg) scale(.7)}65%{transform:rotate(3deg) scale(1.09)}}}
  </style><section class="relics"><header><h2>✦ УРОВЕНЬ ${p.lv} ✦</h2>Здоровье ${Math.ceil(p.hp)} / ${Math.ceil(p.max)}　·　Эволюции ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}
- ${RunWeaponPath.active()?`<div class="gold">${RunWeaponPath.text()}</div>`:RunWeaponPath.available()?'<div class="gold">Цель эволюции — пауза → Арсенал</div>':""}</header>
+ ${RunWeaponPath.selected()&&RunWeaponPath.enabled()?`<div class="gold">${RunWeaponPath.text()}</div>`:RunWeaponPath.upgradeControl()}</header>
  ${choices.map(rankCard).join("")}
  ${RunShop.canReroll()?`<button class="bones" onclick="RunShop.reroll()"><img alt="" src="${MenuIcons.icon("dice").toDataURL()}">Кости судьбы · обновить выбор (1/1)</button>`:""}</section>`;
 }
@@ -876,6 +911,7 @@ ${witnessRecord.length?`<p class="gold">✦ ПАМЯТЬ ДЕРЕВНИ · ВО�
 <button class="full start" onclick="retryStoryRun()">
 ЕЩЁ РАЗ
 </button>
+${!echo&&!p.challenge&&runDevelopmentClass()&&save.gold>0?`<button class="full" onclick="openRunDevelopment()">✧ ПРОКАЧАТЬ: ${heroes[hero][0]}<small>Постоянные улучшения за золото</small></button>`:""}
 ${!echo&&win&&map<CampaignProgress.maps.length-1?`<button class="full" onclick="main();openCampaignMaps()">➤ СЛЕДУЮЩАЯ ГЛАВА · ${CampaignProgress.maps[map+1].name}</button>`:""}
 <button class="full" onclick="openStoryJournal()">✧ ЛЕТОПИСЬ</button>
 <button class="full" onclick="main()">В МЕНЮ</button>
