@@ -1,6 +1,6 @@
 // GRIMBORN | One entity, one reward, two physically distinct forms.
 const BonePrisoner=(()=>{
- const R=Object.freeze({type:58,threshold:.45,breakWarning:.78,speedFactor:1.45,range:128,minRange:40,warning:1.02,lead:18,dashSpeed:182,hitRadius:14,cooldown:5.8,recover:.35,shellLife:1.65});
+ const R=Object.freeze({type:58,threshold:.45,breakWarning:.78,speedFactor:1.35,range:128,minRange:40,warning:1.02,lead:18,dashSpeed:182,hitRadius:14,cooldown:5.8,recover:.35,shellLife:1.65});
  const shells=[];
  const valid=e=>e&&e.type===58&&!e.dead&&!e.big&&map===6&&!morbiusFight;
  const active=e=>e.prisonWarn>0||!!e.prisonDash;

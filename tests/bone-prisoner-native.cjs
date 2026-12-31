@@ -11,7 +11,7 @@ r(`var reset=()=>{main();map=6;hero=2;level=0;save.campaign.unlocked.fill(true);
 for(const hz of [22,60]){
  r(`var e=reset(),speed=e.speed,max=e.max;hits=[];hit(e,e.max*.6);var hp=e.hp;step(${hz})`);A(r('hp>0&&hp<=max*.45&&e.prisonBreak>0&&!e.prisonFreed'));
  r(`e.frozen=.5;var remaining=e.prisonBreak;for(let i=0;i<Math.floor(.3*${hz});i++)step(${hz})`);A(r('!e.prisonFreed&&e.prisonBreak===remaining'));
- r(`for(let i=0;i<${hz*3}&&!e.prisonFreed;i++)step(${hz})`);A(r('e.prisonFreed&&Math.abs(e.speed-speed*1.45)<1e-8&&e.hp===hp&&e.max===max&&enemies.length===1&&kills===0&&gems.length===0&&BonePrisoner.shellCount()===1'));
+ r(`for(let i=0;i<${hz*3}&&!e.prisonFreed;i++)step(${hz})`);A(r('e.prisonFreed&&Math.abs(e.speed-speed*1.35)<1e-8&&e.hp===hp&&e.max===max&&enemies.length===1&&kills===0&&gems.length===0&&BonePrisoner.shellCount()===1'));
  // Killing either form is exactly one enemy, with the original remaining HP.
  r('hit(e,1e9);hit(e,1e9)');A(r('e.dead&&kills===1&&gems.length===1&&!e.prisonDash'));
  r(`e=reset();LateSpeciesArt.pose(e);toFree(e,${hz});var snap=LateSpeciesArt.snapshot(e);`);A(r('snap.form===true&&snap.slot===0'));
