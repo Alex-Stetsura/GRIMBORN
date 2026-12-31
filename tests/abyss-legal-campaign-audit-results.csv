@@ -1,0 +1,3 @@
+build,driver,seed,map,difficulty,hero,budget,time_seconds,kills,level,win,bosses_defeated,bosses_spawned,min_alive_hp_ratio,evolutions,fatal_kind,fatal_source,fatal_attack
+132,visible evolution prerequisites + actual boss focus,12345678,7,0,Некромант,3090,1866.76,9216,37,True,10,10,0.33,Эволюция: Клинки жнеца; Эволюция: Погребальная стая; Эволюция: Разлом бездны,,,
+132,visible evolution prerequisites + actual boss focus,12450407,7,0,Некромант,3090,1960.28,8841,36,False,9,10,0.069,Эволюция: Ураган; Эволюция: Клинки жнеца; Эволюция: Грозовой разряд,boss-special,ВЛАДЫКА ТРОНА БЕЗДНЫ,ПРИГОВОР · ЭХО
