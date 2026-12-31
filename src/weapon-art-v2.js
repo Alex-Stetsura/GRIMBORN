@@ -22,6 +22,7 @@ function grad(c,x,y,xx,yy,p){const g=c.createLinearGradient(x,y,xx,yy);g.addColo
 function atlas(key,paint){if(CACHE.has(key))return CACHE.get(key);const cv=document.createElement("canvas");cv.width=cv.height=S;const c=cv.getContext("2d");c.scale(2,2);c.translate(24,24);paint(c);CACHE.set(key,cv);if(CACHE.size>MAX)CACHE.delete(CACHE.keys().next().value);return cv;}
 function plate(c,shape,p,s=1){poly(c,shape,grad(c,-6,-12,8,7,p),p[0],s);}
 function blade(c,e=false,type="spear"){
+ const physical=root.WeaponPhysicalArt?.sprite(type,e);if(physical){c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(physical,-24,-24,48,48);c.restore();return;}
  const metal=e?P.brass:P.iron;
  if(type==="arrow"){
   line(c,[-18,0,12,0],"#1b1e22",3.1);line(c,[-18,-.4,12,-.4],"#a78e69",1.3);
@@ -170,6 +171,7 @@ function lanternPulse(c,e,x,y,t){
  return true;
 }
 function gear(c,kind,e){
+ const physical=root.WeaponPhysicalArt?.sprite(kind,e);if(physical){c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(physical,-24,-24,48,48);c.restore();return;}
  const p=e?P.brass:P.iron;
  if(kind==="dagger"){blade(c,e,"dagger");return;}
  if(kind==="hammer"){
@@ -195,7 +197,7 @@ function gear(c,kind,e){
  }
 }
 const projectileKinds=new Set(["spear","poison","ice","dragon","raven","chakram","fire","arrow","ashasArc","hex","bat","magic"]);
-function projectileAsset(kind,e,frame=0,hand=1){return atlas("p:"+kind+":"+e+":"+frame+":"+hand,c=>{
+function projectileAsset(kind,e,frame=0,hand=1){const physical=root.WeaponPhysicalArt?.sprite(kind,e,frame);if(physical)return physical;return atlas("p:"+kind+":"+e+":"+frame+":"+hand,c=>{
  if(kind==="spear"||kind==="arrow")blade(c,e,kind);
  else if(kind==="poison")flask(c,e);
  else if(kind==="ice"){faceted(c,P.ice,"ice",e);if(e){for(let i=0;i<4;i++){const a=i*PI/2;poly(c,[Math.cos(a)*20,Math.sin(a)*16,Math.cos(a+.18)*12,Math.sin(a+.18)*10,Math.cos(a-.18)*12,Math.sin(a-.18)*10],P.ice[3],P.ice[1],.8);}}}
@@ -268,7 +270,7 @@ function fragments(c,x,y,p,t,seed,style="steel",e=false,n=8){
   else {poly(c,[xx+Math.cos(a)*s*1.4,yy+Math.sin(a)*s*1.4,xx+Math.cos(a+2.25)*s,yy+Math.sin(a+2.25)*s,xx+Math.cos(a-2.25)*s*.7,yy+Math.sin(a-2.25)*s*.7],i%2?p[2]:p[3],p[0],.5);}
  }
 }
-function drawRelic(c,kind,x,y,size,e,a=0){const sprite=atlas("gear:"+kind+":"+e,q=>gear(q,kind,e));c.save();c.translate(x,y);c.rotate(a);c.imageSmoothingEnabled=true;c.drawImage(sprite,-size/2,-size/2,size,size);c.restore();}
+function drawRelic(c,kind,x,y,size,e,a=0){const sprite=root.WeaponPhysicalArt?.sprite(kind,e)||atlas("gear:"+kind+":"+e,q=>gear(q,kind,e));c.save();c.translate(x,y);c.rotate(a);c.imageSmoothingEnabled=true;c.drawImage(sprite,-size/2,-size/2,size,size);c.restore();}
 // Grave Chain model: alternating articulated forged links with open
 // interiors and metallic bevels. Base/evolved × face/edge, cached once.
 function graveLink(e,edge){
@@ -636,7 +638,7 @@ function cue(c,e,x,y,t){
  if(cast){
   const xx=x+Math.cos(a)*(9+t*8),yy=y+Math.sin(a)*(9+t*8)*.72-12;
   if(kind==="multishot"){for(let i=-1;i<=1;i++){const b=a+i*.25;line(c,[x,y-12,x+Math.cos(b)*(14+t*7),y+Math.sin(b)*(14+t*7)*.72-12],P.brass[i===0?3:2],i===0?1.5:.85);}}
-  else if(kind==="chakram")drawRelic(c,"mine",xx,yy,13,e.evo,t*5);
+  else if(kind==="chakram"){const model=root.WeaponPhysicalArt?.sprite("chakram",e.evo);if(model)drawRelic(c,"chakram",xx,yy,13,e.evo,t*5);else drawRelic(c,"mine",xx,yy,13,e.evo,t*5);}
   else if(kind==="poison")fragments(c,xx,yy,p,t,a,"smoke",e.evo,5);
   else if(kind==="fire"||kind==="dragon")fragments(c,xx,yy,p,t,a,"ember",e.evo,7);
   else if(kind==="raven"||kind==="bat"){const sprite=projectileAsset(kind,e.evo,Math.floor(t*5)%6);c.save();c.translate(xx,yy);c.rotate(a);c.drawImage(sprite,-9,-9,18,18);c.restore();}
@@ -682,7 +684,34 @@ function lightning(c,x,y,x2,y2,f,e,t){
  for(let i=2;i<n;i+=2){const j=i*2,sgn=i%4?1:-1;line(c,[q[j],q[j+1],q[j]-dx*.04+nx*sgn*5,q[j+1]-dy*.04+ny*sgn*5,q[j]-dx*.11+nx*sgn*10,q[j+1]-dy*.11+ny*sgn*10],p[2],.85);}
  fragments(c,x2,y2,p,.35,0,"steel",e,4);
 }
+// Icon uses the exact approved physical hammer/hook models rather than a second
+// painted silhouette. The chain links reuse the live link render.
+function nativePhysicalCard(id,e){
+ const key="nativeCard:"+id+":"+e;if(CACHE.has(key))return CACHE.get(key);
+ const cv=document.createElement("canvas");cv.width=cv.height=192;
+ const c=cv.getContext("2d");c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+ if(id==="hammer"){
+  const model=hammerModel(e);if(!model)return null;const h=156,w=h*model.width/model.height;
+  c.drawImage(model,(192-w)/2,18,w,h);
+ }else if(id==="graveChain"){
+  const hook=graveHookModel(e);if(!hook)return null;
+  c.save();c.translate(94,105);c.rotate(-.8);
+  const a=graveLink(e,0),b=graveLink(e,1);
+  // Source links are centered in a 96-square transparent raster.
+  for(let i=0;i<4;i++){const link=i%2?b:a;c.drawImage(link,-91+i*23-31,-31,62,62);}
+  const w=104,h=w*hook.height/hook.width;
+  // Match the native eyelet, which sits near the left end.
+  c.drawImage(hook,-12,-h*.63,w,h);
+  c.restore();
+ }else if(id==="blades"){
+  const model=root.WeaponPhysicalArt?.sprite("dagger",e);if(!model)return null;
+  for(const [x,a] of [[68,-.65],[124,.65]]){c.save();c.translate(x,98);c.rotate(a);c.drawImage(model,-68,-68,136,136);c.restore();}
+ }else return null;
+ CACHE.set(key,cv);if(CACHE.size>MAX)CACHE.delete(CACHE.keys().next().value);return cv;
+}
 function iconAsset(id,e=false){
+ if(id==="hammer"||id==="graveChain"||id==="blades"){const model=nativePhysicalCard(id,e);if(model)return model;}
+ const physical=root.WeaponPhysicalArt?.sprite(id,e,id==="raven"?1:0);if(physical)return physical;
  if(id==="funeralLantern")return reliquaryCard(e);
  if(id==="dragon")return dragonAsset(e?5:3,e,0,false);
  if(id==="fire")return projectileAsset("fire",e);
