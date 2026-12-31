@@ -179,7 +179,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <small class="gold" style="text-align:center;display:block;margin:4px 0">Полная победа: ≈ ${Math.floor(Economy.amount(Economy.fullVictory(level),map,save.midas,false))} ◈ (все 9 боссов + Хранитель)</small>
  ${showDifficulty===true&&level>0?`<div class="difficulty-detail difficulty-active">${renderDifficultyDebuffs(level)}</div>`:""}
  <div class="dashboard-actions"><button class="dashboard-start" ${CampaignMapLoad.active()?"disabled":""} onclick="startStoryRun()"><span>⚔</span> <b>ПРОДОЛЖИТЬ ПУТЬ<small>ОБЫЧНЫЙ ЗАБЕГ · СЮЖЕТ</small></b><i>›</i></button><button class="dashboard-challenge" onclick="openChallenges()"><span>♜</span> ИСПЫТАНИЯ <i>${save.challengeUnlocked||GuardianEcho.unlocked()?"›":"🔒"}</i></button></div>
- ${map===0?`<button class="full" onclick="Expedition.open()"><b>Экспедиция · Погребальный огонь</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>`:""}
+ ${Expedition.supported(map)?`<button class="full" onclick="Expedition.open()"><b>Экспедиция · ${Expedition.name(map)}</b><small>Короткий самостоятельный поход · до 12 минут ›</small></button>`:""}
  <div class="dashboard-label">СНАРЯЖЕНИЕ И ЛЕТОПИСЬ</div>
  <div class="dashboard-nav">
  <button onclick="characterProgression()"><span>✦</span><b>Прокачка</b></button><button onclick="openRelics()"><span>♛</span><b>Реликвии</b></button><button onclick="shop()"><span>⚒</span><b>Магазин</b></button>
