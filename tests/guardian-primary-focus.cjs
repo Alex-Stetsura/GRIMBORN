@@ -33,7 +33,7 @@ for(const dims of [[320,568],[390,844],[1024,768]]){
   const before=r("JSON.stringify({damage:p.damage,range:p.range,rate:p.rate,hp:p.hp,max:p.max,armor:p.armor,xp:p.xp,gold,cool:p.cool,fireCD:p.fireCD,boltCD:p.boltCD,save})");
   assert(r("GuardianPrimaryFocus.toggle(true)&&GuardianPrimaryFocus.selected()"));
   assert.equal(r("JSON.stringify({damage:p.damage,range:p.range,rate:p.rate,hp:p.hp,max:p.max,armor:p.armor,xp:p.xp,gold,cool:p.cool,fireCD:p.fireCD,boltCD:p.boltCD,save})"),before);
-  assert.match(a.get('panel').innerHTML,/aria-pressed="true"[^>]*>◎ ХРАНИТЕЛЬ · ФОКУС/);
+  assert.match(a.get('panel').innerHTML,/aria-pressed="true"[^>]*>◎ ХРАНИТЕЛЬ · ФОКУС/);assert.match(a.get('panel').innerHTML,/Если толпа перекрывает путь, переключись на ближайшего врага/);
   r("resume();");assert(r("GuardianPrimaryFocus.choose(m)===g"));r("g.x=basicAttackReach()+1");assert(r("GuardianPrimaryFocus.choose(m)===m"));r("g.x=80");trigger(a);
   assert(r("g.hp<ghp&&casts.some(v=>v.target&&Math.hypot(v.target.x-g.x,v.target.y-g.y)<1e-8)"),name);
   const damage=r("ghp-g.hp");
