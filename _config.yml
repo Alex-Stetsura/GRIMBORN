@@ -1,0 +1,6 @@
+# GitHub Pages serves the playable build, not editable raster sources or QA.
+# Everything remains in GitHub; keep the actual hero portfolios and runtime
+# src/, app/, scripts/vendor/, play-parts/ and all entry points published.
+exclude:
+  - art/source-raster
+  - tests
