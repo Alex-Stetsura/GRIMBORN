@@ -1,17 +1,17 @@
-// Fixed-policy Necropolis solo audit: actual existing input, rank purchases,
+// Fixed-policy Necropolis/Abyss solo audit: actual existing input, rank purchases,
 // map-mastery purchases, real shop scroll, and actual randomly offered cards.
 // The map unlock is an explicit QA fixture; no stats, rewards or game RNG are changed.
-// BALANCE_MAP=6 BALANCE_HERO=1 BALANCE_LEGAL_PROFILE=strong BALANCE_LEGAL_SCROLL=1
+// BALANCE_MAP=6 (or 7) BALANCE_HERO=1 BALANCE_LEGAL_PROFILE=strong BALANCE_LEGAL_SCROLL=1
 // BALANCE_GROUND_WARN=1 BALANCE_AUTO=1 BALANCE_FOCUS=1 BALANCE_NIGHT_AWARE=1
 // BALANCE_COVER_AWARE=1 BALANCE_SUSTAIN=1 [BALANCE_SEED_OFFSET=1]
 // [BALANCE_EVOLUTION_AWARE=1] [BALANCE_BOSS_FOCUS=1] [BALANCE_LIMIT_SECONDS=220]
 // node tests/legal-campaign-audit.cjs [exact checkout] [output.json] [seeds]
-// Profiles: prepared=1380; strong=2500; optional real scroll adds 500.
+// Necropolis: prepared=1380, strong=2500; Abyss: prepared=1440, strong=2590. Optional real scroll adds 500.
 // Evolution-aware only acts on displayed recipe requirements; focus uses actual
 // pause Arsenal toggles. Policy changes are not gameplay balance changes.
 const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),assert=require("node:assert/strict");
-const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", budget=profile==="strong"?2500:1380,goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
-assert(["prepared","strong"].includes(profile));assert(Number(process.env.BALANCE_MAP)===6,"fixture only Necropolis");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
+const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", land=Number(process.env.BALANCE_MAP),budget=(profile==="strong"?1330:660)+3*Array.from({length:profile==="strong"?3:2},(_,i)=>50+land*10+i*20).reduce((a,b)=>a+b,0),goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
+assert(["prepared","strong"].includes(profile));assert([6,7].includes(land),"fixture only Necropolis/Abyss");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
 assert(!budget||(!process.env.BALANCE_PROFILE&&!Number(process.env.BALANCE_META)),"budget must start from a zero-rank profile");
 let s=fs.readFileSync(file,"utf8");
 function patch(old,next){assert(s.includes(old),"missing fixture marker: "+old.slice(0,90));s=s.replace(old,next);}
