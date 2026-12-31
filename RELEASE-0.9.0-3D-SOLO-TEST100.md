@@ -1,0 +1,5 @@
+# GRIMBORN 0.9.0 · 3D SOLO TEST.100
+
+Two real ordinary special creatures of the eighth map, Обратная тень (53) and Пожиратель света (54), now have independently authored 192px sprites using the original Forest/Cave style as the strict reference. Side-by-side before integration at the same logical gameplay scale. Each uses 4 true facings × idle, two opposite strides, and an individual action pose. The two dark plum silhouettes retain their original identities and now have more readable sculpted bodies. No changed hitboxes, attack timing, spawn rates, rewards or visual world sizes (44 and 47 units); no changes to the first two maps or the Village detached-arm boss. Original 128px sources preserved. New high-resolution pack loads only for the Abyss.
+
+Tests passed: 32 exact native source RGBA poses and source-span hashes, fixed visual world sizes, existing full late-species behavior at 22/60Hz including 36-enemy crowd and actual cross-step/dark field seeker, selected-only region loading and retry/cancellation with authoritative all-map state parity. Physical iPhone validation still pending.
