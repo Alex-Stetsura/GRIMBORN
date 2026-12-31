@@ -1,3 +1,6 @@
+// Maximum world-space ranges are tested in wide viewports where those exact
+// horizontal targets are on camera. Mobile visible/hidden acquisition and
+// near-attack parity are independently audited in visible-direct-aim.cjs.
 const assert=require("node:assert/strict"),fs=require("fs"),path=require("path");
 const root=path.resolve(__dirname,".."),baseroot=process.argv[2]||root,hasBaseline=!!process.argv[2];
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
@@ -9,7 +12,7 @@ function setup(app,hero,tier,d,count,rangeUp=0){
  return JSON.parse(r("JSON.stringify(cast)"));
 }
 function fireThrough(app,dt){app.run(`for(let i=0;i<180;i++)updatePlayerShots(${dt});`);return app.run("e.hp");}
-for(const viewport of [[390,844],[1024,768]]){
+for(const viewport of [[2560,1440],[2880,1620]]){
  const a=load(root,viewport),b=load(baseroot,viewport),r=a.run;
  for(const hero of [1,2])for(const tier of [0,1,2])for(const dt of [.016,.045])for(const d of [60,180,232])for(const count of [1,2,3,4,5,6]){
   const old=setup(b,hero,tier,d,count),now=setup(a,hero,tier,d,count),before=fireThrough(b,dt),after=fireThrough(a,dt);
@@ -59,4 +62,4 @@ for(const viewport of [[390,844],[1024,768]]){
  console.log("PASS",viewport.join("x"),"near and odd fans exact, far even central ray, same projectile count/velocity/damage/pierce, deterministic alternating, minimal range, pool reset, original walls and other classes/skills");
 }
 console.log("PASS",results.length,(hasBaseline?"paired native shot fixtures; all 10 hero/secondary traces unchanged where out of scope":"native shot fixtures; run with exact baseline directory for paired traces"));
-console.log(JSON.stringify(results.filter(v=>v.viewport==="390x844"&&v.tier===0&&v.dt===.045&&v.d===180)));
+console.log(JSON.stringify(results.filter(v=>v.viewport==="2560x1440"&&v.tier===0&&v.dt===.045&&v.d===180)));

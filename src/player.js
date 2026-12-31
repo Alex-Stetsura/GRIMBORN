@@ -222,11 +222,7 @@ const Malkar=(()=>{
  }
  // The viewport is projected at Y scale .72; don't invent a circular phone
  // radius. Only the visible body (small edge allowance) may supply a target.
- function visibleEnemy(e){
-  const dx=e.x-p.x,screenY=(e.y-p.y)*.72;
-  const side=e.big?26:e.type>=8?13:9,below=e.big?48:e.type>=8?28:20;
-  return Math.abs(dx)<W/2+side&&screenY>-H/2-4&&screenY<H/2+below;
- }
+ function visibleEnemy(e){return visibleCombatBody(e);}
  function visibleAnchor(a){const dx=a.x-p.x,screenY=(a.y-p.y)*.72;return Math.abs(dx)<W/2+12&&screenY>-H/2-4&&screenY<H/2+24;}
  function target(a,used=[],range=p.range){return autoTarget(a,used,range,true,visibleEnemy);}
  function echo(){return hero===7&&p.echo?.end>time?p.echo:null;}
@@ -348,7 +344,7 @@ function clawTarget(a){
  if(!ready(a))return null;
  const reach=basicAttackReach(a,8);let best=null,boss=null,bestDist=reach*reach,bossDist=bestDist;
  for(const e of enemies){
-  if(!eligible(e))continue;
+  if(!eligible(e)||a===p&&!visibleSoloAim(e))continue;
   const dx=e.x-a.x,dy=e.y-a.y,d=dx*dx+dy*dy;
   if(d>reach*reach||blocker(a.x,a.y,e))continue;
   if(d<bestDist){best=e;bestDist=d;}
@@ -360,7 +356,7 @@ function webTarget(a,origin,radius){
  if(!ready(a)||stage(a)!==3)return null;
  let best=null,n=radius;
  for(const [e,v] of a.archanit.poison){
-  if(!eligible(e)||!e.big||e.trialJudge||e.storyConsequence||e.morbiusBoss||v.expires<=time||!enemies.includes(e))continue;
+  if(!eligible(e)||!e.big||e.trialJudge||e.storyConsequence||e.morbiusBoss||v.expires<=time||!enemies.includes(e)||a===p&&!visibleSoloAim(e))continue;
   const d=dist(origin,e);if(d<n&&!blocker(origin.x,origin.y,e)){best=e;n=d;}
  }
  return best;

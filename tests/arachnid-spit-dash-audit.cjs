@@ -1,8 +1,9 @@
+// Pose/shot timing here requires the 150-unit target to be on camera in all four headings. Mobile hidden targets are tested separately.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 // Actual native renderer canvas isolated from the synthetic DOM. No user saves.
 const raw=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const harness=raw.replace('let capture=false;',"let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(600,600);").replace('getContext:()=>canvasContext(),',"getContext(){return id==='game'?nativeGame.getContext('2d'):canvasContext()},").replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')");
-const {run:r}=new Function('require','__dirname',harness+';return load;')(require,__dirname)(path.resolve(process.argv[2]||__dirname+'/..'));
+const {run:r}=new Function('require','__dirname',harness+';return load;')(require,__dirname)(path.resolve(process.argv[2]||__dirname+'/..'),[1280,960]);
 const baseline=process.env.GB_SPIT_BASELINE==='1';
 r(`function fresh(form,dx,dy){main();hero=8;map=0;level=0;start();p.crit=0;p.damage=30;p.need=1e9;spawnCD=999;nextBoss=999;p.archanit.stage=form;p.dx=dx;p.dy=dy;mx=0;my=0;keys={};let hp=10000;enemies=[{type:0,x:p.x+dx*150,y:p.y+dy*150,hp,max:hp,dead:false,big:false,speed:0,damage:0,inv:0,hit:0,attackAnim:0}];}let log=[],tempBurst=0;GameEvents.on('weapon:cast',v=>{if(v.kind==='spiderSpit')log.push(v)})`);
 function ink(){const before=r('JSON.stringify(p)');const pixels=r(`(()=>{c.clearRect(0,0,600,600);ArsenalFX.draw();return c.getImageData(0,0,600,600).data})()`);assert.equal(r('JSON.stringify(p)'),before,'draw does not mutate live simulation');return {count:pixels.filter((v,i)=>i%4===3&&v>0).length,hash:require('crypto').createHash('sha256').update(pixels).digest('hex')};}
