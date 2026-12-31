@@ -88,7 +88,7 @@ function updateFallen(u,dt){
 }
 function updateArrowstorm(u,def){
  if(time<u.ends&&time>=u.next&&u.serial<4){
-  const volley=u.serial++,targets=ultimateTargets(p,235).slice(0,5),hits=new Set();
+  const volley=u.serial++,targets=ultimateTargets(p,235).filter(visibleSoloAim).slice(0,5),hits=new Set();
   for(const e of targets)u.zones.push({x:e.x,y:e.y,radius:def.radius,born:time,strikeAt:time+.45,ends:time+.77,volley,hits,hit:false});
   if(targets.length)ultimateCue(u,"volley");
   u.next+=def.interval;
@@ -124,7 +124,7 @@ function updateBats(u,dt){
 function updateTrialUltimate(u,def){
  if(u.kind==="coven"){
   if(time<u.ends&&time>=u.next&&u.serial<4){
-   const e=ultimateTargets(p,240)[0]||p;
+   const e=ultimateTargets(p,240).find(visibleSoloAim)||p;
    u.zones.push({x:e.x,y:e.y,radius:def.radius,born:time,strikeAt:time+.55,ends:time+.95,hit:false});
    u.serial++;u.next+=def.interval;ultimateCue(u,"hex-mark",e.x,e.y);
   }
@@ -142,7 +142,7 @@ function updateFriendUltimate(u,def){
  if(time>=u.ends||time<u.next)return;
  if(u.hero===7)return Malkar.host(u,def);
  const kind=u.hero===8?"leinadClaw":"chapaEcho";
- const targets=ultimateTargets(p,def.radius),angle=aimAngle(targets[0]);
+ const targets=ultimateTargets(p,def.radius),angle=aimAngle(targets.find(visibleSoloAim));
  for(const e of targets){
   const a=Math.atan2(e.y-p.y,e.x-p.x)-angle;
   if(u.hero===8&&Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>1.3)continue;
