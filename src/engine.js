@@ -64,7 +64,8 @@ if(completeGuardianVictory())return;
 if(state!=="play")return;
 
 for(let g of gems){
-if(g.lateHolder)continue;
+// An encounter may have consumed this crystal after the preceding frame.
+if(g.used||g.lateHolder)continue;
 let n=dist(p,g);
 
 if(n<RunShop.magnet()){

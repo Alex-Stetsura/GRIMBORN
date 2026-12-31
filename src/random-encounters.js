@@ -241,7 +241,7 @@ function updateRandomEncounter(dt){
  }
  if(p.hp<=0){finishRandomEncounter(false);return;}
  if(e.mode==="eater"){
-  const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
+  const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&!g.lateHolder&&!(g.lateReturnUntil>time)&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
  }
  if(e.mode==="collect"){for(const node of e.points){if(node.done)continue;node.hold=dist(p,node)<23?node.hold+dt:Math.max(0,node.hold-dt*1.5);if(node.hold>=e.profile.collectHold){node.done=true;particle(node.x,node.y,def.color,8);}}if(e.points.every(q=>q.done)){finishRandomEncounter(true);return;}}
  if(e.mode==="escort"&&dist(e,e.destination)<4&&n<80){finishRandomEncounter(true);return;}
