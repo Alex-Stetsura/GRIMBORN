@@ -981,6 +981,7 @@ function comboInfo(w){
 content=`
 <h2>ТВОЙ АРСЕНАЛ</h2>
 <button class="full" onclick="openGrimoires()">✧ ГРИМУАРЫ · СПРАВОЧНИКИ</button>
+${ThreatPrimaryFocus.panel()}
 ${GuardianPrimaryFocus.panel()}
 ${HeroBuilds.signatureCard()}
 <div class="pause-build-section">ОРУЖИЕ · СИНЕРГИИ ${evolutionCount()}/${MAX_RUN_EVOLUTIONS}</div><p class="gold">Не более пяти эволюций на героя за забег. Обычные уровни оружия и пассивки не ограничены этим лимитом.</p>

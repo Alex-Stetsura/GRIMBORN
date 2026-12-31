@@ -1,0 +1,9 @@
+mode,map,hero,seed,budget_actual,time,kills,level,death,min_hp_ratio,bosses_killed
+nearest,6,1,12345678,1380,600,1553,20,False,0.516,2
+nearest,6,1,12450407,1380,600,1572,20,False,0.104,2
+priority,6,1,12345678,1380,600,1586,21,False,0.784,3
+priority,6,1,12450407,1380,539,1200,19,True,0.002,2
+nearest,6,2,12345678,1380,600,821,14,False,0.752,1
+nearest,6,2,12450407,1380,600,635,14,False,0.85,1
+priority,6,2,12345678,1380,600,1328,18,False,0.899,2
+priority,6,2,12450407,1380,600,665,13,False,0.918,1
