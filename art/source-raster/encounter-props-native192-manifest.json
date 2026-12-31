@@ -1,0 +1,191 @@
+{
+  "sourceSHA256": "48b9727300c9a1ec867e7f5e914516b606f448b48533ed3d13aba44f2525c0d9",
+  "debrisSourceSHA256": "59a58ffad500f497ffc5d90063475dc9519888fc10da9cc53468005a071fc51e",
+  "size": 192,
+  "names": [
+    "tent",
+    "chest",
+    "chapel",
+    "wagon",
+    "altar",
+    "anvil",
+    "grave",
+    "well",
+    "relic",
+    "portal",
+    "firepit",
+    "cage",
+    "siegeDebris"
+  ],
+  "frames": [
+    {
+      "name": "tent",
+      "slot": 0,
+      "bbox": [
+        9,
+        20,
+        183,
+        183
+      ],
+      "scale": 0.5386996904024768,
+      "sha256": "5e589f5154ce946b8eb42a4439ddc4c75a7033c66b160ddea7ac16df7601ae76",
+      "rawSpanSHA256": "76f8adbe13cccbe4cd093ceed4a079271fbf8ee801a979d459b7cff55386f6ec"
+    },
+    {
+      "name": "chest",
+      "slot": 1,
+      "bbox": [
+        9,
+        56,
+        183,
+        183
+      ],
+      "scale": 0.5819397993311036,
+      "sha256": "3c017524ff651b2ccde05e6ac6b9184b4c2bd1e765b03ee8f5d3e9f232da98cf",
+      "rawSpanSHA256": "e9df0e3a4e02aa89ffe74c1a4164b665a74b433e110e36f9543bfdc0639c5198"
+    },
+    {
+      "name": "chapel",
+      "slot": 2,
+      "bbox": [
+        16,
+        9,
+        176,
+        183
+      ],
+      "scale": 0.5058139534883721,
+      "sha256": "53c019e5bef3dfb00d2e178a1d386e83a0514cbd0e57b876452e7434eae03200",
+      "rawSpanSHA256": "a2359554fc98ce8e561f2caf89e61744f3a3c4676e87e7b914872567544922ee"
+    },
+    {
+      "name": "wagon",
+      "slot": 3,
+      "bbox": [
+        9,
+        60,
+        183,
+        183
+      ],
+      "scale": 0.5353846153846153,
+      "sha256": "3c27c889a305498160dbf1e413bb6957c9028bc9f7a0d23f61d8031c6ba2141a",
+      "rawSpanSHA256": "37fc613df9f32c9dc111741ef4a8fb972a26f91f7c83d27963a235d4f29f00e1"
+    },
+    {
+      "name": "altar",
+      "slot": 4,
+      "bbox": [
+        15,
+        9,
+        177,
+        183
+      ],
+      "scale": 0.554140127388535,
+      "sha256": "8071b91a20880c29d2e4040098a70a5927ab4d1add4069e8e3658cd79e08c80c",
+      "rawSpanSHA256": "9b71a2d42f1129b3b454b60a0c4455b402980e638fab55022375185f1a3598da"
+    },
+    {
+      "name": "anvil",
+      "slot": 5,
+      "bbox": [
+        9,
+        20,
+        183,
+        183
+      ],
+      "scale": 0.5938566552901023,
+      "sha256": "d0dd0070991da3009a92aff60b49a023fa82157f7b60aae2f254c923060430b1",
+      "rawSpanSHA256": "55e7f64264833f4ea6855b2a2c1c03f6379de55e81729bbae12b56a8518503bb"
+    },
+    {
+      "name": "grave",
+      "slot": 6,
+      "bbox": [
+        20,
+        9,
+        172,
+        183
+      ],
+      "scale": 0.5667752442996743,
+      "sha256": "186873dcc8ab9b18b8e14d892d22390e945ffcc4bceb9b4e0254e7a78b605fe9",
+      "rawSpanSHA256": "e0cbaf2d88ba79a14861a3eef65c7e629f8b161b5edb3399eca583bd1f6ba369"
+    },
+    {
+      "name": "well",
+      "slot": 7,
+      "bbox": [
+        13,
+        9,
+        178,
+        183
+      ],
+      "scale": 0.5559105431309904,
+      "sha256": "1aba162c39e01bcf2e87572db52401b3c74f2d374f0e43ce34e1b820f75f30d0",
+      "rawSpanSHA256": "460a0859e445b0cb65d03edd3993ade1847cc112ea238a4806f98dbc0221193a"
+    },
+    {
+      "name": "relic",
+      "slot": 8,
+      "bbox": [
+        43,
+        9,
+        149,
+        183
+      ],
+      "scale": 0.5272727272727272,
+      "sha256": "28bcc102e776517c1d902112a7c5a702ac86f8ae5dfd003bb14dbbba681c2691",
+      "rawSpanSHA256": "9552ca470e82c381db77fdd0495eecb1bc42bb1f0d684f0e60c937b6195d7cd2"
+    },
+    {
+      "name": "portal",
+      "slot": 9,
+      "bbox": [
+        9,
+        15,
+        183,
+        183
+      ],
+      "scale": 0.5058139534883721,
+      "sha256": "420946476045d489abf854fddb2aee0b5ab9dce316e431a6a386b793c12dadfc",
+      "rawSpanSHA256": "a355012b30197256765c4e383f706b5f957d205d791088d624d74cf4fc46acfe"
+    },
+    {
+      "name": "firepit",
+      "slot": 10,
+      "bbox": [
+        9,
+        83,
+        183,
+        183
+      ],
+      "scale": 0.5488958990536278,
+      "sha256": "1004516b0281cba4ba2a61055c50b5e5f813a4da56f8e34c96db37f53c94ec50",
+      "rawSpanSHA256": "62807b828877f2eed8b461599f62c11fc9b764f908134234a2c4d26fdc6191a4"
+    },
+    {
+      "name": "cage",
+      "slot": 11,
+      "bbox": [
+        31,
+        9,
+        161,
+        183
+      ],
+      "scale": 0.5194029850746269,
+      "sha256": "685ef29f50419cce29e60405bf434388ba509b5579f3b059a37637c7474f498e",
+      "rawSpanSHA256": "2e999a77cab70d85f015f7a46927afdd1f2112cbd222e0ecfae3b955e1011401"
+    },
+    {
+      "name": "siegeDebris",
+      "slot": 12,
+      "bbox": [
+        9,
+        101,
+        183,
+        183
+      ],
+      "scale": 0.11432325886990802,
+      "sha256": "1d374af4de7cb87dcfc7e84f52df019536bf5bf0b1051279456162d11ecb9683",
+      "rawSpanSHA256": "0f960ff9d218653f1cdb14b4d6b84455b94ffaae7bf0c0ecfab26c92abe95ec7"
+    }
+  ]
+}
