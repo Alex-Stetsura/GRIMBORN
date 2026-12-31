@@ -52,7 +52,7 @@ const NightRules=(()=>{
   // Abyss: replace only a narrow subset of existing knight rolls.
   // Preserve every other previously validated ordinary roll instead of
   // rescaling the entire already-difficult final region population.
-  if(area===7&&elapsed>=210&&extra[2]===59&&roll>=.55&&roll<.565)return 59;
+  if(area===7&&elapsed>=420&&extra[2]===59&&roll>=.55&&roll<.565)return 59;
   if(roll<a)return extra[0];if(roll<a+b)return extra[1];if(roll<a+b+c)return extra[2];
   roll=(roll-a-b-c)/(1-a-b-c);
   if(elapsed>=150&&roll<.045)return first+3;
