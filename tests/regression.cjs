@@ -25,6 +25,7 @@ function load(dir, viewport=[390,844]){
  ctx.window=ctx;ctx.globalThis=ctx;ctx.atob=atob;ctx.btoa=btoa;ctx.ImageData=class ImageData{constructor(data,w,h){this.data=data;this.width=w;this.height=h;}};
  const run=code=>vm.runInContext(code,ctx);
  const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+ doc.title=html.match(/<title>([^<]+)<\/title>/)?.[1]||'';
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
   const src=match[1].match(/src="([^"]+)"/);
   run(src?fs.readFileSync(path.join(dir,src[1].split('?')[0]),'utf8'):match[2]);
@@ -37,6 +38,7 @@ function load(dir, viewport=[390,844]){
 function menuTest(app){
  let {run,get,events}=app;
  assert.match(get('panel').innerHTML,/GRIMBORN/);
+ const label=run('grimbornBuildLabel()');assert.match(label,/^\d+\.\d+\.\d+[a-z]? 3D SOLO TEST\.\d+$/);assert(get('panel').innerHTML.includes(label));run('main()');assert(get('panel').innerHTML.includes(label));
  run('openSettings()');assert.match(get('panel').innerHTML,/НАСТРОЙКИ/);
  run('heroSelect()');assert.match(get('panel').innerHTML,/ГЕРОИ/);
  run('shop()');assert.match(get('panel').innerHTML,/МАГАЗИН/);

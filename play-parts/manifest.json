@@ -1,9 +1,9 @@
 {
   "schema": 2,
-  "inlineSha256": "ac9e032bdfc2fa19c3739a8494a88ea7d053225d178e990aa5fde7869613e49e",
-  "decodedBytes": 235702651,
-  "payloadSha256": "eb44255811ff97377de9139bf23bf10531104971ada30766ee2d3f9fb701c8ad",
-  "payloadLength": 206457048,
+  "inlineSha256": "262913da6ff4c8c2163b09bd4599316ed96484a32b701b234fb42a3464dd261b",
+  "decodedBytes": 235702985,
+  "payloadSha256": "8132c28ce3f2605f6e13c6be4797cbc94382f0031038d8ed33e1d15486d918cc",
+  "payloadLength": 206457284,
   "segments": [
     {
       "key": "@head",
@@ -908,10 +908,10 @@
     },
     {
       "key": "m:src/ui.js",
-      "decodedBytes": 91181,
-      "sha256": "11f4c570df7841c4263aac505506062ae3bb9652e37e0b41f866d4e073d7163f",
-      "payloadLength": 42524,
-      "payloadSha256": "6fc260fe2f98e1c1c8bbbc2999a3aff493b9e80ce5945171d709b7f5daff7e20",
+      "decodedBytes": 91515,
+      "sha256": "e967c29685b10ec781c95c9d6b93321073988c634f179dab65c9037c66b20cf7",
+      "payloadLength": 42760,
+      "payloadSha256": "4a909741e763957a5996b57d95838605604473f3a5c524d868cf3578f0730533",
       "chunks": [
         "m:src/ui.js@0"
       ]
@@ -2570,8 +2570,8 @@
     },
     {
       "name": "payload-b0b-00.js",
-      "bytes": 564353,
-      "sha256": "6f4db4a4858f4d1e35205fe63cb7d8f5f4c32cc00715319a7c7aed3dacce756e"
+      "bytes": 564589,
+      "sha256": "1101030985ced4a810c4b2b1590e84132bcc3c1247ac4f194fbd831dc07a579f"
     },
     {
       "name": "payload-b0c-00.js",
