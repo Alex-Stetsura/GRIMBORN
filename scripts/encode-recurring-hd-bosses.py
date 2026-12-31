@@ -41,7 +41,7 @@ if __name__=='__main__':
  for id in ([int(x) for x in sys.argv[1:]] or [26,30]):
   m={26:0,30:1,34:0,37:1,38:0,370:1}[id]; phases=(2,3) if id==370 else (1,2,3); old=Image.open(src/('recurring-3437-atlas.png' if id in (34,37,370) else 'recurring-38-judge-atlas.png' if id==38 else 'recurring-2630-atlas.png')).convert('RGBA'); atlas=Image.new('RGBA',(8*N,4*N*len(phases)));meta=[];packed=[]
   for pn,p in enumerate(phases):
-   source=src/f"recurring-{'toon' if id in (30,34,37,38,370) else 'hd'}-{id}-phase{p}-original.png";frames=author_frames(source,m,p,old,stable_body=id in (37,370),uniform_scale=.84 if id==30 else None)
+   source=src/f"recurring-{'toon' if id in (30,34) else 'hd'}-{id}-phase{p}-original.png";frames=author_frames(source,m,p,old,stable_body=id in (37,370),uniform_scale=.84 if id==30 else None)
    for i,(cv,v) in enumerate(frames):
     atlas.paste(cv,(i%8*N,(pn*4+i//8)*N));raw=bytearray();a=np.array(cv);flat=a.reshape(-1,4);j=0
     while j<len(flat):

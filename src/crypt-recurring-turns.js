@@ -161,7 +161,7 @@ const CryptRecurringTurns=(()=>{
  // Exact authored wheel body pixels are detached; retain the old source mapping for fallback.
  const wheelSpec=(src,dir)=>src.width===192?[[37,146,14,32],[68,146,31,32],[45,146,14,31],[132,146,31,32]][dir&3]:[dir===0?26.5:dir===2?32:34,91.5,dir===2?12.8:15.5,15.8];
  function wheel(){if(wheelArt)return wheelArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("34",2,1,0,2):null;if(!src)return null;const [x,y,rx,ry]=wheelSpec(src,1),n=Math.ceil(Math.max(rx,ry)*2+2);const cv=document.createElement("canvas");cv.width=cv.height=n;const g=cv.getContext("2d");g.beginPath();g.ellipse(n/2,n/2,rx,ry,0,0,Math.PI*2);g.clip();g.drawImage(src,n/2-x,n/2-y);wheelArt=cv;return cv;}
- const irisSpec=(src,dir)=>src.width===192?[[99,104,28,21],[135,96,16,24],null,[56,96,16,24]][dir&3]:[dir===1?70:dir===3?42:56,55,dir===0?19:16,15];
+ const irisSpec=(src,dir)=>src.width===192?[[102,103,24,19],[132,96,18,22],null,[58,96,18,22]][dir&3]:[dir===1?70:dir===3?42:56,55,dir===0?19:16,15];
  function iris(){if(lensArt)return lensArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("38",2,0,0,0):null;if(!src)return null;const [x,y,rx,ry]=irisSpec(src,0),cv=document.createElement("canvas");cv.width=Math.ceil(rx*2+2);cv.height=Math.ceil(ry*2+2);const g=cv.getContext("2d");g.beginPath();g.ellipse(cv.width/2,cv.height/2,rx,ry,0,0,Math.PI*2);g.clip();g.drawImage(src,cv.width/2-x,cv.height/2-y);lensArt=cv;return cv;}
  // Reuse a cached native-source variant only while a physical piece is gone.
  // Keep original body alpha except the actual missing wheel; no ghost body.
