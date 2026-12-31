@@ -1,0 +1,468 @@
+{
+  "sources": {
+    "idle": "3fe8eb89266992257d5d8b83939160e1450752ba80841fe487a153e7469f18e2",
+    "stride": "57b0aeee9d8cd25938a173a606b82822e07f2e810d8755e5906001aa198b8298",
+    "passing": "e45a3d57e8c09cfc5cdb48494ad8a4e5634be58f6691d7016ddf0ed96411d604"
+  },
+  "size": 192,
+  "names": [
+    "traveler",
+    "knight",
+    "child",
+    "merchant",
+    "prisoner",
+    "smith",
+    "saint",
+    "elder"
+  ],
+  "frames": [
+    {
+      "name": "traveler",
+      "slot": 0,
+      "pose": "idle",
+      "bbox": [
+        49,
+        17,
+        139,
+        183
+      ],
+      "scale": 0.40389294403892945,
+      "sha256": "a3cf084801e86e160cd32c8cea732f1dcf52eac653dca11615c59e26f8e1c4bd",
+      "rawSpanSHA256": "89837e7dde4099a70757dca9742d477c80c34e5504251d779d5c060b55cde529"
+    },
+    {
+      "name": "traveler",
+      "slot": 1,
+      "pose": "strideA",
+      "bbox": [
+        40,
+        17,
+        148,
+        183
+      ],
+      "scale": 0.5608108108108109,
+      "sha256": "b9e25eaad8a8e835a1a1dd0f77fd3007a167818a708e7598c8c23b7b3f89c2da",
+      "rawSpanSHA256": "fa553a73f728d2c7fe8f46536db39f12ff5ec7f9358990bf54cad72e32a26a01"
+    },
+    {
+      "name": "traveler",
+      "slot": 2,
+      "pose": "passing",
+      "bbox": [
+        45,
+        17,
+        142,
+        183
+      ],
+      "scale": 0.39243498817966904,
+      "sha256": "3ff9f4203ede2083744c4d908934a6b202a751d1a059dc026ba24b379e2bd77e",
+      "rawSpanSHA256": "70e3a83a021bae25a06350af7207a67b358162c6bb2b46fba0db48ca93bb2c82"
+    },
+    {
+      "name": "traveler",
+      "slot": 3,
+      "pose": "strideB",
+      "bbox": [
+        39,
+        17,
+        147,
+        183
+      ],
+      "scale": 0.5763888888888888,
+      "sha256": "42f128bdbff5e12355a7d214ba7394baf0f86b020be6891346af536dac63609b",
+      "rawSpanSHA256": "83571226405432bd731ded7a553bff822b31cc8331a9e80fc625f2ed1f0ffb59"
+    },
+    {
+      "name": "knight",
+      "slot": 4,
+      "pose": "idle",
+      "bbox": [
+        53,
+        17,
+        134,
+        183
+      ],
+      "scale": 0.39903846153846156,
+      "sha256": "d36114edd20071d680ebc6210a65005841c8f408d1e0ac0cfea897205ffc4240",
+      "rawSpanSHA256": "749b1fb34edb4da47d7851748cd697547ad739e9cd15b35b39a1955bd88dd70e"
+    },
+    {
+      "name": "knight",
+      "slot": 5,
+      "pose": "strideA",
+      "bbox": [
+        36,
+        17,
+        134,
+        183
+      ],
+      "scale": 0.5608108108108109,
+      "sha256": "f02d9f46e1dffd13a88a4e32391b0b3a6e1765d0dc9eada5d2c4efc77ff1d222",
+      "rawSpanSHA256": "1dd37a1f0e2b477c5d793a12fa571b789929ca91c05d76f919810faace0d427d"
+    },
+    {
+      "name": "knight",
+      "slot": 6,
+      "pose": "passing",
+      "bbox": [
+        46,
+        17,
+        135,
+        183
+      ],
+      "scale": 0.38875878220140514,
+      "sha256": "6e444a20ecffffcbacda97e4451267e491631d48c6139a8b84d6aea4ab5c2190",
+      "rawSpanSHA256": "feb78ea5d70126645f0019b366c564f7d4834d65a6b19b73089574030fb5eee4"
+    },
+    {
+      "name": "knight",
+      "slot": 7,
+      "pose": "strideB",
+      "bbox": [
+        32,
+        17,
+        139,
+        183
+      ],
+      "scale": 0.5743944636678201,
+      "sha256": "ffcecbce28241ec3d53be44f6d7df5e914a03e21e42d9fd202df7bfd79a23b35",
+      "rawSpanSHA256": "2a9493492a85c57e5c5ee3efb73ac3e086e5ae3d4996ac0ab24f250616bacfbd"
+    },
+    {
+      "name": "child",
+      "slot": 8,
+      "pose": "idle",
+      "bbox": [
+        49,
+        17,
+        132,
+        183
+      ],
+      "scale": 0.5,
+      "sha256": "d7b167115eeb1e7fb69d8ddfa14e2db3ddcda56b6511bb90b6046fb26dae4aca",
+      "rawSpanSHA256": "2d43b12bbdaa4f5a123b910c8f0b5098b88e4ced73a0557a3e04523e1007c3ee"
+    },
+    {
+      "name": "child",
+      "slot": 9,
+      "pose": "strideA",
+      "bbox": [
+        38,
+        17,
+        136,
+        183
+      ],
+      "scale": 0.6887966804979253,
+      "sha256": "d9d8ea37d56dc708a4c8fe105ba7ed8c3aa351e5d1902d96f1b7144abc0c86bc",
+      "rawSpanSHA256": "810f149890e4e96e7f84e1f09058d1ebac3493d94178880e8f500bcfd51c4562"
+    },
+    {
+      "name": "child",
+      "slot": 10,
+      "pose": "passing",
+      "bbox": [
+        49,
+        17,
+        136,
+        183
+      ],
+      "scale": 0.48255813953488375,
+      "sha256": "dd330eafec50405a4090e248365366d1d8375b651f46523747b15ab31c5d380c",
+      "rawSpanSHA256": "77e5ac2584d2886473437bf764d4ad7faede1bba12b8477dd10d454c4f959489"
+    },
+    {
+      "name": "child",
+      "slot": 11,
+      "pose": "strideB",
+      "bbox": [
+        40,
+        17,
+        144,
+        183
+      ],
+      "scale": 0.70042194092827,
+      "sha256": "eae40c3da09359a40b9a27016cd2eb7880309c72422fa122e601cf87159ff3fa",
+      "rawSpanSHA256": "305018979286c5412054d0e9cb6695a3b84c4397fb347cbfcf823437f1ae6c5c"
+    },
+    {
+      "name": "merchant",
+      "slot": 12,
+      "pose": "idle",
+      "bbox": [
+        43,
+        17,
+        148,
+        183
+      ],
+      "scale": 0.40389294403892945,
+      "sha256": "a4f9a95b3e5e03d396f427f7fb34c09981a6c3102be45e74487acac192ccbb42",
+      "rawSpanSHA256": "0f30a16963e7af5b3ca5220acb56c12faf34db2d4624ffac9b9299ba54ef6830"
+    },
+    {
+      "name": "merchant",
+      "slot": 13,
+      "pose": "strideA",
+      "bbox": [
+        40,
+        17,
+        150,
+        183
+      ],
+      "scale": 0.5589225589225589,
+      "sha256": "7ff8f9a9f0617213c2ed53f311ebbea5b7223d36003a3bcae368f0a900038ffb",
+      "rawSpanSHA256": "257375416bd727cc272eda33aede03bce1255db3c3a7d9b52d47c4326a1d2966"
+    },
+    {
+      "name": "merchant",
+      "slot": 14,
+      "pose": "passing",
+      "bbox": [
+        42,
+        17,
+        151,
+        183
+      ],
+      "scale": 0.38875878220140514,
+      "sha256": "b0ce1ec5f6254d9e010f563b5b47d7b7ae2f670220e17578f1eea2a65638ef12",
+      "rawSpanSHA256": "e59dfb4bbf8801f6a9ae375a71c9d0b2ffc46dd2bfe0020cb083b55e21ad0896"
+    },
+    {
+      "name": "merchant",
+      "slot": 15,
+      "pose": "strideB",
+      "bbox": [
+        40,
+        17,
+        152,
+        183
+      ],
+      "scale": 0.5724137931034483,
+      "sha256": "72dc96efe401baa921554e2e2ccbe0d9f2b28b011a86dcda9bd540b68d3a6e93",
+      "rawSpanSHA256": "68bb1242cc4b49be6bba20f77386b38492481d6a5418d22a57efca3a484c5745"
+    },
+    {
+      "name": "prisoner",
+      "slot": 16,
+      "pose": "idle",
+      "bbox": [
+        52,
+        17,
+        130,
+        183
+      ],
+      "scale": 0.40389294403892945,
+      "sha256": "46f67ab928a6e524dc4c21ea4f1cc31ae3cf9cc8e3a7d3137d5e2350c7e4300f",
+      "rawSpanSHA256": "0d71366c841b8981f3f166ebc0b1c0b54802ef967a996bed025b282ceb529152"
+    },
+    {
+      "name": "prisoner",
+      "slot": 17,
+      "pose": "strideA",
+      "bbox": [
+        34,
+        17,
+        139,
+        183
+      ],
+      "scale": 0.5627118644067797,
+      "sha256": "bd059f4f268c6390fa3048ba070c3174d81d14b55161e46d687a19e85a487edd",
+      "rawSpanSHA256": "f901deb41d9eed25a0613af7089c656d930082de5f14ddf281884344e34e40ea"
+    },
+    {
+      "name": "prisoner",
+      "slot": 18,
+      "pose": "passing",
+      "bbox": [
+        49,
+        17,
+        129,
+        183
+      ],
+      "scale": 0.40096618357487923,
+      "sha256": "86d119ba8e4dab9ecf5c49074dc1ae56598d5ef09af2116f86d08e88f89bf0d8",
+      "rawSpanSHA256": "670a0be2f8178bf6c3ea60acec0967b4924d09f9c022030900b15beac3caff52"
+    },
+    {
+      "name": "prisoner",
+      "slot": 19,
+      "pose": "strideB",
+      "bbox": [
+        34,
+        17,
+        148,
+        183
+      ],
+      "scale": 0.5665529010238908,
+      "sha256": "90b7ba9317d4684c8e4289fe7090945a603d1767eebf8e3915556d60e2590b42",
+      "rawSpanSHA256": "4119b22f226bee2223dfda07c5da710fd3fb1778ed959da5382f9ebe7437c948"
+    },
+    {
+      "name": "smith",
+      "slot": 20,
+      "pose": "idle",
+      "bbox": [
+        47,
+        17,
+        147,
+        183
+      ],
+      "scale": 0.40487804878048783,
+      "sha256": "74324b8bcdfdcc10cbc944f5a4852100351e815926364c69550f2f47cb6cad83",
+      "rawSpanSHA256": "4c99ae0736cebbae097d483c46a4b431afe485abb745bc43a1a5ad32ae3b61b1"
+    },
+    {
+      "name": "smith",
+      "slot": 21,
+      "pose": "strideA",
+      "bbox": [
+        41,
+        17,
+        150,
+        183
+      ],
+      "scale": 0.5608108108108109,
+      "sha256": "35b2d0f3bc1a0472dd7e043bf64e92bf15d32ecd008bf28f5fa3bb20daf94d2f",
+      "rawSpanSHA256": "32e9abbac8fd55bceaff1cf070da9018f0ec9cfc2a8f29bb3e4145a8846323d8"
+    },
+    {
+      "name": "smith",
+      "slot": 22,
+      "pose": "passing",
+      "bbox": [
+        45,
+        17,
+        151,
+        183
+      ],
+      "scale": 0.3952380952380952,
+      "sha256": "caaf13a9b05033969b0a8b2a9ec97f3ee26c824f552117958ed6634ec9f6e9e6",
+      "rawSpanSHA256": "d319e536366395581dedc29c2c73e09f3902891b612a5e284de2626a6d63f2cc"
+    },
+    {
+      "name": "smith",
+      "slot": 23,
+      "pose": "strideB",
+      "bbox": [
+        41,
+        17,
+        149,
+        183
+      ],
+      "scale": 0.5589225589225589,
+      "sha256": "64aad70cfbe94c77cce6366b9eb05ab46f36c1a9986c84f0cd5139986c1f7989",
+      "rawSpanSHA256": "cedbca6a7c8ea0c6420e0718dbda47e8328900e5236d328724c38fc79f1e5b42"
+    },
+    {
+      "name": "saint",
+      "slot": 24,
+      "pose": "idle",
+      "bbox": [
+        57,
+        17,
+        132,
+        183
+      ],
+      "scale": 0.3915094339622642,
+      "sha256": "902ecc4835e23f4d91d82973a1fcfb8ffe15b680a6a56949ee21dd9f9d357330",
+      "rawSpanSHA256": "3830d09bd42a88903dbe3909bfb0c8d71bdf0161a613af3796c492c7e50ee2e7"
+    },
+    {
+      "name": "saint",
+      "slot": 25,
+      "pose": "strideA",
+      "bbox": [
+        40,
+        17,
+        151,
+        183
+      ],
+      "scale": 0.5514950166112956,
+      "sha256": "ca6775399dad72a47df418e782f5b3479f696c7f961ab85d77ac5fe9fb75d314",
+      "rawSpanSHA256": "c63eb47f14572dd70351cde0b14d38930259f8a6b65744e4648413eb2006f4bb"
+    },
+    {
+      "name": "saint",
+      "slot": 26,
+      "pose": "passing",
+      "bbox": [
+        43,
+        17,
+        128,
+        183
+      ],
+      "scale": 0.38425925925925924,
+      "sha256": "9c28fbf0c4607bd79d0f136f69f41d066b0eed655abc762dd3bcacfe5a952974",
+      "rawSpanSHA256": "a4a5cdb75961b4533254cadf85caa626f4eeb2c8f6c8a38cd1ed6fbecc3a2cd6"
+    },
+    {
+      "name": "saint",
+      "slot": 27,
+      "pose": "strideB",
+      "bbox": [
+        36,
+        17,
+        147,
+        183
+      ],
+      "scale": 0.5478547854785478,
+      "sha256": "94921a6f83fc3bdac2157c0e50456b268112ef694676b1cda5838b2564a4adb2",
+      "rawSpanSHA256": "50ea06cbf8cccdefa43b941eb31c15556537cc96a6c4d7eb671ea725897d08f2"
+    },
+    {
+      "name": "elder",
+      "slot": 28,
+      "pose": "idle",
+      "bbox": [
+        41,
+        17,
+        141,
+        183
+      ],
+      "scale": 0.4585635359116022,
+      "sha256": "4b2319b02da46bfc72699aea68583ff78ef6f510e312c7f9834ecb9bfc1cba9c",
+      "rawSpanSHA256": "0e50e0f1206c66f5a5d5ed8944faf55cb2a6155dea8775fa9e88493267b03672"
+    },
+    {
+      "name": "elder",
+      "slot": 29,
+      "pose": "strideA",
+      "bbox": [
+        33,
+        17,
+        161,
+        183
+      ],
+      "scale": 0.6335877862595419,
+      "sha256": "eb9565025914f0bd62098fbf59f43a254a32c24b20558cb000bd4932d34ea3e2",
+      "rawSpanSHA256": "9e116e9a10fa54791267cd48abedfd0b3b2e6c46139d39ccc4541cc028099150"
+    },
+    {
+      "name": "elder",
+      "slot": 30,
+      "pose": "passing",
+      "bbox": [
+        41,
+        17,
+        146,
+        183
+      ],
+      "scale": 0.4356955380577428,
+      "sha256": "7e85e1211f171895bf0a0074b0d601faace7d7bc336fb13bb0f8a7e546c9447c",
+      "rawSpanSHA256": "dcecb860150da5438a64cf86a101ba98eb5a66805c58c2246c7f9e2afc094a4e"
+    },
+    {
+      "name": "elder",
+      "slot": 31,
+      "pose": "strideB",
+      "bbox": [
+        32,
+        17,
+        163,
+        183
+      ],
+      "scale": 0.6217228464419475,
+      "sha256": "56e620b63f4e0ff6a16b794707100cbe6f1dfdf50f5854b6a588c6af6d4b121c",
+      "rawSpanSHA256": "128820b85ff7ed7d14e32ef0a906c4ec0cb318c4a35704a2f865bf9ac9afe2e1"
+    }
+  ]
+}

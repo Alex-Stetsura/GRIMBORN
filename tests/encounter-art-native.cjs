@@ -1,0 +1,34 @@
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib'),{createCanvas,loadImage}=require('@napi-rs/canvas');
+const repo=path.resolve(__dirname,'..'),before=process.argv[2]||'qa-before-encounter-art',out=process.argv[3]||'/tmp/gb114-encounter-art';fs.mkdirSync(out,{recursive:true});
+const baseline=new Map(),gitExec=require('node:child_process').execFileSync;let baseCommit='7bc41adc69fb836e14e01026f102d14505329bf7';try{gitExec('git',['-C',repo,'cat-file','-e',baseCommit+'^{commit}'],{stdio:'ignore'});}catch{baseCommit='1b9782733cfa69b669227bedba67d229be2c99fd';}
+function readQA(dir,f){if(dir!=='qa-before-encounter-art')return fs.readFileSync(path.join(dir,f),'utf8');if(['index.html','src/enemies.js','src/random-encounters.js','src/encounter-visuals.js','src/location-visuals.js','src/ui.js'].includes(f)){if(!baseline.has(f))baseline.set(f,gitExec('git',['-C',repo,'show',baseCommit+':'+f],{encoding:'utf8',maxBuffer:10e6}));return baseline.get(f);}return fs.readFileSync(path.join(repo,f),'utf8');}
+let h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0].replace('let capture=false;', "let capture=false;const nativeGame=makeCanvas(viewport[0],viewport[1]);").replace('id,width:0,height:0,style:{}',"id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}").replace('getContext:()=>canvasContext(),',"getContext(){return id==='game'?nativeGame.getContext('2d'):canvasContext()},").replace("createElement:()=>el('new')","createElement:t=>t==='canvas'?makeCanvas(80,80):el(t)").replace('return {run,get,storage,','return {nativeGame,run,get,storage,').replace("fs.readFileSync(path.join(dir,'index.html'),'utf8')","readQA(dir,'index.html')").replace("fs.readFileSync(path.join(dir,src[1].split('?')[0]),'utf8')","readQA(dir,src[1].split('?')[0])");const load=new Function('require','__dirname','makeCanvas','readQA',h+';return load;')(require,__dirname,createCanvas,readQA);
+const sha=v=>crypto.createHash('sha256').update(v).digest('hex'),px=cv=>cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+const mapID=Number(process.env.QA_MAP||0),dims=process.env.QA_WIDTH==='844'?[844,390]:[390,844],a=load(repo,dims),b=load(before,dims),r=a.run;
+(async()=>{
+for(const [mod,manifestName,artName] of [['encounter-npc-art.js','encounter-npc-native192-manifest.json','EncounterNPCArt'],['encounter-prop-art.js','encounter-props-native192-manifest.json','EncounterPropArt']]){
+ const src=fs.readFileSync(path.join(repo,'src',mod),'utf8'),manifest=JSON.parse(fs.readFileSync(path.join(repo,'art/source-raster',manifestName),'utf8'));const packed=JSON.parse(src.slice(src.indexOf('packed=')+7,src.indexOf(',cache=')));
+ const hashes=new Set();for(const m of manifest.frames){const cv=r(artName+'.sprite('+m.slot+')'),entry=packed[m.slot],raw=zlib.inflateSync(Buffer.from(entry.at(-1),'base64'));A.equal(sha(raw),m.rawSpanSHA256);const expect=Buffer.alloc(192*192*4);
+ for(let i=0;i<raw.length;){const start=raw.readUInt16LE(i),n=raw.readUInt16LE(i+2);i+=4;raw.copy(expect,start*4,i,i+n*4);i+=n*4;}
+ A.equal(sha(expect),m.sha256);const actual=px(cv);A.equal(cv.width,192);A.equal(cv.height,192);let d=0,solid=0,visible=0;for(let i=0;i<actual.length;i+=4){A.equal(actual[i+3],expect[i+3]);if(actual[i+3]>16)visible++;if(actual[i+3]>245)solid++;for(let k=0;k<3;k++)d=Math.max(d,Math.abs(actual[i+k]-expect[i+k])*actual[i+3]/255);}A(d<=2);A(solid/visible>.8);hashes.add(m.sha256);}
+ A.equal(hashes.size,manifest.frames.length);
+}
+// In the exact actual game renderer, compare the pre-update event to the
+// authored asset at the same camera, scale and location. Crop is only a
+// display excerpt of the real scene; screenshots are not mockups.
+const ids=mapID===1?[0,1,3,4,6,7,8,19]:[0,1,2,3,4,5,6,7,8,10,14,15,16,17,18,19],tileW=240,tileH=310,board=createCanvas(tileW*4,tileH*ids.length/2),g=board.getContext('2d');g.fillStyle='#17151b';g.fillRect(0,0,board.width,board.height);g.font='12px sans-serif';g.fillStyle='#d9c6aa';
+for(const [i,index] of ids.entries()){const state=[];
+ for(let j=0;j<2;j++){const app=j?a:b;app.resetSeed();app.run(`main();hero=2;map=${mapID};level=0;save.campaign.unlocked.fill(true);start({cinematic:false});gameSettings.graphics='high';gameSettings.renderResolution='auto';gameSettings.lighting=false;gameSettings.particles=false;gameSettings.shake=false;resetArtDensity();clearTerrainCache();LocationVisuals.clearCache();spawnCD=nextBoss=999999;p.need=p.cool=1e9;enemies=[];shots=[];fx=[];time=300;anim=.18;encounterPlan=null;forceRandomEncounter(${index});p.x=randomEncounter.x;p.y=randomEncounter.y+72;render()`);
+  const cv=app.nativeGame,x=((i%2)*2+j)*tileW,y=Math.floor(i/2)*tileH;
+  A.equal(cv.width,dims[0]);A.equal(cv.height,dims[1]);const sy=Math.max(0,dims[1]/2-250),sh=Math.min(tileH-20,dims[1]-sy);g.drawImage(cv,dims[0]/2-tileW/2,sy,tileW,sh,x,y+20,tileW,sh);g.fillStyle='#d9c6aa';g.fillText((j?'После: ':'До: ')+app.run('randomEncounter.def.name'),x+4,y+14);state.push(app.run("JSON.stringify({p,time,map,level,gold,kills,phase:randomEncounter.phase,id:randomEncounter.index,x:randomEncounter.x,y:randomEncounter.y,next:Math.random()})"));
+ }
+ A.equal(state[0],state[1], "static event render state/RNG unchanged "+index);
+}
+fs.writeFileSync(path.join(out,'real-event-compare-'+(mapID?'cave-':'')+dims[0]+'.png'),board.toBuffer('image/png'));
+for(const hz of [22,60]){
+ r(`main();hero=2;map=0;level=0;start({cinematic:false});encounterPlan=null;spawnCD=nextBoss=9999;p.need=p.cool=1e9;p.hp=p.max=2000;forceRandomEncounter(2);p.x=randomEncounter.x;p.y=randomEncounter.y;updateRandomEncounter(.01);resolveRandomEncounter(randomEncounter.id,"accept");var e=randomEncounter;var slots=new Set(),moved=0;for(let i=0;i<${hz}*2;i++){let x=e.x,y=e.y;p.x=e.x;p.y=e.y+2;time+=1/${hz};updateRandomEncounter(1/${hz});if(dist({x,y},e)>.02){moved++;slots.add(EncounterNPCArt.slot("child",e.visualTravel,e.visualMoving));}}var traveled=e.visualTravel;`);
+ A(r('moved>0&&slots.size===3&&traveled>5'));r('p.x=e.x+150;p.y=e.y+150;time+=.1;updateRandomEncounter(.1)');A(!r('e.visualMoving'));A.equal(r('EncounterNPCArt.slot("child",e.visualTravel,e.visualMoving)'),8);
+ r('finishRandomEncounter(true);var f=encounterFlight,p0={x:f.x,y:f.y};time+=.1;updateRandomEncounter(.1)');A(r('f.visualMoving=== (dist(f,p0)>.02)'));A(r('f.visualTravel>=0'));
+}
+console.log('PASS 32 original native NPC poses, 13 original prop assets, actual 16 event before/after scenes, 22/60Hz real escort movement + idle + walk-away, no render RNG.');
+})().catch(err=>{console.error(err);process.exit(1);});
