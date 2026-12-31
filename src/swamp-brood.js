@@ -52,7 +52,7 @@ const SwampBrood=(()=>{
   if(e.broodWarn>0){if(OrdinaryAim.tracking(e.broodWarn)){const q=plan(e);if(!q){cancel(e);return;}e.broodPlan=q;e.attackTX=p.x;e.attackTY=p.y;}
    e.broodWarn=Math.max(0,e.broodWarn-dt);if(e.broodWarn===0)launch(e);return;}
   if(e.broodHold>0)return;
-  if(e.broodCD<=0&&!active(e)&&n>=R.minRange&&n<=R.range&&!enemies.some(o=>o!==e&&valid(o)&&active(o))){const q=plan(e);if(q){e.broodPlan=q;e.broodWarn=R.warning;e.attackAnim=R.warning;e.attackKind='mire-brood-warn';e.attackTX=p.x;e.attackTY=p.y;return;}}
+  if(e.broodCD<=0&&!active(e)&&n>=R.minRange&&n<=R.range&&!enemies.some(o=>o!==e&&valid(o)&&active(o))){const q=plan(e);if(q){e.broodPlan=q;e.broodWarn=R.warning;e.attackAnim=R.warning;e.attackKind='mire-brood-warn';e.attackTX=p.x;e.attackTY=p.y;GameEvents.emit('enemy:telegraph',e);return;}}
   localMove(e,dt,n,vx,vy);
  }
  function draw(e){if(!valid(e))return;

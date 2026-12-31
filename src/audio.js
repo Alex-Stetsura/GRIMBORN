@@ -325,7 +325,7 @@ const soundtrack = (() => {
  const voiceEnds=[], cueTimes=new Map();
  let cueWindowStart=-1000,cueCount=0,noiseCursor=0;
  let lastX=null,lastY=null,stepTravel=0,lastStepBeat=null,stepClock=0,ambientTick=0,enemyVoiceCD=0,cueSpecies=0;
- const nearby=new Array(41),nearDistance=new Float64Array(41),nearMoving=new Uint8Array(41);
+ const nearby=new Array(57),nearDistance=new Float64Array(57),nearMoving=new Uint8Array(57);
  let enemyPositions=new WeakMap();
  function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
@@ -644,7 +644,34 @@ const soundtrack = (() => {
   const now=beginCue("regional:support:"+source.type,.22,2);
   if(now!==null)regionalCue(now,source.type,6,gain,2);
  }
- function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||(n>=20&&n<=40))?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
+ // New ordinary enemies have their own material vocabulary: voice, stride,
+ // warning, release, actual hit, death. Cadence and filter distinguish even
+ // shared materials. No extra sample buffer, music or gameplay randomness.
+ const lateMobFoley=[
+  ["wet","silk","wet","mass","wet","leather","wind",820,.085], // reed ambusher
+  ["bone","glass","glass","glass","bone","stone","silk",2350,.053], // gem scavenger
+  ["steel","mass","steel","steel","mass","steel","bone",1940,.096], // chain bearer
+  ["leather","steel","stone","steel","steel","mass","steel",1260,.12], // pavise
+  ["glass","cloth","glass","glass","glass","glass","arcane",2920,.071], // mirror
+  ["wind","stone","arcane","wind","mass","stone","thunder",960,.167], // organ
+  ["bone","bone","bone","stone","bone","bone","stone",1550,.065], // screen
+  ["wind","silk","silk","wind","silk","cloth","stone",1370,.115], // sand
+  ["cloth","leather","wind","silk","bone","cloth","wind",2110,.045], // cross step
+  ["growl","cloth","arcane","thunder","thunder","growl","wind",650,.18], // darkness
+  ["wet","mass","wet","silk","wet","wet","bone",1040,.132], // crawling brood
+  ["steel","stone","steel","mass","steel","mass","steel",1820,.077] // forged pendulum
+ ];
+ function lateMobCue(now,type,part,gain,priority){
+  const q=lateMobFoley[type-45];if(!q||part<0||part>5)return;
+  const accent=q[6],filter=q[7],cadence=q[8],id=(type*17+part*11)/127;
+  const level=[.112,.105,.17,.22,.20,.23][part]*gain;
+  const dur=[.20,.12,.19,.23,.17,.29][part]+cadence*.25;
+  foley(now,q[part],level,dur,filter,id,priority);
+  const tail=part===1?q[1]:part===4?"leather":part===5?"mass":accent;
+  foley(now+cadence,tail,level*(part===1?.40:.64),dur*.68,filter*.74,id+.21,priority);
+  if(part===2||part===3||part===5)foley(now+cadence*2.15,part===5?q[5]:q[part],level*.47,dur*.76,filter*.63,id+.49,priority);
+ }
+ function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||(n>=20&&n<=40)||(n>=45&&n<=56))?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
  function playDeath(e,id,gain,now){
   // Raise death transients above ambient footsteps, without changing the master volume.
   const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
@@ -679,6 +706,14 @@ const soundtrack = (() => {
   if(!e)return;const id=species(e),gain=sceneGain(e);if(gain<.08&&!e.big)return;
   if(e.finalGuardian&&e.guardianMap>=3&&e.guardianMap<=7&&event==="death"){
    const now=beginCue("regional:guardian:death:"+e.guardianMap,.25,2);if(now!==null)regionGuardianCue(now,e.guardianMap,"death",Math.max(.35,gain),e.phase||1,e.specialType||0);
+   return;
+  }
+  if(id>=45&&id<=56){
+   const warning=event==="telegraph"||event==="attack"&&(/(?:-warn|-warning)$/.test(String(e.attackKind||""))||e.attackKind==="reed-ambush"||e.attackKind==="glass-reflect");
+   const part=event==="death"?5:warning?2:event==="attack"?3:0;
+   const priority=part===5||part===2?2:part===3;
+   const now=beginCue("late:"+part+":"+id,part===0?1.75:part===5?.22:.19,priority);
+   if(now!==null)lateMobCue(now,id,part,part===5?Math.min(1,gain+.26):part===0?gain*.62:gain*.94,priority);
    return;
   }
   if(e.type===43||e.type===44){
@@ -790,6 +825,7 @@ const soundtrack = (() => {
     "УТОНУВШИЙ ПАТРИАРХ":3,"ПЕПЕЛЬНЫЙ МАРШАЛ":4,"АРХИЕПИСКОП БЕЗМОЛВИЯ":5,"ЦАРЬ САРКОФАГОВ":6,"ВЛАДЫКА ТРОНА БЕЗДНЫ":7
    }[payload?.sourceTitle])??(payload?.big&&payload?.kind==="boss-special"?({21:3,25:4,31:5,33:6,38:7})[source]:undefined));
   if(guardianBiome>=3&&guardianBiome<=7){regionGuardianCue(now,guardianBiome,"hit",1,payload?.enemy?.phase||1,payload?.enemy?.specialType||0);return;}
+  if(source>=45&&source<=56){lateMobCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(source>=21&&source<=40){regionalCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(source>=13&&source<=18){caveCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
@@ -893,7 +929,7 @@ const soundtrack = (() => {
    const id=(cueSpecies+offset)%nearby.length,e=nearby[id];if(!e)continue;
    cueSpecies=(id+1)%nearby.length;
    const gain=Math.max(.1,1-Math.sqrt(nearDistance[id])/220);
-   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null){if(id>=21)regionalCue(now,id,1,gain*.65,false);else if(id===20)healerCue(now,1,gain*.65,false);else if(id>=13)caveCue(now,id,1,gain*.65,false);else signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}}
+   if(nearMoving[id]){const now=beginCue("mob:step",.26);if(now!==null){if(id>=45)lateMobCue(now,id,1,gain*.65,false);else if(id>=21)regionalCue(now,id,1,gain*.65,false);else if(id===20)healerCue(now,1,gain*.65,false);else if(id>=13)caveCue(now,id,1,gain*.65,false);else signature(now,stepEnemy[id],gain*.65,e.big?.75:1);}}
    if(enemyVoiceCD<=0){mobCue(e,"voice");enemyVoiceCD=1.6;}
    break;
   }
@@ -910,6 +946,7 @@ const soundtrack = (() => {
  });
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
+ GameEvents.on("enemy:telegraph",e=>{if(e?.type>=45&&e.type<=56)mobCue(e,"telegraph");});
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
  GameEvents.on("guardian:retainerDeath",e=>mobCue(e,"death"));
  GameEvents.on("enemy:heal",v=>{confirmedHeal(v);regionalSupport(v,"heal");});
