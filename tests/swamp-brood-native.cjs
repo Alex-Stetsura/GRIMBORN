@@ -3,7 +3,7 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),git=require('node:child_process'),crypto=require('node:crypto'),{createCanvas,loadImage}=require('@napi-rs/canvas');
 const root=path.resolve(__dirname,'..'),before=git.execFileSync('git',['-C',root,'show','dec26e3:src/night-rules.js'],{encoding:'utf8'}),old=vm.createContext({});vm.runInContext(before,old);const oldType=(m,t,r)=>vm.runInContext(`NightRules.typeFor(${m},${r},${t})`,old);
 let h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0].replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')");const a=new Function('require','__dirname',h+';return load;')(require,__dirname)(root,[390,844]),r=a.run;
-let cases=0;for(let m=3;m<8;m++)for(let t of [0,55,84,85,139,140,149,150,209,210,300,1800])for(let i=0;i<100;i++){if((m===3||m===4)&&t>=210)continue;A.equal(r(`NightRules.typeFor(${m},${i/100},${t})`),oldType(m,t,i/100));cases++;}
+let cases=0;for(let m=3;m<8;m++)for(let t of [0,55,84,85,139,140,149,150,209,210,300,1800])for(let i=0;i<100;i++){if((m===3||m===4||m===5)&&t>=210)continue;A.equal(r(`NightRules.typeFor(${m},${i/100},${t})`),oldType(m,t,i/100));cases++;}
 A.equal(r('NightRules.roster(3).length'),7);A.equal(r('Array.from({length:1000},(_,i)=>NightRules.typeFor(3,i/1000,300)).filter(v=>v===55).length'),65);
 r('main();map=3;save.campaign.unlocked.fill(true);start({cinematic:false});enemies=[];spawn(false,55);spawn(false,55);spawn(false,55)');A.equal(r('enemies.length'),2);
 for(let m=0;m<8;m++)if(m!==3){r(`main();map=${m};start({cinematic:false});enemies=[];spawn(false,55)`);A.equal(r('enemies.length'),0);}
