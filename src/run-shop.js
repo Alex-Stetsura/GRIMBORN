@@ -23,7 +23,7 @@ const RunShop=(()=>{
  }
  const bellRadius=()=>[280,230,180][Math.max(0,Math.min(2,level|0))];
  const flaskRatio=()=>[.18,.12,.06][Math.max(0,Math.min(2,level|0))];
- function canBell(){return state==="pause"&&p.shop?.bell>0&&gems.some(g=>!g.used&&dist(p,g)<=bellRadius()&&dist(p,g)>11);}
+ function canBell(){return state==="pause"&&p.shop?.bell>0&&gems.some(g=>!g.used&&!g.lateHolder&&dist(p,g)<=bellRadius()&&dist(p,g)>11);}
  function canFlask(){return state==="pause"&&p.shop?.flask>0&&p.hp>0&&p.hp<p.max&&!challengeNoHeal();}
  function activate(id){
   if(id==="collectorBell"&&canBell()){

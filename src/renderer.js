@@ -1371,6 +1371,7 @@ GoldAltar.draw();
 if(typeof VillageHunters!=="undefined")VillageHunters.drawWorld();
 
 for(let g of gems){
+if(g.used)continue;
 let x=X(g.x),y=Y(g.y);
 
 VisualPolish.gem(g,x,y);
@@ -1415,7 +1416,8 @@ if(e.immortalBy&&!e.immortalBy.dead){
  c.beginPath();c.arc(x,y-10,18+Math.sin(anim*5)*2,0,Math.PI*2);c.stroke();
  c.restore();glow(x,y-10,25,"#54caff");drawShieldCasterHint(e,x,y);
 }
-if(x<-90||x>W+90||y<-90||y>H+(e.big?100:65))continue;
+// Tall guardian bodies and phase/health indicators can still enter from below.
+if(x<-90||x>W+90||y<-90||y>H+(e.big?Math.max(100,BossArtV2.labelHeight(e)+24):65))continue;
 
 // Preserve the genuine spectral ghost states, but do not erase solid enemy
 // models and their contact shadows on every accepted damage event.
