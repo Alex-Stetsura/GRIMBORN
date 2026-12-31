@@ -1,0 +1,7 @@
+build,driver,seed,map,difficulty,hero,budget,time_seconds,kills,level,win,bosses_defeated,bosses_spawned,evolutions,fatal_kind,fatal_source,focus
+127,ground-aware original choice,12345678,6,0,Некромант,3000,2062.32,6690,31,False,7,10,,night-tombSlab,Саркофажный страж,
+130,ground-aware original choice,12345678,6,0,Некромант,3000,1824.44,7872,33,False,7,10,,boss-special,ВЕЛИКИЙ САРКОФАЖНЫЙ СТРАЖ,
+130,visible evolution prerequisites,12345678,6,0,Некромант,3000,1839.88,9112,36,True,10,10,Эволюция: Тайная очередь; Эволюция: Грозовой разряд; Эволюция: Клинки жнеца,,,
+130,visible evolution prerequisites,12450407,6,0,Некромант,3000,1021.04,2277,23,False,3,5,Эволюция: Грозовой разряд; Эволюция: Пожиратель душ,contact,Саркофажный страж,
+131,evolution + user-accessible boss focus,12345678,6,0,Некромант,3000,1878.04,9193,36,True,10,10,Эволюция: Тайная очередь; Эволюция: Грозовой разряд; Эволюция: Ураган,,,181:recurring; 1800:guardian
+130,evolution + user-accessible boss focus,12450407,6,0,Некромант,3000,1822.8,4188,27,False,6,10,Эволюция: Грозовой разряд; Эволюция: Разлом бездны,contact,ВЕЛИКИЙ САРКОФАЖНЫЙ СТРАЖ,182:recurring; 1800:guardian

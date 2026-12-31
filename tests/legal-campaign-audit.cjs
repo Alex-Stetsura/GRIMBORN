@@ -1,0 +1,88 @@
+// Fixed-policy Necropolis solo audit: actual existing input, rank purchases,
+// map-mastery purchases, real shop scroll, and actual randomly offered cards.
+// The map unlock is an explicit QA fixture; no stats, rewards or game RNG are changed.
+// BALANCE_MAP=6 BALANCE_HERO=1 BALANCE_LEGAL_PROFILE=strong BALANCE_LEGAL_SCROLL=1
+// BALANCE_GROUND_WARN=1 BALANCE_AUTO=1 BALANCE_FOCUS=1 BALANCE_NIGHT_AWARE=1
+// BALANCE_COVER_AWARE=1 BALANCE_SUSTAIN=1 [BALANCE_SEED_OFFSET=1]
+// [BALANCE_EVOLUTION_AWARE=1] [BALANCE_BOSS_FOCUS=1] [BALANCE_LIMIT_SECONDS=220]
+// node tests/legal-campaign-audit.cjs [exact checkout] [output.json] [seeds]
+// Profiles: prepared=1380; strong=2500; optional real scroll adds 500.
+// Evolution-aware only acts on displayed recipe requirements; focus uses actual
+// pause Arsenal toggles. Policy changes are not gameplay balance changes.
+const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),assert=require("node:assert/strict");
+const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", budget=profile==="strong"?2500:1380,goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
+assert(["prepared","strong"].includes(profile));assert(Number(process.env.BALANCE_MAP)===6,"fixture only Necropolis");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
+assert(!budget||(!process.env.BALANCE_PROFILE&&!Number(process.env.BALANCE_META)),"budget must start from a zero-rank profile");
+let s=fs.readFileSync(file,"utf8");
+function patch(old,next){assert(s.includes(old),"missing fixture marker: "+old.slice(0,90));s=s.replace(old,next);}
+patch("ctx.window=ctx;ctx.globalThis=ctx;","ctx.window=ctx;ctx.globalThis=ctx;ctx.atob=atob;ctx.btoa=btoa;ctx.ImageData=class ImageData{constructor(data,w,h){this.data=data;this.width=w;this.height=h;}};");
+patch("getContext:()=>canvasContext(),addEventListener","getContext:()=>canvasContext(),toDataURL:()=>\"data:image/png;base64,\",addEventListener");
+patch(s.split("\n").find(x=>x.includes("const offered=Array.from(raw.matchAll")), '  const offered=Array.from(raw.matchAll(/<button\\b[^>]*onclick="selectSkill\\((\\d+)\\)"[^>]*>([\\s\\S]*?)<\\/button>/g),m=>{const t=m[2],title=t.match(/<span class="upgrade-copy">[\\s\\S]*?<b>(?:<em>[^<]+<\\/em>)?([^<]+)<\\/b>/);if(!title)throw Error(\'Missing button title\');const evo=/<span class="rank-line">Эволюция/.test(t);return {i:Number(m[1]),name:(evo?\'Эволюция: \':\'\')+title[1].trim()};});');
+const purchase=budget?`save.gold=${budget+(scroll?500:0)};characterProgression();const def=Object.entries(permanentClassDefinitions).find(([_,d])=>d.hero===heroId);
+for(const [id,count] of ${JSON.stringify(profile==="strong"?[["damage",4],["regen",4],["hp",3],["armor",3]]:[["damage",3],["regen",2],["hp",2],["armor",2]])})for(let i=0;i<count;i++){
+ const cash=save.gold;if(heroId===2){const b=Object.keys(HuntressBranches).find(k=>HuntressBranches[k].nodes.some(n=>n[0]===id));rangerPermanentBranch(b);const old=save.ranger[id];buyRangerUpgrade(id,8,b);if(save.ranger[id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal ranger purchase failed "+id);}
+ else{const [key,d]=def,b=Object.keys(d.branches).find(k=>d.branches[k].nodes.some(n=>n[0]===id));classPermanentBranch(key,b);const old=save.classRanks[key][id];buyClassUpgrade(key,b,id);if(save.classRanks[key][id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal class purchase failed "+id);}
+ purchaseLog.push({id,cost:cash-save.gold});
+}
+if(!ChapterMasteryUI.open(heroId,mapId))throw Error("legal mastery menu failed");
+for(const id of ["damage","health","armor"])for(let i=0;i<${profile==="strong"?3:2};i++){const cash=save.gold,old=ChapterMastery.rank(heroId,mapId,id);if(!ChapterMasteryUI.buy(heroId,mapId,id,old)||cash-save.gold!==ChapterMastery.price(mapId,old))throw Error("legal local purchase failed");purchaseLog.push({id:"local-"+id,cost:cash-save.gold});}
+if(${scroll}){shop();const cash=save.gold;purchaseItem("morbius");if(!save.morbius||cash-save.gold!==500)throw Error("scroll purchase failed");purchaseLog.push({id:"morbius",cost:cash-save.gold});}
+if(save.gold!==0||purchaseLog.reduce((n,x)=>n+x.cost,0)!==${budget+(scroll?500:0)})throw Error("budget mismatch");main();`:"";
+const choose=goal?`pause();if(!RunWeaponPath.canPlan(${JSON.stringify(goal)})||!selectWeaponPath(${JSON.stringify(goal)})||RunWeaponPath.active()!==${JSON.stringify(goal)})throw Error("legal goal selection failed");resume();`:"";
+patch("}start();",`}const purchaseLog=[];${purchase}start();${choose}`);
+if(budget)patch("if(!metaRanks&&(save.damage",`if(!metaRanks&&!${budget}&&(save.damage`);
+if(roots){
+ patch("for(const d of dirs){","for(const d of (GuardianTransformations.targets().length?dirs.concat([{x:0,y:0}]):dirs)){");
+ patch("score+=botRnd()*.16;",`
+ const roots=GuardianTransformations.targets();
+ // Actual UI renders a bearing label for all live roots, even offscreen.
+ // Only the mandatory active objective changes the movement scoring.
+ if(roots.length){const root=roots.slice().sort((a,b)=>dist(p,a)-dist(p,b))[0];const dx=root.x-p.x,dy=root.y-p.y,n=Math.hypot(dx,dy),reach=GuardianTransformations.rootReach;
+ const step=Math.hypot(dx-mx0*.52,dy-my0*.52);score+=Math.max(-20,Math.min(20,(n-step)/1.5));
+ if(n<=reach+15&&step>n)score-=Math.min(15,step-n);}
+ score+=botRnd()*.16;
+ `);
+ patch("if(time>=reactAt)steer();","if(GuardianTransformations.prompt())sideQuestInteraction();if(time>=reactAt)steer();");
+}
+if(ground){
+ patch("const nightWarnings=nightAware&&map>=3?seenEnemies.filter(v=>!v.e.big&&(v.e.nightWarn>0||v.e.nightActive>0||v.e.nightDash>0)).map(v=>v.e):[];", `
+ const groundVisible=q=>{
+   const hw=W/2,hh=H/2/.72;
+   if(q.shape==="strip"){
+     const u=Math.cos(q.a),v=Math.sin(q.a),l=q.len/2,w=q.w,cx=q.x+u*l-p.x,cy=q.y+v*l-p.y;
+     return Math.abs(cx)<=hw+Math.abs(u)*l+Math.abs(v)*w&&Math.abs(cy)<=hh+Math.abs(v)*l+Math.abs(u)*w&&Math.abs(cx*u+cy*v)<=l+hw*Math.abs(u)+hh*Math.abs(v)&&Math.abs(-cx*v+cy*u)<=w+hw*Math.abs(v)+hh*Math.abs(u);
+   }
+   const dx=Math.max(0,Math.abs(q.x-p.x)-hw),dy=Math.max(0,Math.abs(q.y-p.y)-hh);
+   return Math.hypot(dx,dy)<=(q.r||0);
+ };
+ const nightWarnings=nightAware&&map>=3?enemies.filter(e=>!e.dead&&!e.big&&(e.nightWarn>0||e.nightActive>0||e.nightDash>0)&&(visible(e,10)||e.nightZones?.some(groundVisible))):[];
+ `);
+ patch("q.t<=t+.20&&q.t+q.d>=t-.20&&insideBossZone(q,x,y)", "((e.nightWarn>0&&!(typeof nightAimTracking==='function'?nightAimTracking(e):OrdinaryAim.tracking(e.nightWarn)))||(q.t<=t+.20&&q.t+q.d>=t-.20))&&insideBossZone(q,x,y)");
+}
+if(evolveAware){
+ patch("if(name.startsWith('Эволюция:'))return 14;",`
+ if(name.startsWith("Эволюция:"))return 23;
+ // Actual displayed requirements and real selectable cards, not future offers.
+ const option=getRunUpgradeOptions().find(o=>o[0]===name||weaponPresentationName(o[4]?.id,o[0])===name);
+ if(option){
+   if(hurt>.5&&["Живучесть","Закалка","Регенерация","Броня","Вампиризм","Страж рассвета"].includes(name))return 25;
+   for(const id of Object.keys(allRunSynergies)){
+    const q=RunWeaponPath.requirement(id),partner=RunWeaponPath.partner(id);
+    if(q&&!q.evolved&&q.amount>=3&&partner&&RunWeaponPath.optionPartner(option,id))return q.weaponReady?20:15.5;
+   }
+ }
+ `);
+}
+if(bossFocus){
+ patch("const dt=.04;\n  if(seekPortal",`
+ const dt=.04;
+ if(!p.guardianPrimaryFocus&&enemies.some(e=>!e.dead&&e.finalGuardian&&visible(e,10))){pause();pauseTab("build");if(GuardianPrimaryFocus.toggle(true))focusLog.push({time:Math.round(time),mode:"guardian"});resume();}
+ else if(!p.recurringPrimaryFocus&&!p.guardianPrimaryFocus&&enemies.some(e=>!e.dead&&e.big&&!e.finalGuardian&&e.bossKind==="mapRecurring"&&visible(e,10))){pause();pauseTab("build");if(RecurringPrimaryFocus.toggle(true))focusLog.push({time:Math.round(time),mode:"recurring"});resume();}
+ if(seekPortal`);
+}
+const limit=Number(process.env.BALANCE_LIMIT_SECONDS||2400);assert(limit>=10&&limit<=2400);
+patch("Math.ceil(2400/.04)", `Math.ceil(${limit}/.04)`);
+patch("const picks=[],giftChoices=[]","const focusLog=[],rootCuts=[],picks=[],giftChoices=[]");
+patch("let ultimateUses=0;","GameEvents.on('guardian:rootCut',z=>rootCuts.push({id:z.id,method:z.method,time:Math.round(time)}));let ultimateUses=0;");
+patch("return {deathCause,fixtureUnlock",`return {legalBudget:${budget+(scroll?500:0)},groundWarn:${ground},evolutionAware:${evolveAware},bossFocus:${bossFocus},focusLog,mapFixtureUnlocked:mapId>0,scrollPurchased:${scroll},purchaseLog,rootAware:${roots},rootCuts,goal:RunWeaponPath.selected(),goalText:RunWeaponPath.text(),deathCause,fixtureUnlock`);
+const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(s,file);
