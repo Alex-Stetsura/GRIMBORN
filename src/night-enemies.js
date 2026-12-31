@@ -236,12 +236,14 @@ function nightTick(e,dt){
   e.nightTX=o.x;e.nightTY=o.y;
  }else if(!e.nightWarn&&!e.nightSupportFX)e.nightSupportTarget=null;
 }
+// The broad tomb slab needs a slightly earlier visible commitment for a normal walking escape.
+function nightAimTracking(e){return e.type===33?e.nightWarn>.62:OrdinaryAim.tracking(e.nightWarn);}
 function moveNight(e,dt,n,vx,vy){
  const d=NightRules.defs[e.type];if(!d||e.big||map<3){localMove(e,dt,n,vx,vy);return;}
  e.nightKind=d.kind;
  if(e.nightDash>0){nightDashStep(e,d,dt);return;}
  if(e.nightWarn>0){
-  if(!nightAllySupport(d)&&OrdinaryAim.tracking(e.nightWarn)){
+  if(!nightAllySupport(d)&&nightAimTracking(e)){
    if(!nightAimReachable(e,d)){e.nightWarn=0;e.attackAnim=0;e.nightZones=[];e.nightCD=OrdinaryAim.retry;return;}
    if(e.nightAimX!==p.x||e.nightAimY!==p.y||e.nightOX!==e.x||e.nightOY!==e.y)nightAim(e,d,p,(e.nightSerial||1)-1);
   }
