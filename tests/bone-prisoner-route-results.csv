@@ -1,0 +1,3 @@
+version,land,seed,actually_spent,actual_purchases,time_s,level,kills,win,bosses_defeated,bosses_spawned,hp,max_hp,prisoner_spawns,breaks,lunges,lethal_source
+106-baseline,7,12345678,1640,16,1906.08,36,9260,True,10,10,210,210,0,0,0,
+107-candidate,7,12345678,1640,16,2061.76,36,8614,False,8,10,-0.25,185,155,83,32,Саркофажный страж
