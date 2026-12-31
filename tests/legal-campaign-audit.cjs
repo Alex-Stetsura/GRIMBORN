@@ -66,6 +66,7 @@ if(evolveAware){
  const option=getRunUpgradeOptions().find(o=>o[0]===name||weaponPresentationName(o[4]?.id,o[0])===name);
  if(option){
    if(hurt>.5&&["Живучесть","Закалка","Регенерация","Броня","Вампиризм","Страж рассвета"].includes(name))return 25;
+   if(${process.env.AUDIT_GOAL_FOLLOW==="1"}&&RunWeaponPath.matchesOption(option))return 24;
    for(const id of Object.keys(allRunSynergies)){
     const q=RunWeaponPath.requirement(id),partner=RunWeaponPath.partner(id);
     if(q&&!q.evolved&&q.amount>=3&&partner&&RunWeaponPath.optionPartner(option,id))return q.weaponReady?20:15.5;
@@ -80,9 +81,44 @@ if(bossFocus){
  else if(!p.recurringPrimaryFocus&&!p.guardianPrimaryFocus&&enemies.some(e=>!e.dead&&e.big&&!e.finalGuardian&&e.bossKind==="mapRecurring"&&visible(e,10))){pause();pauseTab("build");if(RecurringPrimaryFocus.toggle(true))focusLog.push({time:Math.round(time),mode:"recurring"});resume();}
  if(seekPortal`);
 }
+// Optional visible late-map warning policy. The generic NightRules
+// warning scorer does not know the authored two-leg shadow or rift paths.
+if(process.env.AUDIT_LATE_AWARE==="1"){
+ patch("  let best=null, bestScore=-Infinity;",`
+ const crossPoints=e=>e.lateCross?(e.lateCross.active?[e,...e.lateCross.points.slice(e.lateCross.index)]:[{x:e.lateCross.ox,y:e.lateCross.oy},...e.lateCross.points]):[];
+ const lateThreats=nightAware&&map===7?enemies.filter(e=>!e.dead&&!e.big&&((e.type===53&&e.lateCross&&(visible(e,10)||crossPoints(e).some(q=>visible(q,24))))||(e.type===54&&(e.lateDark||e.lateDarkMark)&&visible(e.lateDark||e.lateDarkMark,70)))):[];
+ const rift=map===7?RiftCarrier.active():null;
+ function lateDanger(x,y){
+  let risk=0;
+  for(const e of lateThreats){
+   if(e.type===53){const pts=crossPoints(e);if(pts.some((q,i)=>i>0&&segmentDistance(x,y,pts[i-1].x,pts[i-1].y,q.x,q.y)<21))risk+=14;}
+   else{const q=e.lateDark||e.lateDarkMark;if(q&&!q.fired&&Math.hypot(x-q.x,y-q.y)<69)risk+=8;}
+  }
+  if(rift&&rift.stage!=="close"&&visible(rift.b,24)&&visible(rift.end,24)&&segmentDistance(x,y,rift.b.x,rift.b.y,rift.end.x,rift.end.y)<20)risk+=14;
+  return risk;
+ }
+  let best=null, bestScore=-Infinity;`);
+ patch("   for(const threat of bossThreats)if(bossDangerAt(threat,p.x+mx0*.42,p.y+my0*.42,.42))score-=18;","   score-=lateDanger(p.x+mx0*.42,p.y+my0*.42);\n   for(const threat of bossThreats)if(bossDangerAt(threat,p.x+mx0*.42,p.y+my0*.42,.42))score-=18;");
+}
+// Optional real Malkar recall input: only a visibly safer existing anchor,
+ // no prediction of hidden enemies or future spawns; not a game mechanic.
+if(process.env.AUDIT_MALKAR_RECALL==="1"){
+ patch("let simFrames=0,commands=0,dashes=0,","let recalls=0;let simFrames=0,commands=0,dashes=0,");
+ patch("  let best=null, bestScore=-Infinity;",`
+ const anchor=hero===7?Malkar.echo():null;
+ if(anchor&&p.burst<=.01&&visible(anchor)&&dist(p,anchor)>32&&!LocationGeometry.firstBlock(map,p.x,p.y,anchor.x-p.x,anchor.y-p.y,12)&&!LocationGeometry.blocked(map,anchor.x,anchor.y,12)){
+  const gap=(x,y)=>seenEnemies.reduce((m,v)=>Math.min(m,Math.hypot(v.e.x+v.vx*.18-x,v.e.y+v.vy*.18-y)-v.size),Infinity);
+  const danger=(x,y)=>(typeof lateDanger==="function"&&lateDanger(x,y)>0)||bossThreats.some(e=>bossDangerAt(e,x,y,.28))||nightWarnings.some(e=>e.nightZones?.some(q=>insideBossZone(q,x,y)))||nightHazards.some(q=>Math.hypot(x-q.x,y-q.y)<q.radius+12)||projectiles.some(q=>Math.hypot(p.x+q.dx+q.vx*.18-x,p.y+q.dy+q.vy*.18-y)<18);
+  if((gap(p.x,p.y)<12||danger(p.x,p.y))&&gap(anchor.x,anchor.y)>25&&!danger(anchor.x,anchor.y)){
+   dash();if(!Malkar.echo()){recalls++;reactAt=time+.04;return;}
+  }
+ }
+  let best=null, bestScore=-Infinity;`);
+
+}
 const limit=Number(process.env.BALANCE_LIMIT_SECONDS||2400);assert(limit>=10&&limit<=2400);
 patch("Math.ceil(2400/.04)", `Math.ceil(${limit}/.04)`);
 patch("const picks=[],giftChoices=[]","const focusLog=[],rootCuts=[],picks=[],giftChoices=[]");
 patch("let ultimateUses=0;","GameEvents.on('guardian:rootCut',z=>rootCuts.push({id:z.id,method:z.method,time:Math.round(time)}));let ultimateUses=0;");
-patch("return {deathCause,fixtureUnlock",`return {legalBudget:${budget+(scroll?500:0)},groundWarn:${ground},evolutionAware:${evolveAware},bossFocus:${bossFocus},focusLog,mapFixtureUnlocked:mapId>0,scrollPurchased:${scroll},purchaseLog,rootAware:${roots},rootCuts,goal:RunWeaponPath.selected(),goalText:RunWeaponPath.text(),deathCause,fixtureUnlock`);
+patch("return {deathCause,fixtureUnlock",`return {${process.env.AUDIT_MALKAR_RECALL==="1"?"recalls,":""}legalBudget:${budget+(scroll?500:0)},groundWarn:${ground},evolutionAware:${evolveAware},bossFocus:${bossFocus},focusLog,mapFixtureUnlocked:mapId>0,scrollPurchased:${scroll},purchaseLog,rootAware:${roots},rootCuts,goalFollow:${process.env.AUDIT_GOAL_FOLLOW==="1"},lateAware:${process.env.AUDIT_LATE_AWARE==="1"},goal:RunWeaponPath.selected(),goalText:RunWeaponPath.text(),deathCause,fixtureUnlock`);
 const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(s,file);
