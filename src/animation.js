@@ -322,7 +322,7 @@ function snapshotAttack(e,kind){
   angle:boss?valid(s.mDashAngle,valid(s.specialAngle,Math.atan2(dy,dx))):Math.atan2(dy,dx),
   born:anim,duration:style==="impact"?.45:attackDurationsByType[type]||.4,seed:seedAt(x,y,type)},ATTACK_CAP);
 }
-GameEvents.on("enemy:attack",e=>{if((e.type===55&&e.attackKind?.startsWith("mire-brood"))||(e.type===11&&e.attackKind?.startsWith("village-grab"))||(e.type>=13&&e.type<=18&&e.attackKind?.endsWith("-warn"))||(e.type===20&&e.attackKind?.startsWith("cave-heal")))return;snapshotAttack(e,e.attackKind||null);});
+GameEvents.on("enemy:attack",e=>{if((e.type===56&&e.attackKind?.startsWith("forge-pendulum"))||(e.type===55&&e.attackKind?.startsWith("mire-brood"))||(e.type===11&&e.attackKind?.startsWith("village-grab"))||(e.type>=13&&e.type<=18&&e.attackKind?.endsWith("-warn"))||(e.type===20&&e.attackKind?.startsWith("cave-heal")))return;snapshotAttack(e,e.attackKind||null);});
 GameEvents.on("boss:attack",e=>snapshotAttack(e,"boss"));
 GameEvents.on("enemy:impact",e=>{
  // The damage event is emitted only after actual damage; a dodged arrow creates no impact burst.
