@@ -163,7 +163,7 @@ const VillageHunters=(()=>{
  }
  GameEvents.on("enemy:death",e=>{
   if(job?.source===e)stopJob();if(bundle?.source===e)bundle=null;if(flank?.source===e)stopFlank();
-  if(open()&&!e.big&&!e.elite&&!e.encounterId&&!e.storyConsequence&&e.witnessIndex===undefined&&(e.type===10||e.type===11)&&time>=B.minTime){
+  if(open()&&!e.big&&!e.elite&&!e.encounterId&&!e.storyConsequence&&e.witnessIndex===undefined&&(e.type===10||e.type===11||e.type===60)&&time>=B.minTime){
    if(remains.length>=6)remains.shift();remains.push({x:e.x,y:e.y,until:time+6,seed:(e.flankLane||0)*.79});
   }
  });

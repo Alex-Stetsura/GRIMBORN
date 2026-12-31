@@ -325,7 +325,7 @@ const soundtrack = (() => {
  const voiceEnds=[], cueTimes=new Map();
  let cueWindowStart=-1000,cueCount=0,noiseCursor=0;
  let lastX=null,lastY=null,stepTravel=0,lastStepBeat=null,stepClock=0,ambientTick=0,enemyVoiceCD=0,cueSpecies=0;
- const nearby=new Array(60),nearDistance=new Float64Array(60),nearMoving=new Uint8Array(60);
+ const nearby=new Array(61),nearDistance=new Float64Array(61),nearMoving=new Uint8Array(61);
  let enemyPositions=new WeakMap();
  function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
@@ -662,7 +662,8 @@ const soundtrack = (() => {
   ["steel","stone","steel","mass","steel","mass","steel",1820,.077], // forged pendulum
   ["leather","cloth","steel","stone","mass","leather","steel",1435,.104], // choir grille
   ["bone","bone","leather","bone","steel","bone","mass",1640,.055], // escaped bone prisoner
-  ["stone","mass","arcane","stone","glass","stone","thunder",1560,.151] // Rift Carrier
+  ["stone","mass","arcane","stone","glass","stone","thunder",1560,.151], // Rift Carrier
+  ["growl","leather","steel","wind","wet","mass","bone",1160,.143] // Village Censer
  ];
  function lateMobCue(now,type,part,gain,priority){
   const q=lateMobFoley[type-45];if(!q||part<0||part>5)return;
@@ -674,7 +675,7 @@ const soundtrack = (() => {
   foley(now+cadence,tail,level*(part===1?.40:.64),dur*.68,filter*.74,id+.21,priority);
   if(part===2||part===3||part===5)foley(now+cadence*2.15,part===5?q[5]:q[part],level*.47,dur*.76,filter*.63,id+.49,priority);
  }
- function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||(n>=20&&n<=40)||(n>=45&&n<=59))?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
+ function species(e){const n=e?.type;return Number.isInteger(n)&&n>=0&&(n<8||(n>=13&&n<=18)||(n>=20&&n<=40)||(n>=45&&n<=60))?n:({8:4,9:2,10:0,11:1,12:3}[n]??4);}
  function playDeath(e,id,gain,now){
   // Raise death transients above ambient footsteps, without changing the master volume.
   const loudness=Math.min(1,gain+.26)*(e.big?1.10:1);
@@ -714,7 +715,7 @@ const soundtrack = (() => {
   if(id===58&&event==="attack"&&e.attackKind==="prisoner-break"){
    const now=beginCue("prisoner:break",.22,2);if(now!==null){foley(now,"steel",.19*gain,.20,1620,.44,2);foley(now+.075,"bone",.24*gain,.16,2200,.68,2);foley(now+.155,"mass",.16*gain,.22,720,.81,2);}return;
   }
-  if(id>=45&&id<=59){
+  if(id>=45&&id<=60){
    const warning=event==="telegraph"||event==="attack"&&(/(?:-warn|-warning)$/.test(String(e.attackKind||""))||e.attackKind==="reed-ambush"||e.attackKind==="glass-reflect");
    const part=event==="death"?5:warning?2:event==="attack"||event==="release"?3:0;
    const priority=part===5||part===2?2:part===3;
@@ -831,7 +832,7 @@ const soundtrack = (() => {
     "УТОНУВШИЙ ПАТРИАРХ":3,"ПЕПЕЛЬНЫЙ МАРШАЛ":4,"АРХИЕПИСКОП БЕЗМОЛВИЯ":5,"ЦАРЬ САРКОФАГОВ":6,"ВЛАДЫКА ТРОНА БЕЗДНЫ":7
    }[payload?.sourceTitle])??(payload?.big&&payload?.kind==="boss-special"?({21:3,25:4,31:5,33:6,38:7})[source]:undefined));
   if(guardianBiome>=3&&guardianBiome<=7){regionGuardianCue(now,guardianBiome,"hit",1,payload?.enemy?.phase||1,payload?.enemy?.specialType||0);return;}
-  if(source>=45&&source<=59){lateMobCue(now,source,4,payload?.big?1.12:1,2);return;}
+  if(source>=45&&source<=60){lateMobCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(source>=21&&source<=40){regionalCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(source>=13&&source<=18){caveCue(now,source,4,payload?.big?1.12:1,2);return;}
   if(!Number.isInteger(source)||source<0||source>=inflicted.length){signature(now,heroPain[id]||heroPain[0],1,1,2);return;}
@@ -952,9 +953,9 @@ const soundtrack = (() => {
  });
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
- GameEvents.on("enemy:telegraph",e=>{if(e?.type>=45&&e.type<=59)mobCue(e,"telegraph");});
+ GameEvents.on("enemy:telegraph",e=>{if(e?.type>=45&&e.type<=60)mobCue(e,"telegraph");});
  GameEvents.on("enemy:rift-emerge",v=>{const gain=sceneGain(v);if(gain<.08)return;const now=beginCue("rift:exit",.22,2);if(now!==null){foley(now,"arcane",.20*gain,.16,2020,.66,2);foley(now+.045,"glass",.14*gain,.13,3150,.81,2);foley(now+.09,"stone",.11*gain,.09,1180,.92,2);}});
- GameEvents.on("enemy:release-sound",e=>{if(e?.type>=45&&e.type<=59)mobCue(e,"release");});
+ GameEvents.on("enemy:release-sound",e=>{if(e?.type>=45&&e.type<=60)mobCue(e,"release");});
  GameEvents.on("enemy:death",e=>mobCue(e,"death"));
  GameEvents.on("guardian:retainerDeath",e=>mobCue(e,"death"));
  GameEvents.on("enemy:heal",v=>{confirmedHeal(v);regionalSupport(v,"heal");});
