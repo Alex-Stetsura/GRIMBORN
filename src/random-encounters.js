@@ -15,7 +15,7 @@ const RandomEncounterDefs=Object.freeze([
  {id:"rain",name:"Кровавый дождь",icon:"✥",color:"#c75566",art:"rain",mode:"rain",duration:45,count:34,desc:"Переживи 45 секунд. Усиленные мобы атакуют волнами; кровавые удары отмечаются красными кругами. Уходи из них!",reward:"55 золота и 40 XP сверху",gold:55,xp:40},
  {id:"seal",name:"Разорванная печать",icon:"✧",color:"#8cbbdc",art:"seal",mode:"collect",duration:38,count:16,desc:"Закрой три руны под натиском тварей: удерживайся возле каждой 1,3 с.",reward:"45 золота и +20% урона на 90 с",gold:45,perk:"furySmall"},
  {id:"eater",name:"Пожиратель душ",icon:"◇",color:"#6bd2c8",art:"soul",mode:"eater",duration:55,count:6,desc:"Существо крадёт кристаллы опыта. Убей пожирателя и его охрану, верни добычу.",reward:"45 золота, украденный XP и ещё 30 XP",gold:45,xp:30},
- {id:"saint",name:"Ложный святой",icon:"☩",color:"#d1ae80",art:"saint",mode:"hunt",duration:65,count:8,desc:"Прими помощь святого. Его личина спадёт: сразись с мини-боссом и его культистами.",reward:"60 золота и случайное усиление оружия",gold:60,perk:"weapon"},
+ {id:"saint",name:"Ложная святая",icon:"☩",color:"#d1ae80",art:"saint",mode:"hunt",duration:65,count:8,desc:"Прими помощь святой. Её личина спадёт: сразись с мини-боссом и его культистами.",reward:"60 золота и случайное усиление оружия",gold:60,perk:"weapon"},
  {id:"relic",name:"Проклятая реликвия",icon:"◆",color:"#b99ae1",art:"relic",mode:"choice",desc:"Взять проклятую реликвию? Эффект известен заранее.",reward:"35 золота, +30% урона и +12% входящего урона до конца забега",gold:35,perk:"relic"},
  {id:"well",name:"Колодец забвения",icon:"◎",color:"#82a9c5",art:"well",mode:"choice",desc:"Обменяй один ранг выбранной пассивки на случайную другую. Эволюции не будут разрушены.",reward:"25 золота и новый ранг пассивки; если нечего обменивать — бесплатное усиление",gold:25,perk:"well"},
  {id:"fire",name:"Последний костёр",icon:"♨",color:"#efad68",art:"fire",mode:"rest",duration:15,count:0,desc:"Останься у костра 15 секунд. В круге ты защищён и постепенно лечишься.",reward:"25 золота, +15% максимума HP к окончанию отдыха и восстановление",gold:25,perk:"rest"},
@@ -116,7 +116,7 @@ function finishRandomEncounter(success){
  for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);
  if(!success){if(e.stolen>0){gems.push({x:e.x,y:e.y,value:e.stolen});e.stolen=0;}toast("СОБЫТИЕ НЕ ПРОЙДЕНО · "+e.def.name);return false;}
  const r=randomEncounterReward(e);e.result=r;
- if(["camp","knight","child","merchant","prisoner","smith","saint"].includes(e.def.art))encounterFlight={x:e.x,y:e.y,art:e.def.art,color:e.def.color,until:time+3,born:time};
+ if(["camp","knight","child","merchant","prisoner","smith","saint"].includes(e.def.art))encounterFlight={x:e.x,y:e.y,art:e.def.art,color:e.def.color,until:time+3,born:time,visualTravel:0,visualMoving:false,visualFace:1};
  particle(e.x,e.y,e.def.color,20);soundtrack.playSfx("dawnWard",false);
  toast("✦ "+e.def.name+" · +"+r.amount+" золота"+(r.extraXP?" · +"+r.extraXP+" XP":"")+(r.bonus?" · "+r.bonus:""));
  return true;
@@ -165,6 +165,15 @@ function encounterSpawnType(e){
   // No support invulnerability/stacking inside a timed encounter wave.
   return {type:first+(special&&e.spawned===0?2:(e.spawned+e.index)%3),elite:special&&e.spawned===0};
  }
+ // The local chapter's creatures answer the same rare events. Forest
+ // retains its exact original pool; no cross-chapter models, support
+ // invulnerability or extra healer/censer actors in a timed event.
+ if(map===1||map===2){
+  const local=map===1?[8,9,13,16]:[10,11,43,44],elite=map===1?[16,8,13]:[44,10,11];
+  if(special&&e.spawned===0)return {type:elite[e.def.id==="eater"?0:e.def.id==="saint"?1:2],elite:true};
+  if(e.def.id==="grave"||e.def.id==="prisoner")return {type:local[3],elite:false};
+  return {type:local[(e.spawned+e.index)%local.length],elite:false};
+ }
  if(special&&e.spawned===0)return {type:e.def.id==="eater"?1:e.def.id==="saint"?3:2,elite:true};
  if(e.def.id==="grave"||e.def.id==="prisoner")return {type:1,elite:false};
  // A mix of fast ghosts, resilient knights and ordinary melee. No ranged
@@ -197,8 +206,17 @@ function updateEncounterHazards(e){
 GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase==="active"&&mob.encounterId===e.id)e.defeated++;});
 function boundEncounterArena(){const e=randomEncounter;if(!encounterActive()||e.mode!=="arena")return;const dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy),r=e.arenaRadius-12;if(n>r){p.x=e.x+dx/n*r;p.y=e.y+dy/n*r;}}
 function encounterSafeZone(){const e=randomEncounter;return encounterActive()&&e.mode==="rest"&&dist(p,e)<45;}
+function encounterVisualTravel(o,oldX,oldY){
+ const dx=o.x-oldX,dy=o.y-oldY,moved=Math.hypot(dx,dy);
+ o.visualMoving=moved>.02;
+ if(o.visualMoving){o.visualTravel=(o.visualTravel||0)+moved;if(Math.abs(dx)>.01)o.visualFace=dx>0?1:-1;}
+}
 function updateRandomEncounter(dt){
  if(state!=="play"||morbiusFight)return;
+ if(encounterFlight){
+  const f=encounterFlight;if(time>=f.until)encounterFlight=null;
+  else{const x=f.x,y=f.y;LocationGeometry.steer(map,f,32*dt,-40*dt,12);encounterVisualTravel(f,x,y);}
+ }
  if(encounterPlan&&time>=encounterPlan.at){const a=Math.atan2(p.dy||0,p.dx||1)+.6;let x=p.x+Math.cos(a)*120,y=p.y+Math.sin(a)*120;placeRandomEncounter(encounterPlan.index,x,y);}
  if(!randomEncounter)return;
  const e=randomEncounter,def=e.def,n=dist(p,e);
@@ -215,8 +233,9 @@ function updateRandomEncounter(dt){
  }
  if(e.mode==="rain"){e.x=p.x;e.y=p.y;}
  if(e.mode==="escort"||e.mode==="caravan"){
-  const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70;
+  const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70,x=e.x,y=e.y;
   if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);LocationGeometry.steer(map,e,(e.destination.x-e.x)/d*step,(e.destination.y-e.y)/d*step,16);}
+  encounterVisualTravel(e,x,y);
  }
  if(e.mode==="arena"){
   if(e.spawned<total&&e.defeated>=e.spawned&&time>=e.spawnAt){spawnEncounterWave(e,total);e.spawnAt=time+2.2;}
@@ -233,12 +252,7 @@ function updateRandomEncounter(dt){
  }
  updateEncounterHazards(e);
  if(p.hp<=0){finishRandomEncounter(false);return;}
- for(const mob of e.targets)if(!mob.dead&&mob.encounterElite&&e.mode!=="eater"){
-  if(mob.eventWarn>0){
-   mob.eventWarn=Math.max(0,mob.eventWarn-dt);
-   if(mob.eventWarn===0){const target=mob.eventImpact;if(target&&dist(p,target)<target.radius)takeDamage(mob.damage*1.35,mob);particle(target.x,target.y,e.def.color,14);mob.eventImpact=null;mob.eventAttackAt=time+3.4;}
-  }else if(time>=(mob.eventAttackAt??e.start+2)&&dist(mob,p)<145){mob.eventImpact=e.def.id==="saint"?{x:mob.x,y:mob.y,radius:58}:{x:p.x,y:p.y,radius:39};mob.eventWarn=.95;mob.attackAnim=.95;GameEvents.emit("enemy:attack",mob);}
- }
+ for(const mob of e.targets)if(!mob.dead&&mob.encounterElite&&e.mode!=="eater")EncounterEliteAim.tick(e,mob,dt);
  if(p.hp<=0){finishRandomEncounter(false);return;}
  if(e.mode==="eater"){
   const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&!g.lateHolder&&!(g.lateReturnUntil>time)&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
@@ -256,6 +270,38 @@ function encounterStatus(){const e=randomEncounter;if(!e||e.phase!=="active")ret
 }
 function encounterArsenal(){const active=encounterBuffs.filter(b=>time<b.until),e=randomEncounter;const done=e?.result?'<div class="pause-build-section">РЕДКОЕ СОБЫТИЕ</div><div class="pause-build-card"><b>'+e.def.name+'</b><small>+'+e.result.amount+' золота'+(e.result.extraXP?" · +"+e.result.extraXP+" XP":"")+(e.result.bonus?" · "+e.result.bonus:"")+'</small></div>':"";return done+(active.length?'<div class="pause-build-section">БЛАГОСЛОВЕНИЯ СОБЫТИЙ</div>'+active.map(b=>'<div class="pause-build-card"><b>'+b.label+'</b><small>'+Math.ceil(b.until-time)+' с</small></div>').join(""):"");}
 
-function encounterMobGoal(mob){const e=randomEncounter;if(!encounterActive()||mob.encounterId!==e.id||!["defend","siege","escort"].includes(e.mode)||mob.type===1)return null;return !mob.encounterRaid||dist(mob,p)<28?null:e;}
+// Visible elite wind-up: the body commits to one attack and the marked
+// ground tracks only until the ordinary final lock, then can be dodged.
+// Blood rain intentionally remains a stationary environmental strike.
+const EncounterEliteAim=(()=>{
+ const R=Object.freeze({warn:1.04,lock:.48,range:145,retry:.65,cool:3.4});
+ const owned=m=>m?.encounterElite&&!m.dead&&encounterActive()&&m.encounterId===randomEncounter.id&&randomEncounter.mode!=="eater";
+ const holding=m=>owned(m)&&m.eventWarn>0;
+ const nativeBusy=m=>m.caveWarn>0||m.caveDash>0||m.nightWarn>0||m.nightDash>0||m.slamWarn>0||m.pursuitWarn>0||m.pursuitDash>0||ghostPhased(m)||m.ghostPhaseWarn>0;
+ function clear(m,q){return !LocationGeometry.firstBlock(map,m.x,m.y,q.x-m.x,q.y-m.y,0);}
+ function cancel(m){m.eventWarn=0;m.eventImpact=null;m.eventOrigin=null;m.attackAnim=0;m.eventAttackAt=time+R.retry;}
+ function tick(e,m,dt){
+  if(!owned(m))return;
+  const self=e.def.id==="saint";
+  if(m.eventWarn>0){
+   if(m.frozen>0||ghostPhased(m)||m.ghostPhaseWarn>0||!m.eventImpact||!m.eventOrigin||dist(m,m.eventOrigin)>1.5){cancel(m);return;}
+   if(m.eventWarn>R.lock&&!self){
+    if(!OrdinaryAim.reachable(m,p,R.range)){cancel(m);return;}
+    m.eventImpact.x=p.x;m.eventImpact.y=p.y;m.attackTX=p.x;m.attackTY=p.y;
+   }
+   m.eventWarn=Math.max(0,m.eventWarn-dt);
+   if(m.eventWarn<=0){
+    const q=m.eventImpact;
+    if(dist(p,q)<q.radius&&clear(m,p)&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0))takeDamage(m.damage*1.35,{sourceType:m.type,x:m.x,y:m.y,kind:"encounter-elite",enemy:m});
+    particle(q.x,q.y,e.def.color,14);m.eventImpact=null;m.eventOrigin=null;m.eventAttackAt=time+R.cool;m.attackAnim=.28;m.attackKind="encounter-elite-release";GameEvents.emit("enemy:attack",m);
+   }
+   return;
+  }
+  if(m.frozen>0||nativeBusy(m)||time<(m.eventAttackAt??e.start+2)||!OrdinaryAim.reachable(m,p,R.range))return;
+  m.eventOrigin={x:m.x,y:m.y};m.eventImpact=self?{x:m.x,y:m.y,radius:58}:{x:p.x,y:p.y,radius:39};m.eventWarn=R.warn;m.attackAnim=R.warn;m.attackKind="encounter-elite-warn";m.attackTX=m.eventImpact.x;m.attackTY=m.eventImpact.y;GameEvents.emit("enemy:attack",m);
+ }
+ return Object.freeze({R,holding,tick,cancel});
+})();
+function encounterMobGoal(mob){const e=randomEncounter;if(!encounterActive()||mob.encounterId!==e.id||!["defend","siege","escort"].includes(e.mode)||(mob.type===1||map===1&&mob.type===16||map===2&&mob.type===44))return null;return !mob.encounterRaid||dist(mob,p)<28?null:e;}
 
 function cancelEncounterOnFinish(){const e=randomEncounter;if(e?.phase!=="active")return;e.phase="failed";e.ended=time;e.hazards.length=0;for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);}

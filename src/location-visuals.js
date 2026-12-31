@@ -300,8 +300,18 @@ const LocationVisuals=(()=>{
  }
  // Rendering-only arena scenery uses the same authored landmark atlas,
  // without emitting dynamic lights or registering collision records.
+ // The merchant wagon and fortress wreck use original high-density
+ // props instead of the old identical box cart. World anchors/footprints
+ // remain authoritative; these are draw-only and used identically in an arena.
+ function nativeRareWorldProp(o,x,y,w,h){
+  const kind=o.map===2&&o.kind==="brokenCart"?"wagon":o.map===4&&o.kind==="siegeDebris"?"siegeDebris":null;
+  if(!kind||typeof EncounterPropArt==="undefined")return false;
+  c.save();c.fillStyle="#15121782";c.beginPath();c.ellipse(x+w*.5,y+h-1,w*.48,Math.min(7,h*.29),0,0,Math.PI*2);c.fill();c.restore();
+  return EncounterPropArt.draw(kind,x+w*.5,y+h+1,w+11,h+19);
+ }
  function drawStatic(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(nativeRareWorldProp(o,x,y,w,h))return;
   if(typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h,true))return;
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
   const sw=Math.max(1,Math.round(o.w)),sh=Math.max(1,Math.round(o.h*.72)),key=o.map+":"+o.kind+":"+o.variant+":"+sw+":"+sh;
@@ -350,6 +360,7 @@ const LocationVisuals=(()=>{
  }
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(nativeRareWorldProp(o,x,y,w,h))return;
   if(typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h)){live(o,x,y,w,h);return;}
   if(necropolisNative(o,x,y,w,h))return;
   // Same authored world masonry, but native double-density rather than
