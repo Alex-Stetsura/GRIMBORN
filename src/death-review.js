@@ -5,6 +5,26 @@ const DeathReview=(()=>{
  let active=false,events=[],samples=[],lastSample=-Infinity,droppedAt=-Infinity,report=null;
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const kinds={contact:"Контакт",ranged:"Снаряд",pursuit:"Рывок преследования","boss-special":"Спецприём","troll-slam":"Удар о землю",acid:"Кислотный след","blood-rain":"Кровавый дождь","cave-rock":"Каменный снаряд","cave-beam":"Кристальный луч","cave-dive":"Пикирование","cave-hunt":"Рывок охотника","cave-spore":"Облако спор","cave-collapse":"Обвал кристалла",forestLog:"Катящееся бревно","elite-rupture":"Кровавый разлом","elite-mark":"Метка охотника","night-venom":"Ядовитая зона","night-ember":"Огненная зона","night-scarab":"Рой скарабеев","encounter-strike":"Удар элиты события","reed-emerge":"Атака из трясины","mire-brood":"Ползущие личинки","village-miasma":"Моровое облако","rift-shard":"Осколок из второго разлома","prisoner-lunge":"Рывок освобождённого пленника","forge-pendulum":"Маятник углей","fortress-chain":"Железная цепь","organ-pulse":"Волна органа","sand-rewind":"Удар после отмотки","abyss-cross-step":"Двойной перехват","abyss-seeker":"Преследующий осколок","village-bone-roll":"Катящиеся кости"};
+ // The actual ordinary NightRules attack IDs have distinct geometry. Keep
+ // advice tied to the recorded kind, never infer an available escape route.
+ const nightLessons=Object.freeze({
+  "night-mudLunge":["Грязевой рывок","Сместись вбок от отмеченного коридора рывка, а не убегай вдоль него."],
+  "night-bogSnare":["Трясинная ловушка","Покинь круг ловушки до удара; замедление внутри трясины усложняет выход."],
+  "night-toadSpit":["Ядовитый плевок","Отойди от группы отмеченных кругов и оставшегося ядовитого следа."],
+  "night-shieldRush":["Щитовой наскок","Уходи поперёк линии движения легионера, не оставайся у конца тарана."],
+  "night-siegeBolt":["Осадный болт","Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь."],
+  "night-emberLine":["Огненная цепь","Круги вспыхивают по очереди вдоль линии; отойди вбок от всей цепочки."],
+  "night-silentProcession":["Мёртвая процессия","Последовательные круги тянутся вдоль одной оси; обходи цепочку сбоку."],
+  "night-choirDive":["Пикирование хора","Уходи с отмеченного коридора полёта и не стой на его конце."],
+  "night-glassFan":["Витражный веер","После фиксации веера ищи промежуток между расходящимися полосами, не вдоль луча."],
+  "night-tombSlab":["Погребальная плита","После фиксации прямоугольной плиты выходи через ближайшую боковую границу, не вдоль длинной полосы."],
+  "night-chariotCharge":["Таран колесницы","Уходи поперёк отмеченной траектории колесницы до её разгона."],
+  "night-scarabSwarm":["Рой скарабеев","Покинь всю группу кругов, не только первый; оставшиеся области ещё опасны."],
+  "night-voidFissure":["Разлом Бездны","Полосы разлома раскрываются последовательно; не заходи в следующую отмеченную часть."],
+  "night-voidGaze":["Взгляд Бездны","Смотри на зафиксированные полосы и смещайся поперёк, учитывая второй луч."],
+  "night-shadowLunge":["Рывок тени","Сместись поперёк траектории до рывка, а не вдоль её конца."]
+ });
+ const uncertain=" Запись не доказывает, что в эту секунду был доступен безопасный путь.";
  const newWarnings=new Set(["reed-emerge","rift-shard","prisoner-lunge","mire-brood","forge-pendulum","fortress-chain","organ-pulse","sand-rewind","abyss-cross-step","village-bone-roll","village-miasma"]);
  const defenseNames={dawnWard:"Страж рассвета",silentBell:"Колокол Безмолвия",dodge:"Уклонение",reflect:"Отражение",boneShield:"Костяной заслон",caveShelter:"Опора штольни"};
  const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -22,7 +42,7 @@ const DeathReview=(()=>{
  function sourceInfo(source,forcedKind){
   const s=source||{}, type=Number.isInteger(s.sourceType)?s.sourceType:Number.isInteger(s.type)?s.type:-1;
   const big=!!(s.sourceBig??s.big),kind=forcedKind||s.kind||s.attackKind||(type>=0?"contact":"unknown");
-  const kindLabel=kind==="ranged"&&type===49?"Отражённый витражом снаряд":kinds[kind]||(kind.startsWith("night-")?"Особая атака":kind==="unknown"?"Неизвестный приём":"Атака");
+  const kindLabel=kind==="ranged"&&type===49?"Отражённый витражом снаряд":(nightLessons[kind]?.[0]||kinds[kind])||(kind.startsWith("night-")?"Особая атака":kind==="unknown"?"Неизвестный приём":"Атака");
   let title=s.sourceTitle||s.bossTitle||s.sourceBoss?.bossTitle||"";
   if(!title&&big)title=(typeof MapRecurringProfiles!=="undefined"&&MapRecurringProfiles[type]?.title)||RecurringBossProfiles[type]?.title||"Босс";
   if(!title)title=kind==="blood-rain"?"Кровавый дождь":type>=0?(mobNames[type]||(typeof MapEnemyNames!=="undefined"&&MapEnemyNames[type])||"Враг "+type):"Источник неизвестен";
@@ -34,6 +54,10 @@ const DeathReview=(()=>{
   else if(kind==="abyss-seeker"){tip="Преследующий осколок имеет ограниченный поворот. Сменить курс или укрыться за препятствием может помочь; запись не гарантирует, что выход был свободным.";mode="projectile";}
   else if(kind==="ranged"||kind==="cave-rock"){tip="Летящий снаряд: следи за направлением и смещайся поперёк траектории. Не обещает безопасного выхода, если враги перекрыли путь.";mode="projectile";}
   else if(["acid","cave-spore","night-venom","night-ember","night-scarab"].includes(kind)){tip="Опасная область: старайся выходить из неё до следующего тика урона.";mode="zone";}
+  if(warned&&nightLessons[kind])tip=nightLessons[kind][1]+uncertain;
+  // Only rely on exact recorded name for these recurring boss patterns.
+  if(warned&&kind==="boss-special"&&big&&type===33&&["Крышка саркофага","Погребальная плита","Царский приговор"].includes(special)&&s.sourceBoss?.bossKind==="mapRecurring")tip="Следи за всеми отмеченными плитами. Из длинного прямоугольника выходи через ближайшую боковую границу."+uncertain;
+  if(mode==="contact"&&(p?.recurringPrimaryFocus||p?.guardianPrimaryFocus)&&!p.challenge&&!chosenChallenge&&!Expedition.active())tip="В момент контакта был включён приоритет босса. Если обычные враги перекрывают выход, в Арсенале можно вернуть атаку к ближайшему противнику."+uncertain;
   const icon=big?"♜":mode==="contact"?"⚔":mode==="projectile"?"➶":mode==="warning"?"!":mode==="zone"?"◇":"?";
   // A projectile's current coordinates are the actual impact point, not its remote origin.
   return {sourceType:type,big,kind,kindLabel,title:String(title).slice(0,100),attack:String(special||kindLabel).slice(0,100),mode,tip,icon,sx:coordinate(s.x??s.sourceX),sy:coordinate(s.y??s.sourceY)};
@@ -68,6 +92,15 @@ const DeathReview=(()=>{
   if(samples.length>=MAX_SAMPLES)samples.shift();
   samples.push({at:time,...snapshotPosition(),near:near.map(({d,...v})=>v)});
  }
+ // Snapshot only the actual final run build, and at most one reached
+ // weapon requirement. No recommendation is a claim about why the hero died.
+ function buildAtDeath(){
+  if(!p||!RunWeaponPath.enabled(p)||p.challenge||chosenChallenge||Expedition.active()||GuardianEcho.active())return null;
+  const count=evolutionCount(p);if(count>=MAX_RUN_EVOLUTIONS)return null;
+  const candidates=Object.keys(allRunSynergies).filter(id=>RunWeaponPath.legal(id,p,hero)).map(id=>RunWeaponPath.requirement(id,p)).filter(q=>q&&q.weaponReady&&!q.evolved);
+  const recipe=candidates.find(q=>q.ready)||candidates[0];if(!recipe)return null;
+  return {count,cap:MAX_RUN_EVOLUTIONS,name:recipe.name,label:recipe.label,value:recipe.value,need:recipe.need,ready:recipe.ready};
+ }
  function finish(outcome){
   if(!allowed()){active=false;return null;}
   if(outcome!=="dead"){reset();return null;}
@@ -79,7 +112,7 @@ const DeathReview=(()=>{
   let fatal=-1;
   for(let i=events.length-1;i>lastRevive;i--){const e=events[i];if(e.type==="hurt"&&e.lethal&&end-e.at<=.25){fatal=i;break;}}
   if(p.hp>0)fatal=-1;
-  report={start,end,hero,map,maxHp:n(p.max),events:events.map(e=>({...e})),samples:samples.map(s=>({...s,near:s.near.map(v=>({...v}))})),fatal,truncated:droppedAt>=start};
+  report={start,end,hero,map,maxHp:n(p.max),events:events.map(e=>({...e})),samples:samples.map(s=>({...s,near:s.near.map(v=>({...v}))})),fatal,truncated:droppedAt>=start,build:fatal>=0?buildAtDeath():null};
   active=false;return report;
  }
  function getReport(){return report;}
@@ -121,12 +154,18 @@ const DeathReview=(()=>{
   if(e.type==="revive")return `<div class="death-detail"><b>${esc(e.revival)}</b><div>Герой выжил; этот эпизод не был окончательной гибелью.</div></div>`;
   return '<p class="death-caption">Отмечено фактическое действие, а не попадание врага.</p>';
  }
+ function buildHint(q){
+  if(!q)return "";
+  const text=q.ready?"Рецепт уже был готов: «"+q.name+"». Эволюция выбирается при повышении уровня, а не выдаётся автоматически.":"Оружие достигло нужного ранга для «"+q.name+"»; осталось условие «"+q.label+"»: "+q.value+" / "+q.need+".";
+  return '<div class="death-card"><h3>СБОРКА · '+q.count+'/'+q.cap+' ЭВОЛЮЦИЙ</h3><div class="death-caption">'+esc(text)+' Это наблюдение о сборке, не причина гибели.</div></div>';
+ }
  function render(){
   if(!report)return "";
   const R=report,fatal=R.events[R.fatal],hurt=R.events.filter(e=>e.type==="hurt"),sum=hurt.reduce((a,e)=>a+e.amount,0),def=R.events.filter(e=>e.type==="defended").length,rev=R.events.filter(e=>e.type==="revive").length;
   return `<section class="death-review"><div class="title-kicker">ХРОНИКА ПОСЛЕДНЕГО БОЯ</div><h2>РАЗБОР СМЕРТИ</h2><p class="death-caption">Последние ${Math.min(10,R.end-R.start).toFixed(1).replace(".",",")} с · фактические события игрового движка</p>
   <div class="death-verdict"><small>☠ ПРИЧИНА ГИБЕЛИ</small><b>${fatal?esc(fatal.title):"Не установлена"}</b><span>${fatal?esc(fatal.attack)+" · "+labelNum(fatal.hpBefore)+" → 0 HP":"Ни один зафиксированный удар не довёл здоровье до нуля."}</span>${fatal?`<strong>−${labelNum(fatal.amount)} HP</strong>`:""}</div>
   <div class="death-stats"><div><small>Потеряно в боях</small><b>${labelNum(sum)} HP</b></div><div><small>Защиты</small><b>${def}</b></div><div><small>Спасения</small><b>${rev}</b></div></div>
+  ${buildHint(R.build)}
   <div class="death-card"><h3>ЗДОРОВЬЕ</h3>${graph()}</div>
   <div class="death-card"><h3>СХЕМА ПОСЛЕДНИХ СЕКУНД</h3><div id="deathReplay">${replay(R.end,R.fatal)}</div><input id="deathSeek" aria-label="Время воспроизведения" type="range" min="0" max="${Math.max(0,R.end-R.start).toFixed(3)}" step=".05" value="${Math.max(0,R.end-R.start).toFixed(3)}" oninput="DeathReview.seek(this.value)"><div id="deathDetail">${detail(fatal)}</div></div>
   <div class="death-card"><h3>СОБЫТИЯ · ОТ ГИБЕЛИ НАЗАД</h3>${R.truncated?'<p class="death-caption">Лимит записи достигнут: показываются последние сохранённые события.</p>':""}${R.events.length?R.events.map((e,i)=>eventText(e,i)).reverse().join(""):'<p class="death-caption">За этот интервал не зафиксировано попаданий.</p>'}</div>
