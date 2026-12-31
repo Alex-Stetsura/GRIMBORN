@@ -114,7 +114,7 @@ const MenuIcons=(()=>{
     image=heroImageCache.get(sprite)||"";
     if(!image){image=sprite.toDataURL("image/png");heroImageCache.set(sprite,image);}
    }
-   const artwork=image?'<img src="'+image+'" alt="" aria-hidden="true" draggable="false" width="'+sprite.width+'" height="'+sprite.height+'" style="display:block;width:96%;height:96%;object-fit:contain;image-rendering:pixelated">':"";
+   const artwork=image?'<img src="'+image+'" alt="" aria-hidden="true" draggable="false" width="'+sprite.width+'" height="'+sprite.height+'" style="display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto">':"";
    return '<span class="game-icon hero-icon" data-icon="hero-'+id+'" style="--icon-accent:'+accent+'">'+artwork+'</span>';
   }
   return tile("hero-icon","locked",["#958d9e",'<path fill="#766d81" d="M7 14h18v15H7Z"/><path stroke="#aaa0b1" stroke-width="3" fill="none" d="M11 14V8a5 5 0 0 1 10 0v6"/><path fill="#25202f" d="M14 19h4v6h-4Z"/>']);
