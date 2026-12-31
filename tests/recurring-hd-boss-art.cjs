@@ -39,7 +39,7 @@ const px=cv=>cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,sha=v
  const other=['0','1','2','3','4','5','6','7','8','9','10','11','12','13','21','22','25','29','33','34','37','38','judge','forest','cave','village','swamp','fortress','cathedral','necropolis','abyss'];
  for(const id of ids){
   const atlas=await loadImage(path.join(root,`art/source-raster/recurring-hd-${id}-native192-atlas.png`)),manifest=JSON.parse(fs.readFileSync(path.join(root,`art/source-raster/recurring-hd-${id}-native192-manifest.json`),'utf8'));
-  assert.equal(atlas.width,8*N);assert.equal(atlas.height,12*N);assert.equal(manifest.length,96);const seen=new Set();let total=0;
+  assert.equal(atlas.width,8*N);assert.equal(atlas.height,12*N);assert.equal(manifest.length,96);const seen=new Set();let total=0;if(id===30)assert.equal(new Set(manifest.map(m=>m.scale)).size,1,"gargoyle body scale fixed across all phases and poses");
   for(let phase=1;phase<=3;phase++){
    const src=fs.readFileSync(path.join(root,`src/recurring-hd-boss-${id}-p${phase}.js`),'utf8');const packed=JSON.parse(src.slice(src.indexOf('['),src.lastIndexOf(']')+1));
    for(let d=0;d<4;d++)for(let f=0;f<6;f++)for(let action=0;action<3;action++){
