@@ -1,0 +1,3 @@
+map,seed,time_s,generated_raw_xp,raw_collected,distance_removed_raw,reapproached_within_48_raw,reapproached_within_280_raw,reapproached_within_700_raw,cap_removed_raw,remaining_raw
+7,12345678,1841.72,1056,430,618,79,320,487,0,8
+8,12345678,1821.72,2406,1277,1113,159,552,843,0,16
