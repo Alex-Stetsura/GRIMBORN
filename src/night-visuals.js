@@ -107,7 +107,7 @@ const NightVisuals=(()=>{
   if(e.type<21||e.type>40||e.finalGuardian)return;
   const col=e.type===32?NightRules.defs[32].color:colors[e.type-21][2],swept=!!NightRules.defs[e.type]?.dash;
   if(e.nightDash>0){const q=e.nightZones?.[0];if(q){zone({...q,x:e.x,y:e.y,len:Math.hypot(e.nightTX-e.x,e.nightTY-e.y)},col,.9,true,swept);}}
-  if(e.nightWarn>0||e.type!==32&&e.nightActive>0&&!e.nightDash){for(const q of e.nightZones||[]){const active=e.nightActive>0,elapsed=e.nightElapsed||0;if(active&&elapsed>q.t+q.d)continue;const live=active&&elapsed>=q.t;zone(q,col,live?1:.75+.15*Math.sin(anim*12),live,swept&&e.nightWarn>0&&q===e.nightZones[0],!e.big&&e.nightWarn>0&&!OrdinaryAim.tracking(e.nightWarn));if(live&&e.type!==32){c.save();c.translate(X(0),Y(0));c.scale(1,.72);burst(q,e.type,col,Math.min(1,(elapsed-q.t)/(q.d||.2)));c.restore();}}}
+  if(e.nightWarn>0||e.type!==32&&e.nightActive>0&&!e.nightDash){for(const q of e.nightZones||[]){const active=e.nightActive>0,elapsed=e.nightElapsed||0;if(active&&elapsed>q.t+q.d)continue;const live=active&&elapsed>=q.t;zone(q,col,live?1:.75+.15*Math.sin(anim*12),live,swept&&e.nightWarn>0&&q===e.nightZones[0],!e.big&&e.nightWarn>0&&!nightAimTracking(e));if(live&&e.type!==32){c.save();c.translate(X(0),Y(0));c.scale(1,.72);burst(q,e.type,col,Math.min(1,(elapsed-q.t)/(q.d||.2)));c.restore();}}}
   const ally=e.nightSupportTarget;if(ally&&!ally.dead&&(e.nightWarn>0||e.nightSupportFX>0)){
    c.save();c.strokeStyle=col;c.globalAlpha=e.nightSupportFX>0?.95:.65;c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(e.x),Y(e.y)-25);c.lineTo(X(ally.x),Y(ally.y)-12);c.stroke();c.setLineDash([]);c.beginPath();c.ellipse(X(ally.x),Y(ally.y),15+Math.sin(anim*7)*2,7,0,0,Math.PI*2);c.stroke();c.restore();
   }
