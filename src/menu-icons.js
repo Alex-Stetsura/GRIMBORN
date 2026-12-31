@@ -79,6 +79,11 @@ const MenuIcons=(()=>{
   g.strokeStyle="#fff4c4";g.lineWidth=.6;g.beginPath();g.arc(18,18,evolved?4.8:3.8,0,Math.PI*2);g.stroke();g.restore();return v;
  }
  function icon(id){
+  const evo=id.startsWith("E"),kind=evo?id.slice(1):id;
+  // Same real native model as projectile/gear, not an unrelated old tile.
+  // Multi arrows and other conceptual spell cards retain their original
+  // iconography; already approved bell, compass, drake and reliquary untouched.
+  if(window.WeaponPhysicalArt&&["spear","poison","ice","chakram","runeMine","hammer","boneShield","graveChain","raven","blades"].includes(kind))return window.WeaponArtV2?.iconAsset(kind,evo)||null;
   if(id==="funeralLantern"||id==="EfuneralLantern")return window.WeaponArtV2?.iconAsset(id==="EfuneralLantern"?"funeralLantern":id,id==="EfuneralLantern")||null;
   if(cache.has(id))return cache.get(id);
   if(id==="threads"||id==="Ethreads"){const v=threadIcon(id==="Ethreads");cache.set(id,v);return v;}

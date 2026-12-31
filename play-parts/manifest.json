@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "inlineSha256": "124f83f6b3da622f44e02a83e99e8b4185e33030d54845356363718db39e7286",
-  "decodedBytes": 239666282,
-  "payloadSha256": "31f107de5f06141a11d5e50176acede6f2d290434e80409d4f5ca13d99461272",
-  "payloadLength": 210427888,
+  "inlineSha256": "b0daeb606770c20c9f4d4dffdb63bf3e3a4ed12a729115cf7da53775c0945309",
+  "decodedBytes": 240456974,
+  "payloadSha256": "92ccfb4ca8c12552cc8ccfcfc6efa350edd0b17bbcd4ee3d81243a43bfacdcb5",
+  "payloadLength": 211220420,
   "segments": [
     {
       "key": "@head",
       "decodedBytes": 58095,
-      "sha256": "f318dbd381e20812b326e16034976117a69122c750a3e09738a9748aed20d6c0",
+      "sha256": "c6911e732648e3bddfd12470feb09efb2c7370c56dd19976297b5fe93ab48ec8",
       "payloadLength": 22596,
-      "payloadSha256": "155fe6003237707f2acc3ed7ccc0e76d6d46d8cfa1a9a54ad53f9900cb5576e0",
+      "payloadSha256": "1e6120d51b5496164fa049ce9fa13813949329bed5b5da7cc8dbeb6a46eec66d",
       "chunks": [
         "@head@0"
       ]
@@ -858,10 +858,10 @@
     },
     {
       "key": "m:src/menu-icons.js",
-      "decodedBytes": 441140,
-      "sha256": "0aa49d28cf5592b6d77ef79cdfa27d2fc56e61e7217f84a4331241a2b1ef76ef",
-      "payloadLength": 431424,
-      "payloadSha256": "67fe882bf263a97633b134e7cc9e69f74e8a6207583c8b542a4370721cbab98f",
+      "decodedBytes": 441623,
+      "sha256": "1d790fb13bc8ca7d10a1d785308cea93cf57c1e981c4d3382a554fd0275f31ac",
+      "payloadLength": 431816,
+      "payloadSha256": "9a5ad3f7fabcdacfc6433fa5fe36f0ef16b4b76d5290f9032cae74d5aefd34c0",
       "chunks": [
         "m:src/menu-icons.js@0"
       ]
@@ -987,11 +987,21 @@
       ]
     },
     {
+      "key": "m:src/weapon-physical-art.js",
+      "decodedBytes": 787972,
+      "sha256": "c3bb8c8bae87858ca3b807cd7caa4191a440485340cdd7822acdad443bbae82a",
+      "payloadLength": 791148,
+      "payloadSha256": "4e14c5989d2e32e98405cbbc8238661b0c08a8f5ea20cd5a1e986c87b531951e",
+      "chunks": [
+        "m:src/weapon-physical-art.js@0"
+      ]
+    },
+    {
       "key": "m:src/weapon-art-v2.js",
-      "decodedBytes": 1727654,
-      "sha256": "cac433805404cccf2f5d6c64952ab72f5945c71ff2d7d038e519eb226e709320",
-      "payloadLength": 1406044,
-      "payloadSha256": "516d61ab4144563304783419345fdd99155db6beefb916256c4989339f3fa3c6",
+      "decodedBytes": 1729891,
+      "sha256": "58be908eef0a885353fca70427bbeedbd48aa653400d1caff1c6669ce3c275db",
+      "payloadLength": 1407036,
+      "payloadSha256": "435eabab0874bcc24ec5a4b04317b63a14f8e895b54e2dd5d5655d23ad283d15",
       "chunks": [
         "m:src/weapon-art-v2.js@0"
       ]
@@ -2575,8 +2585,8 @@
     },
     {
       "name": "payload-b07-00.js",
-      "bytes": 2182925,
-      "sha256": "389e31b4a15367a59530502114fb01fc71e5c8a11fbfb8b78b0769570e6b4dc5"
+      "bytes": 2974139,
+      "sha256": "0467eff23a67c1c31ab682e436681616054d3fee14602b8463b3c266edc48013"
     },
     {
       "name": "payload-b08-00.js",
@@ -2685,13 +2695,13 @@
     },
     {
       "name": "payload-b18-00.js",
-      "bytes": 1423960,
-      "sha256": "e4c24909116c8ccccaf6a77d8d9973d4dcf7eb855592ca064de243e025975a79"
+      "bytes": 1424952,
+      "sha256": "67f1dcd2381996f6e8d40afd53dc731db7d9c17e3b1199b63b10d9dddefcdd45"
     },
     {
       "name": "payload-b1a-00.js",
       "bytes": 3683576,
-      "sha256": "ba4388a4d65da70f0ccffdcc46d3ca651878c977d330da825ab33d93315bc8e5"
+      "sha256": "39079fd71a046e3ed267596f07c85fe0fbacdb1b75661d3a1702f93bde7ba2bb"
     },
     {
       "name": "payload-b1b-00.js",
@@ -2755,8 +2765,8 @@
     },
     {
       "name": "payload-b24-01.js",
-      "bytes": 4014366,
-      "sha256": "615d7a843ac39e9f93b52f4c84b921c735afe666017f819420b3cbf43fe0b7d4"
+      "bytes": 4014758,
+      "sha256": "a188c2111b04e5060c8227419775572be878d753b85adac8916d34a2dc2b8348"
     },
     {
       "name": "payload-b25-00.js",
