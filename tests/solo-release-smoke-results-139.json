@@ -1,7 +1,7 @@
 {
   "reference": "TEST.138 runtime (exact player.js baseline; other runtime files unchanged)",
-  "passed": 36,
-  "total": 36,
+  "passed": 43,
+  "total": 43,
   "physicalIPhone": false,
   "results": [
     {
@@ -183,6 +183,41 @@
       "name": "mob-art-v2-runtime",
       "ok": true,
       "note": "42 active base-dispatch ordinary IDs, portrait/landscape, actual runtime draw/death; 15 late IDs separate"
+    },
+    {
+      "name": "hero-portfolios",
+      "ok": true,
+      "note": "supplemental current hero audit"
+    },
+    {
+      "name": "hero-signatures",
+      "ok": true,
+      "note": "supplemental current hero audit"
+    },
+    {
+      "name": "hero-ultimates",
+      "ok": true,
+      "note": "supplemental current hero audit"
+    },
+    {
+      "name": "current-heroes-50",
+      "ok": true,
+      "note": "supplemental current hero audit"
+    },
+    {
+      "name": "friend-heroes",
+      "ok": true,
+      "note": "supplemental current hero audit"
+    },
+    {
+      "name": "friend-hero-visuals",
+      "ok": true,
+      "note": "supplemental current hero audit"
+    },
+    {
+      "name": "arachnid-spit-dash-audit",
+      "ok": true,
+      "note": "supplemental current hero audit"
     }
   ],
   "build": "TEST.139"
