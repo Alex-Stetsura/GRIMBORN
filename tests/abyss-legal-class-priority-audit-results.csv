@@ -1,0 +1,4 @@
+build,policy,seed,map,difficulty,hero,budget,time_seconds,kills,level,win,bosses_defeated,bosses_spawned,min_alive_hp_ratio,evolutions,fatal_kind,fatal_source,fatal_attack
+135,focus,12345678,7,0,Охотница,3090,2149.68,7181,31,True,9,10,0.082,Эволюция: Адское пламя; Эволюция: Пожиратель душ,,,
+135,focus,12345678,7,0,Варвар,3090,1891.52,8457,31,False,7,10,0.02,Эволюция: Грозовой разряд,contact,ВЕЛИКИЙ ГЛАЗ БЕЗДНЫ,Контакт
+135,nearest,12345678,7,0,Варвар,3090,1757.6,8724,33,False,7,9,0.059,Эволюция: Грозовой разряд; Эволюция: Молот титанов,contact,ВЕЛИКИЙ ГЛАЗ БЕЗДНЫ,Контакт

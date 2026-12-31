@@ -61,7 +61,7 @@ const GuardianPrimaryFocus=(()=>{
  }
  function panel(){
   if(!guardian())return RecurringPrimaryFocus.panel();
-  return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="GuardianPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ ХРАНИТЕЛЬ · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Только основная атака. Если хранитель вне дальности или за укрытием, удар по ближайшей доступной цели. Доп. оружие не меняется.</small></div>';
+  return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="GuardianPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ ХРАНИТЕЛЬ · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Только основная атака. Если хранитель вне дальности или за укрытием, удар по ближайшей доступной цели. Если толпа перекрывает путь, переключись на ближайшего врага. Доп. оружие не меняется.</small></div>';
  }
  function reset(){if(p?.guardianPrimaryFocus)delete p.guardianPrimaryFocus;}
  GameEvents.on("enemy:death",e=>{if(e?.finalGuardian&&e===guardianRun.enemy)reset();});
