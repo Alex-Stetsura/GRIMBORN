@@ -18,7 +18,7 @@ for(const viewport of [[1024,768],[390,844]]){
  run("p.x=q.fire.x;p.y=q.fire.y;for(const e of q.targets)hit(e,1e9);Expedition.update(22);for(const e of q.targets)if(!e.dead)hit(e,1e9);Expedition.update(22)");assert(run("q.phase==='return'&&q.wave"));
  assert(run("!finish(true)&&!Expedition.offer()&&save.gold===0&&gold===0"));
  run("p.x=q.camp.x;p.y=q.camp.y;sideQuestInteraction()");assert(run("Expedition.choose('safe')&&state==='over'"));
- assert.equal(run("save.gold"),25);assert(!run("Expedition.choose('safe')"));run("finish(true);finish(false)");assert.equal(run("save.gold"),25);
+ assert.equal(run("save.gold"),25);assert.match(app.get("panel").innerHTML,/Список последнего дозора/);assert(run("RunAnalytics.getSummary().includes('Список последнего дозора')"));assert(!run("Expedition.choose('safe')"));run("finish(true);finish(false)");assert.equal(run("save.gold"),25);
  assert.equal(run("JSON.stringify(CampaignProgress.maps.map(m=>[CampaignProgress.isUnlocked(m.id),CampaignProgress.isCleared(m.id)]))"),gates);assert.equal(run("JSON.stringify(save.relics)"),relics);
  assert.equal(JSON.parse(app.storage.get("grimborn_3d_solo_save_v1")).expeditionFire.clears,1);
  // Retry a hunt plus optional captain. Actual combat hit/death and normal
@@ -29,7 +29,7 @@ for(const viewport of [[1024,768],[390,844]]){
  assert(run("q.phase==='final'&&q.risk&&!finish(true)"));
  run("p.x=q.final.x;p.y=q.final.y;Expedition.offer()");assert(run("q.boss.expeditionRole==='final'&&q.boss.type===3&&q.boss.miniBoss"));
  run("hit(q.boss,1e9);Expedition.update(.04);p.x=q.camp.x;p.y=q.camp.y;Expedition.offer()");
- assert.equal(run("save.gold"),110);assert.equal(run("save.expeditionFire.risks"),1);
+ assert.equal(run("save.gold"),110);assert.equal(run("save.expeditionFire.risks"),1);assert.match(app.get("panel").innerHTML,/Последний знак капитана/);assert(run("ExpeditionLedger.progress().risks===1"));
  // Death and exit/timeout never pay, nor create soul cache or campaign progress.
  for(const loss of ["death","exit","time"]){
   run("Expedition.begin();save.soulStone=true;q=Expedition.snapshot();p.x=q.fire.x;p.y=q.fire.y;Expedition.offer();Expedition.choose('hunt')");

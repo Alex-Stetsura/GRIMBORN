@@ -17,6 +17,6 @@ for(let heroId=0;heroId<10;heroId++){
  assert(a.get("panel").innerHTML.includes("ТЫ ПАЛ"));assert(!r("finish(false)"));assert.equal(r("save.gold"),settled-price);
  assert(!r("backPostRunDevelopment()"));assert(r("openRunDevelopment()"));r("main();characterProgression()");assert(!a.get("panel").innerHTML.includes("ВЕРНУТЬСЯ К ИТОГУ ЗАБЕГА"));
 }
-r("main();hero=0;save.gold=100;start({expedition:true});p.hp=0;finish(false)");assert(!a.get("panel").innerHTML.includes("openRunDevelopment")&&!r("openRunDevelopment()"));
+r("main();hero=0;save.gold=100;start({expedition:true});p.hp=0;finish(false)");assert(a.get("panel").innerHTML.includes("openRunDevelopment")&&r("openRunDevelopment()&&backPostRunDevelopment()"));assert.equal(r("save.gold"),100);assert(!r("finish(false)"));
 r("main();save.challengeUnlocked=true;chosenChallenge='dash';start();gold=80;p.hp=0;finish(false)");assert(!a.get("panel").innerHTML.includes("openRunDevelopment")&&!r("openRunDevelopment()"));
-console.log("PASS selected hero progression from all ten actual settlements; no automatic purchase, real class purchase, exact result return, no duplicate gold, no stale back, expedition/challenge excluded");
+console.log("PASS selected hero progression from all ten actual settlements; no automatic purchase, real class purchase, exact result return, no duplicate gold, no stale back, expedition now uses same return; challenge excluded");
