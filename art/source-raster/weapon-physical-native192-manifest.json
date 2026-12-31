@@ -1,0 +1,396 @@
+{
+  "sources": [
+    "9b8e377ab9548f7c27d936c85f968d34470b914131d708cb5d44b901774dee20",
+    "c8df1393eae4be2271a441dbf2fe5efb2caf549c7e219afa15aa769fe4b00cd1",
+    "9f0d2dac97e9dbeaec8745f71347298f6cd642602a3d2b91b8a10f8f0e1c9d79"
+  ],
+  "size": 192,
+  "names": [
+    "spear",
+    "arrow",
+    "poison",
+    "ice",
+    "chakram",
+    "dagger",
+    "boneShield",
+    "runeMine"
+  ],
+  "frames": [
+    {
+      "name": "spear",
+      "evolved": false,
+      "slot": 0,
+      "bbox": [
+        4,
+        78,
+        188,
+        113
+      ],
+      "nativeScale": 0.5679012345679012,
+      "sha256": "61c2ca304f725cc52c0d738b76a1a0b33e81c80c3694971bf529c4d21013034c",
+      "rawSpanSHA256": "a8f3e4296e9f3c3c577af6c0eb6c5fbc8619703c513fa4050026cbc44d1deddd"
+    },
+    {
+      "name": "spear",
+      "evolved": true,
+      "slot": 1,
+      "bbox": [
+        4,
+        72,
+        188,
+        119
+      ],
+      "nativeScale": 0.5558912386706949,
+      "sha256": "baca97df835dce24c256969f01ba20c168ee6046675802b0ba2134cd0996544e",
+      "rawSpanSHA256": "44e87516f43b0cb140eecf3cd04d4a88ebf948ab83ce571f80a39c35de6d6b1a"
+    },
+    {
+      "name": "arrow",
+      "evolved": false,
+      "slot": 2,
+      "bbox": [
+        17,
+        80,
+        175,
+        111
+      ],
+      "nativeScale": 0.5197368421052632,
+      "sha256": "74ca1f530d8b6a3e149d4baa4e94888a83ae252d55fca6ddff8e6b998481b4df",
+      "rawSpanSHA256": "b664116eba2fd518508f75016761e9c9fa3116222270ef68568608918ce8e596"
+    },
+    {
+      "name": "arrow",
+      "evolved": true,
+      "slot": 3,
+      "bbox": [
+        17,
+        80,
+        175,
+        112
+      ],
+      "nativeScale": 0.49221183800623053,
+      "sha256": "9857d687f9a2e6c90b1222a6bb4d24b8a2e467f0765f47284eb0b49077b05f28",
+      "rawSpanSHA256": "6e1b7811e5da0e79e02a3a1a9df7e387cc288d530f807272538ae2d0dc1d83d5"
+    },
+    {
+      "name": "poison",
+      "evolved": false,
+      "slot": 4,
+      "bbox": [
+        45,
+        40,
+        146,
+        152
+      ],
+      "nativeScale": 0.49557522123893805,
+      "sha256": "9f4b89e9e4be93f61326f81fbb137c68c6ec6fd9ac500460552725fde24a186b",
+      "rawSpanSHA256": "84d521d08b322b8e93f6c161894c7e2c0e495843546a209279f3aa1082da0bea"
+    },
+    {
+      "name": "poison",
+      "evolved": true,
+      "slot": 5,
+      "bbox": [
+        36,
+        40,
+        156,
+        152
+      ],
+      "nativeScale": 0.4392156862745098,
+      "sha256": "2868217073f4e9f2e409b28cbc329d2e6b8d1d88700f13de2d2ea90824bc7860",
+      "rawSpanSHA256": "febf7b1342bbb6deb3b0d1e1049c305f9680baa5733e9abb58db223bcc1f1883"
+    },
+    {
+      "name": "ice",
+      "evolved": false,
+      "slot": 6,
+      "bbox": [
+        16,
+        60,
+        176,
+        132
+      ],
+      "nativeScale": 0.583941605839416,
+      "sha256": "d1a19867424de9eab25532d97a18dcfcb9e8ad208111105f7bfca4d385f5dff4",
+      "rawSpanSHA256": "7643691244bddb4dab33f895b7f3b23f22e7f9aa35e4885afa7b501494c8a538"
+    },
+    {
+      "name": "ice",
+      "evolved": true,
+      "slot": 7,
+      "bbox": [
+        30,
+        49,
+        161,
+        143
+      ],
+      "nativeScale": 0.41964285714285715,
+      "sha256": "202a992f43a5cdcc52e61532b63a18dea51e16e056277260e74644eb65949cf2",
+      "rawSpanSHA256": "100d8b241e7f9814d2d02eb3b07ad9bb926106aefcbd03947a095e44ffd525ef"
+    },
+    {
+      "name": "chakram",
+      "evolved": false,
+      "slot": 8,
+      "bbox": [
+        18,
+        21,
+        174,
+        171
+      ],
+      "nativeScale": 0.5551601423487544,
+      "sha256": "a7e6fff39cd15073c710e4c2a58b534e5360d5ae51b351fa0f5538ad4d873241",
+      "rawSpanSHA256": "158370d039363f0f55a13f6938fd957ea19785e5ec442e6334d44e4eafdb65bf"
+    },
+    {
+      "name": "chakram",
+      "evolved": true,
+      "slot": 9,
+      "bbox": [
+        18,
+        23,
+        174,
+        168
+      ],
+      "nativeScale": 0.5306122448979592,
+      "sha256": "9f3af6be38f0393c7172dc62d8a59a31e561ea359f351400d8f71fe8f8becb8c",
+      "rawSpanSHA256": "6e868d54f42d5d5db22e8392a5d127bec60fddcebfb1a26e8d4fd611c8fb6b10"
+    },
+    {
+      "name": "dagger",
+      "evolved": false,
+      "slot": 10,
+      "bbox": [
+        22,
+        60,
+        169,
+        132
+      ],
+      "nativeScale": 0.4897959183673469,
+      "sha256": "1b31816c5dfa8293699d50cb94bf4591cd1bf95dc09d26143123a779818de551",
+      "rawSpanSHA256": "dac9abb47325c129487caf8e9d6033cb0773fd6e7746ba5251224b03df6cd455"
+    },
+    {
+      "name": "dagger",
+      "evolved": true,
+      "slot": 11,
+      "bbox": [
+        19,
+        60,
+        172,
+        132
+      ],
+      "nativeScale": 0.4864864864864865,
+      "sha256": "c909e695a69dd29fca60819eba51f1fb2d2396273e32bf28730de0709c5a6987",
+      "rawSpanSHA256": "4b2bbec23e9f937387dd03ab731f2be229f185bc8742d497ed7ae831c0a08688"
+    },
+    {
+      "name": "boneShield",
+      "evolved": false,
+      "slot": 12,
+      "bbox": [
+        38,
+        22,
+        154,
+        170
+      ],
+      "nativeScale": 0.3741935483870968,
+      "sha256": "95e8dbee57af8bed2cbe115a65b73de747ac2d13d804b696852c0f5e8648a55f",
+      "rawSpanSHA256": "b1b335ed6d5385639b8b4959caf6d462b376b7627f1c2e82998155d2aaa38bfd"
+    },
+    {
+      "name": "boneShield",
+      "evolved": true,
+      "slot": 13,
+      "bbox": [
+        38,
+        21,
+        154,
+        171
+      ],
+      "nativeScale": 0.3706070287539936,
+      "sha256": "f073464a5968b15aac273d16804253f8644addfe6c2aa14608258ad1a699199b",
+      "rawSpanSHA256": "0ba2f3430ff51e6e0798961fcebda2097847b52a27028f84988f2c365c0368d4"
+    },
+    {
+      "name": "runeMine",
+      "evolved": false,
+      "slot": 14,
+      "bbox": [
+        26,
+        49,
+        166,
+        142
+      ],
+      "nativeScale": 0.425531914893617,
+      "sha256": "315631bdf0f3d68c21089b4b79260b3a0046fbe3a05f3b91fe3e5730b5c8aa17",
+      "rawSpanSHA256": "721f7f28f69e3b3b3bce2ff7cd9ee85b7ea4052aeb8858cece8d995a51da43a6"
+    },
+    {
+      "name": "runeMine",
+      "evolved": true,
+      "slot": 15,
+      "bbox": [
+        26,
+        44,
+        166,
+        147
+      ],
+      "nativeScale": 0.36363636363636365,
+      "sha256": "7b67b0f608492014ef8e5617d39948111f76d4b3809b96e2f0762c62010e9b5f",
+      "rawSpanSHA256": "8576b3cfb4447310f4de18f1a60442cb670e05f80d178dc6f55a8d5ba7e7d7b8"
+    },
+    {
+      "name": "raven",
+      "evolved": false,
+      "frame": 0,
+      "slot": 16,
+      "bbox": [
+        52,
+        17,
+        173,
+        130
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "a11910b1cf622a61de1bf344fa292560e67ecdcd6a3f2c201394f0b017802279",
+      "rawSpanSHA256": "fe9b85b9eb7433a7e494ef4fd4692223f51bbeac72d10b7b04304c0cbcfadbe6"
+    },
+    {
+      "name": "raven",
+      "evolved": false,
+      "frame": 1,
+      "slot": 17,
+      "bbox": [
+        33,
+        35,
+        173,
+        106
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "b17a75c289ccabf2d27082e0fa90868a0fe03628cf1b1c6f0ef9ee866a712ae5",
+      "rawSpanSHA256": "f3f982b71738b2712b3d4a00896733b9b80dd783e43e37f335e845b79cbe7b87"
+    },
+    {
+      "name": "raven",
+      "evolved": false,
+      "frame": 2,
+      "slot": 18,
+      "bbox": [
+        48,
+        33,
+        173,
+        116
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "0bf59a7d84fa4ed1cb838befc99fe86f6c944449d679ae8054c49e143974bcf6",
+      "rawSpanSHA256": "9b36dc320a79e3df59baece1a57494deb3f5077b2c02ef04adc43ba4370f6b33"
+    },
+    {
+      "name": "raven",
+      "evolved": false,
+      "frame": 3,
+      "slot": 19,
+      "bbox": [
+        54,
+        35,
+        173,
+        130
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "16f9ccbdb8cc8545689c05e97c5ca9e23b0daabc6ba423467c472beaf15891f6",
+      "rawSpanSHA256": "18dae6cfb0b2ed9710cd5772d95311c3231b65bfd5eb0406c107e133b53d160c"
+    },
+    {
+      "name": "raven",
+      "evolved": true,
+      "frame": 0,
+      "slot": 20,
+      "bbox": [
+        52,
+        16,
+        173,
+        130
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "b794cddedbcd2d8a35c1608a5fd8b75bdb5351ee81a5401ebc9ef5abd71ebd98",
+      "rawSpanSHA256": "138575e23fc42ef2f0f15941c448f3edce1a59127bc03b0f7a210afded0482a8"
+    },
+    {
+      "name": "raven",
+      "evolved": true,
+      "frame": 1,
+      "slot": 21,
+      "bbox": [
+        32,
+        36,
+        173,
+        108
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "7fae401f3677c0202641b8040b9017dd10b28d0d353e718ee65caa3a4abadffb",
+      "rawSpanSHA256": "e19289b736541d2099b97c526d47e644491d42ae69729e5240cc79c611806935"
+    },
+    {
+      "name": "raven",
+      "evolved": true,
+      "frame": 2,
+      "slot": 22,
+      "bbox": [
+        47,
+        32,
+        173,
+        115
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "24961b6b073006c6ad852b7080dd6639750bb943304636844a2d0441ceeaa457",
+      "rawSpanSHA256": "bf0add70daaedfd67b57cb97e87744fcf2d735b20a21d73caf3e096154b997a6"
+    },
+    {
+      "name": "raven",
+      "evolved": true,
+      "frame": 3,
+      "slot": 23,
+      "bbox": [
+        55,
+        35,
+        173,
+        130
+      ],
+      "beakAnchor": [
+        173,
+        96
+      ],
+      "nativeScale": 0.36199095022624433,
+      "sha256": "daad00708e67a3855114a316e8a7516333bab85aa6c3ecb38b0e00dc7c94c5db",
+      "rawSpanSHA256": "8f869e3777a34854ee6aff788f02e066e992642c03e3e965522183bb4521c34e"
+    }
+  ]
+}
