@@ -1,0 +1,69 @@
+{
+  "ordinaryNative": 1728,
+  "lateNative": 161,
+  "hungryNative": 96,
+  "world": [
+    {
+      "map": 0,
+      "beforeHash": "2d698c45ad9f35d0a1ada1eb2c7506ce1e99f05145ed8e9978171fdef1e33c69",
+      "afterHash": "2d698c45ad9f35d0a1ada1eb2c7506ce1e99f05145ed8e9978171fdef1e33c69",
+      "nativePixelsIdentical": true,
+      "bodyCount": 7
+    },
+    {
+      "map": 1,
+      "beforeHash": "bc2c303440eba8c2aef60251a5415f773be5933f27da88e4fd6b50284ef31d47",
+      "afterHash": "bc2c303440eba8c2aef60251a5415f773be5933f27da88e4fd6b50284ef31d47",
+      "nativePixelsIdentical": true,
+      "bodyCount": 9
+    },
+    {
+      "map": 2,
+      "beforeHash": "f79dabb69ee574df90a6c7c4b597911a3d24c126877dc3349998bb59d23413df",
+      "afterHash": "f79dabb69ee574df90a6c7c4b597911a3d24c126877dc3349998bb59d23413df",
+      "nativePixelsIdentical": true,
+      "bodyCount": 7
+    },
+    {
+      "map": 3,
+      "beforeHash": "c5527a58365cd9fd9a35ecb6204eecf86849eca8a4b36db66d03d91d0e3a23ed",
+      "afterHash": "c5527a58365cd9fd9a35ecb6204eecf86849eca8a4b36db66d03d91d0e3a23ed",
+      "nativePixelsIdentical": true,
+      "bodyCount": 6
+    },
+    {
+      "map": 4,
+      "beforeHash": "e2ba81e35d64098428c263afaa8e634bd7e641ff85cabd0034986949647f56d7",
+      "afterHash": "e2ba81e35d64098428c263afaa8e634bd7e641ff85cabd0034986949647f56d7",
+      "nativePixelsIdentical": true,
+      "bodyCount": 6
+    },
+    {
+      "map": 5,
+      "beforeHash": "6b5f6f68e6d828ba572c99d40b8f15acefd03213130b2fdd4d636ae6e81ba872",
+      "afterHash": "6b5f6f68e6d828ba572c99d40b8f15acefd03213130b2fdd4d636ae6e81ba872",
+      "nativePixelsIdentical": true,
+      "bodyCount": 6
+    },
+    {
+      "map": 6,
+      "beforeHash": "fd57e659ae27cb425af3f92d539db9198f6b8d46a871cf5705a66404d89acd49",
+      "afterHash": "fd57e659ae27cb425af3f92d539db9198f6b8d46a871cf5705a66404d89acd49",
+      "nativePixelsIdentical": true,
+      "bodyCount": 6
+    },
+    {
+      "map": 7,
+      "beforeHash": "f49ce41fe2fbc40da9b801d7e5c33e4d487f7af45c99eefc9ccfe9227f005186",
+      "afterHash": "f49ce41fe2fbc40da9b801d7e5c33e4d487f7af45c99eefc9ccfe9227f005186",
+      "nativePixelsIdentical": true,
+      "bodyCount": 6
+    }
+  ],
+  "registeredMobParts": 51,
+  "selectedOnly": true,
+  "partialFailureRetry": true,
+  "staleCancellation": true,
+  "fallbackCacheInvalidation": true,
+  "existingHeroGate": true
+}
