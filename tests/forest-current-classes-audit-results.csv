@@ -1,0 +1,25 @@
+build,policy,hero_id,hero,seed,qa_unlock,budget,archetype,goal,goal_result,seconds,win,kills,level,bosses_defeated,bosses_spawned,min_hp_ratio,end_hp,max_hp,recalls,root_cuts,fatal_kind,fatal_source,fatal_attack
+139,fresh selected recipe,0,Варвар,12345678,False,0,default,blades,Цель достигнута: Клинки жнеца,1883.04,True,9237,42,10,10,0.577,195,195,0,2:interact@1820; 1:interact@1820,,,
+139,fresh selected recipe,0,Варвар,12450407,False,0,default,blades,Цель достигнута: Клинки жнеца,1865.76,True,9218,41,10,10,0.818,195,195,0,1:interact@1826; 2:interact@1828,,,
+139,fresh selected recipe,1,Некромант,12345678,False,0,default,bolt,Цель достигнута: Грозовой разряд,710.2,False,1835,24,2,3,0.037,-6.43,135,0,,contact,Падший рыцарь,Контакт
+139,fresh selected recipe,1,Некромант,12450407,False,0,default,bolt,Цель достигнута: Грозовой разряд,755.32,False,2510,27,3,4,0.01,-2.93,110,0,,contact,Скелет,Контакт
+139,fresh selected recipe,2,Охотница,12345678,False,0,default,multi,Цель достигнута: Тайная очередь,1894.64,True,8131,40,10,10,0.611,125,125,0,2:range@1850; 1:range@1851,,,
+139,fresh selected recipe,2,Охотница,12450407,False,0,default,multi,Цель достигнута: Тайная очередь,1831.96,True,9160,42,10,10,0.714,118.24,125,0,1:range@1811; 2:range@1812,,,
+139,fresh alternate recipe,1,Некромант,12345678,False,0,default,blades,Цель достигнута: Клинки жнеца,1656.88,False,8188,40,8,9,0.167,-2.67,110,0,,boss-special,ПЕПЕЛЬНЫЙ ПАЛАЧ,Волна пепла
+139,fresh alternate recipe,1,Некромант,12450407,False,0,default,blades,Цель достигнута: Клинки жнеца,1688.16,False,8352,41,8,9,0.184,-1.04,130,0,,contact,ПЕПЕЛЬНЫЙ ПАЛАЧ,Контакт
+139,660 class ranks,1,Некромант,12345678,False,660,default,blades,Цель достигнута: Клинки жнеца,1872.92,True,9215,40,10,10,0.834,134,134,0,2:range@1835; 1:range@1836,,,
+139,660 class ranks,1,Некромант,12450407,False,660,default,blades,Цель достигнута: Клинки жнеца,1848.24,True,9079,42,10,10,0.744,133.32,134,0,2:interact@1811; 1:interact@1812,,,
+139,fresh archetype,1,Некромант,12345678,False,0,gravebind,blades,Цель достигнута: Клинки жнеца,1846.48,True,9177,42,10,10,0.69,135,135,0,2:interact@1819; 1:interact@1819,,,
+139,fresh archetype,1,Некромант,12450407,False,0,gravebind,blades,Цель достигнута: Клинки жнеца,1635.72,False,8043,39,8,9,0.039,-6.14,135,0,,contact,Кровавый демон,Контакт
+139,fresh paired recall candidate published 139,7,Малькар,12345678,False,0,default,multi,Цель достигнута: Тайное сплетение,968.08,False,3862,32,4,5,0.081,-2.27,130,27,,contact,Падший рыцарь,Контакт
+139,fresh paired recall candidate published 139,7,Малькар,12450407,False,0,default,multi,Цель достигнута: Тайное сплетение,815.08,False,2319,26,3,4,0.098,-5.3,105,24,,contact,ПАДШИЙ МАРШАЛ,Контакт
+139,fresh selected recipe,3,Морбиус,12345678,True,0,default,graveChain,Цель достигнута: Цепи заточения,2149.88,False,3569,30,4,10,0.121,-2.51,132,0,,contact,Падший рыцарь,Контакт
+139,fresh selected recipe,4,Берсерк,12345678,True,0,default,hammer,Цель достигнута: Молот титанов,1861.36,True,9202,41,10,10,0.097,130.02,145,0,2:interact@1820; 1:interact@1822,,,
+139,fresh selected recipe,5,Проклятый рыцарь,12345678,True,0,default,boneShield,Цель достигнута: Цитадель костей,1880.92,True,9233,41,10,10,0.317,150.86,210,0,2:interact@1838; 1:interact@1840,,,
+139,fresh selected recipe,6,Ведьма,12345678,True,0,default,fire,Цель достигнута: Адское пламя,1857.2,True,9196,42,10,10,0.079,30.39,105,0,1:interact@1821; 2:interact@1823,,,
+139,fresh selected recipe,8,Арахнид,12345678,False,0,default,poison,Цель достигнута: Чумной котёл,1657.24,False,8108,38,8,9,0.145,-0.7,160,0,,contact,ПЕПЕЛЬНЫЙ ПАЛАЧ,Контакт
+139,fresh selected recipe,9,Глашатай,12345678,False,0,default,tollBell,Цель достигнута: Набат,572.04,False,1396,24,2,3,0.027,-19.21,145,0,,boss-special,ПЕПЕЛЬНЫЙ ПАЛАЧ,Двойной пожар
+139,fresh alternate archetype,3,Морбиус,12345678,True,0,nightflock,blades,Цель достигнута: Клинки жнеца,1936.12,True,9258,41,10,10,0.348,136.71,157,0,1:interact@1866; 2:interact@1868,,,
+139,fresh alternate archetype,7,Малькар,12345678,False,0,veilward,blades,Цель достигнута: Клинки жнеца,1871.28,True,9212,41,10,10,0.219,70.07,130,92,1:interact@1823; 2:interact@1824,,,
+139,fresh alternate archetype,8,Арахнид,12345678,False,0,spiderhunter,blades,Цель достигнута: Клинки жнеца,2082.32,False,9514,42,9,10,0.071,-1.15,165,0,1:interact@1840; 2:interact@1842,boss-special,ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА,ТЕРНОВАЯ ОСАДА · ПРОСВЕТ
+139,fresh alternate archetype,9,Глашатай,12345678,False,0,echoquake,blades,Цель достигнута: Клинки жнеца,1879.8,True,9234,42,10,10,0.426,126.48,145,0,1:interact@1837; 2:interact@1839,,,

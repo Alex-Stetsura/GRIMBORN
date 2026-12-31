@@ -4,6 +4,7 @@ const root=path.resolve(__dirname,"..");
 const harness=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
 const load=new Function("require","__dirname",harness+";return load;")(require,__dirname);
 const app=load(root),r=app.run;
+const native=require("./guardian-native-harness.cjs"),artApp=native.load(root,[390,844]);
 assert.equal(r('Object.values(save.relics).filter(Boolean).length'),0);
 assert.equal(r('save.equippedRelic'),null);
 assert(r('GuardianRules.profile(0,0,4).hp>GuardianRules.profile(0,0,1).hp'));
@@ -15,7 +16,9 @@ for(let m=0;m<3;m++){
  assert(r('!guardianRun.defeated&&nextBoss===1800'));
  titles.add(r('boss.bossTitle'));
  r('boss.x=p.x+50;boss.y=p.y;');
- art.add(app.capture(()=>r('drawFinalGuardian(boss,80,130)')));
+ artApp.run(`main();map=${m};level=0;save.campaign.unlocked.fill(true);start({cinematic:false});time=1800;spawnFinalGuardian();boss.x=p.x+50;boss.y=p.y;var beforeVisual=JSON.stringify(boss)`);
+ art.add(native.capture(artApp,'drawFinalGuardian(boss,W/2,H/2)').hash);
+ assert(artApp.run('JSON.stringify(boss)===beforeVisual'),'native art does not mutate boss');
  for(let phase=1;phase<=3;phase++){
   r(`boss.phase=${phase};beginGuardianWarning(boss);`);
   assert(r('boss.warn>=1.2&&boss.specialZones.length<=30&&boss.specialDuration>0'));
