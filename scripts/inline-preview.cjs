@@ -18,6 +18,9 @@ function inlineDocument(root){
   return 'url("data:'+type+';base64,'+fs.readFileSync(filename).toString('base64')+'")';
  });
  let html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ // A portable file is not the installed network app. It has no manifest or
+ // external icon dependency; the canonical HTTPS page owns installation.
+ html=html.replace(/<link rel="(?:manifest|apple-touch-icon)"[^>]*>\s*/g,'');
  // First transform inline style URLs relative to index, then external sheets
  // relative to their original directory. Keep CSS cascade order unchanged.
  html=html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,(_,open,source,close)=>open+css(source,root)+close);
