@@ -5,14 +5,22 @@ const Expedition=(()=>{
  const base=[25,34,44],huntBonus=[15,20,25],extra=[45,56,68];
  let r=null,serial=0;
  const active=()=>!!r&&!r.settled;
- const supported=id=>id===0||id===1&&CampaignProgress.isUnlocked(1);
+ const supported=id=>id===0||[1,2].includes(id)&&CampaignProgress.isUnlocked(id);
  const cave=()=>r?.map===1;
+ const village=()=>r?.map===2;
  const caveName="Последний спуск",caveColor="#9cc5d4";
  const caveBase=[38,48,60],caveExtra=[37,48,60],caveRepeat=[12,15,18],caveRepeatExtra=[8,10,12],LEASH=142,ESCORT_SPEED=76;
- const name=id=>id===1?caveName:title;
+ const villageName="Пепел жатвы",villageColor="#d7a47d";
+ const villageBase=[48,60,74],villageExtra=[42,56,70],villageRepeat=[14,18,22],villageRepeatExtra=[9,12,16];
+ const name=id=>id===2?villageName:id===1?caveName:title;
  const bit=()=>1<<level;
  const mask=(q,k)=>Math.max(0,Number(q?.[k])||0)&7;
- const caveReward=(risk=false)=>{const q=save.expeditionCave,repeat=!!(mask(q,"clearMask")&bit()),repeatedRisk=!!(mask(q,"riskMask")&bit());return Math.floor(Economy.amount((repeat?caveRepeat:caveBase)[level]+(risk?(repeatedRisk?caveRepeatExtra:caveExtra)[level]:0),1,save.midas,false));};
+ function regionalReward(key,area,first,bonus,repeat,repeatBonus,risk){
+  const q=save[key],cleared=!!(mask(q,"clearMask")&bit()),riskCleared=!!(mask(q,"riskMask")&bit());
+  return Math.floor(Economy.amount((cleared?repeat:first)[level]+(risk?(riskCleared?repeatBonus:bonus)[level]:0),area,save.midas,false));
+ }
+ const caveReward=(risk=false)=>regionalReward("expeditionCave",1,caveBase,caveExtra,caveRepeat,caveRepeatExtra,risk);
+ const villageReward=(risk=false)=>regionalReward("expeditionVillage",2,villageBase,villageExtra,villageRepeat,villageRepeatExtra,risk);
  const runLimit=()=>limit;
  function cavePos(x,y,n=40){return LocationGeometry.clearing(1,x,y,n);}
 
@@ -25,10 +33,25 @@ const Expedition=(()=>{
    const camp=cavePos(-43,13,35),mine=cavePos(3200,-1200,95),archive=cavePos(4100,700,95);
    r={id:++serial,map:1,phase:"seek",camp,mine,mineActor:LocationGeometry.free(1,mine.x-24,mine.y+8,12),archive,risk:false,settled:false,logRecovered:false,guardDefeated:false,escort:null,targets:[],boss:null,hold:0,wave:false,path:null,ambushes:0,nextAmbush:650};
   }
+  if(enabled&&map===2&&supported(map)){
+   const camp=LocationGeometry.clearing(2,-43,13,35);
+   const sites=[
+    [2180,-840,96,6,"Пустой двор"],
+    [4140,900,92,7,"Сожжённый амбар"],
+    [-2280,1600,88,4,"Пепельная чаша"],
+    [-1800,1550,78,4,"Круг последнего долга"]
+   ].map(([x,y,radius,need,label])=>({...LocationGeometry.clearing(2,x,y,radius+12),radius,need,label,count:0,done:false,wave:false,turnStart:0}));
+   r={id:++serial,map:2,phase:"seek",camp,sites,index:0,risk:false,settled:false,targets:[],boss:null,hold:0,wave:false,path:null,riteDone:0};
+  }
   $("sideQuestInteract").classList.add("hidden");
  }
  function open(){
   if(state!=="menu"||!supported(map))return false;
+  if(map===2){
+   const q=save.expeditionVillage;
+   panel(`<div class="curse-card" style="--soul-color:${villageColor}"><div class="eyebrow">КРОВАВАЯ ДЕРЕВНЯ · ЭКСПЕДИЦИЯ</div><h2>${villageName}</h2><p>На пепелище осталось два очага скверны. Зажги каждый и заманивай восставших в отмеченный круг: засчитываются только убитые внутри него. Не стой на месте, отводи толпу и возвращайся к обряду. После двух очагов можно уйти или отыскать парные чаши погребения.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${villageReward(false)} ◈ · с парными чашами ${villageReward(true)} ◈</span></div><p>До 12 минут. Первый успех на каждой сложности даёт полную награду, повторный — меньшую. За гибель и уход без обряда награды нет. Печать Хранителя не открывается.</p>${q?.clears?`<p>Обрядов: ${q.clears} · полный обряд: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Запись из деревенской книги:</b> «Последний колокол замолк. Чаши не спасли живых, но ни одно из имён больше не стереть».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
+   state="expedition-menu";return true;
+  }
   if(map===1){
    const q=save.expeditionCave;
    panel(`<div class="curse-card" style="--soul-color:${caveColor}"><div class="eyebrow">ПЕЩЕРА · ЭКСПЕДИЦИЯ</div><h2>${caveName}</h2><p>Мастер подземных проходов остался в забое. Отыщи его у шахтного фонаря и выведи к входу. Он ранен: не уходи далеко, расчищай дорогу. Можно спасти его сразу или пройти к охраняемому архиву и вернуть журнал рухнувшей шахты.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${caveReward(false)} ◈ · с журналом ${caveReward(true)} ◈</span></div><p>До 12 минут. Первый успех на каждой сложности даёт полную награду, повторный — меньшую. Если мастер отстал, вернись за ним. Гибель или уход без него лишают награды. Печать Хранителя и главы не открываются.</p>${q?.clears?`<p>Спасений: ${q.clears} · журналов: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Запись из последнего журнала:</b> «Седьмой день. Молот больше не нужен: каменные стражи сами выколачивают себе дорогу. Закрыли забой, пока остальные ещё наверху».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
@@ -43,6 +66,7 @@ const Expedition=(()=>{
  }
  function target(){
   if(!active())return null;
+  if(village())return r.phase==="return"||r.phase==="extract"?r.camp:r.sites[r.index];
   if(cave()){
    if(r.phase==="seek")return r.mine;
    if(r.phase==="archiveGuard"&&r.boss&&!r.boss.dead)return r.boss;
@@ -53,6 +77,10 @@ const Expedition=(()=>{
   return null;
  }
  function near(){
+  if(village()){
+   if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["seek","choice","return"].includes(r.phase))return false;
+   const dest=target();return !!dest&&dist(p,dest)<=42&&!LocationGeometry.firstBlock(2,p.x,p.y,dest.x-p.x,dest.y-p.y,0);
+  }
   if(cave()){
    if(!active()||state!=="play"||p.hp<=0||time>=runLimit())return false;
    if(r.phase==="seek")return dist(p,r.mine)<=42&&!LocationGeometry.firstBlock(1,p.x,p.y,r.mine.x-p.x,r.mine.y-p.y,0);
@@ -78,6 +106,7 @@ const Expedition=(()=>{
   if(!near())return false;
   $("sideQuestInteract").classList.add("hidden");
   if(cave())return caveOffer();
+  if(village())return villageOffer();
   if(r.phase==="hunt"||r.phase==="final"){
    const role=r.phase==="final"?"final":"hunt";
    r.boss=spawnAt(target(),true,role);if(!r.boss)return false;
@@ -94,6 +123,13 @@ const Expedition=(()=>{
  }
  function choose(path){
   if(!active()||state!=="expedition-choice")return false;
+  if(village()){
+   if(r.phase!=="choice"||!["safe","risk"].includes(path))return false;
+   r.path=path;r.risk=path==="risk";
+   if(r.risk){r.index=2;r.phase="seek";toast("ПАРНЫЕ ЧАШИ · ПОСЛЕДНИЙ ОБРЯД");}
+   else{r.phase="return";toast("ДВА ОЧАГА ОЧИЩЕНЫ · ВЕРНИСЬ К КОСТРУ");}
+   state="play";resume();return true;
+  }
   if(cave()){
    if(r.phase!=="seek"||!["safe","risk"].includes(path))return false;
    r.path=path;r.risk=path==="risk";r.phase=r.risk?"archive":"return";
@@ -115,6 +151,7 @@ const Expedition=(()=>{
  function update(dt){
   if(!active()||state!=="play")return;
   if(cave()){caveUpdate(dt);return;}
+  if(village()){villageUpdate(dt);return;}
   if(time>=limit){r.expired=true;finish(false);return;}
   if(r.phase==="defend"){
    const contested=enemies.some(e=>!e.dead&&dist(e,r.fire)<52);
@@ -129,9 +166,14 @@ const Expedition=(()=>{
   const btn=$("sideQuestInteract");btn.classList.toggle("hidden",!near());
   if(near())btn.textContent=r.phase==="seek"?"ОСМОТРЕТЬ КОСТЁР · E":r.phase==="hunt"?"ВЫЗВАТЬ ДОЗОРНОГО · E":r.phase==="final"?"ВЫЗВАТЬ КАПИТАНА · E":"ВЕРНУТЬСЯ · E";
  }
- function markers(){const t=target();if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
+ function markers(){const t=target();if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
  function status(){
   if(!active())return "";
+  if(village()){
+   const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
+   const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Реши судьбу парных чаш":r.phase==="cleanse"?(r.index>=2?`Чаша · ${t.count}/${t.need} · до перехода ${Math.min(t.need-t.count,2-(t.count-t.turnStart))}`:`Очисти круг · ${t.count}/${t.need}`):`Найди: ${t.label}`;
+   return "✦ "+label+distance+" · "+clock(Math.max(0,runLimit()-time));
+  }
   if(cave()){
    const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"",e=r.escort;
    const label=r.phase==="archiveGuard"?"Одолей стража архива":r.phase==="seek"?"Найди мастера":e?.waiting==="distance"?"Вернись за мастером":e?.waiting==="cover"?"Охраняй мастера — он укрылся":r.phase==="archive"?"Веди мастера к архиву":"Выведи мастера к входу";
@@ -144,6 +186,7 @@ const Expedition=(()=>{
  function draw(){
   if(!active()||!["play","pause","expedition-choice","upgrade"].includes(state))return;
   if(cave()){caveDraw();return;}
+  if(village()){villageDraw();return;}
   // The actual camp and ritual sites are made of the existing native forest
   // gravestones/logs/fire; the objective arrow works even without map purchase.
   const t=target();if(!t)return;
@@ -157,6 +200,7 @@ const Expedition=(()=>{
  }
  function settle(win){
   if(cave())return caveSettle(win);
+  if(village())return villageSettle(win);
   if(!active()||state==="over"||win&&(r.phase!=="extract"||p.hp<=0||dist(p,r.camp)>42||time>=limit)||!Economy.beginSettlement())return false;
   r.settled=true;
   const earned=win?reward(r.risk):0;
@@ -236,15 +280,92 @@ const Expedition=(()=>{
   else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
   c.restore();
  }
- function caveSettle(win){
-  if(!active()||state==="over"||win&&(r.phase!=="extract"||p.hp<=0||dist(p,r.camp)>42||!r.escort||dist(r.escort,r.camp)>64||r.risk&&(!r.logRecovered||!r.guardDefeated)||time>=runLimit())||!Economy.beginSettlement())return false;
-  r.settled=true;const earned=win?caveReward(r.risk):0;
-  if(win){save.gold+=earned;const q=save.expeditionCave&&typeof save.expeditionCave==="object"?save.expeditionCave:{};save.expeditionCave={clears:Math.max(0,Math.floor(+q.clears||0))+1,risks:Math.max(0,Math.floor(+q.risks||0))+(r.risk?1:0),best:Math.max(0,+q.best||0,level+1),clearMask:mask(q,"clearMask")|bit(),riskMask:mask(q,"riskMask")|(r.risk?bit():0)};}
+ // Both regional expeditions use the same settlement and per-difficulty
+ // accounting. Forest's historical reward ledger remains untouched.
+ function regionalSettle(win,{key,rewards,valid,title,color,success,expired,detail,loss}){
+  if(!active()||state==="over"||win&&(r.phase!=="extract"||p.hp<=0||dist(p,r.camp)>42||time>=runLimit()||!valid())||!Economy.beginSettlement())return false;
+  r.settled=true;const earned=win?rewards(r.risk):0;
+  if(win){save.gold+=earned;const q=save[key]&&typeof save[key]==="object"?save[key]:{};save[key]={clears:Math.max(0,Math.floor(+q.clears||0))+1,risks:Math.max(0,Math.floor(+q.risks||0))+(r.risk?1:0),best:Math.max(0,+q.best||0,level+1),clearMask:mask(q,"clearMask")|bit(),riskMask:mask(q,"riskMask")|(r.risk?bit():0)};}
   store();window.DeathReview?.finish(win?"win":p.hp<=0?"dead":"exit");RunAnalytics.finish({ownerId:"solo",hero,map,difficulty:level,level:p.lv,kills,gold:earned,duration:time,hp:p.hp,maxHp:p.max,outcome:win?"win":p.hp<=0?"dead":"exit",player:p});
   $("sideQuestInteract").classList.add("hidden");state="over";soundtrack.pause();release();GuardianArena.reset();DragonCompanion.reset();
-  panel(`<div class="curse-card" style="--soul-color:${caveColor}"><div class="eyebrow">ЭКСПЕДИЦИЯ · ${caveName}</div><h2>${win?"МАСТЕР СПАСЁН":r.expired?"ШАХТА ЗАКРЫЛАСЬ":p.hp<=0?"ТЫ ПАЛ":"ЭКСПЕДИЦИЯ ПРЕРВАНА"}</h2><p>${win?(r.risk?"Мастер и журнал доставлены.":"Мастер вышел живым."):"Мастер остался под землёй."}<br>${clock(time)} · ${kills} врагов · уровень ${p.lv}</p><p class="gold">+${earned} ◈</p><button class="full start" onclick="Expedition.begin()">ЕЩЁ РАЗ</button><button class="full" onclick="main()">В МЕНЮ</button></div>`);return true;
+  panel(`<div class="curse-card" style="--soul-color:${color}"><div class="eyebrow">ЭКСПЕДИЦИЯ · ${title}</div><h2>${win?success:r.expired?expired:p.hp<=0?"ТЫ ПАЛ":"ЭКСПЕДИЦИЯ ПРЕРВАНА"}</h2><p>${win?detail():loss}<br>${clock(time)} · ${kills} врагов · уровень ${p.lv}</p><p class="gold">+${earned} ◈</p><button class="full start" onclick="Expedition.begin()">ЕЩЁ РАЗ</button><button class="full" onclick="main()">В МЕНЮ</button></div>`);return true;
+ }
+ function caveSettle(win){
+  return regionalSettle(win,{key:"expeditionCave",rewards:caveReward,valid:()=>!!r.escort&&dist(r.escort,r.camp)<=64&&(!r.risk||r.logRecovered&&r.guardDefeated),title:caveName,color:caveColor,success:"МАСТЕР СПАСЁН",expired:"ШАХТА ЗАКРЫЛАСЬ",detail:()=>r.risk?"Мастер и журнал доставлены.":"Мастер вышел живым.",loss:"Мастер остался под землёй."});
+ }
+ function villageSettle(win){
+  return regionalSettle(win,{key:"expeditionVillage",rewards:villageReward,valid:()=>r.riteDone===(r.risk?4:2)&&r.path!==null,title:villageName,color:villageColor,success:"СКВЕРНА СОЖЖЕНА",expired:"ПЕПЕЛ ОСТЫЛ",detail:()=>r.risk?"Четыре очага очищены. Имена погибших сохранены.":"Два очага очищены.",loss:"Обряд остался незавершённым."});
+ }
+ function villageReinforce(site){
+  if(site.wave)return;site.wave=true;
+  const n=r.index<2?6:8;
+  // Only one wave per physical site. Normal map spawns continue independently.
+  for(let i=0;i<n&&enemies.length<125;i++){
+   const a=i*2.399+r.index*.7,rr=site.radius+60;
+   const spot=LocationGeometry.free(2,site.x+Math.cos(a)*rr,site.y+Math.sin(a)*rr,13);
+   if(dist(p,spot)<105||dist(spot,site)<=site.radius)continue;
+   const before=enemies.length;if(r.index>=2&&i===0&&VillageSpecials.forced(60))spawn(false,60);else spawn(false);if(enemies.length===before)continue;
+   const enemy=enemies.at(-1);enemy.x=spot.x;enemy.y=spot.y;enemy.expeditionId=r.id;enemy.expeditionRole="rite";r.targets.push(enemy);
+  }
+ }
+ function villageOffer(){
+  if(r.phase==="seek"){
+   r.phase="cleanse";const site=r.sites[r.index];site.turnStart=site.count;villageReinforce(site);
+   toast("КРУГ ЗАЖЖЁН · ЗАСЧИТЫВАЮТСЯ УБИТЫЕ ВНУТРИ");return true;
+  }
+  if(r.phase==="choice"){
+   state="expedition-choice";release();soundtrack.pause();
+   panel(`<div class="curse-card" style="--soul-color:${villageColor}"><div class="eyebrow">ДВА ОЧАГА ОЧИЩЕНЫ</div><h2>Последние чаши</h2><p>Обряд можно завершить. Но на окраине ещё две связанные чаши. После каждых двух уничтоженных внутри круга врагов огонь переходит к другой чаше. Придётся несколько раз перебежать между ними, а время продолжит идти.</p><button class="full start" onclick="Expedition.choose('safe')">Возвращение · ${villageReward(false)} ◈</button><button class="full" onclick="Expedition.choose('risk')">Парные чаши · ${villageReward(true)} ◈</button></div>`);return true;
+  }
+  if(r.phase==="return"){r.phase="extract";return !!villageSettle(true);}
+  return false;
+ }
+ function villageUpdate(){
+  if(time>=runLimit()){r.expired=true;villageSettle(false);return;}
+  const btn=$("sideQuestInteract"),ready=near();btn.classList.toggle("hidden",!ready);
+  if(ready)btn.textContent=r.phase==="seek"?"ЗАЖЕЧЬ КРУГ · E":r.phase==="choice"?"ВЫБРАТЬ ПУТЬ · E":"ЗАВЕРШИТЬ ОБРЯД · E";
+ }
+ function villageDeath(e){
+  if(!village()||!active()||state!=="play"||p.hp<=0||r.phase!=="cleanse"||e.big||e.killOwnerId!=="solo"||e.riteCredited)return;
+  const site=r.sites[r.index];
+  if(site.done||dist(e,site)>site.radius||dist(p,site)>site.radius+100||LocationGeometry.firstBlock(2,site.x,site.y,e.x-site.x,e.y-site.y,0))return;
+  e.riteCredited=true;site.count++;
+  GameEvents.emit("expedition:rite-kill",{id:r.id,index:r.index,count:site.count,x:e.x,y:e.y});
+  if(site.count>=site.need){site.done=true;r.riteDone++;}
+  if(r.index<2){
+   if(!site.done)return;
+   if(r.index===1){r.phase="choice";toast("ДВА КРУГА ЧИСТЫ · МОЖНО РИСКНУТЬ");}
+   else{r.index++;r.phase="seek";toast("ОЧАГ ОЧИЩЕН · НАЙДИ СЛЕДУЮЩИЙ");}
+   return;
+  }
+  if(r.riteDone===4){r.phase="return";toast("ОБЕ ЧАШИ ЧИСТЫ · ВЕРНИСЬ К КОСТРУ");return;}
+  // Paired cups alternate their active ward after exactly two accepted kills.
+  // Already-earned counts persist, and returning does not spawn another wave.
+  const other=5-r.index;if(!r.sites[other].done&&(site.done||site.count-site.turnStart>=2)){
+   r.index=other;r.phase="seek";toast("ОГОНЬ ПЕРЕШЁЛ · ЗАЖГИ ДРУГУЮ ЧАШУ");
+  }
+ }
+ function villageDraw(){
+  const show=(site,lit,done=false)=>{
+   const x=X(site.x),y=Y(site.y);if(x<-140||x>W+140||y<-140||y>H+140)return;
+   // The existing native dark grave and firepit assets, not gold-alter loot.
+   EncounterPropArt.draw("grave",x+22,y-15,37,43);
+   if(lit)encounterFlame(x,y+3,"#d69d63",1);
+   else EncounterPropArt.draw("firepit",x,y+8,35,24);
+   if(done){c.save();c.fillStyle="#dcb98a";c.font="bold 13px sans-serif";c.textAlign="center";c.fillText("✓",x,y-34);c.restore();}
+  };
+  show(r.camp,true);
+  for(const [i,s] of r.sites.entries())if(i<2||r.risk)show(s,r.phase==="cleanse"&&r.index===i,s.done);
+  if(r.phase==="cleanse"){
+   const s=r.sites[r.index],x=X(s.x),y=Y(s.y),rx=Math.abs(X(s.x+s.radius)-x),ry=Math.abs(Y(s.y+s.radius)-y);
+   c.save();c.strokeStyle=villageColor;c.lineWidth=2;c.globalAlpha=.72;c.setLineDash([9,7]);c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.stroke();c.setLineDash([]);c.globalAlpha=.92;c.beginPath();c.ellipse(x,y,rx,ry,0,-Math.PI/2,-Math.PI/2+Math.PI*2*s.count/s.need);c.stroke();c.restore();
+  }
+  const t=target();if(!t)return;let x=X(t.x),y=Y(t.y);c.save();c.fillStyle=villageColor;
+  if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("✦",x,y-52);}
+  else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
+  c.restore();
  }
  GameEvents.on("player:hurt",ev=>{if(cave()&&active()&&r.escort&&ev.appliedDamage>0&&dist(p,r.escort)<=LEASH){r.escort.coverUntil=Math.max(r.escort.coverUntil,time+1.15);}});
- GameEvents.on("enemy:death",e=>{if(active()&&e.expeditionId===r.id&&e.killOwnerId==="solo")e.expeditionKilled=true;});
+ GameEvents.on("enemy:death",e=>{if(active()&&e.expeditionId===r.id&&e.killOwnerId==="solo")e.expeditionKilled=true;villageDeath(e);});
  return Object.freeze({active,supported,name,prepare,open,begin,offer,choose,update,markers,status,draw,settle,snapshot:()=>r});
 })();

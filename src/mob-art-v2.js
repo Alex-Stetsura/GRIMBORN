@@ -641,6 +641,7 @@ const MobArtV2=(()=>{
   if(!defs[type])return null;
   dir=((dir%4)+4)%4;frame=((frame%6)+6)%6;action=clamp(action|0,0,2);
   const key=[type,dir,frame,action].join(':');if(cache.has(key)){const hit=cache.get(key);cache.delete(key);cache.set(key,hit);return hit;}
+  if(type===32&&window.IncenseBearerArt){const native=window.IncenseBearerArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   if(type===60&&typeof VillageCenserArt!=='undefined'){const native=VillageCenserArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   if(type===21&&typeof SwampDrownedArt!=='undefined'){const native=SwampDrownedArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}
   if(type===22&&typeof SwampTrapperArt!=='undefined'){const native=SwampTrapperArt.sprite(dir,frame,action);cache.set(key,native);while(cache.size>MAX)cache.delete(cache.keys().next().value);return native;}

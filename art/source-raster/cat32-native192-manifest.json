@@ -1,0 +1,422 @@
+{
+  "sourceSHA256": "ef858ea31653278f585e67e90298f32a12788ce725815ee66071a06418f66cf1",
+  "oppositeSHA256": "ed5fab86a7a9e238e170dbb687a02a3eb1c343165f0cac6ed62c82890dadeab9",
+  "poses": [
+    {
+      "slot": 0,
+      "bbox": [
+        47,
+        25,
+        144,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "be7d0c8d0aaa3c821d80efce6eb31e4647d47af0cc61b7ed8217deb141643872",
+      "rawSpanSHA256": "df3731c8b4acac7f78baf59c733ed734981574f02239d1e4cf0998e4e5300217"
+    },
+    {
+      "slot": 1,
+      "bbox": [
+        48,
+        25,
+        144,
+        178
+      ],
+      "scale": 0.2811918063314711,
+      "source": "cat32-native192-opposite-original.png",
+      "sha256": "6d8c1544558192b6880ba9012bda4b0a7cefa076a07d1a20197b9f9459641fe2",
+      "rawSpanSHA256": "b56606a5a0d1bca31ce835988b77474a8977b1a818c0cb220fb33e1a5567e7ba"
+    },
+    {
+      "slot": 2,
+      "bbox": [
+        51,
+        25,
+        140,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "4666d2da5c7ce4f898e0ceeab3200d5ad56ccfad719449ef170967edfbed33c9",
+      "rawSpanSHA256": "36d6f6996811efc904ba24b779ecc7f312242f9d7ad90437ac77e3ab1511343f"
+    },
+    {
+      "slot": 3,
+      "bbox": [
+        52,
+        25,
+        139,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "9324182a7419cf24fac524e83018a6e3391e178f3f5921f64cad26aba11b2e14",
+      "rawSpanSHA256": "06a5e4a36ccbbe244ae4b21175ec5ebe16a517d172d5ddc619fa61cd7681e699"
+    },
+    {
+      "slot": 4,
+      "bbox": [
+        38,
+        24,
+        153,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "f3ffa0b35eec89fc586e031e56d7bb0b3d6c243c8d33754c6e69d6887f434c6a",
+      "rawSpanSHA256": "6cb02e900b151a4619ac980c1883d8f2202a0c5b1ac24616b6aec82ff1b37f83"
+    },
+    {
+      "slot": 5,
+      "bbox": [
+        43,
+        23,
+        148,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "eb0040029368d37ca7c8e8a46885109180efc8bcb0306fd7e4efa1154d82c7a2",
+      "rawSpanSHA256": "841786bfc9379b7b686aaea953333d6841e77bab8ce2da6d514bf855a7f127b8"
+    },
+    {
+      "slot": 6,
+      "bbox": [
+        51,
+        25,
+        140,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "cbb4c0e9a84b2210534e04d7b9ddd21a759b8e6e5513329ceca77ff5c46b49dc",
+      "rawSpanSHA256": "c832fba511b73a6c49698f1c2263e8a9789e034d42fffc00f21a8c126d920c5c"
+    },
+    {
+      "slot": 7,
+      "bbox": [
+        50,
+        25,
+        141,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "9a9cf54aa73713a8da8cc7564829115e93e88a9f82f19fdb52ce6ef92faf70f8",
+      "rawSpanSHA256": "cafc98c2b86714dc953b6c259c39959b6ac7c9b024814b13fc7925b958d01d91"
+    },
+    {
+      "slot": 8,
+      "bbox": [
+        46,
+        28,
+        145,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "eb494a5ad27f275e45a45303f961932cfb9f84993be0437b9631524b8f9a1a28",
+      "rawSpanSHA256": "9bf3584ab97563cec947adbd39cd5b27cd08b2c9d044e82f57c4acda5644dbf5"
+    },
+    {
+      "slot": 9,
+      "bbox": [
+        46,
+        27,
+        146,
+        178
+      ],
+      "scale": 0.2811918063314711,
+      "source": "cat32-native192-opposite-original.png",
+      "sha256": "eb3694ac7c4c9d4cbb9113db34298ae24d50646f97a406ba30a4f088edff2c87",
+      "rawSpanSHA256": "c72d748f9269abcfc47cf08976d418b6d816e339e029001021ef2d230899d324"
+    },
+    {
+      "slot": 10,
+      "bbox": [
+        45,
+        29,
+        146,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "db1db155652ee4194c4c260ba04f910985993218518b79049feddddf9d815e91",
+      "rawSpanSHA256": "5fe9a2a81ac278a8347bbeac27d3ed88a1d6bb9a69ccc78c2122785a017359ae"
+    },
+    {
+      "slot": 11,
+      "bbox": [
+        52,
+        28,
+        140,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "50b1d7726bff660e2a54ed5c75246d089871d6d073d13e196616ce22e5af0588",
+      "rawSpanSHA256": "daa1195973d34df0cc6715f7e9dbef58f6dd938d6de6c8e7c122c1cb6dd697c2"
+    },
+    {
+      "slot": 12,
+      "bbox": [
+        45,
+        28,
+        147,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "f48cc1cc4e21ff05659e9ce6d6196cabb17902a44d04bbff03e22cd1500e64db",
+      "rawSpanSHA256": "b514534bd8b33b41d3cd36558d85a4e6874e8e6e1d9aa2a33159423dcb007d80"
+    },
+    {
+      "slot": 13,
+      "bbox": [
+        38,
+        27,
+        153,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "04902c4da34e4e4082877ebc1d157c560f44e9183bf4ba45f7fd0aa6378b025e",
+      "rawSpanSHA256": "368eb053a3d1f8f9f2493841074cc5e4c7b3bb0a6c84c39011f8c90f9ccfdba7"
+    },
+    {
+      "slot": 14,
+      "bbox": [
+        36,
+        29,
+        155,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "a88df37225b7541a380e9e7ac812aad1efcb2822b2618409068dcf7e976b1b3c",
+      "rawSpanSHA256": "e3bf5317bfb117eefa719a2d213172c5304f18ef55b038c7b294cb5e94c7f4df"
+    },
+    {
+      "slot": 15,
+      "bbox": [
+        47,
+        28,
+        144,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "179c4a594eac0fa03d0051218c55e3dd911645220102c480c1e582711bb84c85",
+      "rawSpanSHA256": "bf73c76d0349947b7af8d22c742cc78dd9e66bc9574cf3fd3e62a727dee61df7"
+    },
+    {
+      "slot": 16,
+      "bbox": [
+        45,
+        27,
+        146,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "649ad5e674413ba13c12885950f43218c457460d9f8c59174da51eb83255b960",
+      "rawSpanSHA256": "4eee6ec2bbb6288e5c1f59a073a99744ca971f43f34002ead7cee620f90bccce"
+    },
+    {
+      "slot": 17,
+      "bbox": [
+        47,
+        27,
+        144,
+        178
+      ],
+      "scale": 0.2811918063314711,
+      "source": "cat32-native192-opposite-original.png",
+      "sha256": "6a4b97a48ab72d209eb978e2c139eea47c330097adbb428e56712f932834e2b4",
+      "rawSpanSHA256": "0a8ab29d71eecf8d4a1a762c8bf0ef6bf52d6bf79b656b5b8c9a1b5085adcecc"
+    },
+    {
+      "slot": 18,
+      "bbox": [
+        45,
+        24,
+        146,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "28e3469fe6a700f9e49554dfa08e382d6dc27fa936c04f1e50d43514436aa8aa",
+      "rawSpanSHA256": "3748128488ce363e7dd4458d6f0a95663ee60e9c93f61b6ba2b9c304c68cf5a4"
+    },
+    {
+      "slot": 19,
+      "bbox": [
+        51,
+        27,
+        141,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "f577c90f699caa6d754c67c56b15de2538e091e854d01b9d3e0f58a4361ba0bf",
+      "rawSpanSHA256": "aca70a2c120a7c79dd08a70f6cd19cafceb8aeeb9fe23679628cbbcf59d4d39e"
+    },
+    {
+      "slot": 20,
+      "bbox": [
+        39,
+        27,
+        152,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "ccd3a7e1b769f1251972a070c380a6faef1cae90aee2ea07e134dd75ebcae4d2",
+      "rawSpanSHA256": "f9603a6f6072ff2a9388d85daab25cfdb2c633c784d3939ffe5dbb47d454916b"
+    },
+    {
+      "slot": 21,
+      "bbox": [
+        40,
+        25,
+        151,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "4bdb05a254cc23301859dcc39c9b448cdba628a40b640959636cb4caed63b667",
+      "rawSpanSHA256": "f7ddb612b7e4146104feac41e3744ce13e8897b2b73ad0889320d94c6edffbe4"
+    },
+    {
+      "slot": 22,
+      "bbox": [
+        43,
+        25,
+        149,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "d86fc58ce983f4e8a7671aa021b64f347b9e65a88e65626d7bb21bfd029d3c4e",
+      "rawSpanSHA256": "e610e0abd3738f8399ad568bfcb0ba7bcd9edaf05b0237d7c4c3a42a62017e45"
+    },
+    {
+      "slot": 23,
+      "bbox": [
+        47,
+        27,
+        144,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "acd9afc2740c7615e61c06ecd554728adef6d09a73f438b9a03b22e338ad0af0",
+      "rawSpanSHA256": "e38b94b7f36c2ccf6600524aa7aa4dba694f0d3f9a3d2d41a0af770724bb7dac"
+    },
+    {
+      "slot": 24,
+      "bbox": [
+        48,
+        29,
+        143,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "0634b6ee5502d092bc2b559856c22d66dd82b466446603f55eb778dc23436045",
+      "rawSpanSHA256": "d79ded46ccef979343edada5f6f0e174047a3d62e3fe81638a8311df7bb87d22"
+    },
+    {
+      "slot": 25,
+      "bbox": [
+        43,
+        28,
+        148,
+        178
+      ],
+      "scale": 0.2811918063314711,
+      "source": "cat32-native192-opposite-original.png",
+      "sha256": "c331795f2f40dee06222c2f70bf037ead1ff40091f6cec3e5e0d70638be72e9a",
+      "rawSpanSHA256": "c4c3561848b2dce530ab4daac5db820a8c966e4a596102926f9bfd9b1dab6556"
+    },
+    {
+      "slot": 26,
+      "bbox": [
+        46,
+        30,
+        145,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "1de45800b60851f3e67dc04c86a7eaf358aadcea1fb938f5a12ca45f870a1780",
+      "rawSpanSHA256": "b8b61f4bcbc33d73a21cfed6ddc61dccaa38d21d0e6bcd4194e16b37a7a578f0"
+    },
+    {
+      "slot": 27,
+      "bbox": [
+        50,
+        29,
+        141,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "66e7431a034794afa92b60291fbeb9823a564b571f842c12df7cbe21b37f7eca",
+      "rawSpanSHA256": "c9680703f11c6e6a20a55bd77b582bb8549fa08896acf374697c4d7c2976f0bd"
+    },
+    {
+      "slot": 28,
+      "bbox": [
+        42,
+        29,
+        150,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "d356111fbfb6cca4aa6356a1cf0a2a5ca00830299ea02e9b631ae7d089e85e93",
+      "rawSpanSHA256": "4755ef9ddf45327db5320a4f36c2835d55a589f5cae75d2e281c85d8b66b6ce9"
+    },
+    {
+      "slot": 29,
+      "bbox": [
+        34,
+        29,
+        158,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "7a7d53f733482e348490aad2ff683815d2b03861d6447aa80c337ca9ec38850e",
+      "rawSpanSHA256": "27c24a2a9416f5b0660dd02e4fd832f83f0c0e47a0ae5c1e8730f05039023335"
+    },
+    {
+      "slot": 30,
+      "bbox": [
+        36,
+        29,
+        156,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "fcbc043b87929b23c6ca59220a58c89c34ac5be340af6f43b00ff9c0669b39fb",
+      "rawSpanSHA256": "8da2d114a977b2105320f889de7633e11e7e6a8a37a11fa471c7438ad7149019"
+    },
+    {
+      "slot": 31,
+      "bbox": [
+        46,
+        29,
+        146,
+        178
+      ],
+      "scale": 0.825136612021858,
+      "source": "cat32-native192-original.png",
+      "sha256": "a2b2fefbddc89ed57071cb296c4eb733adc0e6289867bdbec0fef974dc27e7f6",
+      "rawSpanSHA256": "4c7b627dd294c9724737b023de763e547901f4c6bb7dff898b463b9a9a2d86b5"
+    }
+  ]
+}

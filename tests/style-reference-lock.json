@@ -1,0 +1,2624 @@
+{
+  "reference": "GRIMBORN TEST.117, 31 Dec 2026; existing Forest/Cave, Huntress and approved weapon art",
+  "canvasVersion": "0.1.100",
+  "entries": {
+    "world/0/390/high": {
+      "size": [
+        390,
+        844
+      ],
+      "rgba": "c5aac59d344d9bd19f76ba10c6d7ff42edefbc97f53c69cbccec256d43b30bf8"
+    },
+    "world/0/390/medium": {
+      "size": [
+        293,
+        633
+      ],
+      "rgba": "049425416710222598213ec2bf47c916a564e5b874e9616671dd0de5f2f786b6"
+    },
+    "world/0/390/low": {
+      "size": [
+        195,
+        422
+      ],
+      "rgba": "46d34e644bd22361291be80c00e90dbdc81723ddea42ba33247dac75b008f9d6"
+    },
+    "world/1/390/high": {
+      "size": [
+        390,
+        844
+      ],
+      "rgba": "d6874bdfa693d80bcbbed69835bcd9d1b14252f330e61d471b45aa5b54cccc3d"
+    },
+    "world/1/390/medium": {
+      "size": [
+        293,
+        633
+      ],
+      "rgba": "b634a2856a208d1397635b9709d5397c0484b36ec8caa315a8a9b13d72f8fc5d"
+    },
+    "world/1/390/low": {
+      "size": [
+        195,
+        422
+      ],
+      "rgba": "b1009d74ec944a8116b85c5a4a1747211c79620a8b1f31a20848524643debd86"
+    },
+    "boss/0/1/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2cf37faacde69c8be7f34e2342bac22d4d488edde483a33b0d06900cb97e2878"
+    },
+    "boss/0/1/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "4d10ddc8289eac7c78401ddf097fd8cd3e7b7332eec70aa652c3752a4509fcdc"
+    },
+    "boss/0/1/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "1a8a04d768c6c72f7ac48d26d35a83bd997a057cb4bfc6e910fddd8fb1229382"
+    },
+    "boss/0/1/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "cb28b621d582a63ed0f553417c66fa23279a73b3761d08d70d2cc9b4c6ce74df"
+    },
+    "boss/0/1/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "39f95778a83c983bbbe1e00c56c9ec15a0ec59d60c1c790c30ecc09436efe207"
+    },
+    "boss/0/1/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "dfe527ab361dcde3ec4732152fb2969055a15e26c21dd539558b72912592db8e"
+    },
+    "boss/0/1/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9924d41dae6a83a830f8ec3fe769f42014a7dde92248e05a86a6694dc9f33fa6"
+    },
+    "boss/0/1/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "fd7f7771b0e87cc4450781132bba8f108800baf83fbeb451fe02b025a6892a36"
+    },
+    "boss/0/1/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "25974ad1014fa754efe830a5fb8d7f247f783946c409a8b55002213da5591943"
+    },
+    "boss/0/1/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "c166322bfc897b4b8e63a7edab271686f3d4681cf802b5579eb76df0e1d47c4a"
+    },
+    "boss/0/1/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8534bece338d18e55f6019779d17bdc20f8c80721e2df71859db8ce78e1de779"
+    },
+    "boss/0/1/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "5e20e9a4eace69e8ab33c8f6b6bab05c6d5d92dd7434fd4ff04e30478e95a1af"
+    },
+    "boss/0/2/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "16f3fbd1626449d6d31fc846d8ef51cf12cc14659af345c21d943b10a744996e"
+    },
+    "boss/0/2/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "d10f3b4fffdb266047deb933a1ca39a10782d543bd2adcca9eb122bab0e15447"
+    },
+    "boss/0/2/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "97d582011542c262be0409e100e2444d7f7a9bbd0a52a811b7a507c142f78d69"
+    },
+    "boss/0/2/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a93916d244e32121d71ebecb03e21c2e747b977974a23d2920dbae109719471f"
+    },
+    "boss/0/2/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "212c3b86c088ad7f4730358f9d444e046fdc6acd2d8451f5084485fb9053a046"
+    },
+    "boss/0/2/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "6d4e7b43c4149d5792068b642f40aeab06a634233cea2e39c19b4ac3c19d811c"
+    },
+    "boss/0/2/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a28ff778791d2740c588873a93fa3c30eebacbc475e11303d6f531e6de33fd09"
+    },
+    "boss/0/2/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "53bb8ba1bb333ae832e0b9efeeb5cf12990c8ce1ebc636f3211f13123ec8d225"
+    },
+    "boss/0/2/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9c1a30a1b45eef254fba6d2da657d54d01b3fc8a6691b23106e43e2781107774"
+    },
+    "boss/0/2/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "d08475b656fd4809632012c5f0f2d0d9e51353f5f7ff7d68ef996141aa1c4cea"
+    },
+    "boss/0/2/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "ac3a5b543da6da1e475f992b4b95ea8fc397fc157c48a7d13e2c98b2234e203a"
+    },
+    "boss/0/2/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "cd36af6ebac62b4eacd1c3a6ded785a3eca079be83e5e2b7b88f65e87122f78c"
+    },
+    "boss/0/3/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8957229aa168914b668281d880009e0c7ac4a3ad65404c82a065bee9ed0740ed"
+    },
+    "boss/0/3/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "73238f65b65bf53f8ae792f1118d6418ec493d3be24455cb689df664d1d1f256"
+    },
+    "boss/0/3/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9ef476ab20f563f39c305f4955f74aafdf7f4ab5a3a8ebf32092c0008a88809c"
+    },
+    "boss/0/3/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8e554717023cfa611aab0882a7e7e15389ffd0af64dac99d7657b6f852f19208"
+    },
+    "boss/0/3/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2fe700cfd5c85bd9fdeb2d47049fab2490404e12fcd765de12aec8ba1e11e171"
+    },
+    "boss/0/3/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9f4427fd024d8a5c03e650d11ade5cfe23b6b4f2bb9ac0fd4e5ff9af4fd37dfb"
+    },
+    "boss/0/3/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2a8006262c6b97926b91c29d94bbcef59f9be4468ea0bdf1dd2088b5140a1a82"
+    },
+    "boss/0/3/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a2a0a65f9257dd156d7f879513c1846359ab30686f334b07dd26bd3d4a62d9f8"
+    },
+    "boss/0/3/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2fb5b017a151ed1a9117e6273576eb8bddfe0e385272bd79eb8fae01d433ea41"
+    },
+    "boss/0/3/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "57c4676642af00dcc37477b3c573590dc999c97de94493e92c78d6b986c4132c"
+    },
+    "boss/0/3/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "c79927e4a8bd08ed36a7147c922e423407f3e69cd116469a094e18f4ff53ccec"
+    },
+    "boss/0/3/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "e82739828a4e2ee14d400db215f61eeb50bba1c633adad37e4c6992c729c116b"
+    },
+    "boss/4/1/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "64e5e943396d8c2849adb0acc276b6558e6b13daa8ecbb7c50c716b59eac0b40"
+    },
+    "boss/4/1/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a724dffccddbd00c48f7fc0a3df3a254c41ae0f82e9c80ca44582c4f290d14bc"
+    },
+    "boss/4/1/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a18c749ee57b36f71f8fa8f543a67bf6a3c7454bc092160a62c5eba61f1aec19"
+    },
+    "boss/4/1/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "18be4ee78c810c5ffdbf262f79ac46f6a609f11911f6a5f7ff9022ce2d46c399"
+    },
+    "boss/4/1/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "753f4e0b472c63e24c966762afe11079b213511cdfac2270ea3f336043df9d96"
+    },
+    "boss/4/1/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "3a4d1037a1dd8e412cdb9c68a1fb60b1b9f3ef4b2f95bfaf41493340d05aa1b2"
+    },
+    "boss/4/1/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "129914f09630cfc1079d34fe12b823f43e1cbff4cdca64c85d6dfd09993bc725"
+    },
+    "boss/4/1/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "fbd3f6ada9abfdd739984d0f36e7afd0f6b4d7113b6c85f9e2736b28796f2274"
+    },
+    "boss/4/1/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8a6ee5eea2a30188be409afec87be48c1452ecc073138ec60be841db6120baf2"
+    },
+    "boss/4/1/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "98fbded72c06cb657e2994321d91eef3d98a5f2ccbea866b8f91c7baf17233f0"
+    },
+    "boss/4/1/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "013ee5957bbb7bc642c1bd3106b5a4ac2633b1505eb954fed1b9e9b85e1ab8af"
+    },
+    "boss/4/1/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "971b8f972d92be494657bec1dd5d915fc881dda2f790f6ba0fa38249ceefd226"
+    },
+    "boss/4/2/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8d9e8245c6bd2fd711b1b2d5dcf661a541e58a333c5ff75eb84100d126a9fcf7"
+    },
+    "boss/4/2/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "c1e7397eb0711d62a52d186be8771971a09b81e600b0c59b9ad7a01d3e1b7e19"
+    },
+    "boss/4/2/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9b454294f46eecc5159609e605373cb679928724e801dd885c38ea8f8b67285d"
+    },
+    "boss/4/2/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "47c61b3267192d129d8e7f1ba04f391fecc961afe900fcfe42239421dae8a430"
+    },
+    "boss/4/2/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "da01de337bfafe155cf5b99f96bdd1e9b33480f425ccef9e2970e41cdd1838a1"
+    },
+    "boss/4/2/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "7d6f374c517eac83e8580ea53e24302906a1d7d90a964763c15ef80298fbc245"
+    },
+    "boss/4/2/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "5674bef1ef6507c4d294162a2fad316399c5d5b95bcfde9b1c8fcb27bed35ae0"
+    },
+    "boss/4/2/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "89aa7e9f2ef5a9fb133ff2bb5842b8b894dc2a725f96c28f4740281ab78d2b39"
+    },
+    "boss/4/2/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "83ed5cec1d06459632384704d01e2b2f11cd82bf75e27d0679310589def20248"
+    },
+    "boss/4/2/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "ee3c168895c324ef86839a654c9071622cd5cda479e4fa5792f8417cef97ece3"
+    },
+    "boss/4/2/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "0beb2b1e5721d57cb68613927f96db7c9f9cf9c27b7fa1c9ec9139e38c56bd14"
+    },
+    "boss/4/2/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "de95e170a3ba01fab4db1536e03840937d274df87a1dad665f59233e857e0c24"
+    },
+    "boss/4/3/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "b67573bfe70ebda0ee25cea2236dbc7dd590db66f3d9a1c6d5570fac94b18f38"
+    },
+    "boss/4/3/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8d655ec411c9161ec7bb547517a2953d078bab6cfd2999f323f999340f5631ea"
+    },
+    "boss/4/3/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a509b40df8a7562670ce65d3aaac46597fc1e4d3ff22730f8ceaa9c897eac367"
+    },
+    "boss/4/3/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "3479c5f68d6828a46667d793bec34d6a19d2a36e1c0768f3766fd3aacfa82f73"
+    },
+    "boss/4/3/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "669b5353271cdf55ac5ef4c23256620289786a7980f8136efae341073c9b9a0f"
+    },
+    "boss/4/3/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "78ef0e0cf275c6a81ba5785fce65f1fc628c7cb2a13c01d0296ee9f218aa2163"
+    },
+    "boss/4/3/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "fac21bc2d79e3dbf173cc517560241ee2a2b177301393891da5e2cc651af0f2b"
+    },
+    "boss/4/3/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "f1586fbc0ea72f8652fe94102a7c56c19a51e4234a4d8181502a105da6f3a3c7"
+    },
+    "boss/4/3/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2bc3094d82226bd2d61038b6cdf250a2b58c0e1c300a51a80aee940c3fa0dd17"
+    },
+    "boss/4/3/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "eb6dde8e5bd2e04872eeac4bcd58ac19a7674a3108f0ec0610d2a7d19027f248"
+    },
+    "boss/4/3/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "616acece614e2b9ef1f7f3a1e4e4550107559ccc57c542fcf722c6aff128585b"
+    },
+    "boss/4/3/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "305f43f988ced48cad4dc28c780b0e452f4a961dde6bfa5096f067caddce6eb3"
+    },
+    "boss/8/1/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "bf2af3a2b0deff55acde530a8912faf66a21d5b6d71aebbfdf56e91b21432e44"
+    },
+    "boss/8/1/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "4ac04a77b3b6fa5e1530104be4e4c8480713fa1354c255874c0ffba41244663c"
+    },
+    "boss/8/1/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "487ff89b1928bb7728cc26456e932a5ceb8a6d99095ecb043c10706f13cb1dd0"
+    },
+    "boss/8/1/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "b00191e227511e3efd3595cdde32ea814d80b84799439e6399a166f6fdd487f3"
+    },
+    "boss/8/1/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "3bb0e32c15cc262ca71f4eb276aeed6f71058404db31ca9de51a891e52021ba2"
+    },
+    "boss/8/1/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "b5f17b1fbd1055ce3fa4c2fc3e88f685ff01cc2bec27295164a05a3c3c50d2c3"
+    },
+    "boss/8/1/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a3246989338e4c8caa739a9d87e40a813868ef8ae9f5dfce95cb12df89d5f12d"
+    },
+    "boss/8/1/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "6de53d8adfeeb5d358dae40d84d65aa00b7356ab72d58397ce9ddfcf691d9692"
+    },
+    "boss/8/1/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "e98f9bd15580beb24a201b534ae3ead6200db202cb4bdbb34f53bad6e0d4bb02"
+    },
+    "boss/8/1/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "bfd5a85e222dcc9f633d695c930e50b004361817d2197a806b7ecb7a4547e1f1"
+    },
+    "boss/8/1/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "4f5bbb90d7ce622876210c709fdc42cd6c0391e32ddd918da2d6046d72fd340b"
+    },
+    "boss/8/1/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "5160924777e27bb22925b1510e462ec500f5ed1e456603e83a0d35aaa560870a"
+    },
+    "boss/8/2/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "df28c62d8f7e86efd096878907c15802b0d562fb5813e92e88eb564a28231bf8"
+    },
+    "boss/8/2/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "5a166dacc561fd3acfcba4bfc1501658c1a01e3e09c97e68d40ef1f3de8494b7"
+    },
+    "boss/8/2/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2f08eacc79c2c8439588a9f3b76d122c5152c501d90898158f1494513d1ad7a6"
+    },
+    "boss/8/2/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "712121f7c76140dbd461fbb9847ca031c2b36b790c05838fcc2cafbce2b30c90"
+    },
+    "boss/8/2/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9a5b13a763686678b524f1378dd10cbb10acd28b20b56e8c8e506461ece75e7a"
+    },
+    "boss/8/2/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "6fde506620ed8b98c4c8e92caf085d95f29765dcbea36d0eb54a526e3f7cb69b"
+    },
+    "boss/8/2/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "1fef33a897757131d01f87b2a12540a551aa98e25f6fe3ccb4727ae13f90ef47"
+    },
+    "boss/8/2/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "f7e72d4781d7c11f070b46ac6351263efb5a534a5e3c569f44fadf49509394cb"
+    },
+    "boss/8/2/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8b1a9e6733fa2b005ede9c3dd824077ad530e826ada17cf5714bb19ff1691f7d"
+    },
+    "boss/8/2/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "08d3ea8a794c262762a081beea263314516ccfb054dde308f737669fc04603e8"
+    },
+    "boss/8/2/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "3dd5219dd390c5ba4dab53658d6cf01dc554df0e799948b6def1ac4e55feec52"
+    },
+    "boss/8/2/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "bc97390b10b992455b82190b1619b6d9fdcaade6199268d0b0a4e70086fb3942"
+    },
+    "boss/8/3/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "e34743a6a29717dbe4d0eb95a8eaed0653213247d814b555a43251fc05f56df8"
+    },
+    "boss/8/3/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8108fdde80ef483d5bc5b6055d4695178332194a840bc5a3dec40982f495c82c"
+    },
+    "boss/8/3/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "1501da96e3c187d21df8fd67f76b0784f62d23cfbaf3e20601b1f10e0c431bdc"
+    },
+    "boss/8/3/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8cbdb656b0a1af577f8daa10abb29919713a1ab6ecfdf654e6f8e3033d208124"
+    },
+    "boss/8/3/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a44972196679b078210b27e4165f35159ba2f00e8922c7aededf4403ea2b2cb5"
+    },
+    "boss/8/3/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "29911a9d5d75557640131501891f8dac4c745eb679115085e47002208e69d378"
+    },
+    "boss/8/3/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "aca0253aa3680861f4dc1abc404b9950005e246d72608eba423b3c934ffa7d34"
+    },
+    "boss/8/3/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "d2172ecc19a140ddfd3a9e304cc3f605a72daa4a4601fd1c4cef065b7cc185f8"
+    },
+    "boss/8/3/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "68552975acc771b9353ce363b2676080a5b56571e04ae51d63923190f5b31e83"
+    },
+    "boss/8/3/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "b2d5d15b10c1757bc2b3da027be118949ad2ad88946a0739c6d3dff2b40ca73f"
+    },
+    "boss/8/3/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "681c6959ae39f60c50bf90332f0aa3db9b75ccfb9788b69ff2e23beecc8ea35f"
+    },
+    "boss/8/3/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "fe88426cc47d637387517522fd7dc770ddfb51731c1d5b4c254ef739dfa11928"
+    },
+    "boss/9/1/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "cd37a7e7d2ad9fc9a261e8fec4d4aa450e68e3d9212f0f7c6600aa5f62a7c6c2"
+    },
+    "boss/9/1/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "4b889a1fb67e642fdbaefa6504d31d8478eb9c7296904657859c9ff0bf161a35"
+    },
+    "boss/9/1/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "36e57b21cbe03e019025df46b52b944fa6f421afb22736ad608663972a5ded63"
+    },
+    "boss/9/1/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "a3133d5a593fa5c42b99f86769e403f105e8896322a8d505a0edbde3d457a958"
+    },
+    "boss/9/1/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "1c23a1ed9416d5d6cc8910fedfa6bdd347be69c7e365114b573d94ee86e988b0"
+    },
+    "boss/9/1/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "938727a6b9714d0f91be30190a60abc3236701183c2d236781bde19f07ee73dc"
+    },
+    "boss/9/1/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "9e40933ed1ba9bd0ab5749c3810a4ece61ddd329d880530b28d6ac267efc3fb1"
+    },
+    "boss/9/1/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "385c84494047136563880ef4d3bd1387a40e6fddbee68cf3177778ab85a4649a"
+    },
+    "boss/9/1/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "168a24f2a317e4e2510d20b485fe50323b7c30f3581d7686974b146171e17cb7"
+    },
+    "boss/9/1/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "fec20a53211bf0f7da176663c6c0cd60fb70f0f3b12381f13275ea28b050811b"
+    },
+    "boss/9/1/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "e553108df23f6b7bc9ca0555ab296956d1906c4c6e467b56455db9e14da9889a"
+    },
+    "boss/9/1/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "63ab3ea0483e2e70bcd1728f8e4cb083cc6fdfc8fb6698da341738295cd06ead"
+    },
+    "boss/9/2/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "cec49a2e07e1acbf7e462abb3a3c1c2022c1d701027ea04b5bac87ff8fe499a1"
+    },
+    "boss/9/2/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "3d0c6ce53b3cabf1e62c581aa73f965518f5b08c2ecd6376504a499700bcbe37"
+    },
+    "boss/9/2/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "3a9062aee52e6ef27e5e1f86b505a4594490ad5b5da61958ffed4b743a04e8d3"
+    },
+    "boss/9/2/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "caa7c1bfaff0ea2a9f196da51e5fe709f73edfb4016e751bf713842bc62da8cb"
+    },
+    "boss/9/2/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "7195c111514f462335d9ebaf72e89b85b297e58f10af7047f18c28ac2f20ea85"
+    },
+    "boss/9/2/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "59cfa1a0dc2bfce982afb940fb6ae3ac01108d5deb5567088c7f42317302a5fc"
+    },
+    "boss/9/2/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "db2b0f6d4e67d0c03a0cee0eeaf53b9f4ddf4723e480c256e6782f9f53219a67"
+    },
+    "boss/9/2/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "26c1af4d90f9a030e10f6ca9e23c42f3851a7b4faa55bf053e63016759d1066a"
+    },
+    "boss/9/2/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "b84bc6c8eae08f3ceaa029fcd6b5960506fec797116e3ba34a65bc6e1a5191b1"
+    },
+    "boss/9/2/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "d0641a16b4ffae2dd5a9c08c7984c7f9b51d47932f00464055362cd95a758fcc"
+    },
+    "boss/9/2/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "138f8509299714eb919f200c627d353a8f68802944c5b8f6b0373199fe51a850"
+    },
+    "boss/9/2/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "0b1cc82f64562c99e805047ae7c9773e947d3c2268528a7da70a0195cf2caad7"
+    },
+    "boss/9/3/0/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "5eb515e5e784700ce7dfd377c334c6469f5ebd746e797b9335afde1abeedc12c"
+    },
+    "boss/9/3/0/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "8de14c46a81c166c1e1b8494f1d5b06f482b83a400d1e0a3af86f92d9652dce7"
+    },
+    "boss/9/3/0/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "80c74d6a62a293c30b2b4772154a84faf2ab1f28b95d700282cf316bd3c46c5b"
+    },
+    "boss/9/3/1/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "36c04da38f6db6ad402de6f8ab6fb8fb6abe75898e321d3556f4bc697f972f0d"
+    },
+    "boss/9/3/1/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "2972ae2fe43d91608c64bbd225031c2f7104803368787db6f973c5b4546ad204"
+    },
+    "boss/9/3/1/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "bf101f6df31e2d2f57ad512b6f36f04390ea1a2ec1c2ea89da02899bb8cfcda5"
+    },
+    "boss/9/3/2/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "27aa11c94c9385917ea5ef0bdf236dbdff10ca5007fdfd9c88223b92253bd58d"
+    },
+    "boss/9/3/2/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "ebd6c6a291f3b444b7615244c2a625a8e3abd197a6252991f8e066abcca5e57b"
+    },
+    "boss/9/3/2/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "fdfe021063f8703646c9be1a5fae5b262b483c754687e360fa97cbf3bfab06ba"
+    },
+    "boss/9/3/3/0/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "7cfbb5b2f5a52ecb390cf4e00665c7211edffb569027c657920d694b5b8ae102"
+    },
+    "boss/9/3/3/2/0": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "57cebd01f4d2dfdfec4de8a6ec31ca03df82ba2a49c72a3c265003d3060979a1"
+    },
+    "boss/9/3/3/0/1": {
+      "size": [
+        112,
+        112
+      ],
+      "rgba": "75b3d5ab064d5c719b7da914802425a127b45766f7ec40b00b2d24544160faa4"
+    },
+    "huntress/0/0": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "547350c92c7de71127d131e7fda9ec3c629aec868493b73e626ba2088202fe1b"
+    },
+    "huntress/0/1": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "f866ec820ee2e6f201efe64d29f74779af053c38d8b0fc6d56c9b2bb7efd67d8"
+    },
+    "huntress/0/3": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "07d498685d286e4209730dc526e3272470675d2ea5c58bfcaa3801daada1ba8b"
+    },
+    "huntress/0/6": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "bf934615e71c81ee924a33355fee301399eaa6dafe325620dc10bd2134a32966"
+    },
+    "huntress/0/8": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "d42936f8278012c79ed50aa84f618f5b57625ecbdf7f6089b22b62a51d47b933"
+    },
+    "huntress/0/16": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "7dee558ee087a73b04d5f3e3a28e9bcc72d715ea10196e71b8b8e78e3a6170d2"
+    },
+    "huntress/0/17": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "3e8f6261cbc74eb50b6cc2b11db8bc0845f33831e334d8bf6c15b4b064f0dd0b"
+    },
+    "huntress/1/0": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "a53dd03c23b3b3e349f2f910dcbe3935e553eaede4ba5c3b3b3f8ba39881bb5b"
+    },
+    "huntress/1/1": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "0371b1504af9a4f496bfcc43030b9e28255507ae77cb3f0c78d00d1a1bae4891"
+    },
+    "huntress/1/3": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "b4a6e5a45c6068fc1b7c18dd9aa869412c8626fd703e7aa9ce8b6f05ef82294b"
+    },
+    "huntress/1/6": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "5743ee0e14f6520f4c60c91d3b2c47c48f0a52d71b10156476310530a7670a43"
+    },
+    "huntress/1/8": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "c1cfe0a7b08f31c0184ddfc544ce5052c36e7540c74556c8a79eb0087c70f654"
+    },
+    "huntress/1/16": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "b2ee5a0adaf7c318c1a09726c6aec24611afcdeb47d5291f52952df129947191"
+    },
+    "huntress/1/17": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "5bbbfb4de685ded21c0905ec6dfb5d2e20e88235649ee29c0b489bd9dfacf582"
+    },
+    "huntress/2/0": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "bbe8925304a8c17082060af4a1101573de50c888953d6e3e33b2ebac1448fb62"
+    },
+    "huntress/2/1": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "f482cdbc07d8eac26346eee51dc5b78515bf0de90fc1cdb14deec389ed6579dc"
+    },
+    "huntress/2/3": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "1eef259fda5c92f9ce63225b2ea7f2362dacc66f210181dfc75b1db69338b95d"
+    },
+    "huntress/2/6": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "96c20bb44ceffff5b9a19a41d487bec1893296ad09a9a4cce9f9903d101def05"
+    },
+    "huntress/2/8": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "24665e93a6e96d618f705f046326f988a1975c7ba1228f4b25d3195b8de7615b"
+    },
+    "huntress/2/16": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "9ce75f475f7a38454fc559c269db4d841b4ea803a4d4115b9ae800c7cdbfc500"
+    },
+    "huntress/2/17": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "7325bfdd492a402df863eb6ff873bc3979ccdd38aed65efa98a712e3b144984f"
+    },
+    "huntress/3/0": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "f8b4fa6147acfd6086714b25547958924d17f11d8049b0975bf4bd1243bc153c"
+    },
+    "huntress/3/1": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "880f25ea2d66630f81c99f4dcc89a73d651684886b5ac15b8719969e7585bbab"
+    },
+    "huntress/3/3": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "5f3196ced259cd74c44b3ca5a0f74b7b60db75cbd86d07bdfa61a9bee2600eb0"
+    },
+    "huntress/3/6": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "84a2ad34b2596a084167839e23aac123307252214a269b6ea72f0f628ebe88f2"
+    },
+    "huntress/3/8": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "02181768f92bd603ccb0e1b0c9d21786b30d9bde5e2968fc8d0820ba72ea88fc"
+    },
+    "huntress/3/16": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "e8b823d89abdd3dd04727fbbceff32cf3af115551d1411b037e5437bddc5d1ac"
+    },
+    "huntress/3/17": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "7f518c128810dbda641e0b30aca62a623ba93d8f6fbb2ebaf3c4c78e6bd3dbaa"
+    },
+    "ordinary/0/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "64f2007ce1abe18f86ee925b35d8fe2f937fe615a4bc496414ae79629546b804"
+    },
+    "ordinary/0/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "764c3e98269823f7dd598f3ae6bdbcc349722f5747cdfad51d4421ead2b88dd9"
+    },
+    "ordinary/0/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "8cb462aaf1b2bb545d103c436b352052de7996cbaf788b3895ca49fc547d5911"
+    },
+    "ordinary/0/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c03ebeb5db73f9afa1fa2b895c8367869b2c77638964c910d9d6e169fedabc57"
+    },
+    "ordinary/0/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1cacd30e709587ae7335807ed7cb422a2d9b15aba0e1b09c656a271398a4e8f7"
+    },
+    "ordinary/0/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "f1031788415b0ad7de78b8d65c3dbbe615ed480d1616bbcdfdba8cbfb2d049d9"
+    },
+    "ordinary/0/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6c140834bceb5e87552fb8a938438d240eab2b246730bf8cf0fb925ebb395671"
+    },
+    "ordinary/0/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "59c6c54b635fa07842e3c3989c86c6b04fef5f9bf7fb5ff1ad82af248f25dac8"
+    },
+    "ordinary/0/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "e9a3ee07af43a821e2ba96757047ff46e1b33e921f13b4418015b0bcf019d6b7"
+    },
+    "ordinary/0/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "85e5c2a63361621190e6aafd22865832bc06609ee2950cdd8fd32b9a8c96a70b"
+    },
+    "ordinary/0/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6bc73c91678a7a1202742971fbf5e5ea21ed0c546097c43ce383ca1b904da081"
+    },
+    "ordinary/0/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1f98311e44ff40d3d762510db824ce0e0e0f303cd820b8289e4d5e20544f9aa1"
+    },
+    "ordinary/1/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "90d38662660f04069c916797daf90b1b185aff7409dce9dca17d57b290baccb0"
+    },
+    "ordinary/1/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "13b843e5ffa41939f7c75811d2d948bb562e665efcd400a283fd27ff7bf904d6"
+    },
+    "ordinary/1/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9b7c801b690869138455d19acb2b6322ae752c2cfeaeb5cfb0344a45a9933861"
+    },
+    "ordinary/1/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "57f53750f417e7e16f39a1816c7a0c4c9547e9664d48c9cadceca8eda2f69d67"
+    },
+    "ordinary/1/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "fa3876a05b5ee1ff28c1356becd88c579ceec7c38c9ce895755d9222de83faba"
+    },
+    "ordinary/1/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6919174163e6b15cb9bfdef3885ac6f2b963889e8b20ed35a248bb4206a1863d"
+    },
+    "ordinary/1/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c6f9a22180fd43ab69a8b8445dd66fd7cd8ea650531a8704e05ffd965af0b915"
+    },
+    "ordinary/1/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2b6a09d27646006773118c0238278486246b6ed00dee09605c7bb5b42f93b5a2"
+    },
+    "ordinary/1/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "039b502b4fccb40f3035df23327da885d818ae5e7f67c38f1f941cbb778eb45c"
+    },
+    "ordinary/1/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "25fdba18664cb3a8a63e293d3f0f849dceb6accb7612659ff94cac78e9b7eca4"
+    },
+    "ordinary/1/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "48df202f2574e66032715948e728e44fab71d955786de562128e70345996d524"
+    },
+    "ordinary/1/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1ed0f1001ed3f0acd7da1cac8f5c87611366fca7329f31974ebedfbeac2ab51f"
+    },
+    "ordinary/2/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "e8e7cdc02b7807405216530ca8c4a1eb22f5efc5ce2d1f686f5a4014ec0d1a24"
+    },
+    "ordinary/2/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a4c2eb43da2445adf265543b5ea19f7de812ba382d47b6b2b27c4cda4b3413ec"
+    },
+    "ordinary/2/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6c316ba3ca5871d4050e8d59ed7f47375628d4d2e3918b52dae8f4e962540ec5"
+    },
+    "ordinary/2/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c63c613f9905df32a131257c0e738b675e3452031ffd3362f3845ec3a5696dbd"
+    },
+    "ordinary/2/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c7ce89c988a7a06de38549f289c3ab24a18a1dbab3679797579af28e15e81111"
+    },
+    "ordinary/2/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "8d2f696a0738125524a92c1e9516c114a1b7f6b5f9fce250fa622471d3a84904"
+    },
+    "ordinary/2/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "51694f2900df182e9b4ef4bf73e8f183acf0a7b7187aab29cf82df0d01de541d"
+    },
+    "ordinary/2/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "fce09767ad6abe6a07df475faa85f4b8d7a3d39d7981ce25162a51c8c02923ee"
+    },
+    "ordinary/2/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "82ee181581187095518aa0b2d57bdcf8495cdb4212f5a7a28a43bf3a3e849270"
+    },
+    "ordinary/2/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "e8552134ab4e273945437208ce4229df2ac954d0594aeced85d802767de20263"
+    },
+    "ordinary/2/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "24c198bf14403c73d6894ad0ad1704adb9130305c2fcc684aff675a7e73b1443"
+    },
+    "ordinary/2/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b2b8b4a753ffe596ebbf5a86465100a042b66b38f6b55d6ed27c9d8263bb4082"
+    },
+    "ordinary/3/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "39f8b66b599a9f7a0660ea9955d14396126fe24df0361305279f8f53aa757470"
+    },
+    "ordinary/3/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "ef474da0ee9c657c26ab4cec17c255a1e09bb55ec6cb9e86d5fabbd68c4f2cff"
+    },
+    "ordinary/3/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "7f44c42f87bbd2ae962904e0eca7c64146a27047a7eea7c4edaa736209d9efc8"
+    },
+    "ordinary/3/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "8cfc8b2b5e370dde9e44885f3b3907be6c5789e1436e3ce8ec601a248c922635"
+    },
+    "ordinary/3/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1d21101dd0f36879cdb29b61a66d44323d33a979f3a6b8faa637afadd09eadf8"
+    },
+    "ordinary/3/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "65576b7cf50bfce3fc63529f24b4b271a4f615b13d73859aa531ef1b345948a0"
+    },
+    "ordinary/3/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2cec96099e5e8aa4ae2b8e54765027f9931930fc6bbc9a8222c51d95688c478f"
+    },
+    "ordinary/3/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9f99d2da0b1020057d94f58d972e367f7447bd6db4cedd037d782ed7699ce5c9"
+    },
+    "ordinary/3/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "0a26b2300d293ae97f13fd398593e0b194cdb24d566ee058f177feb06ad18897"
+    },
+    "ordinary/3/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "587755754ccf0984d0ea76c795c2fe1c2ee2c094ce1310dbae28a63beb8f8ff4"
+    },
+    "ordinary/3/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9045b9ba69c151c339e6653f80036d322756c81ae85a946d248b42af5f93b147"
+    },
+    "ordinary/3/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "19b7836ba63f2461e212f96935489b0cea9297e13e7c9902f0d14cfcbc71ce37"
+    },
+    "ordinary/5/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a2b94dc9957272f259e4e2dd2480ee08d941a1ff27c88f81cdb5771051e06c0e"
+    },
+    "ordinary/5/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "0ec0870d8605c347ed242104ec75c5e75054e48a2ff6b52f7695358f545e64c3"
+    },
+    "ordinary/5/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "501469f537752e7345643ae3d18fcafa5bd74e97ef3d4d9ac127cfaff032693d"
+    },
+    "ordinary/5/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1330e613838c56292c2b9a25ff04db6e3ff1d32264013d8fa6ab05b34de9e06b"
+    },
+    "ordinary/5/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "02ee419d6a974bfc6ba598e3223bb56312706ccb85614a213dd8f0b98ac69b6e"
+    },
+    "ordinary/5/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c98317f18602714510df92773f3f5d832a272d61bc81ef719499bad750468db5"
+    },
+    "ordinary/5/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "4a33c956d14b2d5c1ff81af9df04b598fdb24cd18e55e6320ff3b9b2bb154232"
+    },
+    "ordinary/5/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "aab289a7d577715a51773089f115d4fda95cf7058ea634b66be06748f1f9c928"
+    },
+    "ordinary/5/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "dcb84c8baeaddd9f3dad56bf844b3564101213e557765a587066108216546e15"
+    },
+    "ordinary/5/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "3e606395bff16d2fcc53dc34eef10c8c1a5219860384f2dc046491446f6cf251"
+    },
+    "ordinary/5/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1115a0f18478ce380c52104e96a2752e64fad84fb320023371540fe5ff229e57"
+    },
+    "ordinary/5/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "17d7c473a27b472367cf16e7e6697e6c964cf92edee8a74cea3c95c60a1bc20b"
+    },
+    "ordinary/6/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "7489b7b801e57d5935e0ed403c0f77292a1c53e0f7f75195b7fc41d999f952c6"
+    },
+    "ordinary/6/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "4d9db96cb3ff0132e800977e815494b92ff7ba7da1fba2c3fb0de960c8633e93"
+    },
+    "ordinary/6/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "f64db784ec25913b6515f34dc9099ec4088455fb05d738d933b1b84b9aa76a62"
+    },
+    "ordinary/6/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "5461ae48a044289cca0881b83647c17f9e378a74c95078b9730b27b895fee92c"
+    },
+    "ordinary/6/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "03fa5b99215b33fb4834885becb0f0283691bea5f67d4d0ea7d6fffc9bef4214"
+    },
+    "ordinary/6/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b24ef1d7c708c701a51e7672f886fc199eaa2495a97121365c32a4a1029e5723"
+    },
+    "ordinary/6/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "8414755d9dabf3027601a6901e1c708e6af4c73fccdb78f79b3ff9ec4a473ac1"
+    },
+    "ordinary/6/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c7c01a8713e010268b76f6df84764033163e7fffcdc6ff481b19c2c7095a90de"
+    },
+    "ordinary/6/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "764f80c5ff06ded3a246ff6bfd82310d9525974665611aabe95c53744ef17390"
+    },
+    "ordinary/6/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "842a7573988f6489ee5d4e77b3d0ce55813cfc0346f5cd9c96c9382bdf933b4a"
+    },
+    "ordinary/6/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6d592ee58e1776b585c6c7de5ef1d015764d3e16a678323d30b52f6e32062611"
+    },
+    "ordinary/6/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9ab873f7bc2e1896f39291b22c4f9178ad81e1ee2bc126ff7cdc0741e2201a20"
+    },
+    "ordinary/8/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "45175b364a26f2c1fa65dc6b834a332de6cf45e2234de91521ccf19a29f20c80"
+    },
+    "ordinary/8/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9a53591edd8ae4f62757d0909324f818bdb642fc68f0514b1b0b72abe2ccb9e0"
+    },
+    "ordinary/8/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "64283df98d8d5b222fd1dfd3185dee7c7cc8d9d22169e9155bb1fb82e4b272be"
+    },
+    "ordinary/8/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "cdf7efbef48263f1d123f7ad24aba3ebf7ff736da251e4622acb78fe75dff632"
+    },
+    "ordinary/8/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a87d5e13c1c045da7fa36c0e5b1774f3146156b8ff4e67b05e8b3829cf4ff8e4"
+    },
+    "ordinary/8/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "78dd3ac5c1eac041ec3614c4963ced25429ac6e1fc84536d61c9695037f7e685"
+    },
+    "ordinary/8/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9a87f229f24788acde839f5d9a687c451ede1348297cceb270e8c03c7e85e924"
+    },
+    "ordinary/8/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "479c5c8b3d1421ee33472247b77103180e74927f9b82621d4bcbf3b28db1a087"
+    },
+    "ordinary/8/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "33fa722740bf02bc6f46621c3eef8cd3b7ff5425a28d9ddfa0c92f8f90923f96"
+    },
+    "ordinary/8/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "aa04b2a9fa777b9228cb579ad8a0757c76b43130a29cd0581edf12c22f8aa5a7"
+    },
+    "ordinary/8/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "89b7bc786328711c965604d284c5e02152a656d4084bf40b97228a2742bb46db"
+    },
+    "ordinary/8/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b9ab21f8c25010956a7a0fbb38a91d849540e401e86b6f8080d507471545b4fe"
+    },
+    "ordinary/9/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a9dcc711e66cfe8efc03c3aa7c1798de2c9fb27be372d6faef58e437e592baf3"
+    },
+    "ordinary/9/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9c95dce5b3e3fefa49cd726a70d98e0fdc8b13c23ea7097a51a9be612e0ac1e3"
+    },
+    "ordinary/9/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "0d0d95e27185969d7f5d2ef40d1c9e09c68fa39365e1ba82f032b824561ae06d"
+    },
+    "ordinary/9/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "3995c3bf1f86f48ddd178515e5d14229e97a90bec701f9c204816de4c0be51ac"
+    },
+    "ordinary/9/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "67c169f94d0bfc00590ebdbf5d2388414421de031173c892cb8b2cba4e7f94a5"
+    },
+    "ordinary/9/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a29b7241c6f2d7de9fd22196fe25d667b8f8c201680ce3e8eb6c01e6127596c8"
+    },
+    "ordinary/9/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9a396edd790377e49685d9ab6115b56086800810a1434f2d06ef4ad40aa945ed"
+    },
+    "ordinary/9/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c9d4c1dbd284093146e769d2c323ca5176ee354107f1967b820fdb873195af8b"
+    },
+    "ordinary/9/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "bc6164b34cd4b8a7809cf62978a3d75098c23d8dd23cafd9e8cc629f77337bb2"
+    },
+    "ordinary/9/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "475b03e4a498a7d4690088cca31e0e50b133e84a1c3cdfaf9ee5c81cc6193bbd"
+    },
+    "ordinary/9/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "812c33da8bfa7eaf7566981711151efe1a3e100bcb87a68a1db73536e4d278f4"
+    },
+    "ordinary/9/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "73f3c238396022d4fb0d2d1b3165007d2ba4fb4588241e19fb3d16134af3d353"
+    },
+    "ordinary/13/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "caa18e5381ac81f2f061a8037730b66b575480fc8d12d856adf965f8113ad753"
+    },
+    "ordinary/13/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "00023b8b1bb2df0b58c7008d9a50f267d6fbd74541558656ef34a2c34f64f337"
+    },
+    "ordinary/13/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "381dccb1fb9a0ff8660ceb8b4dbd95ba19dd9114164a02214cdd907d1bf0fc1b"
+    },
+    "ordinary/13/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d321cd76e41d87e99263d2ac9bec21ab03a77be53ff28c0cd167eb446ef2e9fd"
+    },
+    "ordinary/13/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b678b4987785e3280b6fc42b37d5f8f5876a541add85e8ed72a78b8256880cdb"
+    },
+    "ordinary/13/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b1fd0097e978e95d60253c850db580eae4011516470c8d5eef595a4cf27da357"
+    },
+    "ordinary/13/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "fe357c1273f4b363781d66c220764f042fe67c0430ec9423bc2331ec7273b8f2"
+    },
+    "ordinary/13/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "de1d5448b5d9f1282d54c43d546d6540b7e8c953b292fc52ce6327737bce4627"
+    },
+    "ordinary/13/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "8c3113799cf3566f45185f3ec9d2b73804735f5f8ffa33bd485281269b189bd2"
+    },
+    "ordinary/13/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "73003cfc48b3ef8f293928a8fde94e02a29483688c17d7e7f24b42ca5773d10c"
+    },
+    "ordinary/13/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "f0d4b56a79b3a0cad8d4eeb44538a22e6bb4b291b567dede10128c3c0d77c681"
+    },
+    "ordinary/13/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "06b36f62333be65f41fb899c24551b32cb3145911c72eee570b85360fc5f97a6"
+    },
+    "ordinary/14/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a9f9826753247e3c4b7b50045335531d203fec1fccc108fd323cd1eed55a7c0a"
+    },
+    "ordinary/14/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "682fff898b910d5249d780acaa1a3195b9691b013359b79c25d264415814885b"
+    },
+    "ordinary/14/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1e0c1d9ed827f9fcbcc96b014b060341f251e6d31c8da4b66e0fba9d5740fb3f"
+    },
+    "ordinary/14/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "29369dcdd1d11a0af99d2dd667d51667ada5fc2746c8bc962970f065acb5a3b2"
+    },
+    "ordinary/14/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d12d0bc2c6811801410ce7e9487321d9e02186dcae5ef71fd6680253349c52fb"
+    },
+    "ordinary/14/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6db597a43ca0d60a542943c5fd21c6c35702b14176bb0368276dc022ebb83646"
+    },
+    "ordinary/14/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d10b8fc1ced2ea5863e1ecaeda82b74ee98ee7f0ed4923bb8e71c42bc61aa823"
+    },
+    "ordinary/14/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "4b35fbe80da47aa3fa29c2d10eab51e30f09163249e9918044b0d1a164908233"
+    },
+    "ordinary/14/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "ed2f03f8083be95529b5731e45a4ae64b633cf144c0e0a79fa69f64dcbad6aab"
+    },
+    "ordinary/14/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "0985efe5e39e7cbb51cfbaa343321ed51377e56f69f5c10f8ac01ea79eb1973b"
+    },
+    "ordinary/14/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b2c741da40f0fafa9e9cd1b652730d710f31ea9a167dc2473b5012ea58164051"
+    },
+    "ordinary/14/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "5ad711a74a05f543cc274b0035fb002c37d9746ed7e5ad79c63b4d05b0e435bc"
+    },
+    "ordinary/15/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "56c1d60eeb0d224e2b6abade34be68a72232fc9109e8ec57ec73300fc82dfbea"
+    },
+    "ordinary/15/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "547fd64b49d5548e417e9801a127f6a1a23969f0b2b3b1302720811f711cc901"
+    },
+    "ordinary/15/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "5dd8bbda84f10e1602f84a95c76f66c0bbb3bde0e120cd33a3b3c12d2585e1e5"
+    },
+    "ordinary/15/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "e609b9b9cecdd3fde1ca0be858e29242a6b03e621dd67a2a3701318ddac32f7c"
+    },
+    "ordinary/15/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2ab278c76e6257c9cca3a10c037b30c3ec386819293a96a6a893151622810709"
+    },
+    "ordinary/15/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b760df7724bd58ce5b690573831ed3de244db4a0704247f03c04f3403d5dcc37"
+    },
+    "ordinary/15/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d0ccaa0dbbbec8f62e83b89bad08ee8a006e3fe1bc4a9e15d80b3bc1149fee42"
+    },
+    "ordinary/15/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a3096474dec1899b46d4a953e04be65c8fe161ac2378cc6bd06159a4f091b867"
+    },
+    "ordinary/15/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "29325e0a116993903de728ec0c0078130cb22c6930730e3ac9ed2ebc6c08fbb0"
+    },
+    "ordinary/15/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "da3f4493c87df5d0f1f363a1ac73bbe050b9828e8e1215de170013b556692a3e"
+    },
+    "ordinary/15/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d4a5483ee0beeed6f88cb2c454c25f077a55b766f68ad2992172569798bc45d2"
+    },
+    "ordinary/15/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "ec44b948b86f8508de695d1d89219eafec078a6b3a9de5b8f2e9ca8cbe975458"
+    },
+    "ordinary/16/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "abd74a79aa5b7ab7f4c82ee9307c8601704ffcd8dfd3c65315cc479dc9340248"
+    },
+    "ordinary/16/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d5009c2be3517a2550e30e834aacfda400b52156ffac035286fa076f2ee904b7"
+    },
+    "ordinary/16/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "508e33e5dba861b8228582f1ea0db28b1a67623ed5fe12afa4756907303d7d71"
+    },
+    "ordinary/16/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "6381cef4adb7b915b851b67fbd12e1ac65ba72326f48a3b6a88ea3d0e0c9ce59"
+    },
+    "ordinary/16/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "201f59d0f379eb4324023713870a68c7fe6009a964f528025600669455e29c61"
+    },
+    "ordinary/16/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b2021d5309ba72d5c00aaf81387b24a9b3acb7608f1a7a5fd012ede7ea6524e4"
+    },
+    "ordinary/16/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "28f142590af99a8967a2a777669de9591176dea207f03b64c243002c1fb89fed"
+    },
+    "ordinary/16/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "740982276751aba9336d0248dda8a642f086b5e59883724b267cb559e0201105"
+    },
+    "ordinary/16/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "f84f4512c3e6efb2fdc01d839b5a0da0274930af30c536762c1ff67bd93bed6f"
+    },
+    "ordinary/16/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1737e72ef38d71694d72a8c07761550c35b1793f9d9386d463ab77391c81ada4"
+    },
+    "ordinary/16/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "3bb760e25995449194fc34acaa788ddf6c19865c9355129110a309900626b8ac"
+    },
+    "ordinary/16/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "719b5c99b4d885287d85b4676c83f1b0844dcfd44054a530ecb78b3ce50bfbee"
+    },
+    "ordinary/17/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "0ab286b82614288f6e3e486f99939b4943f63cb8139637b0e2674c617ed8f09e"
+    },
+    "ordinary/17/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "0963d331cf697bdd207aaae3785cbdca56995b0704fbd5cd1aae4e4da25a0419"
+    },
+    "ordinary/17/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c4706071132ca5948a340bb2c95d2cc21853b3635026c1b8b94957ba8bb7d741"
+    },
+    "ordinary/17/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2247b4f906c7dc4ecfee88a1d27cc001eb1694f5813a471fbacc029faac77045"
+    },
+    "ordinary/17/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "fb688e93c249ce092510fa7f07cc9f9c2c2ec64d4b75c926bb1303fb0d944851"
+    },
+    "ordinary/17/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "f79923f7dc7b7e5885b934cd41cc23d1910db4b54c70eaa31173a46d0b1b1f55"
+    },
+    "ordinary/17/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "f3aa3921376d7c9aa44f2f5c06735671adf9e3aeab0f8f14f29dbf0ef0d28636"
+    },
+    "ordinary/17/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a9b4d86d4138df34c45f83bf6e459c415c30747830b47194ffd361a4dbe98923"
+    },
+    "ordinary/17/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "19acde25acc696ccb44c54c50e92c0d3ad8d8f565dd4e5922e934530cf4ccd6f"
+    },
+    "ordinary/17/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "205e804746072b60cbe91a215db2458efb692f3e928ddd80c97c92f9da4052dd"
+    },
+    "ordinary/17/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "e964712e5a59adc12ccf6e8f8210f1adb3ed6242e7ca48e07318c41f3ea2d62f"
+    },
+    "ordinary/17/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "286fd0888a734da53ba87ef584d99a247a52f13320876217e536f0f0fb86e5c5"
+    },
+    "ordinary/18/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "40300058b1af1647362b2a57c64e38d0eac8a2bebc712f8131f64b550c381a32"
+    },
+    "ordinary/18/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2e1b97fb60231bb40ffd2e87e3f69fb19232b65407a263e95ac2389cb5a540dc"
+    },
+    "ordinary/18/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2b231404c66c8449736b0d93b413346c4a5a171825988afa809c2faf990b556d"
+    },
+    "ordinary/18/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1473af68ec45bd6bbbd6c22dc078af362251723a48c0c964db67bccf472765ca"
+    },
+    "ordinary/18/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "5bf94764170d4015604abee63631c70c73f5dc8336fb47aae800e62dc6b1cf34"
+    },
+    "ordinary/18/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1fd5cd5fad7a9b5cf30a5e7d3ebb18d358c71686a39c86cef6e2c58a51c5a414"
+    },
+    "ordinary/18/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "9db1f1d2aca29b991d0356c0c8b4e3abb957a67780e2f2538a300df356142eb1"
+    },
+    "ordinary/18/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "58778dc4c59c794cefca075e78a24494a8752b604f4738084456ca642236474d"
+    },
+    "ordinary/18/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "92234809fdc3a1e831066f2f5d134966d6252f95c5d2622354c5cb63c4de306f"
+    },
+    "ordinary/18/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "8043fbef288855d38c4857c7a07c15e6db15e23bef3dab5681141e3f1a5ddd5c"
+    },
+    "ordinary/18/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "d783f052861aa268bfe34eae28c33c2074afb8f38c1f9e66d4ec74f709738e49"
+    },
+    "ordinary/18/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "04ed34ab9e2c0a0aa0982b24c21130e7b130dc674815ecd6996df0c444c8cadb"
+    },
+    "ordinary/20/0/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "93ad1ae352429db8e65369edd2a3b7ad3d7ca8bb46f9819d01e6ef4610d357bf"
+    },
+    "ordinary/20/0/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "5805f7302b332e4bbd5b705bff6663e8fd0ed118bcebf8cbceef22cde800f93b"
+    },
+    "ordinary/20/0/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "a4caa784ce8f9f942bf6cfd94912450728bb9962b99ec5a817460a75965c0e7d"
+    },
+    "ordinary/20/1/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "2ded873103fc15c5e46f6fed0fe3e83aa2cd3d37ae44c4905e94f74f0f249cb1"
+    },
+    "ordinary/20/1/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "38bbcd72ad7ddbda69a5762b696d14e680f25016a4cf03bd77a566c3dabfd7f2"
+    },
+    "ordinary/20/1/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "e815d47c45dc01967f5d05ff677d800fe96a5ba7abe9fa8532e9af843adef85e"
+    },
+    "ordinary/20/2/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "64f9ac114e55750b6e1f4ce9a0aa0cd6e1c5bc5723064ba9f0cdb8c3b3d11605"
+    },
+    "ordinary/20/2/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "322d2657c2447a6e18e952ec56b29f00dca4d466f3a5adc46214a763ef1767c6"
+    },
+    "ordinary/20/2/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "c4cee1340ee2a019fb79b760a94dcde384b8dca09f33eb4ed69007f9d73d7f38"
+    },
+    "ordinary/20/3/0/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "b11086b43e0285eda7b55a1fa402987145df5db38b11ee1ea4f0bd5efaebd5f3"
+    },
+    "ordinary/20/3/2/0": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "1b92d2004496d467351b9b0688214524d7f3d28329ceba96ac21317eb92b0376"
+    },
+    "ordinary/20/3/0/1": {
+      "size": [
+        80,
+        80
+      ],
+      "rgba": "46f63afd24f4be5e42d4b2290293f869b333d672120c64b8f0adcdcde216808e"
+    },
+    "weapon-card/tollBell/base": {
+      "size": [
+        92,
+        112
+      ],
+      "rgba": "5632591b204b105471406a7f75f82d6903e6bba759d4b369bcba50128c9ae19d"
+    },
+    "weapon-card/tollBell/evo": {
+      "size": [
+        88,
+        88
+      ],
+      "rgba": "414cd43470f50b511b5a8bb5890dbb41cf6ac500edfae8130f9059d4bc84bf54"
+    },
+    "weapon-card/starCompass/base": {
+      "size": [
+        101,
+        112
+      ],
+      "rgba": "4379892b4af23f53298a277f98545a48b7be78060ad82aeb7f78f9de28c9838c"
+    },
+    "weapon-card/starCompass/evo": {
+      "size": [
+        88,
+        88
+      ],
+      "rgba": "a234c3f76175c73d58533484d95a2784f2e7ed04c0579de81058bbfb2ed37461"
+    },
+    "weapon-card/funeralLantern/base": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "a71bf5b6c21649a262c9e1ffbe210d835dc48f7cd92ad0b2cb69e99e4fc13556"
+    },
+    "weapon-card/funeralLantern/evo": {
+      "size": [
+        160,
+        160
+      ],
+      "rgba": "c1b04101b1e845a32ceba30754c834e97d821c8d29429c24b4ac0ee2151ded48"
+    },
+    "weapon-card/hammer/base": {
+      "size": [
+        192,
+        192
+      ],
+      "rgba": "d5f1dc2f2a036a2662e20528f46dac2de087605aeeb0394951290184acec1824"
+    },
+    "weapon-card/hammer/evo": {
+      "size": [
+        192,
+        192
+      ],
+      "rgba": "acb4876525ea920a5eff7e03e17f7c76cb4d9071205105a60dbf6b1bfdc38d40"
+    },
+    "weapon-card/graveChain/base": {
+      "size": [
+        192,
+        192
+      ],
+      "rgba": "0dcf84e4e6a100dc81b454b6e7b3fb5fc9e09a0d992726f26efcb308c1bb0e00"
+    },
+    "weapon-card/graveChain/evo": {
+      "size": [
+        192,
+        192
+      ],
+      "rgba": "6e32d45db3aa4b99ea9248d2a967c1f1fc907bc5aa4622bd735ef5369ee106e5"
+    },
+    "world/0/844/high": {
+      "size": [
+        844,
+        390
+      ],
+      "rgba": "e7c7c90baa5016e928d2f66ba5e862bb2d3f3262b24539554b955d8dd94999ae"
+    },
+    "world/0/844/medium": {
+      "size": [
+        633,
+        293
+      ],
+      "rgba": "5f4322959857a6f61446dc6b19e73a8251e5a4b4af075332814aa37a32548e9e"
+    },
+    "world/0/844/low": {
+      "size": [
+        422,
+        195
+      ],
+      "rgba": "53d0ebe05f89d0d3d71ecfa8e200cf67c100a5fee5a8ebd77633aaea425750c0"
+    },
+    "world/1/844/high": {
+      "size": [
+        844,
+        390
+      ],
+      "rgba": "86b8cc02b7ae59b1666e3e496df4d07220f1e7ff2bfa0e1a7cd3d2735d6d2d5a"
+    },
+    "world/1/844/medium": {
+      "size": [
+        633,
+        293
+      ],
+      "rgba": "ce45f02c0c955fdc05be063c7ca7dd3f634e7869e7e61441da5429bfad5c3c9f"
+    },
+    "world/1/844/low": {
+      "size": [
+        422,
+        195
+      ],
+      "rgba": "19faeaf2de8080df1e371f948cb2f43a755ac7423246d04b98f4bef0363381a9"
+    }
+  }
+}
