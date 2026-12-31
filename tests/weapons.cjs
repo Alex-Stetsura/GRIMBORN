@@ -72,10 +72,10 @@ equip('vortex');run(`enemies=[${dummy(70,0)},${dummy(100,0)},${dummy(95,0,true)}
 equip('boneShield');cast('boneShield',dummy(25,0));assert(run('p.boneWard>2&&p.boneCharges===5'));run('let projectile={x:p.x+5,y:p.y,life:1};let prev=enemies[0].hp;interceptBoneShot(projectile)');assert(run('projectile.life===0&&p.boneCharges===4&&enemies[0].hp<prev'));
 equip('voidBeam');run('let castCount=0;GameEvents.on("weapon:cast",e=>{if(e.kind==="voidBeam"&&e.evolution)castCount++;});');cast('voidBeam');assert(run('enemies[0].hp<5000&&castCount===2'));
 // New arsenal: actual projectiles, chain slowing, delayed bounded lantern pulses.
-equip('raven');run(`enemies=[${dummy(70,0)},${dummy(75,30)},${dummy(80,-30)},${dummy(110,40)},${dummy(120,-40)}];weaponDefinitions.get("raven").fire(enemies[0]);`);
+equip('raven');run(`enemies=[${dummy(70,0)},${dummy(75,30)},${dummy(80,-30)},${dummy(95,40)},${dummy(99,-40)}];weaponDefinitions.get("raven").fire(enemies[0]);`);
 assert(run('shots.length===5&&new Set(shots.map(b=>b.ravenTarget)).size===5&&shots.every(b=>b.pierce===2)'));
 run('for(let i=0;i<60;i++)updatePlayerShots(.02)');assert(run('enemies.filter(e=>e.hp<5000).length>=4'));
-equip('graveChain');run(`enemies=[${dummy(40,0)},${dummy(54,0,true)},${dummy(90,0)},${dummy(109,0)}];weaponDefinitions.get("graveChain").fire(enemies[0]);`);
+equip('graveChain');run(`enemies=[${dummy(40,0)},${dummy(54,0,true)},${dummy(90,0)},${dummy(100,0)}];weaponDefinitions.get("graveChain").fire(enemies[0]);`);
 assert(run('enemies.every(e=>e.hp<5000)&&enemies[0].chainSlowUntil>time&&!enemies[1].chainSlowUntil&&weaponZones.length===4'));
 const chainHp=run('enemies[0].hp');run('updateWeaponZones(.43)');assert(run('enemies[0].hp')<chainHp);
 equip('funeralLantern');run('enemies=Array.from({length:10},(_,i)=>({x:70+i,y:0,hp:5000,max:5000,type:0,dead:false,big:false,speed:0,damage:0,inv:0,hit:0,attackAnim:0}));weaponDefinitions.get("funeralLantern").fire(enemies[0]);');

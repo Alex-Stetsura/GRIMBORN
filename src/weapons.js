@@ -11,10 +11,20 @@ function aimAngle(target,origin=p){
 function targetLineBlocked(origin,dx,dy,requireLine){
  return requireLine&&(requireLine==="projectile"?LocationGeometry.projectileBlock(map,origin.x,origin.y,dx,dy,1):LocationGeometry.firstBlock(map,origin.x,origin.y,dx,dy,0));
 }
+// Initial aimed casts may choose a body that is genuinely in the projected
+// viewport, including the same small visible-edge allowance once reserved
+// for Malkar. Secondary flight, chain propagation and physical area hits
+// keep their existing world-space reach.
+function visibleCombatBody(e){
+ const dx=e.x-p.x,screenY=(e.y-p.y)*.72;
+ const side=e.big?26:e.type>=8?13:9,below=e.big?48:e.type>=8?28:20;
+ return Math.abs(dx)<W/2+side&&screenY>-H/2-4&&screenY<H/2+below;
+}
+function visibleSoloAim(e){return !!window.CampaignCoop?.active||visibleCombatBody(e);}
 function autoTarget(origin=p,used=[],range=p.range,requireLine=false,eligible=null){
  let best=null,blocked=null,bestDist=range*range,blockedDist=bestDist;
  for(const e of enemies){
-  if(e.dead||ghostPhased(e)||used.includes(e)||eligible&&!eligible(e))continue;
+  if(e.dead||ghostPhased(e)||used.includes(e)||origin===p&&!visibleSoloAim(e)||eligible&&!eligible(e))continue;
   const dx=e.x-origin.x,dy=e.y-origin.y,n=dx*dx+dy*dy;
   if(e.immortalBy&&!e.immortalBy.dead){
    if(n<blockedDist&&!targetLineBlocked(origin,dx,dy,requireLine)){blocked=e;blockedDist=n;}
@@ -36,7 +46,7 @@ const GuardianPrimaryFocus=(()=>{
   // Fallback being present also preserves class-specific native readiness,
   // including Archanit's four-stage claw adapter.
   if(!fallback||!p.guardianPrimaryFocus||state!=="play")return fallback;
-  const g=guardian();if(!g||ghostPhased(g)||g.immortalBy&&!g.immortalBy.dead||hero===7&&!Malkar.visibleEnemy(g))return fallback;
+  const g=guardian();if(!g||ghostPhased(g)||g.immortalBy&&!g.immortalBy.dead||!visibleCombatBody(g))return fallback;
   const range=basicAttackReach(),dx=g.x-p.x,dy=g.y-p.y;
   if(dx*dx+dy*dy>=range*range)return fallback;
   // Ranged preference requires a visually clear projectile line; ordinary
@@ -103,9 +113,9 @@ function basicProjectileLifetime(speed,diagonalPadding=0,minLife=1.4){
 }
 function basicRangeCardText(){
  if(hero===7)return "+25 к максимальной дальности и выбору цели оружия. Нити — только по видимым целям; эхо — 90% дальности.";
- if(!isMeleeHero(hero))return "+25 к дальности основной автоатаки и выбору цели оружия";
+ if(!isMeleeHero(hero))return "+25 к дальности основной автоатаки и выбору видимой цели оружия";
  const base=basicAttackReach(),next=basicAttackReach(p,hero,p.range+25),extra=Math.round(next-base);
- return "+25 к дальности выбора цели дополнительного оружия"+(extra?"; основной удар +"+extra+" (предел "+meleeReachCaps[hero].cap+")":"; основной удар достиг предела "+meleeReachCaps[hero].cap);
+ return "+25 к дальности выбора видимой цели дополнительного оружия"+(extra?"; основной удар +"+extra+" (предел "+meleeReachCaps[hero].cap+")":"; основной удар достиг предела "+meleeReachCaps[hero].cap);
 }
 function shoot(e,fire=false){return HeroBuilds.basic(e,fire,shootNative);}
 function shootNative(e,fire=false,nativeDamage=p.damage,extraPierce=0){
@@ -465,7 +475,7 @@ function arachnidSpit(dt){
  const reach=basicAttackReach(),limit=185+Math.min(35,Math.max(0,p.range-98));
  let target=null,nearest=limit;
  for(const e of enemies){
-  if(e.dead||ghostPhased(e)||e.immortalBy&&!e.immortalBy.dead)continue;
+  if(e.dead||ghostPhased(e)||e.immortalBy&&!e.immortalBy.dead||!visibleSoloAim(e))continue;
   const d=dist(e,p);
   if(d<=reach||d>nearest||LocationGeometry.projectileBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,1))continue;
   target=e;nearest=d;
@@ -489,7 +499,7 @@ function shootLeinadWeb(){
  if(!target){
   let n=Infinity,f=Infinity;const reach=basicAttackReach();
   for(const e of enemies){
-   if(e.dead||ghostPhased(e)||(e.immortalBy&&!e.immortalBy.dead))continue;
+   if(e.dead||ghostPhased(e)||(e.immortalBy&&!e.immortalBy.dead)||!visibleSoloAim(e))continue;
    const d=dist(origin,e);if(d>radius||LocationGeometry.firstBlock(map,origin.x,origin.y,e.x-origin.x,e.y-origin.y,0))continue;
    if(d>reach&&d<f){far=e;f=d;}else if(d<=reach&&d<n){near=e;n=d;}
   }

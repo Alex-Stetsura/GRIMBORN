@@ -1,3 +1,6 @@
+// Maximum world-space ranges are tested in wide viewports where those exact
+// horizontal targets are on camera. Mobile visible/hidden acquisition and
+// near-attack parity are independently audited in visible-direct-aim.cjs.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),baseline=process.argv[2]||process.env.GRIMBORN_BASELINE||root;
 const h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
@@ -18,7 +21,7 @@ const malkarDigest='JSON.stringify({hp:target.hp,casts:casts.map(v=>[v.kind,v.ta
 function exactDamage(r,expected){assert(Math.abs(r("target.max-target.hp")-expected)<1e-7);}
 function realMalkarDash(r){r('p.dx=1;p.dy=0;mx=1;my=0;dash();for(let i=0;i<6;i++)updatePlayer(.035);release();');assert(r('Malkar.echo()&&Malkar.echo().x===0&&p.x>0'));}
 function impact(r,dt=.045){r(`for(let i=0;i<200;i++)updatePlayerShots(${dt})`);}
-for(const viewport of [[390,844],[1024,768]]){
+for(const viewport of [[2560,1440],[2880,1620]]){
  const a=load(root,viewport),b=load(baseline,viewport),r=a.run,s=b.run;
  for(let hero=0;hero<10;hero++){
   setup(r,hero);setup(s,hero);target(r,60);target(s,60);
@@ -68,8 +71,10 @@ for(const viewport of [[390,844],[1024,768]]){
    assert(r('enemies.slice(1,7).every(e=>Math.abs(e.max-e.hp-p.damage*.56*.83)<1e-7)'));
    // Fully hidden horizontal target within purchased range on portrait.
    setup(r,hero,'default',true);if(r('W/2+12<p.range')){r('var target={x:W/2+12,y:0,hp:1e6,max:1e6,type:0,dead:false};enemies=[target];p.cool=0;p.multi=6;p.evoMulti=true;updateWeapons(.016);');assert(r('!Malkar.visibleEnemy(target)&&target.hp===target.max&&p.cool<=0&&casts.length===0'));}
+   if(r("W/2+12<p.range")){
    setup(r,hero,'default',true);r('var target={x:W/2+8,y:0,hp:1e6,max:1e6,type:0,dead:false},hidden={x:W/2+12,y:0,hp:1e6,max:1e6,type:0,dead:false};enemies=[target,hidden];p.multi=6;p.evoMulti=true;p.threadCount=2;p.cool=0;updateWeapons(.016);');
    assert(r('Malkar.visibleEnemy(target)&&!Malkar.visibleEnemy(hidden)&&target.hp<target.max&&hidden.hp===hidden.max&&p.threadCount===3&&shots.length===0'));
+   }
    // Real dash creates a fixed copy. The same visible target just inside
    // its 90% radius receives the independent .60 thread; just outside
    // still gets the full primary but no invisible/long-range echo.

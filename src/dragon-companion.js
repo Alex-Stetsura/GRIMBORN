@@ -47,7 +47,7 @@ const DragonCompanion=(()=>{
    let best=Infinity;target=null;
    for(const e of enemies){
     const dist=Math.hypot(e.x-p.x,e.y-p.y);
-    if(dist>=p.range||dist>=best||!vulnerable(e)||LocationGeometry.blocked(map,e.x,e.y,0)||!visible(p,e))continue;
+    if(dist>=p.range||dist>=best||!vulnerable(e)||!visibleSoloAim(e)||LocationGeometry.blocked(map,e.x,e.y,0)||!visible(p,e))continue;
     target=e;best=dist;
    }
   }

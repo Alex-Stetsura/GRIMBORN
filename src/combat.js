@@ -24,7 +24,7 @@ function nearest(origin=p,used=[]){
 let best=null,range=p.range*p.range;
 
 for(let e of enemies){
-if(e.dead||ghostPhased(e)||used.includes(e))continue;
+if(e.dead||ghostPhased(e)||used.includes(e)||origin===p&&!visibleSoloAim(e))continue;
 const dx=origin.x-e.x,dy=origin.y-e.y;
 let n=dx*dx+dy*dy;
 
