@@ -297,7 +297,7 @@ const GuardianCinematic=(()=>{
   g.restore();return true;
  }
  function background(g,d,w,h,t){
-  g.imageSmoothingEnabled=false;const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#080a12");sky.addColorStop(.52,d.bg);sky.addColorStop(1,"#0d1016");g.fillStyle=sky;g.fillRect(0,0,w,h);
+  g.imageSmoothingEnabled=window.gameSettings?.graphics!=="low";g.imageSmoothingQuality="high";const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#080a12");sky.addColorStop(.52,d.bg);sky.addColorStop(1,"#0d1016");g.fillStyle=sky;g.fillRect(0,0,w,h);
   const base=h*.62;
   // Eight hand-built location silhouettes: roots, crystals, village roofs,
   // reeds, ramparts, cathedral lancets, crypt columns and abyss shards.
@@ -361,7 +361,7 @@ const GuardianCinematic=(()=>{
   // a scene with actual horizontal travel may use the live movement atlas.
   const spr=walking||stage>=0?GraphicsPacks.heroSprite(id,dir,frame,stage):StoryHeroNeutral.sprite(id,dir);
   g.save();stageContact(g,x,y-1,12*scale,3.5*scale,soft);g.translate(x,y);g.rotate(lean);
-  if(!walking&&stage<0){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";}
+  if(window.gameSettings?.graphics!=="low"||!walking&&stage<0){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";}
   if(spr)g.drawImage(spr,-20*scale,-37*scale,40*scale,40*scale);g.restore();
  }
  function seal(g,d,x,y,r,t){
@@ -373,16 +373,23 @@ const GuardianCinematic=(()=>{
   g.fillStyle="#241c27";g.beginPath();g.arc(0,0,r*.59,0,Math.PI*2);g.fill();
   g.textAlign="center";g.textBaseline="middle";g.font="bold "+Math.round(r*.94)+"px Georgia";g.fillStyle=d.color;g.fillText(d.symbol,0,0);g.restore();
  }
+ // The same eight chapter-specific authored materials used for dialogue
+ // also frame the victory and story sequences. Keep their original actor
+ // choreography, screen coordinates, duration and reward triggers.
+ function cinematicBackdrop(g,q,w,h,base,t){
+  if(chapterHasStage(q)){if(!Number.isFinite(q.cam))q.cam=180;const painted=forestArrivalStage(g,q,w,h,base,1,t);if(painted)return true;}
+  background(g,q.theme,w,h,t);return false;
+ }
  function paintSeal(g,q,t,w,h){
   const d=q.theme,base=h*.63,bx=w*.55,by=base;
-  background(g,d,w,h,t);
+  const detailed=cinematicBackdrop(g,q,w,h,base,t);
   const collapse=smooth(t/1.7),burst=smooth((t-.75)/1.5),walk=smooth((t-1.6)/1.85),take=smooth((t-3.1)/.9),read=smooth((t-4)/.9);
   // Collapse the exact guardian silhouette; coloured fragments split from body.
   if(t<2.1&&q.sprite){g.save();g.translate(bx,by);g.rotate(collapse*.72);g.globalAlpha=1-collapse;g.scale(1+collapse*.22,Math.max(.09,1-collapse*.75));g.drawImage(q.sprite,-65,-118,130,130);g.restore();}
   if(t<3.1)for(let i=0;i<40;i++){const a=i*2.39,rad=(18+(i*9%35))*burst,px=bx+Math.cos(a)*rad,py=by-44+(Math.sin(a)*rad*.7)-burst*(8+i%8);g.save();g.globalAlpha=(1-smooth((t-1.55)/1.45))*.85;G(g,px,py,2+i%4,1+i%3,i%4?d.prop:d.color);g.restore();}
   // Real hero model walks, kneels forward to pick up the seal and lifts it to read.
   const hx=lerp(w*.20,bx-20,walk),kneel=Math.sin(take*Math.PI)*.24;
-  drawHero(g,q.hero,hx,by,1.05,Math.floor(t*8)%6,1,-1,kneel,false,walk>0&&walk<1);
+  drawHero(g,q.hero,hx,by,1.05,Math.floor(t*8)%6,1,-1,kneel,detailed,walk>0&&walk<1);
   if(t>=.85){const sy=lerp(by-10,by-27,take),sx=lerp(bx,hx+9,take),r=lerp(6,11,read);seal(g,d,sx,sy,r,t);if(take<1)glow(g,bx,by-7,18,d.color,.22);}
   if(read>0){g.save();g.globalAlpha=read;seal(g,d,w*.50,h*.36,17+read*5,t);g.restore();}
   // The actual next land is previewed before the route opens. A short
@@ -391,23 +398,36 @@ const GuardianCinematic=(()=>{
    if(t<6.55)G(g,0,0,w,h,"rgba(4,5,10,"+smooth((t-6.12)/.43)+")");
    else {
     const next=THEMES[q.map+1],u=smooth((t-6.55)/.6),gateX=w*.56,gateY=base;
-    background(g,next,w,h,t);glow(g,gateX,gateY-38,56,next.color,.42);
-    shape(g,[[gateX-21,gateY],[gateX-21,gateY-57],[gateX-12,gateY-72],[gateX+12,gateY-72],[gateX+21,gateY-57],[gateX+21,gateY]],"#14131c");
-    stroke(g,[[gateX-22,gateY],[gateX-22,gateY-57],[gateX-12,gateY-72],[gateX+12,gateY-72],[gateX+22,gateY-57],[gateX+22,gateY]],next.color,3);
-    for(let i=0;i<5;i++){const y=gateY-12-i*12;G(g,gateX-17,y,34,2,next.color+"45");}
+    const preview=q.nextStagePreview||(q.nextStagePreview={map:q.map+1,theme:next,cam:180,kind:"arrival"});
+    const nextDetailed=cinematicBackdrop(g,preview,w,h,base,t-6.55);glow(g,gateX,gateY-38,56,next.color,.42);
+    // A solid native arch around an animated, chapter-coloured opening.
+    // The local stage and grounded chapter prop distinguish every route.
+    const arch=typeof EncounterPropArt!=="undefined"?EncounterPropArt.sprite(EncounterPropArt.names.indexOf("portal")):null;
+    if(arch){
+     g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+     const light=g.createRadialGradient(gateX,gateY-33,2,gateX,gateY-33,36);
+     light.addColorStop(0,next.color+"d0");light.addColorStop(.58,next.color+"60");light.addColorStop(1,"#17151f00");g.fillStyle=light;
+     g.beginPath();g.moveTo(gateX-18,gateY-2);g.lineTo(gateX-18,gateY-44);g.quadraticCurveTo(gateX,gateY-70,gateX+18,gateY-44);g.lineTo(gateX+18,gateY-2);g.closePath();g.fill();
+     for(let i=0;i<10;i++){let f=((t-6.55)*.48+i*.137)%1;g.globalAlpha=(1-f)*.62;G(g,gateX+Math.sin(i*2.39+f*2.6)*13,gateY-6-f*57,1,1,next.color);}
+     g.globalAlpha=1;stageContact(g,gateX,gateY-1,31,5,nextDetailed);g.drawImage(arch,gateX-45,gateY-86,90,90);g.restore();
+     if(nextDetailed)chapterProp(g,q.map+1,gateX+40,gateY+3,t);
+    }else{
+     shape(g,[[gateX-21,gateY],[gateX-21,gateY-57],[gateX-12,gateY-72],[gateX+12,gateY-72],[gateX+21,gateY-57],[gateX+21,gateY]],"#14131c");
+     stroke(g,[[gateX-22,gateY],[gateX-22,gateY-57],[gateX-12,gateY-72],[gateX+12,gateY-72],[gateX+22,gateY-57],[gateX+22,gateY]],next.color,3);
+    }
     const gateWalk=smooth((t-6.6)/1.8);
-    drawHero(g,q.hero,lerp(w*.28,gateX-18,gateWalk),base,1.05,Math.floor(t*8)%6,1,-1,0,false,gateWalk>0&&gateWalk<1);
+    drawHero(g,q.hero,lerp(w*.28,gateX-18,gateWalk),base,1.05,Math.floor(t*8)%6,1,-1,0,nextDetailed,gateWalk>0&&gateWalk<1);
     G(g,0,0,w,h,"rgba(4,5,10,"+(1-u)+")");
    }
   }
  }
  function paintStory(g,q,t,w,h){
   const d=q.theme,base=h*.65,walk=smooth(t/1.5),heroX=w*.26+walk*w*.19,speaker=q.speaker;
-  background(g,d,w,h,t);
+  const detailed=cinematicBackdrop(g,q,w,h,base,t);
   if(q.kind==="death"){const rise=smooth((t-.4)/1.8);drawHero(g,q.hero,w*.43,base,1.25,0,0,-1,-1.3*(1-rise));glow(g,w*.56,base-9,24,"#eab16d",.6);for(let i=0;i<4;i++){const x=w*.56+(i-1.5)*4,hh=8+Math.sin(t*7+i)*3;shape(g,[[x-4,base],[x,base-hh],[x+4,base]],i%2?"#f4cb86":"#a95d39");}}
-  else drawHero(g,q.hero,heroX,base,1.15,Math.floor(t*8)%6,1,-1,0,false,walk>0&&walk<1);
+  else drawHero(g,q.hero,heroX,base,1.15,Math.floor(t*8)%6,1,-1,0,detailed,walk>0&&walk<1);
   const npc=StoryPortraits.sprite(speaker);
-  if(speaker==="keeper"||StoryPortraits.authoredMetrics(speaker)){npcActor(g,speaker,w*.71,base,t,true,d);}else if(npc){const x=w*.71,bob=Math.sin(t*2)*1.3;g.save();g.globalAlpha=.9;g.drawImage(npc,x-24,base-54+bob,48,54);g.restore();glow(g,x,base-28,35,d.color,.18);}
+  if(speaker==="keeper"||StoryPortraits.authoredMetrics(speaker)){npcActor(g,speaker,w*.71,base,t,true,d,detailed);}else if(npc){const x=w*.71,bob=Math.sin(t*2)*1.3;g.save();g.globalAlpha=.9;g.drawImage(npc,x-24,base-54+bob,48,54);g.restore();glow(g,x,base-28,35,d.color,.18);}
   if(q.kind==="ending"){const u=smooth((t-.4)/2.3);seal(g,d,w*.53,h*.36,8+u*12,t);for(let i=0;i<12;i++){const a=i*Math.PI/6;stroke(g,[[w*.53+Math.cos(a)*22,h*.36+Math.sin(a)*22],[w*.53+Math.cos(a)*(26+u*17),h*.36+Math.sin(a)*(26+u*17)]],d.color+"80");}}
  }
  // The same native stage follows every authored line, independent of the
@@ -511,21 +531,30 @@ const GuardianCinematic=(()=>{
   if(!forest)for(let i=0;i<19;i++){const x=((i*43-focus*.28+t*3)%w+w)%w,y=(i*67%Math.max(1,Math.floor(h)));G(g,x,y,1+i%2,1,d.color+"32");}
   if(q.index===0&&t<.25)G(g,0,0,w,h,"rgba(4,5,9,"+(.3*(1-u*4))+")");
  }
+ function cinematicRaster(cv,w,h,baseDensity=1){
+  const q=window.gameSettings?.graphics||"high",target=q==="low"?1:q==="medium"?Math.max(1.5,baseDensity):Math.max(2,baseDensity);
+  const density=Math.min(target,Math.sqrt(1250000/(w*h))),bw=Math.max(1,Math.round(w*density)),bh=Math.max(1,Math.round(h*density));
+  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
+  cv.style.imageRendering=q==="low"?"pixelated":"auto";
+  const g=cv.getContext("2d");g.save();g.scale(bw/w,bh/h);g.imageSmoothingEnabled=q!=="low";g.imageSmoothingQuality="high";return g;
+ }
  function updateDialogue(now){
   const q=conversation;if(!q||active)return false;
   const cv=$("storySceneCanvas");if(!cv)return false;
-  // Dialogue scenes use smooth authored art; the actual gameplay and
-  // separate guardian collapse cinematic retain their original rendering.
-  cv.style.imageRendering=q.id==="m0-arrival"||chapterHasStage(q)?"auto":"";
   if(q.start===null)q.start=now;if(q.lineStart===null)q.lineStart=now;
   const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   const t=Math.max(0,(now-q.start)/1000),age=Math.max(0,(now-q.lineStart)/1000),u=reduced?1:smooth(age/.85);
   q.cam=lerp(q.fromCam,q.target,u);q.zoom=lerp(q.fromZoom,q.targetZoom,u);
   const aspect=Math.max(.35,Math.min(3,W/Math.max(1,H))),w=Math.round(360*Math.max(1,aspect)),h=Math.round(360/Math.min(1,aspect));
-  const density=q.cast.includes("keeper")||chapterHasStage(q)?Math.min(2,Math.sqrt(1250000/(w*h))):1;
-  const bw=Math.round(w*density),bh=Math.round(h*density);
-  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
-  const ctx=cv.getContext("2d");ctx.save();ctx.scale(bw/w,bh/h);
+  // The already approved authored dialogue frames were native 2x.
+  // Preserve their exact sampling and camera; only the older fallback
+  // dialogues need the new quality policy.
+  let ctx;
+  if(chapterHasStage(q)){
+   const density=Math.min(2,Math.sqrt(1250000/(w*h))),bw=Math.round(w*density),bh=Math.round(h*density);
+   if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
+   cv.style.imageRendering="auto";ctx=cv.getContext("2d");ctx.save();ctx.scale(bw/w,bh/h);
+  }else ctx=cinematicRaster(cv,w,h,q.cast.includes("keeper")?2:1);
   paintConversation(ctx,q,w,h,reduced?2:t,u);ctx.restore();
   const el=$("storyTyped"),n=reduced?q.text.length:Math.min(q.text.length,Math.max(1,Math.floor(age*58)));
   if(el&&el.textContent!==q.text.slice(0,n))el.textContent=q.text.slice(0,n);
@@ -555,7 +584,7 @@ const GuardianCinematic=(()=>{
   let t=Math.max(0,(now-q.start)/1000);
   if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)t=Math.max(t,q.kind==="seal"?4.95:1.55);
   if((now-q.start)/1000>=q.duration){skip();return false;}
-  const cv=$("gcCanvas");if(cv.width!==WV||cv.height!==HV){cv.width=WV;cv.height=HV;}const g=cv.getContext("2d");
+  const cv=$("gcCanvas"),g=cinematicRaster(cv,WV,HV,1);
   if(q.kind==="seal"){
    paintSeal(g,q,t,WV,HV);
    const stage=t<1.6?0:t<3.4?1:t<4.2?2:t<6.55||!q.theme.gate?3:4;
@@ -566,12 +595,12 @@ const GuardianCinematic=(()=>{
     if(stage===4){$("gcTitle").textContent=q.theme.gate;$("gcCaptionTitle").textContent="Новая глава";$("gcCaptionText").textContent="Печать указывает дорогу. Врата открыты.";}
    }
   }else paintStory(g,q,t,WV,HV);
-  $("gcProgress").style.width=Math.min(100,(now-q.start)/10/q.duration)+"%";return true;
+  g.restore();$("gcProgress").style.width=Math.min(100,(now-q.start)/10/q.duration)+"%";return true;
  }
  function inline(scene,speaker,index){
-  if(!scene)return;const cv=$("storyVignetteCanvas");if(!cv)return;cv.width=220;cv.height=104;
-  const d=THEMES[scene.map??0]||THEMES[0],q={theme:d,hero,kind:scene.kind,speaker};
-  paintStory(cv.getContext("2d"),q,1.7+index*.17,220,104);lastInlineKey=scene.id+":"+index;inlineT=0;
+  if(!scene)return;const cv=$("storyVignetteCanvas");if(!cv)return;
+  const d=THEMES[scene.map??0]||THEMES[0],q={theme:d,map:scene.map??0,hero,kind:scene.kind,speaker},ctx=cinematicRaster(cv,220,104,1);
+  paintStory(ctx,q,1.7+index*.17,220,104);ctx.restore();lastInlineKey=scene.id+":"+index;inlineT=0;
  }
  GameEvents.on("run:beforeStart",()=>{skip();endDialogue();});
  // Escape/Enter skip the topmost cinematic only; underlying dialogue stays open.
