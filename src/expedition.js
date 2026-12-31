@@ -5,17 +5,20 @@ const Expedition=(()=>{
  const base=[25,34,44],huntBonus=[15,20,25],extra=[45,56,68];
  let r=null,serial=0;
  const active=()=>!!r&&!r.settled;
- const supported=id=>id===0||[1,2,3].includes(id)&&CampaignProgress.isUnlocked(id);
+ const supported=id=>id===0||[1,2,3,4].includes(id)&&CampaignProgress.isUnlocked(id);
  const cave=()=>r?.map===1;
  const village=()=>r?.map===2;
  const swamp=()=>r?.map===3;
+ const fortress=()=>r?.map===4;
  const caveName="Последний спуск",caveColor="#9cc5d4";
  const caveBase=[38,48,60],caveExtra=[37,48,60],caveRepeat=[12,15,18],caveRepeatExtra=[8,10,12],LEASH=142,ESCORT_SPEED=76;
  const villageName="Пепел жатвы",villageColor="#d7a47d";
  const villageBase=[48,60,74],villageExtra=[42,56,70],villageRepeat=[14,18,22],villageRepeatExtra=[9,12,16];
  const swampName="Огни на насыпи",swampColor="#b5c29a";
  const swampBase=[20,27,34],swampExtra=[16,22,28],swampRepeat=[4,5,6],swampRepeatExtra=[4,5,6],SWAMP_IGNITE=2.4;
- const name=id=>id===3?swampName:id===2?villageName:id===1?caveName:title;
+ const fortressName="Пепельный арсенал",fortressColor="#dfb48a";
+ const fortressBase=[32,43,54],fortressExtra=[25,34,43],fortressRepeat=[8,10,13],fortressRepeatExtra=[6,8,10];
+ const name=id=>id===4?fortressName:id===3?swampName:id===2?villageName:id===1?caveName:title;
  const bit=()=>1<<level;
  const mask=(q,k)=>Math.max(0,Number(q?.[k])||0)&7;
  function regionalReward(key,area,first,bonus,repeat,repeatBonus,risk){
@@ -25,6 +28,7 @@ const Expedition=(()=>{
  const caveReward=(risk=false)=>regionalReward("expeditionCave",1,caveBase,caveExtra,caveRepeat,caveRepeatExtra,risk);
  const villageReward=(risk=false)=>regionalReward("expeditionVillage",2,villageBase,villageExtra,villageRepeat,villageRepeatExtra,risk);
  const swampReward=(risk=false)=>regionalReward("expeditionSwamp",3,swampBase,swampExtra,swampRepeat,swampRepeatExtra,risk);
+ const fortressReward=(risk=false)=>regionalReward("expeditionFortress",4,fortressBase,fortressExtra,fortressRepeat,fortressRepeatExtra,risk);
  const runLimit=()=>limit;
  function cavePos(x,y,n=40){return LocationGeometry.clearing(1,x,y,n);}
 
@@ -55,10 +59,19 @@ const Expedition=(()=>{
    const riskPath=[{x:lamps[2].x,y:lamps[2].y+153},{x:x+400,y:lamps[2].y+153}];
    r={id:++serial,map:3,phase:"source",camp,lamps,riskPath,pathIndex:0,index:0,last:0,flame:0,flameMax:0,finalHold:0,litCount:0,relights:0,hitLoss:0,wetTime:0,wet:false,damageAt:-1e9,waves:[false,false,false,false],risk:false,settled:false,targets:[],boss:null,hold:0,wave:false,path:null};
   }
+  if(enabled&&map===4&&supported(map)){
+   const sites=FortressArsenal.createSites(),camp=LocationGeometry.clearing(4,-43,13,35);
+   if(sites)r={id:++serial,map:4,phase:"seek",camp,sites,index:0,recovered:0,targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
+  }
   $("sideQuestInteract").classList.add("hidden");
  }
  function open(){
   if(state!=="menu"||!supported(map))return false;
+  if(map===4){
+   const q=save.expeditionFortress;
+   panel(`<div class="curse-card" style="--soul-color:${fortressColor}"><div class="eyebrow">ПЕПЕЛЬНАЯ КРЕПОСТЬ · ЭКСПЕДИЦИЯ</div><h2>${fortressName}</h2><p>Два оружейных склада скованы железными цепями. Активируй осадную башню у каждого сундука, подставь замок под настоящий выстрел и уйди поперёк линии, когда прицел зафиксируется. Стены останавливают стрелу. Забери припасы из разбитых складов и вернись к костру.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${fortressReward(false)} ◈ · со складом маршала ${fortressReward(true)} ◈</span></div><p>Можно рискнуть ради третьего склада: две цепи, два попадания башни. До 12 минут. Повторы дают меньшую награду; смерть и уход не оплачиваются. Печать Хранителя не открывается.</p>${q?.clears?`<p>Арсеналов: ${q.clears} · складов маршала: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Запись оружейника:</b> «Сталь не держит проклятого, когда сам маршал направляет стрелу на свои оковы».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
+   state="expedition-menu";return true;
+  }
   if(map===3){
    const q=save.expeditionSwamp;
    panel(`<div class="curse-card" style="--soul-color:${swampColor}"><div class="eyebrow">МЁРТВЫЕ ТОПИ · ЭКСПЕДИЦИЯ</div><h2>${swampName}</h2><p>Огни переправы погасли. Возьми пламя у сторожевого фонаря, перенеси его через настоящую переправу к двум маякам. Пламя угасает со временем, быстрее на сыром берегу и после полученных ударов. Если погасло, вернись к последнему зажжённому фонарю и попробуй снова. Второй маяк открывает выбор: возвращение или путь к затерянному огню.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${swampReward(false)} ◈ · с затерянным маяком ${swampReward(true)} ◈</span></div><p>До 12 минут. Первый успех на каждой сложности даёт полную награду, повторный — меньшую. За гибель и уход без возвращения награды нет. Печать Хранителя не открывается.</p>${q?.clears?`<p>Переправ: ${q.clears} · третий маяк: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Запись паромщика:</b> «Когда все три огня горят, путник видит берег. Когда гаснет последний, не ищи короткой дороги по воде».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
@@ -79,10 +92,11 @@ const Expedition=(()=>{
  }
  function begin(){
   if(!["expedition-menu","over"].includes(state)||!supported(map)||!readyToStartRun())return false;
-  chosenChallenge=null;start({expedition:true});return true;
+  if(map===4&&!FortressArsenal.createSites()){toast("СКЛАДЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}chosenChallenge=null;start({expedition:true});return true;
  }
  function target(){
   if(!active())return null;
+  if(fortress())return fortressTarget();
   if(swamp())return swampTarget();
   if(village())return r.phase==="return"||r.phase==="extract"?r.camp:r.sites[r.index];
   if(cave()){
@@ -95,6 +109,11 @@ const Expedition=(()=>{
   return null;
  }
  function near(){
+  if(fortress()){
+   if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["seek","unlock","choice","return"].includes(r.phase))return false;
+   const dest=r.phase==="return"?r.camp:r.sites[r.index];
+   return !!dest&&dist(p,dest)<=42&&!LocationGeometry.firstBlock(4,p.x,p.y,dest.x-p.x,dest.y-p.y,0);
+  }
   if(swamp()){
    if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["source","carrying","recover","choice","return"].includes(r.phase)||r.phase==="carrying"&&r.flame<=0)return false;
    const dest=r.phase==="return"?r.camp:r.phase==="recover"?r.lamps[r.last]:r.lamps[r.index];
@@ -130,6 +149,7 @@ const Expedition=(()=>{
   $("sideQuestInteract").classList.add("hidden");
   if(cave())return caveOffer();
   if(village())return villageOffer();
+  if(fortress())return fortressOffer();
   if(swamp())return swampOffer();
   if(r.phase==="hunt"||r.phase==="final"){
    const role=r.phase==="final"?"final":"hunt";
@@ -147,6 +167,13 @@ const Expedition=(()=>{
  }
  function choose(path){
   if(!active()||state!=="expedition-choice")return false;
+  if(fortress()){
+   if(r.phase!=="choice"||!["safe","risk"].includes(path))return false;
+   r.path=path;r.risk=path==="risk";
+   if(r.risk){r.index=2;r.phase="seek";toast("СКЛАД МАРШАЛА · ДВЕ ЦЕПИ");}
+   else{r.phase="return";toast("ПРИПАСЫ СОБРАНЫ · ВЕРНИСЬ К КОСТРУ");}
+   state="play";resume();return true;
+  }
   if(swamp()){
    if(r.phase==="choice"&&["safe","risk"].includes(path)){
     r.path=path;r.risk=path==="risk";
@@ -187,6 +214,7 @@ const Expedition=(()=>{
   if(!active()||state!=="play")return;
   if(cave()){caveUpdate(dt);return;}
   if(village()){villageUpdate(dt);return;}
+  if(fortress()){fortressUpdate(dt);return;}
   if(swamp()){swampUpdate(dt);return;}
   if(time>=limit){r.expired=true;finish(false);return;}
   if(r.phase==="defend"){
@@ -202,9 +230,14 @@ const Expedition=(()=>{
   const btn=$("sideQuestInteract");btn.classList.toggle("hidden",!near());
   if(near())btn.textContent=r.phase==="seek"?"ОСМОТРЕТЬ КОСТЁР · E":r.phase==="hunt"?"ВЫЗВАТЬ ДОЗОРНОГО · E":r.phase==="final"?"ВЫЗВАТЬ КАПИТАНА · E":"ВЕРНУТЬСЯ · E";
  }
- function markers(){const t=target();if(swamp())return t?[{x:t.x,y:t.y,color:swampColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label||"Сухой проход",track:true}]:[];if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
+ function markers(){const t=target();if(fortress())return t?[{x:t.x,y:t.y,color:fortressColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":r.phase==="bait"?"Линия для выстрела":t.label,track:true}]:[];if(swamp())return t?[{x:t.x,y:t.y,color:swampColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label||"Сухой проход",track:true}]:[];if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
  function status(){
   if(!active())return "";
+  if(fortress()){
+   const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
+   const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Последний склад — реши":r.phase==="bait"?FortressArsenal.status(r.sites[r.index]):r.phase==="unlock"?"Открой разбитый склад":"Найди: "+t.label;
+   return "✦ "+label+distance+" · "+clock(Math.max(0,runLimit()-time));
+  }
   if(swamp()){
    const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
    const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Последний огонь — реши":r.phase==="recover"?"Огонь погас · вернись к фонарю":r.phase==="carrying"?`Пламя ${Math.ceil(r.flame)} с${r.index===3&&r.finalHold>0?" · Розжиг "+Math.floor(100*r.finalHold/SWAMP_IGNITE)+"%":r.wet?" · СЫРОЙ БЕРЕГ":""}`:"Найди сторожевой огонь";
@@ -228,6 +261,7 @@ const Expedition=(()=>{
   if(!active()||!["play","pause","expedition-choice","upgrade"].includes(state))return;
   if(cave()){caveDraw();return;}
   if(village()){villageDraw();return;}
+  if(fortress()){fortressDraw();return;}
   if(swamp()){swampDraw();return;}
   // The actual camp and ritual sites are made of the existing native forest
   // gravestones/logs/fire; the objective arrow works even without map purchase.
@@ -243,6 +277,7 @@ const Expedition=(()=>{
  function settle(win){
   if(cave())return caveSettle(win);
   if(village())return villageSettle(win);
+  if(fortress())return fortressSettle(win);
   if(swamp())return swampSettle(win);
   if(!active()||state==="over"||win&&(r.phase!=="extract"||p.hp<=0||dist(p,r.camp)>42||time>=limit)||!Economy.beginSettlement())return false;
   r.settled=true;
@@ -407,6 +442,53 @@ const Expedition=(()=>{
   if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("✦",x,y-52);}
   else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
   c.restore();
+ }
+ function fortressTarget(){
+  if(r.phase==="return"||r.phase==="extract")return r.camp;
+  const s=r.sites[r.index];return r.phase==="bait"?s.bait:s;
+ }
+ function fortressOffer(){
+  const s=r.sites[r.index];
+  if(r.phase==="seek"){
+   if(!FortressArsenal.begin(s))return false;r.phase="bait";
+   if(!s.wave){s.wave=true;for(let i=0;i<(r.index===2?8:5)&&enemies.length<125;i++){
+    const a=2.399*i+r.index,rr=160,spot=LocationGeometry.free(4,s.x+Math.cos(a)*rr,s.y+Math.sin(a)*rr,13),before=enemies.length;
+    if(dist(p,spot)<105)continue;
+    if(r.index===2&&i===0&&nightForcedAllowed(56))spawn(false,56);else spawn(false);
+    if(enemies.length===before)continue;const enemy=enemies.at(-1);enemy.x=spot.x;enemy.y=spot.y;enemy.expeditionId=r.id;enemy.expeditionRole="arsenal";r.targets.push(enemy);
+   }}
+   toast("БАШНЯ ПРОСНУЛАСЬ · ВЫЙДИ ЗА СУНДУК");return true;
+  }
+  if(r.phase==="unlock"&&s.breached&&!s.opened&&!s.active){
+   s.opened=true;s.openedAt=time;r.recovered++;particle(s.x,s.y,"#d4ab72",8);GameEvents.emit("expedition:arsenal-open",{id:r.id,index:r.index});
+   if(r.index===0){r.index=1;r.phase="seek";toast("ПЕРВЫЙ СКЛАД ОТКРЫТ");}
+   else if(r.index===1){r.phase="choice";toast("ДВА СКЛАДА · ВЫБЕРИ ПУТЬ");}
+   else{r.phase="return";toast("СКЛАД МАРШАЛА ОТКРЫТ · ВЕРНИСЬ");}
+   return true;
+  }
+  if(r.phase==="choice"){
+   state="expedition-choice";release();soundtrack.pause();
+   panel(`<div class="curse-card" style="--soul-color:${fortressColor}"><div class="eyebrow">ДВА СКЛАДА ОТКРЫТЫ</div><h2>Склад маршала</h2><p>В дальнем арсенале две железные цепи. Их разбивают два разных выстрела башни. Или забери припасы и возвращайся к костру.</p><button class="full start" onclick="Expedition.choose('safe')">Возвращение · ${fortressReward(false)} ◈</button><button class="full" onclick="Expedition.choose('risk')">Склад маршала · ${fortressReward(true)} ◈</button></div>`);return true;
+  }
+  if(r.phase==="return"){r.phase="extract";return !!fortressSettle(true);}
+  return false;
+ }
+ function fortressUpdate(dt){
+  if(time>=runLimit()){r.expired=true;fortressSettle(false);return;}
+  if(r.phase==="bait"&&FortressArsenal.update(r.sites[r.index],dt))r.phase="unlock";
+  const btn=$("sideQuestInteract"),ready=near();btn.classList.toggle("hidden",!ready);
+  if(ready)btn.textContent=r.phase==="seek"?"ОСМОТРЕТЬ ЗАМОК · E":r.phase==="unlock"?"ОТКРЫТЬ СКЛАД · E":r.phase==="choice"?"ВЫБРАТЬ ПУТЬ · E":"ВЕРНУТЬСЯ · E";
+ }
+ function fortressDraw(){
+  EncounterPropArt.draw("firepit",X(r.camp.x),Y(r.camp.y)+8,35,24);
+  for(const [i,s] of r.sites.entries())if(i<2||r.risk)FortressArsenal.draw(s);
+  const t=target();if(!t)return;let x=X(t.x),y=Y(t.y);c.save();c.fillStyle=fortressColor;
+  if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("✦",x,y-(r.phase==="bait"?15:45));}
+  else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
+  c.restore();
+ }
+ function fortressSettle(win){
+  return regionalSettle(win,{key:"expeditionFortress",rewards:fortressReward,valid:()=>r.recovered===(r.risk?3:2)&&r.path!==null,title:fortressName,color:fortressColor,success:"АРСЕНАЛ ВОЗВРАЩЁН",expired:"БАШНИ ЗАКРЫЛИ ПУТЬ",detail:()=>r.risk?"Три склада открыты, припасы в безопасности.":"Два склада открыты, припасы спасены.",loss:"Арсенал остался за стенами."});
  }
  function swampTarget(){
   if(r.phase==="return"||r.phase==="extract")return r.camp;

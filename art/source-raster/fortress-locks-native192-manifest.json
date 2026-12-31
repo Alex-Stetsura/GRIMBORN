@@ -1,0 +1,41 @@
+{
+  "sourceSHA256": "d5d1f375a976f4e0c7ec9cad974db68c804f50eaae253cb8e40ce88dc9f6696e",
+  "props": [
+    {
+      "slot": 0,
+      "bbox": [
+        13,
+        52,
+        178,
+        178
+      ],
+      "scale": 0.30303030303030304,
+      "sha256": "7f4eb1de8690f39782b5db6f86e093c4be68ecf06cf277f2fcf82948eae0f4e9",
+      "spanSHA256": "ea91a740f380787d823a111d6a07d866e5d81f26db840ad0ae441244790b5664"
+    },
+    {
+      "slot": 1,
+      "bbox": [
+        13,
+        52,
+        178,
+        178
+      ],
+      "scale": 0.30303030303030304,
+      "sha256": "3f4ab0a43ff69d76616d8bbc771d3cf5fad42e15273b4a8976abc4d3f34cf217",
+      "spanSHA256": "e1fe22330c4d944aa96f5915b33a1568478f2807371d3a4eecee13cdd435be7f"
+    },
+    {
+      "slot": 2,
+      "bbox": [
+        11,
+        12,
+        181,
+        178
+      ],
+      "scale": 0.30303030303030304,
+      "sha256": "4fac12e8dbf88d93bda6abac9a5f7e4671f172bfb1610ec06457647225b7541a",
+      "spanSHA256": "bc38c0aac53559b1bcaa66f27f33632797ef2e333f4156724576eee01090602b"
+    }
+  ]
+}
