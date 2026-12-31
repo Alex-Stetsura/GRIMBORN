@@ -1,0 +1,36 @@
+// Actual loaded 3D SOLO runtime: local profile transfer, never a cloud send.
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
+const key='grimborn_3d_solo_save_v1',bk=key+'_before_import';const orig=JSON.stringify({gold:777,kills:2,awards:[0],forest:true,mapChart:true,morbius:true,customField:123,ranger:{damage:2}});
+const h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];
+function make({raw=orig,standalone=false,unreadable=false}={}){
+ const code=h.replace('let capture=false;',`let capture=false,fail=null,corrupt=false,reloads=0,writes=[],readFail=${unreadable};`)
+  .replace(/ storage\.set\('grimborn_3d_solo_save_v1'[^\n]*\n/,raw===null?'\n':` storage.set(${JSON.stringify(key)},${JSON.stringify(raw)});\n`)
+  .replace('getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)',`getItem:k=>{if(readFail&&k===${JSON.stringify(key)})throw Error('SecurityError');return storage.get(k)??null},setItem:(k,v)=>{writes.push(k);if(fail===k)throw Error('QuotaExceededError');if(corrupt&&k===${JSON.stringify(key)}){corrupt=false;storage.set(k,'corrupt');return;}storage.set(k,v)},removeItem:k=>storage.delete(k)`)
+  .replace('ctx.window=ctx;',`ctx.location={reload(){reloads++}};ctx.navigator={standalone:${standalone}};ctx.window=ctx;`)
+  .replace('return {run,get,storage,','return {run,get,storage,writes,reloads:()=>reloads,fail:k=>fail=k,corrupt:()=>corrupt=true,');
+ return new Function('require','__dirname',code+';return load;')(require,__dirname)(root,[390,844]);
+}
+const profile=a=>JSON.parse(a.run('JSON.stringify(save)'));const evalStr=(r,s)=>r(JSON.stringify(s));
+function paste(a,c){a.get('transferImport').value=c;return a.run('SaveTransfer.previewInput()');}
+function envelope(profile,format='GRIMBORN-SOLO-3D',version=1){const payload=typeof profile==='string'?profile:JSON.stringify(profile);let n=2166136261;for(let i=0;i<payload.length;i++)n=Math.imul(n^payload.charCodeAt(i),16777619)>>>0;return JSON.stringify({format,version,checksum:n.toString(16).padStart(8,'0'),payload});}
+let src=make();src.run('main();shop();purchaseItem("bestiary");main();start();gold=100;time=1800;nextBoss=1800;spawnFinalGuardian();fixtureFinalHit(boss,1e9);completeGuardianVictory();main()');
+A(src.run('save.campaign.cleared[0]&&save.campaign.victories[0]===1&&save.gold>0&&save.bestiary'));src.run('save.story.malkar={"forest-arrival":true};save.customField={safe:"прежнее поле"};store();openSettings()');
+A.match(src.get('panel').innerHTML,/На экран «Домой»/);A.match(src.get('panel').innerHTML,/ПЕРЕНЕСТИ \/ СОХРАНИТЬ ПРОГРЕСС/);
+const beforeWrites=src.writes.length;src.run('SaveTransfer.open()');const code=src.get('transferExport').value;const expected=profile(src);A.deepEqual(JSON.parse(src.run(`JSON.stringify(SaveTransfer.decode(${JSON.stringify(code)}).profile)`)),expected);A.equal(src.writes.length,beforeWrites);A(src.run('SaveTransfer.copy()'));A.match(src.get('transferNotice').textContent,/Скопируй/);
+let dst=make({raw:null,standalone:true});dst.run('main();save.gold=42;store();openSettings()');A.match(dst.get('panel').innerHTML,/уже открыта отдельно/);dst.run('SaveTransfer.open()');const rawBefore=dst.storage.get(key),initial=profile(dst),startWrites=dst.writes.length;
+A(paste(dst,code));A.equal(dst.writes.length,startWrites);A.equal(dst.storage.get(key),rawBefore);A.match(dst.get('transferNotice').textContent,/Сейчас: ◈ 42\n|Сейчас: ◈ 42 ·/);A.match(dst.get('transferNotice').textContent,/Замена целиком/);A(!dst.get('transferConfirm').disabled);
+dst.run('SaveTransfer.invalidate()');A(!dst.run('SaveTransfer.confirm()'));A.equal(dst.writes.length,startWrites);A(paste(dst,code));A(dst.run('SaveTransfer.confirm()'));A.equal(dst.reloads(),1);A.deepEqual(JSON.parse(dst.storage.get(key)),expected);A.equal(dst.run('saveReadState'),'importPending');A(!dst.run('store()'));A.deepEqual(JSON.parse(dst.storage.get(key)),expected);A.deepEqual(JSON.parse(JSON.parse(dst.storage.get(bk)).session),initial);
+let re=make({raw:dst.storage.get(key)});A.deepEqual(profile(re),expected);A(re.run('save.campaign.cleared[0]&&save.bestiary'));A.deepEqual(re.run('save.customField.safe'),'прежнее поле');re.storage.set(bk,dst.storage.get(bk));re.run('main();SaveTransfer.open()');A(re.run('SaveTransfer.previewBackup()'));A(re.run('SaveTransfer.confirm()'));A.deepEqual(JSON.parse(re.storage.get(key)),initial);A.equal(re.reloads(),1);
+console.log('PASS real guardian progress, shop, historic extension, empty-device restore, preview no write, verified backup, exact reload and undo');
+src=dst=re=null;global.gc?.();
+const bad=make();bad.run('main();store();SaveTransfer.open()');const old=bad.storage.get(key),writes=bad.writes.length;
+const obj=JSON.parse(code);const invalid=['', '{bad',code.slice(0,-1), JSON.stringify({...obj,checksum:'00000000'}),JSON.stringify({...obj,format:'GRIMVEIL'}),JSON.stringify({...obj,version:2}), envelope({...expected,gold:-1}),envelope({...expected,damage:100}),envelope({...expected,awards:[0,0]}),envelope({...expected,story:{malkar:'bad'}}),envelope({...expected,customField:'<img onerror=alert(1)>'}),envelope(JSON.stringify(expected).slice(0,-1)+',"__proto__":{"polluted":true}}'),envelope({...expected,customField:'x'.repeat(270000)})];
+for(const c of invalid){A(!paste(bad,c),c.slice(0,30));A(bad.get('transferConfirm').disabled);A(!bad.run('SaveTransfer.confirm()'));A.equal(bad.storage.get(key),old);A.equal(bad.writes.length,writes);}
+A(paste(bad,code));bad.run('save.gold+=1');A(!bad.run('SaveTransfer.confirm()'));A.equal(bad.storage.get(key),old);A.equal(bad.writes.length,writes);bad.run('save.gold-=1');A(paste(bad,code));bad.storage.set(key,orig);A(!bad.run('SaveTransfer.confirm()'));A.equal(bad.storage.get(key),orig);A.equal(bad.writes.length,writes);bad.storage.set(key,old);
+A(paste(bad,code));bad.fail(bk);A(!bad.run('SaveTransfer.confirm()'));A.equal(bad.storage.get(key),old);bad.fail(null);bad.storage.set(bk,'previous copy');A(paste(bad,code));bad.fail(key);A(!bad.run('SaveTransfer.confirm()'));A.equal(bad.storage.get(key),old);A.equal(bad.storage.get(bk),'previous copy');A.equal(bad.reloads(),0);bad.fail(null);
+A(paste(bad,code));bad.corrupt();A(!bad.run('SaveTransfer.confirm()'));A.equal(bad.storage.get(key),old);A.equal(bad.storage.get(bk),'previous copy');A.equal(bad.run('saveReadState'),'ready');A.equal(bad.reloads(),0);
+bad.run('main();start()');A(!bad.run('SaveTransfer.open()'));A.throws(()=>bad.run('SaveTransfer.exportCode()'));A(!bad.run('SaveTransfer.confirm()'));
+console.log('PASS wrong game, damaged checksum, oversized/invalid/unsafe profile, stale preview, quota failures, corrupted readback rollback, no mid-run replacement');
+const unreadable=make({unreadable:true});unreadable.run('main();SaveTransfer.open()');A(!paste(unreadable,code));A(!unreadable.run('SaveTransfer.confirm()'));A.equal(unreadable.storage.get(key),orig);A.equal(unreadable.writes.length,0);
+const pending=make();pending.run('main()');pending.fail(key);pending.run('save.gold+=5;store();SaveTransfer.open()');A(pending.run('saveWriteFailed'));A(!paste(pending,code));A(!pending.run('SaveTransfer.confirm()'));A.equal(pending.storage.get(key),orig);
+console.log('PASS unreadable and pending ordinary saves cannot be overwritten');

@@ -87,7 +87,7 @@ function refreshSaveWarning(){
  const visible=saveReadState!=="ready"||saveWriteFailed;
  box.classList.toggle("hidden",!visible);
  if(!visible)return;
- message.textContent=saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось сохранить прогресс. Не закрывай игру до успешной повторной записи.";
+ message.textContent=saveReadState==="importPending"?"Прогресс записан. Перезагрузи игру, чтобы начать с восстановленным сохранением.":saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось сохранить прогресс. Не закрывай игру до успешной повторной записи.";
  button.textContent=saveReadState==="ready"?"Повторить сохранение":"Проверить и перезагрузить";
 }
 let initialSaveRaw;
