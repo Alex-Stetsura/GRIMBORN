@@ -14,6 +14,7 @@ function setup(id,crowd=true){
  var found=null;
  for(let x=-600;x<=600&&!found;x+=50)for(let y=-600;y<=600&&!found;y+=50){
   let a={x,y},z={x,y:y-100};if(LocationGeometry.blocked(map,z.x,z.y,24)||LocationGeometry.blocked(map,x,y,12)||LocationGeometry.firstBlock(map,z.x,z.y,0,190,24)||LocationGeometry.firstBlock(map,x,y,60,0,12)||LocationGeometry.firstBlock(map,x,y,-60,0,12))continue;
+  if(LocationGeometry.firstBlock(map,z.x,z.y,0,-85,12)||LocationGeometry.blocked(map,z.x,z.y-85,12))continue;
   if(LocationGeometry.firstBlock(map,x,y,0,70,12)||LocationGeometry.firstBlock(map,x,y,0,-70,12)||LocationGeometry.firstBlock(map,x-85,y,170,0,12)||LocationGeometry.blocked(map,x-65,y,12)||LocationGeometry.blocked(map,x+65,y,12))continue;
   found=a;
  }
@@ -39,5 +40,18 @@ for(const id of [25,29,37]){
  if(id===37)r('till(1/60,live);for(let i=0;i<34;i++)tick(1/60);render()');
  capture(2,id===25?"3 · Щит разбит":id===29?"3 · Звуковые фронты":"3 · Движущиеся осколки");
  fs.writeFileSync(output+"-"+id+".png",cv.toBuffer("image/png"));
+}
+
+for(const hz of [22,60]){
+ const a=setup(37,false),r=a.run,dt=1/hz;
+ r(`trigger(${dt});till(${dt},live);var hp=b.hp,k=kills,g=gold;render();
+ function shootFrom(x,y){const n=Math.hypot(b.x-x,b.y-y);shots.push({x,y,vx:(b.x-x)/n*900,vy:(b.y-y)/n*900,life:.5,damage:5,kind:"arrow",pierce:1,hitTargets:[]});for(let i=0;i<20;i++)updatePlayerShots(${dt});}
+ shootFrom(p.x,p.y);shootFrom(p.x,p.y);shootFrom(b.x,b.y-80);shootFrom(b.x,b.y-80);`);
+ A(r('intercepts.length===4&&intercepts[1].left===0&&intercepts[3].left===0&&b.hp===hp'));
+ r(`tick(${dt});render()`);A(r('b.lateArmorStripped&&BossArtV2.deathSnapshot(b).armorForm'));
+ A(r('BossArtV2.spriteForSnapshot(BossArtV2.deathSnapshot(b)).width===192'));
+ r(`till(${dt},ends);render()`);A(r('ends[0].result==="stripped"&&BossArtV2.deathSnapshot(b).armorForm&&kills===k&&gold===g'));
+ r(`hit(b,b.max*.35);tick(${dt});render()`);A(r('b.phase===3&&b.lateArmorStripped&&BossArtV2.deathSnapshot(b).armorForm'));
+ console.log("PASS",hz,"Hz physical two-plate destruction and persistent phase-3 stripped art; rewards unchanged");
 }
 console.log("PASS full native 390×844 renderer three late-turn bosses");

@@ -40,15 +40,11 @@ function createChunk(cx,cy,area,quality){
  const path=(x,y)=>a<=3&&roadDist(x,y)<roadWidth+4;
  // Organic continuous light and soil erosion. Coarse grade is deterministic
  // across chunks; fine grain is anchored to world pixels, never tile RNG.
- // The new authored high-detail Necropolis material is a single cached
- // native source crop. It covers the whole chunk, so skip the procedural
- // base tint work rather than adding an expensive extra surface pass.
- const authoredNecropolis=a===6&&q===3&&typeof NecropolisFloorArt!=="undefined"&&NecropolisFloorArt.drawChunk(g,cx,cy);
- const authoredAbyss=a===7&&q===3&&typeof AbyssFloorArt!=="undefined"&&AbyssFloorArt.drawChunk(g,cx,cy);
- const authoredCathedral=a===5&&q===3&&typeof CathedralFloorArt!=="undefined"&&CathedralFloorArt.drawChunk(g,cx,cy);
- const authoredFortress=a===4&&q===3&&typeof FortressFloorArt!=="undefined"&&FortressFloorArt.drawChunk(g,cx,cy);
- const authoredFloor=authoredNecropolis||authoredAbyss||authoredCathedral||authoredFortress;
- const authoredOutdoor=a===2&&q===3&&typeof VillageFloorArt!=="undefined"&&VillageFloorArt.drawChunk(g,cx,cy)||a===3&&q===3&&typeof SwampFloorArt!=="undefined"&&SwampFloorArt.drawChunk(g,cx,cy);
+ // The first two GRIMBORN maps define the visual language: clean stylized
+ // terrain, large readable material shapes, no photo-like textures. Use
+ // the same native-density painter for all eight biomes. The previous
+ // authored texture sources remain in the project archive, not in play.
+ const authoredFloor=false,authoredOutdoor=false;
  if(!authoredFloor&&!authoredOutdoor){
  r(0,0,SIZE,SIZE,rgba(P.base,0));
  const step=q===1?8:q===2?8:4,shade=Array.from({length:65},(_,i)=>P.base.map((v,k)=>Math.round(Math.max(0,Math.min(255,v+(i-32)*(k===2?.86:1))))));
@@ -164,30 +160,30 @@ function createChunk(cx,cy,area,quality){
  }else{
   // Architectural floors with biome-specific stone types, alternating
   // masonry, individual beveled tiles and interrupted inlay/engraving.
-  const tw=a===4?30:a===5?38:a===6?46:37,th=a===4?18:a===5?30:a===6?25:32;
+  const tw=q===3?(a===4?44:a===5?54:a===6?62:52):(a===4?30:a===5?38:a===6?46:37),th=q===3?(a===4?26:a===5?39:a===6?36:43):(a===4?18:a===5?30:a===6?25:32);
   for(let wy=Math.floor((oy-th)/th)*th;wy<oy+SIZE;wy+=th){
    const row=Math.floor(wy/th),shift=(a===4||a===6)?((row%2+2)%2)*tw/2:0;
    for(let wx=Math.floor((ox-shift-tw)/tw)*tw+shift;wx<ox+SIZE;wx+=tw){
     const x=wx-ox,y=wy-oy,f=seed(wx,wy,a+15),j=seed(wx,wy,a+61),n=(f-.5)*18+(noise(wx,wy,110,a+2)-.5)*8,w=tw-1,h=th-1;
     const pts=[[x+1,y+1],[x+w-1,y],[x+w,y+h-2],[x+w-4-j*3,y+h],[x+1,y+h-1]];
-    poly(pts,rgba(P.base,n));stroke([[x+1,y+h-1],[x+1,y+1],[x+w-1,y]],P.edge,.65);
+    poly(pts,rgba(P.base,n));stroke([[x+1,y+h-1],[x+1,y+1],[x+w-1,y]],q===3?rgba(P.base,10):P.edge,.65);
     stroke([[x+3,y+h],[x+w-3,y+h],[x+w,y+h-2]],P.dark,1.1);
     // Mottled abrasions, veins and chipping.
-    if(q>1){stroke([[x+4,y+4],[x+w*.34,y+3+j*3],[x+w*.55,y+9],[x+w*.8,y+5]],P.mid,.8);
+    if(q>1&&(q!==3||f>.48)){stroke([[x+4,y+4],[x+w*.34,y+3+j*3],[x+w*.55,y+9],[x+w*.8,y+5]],P.mid,.8);
       if(f>.3)stroke([[x+w-4,y+h-3],[x+w*.7,y+h-6],[x+w*.6,y+h-12]],P.dark,.8);}
     if(a===4){
      if(f>.35){stroke([[x+3,y+h*.38],[x+w*.7,y+h*.36]],P.light,.65);r(x+w*.58,y+h*.7,3,1,P.dust);}
      if(j>.8){stroke([[x+4,y+1],[x+8,y+5],[x+5,y+10]],P.dark,1.2);r(x+8,y+5,1,1,P.accent);}
     }else if(a===5){
      const xc=x+w/2,yc=y+h/2;
-     if((row+Math.floor(wx/tw))%3===0){stroke([[xc,y+4],[x+w-5,yc],[xc,y+h-4],[x+5,yc],[xc,y+4]],P.light,.85);stroke([[xc,y+7],[x+w-9,yc],[xc,y+h-7],[x+9,yc],[xc,y+7]],P.mid,.6);r(xc-1,yc-1,3,3,P.accent);}
+     if((row+Math.floor(wx/tw))%(q===3?5:3)===0){stroke([[xc,y+4],[x+w-5,yc],[xc,y+h-4],[x+5,yc],[xc,y+4]],P.light,.85);stroke([[xc,y+7],[x+w-9,yc],[xc,y+h-7],[x+9,yc],[xc,y+7]],P.mid,.6);r(xc-1,yc-1,3,3,P.accent);}
      else {stroke([[x+3,y+h*.3],[x+w*.5,y+h*.43],[x+w-3,y+h*.7]],P.light,.75);if(f>.7)stroke([[x+1,y+1],[x+w-2,y+h-1]],P.mid,.8);}
     }else if(a===6){
-     if(j>.25){stroke([[x+5,y+5],[x+w-5,y+5],[x+w-5,y+h-5],[x+5,y+h-5],[x+5,y+5]],P.mid,1);
-      const xx=x+w*.34;for(let k=0;k<3;k++)stroke([[xx+k*7,y+9],[xx+k*7+3,y+12],[xx+k*7,y+h-8]],P.dust,.6);}
+     if(j>(q===3?.82:.25)){stroke([[x+5,y+5],[x+w-5,y+5],[x+w-5,y+h-5],[x+5,y+h-5],[x+5,y+5]],P.mid,.8);
+      const xx=x+w*.34;if(q===3){stroke([[xx,y+h*.5],[xx+8,y+h*.5]],P.dust,.65);}else for(let k=0;k<3;k++)stroke([[xx+k*7,y+9],[xx+k*7+3,y+12],[xx+k*7,y+h-8]],P.dust,.6);}
     }else{
      const crack=[[x+1,y+h*.2],[x+w*.28,y+h*.46],[x+w*.55,y+h*.34],[x+w*.7,y+h*.8],[x+w-2,y+h*.68]];
-     if(f>.31){stroke(crack,P.dark,2.1);if(j>.65)stroke(crack,P.glint,.65);else stroke([crack[1],[x+w*.4,y+h*.8]],P.dark,1);}
+     if(f>(q===3?.55:.31)){stroke(crack,P.dark,2.1);if(j>.65)stroke(crack,q===3?rgba(P.base,8):P.glint,.65);else stroke([crack[1],[x+w*.4,y+h*.8]],P.dark,1);}
     }
    }
   }

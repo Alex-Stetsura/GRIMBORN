@@ -1,0 +1,8 @@
+// Actual native GRIMBORN sources, same display size; no conceptual images.
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createCanvas}=require('@napi-rs/canvas');
+const root=path.resolve(__dirname,'..'),h=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0].replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')");
+const a=new Function('require','__dirname',h+';return load;')(require,__dirname)(root,[390,844]),r=a.run;
+const refs=[['Лес: Маршал','0'],['Лес: Мученик','4'],['Пещера: Тролль','8'],['Пещера: Слизень','9'],['Некрополь: Колесница','34'],['Бездна: Рыцарь','37'],['Бездна: Око','38']];
+let board=createCanvas(8*210,560),g=board.getContext('2d');g.fillStyle='#24232b';g.fillRect(0,0,board.width,board.height);g.fillStyle='#e7d4be';g.font='bold 20px sans-serif';g.fillText('GRIMBORN — реальные игровые модели, одинаковый логический размер',18,28);g.font='16px sans-serif';g.fillText('Сверху 106px (обычный размер босса), снизу 192px для оценки деталей',18,53);
+for(let i=0;i<refs.length;i++){let [name,id]=refs[i],x=i*210;let cv=r(`BossArtV2.sprite("${id}",1,0,0,0)`);A(cv);g.fillText(name,x+8,83);g.drawImage(cv,x+52,105,106,106);g.drawImage(cv,x+9,280,192,192);g.fillText(cv.width+'px native',x+8,500);}
+const hero=r('HeroMotion.action(2,0,0)');g.fillText('Охотница',7*210+8,83);g.drawImage(hero,7*210+85,165,40,40);g.drawImage(hero,7*210+9,280,192,192);g.fillText('40 px в игре',7*210+8,500);fs.writeFileSync(process.argv[2]||'/tmp/gb99-boss-style-anchors.png',board.toBuffer('image/png'));

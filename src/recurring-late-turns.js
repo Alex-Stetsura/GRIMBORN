@@ -41,6 +41,7 @@ const RecurringLateTurns=(()=>{
  }
  function finish(result){
   if(!turn)return;const q=turn,e=q.boss;turn=null;e.lateTurnState=null;e.attackAnim=0;
+  if(q.kind==="armor"&&result==="stripped")e.lateArmorStripped=true;
   if(!e.dead)e.attack=Math.max(e.attack||0,result==="shattered"||result==="stripped"||result==="silenced"?1.5:.85);
   GameEvents.emit("boss:late-end",{boss:e,kind:q.kind,result,hit:!!q.hit});
  }
@@ -101,7 +102,7 @@ const RecurringLateTurns=(()=>{
   if(clear(e,b,24)){e.x=b.x;e.y=b.y;}
   q.angle+=dt*.95;
   for(let i=0;i<q.plates.length;i++){const plate=q.plates[i];if(!plate.hits)continue;const at=plateAt(q,i);if(!clear(e,at,1))continue;if(dist(p,at)<=13&&clear(at,p,0))hurt(q,at);if(!turn)return true;}
-  if(q.plates.every(v=>!v.hits)){q.stage="recover";q.left=R.recovery;e.lateTurnState="recover";}
+  if(q.plates.every(v=>!v.hits)){e.lateArmorStripped=true;q.stage="recover";q.left=R.recovery;e.lateTurnState="recover";}
   return true;
 
  }
@@ -126,13 +127,21 @@ const RecurringLateTurns=(()=>{
   else{c.moveTo(-10,-23);c.lineTo(0,-29);c.lineTo(10,-23);c.lineTo(10,-8);c.lineTo(0,1);c.lineTo(-10,-8);c.closePath();}
   c.fill();c.stroke();c.strokeStyle=sword?"#c3ace7":"#e3b777";c.beginPath();c.moveTo(-7,-17);c.lineTo(7,-17);c.stroke();if(broken){c.strokeStyle="#342636";c.lineWidth=2;c.beginPath();c.moveTo(-5,-23);c.lineTo(3,-15);c.lineTo(-3,-8);c.stroke();}c.restore();
  }
- function armorArt(at,cracked){
-  const x=X(at.x),y=Y(at.y);c.save();c.translate(x,y);
-  c.fillStyle="#211a29";c.beginPath();c.ellipse(0,4,10,3,0,0,Math.PI*2);c.fill();
-  const g=c.createLinearGradient(-10,-20,9,0);g.addColorStop(0,"#c6b7e5");g.addColorStop(.4,"#75678c");g.addColorStop(1,"#302a43");
-  c.fillStyle=g;c.strokeStyle="#2e2839";c.lineWidth=1.5;c.beginPath();c.moveTo(-11,-15);c.lineTo(-2,-24);c.lineTo(9,-19);c.lineTo(11,-9);c.lineTo(4,-3);c.lineTo(-2,-7);c.lineTo(-9,-1);c.closePath();c.fill();c.stroke();
-  c.strokeStyle="#a18cbf";c.beginPath();c.moveTo(-8,-14);c.lineTo(-2,-20);c.lineTo(7,-16);c.stroke();
-  if(cracked){c.strokeStyle="#2f263a";c.lineWidth=2;c.beginPath();c.moveTo(-2,-21);c.lineTo(3,-14);c.lineTo(-4,-8);c.stroke();}c.restore();
+ // The two visible projectiles are cropped from the actual authored
+ // Abyss Knight pauldrons. During the turn the independently authored body
+ // has no outer shoulder plates; if both pieces break it stays stripped.
+ const plateCache=[];
+ function plateSprite(side,phase=2){phase=phase===3?3:2;const key=(phase-2)*2+side;if(plateCache[key])return plateCache[key];const front=side===0,src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("37",phase,front?0:2,0,0):null;if(!src||src.width!==192)return null;
+  const pts=front?(phase===3?[[14,92],[16,73],[34,56],[47,51],[62,56],[72,70],[80,85],[74,94],[61,101],[24,101]]:[[25,93],[27,74],[42,62],[54,57],[68,61],[76,78],[78,88],[64,100],[37,102]]):(phase===3?[[109,76],[117,59],[136,49],[151,57],[162,66],[170,81],[163,94],[143,101],[126,94]]:[[109,76],[117,58],[139,49],[151,54],[161,68],[165,81],[161,92],[143,101],[126,93]]);
+  const minX=Math.min(...pts.map(q=>q[0]))-2,maxX=Math.max(...pts.map(q=>q[0]))+2,minY=Math.min(...pts.map(q=>q[1]))-2,maxY=Math.max(...pts.map(q=>q[1]))+2,cv=document.createElement("canvas");cv.width=maxX-minX;cv.height=maxY-minY;const g=cv.getContext("2d");g.beginPath();for(let i=0;i<pts.length;i++){const [x,y]=pts[i];if(i)g.lineTo(x-minX,y-minY);else g.moveTo(x-minX,y-minY);}g.closePath();g.clip();g.drawImage(src,-minX,-minY);plateCache[key]=cv;return cv;
+ }
+ function armorVisual(e){return !!e&&!e.dead&&kind(e)==="armor"&&e.phase>=2&&(!!e.lateArmorStripped||!!(valid()&&turn.boss===e&&turn.kind==="armor"&&turn.stage!=="warn"));}
+ function armorArt(at,cracked,side,live,phase){
+  const art=plateSprite(side,phase),x=X(at.x),y=Y(at.y);c.save();c.translate(x,y);c.fillStyle="#211a29";c.beginPath();c.ellipse(0,4,10,3,0,0,Math.PI*2);c.fill();
+  if(art){const a=c.globalAlpha;c.globalAlpha=a*(live?1:.62);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";const w=24,h=w*art.height/art.width;c.drawImage(art,-w/2,-h, w,h);c.globalAlpha=a;if(cracked){c.strokeStyle="#d2bddf";c.lineWidth=1.2;c.beginPath();c.moveTo(-2,-h+3);c.lineTo(3,-h*.55);c.lineTo(-4,-h*.27);c.stroke();}c.restore();return;}
+  // The legacy fallback is used only by direct tests that have not loaded HD;
+  // a real selected region requires the exact new native plate source.
+  const g=c.createLinearGradient(-10,-20,9,0);g.addColorStop(0,"#c6b7e5");g.addColorStop(.4,"#75678c");g.addColorStop(1,"#302a43");c.fillStyle=g;c.strokeStyle="#2e2839";c.lineWidth=1.5;c.beginPath();c.moveTo(-11,-15);c.lineTo(-2,-24);c.lineTo(9,-19);c.lineTo(11,-9);c.lineTo(4,-3);c.lineTo(-2,-7);c.lineTo(-9,-1);c.closePath();c.fill();c.stroke();if(cracked){c.strokeStyle="#2f263a";c.lineWidth=2;c.beginPath();c.moveTo(-2,-21);c.lineTo(3,-14);c.lineTo(-4,-8);c.stroke();}c.restore();
  }
  function draw(e,x,y){
   if(!valid()||turn.boss!==e)return;const q=turn,live=q.stage==="live",broken=q.stage==="recover";c.save();
@@ -146,12 +155,12 @@ const RecurringLateTurns=(()=>{
     for(const t of [0,.62,1.24]){const r=(q.elapsed-t)*145;if(r<0||r>170)continue;const at=point(origin.x+Math.cos(angle)*r,origin.y+Math.sin(angle)*r);if(clear(origin,at,1))link(point(at.x+Math.sin(angle)*9,at.y-Math.cos(angle)*9),point(at.x-Math.sin(angle)*9,at.y+Math.cos(angle)*9),"#e7c7ed",true);}
    }
   }else if(q.kind==="pavise"){prop(q,false,broken);if(!broken){c.save();c.globalAlpha=.14;c.lineWidth=40;c.strokeStyle="#e3a771";c.beginPath();c.moveTo(x,y);c.lineTo(X(q.at.x),Y(q.at.y));c.stroke();c.restore();link(e,q.at,"#e3a771",live);}label(X(q.at.x),Y(q.at.y)-33,broken?"ЩИТ РАЗБИТ":"ЩИТ-ЗАСЛОН","#f2d3a2");}
-  else {for(let i=0;i<q.plates.length;i++){const plate=q.plates[i],at=plateAt(q,i);if(!plate.hits||!clear(e,at,1))continue;armorArt(at,plate.hits===1);}label(x,y+21,broken?"ДОСПЕХ СНЯТ":"ОСКОЛКИ ДОСПЕХА","#e6d4ff");}
+  else {for(let i=0;i<q.plates.length;i++){const plate=q.plates[i],at=plateAt(q,i);if(!plate.hits||!clear(e,at,1))continue;armorArt(at,plate.hits===1,i,live,q.phase);}label(x,y+21,broken?"ДОСПЕХ СНЯТ":"ОСКОЛКИ ДОСПЕХА","#e6d4ff");}
 
   c.restore();
  }
  GameEvents.on("enemy:death",e=>{if(turn?.boss===e)reset();else if(turn?.kind==="procession"&&turn.a===e)finish("silenced");});
  GameEvents.on("player:hurt",ev=>{if(ev.hpAfter<=0)reset();});
  GameEvents.on("run:beforeStart",reset);GameEvents.on("guardian:arena",reset);
- return Object.freeze({R,begin,hold,update,sweep,draw,reset,projectileBarrier,hitBarrier,active:()=>!!turn&&valid()});
+ return Object.freeze({R,begin,hold,update,sweep,draw,reset,projectileBarrier,hitBarrier,armorVisual,plateSprite,active:()=>!!turn&&valid()});
 })();

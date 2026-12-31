@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),before=process.argv[2]&&path.resolve(pro
 const H=fs.readFileSync(path.join(root,'tests/regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const parse=dir=>[...fs.readFileSync(path.join(dir,'index.html'),'utf8').matchAll(/<script\b([^>]*)>/g)].map(t=>Object.fromEntries([...t[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]))).filter(t=>t.src);
 
-const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(mobs.length,46);
+const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(mobs.length,49);
 const selectedPairs=[[],["troll-executioner"],["troll-executioner","ghoul-trapper"],["ghoul-trapper","drowned-legionary"],["drowned-legionary","marksman-gargoyle"],["marksman-gargoyle","monk-guard"],["monk-guard","chariot-knight"],["chariot-knight"]];
 const selected=(a,id)=>a.queue.every(s=>kind(s)==='pair'?selectedPairs[id].includes(s.getAttribute('data-recurring-pair')):getId(s)===id);
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),pixels=cv=>sha(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data),flush=()=>new Promise(setImmediate);
@@ -69,7 +69,7 @@ function scene(a,map){
  let normal=0,late=0,hungry=0;
  for(let map=2;map<8;map++)for(const id of keys[map]){
   if(id>=45){const n=id===510?1:16;for(let i=0;i<n;i++){const f=`LateSpeciesArt.sprite(${id},${i%4},${Math.floor(i/4)})`;A.equal(pixels(r(f)),pixels(b(f)),f);late++;}}
-  else for(let d=0;d<4;d++)for(let f=0;f<6;f++)for(let action=0;action<3;action++){const q=`MobArtV2.sprite(${id},${d},${f},${action})`;if(id===34){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);}else A.equal(pixels(r(q)),pixels(b(q)),q);normal++;}
+  else for(let d=0;d<4;d++)for(let f=0;f<6;f++)for(let action=0;action<3;action++){const q=`MobArtV2.sprite(${id},${d},${f},${action})`;if([34,37,38].includes(id)){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);}else A.equal(pixels(r(q)),pixels(b(q)),q);normal++;}
  }
  for(let phase=1;phase<=3;phase++)for(let d=0;d<4;d++)for(let i=0;i<8;i++){const q=`BossArtV2.sprite("11",${phase},${d},${i<6?i:0},${i<6?0:i===6?1:2})`;A.equal(pixels(r(q)),pixels(b(q)),q);hungry++;}
  A(r('MobArtV2.cacheSize()<=288&&LateSpeciesArt.cacheSize()<=64'));
