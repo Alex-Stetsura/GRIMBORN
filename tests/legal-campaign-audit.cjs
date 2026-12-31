@@ -1,4 +1,4 @@
-// Fixed-policy Necropolis/Abyss solo audit: actual existing input, rank purchases,
+// Fixed-policy solo campaign audit: actual existing input, rank purchases,
 // map-mastery purchases, real shop scroll, and actual randomly offered cards.
 // The map unlock is an explicit QA fixture; no stats, rewards or game RNG are changed.
 // BALANCE_MAP=6 (or 7) BALANCE_HERO=1 BALANCE_LEGAL_PROFILE=strong BALANCE_LEGAL_SCROLL=1
@@ -14,7 +14,7 @@
 // pause Arsenal toggles. Policy changes are not gameplay balance changes.
 const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),assert=require("node:assert/strict");
 const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", land=Number(process.env.BALANCE_MAP),noBudget=process.env.AUDIT_NO_BUDGET==="1",forestBudget=Number(process.env.AUDIT_FOREST_BUDGET)||0,budget=noBudget?0:forestBudget?forestBudget:(profile==="strong"?1330:660)+3*Array.from({length:profile==="strong"?3:2},(_,i)=>50+land*10+i*20).reduce((a,b)=>a+b,0),goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
-assert(["prepared","strong"].includes(profile));assert(forestBudget===0||forestBudget===660&&!noBudget&&profile==="prepared"&&land===0&&!scroll);assert(noBudget||forestBudget?land===0&&!scroll:[6,7].includes(land),"fixture only Necropolis/Abyss or Forest with 0/660");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
+assert(["prepared","strong"].includes(profile));assert(forestBudget===0||forestBudget===660&&!noBudget&&profile==="prepared"&&land===0&&!scroll);assert(noBudget||forestBudget?land===0&&!scroll:Number.isInteger(land)&&land>=1&&land<=7,"fixture only unlocked lands 2–8 or Forest with 0/660");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
 assert(!budget||(!process.env.BALANCE_PROFILE&&!Number(process.env.BALANCE_META)),"budget must start from a zero-rank profile");
 let s=fs.readFileSync(file,"utf8");
 function patch(old,next){assert(s.includes(old),"missing fixture marker: "+old.slice(0,90));s=s.replace(old,next);}
