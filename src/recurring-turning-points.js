@@ -7,7 +7,7 @@ const RecurringTurningPoints=(()=>{
  const open=()=>map===2&&commonOpen();
  const eligible=e=>open()&&e?.type===11&&e.big&&e.bossKind==="mapRecurring"&&!e.dead&&!e.finalGuardian&&!e.miniBoss&&!e.trialJudge&&!e.morbiusBoss;
  const valid=()=>!!feast&&eligible(feast.boss)&&!feast.prey.dead&&enemies.includes(feast.boss)&&enemies.includes(feast.prey)&&feast.boss.hp/feast.boss.max>=.34;
- const ordinary=o=>!o.dead&&!o.big&&(o.type===10||o.type===11)&&!o.elite&&!o.encounterId&&!o.storyConsequence&&o.witnessIndex==null&&!o.boneGuard&&!o.royalRetainer&&!o.immortalBy&&!(o.frozen>0)&&!(o.villageGrabWarn>0||o.villageGrabFX>0);
+ const ordinary=o=>!o.dead&&!o.big&&(o.type===10||o.type===11||o.type===60)&&!o.elite&&!o.encounterId&&!o.storyConsequence&&o.witnessIndex==null&&!o.boneGuard&&!o.royalRetainer&&!o.immortalBy&&!(o.frozen>0)&&!(o.villageGrabWarn>0||o.villageGrabFX>0||o.censerWarn>0||o.censerFX>0);
  const visible=(o,margin)=>Math.abs(o.x-p.x)<W/2-margin&&Math.abs((o.y-p.y)*.72)<H/2-margin;
  function select(e){
   let prey=null,best=Infinity;

@@ -272,14 +272,14 @@ run("GameEvents.emit('enemy:attack',{type:38,x:0,y:0});GameEvents.emit('enemy:he
 assert.equal(count(),regionalMute);assert.equal(buffers,1);assert.equal(randCalls,0);
 console.log("Twenty regional enemies × six mutually unique cues, five support signatures, five guardians × six cues, PCM/no RNG, flood/mute PASS");
 
-// Fifteen new ordinary enemies: no fallback to forest wood or generic pain.
+// Sixteen new ordinary enemies: no fallback to forest wood or generic pain.
 // Physical warning events from brood, pendulum and loot scavenger are separate
 // from releases, and never invoke animation or a second attack event.
 clock+=2;run("gameSettings.sfx=true;soundtrack.setEffectsEnabled(true);soundtrack.resume();enemies=[];p.x=p.y=0");
 const lateShapes=Array.from({length:6},()=>new Set());
-for(let j=0;j<15;j++){
- const type=45+j,kind=['reed-emerge','marsh-scavenge','fortress-chain','pavise-guard','glass-mirror','organ-pulse','bone-screen','sand-rewind-impact','abyss-cross-step','dark-field','mire-brood-release','forge-pendulum-release','choir-grille-release','prisoner-lunge','rift-insert'][j];
- const warning=['reed-ambush','marsh-scavenge-warn','fortress-chain-warn','pavise-warn','glass-mirror-warn','organ-pulse-warn','bone-screen-warn','sand-rewind-warn','cross-step-warn','dark-field-warn','mire-brood-warn','forge-pendulum-warn','choir-grille-warn','prisoner-lunge-warn','rift-warn'][j];
+for(let j=0;j<16;j++){
+ const type=45+j,kind=['reed-emerge','marsh-scavenge','fortress-chain','pavise-guard','glass-mirror','organ-pulse','bone-screen','sand-rewind-impact','abyss-cross-step','dark-field','mire-brood-release','forge-pendulum-release','choir-grille-release','prisoner-lunge','rift-insert','village-miasma-release'][j];
+ const warning=['reed-ambush','marsh-scavenge-warn','fortress-chain-warn','pavise-warn','glass-mirror-warn','organ-pulse-warn','bone-screen-warn','sand-rewind-warn','cross-step-warn','dark-field-warn','mire-brood-warn','forge-pendulum-warn','choir-grille-warn','prisoner-lunge-warn','rift-warn','village-miasma-warn'][j];
  const n=osc.length;
  const event=(e,k=kind)=>`GameEvents.emit('enemy:${e}',{type:${type},x:0,y:0,attackKind:'${k}'})`;
  const attack=cueShape(event('attack')),warn=cueShape(event([46,55,56,57,58,59].includes(type)?'telegraph':'attack',warning));
@@ -295,11 +295,11 @@ for(let j=0;j<15;j++){
  shapes.forEach((v,i)=>{assert(!oldShapes[i].has(v)&&!caveShapes[i].has(v)&&!regionalShapes[i].has(v),'no old audio alias '+type+' '+i);lateShapes[i].add(v)});
  assert.equal(osc.length,n,'late enemies use PCM not glissando');
 }
-lateShapes.forEach(v=>assert.equal(v.size,15));
+lateShapes.forEach(v=>assert.equal(v.size,16));
 clock+=2;const lateFlood=count();
-run("for(let i=0;i<1000;i++)for(let type=45;type<=59;type++){GameEvents.emit('enemy:telegraph',{type,x:0,y:0,attackKind:'warn'});GameEvents.emit('enemy:attack',{type,x:0,y:0});GameEvents.emit('enemy:death',{type,x:0,y:0});GameEvents.emit('player:hurt',{hero:0,sourceType:type});}");
+run("for(let i=0;i<1000;i++)for(let type=45;type<=60;type++){GameEvents.emit('enemy:telegraph',{type,x:0,y:0,attackKind:'warn'});GameEvents.emit('enemy:attack',{type,x:0,y:0});GameEvents.emit('enemy:death',{type,x:0,y:0});GameEvents.emit('player:hurt',{hero:0,sourceType:type});}");
 assert(count()-lateFlood<=24);
 clock+=2;run("gameSettings.sfx=false;soundtrack.setEffectsEnabled(false)");const lateMute=count();
 run("GameEvents.emit('enemy:telegraph',{type:56,x:0,y:0});GameEvents.emit('enemy:attack',{type:55,x:0,y:0});GameEvents.emit('player:hurt',{hero:0,sourceType:46});");
 assert.equal(count(),lateMute);assert.equal(buffers,1);assert.equal(randCalls,0);
-console.log("15 new ordinary enemies × six mutually unique Foley cues, real warning/release, no first-two-map aliases, PCM/no RNG, flood/mute PASS");
+console.log("16 new ordinary enemies × six mutually unique Foley cues, real warning/release, no first-two-map aliases, PCM/no RNG, flood/mute PASS");

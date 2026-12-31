@@ -10,7 +10,7 @@ const SustainBalance=Object.freeze([
 // Wanderer-only survivability allowance for the three fragile specialist classes.
 function heroInnateRegen(id,tier=level){return id===1?.12:id===2?.10:tier===0&&[6,7,8].includes(id)?.18:0;}
 function sustainProfile(tier=level){return SustainBalance[Math.max(0,Math.min(2,tier|0))];}
-function effectiveRegen(player=p,tier=level,at=time){const rule=sustainProfile(tier);return Math.max(0,player.regen||0)*(at<(player?.woundUntil||0)?rule.regenWounded:1);}
+function effectiveRegen(player=p,tier=level,at=time){const rule=sustainProfile(tier);return Math.max(0,player.regen||0)*(at<(player?.woundUntil||0)?rule.regenWounded:1)*(player===p&&typeof VillageCenser!=="undefined"&&VillageCenser.exposed(player)?VillageCenser.R.regen:1);}
 function runRegenAvailable(player=p){return level===0?player.regen<2.5:(player.runRegenRank||0)<sustainProfile().regenRanks;}
 function buyRunRegen(player=p){if(!runRegenAvailable(player))return false;player.runRegenRank=(player.runRegenRank||0)+1;player.regen+=sustainProfile().regenAdd;return true;}
 function runSpeedAvailable(player=p){return player.speed<150&&(level===0||(player.runSpeedRank||0)<sustainProfile().speedRanks);}

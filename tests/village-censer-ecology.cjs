@@ -1,0 +1,7 @@
+// Exercise actual existing ecology with a new corpse, recruit and feast prey.
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+function execute(name,change){const file=path.join(__dirname,name);let src=fs.readFileSync(file,'utf8');src=change(src);const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(src,file);}
+execute('village-bell-crier.cjs',s=>{const a='for(let i=0;i<80&&(!q||!q2);i++){spawn();const e=enemies.at(-1);if(e.type===10&&!e.elite){if(!q)q=e;else q2=e;}}';A(s.includes(a));return s.replace('time=300;','time=700;').replace(a,'spawn(false,60);q=enemies.at(-1);q.censerCD=999;spawn(false,60);q2=enemies.at(-1);q2.censerCD=999;')});
+execute('village-undead-hunters.cjs',s=>{const a='for(let i=0;i<80;i++){spawn();const e=enemies.at(-1);if(e.type===10&&!e.elite){q=e;break;}}';A(s.includes(a));return s.replace('time=600;','time=700;').replace(a,'spawn(false,60);q=enemies.at(-1);q.censerCD=999;')});
+execute('recurring-feast.cjs',s=>{const a='for(let i=0;i<80;i++){spawn();let e=enemies.at(-1);if(e.type===10&&!e.elite){q=e;break;}}';A(s.includes(a));return s.replace('time=540;','time=700;').replace(a,'spawn(false,60);q=enemies.at(-1);q.censerCD=999;')});
+console.log('PASS new Village ordinary type joins existing crier, corpse and feast lifecycles with original finite protection and rewards.');
