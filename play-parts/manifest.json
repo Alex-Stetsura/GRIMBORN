@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "inlineSha256": "1ccea85f2484364d6f8f4f8a3a04abe96c17edb43a6071f88ac2088acd124fe3",
-  "decodedBytes": 244903757,
-  "payloadSha256": "258dfdeb1c4c1c4a8654cc57133c194b9362d3430ad2cfce8dd4a85663668cf3",
+  "inlineSha256": "6c4251234131d6db094a53d36b70483459d049f90f2bf3f70854d02f0fc3930d",
+  "decodedBytes": 244903758,
+  "payloadSha256": "2afd19afcdd0fa90f4206f8cc288a98a3c8467a29708218aeb7425846e2fd226",
   "payloadLength": 215675420,
   "segments": [
     {
       "key": "@head",
       "decodedBytes": 59131,
-      "sha256": "0860222ad9d357be18af6450da8c1c39d9b35ad6a8acf37cdae4f10be362d087",
+      "sha256": "7f61b6c354d732b3998bfc786b7fa21da626b4a85bb20e7d9f81885c6fa13e0b",
       "payloadLength": 22884,
-      "payloadSha256": "1e3059ced3c4eeee6d0af6e1f2b10314f8ce1ae83c398971d07c78eaee0fe718",
+      "payloadSha256": "f8a71be6978296513b433c2fb952a7493c138143cf95e577ea23d7424f13f812",
       "chunks": [
         "@head@0"
       ]
@@ -878,10 +878,10 @@
     },
     {
       "key": "m:src/player.js",
-      "decodedBytes": 28758,
-      "sha256": "189af92ebc58a71fbdae4a59cafb1b2ed1bdfafefc86dc1133e73e5ae2b315c3",
+      "decodedBytes": 28759,
+      "sha256": "473d548b740fdfdbda4a73a7b6196769a9c7e521353a2ca6b76ef44587f6cd5a",
       "payloadLength": 15472,
-      "payloadSha256": "4cc7936c5bb9bfbe24733897013b82b2f7756919061b080bfd33219ab7117408",
+      "payloadSha256": "4a2adf6c8eb4c1513fa2adfae7169d33856df4916f9cf02e84fc2fc762b3aa03",
       "chunks": [
         "m:src/player.js@0"
       ]
@@ -2656,7 +2656,7 @@
     {
       "name": "payload-b04-00.js",
       "bytes": 3557700,
-      "sha256": "b3410d482e15200c524ca532a76c000787d91dcd10d060e1f6c84c82cb9792ba"
+      "sha256": "d60a51235a2a22a6eae5678c6067a57b4084855e3909e343355b85bd31c15d9e"
     },
     {
       "name": "payload-b05-00.js",
@@ -2796,7 +2796,7 @@
     {
       "name": "payload-b1a-00.js",
       "bytes": 3683864,
-      "sha256": "6b7de2819787d15eca0998e3407041140b90fb2852cb2b14f76141cf3a4444fb"
+      "sha256": "4eded9e00f8deac7f5b17518cba4a5c25b41a881c57c4a9dd1dccd32df8b69c0"
     },
     {
       "name": "payload-b1b-00.js",

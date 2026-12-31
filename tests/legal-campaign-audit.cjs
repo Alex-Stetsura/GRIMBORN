@@ -5,21 +5,24 @@
 // BALANCE_GROUND_WARN=1 BALANCE_AUTO=1 BALANCE_FOCUS=1 BALANCE_NIGHT_AWARE=1
 // BALANCE_COVER_AWARE=1 BALANCE_SUSTAIN=1 [BALANCE_SEED_OFFSET=1]
 // [BALANCE_EVOLUTION_AWARE=1] [BALANCE_BOSS_FOCUS=1] [BALANCE_LIMIT_SECONDS=220]
+// Optional AUDIT_MALKAR_RECALL=1 AUDIT_GOAL=multi AUDIT_GOAL_FOLLOW=1 AUDIT_LATE_AWARE=1;
+// AUDIT_OPENING_RANK=rate or speed swaps same-cost damage ranks, AUDIT_NO_BUDGET=1 for Forest only.
 // node tests/legal-campaign-audit.cjs [exact checkout] [output.json] [seeds]
 // Necropolis: prepared=1380, strong=2500; Abyss: prepared=1440, strong=2590. Optional real scroll adds 500.
 // Evolution-aware only acts on displayed recipe requirements; focus uses actual
 // pause Arsenal toggles. Policy changes are not gameplay balance changes.
 const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),assert=require("node:assert/strict");
-const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", land=Number(process.env.BALANCE_MAP),budget=(profile==="strong"?1330:660)+3*Array.from({length:profile==="strong"?3:2},(_,i)=>50+land*10+i*20).reduce((a,b)=>a+b,0),goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
-assert(["prepared","strong"].includes(profile));assert([6,7].includes(land),"fixture only Necropolis/Abyss");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
+const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", land=Number(process.env.BALANCE_MAP),noBudget=process.env.AUDIT_NO_BUDGET==="1",budget=noBudget?0:(profile==="strong"?1330:660)+3*Array.from({length:profile==="strong"?3:2},(_,i)=>50+land*10+i*20).reduce((a,b)=>a+b,0),goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
+assert(["prepared","strong"].includes(profile));assert(noBudget?land===0&&!scroll:[6,7].includes(land),"fixture only Necropolis/Abyss or zero-budget Forest");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
 assert(!budget||(!process.env.BALANCE_PROFILE&&!Number(process.env.BALANCE_META)),"budget must start from a zero-rank profile");
 let s=fs.readFileSync(file,"utf8");
 function patch(old,next){assert(s.includes(old),"missing fixture marker: "+old.slice(0,90));s=s.replace(old,next);}
 patch("ctx.window=ctx;ctx.globalThis=ctx;","ctx.window=ctx;ctx.globalThis=ctx;ctx.atob=atob;ctx.btoa=btoa;ctx.ImageData=class ImageData{constructor(data,w,h){this.data=data;this.width=w;this.height=h;}};");
 patch("getContext:()=>canvasContext(),addEventListener","getContext:()=>canvasContext(),toDataURL:()=>\"data:image/png;base64,\",addEventListener");
 patch(s.split("\n").find(x=>x.includes("const offered=Array.from(raw.matchAll")), '  const offered=Array.from(raw.matchAll(/<button\\b[^>]*onclick="selectSkill\\((\\d+)\\)"[^>]*>([\\s\\S]*?)<\\/button>/g),m=>{const t=m[2],title=t.match(/<span class="upgrade-copy">[\\s\\S]*?<b>(?:<em>[^<]+<\\/em>)?([^<]+)<\\/b>/);if(!title)throw Error(\'Missing button title\');const evo=/<span class="rank-line">Эволюция/.test(t);return {i:Number(m[1]),name:(evo?\'Эволюция: \':\'\')+title[1].trim()};});');
+const openingRank=process.env.AUDIT_OPENING_RANK||"damage";assert(["damage","rate","speed"].includes(openingRank));
 const purchase=budget?`save.gold=${budget+(scroll?500:0)};characterProgression();const def=Object.entries(permanentClassDefinitions).find(([_,d])=>d.hero===heroId);
-for(const [id,count] of ${JSON.stringify(profile==="strong"?[["damage",4],["regen",4],["hp",3],["armor",3]]:[["damage",3],["regen",2],["hp",2],["armor",2]])})for(let i=0;i<count;i++){
+for(const [id,count] of ${JSON.stringify(profile==="strong"?[[openingRank,4],["regen",4],["hp",3],["armor",3]]:[[openingRank,3],["regen",2],["hp",2],["armor",2]])})for(let i=0;i<count;i++){
  const cash=save.gold;if(heroId===2){const b=Object.keys(HuntressBranches).find(k=>HuntressBranches[k].nodes.some(n=>n[0]===id));rangerPermanentBranch(b);const old=save.ranger[id];buyRangerUpgrade(id,8,b);if(save.ranger[id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal ranger purchase failed "+id);}
  else{const [key,d]=def,b=Object.keys(d.branches).find(k=>d.branches[k].nodes.some(n=>n[0]===id));classPermanentBranch(key,b);const old=save.classRanks[key][id];buyClassUpgrade(key,b,id);if(save.classRanks[key][id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal class purchase failed "+id);}
  purchaseLog.push({id,cost:cash-save.gold});
@@ -120,5 +123,5 @@ const limit=Number(process.env.BALANCE_LIMIT_SECONDS||2400);assert(limit>=10&&li
 patch("Math.ceil(2400/.04)", `Math.ceil(${limit}/.04)`);
 patch("const picks=[],giftChoices=[]","const focusLog=[],rootCuts=[],picks=[],giftChoices=[]");
 patch("let ultimateUses=0;","GameEvents.on('guardian:rootCut',z=>rootCuts.push({id:z.id,method:z.method,time:Math.round(time)}));let ultimateUses=0;");
-patch("return {deathCause,fixtureUnlock",`return {${process.env.AUDIT_MALKAR_RECALL==="1"?"recalls,":""}legalBudget:${budget+(scroll?500:0)},groundWarn:${ground},evolutionAware:${evolveAware},bossFocus:${bossFocus},focusLog,mapFixtureUnlocked:mapId>0,scrollPurchased:${scroll},purchaseLog,rootAware:${roots},rootCuts,goalFollow:${process.env.AUDIT_GOAL_FOLLOW==="1"},lateAware:${process.env.AUDIT_LATE_AWARE==="1"},goal:RunWeaponPath.selected(),goalText:RunWeaponPath.text(),deathCause,fixtureUnlock`);
+patch("return {deathCause,fixtureUnlock",`return {${process.env.AUDIT_MALKAR_RECALL==="1"?"recalls,":""}legalBudget:${budget+(scroll?500:0)},openingRank:${JSON.stringify(openingRank)},groundWarn:${ground},evolutionAware:${evolveAware},bossFocus:${bossFocus},focusLog,mapFixtureUnlocked:mapId>0,scrollPurchased:${scroll},purchaseLog,rootAware:${roots},rootCuts,goalFollow:${process.env.AUDIT_GOAL_FOLLOW==="1"},lateAware:${process.env.AUDIT_LATE_AWARE==="1"},goal:RunWeaponPath.selected(),goalText:RunWeaponPath.text(),deathCause,fixtureUnlock`);
 const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(s,file);
