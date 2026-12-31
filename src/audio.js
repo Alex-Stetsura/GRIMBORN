@@ -953,6 +953,8 @@ const soundtrack = (() => {
  });
  GameEvents.on("enemy:spawn",e=>mobCue(e,"spawn"));
  GameEvents.on("enemy:attack",e=>mobCue(e,"attack"));
+ GameEvents.on("expedition:arsenal-warning",e=>mobCue(e,"attack"));
+ GameEvents.on("expedition:arsenal-shot",e=>mobCue(e,"attack"));
  GameEvents.on("enemy:telegraph",e=>{if(e?.type>=45&&e.type<=60)mobCue(e,"telegraph");});
  GameEvents.on("enemy:rift-emerge",v=>{const gain=sceneGain(v);if(gain<.08)return;const now=beginCue("rift:exit",.22,2);if(now!==null){foley(now,"arcane",.20*gain,.16,2020,.66,2);foley(now+.045,"glass",.14*gain,.13,3150,.81,2);foley(now+.09,"stone",.11*gain,.09,1180,.92,2);}});
  GameEvents.on("enemy:release-sound",e=>{if(e?.type>=45&&e.type<=60)mobCue(e,"release");});
