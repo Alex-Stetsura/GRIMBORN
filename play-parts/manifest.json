@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "inlineSha256": "241f2d008c61b4e4cd1226cb81780743bbfeb6f9140b61c3949904face66882f",
-  "decodedBytes": 242426627,
-  "payloadSha256": "bf9fbedbdbf9c193588783ef575ffda5b1a5ce542a296738e7255e80734db15d",
-  "payloadLength": 213128528,
+  "inlineSha256": "51bf21d1fbdd168947cf62d929bc1888e91f2a27e8ed006fb5ae2a6cb384142d",
+  "decodedBytes": 244068002,
+  "payloadSha256": "9dbb11a4963dd1e065daf245257e68e486a92a27796645e8f94f5474f37a952e",
+  "payloadLength": 214808396,
   "segments": [
     {
       "key": "@head",
       "decodedBytes": 59131,
-      "sha256": "e21110a8774a63cb4f70613b76192987e95faea7b2de2a69100613e1af804cf8",
+      "sha256": "52b7924906d83e55ea4100795578c73c4849624ae1602902ab2d54a85448d3ca",
       "payloadLength": 22884,
-      "payloadSha256": "ee45cfad8e59f3efe99b3645ec61d95574a417d9917146aa26848d5b7739eb98",
+      "payloadSha256": "04560b4cc12b9a9f85d0a23d2315fdf6294e5c440b2bb2c10ac0dcec1b20a9b2",
       "chunks": [
         "@head@0"
       ]
@@ -2568,10 +2568,10 @@
     },
     {
       "key": "m:src/seal-cinematics.js",
-      "decodedBytes": 1888796,
-      "sha256": "e70366a25e4d9573bc44f97f869915e2cbece37b69484f8618128106f0f01b8b",
-      "payloadLength": 1837272,
-      "payloadSha256": "4a2053527d7af16c656d9fd734a5bd334986e0e09ec239ba68f801abbbd513f4",
+      "decodedBytes": 3530171,
+      "sha256": "267008c5f28710bd1d763403d01d7f04aaa4061c542ccb437e160f149696defb",
+      "payloadLength": 3517140,
+      "payloadSha256": "a58ccdc140ef3dd152d31838d2dd9955e49097fb5a74fa2f34a54983fb1b4d04",
       "chunks": [
         "m:src/seal-cinematics.js@0"
       ]
@@ -2670,8 +2670,13 @@
     },
     {
       "name": "payload-b06-00.js",
-      "bytes": 3537134,
-      "sha256": "d9c1407960f70f5acc509c04ee6394992f7ca2e9fc7145d03c5a73407a2fddef"
+      "bytes": 1697087,
+      "sha256": "87895c483af27c8934a0df6d2bcf1ed381ea3370ee4b6e01dcef39b3e5fde9b7"
+    },
+    {
+      "name": "payload-b06-01.js",
+      "bytes": 3519915,
+      "sha256": "578f5c62ff595e15d1b5c3a7f2ca20fe1c7129fa38472584079f672d469dd12a"
     },
     {
       "name": "payload-b07-00.js",
@@ -2791,7 +2796,7 @@
     {
       "name": "payload-b1a-00.js",
       "bytes": 3683864,
-      "sha256": "177dcf9d1910ac06797497bc3e12798402cfead9e8e266bb6000fd201d5319f0"
+      "sha256": "2b2b5f6dd758d299cd34ded8068c85c7b1c0503f1e6142d786f5cbec25bcc33f"
     },
     {
       "name": "payload-b1b-00.js",
