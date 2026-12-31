@@ -70,6 +70,7 @@ const LocationGeometry=(()=>{
   if(solid&&mapId===2&&typeof VillageSpecials!=="undefined")for(const o of VillageSpecials.coverObjects())if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
   if(solid&&mapId===6&&typeof NecropolisShift!=="undefined")for(const o of NecropolisShift.obstacles())if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
   if(solid&&mapId===6&&typeof CryptRecurringTurns!=="undefined")for(const o of CryptRecurringTurns.obstacles())if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
+  if(solid&&mapId===5&&typeof ChoirGate!=="undefined")for(const o of ChoirGate.obstacles())if(o.x<=x2&&o.x+o.w>=x1&&o.y<=y2&&o.y+o.h>=y1)list.push(o);
   return list;
  }
  function overlaps(o,x,y,r){return x>o.x-r&&x<o.x+o.w+r&&y>o.y-r&&y<o.y+o.h+r;}
@@ -165,6 +166,7 @@ const LocationGeometry=(()=>{
   const x=entity.x,y=entity.y,ux=dx/budget,uy=dy/budget;
   let route=routeMemo.get(entity);
   if(route&&route.map!==mapId)route=null;
+  if(route&&mapId===5&&route.points.length&&typeof ChoirGate!=="undefined"&&ChoirGate.obstacles().length){const q=route.points[0],hit=firstBlock(mapId,x,y,q.x-x,q.y-y,r);if(hit?.o?.choirGate)route=null;}
   // A moving crypt can invalidate a previously legal waypoint. Discard only
   // a genuinely blocked dynamic detour, then replan via actual new corners.
   if(route&&mapId===6&&route.points.length&&((typeof NecropolisShift!=="undefined"&&NecropolisShift.obstacles().length)||(typeof CryptRecurringTurns!=="undefined"&&CryptRecurringTurns.obstacles().length))){
