@@ -24,6 +24,21 @@ const DeathReview=(()=>{
   "night-voidGaze":["Взгляд Бездны","Смотри на зафиксированные полосы и смещайся поперёк, учитывая второй луч."],
   "night-shadowLunge":["Рывок тени","Сместись поперёк траектории до рывка, а не вдоль её конца."]
  });
+ // The final guardian's actual recorded specialKind distinguishes its
+ // unique pressure patterns from ordinary recurring bosses of the same type.
+ const guardianLessons=Object.freeze({
+  guardianForestSiege:"Корневая осада оставляет просвет. После фиксации смещайся в открытый сектор; при сжатии внешней зоны уходи внутрь арены.",
+  guardianCaveFall:"Камнепад сначала отмечает круг, затем короткие полосы на пути отступления. Меняй курс после фиксации, не беги вдоль полос.",
+  guardianVillageRift:"Кровавый разлом состоит из пересекающихся полос с задержкой между ударами. Покинь обе отмеченные полосы, не только первую.",
+  guardianSwampDive:"Патриарх ныряет и всплывает в обозначенном круге. Оставь место всплытия, не преследуй его прямо по отмеченной траектории.",
+  guardianSwampPressure:"Голод трясины оставляет открытый проход между зонами. Уходи через этот просвет; если поднялась вода, сухие островки сохраняют подвижность.",
+  guardianFortressShutters:"Печные затворы закрывают участки по очереди. Следуй к свободному просвету, учитывая следующую размеченную полосу.",
+  guardianFortressGates:"Огненные ворота перекрывают отмеченные линии. Смещайся в незакрытый промежуток, а не вдоль опасной полосы.",
+  guardianCathedralResonance:"Звон проходит несколькими волнами. Следи за просветом и за порядком их активации; обратное эхо меняет последовательность.",
+  guardianNecropolisMarch:"Погребальный марш наносит несколько последовательных ударов. Выходи из всей размеченной цепочки плит, не возвращайся после первого удара.",
+  guardianAbyssJudgment:"После фиксации луча сместись поперёк его линии. Каменная колонна перекрывает луч, но разлом в полу не служит укрытием.",
+  guardianAbyssRift:"Разлом тени отмечает направление отступления. Смени курс после фиксации и покинь все размеченные полосы."
+ });
  const uncertain=" Запись не доказывает, что в эту секунду был доступен безопасный путь.";
  const newWarnings=new Set(["reed-emerge","rift-shard","prisoner-lunge","mire-brood","forge-pendulum","fortress-chain","organ-pulse","sand-rewind","abyss-cross-step","village-bone-roll","village-miasma"]);
  const defenseNames={dawnWard:"Страж рассвета",silentBell:"Колокол Безмолвия",dodge:"Уклонение",reflect:"Отражение",boneShield:"Костяной заслон",caveShelter:"Опора штольни"};
@@ -55,6 +70,12 @@ const DeathReview=(()=>{
   else if(kind==="ranged"||kind==="cave-rock"){tip="Летящий снаряд: следи за направлением и смещайся поперёк траектории. Не обещает безопасного выхода, если враги перекрыли путь.";mode="projectile";}
   else if(["acid","cave-spore","night-venom","night-ember","night-scarab"].includes(kind)){tip="Опасная область: старайся выходить из неё до следующего тика урона.";mode="zone";}
   if(warned&&nightLessons[kind])tip=nightLessons[kind][1]+uncertain;
+  if(warned&&kind==="boss-special"&&s.sourceBoss?.finalGuardian&&guardianLessons[s.sourceBoss.specialKind]){
+   const g=s.sourceBoss;
+   tip=(g.specialKind==="guardianAbyssJudgment"&&g.abyssJudgment?.echo?
+    "Приговор с эхом: после первого луча второй идёт перпендикулярно. Уходи из обоих зафиксированных коридоров; каменная колонна блокирует луч, разлом в полу — нет.":
+    guardianLessons[g.specialKind])+uncertain;
+  }
   // Only rely on exact recorded name for these recurring boss patterns.
   if(warned&&kind==="boss-special"&&big&&type===33&&["Крышка саркофага","Погребальная плита","Царский приговор"].includes(special)&&s.sourceBoss?.bossKind==="mapRecurring")tip="Следи за всеми отмеченными плитами. Из длинного прямоугольника выходи через ближайшую боковую границу."+uncertain;
   if(mode==="contact"&&(p?.recurringPrimaryFocus||p?.guardianPrimaryFocus)&&!p.challenge&&!chosenChallenge&&!Expedition.active())tip="В момент контакта был включён приоритет босса. Если обычные враги перекрывают выход, в Арсенале можно вернуть атаку к ближайшему противнику."+uncertain;
