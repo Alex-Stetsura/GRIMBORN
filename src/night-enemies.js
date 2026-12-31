@@ -12,14 +12,14 @@ function nightMapType(area,roll){return NightRules.typeFor(area,roll,time);}
 function nightBossType(area,wave){return 21+(area-3)*4+(wave-1)%2;}
 function nightSpawnCap(type){
  const d=NightRules.defs[type];if(!d)return type;const first=NightRules.roster(NightRules.areaFor(type))[0];
- if(([55,56,57].includes(type))&&enemies.filter(e=>!e.dead&&!e.big&&e.type===type).length>=2)return first;
+ if(([55,56,57,58].includes(type))&&enemies.filter(e=>!e.dead&&!e.big&&e.type===type).length>=2)return first;
  if(d.late&&enemies.filter(e=>!e.dead&&!e.big&&e.type===type).length>=Math.max(1,Math.min(4,Math.floor((enemies.length+1)*.075))))return first;
  if(d.support&&enemies.some(e=>!e.dead&&e.type===type))return first;
  if(d.ranged){let count=0,total=0;for(const e of enemies)if(!e.dead&&!e.big){total++;if(NightRules.defs[e.type]?.ranged)count++;}
   if(count>=Math.min(7+level*2,Math.max(1,Math.floor((total+1)*.14))))return first;}
  return type;
 }
-function nightForcedAllowed(type){const d=NightRules.defs[type];return !!d&&map===NightRules.areaFor(type)&&(![55,56,57].includes(type)||enemies.filter(e=>!e.dead&&!e.big&&e.type===type).length<2)&&(!d.support||!enemies.some(e=>!e.dead&&e.type===type));}
+function nightForcedAllowed(type){const d=NightRules.defs[type];return !!d&&map===NightRules.areaFor(type)&&(![55,56,57,58].includes(type)||enemies.filter(e=>!e.dead&&!e.big&&e.type===type).length<2)&&(!d.support||!enemies.some(e=>!e.dead&&e.type===type));}
 function nightFlies(e){return !!((NightRules.defs[e.type]?.fly)||(e.finalGuardian&&["cathedral","abyss"].includes(e.guardianId)));}
 const NightRecurringProfiles=Object.freeze(Object.fromEntries([21,22,25,26,29,30,33,34,37,38].map(id=>{
  const d=NightRules.defs[id],moves={
