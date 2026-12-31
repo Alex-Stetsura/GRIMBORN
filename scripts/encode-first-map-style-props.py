@@ -7,7 +7,7 @@ import numpy as np,base64,struct,json,hashlib,zlib
 root=Path(__file__).resolve().parents[1];src=root/'art/source-raster';cells={};meta={}
 sets=[('A',3,[('plagueHouse',440,420),('villageFence',340,125),('villageWell',160,150),('bogMonolith',132,264),('fortWall',384,166),('fortTower',180,238)]),('B',3,[('cathedralWall',384,166),('cathedralPillar',120,264),('brokenPew',288,140),('cryptWall',384,166),('sarcophagus',220,140),('burialObelisk',136,236)]),('C',2,[('abyssColumn',170,162),('voidObelisk',136,236)])]
 for label,cols,models in sets:
- source=src/f'grimborn-first-map-props-{label}-original.png';a=np.array(Image.open(source).convert('RGBA'));labels,n=ndi.label(a[:,:,3]>64);boxes=ndi.find_objects(labels);sizes=np.bincount(labels.flatten());ids=sorted(range(1,n+1),key=lambda j:sizes[j],reverse=True)[:len(models)];assert len(ids)==len(models) and min(sizes[i] for i in ids)>2000
+ source=src/f'grimborn-first-map-props-{label}-material-v2.png';a=np.array(Image.open(source).convert('RGBA'));labels,n=ndi.label(a[:,:,3]>64);boxes=ndi.find_objects(labels);sizes=np.bincount(labels.flatten());ids=sorted(range(1,n+1),key=lambda j:sizes[j],reverse=True)[:len(models)];assert len(ids)==len(models) and min(sizes[i] for i in ids)>2000
  assert max([sizes[j] for j in range(1,n+1) if j not in ids] or [0])<min(sizes[i] for i in ids)*.2
  def center(i,axis):b=boxes[i-1][axis];return (b.start+b.stop)/2
  ids.sort(key=lambda i:center(i,0));order=[]
@@ -25,5 +25,5 @@ for label,cols,models in sets:
   cells[name]=[cv.width,cv.height,base64.b64encode(zlib.compress(raw,9)).decode()];meta[name]={'source':source.name,'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'size':list(cv.size),'originalSize':list(before),'rawSHA256':hashlib.sha256(raw).hexdigest(),'rgbaSHA256':hashlib.sha256(data.tobytes()).hexdigest(),'interiorOpaque':float((data[:,:,3]>230).sum()/max(1,(data[:,:,3]>16).sum()))};assert meta[name]['interiorOpaque']>.82
   print(name,cv.size,meta[name]['interiorOpaque'])
 areas={2:['plagueHouse','villageFence','villageWell'],3:['bogMonolith'],4:['fortWall','fortTower'],5:['cathedralWall','cathedralPillar','brokenPew'],6:['cryptWall','sarcophagus','burialObelisk'],7:['abyssColumn','voidObelisk']}
-for area,names in areas.items():(root/f'src/interior-world-props-{area}.js').write_text('// Original stylized GRIMBORN architecture based only on maps 1–2. Native RGBA span pack.\nInteriorWorldPropsArt.register('+str(area)+','+json.dumps({k:cells[k] for k in names},separators=(',',':'))+');\n')
+for area,names in areas.items():(root/f'src/interior-world-props-{area}.js').write_text('// Refined GRIMBORN architecture based only on maps 1–2. Native RGBA span pack; exact former footprint.\nInteriorWorldPropsArt.register('+str(area)+','+json.dumps({k:cells[k] for k in names},separators=(',',':'))+');\n')
 (src/'grimborn-first-map-props-manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
