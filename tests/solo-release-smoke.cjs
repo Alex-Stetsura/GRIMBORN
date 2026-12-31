@@ -1,0 +1,21 @@
+/*
+ * GRIMBORN SOLO release audit. No browser/physical device claim.
+ * Usage: node tests/solo-release-smoke.cjs [baseline-checkout]
+ * If omitted, native pixel/state comparisons use the same checkout only
+ * as a repeatability check, not as evidence of parity with an old release.
+ */
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),before=path.resolve(process.argv[2]||root);
+if(!fs.existsSync(path.join(before,'index.html')))throw Error('Missing baseline checkout: '+before);
+const regular=['chapter-journey','expedition','expedition-ledger','guardian-battle-shifts','guardian-transformations','guardians','forest-guardian-art','guardian-art-cross-map','campaign-roster-audit','gold-altar','gold-altar-activation','save-transfer-native','save-recovery','audio','style-reference-lock','mobile-controls','mobile-layout-stability','app-install-manifest'];
+const paired=['cave-expedition','village-expedition','swamp-expedition','fortress-expedition','cathedral-expedition','necropolis-expedition','abyss-expedition','sharp-resolution','app-viewport-regression'];
+const results=[];
+for(const [name,args] of [...regular.map(n=>[n,[]]),...paired.map(n=>[n,[before]])]){
+ const start=Date.now(),ret=spawnSync(process.execPath,[path.join(__dirname,name+'.cjs'),...args],{cwd:root,encoding:'utf8',maxBuffer:24*1024*1024});
+ const ok=ret.status===0&&!ret.error;
+ results.push({name,ok,seconds:Math.round((Date.now()-start)/100)/10});
+ if(!ok){console.error(ret.stderr||ret.stdout||String(ret.error));}
+ console.log((ok?'PASS ':'FAIL ')+name);
+}
+console.log(JSON.stringify({reference:before===root?'self-repeatability':before,passed:results.filter(x=>x.ok).length,total:results.length,physicalIPhone:false,results},null,2));
+process.exitCode=results.some(x=>!x.ok)?1:0;

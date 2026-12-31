@@ -7,13 +7,14 @@
 // [BALANCE_EVOLUTION_AWARE=1] [BALANCE_BOSS_FOCUS=1] [BALANCE_LIMIT_SECONDS=220]
 // Optional AUDIT_MALKAR_RECALL=1 AUDIT_GOAL=multi AUDIT_GOAL_FOLLOW=1 AUDIT_LATE_AWARE=1;
 // AUDIT_OPENING_RANK=rate or speed swaps same-cost damage ranks, AUDIT_NO_BUDGET=1 for Forest only.
+// AUDIT_FOREST_BUDGET=660 with profile prepared buys only 3/2/2/2 class ranks.
 // node tests/legal-campaign-audit.cjs [exact checkout] [output.json] [seeds]
 // Necropolis: prepared=1380, strong=2500; Abyss: prepared=1440, strong=2590. Optional real scroll adds 500.
 // Evolution-aware only acts on displayed recipe requirements; focus uses actual
 // pause Arsenal toggles. Policy changes are not gameplay balance changes.
 const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),assert=require("node:assert/strict");
-const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", land=Number(process.env.BALANCE_MAP),noBudget=process.env.AUDIT_NO_BUDGET==="1",budget=noBudget?0:(profile==="strong"?1330:660)+3*Array.from({length:profile==="strong"?3:2},(_,i)=>50+land*10+i*20).reduce((a,b)=>a+b,0),goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
-assert(["prepared","strong"].includes(profile));assert(noBudget?land===0&&!scroll:[6,7].includes(land),"fixture only Necropolis/Abyss or zero-budget Forest");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
+const file=path.join(__dirname,"balance-sim.cjs"),profile=process.env.BALANCE_LEGAL_PROFILE||"prepared", scroll=process.env.BALANCE_LEGAL_SCROLL==="1", ground=process.env.BALANCE_GROUND_WARN==="1", evolveAware=process.env.BALANCE_EVOLUTION_AWARE==="1", bossFocus=process.env.BALANCE_BOSS_FOCUS==="1", land=Number(process.env.BALANCE_MAP),noBudget=process.env.AUDIT_NO_BUDGET==="1",forestBudget=Number(process.env.AUDIT_FOREST_BUDGET)||0,budget=noBudget?0:forestBudget?forestBudget:(profile==="strong"?1330:660)+3*Array.from({length:profile==="strong"?3:2},(_,i)=>50+land*10+i*20).reduce((a,b)=>a+b,0),goal=process.env.AUDIT_GOAL||"",roots=process.env.AUDIT_ROOT_AWARE==="1";
+assert(["prepared","strong"].includes(profile));assert(forestBudget===0||forestBudget===660&&!noBudget&&profile==="prepared"&&land===0&&!scroll);assert(noBudget||forestBudget?land===0&&!scroll:[6,7].includes(land),"fixture only Necropolis/Abyss or Forest with 0/660");assert(!process.env.BALANCE_SCROLL,"buy the scroll rather than fixture-unlock it");assert(!goal||/^[a-zA-Z]+$/.test(goal));
 assert(!budget||(!process.env.BALANCE_PROFILE&&!Number(process.env.BALANCE_META)),"budget must start from a zero-rank profile");
 let s=fs.readFileSync(file,"utf8");
 function patch(old,next){assert(s.includes(old),"missing fixture marker: "+old.slice(0,90));s=s.replace(old,next);}
@@ -27,8 +28,8 @@ for(const [id,count] of ${JSON.stringify(profile==="strong"?[[openingRank,4],["r
  else{const [key,d]=def,b=Object.keys(d.branches).find(k=>d.branches[k].nodes.some(n=>n[0]===id));classPermanentBranch(key,b);const old=save.classRanks[key][id];buyClassUpgrade(key,b,id);if(save.classRanks[key][id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal class purchase failed "+id);}
  purchaseLog.push({id,cost:cash-save.gold});
 }
-if(!ChapterMasteryUI.open(heroId,mapId))throw Error("legal mastery menu failed");
-for(const id of ["damage","health","armor"])for(let i=0;i<${profile==="strong"?3:2};i++){const cash=save.gold,old=ChapterMastery.rank(heroId,mapId,id);if(!ChapterMasteryUI.buy(heroId,mapId,id,old)||cash-save.gold!==ChapterMastery.price(mapId,old))throw Error("legal local purchase failed");purchaseLog.push({id:"local-"+id,cost:cash-save.gold});}
+if(!${forestBudget}){if(!ChapterMasteryUI.open(heroId,mapId))throw Error("legal mastery menu failed");
+for(const id of ["damage","health","armor"])for(let i=0;i<${profile==="strong"?3:2};i++){const cash=save.gold,old=ChapterMastery.rank(heroId,mapId,id);if(!ChapterMasteryUI.buy(heroId,mapId,id,old)||cash-save.gold!==ChapterMastery.price(mapId,old))throw Error("legal local purchase failed");purchaseLog.push({id:"local-"+id,cost:cash-save.gold});}}
 if(${scroll}){shop();const cash=save.gold;purchaseItem("morbius");if(!save.morbius||cash-save.gold!==500)throw Error("scroll purchase failed");purchaseLog.push({id:"morbius",cost:cash-save.gold});}
 if(save.gold!==0||purchaseLog.reduce((n,x)=>n+x.cost,0)!==${budget+(scroll?500:0)})throw Error("budget mismatch");main();`:"";
 const choose=goal?`pause();if(!RunWeaponPath.canPlan(${JSON.stringify(goal)})||!selectWeaponPath(${JSON.stringify(goal)})||RunWeaponPath.active()!==${JSON.stringify(goal)})throw Error("legal goal selection failed");resume();`:"";
