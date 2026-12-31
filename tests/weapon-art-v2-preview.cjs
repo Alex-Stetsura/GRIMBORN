@@ -5,7 +5,7 @@ const ctx=vm.createContext({window:{gameSettings:{graphics:"medium"}},document:{
 vm.runInContext(src,ctx);const A=ctx.window.WeaponArtV2;
 const weapon=["fire","bolt","blades","multi","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","raven","graveChain","funeralLantern"];
 const px=(cv)=>cv.toBuffer("image/png").toString("base64"),sets=new Set();
-for(const id of weapon){const n=A.iconAsset(id),e=A.iconAsset(id,true);assert.equal(n.width,96);assert.notEqual(px(n),px(e),id+" icon evolution artwork");sets.add(px(n));sets.add(px(e));}
+for(const id of weapon){const n=A.iconAsset(id),e=A.iconAsset(id,true);assert.equal(n.width,id==="funeralLantern"?160:96);assert.equal(e.width,n.width);assert.notEqual(px(n),px(e),id+" icon evolution artwork");sets.add(px(n));sets.add(px(e));}
 assert.equal(sets.size,36);
 let drakes=new Set();
 for(let rank=1;rank<=6;rank++){const evo=rank===6;for(let f=0;f<6;f++)for(const attack of [false,true])drakes.add(px(A.dragonAsset(rank,evo,f,attack)));}
