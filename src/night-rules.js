@@ -32,7 +32,8 @@ const NightRules=(()=>{
  53:{name:"Обратная тень",kind:"crossStep",stats:[32,63,9],range:170,warn:.92,cool:6.2,color:"#b7a3d8",area:7,late:true},
  54:{name:"Пожиратель света",kind:"lightDevour",stats:[41,48,8],range:155,warn:1.04,cool:7.8,color:"#b29dcd",area:7,late:true},
  55:{name:"Илистый маточник",kind:"mireBrood",stats:[43,43,9],range:145,warn:1.10,cool:8.4,color:"#a79964",area:3,late:true},
- 56:{name:"Чугунный жаровник",kind:"forgePendulum",stats:[41,45,10],range:126,warn:1.13,cool:7.8,color:"#c29b6c",area:4,late:true}
+ 56:{name:"Чугунный жаровник",kind:"forgePendulum",stats:[41,45,10],range:126,warn:1.13,cool:7.8,color:"#c29b6c",area:4,late:true},
+ 57:{name:"Затворник хора",kind:"choirGrille",stats:[35,44,7],range:145,warn:1.18,cool:10.4,color:"#b5a7a5",area:5,late:true}
  });
  const guardians=Object.freeze([
   {id:"swamp",relic:"bogLantern",title:"УТОНУВШИЙ ПАТРИАРХ",type:21,kind:"guardianSwamp",color:"#98c781",hp:21000,speed:53,contact:27,damage:34,names:["Погружение","Мёртвая заводь","Голод трясины"]},

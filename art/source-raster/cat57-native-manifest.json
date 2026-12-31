@@ -1,0 +1,479 @@
+{
+  "body": {
+    "source": "cat57-body-original.png",
+    "sourceSHA256": "184bd2b69960b5b99409a1ba9e10a9beff70e4b5a8f478761e5a3193df7dc756",
+    "size": 192,
+    "frames": [
+      {
+        "direction": 0,
+        "slot": 0,
+        "bbox": [
+          46,
+          20,
+          146,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "dbddcc284483d9ee5909ddc9d48542b06e84a5cd4d711d90a24f8cf05ea99e53"
+      },
+      {
+        "direction": 0,
+        "slot": 1,
+        "bbox": [
+          47,
+          16,
+          145,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "196e04f128b61e61f0dc078857a31a4179ba228e80d3e2b16e0f34def042bb85"
+      },
+      {
+        "direction": 0,
+        "slot": 2,
+        "bbox": [
+          49,
+          13,
+          143,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "2ba38505f5a9b274ac43f23b2b76eb810bee242bbf8d10109a9a8da9eb19fe74"
+      },
+      {
+        "direction": 0,
+        "slot": 3,
+        "bbox": [
+          47,
+          20,
+          144,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "91fb09087876a6ee95e00e16b5ac9e695c2dc5f208708c58a04bed91856fc36e"
+      },
+      {
+        "direction": 0,
+        "slot": 4,
+        "bbox": [
+          47,
+          20,
+          144,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "34f0b40d990fd82425ffedde31399846d779508fcebeabc0424ad568e078549d"
+      },
+      {
+        "direction": 0,
+        "slot": 5,
+        "bbox": [
+          45,
+          14,
+          147,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "a5fdf2c1dd5810064908e3b85c8db8ba5688fc6ea0c09d752224ce5c1d0b67f5"
+      },
+      {
+        "direction": 0,
+        "slot": 6,
+        "bbox": [
+          44,
+          42,
+          147,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "6f1f91e818ae2bec30c51973788921e05f3f7b97fc23b8e57dfce05195abc94d"
+      },
+      {
+        "direction": 0,
+        "slot": 7,
+        "bbox": [
+          36,
+          23,
+          155,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "bb82c20792caf56ec21be0ba69c19c65081b50cf5ab0a896a0f800ed536384c3"
+      },
+      {
+        "direction": 1,
+        "slot": 0,
+        "bbox": [
+          36,
+          16,
+          156,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "033a00d8478a7bff9e1dd3a1c9217348514c14b2fe3f9fe30426331e86ed5939"
+      },
+      {
+        "direction": 1,
+        "slot": 1,
+        "bbox": [
+          33,
+          17,
+          159,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "958fde8097f5e5da16079cd5b3c95558048fa7786891bf18896cdb070b07b74e"
+      },
+      {
+        "direction": 1,
+        "slot": 2,
+        "bbox": [
+          33,
+          15,
+          159,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "14352e5b68d30487f118454b2264b68f83baab7993a7cd8656666e9d9e07aae8"
+      },
+      {
+        "direction": 1,
+        "slot": 3,
+        "bbox": [
+          35,
+          14,
+          156,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "e9e0ebac697650abe7e33d3aa5a83d48dff30fcdd19cd8517c805015fd3539be"
+      },
+      {
+        "direction": 1,
+        "slot": 4,
+        "bbox": [
+          33,
+          17,
+          159,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "4c3fb6bef76ac02e72f2c32b52c2cb9e90439a4f97bd1be40f43d7a0349a932c"
+      },
+      {
+        "direction": 1,
+        "slot": 5,
+        "bbox": [
+          32,
+          14,
+          159,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "f7c1407cab9797e911100e7d7b58e1490df82fe97ab0b968ba89d05f0f2fbcb5"
+      },
+      {
+        "direction": 1,
+        "slot": 6,
+        "bbox": [
+          30,
+          34,
+          161,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "8daf7c5b371ed8b53def869bec8fcc645d6c0d2273bb036f14e1539cfbca5ae7"
+      },
+      {
+        "direction": 1,
+        "slot": 7,
+        "bbox": [
+          25,
+          26,
+          166,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "c0d8d954d1784d62e6bde47db4071dd400adc781fe515d9fd08f86cd31aa225d"
+      },
+      {
+        "direction": 2,
+        "slot": 0,
+        "bbox": [
+          45,
+          21,
+          146,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "667975ce9b25e224d81f815370dbb25f7e34f8258154d7f24e3a037713f885f5"
+      },
+      {
+        "direction": 2,
+        "slot": 1,
+        "bbox": [
+          43,
+          11,
+          149,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "89857408632f0b487f2aaed720be374eaf025fa857fb23e4e382b8a1d8d29761"
+      },
+      {
+        "direction": 2,
+        "slot": 2,
+        "bbox": [
+          44,
+          12,
+          148,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "8a535836b42a2a932c94a2283362b76a91b8fcfb7b008ccf9796602bfc68b1bf"
+      },
+      {
+        "direction": 2,
+        "slot": 3,
+        "bbox": [
+          45,
+          12,
+          146,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "403e1f1705d771d155ab8eb10fc3af35c486fe73c77037d6d3eb3253ab518b32"
+      },
+      {
+        "direction": 2,
+        "slot": 4,
+        "bbox": [
+          39,
+          12,
+          152,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "499fd44482bdb03e029e0af529bf090db208ec55a6ea2d781ab85328a757956a"
+      },
+      {
+        "direction": 2,
+        "slot": 5,
+        "bbox": [
+          43,
+          12,
+          149,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "ec2dc62472add5cd23645176063b30c5ac8de66de336601afe45495ec26dc7a3"
+      },
+      {
+        "direction": 2,
+        "slot": 6,
+        "bbox": [
+          39,
+          43,
+          153,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "7f34e3d4a225cc3916e887278c2927e69fd8b11396f7695a85dd58433141966d"
+      },
+      {
+        "direction": 2,
+        "slot": 7,
+        "bbox": [
+          15,
+          20,
+          176,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "7e6e3b8bfe4154b12ba9d9083fa6de0bab8454ad5378121e2ef3ccec44497ed3"
+      },
+      {
+        "direction": 3,
+        "slot": 0,
+        "bbox": [
+          32,
+          8,
+          160,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "cfd3a57aad42b98c180c87cb49361a9000f1905fe9b87caf8a4e5516539d3c7e"
+      },
+      {
+        "direction": 3,
+        "slot": 1,
+        "bbox": [
+          33,
+          17,
+          158,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "69e08aa8ad3fe3453d073e81a6c7b4d6f6b677ea8695cc0904814ba167b0e8c0"
+      },
+      {
+        "direction": 3,
+        "slot": 2,
+        "bbox": [
+          33,
+          19,
+          158,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "8a44b6c91ea66491b5d228c870c28d9ccd1cb52e3304f22037581ad6a470ab5f"
+      },
+      {
+        "direction": 3,
+        "slot": 3,
+        "bbox": [
+          31,
+          13,
+          160,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "a207773a393a20e7c6d3884bd9dd05e66ddbe3146abac17629ebaa0dd8b0fea8"
+      },
+      {
+        "direction": 3,
+        "slot": 4,
+        "bbox": [
+          31,
+          17,
+          160,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "eae46a4992545603e6c6c41628638977836b89ac0fad334b90faf559d34d816f"
+      },
+      {
+        "direction": 3,
+        "slot": 5,
+        "bbox": [
+          32,
+          11,
+          160,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "367c59e1baa5ff896d5c9e1c2d5d7545d224fc5098379f6de07090fed6a8cfd9"
+      },
+      {
+        "direction": 3,
+        "slot": 6,
+        "bbox": [
+          30,
+          35,
+          162,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "12d11c62991c52e939a7c99dcaef55e317a0ae5438c26a0fdd0c4400f669700a"
+      },
+      {
+        "direction": 3,
+        "slot": 7,
+        "bbox": [
+          22,
+          17,
+          170,
+          183
+        ],
+        "scale": 0.9459459459459459,
+        "sha256": "033895e1dabd1b0e8b8b9c043e14a910a157fbae4aae1f1b18a9efd16bd55638"
+      }
+    ]
+  },
+  "gateH": {
+    "source": "cat57-gateH-original.png",
+    "sourceSHA256": "69e2d62369a05c1dcdb1fde74a037f26f8ef9e1dd4ecfd05bb4d1d1c93d35df2",
+    "size": 192,
+    "frames": [
+      {
+        "direction": 0,
+        "slot": 0,
+        "bbox": [
+          70,
+          90,
+          121,
+          183
+        ],
+        "scale": 0.3593429158110883,
+        "sha256": "3fd4c58040a96cdc1bd5978eb6634b244a122caab3e848ab588189079eb08c9e"
+      },
+      {
+        "direction": 0,
+        "slot": 1,
+        "bbox": [
+          39,
+          86,
+          153,
+          183
+        ],
+        "scale": 0.3593429158110883,
+        "sha256": "b96e3f417c74e6a8262ad23808605b78cf06ff2d430391b570cfd40cdaef01ef"
+      },
+      {
+        "direction": 0,
+        "slot": 2,
+        "bbox": [
+          8,
+          95,
+          183,
+          183
+        ],
+        "scale": 0.3593429158110883,
+        "sha256": "5838e5c28e0b3b27caa8f8a2a0510ad4be611b5de22acfd3f8c47c12d270fc46"
+      }
+    ]
+  },
+  "gateV": {
+    "source": "cat57-gateV-original.png",
+    "sourceSHA256": "4c46e057f85e19111db59741e19292aa997d4b12ac9b16fb74856f1649b10c9c",
+    "size": 192,
+    "frames": [
+      {
+        "direction": 0,
+        "slot": 0,
+        "bbox": [
+          70,
+          85,
+          122,
+          183
+        ],
+        "scale": 0.26881720430107525,
+        "sha256": "62f502dc3eed70312e3508f4b2cbe9de4ee71e7ab27f6618c9b86114198de1e2"
+      },
+      {
+        "direction": 0,
+        "slot": 1,
+        "bbox": [
+          71,
+          21,
+          120,
+          183
+        ],
+        "scale": 0.26881720430107525,
+        "sha256": "c125bdccb9ac30f7db18cdb6b1f757d09403191d05dc95fdabf6a085df621e3a"
+      },
+      {
+        "direction": 0,
+        "slot": 2,
+        "bbox": [
+          78,
+          8,
+          114,
+          183
+        ],
+        "scale": 0.26881720430107525,
+        "sha256": "4a6b09198146e2698578ef02afeb56be1b4f1f837bd701f2f18d2d04f43201f2"
+      }
+    ]
+  }
+}
