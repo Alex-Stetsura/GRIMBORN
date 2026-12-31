@@ -11,4 +11,11 @@ s=s.replace('  function lateDanger(e,x,y,ahead){',`  function lateDanger(e,x,y,a
     if(e.broodLarvae?.some(q=>{if(q.done)return false;const f=Math.min(1,(q.elapsed+ahead)*112/q.length),nx=q.a.x+(q.b.x-q.a.x)*f,ny=q.a.y+(q.b.y-q.a.y)*f;return segmentDistance(x,y,q.x,q.y,nx,ny)<20;}))return 14;}
 `);
 s=s.replace('function noteBoss(e){','const broodMetrics={spawns:0,releases:0};GameEvents.on("enemy:spawn",e=>{if(e.type===55)broodMetrics.spawns++;});GameEvents.on("enemy:attack",e=>{if(e.type===55&&e.attackKind==="mire-brood-release")broodMetrics.releases++;});\n function noteBoss(e){').replace('return {telemetry,stagedBudget','return {broodMetrics,telemetry,stagedBudget');A(s.includes('return {broodMetrics,telemetry'));
+if(process.env.GB_BROOD_LEGAL_RANKS==='1'){
+ const first=s.indexOf(' const purchaseLog=[];if(stagedBudget)'),last=s.indexOf(' const preRunGold=save.gold,stagedRanks=',first);A(first>=0&&last>first,'route fixture changed');
+ s=s.slice(0,first)+` const purchaseLog=[];if(stagedBudget){if(heroId!==2||stagedBudget!==1640||mapId!==3)throw Error('Unsupported staged QA budget');save.gold=stagedBudget;
+ for(const [id,branch] of [['damage','damage'],['regen','health'],['hp','health'],['armor','armor']])for(let i=0;i<4;i++){rangerPermanentBranch(branch);const old=save.ranger[id],cash=save.gold;buyRangerUpgrade(id,8,branch);if(save.ranger[id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error('legal UI purchase failed '+id);purchaseLog.push({id,rank:old+1,cost:cash-save.gold});}
+ if(save.gold!==0||purchaseLog.reduce((n,r)=>n+r.cost,0)!==1640)throw Error('Incorrect legal budget');main();}
+`+s.slice(last);
+}
 const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(s,file);

@@ -1,0 +1,5 @@
+version,map,seed,budget,time_s,kills,level,win,bosses_defeated,bosses_spawned,brood_parent_spawns,brood_releases,brood_direct_damage,death_source
+103,4,12345678,660,1368.68,6368,32,False,6,7,0,0,0,Ядовитая жаба
+103,4,12450407,660,1824.16,2180,20,False,1,10,0,0,0,Болотный утопленник
+104-candidate,4,12345678,660,873.44,3288,27,False,4,4,81,39,0,Трясинный ловчий
+104-candidate,4,12450407,660,1889.36,2136,20,False,1,10,21,40,0,ВЕЛИКИЙ ТРЯСИННЫЙ ЛОВЧИЙ
