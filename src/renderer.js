@@ -1369,6 +1369,7 @@ if(portal){const px=X(portal.x),py=Y(portal.y);c.save();c.globalAlpha=.78+.18*Ma
 if(portalMode){c.save();c.strokeStyle="#a44ad0";c.globalAlpha=.45;c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);c.restore();}
 GoldAltar.draw();
 if(typeof VillageHunters!=="undefined")VillageHunters.drawWorld();
+VillageCenser.drawWorld();
 
 for(let g of gems){
 if(g.used)continue;
@@ -1393,6 +1394,7 @@ if(typeof RecurringDistinctTurns!=="undefined")RecurringDistinctTurns.draw(e,x,y
 if(typeof CryptRecurringTurns!=="undefined")CryptRecurringTurns.draw(e,x,y);
 if(typeof VillageSpecials!=="undefined")VillageSpecials.draw(e);
 if(typeof VillageHunters!=="undefined")VillageHunters.draw(e);
+VillageCenser.draw(e);
 drawCaveWarning(e);
 drawCaveHealerChannel(e);
 if(typeof NightVisuals!=="undefined")NightVisuals.warnings(e);
