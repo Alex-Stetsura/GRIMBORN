@@ -159,9 +159,10 @@ const CryptRecurringTurns=(()=>{
   const cv=document.createElement("canvas");cv.width=158;cv.height=51;const g=cv.getContext("2d");g.beginPath();for(const [i,[x,y]] of [[91,62],[120,52],[208,38],[226,43],[240,67],[236,72],[143,85],[130,80],[118,71],[95,70]].entries())i?g.lineTo(x-86,y-36):g.moveTo(x-86,y-36);g.closePath();g.clip();g.drawImage(src,-86,-36);lidArt=cv;return cv;}
  // The remodeled native192 war vehicle uses wider, lower wheels than the old gold cart.
  // Exact authored wheel body pixels are detached; retain the old source mapping for fallback.
- const wheelSpec=(src,dir)=>src.width===192?[[37,146,12,29],[72,152,25,26],[50,146,13,28],[134,152,25,26]][dir&3]:[dir===0?26.5:dir===2?32:34,91.5,dir===2?12.8:15.5,15.8];
+ const wheelSpec=(src,dir)=>src.width===192?[[37,146,14,32],[68,146,31,32],[45,146,14,31],[132,146,31,32]][dir&3]:[dir===0?26.5:dir===2?32:34,91.5,dir===2?12.8:15.5,15.8];
  function wheel(){if(wheelArt)return wheelArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("34",2,1,0,2):null;if(!src)return null;const [x,y,rx,ry]=wheelSpec(src,1),n=Math.ceil(Math.max(rx,ry)*2+2);const cv=document.createElement("canvas");cv.width=cv.height=n;const g=cv.getContext("2d");g.beginPath();g.ellipse(n/2,n/2,rx,ry,0,0,Math.PI*2);g.clip();g.drawImage(src,n/2-x,n/2-y);wheelArt=cv;return cv;}
- function iris(){if(lensArt)return lensArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("38",2,0,0,0):null;if(!src)return null;const cv=document.createElement("canvas");cv.width=38;cv.height=28;const g=cv.getContext("2d");g.beginPath();g.ellipse(19,14,18.3,13.3,0,0,Math.PI*2);g.clip();g.drawImage(src,-37,-43);lensArt=cv;return cv;}
+ const irisSpec=(src,dir)=>src.width===192?[[99,104,28,21],[135,96,16,24],null,[56,96,16,24]][dir&3]:[dir===1?70:dir===3?42:56,55,dir===0?19:16,15];
+ function iris(){if(lensArt)return lensArt;const src=typeof BossArtV2!=="undefined"?BossArtV2.sprite("38",2,0,0,0):null;if(!src)return null;const [x,y,rx,ry]=irisSpec(src,0),cv=document.createElement("canvas");cv.width=Math.ceil(rx*2+2);cv.height=Math.ceil(ry*2+2);const g=cv.getContext("2d");g.beginPath();g.ellipse(cv.width/2,cv.height/2,rx,ry,0,0,Math.PI*2);g.clip();g.drawImage(src,cv.width/2-x,cv.height/2-y);lensArt=cv;return cv;}
  // Reuse a cached native-source variant only while a physical piece is gone.
  // Keep original body alpha except the actual missing wheel; no ghost body.
  const forms=new WeakMap();
@@ -175,7 +176,7 @@ const CryptRecurringTurns=(()=>{
    // Dim only the source iris pixels in that true facing, rather than a
    // pasted opaque oval over the body. Preserve every source alpha byte.
    const im=g.getImageData?.(0,0,cv.width,cv.height),a=im?.data,cx=dir===1?70:dir===3?42:56;
-   if(a){for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++){const k=(y*cv.width+x)*4,dx=(x/s-cx)/(dir===0?19:16),dy=(y/s-55)/15;if(dx*dx+dy*dy>1.25||a[k+3]<16||a[k]<85||a[k]<a[k+1]*1.12)continue;const t=clamp((a[k]-75)/115,0,1);a[k]=Math.round(a[k]*(1-.65*t));a[k+1]=Math.round(a[k+1]*(1-.64*t));a[k+2]=Math.round(a[k+2]*(1-.50*t));}g.putImageData(im,0,0);}
+   if(a){const hd=src.width===192,spec=hd?irisSpec(src,dir):null;for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++){const k=(y*cv.width+x)*4,dx=hd?(x-spec[0])/spec[2]:(x/s-cx)/(dir===0?19:16),dy=hd?(y-spec[1])/spec[3]:(y/s-55)/15,d=dx*dx+dy*dy;if(d>1.25||a[k+3]<16||!hd&&(a[k]<85||a[k]<a[k+1]*1.12))continue;const t=hd?.88*clamp((1.25-d)/.45,0,1):clamp((a[k]-75)/115,0,1);a[k]=Math.round(a[k]*(1-.65*t));a[k+1]=Math.round(a[k+1]*(1-.64*t));a[k+2]=Math.round(a[k+2]*(1-.50*t));}g.putImageData(im,0,0);}
   }
   let out=cv;
   if(form==="wheel"){

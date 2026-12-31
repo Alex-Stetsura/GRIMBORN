@@ -24,7 +24,7 @@ for(let d=0;d<4;d++){
  A.equal(walk.size,5);A.notEqual(hash(r(`MobArtV2.sprite(34,${d},0,1)`)),hash(r(`MobArtV2.sprite(34,${d},0,2)`)));A.notEqual(hash(r(`MobArtV2.sprite(34,${d},0,2)`)),hash(r(`MobArtV2.sprite(34,${d},4,2)`)));
 }
 A.equal(all.size,32);A(opaque/visible>.85);A.equal(r('BoneChariotArt.cacheSize()'),32);A.equal(r('MobArtV2.displaySize(34)'),old.run('MobArtV2.displaySize(34)'));
-for(const id of r('MobArtV2.ids').filter(i=>i!==34))A.equal(hash(r(`MobArtV2.sprite(${id},0,0,0)`)),hash(old.run(`MobArtV2.sprite(${id},0,0,0)`)),'other sprite '+id);
+for(const id of r('MobArtV2.ids').filter(i=>![34,37,38].includes(i)))A.equal(hash(r(`MobArtV2.sprite(${id},0,0,0)`)),hash(old.run(`MobArtV2.sprite(${id},0,0,0)`)),'other sprite '+id);
 for(const hz of [22,60]){
  const states=[];for(const source of [before,root]){const a=load(source,[390,844]),q=a.run;q(setup);let statesOne=[],warn=0,dash=0;for(let i=0;i<hz*4;i++){q(`update(1/${hz});anim=time`);if(i%4===0)q('MobArtV2.draw(e,X(e.x),Y(e.y))');warn+=q('e.nightWarn>0')?1:0;dash+=q('e.nightDash>0')?1:0;statesOne.push(q('JSON.stringify({e,p:[p.x,p.y,p.hp,p.damage,p.xp],gold,kills,time})'));}A(warn>0&&dash>0,`${hz}Hz actual warning and dash`);states.push(statesOne);q('var bodyBefore=JSON.stringify(e);MobArtV2.drawDeath(e,0,X(e.x),Y(e.y));MobArtV2.drawDeath(e,.45,X(e.x),Y(e.y));MobArtV2.drawDeath(e,.85,X(e.x),Y(e.y));');A.equal(q('JSON.stringify(e)'),q('bodyBefore'));}A.deepEqual(states[0],states[1]);
 }
@@ -35,5 +35,5 @@ for(const [w,h] of [[390,844],[844,390]]){
  }
  fs.writeFileSync(output+`-${w}x${h}.png`,cv.toBuffer('image/png'));
 }
-console.log(JSON.stringify({nativeStates:72,uniqueAuthored:32,solidFraction:opaque/visible,otherMobsUnchanged:r("MobArtV2.ids.length")-1,actualHz:[22,60],worldDisplay:r("MobArtV2.displaySize(34)"),physicalIPhone:false}));
+console.log(JSON.stringify({nativeStates:72,uniqueAuthored:32,solidFraction:opaque/visible,otherMobsUnchanged:r("MobArtV2.ids.length")-3,actualHz:[22,60],worldDisplay:r("MobArtV2.displaySize(34)"),physicalIPhone:false}));
 })().catch(e=>{console.error(e);process.exit(1)});

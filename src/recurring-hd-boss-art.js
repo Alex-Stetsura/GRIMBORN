@@ -1,9 +1,9 @@
-// GRIMBORN | Independently authored native192 bodies for the siege marksman, choir gargoyle and bone chariot.
+// GRIMBORN | Independently authored native192 bodies for the siege marksman, choir gargoyle, bone chariot and abyss eye.
 // Visual-only. Three lazily registered phase parts per region, no state writes, bounded shared LRU.
 const RecurringMarksmanGargoyleHD=(()=>{
  'use strict';
  const N=192,CAP=48,registry=new Map(),cache=new Map();
- const valid=id=>id===26||id===30||id===34;
+ const valid=id=>id===26||id===30||id===34||id===37||id===38||id===370;
  function register(id,phase,data){
   if(!valid(id)||!Number.isInteger(phase)||phase<1||phase>3||!Array.isArray(data)||data.length!==32||!data.every(s=>typeof s==='string'&&s.length>16))throw Error('Recurring HD art pack invalid');
   const key=id+':'+phase;if(registry.has(key))throw Error('Recurring HD art duplicate phase');registry.set(key,Object.freeze(data));return true;

@@ -86,15 +86,15 @@ function checkSelected(a,id){A(a.queue.every(s=>kind(s)==='pair'?mapPairs[id].in
  const rawA=pairNative(root),rawB=pairNative(before);let rawCount=0,liveCount=0,physical=0,hdCount=0;
  for(const keys of pairKeys)for(const id of keys)for(let phase=1;phase<=3;phase++)for(let d=0;d<4;d++)for(let i=0;i<8;i++){
   const args=[String(id),phase,d,i<6?i:0,i<6?0:i===6?1:2],q='BossArtV2.sprite('+args.map(JSON.stringify).join(',')+')';
-  if(id===26||id===30||id===34){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);hdCount++;}else{A.equal(pixels(r(q)),pixels(b(q)),q);liveCount++;}
+  if(id===26||id===30||id===34||id===37){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);hdCount++;}else{A.equal(pixels(r(q)),pixels(b(q)),q);liveCount++;}
   const raw=rawA.sprite(...args),prev=rawB.sprite(...args);A.equal(pixels(raw),pixels(prev),q);rawCount++;
  }
  // All actual physical wheel/iris phases and poses remain exact, including
  // death snapshot form path. Their detached components derive from same art.
  for(const [id,form] of [[34,'wheel'],[38,'iris']])for(const phase of [2,3])for(let dir=0;dir<4;dir++)for(let i=0;i<8;i++){
   const args=[String(id),phase,dir,i<6?i:0,i<6?0:i===6?1:2],q='CryptRecurringTurns.formSprite(BossArtV2.sprite('+args.map(JSON.stringify).join(',')+'),'+JSON.stringify(form)+','+dir+')';
-  if(id===34){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);}else A.equal(pixels(r(q)),pixels(b(q)),q);physical++;
-  const snap='BossArtV2.spriteForSnapshot('+JSON.stringify({key:String(id),phase,dir,frame:args[3],action:args[4],cryptForm:form})+')';A.equal(pixels(r(snap)),pixels(r(q)),snap);if(id!==34)A.equal(pixels(r(snap)),pixels(b(snap)),snap);
+  if(id===34||id===38){A.equal(r(q).width,192,q);A.notEqual(pixels(r(q)),pixels(b(q)),q);}else A.equal(pixels(r(q)),pixels(b(q)),q);physical++;
+  const snap='BossArtV2.spriteForSnapshot('+JSON.stringify({key:String(id),phase,dir,frame:args[3],action:args[4],cryptForm:form})+')';A.equal(pixels(r(snap)),pixels(r(q)),snap);if(id!==34&&id!==38)A.equal(pixels(r(snap)),pixels(b(snap)),snap);
  }
  r('heroSelect();selectHero(2)');await a.drain(null,'hero');A(r('HeroMotion.readyHero(2)'));r('main()');
  for(let map=0;map<8;map++){const x=scene(old,map),y=scene(a,map);if(![2,3,4,5,6,7].includes(map))A.equal(x.screen,y.screen,'native screen map '+map);A.deepEqual(x.state,y.state,'state map '+map);results.push({map,beforeHash:x.screen,afterHash:y.screen,nativePixelsIdentical:x.screen===y.screen,bodyCount:mapTypes[map].length+2});}
