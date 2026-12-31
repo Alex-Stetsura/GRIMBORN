@@ -1,0 +1,189 @@
+{
+  "reference": "TEST.138 runtime (exact player.js baseline; other runtime files unchanged)",
+  "passed": 36,
+  "total": 36,
+  "physicalIPhone": false,
+  "results": [
+    {
+      "name": "chapter-journey",
+      "ok": true,
+      "seconds": 4.9
+    },
+    {
+      "name": "expedition",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "expedition-ledger",
+      "ok": true,
+      "seconds": 2.7
+    },
+    {
+      "name": "guardian-battle-shifts",
+      "ok": true,
+      "seconds": 4.7
+    },
+    {
+      "name": "guardian-transformations",
+      "ok": true,
+      "seconds": 12.1
+    },
+    {
+      "name": "regional-guardian-phases",
+      "ok": true,
+      "seconds": 11.7
+    },
+    {
+      "name": "guardian-root-barrier",
+      "ok": true,
+      "seconds": 20.4
+    },
+    {
+      "name": "recurring-boss-pressure",
+      "ok": true,
+      "seconds": 2.2
+    },
+    {
+      "name": "recurring-boss-pressures",
+      "ok": true,
+      "seconds": 9.1
+    },
+    {
+      "name": "recurring-boss-shifts",
+      "ok": true,
+      "seconds": 9.6
+    },
+    {
+      "name": "recurring-pressure-arena",
+      "ok": true,
+      "seconds": 1.5
+    },
+    {
+      "name": "special-guardian-aim",
+      "ok": true,
+      "seconds": 8.2
+    },
+    {
+      "name": "guardians",
+      "ok": true,
+      "seconds": 2.5
+    },
+    {
+      "name": "forest-guardian-art",
+      "ok": true,
+      "seconds": 1.7
+    },
+    {
+      "name": "guardian-art-cross-map",
+      "ok": true,
+      "seconds": 3.1
+    },
+    {
+      "name": "campaign-roster-audit",
+      "ok": true,
+      "seconds": 1.7
+    },
+    {
+      "name": "gold-altar",
+      "ok": true,
+      "seconds": 8.4
+    },
+    {
+      "name": "gold-altar-activation",
+      "ok": true,
+      "seconds": 2.2
+    },
+    {
+      "name": "save-transfer-native",
+      "ok": true,
+      "seconds": 2.5
+    },
+    {
+      "name": "save-recovery",
+      "ok": true,
+      "seconds": 8.1
+    },
+    {
+      "name": "audio",
+      "ok": true,
+      "seconds": 0.6
+    },
+    {
+      "name": "style-reference-lock",
+      "ok": true,
+      "seconds": 4.1
+    },
+    {
+      "name": "mobile-controls",
+      "ok": true,
+      "seconds": 0.1
+    },
+    {
+      "name": "mobile-layout-stability",
+      "ok": true,
+      "seconds": 0.6
+    },
+    {
+      "name": "app-install-manifest",
+      "ok": true,
+      "seconds": 0.6
+    },
+    {
+      "name": "cave-expedition",
+      "ok": true,
+      "seconds": 4.3
+    },
+    {
+      "name": "village-expedition",
+      "ok": true,
+      "seconds": 3.4
+    },
+    {
+      "name": "swamp-expedition",
+      "ok": true,
+      "seconds": 3.5
+    },
+    {
+      "name": "fortress-expedition",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "cathedral-expedition",
+      "ok": true,
+      "seconds": 3.4
+    },
+    {
+      "name": "necropolis-expedition",
+      "ok": true,
+      "seconds": 3.2
+    },
+    {
+      "name": "abyss-expedition",
+      "ok": true,
+      "seconds": 3.3
+    },
+    {
+      "name": "sharp-resolution",
+      "ok": true,
+      "seconds": 9.2
+    },
+    {
+      "name": "app-viewport-regression",
+      "ok": true,
+      "seconds": 1.8
+    },
+    {
+      "name": "ordinary-raster-coverage",
+      "ok": true,
+      "note": "57 identities, 228 directions, min 2 walk and two distinct attack poses per direction"
+    },
+    {
+      "name": "mob-art-v2-runtime",
+      "ok": true,
+      "note": "42 active base-dispatch ordinary IDs, portrait/landscape, actual runtime draw/death; 15 late IDs separate"
+    }
+  ],
+  "build": "TEST.139"
+}
