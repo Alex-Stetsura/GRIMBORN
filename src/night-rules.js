@@ -34,7 +34,8 @@ const NightRules=(()=>{
  55:{name:"Илистый маточник",kind:"mireBrood",stats:[43,43,9],range:145,warn:1.10,cool:8.4,color:"#a79964",area:3,late:true},
  56:{name:"Чугунный жаровник",kind:"forgePendulum",stats:[41,45,10],range:126,warn:1.13,cool:7.8,color:"#c29b6c",area:4,late:true},
  57:{name:"Затворник хора",kind:"choirGrille",stats:[35,44,7],range:145,warn:1.18,cool:10.4,color:"#b5a7a5",area:5,late:true},
- 58:{name:"Костяной пленник",kind:"bonePrisoner",stats:[39,43,9],range:128,warn:1.02,cool:5.8,color:"#d1b894",area:6,late:true}
+ 58:{name:"Костяной пленник",kind:"bonePrisoner",stats:[39,43,9],range:128,warn:1.02,cool:5.8,color:"#d1b894",area:6,late:true},
+ 59:{name:"Разломный переносчик",kind:"riftCarrier",stats:[39,43,8],range:145,warn:1.16,cool:7.6,color:"#bca2d8",area:7,late:true}
  });
  const guardians=Object.freeze([
   {id:"swamp",relic:"bogLantern",title:"УТОНУВШИЙ ПАТРИАРХ",type:21,kind:"guardianSwamp",color:"#98c781",hp:21000,speed:53,contact:27,damage:34,names:["Погружение","Мёртвая заводь","Голод трясины"]},
@@ -47,7 +48,7 @@ const NightRules=(()=>{
  function areaFor(id){return defs[id]?.late?defs[id].area:defs[id]?3+Math.floor((id-21)/4):-1;}
  function typeFor(area,roll,elapsed){
   const first=21+(area-3)*4;if(first<21||first>37)return null;
-  const extra=roster(area).slice(4),a=elapsed>=85&&extra[0]!==undefined?.105:0,b=elapsed>=140&&extra[1]!==undefined?.085:0,c=elapsed>=210&&extra[2]!==undefined?(area===6?.03:(area===4||area===5)?.045:.065):0;
+  const extra=roster(area).slice(4),a=elapsed>=85&&extra[0]!==undefined?.105:0,b=elapsed>=140&&extra[1]!==undefined?.085:0,c=elapsed>=210&&extra[2]!==undefined?(area===6?.03:area===7?.035:(area===4||area===5)?.045:.065):0;
   if(roll<a)return extra[0];if(roll<a+b)return extra[1];if(roll<a+b+c)return extra[2];
   roll=(roll-a-b-c)/(1-a-b-c);
   if(elapsed>=150&&roll<.045)return first+3;

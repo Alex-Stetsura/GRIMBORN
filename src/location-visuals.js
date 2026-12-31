@@ -366,6 +366,7 @@ const LocationVisuals=(()=>{
   for(const o of visible)draw(o);
   if(map===5&&typeof ChoirGate!=="undefined")ChoirGate.render();
   if(map===6&&typeof BonePrisoner!=="undefined")BonePrisoner.drawShells();
+  if(map===7&&typeof RiftCarrier!=="undefined")RiftCarrier.draw();
  }
  return Object.freeze({world,draw,drawStatic,cacheSize:()=>atlas.size,stageCacheSize:()=>stageAtlas.size,clearCache:()=>{atlas.clear();stageAtlas.clear();}});
 })();

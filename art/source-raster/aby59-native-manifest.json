@@ -1,0 +1,483 @@
+{
+  "sources": {
+    "body": {
+      "path": "aby59-body-original.png",
+      "sha256": "30b841e94a920119a3f22934181478aaea00678cfbe13f70d9fe0d8984fdd795"
+    },
+    "action": {
+      "path": "aby59-action-original.png",
+      "sha256": "635179ff5ffbb6275abb960b7a1fdf27ffe331420b6cd54087093d83e308031c"
+    },
+    "props": {
+      "path": "aby59-props-original.png",
+      "sha256": "0cef9cdd2d2c354f1709cbf557560b47c46001210a98483478032463d0f9e502"
+    }
+  },
+  "atlases": {
+    "body": {
+      "size": 192,
+      "frames": [
+        {
+          "slot": 0,
+          "bbox": [
+            34,
+            21,
+            158,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "517504426d9d84585b70814c8d0a0b509542ad87ce342edca90035548a71f094",
+          "rawSpanSHA256": "c07ca604386fe0d688ca990eee20e09eaf52c9ac939c71bcbf74854a7a402a98"
+        },
+        {
+          "slot": 1,
+          "bbox": [
+            32,
+            19,
+            159,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "e043ecb790814f3f147c10e43a1765c35682ce3b45d4eee4957e1dbac2a83c51",
+          "rawSpanSHA256": "b23f684046ff8adf2ae89ad77e16712c1ed7de61b1da9634fc512626f3a269ac"
+        },
+        {
+          "slot": 2,
+          "bbox": [
+            31,
+            21,
+            160,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "da53a358e93f9860aa338ef34c185834b91976e052e91827f80c88debb919763",
+          "rawSpanSHA256": "f24153b4c17a779d38f5f46f5e44ffe97a71dfc137a252f7a5bfb5bb813ef32b"
+        },
+        {
+          "slot": 3,
+          "bbox": [
+            30,
+            20,
+            162,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "45925931ac2632432b4f621ee0fb33f71ad56090dc76125df0d134988fcdd4fd",
+          "rawSpanSHA256": "ca34b2c7b18e0f0d7d6d69ec118cc790954b5f0f9764260f9b617f6c276ea4ca"
+        },
+        {
+          "slot": 4,
+          "bbox": [
+            30,
+            23,
+            161,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "e214ee81fb568b134b3edd2cc2584f78f1f01ab44677868021d91abeef85c8e4",
+          "rawSpanSHA256": "5473fec13bf96a287431491fd86ced43157aa6f76b142e23c30e24bd6f97abc7"
+        },
+        {
+          "slot": 5,
+          "bbox": [
+            30,
+            21,
+            162,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "84ad2d4fad0202c10da1711638c2b863f704da0e06002a047ea6c2a3a1695cd5",
+          "rawSpanSHA256": "1de004cf26c99538267fd6f86cedf6bbe95d5654952d7d611fff989b072693db"
+        },
+        {
+          "slot": 6,
+          "bbox": [
+            24,
+            31,
+            167,
+            183
+          ],
+          "scale": 0.37638579756226814,
+          "source": "action",
+          "sha256": "8b6a330520e8ca2e8d3c391e9d08c9197146fdae9b63a50176934106e71c83c2",
+          "rawSpanSHA256": "e04a9587923bc4521f148811f65c2bca3a37cc54f04bc75b258d029d184ef79e"
+        },
+        {
+          "slot": 7,
+          "bbox": [
+            29,
+            44,
+            162,
+            183
+          ],
+          "scale": 0.37638579756226814,
+          "source": "action",
+          "sha256": "c097a968063b2b57726ee017d5b498abf915f48f0c2f4c3ab9dca68655c0ae76",
+          "rawSpanSHA256": "9a2fb0c7bf2bab27c723eaedc9e333191b41167f53038e6ecd2e0182085f23b3"
+        },
+        {
+          "slot": 8,
+          "bbox": [
+            41,
+            23,
+            151,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "2aea5ed552261faccba33cf939f76598caad2bdb697420724d01bc665e09ae2d",
+          "rawSpanSHA256": "c68f7e816056281c6e23aa7b497b4b1f970b92d1849c5768f506c0fb536f44a8"
+        },
+        {
+          "slot": 9,
+          "bbox": [
+            37,
+            29,
+            154,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "8e0e225cb86482e7d94d116acc24717e7a41cd3febac287e256ae4a79762fff8",
+          "rawSpanSHA256": "c9a660629d398101ef2132ed80950f9e0546eef4618ecfc4b2304fd505b134b3"
+        },
+        {
+          "slot": 10,
+          "bbox": [
+            36,
+            25,
+            155,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "48bf9fe444d51d119b416de4a6cca9714c5914bde4278c96797b3d0631a0933e",
+          "rawSpanSHA256": "2946075fed03be3bb88d8c73868893ed0e3265d0508f95d2bc57d4704382fc5c"
+        },
+        {
+          "slot": 11,
+          "bbox": [
+            41,
+            24,
+            150,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "5ad53fdf57029579f6726966d2dadbc7ab4cad5c0cd5df22e574180017294a78",
+          "rawSpanSHA256": "8b5f3562a025e3d67fe5d3e42d3705cf54986b9ee28e476da4e2af6602f3e2aa"
+        },
+        {
+          "slot": 12,
+          "bbox": [
+            36,
+            33,
+            156,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "05fc893eacce367b79aac300c3945fc3dc8cb988ca6552faede3cd2ccaf3ac1a",
+          "rawSpanSHA256": "ddd30a83dece708e6287b3874f8aa4d7df7a0f844fdf2851a9fd7e7c88be6636"
+        },
+        {
+          "slot": 13,
+          "bbox": [
+            42,
+            25,
+            150,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "3de06b3902d689eaf300432cf71d735b08fa808975d4782de3546108745d7fa9",
+          "rawSpanSHA256": "86e522539b69ce0d318ca3d301b1a54ffb89ec0bd3d2e0719793164d1aca52e8"
+        },
+        {
+          "slot": 14,
+          "bbox": [
+            28,
+            23,
+            163,
+            183
+          ],
+          "scale": 0.37638579756226814,
+          "source": "action",
+          "sha256": "ce3b266b44340b89b4268667c15c07d6bb1111f24317e5bef19232aa97ef3289",
+          "rawSpanSHA256": "0e29e447c8e28e78bcbb737e85391a01cd41eaf23de7eee03835c9a7d5005cd8"
+        },
+        {
+          "slot": 15,
+          "bbox": [
+            4,
+            30,
+            188,
+            183
+          ],
+          "scale": 0.37638579756226814,
+          "source": "action",
+          "sha256": "333aca9d573c410bf635418c4bc52974c44a55f95d509e41e8ab0a79beb7bf35",
+          "rawSpanSHA256": "63918df8d519980da379d84c9b5a41ada31e7d9c934c28bf4c0991834751a4f3"
+        },
+        {
+          "slot": 16,
+          "bbox": [
+            32,
+            26,
+            159,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "5031a16a7414c4fc5e7672067e622432b0a87c6cfe9815ff5aa0f0f25f901ec7",
+          "rawSpanSHA256": "c31ce73caa07a9b45609b30459f02e00f10b68b88c4afc9f7fb24c46a964689e"
+        },
+        {
+          "slot": 17,
+          "bbox": [
+            31,
+            27,
+            161,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "54d530a22b4d9667665f6df98d6fb634efca469580cc6fa3f06ecf8f98afb508",
+          "rawSpanSHA256": "1253464a90f76321a4d2357cad729fec1320040bb3d46f91d03f3fec1d3c153f"
+        },
+        {
+          "slot": 18,
+          "bbox": [
+            30,
+            27,
+            161,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "756f8cbbb19f1673ff1e3c574e54251a2b9600bc305806440a5101d98e37b6f5",
+          "rawSpanSHA256": "cc12c2a4a6b017ae2a8a8ed86e3689364a8ec4265017b7682abcf941116cfbfe"
+        },
+        {
+          "slot": 19,
+          "bbox": [
+            29,
+            26,
+            162,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "24c6908c304895fc16dca37fdf178331648b701f2808518db2f9068c45d77e52",
+          "rawSpanSHA256": "c056a9070609d5d8ba8ad16929466d4232ba0a9edaa59f99bde93fe122e7b199"
+        },
+        {
+          "slot": 20,
+          "bbox": [
+            29,
+            28,
+            163,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "9f182380a2926d0ae331e3745572d638f3da2006abd00b9acae29e6fdb54fe97",
+          "rawSpanSHA256": "2e02081a7b41d64afed7334616e0f29a4cadd557b9f9e5443c17436108c10ff2"
+        },
+        {
+          "slot": 21,
+          "bbox": [
+            29,
+            27,
+            162,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "421662aa228a908b5c01b2658b911890701ea06f52c595e87cacf40bddbdbead",
+          "rawSpanSHA256": "e00fc86f71c2fe289ab316f43928a42635c48d584612a318ac158cbe038febbc"
+        },
+        {
+          "slot": 22,
+          "bbox": [
+            26,
+            23,
+            165,
+            183
+          ],
+          "scale": 0.37638579756226814,
+          "source": "action",
+          "sha256": "77bd5e301bac84eac863ddc4f959383be608974fedb0fc2dc462d650ff2d689e",
+          "rawSpanSHA256": "ecc7ed44ccae033898f7bf013dc8b9aa14b07193885a13176a31770cb8047984"
+        },
+        {
+          "slot": 23,
+          "bbox": [
+            22,
+            35,
+            170,
+            183
+          ],
+          "scale": 0.37638579756226814,
+          "source": "action",
+          "sha256": "7c9942587358b420e8ba9ea2690f8717366c783b0fe04907479b95ce174a8c38",
+          "rawSpanSHA256": "1c23063009bbd0420c607f70af4e3819edf0994a6ec7a6e8123110bec5f81d7e"
+        },
+        {
+          "slot": 24,
+          "bbox": [
+            41,
+            23,
+            150,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "7d358837320737f03004fc720611bc2040eb3988dbdc43e23af9646b0e3ba345",
+          "rawSpanSHA256": "744d05da464dd12f17a04dcdd7f23a28ed659fd0ec4aeb39920030bd231ee2cc"
+        },
+        {
+          "slot": 25,
+          "bbox": [
+            36,
+            30,
+            155,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "1987c1b8803754fde9dc2601e5702377233f92d3a0af9968480d7a3943b62c06",
+          "rawSpanSHA256": "a16496745d180c7b1bca7cf4a46c47b3a3ea65d8ff1b9161bb80d00a488ea87c"
+        },
+        {
+          "slot": 26,
+          "bbox": [
+            34,
+            29,
+            157,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "8fad664c668c8350451ae8f8bf6e8ec13d0713849b13ca370f330b30378d4687",
+          "rawSpanSHA256": "178b7817cca67911ad896eed2bd02d890ea6ada44aec91268924fa3405d85a6f"
+        },
+        {
+          "slot": 27,
+          "bbox": [
+            36,
+            27,
+            155,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "a5a27d953f6ee05460bb4619e045c4d24bad71cb8c1300062addfbf041096aac",
+          "rawSpanSHA256": "babaf273bbd779e852477662794fe8d03eda46d678a32b01197e1c14222f2034"
+        },
+        {
+          "slot": 28,
+          "bbox": [
+            34,
+            30,
+            158,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "c6d4d3a9532cd9ee7cb41e7b9e77eebd16830a2d8ae6b7e6bb2f31c81ded26bf",
+          "rawSpanSHA256": "8379f072baccab9d07f706f82303bc7129a5608f6c57922c9e39d28f6dd658fa"
+        },
+        {
+          "slot": 29,
+          "bbox": [
+            42,
+            30,
+            150,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "dd311a300e0db7f45397af51034d449a87bb132c6480e291bbd5a38efcdb23d8",
+          "rawSpanSHA256": "722742346d0f6b7f982566dcd9fc0eb507b5e5ed15402a1d19ceb4c6099c735f"
+        },
+        {
+          "slot": 30,
+          "bbox": [
+            32,
+            23,
+            160,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "6ed3f983f030362281cb32466bd4c00a1db2961d8d60ee6bef779cbf8d8578de",
+          "rawSpanSHA256": "2505304bbfec14eb01d002a562328bf266b191b52f5fe2842fc4d3cc44928778"
+        },
+        {
+          "slot": 31,
+          "bbox": [
+            5,
+            31,
+            186,
+            183
+          ],
+          "scale": 0.8288288288288288,
+          "source": "body",
+          "sha256": "322dfb31ba14b8e54d22cb7dfb8daa9247fff0037e05d3afeac78f3f42cc4939",
+          "rawSpanSHA256": "685f50fd384b7d3014a6629c4be5c35dd2411d27035f57b5d79ed908d5477e37"
+        }
+      ]
+    },
+    "props": {
+      "size": 128,
+      "frames": [
+        {
+          "slot": 0,
+          "bbox": [
+            10,
+            8,
+            118,
+            120
+          ],
+          "scale": 0.16470588235294117,
+          "source": "props",
+          "sha256": "ac4c7d245a3ea1095538f4cf8ac13973b87d2929036de0aab11ea4a3389254b5",
+          "rawSpanSHA256": "3c557557d9963c2e3f2d0206647f7cecd572875df424748a7f3d930d6b55ff11"
+        },
+        {
+          "slot": 1,
+          "bbox": [
+            10,
+            8,
+            118,
+            120
+          ],
+          "scale": 0.1644640234948605,
+          "source": "props",
+          "sha256": "4ac8ffb0fa86c636b611bcb159946b71693b4f97de31c411c75b14ab9c91f05f",
+          "rawSpanSHA256": "33c140a5dde9670eead83df99c292ab9d43fbe1513a56d1e3e85bd28bdeddb87"
+        },
+        {
+          "slot": 2,
+          "bbox": [
+            8,
+            40,
+            120,
+            87
+          ],
+          "scale": 0.4163568773234201,
+          "source": "props",
+          "sha256": "71a3d60b53a9581296b09e66965208f9bcc7c6410a173c463128aca1b1cdbd06",
+          "rawSpanSHA256": "01b1e346462017d2519a469c4419a851659a8cbbc3d83213fad9ca8a41b2435f"
+        }
+      ]
+    }
+  }
+}

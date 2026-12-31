@@ -229,6 +229,7 @@ function separateBossStep(e,dx,dy,dt,n){
 function updateEnemies(dt){
 if(typeof ChoirGate!=="undefined")ChoirGate.sweep();
 if(typeof BonePrisoner!=="undefined")BonePrisoner.sweep();
+if(typeof RiftCarrier!=="undefined")RiftCarrier.sweep();
 if(typeof VillageSpecials!=="undefined")VillageSpecials.sweep();
 if(typeof VillageHunters!=="undefined")VillageHunters.sweep(dt);
 if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.sweep();
