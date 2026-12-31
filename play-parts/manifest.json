@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "inlineSha256": "78cccdd5dbfdbc13a375783082188534354204cba78195650c62ac6fd7b21acc",
-  "decodedBytes": 242291607,
-  "payloadSha256": "fb56faff0b9236d8f05ec901bf38bfe3151faf3e142dd396ebafc5fc1e0cda09",
-  "payloadLength": 213026936,
+  "inlineSha256": "5581543da04e42940d2f628b3756e451f6f8561117f264bc1866df9063b9ba94",
+  "decodedBytes": 242504614,
+  "payloadSha256": "45c820e8688be148e9a33e1ad7ebeb2c6036d03a92cc0b2da4b1ff252eb95801",
+  "payloadLength": 213232116,
   "segments": [
     {
       "key": "@head",
       "decodedBytes": 58095,
-      "sha256": "a8b4cc661f36e1231e3d1345c5c5dedae472abfbeac5009609ee1598f1fd730d",
+      "sha256": "11e1aeaf94e8784ba87242ce571aafd9310071c78c1d1d3bee8df3c53b9762f5",
       "payloadLength": 22596,
-      "payloadSha256": "6bce17bb62a20bc831b52364ed94ba7ae0b0e43fe1a9f9953bd42880d796f013",
+      "payloadSha256": "cdc282fc2f70c95aebdfff636516cda6c3a91fabc1fd233bde06694a4ea44026",
       "chunks": [
         "@head@0"
       ]
@@ -447,11 +447,21 @@
       ]
     },
     {
+      "key": "m:src/cathedral-seals.js",
+      "decodedBytes": 4185,
+      "sha256": "6ce6716290b3561bc4bee0dec18ed72069b434164a24861c1c36fb808c8a518b",
+      "payloadLength": 2620,
+      "payloadSha256": "d0dfcc22b4d20ebb4d90a17e76e85b6c2ce68e99f683e49101972ced25f60fc7",
+      "chunks": [
+        "m:src/cathedral-seals.js@0"
+      ]
+    },
+    {
       "key": "m:src/expedition.js",
-      "decodedBytes": 56143,
-      "sha256": "0308382e5c42421059acc06f75bb6de8e1a0ba19e823d6697cc096a4cc5465ab",
-      "payloadLength": 21252,
-      "payloadSha256": "e1ad18ce2fc4de4c60291b9e37beabee775c24734d72ca6f64888ce7079fe615",
+      "decodedBytes": 65445,
+      "sha256": "db6b301a7865128b6a0e2046aea9c0ef8318f99302052f57809a73000ff51cab",
+      "payloadLength": 23732,
+      "payloadSha256": "8bdcc9a6d00d860547b7e097da39a8db254a8dd2c863545c78750dbe94df6c63",
       "chunks": [
         "m:src/expedition.js@0"
       ]
@@ -1997,6 +2007,16 @@
       ]
     },
     {
+      "key": "m:src/cathedral-seal-art.js",
+      "decodedBytes": 199408,
+      "sha256": "cadf8bd93eb3f19eb7888315f070fb972d5ef3dac7f3bee4abbec9076f3f0c02",
+      "payloadLength": 200048,
+      "payloadSha256": "79e2a983407e9a7b1c9403b3f8b11cdc44630a3d017ab3c9b936eaf4d334a892",
+      "chunks": [
+        "m:src/cathedral-seal-art.js@0"
+      ]
+    },
+    {
       "key": "m:src/choir-gate-art.js",
       "decodedBytes": 1680169,
       "sha256": "55a74b1ca7793341483417a9d3a1fcb3f5030cdb15955cc82f158c5024c5ed32",
@@ -2138,10 +2158,10 @@
     },
     {
       "key": "m:src/region-mob-art.js",
-      "decodedBytes": 7147,
-      "sha256": "4c7403b4a02c3e62de1051fa6f07908f1700d7f77dbe9c7144c3273f066263e8",
-      "payloadLength": 3272,
-      "payloadSha256": "1075f52b5c25006a171a71eb4db9c85a9520132424d28e53698a2a057d9bae21",
+      "decodedBytes": 7215,
+      "sha256": "ce99f4da94d2b103551fe3960222f4f976003008cab8c48adba35db95b107b16",
+      "payloadLength": 3288,
+      "payloadSha256": "0482560f7517476db3549003bdbe557a7fc1174e8e641e457937d8735e6c6b5f",
       "chunks": [
         "m:src/region-mob-art.js@0"
       ]
@@ -2308,10 +2328,10 @@
     },
     {
       "key": "m:src/save-transfer.js",
-      "decodedBytes": 13375,
-      "sha256": "afbd49d7e048dce1bb782b7585aedb7accec9d6d6f1b8be79d90830c8180385c",
-      "payloadLength": 6616,
-      "payloadSha256": "36a9e6aa63a96affd4bd1867235d18bb84843a33915183f28b23da05d5783e51",
+      "decodedBytes": 13419,
+      "sha256": "ebf771cb392a782a02e5eacdd1b5e61a22b2ddea96a65c638e0fe7626a44a9b0",
+      "payloadLength": 6632,
+      "payloadSha256": "3191392a3540796f087172345bffdfcd58433d2c780620c1c5570b9a25156882",
       "chunks": [
         "m:src/save-transfer.js@0"
       ]
@@ -2625,8 +2645,8 @@
     },
     {
       "name": "payload-b07-00.js",
-      "bytes": 2974359,
-      "sha256": "fb03a897272068b0d8f6c3068650bbe216d72c15859972821af2f413aaedfc30"
+      "bytes": 2974375,
+      "sha256": "9273065b55121bf2153557239c6df3df495f959ae03eca888b1aaf992b057d2a"
     },
     {
       "name": "payload-b08-00.js",
@@ -2741,7 +2761,7 @@
     {
       "name": "payload-b1a-00.js",
       "bytes": 3683576,
-      "sha256": "356b144e4b9a081f18fcba68dd498e63dee363c3258b49f9bb9bf0c33bbada37"
+      "sha256": "07730042adc75b723e75d4410ccd954b45fa5c11ebef0132c08f13e2c3c8a293"
     },
     {
       "name": "payload-b1b-00.js",
@@ -2805,8 +2825,8 @@
     },
     {
       "name": "payload-b24-01.js",
-      "bytes": 4014846,
-      "sha256": "59247c998fa8d596bb1fb763a321e5d8c78a7279838b95ce1bfe63db7f8a60e0"
+      "bytes": 4014862,
+      "sha256": "30c25d4ad377bcddc6be99de8b4cb55e6156c0b9be8e0e88a69a48881c41ef0a"
     },
     {
       "name": "payload-b25-00.js",
@@ -2870,8 +2890,8 @@
     },
     {
       "name": "payload-b2d-00.js",
-      "bytes": 760046,
-      "sha256": "585b699039fc1cc0fbd3e949f1841569179a7153064f3cc68ccdd8e5fdbd6afd"
+      "bytes": 762526,
+      "sha256": "ece0ec8de521a62a617560d468d384a1a5f277fa1fd7215a9c3570b449413973"
     },
     {
       "name": "payload-b2e-00.js",
@@ -2915,8 +2935,8 @@
     },
     {
       "name": "payload-b33-00.js",
-      "bytes": 1156037,
-      "sha256": "df5fc7be27d92957369417a10d082d43977a4932a3c5b359ca7e077d6f2e845b"
+      "bytes": 1158719,
+      "sha256": "95d0a0de8abb32d4d4398bcd4cd6bf058a21346879cfd3b070f1034b3fda50fd"
     },
     {
       "name": "payload-b34-00.js",
@@ -2945,8 +2965,8 @@
     },
     {
       "name": "payload-b37-00.js",
-      "bytes": 3466948,
-      "sha256": "a604f6ab19d4047c020c7e094dc1adf21c738994850bc3d9a5bd3721a629bfb3"
+      "bytes": 3667061,
+      "sha256": "980c125075135eb2588f5cf521465be797a9e92d904314244adace9715e89c46"
     },
     {
       "name": "payload-b37-01.js",
