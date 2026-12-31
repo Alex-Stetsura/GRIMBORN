@@ -48,7 +48,11 @@ const NightRules=(()=>{
  function areaFor(id){return defs[id]?.late?defs[id].area:defs[id]?3+Math.floor((id-21)/4):-1;}
  function typeFor(area,roll,elapsed){
   const first=21+(area-3)*4;if(first<21||first>37)return null;
-  const extra=roster(area).slice(4),a=elapsed>=85&&extra[0]!==undefined?.105:0,b=elapsed>=140&&extra[1]!==undefined?.085:0,c=elapsed>=210&&extra[2]!==undefined?(area===6?.03:area===7?.035:(area===4||area===5)?.045:.065):0;
+  const extra=roster(area).slice(4),a=elapsed>=85&&extra[0]!==undefined?.105:0,b=elapsed>=140&&extra[1]!==undefined?.085:0,c=elapsed>=210&&extra[2]!==undefined?(area===7?0:area===6?.03:(area===4||area===5)?.045:.065):0;
+  // Abyss: replace only a narrow subset of existing knight rolls.
+  // Preserve every other previously validated ordinary roll instead of
+  // rescaling the entire already-difficult final region population.
+  if(area===7&&elapsed>=210&&extra[2]===59&&roll>=.55&&roll<.585)return 59;
   if(roll<a)return extra[0];if(roll<a+b)return extra[1];if(roll<a+b+c)return extra[2];
   roll=(roll-a-b-c)/(1-a-b-c);
   if(elapsed>=150&&roll<.045)return first+3;
