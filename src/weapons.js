@@ -56,7 +56,7 @@ const GuardianPrimaryFocus=(()=>{
  }
  function toggle(on){
   if(state!=="pause"||typeof on!=="boolean"||!guardian())return false;
-  if(on)p.guardianPrimaryFocus=true;else delete p.guardianPrimaryFocus;
+  if(on){p.guardianPrimaryFocus=true;delete p.recurringPrimaryFocus;ThreatPrimaryFocus.reset();}else delete p.guardianPrimaryFocus;
   pauseTab("build");return true;
  }
  function panel(){
@@ -79,11 +79,66 @@ const RecurringPrimaryFocus=(()=>{
   return autoTarget(p,[],range,line,e=>recurring(e)&&Malkar.visibleEnemy(e)&&!(e.immortalBy&&!e.immortalBy.dead));
  }
  function choose(fallback){return fallback&&current()||fallback;}
- function toggle(on){if(state!=="pause"||typeof on!=="boolean"||!open()||!available()&&!p.recurringPrimaryFocus)return false;if(on)p.recurringPrimaryFocus=true;else delete p.recurringPrimaryFocus;pauseTab("build");return true;}
+ function toggle(on){if(state!=="pause"||typeof on!=="boolean"||!open()||!available()&&!p.recurringPrimaryFocus)return false;if(on){p.recurringPrimaryFocus=true;delete p.guardianPrimaryFocus;ThreatPrimaryFocus.reset();}else delete p.recurringPrimaryFocus;pauseTab("build");return true;}
  function panel(){if(!open()||!available()&&!p.recurringPrimaryFocus)return "";return '<div class="pause-build-card" style="margin:8px 0"><b>ЦЕЛЬ ОСНОВНОЙ АТАКИ</b><button class="full" aria-pressed="'+selected()+'" onclick="RecurringPrimaryFocus.toggle('+!selected()+')">'+(selected()?'◎ БОСС · ФОКУС':'○ БЛИЖАЙШИЙ ВРАГ')+'</button><small>Ради фокуса выбирай видимого босса в настоящей дальности оружия. Если он скрыт или за стеной, атака вернётся к ближайшему врагу. В плотной толпе фокус опасен: ближайшие враги не получат основной удар. Мобы всё ещё могут перехватить снаряд; дополнительное оружие не меняется.</small></div>';}
  function reset(){if(p?.recurringPrimaryFocus)delete p.recurringPrimaryFocus;}
  GameEvents.on("run:beforeStart",reset);
  return Object.freeze({current,selected,choose,toggle,panel,reset});
+})();
+// One optional run-local primary priority, built on the existing boss/guardian
+// preference rather than a second attack system or a persistent class bonus.
+const ThreatPrimaryFocus=(()=>{
+ let activeTarget=null;
+ const open=()=>!window.CampaignCoop?.active&&!p?.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active()&&!GuardianArena.active()&&!morbiusFight&&!portalMode&&!sideQuestActive()&&!encounterActive();
+ const selected=()=>open()&&p.threatPrimaryFocus===true;
+ const special=e=>e&&!e.dead&&!e.big&&!e.trialJudge&&!e.storyConsequence&&!e.royalRetainer&&!ghostPhased(e)&&!(e.immortalBy&&!e.immortalBy.dead);
+ function score(e){
+  if(!special(e))return 0;
+  // Actual stolen crystals outrank generic body controls. The rest are the
+  // authored interruptible supports and movement-disrupting regional roles.
+  if(e.type===46)return e.lateGems?.length?100+Math.min(5,e.lateGems.length):e.lateTarget||e.lateWarn>0?70:30;
+  if(e.type===20)return e.caveHealWarn>0?95:65;
+  if(e.type===6)return e.shieldTarget&&!e.shieldTarget.dead?88:60;
+  if(e.type===60)return 75;
+  if(e.type===41)return 63;
+  if(NightRules.defs[e.type]?.support)return e.nightWarn>0||e.nightActive>0?82:59;
+  if(e.type===49)return e.lateMirrorReady&&e.lateMirror>0?0:45;
+  if([42,47,48,50,51,52,54,55,56,57,58,59].includes(e.type))return e.lateWarn>0||e.lateActive>0||e.lateGuardBraced?69:41;
+  return 0;
+ }
+ function eligible(e){
+  if(!score(e)||!visibleCombatBody(e))return false;
+  const dx=e.x-p.x,dy=e.y-p.y,range=basicAttackReach();
+  if(dx*dx+dy*dy>=range*range)return false;
+  const line=hero===2?"projectile":true;
+  return !targetLineBlocked(p,dx,dy,line);
+ }
+ function choose(fallback){
+  activeTarget=null;if(!selected()||state!=="play"||!fallback)return fallback;
+  // Do not abandon an imminent contact threat merely to interrupt a caster.
+  const immediate=(fallback.big?27:fallback.type===8?18:fallback.type===6?15:13)+10;
+  if(!fallback.frozen&&dist(p,fallback)<immediate)return fallback;
+  let best=null,rank=0,distance=Infinity;
+  for(const e of enemies){if(!eligible(e))continue;const s=score(e),d=dist(p,e);if(s>rank||s===rank&&d<distance){best=e;rank=s;distance=d;}}
+  activeTarget=best;return best||fallback;
+ }
+ function toggle(on){
+  if(state!=="pause"||typeof on!=="boolean"||!open())return false;
+  if(on){p.threatPrimaryFocus=true;delete p.guardianPrimaryFocus;delete p.recurringPrimaryFocus;}else reset();
+  pauseTab("build");return true;
+ }
+ function panel(){
+  if(!open())return "";
+  return `<div class="pause-build-card" style="margin:8px 0"><b>ПРИОРИТЕТ ОБЫЧНОЙ АТАКИ</b><button class="full" aria-pressed="${selected()}" onclick="ThreatPrimaryFocus.toggle(${!selected()})">${selected()?"ПОМЕХИ · ПРИОРИТЕТ":"БЛИЖАЙШАЯ ЦЕЛЬ"}</button><small>Поиск в пределах видимости и дальности: целители, защитники, воры опыта и мобы с преградами. При угрозе ближнего удара или отсутствии помех выбирает ближайшую цель. В плотной толпе фокус может быть опаснее. Другие оружия не меняют цель.</small></div>`;
+ }
+ function draw(){
+  const e=activeTarget;if(!selected()||!eligible(e)||!enemies.includes(e))return;
+  const x=X(e.x),y=Y(e.y)-(e.type===46&&e.lateGems?.length?52:42);c.save();c.strokeStyle="#f1ca83";c.lineWidth=1.55;c.beginPath();c.moveTo(x-6,y-5);c.lineTo(x,y+1);c.lineTo(x+6,y-5);c.moveTo(x-4,y-10);c.lineTo(x,y-6);c.lineTo(x+4,y-10);c.stroke();c.restore();
+ }
+ function confirm(e){if(e!==activeTarget)activeTarget=null;return e;}
+ function reset(){activeTarget=null;if(p?.threatPrimaryFocus)delete p.threatPrimaryFocus;}
+ GameEvents.on("run:beforeStart",reset);GameEvents.on("enemy:death",e=>{if(e===activeTarget)activeTarget=null;});
+ return Object.freeze({score,eligible,selected,choose,confirm,toggle,panel,draw,reset,get target(){return activeTarget;}});
 })();
 function castCue(kind,target,animate=true,options={}){
  const evolution=options.evolution??(kind==="fire"?p.evoFire:kind==="lightning"?p.evoBolt:kind==="blades"?p.evoBlades:kind==="multishot"?p.evoMulti:isWeaponEvolved(kind));
@@ -526,7 +581,7 @@ for(const id of weaponDefinitions.keys())p[id+"CD"]=Math.max(0,p[id+"CD"]-dt);
 
 let target=autoTarget();
 const ordinaryBasicTarget=hero===7?Malkar.target(p,[],p.range):hero===8?Archanit.clawTarget(p):isMeleeHero(hero)?autoTarget(p,[],basicAttackReach(),true):hero===2?autoTarget(p,[],p.range,"projectile"):target;
-const basicTarget=GuardianTransformations.rangedTarget(GuardianPrimaryFocus.choose(RecurringPrimaryFocus.choose(ordinaryBasicTarget)));
+const basicTarget=ThreatPrimaryFocus.confirm(GuardianTransformations.rangedTarget(GuardianPrimaryFocus.choose(RecurringPrimaryFocus.choose(ThreatPrimaryFocus.choose(ordinaryBasicTarget)))));
 if(basicTarget&&p.cool<=0&&!heroUltimateLocksBasic()){
 shoot(basicTarget);
 p.cool=p.rate*(hero===8?Archanit.rate(p):1);

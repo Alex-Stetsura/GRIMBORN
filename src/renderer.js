@@ -1443,6 +1443,7 @@ RegionalGuardianPhases.body(e,x,y);
 drawEncounterEnemy(e,x,y);
 drawSideQuestBoss(e,x,y);
 EliteEnemies.drawEnemy(e,x,y);
+if(ThreatPrimaryFocus.target===e)ThreatPrimaryFocus.draw();
 if(typeof RecurringTurningPoints!=="undefined")RecurringTurningPoints.draw(e,x,y);
 
 FinalArenaVisuals.buffed(e,finalArena);
