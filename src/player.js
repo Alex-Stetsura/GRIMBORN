@@ -234,7 +234,7 @@ const Malkar=(()=>{
   if(dist(p,o)>.1||(morbiusFight&&dist(p,morbiusPoint)>morbiusArenaRadius-28)){
    p.x=a.x;p.y=a.y;toast("ЗА ГРАНИЦЕЙ АРЕНЫ");return;
   }
-  p.echo=null;p.burst=0;p.inv=Math.max(.2,p.inv);
+  p.echo=null;p.burst=0;p.inv=Math.max(.32,p.inv);
   for(const e of enemies.slice())if(!e.dead&&ultimateSegmentHit(a.x,a.y,o.x,o.y,e,14)&&!LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,0))hit(e,p.damage*1.65,"ashasArc");
   fx(a,o,gold);fx(o,o,ice,25);particle(o.x,o.y,ice,12);soundtrack.playSfx("ashasArc");
  }
