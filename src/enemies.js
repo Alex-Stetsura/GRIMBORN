@@ -302,6 +302,6 @@ updateBladeHits(e,size);
 
 // Do not let old offscreen pursuers occupy the entire spawn budget. They
 // leave without a kill, XP or a death effect, only well outside the viewport.
-if(!e.big&&n>Math.hypot(W,H)*1.25+80)retireEnemy(e);
+if(!e.big&&!e.ashOath&&n>Math.hypot(W,H)*1.25+80)retireEnemy(e);
 }
 }
