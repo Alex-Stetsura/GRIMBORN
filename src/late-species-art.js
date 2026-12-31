@@ -4,7 +4,7 @@
 const LateSpeciesArt=(()=>{
  const N=128,MAX_CACHED=64,atlas=new Map(),poses=new WeakMap();
  function owns(e){return !!e&&!e.big&&!!LateSpeciesArtData[e.type];}
- function sprite(id,dir,slot){if(id===46&&typeof SwampScavengerArt!=="undefined")return SwampScavengerArt.sprite(dir,slot);const key=[id,dir,slot].join(':');if(atlas.has(key)){const hit=atlas.get(key);atlas.delete(key);atlas.set(key,hit);return hit;}const data=LateSpeciesArtData[id]?.[slot*4+dir];if(!data)return null;
+ function sprite(id,dir,slot){if((id===53||id===54)&&typeof AbyssLateHD!=='undefined')return AbyssLateHD.sprite(id,dir,slot);if(id===46&&typeof SwampScavengerArt!=="undefined")return SwampScavengerArt.sprite(dir,slot);const key=[id,dir,slot].join(':');if(atlas.has(key)){const hit=atlas.get(key);atlas.delete(key);atlas.set(key,hit);return hit;}const data=LateSpeciesArtData[id]?.[slot*4+dir];if(!data)return null;
   const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
   if(typeof g.createImageData!=='function'||typeof g.putImageData!=='function'||typeof atob!=='function')return null;
   const compressed=data[0]==='~';if(compressed&&!window.fflate?.unzlibSync)throw new Error('Late species lossless decoder unavailable');
