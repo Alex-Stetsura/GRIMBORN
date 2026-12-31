@@ -78,7 +78,12 @@ const DeathReview=(()=>{
   }
   // Only rely on exact recorded name for these recurring boss patterns.
   if(warned&&kind==="boss-special"&&big&&type===33&&["Крышка саркофага","Погребальная плита","Царский приговор"].includes(special)&&s.sourceBoss?.bossKind==="mapRecurring")tip="Следи за всеми отмеченными плитами. Из длинного прямоугольника выходи через ближайшую боковую границу."+uncertain;
-  if(mode==="contact"&&(p?.recurringPrimaryFocus||p?.guardianPrimaryFocus)&&!p.challenge&&!chosenChallenge&&!Expedition.active())tip="В момент контакта был включён приоритет босса. Если обычные враги перекрывают выход, в Арсенале можно вернуть атаку к ближайшему противнику."+uncertain;
+  if(mode==="contact"&&(p?.recurringPrimaryFocus||p?.guardianPrimaryFocus)&&!p.challenge&&!chosenChallenge&&!Expedition.active()){
+   // The recurring setting stays selected between waves. Do not blame an
+   // empty or unreachable priority target for a real contact hit.
+   const sentinel={},focusTarget=GuardianPrimaryFocus.choose(sentinel);
+   if(RecurringPrimaryFocus.current()||focusTarget!==sentinel)tip="В момент контакта был включён приоритет босса. Если обычные враги перекрывают выход, в Арсенале можно вернуть атаку к ближайшему противнику."+uncertain;
+  }
   const icon=big?"♜":mode==="contact"?"⚔":mode==="projectile"?"➶":mode==="warning"?"!":mode==="zone"?"◇":"?";
   // A projectile's current coordinates are the actual impact point, not its remote origin.
   return {sourceType:type,big,kind,kindLabel,title:String(title).slice(0,100),attack:String(special||kindLabel).slice(0,100),mode,tip,icon,sx:coordinate(s.x??s.sourceX),sy:coordinate(s.y??s.sourceY)};
