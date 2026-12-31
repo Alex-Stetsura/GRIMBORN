@@ -155,11 +155,12 @@ const LocationVisuals=(()=>{
    if(kind==="cathedralAisle"){line([[0,h*.5],[w,h*.5]],accent,.8);for(let j=0;j<Math.ceil(w/24);j++){let x=j*24+7;poly([[x,h*.5-3],[x+4,h*.5],[x,h*.5+3],[x-4,h*.5]],bright);}}
   }else if(kind==="dripPool"||kind==="bogPool"||kind==="abyssRift"){
    const abyss=kind==="abyssRift",solid=kind!=="dripPool";
-   if(solid){rect(0,0,w,h,abyss?"#342942":"#2a382c");}
+   if(solid){rect(0,0,w,h,abyss?"#241b35":"#253d32");} // every projected collision corner has hazard material
    const edge=abyss?"#796080":kind==="bogPool"?"#667356":"#526c70",interior=abyss?"#181323":kind==="bogPool"?"#253d32":"#253e48";
    const ps=[[0,h*.3],[w*.08,0],[w*.35,2],[w*.57,0],[w*.88,4],[w,h*.33],[w-2,h*.75],[w*.85,h],[w*.46,h-2],[w*.13,h],[0,h*.72]];
    poly(ps,dark);poly(ps.map(([a,b])=>[cx+(a-cx)*.95,h*.5+(b-h*.5)*.88]),edge);
    poly(ps.map(([a,b])=>[cx+(a-cx)*.88,h*.5+(b-h*.5)*.75]),interior);
+   if(solid){line([[.8,.8],[w-.8,.8],[w-.8,h-.8],[.8,h-.8],[.8,.8]],abyss?"#6e5779":"#5e7861",1.6);}
    for(let j=0;j<Math.ceil(w/14);j++){let x=j*14+4;line([[x,ySafe(h*.09)],[Math.min(w-1,x+6),h*.17],[Math.min(w-1,x+10),h*.12]],mid,.8);}
    if(abyss){
     for(let j=0;j<6;j++){const x=w*(j+.5)/6,ys=2+rn(j,7)*h*.3;line([[x,ys],[x+rn(j,11)*6-3,h*.5],[x-5,h-2]],"#4c355c",1.1);}
@@ -280,7 +281,7 @@ const LocationVisuals=(()=>{
   const kind=o.kind,q=window.gameSettings?.graphics||"high",k=o.variant||0;
   if(kind==="stream"||kind==="dripPool"||kind==="bogPool"){
    const {line}=painter(c),n=q==="low"?2:4;
-   const natural=kind==="bogPool"&&q==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.ready(3);
+   const natural=false; // keep the same stylized water as the first forest/cave materials
    c.save();c.globalAlpha=natural?.25:.5;
    for(let j=0;j<n;j++){const b=y+4+((anim*6+j*(h-8)/n+k*7)%(Math.max(3,h-8))),xx=x+w*(.23+rnSafe(j)*.25),end=Math.min(x+w-4,xx+w*.25);
     if(natural){c.beginPath();c.moveTo(xx,b);c.quadraticCurveTo((xx+end)*.5,b-1.6,end,b+.7);c.strokeStyle="#91a193";c.lineWidth=.72;c.stroke();}
@@ -301,6 +302,7 @@ const LocationVisuals=(()=>{
  // without emitting dynamic lights or registering collision records.
  function drawStatic(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h,true))return;
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
   const sw=Math.max(1,Math.round(o.w)),sh=Math.max(1,Math.round(o.h*.72)),key=o.map+":"+o.kind+":"+o.variant+":"+sw+":"+sh;
   let cv=stageAtlas.get(key);
@@ -348,12 +350,12 @@ const LocationVisuals=(()=>{
  }
  function draw(o){
   const x=X(o.x),y=Y(o.y),w=Math.max(1,X(o.x+o.w)-x),h=Math.max(1,Y(o.y+o.h)-y);
+  if(typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h)){live(o,x,y,w,h);return;}
   if(necropolisNative(o,x,y,w,h))return;
   // Same authored world masonry, but native double-density rather than
   // enlarging a low-density architectural wall sprite on high quality.
   if(window.gameSettings?.graphics==="high"&&o.map===6&&o.solid&&o.kind==="cryptWall"){drawStatic(o);return;}
   if(typeof AbyssSealArt!=="undefined"&&AbyssSealArt.draw(o,x,y,w,h))return;
-  if(window.gameSettings?.graphics==="high"&&typeof InteriorWorldPropsArt!=="undefined"&&InteriorWorldPropsArt.draw(c,o,x,y,w,h)){live(o,x,y,w,h);return;}
   const cv=get(o,Math.max(1,Math.round(o.w)),Math.max(1,Math.round(o.h*.72)));c.drawImage(cv,x-PAD,y-HEAD,w+PAD*2,h+HEAD+FOOT);live(o,x,y,w,h);
  }
  function world(){

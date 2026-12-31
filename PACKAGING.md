@@ -27,7 +27,9 @@ LRU and per-atlas decoded cache. No sprite pixels are regenerated.
 
 `node scripts/build-preview.cjs` produces `play.html` plus the local
 `play-parts/` folder. Keep both together. The shell uses ordinary local script
-tags (not fetch), bundled MIT fflate, and an exact gzipped inlined document.
+tags (not fetch), bundled MIT fflate, and an exact inlined document compressed
+by stable source-module segments. Payload files are assigned to deterministic
+64 logical buckets; an unrelated code edit no longer invalidates all payloads.
 All four local CSS files and their WebP/SVG images are included in the payload.
 No source directory or network is needed to open the portable bundle.
 
@@ -37,5 +39,6 @@ that large export to the repo. All generated repository payload chunks are
 under 4 MiB. Keep all chunks and manifest with the shell in the same version.
 
 `node tests/portable-play.cjs` verifies deterministic gzip and fflate
-decompression, exact local CSS/image bytes, and the actual loader script
-behavior for both distributions.
+decompression of each segment, exact local CSS/image bytes, actual loader script
+behavior for both distributions, missing-part rejection, and bucket reuse on a
+single-module change. The standalone export still uses one exact gzip payload.

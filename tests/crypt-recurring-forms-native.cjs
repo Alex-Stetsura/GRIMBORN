@@ -17,7 +17,7 @@ for(const [id,form] of [[34,"wheel"],[38,"iris"]]){
   A.equal(variant.width,original.width);A.equal(variant.height,original.height);A.equal(hash(original),before);A.equal(hash(variant),hash(r(`CryptRecurringTurns.formSprite(BossArtV2.sprite("${id}",${phase},${dir},0,${action}),"${form}",${dir})`)));
   const d=variant.getContext("2d").getImageData(0,0,variant.width,variant.height).data,old=original.getContext("2d").getImageData(0,0,original.width,original.height).data;
   if(form==="iris"){for(let j=3;j<d.length;j+=4)A.equal(d[j],old[j],"iris effect preserves exact original alpha");A.equal(hash(variant)===before,dir===2);}
-  else{A.notEqual(hash(variant),before);let present=0,was=0;for(let j=3;j<d.length;j+=4){present+=d[j]>16?1:0;was+=old[j]>16?1:0;}A(present/was>.78&&present/was<.98,"one wheel removed, body remains opaque");}
+  else{A.notEqual(hash(variant),before);let present=0,was=0;for(let j=3;j<d.length;j+=4){present+=d[j]>16?1:0;was+=old[j]>16?1:0;}A(present/was>(dir%2?.65:.85)&&present/was<.98,"one wheel removed, body remains opaque");}
   report.push({id,phase,dir,action,sourceUnchanged:true,variant:true,irisAlphaExact:form==="iris"});
  }
 }

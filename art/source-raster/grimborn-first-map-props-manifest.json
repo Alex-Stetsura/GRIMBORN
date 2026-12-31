@@ -1,0 +1,212 @@
+{
+  "plagueHouse": {
+    "source": "grimborn-first-map-props-A-original.png",
+    "sourceSHA256": "d8e28a5cc81e84a3edd0c923936a217446f071774c340a568ef73dbd0cd08b44",
+    "size": [
+      444,
+      410
+    ],
+    "originalSize": [
+      485,
+      448
+    ],
+    "rawSHA256": "5f32b4d8c3eedd938ffdb761b1eae60bcb3ea5d405c56ccccc5b7b098b63d430",
+    "rgbaSHA256": "1d8f881b3cb731efaca698677725ab527674e7ff44f07df1134db1279ff54964",
+    "interiorOpaque": 0.9840515752112322
+  },
+  "villageFence": {
+    "source": "grimborn-first-map-props-A-original.png",
+    "sourceSHA256": "d8e28a5cc81e84a3edd0c923936a217446f071774c340a568ef73dbd0cd08b44",
+    "size": [
+      256,
+      129
+    ],
+    "originalSize": [
+      406,
+      201
+    ],
+    "rawSHA256": "9f540694cb11d04becabc8db2232075a348372a796d2ce63b624662cb3e5f753",
+    "rgbaSHA256": "dd009a67c6925d193b6b8e9e39762f02a123b20e6152b73f1c3844269142b0ae",
+    "interiorOpaque": 0.9385725262528815
+  },
+  "villageWell": {
+    "source": "grimborn-first-map-props-A-original.png",
+    "sourceSHA256": "d8e28a5cc81e84a3edd0c923936a217446f071774c340a568ef73dbd0cd08b44",
+    "size": [
+      164,
+      117
+    ],
+    "originalSize": [
+      371,
+      261
+    ],
+    "rawSHA256": "1f99f5f8728adf9095900c2be526bf2c334b16a7fe1fe999c5fcaa397976af79",
+    "rgbaSHA256": "58e1996a445170782e141759d3f7856d782794c907e393a86c4d27da1c612c67",
+    "interiorOpaque": 0.9700070798738495
+  },
+  "bogMonolith": {
+    "source": "grimborn-first-map-props-A-original.png",
+    "sourceSHA256": "d8e28a5cc81e84a3edd0c923936a217446f071774c340a568ef73dbd0cd08b44",
+    "size": [
+      136,
+      154
+    ],
+    "originalSize": [
+      366,
+      415
+    ],
+    "rawSHA256": "9cd58c0f535511cc26b077224098bebf13730741cc73e361c5a6846a87408c69",
+    "rgbaSHA256": "d7de8601db360e69f395ad6750975111c55770b8acfee1f8b7003b67393dc193",
+    "interiorOpaque": 0.9572064361520027
+  },
+  "fortWall": {
+    "source": "grimborn-first-map-props-A-original.png",
+    "sourceSHA256": "d8e28a5cc81e84a3edd0c923936a217446f071774c340a568ef73dbd0cd08b44",
+    "size": [
+      307,
+      170
+    ],
+    "originalSize": [
+      455,
+      249
+    ],
+    "rawSHA256": "9ae63dd21964918b0dde3baf6778722792f9b5d3cc551b33097345abc2d1f760",
+    "rgbaSHA256": "2b4bed66345261c15f6c2bf2ecc9f73c7cab2eba5903696d851cafc9f6c961f9",
+    "interiorOpaque": 0.9737063191117368
+  },
+  "fortTower": {
+    "source": "grimborn-first-map-props-A-original.png",
+    "sourceSHA256": "d8e28a5cc81e84a3edd0c923936a217446f071774c340a568ef73dbd0cd08b44",
+    "size": [
+      166,
+      242
+    ],
+    "originalSize": [
+      266,
+      391
+    ],
+    "rawSHA256": "00d94f2f443217ab76666ecf9ee03dc15a78d9b677213f89f9efbe0ce416e24e",
+    "rgbaSHA256": "dcd808a3555534ca9ebff6a130c38b9a623c5dadec09040fb575383b0f2d29b6",
+    "interiorOpaque": 0.9690876350540216
+  },
+  "cathedralWall": {
+    "source": "grimborn-first-map-props-B-original.png",
+    "sourceSHA256": "b3ed67df2bc33ba6e98222fcef138e5b9ef3cae588761a4ebd187983c810ec55",
+    "size": [
+      321,
+      170
+    ],
+    "originalSize": [
+      531,
+      278
+    ],
+    "rawSHA256": "69fd1e05024259fe3b72a1d714aa4e5baa187dd123fd2023e090e3a6e235ae60",
+    "rgbaSHA256": "1baa0f9aa8aa32063dd623e42f637f1a00cce8ba2b352b4ab89746708ed56213",
+    "interiorOpaque": 0.9584466693674403
+  },
+  "cathedralPillar": {
+    "source": "grimborn-first-map-props-B-original.png",
+    "sourceSHA256": "b3ed67df2bc33ba6e98222fcef138e5b9ef3cae588761a4ebd187983c810ec55",
+    "size": [
+      124,
+      198
+    ],
+    "originalSize": [
+      238,
+      385
+    ],
+    "rawSHA256": "6e669a8697d525400054108bfd2b567849c168fd086355c6cd2144d78154eaca",
+    "rgbaSHA256": "c28a8d26ff9c63448cd47ec99625c63d3b72d62c05d5feb43abdcd5748191e3c",
+    "interiorOpaque": 0.9582258571877948
+  },
+  "brokenPew": {
+    "source": "grimborn-first-map-props-B-original.png",
+    "sourceSHA256": "b3ed67df2bc33ba6e98222fcef138e5b9ef3cae588761a4ebd187983c810ec55",
+    "size": [
+      292,
+      137
+    ],
+    "originalSize": [
+      396,
+      183
+    ],
+    "rawSHA256": "ba808bf2a38d04ec65027285a19d4f726b03c02a18fa7021b86c2aae3dbe4f59",
+    "rgbaSHA256": "8b2fe51e57341d9f0788575a8a6ff027715c7d8dfc375fd22f54c7b94bd7dfb2",
+    "interiorOpaque": 0.9489470562064363
+  },
+  "cryptWall": {
+    "source": "grimborn-first-map-props-B-original.png",
+    "sourceSHA256": "b3ed67df2bc33ba6e98222fcef138e5b9ef3cae588761a4ebd187983c810ec55",
+    "size": [
+      354,
+      170
+    ],
+    "originalSize": [
+      573,
+      272
+    ],
+    "rawSHA256": "c34755f8361d02d0d7cd9e8f14b48fd16c38d5d33d316cffaa803e96e5ac8c8e",
+    "rgbaSHA256": "b647c9b2b3e80b46ea59c63a3f746cae75071f2b8d0649742c4cd03727319eee",
+    "interiorOpaque": 0.9805065291837579
+  },
+  "sarcophagus": {
+    "source": "grimborn-first-map-props-B-original.png",
+    "sourceSHA256": "b3ed67df2bc33ba6e98222fcef138e5b9ef3cae588761a4ebd187983c810ec55",
+    "size": [
+      224,
+      133
+    ],
+    "originalSize": [
+      482,
+      283
+    ],
+    "rawSHA256": "6cc0067fbfcec5d787013370557f61abc7452ef1b5f45406539abe5caf364d66",
+    "rgbaSHA256": "1399aadaab017228a0bd2040be91b9f301d348402a623692a07021738fd43b2a",
+    "interiorOpaque": 0.9737951328137426
+  },
+  "burialObelisk": {
+    "source": "grimborn-first-map-props-B-original.png",
+    "sourceSHA256": "b3ed67df2bc33ba6e98222fcef138e5b9ef3cae588761a4ebd187983c810ec55",
+    "size": [
+      140,
+      218
+    ],
+    "originalSize": [
+      242,
+      380
+    ],
+    "rawSHA256": "90ffa354ed5a900bd0648a217d55e5986ac3a3f441905bc003935ccbb3638e99",
+    "rgbaSHA256": "a52ee8b1976149c03ab17194b8bc99bffde8b5f8366f651a9a4673c82f0d5742",
+    "interiorOpaque": 0.9636208853575482
+  },
+  "abyssColumn": {
+    "source": "grimborn-first-map-props-C-original.png",
+    "sourceSHA256": "0cdfb72f078fb9f5223b6028c7ccdef61dbf52a18ee1b4e8fdf94f7bcd737aca",
+    "size": [
+      174,
+      131
+    ],
+    "originalSize": [
+      601,
+      449
+    ],
+    "rawSHA256": "e842c41d6b2a74c862f89248778afb7d8332ac5586e5f9eb94e49d19a29dfbf2",
+    "rgbaSHA256": "88bab064af3b22f7b3d750c52a9e8730fc79f46b17d86dad399be845bdaa1916",
+    "interiorOpaque": 0.9666710840180228
+  },
+  "voidObelisk": {
+    "source": "grimborn-first-map-props-C-original.png",
+    "sourceSHA256": "0cdfb72f078fb9f5223b6028c7ccdef61dbf52a18ee1b4e8fdf94f7bcd737aca",
+    "size": [
+      131,
+      240
+    ],
+    "originalSize": [
+      388,
+      721
+    ],
+    "rawSHA256": "6f6d57fe0cb7b7cb37294dc797993b90136caa4e4575423aa0369e537812ea16",
+    "rgbaSHA256": "deaaf4cb66dd8b7fb33509b719271dd443a3e755925ba06fa1816723273424e4",
+    "interiorOpaque": 0.9680068252106218
+  }
+}

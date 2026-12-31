@@ -1,0 +1,738 @@
+[
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 0,
+    "bbox": [
+      45,
+      72,
+      147,
+      177
+    ],
+    "sourceBBox": [
+      130,
+      105
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5329949238578681,
+    "nativeRgbaSHA256": "31c79a8f96ccb199ac09d59c744e1557b12c7b3cdf6cefeea490cb92388e1259",
+    "rawSpanSHA256": "9d8428026b6a9b4bd311ec116c8a255c2acac58486e1fae921da7c0e991a249b",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 1,
+    "bbox": [
+      42,
+      63,
+      149,
+      177
+    ],
+    "sourceBBox": [
+      142,
+      114
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.57,
+    "nativeRgbaSHA256": "4f7fc98b7951dce3ac8b7100d19aa7ef22950fca047e523f14f8ee75e97be428",
+    "rawSpanSHA256": "35a47d3457a9ab94930124a5dbd4af59f33fbcb146d2f53f67ba0dc17d20624d",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 2,
+    "bbox": [
+      34,
+      50,
+      158,
+      177
+    ],
+    "sourceBBox": [
+      154,
+      127
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.6580310880829016,
+    "nativeRgbaSHA256": "f3369474619ebcb7778e2b95d4092cc58e3f5188705dab73d4909174a8f75718",
+    "rawSpanSHA256": "137d2fd33b390328f2c42def8dbfeb10fd66b108ab7c0f4f80ebc665d1c18574",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 3,
+    "bbox": [
+      43,
+      62,
+      148,
+      177
+    ],
+    "sourceBBox": [
+      139,
+      115
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5778894472361809,
+    "nativeRgbaSHA256": "d44668c935423eb0096f86305c25c92558002a14da37b8262c039c7eae1f0343",
+    "rawSpanSHA256": "d06928d950fa308ea753ccc838619485265f9c612b72b597b27621a74036578d",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 4,
+    "bbox": [
+      48,
+      81,
+      143,
+      177
+    ],
+    "sourceBBox": [
+      125,
+      96
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.4873096446700508,
+    "nativeRgbaSHA256": "b9b72eeda20fdbd7069c446df69be39bdc0424ad71bfcc1ec1f7da448c9ad461",
+    "rawSpanSHA256": "5d22e18c617db316871065831cef895ccfb56dcb1acbb1a583164ac6397de2fa",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 5,
+    "bbox": [
+      50,
+      84,
+      139,
+      177
+    ],
+    "sourceBBox": [
+      112,
+      93
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.4449760765550239,
+    "nativeRgbaSHA256": "49b131fd8eef0033014f57b7e0e6dd65ec8352b9e5eb5272d52eec21596500d4",
+    "rawSpanSHA256": "cf1a4aee75eb58648014c5774a0f0db30e59ab47007f0f2747ccf6300f477bd9",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 6,
+    "bbox": [
+      22,
+      51,
+      168,
+      177
+    ],
+    "sourceBBox": [
+      152,
+      126
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.7283236994219653,
+    "nativeRgbaSHA256": "47f5def8b3974cb6045f438b7f3205cb60def11058ba1d98bdbe16c695a441f3",
+    "rawSpanSHA256": "d5613c510035c096ba177b6d5a6838cb652921e6a4b7360b010977044ac5f03a",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 0,
+    "slot": 7,
+    "bbox": [
+      48,
+      79,
+      142,
+      177
+    ],
+    "sourceBBox": [
+      118,
+      98
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.47804878048780486,
+    "nativeRgbaSHA256": "bc490498dcece64c6d12914d49bf5f0d4fa4b2d3c9fcbffaa02e4d11eda8865c",
+    "rawSpanSHA256": "91d842e17b901f13a737646ed4489b46577165185621357abaea702f9ddb1c6b",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 0,
+    "bbox": [
+      46,
+      70,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      100,
+      108
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5681818181818182,
+    "nativeRgbaSHA256": "63b5f1aefb46ff08dba270b385e623b618d28f6423ee4fa83e8fd7e6aeec42ec",
+    "rawSpanSHA256": "536fa11fe44c8bfc80491f76e6f1d30b5a47d93890701d5770a3674e797d95b4",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 1,
+    "bbox": [
+      40,
+      60,
+      153,
+      177
+    ],
+    "sourceBBox": [
+      116,
+      117
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.6256684491978609,
+    "nativeRgbaSHA256": "b2ee63a32e0e431a2b3b66641fe38a38756caefa4cc0aad6e6a79e864c3544c7",
+    "rawSpanSHA256": "21988749f1fbf9f1c7b17780572b5520565601e3cb243271ddb8c622bc07585b",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 2,
+    "bbox": [
+      36,
+      50,
+      157,
+      177
+    ],
+    "sourceBBox": [
+      134,
+      127
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.6978021978021978,
+    "nativeRgbaSHA256": "028a355b8f031349cb1d05409f69d09d5757488c2cdeae8e9a6507ab6fe0d63b",
+    "rawSpanSHA256": "70f0585169b9d9bb1bebf8774c0fbf2603d32e30e6f696d94fd986fa5e49ec61",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 3,
+    "bbox": [
+      42,
+      70,
+      150,
+      177
+    ],
+    "sourceBBox": [
+      114,
+      107
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.601123595505618,
+    "nativeRgbaSHA256": "ee743091a237685a519429582a8061f104fdfa806eb33d3bf71474b85e9820c6",
+    "rawSpanSHA256": "a267de856fb6a71071d8c1545ebbb30b190ef365969472845dff5101a343254a",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 4,
+    "bbox": [
+      46,
+      78,
+      144,
+      177
+    ],
+    "sourceBBox": [
+      98,
+      103
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5355191256830601,
+    "nativeRgbaSHA256": "3a3581a2ada2ff6edabc649993260874d24e4c22bb878f8c4dc2ba91e86d763e",
+    "rawSpanSHA256": "f65f71217f412d98fd480a33de58055d71c4839b840742ba990e2784bcd8a41d",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 5,
+    "bbox": [
+      46,
+      77,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      100,
+      110
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5405405405405406,
+    "nativeRgbaSHA256": "81a485366efa230fb6aeda85710e814bb6a0aa263b17c0e3b615cec20911b683",
+    "rawSpanSHA256": "b90b031805be3375d4deb9ce726dc9e3a47e5d005f7519ef4def8f19ef1425be",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 6,
+    "bbox": [
+      27,
+      72,
+      165,
+      177
+    ],
+    "sourceBBox": [
+      138,
+      127
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.7225130890052356,
+    "nativeRgbaSHA256": "de1d49aae25a060ee580293b4774d877859b9cc356cd7e28dc30cdbd3d0b23da",
+    "rawSpanSHA256": "df60358faf136023c0040befed0d42513480d185999d30761fcc9c043ec381f6",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 1,
+    "slot": 7,
+    "bbox": [
+      46,
+      74,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      100,
+      105
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5263157894736842,
+    "nativeRgbaSHA256": "ec5d8e9bbf42221aea5d26cd82ff564cd133c2d5bd2588e28c07407f85149c6c",
+    "rawSpanSHA256": "21a982f730ef4a618d834d4ca6102c81580eb834aabd577a3131e87473135a48",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 0,
+    "bbox": [
+      49,
+      81,
+      143,
+      177
+    ],
+    "sourceBBox": [
+      120,
+      96
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.49740932642487046,
+    "nativeRgbaSHA256": "d565fb17e6092e1b12cf9d027420efcef8d99580ecb57c80632375642a0114eb",
+    "rawSpanSHA256": "06423d620c501a5bb78975c8340f0356593692fbb39aa9995cbc3e7931c9d78d",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 1,
+    "bbox": [
+      38,
+      63,
+      155,
+      177
+    ],
+    "sourceBBox": [
+      138,
+      114
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.59375,
+    "nativeRgbaSHA256": "8ac7905ca998aa74226697e0230327547f256b0f18eef2b2a97a6021442ea2ed",
+    "rawSpanSHA256": "f6ffb5a3c0a4962a2acfd218935be834b19773f5429b458415132fc8f4f6b480",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 2,
+    "bbox": [
+      32,
+      50,
+      161,
+      177
+    ],
+    "sourceBBox": [
+      148,
+      127
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.6978021978021978,
+    "nativeRgbaSHA256": "802dff8818e4636921f9680019d8355d3b19fd849e4f6fbadded0434d08c1cbb",
+    "rawSpanSHA256": "6b65e927f87056851788435913e219db39563256de96f9dff2e60e6b27243735",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 3,
+    "bbox": [
+      40,
+      65,
+      153,
+      177
+    ],
+    "sourceBBox": [
+      134,
+      112
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5833333333333334,
+    "nativeRgbaSHA256": "a0476956668bc37c25374cd4b7b4b550e952544213b585424c764f41da525cd7",
+    "rawSpanSHA256": "381645b15355ddc8ada404668913c88de782ae972beeb1e59991f7e9b2a0fb2f",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 4,
+    "bbox": [
+      49,
+      84,
+      143,
+      177
+    ],
+    "sourceBBox": [
+      116,
+      93
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.4744897959183674,
+    "nativeRgbaSHA256": "2d3562ec672fd807cc9a2bd16790e8fecf1fc90c303247002001503bf7b7fbcc",
+    "rawSpanSHA256": "2474b122301b092076ef0741295c3068a112b696773ad04be354652d344c1028",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 5,
+    "bbox": [
+      50,
+      86,
+      140,
+      177
+    ],
+    "sourceBBox": [
+      112,
+      91
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.4595959595959596,
+    "nativeRgbaSHA256": "20c2912c881338d1012381c1f2d27ab67ed115a1ae71017a350726a7b44c2b23",
+    "rawSpanSHA256": "a781eb8052e8fa3dd3854bde289f228abc612cc7a8a2bcceb4da519bf4fe59e5",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 6,
+    "bbox": [
+      19,
+      53,
+      171,
+      177
+    ],
+    "sourceBBox": [
+      152,
+      126
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.7916666666666666,
+    "nativeRgbaSHA256": "7dc77d08b12e1d779f48b2c580c93cb6c66e84591306b65a13d9ce2c6c724f77",
+    "rawSpanSHA256": "2f9c1c7ccab318a2ccd2d199560983f594b4679cdddb9d28e05fbbf0890747bd",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 2,
+    "slot": 7,
+    "bbox": [
+      48,
+      86,
+      143,
+      177
+    ],
+    "sourceBBox": [
+      112,
+      91
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.457286432160804,
+    "nativeRgbaSHA256": "de4dd0d6497f3adce90758644452abd7c4a0fb48b174322af65e1e3c8dd3026f",
+    "rawSpanSHA256": "391ed26769e418d1b882d63a2a548336012f2fb1ef74ac91b9af1eb657de0783",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 0,
+    "bbox": [
+      46,
+      75,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      100,
+      108
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5434782608695652,
+    "nativeRgbaSHA256": "cf37d0a23517f488b92b4e99ec3376202bb96b80accd02404accbccc62407d5c",
+    "rawSpanSHA256": "5fac52fe307e85c8b2c07578370be7c07ee3c58b457157f9322be8d4be661aa0",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 1,
+    "bbox": [
+      38,
+      60,
+      154,
+      177
+    ],
+    "sourceBBox": [
+      116,
+      117
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.6170212765957447,
+    "nativeRgbaSHA256": "a4509d4c935ede87f1f6fe3106db5f9ef118929cc867feb4339aef3e46931201",
+    "rawSpanSHA256": "60eb3439c78bf6bd859380480aff2da5aaca212f3053918d93274ffd5ca9089b",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 2,
+    "bbox": [
+      30,
+      50,
+      163,
+      177
+    ],
+    "sourceBBox": [
+      134,
+      127
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.7215909090909091,
+    "nativeRgbaSHA256": "07a5ccff7cfac1332cfbc9efbc8dae13811de9f0e9618545ce89fa5b8701e347",
+    "rawSpanSHA256": "df2f2c5168020cc27c1db5e8f6ff94ff15d2cd75f682be6191bc5a25f07553b8",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 3,
+    "bbox": [
+      42,
+      70,
+      149,
+      177
+    ],
+    "sourceBBox": [
+      114,
+      107
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5879120879120879,
+    "nativeRgbaSHA256": "e6d188000fe52ab9cb16fcf53c3223a6a22cd7ab326dcd804037822913a2496d",
+    "rawSpanSHA256": "6f4e1469784ea650754f99d2d424dbb0845d7a33fadf5714a8505919bc85a19d",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 4,
+    "bbox": [
+      48,
+      85,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      98,
+      103
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5212765957446809,
+    "nativeRgbaSHA256": "1e8833576461e89028079b1587c925ebb2a3f2ad41dcf7bb0ed85e25935bb01f",
+    "rawSpanSHA256": "2458bea4aeae366ee823cf2799e634221a85389aeb4b614231d7fdcb089be531",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 5,
+    "bbox": [
+      46,
+      78,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      100,
+      110
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5347593582887701,
+    "nativeRgbaSHA256": "fe87c9e88b992ec013b98c93710688109e5975581bda4261a0cf3f34ed53b0fb",
+    "rawSpanSHA256": "c9535ebd398c35dd4c5494326c2ffdd50919ff125f58710b78cf909b42ed5c35",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 6,
+    "bbox": [
+      27,
+      66,
+      165,
+      177
+    ],
+    "sourceBBox": [
+      138,
+      127
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.7263157894736842,
+    "nativeRgbaSHA256": "05b015725b9092124109a77a5dfb97ccd61553c9a020504542b84865ea9f2b22",
+    "rawSpanSHA256": "a162241fb733a1fa807075e5523dbe02302d964c83bed6cf27b63d4984537c62",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  },
+  {
+    "phase": 1,
+    "direction": 3,
+    "slot": 7,
+    "bbox": [
+      46,
+      77,
+      146,
+      177
+    ],
+    "sourceBBox": [
+      100,
+      105
+    ],
+    "authorOriginalSize": [
+      1774,
+      887
+    ],
+    "scale": 0.5208333333333334,
+    "nativeRgbaSHA256": "919bdfd802c05e03bbc632176be3704a299706bd9e388dd98d418befcf9649ef",
+    "rawSpanSHA256": "5e4673172cf65cc201674369c8d9fd7e3d246a8e284a67e94c8021a17dcb13a9",
+    "sourceSHA256": "b087724c177dc8d0331598e64d89a1ea88f57b476c307b557f7eae79a1af4a97"
+  }
+]
