@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),harness=fs.readFileSync(path.join(__dirname,'regression.cjs'),'utf8').split('function menuTest(app)')[0];const load=new Function('require','__dirname',harness+';return load;')(require,__dirname),a=load(root),r=a.run;
 for(let m=3;m<=7;m++){
- const first=21+(m-3)*4;r(`main();map=${m};start();time=300;enemies=[];for(let i=0;i<400;i++)spawn();`);
+ const first=21+(m-3)*4;r(`main();map=${m};start();time=${m===7?600:300};enemies=[];for(let i=0;i<400;i++)spawn();`);
  assert.equal(r('enemies.length'),400);assert(r(`enemies.every(e=>NightRules.roster(${m}).includes(e.type))`));
  assert(r(`NightRules.roster(${m}).every(id=>enemies.some(e=>e.type===id))`));
  r('enemies=[];spawn(true);spawn(true)');assert.equal(r('enemies.map(e=>e.type).join()'),`${first},${first+1}`);
