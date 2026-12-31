@@ -39,6 +39,7 @@ return best;
 function hit(e,damage,kind="normal",effect=null){
 if(e.rootHeart){GuardianTransformations.hitRoot(e,damage);return;}
 if(e.dead||ghostPhased(e))return;
+if(e.ashOath&&NecropolisAshes.rejects(e))return;
 if(e.finalGuardian&&GuardianTransformations.reject(e,damage))return;
 if(e.immortalBy&&!e.immortalBy.dead){
  e.shieldFlash=.14;

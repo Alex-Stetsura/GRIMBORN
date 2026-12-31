@@ -5,12 +5,13 @@ const Expedition=(()=>{
  const base=[25,34,44],huntBonus=[15,20,25],extra=[45,56,68];
  let r=null,serial=0;
  const active=()=>!!r&&!r.settled;
- const supported=id=>id===0||[1,2,3,4,5].includes(id)&&CampaignProgress.isUnlocked(id);
+ const supported=id=>id===0||[1,2,3,4,5,6].includes(id)&&CampaignProgress.isUnlocked(id);
  const cave=()=>r?.map===1;
  const village=()=>r?.map===2;
  const swamp=()=>r?.map===3;
  const fortress=()=>r?.map===4;
  const cathedral=()=>r?.map===5;
+ const necropolis=()=>r?.map===6;
  const caveName="Последний спуск",caveColor="#9cc5d4";
  const caveBase=[38,48,60],caveExtra=[37,48,60],caveRepeat=[12,15,18],caveRepeatExtra=[8,10,12],LEASH=142,ESCORT_SPEED=76;
  const villageName="Пепел жатвы",villageColor="#d7a47d";
@@ -21,7 +22,8 @@ const Expedition=(()=>{
  const fortressBase=[32,43,54],fortressExtra=[25,34,43],fortressRepeat=[8,10,13],fortressRepeatExtra=[6,8,10];
  const cathedralName="Три лика молчания",cathedralColor="#c5b7df";
  const cathedralBase=[26,36,46],cathedralExtra=[18,25,32],cathedralRepeat=[6,8,10],cathedralRepeatExtra=[5,7,9];
- const name=id=>id===5?cathedralName:id===4?fortressName:id===3?swampName:id===2?villageName:id===1?caveName:title;
+ const necropolisName="Возвращение праха",necropolisColor="#d9c39c",necropolisBase=[30,40,50],necropolisExtra=[24,32,40],necropolisRepeat=[7,9,11],necropolisRepeatExtra=[6,8,10];
+ const name=id=>id===6?necropolisName:id===5?cathedralName:id===4?fortressName:id===3?swampName:id===2?villageName:id===1?caveName:title;
  const bit=()=>1<<level;
  const mask=(q,k)=>Math.max(0,Number(q?.[k])||0)&7;
  function regionalReward(key,area,first,bonus,repeat,repeatBonus,risk){
@@ -33,6 +35,7 @@ const Expedition=(()=>{
  const swampReward=(risk=false)=>regionalReward("expeditionSwamp",3,swampBase,swampExtra,swampRepeat,swampRepeatExtra,risk);
  const fortressReward=(risk=false)=>regionalReward("expeditionFortress",4,fortressBase,fortressExtra,fortressRepeat,fortressRepeatExtra,risk);
  const cathedralReward=(risk=false)=>regionalReward("expeditionCathedral",5,cathedralBase,cathedralExtra,cathedralRepeat,cathedralRepeatExtra,risk);
+ const necropolisReward=(risk=false)=>regionalReward("expeditionNecropolis",6,necropolisBase,necropolisExtra,necropolisRepeat,necropolisRepeatExtra,risk);
  const runLimit=()=>limit;
  function cavePos(x,y,n=40){return LocationGeometry.clearing(1,x,y,n);}
 
@@ -71,10 +74,18 @@ const Expedition=(()=>{
    const stages=CathedralSeals.createStages(),camp=LocationGeometry.clearing(5,-43,13,35);
    if(stages)r={id:++serial,map:5,phase:"read",camp,stages,index:0,recovered:0,mistakes:0,targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
   }
+  if(enabled&&map===6&&supported(map)){
+   const sites=NecropolisAshes.createSites(),camp=LocationGeometry.clearing(6,-43,13,35);
+   if(sites)r={id:++serial,map:6,phase:"seek",camp,sites,index:0,recovered:0,targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
+  }
   $("sideQuestInteract").classList.add("hidden");
  }
  function open(){
   if(state!=="menu"||!supported(map))return false;
+  if(map===6){
+   const q=save.expeditionNecropolis;
+   panel(`<div class="curse-card" style="--soul-color:${necropolisColor}"><div class="eyebrow">НЕКРОПОЛЬ · ЭКСПЕДИЦИЯ</div><h2>${necropolisName}</h2><p>Два стража связаны обетом. Выведи их на высеченную печать: связанный страж неуязвим, но после разрыва обета его можно победить. Не стой на печати — отведи его через неё.</p><p>Возвращение: ${necropolisReward(false)} ◈ · Последняя гробница: ${necropolisReward(true)} ◈</p><p>Завершено: ${q?.clears||0} · риск: ${q?.risks||0}</p><button class="full start" onclick="Expedition.begin()">НАЧАТЬ</button><button class="full" onclick="main()">НАЗАД</button></div>`);state="expedition-menu";return true;
+  }
   if(map===5){
    const q=save.expeditionCathedral;
    panel(`<div class="curse-card" style="--soul-color:${cathedralColor}"><div class="eyebrow">СОБОР БЕЗМОЛВИЯ · ЭКСПЕДИЦИЯ</div><h2>${cathedralName}</h2><p>Две записи сохранили имена павших. Прочти подсказку на кафедре, затем найди соответствующий лик среди трёх настоящих бронзовых печатей. Ошибочная печать отзывается скверной и вызывает засаду; повторно она не активируется. Унеси две записи и вернись к костру.</p><div class="curse-good"><b>НАГРАДА ПРИ ВОЗВРАЩЕНИИ</b><span>${cathedralReward(false)} ◈ · с последней исповедью ${cathedralReward(true)} ◈</span></div><p>Последняя исповедь требует двух подсказок в разных точках. Если ошибёшься, третья запись исчезнет, останутся первые две. До 12 минут, повторы дают меньше золота; смерть и уход не оплачиваются. Печать Хранителя не открывается.</p>${q?.clears?`<p>Записей спасено: ${q.clears} · последних исповедей: ${q.risks||0}</p>`:""}${q?.risks?`<p><b>Хроника Собора:</b> «Крыло помнит дорогу, корона — обещание, часы — тех, кто не дождался рассвета».</p>`:""}<button class="full start" onclick="Expedition.begin()">НАЧАТЬ ЭКСПЕДИЦИЮ</button><button class="full" onclick="main()">НАЗАД</button></div>`);
@@ -105,10 +116,12 @@ const Expedition=(()=>{
  }
  function begin(){
   if(!["expedition-menu","over"].includes(state)||!supported(map)||!readyToStartRun())return false;
+  if(map===6&&!NecropolisAshes.createSites()){toast("СКЛЕПЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
   if(map===5&&!CathedralSeals.createStages(()=>.5)){toast("НЕФЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}if(map===4&&!FortressArsenal.createSites()){toast("СКЛАДЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}chosenChallenge=null;start({expedition:true});return true;
  }
  function target(){
   if(!active())return null;
+  if(necropolis())return necropolisTarget();
   if(cathedral())return cathedralTarget();
   if(fortress())return fortressTarget();
   if(swamp())return swampTarget();
@@ -123,6 +136,10 @@ const Expedition=(()=>{
   return null;
  }
  function near(){
+  if(necropolis()){
+   if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["seek","claim","choice","return"].includes(r.phase))return false;
+   const dest=necropolisTarget();return !!dest&&dist(p,dest)<=42&&!LocationGeometry.firstBlock(6,p.x,p.y,dest.x-p.x,dest.y-p.y,0);
+  }
   if(cathedral()){
    if(!active()||state!=="play"||p.hp<=0||time>=runLimit()||!["read","seal","choice","return"].includes(r.phase))return false;
    if(r.phase==="seal")return !!CathedralSeals.nearby(r.stages[r.index]);
@@ -169,6 +186,7 @@ const Expedition=(()=>{
   $("sideQuestInteract").classList.add("hidden");
   if(cave())return caveOffer();
   if(village())return villageOffer();
+  if(necropolis())return necropolisOffer();
   if(cathedral())return cathedralOffer();
   if(fortress())return fortressOffer();
   if(swamp())return swampOffer();
@@ -188,6 +206,12 @@ const Expedition=(()=>{
  }
  function choose(path){
   if(!active()||state!=="expedition-choice")return false;
+  if(necropolis()){
+   if(r.phase!=="choice"||!["safe","risk"].includes(path))return false;r.path=path;r.risk=path==="risk";
+   if(r.risk){r.index=2;r.phase="seek";toast("ПОСЛЕДНЯЯ ГРОБНИЦА · ДВА ОБЕТА");}
+   else{r.phase="return";toast("ДВА ОБЕТА СНЯТЫ · ВЕРНИСЬ К КОСТРУ");}
+   state="play";resume();return true;
+  }
   if(cathedral()){
    if(r.phase!=="choice"||!["safe","risk"].includes(path))return false;
    r.path=path;r.risk=path==="risk";
@@ -242,6 +266,7 @@ const Expedition=(()=>{
   if(!active()||state!=="play")return;
   if(cave()){caveUpdate(dt);return;}
   if(village()){villageUpdate(dt);return;}
+  if(necropolis()){necropolisUpdate(dt);return;}
   if(cathedral()){cathedralUpdate(dt);return;}
   if(fortress()){fortressUpdate(dt);return;}
   if(swamp()){swampUpdate(dt);return;}
@@ -259,12 +284,20 @@ const Expedition=(()=>{
   const btn=$("sideQuestInteract");btn.classList.toggle("hidden",!near());
   if(near())btn.textContent=r.phase==="seek"?"ОСМОТРЕТЬ КОСТЁР · E":r.phase==="hunt"?"ВЫЗВАТЬ ДОЗОРНОГО · E":r.phase==="final"?"ВЫЗВАТЬ КАПИТАНА · E":"ВЕРНУТЬСЯ · E";
  }
- function markers(){const t=target();if(cathedral()){
+ function markers(){const t=target();if(necropolis()){
+   const s=r.sites[r.index];if(r.phase==="lure"&&s.holders.every(e=>e.ashOath.released))return s.holders.filter(e=>!e.dead).map(e=>({x:e.x,y:e.y,color:necropolisColor,symbol:"!",name:"Уязвимый страж",track:true}));
+   return t?[{x:t.x,y:t.y,color:necropolisColor,symbol:"◇",name:r.phase==="return"?"Костёр возвращения":r.phase==="lure"?"Веди стража через печать":r.phase==="seek"?s.label:"Печать",track:true}]:[];
+  }if(cathedral()){
    if(r.phase==="seal")return r.stages[r.index].pedestals.filter(q=>!q.rejected&&!q.claimed).map(q=>({x:q.x,y:q.y,color:cathedralColor,symbol:"◇",name:CathedralSeals.defs[q.symbol].name,track:true}));
    return t?[{x:t.x,y:t.y,color:cathedralColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":r.phase==="choice"?"Последняя исповедь":"Кафедра",track:true}]:[];
   }if(fortress())return t?[{x:t.x,y:t.y,color:fortressColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":r.phase==="bait"?"Линия для выстрела":t.label,track:true}]:[];if(swamp())return t?[{x:t.x,y:t.y,color:swampColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label||"Сухой проход",track:true}]:[];if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
  function status(){
   if(!active())return "";
+  if(necropolis()){
+   const t=target(),s=r.sites[r.index],n=s.holders.filter(e=>e.ashOath.released).length,dead=s.holders.filter(e=>e.expeditionKilled).length;
+   const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Последняя гробница — реши":r.phase==="claim"?"Вспомни павшего у печати":r.phase==="lure"?(n===s.need?"Повергни уязвимых стражей "+dead+"/"+s.need:"Веди через печать · "+n+"/"+s.need):"Найди: "+s.label;
+   return "◇ "+label+(t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"")+" · "+clock(Math.max(0,runLimit()-time));
+  }
   if(cathedral()){
    const t=target(),s=r.stages[r.index],distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
    const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Последняя исповедь — реши":r.phase==="seal"?CathedralSeals.clue(s):s.read?CathedralSeals.clue(s)+" · вторая страница":"Прочитай: "+s.label;
@@ -298,6 +331,7 @@ const Expedition=(()=>{
   if(!active()||!["play","pause","expedition-choice","upgrade"].includes(state))return;
   if(cave()){caveDraw();return;}
   if(village()){villageDraw();return;}
+  if(necropolis()){necropolisDraw();return;}
   if(cathedral()){cathedralDraw();return;}
   if(fortress()){fortressDraw();return;}
   if(swamp()){swampDraw();return;}
@@ -315,6 +349,7 @@ const Expedition=(()=>{
  function settle(win){
   if(cave())return caveSettle(win);
   if(village())return villageSettle(win);
+  if(necropolis())return necropolisSettle(win);
   if(cathedral())return cathedralSettle(win);
   if(fortress())return fortressSettle(win);
   if(swamp())return swampSettle(win);
@@ -481,6 +516,60 @@ const Expedition=(()=>{
   if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("✦",x,y-52);}
   else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
   c.restore();
+ }
+ function necropolisTarget(){
+  if(r.phase==="return"||r.phase==="extract")return r.camp;
+  const s=r.sites[r.index];if(r.phase==="seek")return s.source;
+  if(r.phase==="lure"){if(s.holders.some(e=>!e.ashOath.released))return NecropolisAshes.lurePoint(s);return s.holders.filter(e=>!e.dead).sort((a,b)=>dist(p,a)-dist(p,b))[0]||s;}
+  return s;
+ }
+ function necropolisWave(s){
+  for(let i=0;i<(r.index===2?9:5)&&enemies.length<125;i++){
+   const a=2.399*i+r.index,spot=LocationGeometry.free(6,s.x+Math.cos(a)*170,s.y+Math.sin(a)*170,13),before=enemies.length;
+   if(dist(p,spot)<105)continue;
+   if(r.index===2&&i===0&&nightForcedAllowed(58))spawn(false,58);else spawn(false);
+   if(enemies.length===before)continue;const e=enemies.at(-1);e.x=spot.x;e.y=spot.y;e.expeditionId=r.id;e.expeditionRole="ash-wave";r.targets.push(e);
+  }
+ }
+ function necropolisOffer(){
+  const s=r.sites[r.index];
+  if(r.phase==="seek"){
+   if(s.started)return false;
+   for(let i=0;i<s.need;i++){
+    const before=enemies.length;spawn(false,i?34:33);if(enemies.length===before)return false;
+    const e=enemies.at(-1),loc=s.spawns[i];e.x=loc.x;e.y=loc.y;NecropolisAshes.bind(e,s,i,r.id);r.targets.push(e);
+   }
+   s.started=true;r.phase="lure";necropolisWave(s);toast("СТРАЖ СВЯЗАН · ВЕДИ ЕГО ЧЕРЕЗ ПЕЧАТЬ");return true;
+  }
+  if(r.phase==="claim"){
+   if(s.done||!NecropolisAshes.advance(s))return false;
+   s.done=true;r.recovered++;particle(s.x,s.y,necropolisColor,10);GameEvents.emit("expedition:ash-recovered",{id:r.id,index:r.index});
+   if(r.index===0){r.index=1;r.phase="seek";toast("ПЕРВЫЙ ОБЕТ СНЯТ");}
+   else if(r.index===1){r.phase="choice";toast("ДВА ОБЕТА СНЯТЫ · ВЫБЕРИ ПУТЬ");}
+   else{r.phase="return";toast("ПРАХ СОБРАН · ВЕРНИСЬ");}return true;
+  }
+  if(r.phase==="choice"){
+   state="expedition-choice";release();soundtrack.pause();
+   panel(`<div class="curse-card" style="--soul-color:${necropolisColor}"><div class="eyebrow">ДВА ОБЕТА СНЯТЫ</div><h2>Последняя гробница</h2><p>Два связанных врага охраняют последний прах. Выведи обоих сквозь печать, затем победи. Или возвращайся к костру с найденным.</p><button class="full start" onclick="Expedition.choose('safe')">Возвращение · ${necropolisReward(false)} ◈</button><button class="full" onclick="Expedition.choose('risk')">Последний обет · ${necropolisReward(true)} ◈</button></div>`);return true;
+  }
+  if(r.phase==="return"){r.phase="extract";return !!necropolisSettle(true);}return false;
+ }
+ function necropolisUpdate(dt){
+  if(time>=runLimit()){r.expired=true;necropolisSettle(false);return;}
+  if(r.phase==="lure"&&NecropolisAshes.advance(r.sites[r.index])){r.phase="claim";toast("СТРАЖИ УПОКОЕНЫ · ВЕРНИСЬ К ПЕЧАТИ");}
+  const btn=$("sideQuestInteract"),ready=near();btn.classList.toggle("hidden",!ready);
+  if(ready)btn.textContent=r.phase==="seek"?"СНЯТЬ ПЕЧАТЬ СКЛЕПА · E":r.phase==="claim"?"ЗАБРАТЬ ПРАХ · E":r.phase==="choice"?"ВЫБРАТЬ ПУТЬ · E":"ВЕРНУТЬСЯ · E";
+ }
+ function necropolisDraw(){
+  EncounterPropArt.draw("firepit",X(r.camp.x),Y(r.camp.y)+8,35,24);
+  for(const [i,s] of r.sites.entries())if(i<2||r.risk)NecropolisAshes.draw(s,i===r.index&&r.phase==="lure");
+  const t=target();if(!t)return;let x=X(t.x),y=Y(t.y);c.save();c.fillStyle=necropolisColor;
+  if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("◇",x,y-40);}
+  else{const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-34)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-120)/Math.max(1,Math.abs(dy)));c.translate(W/2+dx*k,H/2+dy*k);c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(11,0);c.lineTo(-7,-6);c.lineTo(-7,6);c.closePath();c.fill();}
+  c.restore();
+ }
+ function necropolisSettle(win){
+  return regionalSettle(win,{key:"expeditionNecropolis",rewards:necropolisReward,valid:()=>r.recovered===(r.risk?3:2)&&r.path!==null,title:necropolisName,color:necropolisColor,success:"ПРАХ ВОЗВРАЩЁН",expired:"СКЛЕПЫ ЗАКРЫЛИСЬ",detail:()=>r.risk?"Три обета разомкнуты.":"Два обета разомкнуты.",loss:"Прах остался в гробницах."});
  }
  function cathedralTarget(){
   if(r.phase==="return"||r.phase==="extract")return r.camp;
