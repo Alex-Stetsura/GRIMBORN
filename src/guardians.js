@@ -178,7 +178,7 @@ function abyssJudgment(e,serial,duration){
  if(map!==7||!e.finalGuardian||e.guardianId!=="abyss"||e.phase<2||serial%2!==1||!GuardianArena.active()||dist(e,p)<48)return null;
  const fold=GuardianBattleShifts.foldOrigin(e),origin=fold||e;
  if(LocationGeometry.projectileBlock(7,origin.x,origin.y,0,0,1))return null;
- return {ox:origin.x,oy:origin.y,angle:Math.atan2(p.y-origin.y,p.x-origin.x),locked:false,lockAt:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1,fold:!!fold};
+ return {ox:origin.x,oy:origin.y,angle:Math.atan2(p.y-origin.y,p.x-origin.x),locked:false,lockAt:CursedVows.current(p).id==="stone"?.76:.66,duration,echo:e.phase===3,side:Math.floor(serial/2)%2===0?1:-1,fold:!!fold};
 }
 function abyssJudgeZones(j,a){
  const ar=GuardianArena.snapshot(),zones=[],mainDuration=j.echo?j.duration*.56:j.duration;
@@ -204,7 +204,10 @@ function updateAbyssJudgment(e,nextWarn){
  if(nextWarn>j.lockAt)return;
  // At arena edges, permit ordinary movement out of both known beams.
  // If no reachable sidestep exists, lock an oblique, avoidable direction.
- const ar=GuardianArena.snapshot(),maxStep=Math.max(0,p.speed||0)*j.lockAt;
+ // The voluntary Stone vow reduces actual walking speed. Its beam locks
+ // a little earlier, without extending the cast or changing its damage,
+ // and its geometric safety search uses that same slowed speed.
+ const ar=GuardianArena.snapshot(),maxStep=Math.max(0,p.speed||0)*j.lockAt*CursedVows.movement(p);
  const safe=zones=>{
   if(!zones.some(q=>insideBossZone(q,p.x,p.y)))return true;
   for(let k=0;k<16;k++){
