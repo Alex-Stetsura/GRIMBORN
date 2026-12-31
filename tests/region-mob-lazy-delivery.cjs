@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),before=process.argv[2]&&path.resolve(pro
 const H=fs.readFileSync(path.join(root,'tests/regression.cjs'),'utf8').split('function menuTest(app)')[0];
 const parse=dir=>[...fs.readFileSync(path.join(dir,'index.html'),'utf8').matchAll(/<script\b([^>]*)>/g)].map(t=>Object.fromEntries([...t[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]))).filter(t=>t.src);
 
-const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(new Set(mobs.map(x=>x['data-mob-pack'])).size,mobs.length);A(mobs.some(x=>x['data-mob-pack']==='incense-bearer-art'&&x['data-mob-region']==='5'));const onlyIncense=process.argv.includes('--only-incense'),onlyBeacon=process.argv.includes('--only-beacon'),onlyArsenal=process.argv.includes('--only-arsenal'),onlyProps=onlyBeacon||onlyArsenal;if(onlyArsenal)A(mobs.some(x=>x['data-mob-pack']==='fortress-arsenal-art'&&x['data-mob-region']==='4'));if(onlyBeacon)A(mobs.some(x=>x['data-mob-pack']==='swamp-beacon-art'&&x['data-mob-region']==='3'));if(onlyIncense||onlyProps)A.equal(mobs.length,parse(before).filter(t=>t.type==='application/grimborn-mob').length+1);
+const tags=parse(root),pairs=tags.filter(t=>t.type==='application/grimborn-recurring');A.equal(pairs.length,6);const mobs=tags.filter(t=>t.type==='application/grimborn-mob');A.equal(new Set(mobs.map(x=>x['data-mob-pack'])).size,mobs.length);A(mobs.some(x=>x['data-mob-pack']==='incense-bearer-art'&&x['data-mob-region']==='5'));const onlyIncense=process.argv.includes('--only-incense'),onlyBeacon=process.argv.includes('--only-beacon'),onlyArsenal=process.argv.includes('--only-arsenal'),onlyCathedralSeal=process.argv.includes('--only-cathedral-seal'),onlyProps=onlyBeacon||onlyArsenal||onlyCathedralSeal;if(onlyCathedralSeal)A(mobs.some(x=>x['data-mob-pack']==='cathedral-seal-art'&&x['data-mob-region']==='5'));if(onlyArsenal)A(mobs.some(x=>x['data-mob-pack']==='fortress-arsenal-art'&&x['data-mob-region']==='4'));if(onlyBeacon)A(mobs.some(x=>x['data-mob-pack']==='swamp-beacon-art'&&x['data-mob-region']==='3'));if(onlyIncense||onlyProps)A.equal(mobs.length,parse(before).filter(t=>t.type==='application/grimborn-mob').length+1);
 const selectedPairs=[[],["troll-executioner"],["troll-executioner","ghoul-trapper"],["ghoul-trapper","drowned-legionary"],["drowned-legionary","marksman-gargoyle"],["marksman-gargoyle","monk-guard"],["monk-guard","chariot-knight"],["chariot-knight"]];
 const selected=(a,id)=>a.queue.every(s=>kind(s)==='pair'?selectedPairs[id].includes(s.getAttribute('data-recurring-pair')):getId(s)===id);
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),pixels=cv=>sha(cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data),flush=()=>new Promise(setImmediate);
@@ -86,7 +86,11 @@ function scene(a,map){
    A(failed,'new arsenal pack requested lazily');await a.drain(i);A.equal(r('map'),3);A(!r('RegionMobArt.ready(4)'));A.equal(r('start()'),false);A.match(a.get('panel').innerHTML,/ПОВТОРИТЬ/);
    r('selectCampaignMap(4)');await flush();A(selected(a,4));A(a.queue.some(s=>s.getAttribute('data-mob-pack')==='fortress-arsenal-art'));
   }
-  if(i===5){
+  if(i===5&&onlyCathedralSeal){
+   A(!r('window.CathedralSealArt'));let failed=false;
+   for(let j=0;j<90&&!failed;j++){const q=a.queue.find(s=>kind(s)==='mob'&&s.getAttribute('data-mob-pack')==='cathedral-seal-art');if(q){await a.step(q,false);failed=true;break;}if(a.queue.length)await a.step(a.queue[0]);else await flush();}
+   A(failed,'new seal pack requested lazily');await a.drain(i);A.equal(r('map'),4);A(!r('RegionMobArt.ready(5)'));A.equal(r('start()'),false);A.match(a.get('panel').innerHTML,/ПОВТОРИТЬ/);r('selectCampaignMap(5)');await flush();A(selected(a,5));A(a.queue.some(s=>s.getAttribute('data-mob-pack')==='cathedral-seal-art'));
+  }else if(i===5){
    // Simulate loss of the new pack specifically. Keep Fortress selected,
    // refuse partial start, reload the missing pack and invalidate stale 80px.
    let failed=false;
@@ -99,6 +103,7 @@ function scene(a,map){
    r('selectCampaignMap(5)');await flush();A(selected(a,5));A(a.queue.some(s=>s.getAttribute('data-mob-pack')==='incense-bearer-art'));
   }
   await a.drain(i);A.equal(r('map'),i);A(r(`CampaignMapLoad.ready(${i})`));A.equal(a.queue.length,0);
+  if(i===5&&onlyCathedralSeal)A.equal(r('CathedralSealArt.sprite(0).width'),192);
   if(i===4&&onlyArsenal)A.equal(r('FortressArsenalArt.sprite("locked").width'),192);
   if(staleIncense){const native=r('MobArtV2.sprite(32,0,0,0)');A.equal(native.width,192);A.notEqual(native,staleIncense);}
  }
