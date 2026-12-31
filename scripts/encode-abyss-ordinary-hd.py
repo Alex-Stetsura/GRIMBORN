@@ -5,7 +5,7 @@ import importlib.util,json,hashlib,base64,struct,zlib
 import numpy as np
 root=Path(__file__).resolve().parents[1];src=root/'art/source-raster';loader=importlib.util.spec_from_file_location('hd',root/'scripts/encode-recurring-hd-bosses.py');hd=importlib.util.module_from_spec(loader);loader.loader.exec_module(hd);N=hd.N
 for id,api,name in [(37,'ObsidianKnightArt','obsidian-knight-art'),(38,'AbyssEyeArt','abyss-eye-art')]:
- source=src/f'aby{id}-toon-native192-original.png';old=Image.open(src/f'aby{id}-native112-v2-atlas.png').convert('RGBA')
+ source=src/f'aby{id}-grimborn-native192-original.png';old=Image.open(src/f'aby{id}-native112-v2-atlas.png').convert('RGBA')
  if id==38:
   # The old left eye reused a mirrored right pose. Retain its exact old bounds
   # but draw it with eight NEW independently authored left-facing frames.
