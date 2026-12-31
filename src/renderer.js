@@ -1482,8 +1482,6 @@ for(const b of enemyShots){
   weaponPolygon(c,"#461f39",-11,-3,3,-6,8,0,3,6,-11,3,-4,0);
   weaponPolygon(c,"#cf3e66",-6,-2,2,-4,6,0,2,4,-6,2);circle(3,0,1.5,"#fbd0c4");
   c.restore();glow(x,y,21,"#dc4269");
- }else if(b.sourceType===59&&typeof RiftCarrierArt!=="undefined"){
-  c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(RiftCarrierArt.prop(2),-13,-13,26,26);c.restore();
  }else if(b.sourceType===54){
   weaponPolygon(c,"#46334f",-9,-3,1,-6,8,0,1,6,-9,3,-4,0);circle(0,0,4,"#a68ac8");circle(2,0,2,"#e2cbf1");c.restore();glow(x,y,14,"#9d78c5");
  }else if(b.sourceType===49){

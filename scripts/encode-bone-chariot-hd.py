@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import importlib.util,json,hashlib,base64,struct,zlib
 import numpy as np
-root=Path(__file__).resolve().parents[1];src=root/'art/source-raster';source=src/'nec34-toon-native192-original.png'
+root=Path(__file__).resolve().parents[1];src=root/'art/source-raster';source=src/'nec34-native192-original.png'
 loader=importlib.util.spec_from_file_location('hd',root/'scripts/encode-recurring-hd-bosses.py');hd=importlib.util.module_from_spec(loader);loader.loader.exec_module(hd)
 N=hd.N;old=Image.open(src/'nec34-native112-v2-atlas.png').convert('RGBA');frames=hd.author_frames(source,0,1,old);atlas=Image.new('RGBA',(8*N,4*N));meta=[];packed=[]
 for i,(cv,v) in enumerate(frames):

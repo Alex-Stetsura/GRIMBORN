@@ -1,6 +1,0 @@
-version,map,seed,actually_spent,actual_purchases,time_s,level,win,timeout,bosses_defeated,bosses_spawned,hp,max_hp,rift_spawns,inserts,emerges,rift_hits,lethal_source
-108-baseline,8,12345678,1640,16,1913.96,27,False,False,5,10,-2.24,210,0,0,0,0,Бездонный рыцарь
-109-draft-visible6,8,12345678,1640,16,1186.64,25,False,False,3,6,-2.91,185,37,48,28,1,Тень короны
-109-trial-visible26,8,12345678,1640,16,1858.28,26,False,False,5,10,-18.98,185,61,49,23,2,ВЕЛИКИЙ ГЛАЗ БЕЗДНЫ
-108-baseline,8,12345678,3300,24,2068.56,34,True,False,10,10,203.47,235,0,0,0,0,
-109-trial-visible26,8,12345678,3300,24,2285.2,28,False,False,4,10,-3.96,235,63,61,35,0,Глаз Бездны
