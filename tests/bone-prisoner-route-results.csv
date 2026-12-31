@@ -1,3 +1,5 @@
-version,land,seed,actually_spent,actual_purchases,time_s,level,kills,win,bosses_defeated,bosses_spawned,hp,max_hp,prisoner_spawns,breaks,lunges,lethal_source
-106-baseline,7,12345678,1640,16,1906.08,36,9260,True,10,10,210,210,0,0,0,
-107-candidate,7,12345678,1640,16,2061.76,36,8614,False,8,10,-0.25,185,155,83,32,Саркофажный страж
+version,land,seed,actually_spent,actual_purchases,time_s,level,kills,win,timeout,bosses_defeated,bosses_spawned,hp,max_hp,prisoner_spawns,breaks,lunges,lethal_source
+106-baseline,7,12345678,1640,16,1906.08,36,9260,True,False,10,10,210,210,0,0,0,
+107-draft-4.5%,7,12345678,1640,16,2061.76,36,8614,False,False,8,10,-0.25,185,155,83,32,Саркофажный страж
+106-baseline,7,12345678,3300,24,2400,37,9991,False,True,9,10,208.18,215,0,0,0,
+107-draft-4.5%,7,12345678,3300,24,2275.52,32,9425,False,False,8,10,-2.09,215,165,141,28,Саркофажный страж
