@@ -1,0 +1,1041 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-release-balance140",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 1,
+  "map": 0,
+  "seedOffset": 4,
+  "results": [
+    {
+      "huntressControlPolicy": true,
+      "survivalRanks": {
+        "speed": 2,
+        "regen": 3,
+        "ward": 1,
+        "armor": 0.26,
+        "gust": 1
+      },
+      "legalBudget": 660,
+      "openingRank": "damage",
+      "groundWarn": true,
+      "evolutionAware": true,
+      "bossFocus": true,
+      "focusLog": [
+        {
+          "time": 1801,
+          "mode": "guardian"
+        }
+      ],
+      "mapFixtureUnlocked": false,
+      "scrollPurchased": false,
+      "purchaseLog": [
+        {
+          "id": "damage",
+          "cost": 50
+        },
+        {
+          "id": "damage",
+          "cost": 85
+        },
+        {
+          "id": "damage",
+          "cost": 120
+        },
+        {
+          "id": "regen",
+          "cost": 50
+        },
+        {
+          "id": "regen",
+          "cost": 85
+        },
+        {
+          "id": "hp",
+          "cost": 50
+        },
+        {
+          "id": "hp",
+          "cost": 85
+        },
+        {
+          "id": "armor",
+          "cost": 50
+        },
+        {
+          "id": "armor",
+          "cost": 85
+        }
+      ],
+      "rootAware": true,
+      "rootCuts": [
+        {
+          "id": 1,
+          "method": "range",
+          "time": 1841
+        },
+        {
+          "id": 2,
+          "method": "range",
+          "time": 1842
+        }
+      ],
+      "goalFollow": true,
+      "lateAware": false,
+      "goal": "multi",
+      "goalText": "Цель достигнута: Тайная очередь",
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12764594,
+      "policy": "auto-target",
+      "difficulty": 1,
+      "map": 0,
+      "minAliveHpRatio": 0.616,
+      "minimumHpAt": 1750.56,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 165,
+        "damage": 28.098560000000006,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 1890.04,
+      "kills": 10609,
+      "level": 39,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 165,
+      "maxHp": 165,
+      "gold": 521,
+      "earned": 522,
+      "damageEvents": {
+        "count": 126,
+        "sum": 1197.8148272958852
+      },
+      "peakEnemies": 131,
+      "spawnCounts": {
+        "melee": 10491,
+        "archers": 173,
+        "guardians": 40,
+        "other": 0
+      },
+      "giftChoices": [
+        {
+          "time": 386.68,
+          "type": 1,
+          "accepted": false
+        },
+        {
+          "time": 570.32,
+          "type": 2,
+          "accepted": false
+        },
+        {
+          "time": 1471,
+          "type": 0,
+          "accepted": false
+        },
+        {
+          "time": 1847.28,
+          "type": 2,
+          "accepted": false
+        },
+        {
+          "time": 1849.12,
+          "type": 6,
+          "accepted": false
+        }
+      ],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 8,
+      "peakOrdinaryArcherShare": 0.167,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 0,
+          "finalGuardian": false,
+          "title": "КОСТЯНОЙ МАРШАЛ",
+          "start": 180,
+          "hp": 1232,
+          "maxHp": 1232,
+          "end": 196
+        },
+        {
+          "wave": 2,
+          "type": 1,
+          "finalGuardian": false,
+          "title": "ПРИЗРАЧНЫЙ АББАТ",
+          "start": 360,
+          "hp": 2089,
+          "maxHp": 2089,
+          "end": 385
+        },
+        {
+          "wave": 3,
+          "type": 2,
+          "finalGuardian": false,
+          "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+          "start": 540,
+          "hp": 3259,
+          "maxHp": 3259,
+          "end": 569
+        },
+        {
+          "wave": 4,
+          "type": 3,
+          "finalGuardian": false,
+          "title": "ПАДШИЙ МАРШАЛ",
+          "start": 720,
+          "hp": 4791,
+          "maxHp": 4791,
+          "end": 762
+        },
+        {
+          "wave": 5,
+          "type": 5,
+          "finalGuardian": false,
+          "title": "БАГРОВЫЙ СТРЕЛОК",
+          "start": 900,
+          "hp": 6729,
+          "maxHp": 6729,
+          "end": 1322
+        },
+        {
+          "wave": 6,
+          "type": 6,
+          "finalGuardian": false,
+          "title": "МАГ ПЕЧАТЕЙ",
+          "start": 1080,
+          "hp": 9123,
+          "maxHp": 9123,
+          "end": 1815
+        },
+        {
+          "wave": 7,
+          "type": 0,
+          "finalGuardian": false,
+          "title": "КОСТЯНОЙ МАРШАЛ",
+          "start": 1260,
+          "hp": 12018,
+          "maxHp": 12018,
+          "end": 1419
+        },
+        {
+          "wave": 8,
+          "type": 1,
+          "finalGuardian": false,
+          "title": "ПРИЗРАЧНЫЙ АББАТ",
+          "start": 1440,
+          "hp": 15462,
+          "maxHp": 15462,
+          "end": 1648
+        },
+        {
+          "wave": 9,
+          "type": 2,
+          "finalGuardian": false,
+          "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+          "start": 1620,
+          "hp": 19501,
+          "maxHp": 19501,
+          "end": 1832
+        },
+        {
+          "wave": 10,
+          "type": 0,
+          "finalGuardian": true,
+          "title": "ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",
+          "start": 1800,
+          "hp": 20500,
+          "maxHp": 20500,
+          "end": 1890
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 12.24,
+          "level": 2,
+          "offered": [
+            "Мультивыстрел",
+            "Обет железа",
+            "Тяжёлые удары"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 21.32,
+          "level": 3,
+          "offered": [
+            "Регенерация",
+            "Зеркальный лук",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 30.6,
+          "level": 4,
+          "offered": [
+            "Могильная цепь",
+            "Ускоренные снаряды",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 43.16,
+          "level": 5,
+          "offered": [
+            "Мультивыстрел",
+            "Первая кровь",
+            "Луч бездны"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 63.64,
+          "level": 6,
+          "offered": [
+            "Броня",
+            "Порыв воздуха",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 73.2,
+          "level": 7,
+          "offered": [
+            "Клинки",
+            "Ускоренные снаряды",
+            "Регенерация"
+          ],
+          "chosen": "Ускоренные снаряды"
+        },
+        {
+          "time": 89.76,
+          "level": 8,
+          "offered": [
+            "Эволюция: Тайная очередь",
+            "Шаг палача",
+            "Выплеск яда"
+          ],
+          "chosen": "Эволюция: Тайная очередь"
+        },
+        {
+          "time": 110.2,
+          "level": 9,
+          "offered": [
+            "Регенерация",
+            "Зеркальный лук",
+            "Зоркий ворон"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 136.08,
+          "level": 10,
+          "offered": [
+            "Магнит",
+            "Чёрные вороны",
+            "Притяжение"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 157.2,
+          "level": 11,
+          "offered": [
+            "Смертельный удар",
+            "Чёрные вороны",
+            "Костяной заслон"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 184.76,
+          "level": 12,
+          "offered": [
+            "Чёрные вороны",
+            "Лёгкая поступь",
+            "Лунный чакрам"
+          ],
+          "chosen": "Лёгкая поступь"
+        },
+        {
+          "time": 196.6,
+          "level": 13,
+          "offered": [
+            "Погребальный реликварий",
+            "Чёрные вороны",
+            "Ярость"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 223.12,
+          "level": 14,
+          "offered": [
+            "Погребальный воск",
+            "Гравитационная печать",
+            "Чёрные вороны"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 256.96,
+          "level": 15,
+          "offered": [
+            "Перо Эдрика",
+            "Броня",
+            "Чёрные вороны"
+          ],
+          "chosen": "Броня"
+        },
+        {
+          "time": 285.44,
+          "level": 16,
+          "offered": [
+            "Зоркий ворон",
+            "Чёрные вороны",
+            "Могильная цепь"
+          ],
+          "chosen": "Зоркий ворон"
+        },
+        {
+          "time": 315.04,
+          "level": 17,
+          "offered": [
+            "Чёрные вороны",
+            "Ярость",
+            "Ледяная глыба"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 347.12,
+          "level": 18,
+          "offered": [
+            "Закалка",
+            "Молния",
+            "Точность"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 377.24,
+          "level": 19,
+          "offered": [
+            "Молния",
+            "Пламя",
+            "Зоркий ворон"
+          ],
+          "chosen": "Зоркий ворон"
+        },
+        {
+          "time": 401.32,
+          "level": 20,
+          "offered": [
+            "Рунные мины",
+            "Зоркий ворон",
+            "Молния"
+          ],
+          "chosen": "Зоркий ворон"
+        },
+        {
+          "time": 432.88,
+          "level": 21,
+          "offered": [
+            "Молния",
+            "Эволюция: Погребальная стая",
+            "Страж рассвета"
+          ],
+          "chosen": "Страж рассвета"
+        },
+        {
+          "time": 459.56,
+          "level": 22,
+          "offered": [
+            "Молния",
+            "Эволюция: Погребальная стая",
+            "Сила"
+          ],
+          "chosen": "Эволюция: Погребальная стая"
+        },
+        {
+          "time": 493.24,
+          "level": 23,
+          "offered": [
+            "Лунный чакрам",
+            "Молния",
+            "Сила"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 521.96,
+          "level": 24,
+          "offered": [
+            "Молния",
+            "Перо Эдрика",
+            "Броня"
+          ],
+          "chosen": "Броня"
+        },
+        {
+          "time": 558.52,
+          "level": 25,
+          "offered": [
+            "Компас изгнанника",
+            "Последний уголь",
+            "Молния"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 587.72,
+          "level": 26,
+          "offered": [
+            "Молния",
+            "Колокол Леи",
+            "Смертельный удар"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 621,
+          "level": 27,
+          "offered": [
+            "Молния",
+            "Костяной заслон",
+            "Регенерация"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 653.6,
+          "level": 28,
+          "offered": [
+            "Охотничий инстинкт",
+            "Пламя",
+            "Молния"
+          ],
+          "chosen": "Охотничий инстинкт"
+        },
+        {
+          "time": 694.68,
+          "level": 29,
+          "offered": [
+            "Страж рассвета",
+            "Молния",
+            "Погребальный реликварий"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 743.68,
+          "level": 30,
+          "offered": [
+            "Молния",
+            "Живучесть",
+            "Костяной заслон"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 808.68,
+          "level": 31,
+          "offered": [
+            "Эволюция: Грозовой разряд",
+            "Небесный молот",
+            "Тяжёлые удары"
+          ],
+          "chosen": "Эволюция: Грозовой разряд"
+        },
+        {
+          "time": 872.04,
+          "level": 32,
+          "offered": [
+            "Обет железа",
+            "Клинки",
+            "Гравитационная печать"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 937.6,
+          "level": 33,
+          "offered": [
+            "Лёгкая поступь",
+            "Порыв воздуха",
+            "Клинки"
+          ],
+          "chosen": "Лёгкая поступь"
+        },
+        {
+          "time": 1015.24,
+          "level": 34,
+          "offered": [
+            "Клинки",
+            "Шаг тени",
+            "Могильная цепь"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 1101.56,
+          "level": 35,
+          "offered": [
+            "Погребальный воск",
+            "Порыв воздуха",
+            "Клинки"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 1221.64,
+          "level": 36,
+          "offered": [
+            "Перо Эдрика",
+            "Броня",
+            "Клинки"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 1350.04,
+          "level": 37,
+          "offered": [
+            "Клинки",
+            "Погребальный реликварий",
+            "Магнит"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 1520.4,
+          "level": 38,
+          "offered": [
+            "Регенерация",
+            "Погребальный реликварий",
+            "Клинки"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 1729.28,
+          "level": 39,
+          "offered": [
+            "Костяной заслон",
+            "Клинки",
+            "Вампиризм"
+          ],
+          "chosen": "Вампиризм"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 82,
+          "level": 5,
+          "enemies": 9,
+          "damage": 28.098560000000006,
+          "speed": 91,
+          "regen": 1.45
+        },
+        {
+          "time": 120,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 181,
+          "level": 9,
+          "enemies": 11,
+          "damage": 28.098560000000006,
+          "speed": 91,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 180,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 294,
+          "level": 11,
+          "enemies": 11,
+          "damage": 28.098560000000006,
+          "speed": 91,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 240,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 414,
+          "level": 14,
+          "enemies": 19,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 300,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 576,
+          "level": 16,
+          "enemies": 12,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 360,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 762,
+          "level": 18,
+          "enemies": 16,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 420,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 984,
+          "level": 20,
+          "enemies": 28,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 480,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 1319,
+          "level": 22,
+          "enemies": 27,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 540,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 1778,
+          "level": 24,
+          "enemies": 55,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 600,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 2267,
+          "level": 26,
+          "enemies": 66,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.6099999999999999
+        },
+        {
+          "time": 660,
+          "hp": 158.7,
+          "maxHp": 165,
+          "kills": 2775,
+          "level": 28,
+          "enemies": 57,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 720,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 3256,
+          "level": 29,
+          "enemies": 73,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 780,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 3747,
+          "level": 30,
+          "enemies": 80,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 840,
+          "hp": 148.3,
+          "maxHp": 165,
+          "kills": 4250,
+          "level": 31,
+          "enemies": 76,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 900,
+          "hp": 163.7,
+          "maxHp": 165,
+          "kills": 4762,
+          "level": 32,
+          "enemies": 65,
+          "damage": 28.098560000000006,
+          "speed": 95.55,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 960,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 5244,
+          "level": 33,
+          "enemies": 82,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1020,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 5704,
+          "level": 34,
+          "enemies": 107,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1080,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 6129,
+          "level": 34,
+          "enemies": 103,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1140,
+          "hp": 146.4,
+          "maxHp": 165,
+          "kills": 6524,
+          "level": 35,
+          "enemies": 114,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1200,
+          "hp": 155,
+          "maxHp": 165,
+          "kills": 6931,
+          "level": 35,
+          "enemies": 107,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1260,
+          "hp": 162.8,
+          "maxHp": 165,
+          "kills": 7315,
+          "level": 36,
+          "enemies": 120,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1320,
+          "hp": 121.9,
+          "maxHp": 165,
+          "kills": 7739,
+          "level": 36,
+          "enemies": 115,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1380,
+          "hp": 152,
+          "maxHp": 165,
+          "kills": 8134,
+          "level": 37,
+          "enemies": 121,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1440,
+          "hp": 162.5,
+          "maxHp": 165,
+          "kills": 8505,
+          "level": 37,
+          "enemies": 120,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1500,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 8807,
+          "level": 37,
+          "enemies": 129,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.7699999999999998
+        },
+        {
+          "time": 1560,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 9106,
+          "level": 38,
+          "enemies": 130,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.9299999999999997
+        },
+        {
+          "time": 1620,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 9464,
+          "level": 38,
+          "enemies": 129,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.9299999999999997
+        },
+        {
+          "time": 1680,
+          "hp": 155.8,
+          "maxHp": 165,
+          "kills": 9771,
+          "level": 38,
+          "enemies": 130,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.9299999999999997
+        },
+        {
+          "time": 1740,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 10096,
+          "level": 39,
+          "enemies": 128,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.9299999999999997
+        },
+        {
+          "time": 1800,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 10362,
+          "level": 39,
+          "enemies": 131,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.9299999999999997
+        },
+        {
+          "time": 1860,
+          "hp": 165,
+          "maxHp": 165,
+          "kills": 10564,
+          "level": 39,
+          "enemies": 11,
+          "damage": 28.098560000000006,
+          "speed": 100.3275,
+          "regen": 1.9299999999999997
+        }
+      ],
+      "dashes": 296,
+      "commands": 6069,
+      "frames": 47251,
+      "finalStats": {
+        "damage": 28.098560000000006,
+        "speed": 100.3275,
+        "regen": 1.9299999999999997,
+        "armor": 0.26,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 6,
+        "blades": 3,
+        "multi": 6,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 1,
+        "dragon": 0,
+        "leech": 0.01
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 1890.04,
+      "maxTime": 1890.04,
+      "avgTime": 1890.04,
+      "avgKills": 10609,
+      "avgLevel": 39,
+      "avgMinAliveHpRatio": 0.62,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

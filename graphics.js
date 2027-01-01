@@ -1650,6 +1650,10 @@ window.drawMorbiusBossSprite=(e,x,y)=>{
 function drawAttackFx(kind,x,y,scale){
  // Authoritative melee cast owns a single blade ribbon; other weapons retain their own cast cues.
  if((kind===0||kind===4||kind===5)&&window.WeaponArtV2?.primaryMeleeCue)return;
+ // The authored Huntress body already draws her bow release; the physical
+ // arrow is now attached to that hand. A long second graphic arrow was
+ // misleading and could overlap the real one in the first few frames.
+ if(kind===2&&window.HeroMotion?.has(2))return;
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);

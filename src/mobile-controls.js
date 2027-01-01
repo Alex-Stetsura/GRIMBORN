@@ -84,23 +84,67 @@ const MobileControls=(()=>{
  // Place every target inside a measured safe rectangle. Resolve collisions against
  // a deterministic search grid, with actual CSS-pixel distances on this viewport.
  function layout(settings,w,h,preferred=null){
-  const bounds={w:Math.max(180,w),h:Math.max(180,h)},out={};
+  const bounds={w:Math.max(180,w),h:Math.max(180,h)},pad=7;
   const order=preferred&&ids.includes(preferred)?[preferred,...ids.filter(i=>i!==preferred)]:ids;
-  for(const id of order){
-   const spec=settings.controls[id],size=clamp(spec.size,sizes[id][1],Math.min(sizes[id][2],Math.min(bounds.w,bounds.h)*.46)),r=size/2,pad=7;
+  const requested={};
+  for(const id of order)requested[id]=clamp(settings.controls[id].size,sizes[id][1],Math.min(sizes[id][2],Math.min(bounds.w,bounds.h)*.46));
+  const clear=(out,x,y,r,id,strict)=>Object.entries(out).every(([other,v])=>{
+   const dx=Math.abs(x-v.x),dy=Math.abs(y-v.y),rr=v.size/2;
+   // Pause is a rounded rectangle, not a circle. Make the cramped fallback
+   // conservative around its full hit box without changing accepted layouts.
+   if(strict&&(id==="pause"||other==="pause")){
+    const square=id==="pause"?r:rr,circle=id==="pause"?rr:r;
+    return Math.hypot(Math.max(0,dx-square),Math.max(0,dy-square))>=circle+8;
+   }
+   return Math.hypot(dx,dy)>=r+rr+8;
+  });
+  function targets(id,scale){
+   const spec=settings.controls[id],size=Math.max(sizes[id][1],requested[id]*scale),r=size/2;
    const loX=r+pad,hiX=Math.max(loX,bounds.w-r-pad),loY=r+pad,hiY=Math.max(loY,bounds.h-r-pad);
-   const cx=clamp(spec.x*bounds.w,loX,hiX),cy=clamp(spec.y*bounds.h,loY,hiY);
-   const clear=(x,y)=>Object.values(out).every(v=>Math.hypot(x-v.x,y-v.y)>=r+v.size/2+8);
-   let best=clear(cx,cy)?{x:cx,y:cy}:null,dist=Infinity;
-   if(!best){
-    for(let i=0;i<=24;i++)for(let j=0;j<=24;j++){
-     const x=loX+(hiX-loX)*i/24,y=loY+(hiY-loY)*j/24;
-     const d=(x-cx)**2+(y-cy)**2;
-     if(d<dist&&clear(x,y)){best={x,y};dist=d;}
+   return {size,r,loX,hiX,loY,hiY,cx:clamp(spec.x*bounds.w,loX,hiX),cy:clamp(spec.y*bounds.h,loY,hiY)};
+  }
+  function grid(scale,strict=true){
+   const out={};
+   for(const id of order){
+    const {size,r,loX,hiX,loY,hiY,cx,cy}=targets(id,scale);
+    let best=clear(out,cx,cy,r,id,strict)?{x:cx,y:cy}:null,dist=Infinity;
+    if(!best){
+     for(let i=0;i<=24;i++)for(let j=0;j<=24;j++){
+      const x=loX+(hiX-loX)*i/24,y=loY+(hiY-loY)*j/24;
+      const d=(x-cx)**2+(y-cy)**2;
+      if(d<dist&&clear(out,x,y,r,id,strict)){best={x,y};dist=d;}
+     }
+    }
+    if(!best)return null; // never place an action over an existing target
+    out[id]={...best,size};
+   }return out;
+  }
+  // The original greedy placement stays byte-for-byte identical whenever it
+  // succeeds. On a crammed visual viewport only, use the four inset corners
+  // to let earlier controls make room; select the legal assignment nearest
+  // the saved positions. The minimum sizes fit these corners at 180x180.
+  function corners(scale){
+   let best=null,score=Infinity;const out={};
+   function visit(i,used,cost){
+    if(cost>=score)return;
+    if(i===order.length){best={...out};score=cost;return;}
+    const id=order[i],{size,r,loX,hiX,loY,hiY,cx,cy}=targets(id,scale);
+    for(let k=0;k<4;k++){
+     if(used&(1<<k))continue;
+     const x=k&1?hiX:loX,y=k&2?hiY:loY;
+     if(!clear(out,x,y,r,id,true))continue;
+     out[id]={x,y,size};visit(i+1,used|(1<<k),cost+((x-cx)**2+(y-cy)**2)*(id===preferred?4:1));delete out[id];
     }
    }
-   out[id]={...(best||{x:cx,y:cy}),size};
-  }return out;
+   visit(0,0,0);return best;
+  }
+  // Scales are temporary presentation only. Never write these sizes back to
+  // config; recovering the visible rectangle restores the saved settings.
+  const original=grid(1,false);if(original)return original;
+  for(const scale of [1,.92,.84,.76,.68,.60,.52,0]){
+   const out=grid(scale)||corners(scale);if(out)return out;
+  }
+  return corners(0); // guaranteed by the inset bounds and minimum targets
  }
  function safeRect(){
   const el=document.getElementById("mobileSafe");

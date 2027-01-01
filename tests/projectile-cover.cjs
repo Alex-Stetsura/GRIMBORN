@@ -34,9 +34,26 @@ for(const [m,kind] of [[0,"stream"],[3,"bogPool"],[7,"abyssRift"]]){
  r('p.x=qa_a1.x;p.y=qa_a1.y;p.hp=155;p.inv=0;addEnemyShot({x:qa_a0.x,y:qa_a0.y,vx:0,vy:142,life:5,damage:20,kind:"ranged",sourceType:5});for(let i=0;i<80;i++)updateEnemyShots(.05);');assert.equal(r('p.hp'),135);
 }
 // Nearest obstructed qa_target must not consume the real basic/spear cooldown.
-r('main();hero=2;map=0;level=0;start();var qa_tree=LocationGeometry.cell(0,1,1).blocks.find(q=>q.kind==="tree");p.x=qa_tree.x-50;p.y=qa_tree.y+qa_tree.h/2;p.range=260;p.damage=30;p.crit=0;var qa_hidden={x:qa_tree.x+qa_tree.w+50,y:p.y,type:0,hp:500,max:500,dead:false,big:false},qa_visible={x:p.x-160,y:p.y,type:0,hp:500,max:500,dead:false,big:false};enemies=[qa_hidden,qa_visible];p.multi=1;p.spear=1;p.cool=p.spearCD=0;updateWeapons(.01);');
-assert(r('shots.filter(b=>["arrow","spear"].includes(b.kind)).every(b=>b.vx<0)'));assert(r('shots.some(b=>b.kind==="arrow")&&shots.some(b=>b.kind==="spear")'));
+// TEST.126 restricted initial auto-aim to the projected visible body. The
+// original ±138/160 horizontal fixture is entirely offscreen in the default
+// 390×844 portrait (logical W=195). Preserve the original geometry/range,
+// assert that NO offscreen cast occurs, then rotate the real viewport. In
+// 844×390 the exact same two bodies are on screen: the nearer body is behind
+// solid cover, the farther body is clear. Strengthen rather than remove
+// either the aim or the actual hit test.
+r('main();hero=2;map=0;level=0;start();var qa_tree=LocationGeometry.cell(0,1,1).blocks.find(q=>q.kind==="tree");p.x=qa_tree.x-50;p.y=qa_tree.y+qa_tree.h/2;p.range=260;p.damage=30;p.crit=0;var qa_hidden={x:qa_tree.x+qa_tree.w+50,y:p.y,type:0,hp:500,max:500,dead:false,big:false},qa_visible={x:p.x-160,y:p.y,type:0,hp:500,max:500,dead:false,big:false};enemies=[qa_hidden,qa_visible];p.multi=1;p.spear=1;p.cool=p.spearCD=0;var qa_start={x:p.x,y:p.y,range:p.range};');
+assert(r('W===195&&H===422&&dist(p,qa_hidden)<dist(p,qa_visible)&&dist(p,qa_visible)<p.range'));
+assert(r('!visibleCombatBody(qa_hidden)&&!visibleCombatBody(qa_visible)'));
+assert(r('!!LocationGeometry.projectileBlock(map,p.x,p.y,qa_hidden.x-p.x,qa_hidden.y-p.y,1)&&!LocationGeometry.projectileBlock(map,p.x,p.y,qa_visible.x-p.x,qa_visible.y-p.y,1)'));
+r('updateWeapons(.01)');
+assert(r('shots.length===0&&p.cool<=0&&p.spearCD===0&&qa_hidden.hp===500&&qa_visible.hp===500'),"offscreen bodies cannot consume either cooldown");
+r('innerWidth=844;innerHeight=390;resize()');
+assert(r('W===422&&H===195&&p.x===qa_start.x&&p.y===qa_start.y&&p.range===qa_start.range&&visibleCombatBody(qa_hidden)&&visibleCombatBody(qa_visible)'));
+assert(r('autoTarget()===qa_hidden&&autoTarget(p,[],p.range,"projectile")===qa_visible'),"nearer body really is visible but obstructed");
+r('var qa_hits=[];GameEvents.on("analytics:damage-dealt",v=>{if(v.enemy===qa_hidden||v.enemy===qa_visible)qa_hits.push({kind:v.baseKind,visible:v.enemy===qa_visible});});updateWeapons(.01)');
+assert(r('shots.filter(b=>["arrow","spear"].includes(b.kind)).every(b=>b.vx<0)'));assert(r('shots.some(b=>b.kind==="arrow")&&shots.some(b=>b.kind==="spear")&&p.cool>0&&p.spearCD>0'));
 r('for(let i=0;i<80;i++)updatePlayerShots(.025)');assert.equal(r('qa_hidden.hp'),500);assert(r('qa_visible.hp<500'));
+assert(r('qa_hits.length===2&&qa_hits.every(v=>v.visible)&&qa_hits.some(v=>v.kind==="arrow")&&qa_hits.some(v=>v.kind==="spear")&&Math.abs(qa_visible.hp-435.2)<.00001'),"both real weapons hit the same clear body exactly once");
 // Ordinary qa_archer finds line of fire rather than wasting all shots.
 r('var qa_ai={x:qa_hidden.x,y:qa_hidden.y,type:5,big:false,dead:false,speed:45,damage:5,hp:800,max:800,hit:0,bladeCD:0,shootCD:0,shootWarn:0,archerCadence:1};enemies=[qa_ai];clearProjectiles();var qa_startedWarn=0;for(let i=0;i<240;i++){updateEnemies(.025);if(qa_ai.shootWarn>0)qa_startedWarn++;}');assert(r('qa_startedWarn>0'),"qa_archer should move around cover and reacquire");
 // Continuous low-FPS hit and piercing order; expiry cannot hit beyond life.
