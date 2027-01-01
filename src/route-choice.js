@@ -215,6 +215,8 @@ const FortressRouteAid=(()=>{
   const old=g.hp;
   if(p.hp>0&&inBlast(a,g))hit(g,g.max*R.damage,"normal",{terrainDamage:true,analyticsKind:"fortressCache",ownerId:"solo"});
   const damage=Math.max(0,old-Math.max(0,g.hp));
+  // Read-only replay evidence: only actual positive damage, never a miss.
+  if(p.hp>0&&damage>0)a.resolved="charge";
   if(p.hp>0)toast(damage>0?"ЗАРЯД · МАРШАЛ ЗАДЕТ":"ЗАРЯД · МАРШАЛ ВНЕ КРУГА");
   GameEvents.emit("fortress:route-blast",{x:a.x,y:a.y,guardianDamage:damage,playerDamage:Math.max(0,before-p.hp)});
  }
@@ -223,7 +225,7 @@ const FortressRouteAid=(()=>{
  // seams, bombardment, other bosses, contact and ordinary arrows do not.
  function protect(e,q){
   if(!active()||state!=="play"||e!==aid.guardian||aid.phase!=="guard"||time>=aid.until||p.inv>0||e.specialKind!=="guardianFortress"||q.shape!=="strip"||!insideBossZone(q,p.x,p.y))return false;
-  spend(aid);particle(p.x,p.y,"#d2d6d1",18);toast("ЩИТ ПРИНЯЛ ВЫСТРЕЛ · РАЗБИТ");
+  spend(aid);aid.resolved="shield";particle(p.x,p.y,"#d2d6d1",18);toast("ЩИТ ПРИНЯЛ ВЫСТРЕЛ · РАЗБИТ");
   window.DeathReview?.defended("fortressShield",{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e},e.specialDamage);
   GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"fortressShield"});GameEvents.emit("fortress:route-shield",{guardian:e});return true;
  }

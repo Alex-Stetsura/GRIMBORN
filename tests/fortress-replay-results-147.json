@@ -1,0 +1,114 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "firstAndDefaultExact": true,
+    "noRouteFinalExact": true,
+    "originalTarget": {
+      "x": -400,
+      "y": -1983,
+      "color": "#e8c996",
+      "symbol": "✧",
+      "name": "Обугленный штандарт",
+      "track": true
+    },
+    "alternateTarget": {
+      "x": -545,
+      "y": -652,
+      "color": "#e8c996",
+      "symbol": "✧",
+      "name": "Сломанный штандарт",
+      "track": true
+    },
+    "huds": {
+      "old": "✧ Вернуть знамя павшего легиона · 2030 м\nЯрость стали · 0/4",
+      "new": "✧ Разведать осадный тайник · 850 м\nЯрость стали · 0/4"
+    },
+    "metrics": {
+      "risk": {
+        "used": 1,
+        "blasts": [
+          {
+            "x": 40.216558360031506,
+            "y": -104.53051436625661,
+            "guardianDamage": 562.5,
+            "playerDamage": 0
+          }
+        ],
+        "shields": 0,
+        "guardHp": 21937.5,
+        "playerHp": 2000
+      },
+      "safe": {
+        "used": 1,
+        "blasts": [],
+        "shields": 1,
+        "guardHp": 22500,
+        "playerHp": 2000
+      }
+    },
+    "twoLoreNoExtraGold": true,
+    "firstBannerRewardPreserved": true,
+    "repeatNoGold": true,
+    "missExpiryWrongDamageDeathForeign": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "firstAndDefaultExact": true,
+    "noRouteFinalExact": true,
+    "originalTarget": {
+      "x": -400,
+      "y": -1983,
+      "color": "#e8c996",
+      "symbol": "✧",
+      "name": "Обугленный штандарт",
+      "track": true
+    },
+    "alternateTarget": {
+      "x": -545,
+      "y": -652,
+      "color": "#e8c996",
+      "symbol": "✧",
+      "name": "Сломанный штандарт",
+      "track": true
+    },
+    "huds": {
+      "old": "✧ Вернуть знамя павшего легиона · 2030 м\nЯрость стали · 0/4",
+      "new": "✧ Разведать осадный тайник · 850 м\nЯрость стали · 0/4"
+    },
+    "metrics": {
+      "risk": {
+        "used": 1,
+        "blasts": [
+          {
+            "x": 40.702487245709435,
+            "y": -104.3422614860003,
+            "guardianDamage": 562.5,
+            "playerDamage": 0
+          }
+        ],
+        "shields": 0,
+        "guardHp": 21937.5,
+        "playerHp": 2000
+      },
+      "safe": {
+        "used": 1,
+        "blasts": [],
+        "shields": 1,
+        "guardHp": 22500,
+        "playerHp": 2000
+      }
+    },
+    "twoLoreNoExtraGold": true,
+    "firstBannerRewardPreserved": true,
+    "repeatNoGold": true,
+    "missExpiryWrongDamageDeathForeign": true
+  }
+]
