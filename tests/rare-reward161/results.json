@@ -1,0 +1,8054 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 0,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 1,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 2,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 3,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 31.37199999999939,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 31.37199999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 31.37199999999939,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 31.37199999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 31.37199999999939,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 31.37199999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 68.31000000000131,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        },
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 68.31000000000131,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        },
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 68.31000000000131,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        },
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "oldAfter": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "newAfter": {
+      "damage": 30.360000000000582,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 30.360000000000582
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 30.359999999999996
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "oldAfter": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "newAfter": {
+      "damage": 30.360000000000582,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 30.360000000000582
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 30.359999999999996
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 4,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "oldAfter": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "newAfter": {
+      "damage": 30.360000000000582,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 30.360000000000582
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 30.359999999999996
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 35.649999999999636,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 35.649999999999636
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 35.649999999999636,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 35.649999999999636
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 35.649999999999636,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 35.649999999999636
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 77.625,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        },
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 77.625,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        },
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 77.625,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        },
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "oldAfter": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "newAfter": {
+      "damage": 34.5,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 34.5
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 34.49999999999999
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "oldAfter": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "newAfter": {
+      "damage": 34.5,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 34.5
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 34.49999999999999
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 5,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "oldAfter": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "newAfter": {
+      "damage": 34.5,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 34.5
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 34.49999999999999
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 6,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 27.09399999999914,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 27.09399999999914
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 27.09399999999914,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 27.09399999999914
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 27.09399999999914,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 27.09399999999914
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 58.99499999999898,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        },
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 58.99499999999898,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        },
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 58.99499999999898,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        },
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "oldAfter": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "newAfter": {
+      "damage": 26.219999999999345,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 26.219999999999345
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.219999999999995
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "oldAfter": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "newAfter": {
+      "damage": 26.219999999999345,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 26.219999999999345
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.219999999999995
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "oldAfter": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "newAfter": {
+      "damage": 26.219999999999345,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 26.219999999999345
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.219999999999995
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 32.798000000000684,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 32.798000000000684
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 32.798000000000684,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 32.798000000000684
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 32.798000000000684,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 32.798000000000684
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 71.41500000000087,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        },
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 71.41500000000087,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        },
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 71.41500000000087,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        },
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "oldAfter": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "newAfter": {
+      "damage": 27.296399999999267,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 27.296399999999267
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 31.74
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "oldAfter": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "newAfter": {
+      "damage": 27.296399999999267,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 27.296399999999267
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 31.74
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 9,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "oldAfter": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "newAfter": {
+      "damage": 27.296399999999267,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 27.296399999999267
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 31.74
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 0,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 1,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 2,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 3,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 31.37199999999939,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 31.37199999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 31.37199999999939,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 31.37199999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 31.37199999999939,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 31.37199999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 68.31000000000131,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        },
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 68.31000000000131,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        },
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 34.155000000000655,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 68.31000000000131,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        },
+        {
+          "baseKind": "fire",
+          "damage": 34.155000000000655
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "oldAfter": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "newAfter": {
+      "damage": 30.360000000000582,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 30.360000000000582
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 30.359999999999996
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "oldAfter": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "newAfter": {
+      "damage": 30.360000000000582,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 30.360000000000582
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 30.359999999999996
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 4,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "oldAfter": {
+      "damage": 25.299999999999272,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 25.299999999999272
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 25.299999999999997
+    },
+    "newAfter": {
+      "damage": 30.360000000000582,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 30.360000000000582
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 30.359999999999996
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 35.649999999999636,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 35.649999999999636
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 35.649999999999636,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 35.649999999999636
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 35.649999999999636,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 35.649999999999636
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 77.625,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        },
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 77.625,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        },
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 38.8125,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 77.625,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        },
+        {
+          "baseKind": "fire",
+          "damage": 38.8125
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "oldAfter": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "newAfter": {
+      "damage": 34.5,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 34.5
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 34.49999999999999
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "oldAfter": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "newAfter": {
+      "damage": 34.5,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 34.5
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 34.49999999999999
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 5,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "oldAfter": {
+      "damage": 28.75,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 28.75
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 28.749999999999996
+    },
+    "newAfter": {
+      "damage": 34.5,
+      "hits": [
+        {
+          "baseKind": "melee",
+          "damage": 34.5
+        }
+      ],
+      "casts": [
+        {
+          "kind": "melee"
+        }
+      ],
+      "shots": 0,
+      "rank": 34.49999999999999
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 6,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "entireSettlementAndNativeFrameExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 27.09399999999914,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 27.09399999999914
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 27.09399999999914,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 27.09399999999914
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 27.09399999999914,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 27.09399999999914
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 58.99499999999898,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        },
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 58.99499999999898,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        },
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 29.49749999999949,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 58.99499999999898,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        },
+        {
+          "baseKind": "fire",
+          "damage": 29.49749999999949
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "oldAfter": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "newAfter": {
+      "damage": 26.219999999999345,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 26.219999999999345
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.219999999999995
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "oldAfter": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "newAfter": {
+      "damage": 26.219999999999345,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 26.219999999999345
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.219999999999995
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "oldAfter": {
+      "damage": 21.850000000000364,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 21.850000000000364
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 21.849999999999998
+    },
+    "newAfter": {
+      "damage": 26.219999999999345,
+      "hits": [
+        {
+          "baseKind": "leinadClaw",
+          "damage": 26.219999999999345
+        }
+      ],
+      "casts": [
+        {
+          "kind": "leinadClaw"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.219999999999995
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "fresh",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 32.798000000000684,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 32.798000000000684
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "fresh",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 32.798000000000684,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 32.798000000000684
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "fresh",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "oldAfter": {
+      "damage": 0,
+      "hits": [],
+      "casts": [],
+      "shots": 0,
+      "rank": 0
+    },
+    "newAfter": {
+      "damage": 32.798000000000684,
+      "hits": [
+        {
+          "baseKind": "starCompass",
+          "damage": 32.798000000000684
+        }
+      ],
+      "casts": [
+        {
+          "kind": "starCompass"
+        }
+      ],
+      "shots": 0,
+      "rank": 1
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "owned-fire",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 71.41500000000087,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        },
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "owned-fire",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 71.41500000000087,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        },
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "owned-fire",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "rng": 1
+    },
+    "before": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "oldAfter": {
+      "damage": 35.70750000000044,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 1,
+      "rank": 1
+    },
+    "newAfter": {
+      "damage": 71.41500000000087,
+      "hits": [
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        },
+        {
+          "baseKind": "fire",
+          "damage": 35.70750000000044
+        }
+      ],
+      "casts": [
+        {
+          "kind": "fire"
+        }
+      ],
+      "shots": 2,
+      "rank": 2
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "max-compatible",
+    "index": 3,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "oldAfter": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "newAfter": {
+      "damage": 27.296399999999267,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 27.296399999999267
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 31.74
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "max-compatible",
+    "index": 14,
+    "baseline": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "oldAfter": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "newAfter": {
+      "damage": 27.296399999999267,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 27.296399999999267
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 31.74
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 9,
+    "form": "max-compatible",
+    "index": 19,
+    "baseline": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "rng": 1
+    },
+    "candidate": {
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "rng": 0
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "oldAfter": {
+      "damage": 22.74699999999939,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 22.74699999999939
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 26.45
+    },
+    "newAfter": {
+      "damage": 27.296399999999267,
+      "hits": [
+        {
+          "baseKind": "chapaEcho",
+          "damage": 27.296399999999267
+        }
+      ],
+      "casts": [
+        {
+          "kind": "chapaEcho"
+        }
+      ],
+      "shots": 0,
+      "rank": 31.74
+    },
+    "sameEconomyAndStorage": true,
+    "benefit": true
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "chapterRuns": [
+    {
+      "map": 0,
+      "hz": 22,
+      "outcome": "watch",
+      "commission": 30,
+      "settlement": 125
+    },
+    {
+      "map": 1,
+      "hz": 22,
+      "outcome": "cover",
+      "commission": 34,
+      "settlement": 109
+    },
+    {
+      "map": 2,
+      "hz": 22,
+      "outcome": "both",
+      "commission": 39,
+      "settlement": 124
+    },
+    {
+      "map": 3,
+      "hz": 22,
+      "outcome": "chain",
+      "commission": 43,
+      "settlement": 170
+    },
+    {
+      "map": 4,
+      "hz": 22,
+      "outcome": "banner",
+      "commission": 48,
+      "settlement": 200
+    },
+    {
+      "map": 5,
+      "hz": 22,
+      "outcome": "chronicle",
+      "commission": 52,
+      "settlement": 167
+    },
+    {
+      "map": 6,
+      "hz": 22,
+      "outcome": "epitaphs",
+      "commission": 57,
+      "settlement": 237
+    },
+    {
+      "map": 7,
+      "hz": 22,
+      "outcome": "seal",
+      "commission": 60,
+      "settlement": 236
+    },
+    {
+      "map": 0,
+      "hz": 60,
+      "outcome": "watch",
+      "commission": 30,
+      "settlement": 125
+    },
+    {
+      "map": 1,
+      "hz": 60,
+      "outcome": "crystal",
+      "commission": 34,
+      "settlement": 135
+    },
+    {
+      "map": 2,
+      "hz": 60,
+      "outcome": "both",
+      "commission": 39,
+      "settlement": 153
+    },
+    {
+      "map": 3,
+      "hz": 60,
+      "outcome": "chain",
+      "commission": 43,
+      "settlement": 170
+    },
+    {
+      "map": 4,
+      "hz": 60,
+      "outcome": "banner",
+      "commission": 48,
+      "settlement": 200
+    },
+    {
+      "map": 5,
+      "hz": 60,
+      "outcome": "chimes",
+      "commission": 52,
+      "settlement": 206
+    },
+    {
+      "map": 6,
+      "hz": 60,
+      "outcome": "epitaphs",
+      "commission": 57,
+      "settlement": 237
+    },
+    {
+      "map": 7,
+      "hz": 60,
+      "outcome": "seal",
+      "commission": 60,
+      "settlement": 236
+    }
+  ],
+  "distinctMissions": 8,
+  "oneTimeReplay": true,
+  "death": true,
+  "timeout": true,
+  "ordinaryGuardianUnlock": true,
+  "fieldDoesNotUnlock": true,
+  "foreignGuardianNoCommission": true,
+  "wrongRouteNoProof": true,
+  "challengeAndExpeditionExcluded": true,
+  "realNativeFieldAndGuardian": true
+}

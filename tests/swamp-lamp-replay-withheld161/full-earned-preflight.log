@@ -1,0 +1,17 @@
+balance-driver.js:51
+  const offered=Array.from(raw.matchAll(/<button\b[^>]*onclick="selectSkill\((\d+)\)"[^>]*>([\s\S]*?)<\/button>/g),m=>{const t=m[2],title=t.match(/<span class="upgrade-copy">[\s\S]*?<b>(?:<em>[^<]+<\/em>)?([^<]+)<\/b>);if(!title)throw Error('Missing button title');const evo=/<span class="rank-line">Эволюция/.test(t);return {i:Number(m[1]),name:(evo?'Эволюция: ':'')+title[1].trim()};});
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SyntaxError: Invalid regular expression: /<span class="upgrade-copy">[\s\S]*?<b>(?:<em>[^<]+<\/em>)?([^<]+)<\/b>);if(!title)throw Error('Missing button title');const evo=/: Unmatched ')'
+    at new Script (node:vm:118:7)
+    at createScript (node:vm:270:10)
+    at Object.runInContext (node:vm:301:10)
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb-swamp-lamps-replay-161/tests/balance-sim.cjs:386:14)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb-swamp-lamps-replay-161/tests/lamp-full-earned.cjs:61:72)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+
+Node.js v24.24.0

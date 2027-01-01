@@ -1,0 +1,16 @@
+Охотница | starter | 1 | 12869323 | 1855.64 | 9175 | 36 | WIN | HP 199.45/199.453125 | bosses 11/11 | dash 205
+[
+  {
+    "hero": 2,
+    "name": "Охотница",
+    "wins": 1,
+    "deaths": 0,
+    "minTime": 1855.64,
+    "maxTime": 1855.64,
+    "avgTime": 1855.64,
+    "avgKills": 9175,
+    "avgLevel": 36,
+    "avgMinAliveHpRatio": 0.78,
+    "avgLowHpSeconds": 0
+  }
+]
