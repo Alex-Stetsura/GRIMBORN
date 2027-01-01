@@ -1,0 +1,26 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "actualEarnedProfile": true,
+    "scrollOwned": false,
+    "echoLoanAvailable": true,
+    "beforeLabel": "<div class=\"pause-build-section\">СВИТОК МОРБИУСА · УЛЬТА</div><div class=\"pause-build-card\" style=\"border-color:#91bd75\"><b>✣ Паучий натиск</b><strong>0/100 убийств</strong><small>Пять стремительных атак когтями в сторону ближайшей цели.</small></div>",
+    "ordinaryAfterExitUnavailable": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "actualEarnedProfile": true,
+    "scrollOwned": false,
+    "echoLoanAvailable": true,
+    "beforeLabel": "<div class=\"pause-build-section\">СВИТОК МОРБИУСА · УЛЬТА</div><div class=\"pause-build-card\" style=\"border-color:#91bd75\"><b>✣ Паучий натиск</b><strong>0/100 убийств</strong><small>Пять стремительных атак когтями в сторону ближайшей цели.</small></div>",
+    "ordinaryAfterExitUnavailable": true
+  }
+]
