@@ -1,0 +1,602 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 0,
+    "far": 15950,
+    "near": 15242,
+    "offer": 8093,
+    "active": 8185,
+    "finishedExact": false,
+    "traceCount": 3,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 1,
+    "far": 16055,
+    "near": 15227,
+    "offer": 8178,
+    "active": 8328,
+    "finishedExact": false,
+    "traceCount": 2,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 2,
+    "far": 15085,
+    "near": 14480,
+    "offer": 8194,
+    "active": 8309,
+    "finishedExact": false,
+    "traceCount": 9,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 3,
+    "far": 16090,
+    "near": 15455,
+    "offer": 8208,
+    "active": 8365,
+    "finishedExact": false,
+    "traceCount": 4,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 4,
+    "far": 15986,
+    "near": 15221,
+    "offer": 8117,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 5,
+    "far": 15988,
+    "near": 15147,
+    "offer": 8133,
+    "active": 8240,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 6,
+    "far": 15984,
+    "near": 15316,
+    "offer": 8125,
+    "active": 8228,
+    "finishedExact": false,
+    "traceCount": 5,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 7,
+    "far": 16007,
+    "near": 15325,
+    "offer": 8139,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 8,
+    "far": 16088,
+    "near": 14977,
+    "offer": 8190,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 9,
+    "far": 16583,
+    "near": 15757,
+    "offer": 8712,
+    "active": 8796,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 10,
+    "far": 15996,
+    "near": 15214,
+    "offer": 8135,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 11,
+    "far": 15930,
+    "near": 15236,
+    "offer": 8083,
+    "active": 8221,
+    "finishedExact": false,
+    "traceCount": 33,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 12,
+    "far": 15953,
+    "near": 15072,
+    "offer": 8076,
+    "active": 8184,
+    "finishedExact": false,
+    "traceCount": 29,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 13,
+    "far": 16008,
+    "near": 15156,
+    "offer": 8129,
+    "active": 8242,
+    "finishedExact": false,
+    "traceCount": 1,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 14,
+    "far": 15991,
+    "near": 15375,
+    "offer": 8133,
+    "active": 8241,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 15,
+    "far": 15949,
+    "near": 15019,
+    "offer": 8124,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 16,
+    "far": 16059,
+    "near": 15227,
+    "offer": 8195,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 17,
+    "far": 15958,
+    "near": 15218,
+    "offer": 8123,
+    "active": 8228,
+    "finishedExact": false,
+    "traceCount": 3,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 18,
+    "far": 15987,
+    "near": 15212,
+    "offer": 8126,
+    "active": 8236,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "i": 19,
+    "far": 15983,
+    "near": 15349,
+    "offer": 8103,
+    "active": 8241,
+    "finishedExact": false,
+    "traceCount": 75,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 0,
+    "far": 14916,
+    "near": 8175,
+    "offer": 8096,
+    "active": 8175,
+    "finishedExact": false,
+    "traceCount": 3,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 1,
+    "far": 15055,
+    "near": 8830,
+    "offer": 8193,
+    "active": 8308,
+    "finishedExact": false,
+    "traceCount": 2,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 2,
+    "far": 14076,
+    "near": 14446,
+    "offer": 8197,
+    "active": 8305,
+    "finishedExact": false,
+    "traceCount": 9,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 3,
+    "far": 15072,
+    "near": 8338,
+    "offer": 8225,
+    "active": 8353,
+    "finishedExact": false,
+    "traceCount": 4,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 4,
+    "far": 14950,
+    "near": 8760,
+    "offer": 8123,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 5,
+    "far": 14969,
+    "near": 8222,
+    "offer": 8136,
+    "active": 8222,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 6,
+    "far": 14983,
+    "near": 8212,
+    "offer": 8119,
+    "active": 8212,
+    "finishedExact": false,
+    "traceCount": 5,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 7,
+    "far": 14995,
+    "near": 8216,
+    "offer": 8150,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 8,
+    "far": 15092,
+    "near": 8869,
+    "offer": 8203,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 9,
+    "far": 15582,
+    "near": 8808,
+    "offer": 8725,
+    "active": 8791,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 10,
+    "far": 14970,
+    "near": 8229,
+    "offer": 8137,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 11,
+    "far": 14936,
+    "near": 8165,
+    "offer": 8097,
+    "active": 8212,
+    "finishedExact": false,
+    "traceCount": 33,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 12,
+    "far": 14952,
+    "near": 8170,
+    "offer": 8090,
+    "active": 8170,
+    "finishedExact": false,
+    "traceCount": 29,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 13,
+    "far": 15009,
+    "near": 8227,
+    "offer": 8140,
+    "active": 8227,
+    "finishedExact": false,
+    "traceCount": 1,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 14,
+    "far": 14965,
+    "near": 8774,
+    "offer": 8137,
+    "active": 8248,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 15,
+    "far": 14955,
+    "near": 8186,
+    "offer": 8124,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 16,
+    "far": 15075,
+    "near": 8309,
+    "offer": 8207,
+    "active": 0,
+    "finishedExact": true,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 17,
+    "far": 14953,
+    "near": 8218,
+    "offer": 8126,
+    "active": 8228,
+    "finishedExact": false,
+    "traceCount": 3,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 18,
+    "far": 14973,
+    "near": 8226,
+    "offer": 8122,
+    "active": 8231,
+    "finishedExact": false,
+    "traceCount": 0,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "i": 19,
+    "far": 14976,
+    "near": 8212,
+    "offer": 8109,
+    "active": 8218,
+    "finishedExact": false,
+    "traceCount": 75,
+    "renderStateExact": true,
+    "markerOfferExact": true
+  }
+]
