@@ -203,7 +203,7 @@ const Malkar=(()=>{
  const gold="#ffcf72",ice="#7cffed";
  // Render-only metadata: neither echo world state nor saved/run mechanics
  // acquire animation timestamps. Weak keys expire with the real objects.
- const echoArt=new WeakMap(),echoThreads=new WeakMap(),opaqueEchoSprites=new WeakMap();
+ const echoArt=new WeakMap(),echoThreads=new WeakMap(),primaryArt=new WeakMap(),primaryThreads=new WeakMap(),opaqueEchoSprites=new WeakMap();
  function opaqueCopy(sprite){
   if(window.HeroMotion?.has?.(7))return sprite;
   if(opaqueEchoSprites.has(sprite))return opaqueEchoSprites.get(sprite);
@@ -215,7 +215,7 @@ const Malkar=(()=>{
   g.putImageData(im,0,0);opaqueEchoSprites.set(sprite,cv);return cv;
  }
  const facing=(dx,dy)=>Math.abs(dx)>=Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2);
- const hand=(dir,progress)=>window.HeroMotion?.castHand?.(7,dir,progress,false)||[{x:-10,y:-18},{x:10,y:-19},{x:-11,y:-20},{x:-11,y:-19}][dir&3];
+ const hand=(dir,progress,dashing=false)=>window.HeroMotion?.castHand?.(7,dir,progress,dashing)||[{x:-10,y:-18},{x:10,y:-19},{x:-11,y:-20},{x:-11,y:-19}][dir&3];
  function fx(a,b,color,r=0,life=.35){
   const list=p.sealFx??=[]; if(list.length>=60)list.shift();
   list.push({x:a.x,y:a.y,tx:b.x,ty:b.y,color,r,time,life});
@@ -238,12 +238,22 @@ const Malkar=(()=>{
   for(const e of enemies.slice())if(!e.dead&&ultimateSegmentHit(a.x,a.y,o.x,o.y,e,14)&&!LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,0))hit(e,p.damage*1.65,"ashasArc");
   fx(a,o,gold);fx(o,o,ice,25);particle(o.x,o.y,ice,12);soundtrack.playSfx("ashasArc");
  }
- function bind(a,e,power,third,color){
+ // The primary bind is instantaneous, just like the secondary copy. Its
+ // accepted hand pose/visual origin are presentation only, not a hitbox.
+ function primaryPose(){
+  const q=primaryArt.get(p),age=q?time-q.at:Infinity;
+  return hero===7&&age>=0&&age<.30&&AnimationState.attackProgress>=0&&AnimationState.direction===q.dir?{...q,age}:null;
+ }
+ function bind(a,e,power,third,color,mainDir=null){
   if(!e||LocationGeometry.firstBlock(map,a.x,a.y,e.x-a.x,e.y-a.y,0))return;
   const z={x:e.x,y:e.y},span=weaponRadius(41+Math.min(23,Math.max(0,p.projectileSpeed-195)*.1)),near=ultimateTargets(z,span).filter(v=>v!==e&&visibleEnemy(v)&&!LocationGeometry.firstBlock(map,z.x,z.y,v.x-z.x,v.y-z.y,0));
   fx(a,z,color,0,.24);
   // Only an actually accepted secondary bind animates the fixed echo.
   if(a===p.echo){const dir=facing(z.x-a.x,z.y-a.y);echoArt.set(a,{dir,at:time});echoThreads.set(p.sealFx.at(-1),dir);}
+  else if(a===p&&mainDir!==null){
+   const q={dir:mainDir,at:time,dashing:!!(p.burst>0&&AnimationState.dashVisual?.active)};
+   primaryArt.set(p,q);primaryThreads.set(p.sealFx.at(-1),q);
+  }
   if(third){
    fx(z,z,gold,span,.34);p.sealFx.at(-1).knot=true;
    for(const v of near.slice(0,6)){fx(v,z,gold,0,.24);hit(v,power*.76,"ashasArc");}
@@ -256,8 +266,9 @@ const Malkar=(()=>{
   castCue("ashasArc",e,true,{baseKind:"ashasArc",angle:aimAngle(e),evolution:!!p.evoMulti});
   const links=ultimateTargets(p,p.range).filter(v=>v!==e&&visibleEnemy(v)&&!LocationGeometry.firstBlock(map,p.x,p.y,v.x-p.x,v.y-p.y,0)).slice(0,count-1+(p.evoMulti?1:0));
   const o=echo(),second=o&&visibleAnchor(o)?target(o,[],p.range*.90):null;
-  bind(p,e,power,third,gold);
-  for(const v of links)if(!v.dead)bind(p,v,base*.56,false,gold);
+  const dir=facing(e.x-p.x,e.y-p.y);
+  bind(p,e,power,third,gold,dir);
+  for(const v of links)if(!v.dead)bind(p,v,base*.56,false,gold,dir);
   if(second&&!second.dead)bind(o,second,power*.60,third,ice);
  }
  function host(u,def){
@@ -277,23 +288,28 @@ const Malkar=(()=>{
   }
   ultimateCue(u,"pulse",centre.x,centre.y);u.serial++;u.next+=def.interval;
  }
- function draw(){
+ // The fixed copy is a real solid body, not another ghost on the dash
+ // trail. World rendering may defer just this body until after that trail.
+ function copyBody(o){
+  const meta=echoArt.get(o),elapsed=meta?time-meta.at:Infinity,dir=meta?.dir??0,stage=elapsed<.12?2:elapsed<.24?3:-1;
+  c.save();c.globalAlpha=1;c.imageSmoothingEnabled=artDensity>1;
+  c.drawImage(opaqueCopy(GraphicsPacks.heroSprite(7,dir,0,stage)),X(o.x)-18,Y(o.y)-34,36,36);c.restore();
+  c.globalAlpha=1;weaponEllipse(X(o.x),Y(o.y),14,6,ice,1.3);
+ }
+ function drawEchoOverlay(){
+  const o=state==="over"?null:echo();if(!o)return;
+  c.save();copyBody(o);c.globalAlpha=.94;weaponEllipse(X(o.x),Y(o.y),16,8,gold,1);c.restore();
+ }
+ function draw(deferEcho=false){
   const o=state==="over"?null:echo(),shades=p.ultimateState?.shades;
   if(!o&&!shades&&!p.sealFx?.length)return;
   c.save();
   function line(a,b,col,w,origin=null){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(X(a.x)+(origin?.x||0),Y(a.y)+(origin?.y??-8));c.lineTo(X(b.x),Y(b.y)-8);c.stroke();}
-  function shade(a,copy=false){
-   const meta=copy?echoArt.get(a):null,elapsed=meta?time-meta.at:Infinity;
-   // Damage already happens on the accepted bind frame. Show the real
-   // release immediately, then follow-through/recover, never fake a windup.
-   const dir=meta?.dir??0,stage=copy?(elapsed<.12?2:elapsed<.24?3:-1):1;
-   if(copy){c.save();c.globalAlpha=1;c.imageSmoothingEnabled=artDensity>1;
-    c.drawImage(opaqueCopy(GraphicsPacks.heroSprite(7,dir,0,stage)),X(a.x)-18,Y(a.y)-34,36,36);c.restore();
-    c.globalAlpha=1;
-   }else{c.globalAlpha=.68;c.drawImage(GraphicsPacks.heroSprite(7,0,Math.floor(time*6)%6,1),X(a.x)-18,Y(a.y)-34,36,36);}
+  function shade(a){
+   c.globalAlpha=.68;c.drawImage(GraphicsPacks.heroSprite(7,0,Math.floor(time*6)%6,1),X(a.x)-18,Y(a.y)-34,36,36);
    weaponEllipse(X(a.x),Y(a.y),14,6,ice,1.3);
   }
-  if(o){shade(o,true);line(o,p,gold,1);c.globalAlpha=.94;weaponEllipse(X(o.x),Y(o.y),16,8,gold,1);}
+  if(o){if(!deferEcho)copyBody(o);c.globalAlpha=1;line(o,p,gold,1);c.globalAlpha=.94;if(!deferEcho)weaponEllipse(X(o.x),Y(o.y),16,8,gold,1);}
   if(shades)for(const a of shades)shade(a);
   if(p.sealFx)p.sealFx=p.sealFx.filter(a=>{
    const t=(time-a.time)/a.life;if(t>=1)return false;
@@ -304,13 +320,14 @@ const Malkar=(()=>{
     for(let i=0;i<=6;i++){const angle=i*Math.PI/3+t*1.3;c.lineTo(x+r*Math.cos(angle),y+r*.72*Math.sin(angle));}
     c.stroke();weaponEllipse(x,y,r*.8,r*.57,ice,1);
    }else if(a.r)weaponEllipse(X(a.x),Y(a.y),a.r*(.35+.65*t),a.r*(.35+.65*t)*.72,a.color,2);
-   else {const b={x:a.tx,y:a.ty},dir=echoThreads.get(a),origin=dir===undefined?null:hand(dir,t);line(a,b,a.color,4*(1-t),origin);line(a,b,"#fff9d9",1,origin);
+   else {const b={x:a.tx,y:a.ty},dir=echoThreads.get(a),main=primaryThreads.get(a),
+    origin=dir!==undefined?hand(dir,t):main?hand(main.dir,t,main.dashing):null;line(a,b,a.color,4*(1-t),origin);line(a,b,"#fff9d9",1,origin);
     if(origin&&t<.62){c.save();c.fillStyle="#ffdc8c";c.globalAlpha*=1-t/.62;c.beginPath();c.arc(X(a.x)+origin.x,Y(a.y)+origin.y,1.8-1.1*t,0,Math.PI*2);c.fill();c.restore();}
    }
    return true;
   });c.restore();
  }
- return {anchor,recall,echo,weave,host,fx,draw,target,visibleEnemy};
+ return {anchor,recall,echo,weave,host,fx,draw,drawEchoOverlay,target,visibleEnemy,primaryPose};
 })();
 
 /* Арахнид / ID8. Run-only mutation progression, authoritative single-owner events.
