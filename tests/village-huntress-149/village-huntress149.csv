@@ -1,0 +1,5 @@
+version,seed,prior_seed,early_defense_policy,qualifying_early_offers,actual_early_pick,spend,reserve,relic,seconds,outcome,level,kills,bosses_defeated,bosses_spawned,guardian_started,min_alive_hp,low_hp_seconds,final_hp,max_hp,net_payout,focus_actions,swamp_unlocked,fatal_kind,fatal_title,fatal_attack
+149,12869323,12764594,0,0,,1560,56,fallenSeal,2075,WIN,36,11606,11,11,True,0.601,0,166.26,167.109375,678,1,True,,,
+149,12869323,12764594,1,0,,1560,56,fallenSeal,2075,WIN,36,11606,11,11,True,0.601,0,166.26,167.109375,678,1,True,,,
+149,12974052,12764594,0,0,,1560,56,fallenSeal,1942.88,DEATH,35,10386,7,11,True,0.151,11.6,-0.34,167.109375,411,1,False,boss-special,ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ,Раскол мостовой
+149,12974052,12764594,1,0,,1560,56,fallenSeal,1942.88,DEATH,35,10386,7,11,True,0.151,11.6,-0.34,167.109375,411,1,False,boss-special,ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ,Раскол мостовой
