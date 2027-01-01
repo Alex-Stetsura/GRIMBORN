@@ -1,0 +1,26 @@
+# TEST.158 — genuine Morbius acquisition / blood trail
+One predeclared actual normal run. No gameplay source edits, no release, no repeat. Exact frozen MAIN commit 1073547e4b1e8a10f01769f9e77c29d5a5d926cb, tree 88778368ce0a9ad3d8a9301d19bdf9ff7bc0dff3, previously blob-verified isolated runtime gb-echo-arachnid-158/runtime. Actual engine 0.04s update loop in VM with real native movement, legal upgrades and settlement; not human or real iPhone test. No visual recording captured by this performance-oriented run; raw spawn/attack/hit/phase/death/receipt telemetry is preserved instead of manufacturing an image.
+
+## Existing acquisition
+Deterministic physical trail; no encounter RNG/rare roll. Native MorbiusTrail contains 20 actual world stains on a walkable path leading to secret proximity trigger <48u on original maps 0–2. Purchased atlas gives distance/bearing from spawn and full trail overview, not hidden boss icon or name before discovery. Without purchased map, physical stains still render in proximity; no atlas marker. Existing source start() sets morbiusEncounterDone on map>=3 or active expedition, protecting those modes from proximity trigger. Trial guard not separately specified in current original release spec, not tested or broadened. Original controlled trail/duel tests prove geometry, patterns and save branch but teleport/direct huge hit; the following is actual acquisition rather than those fixture tests.
+
+## Predeclared test and lawful profile
+Huntress ID2, Forest map0, Wanderer normal (no trial/expedition), seed13078781 offset7. Same definitive earned-profile reconstruction as prior Equal audits: independent final TEST.156 campaign victory archive SHA256 4ade83dffb69e1a3df45c7e3293acd2987c375f0ad59ebdac87ca81d65a32fbd, all eight genuine previous recorded victories, income6316 including consolation; exact prior 5390 legal purchases replayed through existing shop/class+chapter mastery (Huntress). Wallet926, prior earned Silent Bell selected via actual relic menu; Morbius hero and scroll both false. Bought real map chart from shop90 gold, wallet836. No free new combat rank, stats, position/spawn edits or forced reward. Native normal start, HP195/damage32.313344/speed91/rate.31/range240/armor.12/regen1.58. No consumables or ultimate.
+
+Actual pause atlas UI (82 real pause/map/resume reads) provided target marker/distance; controller uses that last displayed marker only and real joystick directions; updates every5s distant/.56s near; ordinary current visible threat avoidance and real collision geometry, offered upgrades and fixed sustain-priority. During duel react to actual visible mWarn/mActive/mZones and native arena boundary, never future RNG. No teleport, stat overrides, direct damage, forced stage, forced unlock, reroll or retry.
+
+## Actual result — WIN 04:19.40
+- At spawn native atlas reads «До следующей метки: 14520 ед.»; all 20 real displayed stains followed. Native proximity at03:05.96 (185.96s), 47.373u within48, lv8, HP195. Physical trace sampled every5s, total native distance including duel 23,925.72u; actual natural travelling beyond first ordinary boss spawn.
+- Morbius appeared as sole active fight; ordinary mobs and shots clear, recurring Bone Marshal suspended and resumed after duel (HP1049, not killed/forcibly skipped). Native boss max 4346.28598.
+- Phase II03:32.88 and III03:52.52, fought all 6 unique visible patterns (23 warnings). Real accepted damage: arrow87 hits 2950.34952; spear22 hits 1395.93646. Exact native 4346.29 damage. Duel 73.44s; no damage events during duel, one minor damage event outside duel. Full HP195 at end, 8 dashes, no ultimate, 195 kills lv8.
+- Native actual enemy:death callback after save unlocked Morbius: heroUnlocked(3)=true, saveFlag=true, done=true, duel=false, normal boss restored. No false kill/reward fixture.
+- Native persisted save equals final in-memory profile, gold836 unchanged from purchase. Only expected changes relative to prior normal start: morbiusHero, awards [0,1,4], kills195 and bestiaryKills from ordinary kills. No campaign, relic, mastery, currency, scroll, challenge or unrelated progression change.
+- Real obtained account preserved separately: obtained-profile.json SHA256 f368038ce42591e9b6adf1d954ae326847daf2465e4b65baf11e5a819af02f58. Exactly equal JSON object to acquired native persistent profile; may be reused as legitimate earned unlock input later, not fixture mutation.
+- No new balance claim based on one route; no need to change model or narrow canonical trigger. Parent instructed no additional runs.
+
+## Raw / harness
+results.json SHA256 6644aef0578ebcb3b8a266be8ab266eec77fdb27f2ddfc65a81b862f42cc923d; morbius-acquisition.cjs SHA256 d06f9ed3e1f158391f312949e9c8a0c4b3c3e6a8aa0e8eaf7ecbc53d071470d1; balance-sim.cjs SHA256 0a9fb9c446d1460a3b9211147efd38bc1a8bd5380da74aa86bc8015b3917d2a8.
+Invocation:
+```
+EARNED_ABYSS_ARCHIVE=/tmp/gb-abyss-earned-156/abyss-earned156.json BALANCE_HERO=2 BALANCE_MAP=0 BALANCE_DIFFICULTY=0 BALANCE_SEED_OFFSET=7 BALANCE_AUTO=1 BALANCE_SUSTAIN=1 BALANCE_FOCUS=1 BALANCE_NIGHT_AWARE=1 BALANCE_COVER_AWARE=1 node gb-morbius-acquisition-158/morbius-acquisition.cjs gb-echo-arachnid-158/runtime gb-morbius-acquisition-158/results.json 1
+```

@@ -1,0 +1,24 @@
+GRIMBORN TEST.158 — decor-only candidate WITHHELD
+Exact source baseline HEAD 1073547e4b1e8a10f01769f9e77c29d5a5d926cb/tree88778368ce0a9ad3d8a9301d19bdf9ff7bc0dff3; no tracked working-tree changes when benchmark started or finished.
+Candidate isolated graphics.js only, SHA834a2044598097872553dc63001945102369a8379178384c3b27825e4db1dd3b; patch SHA8c3dab539c9753c92afa78c2754ed04f25d81507ac2b3f5fad93474d904ad826. Candidate preserves all cache creation, art, glow, animation and state; guard once per map1–3 decor overlay, current full backing logical viewport/transform, 2 logical px safety fringe, fallback to original for unusual transform/filter/shadow/composite. No MobArtV2 changes, no density or quality changes. Earlier instrumentation audit report /tmp/gb-perf-read158/report.txt. No actual iPhone/Safari claim.
+
+One valid run, no retry. Full actual native renderer timed (not instrumentation); paired alternating order, 12 blocks ×60 warm pairs =720; natural timer-driven 98-enemy stress world in Forest/Cave/Necropolis, 390x844 and 844x390, modeled DPR3, High Auto and Sharp. Stress survivability fixture 2000 HP invulnerable; no real-world balance assumption. Every 720 timed pair matched exact full native canvas SHA256, exact regression gameplay snapshot, exact lights. 12 explicit full-frame drawImage receipt pairs matched except 92 precisely skipped wholly disjoint decor rasters. All sample data and wall times retained in benchmark-results.json. Read-only edge proof was performed before source change; no further candidate edge/low-quality tests were necessary after the failed strict gate. No more optimization attempts authorized in this cycle.
+
+Predeclared warm gate: pooled median ratio <=.97, p95<=1.02, each block median<=1.02 and p95<=1.05. Actual pooled median 10.580099→10.856065 ms, ratio1.0260835; p95 43.802555→44.929631 ms, ratio1.0257308. FAIL, 6/12 block pass. The Necropolis code branch is a negative control (map>=3 returns before any new code); its measured variation shows backend/host noise, not causal slowdown. Still strictly failed; no claim that optimization helps or hurts an actual phone. Do not retry or lower threshold. No root integration, no publication.
+
+Block ratios median/p95:
+390x844 Forest Auto .963744/.977125 PASS
+390x844 Forest Sharp 1.023262/1.062553 FAIL
+390x844 Cave Auto 1.023052/1.009637 FAIL
+390x844 Cave Sharp 1.038009/1.179364 FAIL
+390x844 Necropolis Auto 1.116214/1.150199 FAIL
+390x844 Necropolis Sharp 1.000026/1.073747 FAIL
+844x390 Forest Auto 1.012624/1.034610 PASS
+844x390 Forest Sharp .984827/.934164 PASS
+844x390 Cave Auto .992496/.843500 PASS
+844x390 Cave Sharp .979523/.856377 PASS
+844x390 Necropolis Auto .974997/.903952 PASS
+844x390 Necropolis Sharp 1.035396/1.401348 FAIL
+
+Raw benchmark-results.json SHA1a3876f16a44cb79d9241d10c72f75a54d140815c155d92fd475d8163a3bd4c2
+Portable benchmark.cjs SHA3234096c87f1cb938ed1416fa001f4a4f98132d6f158663ae21dc42e513a4d5a

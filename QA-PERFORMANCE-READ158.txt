@@ -1,0 +1,29 @@
+GRIMBORN TEST.158 render workload investigation — read-only
+Exact source: 1073547e4b1e8a10f01769f9e77c29d5a5d926cb, tree 88778368ce0a9ad3d8a9301d19bdf9ff7bc0dff3. No tracked working tree differences at start or finish. Original engine loaded into native @napi-rs/canvas VM; modeled device DPR, not physical iPhone/Safari or browser performance. No game source changes.
+
+Concrete redundant workload: fully disjoint destination drawImage rectangles from graphics.js drawWorldOverlay (line 2204) and src/mob-art-v2.js draw (line 940, called by renderer.js line 1507). Initial native receipt sweep: 96 frames, Forest/Cave/Necropolis, 390x844 and 844x390, modeled DPR3, High Auto and Sharp, legal normal spawn() and real update() after stress fixture 62 enemies. Broad actor fringe generated 213–321 ordinary actor draws/8 frames wholly outside backing, but this artificial compact spawn ring overstates ordinary sustained workload. Decor skipped 87–108 per 8 sampled frames in Forest/Cave; none in map6. Terrain tiles wholly disjoint >2px: zero. No new decode/canvas churn verified.
+
+Natural timer fixture: time 720 then 30 seconds ordinary spawn timer and actual 30-Hz engine updates with moving Huntress, no manual enemy spawns/reposition; 98 live enemies in each sample block. Stress survivability fixture invulnerable 2000 HP, no claims on player balance. 12 blocks ×16 paired actual render frames = 192 exact full canvas SHA256, exact regression.cjs gameplay snapshot, exact lights JSON. Instrumentation only suppressed known source drawImage calls, not pose updates, shadows, cache generation/retrieval, warning or FX. 3,490 decor total; 1,380 safely skipped (39.5%, approx 10–12 per frame when maps 1/2). 17,918 ordinary mob rasters total; only 228 skipped (1.27%, 0–4.4/frame), so no mob change recommended.
+
+Natural per block skipped calls (16 frames each):
+view, map, resolution, decor, ordinary MobArtV2
+390x844, Forest, auto,186,71
+390x844, Forest, sharp,186,71
+390x844, Cave, auto,189,9
+390x844, Cave, sharp,189,9
+390x844, Necropolis, auto,0,13
+390x844, Necropolis, sharp,0,13
+844x390, Forest, auto,159,19
+844x390, Forest, sharp,159,19
+844x390, Cave, auto,156,2
+844x390, Cave, sharp,156,2
+844x390, Necropolis, auto,0,0
+844x390, Necropolis, sharp,0,0
+
+Adversarial edge fixture: 18 native map/view/density cases ×5 actual full render frames = 90 exact pixel/state/light-list pairs. DPR2 portrait → DPR3 landscape → DPR3 portrait modeled rotate; High Auto/Sharp. Hero camera logical dims 195x422 / 422x195 unchanged. Full backing 390x844 / 844x390 Auto; 566x1224 /1224x566 Sharp. Modeled narrow clipped visualViewport (offset/scale); deliberately not used to cull full backing. Actual observed matrices root axis scales 2, or ~2.9005/2.9026, zero translations/rotation/skew; composite source-over, filter none, shadowBlur=0, shadow offsets=0. Conservative explicit 2 logical px safety margin (~4–5.8 physical px) retains interpolation fringes. All 1,584 partial mob rasters and 470 partial decor rasters retained, plus 54/100 entirely outside but within conservative margin. 288 mob +610 decor wholly outside calls suppressed. No actual browser/mobile clip-state claim; culling whole backing never uses clipping to infer invisibility.
+
+Recommendation: no MobArtV2 edit, as natural savings are negligible and pose/gait/death and shield links would be riskier. If separately authorized, optional graphics.js-only decor draw guard, one validated root transform/full backing/filter/shadow/composite guard per map overlay, no per-raster allocations, fallback original for unusual context. Existing art generation/cache, opacity, save/restore, glow, warnings, draws and quality/density unchanged. Full backing bounds plus 2 logical px margin. Performance unmeasured; backend often clips automatically, so not claiming FPS. Suggested single predeclared warm full-render gate before any release: 60 interleaved pairs per 12 blocks =720; exact pixel/state/lights/receipts (excluding only precise disjoint draws), pooled median<=0.97 p95<=1.02, each block median<=1.02 p95<=1.05. No retries or lowered limits. Scope optional only; favor withholding if no measured net benefit. No floor/coda retest.
+
+Files: audit.cjs + receipts.json (stress receipts); parity.cjs + parity-results.json (natural world exact); edges.cjs + edge-results.json (edge/rotation exact). Harnesses use positional root path and output path; no game source edits.
+
+Repository archive: the exact raw receipts.json is stored losslessly as tests/perf-read158/receipts.json.gz (gzip -dc restores raw).

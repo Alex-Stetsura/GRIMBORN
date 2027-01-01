@@ -1,0 +1,2066 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 0,
+    "resolution": "auto",
+    "canvas": [
+      390,
+      844
+    ],
+    "counts": {
+      "decor": {
+        "total": 432,
+        "skipped": 186
+      },
+      "mob": {
+        "total": 1522,
+        "skipped": 71
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 6
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 6
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 6
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 0,
+    "resolution": "sharp",
+    "canvas": [
+      566,
+      1224
+    ],
+    "counts": {
+      "decor": {
+        "total": 432,
+        "skipped": 186
+      },
+      "mob": {
+        "total": 1522,
+        "skipped": 71
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 6
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 6
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 6
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 1,
+    "resolution": "auto",
+    "canvas": [
+      390,
+      844
+    ],
+    "counts": {
+      "decor": {
+        "total": 423,
+        "skipped": 189
+      },
+      "mob": {
+        "total": 1547,
+        "skipped": 9
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 1,
+    "resolution": "sharp",
+    "canvas": [
+      566,
+      1224
+    ],
+    "counts": {
+      "decor": {
+        "total": 423,
+        "skipped": 189
+      },
+      "mob": {
+        "total": 1547,
+        "skipped": 9
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 2
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 6,
+    "resolution": "auto",
+    "canvas": [
+      390,
+      844
+    ],
+    "counts": {
+      "decor": {
+        "total": 0,
+        "skipped": 0
+      },
+      "mob": {
+        "total": 1424,
+        "skipped": 13
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 6,
+    "resolution": "sharp",
+    "canvas": [
+      566,
+      1224
+    ],
+    "counts": {
+      "decor": {
+        "total": 0,
+        "skipped": 0
+      },
+      "mob": {
+        "total": 1424,
+        "skipped": 13
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 1
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 0,
+    "resolution": "auto",
+    "canvas": [
+      844,
+      390
+    ],
+    "counts": {
+      "decor": {
+        "total": 460,
+        "skipped": 159
+      },
+      "mob": {
+        "total": 1522,
+        "skipped": 19
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 0,
+    "resolution": "sharp",
+    "canvas": [
+      1224,
+      566
+    ],
+    "counts": {
+      "decor": {
+        "total": 460,
+        "skipped": 159
+      },
+      "mob": {
+        "total": 1522,
+        "skipped": 19
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 4
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 5
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 1,
+    "resolution": "auto",
+    "canvas": [
+      844,
+      390
+    ],
+    "counts": {
+      "decor": {
+        "total": 430,
+        "skipped": 156
+      },
+      "mob": {
+        "total": 1552,
+        "skipped": 2
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 1,
+    "resolution": "sharp",
+    "canvas": [
+      1224,
+      566
+    ],
+    "counts": {
+      "decor": {
+        "total": 430,
+        "skipped": 156
+      },
+      "mob": {
+        "total": 1552,
+        "skipped": 2
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 3
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 6,
+    "resolution": "auto",
+    "canvas": [
+      844,
+      390
+    ],
+    "counts": {
+      "decor": {
+        "total": 0,
+        "skipped": 0
+      },
+      "mob": {
+        "total": 1392,
+        "skipped": 0
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 6,
+    "resolution": "sharp",
+    "canvas": [
+      1224,
+      566
+    ],
+    "counts": {
+      "decor": {
+        "total": 0,
+        "skipped": 0
+      },
+      "mob": {
+        "total": 1392,
+        "skipped": 0
+      }
+    },
+    "samples": [
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.1999999999725,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.3999999999724,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.5999999999722,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.799999999972,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 750.9999999999718,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.1999999999716,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.3999999999714,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.5999999999713,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.7999999999711,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 751.9999999999709,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.1999999999707,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.3999999999705,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.5999999999704,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.7999999999702,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 752.99999999997,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      },
+      {
+        "enemies": 98,
+        "dead": 0,
+        "shots": 0,
+        "time": 753.1999999999698,
+        "state": "play",
+        "hp": 2000,
+        "kills": 0
+      }
+    ],
+    "pixelExact": 16,
+    "stateExact": 16,
+    "lightsExact": 16
+  }
+]
