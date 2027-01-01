@@ -79,6 +79,14 @@ function changeMusicVolume(value) {
  window.soundtrack?.setVolume(gameSettings.musicVolume);
 }
 
+function appInstallGuide(){
+ const portable=!!document.querySelector?.('meta[name="grimborn-distribution"][content="portable"]');
+ const standalone=window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator?.standalone===true;
+ const instructions=portable?'Это автономная HTML-копия, а не установленное веб-приложение. Для добавления на экран «Домой» открой в Safari <a class="gold" href="https://alex-stetsura.github.io/GRIMBORN/" target="_blank" rel="noopener noreferrer">официальную веб-версию GRIMBORN</a>.':standalone?'Игра уже открыта отдельно от браузера.':'На iPhone: открой страницу в Safari → Поделиться → На экран «Домой» → Открыть как веб-приложение. На других устройствах используй пункт установки браузера, если он доступен.';
+ const note=portable?'Сначала скопируй код прогресса. У веб-версии может быть отдельное локальное сохранение; при необходимости восстанови код.':'Сначала скопируй код прогресса. Отдельное приложение может иметь другое локальное сохранение; при необходимости восстанови код. Для загрузки обновлений нужен интернет.';
+ return `<details class="pause-build-card"><summary>GRIMBORN на экране «Домой»</summary><p>${instructions} ${portable?'Официальная версия — веб-приложение, не нативное приложение iOS.':'Это веб-приложение, не нативное приложение iOS.'}</p><small>${note}</small></details>`;
+}
+
 function openSettings() {
  panel(`
  <h2>НАСТРОЙКИ</h2>
@@ -123,7 +131,7 @@ function openSettings() {
 
  ${state==="menu"?`<div class="section-label">ПРИЛОЖЕНИЕ И ПРОГРЕСС</div>
  <button class="full" onclick="SaveTransfer.open()">⇄ ПЕРЕНЕСТИ / СОХРАНИТЬ ПРОГРЕСС</button>
- <details class="pause-build-card"><summary>GRIMBORN на экране «Домой»</summary><p>${window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator?.standalone===true?'Игра уже открыта отдельно от браузера.':'На iPhone: открой страницу в Safari → Поделиться → На экран «Домой» → Открыть как веб-приложение. На других устройствах используй пункт установки браузера, если он доступен.'}</p><small>Сначала скопируй код прогресса. Отдельное приложение может иметь другое локальное сохранение; при необходимости восстанови код. Для загрузки обновлений нужен интернет.</small></details>`:''}
+ ${appInstallGuide()}`:''}
  <button class="full start" onclick="main()">
  НАЗАД
  </button>

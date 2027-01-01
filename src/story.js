@@ -224,7 +224,9 @@ const ChapterJourney=(()=>{
   {source:"quest",id:"royalNames",site:"Погребальный свиток",goal:"Вспомнить имена трёх царей",lore:"Прочитай подлинные надписи у саркофагов и обелиска, одолей хранителей склепа.",outcomes:{epitaphs:"Три царских имени восстановлены"}},
   {source:"route",site:"Разбитая печать",goal:"Разрушить печать Бездны",lore:"Перейди мост, одолей засаду, расколи печать и доберись до выхода.",outcomes:{seal:"Печать Бездны разрушена"}}
  ].map(d=>Object.freeze({...d,outcomes:Object.freeze(d.outcomes)})));
+ const caveEcho=Object.freeze({id:"crystalEcho",goal:"Собрать три осколка у шахты",site:"Разбитый шахтный фонарь",label:"Эхо под камнем · осколки возвращены",lore:"Три осколка собраны, Каменный палач повержен. Свидетельство о шахте пережило победу над Хранителем."});
  let run=null;
+ function replayRecord(){const r=save.story.caveEchoReplay;return r?.version===1&&r.outcome==="echo"&&Number.isInteger(r.hero)&&r.hero>=0&&r.hero<heroes.length&&Number.isInteger(r.tier)&&r.tier>=0&&r.tier<3?{outcome:r.outcome,hero:r.hero,tier:r.tier}:null;}
  function clean(raw){const entries={};if(raw?.version===1&&raw.entries&&typeof raw.entries==="object"&&!Array.isArray(raw.entries))for(const [i,d] of defs.entries()){
   const q=raw.entries[i];if(q&&Object.hasOwn(d.outcomes,q.outcome)&&Number.isInteger(q.hero)&&q.hero>=0&&q.hero<heroes.length&&Number.isInteger(q.tier)&&q.tier>=0&&q.tier<3)entries[i]={outcome:q.outcome,hero:q.hero,tier:q.tier};
  }return {version:1,entries};}
@@ -242,6 +244,7 @@ const ChapterJourney=(()=>{
   // payout for its generic fallback. Existing event behaviour remains valid.
   if(map===2&&!q.village||map===3&&!q.swamp||map===4&&!q.fortress||map===5&&!q.cathedral||map===6&&!q.necropolis||map===7&&!q.abyss)return;
   run={player:p,map,def,q,outcome:null,settled:false};
+  if(map===1&&ChapterReplayChoice.caveActive()&&CampaignProgress.isCleared(1)&&sideQuest?.def.id===caveEcho.id&&sideQuest.phase==="waiting")run.alt={q:sideQuest,done:false};
  }
  const same=()=>!!run&&run.player===p&&run.map===map&&enabled();
  const kills=(q,field)=>q.targets?.length===3&&q.targets.every(e=>e.dead&&e[field]&&e.killOwnerId==="solo");
@@ -268,6 +271,14 @@ const ChapterJourney=(()=>{
   if(map===7)return q.selected==="risk"&&q.abyss?.broken?"seal":null;
   return null;
  }
+ function alternateProof(){
+  const q=run?.alt?.q;
+  return !!(same()&&map===1&&ChapterReplayChoice.caveActive()&&q&&q===sideQuest&&q.def.id===caveEcho.id&&q.phase==="done"&&q.rewarded&&q.spawned&&kills(q,"questKilled")&&q.points.length===3&&q.points.every(a=>a.done));
+ }
+ function observeAlternate(event){
+  const alt=run?.alt;if(!alt||alt.done||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==1||event.id!==caveEcho.id||event.secret!==false||!alternateProof())return;
+  alt.done=true;GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map:1,outcome:"echo"});
+ }
  function observe(event){
   if(!same()||run.outcome||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==map)return;
   if(run.def.source==="quest"&&(event.id!==run.def.id||event.secret!==false)||run.def.source==="route"&&event.path!==run.q.selected)return;
@@ -276,23 +287,33 @@ const ChapterJourney=(()=>{
  }
  GameEvents.on("run:beforeStart",()=>{run=null;});
  GameEvents.on("run:started",e=>{if(e?.ownerId==="solo")reset();});
- GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);});
+ GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);observeAlternate(e);});
  GameEvents.on("route:complete",e=>{if(run?.def.source==="route")observe(e);});
  function settle(win){
   if(!same()||run.settled)return null;run.settled=true;
   const outcome=run.outcome&&proof()===run.outcome?run.outcome:null;
   const result={field:!!outcome,label:outcome?run.def.outcomes[outcome]:run.def.goal,earned:0,already:!!record(map)};
-  if(!win||!outcome||result.already||p.hp<=0||time<1800||!guardianRun.defeated)return result;
+  if(run.alt)result.alternate={field:run.alt.done&&alternateProof(),already:!!replayRecord(),recorded:false,label:caveEcho.label};
+  if(!win||p.hp<=0||time<1800||!guardianRun.defeated)return result;
   const e=guardianRun.enemy,arm=guardianRun.arm;
   if(!e?.finalGuardian||e.guardianMap!==map||e.guardianId!==GuardianRules.profiles[map].id||!e.dead||e.killOwnerId!=="solo"||map===2&&(!arm?.dead||arm.killOwnerId!=="solo"))return result;
+  // Alternative completion is a lore-only record, never another
+  // commission payout. The original route can still earn its first reward
+  // if the player actually completes it during this very same run.
+  if(result.alternate?.field&&!result.alternate.already){save.story.caveEchoReplay={version:1,outcome:"echo",hero,tier:level};result.alternate.recorded=true;}
+  if(!outcome||result.already)return result;
   const data=clean(save.story.chapterJourney);data.entries[map]={outcome,hero,tier:level};
   result.earned=amount(map);save.story.chapterJourney=data;gold+=result.earned;
   // The caller pays gold and stores it in the same ordinary run settlement.
   return result;
  }
  function quiet(paused=false){return same()&&(state==="play"||paused&&state==="pause")&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!sideQuestActive()&&!RouteChoices.active()&&!encounterActive()&&!portalMode&&p.hp>0;}
- function target(paused=false){if(!quiet(paused)||run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
- function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+run.def.goal+" · "+Math.ceil(dist(p,a)/10)*10+" м";
+ function target(paused=false){
+  if(!quiet(paused))return null;
+  if(run.alt){const q=run.alt.q;if(run.alt.done||q.phase!=="waiting")return null;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:caveEcho.site,track:true};}
+  if(run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
+ function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?caveEcho.goal:run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
+  if(run.alt){if(run.alt.done)return "✧ ЭХО ПОД КАМНЕМ ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ ЭХО НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
   if(run.outcome)return "✧ ПОРУЧЕНИЕ ✓ · ХРАНИТЕЛЬ В 30:00";
   if(["done","failed","declined"].includes(run.q.phase))return "✧ ПОРУЧЕНИЕ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";
   return "";
@@ -301,9 +322,13 @@ const ChapterJourney=(()=>{
   const dx=x-W/2,dy=y-H/2,k=Math.min(Math.max(1,W/2-30)/Math.max(1,Math.abs(dx)),Math.max(1,H/2-100)/Math.max(1,Math.abs(dy)));
   const px=W/2+dx*k,py=Math.max(95,Math.min(H-105,H/2+dy*k));c.save();c.translate(px,py);c.rotate(Math.atan2(dy,dx));c.fillStyle="#e8c996";c.strokeStyle="#3b2e23";c.lineWidth=1.5;c.beginPath();c.moveTo(9,0);c.lineTo(-6,-5);c.lineTo(-3,0);c.lineTo(-6,5);c.closePath();c.fill();c.stroke();c.restore();
  }
- function summary(q,win){if(!q)return "";if(q.earned)return `<p class="gold">✧ ПОРУЧЕНИЕ ГЛАВЫ · ${q.label} · +${q.earned} золота (в итоговой сумме)</p>`;
-  if(q.field)return `<p>✧ ${q.label} · ${q.already?"летопись уже записана":win?"без нового поручения":"награда только после победы над Хранителем"}</p>`;
-  return win&&!q.already?'<p>Поручение главы не выполнено. Можно вернуться за ним в следующем забеге.</p>':"";
+ function summary(q,win){
+  if(!q)return "";
+  const primary=q.earned?`<p class="gold">✧ ПОРУЧЕНИЕ ГЛАВЫ · ${q.label} · +${q.earned} золота (в итоговой сумме)</p>`:q.field?`<p>✧ ${q.label} · ${q.already?"летопись уже записана":win?"без нового поручения":"награда только после победы над Хранителем"}</p>`:win&&!q.already&&!q.alternate?'<p>Поручение главы не выполнено. Можно вернуться за ним в следующем забеге.</p>':"";
+  const alt=q.alternate;
+  if(!alt)return primary;
+  const note=alt.recorded?"запись в летописи · без дополнительной награды":alt.field&&alt.already?"летопись уже записана":alt.field?"запись только после победы над Хранителем":"поручение не выполнено";
+  return primary+`<p>✧ ЭХО ПОД КАМНЕМ · ${note}</p>`;
  }
- return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw});
+ return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho});
 })();
