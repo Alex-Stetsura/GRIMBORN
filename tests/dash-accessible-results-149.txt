@@ -1,0 +1,2 @@
+PASS actual synthetic/touch/Enter/Space Malkar dash+return, duplicate suppression, ready/cooldown/return accessible labels, pause, normal Huntress, progress/settings unchanged; modeled pointer-action parity 390x844 true
+PASS actual synthetic/touch/Enter/Space Malkar dash+return, duplicate suppression, ready/cooldown/return accessible labels, pause, normal Huntress, progress/settings unchanged; modeled pointer-action parity 844x390 true

@@ -46,9 +46,32 @@ addEventListener("pointerup",end);
 addEventListener("pointercancel",end);
 addEventListener("blur",()=>{release();});
 
-$("dash").addEventListener("pointerdown",e=>{
+const dashInputButton=$("dash");
+let dashClickGuardUntil=-Infinity,dashPointerOwner=null;
+const dashClickClock=()=>window.performance?.now?.()??Date.now();
+function guardDashClick(){dashClickGuardUntil=dashClickClock()+350;}
+dashInputButton.addEventListener("pointerdown",e=>{
 e.preventDefault();
+dashPointerOwner=e.pointerId??null;guardDashClick();
 dash();
+});
+function endDashPointer(e){
+ if(dashPointerOwner===null||dashPointerOwner!==e.pointerId)return;
+ dashPointerOwner=null;guardDashClick();
+}
+dashInputButton.addEventListener("pointerup",endDashPointer);
+dashInputButton.addEventListener("pointercancel",endDashPointer);
+dashInputButton.addEventListener("lostpointercapture",endDashPointer);
+// Native touch/mouse/pen already fired on pointerdown. A keyboard or
+// assistive activation can supply a detail=0 click without a pointer event.
+// Suppress pointer-origin metadata and a brief follow-up lacking metadata,
+// so one touch cannot instantly send Malkar back to his newly made echo.
+dashInputButton.onclick=e=>{
+ if(e.detail!==0||e.pointerType||e.sourceCapabilities?.firesTouchEvents||dashClickClock()<dashClickGuardUntil)return;
+ dash();
+};
+dashInputButton.addEventListener("keydown",e=>{
+ if(e.code==="Enter"&&!e.repeat)dashClickGuardUntil=-Infinity;
 });
 
 $("ultimate").addEventListener("pointerdown",e=>{e.preventDefault();ultimate();});
@@ -66,6 +89,7 @@ if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInter
 if(state==="play"&&e.code==="KeyQ"&&!e.repeat){e.preventDefault();ultimate();}
 if(state==="play"&&e.code==="Space"&&!(hero===7&&e.repeat)){
 e.preventDefault();
+if(focused===dashInputButton)guardDashClick();
 dash();
 }
 
@@ -77,6 +101,7 @@ else pause();
 
 addEventListener("keyup",e=>{
 keys[e.code]=false;
+if(e.code==="Space"&&e.target===dashInputButton)guardDashClick();
 });
 
 // Browser navigation/BFCache may deliver pagehide in addition to, or without

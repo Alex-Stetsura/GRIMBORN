@@ -1,0 +1,17 @@
+# TEST.148 Village Warrior — two additional independent Barbarian seeds
+
+Exact isolated `.148` runtime `gb-release-balance148`, SHA256 manifest `dbc8dbd0e96a6097ebee1eab88066a3c76ba86e99ce351cc30c04e96f679473c`, unchanged after both runs. Two sequential full native VM routes, 390×844, dt.04, no physical iPhone or human performance claim. Prior successful `.145` adaptive seed12764594 motivated this replication; `.148` routes use independently seeded offsets5 and6 (12869323/12974052). These are not paired against fixed modes at the new seeds, and version changed between old and new. No source, stats, default settings or publication changes.
+
+## Same legal progression and policy
+Reconstruct only earlier actual verified Forest Warrior and Cave Wanderer wins (original evidence seed12764594, explicitly distinct from current route seed). Same actual 660 class purchases +420 Cave mastery +480 Village mastery =1560, reserve85 from earlier actual net earned gold522+463. Equip earned FallenSeal via native menu. Same default archetype, Blades weapon goal, existing steering/upgrade/cover policy. Test-only adaptive targeting: check current visible ordinary bodies within65 & HP every 2s; nearest if ≥3 or HP<45%; boss if ≤1, HP≥60%, visible legally reachable boss, otherwise retain current. All mode changes via existing pause Arsenal controls, verified state and actual label, no auto setting shipped. Every actual card was drawn, not forced; same initial state and proven prior artifact hashes. Both routes genuinely opened Swamp only after win.
+
+| Runtime | Route seed | Result | Bosses | Minimum alive HP | Low HP | End HP | Net payout | Existing UI switches |
+|---|---:|---|---|---:|---:|---|---:|---:|
+| .145 (reference) | 12764594 | win 31:22.16 | 11/11 | 42.3% | 0s | 221.02/221.02 | 743 | 43 |
+| .148 | 12869323 | win 34:24.56 | 11/11 | 69.0% | 0s | 170.06/221.02 | 743 | 8 |
+| .148 | 12974052 | win 31:28.88 | 11/11 | 74.5% | 0s | 190.62/241.02 | 711 | 41 |
+
+Both additional seeds confirmed attainable Warrior completion using existing legal progression and target controls, with Guardian and detached arm each actually defeated. The first new seed finished ninth recurring boss after Guardian arrival (1857s); second finished ninth before Guardian (1709s). Their other weapon evolutions differed (Plague Cauldron/Hurricane/Reaper Moon vs Funeral Flock/Titan Hammer), reinforcing actual draw diversity rather than forced optimal build. Prior .145 Huntress adaptive run failed; no class-wide/whole-game conclusion. The three wins across versions are affirmative attainability evidence, not proof this policy is superior against unseen fixed-mode controls nor a universal difficulty estimate. Number of menu actions varies 8–43, so do not prescribe exact automated cadence or add automatic player settings. No stat/default tweak or blanket nerf recommended. Existing manual contextual advice remains appropriate.
+
+## Reproduction
+`gb-release-balance/tests/village-adaptive148.sh gb-release-balance148 gb-release-balance/results-148` serial runner. Full raw `results-148/village-adaptive-barb-offset{5,6}.json`, summary `results-148/village-adaptive148.csv`, runtime manifest. Verified purchase log, prior proof hashes, route seeds, initial state, settings, actual selected cards, condition logs and real Swamp unlock; source hash check unchanged. Reference `.145` evidence at `results-145/village-adaptive-h0.json`.

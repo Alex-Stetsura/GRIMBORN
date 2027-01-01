@@ -646,7 +646,7 @@ function weaponVisible(x,y,margin=32){return x>=-margin&&x<=W+margin&&y>=-margin
 function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
- let dragonBreath=-10,dragonAngle=0,primaryReleaseByShot=new WeakMap(),necromancerBodyCast=false,pendingNecromancerCast=false,witchBodyCast=false,pendingWitchCast=false,heraldShout=null;
+ let dragonBreath=-10,dragonAngle=0,primaryReleaseByShot=new WeakMap(),necromancerBodyCast=false,pendingNecromancerCast=false,witchBodyCast=false,pendingWitchCast=false,heraldShout=null,arachnidClaw=null;
  // Visual-only metadata: the real player projectile still starts at the
  // exact original simulation origin, travels and hits exactly as before.
  // Tie the first visible frame to the authored bow or casting hand and blend
@@ -688,7 +688,7 @@ const WeaponVisuals=(()=>{
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
  }
- GameEvents.on("run:beforeStart",()=>{events.length=0;heraldShout=null;dragonBreath=-10;dragonAngle=0;primaryReleaseByShot=new WeakMap();necromancerBodyCast=pendingNecromancerCast=witchBodyCast=pendingWitchCast=false;});
+ GameEvents.on("run:beforeStart",()=>{events.length=0;heraldShout=arachnidClaw=null;dragonBreath=-10;dragonAngle=0;primaryReleaseByShot=new WeakMap();necromancerBodyCast=pendingNecromancerCast=witchBodyCast=pendingWitchCast=false;});
  // The native shoot event immediately follows an accepted primary cast. A
  // different cast/secondary animation must keep its own presentation.
  GameEvents.on("player:shoot",()=>{necromancerBodyCast=pendingNecromancerCast;pendingNecromancerCast=false;witchBodyCast=pendingWitchCast;pendingWitchCast=false;});
@@ -739,7 +739,15 @@ const WeaponVisuals=(()=>{
   const q=heraldShout,age=q?anim-q.born:Infinity;
   return age>=0&&age<.35?{...q,progress:age/.35}:null;
  }
+ function arachnidClawPose(){
+  const q=arachnidClaw,age=q?anim-q.born:Infinity;
+  return age>=0&&age<.21?{...q,progress:age/.21}:null;
+ }
  GameEvents.on("weapon:cast",v=>{
+  if(v?.hero===8&&v.kind==="leinadClaw"&&v.baseKind==="leinadClaw"&&Number.isFinite(v.angle)){
+   const dx=Math.cos(v.angle),dy=Math.sin(v.angle),dir=Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
+   arachnidClaw={born:anim,angle:v.angle,dir};
+  }
   if(v?.hero===9&&v.kind==="chapaEcho"&&v.baseKind==="chapaEcho"&&Number.isFinite(v.angle)){
    const dx=Math.cos(v.angle),dy=Math.sin(v.angle),dir=Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
    heraldShout={born:anim,angle:v.angle,dir};
@@ -979,7 +987,7 @@ const WeaponVisuals=(()=>{
    c.save();window.WeaponArtV2.cue(c,e,x,y,age/e.life);c.restore();
   }
  }
- return Object.freeze({draw,drawHammer,drawLantern,drawVortex,primaryShotOffset,bowShotOffset:primaryShotOffset,necromancerPrimaryPose:()=>necromancerBodyCast,witchPrimaryPose:()=>witchBodyCast,heraldPrimaryPose,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+ return Object.freeze({draw,drawHammer,drawLantern,drawVortex,primaryShotOffset,bowShotOffset:primaryShotOffset,necromancerPrimaryPose:()=>necromancerBodyCast,witchPrimaryPose:()=>witchBodyCast,heraldPrimaryPose,arachnidClawPose,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
 // Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
