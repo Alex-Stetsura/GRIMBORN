@@ -41,13 +41,51 @@ const VillageCart=(()=>{
  const safeWater=q=>q.cart.water===2?2:1;
  return Object.freeze({layout,prompt,interact,markers,status,draw,drawCarry,RANGE});
 })();
+// Post-clear Forest cache: genuine tree roots on either side of the existing
+// bridge. The original first-run cache/appearance and other maps stay exact.
+// A local hand-carved clue is readable only on the real plank, not on the atlas.
+const ForestCacheClue=(()=>{
+ const REACH=31,VISIBLE=110;
+ function layout(){
+  const n=save.campaign?.victories?.[0];
+  if(map!==0||!CampaignProgress.isCleared(0)||!Number.isSafeInteger(n)||n<1||p.challenge||chosenChallenge||Expedition.active()||GuardianEcho.active()||window.CampaignCoop?.active)return null;
+  const objs=LocationGeometry.cell(0,-5,3).objects,bridge=objs.find(o=>o.kind==="bridge"),trees=objs.filter(o=>o.kind==="tree");
+  if(!bridge||trees.length!==4)return null;
+  const clue={x:bridge.x+bridge.w/2,y:bridge.y+bridge.h/2},westTree=trees.filter(t=>t.x<bridge.x).sort((a,b)=>a.y-b.y)[0],southTree=trees.filter(t=>t.x>bridge.x).sort((a,b)=>b.y-a.y)[0];
+  if(!westTree||!southTree)return null;
+  const west={x:westTree.x-42,y:westTree.y+westTree.h/2},south={x:southTree.x+southTree.w/2,y:southTree.y+southTree.h+43};
+  const bankWest=bridge.x-33,bankEast=bridge.x+bridge.w+23;
+  const wp=[clue,{x:bankWest,y:clue.y},{x:west.x,y:clue.y},west],sp=[clue,{x:bankEast,y:clue.y},{x:bankEast,y:south.y},south];
+  const legal=pts=>pts.every((a,i)=>!LocationGeometry.blocked(0,a.x,a.y,12)&&(!i||!LocationGeometry.firstBlock(0,pts[i-1].x,pts[i-1].y,a.x-pts[i-1].x,a.y-pts[i-1].y,12)));
+  if(!legal(wp)||!legal(sp)||[west,south].some(t=>LocationGeometry.blocked(0,t.x,t.y,42)||dist(t,clue)<115+REACH+24)||dist(west,south)<230)return null;
+  const left=n%2===1,spot=left?west:south;
+  return {x:spot.x,y:spot.y,clue:{x:clue.x,y:clue.y,left,read:false,path:left?wp:sp,root:left?westTree.id:southTree.id}};
+ }
+ function current(){const q=sideSecret;return map===0&&q?.clue&&q.phase==="waiting"&&!q.discovered&&!q.rewarded&&!window.CampaignCoop?.active&&!Expedition.active()&&!GuardianEcho.active()?q:null;}
+ function near(){const q=current();return !!(q&&state==="play"&&p.hp>0&&!sideQuestBusy()&&!sideQuestActive()&&!RouteChoices.active()&&dist(p,q.clue)<=REACH&&!LocationGeometry.firstBlock(0,p.x,p.y,q.clue.x-p.x,q.clue.y-p.y,0));}
+ function prompt(){return near()?"ЗАРУБКА ДОЗОРНОГО · E":"";}
+ function inspect(){
+  if(!near())return false;const q=current();q.clue.read=true;
+  toast(q.clue.left?"ЗАРУБКА · ЗАПАДНЫЙ БЕРЕГ, К СЕВЕРНОМУ ДЕРЕВУ":"ЗАРУБКА · ВОСТОЧНЫЙ БЕРЕГ, К ЮЖНОМУ ДЕРЕВУ");return true;
+ }
+ function draw(){
+  const q=current();if(!q||dist(p,q.clue)>VISIBLE||LocationGeometry.firstBlock(0,p.x,p.y,q.clue.x-p.x,q.clue.y-p.y,0))return;
+  // Three cuts carved into a real plank. No glow, floating arrow, marker or
+  // new object; readable relief at the native Forest ground-art scale.
+  const x=X(q.clue.x),y=Y(q.clue.y),d=q.clue.left?-1:1;
+  c.save();c.translate(x,y);c.scale(d,1);c.lineCap="round";
+  const cuts=dy=>{c.beginPath();for(const [ax,ay,bx,by] of [[-5,-3,-4,3],[-1,-3,0,3],[3,-3,4,3],[-6,1,6,-1]]){c.moveTo(ax,ay+dy);c.lineTo(bx,by+dy);}};
+  cuts(.45);c.strokeStyle="#2a231b";c.lineWidth=2.1;c.stroke();cuts(-.35);c.strokeStyle="#a78b60";c.lineWidth=.85;c.globalAlpha=.86;c.stroke();c.restore();
+ }
+ return Object.freeze({layout,near,prompt,inspect,draw});
+})();
 function sideQuestParticipants(){return [{id:"solo",x:p.x,y:p.y,maxHp:p.max,alive:p.hp>0}];}
 function sideQuestActive(){return sideQuest?.phase==="active";}
 function sideQuestReset(){
  const def=SideQuestRules.defs[map];sideQuest=sideSecret=null;
  $("sideQuestInteract").classList.add("hidden");
  if(!def||p.challenge||chosenChallenge)return;
- const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,necropolis=map===6&&!window.CampaignCoop?.active&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.layout(ps.quest):null,cart=map===2&&!window.CampaignCoop?.active?VillageCart.layout(ps.quest):null,q=cart?{x:cart.x,y:cart.y}:fortress?{x:fortress.x,y:fortress.y}:necropolis?{x:necropolis.x,y:necropolis.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),s=LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
+ const ps=SideQuestRules.positions(map),fortress=map===4&&typeof FortressSiege!=="undefined"?FortressSiege.layout(ps.quest):null,necropolis=map===6&&!window.CampaignCoop?.active&&typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.layout(ps.quest):null,cart=map===2&&!window.CampaignCoop?.active?VillageCart.layout(ps.quest):null,q=cart?{x:cart.x,y:cart.y}:fortress?{x:fortress.x,y:fortress.y}:necropolis?{x:necropolis.x,y:necropolis.y}:LocationGeometry.clearing(map,ps.quest.x,ps.quest.y,125),forestCache=map===0?ForestCacheClue.layout():null,s=forestCache||LocationGeometry.clearing(map,ps.secret.x,ps.secret.y,42);
  sideQuest={id:++sideQuestSerial,...q,def,phase:"waiting",discovered:false,points:[],targets:[],rewarded:false};if(fortress)sideQuest.fortress=fortress;if(necropolis)sideQuest.necropolis=necropolis;if(cart)sideQuest.cart=cart;
  sideSecret={id:++sideQuestSerial,...s,def,phase:"waiting",discovered:false,rewarded:false};
 }
@@ -71,6 +109,7 @@ function sideQuestInteraction(){
  if(map===6&&NecropolisPassage.prompt())return NecropolisPassage.interact();
  if(map===3&&typeof SwampCrossing!=="undefined"&&SwampCrossing.prompt())return SwampCrossing.interact();
  if(map===5&&typeof CathedralChimes!=="undefined"&&CathedralChimes.prompt())return CathedralChimes.interact();
+ if(map===0&&ForestCacheClue.prompt())return ForestCacheClue.inspect();
  const q=sideQuestNearby(),btn=$("sideQuestInteract");
  if(!q)return false;
  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
@@ -120,7 +159,7 @@ function sideQuestFinish(success){
 }
 function sideQuestUpdate(dt){
  if(typeof GuardianEcho!=="undefined"&&GuardianEcho.active()){const btn=$("sideQuestInteract"),prompt=GuardianEcho.prompt();btn.classList.toggle("hidden",!prompt);if(prompt)btn.textContent=prompt;return;}
- const btn=$("sideQuestInteract"),routePrompt=GuardianTransformations.prompt()||(map===4?FortressRouteAid.prompt():"")|| (map===2&&VillageCart.prompt()?VillageCart.prompt():map===0&&typeof ForestWatch!=="undefined"?ForestWatch.prompt():map===7&&typeof AbyssSeal!=="undefined"?(AbyssQuestFold.prompt()||AbyssSeal.prompt()):map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?(NecropolisEpitaphs.prompt()||NecropolisPassage.prompt()):""),near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
+ const btn=$("sideQuestInteract"),routePrompt=GuardianTransformations.prompt()||(map===4?FortressRouteAid.prompt():"")|| (map===2&&VillageCart.prompt()?VillageCart.prompt():map===0&&typeof ForestWatch!=="undefined"?ForestWatch.prompt():map===7&&typeof AbyssSeal!=="undefined"?(AbyssQuestFold.prompt()||AbyssSeal.prompt()):map===3&&typeof SwampCrossing!=="undefined"?SwampCrossing.prompt():map===5&&typeof CathedralChimes!=="undefined"?CathedralChimes.prompt():map===6&&typeof NecropolisEpitaphs!=="undefined"?(NecropolisEpitaphs.prompt()||NecropolisPassage.prompt()):"")||(map===0?ForestCacheClue.prompt():""),near=routePrompt?null:sideQuestNearby();btn.classList.toggle("hidden",!near&&!routePrompt);
  if(routePrompt)btn.textContent=routePrompt;else if(near)btn.textContent=near===sideSecret?"◇ ОТКРЫТЬ ТАЙНИК · E":"⚑ ОСМОТРЕТЬ · E";
  for(const q of [sideQuest,sideSecret])if(q?.phase==="waiting"&&!q.discovered&&dist(p,q)<(q===sideSecret?115:360)){
   q.discovered=true;toast((q===sideSecret?"◇ ТАЙНИК ПОБЛИЗОСТИ":"⚑ ПОБОЧНОЕ ЗАДАНИЕ")+" · "+(q===sideSecret?q.def.secret:q.def.name));
