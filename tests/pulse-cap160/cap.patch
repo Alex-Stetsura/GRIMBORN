@@ -1,0 +1,12 @@
+--- a/src/hero-ultimates.js
++++ b/src/hero-ultimates.js
+@@ -140,6 +140,9 @@
+ }
+ function updateFriendUltimate(u,def){
+  if(time>=u.ends||time<u.next)return;
++ // These two documented pulse counts are exact; floating-point clock
++ // accumulation at the deadline must not admit an additional pulse.
++ if((u.hero===7&&u.serial>=4)||(u.hero===8&&u.serial>=5))return;
+  if(u.hero===7)return Malkar.host(u,def);
+  const kind=u.hero===8?"leinadClaw":"chapaEcho";
+  const targets=ultimateTargets(p,def.radius),angle=aimAngle(targets.find(visibleSoloAim));

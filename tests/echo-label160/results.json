@@ -1,0 +1,58 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "name": "earned-no-scroll",
+    "normalBeforeExact": true,
+    "equalLabelOnly": true,
+    "equalOwnedExact": false,
+    "normalAfterExact": true,
+    "ownershipUnchanged": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "name": "earned-owned-scroll",
+    "normalBeforeExact": true,
+    "equalLabelOnly": false,
+    "equalOwnedExact": true,
+    "normalAfterExact": true,
+    "ownershipUnchanged": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "name": "earned-no-scroll",
+    "normalBeforeExact": true,
+    "equalLabelOnly": true,
+    "equalOwnedExact": false,
+    "normalAfterExact": true,
+    "ownershipUnchanged": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "name": "earned-owned-scroll",
+    "normalBeforeExact": true,
+    "equalLabelOnly": false,
+    "equalOwnedExact": true,
+    "normalAfterExact": true,
+    "ownershipUnchanged": true,
+    "stateExact": true
+  }
+]

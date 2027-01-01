@@ -1,0 +1,17 @@
+GRIMBORN-only read-only hero profile/ultimate audit — exact .159 source via archived .158 engine with approved 10-card .159 UI source, no game source edits.
+Reviewed all ten actual hero profiles, combat tabs, roster/trait/ultimate descriptions against native source (hero-ultimates.js, player.js, weapons.js, class-traits.js, hero-profiles.js, state.js, ui.js), existing native tests hero-ultimates/friend-heroes/hero-portfolios and actual acquired profile records. The already identified Berserker seven vs eight pulse wording was corrected by root .160; no new work on it.
+
+No other hard mismatch found in Barbarian 4s spin/other weapons, Necromancer three allies/8s, Huntress four volleys, Morbius three rings, Cursed Knight four shockwaves and 40% extra damage reduction, Witch four delayed circles, Herald four shouts. Profiles match distinct real basic attacks, existing wall/visible target restrictions, Malkar recall/echo ratios and Arachnid evolving descriptions (no hidden timings exposed). Normal scroll unlock independent from Morbius character; 100 authoritative accepted enemy deaths, no ultimate self-credit, existing native tests validate ownership/pause/reset.
+
+Concrete hard count defect: updateFriendUltimate no serial cap for Malkar/Arachnid; repeated floating next += interval can put last extra accepted pulse infinitesimally before actual end. Both native modeled orientations full engine update:
+- Arachnid t13.56300000000003, dt1/30: 6 pulses and 6 accepted HP hits rather than described 5; same start at 60Hz and .04 =>5.
+- Malkar t510.32500000000164, dt1/30: 5 pulses and 5 accepted HP hits rather than described 4; same start at 60Hz and .04 =>4.
+- Confirmed naturally accumulated engine time from zero: 406 normal 30Hz updates then cast Arachnid t13.533333333333296 ->6 accepted actual pulses/hits; 909 updates then Malkar t30.300000000000665 ->5 accepted actual pulses/hits. Actual purchased-scroll earned profile; explicit charge and stationary target fixtures, no fabricated acquisition. Native actual update and analytics events, not formula alone. No actual iPhone/Safari claim.
+Recommended explicit cap 4/5 only to match documented intended mechanic independent of cadence; no interval/duration/damage/range/effect changes. parent approved separate isolated .160-base next-release candidate.
+
+Separate actual Equal Echo misleading header: earned eight-map no-scroll profile from existing equal-echo-warrior record enters true borrowed mode by actual trial UI. save.morbius false, heroUltimateUnlocked true. Pause arsenal title displays «СВИТОК МОРБИУСА · УЛЬТА», though no scroll purchased. Returning to normal run removes ultimate correctly. Both views verified. Parent authorized isolated title-only conditional patch, leave normal purchased and equal owned original.
+
+Raw and harness:
+pulse-proof.cjs SHAa5fb7670efa320fb06005d385effcacacc3e859308e403f264b24fb8ae773ddd; pulse-results.json SHA3f68bb1b87bc35266234cb347371c2baa9b93fb128e59003483963a57fbfdb1a.
+pulse-natural.cjs SHA82ee5d4d2485c045b90be2418c442dae10fc97652e43bb99ea16d8fb1db0246a; pulse-natural-results.json SHA5982878ab083893ca78f863b666ba0147dbf80fb4c5f4b9548af2794fbc68378.
+echo-label.cjs SHA5458318375871a48d2be37e6e4b0fa0e93004451da69fc25ce35a5cfb5985631; echo-label-results.json SHAe45f594c9a88ace479adcf9510fddcbae89a59248532cca0aee5549a241fae90.
