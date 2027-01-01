@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "inlineSha256": "71fe59e273212991ffce450e32136577f751092217f7b5421ef5d986d7854706",
-  "decodedBytes": 245132844,
-  "payloadSha256": "b414f417f99871a318d85ad9d783821c22d4797e3a8f861919974d70d5a8febd",
-  "payloadLength": 215843456,
+  "inlineSha256": "8859a8ee6ba60ae1d26c3d0917a689f392db91fecc12b47caf5d4c582451daa1",
+  "decodedBytes": 245135396,
+  "payloadSha256": "22164f09495fbcdfb5146a6ecb5b23a1a9f6c5d804081669dc835670aee5aa49",
+  "payloadLength": 215844712,
   "segments": [
     {
       "key": "@head",
       "decodedBytes": 59131,
-      "sha256": "003843616e0f9dccfcc2ff5f837cf54244d775dca5eaf3ec1911834c464f47ef",
-      "payloadLength": 22880,
-      "payloadSha256": "b17c19cba34cfebbe951ceb54c0c0514cf03c99e215ac33c470d7f9333c59969",
+      "sha256": "e433196580c808f7154bdd2ae965d6ad255b022b8b5dcf90bc4c4196998ac56b",
+      "payloadLength": 22884,
+      "payloadSha256": "10caf0593e98d02faa6e81c3fd553af2b8c5b3cfd3a24f91a498c2c6a196560a",
       "chunks": [
         "@head@0"
       ]
@@ -478,10 +478,10 @@
     },
     {
       "key": "m:src/expedition.js",
-      "decodedBytes": 81870,
-      "sha256": "f383caaf9adefe31f5f72cbb1f4b8d3adbf35e56d39b193c6288aec1d15c6723",
-      "payloadLength": 27584,
-      "payloadSha256": "dace1ae78c6fb9f326ec54e3bb71e467e836d758b3e8c3f375c67fbd9748c744",
+      "decodedBytes": 84422,
+      "sha256": "bad18f6c87d85cf34a0136c28aa5eea2f196b0e9b40c71a6daa471a2cbfc8846",
+      "payloadLength": 28836,
+      "payloadSha256": "5269e652917c00cbfe4d3a21e94680db0fd281523041bbc7515d5b24ca6f91da",
       "chunks": [
         "m:src/expedition.js@0"
       ]
@@ -2795,8 +2795,8 @@
     },
     {
       "name": "payload-b1a-00.js",
-      "bytes": 3683860,
-      "sha256": "12c3c5bd6e8370dce0f3993442aa6d87a62145f23bbe46a58a62945ca7fd155f"
+      "bytes": 3683864,
+      "sha256": "aa067d226c40d1273e42e0590b93cbf900d1e33666a9c51d218a13bf439fbf29"
     },
     {
       "name": "payload-b1b-00.js",
@@ -2925,8 +2925,8 @@
     },
     {
       "name": "payload-b2d-00.js",
-      "bytes": 766634,
-      "sha256": "04e22316d2c89b8754f7c7ed112e25f7029226d17a9411685c2986ae98f6e9b0"
+      "bytes": 767886,
+      "sha256": "e887ce7c4f4ca5ace0fe61e5049becef76eea929a59c3dd2afc65c6c93039e4e"
     },
     {
       "name": "payload-b2e-00.js",

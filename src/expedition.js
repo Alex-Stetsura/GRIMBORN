@@ -44,6 +44,33 @@ const Expedition=(()=>{
 
  const reward=(risk=false,path=r?.path)=>Math.floor(Economy.amount(base[level]+(path==="hunt"?huntBonus[level]:0)+(risk?extra[level]:0),0,save.midas,false));
  const pos=(x,y,n=40)=>LocationGeometry.clearing(0,x,y,n);
+ // The western upstream beacons reuse three real native boardwalks. Choose
+ // this route only after a returned success, alternating with the original
+ // patrol. Failed/aborted runs and old saves do not need a new ledger field.
+ function swampRepeatRoute(camp){
+  const clears=save.expeditionSwamp?.clears;
+  if(!Number.isSafeInteger(clears)||clears<=0||clears%2!==1)return null;
+  const crosses=[1,0,-1].map(cy=>LocationGeometry.cell(3,-1,cy).objects.find(o=>o.kind==="bogCrossing"));
+  if(crosses.some(o=>!o))return null;
+  const [south,middle,north]=crosses,x=south.x+south.w/2,y=south.y+south.h/2;
+  if(crosses.some(o=>o.x+o.w/2!==x))return null;
+  const bank=LocationGeometry.cell(3,-1,-1).objects.find(o=>o.kind==="bogPool"&&o.x+o.w===north.x&&o.y===north.y);
+  if(!bank)return null;
+  const lamps=[[x,y+430,"Сторожевой огонь"],[x,y-330,"Маяк у переправы"],[x,y-1100,"Огонь на насыпи"],[bank.x-130,north.y-240,"Затерянный маяк"]].map(([x,y,label])=>({...LocationGeometry.clearing(3,x,y,45),label,lit:false,litAt:-1}));
+  const riskPath=[{x:x+80,y:lamps[2].y-130},{x,y:north.y-33}];
+  const clear=points=>points.every((b,i)=>!LocationGeometry.blocked(3,b.x,b.y,12)&&(!i||!LocationGeometry.firstBlock(3,points[i-1].x,points[i-1].y,b.x-points[i-1].x,b.y-points[i-1].y,12)));
+  const carry=[lamps[0],lamps[1],lamps[2],...riskPath,lamps[3]];
+  const cy=o=>o.y+o.h/2;
+  const dry=carry.every((b,i)=>!i||!LocationGeometry.firstBlock(3,carry[i-1].x,carry[i-1].y,b.x-carry[i-1].x,b.y-carry[i-1].y,28,o=>o.kind==="bogPool"));
+  if(!(cy(south)<lamps[0].y&&cy(south)>lamps[1].y&&cy(middle)<lamps[1].y&&cy(middle)>lamps[2].y&&cy(north)<riskPath[0].y&&cy(north)>riskPath[1].y)||!dry)return null;
+  // The hidden branch remains a real detour around the left pool, not a
+  // straight shortcut with a timer budgeted for a longer path. Preserve
+  // all three original ceil(length/70) allowances and the cold wick.
+  const blocked=LocationGeometry.firstBlock(3,lamps[2].x,lamps[2].y,lamps[3].x-lamps[2].x,lamps[3].y-lamps[2].y,12);
+  const lengths=[dist(lamps[0],lamps[1]),dist(lamps[1],lamps[2]),dist(lamps[2],riskPath[0])+dist(riskPath[0],riskPath[1])+dist(riskPath[1],lamps[3])];
+  if(lamps.some(o=>LocationGeometry.blocked(3,o.x,o.y,45))||!clear([camp,lamps[2],lamps[1],lamps[0]])||!clear(carry)||blocked?.o?.id!==bank.id||lengths.some((v,i)=>Math.ceil(v/70)!==[11,11,15][i]))return null;
+  return {lamps,riskPath};
+ }
  function prepare(enabled){
   r=null;
   if(enabled&&map===0){r={id:++serial,phase:"seek",camp:pos(-43,13,35),fire:pos(3420,-1280,120),hunt:pos(4680,840,125),final:pos(-2280,1680,125),hold:0,wave:false,path:null,targets:[],boss:null,risk:false,settled:false};}
@@ -65,8 +92,9 @@ const Expedition=(()=>{
    // Use actual bog crossing geometry, not an imaginary alternate world.
    const cross=SwampCrossing.layout()?.swamp?.crossing, x=cross?cross.x+cross.w/2:400,y=cross?cross.y+cross.h/2:-553;
    const camp=LocationGeometry.clearing(3,-43,13,35);
-   const lamps=[[x,y-430,"Сторожевой огонь"],[x,y+330,"Маяк у переправы"],[x,y+1100,"Огонь на насыпи"],[x+800,y+1500,"Затерянный маяк"]].map(([x,y,label])=>({...LocationGeometry.clearing(3,x,y,45),label,lit:false,litAt:-1}));
-   const riskPath=[{x:lamps[2].x,y:lamps[2].y+153},{x:x+400,y:lamps[2].y+153}];
+   const alternate=swampRepeatRoute(camp);
+   const lamps=alternate?.lamps||[[x,y-430,"Сторожевой огонь"],[x,y+330,"Маяк у переправы"],[x,y+1100,"Огонь на насыпи"],[x+800,y+1500,"Затерянный маяк"]].map(([x,y,label])=>({...LocationGeometry.clearing(3,x,y,45),label,lit:false,litAt:-1}));
+   const riskPath=alternate?.riskPath||[{x:lamps[2].x,y:lamps[2].y+153},{x:x+400,y:lamps[2].y+153}];
    r={id:++serial,map:3,phase:"source",camp,lamps,riskPath,pathIndex:0,index:0,last:0,flame:0,flameMax:0,finalHold:0,litCount:0,relights:0,hitLoss:0,wetTime:0,wet:false,damageAt:-1e9,waves:[false,false,false,false],risk:false,settled:false,targets:[],boss:null,hold:0,wave:false,path:null};
   }
   if(enabled&&map===4&&supported(map)){
