@@ -1,0 +1,122 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": "release",
+    "legacyExact": true,
+    "skipAbortUnwritten": true,
+    "failedStoreRollback": true,
+    "acceptedRetryDurable": true,
+    "persistentRevisit": true,
+    "importReload": true,
+    "wrongBranchIgnored": true,
+    "invalidChoiceAbort": true,
+    "staleWinnerKept": true,
+    "ordinary8Parity": true,
+    "expedition8Parity": true,
+    "equalEchoParity": true,
+    "existingConsequencesUnchanged": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": "keep",
+    "legacyExact": true,
+    "skipAbortUnwritten": true,
+    "failedStoreRollback": true,
+    "acceptedRetryDurable": true,
+    "persistentRevisit": true,
+    "importReload": true,
+    "wrongBranchIgnored": true,
+    "invalidChoiceAbort": true,
+    "staleWinnerKept": true,
+    "ordinary8Parity": true,
+    "expedition8Parity": true,
+    "equalEchoParity": true,
+    "existingConsequencesUnchanged": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": "take",
+    "legacyExact": true,
+    "skipAbortUnwritten": true,
+    "failedStoreRollback": true,
+    "acceptedRetryDurable": true,
+    "persistentRevisit": true,
+    "importReload": true,
+    "wrongBranchIgnored": true,
+    "invalidChoiceAbort": true,
+    "staleWinnerKept": true,
+    "ordinary8Parity": true,
+    "expedition8Parity": true,
+    "equalEchoParity": true,
+    "existingConsequencesUnchanged": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": "release",
+    "legacyExact": true,
+    "skipAbortUnwritten": true,
+    "failedStoreRollback": true,
+    "acceptedRetryDurable": true,
+    "persistentRevisit": true,
+    "importReload": true,
+    "wrongBranchIgnored": true,
+    "invalidChoiceAbort": true,
+    "staleWinnerKept": true,
+    "ordinary8Parity": true,
+    "expedition8Parity": true,
+    "equalEchoParity": true,
+    "existingConsequencesUnchanged": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": "keep",
+    "legacyExact": true,
+    "skipAbortUnwritten": true,
+    "failedStoreRollback": true,
+    "acceptedRetryDurable": true,
+    "persistentRevisit": true,
+    "importReload": true,
+    "wrongBranchIgnored": true,
+    "invalidChoiceAbort": true,
+    "staleWinnerKept": true,
+    "ordinary8Parity": true,
+    "expedition8Parity": true,
+    "equalEchoParity": true,
+    "existingConsequencesUnchanged": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": "take",
+    "legacyExact": true,
+    "skipAbortUnwritten": true,
+    "failedStoreRollback": true,
+    "acceptedRetryDurable": true,
+    "persistentRevisit": true,
+    "importReload": true,
+    "wrongBranchIgnored": true,
+    "invalidChoiceAbort": true,
+    "staleWinnerKept": true,
+    "ordinary8Parity": true,
+    "expedition8Parity": true,
+    "equalEchoParity": true,
+    "existingConsequencesUnchanged": true
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": "release",
+    "sourceCSS": {
+      "x": 181.35000000000002,
+      "y": 327.79486521181
+    },
+    "targetCSS": {
+      "x": 252.33,
+      "y": 329.16
+    },
+    "completed": true,
+    "onlyEndingCoda": true,
+    "domControls": {
+      "sourceText": "Поднять осколки Печати",
+      "targetText": "Оставить осколки у могилы",
+      "settledText": "ПОСТУПОК ЗАВЕРШЁН",
+      "oneExit": true,
+      "actualPointerHandler": true
+    }
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": "keep",
+    "sourceCSS": {
+      "x": 154.04999999999998,
+      "y": 327.79486521181
+    },
+    "targetCSS": {
+      "x": 192.27,
+      "y": 325.06459563543007
+    },
+    "completed": true,
+    "onlyEndingCoda": true,
+    "domControls": {
+      "sourceText": "Взять полено",
+      "targetText": "Поддержать огонь",
+      "settledText": "ПОСТУПОК ЗАВЕРШЁН",
+      "oneExit": true,
+      "actualPointerHandler": true
+    }
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": "take",
+    "sourceCSS": {
+      "x": 201.82500000000002,
+      "y": 326.4297304236201
+    },
+    "targetCSS": {
+      "x": 112.93619999999999,
+      "y": 297.4615702182285
+    },
+    "completed": true,
+    "onlyEndingCoda": true,
+    "domControls": {
+      "sourceText": "Поднять целую Печать",
+      "targetText": "Принять Печать под свою ответственность",
+      "settledText": "ПОСТУПОК ЗАВЕРШЁН",
+      "oneExit": true,
+      "actualPointerHandler": true
+    }
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": "release",
+    "sourceCSS": {
+      "x": 402.39150655527266,
+      "y": 150.1393442622951
+    },
+    "targetCSS": {
+      "x": 504.35567246785496,
+      "y": 152.1
+    },
+    "completed": true,
+    "onlyEndingCoda": true,
+    "domControls": {
+      "sourceText": "Поднять осколки Печати",
+      "targetText": "Оставить осколки у могилы",
+      "settledText": "ПОСТУПОК ЗАВЕРШЁН",
+      "oneExit": true,
+      "actualPointerHandler": true
+    }
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": "keep",
+    "sourceCSS": {
+      "x": 363.17451966581785,
+      "y": 150.1393442622951
+    },
+    "targetCSS": {
+      "x": 418.07830131105453,
+      "y": 146.21803278688523
+    },
+    "completed": true,
+    "onlyEndingCoda": true,
+    "domControls": {
+      "sourceText": "Взять полено",
+      "targetText": "Поддержать огонь",
+      "settledText": "ПОСТУПОК ЗАВЕРШЁН",
+      "oneExit": true,
+      "actualPointerHandler": true
+    }
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": "take",
+    "sourceCSS": {
+      "x": 431.80424672236364,
+      "y": 148.17868852459017
+    },
+    "targetCSS": {
+      "x": 304.11373741029905,
+      "y": 106.5735737704918
+    },
+    "completed": true,
+    "onlyEndingCoda": true,
+    "domControls": {
+      "sourceText": "Поднять целую Печать",
+      "targetText": "Принять Печать под свою ответственность",
+      "settledText": "ПОСТУПОК ЗАВЕРШЁН",
+      "oneExit": true,
+      "actualPointerHandler": true
+    }
+  }
+]
