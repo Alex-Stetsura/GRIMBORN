@@ -1,0 +1,30 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "naturalGuardianSpawnRefusedDuringActiveDuel": true,
+    "controlledFlagOnlyHypothetical": true,
+    "activeMorbiusMarkerExact": true,
+    "onlyUnopenedJudgeSuppressed": true,
+    "duelStatusExact": true,
+    "otherMarkerWorldDataExact": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "naturalGuardianSpawnRefusedDuringActiveDuel": true,
+    "controlledFlagOnlyHypothetical": true,
+    "activeMorbiusMarkerExact": true,
+    "onlyUnopenedJudgeSuppressed": true,
+    "duelStatusExact": true,
+    "otherMarkerWorldDataExact": true,
+    "stateExact": true
+  }
+]

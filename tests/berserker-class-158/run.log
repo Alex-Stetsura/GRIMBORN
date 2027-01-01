@@ -1,0 +1,16 @@
+Берсерк | QA unlock | 1 | 13288239 | 1222.80 | 5072 | 35 | DEATH | HP -0.14/195 | bosses 4/6 | dash 271
+[
+  {
+    "hero": 4,
+    "name": "Берсерк",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1222.8,
+    "maxTime": 1222.8,
+    "avgTime": 1222.8,
+    "avgKills": 5072,
+    "avgLevel": 35,
+    "avgMinAliveHpRatio": 0.03,
+    "avgLowHpSeconds": 65.72
+  }
+]

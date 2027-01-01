@@ -9,7 +9,7 @@ const HeroUltimateDefs=Object.freeze([
  {id:"fallen",name:"Восстание павших",short:"ПАВШИЕ",symbol:"☠",color:"#bca0f8",duration:8,description:"На 8 с призывает трёх павших воинов. Они самостоятельно выбирают врагов и атакуют."},
  {id:"arrowstorm",name:"Град стрел",short:"ГРАД СТРЕЛ",symbol:"➶",color:"#a8c987",duration:3.85,radius:30,interval:.8,description:"Четыре залпа стрел сверху по отмеченным врагам. Каждая стрела поражает небольшую область."},
  {id:"bats",name:"Рой ночи",short:"РОЙ НОЧИ",symbol:"☾",color:"#f181ae",duration:3.2,description:"Три расходящихся круга летучих мышей, наносящих урон на своём пути."},
- {id:"rampage",name:"Кровавый натиск",short:"НАТИСК",symbol:"⚔",color:"#fb684b",duration:4,radius:118,interval:.55,description:"Семь волн двойных секир вокруг героя; урон сильнее при низком здоровье."},
+ {id:"rampage",name:"Кровавый натиск",short:"НАТИСК",symbol:"⚔",color:"#fb684b",duration:4,radius:118,interval:.55,description:"До восьми волн двойных секир вокруг героя за 4 с; урон сильнее при низком здоровье."},
  {id:"bastion",name:"Могильный бастион",short:"БАСТИОН",symbol:"⛨",color:"#92ddba",duration:4,radius:146,interval:1,description:"Четыре ударные волны и 40% дополнительного снижения входящего урона на 4 с."},
  {id:"coven",name:"Лунный шабаш",short:"ШАБАШ",symbol:"☽",color:"#ce85ff",duration:4.2,radius:72,interval:1,description:"Четыре проклятия на земле вокруг ближайших врагов; каждый круг взрывается после короткого предвестника."},
  {id:"ashasStorm",name:"Прялка судеб",short:"НИТИ",symbol:"✧",color:"#79caff",duration:3.2,radius:145,interval:.8,description:"Шесть теней четырежды натягивают три пересекающиеся нити вокруг точки активации."},

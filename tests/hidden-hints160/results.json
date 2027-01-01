@@ -1,0 +1,918 @@
+{
+  "rows": [
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "fresh",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "earned-before-atlas",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "earned-atlas-purchased",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 4,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "earned-judge-key",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "earned-morbius",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "earned-berserker",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "fresh",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "earned-before-atlas",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": false,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "earned-atlas-purchased",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 4,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "earned-judge-key",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "earned-morbius",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "earned-berserker",
+      "rosterExactExceptHint": true,
+      "profileExactExceptHint": true,
+      "trialExactExceptHint": true,
+      "scenarios": [
+        {
+          "map": 0,
+          "level": 0,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 0,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 3,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 1,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 2,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 2,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 3,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        },
+        {
+          "map": 7,
+          "level": 2,
+          "atlas": true,
+          "markerCount": 1,
+          "allWorldPixelsExact": true,
+          "markerDataExact": true
+        }
+      ]
+    }
+  ],
+  "special": [
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "actual-expedition",
+      "atlasExact": true,
+      "worldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "morbius-actual-trigger",
+      "actualBossMarkerRetained": true,
+      "atlasExact": true,
+      "worldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "judge-actual-trigger",
+      "actualBossMarkerRetained": true,
+      "atlasExact": true,
+      "worldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "after-Guardian-0",
+      "removed": 2,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "c7f40a5b70364dbada2cb2dd0d91287e4d107ce904162f656c665be0767bdadb",
+      "localAtlasAfter": "403161f04a13fb37a8f75eb305df31e2bee0ebe17c9e3f7c238e08db37d973d5",
+      "overviewBefore": "d19e6c5212c14489953f19dd2b2c2fa51078bfd76e26c93d271c2eb46df2ab65",
+      "overviewAfter": "5e39cae197e588d3e9ba85fb15c243f9201896be6e747cb1a3233a9556592b47",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "after-Guardian-1",
+      "removed": 2,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "cb862eb45764e27809822d234d6b0018a481e3dabca419159e94fd331b6a491f",
+      "localAtlasAfter": "ea06644c797d78271170ae40af1d85739a763e4c2c18624edf153ff4fdc246ed",
+      "overviewBefore": "42ce428123a39ff0ca642f192dd96445beb91c03d29c0562571b70786ab93809",
+      "overviewAfter": "b23e747c9db8808169ba6d0a6542d857fb40f847217c0f09dc66d258dea55132",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "after-Guardian-2",
+      "removed": 2,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "c31a31289cb88da8f61b316c9d520bcd00a61b90426bcb581cbe13b2f3cbcb54",
+      "localAtlasAfter": "4590a4a862d1523087cd71b9b53de21404f1bfcd673d302cbd25fda043cd09e6",
+      "overviewBefore": "f0bac89522d5c59f4b746eff7f8abb6af1b47499a9faf5571be00931dfc6dab1",
+      "overviewAfter": "95660303b77f425a09cd57cd648eb2a51b229bb43b2bac8c5940b54276d4a46b",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "after-Guardian-3",
+      "removed": 1,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "7334be03a9523280a84dab34325dd1ac6d6b50aa18b6b2a961f8bc49b1439b63",
+      "localAtlasAfter": "56729890bf73d6c17269fd2b1139a7948b529ae6a0d5c9f623601df15718b5b0",
+      "overviewBefore": "ae7c0248975a86cdc55ec3648c588c8f11464a8bf0df572a545697a2b18a9f8e",
+      "overviewAfter": "e638ff91a4973fad7f3e27d16ba6578b726c54f6097cb93a468fb191cf5e6eae",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "name": "after-Guardian-7",
+      "removed": 1,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "ab07dc77740d46d61196370018156dbb69f60eea5ee6c5a37e00b466d58b60ef",
+      "localAtlasAfter": "b001257e8c78bbd1dacaaf38e821cf02a5cd72bc8440060cfbe49acd59f7c548",
+      "overviewBefore": "d6e7096e8fe752498927722f7a422a9cce5b8a75e3fe8a3b1f7d2a365cc7312b",
+      "overviewAfter": "8c2e69b18423795a57f5c33468abfcc9843551219507d776ad46f22890b0b7d7",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "actual-expedition",
+      "atlasExact": true,
+      "worldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "morbius-actual-trigger",
+      "actualBossMarkerRetained": true,
+      "atlasExact": true,
+      "worldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "judge-actual-trigger",
+      "actualBossMarkerRetained": true,
+      "atlasExact": true,
+      "worldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "after-Guardian-0",
+      "removed": 2,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "5244e8399fdcccc12ffb0f83fc71c7d64d409dcb2c931dad6be4bda00c2a72a2",
+      "localAtlasAfter": "245f9bbd0919dc025bb69d296e4bbb529801d8d3d81a2f18dec85c159178d95e",
+      "overviewBefore": "d19e6c5212c14489953f19dd2b2c2fa51078bfd76e26c93d271c2eb46df2ab65",
+      "overviewAfter": "ef5a2d98ca06c63b3e031143e631d09818081143345c579825c6b928ef860ed5",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "after-Guardian-1",
+      "removed": 2,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "bde1d7bd2a0524d399a817ae20d520d1e9208f3ad3f3e1d6a7e34bc5d1fb2312",
+      "localAtlasAfter": "2a71f28560fb546988c9b6eb5d67f999162b55c2f08722d62db163ae575158a7",
+      "overviewBefore": "42ce428123a39ff0ca642f192dd96445beb91c03d29c0562571b70786ab93809",
+      "overviewAfter": "5efc7b8fb30d370a3a3c34029de2478a9ed0beecb28e93ce3af5e1f6775841d6",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "after-Guardian-2",
+      "removed": 2,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "3a712e16299f37df6f2fee73b2407f4214a32d36e66388b28617cc8d4ef44fc2",
+      "localAtlasAfter": "3bdec9e00e958c55fe10f86e22d8fe875a05397e9dbd422e05ad0da2bc4d3520",
+      "overviewBefore": "f0bac89522d5c59f4b746eff7f8abb6af1b47499a9faf5571be00931dfc6dab1",
+      "overviewAfter": "14f26e69d0cc34376f9bcccbe81e813b6a841c4f5365f90d964fa054e7ffc07f",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "after-Guardian-3",
+      "removed": 1,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "fcaac978a42069b1713a96d1f75f8be8f5cc2c75d3f4d091cd29895ae3f0317a",
+      "localAtlasAfter": "087267a96d42918ab196c2310d1ea78e67d19431252701a15621a0dedfe48347",
+      "overviewBefore": "ae7c0248975a86cdc55ec3648c588c8f11464a8bf0df572a545697a2b18a9f8e",
+      "overviewAfter": "b0701e7f468010e1107d81ec7daed456826bb0b9d6188dbe13afabab7aadb301",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "name": "after-Guardian-7",
+      "removed": 1,
+      "otherWorldMarkersExact": true,
+      "routeExact": true,
+      "localOtherReceiptsExact": true,
+      "localAtlasBefore": "928499c734b4326cbc3a2ef91cc5002557e6e0561a79394ccf8715ded29eff44",
+      "localAtlasAfter": "66aaf805f48acd64f8ca9bf6a981f3ff4961564c361b1ce072ecce73678e1868",
+      "overviewBefore": "d6e7096e8fe752498927722f7a422a9cce5b8a75e3fe8a3b1f7d2a365cc7312b",
+      "overviewAfter": "10d4a52057588db19567d117677fbb612255a7e61fc07ee403e6cb4866344ec2",
+      "actualTriggerBlocked": true,
+      "physicalWorldExact": true
+    }
+  ]
+}

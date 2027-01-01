@@ -110,7 +110,7 @@ const HeroProfiles=(()=>{
  const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
  function lock(id){
   if(heroUnlocked(id))return "ДОСТУПЕН";
-  if(id===3)return "Найдите Морбиуса на карте и победите.";
+  if(id===3)return "Первые три земли, обычный забег до появления Хранителя. Найдите След крови и победите Морбиуса. Купленная карта поможет в паузе.";
   const d=Object.values(ChallengeDefinitions).find(d=>d.hero===id);
   return d?"Испытание · "+d.title:"Герой пока недоступен";
  }

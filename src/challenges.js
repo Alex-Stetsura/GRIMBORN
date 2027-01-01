@@ -120,7 +120,7 @@ function openChallenges(){
  state="challenges";
  panel(`<div class="title-kicker">Обитель Обетов</div><h2>ИСПЫТАНИЯ</h2>${save.challengeUnlocked?
  '<p>Отдельные забеги с первой минуты. Сложность Воин или Кошмар. Победи хранителя, выполнив условие. Награды первого прохождения: герои, реликвии и коллекционные печати.</p>'+Object.entries(ChallengeDefinitions).filter(([id])=>id!=="echo").map(([id,d])=>`<button class="full" onclick="trialBegin('${id}')"><b>${d.symbol} ${d.title}</b><small>${d.description}<br>${trialRewardOwned(d)?"✓ "+trialRewardLabel(d)+" ПОЛУЧЕНА":trialRewardLabel(d)+" · "+d.reward}</small></button>`).join("")+trialJournal() :
- '<p>🔒 На сложности «Кошмар» найди знак вопроса далеко на востоке, победи Судью Обетов и открой режим навсегда.</p>'}${GuardianEcho.card()}
+ '<p>🔒 В обычном забеге на «Кошмаре» найди Обитель Обетов до появления Хранителя и победи Судью. Купленная карта покажет знак «?» в паузе.</p>'}${GuardianEcho.card()}
  <button class="title-start" onclick="main()">В МЕНЮ</button>`);
 }
 function initializeChallenge(player){
@@ -213,7 +213,7 @@ GameEvents.on("run:synergy",v=>{
 function trialMapMarker(){
  if(GuardianEcho.active())return GuardianEcho.marker();
  const q=challengeDiscovery;
- return q&&!q.enemy&&!q.defeated?{x:q.x,y:q.y,color:"#c4a4ff",symbol:"?",name:"Обитель Обетов",track:true}:null;
+ return q&&!q.enemy&&!q.defeated&&!guardianRun.spawned?{x:q.x,y:q.y,color:"#c4a4ff",symbol:"?",name:"Обитель Обетов",track:true}:null;
 }
 function spawnTrialJudge(q){
  if(q.enemy||q.defeated||guardianRun.spawned||state!=="play")return;

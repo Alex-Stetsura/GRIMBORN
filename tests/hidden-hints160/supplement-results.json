@@ -1,0 +1,74 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "name": "earned-knight",
+    "actualProfile": true,
+    "realSelectedHero": 5,
+    "worldExact": true,
+    "atlasExact": true,
+    "trialTextExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "name": "actual-active-Judge-plus-Guardian",
+    "activeJudgeMarkerExact": true,
+    "allOtherMarkerDataExact": true,
+    "worldExact": true,
+    "onlyUnopenedBloodSuppressed": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "name": "actual-clear-gated-Echo",
+    "worldExact": true,
+    "atlasExact": true,
+    "markerDataExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "name": "earned-knight",
+    "actualProfile": true,
+    "realSelectedHero": 5,
+    "worldExact": true,
+    "atlasExact": true,
+    "trialTextExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "name": "actual-active-Judge-plus-Guardian",
+    "activeJudgeMarkerExact": true,
+    "allOtherMarkerDataExact": true,
+    "worldExact": true,
+    "onlyUnopenedBloodSuppressed": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "name": "actual-clear-gated-Echo",
+    "worldExact": true,
+    "atlasExact": true,
+    "markerDataExact": true
+  }
+]

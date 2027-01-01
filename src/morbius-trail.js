@@ -14,7 +14,9 @@ const MorbiusTrail=(()=>{
   x:morbiusPoint.x+dx,y:morbiusPoint.y+dy,size,i
  })));
  function active(mapId=map){return mapId>=0&&mapId<=2&&!morbiusEncounterDone&&!morbiusFight&&!save.morbiusHero;}
- function atlasPoints(){return save.mapChart&&active()?points:[];}
+ // Only the atlas indication closes at the actual duel admission cutoff.
+ // Keep authored physical stains and all world/encounter logic unchanged.
+ function atlasPoints(){return save.mapChart&&active()&&!guardianRun.spawned?points:[];}
  // The travel cue points to the closest genuine stain, then advances toward
  // the next stain while the player follows it. Never pins the boss itself.
  function lead(player,route=atlasPoints()){
