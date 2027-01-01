@@ -1,0 +1,20 @@
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 1024x768 PASS
+Menu, keyboard, touch, dash, pause, map, storage, Morbius and portal: 390x844 PASS
+63s deterministic all-weapons trace hero 0 PASS
+63s deterministic all-weapons trace hero 1 PASS
+63s deterministic all-weapons trace hero 2 PASS
+63s deterministic all-weapons trace hero 3 PASS
+Single-loop, event routing, projectile reuse, enemy/boss/weapon extension PASS
+1800 real loop callbacks with drawing stubs, bounded pools, FPS counter PASS
+Auto-aim in four directions, independent movement/sprite, melee from behind, lightning and shield target priority PASS
+Pause-only purchased map, moving route, map markers and full-map zoom PASS
+Monotonic difficulty, fixed enemy speeds on every map/tier/hero, accessible ranged bosses, map scaling and bounded lifesteal across all tiers PASS
+Offscreen ray-spawn margin in four viewports, recycling no rewards or dangling shields PASS
+Ghost pursuit limited, telegraph locked, sidestep safe and swept hit confirmed; boss base movement unchanged PASS
+Run regeneration rank increment and cap reflect balance profile PASS
+Species-specific actual hits, projectile provenance/reset, cast origins and evolved weapon cues PASS
+Full-run victory trophy (not boss kill) PASS
+Brief telegraphed ghost intangibility, no damage/projectile waste, boss unaffected PASS
+Ordinary archer cap, melee majority, projected separation, bounded speed, staggered shots and untouched boss PASS
+Fixed nine-wave clock, simultaneous boss HUD/map, individual death/music, isolated duel restore, flank speed and separation PASS
+Eight actual curse effects, visible persistent boss soul, refusal/no save mutation, double-click guard, cap/reset, XP menu priority, Morbius drop and arsenal PASS

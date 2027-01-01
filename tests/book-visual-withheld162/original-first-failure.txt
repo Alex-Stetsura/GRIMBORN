@@ -1,0 +1,7 @@
+Original per-frame dynamic-resampling variant, first 390×844 full actual visual/state test reached end of all 32 cases, wrote native before/after board; targeted performance stage then failed.
+Actual process exit 1:
+AssertionError [ERR_ASSERTION]: native targeted cost p95 regression
+at Object.<anonymous> (.../book-native.cjs:107:2)
+actual: false, expected: true
+The first test asserted before logging numeric p95/quality or raw batch samples. These measurements were not retained and cannot be reconstructed. This result is a failure, not a pass. A second same-source run had already launched before stop instruction, completed with contrary result recorded separately (original-390-second.log). Original variant rejected/withheld, not used as release evidence.
+Distinct fixed backing-size resampled tile candidate (one cached tile, actual source exact) then measured once per orientation with unchanged predeclared median/p95 thresholds. Results recorded separately, no retry.

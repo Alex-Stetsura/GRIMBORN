@@ -1,0 +1,3552 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 0,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 0,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 2
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 0,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 1,
+      "damage": 34.49999999999999,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 1,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 37.949999999999996,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 37.949999999999996,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 1,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 37.949999999999996,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 37.949999999999996,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 1,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 37.949999999999996,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 45.53999999999999,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 2,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 32.31334400000001,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 32.31334400000001,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 2,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 32.31334400000001,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 32.31334400000001,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 2,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 32.31334400000001,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 38.77601280000001,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 3,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 27.599999999999998,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 27.599999999999998,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 3,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 27.599999999999998,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 27.599999999999998,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 3,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 27.599999999999998,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 33.12,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 4,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 25.299999999999997,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 25.299999999999997,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 4,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 25.299999999999997,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 25.299999999999997,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 4,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 25.299999999999997,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 25.299999999999997,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 5,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 5,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 28.749999999999996,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 5,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 28.749999999999996,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 6,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 6,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 6,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 29.9,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 35.879999999999995,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 7,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 7,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 7,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 29.9,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 35.879999999999995,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 8,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 21.849999999999998,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 21.849999999999998,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 8,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 21.849999999999998,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 21.849999999999998,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 8,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 21.849999999999998,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 21.849999999999998,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 9,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 26.45,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 26.45,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 9,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 26.45,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 26.45,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 9,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 26.45,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 26.45,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 0,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Компас изгнанника +1 ур."
+      },
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 0,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Пламя +1 ур."
+      },
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 2
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 0,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 1,
+      "damage": 34.49999999999999,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 1,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 37.949999999999996,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 37.949999999999996,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 1,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 37.949999999999996,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 37.949999999999996,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 1,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 37.949999999999996,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 45.53999999999999,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 2,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 32.31334400000001,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 32.31334400000001,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 2,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 32.31334400000001,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 32.31334400000001,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 2,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 32.31334400000001,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 38.77601280000001,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 3,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 27.599999999999998,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 27.599999999999998,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 3,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 27.599999999999998,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 27.599999999999998,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 3,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 27.599999999999998,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 33.12,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 4,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 25.299999999999997,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 25.299999999999997,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 4,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 25.299999999999997,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 25.299999999999997,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 4,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 25.299999999999997,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 25.299999999999997,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 5,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 28.749999999999996,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 5,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 28.749999999999996,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 5,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 28.749999999999996,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 28.749999999999996,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 6,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 6,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 6,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 29.9,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 35.879999999999995,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 7,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 7,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "multi",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "multi",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire",
+        "multi"
+      ],
+      "multi": 1,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 29.9,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 7,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 6,
+      "damage": 29.9,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Урон +20%"
+      },
+      "multi": 6,
+      "damage": 35.879999999999995,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 8,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 21.849999999999998,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 21.849999999999998,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 8,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 21.849999999999998,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 21.849999999999998,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 8,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 21.849999999999998,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 21.849999999999998,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 9,
+    "form": "fresh",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [],
+      "multi": 1,
+      "damage": 26.45,
+      "fire": 0
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 26.45,
+      "fire": 0
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 9,
+    "form": "owned-fire",
+    "pool": {
+      "compatible": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "legal": [
+        "fire",
+        "bolt",
+        "blades",
+        "spear",
+        "poison",
+        "ice",
+        "gust",
+        "dragon",
+        "chakram",
+        "runeMine",
+        "hammer",
+        "vortex",
+        "boneShield",
+        "voidBeam",
+        "raven",
+        "graveChain",
+        "funeralLantern",
+        "tollBell",
+        "glassBow",
+        "bloodQuill",
+        "starCompass"
+      ],
+      "owned": [
+        "fire"
+      ],
+      "multi": 1,
+      "damage": 26.45,
+      "fire": 1
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 26.45,
+      "fire": 1
+    },
+    "allNormalCompatibleExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 9,
+    "form": "max-compatible",
+    "pool": {
+      "compatible": [],
+      "legal": [],
+      "owned": [],
+      "multi": 1,
+      "damage": 26.45,
+      "fire": 5
+    },
+    "actual": {
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "multi": 2,
+      "damage": 26.45,
+      "fire": 5
+    },
+    "allNormalCompatibleExact": true
+  }
+]

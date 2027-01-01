@@ -1,0 +1,25 @@
+--- a/src/weapon-art-v2.js
++++ b/src/weapon-art-v2.js
+@@ -217,7 +217,21 @@
+  g.putImageData(im,0,0);morbiusFlightCache.set(tag,cv);return cv;
+ }
+ const projectileKinds=new Set(["spear","poison","ice","dragon","raven","chakram","fire","arrow","ashasArc","hex","bat","magic"]);
+-function projectileAsset(kind,e,frame=0,hand=1){if(kind==="bat")return morbiusFlightAsset(frame,e);const physical=root.WeaponPhysicalArt?.sprite(kind,e,frame);if(physical)return physical;return atlas("p:"+kind+":"+e+":"+frame+":"+hand,c=>{
++// The approved ordinary fireball card has a real orange sphere and a
++// northeast flame tail. Normalize once to the travel-positive X frame,
++// anchoring the sphere at the projectile centre, with a transparent margin.
++// The single existing draw, destination footprint and actual trail stay exact.
++let ordinaryFireball=null;
++function ordinaryFireballAsset(){
++ if(ordinaryFireball)return ordinaryFireball;
++ const source=typeof MenuIcons!=="undefined"?MenuIcons.icon("fire"):null;
++ if(!source)return null;
++ const cv=document.createElement("canvas");cv.width=cv.height=112;
++ const g=cv.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
++ g.translate(56,56);g.rotate(-3*PI/4);g.scale(.96,.96);g.drawImage(source,-43,-48,88,88);
++ ordinaryFireball=cv;return cv;
++}
++function projectileAsset(kind,e,frame=0,hand=1){if(kind==="fire"&&!e){const authored=ordinaryFireballAsset();if(authored)return authored;}if(kind==="bat")return morbiusFlightAsset(frame,e);const physical=root.WeaponPhysicalArt?.sprite(kind,e,frame);if(physical)return physical;return atlas("p:"+kind+":"+e+":"+frame+":"+hand,c=>{
+  if(kind==="spear"||kind==="arrow")blade(c,e,kind);
+  else if(kind==="poison")flask(c,e);
+  else if(kind==="ice"){faceted(c,P.ice,"ice",e);if(e){for(let i=0;i<4;i++){const a=i*PI/2;poly(c,[Math.cos(a)*20,Math.sin(a)*16,Math.cos(a+.18)*12,Math.sin(a+.18)*10,Math.cos(a-.18)*12,Math.sin(a-.18)*10],P.ice[3],P.ice[1],.8);}}}

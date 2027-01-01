@@ -108,7 +108,7 @@ function encounterWellChoices(){
 function encounterUpgradeWeapon(){
  if(challengeSolo()){p.damage*=1.20;return "+20% урона основного оружия";}
  const builtins=[["fire",5],["bolt",6],["blades",7],["spear",5],["poison",5],["ice",5],["gust",5],["dragon",5]];
- if(hero!==0)builtins.push(["multi",6]);
+ if(!isMeleeHero(hero))builtins.push(["multi",6]);
  for(const [id,d] of weaponDefinitions)if(!builtins.some(a=>a[0]===id))builtins.push([id,d.maxLevel??5]);
  const pool=builtins.filter(([id,max])=>(p[id]||0)<max),owned=pool.filter(([id])=>p[id]>0);
  if(!pool.length){p.damage*=1.20;return "Урон +20%";}

@@ -1,0 +1,592 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 0,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 0,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 1,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 1,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 2,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 2,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 3,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 3,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 4,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 4,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 5,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 5,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 6,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 6,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 7,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 7,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 0,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 1,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 2,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 4,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 5,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 0,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 1,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 2,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 3,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 4,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 5,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 6,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 7,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 3,
+    "kind": "old-quest-settlement",
+    "exact": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "m": 3,
+    "kind": "selection-gates",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 0,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 0,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 1,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 1,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 2,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 2,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 3,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 3,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 4,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 4,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 5,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 5,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 6,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 6,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 7,
+    "cleared": false,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 7,
+    "cleared": true,
+    "kind": "normal",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 0,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 1,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 2,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 4,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 5,
+    "kind": "old-replay",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 0,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 1,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 2,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 3,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 4,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 5,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 6,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 7,
+    "kind": "expedition",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 3,
+    "kind": "old-quest-settlement",
+    "exact": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "m": 3,
+    "kind": "selection-gates",
+    "exact": true
+  }
+]

@@ -1,0 +1,33 @@
+--- a/src/weapons.js
++++ b/src/weapons.js
+@@ -793,8 +793,30 @@
+    c.restore();
+   }
+  }
++ // One density-matched book tile, regenerated only on backing-resolution
++ // changes. The approved 88px icon is resampled once, not every cast frame.
++ let debtBookTile=null,debtBookSource=null;
++ function debtBook(q,u,t,wind){
++  if(typeof MenuIcons==="undefined"||!q.origin)return;
++  const source=MenuIcons.icon("EbloodQuill");if(!source)return;
++  const sx=canvas.width/W,sy=canvas.height/H;
++  if(!(sx>0&&sy>0))return;
++  const size=34,w=Math.max(1,Math.round(size*sx)),h=Math.max(1,Math.round(size*sy));
++  if(!debtBookTile||debtBookTile.width!==w||debtBookTile.height!==h||debtBookSource!==source){
++   const tile=document.createElement("canvas");tile.width=w;tile.height=h;
++   const g=tile.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
++   g.drawImage(source,0,0,w,h);debtBookTile=tile;debtBookSource=source;
++  }
++  const lift=wind?out(u):Math.exp(-5*Math.max(0,t));
++  const bx=X(q.origin.x)+42,by=Y(q.origin.y)-17-5*lift;
++  c.save();c.globalAlpha*=wind?.75+.25*lift:sat(1-t/.43);
++  // Pixel-aligned destination exactly fits the cached backing-sized tile.
++  // Single ornament beside the caster; target feathers and marks unchanged.
++  c.drawImage(debtBookTile,Math.round(bx*sx-w/2)/sx,Math.round(by*sy-h/2)/sy,w/sx,h/sy);c.restore();
++ }
+  function quill(q,u,t,col){
+   const wind=t<0,k=wind?u:1;
++  if(q.evo)debtBook(q,u,t,wind);
+   for(const [j,m] of q.marks.entries()){
+    const x=X(m.x),y=Y(m.y)-10;
+    if(x<-45||x>W+45||y<-50||y>H+40)continue;

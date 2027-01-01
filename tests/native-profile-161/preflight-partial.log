@@ -1,0 +1,11 @@
+{"dims":[390,844,3],"map":0,"b":0,"before":{"map":0,"W":195,"H":422,"time":720.1333333333332,"hero":2,"state":"play","enemies":98,"visible":98,"shots":1,"gems":0,"fx":43,"lights":35,"x":432.1333333333332,"y":350,"artDensity":2,"canvas":[390,844]},"after":{"map":0,"W":195,"H":422,"time":720.5333333333328,"hero":2,"state":"play","enemies":98,"visible":97,"shots":0,"gems":0,"fx":22,"lights":33,"x":450.33333333333303,"y":331.8000000000002,"artDensity":2,"canvas":[390,844]},"wall":1397.62,"cpu":1651.24,"frames":{"n":24,"median":57.09,"p95":66.7,"min":45.44,"max":75.71,"total":1397.49},"top":[["(root) @ (native):0",1737.31],["(anonymous) @ file:///native-profile-161/audit.cjs:41",1734.85],["runInContext @ node:vm:291",1394.44],["run @ (native):28",1394.44],["frame @ file:///native-profile-161/audit.cjs:40",1394.44],["(anonymous) @ evalmachine.<anonymous>:1",1392.08],["runInContext @ (native):0",1392.08],["runInContext @ node:vm:141",1392.08],["loop @ src/engine.js:157",1390.17],["render @ src/renderer.js:1408",1137.69],["then @ (native):0",855.36],["drawImage @ file:///@napi-rs/canvas/index.js:109",761.48],["draw @ src/mob-art-v2.js:938",446.2],["post @ node:inspector:115",339.17],["(anonymous) @ file:///native-profile-161/audit.cjs:13",339.17]]}
+evalmachine.<anonymous>:1
+main();hero=2;map=0;level=1;save.campaign.unlocked.fill(true);start({cinematic:false});
+^
+
+SyntaxError: Identifier 'q' has already been declared
+    at Script.runInContext (node:vm:150:12)
+    at Object.runInContext (node:vm:302:6)
+    at Object.run (eval at <anonymous> (/tmp/gb-native-profile-161/audit.cjs:11:67), <anonymous>:28:21)
+    at prepare (/tmp/gb-native-profile-161/audit.cjs:28:4)
+    at /tmp/gb-native-profile-161/audit.cjs:48:18

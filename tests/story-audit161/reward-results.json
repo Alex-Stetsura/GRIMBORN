@@ -1,0 +1,5354 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 4,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "after": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 4,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "after": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 4,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "after": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 5,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "after": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 5,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "after": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 5,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "after": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 8,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "after": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 8,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "after": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 8,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "after": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 9,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "after": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 9,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "after": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "hero": 9,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "after": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 4,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "after": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 4,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "after": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 4,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "after": {
+      "damage": 25.299999999999272,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 104,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 104,
+      "baseDamage": 25.299999999999997,
+      "rate": 0.43
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 5,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "after": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 5,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "after": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 5,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "after": {
+      "damage": 28.75,
+      "casts": [
+        {
+          "kind": "melee",
+          "radius": 138,
+          "halfArc": 1.5
+        }
+      ],
+      "shots": 0,
+      "range": 138,
+      "baseDamage": 28.749999999999996,
+      "rate": 0.63
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 8,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "after": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 8,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "after": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 8,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "after": {
+      "damage": 21.850000000000364,
+      "casts": [
+        {
+          "kind": "leinadClaw",
+          "radius": 98,
+          "halfArc": 1.12
+        }
+      ],
+      "shots": 0,
+      "range": 98,
+      "baseDamage": 21.849999999999998,
+      "rate": 0.45
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 9,
+    "index": 3,
+    "name": "chapel",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и +1 уровень выбранного случайного оружия (или +20% урона, если всё максимально)</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 24,
+      "defeated": 24,
+      "count": 24,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "after": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 9,
+    "index": 14,
+    "name": "saint",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>60 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 60,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 8,
+      "defeated": 8,
+      "count": 8,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "after": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "arsenalHasDeadReward": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "hero": 9,
+    "index": 19,
+    "name": "dungeon",
+    "offerReward": "<div class=\"curse-good\"><b>НАГРАДА</b><span>70 золота и случайное усиление оружия</span></div>",
+    "settlement": {
+      "phase": "done",
+      "reward": {
+        "amount": 70,
+        "extraXP": 0,
+        "bonus": "Мультивыстрел +1 ур."
+      },
+      "spawned": 18,
+      "defeated": 18,
+      "count": 18,
+      "staleMulti": 2,
+      "legalMulti": false
+    },
+    "weaponBefore": {
+      "multi": 1,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "weaponAfter": {
+      "multi": 2,
+      "fire": 0,
+      "bolt": 0,
+      "blades": 0,
+      "spear": 0,
+      "poison": 0,
+      "ice": 0,
+      "gust": 0,
+      "dragon": 0,
+      "registered": [
+        [
+          "spear",
+          0
+        ],
+        [
+          "poison",
+          0
+        ],
+        [
+          "ice",
+          0
+        ],
+        [
+          "gust",
+          0
+        ],
+        [
+          "dragon",
+          0
+        ],
+        [
+          "chakram",
+          0
+        ],
+        [
+          "runeMine",
+          0
+        ],
+        [
+          "hammer",
+          0
+        ],
+        [
+          "vortex",
+          0
+        ],
+        [
+          "boneShield",
+          0
+        ],
+        [
+          "voidBeam",
+          0
+        ],
+        [
+          "raven",
+          0
+        ],
+        [
+          "graveChain",
+          0
+        ],
+        [
+          "funeralLantern",
+          0
+        ],
+        [
+          "tollBell",
+          0
+        ],
+        [
+          "glassBow",
+          0
+        ],
+        [
+          "bloodQuill",
+          0
+        ],
+        [
+          "starCompass",
+          0
+        ]
+      ]
+    },
+    "before": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "after": {
+      "damage": 22.74699999999939,
+      "casts": [
+        {
+          "kind": "chapaEcho",
+          "radius": 108,
+          "halfArc": 3.141592653589793
+        }
+      ],
+      "shots": 0,
+      "range": 108,
+      "baseDamage": 26.45,
+      "rate": 0.8
+    },
+    "arsenalHasDeadReward": true
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "base": "8ec0a09",
+  "visual/perf_base": "96cf71d (same exact weapons/menu-icons/renderer source as 8ec0a09)",
+  "file": "src/weapons.js",
+  "before_sha256": "3cc842235fd92cba25b4b8777c0e6d1b1c93971baf704a5c937778aefe0fd04b",
+  "after_sha256": "631d1b432d48bf45a6b80796ffa651d7dc738a796e810338c7b59c37b1f4711d"
+}
