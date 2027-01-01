@@ -256,10 +256,10 @@ const MobileControls=(()=>{
   overlay.querySelectorAll("[data-select]").forEach(el=>el.onclick=()=>{selected=el.dataset.select;redraw();});
   query("#mcSize").oninput=e=>{draft.controls[selected].size=Number(e.target.value);commitPlacement(selected);redraw();};
   frame.querySelectorAll("[data-control]").forEach(el=>{
-   el.onpointerdown=e=>{e.preventDefault();selected=el.dataset.control;const b=el.getBoundingClientRect();drag={id:selected,pointer:e.pointerId,x:e.clientX-b.left-b.width/2,y:e.clientY-b.top-b.height/2};el.setPointerCapture(e.pointerId);redraw();};
-   el.onpointermove=e=>{if(!drag||drag.pointer!==e.pointerId)return;const r=frame.getBoundingClientRect();draft.controls[drag.id].x=clamp((e.clientX-r.left-drag.x)/r.width,0,1);draft.controls[drag.id].y=clamp((e.clientY-r.top-drag.y)/r.height,0,1);if(drag.id==="joystick")draft.mode="fixed";commitPlacement(drag.id);redraw();};
-   el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>{drag=null;};
-   el.onclick=()=>{selected=el.dataset.control;redraw();};
+   el.onpointerdown=e=>{e.preventDefault();if(drag)return;selected=el.dataset.control;const b=el.getBoundingClientRect();drag={id:selected,el,pointer:e.pointerId,x:e.clientX-b.left-b.width/2,y:e.clientY-b.top-b.height/2};el.setPointerCapture(e.pointerId);redraw();};
+   el.onpointermove=e=>{if(!drag||drag.pointer!==e.pointerId||drag.el!==el)return;const r=frame.getBoundingClientRect();draft.controls[drag.id].x=clamp((e.clientX-r.left-drag.x)/r.width,0,1);draft.controls[drag.id].y=clamp((e.clientY-r.top-drag.y)/r.height,0,1);if(drag.id==="joystick")draft.mode="fixed";commitPlacement(drag.id);redraw();};
+   el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(drag?.pointer===e.pointerId&&drag.el===el)clearEditorDrag();};
+   el.onclick=()=>{if(drag)return;selected=el.dataset.control;redraw();};
   });
   overlay.addEventListener("keydown",e=>{if(e.code==="Escape"){e.preventDefault();e.stopPropagation();close(false);}else if(e.code==="Tab"){const all=Array.from(overlay.querySelectorAll("button,input"));if(e.shiftKey&&document.activeElement===all[0]){e.preventDefault();all.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===all.at(-1)){e.preventDefault();all[0].focus();}}});
   redraw();query("#mcClose").focus();
@@ -283,8 +283,16 @@ const MobileControls=(()=>{
   const range=overlay.querySelector("#mcSize");range.min=sizes[selected][1];range.max=sizes[selected][2];range.value=draft.controls[selected].size;
   overlay.querySelector("#mcSelected").textContent=names[selected];overlay.querySelector("#mcSizeValue").textContent=range.value+" px";
  }
+ // The preview has its own pointer owner, separate from the gameplay stick.
+ // Forget the owner before releasing capture; lostpointercapture may re-enter.
+ function clearEditorDrag(){
+  const previous=drag;drag=null;
+  if(previous?.el.hasPointerCapture?.(previous.pointer)){
+   try{previous.el.releasePointerCapture(previous.pointer);}catch(_){}
+  }
+ }
  function close(save){
-  if(!overlay)return;
+  if(!overlay)return;clearEditorDrag();
   const focus=overlay.dataset.returnFocus;
   if(save){config=normalize(draft);try{localStorage.setItem(KEY,JSON.stringify(config));}catch(_){}apply();}
   overlay.remove();overlay=null;frame=null;draft=null;drag=null;
@@ -308,8 +316,14 @@ const MobileControls=(()=>{
  // events remain no-ops, and a safe visual-only change keeps the owner.
  function viewportChanged(){
   const b=safeRect();if(geometryKey(b)===lastGeometry)return;
+  // A changed preview rectangle invalidates the old drag offset. Keep the
+  // draft, but require a new touch rather than jumping a control on next move.
+  clearEditorDrag();
   const keep=canKeepFloating(b);if(origin&&!keep)release();apply(keep);redraw();
  }
+ addEventListener("blur",clearEditorDrag);
+ addEventListener("pagehide",clearEditorDrag);
+ document.addEventListener?.("visibilitychange",()=>{if(document.hidden)clearEditorDrag();});
  addEventListener("resize",viewportChanged);
  window.visualViewport?.addEventListener?.("resize",viewportChanged);
  window.visualViewport?.addEventListener?.("scroll",viewportChanged);

@@ -1,0 +1,1464 @@
+[
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "stand",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -930,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "walk",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 32.72727272727252,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -897.2727272727275,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "dash",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 69.44727272727278,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "dash-react",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 39.272727272727366,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "retreat",
+    "web": false,
+    "remain": 0,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 0.45,
+    "distance": 3.272727272727252,
+    "hits": [],
+    "defended": [],
+    "blocked": false
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "stand",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -930,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "walk",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 22.909090909090537,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -907.0909090909095,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "dash",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 60.39490909090898,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "dash-react",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 39.272727272727366,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "retreat",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 22.909090909090537,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -899.1818181818189,
+        "y": -930,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "stand",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -945,
+        "y": -930,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "walk",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 41.36363636363626,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "dash",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 87.77363636363623,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "dash-react",
+    "web": false,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 49.63636363636351,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "retreat",
+    "web": false,
+    "remain": 0,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 0.45,
+    "distance": 4.136363636363626,
+    "hits": [],
+    "defended": [],
+    "blocked": false
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "stand",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -945,
+        "y": -930,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "walk",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 28.95454545454527,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -945,
+        "y": -901.0454545454547,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "dash",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 77.57336363636341,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "dash-react",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 49.63636363636351,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "retreat",
+    "web": true,
+    "remain": 0.44545454545454577,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 31.436363636363467,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -884.6090909090913,
+        "y": -930,
+        "time": 680.9545454545446
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "second-cast",
+    "firstDistance": 69.44727272727278,
+    "firstCastAt": 680.9545454545446,
+    "secondWarnAt": 684.5909090909049,
+    "secondCastAt": 685.499999999995,
+    "readyAtWarning": 0,
+    "readyAtCommit": 0,
+    "remain": 0.44545454545454577,
+    "cooldown": 3.3,
+    "hits": [],
+    "allHits": []
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "second-cast",
+    "firstDistance": 87.77363636363623,
+    "firstCastAt": 680.9545454545446,
+    "secondWarnAt": 684.5909090909049,
+    "secondCastAt": 685.499999999995,
+    "readyAtWarning": 0,
+    "readyAtCommit": 0,
+    "remain": 0.44545454545454577,
+    "cooldown": 3.3,
+    "hits": [],
+    "allHits": []
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "staggered-crowd",
+    "firstCast": 680.9545454545446,
+    "firstHits": 0,
+    "secondWarningAt": 680.7272727272721,
+    "secondWarningCooldown": 3.0727272727272728,
+    "commitCooldown": 2.6181818181818186,
+    "remainingDistance": 32.72727272727252,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -893.2799999999997,
+        "time": 681.6363636363621
+      }
+    ],
+    "allHits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -893.2799999999997,
+        "time": 681.6363636363621
+      }
+    ]
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 0,
+    "mode": "staggered-crowd-early-retreat",
+    "hits": [],
+    "allHits": [],
+    "dashCooldown": 0,
+    "warns": [
+      0,
+      0
+    ],
+    "distance": 179.36363636363558
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "staggered-crowd",
+    "firstCast": 680.9545454545446,
+    "firstHits": 0,
+    "secondWarningAt": 680.7272727272721,
+    "secondWarningCooldown": 3.0727272727272728,
+    "commitCooldown": 2.6181818181818186,
+    "remainingDistance": 41.36363636363626,
+    "hits": [],
+    "allHits": []
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "h": 2,
+    "mode": "staggered-crowd-early-retreat",
+    "hits": [],
+    "allHits": [],
+    "dashCooldown": 0,
+    "warns": [
+      0,
+      0
+    ],
+    "distance": 212.1818181818178
+  },
+  {
+    "hz": 22,
+    "id": 8,
+    "mode": "covered-before-warning",
+    "hits": [],
+    "warn": 0
+  },
+  {
+    "hz": 22,
+    "id": 17,
+    "mode": "stand",
+    "covered": false,
+    "remain": 0.4381818181818188,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -1000,
+        "y": -930,
+        "tx": -760,
+        "ty": -930,
+        "width": 8
+      }
+    ],
+    "inside": true,
+    "hits": [
+      {
+        "kind": "cave-beam",
+        "type": 17,
+        "damage": 10.7592915919104,
+        "x": -890,
+        "y": -930,
+        "time": 1165.181818181817
+      }
+    ],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 22,
+    "id": 17,
+    "mode": "walk",
+    "covered": false,
+    "remain": 0.4381818181818188,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -1000,
+        "y": -930,
+        "tx": -760,
+        "ty": -930,
+        "width": 8
+      }
+    ],
+    "inside": false,
+    "hits": [],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 22,
+    "id": 17,
+    "mode": "stand",
+    "covered": true,
+    "remain": 0.4381818181818188,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -2260,
+        "y": -2038,
+        "tx": -2235.05,
+        "ty": -2038,
+        "width": 8
+      },
+      {
+        "x": -2235.25,
+        "y": -2038,
+        "tx": -2450.1,
+        "ty": -2038,
+        "width": 8
+      }
+    ],
+    "inside": false,
+    "hits": [],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 22,
+    "id": 17,
+    "mode": "walk",
+    "covered": true,
+    "remain": 0.4381818181818188,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -2260,
+        "y": -2038,
+        "tx": -2235.05,
+        "ty": -2038,
+        "width": 8
+      },
+      {
+        "x": -2235.25,
+        "y": -2038,
+        "tx": -2450.1,
+        "ty": -2038,
+        "width": 8
+      }
+    ],
+    "inside": false,
+    "hits": [],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 22,
+    "id": 9,
+    "mode": "stand",
+    "covered": false,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -895,
+        "y": -930,
+        "time": 1092.7727272727257
+      }
+    ],
+    "allHits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -895,
+        "y": -930,
+        "time": 1092.7727272727257
+      }
+    ],
+    "finalInZone": true,
+    "zoneCount": 5
+  },
+  {
+    "hz": 22,
+    "id": 9,
+    "mode": "walk",
+    "covered": false,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [],
+    "allHits": [],
+    "finalInZone": false,
+    "zoneCount": 5
+  },
+  {
+    "hz": 22,
+    "id": 9,
+    "mode": "stand",
+    "covered": true,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -2129,
+        "y": -2166,
+        "time": 1092.6818181818167
+      }
+    ],
+    "allHits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -2129,
+        "y": -2166,
+        "time": 1092.6818181818167
+      }
+    ],
+    "finalInZone": true,
+    "zoneCount": 5
+  },
+  {
+    "hz": 22,
+    "id": 9,
+    "mode": "walk",
+    "covered": true,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [],
+    "allHits": [],
+    "finalInZone": false,
+    "zoneCount": 5
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "stand",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -930,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "walk",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 33.60000000000127,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -896.3999999999987,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "dash",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 70.32000000000039,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "dash-react",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 49.91999999999962,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "retreat",
+    "web": false,
+    "remain": 0,
+    "speed": 72,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 0.45,
+    "distance": 1.2000000000000455,
+    "hits": [],
+    "defended": [],
+    "blocked": false
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "stand",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -930,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "walk",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 23.52000000000089,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -906.4799999999991,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "dash",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 63.62400000000014,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "dash-react",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 49.343999999999596,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "retreat",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 72,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 23.52000000000089,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -899.6399999999983,
+        "y": -930,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "stand",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -945,
+        "y": -930,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "walk",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 42.46666666666624,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "dash",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 88.876666666667,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "dash-react",
+    "web": false,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 63.09333333333393,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "retreat",
+    "web": false,
+    "remain": 0,
+    "speed": 91,
+    "slow": 1,
+    "cooldown": 3.3,
+    "slamCooldown": 0.45,
+    "distance": 1.5166666666666515,
+    "hits": [],
+    "defended": [],
+    "blocked": false
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "stand",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 0,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -945,
+        "y": -930,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "walk",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 29.726666666665096,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -945,
+        "y": -900.2733333333349,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "dash",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 81.32366666666633,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "dash-react",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 62.365333333333865,
+    "hits": [],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "retreat",
+    "web": true,
+    "remain": 0.4666666666666655,
+    "speed": 91,
+    "slow": 0.7,
+    "cooldown": 3.3,
+    "slamCooldown": 3.6,
+    "distance": 31.54666666666526,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 12.9700420257408,
+        "x": -885.8500000000029,
+        "y": -930,
+        "time": 680.9166666666658
+      }
+    ],
+    "defended": [],
+    "blocked": false,
+    "cast": "troll-slam"
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "second-cast",
+    "firstDistance": 70.32000000000039,
+    "firstCastAt": 680.9166666666658,
+    "secondWarnAt": 684.5333333333292,
+    "secondCastAt": 685.4333333333284,
+    "readyAtWarning": 0,
+    "readyAtCommit": 0,
+    "remain": 0.4666666666666655,
+    "cooldown": 3.3,
+    "hits": [],
+    "allHits": []
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "second-cast",
+    "firstDistance": 88.876666666667,
+    "firstCastAt": 680.9166666666658,
+    "secondWarnAt": 684.5333333333292,
+    "secondCastAt": 685.4333333333284,
+    "readyAtWarning": 0,
+    "readyAtCommit": 0,
+    "remain": 0.4666666666666655,
+    "cooldown": 3.3,
+    "hits": [],
+    "allHits": []
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "staggered-crowd",
+    "firstCast": 680.9166666666658,
+    "firstHits": 0,
+    "secondWarningAt": 680.6999999999994,
+    "secondWarningCooldown": 3.0500000000000007,
+    "commitCooldown": 2.616666666666669,
+    "remainingDistance": 33.60000000000127,
+    "hits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -893.2800000000009,
+        "time": 681.5999999999985
+      }
+    ],
+    "allHits": [
+      {
+        "kind": "troll-slam",
+        "type": 8,
+        "damage": 11.67303782316672,
+        "x": -945,
+        "y": -893.2800000000009,
+        "time": 681.5999999999985
+      }
+    ]
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 0,
+    "mode": "staggered-crowd-early-retreat",
+    "hits": [],
+    "allHits": [],
+    "dashCooldown": 0,
+    "warns": [
+      0,
+      0
+    ],
+    "distance": 177.40000000000464
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "staggered-crowd",
+    "firstCast": 680.9166666666658,
+    "firstHits": 0,
+    "secondWarningAt": 680.6999999999994,
+    "secondWarningCooldown": 3.0500000000000007,
+    "commitCooldown": 2.616666666666669,
+    "remainingDistance": 42.46666666666624,
+    "hits": [],
+    "allHits": []
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "h": 2,
+    "mode": "staggered-crowd-early-retreat",
+    "hits": [],
+    "allHits": [],
+    "dashCooldown": 0,
+    "warns": [
+      0,
+      0
+    ],
+    "distance": 209.69999999999845
+  },
+  {
+    "hz": 60,
+    "id": 8,
+    "mode": "covered-before-warning",
+    "hits": [],
+    "warn": 0
+  },
+  {
+    "hz": 60,
+    "id": 17,
+    "mode": "stand",
+    "covered": false,
+    "remain": 0.469999999999999,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -1000,
+        "y": -930,
+        "tx": -760,
+        "ty": -930,
+        "width": 8
+      }
+    ],
+    "inside": true,
+    "hits": [
+      {
+        "kind": "cave-beam",
+        "type": 17,
+        "damage": 10.7592915919104,
+        "x": -890,
+        "y": -930,
+        "time": 1165.149999999999
+      }
+    ],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 60,
+    "id": 17,
+    "mode": "walk",
+    "covered": false,
+    "remain": 0.469999999999999,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -1000,
+        "y": -930,
+        "tx": -760,
+        "ty": -930,
+        "width": 8
+      }
+    ],
+    "inside": false,
+    "hits": [],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 60,
+    "id": 17,
+    "mode": "stand",
+    "covered": true,
+    "remain": 0.469999999999999,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -2260,
+        "y": -2038,
+        "tx": -2235.05,
+        "ty": -2038,
+        "width": 8
+      },
+      {
+        "x": -2235.25,
+        "y": -2038,
+        "tx": -2450.1,
+        "ty": -2038,
+        "width": 8
+      }
+    ],
+    "inside": false,
+    "hits": [],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 60,
+    "id": 17,
+    "mode": "walk",
+    "covered": true,
+    "remain": 0.469999999999999,
+    "speed": 72,
+    "rays": [
+      {
+        "x": -2260,
+        "y": -2038,
+        "tx": -2235.05,
+        "ty": -2038,
+        "width": 8
+      },
+      {
+        "x": -2235.25,
+        "y": -2038,
+        "tx": -2450.1,
+        "ty": -2038,
+        "width": 8
+      }
+    ],
+    "inside": false,
+    "hits": [],
+    "cast": "cave-beam"
+  },
+  {
+    "hz": 60,
+    "id": 9,
+    "mode": "stand",
+    "covered": false,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -895,
+        "y": -930,
+        "time": 1092.7333333333318
+      }
+    ],
+    "allHits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -895,
+        "y": -930,
+        "time": 1092.7333333333318
+      }
+    ],
+    "finalInZone": true,
+    "zoneCount": 5
+  },
+  {
+    "hz": 60,
+    "id": 9,
+    "mode": "walk",
+    "covered": false,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [],
+    "allHits": [],
+    "finalInZone": false,
+    "zoneCount": 5
+  },
+  {
+    "hz": 60,
+    "id": 9,
+    "mode": "stand",
+    "covered": true,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -2129,
+        "y": -2166,
+        "time": 1092.6333333333318
+      }
+    ],
+    "allHits": [
+      {
+        "kind": "boss-special",
+        "type": 9,
+        "damage": 23.759999999999998,
+        "x": -2129,
+        "y": -2166,
+        "time": 1092.6333333333318
+      }
+    ],
+    "finalInZone": true,
+    "zoneCount": 5
+  },
+  {
+    "hz": 60,
+    "id": 9,
+    "mode": "walk",
+    "covered": true,
+    "warn": 1.3,
+    "kind": "caveSlime",
+    "initial": true,
+    "active": 0.7,
+    "speed": 72,
+    "hits": [],
+    "allHits": [],
+    "finalInZone": false,
+    "zoneCount": 5
+  }
+]

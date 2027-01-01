@@ -1,0 +1,9 @@
+# GRIMBORN .144 isolated regional score candidate
+Only src/audio.js changes: select a map-specific permutation of the project's existing 15 original themes at genuine run activation. Forest's complete original ordering and unchanged title cue are preserved. No new note, melody, rhythm, composition, instrument, audio asset, external source or generator; source objects and note/drum/section rendering logic byte-identical except theme selector. Existing boss mode continues within the same cue with its already authored intensity (extra drum/reed); no restart. This is different thematic order, not eight newly composed scores.
+ 
+- `tests/region-score.cjs <exact .144 baseline>`: 8 unique first cues; each list a permutation of all 15. 120 paired actual oscillator scheduling signatures (frequency/timbre/filters/amplitude/envelope, tempo, original calm and boss passages) exact to corresponding original cue. Forest and title exact, 120s slot timing, last slot beyond 30 min, 3.5s crossfades, pause/mute/interruption/resume, map captured at legitimate start, new run/menu no restart regression.
+- `tests/region-score-native.cjs <exact .144 baseline> --baseline` and candidate same runner: 8 real menu map choices, cinematic start, normal gameplay time boundary, pause/resume, death retry and expedition entry. Actual metadata first/second cue for each map as designed; exact player/save/time/gold/retry/expedition state between baseline/candidate.
+- Existing music.cjs, audio.cjs, landscape-altar-audio.cjs pass.
+- These are actual engine and WebAudio scheduling graph tests, not subjective listening, WebKit/physical iPhone or measured audio fidelity.
+
+Apply scoped `region-score.patch`, add two tests. Root regenerate script cache key/build portable and combined release smoke. Evidence: region-score-result.json, region-score-native-baseline.json and candidate.json, audio-regression.txt.
