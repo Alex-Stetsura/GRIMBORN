@@ -167,6 +167,25 @@ const LocationVisuals=(()=>{
    }else for(let j=0;j<5;j++){const x=w*(j+.4)/5,y=5+rn(j,9)*Math.max(3,h-10);line([[x,y],[x+5,y+.6],[x+9,y]],"#5b79704c",.7);}
   }else if(kind==="bogReeds"){
    for(let j=0;j<13;j++){const x=(j+.5)*w/13,y=h*(.25+.64*rn(j,7)),len=9+rn(j,11)*16;line([[x,y],[x-2,y-len*.5],[x+2,y-len]],"#67794d",1.1);line([[x,y-len*.3],[x+6,y-len*.6]],"#98a274",.8);ellipse(x+2,y-len,1.8,3.5,"#92785a");}
+  }else if(kind==="brokenMinersLantern"&&m===1){
+   // The actual quest's extinguished, broken mining lamp. Reuse the native
+   // Cave lantern wood/aged-metal palette, tipped across the stone with
+   // a bent roof and missing glass; not a new collision or light source.
+   g.save();g.translate(cx,yy);ellipse(-4,0,13,3,"#15171a8c");
+   g.save();g.translate(4,-4);g.rotate(-.82);
+   poly([[-6,-1],[5,-1],[6,-4],[4,-6],[-5,-6],[-6,-4]],wood[1],wood[4],.9);
+   poly([[-5,-6],[-5,-18],[4,-18],[5,-6]],"#302a25",wood[4],1);
+   // Empty dark interior, one remaining angular pane; the exposed frame
+   // and visibly displaced top make the break legible at native scale.
+   poly([[-3,-7],[-3,-15],[1,-15],[-1,-10],[2,-7]],"#222b2e");
+   poly([[1,-15],[3,-14],[3,-9],[1,-11],[-1,-10]],"#768b86","#435758",.65);
+   line([[-5,-17],[-5,-7]],"#8d7260",1.1);line([[4,-16],[6,-11],[4,-7]],"#947860",1.2);
+   poly([[-6,-18],[-3,-23],[5,-21],[7,-16],[2,-17],[-2,-16]],wood[2],wood[4],.9);
+   line([[-4,-20],[0,-21],[5,-18]],"#b39372",.8);
+   line([[-5,-5],[4,-4]],wood[3],.8);g.restore();
+   poly([[-8,-1],[-5,-5],[-3,-1]],"#607976","#29383a",.65);
+   poly([[1,1],[3,-3],[6,0]],"#7d9390","#34494a",.6);
+   line([[-8,-1],[-5,-4]],"#b9cfca",.65);g.restore();
   }else if(kind==="minersLantern"||kind==="villageCandle"||kind==="cathedralCandle"){
    const n=kind==="cathedralCandle"?3:1;
    for(let j=0;j<n;j++)if(kind==="minersLantern")lantern(cx,yy,false);else{const x=(j+.5)*w/n,y=yy-(j%2)*4;ellipse(x,y,4,2,dark);bevel(x-2,y-11,4,11,"#ab8c5f","#c4ac75");rect(x-1,y-13,2,2,"#292421");}
@@ -253,30 +272,59 @@ const LocationVisuals=(()=>{
    ellipse(cx,2,4,4,accent);line([[cx,7],[cx,h-17]],bright,1);line([[cx-8,10],[cx+8,10]],bright,1);
    line([[2,h-9],[w-3,h-9]],bright,.8);
   }else if(kind==="forestWatchSign"&&m===0){
-   // Original broken Forest watch sign. Same local envelope as the old
-   // quest icon; use the actual first-map log/bridge wood palette and
-   // painter. This decorative kind is used only by drawStatic, not collision.
+   // Forest original: a shattered last watch sign, abandoned lantern and
+   // traces of the ravens. The old emblem survives on the damaged shield.
    g.save();g.translate(cx,yy);
-   ellipse(0,0,9,3,"#15171a8c");
-   branch([[1,-1],[-1,-24],[-3,-41]],4.1);
-   // Crossbar: chipped edges, exposed end-grain and a pair of metal pins.
-   poly([[-17,-43],[-13,-44],[12,-42],[16,-40],[13,-38],[-16,-39]],wood[1],wood[4],.9);
-   line([[-15,-42],[-12,-43],[12,-41]],wood[3],1.2);
-   line([[-13,-40],[-2,-40],[11,-39]],wood[0],.85);
-   ellipse(-11,-40,1.1,.9,"#b4a07e");ellipse(10,-39,1,.8,"#98896d");
-   // Keep the original dark green watch cloth and pale, familiar glyph;
-   // broad folded planes and frayed corners give it real depth at phone size.
-   poly([[-13,-40],[12,-39],[13,-31],[11,-22],[12,-17],[5,-19],[1,-16],[-5,-20],[-11,-18],[-13,-25]],"#3a5544","#202c23",1);
-   poly([[-12,-39],[-5,-39],[-6,-31],[-4,-23],[-5,-20],[-10,-19],[-11,-27]],"#52644a");
-   poly([[6,-39],[12,-38],[13,-30],[11,-23],[12,-17],[7,-19],[5,-25]],"#2b3d31");
-   line([[-12,-38],[-11,-27],[-10,-20]],"#88906f",.65);
-   line([[3,-38],[2,-31],[4,-23]],"#344636",.75);
-   line([[-10,-35],[9,-34]],"#c1a477",1.85);
-   line([[-1,-34],[0,-21]],"#c1a477",2.45);
-   line([[-6,-28],[6,-27]],"#c1a477",1.85);
-   line([[-9,-34],[7,-33]],"#e0c596",.45);
-   // Splinter projecting below the damaged bottom edge, not a second prop.
-   line([[1,-15],[2,-9],[1,-4]],wood[2],.85);
+   ellipse(0,0,15,4.6,"#15171a8c");ellipse(1,1,7,2.4,"#171915d0");
+   // A broad, split three-sided timber with visible end grain, not a line.
+   poly([[-5,-2],[-7,-35],[-5,-47],[-1,-50],[1,-46],[5,-49],[7,-45],[8,-35],[6,-4],[2,1]],wood[0],wood[4],1.2);
+   poly([[-5,-46],[0,-48],[1,-6],[-3,-1],[-5,-5]],wood[2]);
+   poly([[0,-48],[5,-44],[6,-35],[5,-5],[2,0],[1,-7]],wood[1]);
+   line([[-3,-43],[-2,-34],[-3,-21],[-2,-11],[-3,-4]],wood[3],1.1);
+   line([[3,-42],[4,-34],[3,-32],[4,-22],[3,-15],[4,-8]],wood[0],1.05);
+   // Splintered cap, grain rings and two dark forged clamps.
+   poly([[-5,-47],[-1,-50],[1,-46],[5,-49],[7,-45],[2,-43]],wood[3],wood[0],.8);
+   line([[-2,-47],[1,-48],[4,-45]],wood[1],.8);
+   poly([[-5,-12],[5,-11],[5,-8],[-4,-9]],"#434643","#272b28",.8);
+   line([[-4,-11],[3,-10]],"#8e8d75",.65);
+   // Deep sculpted shield mount: rear face, bevel, then inset forest green.
+   poly([[-16,-37],[-8,-45],[5,-44],[7,-39],[12,-40],[13,-36],[17,-35],[16,-26],[11,-19],[1,-15],[-10,-19],[-18,-29]],"#29221e",wood[4],1.2);
+   poly([[-16,-38],[-8,-45],[5,-44],[5,-40],[8,-38],[11,-39],[14,-36],[13,-27],[8,-20],[0,-17],[-10,-22],[-17,-30]],wood[1],wood[4],1);
+   poly([[-14,-37],[-8,-42],[3,-41],[4,-39],[8,-36],[10,-37],[11,-35],[10,-28],[6,-23],[-1,-20],[-8,-24],[-14,-30]],"#465a44","#2a382d",.8);
+   poly([[-14,-37],[-8,-42],[-4,-41],[-6,-32],[-3,-23],[-1,-20],[-8,-24],[-14,-30]],"#596c4e");
+   poly([[5,-39],[8,-36],[10,-37],[11,-35],[10,-28],[6,-23],[2,-21],[4,-30]],"#303e31");
+   line([[-16,-38],[-8,-44],[5,-43]],wood[3],1.25);
+   // Real missing bite in the upper-right rim, exposed fractured fibres.
+   line([[5,-43],[5,-40],[8,-38],[11,-39],[14,-35]],wood[3],1.4);
+   line([[14,-31],[9,-30],[10,-27],[7,-25],[6,-23]],"#25271d",1.15);
+   line([[13,-31],[9,-30],[9,-27],[7,-26]],wood[2],.55);
+   line([[14,-35],[13,-27],[8,-20],[0,-17]],wood[0],1.15);
+   line([[-16,-35],[-15,-30],[-11,-26]],wood[2],.85);
+   // Large carved emblem precisely retains the two crossbars and stem.
+   line([[-9,-34],[6,-33]],"#241f1a",3.15);line([[-2,-33],[-1,-24]],"#241f1a",3.10);line([[-6,-29],[3,-28]],"#241f1a",2.70);
+   line([[-9,-35],[6,-34]],"#c1a477",1.85);line([[-2,-34],[-1,-25]],"#d4b68a",1.9);line([[-6,-30],[3,-29]],"#c1a477",1.65);
+   for(const [x,y] of [[-8,-42],[-14,-35],[10,-34],[-1,-20]]){ellipse(x,y,1.3,1.1,"#333531");ellipse(x-.35,y-.4,.65,.55,"#a89b77");}
+   // Worn real cloth tied around the post, not a big flat rectangular flag.
+   poly([[-7,-19],[-1,-20],[7,-18],[8,-15],[2,-14],[-1,-15],[-5,-12],[-8,-13]],"#3a5544","#27372c",.8);
+   poly([[-7,-18],[-3,-19],[-2,-16],[-5,-13],[-7,-14]],"#667558");
+   poly([[3,-16],[7,-17],[10,-10],[7,-9],[6,-6],[2,-9]],"#344636","#29392c",.7);
+   line([[3,-16],[6,-13],[7,-10]],"#87906b",.7);
+   // Broken stones and wet moss anchor it physically in the native Forest.
+   poly([[-13,-1],[-10,-5],[-5,-5],[-2,-1],[-5,3],[-13,2]],"#484d40","#252d28",.85);poly([[-12,-2],[-10,-4],[-6,-4],[-5,-1],[-9,0]],"#777d6b");
+   poly([[6,0],[8,-4],[13,-3],[16,1],[12,3],[6,2]],"#454a3c","#262c25",.85);poly([[8,-3],[13,-2],[14,0],[10,1]],"#6f755f");
+   line([[-12,1],[-7,1]],"#62744d",1.6);line([[8,2],[13,1]],"#62744d",1.4);
+   // The watchman left his ordinary native lamp on the ground. Reuse
+   // the actual regional lantern painter at a tipped, small scale; no
+   // flame overlay and no light source. Only its dead glass is darkened.
+   g.save();g.translate(17,2);g.rotate(.65);g.scale(.73,.73);lantern(0,0,false);
+   rect(-2,-14,4,9,"#3a463a");line([[-1.2,-13],[-1.2,-7]],"#798773",.8);
+   g.restore();
+   // A few unmistakably dark, naturally scattered raven feathers. Their
+   // little central shafts sit on the ground; no glowing or new marker.
+   function feather(x,y,angle,n){g.save();g.translate(x,y);g.rotate(angle);g.scale(n,n);
+    poly([[0,2],[-2,-1],[-2.8,-5],[-1,-9],[1,-10],[2.5,-7],[2.6,-4],[1,-1]],"#202321","#171a18",.65);
+    line([[0,2],[0,-3],[.6,-8]],"#85877a",.5);line([[-1.5,-5],[-.2,-4],[1.8,-6]],"#575d50",.5);g.restore();}
+   feather(-18,3,-.88,.8);feather(-8,5,.9,.72);feather(4,4,-1.23,.62);
    g.restore();
   }else if(kind==="fortBanner"){
    branch([[cx,yy],[cx,yy-58]],3.3);line([[cx-13,yy-56],[cx+13,yy-56]],wood[2],3);

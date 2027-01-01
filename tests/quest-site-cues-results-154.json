@@ -1,0 +1,306 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 0,
+    "farPixels": 7147,
+    "nearPixels": 6585,
+    "activePixels": 7147,
+    "lowPixels": 1837,
+    "unseenPixels": 6305,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 121,
+    "alphaOld": 6357,
+    "alphaNew": 6357,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 1,
+    "farPixels": 3846,
+    "nearPixels": 3424,
+    "activePixels": 3846,
+    "lowPixels": 1008,
+    "unseenPixels": 3071,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 66,
+    "alphaOld": 3024,
+    "alphaNew": 3027,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 2,
+    "farPixels": 1243,
+    "nearPixels": 1154,
+    "activePixels": 1243,
+    "lowPixels": 379,
+    "unseenPixels": 201,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 62,
+    "alphaOld": 201,
+    "alphaNew": 213,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 3,
+    "farPixels": 1096,
+    "nearPixels": 1007,
+    "activePixels": 1096,
+    "lowPixels": 335,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 66,
+    "alphaOld": 1107,
+    "alphaNew": 1109,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 4,
+    "farPixels": 1523,
+    "nearPixels": 1335,
+    "activePixels": 1523,
+    "lowPixels": 444,
+    "unseenPixels": 44,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 541,
+    "alphaOld": 862,
+    "alphaNew": 858,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 5,
+    "farPixels": 3553,
+    "nearPixels": 3456,
+    "activePixels": 3553,
+    "lowPixels": 678,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 2882,
+    "alphaOld": 2861,
+    "alphaNew": 2842,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 6,
+    "farPixels": 1138,
+    "nearPixels": 979,
+    "activePixels": 185,
+    "lowPixels": 350,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 108,
+    "alphaOld": 2157,
+    "alphaNew": 2265,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "map": 7,
+    "farPixels": 1145,
+    "nearPixels": 1037,
+    "activePixels": 1145,
+    "lowPixels": 361,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 135,
+    "alphaOld": 1510,
+    "alphaNew": 1510,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 0,
+    "farPixels": 7087,
+    "nearPixels": 6656,
+    "activePixels": 7087,
+    "lowPixels": 1826,
+    "unseenPixels": 6247,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 121,
+    "alphaOld": 6411,
+    "alphaNew": 6411,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 1,
+    "farPixels": 3845,
+    "nearPixels": 3408,
+    "activePixels": 3845,
+    "lowPixels": 1008,
+    "unseenPixels": 3070,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 66,
+    "alphaOld": 3024,
+    "alphaNew": 3027,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 2,
+    "farPixels": 1243,
+    "nearPixels": 1154,
+    "activePixels": 1243,
+    "lowPixels": 379,
+    "unseenPixels": 201,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 62,
+    "alphaOld": 201,
+    "alphaNew": 213,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 3,
+    "farPixels": 1096,
+    "nearPixels": 990,
+    "activePixels": 1096,
+    "lowPixels": 335,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 66,
+    "alphaOld": 1107,
+    "alphaNew": 1109,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 4,
+    "farPixels": 1494,
+    "nearPixels": 1352,
+    "activePixels": 1494,
+    "lowPixels": 443,
+    "unseenPixels": 42,
+    "staticDetailBeforeDiscovery": true,
+    "discoveryLayerChangedPixels": 527,
+    "alphaOld": 843,
+    "alphaNew": 840,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 5,
+    "farPixels": 3550,
+    "nearPixels": 3444,
+    "activePixels": 3550,
+    "lowPixels": 677,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 2882,
+    "alphaOld": 2861,
+    "alphaNew": 2841,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 6,
+    "farPixels": 1138,
+    "nearPixels": 979,
+    "activePixels": 199,
+    "lowPixels": 350,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 108,
+    "alphaOld": 4314,
+    "alphaNew": 4422,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "map": 7,
+    "farPixels": 1145,
+    "nearPixels": 1037,
+    "activePixels": 1145,
+    "lowPixels": 361,
+    "unseenPixels": 0,
+    "staticDetailBeforeDiscovery": false,
+    "discoveryLayerChangedPixels": 135,
+    "alphaOld": 1510,
+    "alphaNew": 1510,
+    "discoveredSecretExact": true,
+    "realHudExact": true,
+    "animated": true
+  }
+]
