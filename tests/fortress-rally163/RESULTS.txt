@@ -1,0 +1,9 @@
+GRIMBORN / Stage3 ordinary support role audit.
+Read-only actual native engine controlled fixture, not an earned run. TEST.162 source runtime equivalent TEST.163 (only diagnostic change), exact relevant source SHA verified against b424ca9. No game source changes, no root/deployment edits.
+Existing tests cover Forest shield, Cave finite full heals, Swamp fast XP thief, Fortress physical interposition, Cathedral reflection/incense, Necropolis screens, Abyss weakness and seeker. No forced changes to those roles.
+Confirmed unresolved Fortress banner #28 rally applies to late ordinary #47 Chain Warden and #56 Iron Brazier (eligible ally selection, actual warning, actual accepted enemy:support event). Existing rally multiplier 1.20 active on the actual source for exactly existing 3s window, but their special attack calls pass plain metadata lacking nightRallyUntil. Central takeDamage's nightEnemyDamageFactor(source) reads no buff, therefore actual concrete accepted hits unchanged despite valid buff. At both 22/60Hz paired control clears only buff after actual rally while all other setup and actual damage geometry equal:
+#26 real arbalest special positive control: 10.4 -> 12.48 (1.20).
+#47 real committed chain crossing: 11.2 -> 11.2 (1.00).
+#56 real pendulum swept contact: 11.6 -> 11.6 (1.00).
+All hits occurred before accepted rally expiry. Exact timings/positions in rally-proof.json.
+Candidate if separately authorized: multiply only two source-specific preexisting late Fortress special damage expressions by nightEnemyDamageFactor(e), equivalent to existing nightHurt convention. No changes to support target eligibility, rates, timers, geometry, enemy stats, rewards, state or art; central metadata factor stays 1 (no double application). No patch performed.

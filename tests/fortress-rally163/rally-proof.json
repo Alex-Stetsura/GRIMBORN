@@ -1,0 +1,456 @@
+{
+  "base": "TEST.162 runtime same support source as .163",
+  "fixture": "controlled actual engine spawn/warning/movement/contact/events, not earned run; paired control clears only after actual accepted rally",
+  "rows": [
+    {
+      "id": 26,
+      "hz": 22,
+      "active": {
+        "id": 26,
+        "hz": 22,
+        "control": false,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.5454545454554,
+        "activeRally": true,
+        "factor": 1.2,
+        "damage": 12.480000000000018,
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 12.480000000000018,
+            "at": 302.5454545454554,
+            "hp": 987.52
+          }
+        ],
+        "hp": 987.52,
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "control": {
+        "id": 26,
+        "hz": 22,
+        "control": true,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.5454545454554,
+        "activeRally": false,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "at": 302.5454545454554,
+            "hp": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "ratio": 1.2000000000000044,
+      "expectedExistingRatio": 1.2,
+      "defect": false
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "active": {
+        "id": 47,
+        "hz": 22,
+        "control": false,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.27272727272805,
+        "activeRally": true,
+        "factor": 1.2,
+        "damage": 11.200000000000045,
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "at": 302.27272727272805,
+            "hp": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        }
+      },
+      "control": {
+        "id": 47,
+        "hz": 22,
+        "control": true,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.27272727272805,
+        "activeRally": false,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "at": 302.27272727272805,
+            "hp": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        }
+      },
+      "ratio": 1,
+      "expectedExistingRatio": 1.2,
+      "defect": true
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "active": {
+        "id": 56,
+        "hz": 22,
+        "control": false,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.8181818181828,
+        "activeRally": true,
+        "factor": 1.2,
+        "damage": 11.600000000000023,
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "at": 302.8181818181828,
+            "hp": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "control": {
+        "id": 56,
+        "hz": 22,
+        "control": true,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.8181818181828,
+        "activeRally": false,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "at": 302.8181818181828,
+            "hp": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "ratio": 1,
+      "expectedExistingRatio": 1.2,
+      "defect": true
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "active": {
+        "id": 26,
+        "hz": 60,
+        "control": false,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.4499999999978,
+        "activeRally": true,
+        "factor": 1.2,
+        "damage": 12.480000000000018,
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 12.480000000000018,
+            "at": 302.4499999999978,
+            "hp": 987.52
+          }
+        ],
+        "hp": 987.52,
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "control": {
+        "id": 26,
+        "hz": 60,
+        "control": true,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.4499999999978,
+        "activeRally": false,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "at": 302.4499999999978,
+            "hp": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "ratio": 1.2000000000000044,
+      "expectedExistingRatio": 1.2,
+      "defect": false
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "active": {
+        "id": 47,
+        "hz": 60,
+        "control": false,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.21666666666465,
+        "activeRally": true,
+        "factor": 1.2,
+        "damage": 11.200000000000045,
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "at": 302.21666666666465,
+            "hp": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        }
+      },
+      "control": {
+        "id": 47,
+        "hz": 60,
+        "control": true,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.21666666666465,
+        "activeRally": false,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "at": 302.21666666666465,
+            "hp": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        }
+      },
+      "ratio": 1,
+      "expectedExistingRatio": 1.2,
+      "defect": true
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "active": {
+        "id": 56,
+        "hz": 60,
+        "control": false,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.76666666666415,
+        "activeRally": true,
+        "factor": 1.2,
+        "damage": 11.600000000000023,
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "at": 302.76666666666415,
+            "hp": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "control": {
+        "id": 56,
+        "hz": 60,
+        "control": true,
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.76666666666415,
+        "activeRally": false,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "at": 302.76666666666415,
+            "hp": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "ratio": 1,
+      "expectedExistingRatio": 1.2,
+      "defect": true
+    }
+  ]
+}

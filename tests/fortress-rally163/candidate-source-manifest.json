@@ -1,0 +1,15 @@
+{
+  "base": "b424ca9",
+  "files": [
+    {
+      "path": "src/late-species.js",
+      "before": "caf89830ca1f10991e884e01c2aaac01727cc162c949c0b957747a2c1f21489c",
+      "after": "3bb2a0bca1212f35184f0ed0463c84691f128068e7afb9c0b3d5c9db1c910613"
+    },
+    {
+      "path": "src/forge-pendulum.js",
+      "before": "6af9f2dcc90c22a1426e2cef82e403a01f101f8b97069fddc02e012cce1cde73",
+      "after": "3541e571622c12887b55f326d2605f6cf98e977d5343e6e2c7df4406b84af21f"
+    }
+  ]
+}

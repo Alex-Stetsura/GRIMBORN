@@ -1,0 +1,51 @@
+{
+  "base": "TEST.162 f5112e9 runtime equivalent",
+  "target": "TEST.163 b424ca9",
+  "files": [
+    {
+      "path": "src/night-enemies.js",
+      "sha256": "9a510614fc92311ffdc5ccfedd987e9d29ef26e32a2f2902d5b1014aec21ebe8",
+      "exact163": true
+    },
+    {
+      "path": "src/night-rules.js",
+      "sha256": "1c7eda1f6443332dd9fdca53b6981d8b0a33c30c2cee823772b1a68b1f6b4f73",
+      "exact163": true
+    },
+    {
+      "path": "src/late-species.js",
+      "sha256": "caf89830ca1f10991e884e01c2aaac01727cc162c949c0b957747a2c1f21489c",
+      "exact163": true
+    },
+    {
+      "path": "src/forge-pendulum.js",
+      "sha256": "6af9f2dcc90c22a1426e2cef82e403a01f101f8b97069fddc02e012cce1cde73",
+      "exact163": true
+    },
+    {
+      "path": "src/player.js",
+      "sha256": "5751bcaee7efe2c670553545cd9710ba594649848b47e1cf2fcb1cf2e2f18db8",
+      "exact163": true
+    },
+    {
+      "path": "src/enemies.js",
+      "sha256": "14071891cd04b8b0376f7688eca63715ef736974b3b6fb5c7fa2eaad85317f08",
+      "exact163": true
+    },
+    {
+      "path": "src/combat.js",
+      "sha256": "c4f6f417c38c0b9d9cb3f9199e6b78873739812557a69707f437e0b4ae844e3f",
+      "exact163": true
+    },
+    {
+      "path": "src/renderer.js",
+      "sha256": "4d093f97313366d7be1bd1a08e43ea533ed1f1c6d7259a88450f5425faea70d0",
+      "exact163": true
+    },
+    {
+      "path": "tests/regression.cjs",
+      "sha256": "18c7ea2223e81deea82a8bd1f93f5be1cfe9dcc0efba303588305e75cdeb1290",
+      "exact163": true
+    }
+  ]
+}

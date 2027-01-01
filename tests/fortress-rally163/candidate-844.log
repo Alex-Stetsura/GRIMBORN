@@ -1,0 +1,211 @@
+{
+  "view": [
+    844,
+    390,
+    3
+  ],
+  "exactFrames": 18,
+  "exactStates": 18,
+  "changedActive": 4,
+  "actualBannerCap": true,
+  "rows": [
+    {
+      "id": 26,
+      "hz": 22,
+      "mode": "active",
+      "before": 12.480000000000018,
+      "after": 12.480000000000018,
+      "geometryExact": true,
+      "hitAt": 302.5454545454554
+    },
+    {
+      "id": 26,
+      "hz": 22,
+      "mode": "control",
+      "before": 10.399999999999977,
+      "after": 10.399999999999977,
+      "geometryExact": true,
+      "hitAt": 302.5454545454554
+    },
+    {
+      "id": 26,
+      "hz": 22,
+      "mode": "expired",
+      "before": 10.399999999999977,
+      "after": 10.399999999999977,
+      "geometryExact": true,
+      "hitAt": 305.5464545454554
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "active",
+      "before": 11.200000000000045,
+      "after": 13.440000000000055,
+      "geometryExact": true,
+      "hitAt": 302.27272727272805
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "control",
+      "before": 11.200000000000045,
+      "after": 11.200000000000045,
+      "geometryExact": true,
+      "hitAt": 302.27272727272805
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "expired",
+      "before": 11.200000000000045,
+      "after": 11.200000000000045,
+      "geometryExact": true,
+      "hitAt": 305.273727272728
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "dodge",
+      "before": 0,
+      "after": 0,
+      "geometryExact": true,
+      "hitAt": null
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "active",
+      "before": 11.600000000000023,
+      "after": 13.919999999999959,
+      "geometryExact": true,
+      "hitAt": 302.8181818181828
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "control",
+      "before": 11.600000000000023,
+      "after": 11.600000000000023,
+      "geometryExact": true,
+      "hitAt": 302.8181818181828
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "expired",
+      "before": 11.600000000000023,
+      "after": 11.600000000000023,
+      "geometryExact": true,
+      "hitAt": 305.81918181818276
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "dodge",
+      "before": 0,
+      "after": 0,
+      "geometryExact": true,
+      "hitAt": null
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "mode": "active",
+      "before": 12.480000000000018,
+      "after": 12.480000000000018,
+      "geometryExact": true,
+      "hitAt": 302.4499999999978
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "mode": "control",
+      "before": 10.399999999999977,
+      "after": 10.399999999999977,
+      "geometryExact": true,
+      "hitAt": 302.4499999999978
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "mode": "expired",
+      "before": 10.399999999999977,
+      "after": 10.399999999999977,
+      "geometryExact": true,
+      "hitAt": 305.45099999999775
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "active",
+      "before": 11.200000000000045,
+      "after": 13.440000000000055,
+      "geometryExact": true,
+      "hitAt": 302.21666666666465
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "control",
+      "before": 11.200000000000045,
+      "after": 11.200000000000045,
+      "geometryExact": true,
+      "hitAt": 302.21666666666465
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "expired",
+      "before": 11.200000000000045,
+      "after": 11.200000000000045,
+      "geometryExact": true,
+      "hitAt": 305.2176666666646
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "dodge",
+      "before": 0,
+      "after": 0,
+      "geometryExact": true,
+      "hitAt": null
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "active",
+      "before": 11.600000000000023,
+      "after": 13.919999999999959,
+      "geometryExact": true,
+      "hitAt": 302.76666666666415
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "control",
+      "before": 11.600000000000023,
+      "after": 11.600000000000023,
+      "geometryExact": true,
+      "hitAt": 302.76666666666415
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "expired",
+      "before": 11.600000000000023,
+      "after": 11.600000000000023,
+      "geometryExact": true,
+      "hitAt": 305.7676666666641
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "dodge",
+      "before": 0,
+      "after": 0,
+      "geometryExact": true,
+      "hitAt": null
+    }
+  ]
+}
