@@ -1,0 +1,1641 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-release-balance145",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 1,
+  "map": 2,
+  "seedOffset": 4,
+  "results": [
+    {
+      "villageProgressionAudit": true,
+      "adaptiveTargetPolicy": true,
+      "adaptiveChecks": 816,
+      "huntressControlPolicy": true,
+      "priorCampaign": {
+        "hero": 2,
+        "seed": 12764594,
+        "forestDifficulty": 1,
+        "forestSeconds": 1890.04,
+        "forestEarned": 522,
+        "forestSha256": "c68821051e7847f5b69b8d7e53cd82c2ea8df0ffceaa3739476f8c877767f051",
+        "forestFile": "huntress-warrior-policy-1-seed-4.json",
+        "caveDifficulty": 0,
+        "caveSeconds": 1870.96,
+        "caveNetPayout": 434,
+        "caveSha256": "598f3d00dbf7425dbdc196c40ec14172c3a8ee1941d0b8acb976d4691174cb43",
+        "caveFile": "cave-earned-h2-d0.json",
+        "historicalClassSpend": 660,
+        "historicalCaveMasterySpend": 420,
+        "newVillageMasterySpend": 480,
+        "reconstructedHistoricalCash": 1616
+      },
+      "startingReserve": 56,
+      "earnedRelic": "fallenSeal",
+      "relicCharged": false,
+      "villageCleared": false,
+      "swampUnlocked": false,
+      "survivalRanks": {
+        "speed": 2,
+        "regen": 2,
+        "ward": 1,
+        "armor": 0.12125,
+        "gust": 5
+      },
+      "legalBudget": 1560,
+      "openingRank": "damage",
+      "groundWarn": true,
+      "evolutionAware": true,
+      "bossFocus": false,
+      "focusLog": [
+        {
+          "time": 182,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 394,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 550,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 554,
+          "mode": "nearest-recurring",
+          "crowd": 11,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 577,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.8773,
+          "reachable": true
+        },
+        {
+          "time": 581,
+          "mode": "nearest-recurring",
+          "crowd": 7,
+          "hp": 0.9893,
+          "reachable": false
+        },
+        {
+          "time": 726,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 738,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 0.9739,
+          "reachable": true
+        },
+        {
+          "time": 746,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 748,
+          "mode": "nearest-recurring",
+          "crowd": 7,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 750,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 752,
+          "mode": "nearest-recurring",
+          "crowd": 16,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 771,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 773,
+          "mode": "nearest-recurring",
+          "crowd": 39,
+          "hp": 0.9675,
+          "reachable": true
+        },
+        {
+          "time": 777,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 781,
+          "mode": "nearest-recurring",
+          "crowd": 40,
+          "hp": 0.9649,
+          "reachable": true
+        },
+        {
+          "time": 922,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 924,
+          "mode": "nearest-recurring",
+          "crowd": 13,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 930,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 932,
+          "mode": "nearest-recurring",
+          "crowd": 5,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 936,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 942,
+          "mode": "nearest-recurring",
+          "crowd": 5,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 944,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 950,
+          "mode": "nearest-recurring",
+          "crowd": 33,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 954,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 958,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 964,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 977,
+          "mode": "nearest-recurring",
+          "crowd": 14,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 987,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 997,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 1030,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1032,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1034,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1038,
+          "mode": "nearest-recurring",
+          "crowd": 15,
+          "hp": 0.9356,
+          "reachable": true
+        },
+        {
+          "time": 1048,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.7422,
+          "reachable": true
+        },
+        {
+          "time": 1052,
+          "mode": "nearest-recurring",
+          "crowd": 29,
+          "hp": 0.6183,
+          "reachable": true
+        },
+        {
+          "time": 1077,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.775,
+          "reachable": true
+        },
+        {
+          "time": 1079,
+          "mode": "nearest-recurring",
+          "crowd": 4,
+          "hp": 0.793,
+          "reachable": true
+        },
+        {
+          "time": 1089,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.8827,
+          "reachable": true
+        },
+        {
+          "time": 1093,
+          "mode": "nearest-recurring",
+          "crowd": 21,
+          "hp": 0.9786,
+          "reachable": true
+        },
+        {
+          "time": 1120,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1122,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1126,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 0.9825,
+          "reachable": true
+        },
+        {
+          "time": 1132,
+          "mode": "nearest-recurring",
+          "crowd": 30,
+          "hp": 0.8989,
+          "reachable": true
+        },
+        {
+          "time": 1136,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 0.8747,
+          "reachable": true
+        },
+        {
+          "time": 1144,
+          "mode": "nearest-recurring",
+          "crowd": 9,
+          "hp": 0.9465,
+          "reachable": false
+        },
+        {
+          "time": 1156,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1158,
+          "mode": "nearest-recurring",
+          "crowd": 5,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1164,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1173,
+          "mode": "nearest-recurring",
+          "crowd": 5,
+          "hp": 0.8253,
+          "reachable": false
+        },
+        {
+          "time": 1195,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1197,
+          "mode": "nearest-recurring",
+          "crowd": 11,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1207,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.9126,
+          "reachable": true
+        },
+        {
+          "time": 1211,
+          "mode": "nearest-recurring",
+          "crowd": 6,
+          "hp": 0.9485,
+          "reachable": true
+        },
+        {
+          "time": 1275,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1277,
+          "mode": "nearest-recurring",
+          "crowd": 4,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1295,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1307,
+          "mode": "nearest-recurring",
+          "crowd": 6,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 1336,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1360,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1362,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.9647,
+          "reachable": true
+        },
+        {
+          "time": 1381,
+          "mode": "nearest-recurring",
+          "crowd": 8,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 1403,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1405,
+          "mode": "nearest-recurring",
+          "crowd": 8,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1415,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.8405,
+          "reachable": true
+        },
+        {
+          "time": 1417,
+          "mode": "nearest-recurring",
+          "crowd": 51,
+          "hp": 0.7935,
+          "reachable": true
+        },
+        {
+          "time": 1438,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.6784,
+          "reachable": true
+        },
+        {
+          "time": 1440,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 0.6964,
+          "reachable": true
+        },
+        {
+          "time": 1442,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.7143,
+          "reachable": true
+        },
+        {
+          "time": 1446,
+          "mode": "nearest-recurring",
+          "crowd": 9,
+          "hp": 0.7502,
+          "reachable": true
+        },
+        {
+          "time": 1452,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 0.6918,
+          "reachable": true
+        },
+        {
+          "time": 1466,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 0.7487,
+          "reachable": false
+        },
+        {
+          "time": 1470,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.7846,
+          "reachable": true
+        },
+        {
+          "time": 1472,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 0.8025,
+          "reachable": false
+        },
+        {
+          "time": 1485,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 0.9102,
+          "reachable": true
+        },
+        {
+          "time": 1495,
+          "mode": "nearest-recurring",
+          "crowd": 32,
+          "hp": 0.8972,
+          "reachable": true
+        },
+        {
+          "time": 1532,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1536,
+          "mode": "nearest-recurring",
+          "crowd": 12,
+          "hp": 0.9493,
+          "reachable": true
+        },
+        {
+          "time": 1542,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.9991,
+          "reachable": true
+        },
+        {
+          "time": 1548,
+          "mode": "nearest-recurring",
+          "crowd": 6,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1554,
+          "mode": "recurring",
+          "crowd": 1,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1562,
+          "mode": "nearest-recurring",
+          "crowd": 13,
+          "hp": 0.9089,
+          "reachable": true
+        },
+        {
+          "time": 1572,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.9949,
+          "reachable": true
+        },
+        {
+          "time": 1595,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": false
+        },
+        {
+          "time": 1607,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1611,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 1,
+          "reachable": true
+        },
+        {
+          "time": 1613,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.9584,
+          "reachable": true
+        },
+        {
+          "time": 1625,
+          "mode": "nearest-recurring",
+          "crowd": 3,
+          "hp": 0.9373,
+          "reachable": true
+        },
+        {
+          "time": 1627,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.9552,
+          "reachable": true
+        },
+        {
+          "time": 1630,
+          "mode": "nearest-recurring",
+          "crowd": 53,
+          "hp": 0.8617,
+          "reachable": true
+        },
+        {
+          "time": 1642,
+          "mode": "recurring",
+          "crowd": 0,
+          "hp": 0.7303,
+          "reachable": true
+        },
+        {
+          "time": 1644,
+          "mode": "nearest-recurring",
+          "crowd": 41,
+          "hp": 0.521,
+          "reachable": true
+        }
+      ],
+      "mapFixtureUnlocked": true,
+      "scrollPurchased": false,
+      "purchaseLog": [
+        {
+          "id": "damage",
+          "cost": 50
+        },
+        {
+          "id": "damage",
+          "cost": 85
+        },
+        {
+          "id": "damage",
+          "cost": 120
+        },
+        {
+          "id": "regen",
+          "cost": 50
+        },
+        {
+          "id": "regen",
+          "cost": 85
+        },
+        {
+          "id": "hp",
+          "cost": 50
+        },
+        {
+          "id": "hp",
+          "cost": 85
+        },
+        {
+          "id": "armor",
+          "cost": 50
+        },
+        {
+          "id": "armor",
+          "cost": 85
+        },
+        {
+          "id": "cave-local-damage",
+          "cost": 60
+        },
+        {
+          "id": "cave-local-damage",
+          "cost": 80
+        },
+        {
+          "id": "cave-local-health",
+          "cost": 60
+        },
+        {
+          "id": "cave-local-health",
+          "cost": 80
+        },
+        {
+          "id": "cave-local-armor",
+          "cost": 60
+        },
+        {
+          "id": "cave-local-armor",
+          "cost": 80
+        },
+        {
+          "id": "local-damage",
+          "cost": 70
+        },
+        {
+          "id": "local-damage",
+          "cost": 90
+        },
+        {
+          "id": "local-health",
+          "cost": 70
+        },
+        {
+          "id": "local-health",
+          "cost": 90
+        },
+        {
+          "id": "local-armor",
+          "cost": 70
+        },
+        {
+          "id": "local-armor",
+          "cost": 90
+        }
+      ],
+      "rootAware": true,
+      "rootCuts": [],
+      "goalFollow": true,
+      "lateAware": false,
+      "goal": "multi",
+      "goalText": "Цель достигнута: Тайная очередь",
+      "deathCause": {
+        "type": "hurt",
+        "at": 1656.6399999990733,
+        "x": -2617.3,
+        "y": 4268.9,
+        "hp": 0,
+        "maxHp": 167.109375,
+        "sourceType": 10,
+        "big": true,
+        "kind": "boss-special",
+        "kindLabel": "Спецприём",
+        "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+        "attack": "Мясницкий размах",
+        "mode": "warning",
+        "tip": "Эта атака имеет предупреждение. Следи за выделенной зоной или линией и уходи до её активации. Запись не доказывает, что уклонение было возможно в любой позиции.",
+        "icon": "♜",
+        "sx": -2637.6,
+        "sy": 4235.5,
+        "hpBefore": 5.797128133613228,
+        "amount": 5.797128133613228,
+        "armor": 3.3077,
+        "trait": 0,
+        "resolved": 23.9723,
+        "lethal": true
+      },
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12764594,
+      "policy": "auto-target",
+      "difficulty": 1,
+      "map": 2,
+      "minAliveHpRatio": 0.03,
+      "minimumHpAt": 1655.92,
+      "lowHpSeconds": 5.2,
+      "init": {
+        "hp": 167.109375,
+        "damage": 28.51835000000001,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 1656.64,
+      "kills": 7874,
+      "level": 33,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": -18.18,
+      "maxHp": 167.109375,
+      "gold": 486,
+      "earned": 444,
+      "damageEvents": {
+        "count": 70,
+        "sum": 787.6278544431271
+      },
+      "peakEnemies": 130,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 8044
+      },
+      "giftChoices": [
+        {
+          "time": 200.24,
+          "type": 10,
+          "accepted": false
+        },
+        {
+          "time": 782.4,
+          "type": 11,
+          "accepted": false
+        }
+      ],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 10,
+          "finalGuardian": false,
+          "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+          "start": 180,
+          "hp": 1516,
+          "maxHp": 1516,
+          "end": 197
+        },
+        {
+          "wave": 2,
+          "type": 11,
+          "finalGuardian": false,
+          "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+          "start": 360,
+          "hp": 2569,
+          "maxHp": 2569,
+          "end": 373
+        },
+        {
+          "wave": 3,
+          "type": 10,
+          "finalGuardian": false,
+          "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+          "start": 540,
+          "hp": 4009,
+          "maxHp": 4009,
+          "end": 581
+        },
+        {
+          "wave": 4,
+          "type": 11,
+          "finalGuardian": false,
+          "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+          "start": 720,
+          "hp": 5892,
+          "maxHp": 5892,
+          "end": 781
+        },
+        {
+          "wave": 5,
+          "type": 10,
+          "finalGuardian": false,
+          "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+          "start": 900,
+          "hp": 8277,
+          "maxHp": 8277,
+          "end": 1091
+        },
+        {
+          "wave": 6,
+          "type": 11,
+          "finalGuardian": false,
+          "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+          "start": 1080,
+          "hp": 11221,
+          "maxHp": 11221,
+          "end": 1253
+        },
+        {
+          "wave": 7,
+          "type": 10,
+          "finalGuardian": false,
+          "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+          "start": 1260,
+          "hp": 14782,
+          "maxHp": 14782,
+          "end": 1500
+        },
+        {
+          "wave": 8,
+          "type": 11,
+          "finalGuardian": false,
+          "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+          "start": 1440,
+          "hp": 19018,
+          "maxHp": 19018,
+          "end": null,
+          "remainingHp": 3950
+        },
+        {
+          "wave": 9,
+          "type": 10,
+          "finalGuardian": false,
+          "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+          "start": 1620,
+          "hp": 23987,
+          "maxHp": 23987,
+          "end": null,
+          "remainingHp": 23029
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 11.48,
+          "level": 2,
+          "offered": [
+            "Тяжёлые удары",
+            "Мультивыстрел",
+            "Чёрные вороны"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 18.28,
+          "level": 3,
+          "offered": [
+            "Мультивыстрел",
+            "Порыв воздуха",
+            "Регенерация"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 32.6,
+          "level": 4,
+          "offered": [
+            "Ускоренные снаряды",
+            "Выплеск яда",
+            "Мультивыстрел"
+          ],
+          "chosen": "Ускоренные снаряды"
+        },
+        {
+          "time": 49.96,
+          "level": 5,
+          "offered": [
+            "Мультивыстрел",
+            "Регенерация",
+            "Пламя"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 64.96,
+          "level": 6,
+          "offered": [
+            "Вампиризм",
+            "Клинки",
+            "Мультивыстрел"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 88.92,
+          "level": 7,
+          "offered": [
+            "Тяжёлые удары",
+            "Мультивыстрел",
+            "Клинки"
+          ],
+          "chosen": "Мультивыстрел"
+        },
+        {
+          "time": 116.16,
+          "level": 8,
+          "offered": [
+            "Могильная цепь",
+            "Эволюция: Тайная очередь",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Эволюция: Тайная очередь"
+        },
+        {
+          "time": 147.44,
+          "level": 9,
+          "offered": [
+            "Притяжение",
+            "Перо Эдрика",
+            "Закалка"
+          ],
+          "chosen": "Притяжение"
+        },
+        {
+          "time": 177.24,
+          "level": 10,
+          "offered": [
+            "Кровавая метка",
+            "Погребальный воск",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 197.08,
+          "level": 11,
+          "offered": [
+            "Могильная цепь",
+            "Лунный чакрам",
+            "Лёгкая поступь"
+          ],
+          "chosen": "Лёгкая поступь"
+        },
+        {
+          "time": 216.68,
+          "level": 12,
+          "offered": [
+            "Регенерация",
+            "Гравитационная печать",
+            "Могильная цепь"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 261.88,
+          "level": 13,
+          "offered": [
+            "Небесный молот",
+            "Могильная цепь",
+            "Ритм ритуала"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 299.8,
+          "level": 14,
+          "offered": [
+            "Погребальный реликварий",
+            "Охотничий инстинкт",
+            "Могильная цепь"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 336.52,
+          "level": 15,
+          "offered": [
+            "Регенерация",
+            "Погребальный реликварий",
+            "Могильная цепь"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 373.44,
+          "level": 16,
+          "offered": [
+            "Перо Эдрика",
+            "Обет железа",
+            "Могильная цепь"
+          ],
+          "chosen": "Обет железа"
+        },
+        {
+          "time": 397.64,
+          "level": 17,
+          "offered": [
+            "Пламя",
+            "Могильная цепь",
+            "Смертельный удар"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 431.16,
+          "level": 18,
+          "offered": [
+            "Могильная цепь",
+            "Шаг тени",
+            "Луч бездны"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 465.36,
+          "level": 19,
+          "offered": [
+            "Могильная цепь",
+            "Гравитационная печать",
+            "Обет железа"
+          ],
+          "chosen": "Обет железа"
+        },
+        {
+          "time": 498.68,
+          "level": 20,
+          "offered": [
+            "Порыв воздуха",
+            "Могильная цепь",
+            "Закалка"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 531.32,
+          "level": 21,
+          "offered": [
+            "Могильная цепь",
+            "Колокол Леи",
+            "Закалка"
+          ],
+          "chosen": "Могильная цепь"
+        },
+        {
+          "time": 578.24,
+          "level": 22,
+          "offered": [
+            "Обет железа",
+            "Порыв воздуха",
+            "Гравитационная печать"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 620.04,
+          "level": 23,
+          "offered": [
+            "Молния",
+            "Обет железа",
+            "Порыв воздуха"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 660.72,
+          "level": 24,
+          "offered": [
+            "Порыв воздуха",
+            "Закалка",
+            "Клинки"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 712.36,
+          "level": 25,
+          "offered": [
+            "Порыв воздуха",
+            "Маленький дракон",
+            "Обет железа"
+          ],
+          "chosen": "Обет железа"
+        },
+        {
+          "time": 775.44,
+          "level": 26,
+          "offered": [
+            "Лёгкая поступь",
+            "Эволюция: Цепи заточения",
+            "Порыв воздуха"
+          ],
+          "chosen": "Лёгкая поступь"
+        },
+        {
+          "time": 829,
+          "level": 27,
+          "offered": [
+            "Страж рассвета",
+            "Эволюция: Цепи заточения",
+            "Порыв воздуха"
+          ],
+          "chosen": "Страж рассвета"
+        },
+        {
+          "time": 919.12,
+          "level": 28,
+          "offered": [
+            "Эволюция: Цепи заточения",
+            "Кристалл эха",
+            "Порыв воздуха"
+          ],
+          "chosen": "Эволюция: Цепи заточения"
+        },
+        {
+          "time": 1026.88,
+          "level": 29,
+          "offered": [
+            "Луч бездны",
+            "Порыв воздуха",
+            "Убийца великанов"
+          ],
+          "chosen": "Порыв воздуха"
+        },
+        {
+          "time": 1107.48,
+          "level": 30,
+          "offered": [
+            "Страж рассвета",
+            "Молния",
+            "Закалка"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 1234.52,
+          "level": 31,
+          "offered": [
+            "Клинки",
+            "Кристалл эха",
+            "Молния"
+          ],
+          "chosen": "Кристалл эха"
+        },
+        {
+          "time": 1411.96,
+          "level": 32,
+          "offered": [
+            "Молния",
+            "Кристалл эха",
+            "Выплеск яда"
+          ],
+          "chosen": "Кристалл эха"
+        },
+        {
+          "time": 1603.28,
+          "level": 33,
+          "offered": [
+            "Страж рассвета",
+            "Клинки",
+            "Молния"
+          ],
+          "chosen": "Клинки"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 82,
+          "level": 5,
+          "enemies": 9,
+          "damage": 28.51835000000001,
+          "speed": 91,
+          "regen": 1.15
+        },
+        {
+          "time": 120,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 186,
+          "level": 8,
+          "enemies": 6,
+          "damage": 28.51835000000001,
+          "speed": 91,
+          "regen": 1.15
+        },
+        {
+          "time": 180,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 296,
+          "level": 10,
+          "enemies": 10,
+          "damage": 28.51835000000001,
+          "speed": 91,
+          "regen": 1.15
+        },
+        {
+          "time": 240,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 420,
+          "level": 12,
+          "enemies": 12,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.3099999999999998
+        },
+        {
+          "time": 300,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 573,
+          "level": 14,
+          "enemies": 13,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.3099999999999998
+        },
+        {
+          "time": 360,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 757,
+          "level": 15,
+          "enemies": 19,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 420,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 991,
+          "level": 17,
+          "enemies": 22,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 480,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 1310,
+          "level": 19,
+          "enemies": 38,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 540,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 1701,
+          "level": 21,
+          "enemies": 86,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 600,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 2105,
+          "level": 22,
+          "enemies": 89,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 660,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 2538,
+          "level": 23,
+          "enemies": 93,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 720,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 2951,
+          "level": 25,
+          "enemies": 97,
+          "damage": 28.51835000000001,
+          "speed": 95.55,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 780,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 3347,
+          "level": 26,
+          "enemies": 93,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 840,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 3765,
+          "level": 27,
+          "enemies": 97,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 900,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 4100,
+          "level": 27,
+          "enemies": 105,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 960,
+          "hp": 162.5,
+          "maxHp": 167.109375,
+          "kills": 4471,
+          "level": 28,
+          "enemies": 100,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1020,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 4764,
+          "level": 28,
+          "enemies": 109,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1080,
+          "hp": 134.5,
+          "maxHp": 167.109375,
+          "kills": 5079,
+          "level": 29,
+          "enemies": 113,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1140,
+          "hp": 152.3,
+          "maxHp": 167.109375,
+          "kills": 5481,
+          "level": 30,
+          "enemies": 111,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1200,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 5784,
+          "level": 30,
+          "enemies": 116,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1260,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 6070,
+          "level": 31,
+          "enemies": 120,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1320,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 6303,
+          "level": 31,
+          "enemies": 121,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1380,
+          "hp": 167.1,
+          "maxHp": 167.109375,
+          "kills": 6532,
+          "level": 31,
+          "enemies": 124,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1440,
+          "hp": 116.7,
+          "maxHp": 167.109375,
+          "kills": 6829,
+          "level": 32,
+          "enemies": 124,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1500,
+          "hp": 115.7,
+          "maxHp": 167.109375,
+          "kills": 7109,
+          "level": 32,
+          "enemies": 129,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1560,
+          "hp": 160.2,
+          "maxHp": 167.109375,
+          "kills": 7397,
+          "level": 32,
+          "enemies": 127,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        },
+        {
+          "time": 1620,
+          "hp": 158.2,
+          "maxHp": 167.109375,
+          "kills": 7604,
+          "level": 33,
+          "enemies": 122,
+          "damage": 28.51835000000001,
+          "speed": 100.3275,
+          "regen": 1.4699999999999998
+        }
+      ],
+      "dashes": 129,
+      "commands": 5338,
+      "frames": 41416,
+      "finalStats": {
+        "damage": 28.51835000000001,
+        "speed": 100.3275,
+        "regen": 1.4699999999999998,
+        "armor": 0.12125,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 1,
+        "blades": 1,
+        "multi": 6,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 5,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 1656.64,
+      "maxTime": 1656.64,
+      "avgTime": 1656.64,
+      "avgKills": 7874,
+      "avgLevel": 33,
+      "avgMinAliveHpRatio": 0.03,
+      "avgLowHpSeconds": 5.2
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-release-necropolis-variation",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 6,
+  "seedOffset": 0,
+  "results": [
+    {
+      "purchaseLog": [
+        {
+          "id": "damage",
+          "rank": 1,
+          "cost": 50
+        },
+        {
+          "id": "damage",
+          "rank": 2,
+          "cost": 85
+        },
+        {
+          "id": "damage",
+          "rank": 3,
+          "cost": 120
+        },
+        {
+          "id": "regen",
+          "rank": 1,
+          "cost": 50
+        },
+        {
+          "id": "regen",
+          "rank": 2,
+          "cost": 85
+        },
+        {
+          "id": "hp",
+          "rank": 1,
+          "cost": 50
+        },
+        {
+          "id": "hp",
+          "rank": 2,
+          "cost": 85
+        },
+        {
+          "id": "armor",
+          "rank": 1,
+          "cost": 50
+        },
+        {
+          "id": "armor",
+          "rank": 2,
+          "cost": 85
+        }
+      ],
+      "routeSteps": [
+        {
+          "phase": "0:seek:0",
+          "index": 0,
+          "time": 0,
+          "hp": 155,
+          "lv": 1,
+          "kills": 0,
+          "recovered": 0,
+          "position": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "0:lure:0",
+          "index": 0,
+          "time": 18,
+          "hp": 155,
+          "lv": 1,
+          "kills": 14,
+          "recovered": 0,
+          "position": [
+            -1154,
+            -1042
+          ]
+        },
+        {
+          "phase": "0:lure:1",
+          "index": 0,
+          "time": 21,
+          "hp": 155,
+          "lv": 1,
+          "kills": 16,
+          "recovered": 0,
+          "position": [
+            -1208,
+            -1358
+          ]
+        },
+        {
+          "phase": "0:claim:1",
+          "index": 0,
+          "time": 24,
+          "hp": 155,
+          "lv": 2,
+          "kills": 19,
+          "recovered": 0,
+          "position": [
+            -1176,
+            -1170
+          ]
+        },
+        {
+          "phase": "1:seek:0",
+          "index": 1,
+          "time": 24,
+          "hp": 155,
+          "lv": 2,
+          "kills": 19,
+          "recovered": 1,
+          "position": [
+            -1176,
+            -1170
+          ]
+        },
+        {
+          "phase": "1:lure:0",
+          "index": 1,
+          "time": 38,
+          "hp": 155,
+          "lv": 2,
+          "kills": 33,
+          "recovered": 1,
+          "position": [
+            -1978,
+            -312
+          ]
+        },
+        {
+          "phase": "1:lure:1",
+          "index": 1,
+          "time": 41,
+          "hp": 155,
+          "lv": 3,
+          "kills": 34,
+          "recovered": 1,
+          "position": [
+            -1999,
+            -565
+          ]
+        },
+        {
+          "phase": "1:claim:1",
+          "index": 1,
+          "time": 44,
+          "hp": 148,
+          "lv": 3,
+          "kills": 39,
+          "recovered": 1,
+          "position": [
+            -2049,
+            -397
+          ]
+        },
+        {
+          "phase": "1:choice:1",
+          "index": 1,
+          "time": 44,
+          "hp": 149,
+          "lv": 3,
+          "kills": 40,
+          "recovered": 2,
+          "position": [
+            -2014,
+            -406
+          ]
+        },
+        {
+          "phase": "2:seek:0",
+          "index": 2,
+          "time": 44,
+          "hp": 149,
+          "lv": 3,
+          "kills": 40,
+          "recovered": 2,
+          "position": [
+            -2014,
+            -406
+          ]
+        },
+        {
+          "phase": "2:lure:0",
+          "index": 2,
+          "time": 52,
+          "hp": 154,
+          "lv": 3,
+          "kills": 51,
+          "recovered": 2,
+          "position": [
+            -2002,
+            -1040
+          ]
+        },
+        {
+          "phase": "2:lure:1",
+          "index": 2,
+          "time": 54,
+          "hp": 150,
+          "lv": 3,
+          "kills": 53,
+          "recovered": 2,
+          "position": [
+            -1978,
+            -1307
+          ]
+        },
+        {
+          "phase": "2:lure:2",
+          "index": 2,
+          "time": 55,
+          "hp": 150,
+          "lv": 3,
+          "kills": 53,
+          "recovered": 2,
+          "position": [
+            -1995,
+            -1347
+          ]
+        },
+        {
+          "phase": "2:claim:2",
+          "index": 2,
+          "time": 57,
+          "hp": 155,
+          "lv": 4,
+          "kills": 63,
+          "recovered": 2,
+          "position": [
+            -1986,
+            -1236
+          ]
+        },
+        {
+          "phase": "2:return:2",
+          "index": 2,
+          "time": 57,
+          "hp": 155,
+          "lv": 4,
+          "kills": 63,
+          "recovered": 3,
+          "position": [
+            -1983,
+            -1230
+          ]
+        }
+      ],
+      "westernCrypts": true,
+      "phase": "extract",
+      "sites": [
+        {
+          "done": true,
+          "holders": [
+            {
+              "released": true,
+              "killed": true
+            }
+          ]
+        },
+        {
+          "done": true,
+          "holders": [
+            {
+              "released": true,
+              "killed": true
+            }
+          ]
+        },
+        {
+          "done": true,
+          "holders": [
+            {
+              "released": true,
+              "killed": true
+            },
+            {
+              "released": true,
+              "killed": true
+            }
+          ]
+        }
+      ],
+      "position": [
+        -78,
+        -9
+      ],
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": false,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 6,
+      "minAliveHpRatio": 0.938,
+      "minimumHpAt": 44.8,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 155,
+        "damage": 26.073920000000008,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 83.36,
+      "kills": 88,
+      "level": 5,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 155,
+      "maxHp": 155,
+      "gold": 0,
+      "earned": 58,
+      "damageEvents": {
+        "count": 3,
+        "sum": 19.49200835753041
+      },
+      "peakEnemies": 27,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 133
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 23.68,
+          "level": 2,
+          "offered": [
+            "Броня",
+            "Клинки",
+            "Рунные мины"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 40.68,
+          "level": 3,
+          "offered": [
+            "Рунные мины",
+            "Клинки",
+            "Регенерация"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 55.48,
+          "level": 4,
+          "offered": [
+            "Клинки",
+            "Шаг тени",
+            "Зеркальный лук"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 78.92,
+          "level": 5,
+          "offered": [
+            "Небесный молот",
+            "Клинки",
+            "Точность"
+          ],
+          "chosen": "Клинки"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 155,
+          "maxHp": 155,
+          "kills": 66,
+          "level": 4,
+          "enemies": 20,
+          "damage": 26.073920000000008,
+          "speed": 91,
+          "regen": 1.28
+        }
+      ],
+      "dashes": 6,
+      "commands": 278,
+      "frames": 2084,
+      "finalStats": {
+        "damage": 26.073920000000008,
+        "speed": 91,
+        "regen": 1.28,
+        "armor": 0.09,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 4,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": false,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 83.36,
+      "maxTime": 83.36,
+      "avgTime": 83.36,
+      "avgKills": 88,
+      "avgLevel": 5,
+      "avgMinAliveHpRatio": 0.94,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

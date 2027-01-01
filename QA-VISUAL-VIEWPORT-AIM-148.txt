@@ -1,0 +1,13 @@
+GRIMBORN TEST.147 independent clipped visual viewport aiming
+Candidate /workspace/scratch/4ad86e4341f6/gb-release-mobile9
+Patch /tmp/gb-mobile9-viewport-aim.patch (170 lines; src/weapons.js, src/player.js, tests/visual-viewport-aim.cjs and tests/visual-viewport-aim-native.cjs).
+Baseline reproduced geometry: layout 390x844, visualViewport bottom690, ordinary type0 at y239 (within range240), foot CSS766, authored 39px body top CSS694 (wholly clipped); old visibleCombatBody/autoTarget select it. /tmp/gb-mobile9-visible-before.log.
+Change: shared visibility transform intersects real reported visualViewport with fixed CSS/layout viewport and converts to same W/H projected logical camera coordinates, preserving original side/top/bottom body allowance. Only genuine >0.5 CSS px clipping changes visibility; full/unavailable/invalid viewport fallback and co-op retain exact original predicate. Malkar echo source uses same viewport helper (original 12/24/4 allowances), existing copy-target filters already share visibleCombatBody. No world range/geometry, projectile flight, secondary propagation, explicit area attacks, damage, cooldown, control, co-op scope or art changes.
+Light /tmp/gb-mobile9-light.log: 4032 full-viewport boundary parity checks (portrait/landscape, even/odd, types, missing/malformed/full/subpixel metadata), clipped target rejection, partial body accepted, restoration, offsets/zoom, secondary origin bypass/co-op unchanged, echo anchor bounds.
+Actual loaded runtime paired exact baseline and candidate /tmp/gb-mobile9-native.log:
+- clipped Malkar target old HP9978.42/new10000; restored and partially visible targets identical HP9978.42.
+- hidden echo source old extra hit9965.472/new primary-only9978.42 and zero echo cast; actual visible echo exact9965.472; clipped secondary target old9987.052/new10000, accepted visible link legitimately receives echo. Actual recall, range240 unchanged.
+- clipped initial fire/bolt/raven old HP9977.9 and 2 shots/new10000 and 0 shots; evolved dragon lock old true/new false.
+- actual visible lightning propagation into clipped body identical [9977.9,9977.9]; pre-fired projectile identical 9974 after viewport crops.
+- paired all ten classes in both full portrait and landscape (20 exact gameplay/cast/projectile/controls traces), rotation/pause/zoom and co-op predicate bypass unchanged. No co-op gameplay feature development.
+Limitations: deterministic native game runtime with modeled visualViewport, not Safari/physical iPhone or actual browser layout. No source edits outside candidate, no deployment.

@@ -15,10 +15,30 @@ function targetLineBlocked(origin,dx,dy,requireLine){
 // viewport, including the same small visible-edge allowance once reserved
 // for Malkar. Secondary flight, chain propagation and physical area hits
 // keep their existing world-space reach.
+function inVisibleCombatViewport(dx,screenY,side,below){
+ // The canvas covers the layout viewport in CSS pixels. Browser bars or
+ // zoom may clip that viewport without resizing W/H. Convert only a genuine
+ // visible intersection to the same logical coordinates as X()/Y(); never
+ // change world range, backing density or co-op targeting.
+ const v=window.visualViewport;
+ if(v&&!window.CampaignCoop?.active){
+  const x=v.offsetLeft,y=v.offsetTop,w=v.width,h=v.height,cw=innerWidth,ch=innerHeight;
+  if(Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(w)&&Number.isFinite(h)&&w>0&&h>0&&cw>0&&ch>0){
+   const l=Math.max(0,x),t=Math.max(0,y),r=Math.min(cw,x+w),b=Math.min(ch,y+h);
+   if(r>l&&b>t&&(l>.5||t>.5||r<cw-.5||b<ch-.5)){
+    const sx=W/cw,sy=H/ch;
+    return dx>l*sx-W/2-side&&dx<r*sx-W/2+side&&screenY>t*sy-H/2-4&&screenY<b*sy-H/2+below;
+   }
+  }
+ }
+ // The ordinary full viewport (or unavailable/malformed metadata) keeps
+ // the exact original boundaries and asymmetric body-edge allowance.
+ return Math.abs(dx)<W/2+side&&screenY>-H/2-4&&screenY<H/2+below;
+}
 function visibleCombatBody(e){
  const dx=e.x-p.x,screenY=(e.y-p.y)*.72;
  const side=e.big?26:e.type>=8?13:9,below=e.big?48:e.type>=8?28:20;
- return Math.abs(dx)<W/2+side&&screenY>-H/2-4&&screenY<H/2+below;
+ return inVisibleCombatViewport(dx,screenY,side,below);
 }
 function visibleSoloAim(e){return !!window.CampaignCoop?.active||visibleCombatBody(e);}
 function autoTarget(origin=p,used=[],range=p.range,requireLine=false,eligible=null){

@@ -78,8 +78,11 @@ const Expedition=(()=>{
    if(stages)r={id:++serial,map:5,phase:"read",camp,stages,index:0,recovered:0,mistakes:0,targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
   }
   if(enabled&&map===6&&supported(map)){
-   const sites=NecropolisAshes.createSites(),camp=LocationGeometry.clearing(6,-43,13,35);
-   if(sites)r={id:++serial,map:6,phase:"seek",camp,sites,index:0,recovered:0,targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
+   const plan=NecropolisAshes.routePlan(),camp=LocationGeometry.clearing(6,-43,13,35);
+   if(plan){
+    r={id:++serial,map:6,phase:"seek",camp,sites:plan.sites,index:0,recovered:0,targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
+    if(plan.west)r.westernCrypts=true;
+   }
   }
   if(enabled&&map===7&&supported(map)){
    const sites=AbyssEchoTrail.createSites(),camp=LocationGeometry.clearing(7,-43,13,35);
@@ -128,7 +131,7 @@ const Expedition=(()=>{
  function begin(){
   if(!["expedition-menu","over"].includes(state)||!supported(map)||!readyToStartRun())return false;
   if(map===7&&!AbyssEchoTrail.createSites()){toast("ОТПЕЧАТКИ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
-  if(map===6&&!NecropolisAshes.createSites()){toast("СКЛЕПЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
+  if(map===6&&!NecropolisAshes.routePlan()){toast("СКЛЕПЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
   if(map===5&&!CathedralSeals.createStages(()=>.5)){toast("НЕФЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}if(map===4&&!FortressArsenal.createSites()){toast("СКЛАДЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}chosenChallenge=null;start({expedition:true});return true;
  }
  function target(){
@@ -325,7 +328,7 @@ const Expedition=(()=>{
   if(necropolis()){
    const t=target(),s=r.sites[r.index],n=s.holders.filter(e=>e.ashOath.released).length,dead=s.holders.filter(e=>e.expeditionKilled).length;
    const label=r.phase==="return"?"Вернись к костру":r.phase==="choice"?"Последняя гробница — реши":r.phase==="claim"?"Вспомни павшего у печати":r.phase==="lure"?(n===s.need?"Повергни уязвимых стражей "+dead+"/"+s.need:"Веди через печать · "+n+"/"+s.need):"Найди: "+s.label;
-   return "◇ "+label+(t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"")+" · "+clock(Math.max(0,runLimit()-time));
+   return "◇ "+(r.westernCrypts?"ЗАПАДНЫЙ ХОД · ":"")+label+(t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"")+" · "+clock(Math.max(0,runLimit()-time));
   }
   if(cathedral()){
    const t=target(),s=r.stages[r.index],distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";

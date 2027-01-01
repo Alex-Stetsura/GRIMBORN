@@ -223,7 +223,7 @@ const Malkar=(()=>{
  // The viewport is projected at Y scale .72; don't invent a circular phone
  // radius. Only the visible body (small edge allowance) may supply a target.
  function visibleEnemy(e){return visibleCombatBody(e);}
- function visibleAnchor(a){const dx=a.x-p.x,screenY=(a.y-p.y)*.72;return Math.abs(dx)<W/2+12&&screenY>-H/2-4&&screenY<H/2+24;}
+ function visibleAnchor(a){return inVisibleCombatViewport(a.x-p.x,(a.y-p.y)*.72,12,24);}
  function target(a,used=[],range=p.range){return autoTarget(a,used,range,true,visibleEnemy);}
  function echo(){return hero===7&&p.echo?.end>time?p.echo:null;}
  function anchor(){p.echo={x:p.x,y:p.y,end:time+1.65};echoArt.set(p.echo,{dir:facing(p.dx||0,p.dy||0),at:-Infinity});fx(p,p,ice,19);}
