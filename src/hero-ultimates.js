@@ -140,6 +140,9 @@ function updateTrialUltimate(u,def){
 }
 function updateFriendUltimate(u,def){
  if(time>=u.ends||time<u.next)return;
+ // These two documented pulse counts are exact; floating-point clock
+ // accumulation at the deadline must not admit an additional pulse.
+ if((u.hero===7&&u.serial>=4)||(u.hero===8&&u.serial>=5))return;
  if(u.hero===7)return Malkar.host(u,def);
  const kind=u.hero===8?"leinadClaw":"chapaEcho";
  const targets=ultimateTargets(p,def.radius),angle=aimAngle(targets.find(visibleSoloAim));
@@ -176,5 +179,6 @@ function refreshHeroUltimateUI(){
 function heroUltimateArsenal(){
  if(!heroUltimateUnlocked())return "";
  const d=heroUltimateDef(),count=p.ultimateCharge||0;
- return '<div class="pause-build-section">СВИТОК МОРБИУСА · УЛЬТА</div><div class="pause-build-card" style="border-color:'+d.color+'"><b>'+d.symbol+' '+d.name+'</b><strong>'+count+'/'+HERO_ULTIMATE_KILLS+' убийств</strong><small>'+d.description+'</small></div>';
+ const title=GuardianEcho.equal()&&!save.morbius?"ЭХО РАВНЫХ · ЗАЁМНАЯ УЛЬТА":"СВИТОК МОРБИУСА · УЛЬТА";
+ return '<div class="pause-build-section">'+title+'</div><div class="pause-build-card" style="border-color:'+d.color+'"><b>'+d.symbol+' '+d.name+'</b><strong>'+count+'/'+HERO_ULTIMATE_KILLS+' убийств</strong><small>'+d.description+'</small></div>';
 }

@@ -1,0 +1,12 @@
+{"dims":[390,844,3],"id":8,"t0":13.56300000000003,"dt":0.03333333333333333,"count":6,"acceptedHits":6,"finished":true,"last":{"time":16.16300000000003,"kind":"leinadPounce","stage":"pulse"},"end":16.163000000000032}
+{"dims":[390,844,3],"id":8,"t0":13.56300000000003,"dt":0.016666666666666666,"count":5,"acceptedHits":5,"finished":true,"last":{"time":15.646333333333468,"kind":"leinadPounce","stage":"pulse"},"end":16.163000000000032}
+{"dims":[390,844,3],"id":8,"t0":13.56300000000003,"dt":0.04,"count":5,"acceptedHits":5,"finished":true,"last":{"time":15.682999999999986,"kind":"leinadPounce","stage":"pulse"},"end":16.163000000000032}
+{"dims":[390,844,3],"id":7,"t0":510.32500000000164,"dt":0.03333333333333333,"count":5,"acceptedHits":5,"finished":true,"last":{"time":513.5250000000016,"kind":"ashasStorm","stage":"pulse"},"end":513.5250000000017}
+{"dims":[390,844,3],"id":7,"t0":510.32500000000164,"dt":0.016666666666666666,"count":4,"acceptedHits":4,"finished":true,"last":{"time":512.7416666666661,"kind":"ashasStorm","stage":"pulse"},"end":513.5250000000017}
+{"dims":[390,844,3],"id":7,"t0":510.32500000000164,"dt":0.04,"count":4,"acceptedHits":4,"finished":true,"last":{"time":512.7250000000018,"kind":"ashasStorm","stage":"pulse"},"end":513.5250000000017}
+{"dims":[844,390,3],"id":8,"t0":13.56300000000003,"dt":0.03333333333333333,"count":6,"acceptedHits":6,"finished":true,"last":{"time":16.16300000000003,"kind":"leinadPounce","stage":"pulse"},"end":16.163000000000032}
+{"dims":[844,390,3],"id":8,"t0":13.56300000000003,"dt":0.016666666666666666,"count":5,"acceptedHits":5,"finished":true,"last":{"time":15.646333333333468,"kind":"leinadPounce","stage":"pulse"},"end":16.163000000000032}
+{"dims":[844,390,3],"id":8,"t0":13.56300000000003,"dt":0.04,"count":5,"acceptedHits":5,"finished":true,"last":{"time":15.682999999999986,"kind":"leinadPounce","stage":"pulse"},"end":16.163000000000032}
+{"dims":[844,390,3],"id":7,"t0":510.32500000000164,"dt":0.03333333333333333,"count":5,"acceptedHits":5,"finished":true,"last":{"time":513.5250000000016,"kind":"ashasStorm","stage":"pulse"},"end":513.5250000000017}
+{"dims":[844,390,3],"id":7,"t0":510.32500000000164,"dt":0.016666666666666666,"count":4,"acceptedHits":4,"finished":true,"last":{"time":512.7416666666661,"kind":"ashasStorm","stage":"pulse"},"end":513.5250000000017}
+{"dims":[844,390,3],"id":7,"t0":510.32500000000164,"dt":0.04,"count":4,"acceptedHits":4,"finished":true,"last":{"time":512.7250000000018,"kind":"ashasStorm","stage":"pulse"},"end":513.5250000000017}

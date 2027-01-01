@@ -1,0 +1,810 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "t0": 13.56300000000003,
+    "dt": 0.03333333333333333,
+    "actual": {
+      "pulses": [
+        {
+          "time": 13.596333333333364,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.096333333333362,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.629666666666694,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.129666666666692,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.663000000000023,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 16.16300000000003,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 13.596333333333364,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.096333333333362,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.629666666666694,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.129666666666692,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.663000000000023,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 16.16300000000003,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        }
+      ],
+      "end": 16.163000000000032,
+      "remaining": 999855.7899999998,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "t0": 13.56300000000003,
+    "dt": 0.016666666666666666,
+    "actual": {
+      "pulses": [
+        {
+          "time": 13.579666666666698,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.09633333333339,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.613000000000083,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.129666666666775,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.646333333333468,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 13.579666666666698,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.09633333333339,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.613000000000083,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.129666666666775,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.646333333333468,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        }
+      ],
+      "end": 16.163000000000032,
+      "remaining": 999879.8249999998,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 8,
+    "t0": 13.56300000000003,
+    "dt": 0.04,
+    "actual": {
+      "pulses": [
+        {
+          "time": 13.60300000000003,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.123000000000019,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.643000000000008,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.162999999999997,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.682999999999986,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 13.60300000000003,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.123000000000019,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.643000000000008,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.162999999999997,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.682999999999986,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        }
+      ],
+      "end": 16.163000000000032,
+      "remaining": 999879.8249999998,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "t0": 510.32500000000164,
+    "dt": 0.03333333333333333,
+    "actual": {
+      "pulses": [
+        {
+          "time": 510.358333333335,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.1250000000023,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.9250000000029,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 512.7250000000023,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 513.5250000000016,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 510.358333333335,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.1250000000023,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.9250000000029,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 512.7250000000023,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 513.5250000000016,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        }
+      ],
+      "end": 513.5250000000017,
+      "remaining": 999760.8000000002,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "t0": 510.32500000000164,
+    "dt": 0.016666666666666666,
+    "actual": {
+      "pulses": [
+        {
+          "time": 510.3416666666683,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.14166666666756,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.94166666666683,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 512.7416666666661,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 510.3416666666683,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.14166666666756,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.94166666666683,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 512.7416666666661,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        }
+      ],
+      "end": 513.5250000000017,
+      "remaining": 999808.6400000001,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "id": 7,
+    "t0": 510.32500000000164,
+    "dt": 0.04,
+    "actual": {
+      "pulses": [
+        {
+          "time": 510.36500000000166,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.12500000000205,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.92500000000246,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 512.7250000000018,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 510.36500000000166,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.12500000000205,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.92500000000246,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 512.7250000000018,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        }
+      ],
+      "end": 513.5250000000017,
+      "remaining": 999808.6400000001,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "t0": 13.56300000000003,
+    "dt": 0.03333333333333333,
+    "actual": {
+      "pulses": [
+        {
+          "time": 13.596333333333364,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.096333333333362,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.629666666666694,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.129666666666692,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.663000000000023,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 16.16300000000003,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 13.596333333333364,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.096333333333362,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.629666666666694,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.129666666666692,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.663000000000023,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 16.16300000000003,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        }
+      ],
+      "end": 16.163000000000032,
+      "remaining": 999855.7899999998,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "t0": 13.56300000000003,
+    "dt": 0.016666666666666666,
+    "actual": {
+      "pulses": [
+        {
+          "time": 13.579666666666698,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.09633333333339,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.613000000000083,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.129666666666775,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.646333333333468,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 13.579666666666698,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.09633333333339,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.613000000000083,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.129666666666775,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.646333333333468,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        }
+      ],
+      "end": 16.163000000000032,
+      "remaining": 999879.8249999998,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 8,
+    "t0": 13.56300000000003,
+    "dt": 0.04,
+    "actual": {
+      "pulses": [
+        {
+          "time": 13.60300000000003,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.123000000000019,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 14.643000000000008,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.162999999999997,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        },
+        {
+          "time": 15.682999999999986,
+          "kind": "leinadPounce",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 13.60300000000003,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.123000000000019,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 14.643000000000008,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.162999999999997,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        },
+        {
+          "time": 15.682999999999986,
+          "baseKind": "leinadClaw",
+          "damage": 24.035000000032596
+        }
+      ],
+      "end": 16.163000000000032,
+      "remaining": 999879.8249999998,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "t0": 510.32500000000164,
+    "dt": 0.03333333333333333,
+    "actual": {
+      "pulses": [
+        {
+          "time": 510.358333333335,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.1250000000023,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.9250000000029,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 512.7250000000023,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 513.5250000000016,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 510.358333333335,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.1250000000023,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.9250000000029,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 512.7250000000023,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 513.5250000000016,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        }
+      ],
+      "end": 513.5250000000017,
+      "remaining": 999760.8000000002,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "t0": 510.32500000000164,
+    "dt": 0.016666666666666666,
+    "actual": {
+      "pulses": [
+        {
+          "time": 510.3416666666683,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.14166666666756,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.94166666666683,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 512.7416666666661,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 510.3416666666683,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.14166666666756,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.94166666666683,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 512.7416666666661,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        }
+      ],
+      "end": 513.5250000000017,
+      "remaining": 999808.6400000001,
+      "finished": true
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "id": 7,
+    "t0": 510.32500000000164,
+    "dt": 0.04,
+    "actual": {
+      "pulses": [
+        {
+          "time": 510.36500000000166,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.12500000000205,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 511.92500000000246,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        },
+        {
+          "time": 512.7250000000018,
+          "kind": "ashasStorm",
+          "stage": "pulse"
+        }
+      ],
+      "hits": [
+        {
+          "time": 510.36500000000166,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.12500000000205,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 511.92500000000246,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        },
+        {
+          "time": 512.7250000000018,
+          "baseKind": "ashasArc",
+          "damage": 47.839999999967404
+        }
+      ],
+      "end": 513.5250000000017,
+      "remaining": 999808.6400000001,
+      "finished": true
+    }
+  }
+]

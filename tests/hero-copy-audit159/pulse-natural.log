@@ -1,0 +1,4 @@
+{"dims":[390,844,3],"id":8,"ticks":406,"start":13.533333333333296,"count":6,"acceptedHits":6,"finished":true,"last":{"time":16.133333333333294,"kind":"leinadPounce","stage":"pulse"},"end":16.133333333333297}
+{"dims":[390,844,3],"id":7,"ticks":909,"start":30.300000000000665,"count":5,"acceptedHits":5,"finished":true,"last":{"time":33.50000000000066,"kind":"ashasStorm","stage":"pulse"},"end":33.50000000000067}
+{"dims":[844,390,3],"id":8,"ticks":406,"start":13.533333333333296,"count":6,"acceptedHits":6,"finished":true,"last":{"time":16.133333333333294,"kind":"leinadPounce","stage":"pulse"},"end":16.133333333333297}
+{"dims":[844,390,3],"id":7,"ticks":909,"start":30.300000000000665,"count":5,"acceptedHits":5,"finished":true,"last":{"time":33.50000000000066,"kind":"ashasStorm","stage":"pulse"},"end":33.50000000000067}
