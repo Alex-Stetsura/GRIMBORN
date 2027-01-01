@@ -1,0 +1,122 @@
+[
+  {
+    "dims": [
+      390,
+      844
+    ],
+    "map": 0,
+    "high": 15788,
+    "low": 3973,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      390,
+      844
+    ],
+    "map": 1,
+    "high": 15826,
+    "low": 3950,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      390,
+      844
+    ],
+    "map": 2,
+    "high": 15827,
+    "low": 3926,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      390,
+      844
+    ],
+    "map": 3,
+    "high": 15616,
+    "low": 3855,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      390,
+      844
+    ],
+    "map": 4,
+    "high": 15613,
+    "low": 3905,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      390,
+      844
+    ],
+    "map": 7,
+    "high": 15651,
+    "low": 3875,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      844,
+      390
+    ],
+    "map": 0,
+    "high": 8761,
+    "low": 2206,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      844,
+      390
+    ],
+    "map": 1,
+    "high": 8833,
+    "low": 2213,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      844,
+      390
+    ],
+    "map": 2,
+    "high": 8845,
+    "low": 2215,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      844,
+      390
+    ],
+    "map": 3,
+    "high": 8812,
+    "low": 2210,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      844,
+      390
+    ],
+    "map": 4,
+    "high": 8859,
+    "low": 2214,
+    "stateAndRngExact": true
+  },
+  {
+    "dims": [
+      844,
+      390
+    ],
+    "map": 7,
+    "high": 8803,
+    "low": 2213,
+    "stateAndRngExact": true
+  }
+]
