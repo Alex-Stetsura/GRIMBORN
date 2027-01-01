@@ -1,0 +1,5 @@
+version,hero,tier,seed,spend,reserve,relic,seconds,outcome,level,kills,bosses_defeated,bosses_spawned,guardian_defeated,min_alive_hp,low_hp_seconds,final_hp,max_hp,net_payout,fortress_unlocked,fatal_kind,fatal_title,fatal_attack
+151,Варвар,warrior,12974052,2100,256,ashenCrown,1012.28,DEATH,31,5733,5,5,False,0.005,108.12,-5.51,221.015625,280,False,night-toadSpit,Ядовитая жаба,Ядовитый плевок
+151,Варвар,wanderer,12974052,2100,256,ashenCrown,1761.32,DEATH,36,8843,9,9,False,0.024,75.76,-0.01,221.015625,363,False,night-bogSnare,Трясинный ловчий,Трясинная ловушка
+151,Охотница,warrior,12869323,2100,194,ashenCrown,1392.72,DEATH,34,8664,6,7,False,0.023,88.84,-1.96,167.109375,396,False,contact,Болотный утопленник,Контакт
+151,Охотница,wanderer,12869323,2100,194,ashenCrown,1901.56,WIN,35,8867,9,10,True,0.377,0,88.29,167.109375,566,True,,,
