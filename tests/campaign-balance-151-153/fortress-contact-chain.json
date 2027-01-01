@@ -1,0 +1,2430 @@
+[
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 21.42,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.67272727272723,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 37.4909090909091,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 21.42,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.67272727272723,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 37.4909090909091,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 21.42,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.67272727272723,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 37.4909090909091,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 30.743999999999996,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.67272727272723,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 37.4909090909091,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 30.743999999999996,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.67272727272723,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 37.4909090909091,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 30.743999999999996,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.67272727272723,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 37.4909090909091,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 23.8,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 28.536363636363603,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 40.94545454545448,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 23.8,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 28.536363636363603,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 40.94545454545448,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 23.8,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 28.536363636363603,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 40.94545454545448,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 34.16,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 28.536363636363603,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 40.94545454545448,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 34.16,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 28.536363636363603,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 40.94545454545448,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 34.16,
+        "time": 1800.0454545454545,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 25.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 28.536363636363603,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 40.94545454545448,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "stand-before",
+    "remain": 0.44909090909090954,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -910,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 47
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "enter-line",
+    "remain": 0.44909090909090954,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -873,
+      "y": -1000
+    },
+    "hits": [
+      {
+        "kind": "fortress-chain",
+        "type": 47,
+        "big": false,
+        "damage": 12.805322826625783,
+        "time": 1263.090909090908,
+        "x": -877.2727272727275,
+        "y": -1000,
+        "sx": -873,
+        "sy": -1000,
+        "actualEnemyDistance": 122.72727272727252,
+        "visible": false,
+        "chainDistance": 4.272727272727479,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": [],
+    "steps": 47
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "endpoint-walk",
+    "remain": 0.44909090909090954,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -855,
+      "y": -936
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 47
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "dash-cross",
+    "remain": 0.44909090909090954,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -837,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 37
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "stand-before",
+    "remain": 0.44909090909090954,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -910,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 47
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "enter-line",
+    "remain": 0.44909090909090954,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -873,
+      "y": -1000
+    },
+    "hits": [
+      {
+        "kind": "fortress-chain",
+        "type": 47,
+        "big": false,
+        "damage": 14.228136474028648,
+        "time": 1263.090909090908,
+        "x": -873,
+        "y": -1000,
+        "sx": -873,
+        "sy": -1000,
+        "actualEnemyDistance": 127,
+        "visible": false,
+        "chainDistance": 0,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": [],
+    "steps": 47
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "endpoint-walk",
+    "remain": 0.44909090909090954,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -855,
+      "y": -936
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 47
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "dash-cross",
+    "remain": 0.44909090909090954,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -837,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 37
+  },
+  {
+    "hz": 22,
+    "id": 47,
+    "mode": "covered-before-warning",
+    "hits": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 21.42,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.183333333333394,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 30.783333333333303,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 21.42,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.183333333333394,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 30.783333333333303,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 21.42,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.183333333333394,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 0,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 30.783333333333303,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 30.743999999999996,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.183333333333394,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 30.783333333333303,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 30.743999999999996,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.183333333333394,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 30.783333333333303,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 30.743999999999996,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.183333333333394,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 0,
+    "tier": 1,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 72,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 30.783333333333303,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 23.8,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 32.05000000000007,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 23.8,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 32.05000000000007,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 23.8,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 0,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 32.05000000000007,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 34.16,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 1,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 32.05000000000007,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 34.16,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 2,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 32.05000000000007,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "stand",
+    "startDistance": 23.299999999999955,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 23.299999999999955,
+    "hits": [
+      {
+        "kind": "contact",
+        "type": 25,
+        "big": true,
+        "damage": 34.16,
+        "time": 1800.0166666666667,
+        "x": -976.7,
+        "y": -1000,
+        "sx": -1000,
+        "sy": -1000,
+        "actualEnemyDistance": 23.299999999999955,
+        "visible": true,
+        "chainDistance": null,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "outside",
+    "startDistance": 28,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.08333333333337,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "retreat",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 27.5,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": "guardian",
+    "h": 2,
+    "tier": 1,
+    "phase": 3,
+    "mode": "dash",
+    "startDistance": 26.899999999999977,
+    "speed": 91,
+    "slowFactor": 1,
+    "visible": true,
+    "after": 32.05000000000007,
+    "hits": [],
+    "defended": []
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "stand-before",
+    "remain": 0.47333333333333194,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -910,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 129
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "enter-line",
+    "remain": 0.47333333333333194,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -873,
+      "y": -1000
+    },
+    "hits": [
+      {
+        "kind": "fortress-chain",
+        "type": 47,
+        "big": false,
+        "damage": 12.805322826625783,
+        "time": 1263.0666666666657,
+        "x": -875.1999999999987,
+        "y": -1000,
+        "sx": -873,
+        "sy": -1000,
+        "actualEnemyDistance": 124.80000000000132,
+        "visible": false,
+        "chainDistance": 2.1999999999986812,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": [],
+    "steps": 129
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "endpoint-walk",
+    "remain": 0.47333333333333194,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -855,
+      "y": -936
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 129
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 0,
+    "renderedCapsule": true,
+    "mode": "dash-cross",
+    "remain": 0.47333333333333194,
+    "speed": 72,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -837,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 100
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "stand-before",
+    "remain": 0.47333333333333194,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -910,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 129
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "enter-line",
+    "remain": 0.47333333333333194,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -873,
+      "y": -1000
+    },
+    "hits": [
+      {
+        "kind": "fortress-chain",
+        "type": 47,
+        "big": false,
+        "damage": 14.228136474028648,
+        "time": 1263.0666666666657,
+        "x": -873,
+        "y": -1000,
+        "sx": -873,
+        "sy": -1000,
+        "actualEnemyDistance": 127,
+        "visible": false,
+        "chainDistance": 0,
+        "lineToHitBlocked": false
+      }
+    ],
+    "defended": [],
+    "steps": 129
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "endpoint-walk",
+    "remain": 0.47333333333333194,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -855,
+      "y": -936
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 129
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "h": 2,
+    "renderedCapsule": true,
+    "mode": "dash-cross",
+    "remain": 0.47333333333333194,
+    "speed": 91,
+    "visible": true,
+    "geo": [
+      {
+        "x": -873,
+        "y": -1048
+      },
+      {
+        "x": -873,
+        "y": -952
+      },
+      -873,
+      -1000
+    ],
+    "origin": {
+      "x": -910,
+      "y": -1000
+    },
+    "end": {
+      "x": -837,
+      "y": -1000
+    },
+    "hits": [],
+    "defended": [],
+    "steps": 100
+  },
+  {
+    "hz": 60,
+    "id": 47,
+    "mode": "covered-before-warning",
+    "hits": []
+  }
+]

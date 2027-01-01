@@ -17,6 +17,15 @@ const choices=()=>save.storyConsequences.choices;
 let owned=false,runMap=-1,helper=null,enemy=null;
 function offer(scene){const d=defs[scene?.id];return d&&!choices()[d.id]?d:null;}
 function selection(scene){const d=defs[scene?.id];return d?choices()[d.id]?.decision:null;}
+// Read-only journal projection: the choice and its actual in-world resolution
+// are separate. A skipped dialogue, uncollected help or retired echo must
+// never read as completed. No new save fields or story mechanics.
+function journalRecord(sceneId){
+ const d=defs[sceneId],q=d&&choices()[d.id];if(!q)return null;
+ const rescued=q.decision==="rescue",resolved=q.resolved===true;
+ const outcome=rescued?(d.id==="edric"?(resolved?"Дар писаря получен.":"Дар писаря ещё не получен."):(resolved?"Огонь Леи получен.":"Огонь Леи ещё не получен.")):(resolved?"Проклятое эхо упокоено.":"Проклятое эхо ещё не упокоено.");
+ return {id:d.id,name:d.id==="edric"?"Эдрик":"Лея",decision:rescued?d.rescue:d.leave,resolved,outcome};
+}
 function decide(scene,decision,owner="solo"){
  const d=offer(scene);
  if(owner!=="solo"||state!=="story"||!d||!["rescue","leave"].includes(decision))return false;
@@ -90,5 +99,5 @@ function draw(){
  c.strokeStyle=d.color;c.lineWidth=1.5;c.stroke();c.fillStyle="#ded5bd";c.beginPath();c.arc(sx,sy-21+b,4,0,Math.PI*2);c.fill();
  c.font="bold 8px monospace";c.textAlign="center";c.fillStyle=d.color;c.fillText(d.id==="edric"?"ЭДРИК":"ЛЕЯ",sx,sy-35+b);c.fillText("ПОДОЙТИ",sx,sy+10);c.restore();
 }
-return Object.freeze({offer,selection,decide,tick,draw,defs,get helper(){return helper;},get enemy(){return enemy;}});
+return Object.freeze({offer,selection,journalRecord,decide,tick,draw,defs,get helper(){return helper;},get enemy(){return enemy;}});
 })();

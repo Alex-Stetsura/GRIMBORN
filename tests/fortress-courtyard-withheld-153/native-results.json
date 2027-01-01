@@ -1,0 +1,160 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "otherExact": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "anchorsExact": true,
+    "walking": {
+      "old": 1361.6367724067834,
+      "fresh": 1356.2095719934841
+    },
+    "cover": [
+      {
+        "candidate": false,
+        "covered": true,
+        "loss": 0
+      },
+      {
+        "candidate": false,
+        "covered": false,
+        "loss": 11.231999999999971
+      },
+      {
+        "candidate": true,
+        "covered": true,
+        "loss": 0
+      },
+      {
+        "candidate": true,
+        "covered": false,
+        "loss": 11.231999999999971
+      }
+    ],
+    "guardian": [
+      {
+        "phase": 2,
+        "kind": "gates",
+        "escape": 179.99999999999886
+      },
+      {
+        "phase": 2,
+        "kind": "shutters",
+        "crowd": 0,
+        "escape": 50.65912659568853
+      },
+      {
+        "phase": 2,
+        "kind": "shutters",
+        "crowd": 36,
+        "escape": 50.65912659568853
+      },
+      {
+        "phase": 3,
+        "kind": "gates",
+        "escape": 176.7272727272716
+      },
+      {
+        "phase": 3,
+        "kind": "shutters",
+        "crowd": 0,
+        "escape": 43.492186056047736
+      },
+      {
+        "phase": 3,
+        "kind": "shutters",
+        "crowd": 36,
+        "escape": 43.492186056047736
+      }
+    ]
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "otherExact": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "anchorsExact": true,
+    "walking": {
+      "old": 1359.6000000000115,
+      "fresh": 1354.8000000000084
+    },
+    "cover": [
+      {
+        "candidate": false,
+        "covered": true,
+        "loss": 0
+      },
+      {
+        "candidate": false,
+        "covered": false,
+        "loss": 11.231999999999971
+      },
+      {
+        "candidate": true,
+        "covered": true,
+        "loss": 0
+      },
+      {
+        "candidate": true,
+        "covered": false,
+        "loss": 11.231999999999971
+      }
+    ],
+    "guardian": [
+      {
+        "phase": 2,
+        "kind": "gates",
+        "escape": 177.60000000000673
+      },
+      {
+        "phase": 2,
+        "kind": "shutters",
+        "crowd": 0,
+        "escape": 49.069746280168445
+      },
+      {
+        "phase": 2,
+        "kind": "shutters",
+        "crowd": 36,
+        "escape": 49.069746280168445
+      },
+      {
+        "phase": 3,
+        "kind": "gates",
+        "escape": 175.20000000000664
+      },
+      {
+        "phase": 3,
+        "kind": "shutters",
+        "crowd": 0,
+        "escape": 43.86342439892339
+      },
+      {
+        "phase": 3,
+        "kind": "shutters",
+        "crowd": 36,
+        "escape": 43.86342439892339
+      }
+    ]
+  }
+]
