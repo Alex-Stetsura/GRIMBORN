@@ -225,7 +225,14 @@ const ChapterJourney=(()=>{
   {source:"route",site:"Разбитая печать",goal:"Разрушить печать Бездны",lore:"Перейди мост, одолей засаду, расколи печать и доберись до выхода.",outcomes:{seal:"Печать Бездны разрушена"}}
  ].map(d=>Object.freeze({...d,outcomes:Object.freeze(d.outcomes)})));
  const caveEcho=Object.freeze({id:"crystalEcho",goal:"Собрать три осколка у шахты",site:"Разбитый шахтный фонарь",label:"Эхо под камнем · осколки возвращены",lore:"Три осколка собраны, Каменный палач повержен. Свидетельство о шахте пережило победу над Хранителем."});
+ const forestScout=Object.freeze({goal:"Разведать переправу",site:"Старая застава",title:"ПЕРЕПРАВА",outcomes:Object.freeze({bridge:Object.freeze({label:"Засада на мосту уничтожена",lore:"Старая переправа разведана через мост; отряд засады повержен. Дорога подтверждена победой над Хранителем."}),bank:Object.freeze({label:"Обход реки разведан",lore:"Найдена дорога вдоль берега, не через мост. Путь остался в летописи после победы над Хранителем."})})});
  let run=null;
+ function forestReplayRecords(){
+  const raw=save.story.forestBridgeReplay,entries={};
+  if(raw?.version!==1||!raw.entries||typeof raw.entries!=="object"||Array.isArray(raw.entries))return entries;
+  for(const key of Object.keys(forestScout.outcomes)){const v=raw.entries[key];if(v&&Number.isInteger(v.hero)&&v.hero>=0&&v.hero<heroes.length&&Number.isInteger(v.tier)&&v.tier>=0&&v.tier<3)entries[key]={hero:v.hero,tier:v.tier};}
+  return entries;
+ }
  function replayRecord(){const r=save.story.caveEchoReplay;return r?.version===1&&r.outcome==="echo"&&Number.isInteger(r.hero)&&r.hero>=0&&r.hero<heroes.length&&Number.isInteger(r.tier)&&r.tier>=0&&r.tier<3?{outcome:r.outcome,hero:r.hero,tier:r.tier}:null;}
  function clean(raw){const entries={};if(raw?.version===1&&raw.entries&&typeof raw.entries==="object"&&!Array.isArray(raw.entries))for(const [i,d] of defs.entries()){
   const q=raw.entries[i];if(q&&Object.hasOwn(d.outcomes,q.outcome)&&Number.isInteger(q.hero)&&q.hero>=0&&q.hero<heroes.length&&Number.isInteger(q.tier)&&q.tier>=0&&q.tier<3)entries[i]={outcome:q.outcome,hero:q.hero,tier:q.tier};
@@ -244,7 +251,9 @@ const ChapterJourney=(()=>{
   // payout for its generic fallback. Existing event behaviour remains valid.
   if(map===2&&!q.village||map===3&&!q.swamp||map===4&&!q.fortress||map===5&&!q.cathedral||map===6&&!q.necropolis||map===7&&!q.abyss)return;
   run={player:p,map,def,q,outcome:null,settled:false};
-  if(map===1&&ChapterReplayChoice.caveActive()&&CampaignProgress.isCleared(1)&&sideQuest?.def.id===caveEcho.id&&sideQuest.phase==="waiting")run.alt={q:sideQuest,done:false};
+  if(map===1&&ChapterReplayChoice.caveActive()&&CampaignProgress.isCleared(1)&&sideQuest?.def.id===caveEcho.id&&sideQuest.phase==="waiting")run.alt={q:sideQuest,done:false,kind:"cave"};
+  const route=RouteChoices.current;
+  if(map===0&&ChapterReplayChoice.activeFor(0)&&CampaignProgress.isCleared(0)&&route?.forest&&route.phase==="waiting")run.alt={q:route,done:false,kind:"forest"};
  }
  const same=()=>!!run&&run.player===p&&run.map===map&&enabled();
  const kills=(q,field)=>q.targets?.length===3&&q.targets.every(e=>e.dead&&e[field]&&e.killOwnerId==="solo");
@@ -272,12 +281,20 @@ const ChapterJourney=(()=>{
   return null;
  }
  function alternateProof(){
-  const q=run?.alt?.q;
-  return !!(same()&&map===1&&ChapterReplayChoice.caveActive()&&q&&q===sideQuest&&q.def.id===caveEcho.id&&q.phase==="done"&&q.rewarded&&q.spawned&&kills(q,"questKilled")&&q.points.length===3&&q.points.every(a=>a.done));
+  const alt=run?.alt,q=alt?.q;
+  if(!same()||!q||!ChapterReplayChoice.activeFor(map)||q.phase!=="done"||!q.rewarded)return null;
+  if(alt.kind==="cave"&&map===1&&q===sideQuest&&q.def.id===caveEcho.id&&q.spawned&&kills(q,"questKilled")&&q.points.length===3&&q.points.every(a=>a.done))return "echo";
+  if(alt.kind==="forest"&&map===0&&q===RouteChoices.current&&q.map===0&&q.ownerId==="solo"&&q.forest&&q[q.selected]&&q.index===q[q.selected].length){
+   if(q.selected==="risk"&&q.spawned&&kills(q,"routeKilled"))return "bridge";
+   if(q.selected==="safe"&&!q.spawned&&q.targets.length===0)return "bank";
+  }
+  return null;
  }
- function observeAlternate(event){
-  const alt=run?.alt;if(!alt||alt.done||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==1||event.id!==caveEcho.id||event.secret!==false||!alternateProof())return;
-  alt.done=true;GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map:1,outcome:"echo"});
+ function observeAlternate(event,source){
+  const alt=run?.alt;if(!alt||alt.done||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==map)return;
+  if(alt.kind==="cave"&&(source!=="quest"||event.id!==caveEcho.id||event.secret!==false)||alt.kind==="forest"&&(source!=="route"||event.path!==alt.q.selected))return;
+  const code=alternateProof();if(!code)return;
+  alt.done=code;GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map,outcome:code});
  }
  function observe(event){
   if(!same()||run.outcome||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==map)return;
@@ -287,20 +304,28 @@ const ChapterJourney=(()=>{
  }
  GameEvents.on("run:beforeStart",()=>{run=null;});
  GameEvents.on("run:started",e=>{if(e?.ownerId==="solo")reset();});
- GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);observeAlternate(e);});
- GameEvents.on("route:complete",e=>{if(run?.def.source==="route")observe(e);});
+ GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);observeAlternate(e,"quest");});
+ GameEvents.on("route:complete",e=>{if(run?.def.source==="route")observe(e);observeAlternate(e,"route");});
  function settle(win){
   if(!same()||run.settled)return null;run.settled=true;
   const outcome=run.outcome&&proof()===run.outcome?run.outcome:null;
   const result={field:!!outcome,label:outcome?run.def.outcomes[outcome]:run.def.goal,earned:0,already:!!record(map)};
-  if(run.alt)result.alternate={field:run.alt.done&&alternateProof(),already:!!replayRecord(),recorded:false,label:caveEcho.label};
+  if(run.alt){
+   const code=run.alt.done&&alternateProof()===run.alt.done?run.alt.done:null;
+   const forest=run.alt.kind==="forest";
+   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:caveEcho.label,kind:run.alt.kind,code};
+  }
   if(!win||p.hp<=0||time<1800||!guardianRun.defeated)return result;
   const e=guardianRun.enemy,arm=guardianRun.arm;
   if(!e?.finalGuardian||e.guardianMap!==map||e.guardianId!==GuardianRules.profiles[map].id||!e.dead||e.killOwnerId!=="solo"||map===2&&(!arm?.dead||arm.killOwnerId!=="solo"))return result;
   // Alternative completion is a lore-only record, never another
   // commission payout. The original route can still earn its first reward
   // if the player actually completes it during this very same run.
-  if(result.alternate?.field&&!result.alternate.already){save.story.caveEchoReplay={version:1,outcome:"echo",hero,tier:level};result.alternate.recorded=true;}
+  if(result.alternate?.field&&!result.alternate.already){
+   if(result.alternate.kind==="forest"){const entries=forestReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.forestBridgeReplay={version:1,entries};}
+   else save.story.caveEchoReplay={version:1,outcome:"echo",hero,tier:level};
+   result.alternate.recorded=true;
+  }
   if(!outcome||result.already)return result;
   const data=clean(save.story.chapterJourney);data.entries[map]={outcome,hero,tier:level};
   result.earned=amount(map);save.story.chapterJourney=data;gold+=result.earned;
@@ -310,10 +335,10 @@ const ChapterJourney=(()=>{
  function quiet(paused=false){return same()&&(state==="play"||paused&&state==="pause")&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!sideQuestActive()&&!RouteChoices.active()&&!encounterActive()&&!portalMode&&p.hp>0;}
  function target(paused=false){
   if(!quiet(paused))return null;
-  if(run.alt){const q=run.alt.q;if(run.alt.done||q.phase!=="waiting")return null;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:caveEcho.site,track:true};}
+  if(run.alt){const q=run.alt.q,forest=run.alt.kind==="forest",v=forest?q.fork:q;if(run.alt.done||q.phase!=="waiting")return null;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:forest?forestScout.site:caveEcho.site,track:true};}
   if(run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
- function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?caveEcho.goal:run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
-  if(run.alt){if(run.alt.done)return "✧ ЭХО ПОД КАМНЕМ ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ ЭХО НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
+ function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
+  if(run.alt){const forest=run.alt.kind==="forest";if(run.alt.done)return "✧ "+(forest?forestScout.title:"ЭХО ПОД КАМНЕМ")+" ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ "+(forest?forestScout.title:"ЭХО")+" НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
   if(run.outcome)return "✧ ПОРУЧЕНИЕ ✓ · ХРАНИТЕЛЬ В 30:00";
   if(["done","failed","declined"].includes(run.q.phase))return "✧ ПОРУЧЕНИЕ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";
   return "";
@@ -328,7 +353,7 @@ const ChapterJourney=(()=>{
   const alt=q.alternate;
   if(!alt)return primary;
   const note=alt.recorded?"запись в летописи · без дополнительной награды":alt.field&&alt.already?"летопись уже записана":alt.field?"запись только после победы над Хранителем":"поручение не выполнено";
-  return primary+`<p>✧ ЭХО ПОД КАМНЕМ · ${note}</p>`;
+  return primary+`<p>✧ ${alt.kind==="forest"?alt.label:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
  }
- return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho});
+ return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout});
 })();

@@ -97,13 +97,38 @@ const MenuIcons=(()=>{
   g.putImageData(im,0,0);cache.set(id,v);return v;
  }
  const named={"Сила":"strength","Живучесть":"heart","Магнит":"magnet","Регенерация":"regen","Броня":"armor","Вампиризм":"leech","Точность":"crit","Ярость":"fury","Жадность":"xp","Ускоренные снаряды":"projectiles","Охотничий инстинкт":"range","Смертельный удар":"critPower","Закалка":"stamina","Лёгкая поступь":"speed","Тяжёлые удары":"hammerHit","Притяжение":"pull"};
- function tile(kind,id,entry,evolved=false){
+ // The common Multi rank/evolution still has the same ID and rules, but
+ // its icon should show the hero's actual primary spell, not an arrow
+ // or quiver. Compose only the approved live projectile rasters.
+ function classMultiIcon(heroId,evolved){
+  const kind=heroId===1?"magic":heroId===3?"bat":heroId===6?"hex":null,asset=window.WeaponArtV2?.projectileAsset;
+  if(!kind||!asset)return null;
+  const key="classMulti:"+heroId+":"+!!evolved;if(cache.has(key))return cache.get(key);
+  const cv=document.createElement("canvas");cv.width=cv.height=152;
+  const g=cv.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  // Arcane Volley is the six-shot evolution: a compact double fan is
+  // deliberately different from the three-symbol rank card at phone size.
+  const layout=evolved?[[28,49,50,0],[76,43,50,1],[124,49,50,2],[28,101,50,3],[76,107,50,4],[124,101,50,5]]:[[38,103,68,1],[114,103,68,5],[76,58,90,3]];
+  for(const [x,y,size,frame] of layout){
+   const src=asset(kind,!!evolved,kind==="bat"?frame:0),p=src?.getContext("2d")?.getImageData?.(0,0,src.width,src.height)?.data;
+   if(!p)return null;
+   let l=src.width,t=src.height,r=-1,b=-1;
+   for(let j=0;j<src.height;j++)for(let i=0;i<src.width;i++)if(p[(j*src.width+i)*4+3]){
+    l=Math.min(l,i);t=Math.min(t,j);r=Math.max(r,i);b=Math.max(b,j);
+   }
+   if(r<l||b<t)return null;
+   const sw=r-l+1,sh=b-t+1,k=size/Math.max(sw,sh),w=sw*k,h=sh*k;
+   g.drawImage(src,l,t,sw,sh,x-w/2,y-h/2,w,h);
+  }
+  cache.set(key,cv);return cv;
+ }
+ function tile(kind,id,entry,evolved=false,selectedSprite=null){
   const [col,fallback]=entry;
   let drawing=fallback;
   // The actual weapon atlas drives inventory art; fallback is the legacy SVG
   // for low-level test harnesses or before optional visual pack registration.
   if(kind!=="hero-icon"&&(art[(evolved?"E":"")+id]||weapon[id]||id==="threads")){
-   const sprite=icon((evolved?"E":"")+id)||(id!=="funeralLantern"?ArsenalFX.icon(id):null)||window.WeaponArtV2?.iconAsset(id,evolved);
+   const sprite=selectedSprite||icon((evolved?"E":"")+id)||(id!=="funeralLantern"?ArsenalFX.icon(id):null)||window.WeaponArtV2?.iconAsset(id,evolved);
    if(sprite&&typeof sprite.toDataURL==="function"){let uri=relicImageCache.get(sprite);if(!uri){uri=sprite.toDataURL("image/png");relicImageCache.set(sprite,uri);}drawing='<image x="1" y="1" width="30" height="30" href="'+uri+'" preserveAspectRatio="xMidYMid meet"/>';}
   }
   return '<span class="game-icon '+kind+(evolved?' icon-evolved':'')+'" data-icon="'+id+'" style="--icon-accent:'+col+'"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="'+col+'" opacity=".12" d="M5 1h22l4 4v22l-4 4H5l-4-4V5Z"/><path d="M5 1h22l4 4v22l-4 4H5l-4-4V5Z" fill="none" stroke="'+col+'" opacity=".35" stroke-width=".55"/><path fill="none" stroke="#15151b" opacity=".8" d="M3 9V5L5 3h4m14 0h4l2 2v4M3 23v4l2 2h4m14 0h4l2-2v-4"/><g stroke-linecap="round" stroke-linejoin="round" stroke="#171820" stroke-width=".4" paint-order="stroke fill">'+drawing+'</g>'+(evolved?'<path fill="#f8d78e" stroke="#271b2b" stroke-width=".7" d="m26 0 2 4 4 1-3 3 1 5-4-3-4 3 1-5-3-3 4-1Z"/>':'')+'</svg></span>';
@@ -126,7 +151,7 @@ const MenuIcons=(()=>{
  }
  function arm(id,evolved=false,heroId=null){
   if(id==="multi"&&heroId===7)return tile("weapon-icon","threads",["#e6c77e",'<g fill="none" stroke-linecap="round"><path stroke="#624c35" stroke-width="3.1" d="M4 23Q12 4 25 6M4 23Q18 19 28 16M4 23Q13 30 25 25"/><path stroke="#f0ce84" stroke-width="1.25" d="M4 23Q12 4 25 6M4 23Q18 19 28 16M4 23Q13 30 25 25"/><path stroke="#91e5da" stroke-width="1.1" d="M5 8Q16 6 18 18T28 28"/><circle cx="18" cy="18" r="3.2" stroke="#fff1bc" stroke-width="1.5"/></g><circle cx="4" cy="23" r="2" fill="#fff1bc"/><circle cx="25" cy="6" r="1.7" fill="#f3d9a1"/><circle cx="28" cy="16" r="1.7" fill="#f3d9a1"/><circle cx="25" cy="25" r="1.7" fill="#f3d9a1"/>'],evolved);
-  return tile("weapon-icon",weapon[id]?id:"unknown",weapon[id]||passive.strength,evolved);
+  return tile("weapon-icon",weapon[id]?id:"unknown",weapon[id]||passive.strength,evolved,id==="multi"?classMultiIcon(heroId,evolved):null);
  }
  function option(o,heroId=null){const meta=o[4]||{};if(meta.category==="weapon"||meta.category==="evolution")return arm(meta.id,meta.category==="evolution",heroId);const id=meta.id||named[o[0]]||"strength";return tile("passive-icon",passive[id]?id:"strength",passive[id]||passive.strength);}
  return Object.freeze({hero,arm,option,icon,weaponIds:Object.freeze(Object.keys(weapon)),passiveIds:Object.freeze(Object.keys(passive))});

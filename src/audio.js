@@ -2,7 +2,7 @@
  * The score follows simulation time; audio synthesis itself follows the audio clock. */
 const soundtrack = (() => {
  let ctx=null, master=null, effects=null, noiseBuffer=null, buses=[], active=0, timer=null, mode="ambient", step=0;
- let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0, runClock=0;
+ let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0, runClock=0, scoreMap=null;
  const TRACK_SECONDS=120, MUSIC_GAIN=1.15;
  let unlockBuffer=null,needsRecovery=false;
  // Individual melodies, harmonic journeys, meters, tempos and instrumental colours.
@@ -25,6 +25,21 @@ const soundtrack = (() => {
   {name:"Requiem at the Black Gate",roots:[36,32,39,34,36,41,31,36],harmony:[0,1,1,2,0,0,3,0],motif:[12,10,7,3,2,0,-5,null],beat:1.1,meter:6,colour:1,drum:2}
  ];
  const titleTheme={name:"Grimborn — A Deathless Lament",roots:[33,33,36,38,34,33,31,33],harmony:[0,0,1,0,1,0,2,0],motif:[12,7,3,null,10,7,2,0],beat:1.16,meter:4,colour:3,drum:0};
+ // The original authored score is unchanged: each land simply traverses
+ // the same fifteen complete cues in its own order. Forest keeps the exact
+ // established order. Capture the selected land when the actual run starts.
+ const scoreOrder=Object.freeze([
+  [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14], // Forest: existing score
+  [7,4,10,12,1,6,2,8,11,3,5,0,9,13,14], // Cave: hollow earth, relics
+  [9,6,11,10,2,13,4,5,8,0,1,12,3,7,14], // Bloody village: altar, crypt, mist
+  [6,7,4,1,11,10,12,3,8,2,0,5,13,9,14], // Swamp: mourning, drowned spaces
+  [5,0,2,13,9,3,11,10,4,1,6,12,8,7,14], // Fortress: cinders, keep, march
+  [8,1,10,4,6,3,12,7,0,2,11,13,5,9,14], // Cathedral: choir, bells
+  [12,6,3,4,10,7,1,8,2,11,0,5,9,13,14], // Necropolis: ossuary, throne
+  [14,4,7,3,12,13,1,8,10,6,11,2,0,5,9]  // Abyss: black gate, final pressure
+ ].map(order=>Object.freeze(order)));
+ const selectedTrack=()=>scoreOrder[scoreMap??0][themeIndex];
+ const currentTheme=()=>themes[selectedTrack()];
  const hz=m=>440*Math.pow(2,(m-69)/12);
  let instruments={};
  function init(){
@@ -70,7 +85,7 @@ const soundtrack = (() => {
  }
  function hit(){
   if(!ctx||!enabled||!playing||(ctx.state&&ctx.state!=="running"))return;
-  const menu=mode==="menu",q=menu?titleTheme:themes[themeIndex],i=step%q.meter,bar=Math.floor(step/q.meter),section=menu?Math.floor(bar/8)%4:Math.min(3,Math.floor((runClock%TRACK_SECONDS)/30));
+  const menu=mode==="menu",q=menu?titleTheme:currentTheme(),i=step%q.meter,bar=Math.floor(step/q.meter),section=menu?Math.floor(bar/8)%4:Math.min(3,Math.floor((runClock%TRACK_SECONDS)/30));
   const root=q.roots[bar%8],kind=q.harmony[bar%8],third=kind===1?4:kind===2?5:3,fifth=kind===3?6:7,t=ctx.currentTime,b=active,beat=q.beat;
   const layers=[["cello","reed"],["organ","bell"],["cello","reed"],["choir","cello"],["reed","organ"]][q.colour];
   const down=i===0;
@@ -1016,7 +1031,7 @@ const soundtrack = (() => {
  function schedule(){
   clearInterval(timer);timer=null;
   if(!ctx||!enabled||!playing||(ctx.state&&ctx.state!=="running"))return;
-  hit();timer=setInterval(hit,Math.round((mode==="menu"?titleTheme:themes[themeIndex]).beat*1000));
+  hit();timer=setInterval(hit,Math.round((mode==="menu"?titleTheme:currentTheme()).beat*1000));
  }
  function selectTheme(index){
   if(index===themeIndex)return;
@@ -1100,7 +1115,7 @@ const soundtrack = (() => {
   schedule();
  }
  function start(next){
-  syncSavedSettings();init();resetScene();mode=next||"ambient";themeIndex=0;runClock=0;playing=true;step=0;active=0;
+  syncSavedSettings();init();resetScene();mode=next||"ambient";scoreMap=mode!=="menu"&&typeof map!=="undefined"&&Number.isInteger(map)&&scoreOrder[map]?map:null;themeIndex=0;runClock=0;playing=true;step=0;active=0;
   if(!ctx)return;wakeContext();const now=ctx.currentTime;cueTimes.clear();cueWindowStart=-1000;cueCount=0;
   buses.forEach(b=>b.gain.cancelScheduledValues(now));
   buses[0].gain.setValueAtTime(enabled?MUSIC_GAIN:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
@@ -1132,6 +1147,6 @@ const soundtrack = (() => {
  function setVolume(v){v=Number(v);if(!Number.isFinite(v))return;volume=Math.max(0,Math.min(1,v));if(ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}
  return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene,startMenu,menuCue,funeralCue,unlock:unlockAudio,
   // Read-only metadata is useful for regression and future soundtrack credits.
-  nowPlaying:()=>({name:mode==="menu"?titleTheme.name:themes[themeIndex].name,index:mode==="menu"?-1:themeIndex,count:themes.length,elapsed:runClock,mode,secondsPerTrack:TRACK_SECONDS})};
+  nowPlaying:()=>({name:mode==="menu"?titleTheme.name:currentTheme().name,index:mode==="menu"?-1:themeIndex,trackId:mode==="menu"?-1:selectedTrack(),map:scoreMap,count:themes.length,elapsed:runClock,mode,secondsPerTrack:TRACK_SECONDS})};
 })();
 window.soundtrack=soundtrack;
