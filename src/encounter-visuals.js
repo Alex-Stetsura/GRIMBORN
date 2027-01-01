@@ -33,7 +33,15 @@ function drawRandomEncounter(){
  }
  c.globalAlpha=.73+.2*Math.sin(t);weaponEllipse(x,y,23,10,col,1.5);c.globalAlpha=1;
  switch(k){
- case "camp":encounterTent(x-25,y-7,"#8a6c58");encounterTent(x+24,y+2,"#716858");encounterFlame(x,y+8,"#e0a266",.75);encounterPerson(x-15,y+9,"#aa886c");encounterPerson(x+11,y-4,"#b69c85","elder");break;
+ case "camp":
+  if(active&&e.evacuation){
+   const ox=X(e.origin.x),oy=Y(e.origin.y),s=e.evacuation.shelter,sx=X(s.x),sy=Y(s.y),ux=e.evacuation.ux,uy=e.evacuation.uy;
+   encounterTent(ox-25,oy-7,"#8a6c58");encounterTent(ox+24,oy+2,"#716858");encounterFlame(ox,oy+8,"#e0a266",.75);
+   encounterTent(sx,sy,"#9f9779");encounterRune(sx,sy+9,col);c.save();c.fillStyle=col;c.font="bold 10px sans-serif";c.textAlign="center";c.fillText("УКРЫТИЕ",sx,sy-41);c.restore();
+   c.save();c.setLineDash([3,5]);line(x,y,sx,sy,col,1);c.restore();
+   encounterPerson(X(e.x+uy*15),Y(e.y-ux*15),"#aa886c","traveler",e.visualTravel,e.visualMoving,e.visualFace);
+   encounterPerson(X(e.x-uy*15),Y(e.y+ux*15),"#b69c85","elder",e.visualTravel,e.visualMoving,e.visualFace);
+  }else{encounterTent(x-25,y-7,"#8a6c58");encounterTent(x+24,y+2,"#716858");encounterFlame(x,y+8,"#e0a266",.75);encounterPerson(x-15,y+9,"#aa886c");encounterPerson(x+11,y-4,"#b69c85","elder");}break;
  case "knight":encounterPerson(x,y,col,"knight");break;
  case "child":encounterPerson(x,y,col,"child",e.visualTravel,e.visualMoving,e.visualFace);if(active&&e.destination){const dx=X(e.destination.x),dy=Y(e.destination.y);encounterTent(dx,dy,"#9f9779");encounterRune(dx,dy+2,col);c.setLineDash([3,5]);line(x,y,dx,dy,col,1);c.setLineDash([]);}break;
  case "chapel":EncounterPropArt.draw("chapel",x,y,81,84);break;
