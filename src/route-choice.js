@@ -320,7 +320,7 @@ const RouteChoices=(()=>{
   const gain=Economy.grant((q.selected==="risk"?28:6)*rescued/2);p.xp+=(q.selected==="risk"?14:4)*rescued/2;
   if(q.village&&q.selected==="safe")for(const e of q.targets)if(!e.dead)retireEnemy(e);
   particle(q.risk.at(-1).x,q.risk.at(-1).y,q.def.color,15);
-  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):q.map===4?(q.selected==="risk"?" · ЗАРЯД В ФИНАЛЕ":" · ЩИТ В ФИНАЛЕ"):""));
+  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):q.map===4?(q.selected==="risk"?" · ЗАРЯД В ФИНАЛЕ":" · ЩИТ В ФИНАЛЕ"):q.map===5?CathedralRouteJourney.rewardSuffix(q):""));
   GameEvents.emit("route:complete",{ownerId:q.ownerId,map:q.map,path:q.selected,gold:gain});return true;
  }
  function update(dt=0){
@@ -385,7 +385,7 @@ const RouteChoices=(()=>{
   if(q.cathedral&&q.phase==="active")return CathedralChimes.markers(q);
   if(!["waiting","choice","active"].includes(q.phase))return extra;
   if(q.phase==="waiting")return [{...q.fork,color:q.def.color,symbol:"↔",name:q.def.name,track:true}];
-  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?"Звон нефов":"Летопись"):q.map===4?(k==="risk"?"Двор · заряд":"Галерея · щит"):q.def[k],track:true}));
+  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?(CathedralRouteJourney.choiceSuffix(k)?"Звон · три нефа":"Звон нефов"):(CathedralRouteJourney.choiceSuffix(k)?"Летопись · ризница":"Летопись")):q.map===4?(k==="risk"?"Двор · заряд":"Галерея · щит"):q.def[k],track:true}));
   if(q.swamp&&q.selected==="risk"&&q.index===2&&!q.swamp.chainRecovered)return extra;
   const n=q[q.selected][Math.min(q.index,q[q.selected].length-1)];
   return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.necropolisPass&&q.selected==="risk"&&q.index>=2?(q.necropolisPass.offered?"Обелиск":NecropolisPassage.lit(q.necropolisPass)?"Отнести огонь":"Зажечь огонь"):q.abyss&&q.selected==="risk"&&q.index===3?"Расколотая печать":q.def[q.selected],track:true},...(q.village?VillageWitnesses.markers(q):[]),...extra];
@@ -398,7 +398,7 @@ const RouteChoices=(()=>{
    c.save();c.globalAlpha=.88;c.strokeStyle=color;c.lineWidth=2;
    c.beginPath();c.ellipse(x,y,16,8,0,0,Math.PI*2);c.stroke();
    rect(x-3,y-23,6,23,"#403937");rect(x-9,y-27,18,8,color);
-   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";if(q.map===4&&q.phase==="choice"){const shield=label.startsWith("ГАЛЕРЕЯ"),half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillStyle=shield?"#c4e1cf":"#f2c99e";c.fillText(label,Math.max(half,Math.min(W-half,x)),shield?y+18:y-33);}else if((q.swamp||q.cathedral||q.abyss||q.necropolisPass)&&q.phase==="choice"){const half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),q.cathedral&&label==="ЗВОН"?y-30:y+15);}else c.fillText(label,x,y-33);c.restore();
+   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";if(q.map===4&&q.phase==="choice"){const shield=label.startsWith("ГАЛЕРЕЯ"),half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillStyle=shield?"#c4e1cf":"#f2c99e";c.fillText(label,Math.max(half,Math.min(W-half,x)),shield?y+18:y-33);}else if((q.swamp||q.cathedral||q.abyss||q.necropolisPass)&&q.phase==="choice"){const half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),q.cathedral&&label.startsWith("ЗВОН")?y-30:y+15);}else c.fillText(label,x,y-33);c.restore();
   }
   if(q.phase==="waiting"){mark(q.fork,q.def.color,q.def.name+" · ↔");return;}
   for(const k of q.phase==="choice"?["risk","safe"]:[q.selected]){
@@ -407,7 +407,7 @@ const RouteChoices=(()=>{
     const a=path[i-1],b=path[i],n=Math.ceil(dist2(a,b)/14);
     for(let j=0;j<n;j++){const h=j/n,x=X(a.x+(b.x-a.x)*h),y=Y(a.y+(b.y-a.y)*h);if(x>=0&&x<W&&y>=0&&y<H)rect(x-1,y-1,3,2,col(k));}
    }
-   if(q.phase==="choice")mark(q[k][0],col(k),(q.abyss||q.forest)?(k==="risk"?"МОСТ":"ОБХОД"):q.cathedral?(k==="risk"?"ЗВОН":"ЛЕТОПИСЬ"):q.swamp?(k==="risk"?"ДАМБА":"НАСЫПЬ"):q.necropolisPass?(k==="risk"?"СКЛЕП":"ОБХОД"):q.map===4?(k==="risk"?"ДВОР · ЗАРЯД":"ГАЛЕРЕЯ · ЩИТ"):q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
+   if(q.phase==="choice")mark(q[k][0],col(k),(q.abyss||q.forest)?(k==="risk"?"МОСТ":"ОБХОД"):q.cathedral?(k==="risk"?(CathedralRouteJourney.choiceSuffix(k)?"ЗВОН · НЕФЫ":"ЗВОН"):(CathedralRouteJourney.choiceSuffix(k)?"ЛЕТОПИСЬ · РИЗНИЦА":"ЛЕТОПИСЬ")):q.swamp?(k==="risk"?"ДАМБА":"НАСЫПЬ"):q.necropolisPass?(k==="risk"?"СКЛЕП":"ОБХОД"):q.map===4?(k==="risk"?"ДВОР · ЗАРЯД":"ГАЛЕРЕЯ · ЩИТ"):q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
    else{const i=Math.min(q.index,q[k].length-1);if(!(q.swamp&&k==="risk"&&i===2&&!q.swamp.chainRecovered))mark(q[k][i],col(k),q.necropolisPass&&k==="risk"&&i===2?"ОГОНЬ":q.necropolisPass&&k==="risk"&&i===3&&!q.necropolisPass.offered?"ОБЕЛИСК":i===q[k].length-1?"ВЫХОД":q.abyss&&k==="risk"&&i===3?"ПЕЧАТЬ":"ПУТЬ "+(i+1));}
   }
  }

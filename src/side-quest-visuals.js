@@ -27,14 +27,15 @@ function drawSideQuestSites(){
    r(-18,-5,36,5,"#463e50");r(-12,-32,24,27,"#4f4850");r(-9,-32,18,3,col);r(-7,-26,14,17,"#282635");for(let j=0;j<3;j++)r(-5,-24+j*5,10,2,col);
   }
   c.restore();
-  if(q.discovered||q.phase==="active"){c.save();c.globalAlpha=pulse;c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,secret?20:28,secret?7:10,0,0,Math.PI*2);c.stroke();c.font="bold 13px monospace";c.textAlign="center";c.fillStyle=col;c.fillText(secret?"◇":"⚑",x,y-(secret?30:51));c.restore();}
+  if((q.discovered||q.phase==="active")&&!(q.procession&&q.phase==="active")){c.save();c.globalAlpha=pulse;c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,secret?20:28,secret?7:10,0,0,Math.PI*2);c.stroke();c.font="bold 13px monospace";c.textAlign="center";c.fillStyle=col;c.fillText(secret?"◇":"⚑",x,y-(secret?30:51));c.restore();}
  }
  draw(q,false);draw(s,true);if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
  if(q?.necropolis)NecropolisEpitaphs.draw(q);
  if(q?.cart)VillageCart.draw(q);
+ if(q?.procession)CathedralRouteJourney.drawQuest(q);
  if(q?.phase==="active"){
   const col=q.def.color;
-  if(q.def.mode==="hold"&&!q.cart){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
+  if(q.def.mode==="hold"&&!q.cart&&!q.procession){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
   for(const a of q.necropolis?[]:q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;rect(x-8,y-7,16,8,"#514a44");rect(x-5,y-14,10,8,a.done?col:"#777169");c.save();c.strokeStyle=col;c.globalAlpha=.75;c.beginPath();c.ellipse(x,y,22,22*.72,0,0,Math.PI*2);c.stroke();c.beginPath();c.lineWidth=3;c.ellipse(x,y,22,22*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,a.done?1:a.hold/1.2)*Math.PI*2);c.stroke();c.restore();}
  }
 }
