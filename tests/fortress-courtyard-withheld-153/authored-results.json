@@ -1,0 +1,150 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "mode": "risk",
+    "field": {
+      "gold": 44.808484848484845,
+      "xp": 14,
+      "selected": "risk",
+      "targets": [
+        [
+          25,
+          true,
+          "solo",
+          true
+        ],
+        [
+          26,
+          true,
+          "solo",
+          true
+        ],
+        [
+          27,
+          true,
+          "solo",
+          true
+        ]
+      ],
+      "done": "done"
+    },
+    "effect": {
+      "used": 1,
+      "shields": 0,
+      "blasts": [
+        {
+          "x": 40.216558360031506,
+          "y": -104.53051436625661,
+          "guardianDamage": 562.5,
+          "playerDamage": 0
+        }
+      ],
+      "phase": "spent",
+      "hp": 2000,
+      "guardianHp": 21937.5
+    },
+    "payout": 140
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "mode": "safe",
+    "field": {
+      "gold": 9.608484848484848,
+      "xp": 4,
+      "selected": "safe",
+      "targets": [],
+      "done": "done"
+    },
+    "effect": {
+      "used": 1,
+      "shields": 1,
+      "blasts": [],
+      "phase": "spent",
+      "hp": 1974.8,
+      "guardianHp": 22500
+    },
+    "payout": 105
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "mode": "risk",
+    "field": {
+      "gold": 44.80311111111111,
+      "xp": 14,
+      "selected": "risk",
+      "targets": [
+        [
+          25,
+          true,
+          "solo",
+          true
+        ],
+        [
+          26,
+          true,
+          "solo",
+          true
+        ],
+        [
+          27,
+          true,
+          "solo",
+          true
+        ]
+      ],
+      "done": "done"
+    },
+    "effect": {
+      "used": 1,
+      "shields": 0,
+      "blasts": [
+        {
+          "x": 40.61373200776626,
+          "y": -104.37684021085013,
+          "guardianDamage": 562.5,
+          "playerDamage": 0
+        }
+      ],
+      "phase": "spent",
+      "hp": 2000,
+      "guardianHp": 21937.5
+    },
+    "payout": 140
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "mode": "safe",
+    "field": {
+      "gold": 9.603111111111112,
+      "xp": 4,
+      "selected": "safe",
+      "targets": [],
+      "done": "done"
+    },
+    "effect": {
+      "used": 1,
+      "shields": 1,
+      "blasts": [],
+      "phase": "spent",
+      "hp": 1974.8,
+      "guardianHp": 22500
+    },
+    "payout": 105
+  }
+]
