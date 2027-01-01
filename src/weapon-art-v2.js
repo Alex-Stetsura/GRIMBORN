@@ -255,7 +255,10 @@ function projectile(c,b,x,y,kind,e,multi,t){
  }else{
   poly(c,[-size*.25,-.8,-len-size*.2,-.25,-size*.33,1.0],p[1]);line(c,[-size*.28,-.45,-len*.58,0],p[2],1.0);
  }
- if(multi){line(c,[-20,-2.6,-9,-.6],P.brass[2],.8);line(c,[-20,2.6,-9,.6],P.brass[2],.8);}
+ // The spell/bat volley already has its own material trace and actual
+ // authored projectile. Extra brass arrow-fletching made an unrelated
+ // golden cage behind six bats/hexes/spheres; keep it on other weapons.
+ if(multi&&kind!=="magic"&&kind!=="hex"&&kind!=="bat"){line(c,[-20,-2.6,-9,-.6],P.brass[2],.8);line(c,[-20,2.6,-9,.6],P.brass[2],.8);}
  if(kind==="chakram")c.rotate(t*(b.returning?-12:12));
  if(kind==="poison")c.rotate(Math.sin(t*8)*.20);
  const asset=projectileAsset(kind,e,frame,hand);

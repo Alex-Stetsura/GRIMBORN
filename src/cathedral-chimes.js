@@ -216,7 +216,7 @@ const CathedralRouteJourney=(()=>{
 // run; only a land with its actual Guardian clear may offer an alternative.
 const ChapterReplayChoice=(()=>{
  let next=null,active=null;
- const available=(id=5)=>[0,1,2,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===5&&!!CathedralChimes.layout(true));
+ const available=(id=5)=>[0,1,2,4,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true));
  const selected=id=>next===id;
  function select(alternate){
   if(state!=="menu"||typeof alternate!=="boolean"||!available(map)||CampaignMapLoad.active())return false;
@@ -232,11 +232,11 @@ const ChapterReplayChoice=(()=>{
  function clear(){next=null;}
  function controls(id){
   if(map!==id||!available(id))return "";
-  const cathedral=id===5,forest=id===0,village=id===2,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":"ЭХО ПОД КАМНЕМ";
+  const cathedral=id===5,forest=id===0,village=id===2,fortress=id===4,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":fortress?"ЗНАМЯ ЛЕГИОНА":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":fortress?"ОСАДНЫЙ ТАЙНИК":"ЭХО ПОД КАМНЕМ";
   const chosen=selected(id),progress=ChapterJourney.replayProgress(id);
   return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ${head}</b><small>${note}</small>${progress?`<small style="display:block;margin-top:5px">Записи повторных поручений: ${progress.done}/${progress.total}</small>`:""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!chosen?"start":""}" onclick="ChapterReplayChoice.select(false)">${!chosen?"✓ ":""}${first}</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${chosen?"start":""}" onclick="ChapterReplayChoice.select(true)">${chosen?"✓ ":""}${second}</button></div></div>`;
  }
- const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":" · Эхо под камнем":"";
+ const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===4?" · осадный тайник":" · Эхо под камнем":"";
  GameEvents.on("run:beforeStart",()=>{active=null;});
  return Object.freeze({available,select,consume,caveActive,activeFor,clear,controls,summary});
 })();
