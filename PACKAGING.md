@@ -42,3 +42,18 @@ under 4 MiB. Keep all chunks and manifest with the shell in the same version.
 decompression of each segment, exact local CSS/image bytes, actual loader script
 behavior for both distributions, missing-part rejection, and bucket reuse on a
 single-module change. The standalone export still uses one exact gzip payload.
+
+## Home-screen web app (not a native iOS app)
+
+The canonical HTTPS entry is https://alex-stetsura.github.io/GRIMBORN/.
+Export the progress code from Settings before adding this site to the iPhone
+home screen from Safari (Share → Add to Home Screen; choose Open as Web App
+if offered). Open the icon and restore the code if the saved profile differs.
+The standalone web app may require internet to launch or receive updates; no
+offline service-worker cache is registered. Native iOS packaging, signing and
+physical-device verification are separate requirements.
+
+The offline HTML exports intentionally remove the manifest and Apple touch
+icon links. The inliner marks these copies as portable so Settings points to
+the canonical install target rather than advertising installation of the copy.
+The portable archive itself does not need network access for gameplay.

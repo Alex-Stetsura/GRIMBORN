@@ -21,6 +21,7 @@ function inlineDocument(root){
  // A portable file is not the installed network app. It has no manifest or
  // external icon dependency; the canonical HTTPS page owns installation.
  html=html.replace(/<link rel="(?:manifest|apple-touch-icon)"[^>]*>\s*/g,'');
+ html=html.replace('</head>','<meta name="grimborn-distribution" content="portable">\n</head>');
  // First transform inline style URLs relative to index, then external sheets
  // relative to their original directory. Keep CSS cascade order unchanged.
  html=html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,(_,open,source,close)=>open+css(source,root)+close);
