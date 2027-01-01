@@ -1,0 +1,86 @@
+--- a/src/abyss-echo-trail.js
++++ b/src/abyss-echo-trail.js
+@@ -15,14 +15,38 @@
+   if(LocationGeometry.blocked(7,x,y,18)||approaches.length<2||LocationGeometry.blocked(7,relay.x,relay.y,15)||LocationGeometry.firstBlock(7,x,y,relay.x-x,relay.y-y,12)||!routes.length)return null;
+   return {x,y,source,approaches,relay,routes,primed:false,unlocked:false,done:false,label:""};
+  }
+- function createSites(){
+-  const wanted=[[1,-1],[2,0],[2,1]],used=new Set(),out=[];
++ // The return expedition has one genuinely longer reversal: the second
++ // relay sits across the next authored bridge, not north of its own rune.
++ // Both sides of the actual bridge must remain walkable in both directions.
++ function southernRelay(s,cx,cy){
++  const cell=LocationGeometry.cell(7,cx,cy+1),bridge=cell.objects.find(o=>o.kind==="abyssBridge");
++  if(!bridge||cell.blocks.filter(o=>o.kind==="abyssRift").length!==2||s.y>=bridge.y)return null;
++  const relay={x:bridge.x+bridge.w/2,y:bridge.y+bridge.h+42};
++  const clear=(a,b)=>!LocationGeometry.firstBlock(7,a.x,a.y,b.x-a.x,b.y-a.y,12);
++  if(LocationGeometry.blocked(7,relay.x,relay.y,15)||!clear(s,relay))return null;
++  const routes=[-44,44].map(offset=>[{x:s.x+offset,y:s.y},{x:relay.x+offset,y:relay.y}]);
++  if(routes.some(([a,b])=>[a,b].some(q=>LocationGeometry.blocked(7,q.x,q.y,15))||!clear(s,a)||!clear(a,b)||!clear(b,relay)||Math.min(a.x,b.x)<bridge.x+12||Math.max(a.x,b.x)>bridge.x+bridge.w-12))return null;
++  return {...s,relay,routes};
++ }
++ function createSites(west=false){
++  const wanted=west?[[-2,-1],[-2,-2],[-2,0]]:[[1,-1],[2,0],[2,1]],used=new Set(),out=[];
+   for(const [i,[cx,cy]] of wanted.entries()){
+    let s;
+-   for(const [a,b] of [[cx,cy],[cx+1,cy],[cx,cy+1],[cx-1,cy],[cx,cy-1]]){const key=a+":"+b;if(used.has(key))continue;s=layout(a,b);if(s){used.add(key);break;}}
+-   if(!s)return null;s.label=["Первый отпечаток","Осколок без имени","Сердце следа"][i];out.push(s);
++   for(const [a,b] of (west?[[cx,cy]]:[[cx,cy],[cx+1,cy],[cx,cy+1],[cx-1,cy],[cx,cy-1]])){const key=a+":"+b;if(used.has(key))continue;s=layout(a,b);if(s){used.add(key);break;}}
++   if(!s)return null;if(west&&i===1){s=southernRelay(s,cx,cy);if(!s)return null;}
++   s.label=["Первый отпечаток","Осколок без имени","Сердце следа"][i];out.push(s);
+   }return out;
+  }
++ // Use the existing successful-return counter; failure cannot reroll the
++ // next course. Preserve the original eastern geometry on a missing or
++ // invalid old ledger or any invalid authored western bridge.
++ function routePlan(){
++  const clears=save.expeditionAbyss?.clears;
++  if(Number.isSafeInteger(clears)&&clears>0&&clears%2===1){
++   const sites=createSites(true);if(sites)return {sites,west:true};
++  }
++  const sites=createSites();return sites?{sites,west:false}:null;
++ }
+  function point(t=time,prev=null){
+   const dx=prev?p.x-prev.x:0,dy=prev?p.y-prev.y:0,moving=Math.hypot(dx,dy)>.08;
+   const dir=moving?(Math.abs(dx)>=Math.abs(dy)?(dx>=0?1:3):(dy>=0?0:2)):AnimationState.direction;
+@@ -118,5 +142,5 @@
+    c.fillStyle="#d6c6ed";c.textAlign="center";c.font="bold 9px sans-serif";c.fillText("ЭХО",x,y-size-3);c.restore();
+   }
+  }
+- return Object.freeze({color,R,delays,layout,createSites,create,activate,sample,sweptContact,advance,draw,drawSite,shadow});
++ return Object.freeze({color,R,delays,layout,createSites,routePlan,create,activate,sample,sweptContact,advance,draw,drawSite,shadow});
+ })();
+--- a/src/expedition.js
++++ b/src/expedition.js
+@@ -113,8 +113,11 @@
+    }
+   }
+   if(enabled&&map===7&&supported(map)){
+-   const sites=AbyssEchoTrail.createSites(),camp=LocationGeometry.clearing(7,-43,13,35);
+-   if(sites)r={id:++serial,map:7,phase:"seek",camp,sites,index:0,recovered:0,echo:AbyssEchoTrail.create(),targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
++   const plan=AbyssEchoTrail.routePlan(),camp=LocationGeometry.clearing(7,-43,13,35);
++   if(plan){
++    r={id:++serial,map:7,phase:"seek",camp,sites:plan.sites,index:0,recovered:0,echo:AbyssEchoTrail.create(),targets:[],risk:false,settled:false,boss:null,hold:0,wave:false,path:null};
++    if(plan.west)r.westernTraces=true;
++   }
+   }
+   $("sideQuestInteract").classList.add("hidden");
+  }
+@@ -158,7 +161,7 @@
+  }
+  function begin(){
+   if(!["expedition-menu","over"].includes(state)||!supported(map)||!readyToStartRun())return false;
+-  if(map===7&&!AbyssEchoTrail.createSites()){toast("ОТПЕЧАТКИ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
++  if(map===7&&!AbyssEchoTrail.routePlan()){toast("ОТПЕЧАТКИ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
+   if(map===6&&!NecropolisAshes.routePlan()){toast("СКЛЕПЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}
+   if(map===5&&!CathedralSeals.createStages(()=>.5)){toast("НЕФЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}if(map===4&&!FortressArsenal.createSites()){toast("СКЛАДЫ НЕДОСТУПНЫ · ВЕРНИСЬ В МЕНЮ");return false;}chosenChallenge=null;start({expedition:true});return true;
+  }
+@@ -351,7 +354,7 @@
+   if(!active())return "";
+   if(abyss()){
+    const t=target(),label=r.phase==="return"?"Вернись другим путём":r.phase==="choice"?"Последний осколок — реши":r.phase==="relay"?"Открой камень за мостом":r.phase==="claimShard"?"Вернись к осколку другим краем":"Найди: "+t.label;
+-   return "◇ "+label+" · "+r.recovered+"/3 · эхо "+r.echo.echoes.length+(t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"")+" · "+clock(Math.max(0,runLimit()-time));
++   return "◇ "+(r.westernTraces?"ЗАПАДНЫЙ СЛЕД · ":"")+label+" · "+r.recovered+"/3 · эхо "+r.echo.echoes.length+(t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"")+" · "+clock(Math.max(0,runLimit()-time));
+   }
+   if(necropolis()){
+    const t=target(),s=r.sites[r.index],n=s.holders.filter(e=>e.ashOath.released).length,dead=s.holders.filter(e=>e.expeditionKilled).length;

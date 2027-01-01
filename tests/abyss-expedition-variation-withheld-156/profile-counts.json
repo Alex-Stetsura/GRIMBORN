@@ -1,0 +1,694 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "profiles": [
+      {
+        "side": "old",
+        "quality": "high",
+        "state": {
+          "p": {
+            "x": 1998.5454545454543,
+            "y": 217
+          },
+          "W": 195,
+          "H": 422,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:2:0:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:2:0:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:2:0:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:2:0:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 37,
+              "x": 1835.7656812080277,
+              "y": 462.4495191606522,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": 2159.8029948786157,
+              "y": 425.3848495889928,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": false,
+              "relay": false
+            },
+            {
+              "rune": true,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 22,
+          "drawImage": 31,
+          "restore": 22,
+          "fillText": 2,
+          "ellipse": 15,
+          "fill": 15,
+          "stroke": 2
+        },
+        "sizes": {
+          "256x256": 12,
+          "223x168": 2,
+          "228x168": 1,
+          "116x294": 1,
+          "148x161": 1,
+          "112x298": 1,
+          "195x422": 2,
+          "192x192": 5,
+          "160x160": 2,
+          "128x128": 4
+        }
+      },
+      {
+        "side": "old",
+        "quality": "low",
+        "state": {
+          "p": {
+            "x": 1998.5454545454543,
+            "y": 217
+          },
+          "W": 195,
+          "H": 422,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:2:0:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:2:0:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:2:0:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:2:0:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 37,
+              "x": 1835.7656812080277,
+              "y": 462.4495191606522,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": 2159.8029948786157,
+              "y": 425.3848495889928,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": false,
+              "relay": false
+            },
+            {
+              "rune": true,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 22,
+          "drawImage": 29,
+          "restore": 22,
+          "fillText": 2,
+          "ellipse": 15,
+          "fill": 15,
+          "stroke": 2
+        },
+        "sizes": {
+          "128x128": 15,
+          "223x168": 2,
+          "228x168": 1,
+          "58x147": 1,
+          "148x161": 1,
+          "56x149": 1,
+          "192x192": 5,
+          "160x160": 2,
+          "195x422": 1
+        }
+      },
+      {
+        "side": "new",
+        "quality": "high",
+        "state": {
+          "p": {
+            "x": -1201.452321744219,
+            "y": -438.014448898764
+          },
+          "W": 195,
+          "H": 422,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:-2:-1:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:-2:-1:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:-2:-1:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:-2:-1:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 37,
+              "x": -1323.9256296608778,
+              "y": -174.66495862785956,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": -1180.036365903385,
+              "y": -467.3590825125626,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": -1088.1223240296488,
+              "y": -154.4281328004252,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": true,
+              "relay": true
+            },
+            {
+              "rune": false,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 23,
+          "drawImage": 34,
+          "restore": 23,
+          "fillText": 3,
+          "ellipse": 16,
+          "fill": 16,
+          "stroke": 2
+        },
+        "sizes": {
+          "256x256": 15,
+          "223x168": 2,
+          "228x168": 1,
+          "116x294": 1,
+          "148x161": 1,
+          "112x298": 1,
+          "195x422": 2,
+          "192x192": 6,
+          "160x160": 2,
+          "128x128": 3
+        }
+      },
+      {
+        "side": "new",
+        "quality": "low",
+        "state": {
+          "p": {
+            "x": -1201.452321744219,
+            "y": -438.014448898764
+          },
+          "W": 195,
+          "H": 422,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:-2:-1:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:-2:-1:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:-2:-1:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:-2:-1:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 37,
+              "x": -1323.9256296608778,
+              "y": -174.66495862785956,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": -1180.036365903385,
+              "y": -467.3590825125626,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": -1088.1223240296488,
+              "y": -154.4281328004252,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": true,
+              "relay": true
+            },
+            {
+              "rune": false,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 23,
+          "drawImage": 32,
+          "restore": 23,
+          "fillText": 3,
+          "ellipse": 16,
+          "fill": 16,
+          "stroke": 2
+        },
+        "sizes": {
+          "128x128": 17,
+          "223x168": 2,
+          "228x168": 1,
+          "58x147": 1,
+          "148x161": 1,
+          "56x149": 1,
+          "192x192": 6,
+          "160x160": 2,
+          "195x422": 1
+        }
+      }
+    ]
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "profiles": [
+      {
+        "side": "old",
+        "quality": "high",
+        "state": {
+          "p": {
+            "x": 1999.207867277641,
+            "y": 217.01526063062465
+          },
+          "W": 422,
+          "H": 195,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:2:0:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:2:0:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:2:0:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:2:0:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 37,
+              "x": 2159.8029948786157,
+              "y": 425.3848495889928,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": false,
+              "relay": false
+            },
+            {
+              "rune": false,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 15,
+          "drawImage": 25,
+          "restore": 15,
+          "fillText": 2,
+          "ellipse": 8,
+          "fill": 8,
+          "stroke": 2
+        },
+        "sizes": {
+          "256x256": 10,
+          "223x168": 2,
+          "228x168": 1,
+          "116x294": 1,
+          "148x161": 1,
+          "112x298": 1,
+          "422x195": 2,
+          "192x192": 3,
+          "160x160": 2,
+          "128x128": 2
+        }
+      },
+      {
+        "side": "old",
+        "quality": "low",
+        "state": {
+          "p": {
+            "x": 1999.207867277641,
+            "y": 217.01526063062465
+          },
+          "W": 422,
+          "H": 195,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:2:0:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:2:0:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:2:0:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:2:0:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:2:0:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 37,
+              "x": 2159.8029948786157,
+              "y": 425.3848495889928,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": false,
+              "relay": false
+            },
+            {
+              "rune": false,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 15,
+          "drawImage": 24,
+          "restore": 15,
+          "fillText": 2,
+          "ellipse": 8,
+          "fill": 8,
+          "stroke": 2
+        },
+        "sizes": {
+          "128x128": 12,
+          "223x168": 2,
+          "228x168": 1,
+          "58x147": 1,
+          "148x161": 1,
+          "56x149": 1,
+          "192x192": 3,
+          "160x160": 2,
+          "422x195": 1
+        }
+      },
+      {
+        "side": "new",
+        "quality": "high",
+        "state": {
+          "p": {
+            "x": -1200.802391107937,
+            "y": -438.01838282747406
+          },
+          "W": 422,
+          "H": 195,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:-2:-1:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:-2:-1:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:-2:-1:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:-2:-1:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 38,
+              "x": -1008,
+              "y": -293,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": -1180.036365903385,
+              "y": -467.3590825125626,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": true,
+              "relay": true
+            },
+            {
+              "rune": false,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 19,
+          "drawImage": 34,
+          "restore": 19,
+          "fillText": 3,
+          "ellipse": 9,
+          "fill": 9,
+          "stroke": 2
+        },
+        "sizes": {
+          "256x256": 15,
+          "223x168": 2,
+          "228x168": 1,
+          "116x294": 1,
+          "148x161": 1,
+          "112x298": 1,
+          "422x195": 2,
+          "192x192": 5,
+          "160x160": 2,
+          "128x128": 4
+        }
+      },
+      {
+        "side": "new",
+        "quality": "low",
+        "state": {
+          "p": {
+            "x": -1200.802391107937,
+            "y": -438.01838282747406
+          },
+          "W": 422,
+          "H": 195,
+          "objects": [
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:0"
+            },
+            {
+              "kind": "abyssBridge",
+              "id": "7:-2:-1:1"
+            },
+            {
+              "kind": "abyssRift",
+              "id": "7:-2:-1:2"
+            },
+            {
+              "kind": "abyssColumn",
+              "id": "7:-2:-1:3"
+            },
+            {
+              "kind": "voidObelisk",
+              "id": "7:-2:-1:4"
+            },
+            {
+              "kind": "voidRune",
+              "id": "7:-2:-1:5"
+            }
+          ],
+          "visibleEnemies": [
+            {
+              "type": 38,
+              "x": -1008,
+              "y": -293,
+              "role": "echo-wave"
+            },
+            {
+              "type": 37,
+              "x": -1180.036365903385,
+              "y": -467.3590825125626,
+              "role": "echo-wave"
+            }
+          ],
+          "totalEnemies": 8,
+          "visibleSites": [
+            {
+              "rune": true,
+              "relay": true
+            },
+            {
+              "rune": false,
+              "relay": true
+            }
+          ]
+        },
+        "counts": {
+          "fillRect": 1,
+          "save": 19,
+          "drawImage": 31,
+          "restore": 19,
+          "fillText": 3,
+          "ellipse": 9,
+          "fill": 9,
+          "stroke": 2
+        },
+        "sizes": {
+          "128x128": 17,
+          "223x168": 2,
+          "228x168": 1,
+          "58x147": 1,
+          "148x161": 1,
+          "56x149": 1,
+          "192x192": 5,
+          "160x160": 2,
+          "422x195": 1
+        }
+      }
+    ]
+  }
+]

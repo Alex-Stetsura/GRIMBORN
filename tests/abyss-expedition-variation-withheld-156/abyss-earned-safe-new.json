@@ -1,0 +1,280 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-abyss-replay-candidate",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 7,
+  "seedOffset": 0,
+  "results": [
+    {
+      "startingSave": "{\"gold\":126,\"damage\":3,\"health\":3,\"speed\":0,\"kills\":58,\"best\":0,\"awards\":[0],\"forest\":true,\"ashlands\":true,\"campaign\":{\"schema\":2,\"unlocked\":[true,true,true,true,true,true,true,true],\"cleared\":[true,true,true,true,true,true,true,false],\"victories\":[1,1,1,1,1,1,1,0]},\"ranger\":{\"damage\":3,\"rate\":0,\"crit\":0,\"revives\":0,\"hp\":2,\"regen\":2,\"speed\":0,\"armor\":2,\"dodge\":0,\"reflect\":0},\"classRanks\":{\"barbarian\":{\"damage\":0,\"rate\":0,\"crit\":0,\"critPower\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"necromancer\":{\"damage\":0,\"rate\":0,\"range\":0,\"projectile\":0,\"xp\":0,\"magnet\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"armor\":0},\"morbius\":{\"damage\":0,\"rate\":0,\"critPower\":0,\"leech\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"berserker\":{\"damage\":0,\"rate\":0,\"frenzy\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"crit\":0},\"cursedKnight\":{\"damage\":0,\"rate\":0,\"range\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"witch\":{\"damage\":0,\"rate\":0,\"splash\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"xp\":0,\"range\":0},\"ashas\":{\"damage\":0,\"rate\":0,\"projectile\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"crit\":0,\"range\":0},\"leinad\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0},\"chapaevsk\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0}},\"ruinsClears\":0,\"mapChart\":false,\"bestiary\":false,\"purse\":0,\"soulStone\":false,\"midas\":false,\"clock\":false,\"morbius\":false,\"bestiaryKills\":{\"37\":54,\"38\":3,\"39\":1},\"pendingSoul\":null,\"morbiusHero\":false,\"shopTools\":{\"fateDice\":false,\"collectorBell\":false,\"blackFlask\":false},\"heroBuilds\":{},\"relics\":{\"executionHourglass\":false,\"huntersShard\":false,\"ancientHeart\":true,\"fallenSeal\":true,\"ashenCrown\":true,\"bogLantern\":true,\"cinderStandard\":true,\"silentBell\":true,\"graveCrown\":true,\"firstEmber\":false},\"equippedRelic\":\"silentBell\",\"challengeUnlocked\":false,\"challengeHeroes\":{\"4\":false,\"5\":false,\"6\":false},\"trialSeals\":{\"forgeSeal\":false,\"brinkSeal\":false},\"chapterMastery\":{\"version\":1,\"heroes\":{\"2\":{\"1\":{\"damage\":2,\"health\":2,\"armor\":2},\"2\":{\"damage\":2,\"health\":2,\"armor\":2},\"3\":{\"damage\":2,\"health\":2,\"armor\":2},\"4\":{\"damage\":2,\"health\":2,\"armor\":2},\"5\":{\"damage\":2,\"health\":2,\"armor\":2},\"6\":{\"damage\":2,\"health\":2,\"armor\":1},\"7\":{\"damage\":2,\"health\":2,\"armor\":2}}}},\"grimoireSynergy\":false,\"grimoireBosses\":false,\"story\":{\"version\":1,\"seen\":{},\"cleared\":{\"0\":false,\"1\":false,\"2\":false,\"3\":false,\"4\":false,\"5\":false,\"6\":false,\"7\":false},\"ending\":null},\"storyConsequences\":{\"version\":1,\"choices\":{}},\"expeditionAbyss\":{\"clears\":1,\"risks\":0,\"best\":1,\"clearMask\":1,\"riskMask\":0}}",
+      "persistedSave": "{\"gold\":138,\"damage\":3,\"health\":3,\"speed\":0,\"kills\":117,\"best\":0,\"awards\":[0,1],\"forest\":true,\"ashlands\":true,\"campaign\":{\"schema\":2,\"unlocked\":[true,true,true,true,true,true,true,true],\"cleared\":[true,true,true,true,true,true,true,false],\"victories\":[1,1,1,1,1,1,1,0]},\"ranger\":{\"damage\":3,\"rate\":0,\"crit\":0,\"revives\":0,\"hp\":2,\"regen\":2,\"speed\":0,\"armor\":2,\"dodge\":0,\"reflect\":0},\"classRanks\":{\"barbarian\":{\"damage\":0,\"rate\":0,\"crit\":0,\"critPower\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"necromancer\":{\"damage\":0,\"rate\":0,\"range\":0,\"projectile\":0,\"xp\":0,\"magnet\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"armor\":0},\"morbius\":{\"damage\":0,\"rate\":0,\"critPower\":0,\"leech\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"berserker\":{\"damage\":0,\"rate\":0,\"frenzy\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"crit\":0},\"cursedKnight\":{\"damage\":0,\"rate\":0,\"range\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"witch\":{\"damage\":0,\"rate\":0,\"splash\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"xp\":0,\"range\":0},\"ashas\":{\"damage\":0,\"rate\":0,\"projectile\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"crit\":0,\"range\":0},\"leinad\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0},\"chapaevsk\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0}},\"ruinsClears\":0,\"mapChart\":false,\"bestiary\":false,\"purse\":0,\"soulStone\":false,\"midas\":false,\"clock\":false,\"morbius\":false,\"bestiaryKills\":{\"37\":112,\"38\":4,\"39\":1},\"pendingSoul\":null,\"morbiusHero\":false,\"shopTools\":{\"fateDice\":false,\"collectorBell\":false,\"blackFlask\":false},\"heroBuilds\":{},\"relics\":{\"executionHourglass\":false,\"huntersShard\":false,\"ancientHeart\":true,\"fallenSeal\":true,\"ashenCrown\":true,\"bogLantern\":true,\"cinderStandard\":true,\"silentBell\":true,\"graveCrown\":true,\"firstEmber\":false},\"equippedRelic\":\"silentBell\",\"challengeUnlocked\":false,\"challengeHeroes\":{\"4\":false,\"5\":false,\"6\":false},\"trialSeals\":{\"forgeSeal\":false,\"brinkSeal\":false},\"chapterMastery\":{\"version\":1,\"heroes\":{\"2\":{\"1\":{\"damage\":2,\"health\":2,\"armor\":2},\"2\":{\"damage\":2,\"health\":2,\"armor\":2},\"3\":{\"damage\":2,\"health\":2,\"armor\":2},\"4\":{\"damage\":2,\"health\":2,\"armor\":2},\"5\":{\"damage\":2,\"health\":2,\"armor\":2},\"6\":{\"damage\":2,\"health\":2,\"armor\":1},\"7\":{\"damage\":2,\"health\":2,\"armor\":2}}}},\"grimoireSynergy\":false,\"grimoireBosses\":false,\"story\":{\"version\":1,\"seen\":{},\"cleared\":{\"0\":false,\"1\":false,\"2\":false,\"3\":false,\"4\":false,\"5\":false,\"6\":false,\"7\":false},\"ending\":null},\"storyConsequences\":{\"version\":1,\"choices\":{}},\"expeditionAbyss\":{\"clears\":2,\"risks\":0,\"best\":1,\"clearMask\":1,\"riskMask\":0}}",
+      "routeLayout": [
+        [
+          -1195,
+          -293,
+          -1200,
+          -586
+        ],
+        [
+          -1195,
+          -1093,
+          -1200,
+          -438
+        ],
+        [
+          -1195,
+          507,
+          -1200,
+          221
+        ]
+      ],
+      "purchaseLog": [],
+      "routeSteps": [
+        {
+          "phase": "0:seek:0",
+          "index": 0,
+          "time": 0,
+          "hp": 199,
+          "lv": 1,
+          "kills": 0,
+          "recovered": 0,
+          "echoes": 0,
+          "echoHits": 0,
+          "position": [
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "1:seek:1",
+          "index": 1,
+          "time": 14,
+          "hp": 199,
+          "lv": 1,
+          "kills": 10,
+          "recovered": 1,
+          "echoes": 1,
+          "echoHits": 0,
+          "position": [
+            -1166,
+            -263
+          ]
+        },
+        {
+          "phase": "1:relay:1",
+          "index": 1,
+          "time": 23,
+          "hp": 199,
+          "lv": 2,
+          "kills": 19,
+          "recovered": 1,
+          "echoes": 1,
+          "echoHits": 0,
+          "position": [
+            -1224,
+            -1066
+          ]
+        },
+        {
+          "phase": "1:claimShard:1",
+          "index": 1,
+          "time": 30,
+          "hp": 199,
+          "lv": 2,
+          "kills": 29,
+          "recovered": 1,
+          "echoes": 1,
+          "echoHits": 0,
+          "position": [
+            -1188,
+            -478
+          ]
+        },
+        {
+          "phase": "1:choice:1",
+          "index": 1,
+          "time": 36,
+          "hp": 198,
+          "lv": 3,
+          "kills": 40,
+          "recovered": 2,
+          "echoes": 1,
+          "echoHits": 0,
+          "position": [
+            -1180,
+            -1057
+          ]
+        },
+        {
+          "phase": "1:return:1",
+          "index": 1,
+          "time": 36,
+          "hp": 198,
+          "lv": 3,
+          "kills": 40,
+          "recovered": 2,
+          "echoes": 1,
+          "echoHits": 0,
+          "position": [
+            -1180,
+            -1057
+          ]
+        }
+      ],
+      "phase": "extract",
+      "sites": [
+        {
+          "done": true
+        },
+        {
+          "done": true
+        },
+        {
+          "done": false
+        }
+      ],
+      "echoHits": 0,
+      "echoContacts": 0,
+      "echoDistance": 3743.045959837935,
+      "position": [
+        -79,
+        -5
+      ],
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 12345678,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 7,
+      "minAliveHpRatio": 0.969,
+      "minimumHpAt": 32.6,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 199.453125,
+        "damage": 32.79610250000001,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 54.2,
+      "kills": 59,
+      "level": 4,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 199.45,
+      "maxHp": 199.453125,
+      "gold": 0,
+      "earned": 138,
+      "damageEvents": {
+        "count": 2,
+        "sum": 10.549590548973299
+      },
+      "peakEnemies": 16,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 82
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 15.2,
+          "level": 2,
+          "offered": [
+            "Кристалл эха",
+            "Последний уголь",
+            "Ледяная глыба"
+          ],
+          "chosen": "Ледяная глыба"
+        },
+        {
+          "time": 30.52,
+          "level": 3,
+          "offered": [
+            "Ледяная глыба",
+            "Лёгкая поступь",
+            "Рунные мины"
+          ],
+          "chosen": "Ледяная глыба"
+        },
+        {
+          "time": 51.36,
+          "level": 4,
+          "offered": [
+            "Закалка",
+            "Погребальный реликварий",
+            "Ледяная глыба"
+          ],
+          "chosen": "Ледяная глыба"
+        }
+      ],
+      "minuteStats": [],
+      "dashes": 2,
+      "commands": 176,
+      "frames": 1355,
+      "finalStats": {
+        "damage": 32.79610250000001,
+        "speed": 91,
+        "regen": 1.28,
+        "armor": 0.12072916666666667,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 3,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 54.2,
+      "maxTime": 54.2,
+      "avgTime": 54.2,
+      "avgKills": 59,
+      "avgLevel": 4,
+      "avgMinAliveHpRatio": 0.97,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}
