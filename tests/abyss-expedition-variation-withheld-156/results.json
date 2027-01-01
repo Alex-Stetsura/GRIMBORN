@@ -1,0 +1,614 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "west": true,
+    "mode": "risk",
+    "controlOld": {
+      "walking": 7383.427359608221,
+      "time": 103.68181818182062,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 2,
+        "risks": 1,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 895,
+      "reward": 62
+    },
+    "candidate": {
+      "walking": 7281.177036374459,
+      "time": 101.86363636363875,
+      "hp": 173.8137538006772,
+      "max": 175,
+      "echoHits": 1,
+      "echoContacts": 1,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": -1195,
+          "y": -293,
+          "relay": {
+            "x": -1200,
+            "y": -586
+          }
+        },
+        {
+          "x": -1195,
+          "y": -1093,
+          "relay": {
+            "x": -1200,
+            "y": -438
+          }
+        },
+        {
+          "x": -1195,
+          "y": 507,
+          "relay": {
+            "x": -1200,
+            "y": 221
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 2,
+        "risks": 1,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 895,
+      "reward": 62
+    },
+    "contact": {
+      "contacts": 2,
+      "hits": 2,
+      "hp": 167.32476921533663
+    }
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "west": false,
+    "mode": "risk",
+    "controlOld": {
+      "walking": 7383.427359608221,
+      "time": 103.68181818182062,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 3,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 917,
+      "reward": 22
+    },
+    "candidate": {
+      "walking": 7383.427359608221,
+      "time": 103.68181818182062,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 3,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 917,
+      "reward": 22
+    },
+    "contact": {
+      "contacts": 2,
+      "hits": 2,
+      "hp": 167.32476921533663
+    }
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "west": true,
+    "mode": "safe",
+    "controlOld": {
+      "walking": 5498.020122826613,
+      "time": 77.27272727272896,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 2,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 4,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 929,
+      "reward": 12
+    },
+    "candidate": {
+      "walking": 5265.520128597772,
+      "time": 73.77272727272886,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 2,
+      "sites": [
+        {
+          "x": -1195,
+          "y": -293,
+          "relay": {
+            "x": -1200,
+            "y": -586
+          }
+        },
+        {
+          "x": -1195,
+          "y": -1093,
+          "relay": {
+            "x": -1200,
+            "y": -438
+          }
+        },
+        {
+          "x": -1195,
+          "y": 507,
+          "relay": {
+            "x": -1200,
+            "y": 221
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 4,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 929,
+      "reward": 12
+    },
+    "contact": {
+      "contacts": 2,
+      "hits": 2,
+      "hp": 167.32476921533663
+    }
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "west": true,
+    "mode": "risk",
+    "controlOld": {
+      "walking": 7378.799999999216,
+      "time": 102.61666666666213,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 2,
+        "risks": 1,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 895,
+      "reward": 62
+    },
+    "candidate": {
+      "walking": 7281.599999999474,
+      "time": 101.2666666666622,
+      "hp": 173.74811310526377,
+      "max": 175,
+      "echoHits": 1,
+      "echoContacts": 1,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": -1195,
+          "y": -293,
+          "relay": {
+            "x": -1200,
+            "y": -586
+          }
+        },
+        {
+          "x": -1195,
+          "y": -1093,
+          "relay": {
+            "x": -1200,
+            "y": -438
+          }
+        },
+        {
+          "x": -1195,
+          "y": 507,
+          "relay": {
+            "x": -1200,
+            "y": 221
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 2,
+        "risks": 1,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 895,
+      "reward": 62
+    },
+    "contact": {
+      "contacts": 2,
+      "hits": 2,
+      "hp": 167.29240813988784
+    }
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "west": false,
+    "mode": "risk",
+    "controlOld": {
+      "walking": 7378.799999999216,
+      "time": 102.61666666666213,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 3,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 917,
+      "reward": 22
+    },
+    "candidate": {
+      "walking": 7378.799999999216,
+      "time": 102.61666666666213,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 3,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 3,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 917,
+      "reward": 22
+    },
+    "contact": {
+      "contacts": 2,
+      "hits": 2,
+      "hp": 167.29240813988784
+    }
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "west": true,
+    "mode": "safe",
+    "controlOld": {
+      "walking": 5491.1999999995605,
+      "time": 76.34999999999695,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 2,
+      "sites": [
+        {
+          "x": 1205,
+          "y": -293,
+          "relay": {
+            "x": 1200,
+            "y": -572
+          }
+        },
+        {
+          "x": 2005,
+          "y": 507,
+          "relay": {
+            "x": 2000,
+            "y": 217
+          }
+        },
+        {
+          "x": 2005,
+          "y": 1307,
+          "relay": {
+            "x": 2000,
+            "y": 1015
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 4,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 929,
+      "reward": 12
+    },
+    "candidate": {
+      "walking": 5265.59999999985,
+      "time": 73.2166666666638,
+      "hp": 175,
+      "max": 175,
+      "echoHits": 0,
+      "echoContacts": 0,
+      "recovered": 2,
+      "sites": [
+        {
+          "x": -1195,
+          "y": -293,
+          "relay": {
+            "x": -1200,
+            "y": -586
+          }
+        },
+        {
+          "x": -1195,
+          "y": -1093,
+          "relay": {
+            "x": -1200,
+            "y": -438
+          }
+        },
+        {
+          "x": -1195,
+          "y": 507,
+          "relay": {
+            "x": -1200,
+            "y": 221
+          }
+        }
+      ],
+      "ledger": {
+        "clears": 4,
+        "risks": 2,
+        "best": 1,
+        "clearMask": 1,
+        "riskMask": 1
+      },
+      "gold": 929,
+      "reward": 12
+    },
+    "contact": {
+      "contacts": 2,
+      "hits": 2,
+      "hp": 167.29240813988784
+    }
+  }
+]
