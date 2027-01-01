@@ -307,6 +307,10 @@ function drawUniqueDeath(s){
 const attackDurationsByType=[.38,.54,.42,.49,.5,.36,.78,.62,.56,.47,.49,.38,.55,.42,.38,.45,.36,.44,.55];
 function snapshotAttack(e,kind){
  const s=e?.enemy||e;if(!s)return;
+ // The actual Morbius duel owns its six warning/active geometries and
+ // authored moving bats. Old decorative chest silhouettes duplicated and
+ // obscured the real flock, and falsely suggested extra shots on other casts.
+ if(s.morbiusBoss&&kind==="boss")return;
  const type=Math.max(0,Number(s.type)||0),x=valid(s.x),y=valid(s.y),boss=kind==="boss"||!!s.morbiusBoss;
  let style=kind||s.attackKind;
  if(!style)style=type===5?"ranged":type===6&&s.shieldTarget&&!s.shieldTarget.dead?"shield":"contact";

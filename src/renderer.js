@@ -28,8 +28,17 @@ function drawMorbiusArena(){
 }
 function drawMorbiusScene(){
  const x=X(morbiusPoint.x),y=Y(morbiusPoint.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
+ // The old blocky placeholder was unrelated to the authored playable
+ // Morbius. Use the existing 160px menu/idle pose: it is always available
+ // even on a fresh save where the full locked hero motion pack is not loaded.
+ // No walk-cycle playback or change to the duel site/trigger coordinates.
  c.save();c.globalAlpha=.95;c.fillStyle="#120d15";c.beginPath();c.ellipse(x-9,y+8,17,5,-.15,0,Math.PI*2);c.fill();
- rect(x-22,y+4,25,5,"#33252b");rect(x-17,y+1,17,4,"#604044");rect(x+1,y-31,20,29,"#17121d");rect(x+3,y-28,16,24,"#4a263c");rect(x+5,y-37,13,12,"#211722");rect(x+7,y-35,9,7,"#b17b73");rect(x+8,y-32,3,2,"#f04c63");rect(x+14,y-32,3,2,"#f04c63");rect(x+1,y-17,7,13,"#251823");rect(x+16,y-17,8,12,"#251823");rect(x+3,y-4,9,3,"#17121d");rect(x+15,y-4,9,3,"#17121d");c.restore();glow(x+12,y-27,34,"#a93c6b");
+ rect(x-22,y+4,25,5,"#33252b");rect(x-17,y+1,17,4,"#604044");
+ c.globalAlpha=1;c.fillStyle="#09070d99";c.beginPath();c.ellipse(x+12,y,10,3.8,-.12,0,Math.PI*2);c.fill();
+ const sprite=window.HeroMotion?.thumbnail(3);
+ if(sprite){const size=42;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+  c.drawImage(sprite,x+12-size/2,y-size+3,size,size);}
+ c.restore();glow(x+12,y-27,34,"#a93c6b");
 }
 // Telegraphs use locked combat coordinates, flattened consistently with the game's camera.
 function dangerColor(e){return e.specialColor||"#ff514d";}
@@ -326,9 +335,11 @@ function vampireSpecialShape(e,alpha,impact=false){
   }else if(q.shape==="strip"){
    c.save();c.translate(q.x+Math.cos(q.a)*q.len*.5,q.y+Math.sin(q.a)*q.len*.5);c.rotate(q.a);
    if(e.mPattern===3&&window.drawMorbiusBat){
-    // A small fluttering flock rides each active lane segment.
-    const count=window.gameSettings?.graphics==="low"?1:2;
-    for(let i=0;i<count;i++){c.save();c.translate((i-.5)*Math.min(14,q.len*.24),i?6:-5);c.scale(.53,.53);window.drawMorbiusBat(Math.floor(anim*16+i*2),true);c.restore();}
+    // One readable authored bat per actual active segment, rather than
+    // overlapping flat icons. Keep its elevated-view wings upright and
+    // uncompressed while the authoritative ground lane stays flattened.
+    c.save();c.rotate(-q.a);c.scale(.68,.68/.72);
+    window.drawMorbiusBat(Math.floor(anim*16+q.t*7),true);c.restore();
    }else{
     for(let j=-1;j<=1;j++){c.beginPath();c.moveTo(-q.len*.42,j*q.w*.46);c.lineTo(q.len*.42,j*q.w*.18);c.stroke();}
    }c.restore();
@@ -343,7 +354,10 @@ function drawMorbiusBoss(e,x,y){
  const phase=e.phase||1,col=MorbiusDuel.phases[phase-1].color;
  if(e.mWarn>0)vampireSpecialShape(e,.85);
  else if(e.mActive>0)vampireSpecialShape(e,.85,true);
- if(e.mMove>0){c.save();for(let i=1;i<=5;i++){const a=e.mDashAngle,px=x-Math.cos(a)*i*11,py=y-Math.sin(a)*i*8;c.globalAlpha=(6-i)*.075;c.fillStyle=col;c.beginPath();c.ellipse(px,py-19,25-i,22-i,0,0,Math.PI*2);c.fill();}c.restore();}
+ if(e.mMove>0){c.save();c.translate(x,y-18);c.rotate(screenAngle(e.mDashAngle));
+  c.globalAlpha=.38;c.strokeStyle=col;c.lineWidth=2.2;
+  for(const sign of [-1,1]){c.beginPath();c.moveTo(-11,sign*8);c.quadraticCurveTo(-31,sign*10,-55,sign*2);c.stroke();}
+  c.restore();}
  // Existing atlas model is genuinely distinct in the final, winged phase.
  // Phase II communicates transformation with circling decorative bats.
  if(phase===2&&window.drawMorbiusBat){c.save();c.globalAlpha=.78;for(let i=0;i<3;i++){const a=anim*2+i*Math.PI*2/3;c.save();c.translate(x+Math.cos(a)*34,y-40+Math.sin(a)*13);c.rotate(Math.sin(a)*.35);c.scale(.55,.55);window.drawMorbiusBat(Math.floor(anim*12+i),false);c.restore();}c.restore();}
@@ -685,6 +699,9 @@ const WeaponVisuals=(()=>{
   const event=events[events.length-1];event.elementSplash=true;event.life=v.kind==="fire"?.36:.43;
  });
  GameEvents.on("weapon:cast",v=>{
+  // The actual Morbius body/hand release plus projectile is sufficient.
+  // Never lay a second fake flying bat or golden multi-arrow cast over it.
+  if(v?.hero===3&&(v.kind==="bat"||v.baseKind==="bat"))return;
   if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex"||areaSourceKinds.has(v.kind)||(v.kind==="ice"&&v.radius>0))return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
@@ -707,7 +724,7 @@ const WeaponVisuals=(()=>{
   if(!v||v.kind==="hammer"||v.kind==="funeralLantern"||v.kind==="vortex"||(areaSourceKinds.has(v.kind)&&(!v.baseKind||v.baseKind===v.kind)))return; // one actual area cue; native HP/text still renders per hit
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
-  add(v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
+  add(v.baseKind==="bat"?"bat":v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
  });
  function draw(){
   let w=0;
