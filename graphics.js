@@ -1615,8 +1615,9 @@ function morbiusBatSprite(frame,evolved){
  });
 }
 window.drawMorbiusBat=(frame,evo)=>{
- const sprite=morbiusBatSprite(((frame%6)+6)%6,!!evo),size=evo?36:31;
- c.imageSmoothingEnabled=false;c.drawImage(sprite,-size/2,-size/2,size,size);
+ const authored=window.WeaponArtV2?.morbiusFlightAsset(frame,!!evo);
+ const sprite=authored||morbiusBatSprite(((frame%6)+6)%6,!!evo),size=evo?36:31;
+ c.imageSmoothingEnabled=!!authored;c.drawImage(sprite,-size/2,-size/2,size,size);
 };
 const enemyPhases=new WeakMap();
 function enemyFrame(e,speed){
@@ -1652,6 +1653,13 @@ function drawAttackFx(kind,x,y,scale){
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);
+ if(kind===3&&window.HeroMotion?.has(3)){
+  const at=HeroMotion.castHand(3,AnimationState.direction,progress,!!AnimationState.dashVisual?.active);
+  if(at&&progress<.36&&!AnimationState.dashVisual?.active){
+   c.save();c.translate(x+at.x*scale,y+at.y*scale);c.rotate(angle);c.globalAlpha*=(1-progress/.36)*.76;
+   c.strokeStyle="#bd6b79";c.lineWidth=1.1;c.beginPath();c.moveTo(-1,-2);c.lineTo(3,0);c.lineTo(-1,2);c.stroke();c.restore();
+  }return;
+ }
  c.save();c.translate(x,y-11*scale);c.rotate(angle);
  c.globalAlpha*=Math.sin(Math.PI*Math.min(.99,progress))*.86;
  if(kind===0){

@@ -14,11 +14,11 @@ const RunAnalytics=(()=>{
   fire:"Огненные сферы",lightning:"Молния",blades:"Вращающиеся клинки",multishot:"Мультивыстрел",
   spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон",
   raven:"Чёрные вороны",graveChain:"Могильная цепь",funeralLantern:"Погребальный реликварий",chakram:"Лунный чакрам",runeMine:"Рунные мины",hammer:"Небесный молот",vortex:"Вихрь бездны",boneShield:"Костяной щит",voidBeam:"Луч бездны",
-  hex:"Проклятие ведьмы",ashasArc:"Золотая нить Малькара",spiderSpit:"Ядовитый плевок",archanitVenom:"Яд Арахнида",archanitBrood:"Паучата",archanitPounce:"Прыжок Арахнида",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар",caveCollapse:"Обвал кристалла",forestLog:"Лесная ловушка"
+  hex:"Проклятие ведьмы",ashasArc:"Золотая нить Малькара",spiderSpit:"Ядовитый плевок",archanitVenom:"Яд Арахнида",archanitBrood:"Паучата",archanitPounce:"Прыжок Арахнида",leinadClaw:"Когти Арахнида",leinadWeb:"Паутина Арахнида",chapaEcho:"Эхо Глашатая",rangerReflect:"Ответный удар охотницы",normal:"Основной удар",caveCollapse:"Обвал кристалла",forestLog:"Лесная ловушка",fortressCache:"Осадный заряд"
  };
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
- const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь","cave-collapse":"обвал кристалла",forestLog:"Лесная ловушка"};
- const defenseNames={dodge:"Уклонения",reflect:"Отражения",dawnWard:"Удары, поглощённые Стражем рассвета",boneShield:"Снаряды, поглощённые Костяным щитом",caveShelter:"Удар, поглощённый опорой"};
+ const attackNames={"contact":"контакт","ranged":"снаряд","boss-special":"спецприём","pursuit":"преследование","troll-slam":"удар о землю","acid":"кислотный след","blood-rain":"кровавый дождь","cave-collapse":"обвал кристалла",forestLog:"Лесная ловушка","fortress-cache":"взрыв осадного заряда"};
+ const defenseNames={dodge:"Уклонения",reflect:"Отражения",dawnWard:"Удары, поглощённые Стражем рассвета",boneShield:"Снаряды, поглощённые Костяным щитом",caveShelter:"Удар, поглощённый опорой",fortressShield:"Выстрел, поглощённый дозорным щитом"};
  const baseAttack=heroId=>["melee","magic","arrow","bat","melee","melee","hex","ashasArc","leinadClaw","chapaEcho"][heroId]||"normal";
  function weaponName(key,heroId){
   if(key==="melee"&&heroId===4)return "Двойные секиры Берсерка";

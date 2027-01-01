@@ -1,0 +1,255 @@
+{
+  "reference": "exact TEST.139 (21d6713)",
+  "passed": 44,
+  "total": 44,
+  "physicalIPhone": false,
+  "results": [
+    {
+      "name": "chapter-journey",
+      "ok": true,
+      "seconds": 2.4
+    },
+    {
+      "name": "expedition",
+      "ok": true,
+      "seconds": 2
+    },
+    {
+      "name": "expedition-ledger",
+      "ok": true,
+      "seconds": 1.9
+    },
+    {
+      "name": "guardian-battle-shifts",
+      "ok": true,
+      "seconds": 5.4
+    },
+    {
+      "name": "guardian-transformations",
+      "ok": true,
+      "seconds": 12.9
+    },
+    {
+      "name": "regional-guardian-phases",
+      "ok": true,
+      "seconds": 12.7
+    },
+    {
+      "name": "guardian-root-barrier",
+      "ok": true,
+      "seconds": 17.3
+    },
+    {
+      "name": "recurring-boss-pressure",
+      "ok": true,
+      "seconds": 2.5
+    },
+    {
+      "name": "recurring-boss-pressures",
+      "ok": true,
+      "seconds": 10.1
+    },
+    {
+      "name": "recurring-boss-shifts",
+      "ok": true,
+      "seconds": 10.7
+    },
+    {
+      "name": "recurring-pressure-arena",
+      "ok": true,
+      "seconds": 1.7
+    },
+    {
+      "name": "special-guardian-aim",
+      "ok": true,
+      "seconds": 8.6
+    },
+    {
+      "name": "guardians",
+      "ok": true,
+      "seconds": 2.6
+    },
+    {
+      "name": "forest-guardian-art",
+      "ok": true,
+      "seconds": 2.3
+    },
+    {
+      "name": "guardian-art-cross-map",
+      "ok": true,
+      "seconds": 4
+    },
+    {
+      "name": "campaign-roster-audit",
+      "ok": true,
+      "seconds": 1.8
+    },
+    {
+      "name": "ordinary-raster-coverage",
+      "ok": true,
+      "seconds": 5.4
+    },
+    {
+      "name": "mob-art-v2-runtime",
+      "ok": true,
+      "seconds": 4.6
+    },
+    {
+      "name": "hero-portfolios",
+      "ok": true,
+      "seconds": 5
+    },
+    {
+      "name": "hero-signatures",
+      "ok": true,
+      "seconds": 2
+    },
+    {
+      "name": "hero-ultimates",
+      "ok": true,
+      "seconds": 4.3
+    },
+    {
+      "name": "current-heroes-50",
+      "ok": true,
+      "seconds": 1.4
+    },
+    {
+      "name": "friend-heroes",
+      "ok": true,
+      "seconds": 1.3
+    },
+    {
+      "name": "friend-hero-visuals",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "arachnid-spit-dash-audit",
+      "ok": true,
+      "seconds": 13.5
+    },
+    {
+      "name": "gold-altar",
+      "ok": true,
+      "seconds": 9.1
+    },
+    {
+      "name": "gold-altar-activation",
+      "ok": true,
+      "seconds": 2.7
+    },
+    {
+      "name": "save-transfer-native",
+      "ok": true,
+      "seconds": 3.1
+    },
+    {
+      "name": "save-recovery",
+      "ok": true,
+      "seconds": 8.7
+    },
+    {
+      "name": "save-cross-tab",
+      "ok": true,
+      "seconds": 4.4
+    },
+    {
+      "name": "audio",
+      "ok": true,
+      "seconds": 0.8
+    },
+    {
+      "name": "style-reference-lock",
+      "ok": true,
+      "seconds": 4.6
+    },
+    {
+      "name": "mobile-controls",
+      "ok": true,
+      "seconds": 0.1
+    },
+    {
+      "name": "mobile-layout-stability",
+      "ok": true,
+      "seconds": 0.6
+    },
+    {
+      "name": "app-install-manifest",
+      "ok": true,
+      "seconds": 0.4
+    },
+    {
+      "name": "cave-expedition",
+      "ok": true,
+      "seconds": 5.1
+    },
+    {
+      "name": "village-expedition",
+      "ok": true,
+      "seconds": 3.5
+    },
+    {
+      "name": "swamp-expedition",
+      "ok": true,
+      "seconds": 3.5
+    },
+    {
+      "name": "fortress-expedition",
+      "ok": true,
+      "seconds": 4.2
+    },
+    {
+      "name": "cathedral-expedition",
+      "ok": true,
+      "seconds": 3.8
+    },
+    {
+      "name": "necropolis-expedition",
+      "ok": true,
+      "seconds": 3.8
+    },
+    {
+      "name": "abyss-expedition",
+      "ok": true,
+      "seconds": 3.4
+    },
+    {
+      "name": "sharp-resolution",
+      "ok": true,
+      "seconds": 10.7
+    },
+    {
+      "name": "app-viewport-regression",
+      "ok": true,
+      "seconds": 1.8
+    }
+  ],
+  "candidateGroups": {
+    "passed": 5,
+    "total": 5,
+    "log": "test140-candidate-gates.cjs"
+  },
+  "flightSpecific": {
+    "passed": 3,
+    "total": 3,
+    "pairedStates": 293,
+    "actualHits": 19
+  },
+  "portablePackage": {
+    "segments": 260,
+    "parts": 93,
+    "maxPartBytes": 4193853,
+    "shellBytes": 55861,
+    "decodedBytes": 245038598,
+    "inlineSha256": "f9202860371c5ecc0acce0fd6d446f9f736b2abf75b3cf7aef3b5641a3f3f268",
+    "allLocalStylesAndImages": true,
+    "fflateExact": true,
+    "shellBootExact": true,
+    "standaloneBootExact": true,
+    "missingPartFailsClosed": true,
+    "deterministic": true,
+    "changedFilesFromTitleOnly": 1,
+    "unchangedFiles": 92
+  }
+}

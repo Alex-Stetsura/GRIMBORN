@@ -34,13 +34,33 @@ const MorbiusTrail=(()=>{
   for(const q of points){
    const x=X(q.x),y=Y(q.y);if(x<-24||x>W+24||y<-24||y>H+24)continue;
    const r=q.size,a=(q.i%5-2)*.34;
-   // Old dried edges and dark red pools. The strokes align to the trail
-   // coordinates, including when the same stains are visible on the atlas.
-   c.globalAlpha=.87;c.fillStyle="#2a171c";c.beginPath();c.ellipse(x,y,r+3,r*.46+2,a,0,Math.PI*2);c.fill();
-   c.fillStyle="#74404a";c.beginPath();c.ellipse(x,y,r,r*.44,a,0,Math.PI*2);c.fill();
-   c.fillStyle="#aa5660";c.beginPath();c.ellipse(x-r*.22,y-1,r*.48,r*.18,a,0,Math.PI*2);c.fill();
-   c.globalAlpha=.9;c.fillStyle="#76313d";
-   for(let j=0;j<3;j++){const v=(j+1)*3.1+q.i*.61,rad=r+4+j*2;c.beginPath();c.ellipse(x+Math.cos(v)*rad,y+Math.sin(v)*rad*.61,1.8-j*.25,1.1,a,0,Math.PI*2);c.fill();}
+   // Separate absorbed droplets and a thin dragged streak, not a
+   // raised shiny capsule. The old clue index fixes the irregular silhouette:
+   // no RNG, moving highlight, shadow, hitbox, pickup or route change.
+   c.save();c.translate(x,y);c.rotate(a);
+   function drop(dx,dy,rr,k,color){
+    c.fillStyle=color;c.beginPath();for(let j=0;j<8;j++){
+     const v=j*Math.PI/4,f=1+.22*Math.sin(q.i*2.7+j*1.77+k),px=dx+Math.cos(v)*rr*f,py=dy+Math.sin(v)*rr*.68*f;
+     if(!j)c.moveTo(px,py);else c.lineTo(px,py);
+    }c.closePath();c.fill();
+   }
+   c.globalAlpha=.88;
+   // One flat rubbed-in stroke with torn edges and a narrow dragged tail.
+   c.fillStyle="#2a171c";c.beginPath();
+   c.moveTo(-r*1.12,-r*.10);c.lineTo(-r*.62,-r*.19);c.lineTo(-r*.30,-r*.40);c.lineTo(r*.12,-r*.24);
+   c.lineTo(r*.46,-r*.17);c.lineTo(r*.80,r*.07);c.lineTo(r*.32,r*.12);c.lineTo(-r*.04,r*.34);
+   c.lineTo(-r*.28,r*.13);c.lineTo(-r*.71,r*.09);c.closePath();c.fill();
+   c.fillStyle="#843841";c.beginPath();
+   c.moveTo(-r*1.02,-r*.08);c.lineTo(-r*.55,-r*.10);c.lineTo(-r*.23,-r*.30);c.lineTo(r*.15,-r*.14);
+   c.lineTo(r*.63,r*.02);c.lineTo(r*.24,r*.08);c.lineTo(-r*.06,r*.24);c.lineTo(-r*.38,r*.06);
+   c.closePath();c.fill();
+   // Disconnected matte crimson drops are the readable clue; no second rim
+   // or bright centered oval that could be mistaken for a flying object.
+   for(let j=0;j<5;j++){
+    const v=j*2.399+q.i*.61,rad=r*(.67+j*.17),dx=Math.cos(v)*rad,dy=Math.sin(v)*rad*.58;
+    drop(dx,dy,Math.max(1.0,r*(.27-(j%3)*.035)),j,j===0?"#9b4850":"#81343d");
+   }
+   c.restore();
   }
   c.restore();
  }
