@@ -1,0 +1,4954 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 0,
+    "blocks": [
+      {
+        "b": 0,
+        "before": {
+          "map": 0,
+          "W": 195,
+          "H": 422,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 1,
+          "gems": 0,
+          "fx": 43,
+          "lights": 35,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "map": 0,
+          "W": 195,
+          "H": 422,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 22,
+          "lights": 33,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "wallMs": 1358.97,
+        "cpuUserMs": 638.29,
+        "cpuSystemMs": 959.85,
+        "frames": {
+          "n": 24,
+          "median": 52.67,
+          "p95": 66.62,
+          "min": 45.15,
+          "max": 70.58,
+          "total": 1358.9
+        },
+        "profile": {
+          "sampleCount": 2149,
+          "sampleMs": 1677.65,
+          "self": [
+            [
+              "then @ (native):0",
+              849.91
+            ],
+            [
+              "post @ node:inspector:115",
+              318.08
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              56.48
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              38.59
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              37.9
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              30.59
+            ],
+            [
+              "update @ src/engine.js:12",
+              21.99
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              21.21
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              21.06
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              20.79
+            ],
+            [
+              "seed @ terrain.js:18",
+              15.49
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              13.96
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              11.56
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              10.72
+            ],
+            [
+              "loop @ src/engine.js:157",
+              7.87
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              6.76
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              6.2
+            ],
+            [
+              "canvasEl @ (native):20",
+              6.03
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              5.71
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              5.62
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.45
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              5.4
+            ],
+            [
+              "gridKey @ src/enemies.js:148",
+              5.21
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              5.12
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              4.97
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              4.39
+            ],
+            [
+              "artAsset @ graphics.js:809",
+              4.31
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              3.9
+            ],
+            [
+              "atob @ node:buffer:1410",
+              3.58
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              3.21
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1677.65
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1673.75
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1355.01
+            ],
+            [
+              "run @ (native):28",
+              1355.01
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1355.01
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1352.08
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:1",
+              1351.43
+            ],
+            [
+              "runInContext @ (native):0",
+              1351.43
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1348.98
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              1117.86
+            ],
+            [
+              "then @ (native):0",
+              849.91
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              756.66
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              430.48
+            ],
+            [
+              "post @ node:inspector:115",
+              318.73
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              318.73
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              318.73
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              305.29
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              232.39
+            ],
+            [
+              "update @ src/engine.js:12",
+              222.08
+            ],
+            [
+              "world @ src/renderer.js:548",
+              168.43
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              161.58
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              74.86
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              63.12
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              62.11
+            ],
+            [
+              "world @ src/events.js:21",
+              61.03
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              59.13
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              59.11
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              44.96
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              44.45
+            ],
+            [
+              "drawTerrain @ terrain.js:243",
+              43.09
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              37.97
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              37.97
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              37.27
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              32.81
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              31.67
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              31.09
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              29.23
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              27.31
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              27.31
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              26.88
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              23.23
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              22.84
+            ],
+            [
+              "actor @ src/events.js:20",
+              22.84
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              22.84
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              21.49
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              21.21
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              20.99
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              18.3
+            ],
+            [
+              "(anonymous) @ terrain.js:65",
+              17.92
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              17.37
+            ]
+          ]
+        }
+      },
+      {
+        "b": 1,
+        "before": {
+          "map": 0,
+          "W": 195,
+          "H": 422,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 1,
+          "gems": 0,
+          "fx": 43,
+          "lights": 35,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "map": 0,
+          "W": 195,
+          "H": 422,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 22,
+          "lights": 33,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "wallMs": 1095.62,
+        "cpuUserMs": 387.84,
+        "cpuSystemMs": 802.83,
+        "frames": {
+          "n": 24,
+          "median": 44.37,
+          "p95": 53.15,
+          "min": 36.75,
+          "max": 55.49,
+          "total": 1095.54
+        },
+        "profile": {
+          "sampleCount": 1789,
+          "sampleMs": 1253.26,
+          "self": [
+            [
+              "then @ (native):0",
+              812.29
+            ],
+            [
+              "post @ node:inspector:115",
+              157.65
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              24.76
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              23.96
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              21.32
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              20.07
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              15.68
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              15.11
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              9.43
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              8.32
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              7.78
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              7.27
+            ],
+            [
+              "loop @ src/engine.js:157",
+              6.66
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              4.72
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              4.42
+            ],
+            [
+              "update @ src/engine.js:12",
+              4.23
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              4.22
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              4.22
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              4.17
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              3.98
+            ],
+            [
+              "rebuildMeleeGrid @ src/enemies.js:149",
+              3.77
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              3.73
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              3.7
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              3.22
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              2.99
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              2.51
+            ],
+            [
+              "live @ src/location-visuals.js:354",
+              2.47
+            ],
+            [
+              "hash @ src/state.js:64",
+              2.42
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              2.3
+            ],
+            [
+              "Script @ node:vm:86",
+              1.93
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1253.26
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1250.04
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1092.39
+            ],
+            [
+              "run @ (native):28",
+              1092.39
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1092.39
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1089.82
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1089.82
+            ],
+            [
+              "runInContext @ (native):0",
+              1089.82
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1089.82
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              948.53
+            ],
+            [
+              "then @ (native):0",
+              812.29
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              737.92
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              345.33
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              290.46
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              221.96
+            ],
+            [
+              "post @ node:inspector:115",
+              157.65
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              157.65
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              157.65
+            ],
+            [
+              "world @ src/renderer.js:548",
+              133.57
+            ],
+            [
+              "update @ src/engine.js:12",
+              133.45
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              95.87
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              71.12
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              68.21
+            ],
+            [
+              "world @ src/events.js:21",
+              56.4
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              55.82
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              38.09
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              32.03
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              28.81
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              28.22
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              27.84
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              25.26
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              24.61
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              22.72
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              21.27
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              20.27
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              19.29
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              18.95
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              18.45
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              18.13
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              15.59
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              14.83
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              14.64
+            ],
+            [
+              "actor @ src/events.js:20",
+              14.64
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              14.64
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              14.01
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              12.43
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              10.61
+            ],
+            [
+              "slide @ src/location-geometry.js:113",
+              10.58
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              9.43
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              8.9
+            ]
+          ]
+        }
+      },
+      {
+        "b": 2,
+        "before": {
+          "map": 0,
+          "W": 195,
+          "H": 422,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 1,
+          "gems": 0,
+          "fx": 43,
+          "lights": 35,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "map": 0,
+          "W": 195,
+          "H": 422,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 22,
+          "lights": 33,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "wallMs": 1090.23,
+        "cpuUserMs": 443.73,
+        "cpuSystemMs": 771.34,
+        "frames": {
+          "n": 24,
+          "median": 44.25,
+          "p95": 49.27,
+          "min": 38.72,
+          "max": 58.52,
+          "total": 1090.11
+        },
+        "profile": {
+          "sampleCount": 1728,
+          "sampleMs": 1209.9,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              829.34
+            ],
+            [
+              "post @ node:inspector:115",
+              119.03
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              32.07
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              25.56
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              23.03
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              11.97
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              11.86
+            ],
+            [
+              "loop @ src/engine.js:157",
+              11.62
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              10.41
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              8.13
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              7.26
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              5.23
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.04
+            ],
+            [
+              "update @ src/engine.js:12",
+              4.9
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              4.3
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              4.16
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              4.12
+            ],
+            [
+              "clamp @ src/state.js:62",
+              3.91
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              3.24
+            ],
+            [
+              "world @ src/events.js:21",
+              3.21
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              3.05
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              3.03
+            ],
+            [
+              "rebuildMeleeGrid @ src/enemies.js:149",
+              2.99
+            ],
+            [
+              "hash @ src/state.js:64",
+              2.55
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              2.53
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              2.52
+            ],
+            [
+              "pose @ src/boss-art-v2.js:955",
+              2.49
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              2.33
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              2.2
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              1.85
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1209.9
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1205.6
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1084.68
+            ],
+            [
+              "run @ (native):28",
+              1084.68
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1084.68
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1084.09
+            ],
+            [
+              "runInContext @ (native):0",
+              1084.09
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1084.09
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1082.76
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              969.45
+            ],
+            [
+              "custom_gc @ (native):0",
+              829.34
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              745.1
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              377.08
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              285.36
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              209.62
+            ],
+            [
+              "world @ src/renderer.js:548",
+              123.51
+            ],
+            [
+              "post @ node:inspector:115",
+              119.67
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              119.67
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              119.67
+            ],
+            [
+              "update @ src/engine.js:12",
+              99.11
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              70.3
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              62.93
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              62.3
+            ],
+            [
+              "world @ src/events.js:21",
+              54.26
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              51.05
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              29.97
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              26.95
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              25.37
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              23.95
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              23.62
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              23.27
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              21.49
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              19.13
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              16.64
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              15.44
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              15.11
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              14.96
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              14.86
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              13.69
+            ],
+            [
+              "actor @ src/events.js:20",
+              13.42
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              13.42
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              12.8
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              12.43
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              11.86
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              11.49
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              11.42
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              9.36
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              9.35
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              7.37
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              5.78
+            ]
+          ]
+        }
+      }
+    ],
+    "stageInstrumented": {
+      "before": {
+        "map": 0,
+        "W": 195,
+        "H": 422,
+        "time": 720.1333333333332,
+        "hero": 2,
+        "state": "play",
+        "enemies": 98,
+        "visible": 98,
+        "shots": 1,
+        "gems": 0,
+        "fx": 43,
+        "lights": 35,
+        "x": 432.1333333333332,
+        "y": 350,
+        "artDensity": 2,
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "after": {
+        "map": 0,
+        "W": 195,
+        "H": 422,
+        "time": 720.5333333333328,
+        "hero": 2,
+        "state": "play",
+        "enemies": 98,
+        "visible": 97,
+        "shots": 0,
+        "gems": 0,
+        "fx": 22,
+        "lights": 33,
+        "x": 450.33333333333303,
+        "y": 331.8000000000002,
+        "artDensity": 2,
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "stages": {
+        "updateEnemies": {
+          "calls": 24,
+          "ms": 64.50829200000044
+        },
+        "updatePlayerShots": {
+          "calls": 24,
+          "ms": 1.0636039999972127
+        },
+        "update": {
+          "calls": 24,
+          "ms": 92.29546900000241
+        },
+        "drawTerrain": {
+          "calls": 24,
+          "ms": 3.32313399999839
+        },
+        "world": {
+          "calls": 24,
+          "ms": 118.90503800000079
+        },
+        "drawWeaponProjectile": {
+          "calls": 5,
+          "ms": 4.5714179999995395
+        },
+        "lighting": {
+          "calls": 24,
+          "ms": 278.1227460000009
+        },
+        "render": {
+          "calls": 24,
+          "ms": 923.4950259999969
+        }
+      }
+    }
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "map": 1,
+    "blocks": [
+      {
+        "b": 0,
+        "before": {
+          "map": 1,
+          "W": 195,
+          "H": 422,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 1,
+          "gems": 0,
+          "fx": 44,
+          "lights": 6,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "map": 1,
+          "W": 195,
+          "H": 422,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 0,
+          "gems": 0,
+          "fx": 26,
+          "lights": 7,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "wallMs": 1112.46,
+        "cpuUserMs": 640.55,
+        "cpuSystemMs": 703.74,
+        "frames": {
+          "n": 24,
+          "median": 42.89,
+          "p95": 61.65,
+          "min": 37.7,
+          "max": 62.11,
+          "total": 1112.36
+        },
+        "profile": {
+          "sampleCount": 1817,
+          "sampleMs": 1262.63,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              788.63
+            ],
+            [
+              "post @ node:inspector:115",
+              150.07
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              27.78
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              22.31
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              19.8
+            ],
+            [
+              "seed @ terrain.js:18",
+              17.64
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              15.57
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              15
+            ],
+            [
+              "loop @ src/engine.js:157",
+              14.4
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              11.61
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              10.18
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              8.24
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              7.89
+            ],
+            [
+              "update @ src/engine.js:12",
+              7.61
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              6.57
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              6.06
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              4.27
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              4.25
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              4.19
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              3.65
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              3.42
+            ],
+            [
+              "rasterSlime @ src/mob-art-v2.js:171",
+              3.42
+            ],
+            [
+              "grade @ terrain.js:56",
+              3.01
+            ],
+            [
+              "rebuildMeleeGrid @ src/enemies.js:149",
+              2.98
+            ],
+            [
+              "rasterCave15 @ src/mob-art-v2.js:249",
+              2.89
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              2.78
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              2.68
+            ],
+            [
+              "moveCaveEnemy @ src/cave-enemies.js:110",
+              2.62
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              2.54
+            ],
+            [
+              "rasterCave8 @ src/mob-art-v2.js:155",
+              2.52
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1262.63
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1262.03
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1111.36
+            ],
+            [
+              "run @ (native):28",
+              1111.36
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1111.36
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1109.85
+            ],
+            [
+              "runInContext @ (native):0",
+              1109.85
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1109.85
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1107.97
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              978.65
+            ],
+            [
+              "custom_gc @ (native):0",
+              788.63
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              625.06
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              451.02
+            ],
+            [
+              "world @ src/renderer.js:548",
+              203.8
+            ],
+            [
+              "post @ node:inspector:115",
+              150.07
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              150.07
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              150.07
+            ],
+            [
+              "update @ src/engine.js:12",
+              114.32
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              96.09
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              92.81
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              92.2
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              80.83
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              79.92
+            ],
+            [
+              "world @ src/events.js:21",
+              69.73
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              69.1
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              43.62
+            ],
+            [
+              "drawTerrain @ terrain.js:243",
+              38.78
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              34.69
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              34.12
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              32.94
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              32.54
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              28.21
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              28.15
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              25.17
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              24.82
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              24.18
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              23.09
+            ],
+            [
+              "actor @ src/events.js:20",
+              21.26
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              21.26
+            ],
+            [
+              "(anonymous) @ terrain.js:65",
+              20.69
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              20.64
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              20.4
+            ],
+            [
+              "grade @ terrain.js:56",
+              19.5
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              19.18
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              19.07
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              18.83
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              18.38
+            ],
+            [
+              "seed @ terrain.js:18",
+              17.64
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              17.3
+            ],
+            [
+              "noise @ terrain.js:19",
+              16.49
+            ]
+          ]
+        }
+      },
+      {
+        "b": 1,
+        "before": {
+          "map": 1,
+          "W": 195,
+          "H": 422,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 1,
+          "gems": 0,
+          "fx": 44,
+          "lights": 6,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "map": 1,
+          "W": 195,
+          "H": 422,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 0,
+          "gems": 0,
+          "fx": 26,
+          "lights": 7,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "wallMs": 837,
+        "cpuUserMs": 396.31,
+        "cpuSystemMs": 542.18,
+        "frames": {
+          "n": 24,
+          "median": 36.33,
+          "p95": 48.43,
+          "min": 13.11,
+          "max": 51.4,
+          "total": 836.82
+        },
+        "profile": {
+          "sampleCount": 1342,
+          "sampleMs": 937.73,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              623.02
+            ],
+            [
+              "post @ node:inspector:115",
+              100.16
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              18.21
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              16.74
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              15.08
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              10.43
+            ],
+            [
+              "loop @ src/engine.js:157",
+              9.82
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              9.73
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              8.05
+            ],
+            [
+              "update @ src/engine.js:12",
+              6.71
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              6.25
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.45
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              4.29
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              4.25
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              4.21
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              3.88
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              3.74
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              3.72
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              3.7
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              3.69
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              3.64
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              3.12
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              3.1
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              3.08
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              3.02
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              2.6
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              2.46
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              2.44
+            ],
+            [
+              "moveTroll @ src/map-enemies.js:14",
+              2.42
+            ],
+            [
+              "clamp @ src/state.js:62",
+              2.42
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              937.73
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              937.08
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              836.28
+            ],
+            [
+              "runInContext @ (native):0",
+              836.28
+            ],
+            [
+              "runInContext @ node:vm:141",
+              836.28
+            ],
+            [
+              "runInContext @ node:vm:291",
+              836.28
+            ],
+            [
+              "run @ (native):28",
+              836.28
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              836.28
+            ],
+            [
+              "loop @ src/engine.js:157",
+              833.69
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              717.53
+            ],
+            [
+              "custom_gc @ (native):0",
+              623.02
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              532.34
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              309.5
+            ],
+            [
+              "world @ src/renderer.js:548",
+              140.79
+            ],
+            [
+              "update @ src/engine.js:12",
+              105.54
+            ],
+            [
+              "post @ node:inspector:115",
+              100.79
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              100.79
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              100.79
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              86.67
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              73.37
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              73.08
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              72.75
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              62.48
+            ],
+            [
+              "world @ src/events.js:21",
+              62.48
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              41.87
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              28.25
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              27.68
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              26.44
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              25.68
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              24.57
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              23.24
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              20.88
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              19.67
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              19.57
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              16.62
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              16.53
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              16.19
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              15.98
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              15.86
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              15.35
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              14.93
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              13.54
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              12.88
+            ],
+            [
+              "actor @ src/events.js:20",
+              12.88
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              12.88
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              12.84
+            ],
+            [
+              "moveTroll @ src/map-enemies.js:14",
+              10.99
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              9.25
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              8.06
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              7.3
+            ]
+          ]
+        }
+      },
+      {
+        "b": 2,
+        "before": {
+          "map": 1,
+          "W": 195,
+          "H": 422,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 1,
+          "gems": 0,
+          "fx": 44,
+          "lights": 6,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "map": 1,
+          "W": 195,
+          "H": 422,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 98,
+          "visible": 98,
+          "shots": 0,
+          "gems": 0,
+          "fx": 26,
+          "lights": 7,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            390,
+            844
+          ]
+        },
+        "wallMs": 332.09,
+        "cpuUserMs": 294.96,
+        "cpuSystemMs": 78.69,
+        "frames": {
+          "n": 24,
+          "median": 13.64,
+          "p95": 16,
+          "min": 12.12,
+          "max": 16.87,
+          "total": 332.05
+        },
+        "profile": {
+          "sampleCount": 535,
+          "sampleMs": 480.21,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              158.27
+            ],
+            [
+              "post @ node:inspector:115",
+              147.92
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              17.47
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              16.29
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              9.77
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              9.52
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              6.1
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              5.4
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              5.12
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              4.78
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              4.76
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              4.36
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              3.84
+            ],
+            [
+              "loop @ src/engine.js:157",
+              3.7
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              3.55
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              3.38
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              3.05
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              2.82
+            ],
+            [
+              "hash @ src/state.js:64",
+              2.7
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              2.48
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              2.43
+            ],
+            [
+              "caveHealTarget @ src/cave-enemies.js:190",
+              2.42
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              2.41
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              2.4
+            ],
+            [
+              "clamp @ src/mob-art-v2.js:638",
+              2
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              1.86
+            ],
+            [
+              "artAsset @ graphics.js:809",
+              1.86
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              1.84
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              1.8
+            ],
+            [
+              "update @ src/engine.js:12",
+              1.74
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              480.21
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              477.38
+            ],
+            [
+              "runInContext @ node:vm:291",
+              328.85
+            ],
+            [
+              "run @ (native):28",
+              328.85
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              328.85
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              327.66
+            ],
+            [
+              "runInContext @ (native):0",
+              327.66
+            ],
+            [
+              "runInContext @ node:vm:141",
+              327.66
+            ],
+            [
+              "loop @ src/engine.js:157",
+              325.26
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              235.85
+            ],
+            [
+              "custom_gc @ (native):0",
+              158.27
+            ],
+            [
+              "post @ node:inspector:115",
+              147.92
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              147.92
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              147.92
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              99.24
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              89.57
+            ],
+            [
+              "update @ src/engine.js:12",
+              85.12
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              59.36
+            ],
+            [
+              "world @ src/renderer.js:548",
+              33.93
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              27.46
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              20.6
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              20.56
+            ],
+            [
+              "world @ src/events.js:21",
+              19.53
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              18.93
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              18.72
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              18.05
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              16.21
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              15.94
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              14.03
+            ],
+            [
+              "moveTroll @ src/map-enemies.js:14",
+              13.79
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              13.68
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              13.32
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              13.12
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              12.88
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              12.51
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              11.92
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              10.45
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              10
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              9.66
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              8.62
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              8.08
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              7.29
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              6.73
+            ],
+            [
+              "actor @ src/events.js:20",
+              6.19
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              6.19
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              5.56
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              5.05
+            ],
+            [
+              "moveCaveEnemy @ src/cave-enemies.js:110",
+              4.91
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              4.87
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              4.72
+            ]
+          ]
+        }
+      }
+    ],
+    "stageInstrumented": {
+      "before": {
+        "map": 1,
+        "W": 195,
+        "H": 422,
+        "time": 720.1333333333332,
+        "hero": 2,
+        "state": "play",
+        "enemies": 98,
+        "visible": 98,
+        "shots": 1,
+        "gems": 0,
+        "fx": 44,
+        "lights": 6,
+        "x": 432.1333333333332,
+        "y": 350,
+        "artDensity": 2,
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "after": {
+        "map": 1,
+        "W": 195,
+        "H": 422,
+        "time": 720.5333333333328,
+        "hero": 2,
+        "state": "play",
+        "enemies": 98,
+        "visible": 98,
+        "shots": 0,
+        "gems": 0,
+        "fx": 26,
+        "lights": 7,
+        "x": 450.33333333333303,
+        "y": 331.8000000000002,
+        "artDensity": 2,
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "stages": {
+        "updateEnemies": {
+          "calls": 24,
+          "ms": 78.57676700000229
+        },
+        "updatePlayerShots": {
+          "calls": 24,
+          "ms": 1.2401739999986603
+        },
+        "update": {
+          "calls": 24,
+          "ms": 121.91873399999713
+        },
+        "drawTerrain": {
+          "calls": 24,
+          "ms": 6.3599039999990055
+        },
+        "world": {
+          "calls": 24,
+          "ms": 48.182332999998835
+        },
+        "drawWeaponProjectile": {
+          "calls": 6,
+          "ms": 0.7831409999980679
+        },
+        "lighting": {
+          "calls": 24,
+          "ms": 70.71687899999961
+        },
+        "render": {
+          "calls": 24,
+          "ms": 382.68218700000034
+        }
+      }
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 0,
+    "blocks": [
+      {
+        "b": 0,
+        "before": {
+          "map": 0,
+          "W": 422,
+          "H": 195,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 1,
+          "fx": 58,
+          "lights": 33,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "after": {
+          "map": 0,
+          "W": 422,
+          "H": 195,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 24,
+          "lights": 32,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "wallMs": 1091.64,
+        "cpuUserMs": 685.21,
+        "cpuSystemMs": 637.39,
+        "frames": {
+          "n": 24,
+          "median": 44.06,
+          "p95": 68.68,
+          "min": 14.39,
+          "max": 127.73,
+          "total": 1091.22
+        },
+        "profile": {
+          "sampleCount": 1724,
+          "sampleMs": 1254.27,
+          "self": [
+            [
+              "then @ (native):0",
+              686.25
+            ],
+            [
+              "post @ node:inspector:115",
+              161.39
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              37.81
+            ],
+            [
+              "seed @ terrain.js:18",
+              25.85
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              22.75
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              21.66
+            ],
+            [
+              "loop @ src/engine.js:157",
+              20.16
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              19.79
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              16.7
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              11.43
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              9.69
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              9.16
+            ],
+            [
+              "drawAttackFx @ graphics.js:1680",
+              8.99
+            ],
+            [
+              "grade @ terrain.js:56",
+              8.92
+            ],
+            [
+              "update @ src/engine.js:12",
+              8.03
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              7.67
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              7.66
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              7.13
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              6.93
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              6.23
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              5.45
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              4.98
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              4.91
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              4.89
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              4.44
+            ],
+            [
+              "body @ src/regional-guardian-phases.js:124",
+              4.31
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              4.26
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              3.67
+            ],
+            [
+              "hash @ src/state.js:64",
+              3.63
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              3.48
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1254.27
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1246.87
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1084.27
+            ],
+            [
+              "run @ (native):28",
+              1084.27
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1084.27
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1081.14
+            ],
+            [
+              "runInContext @ (native):0",
+              1081.14
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1081.14
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1077.66
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              931.73
+            ],
+            [
+              "then @ (native):0",
+              686.25
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              561.01
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              322.75
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              216.39
+            ],
+            [
+              "world @ src/renderer.js:548",
+              178.81
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              162.63
+            ],
+            [
+              "post @ node:inspector:115",
+              161.99
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              161.99
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              156.26
+            ],
+            [
+              "update @ src/engine.js:12",
+              121.29
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              78.68
+            ],
+            [
+              "drawTerrain @ terrain.js:243",
+              69.44
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              66.34
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              60.89
+            ],
+            [
+              "world @ src/events.js:21",
+              54.52
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              54.2
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              54.2
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              53.93
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              49.06
+            ],
+            [
+              "grade @ terrain.js:56",
+              33.32
+            ],
+            [
+              "(anonymous) @ terrain.js:65",
+              33.32
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              32.48
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              28
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              26.78
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              25.96
+            ],
+            [
+              "seed @ terrain.js:18",
+              25.85
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              25.61
+            ],
+            [
+              "actor @ src/events.js:20",
+              24.65
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              24.65
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              24.09
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              24.08
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              23.76
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              23.63
+            ],
+            [
+              "noise @ terrain.js:19",
+              22.72
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              22.04
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              21.51
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              20.18
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              17.88
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              17.61
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              17.25
+            ]
+          ]
+        }
+      },
+      {
+        "b": 1,
+        "before": {
+          "map": 0,
+          "W": 422,
+          "H": 195,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 1,
+          "fx": 58,
+          "lights": 33,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "after": {
+          "map": 0,
+          "W": 422,
+          "H": 195,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 24,
+          "lights": 32,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "wallMs": 1053.59,
+        "cpuUserMs": 411.4,
+        "cpuSystemMs": 739.63,
+        "frames": {
+          "n": 24,
+          "median": 44.13,
+          "p95": 49.55,
+          "min": 36.83,
+          "max": 53.11,
+          "total": 1053.48
+        },
+        "profile": {
+          "sampleCount": 1715,
+          "sampleMs": 1241.93,
+          "self": [
+            [
+              "then @ (native):0",
+              821.97
+            ],
+            [
+              "post @ node:inspector:115",
+              188.49
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              25.12
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              15.14
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              14.54
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              12.71
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              10.99
+            ],
+            [
+              "loop @ src/engine.js:157",
+              10.63
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              9.2
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              8.88
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              6.75
+            ],
+            [
+              "update @ src/engine.js:12",
+              6.23
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              6.18
+            ],
+            [
+              "seed @ terrain.js:18",
+              5.97
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              5.65
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              4.85
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              4.23
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              3.66
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              3.66
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              3.6
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              2.75
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              2.5
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              2.46
+            ],
+            [
+              "Y @ src/renderer.js:407",
+              2.45
+            ],
+            [
+              "X @ src/renderer.js:406",
+              2.4
+            ],
+            [
+              "hash @ src/state.js:64",
+              2.39
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              2.3
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              2.07
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1.88
+            ],
+            [
+              "clamp @ src/state.js:62",
+              1.84
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1241.93
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1239.85
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1050.15
+            ],
+            [
+              "run @ (native):28",
+              1050.15
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1050.15
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1049.54
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1048.93
+            ],
+            [
+              "runInContext @ (native):0",
+              1048.93
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1047.05
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              939.27
+            ],
+            [
+              "then @ (native):0",
+              821.97
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              737.28
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              338.92
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              271.31
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              207.75
+            ],
+            [
+              "post @ node:inspector:115",
+              188.49
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              188.49
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              188.49
+            ],
+            [
+              "world @ src/renderer.js:548",
+              145.86
+            ],
+            [
+              "update @ src/engine.js:12",
+              96.02
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              69.7
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              69.7
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              66.59
+            ],
+            [
+              "world @ src/events.js:21",
+              60.84
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              59.63
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              29.83
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              29.38
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              28.61
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              28.4
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              27.98
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              27.79
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              25.54
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              21.83
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              19.08
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              18.82
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              18.22
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              14.92
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              14.8
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              14.55
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              14.43
+            ],
+            [
+              "drawTerrain @ terrain.js:243",
+              14.08
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              13.42
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              13.28
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              12.45
+            ],
+            [
+              "actor @ src/events.js:20",
+              11.59
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              11.59
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              11
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              10.99
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              10.72
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              10.72
+            ]
+          ]
+        }
+      },
+      {
+        "b": 2,
+        "before": {
+          "map": 0,
+          "W": 422,
+          "H": 195,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 1,
+          "fx": 58,
+          "lights": 33,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "after": {
+          "map": 0,
+          "W": 422,
+          "H": 195,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 24,
+          "lights": 32,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "wallMs": 1163.08,
+        "cpuUserMs": 507.09,
+        "cpuSystemMs": 776.98,
+        "frames": {
+          "n": 24,
+          "median": 46.07,
+          "p95": 57.36,
+          "min": 39.82,
+          "max": 70.41,
+          "total": 1163.03
+        },
+        "profile": {
+          "sampleCount": 1836,
+          "sampleMs": 1370.68,
+          "self": [
+            [
+              "then @ (native):0",
+              929.21
+            ],
+            [
+              "post @ node:inspector:115",
+              206.11
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              17.09
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              16.58
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              16.02
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              12.2
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              9.29
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              9.27
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              8.74
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              8.41
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              8.11
+            ],
+            [
+              "loop @ src/engine.js:157",
+              7.48
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              6.03
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              6
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              4.86
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              4.78
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              4.16
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              3.73
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              3.71
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              3.62
+            ],
+            [
+              "update @ src/engine.js:12",
+              3.61
+            ],
+            [
+              "card @ src/mob-art-v2.js:923",
+              3.59
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              3.58
+            ],
+            [
+              "hash @ src/state.js:64",
+              3.03
+            ],
+            [
+              "clamp @ src/state.js:62",
+              2.91
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              2.79
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              2.53
+            ],
+            [
+              "moveGhost @ src/enemy-config.js:36",
+              2.51
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              2.43
+            ],
+            [
+              "rebuildMeleeGrid @ src/enemies.js:149",
+              2.41
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1370.68
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1367.73
+            ],
+            [
+              "run @ (native):28",
+              1161.42
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1161.42
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1160.82
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1157.69
+            ],
+            [
+              "runInContext @ (native):0",
+              1157.69
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1157.69
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1155.16
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              1046.97
+            ],
+            [
+              "then @ (native):0",
+              929.21
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              828.23
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              391.28
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              310.49
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              231.29
+            ],
+            [
+              "post @ node:inspector:115",
+              206.31
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              206.31
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              206.31
+            ],
+            [
+              "world @ src/renderer.js:548",
+              148.86
+            ],
+            [
+              "update @ src/engine.js:12",
+              99.42
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              80.57
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              80.57
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              71.73
+            ],
+            [
+              "world @ src/events.js:21",
+              64.06
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              63.48
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              35.84
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              33.97
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              29.69
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              29.56
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              29.22
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              24.95
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              21.47
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              21.26
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              20.47
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              19.49
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              19.1
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              18.04
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              17.67
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              16.25
+            ],
+            [
+              "actor @ src/events.js:20",
+              16.25
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              16.25
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              15.31
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              13.88
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              13.63
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              12
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              10.25
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              9.84
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              9.27
+            ],
+            [
+              "drawUniqueDeath @ src/animation.js:285",
+              8.05
+            ],
+            [
+              "drawDeaths @ src/animation.js:503",
+              8.05
+            ]
+          ]
+        }
+      }
+    ],
+    "stageInstrumented": {
+      "before": {
+        "map": 0,
+        "W": 422,
+        "H": 195,
+        "time": 720.1333333333332,
+        "hero": 2,
+        "state": "play",
+        "enemies": 97,
+        "visible": 97,
+        "shots": 0,
+        "gems": 1,
+        "fx": 58,
+        "lights": 33,
+        "x": 432.1333333333332,
+        "y": 350,
+        "artDensity": 2,
+        "canvas": [
+          844,
+          390
+        ]
+      },
+      "after": {
+        "map": 0,
+        "W": 422,
+        "H": 195,
+        "time": 720.5333333333328,
+        "hero": 2,
+        "state": "play",
+        "enemies": 97,
+        "visible": 97,
+        "shots": 0,
+        "gems": 0,
+        "fx": 24,
+        "lights": 32,
+        "x": 450.33333333333303,
+        "y": 331.8000000000002,
+        "artDensity": 2,
+        "canvas": [
+          844,
+          390
+        ]
+      },
+      "stages": {
+        "updateEnemies": {
+          "calls": 24,
+          "ms": 113.57663500000126
+        },
+        "updatePlayerShots": {
+          "calls": 24,
+          "ms": 0.7575330000181566
+        },
+        "update": {
+          "calls": 24,
+          "ms": 144.87263700000403
+        },
+        "drawTerrain": {
+          "calls": 24,
+          "ms": 3.519716000009794
+        },
+        "world": {
+          "calls": 24,
+          "ms": 123.09529000000111
+        },
+        "lighting": {
+          "calls": 24,
+          "ms": 267.8968230000064
+        },
+        "render": {
+          "calls": 24,
+          "ms": 944.7533769999973
+        }
+      }
+    }
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "map": 1,
+    "blocks": [
+      {
+        "b": 0,
+        "before": {
+          "map": 1,
+          "W": 422,
+          "H": 195,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 1,
+          "gems": 1,
+          "fx": 50,
+          "lights": 7,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "after": {
+          "map": 1,
+          "W": 422,
+          "H": 195,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 30,
+          "lights": 7,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "wallMs": 1112,
+        "cpuUserMs": 670.89,
+        "cpuSystemMs": 718.18,
+        "frames": {
+          "n": 24,
+          "median": 43.76,
+          "p95": 58.81,
+          "min": 35.37,
+          "max": 59.1,
+          "total": 1111.87
+        },
+        "profile": {
+          "sampleCount": 1760,
+          "sampleMs": 1226.2,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              762.73
+            ],
+            [
+              "post @ node:inspector:115",
+              113.68
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              30.68
+            ],
+            [
+              "seed @ terrain.js:18",
+              25.41
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              21
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              19.11
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              17.02
+            ],
+            [
+              "update @ src/engine.js:12",
+              11.41
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              10.54
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              8.96
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              8.26
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              8.17
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              6.65
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              6.1
+            ],
+            [
+              "loop @ src/engine.js:157",
+              5.65
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              5.59
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              5.58
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.46
+            ],
+            [
+              "updatePlayer @ src/player.js:146",
+              5.33
+            ],
+            [
+              "rasterSlime @ src/mob-art-v2.js:171",
+              5.31
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              4.94
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              4.94
+            ],
+            [
+              "rasterCave18 @ src/mob-art-v2.js:294",
+              4.88
+            ],
+            [
+              "rasterCave15 @ src/mob-art-v2.js:249",
+              4.86
+            ],
+            [
+              "rasterCave17 @ src/mob-art-v2.js:279",
+              4.75
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              4.64
+            ],
+            [
+              "artAsset @ graphics.js:809",
+              4.3
+            ],
+            [
+              "rasterCave16 @ src/mob-art-v2.js:264",
+              3.88
+            ],
+            [
+              "noise @ terrain.js:19",
+              3.81
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              3.58
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              1226.2
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              1225.03
+            ],
+            [
+              "runInContext @ node:vm:291",
+              1111.36
+            ],
+            [
+              "run @ (native):28",
+              1111.36
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              1111.36
+            ],
+            [
+              "runInContext @ node:vm:141",
+              1110.79
+            ],
+            [
+              "runInContext @ (native):0",
+              1110.16
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              1109.53
+            ],
+            [
+              "loop @ src/engine.js:157",
+              1108.28
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              976.93
+            ],
+            [
+              "custom_gc @ (native):0",
+              762.73
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              621.62
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              434.81
+            ],
+            [
+              "world @ src/renderer.js:548",
+              226.92
+            ],
+            [
+              "update @ src/engine.js:12",
+              123.98
+            ],
+            [
+              "post @ node:inspector:115",
+              113.68
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              113.68
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              113.68
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              103.83
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              89.37
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              88.75
+            ],
+            [
+              "world @ src/events.js:21",
+              82.89
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              82.3
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              82
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              79.01
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              53.39
+            ],
+            [
+              "drawTerrain @ terrain.js:243",
+              52.12
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              50.32
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              49.72
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              30.89
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              30.72
+            ],
+            [
+              "(anonymous) @ terrain.js:65",
+              30.58
+            ],
+            [
+              "ground @ src/visual-polish.js:6",
+              30.46
+            ],
+            [
+              "grade @ terrain.js:56",
+              29.98
+            ],
+            [
+              "noise @ terrain.js:19",
+              28.61
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              27.17
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              26.73
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              26.54
+            ],
+            [
+              "seed @ terrain.js:18",
+              25.41
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              24.07
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              20.75
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              20.51
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              20.23
+            ],
+            [
+              "actor @ src/events.js:20",
+              20.04
+            ],
+            [
+              "actor @ src/renderer.js:547",
+              20.04
+            ],
+            [
+              "drawActor @ graphics.js:1914",
+              19.53
+            ],
+            [
+              "draw @ src/boss-art-v2.js:974",
+              19.38
+            ],
+            [
+              "moveTroll @ src/map-enemies.js:14",
+              18.28
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              17.81
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              16.63
+            ]
+          ]
+        }
+      },
+      {
+        "b": 1,
+        "before": {
+          "map": 1,
+          "W": 422,
+          "H": 195,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 1,
+          "gems": 1,
+          "fx": 50,
+          "lights": 7,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "after": {
+          "map": 1,
+          "W": 422,
+          "H": 195,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 30,
+          "lights": 7,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "wallMs": 485.29,
+        "cpuUserMs": 392.06,
+        "cpuSystemMs": 166.65,
+        "frames": {
+          "n": 24,
+          "median": 18.04,
+          "p95": 25.24,
+          "min": 15.52,
+          "max": 32.67,
+          "total": 485.23
+        },
+        "profile": {
+          "sampleCount": 726,
+          "sampleMs": 664.77,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              218.4
+            ],
+            [
+              "post @ node:inspector:115",
+              178.99
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              25.07
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              16.6
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              12.58
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              12.29
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              11.22
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              11.11
+            ],
+            [
+              "seed @ terrain.js:18",
+              8.63
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              7.85
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              7.48
+            ],
+            [
+              "update @ src/engine.js:12",
+              6.92
+            ],
+            [
+              "loop @ src/engine.js:157",
+              6.87
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              6.66
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.55
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              5.51
+            ],
+            [
+              "moveCaveEnemy @ src/cave-enemies.js:110",
+              5.36
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              5.32
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              5.28
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              5.2
+            ],
+            [
+              "updateBladeHits @ src/weapons.js:627",
+              4.92
+            ],
+            [
+              "hash @ src/state.js:64",
+              4.72
+            ],
+            [
+              "card @ src/mob-art-v2.js:923",
+              3.75
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              3.59
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              3.53
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              2.99
+            ],
+            [
+              "caveHealTargetCharges @ src/cave-enemies.js:181",
+              2.88
+            ],
+            [
+              "clamp @ src/mob-art-v2.js:638",
+              2.52
+            ],
+            [
+              "drawUniqueDeath @ src/animation.js:285",
+              2.47
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              2.46
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              664.77
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              661.78
+            ],
+            [
+              "runInContext @ node:vm:291",
+              482.35
+            ],
+            [
+              "run @ (native):28",
+              482.35
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              482.35
+            ],
+            [
+              "runInContext @ node:vm:141",
+              481.76
+            ],
+            [
+              "runInContext @ (native):0",
+              481.13
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              480.5
+            ],
+            [
+              "loop @ src/engine.js:157",
+              476.97
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              364.7
+            ],
+            [
+              "custom_gc @ (native):0",
+              218.4
+            ],
+            [
+              "post @ node:inspector:115",
+              179.42
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              179.42
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              179.42
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              133.58
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              130.5
+            ],
+            [
+              "update @ src/engine.js:12",
+              105.4
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              72.04
+            ],
+            [
+              "world @ src/renderer.js:548",
+              60.86
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              44.84
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              34.83
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              30.98
+            ],
+            [
+              "world @ src/events.js:21",
+              29.04
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              27.78
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              23.19
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              19.24
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              18.98
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              18
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              17.8
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              17.7
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              17.14
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              16.81
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              16.81
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              14.03
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              13.94
+            ],
+            [
+              "drawTerrain @ terrain.js:243",
+              13.83
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              13.68
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              13.63
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              12.85
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              12.41
+            ],
+            [
+              "getChunk @ terrain.js:233",
+              11.9
+            ],
+            [
+              "createChunk @ terrain.js:28",
+              11.27
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              10.58
+            ],
+            [
+              "moveCaveEnemy @ src/cave-enemies.js:110",
+              10.46
+            ],
+            [
+              "grade @ terrain.js:56",
+              8.65
+            ],
+            [
+              "(anonymous) @ terrain.js:65",
+              8.65
+            ],
+            [
+              "seed @ terrain.js:18",
+              8.63
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              8.03
+            ],
+            [
+              "blocked @ src/location-geometry.js:77",
+              8.02
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              7.71
+            ]
+          ]
+        }
+      },
+      {
+        "b": 2,
+        "before": {
+          "map": 1,
+          "W": 422,
+          "H": 195,
+          "time": 720.1333333333332,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 1,
+          "gems": 1,
+          "fx": 50,
+          "lights": 7,
+          "x": 432.1333333333332,
+          "y": 350,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "after": {
+          "map": 1,
+          "W": 422,
+          "H": 195,
+          "time": 720.5333333333328,
+          "hero": 2,
+          "state": "play",
+          "enemies": 97,
+          "visible": 97,
+          "shots": 0,
+          "gems": 0,
+          "fx": 30,
+          "lights": 7,
+          "x": 450.33333333333303,
+          "y": 331.8000000000002,
+          "artDensity": 2,
+          "canvas": [
+            844,
+            390
+          ]
+        },
+        "wallMs": 361.29,
+        "cpuUserMs": 306.8,
+        "cpuSystemMs": 103.07,
+        "frames": {
+          "n": 24,
+          "median": 14.98,
+          "p95": 17.42,
+          "min": 12.61,
+          "max": 18.25,
+          "total": 361.25
+        },
+        "profile": {
+          "sampleCount": 574,
+          "sampleMs": 515.64,
+          "self": [
+            [
+              "custom_gc @ (native):0",
+              181.04
+            ],
+            [
+              "post @ node:inspector:115",
+              154.14
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              18.34
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              14.01
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              12.88
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              9.23
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              7.11
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              6.76
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              6.02
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.61
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              5.54
+            ],
+            [
+              "loop @ src/engine.js:157",
+              5.21
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              5.15
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              5.1
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              4.87
+            ],
+            [
+              "update @ src/engine.js:12",
+              4.86
+            ],
+            [
+              "cell @ src/location-geometry.js:7",
+              3.85
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              3.62
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              3.42
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              3.03
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              2.97
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              2.45
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              2.43
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              2.37
+            ],
+            [
+              "(garbage collector) @ (native):0",
+              2.34
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              2.22
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              1.8
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              1.77
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              1.61
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              1.55
+            ]
+          ],
+          "inclusive": [
+            [
+              "(root) @ (native):0",
+              515.64
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:41",
+              512.7
+            ],
+            [
+              "(anonymous) @ evalmachine.<anonymous>:0",
+              358.56
+            ],
+            [
+              "runInContext @ (native):0",
+              358.56
+            ],
+            [
+              "runInContext @ node:vm:141",
+              358.56
+            ],
+            [
+              "runInContext @ node:vm:291",
+              358.56
+            ],
+            [
+              "run @ (native):28",
+              358.56
+            ],
+            [
+              "frame @ file:///native-profile-161/audit.cjs:40",
+              358.56
+            ],
+            [
+              "loop @ src/engine.js:157",
+              357.97
+            ],
+            [
+              "render @ src/renderer.js:1408",
+              264.39
+            ],
+            [
+              "custom_gc @ (native):0",
+              181.04
+            ],
+            [
+              "post @ node:inspector:115",
+              154.14
+            ],
+            [
+              "(anonymous) @ file:///native-profile-161/audit.cjs:13",
+              154.14
+            ],
+            [
+              "post @ file:///native-profile-161/audit.cjs:13",
+              154.14
+            ],
+            [
+              "drawImage @ file:///@napi-rs/canvas/index.js:109",
+              114.73
+            ],
+            [
+              "draw @ src/mob-art-v2.js:938",
+              95.33
+            ],
+            [
+              "update @ src/engine.js:12",
+              87.79
+            ],
+            [
+              "updateEnemies @ src/enemies.js:229",
+              55.57
+            ],
+            [
+              "world @ src/renderer.js:548",
+              41.8
+            ],
+            [
+              "lighting @ src/renderer.js:609",
+              31.87
+            ],
+            [
+              "draw @ src/renderer.js:784",
+              25.1
+            ],
+            [
+              "world @ src/events.js:21",
+              24.31
+            ],
+            [
+              "drawWorldOverlay @ graphics.js:2184",
+              23.72
+            ],
+            [
+              "cue @ src/weapon-art-v2.js:658",
+              23.22
+            ],
+            [
+              "localMove @ src/map-enemies.js:10",
+              21.87
+            ],
+            [
+              "updateWeapons @ src/weapons.js:592",
+              20.56
+            ],
+            [
+              "steer @ src/location-geometry.js:163",
+              19.76
+            ],
+            [
+              "moveFlankingMelee @ src/enemies.js:158",
+              18.45
+            ],
+            [
+              "fragments @ src/weapon-art-v2.js:289",
+              17.73
+            ],
+            [
+              "autoTarget @ src/weapons.js:44",
+              17.59
+            ],
+            [
+              "damageText @ src/visual-polish.js:35",
+              17.48
+            ],
+            [
+              "moveTroll @ src/map-enemies.js:14",
+              14.35
+            ],
+            [
+              "firstBlock @ src/location-geometry.js:87",
+              14.25
+            ],
+            [
+              "visibleSoloAim @ src/weapons.js:43",
+              13.97
+            ],
+            [
+              "draw @ src/location-visuals.js:435",
+              13.47
+            ],
+            [
+              "world @ src/location-visuals.js:446",
+              13.47
+            ],
+            [
+              "query @ src/location-geometry.js:65",
+              13.08
+            ],
+            [
+              "poly @ src/weapon-art-v2.js:15",
+              12.86
+            ],
+            [
+              "move @ src/location-geometry.js:121",
+              11.6
+            ],
+            [
+              "draw @ src/light-atlas.js:24",
+              10.58
+            ],
+            [
+              "drawMapHazards @ src/map-enemy-visuals.js:52",
+              8.72
+            ],
+            [
+              "drawOrbitingBlades @ src/renderer.js:1307",
+              7.86
+            ],
+            [
+              "slide @ src/location-geometry.js:113",
+              7.31
+            ],
+            [
+              "drawRelic @ src/weapon-art-v2.js:299",
+              7.23
+            ],
+            [
+              "visibleCombatBody @ src/weapons.js:38",
+              7.22
+            ],
+            [
+              "rect @ src/renderer.js:385",
+              6.94
+            ],
+            [
+              "sprite @ src/mob-art-v2.js:640",
+              6.79
+            ],
+            [
+              "pose @ src/mob-art-v2.js:924",
+              5.78
+            ],
+            [
+              "inVisibleCombatViewport @ src/weapons.js:18",
+              5.61
+            ],
+            [
+              "moveCaveEnemy @ src/cave-enemies.js:110",
+              4.85
+            ]
+          ]
+        }
+      }
+    ],
+    "stageInstrumented": {
+      "before": {
+        "map": 1,
+        "W": 422,
+        "H": 195,
+        "time": 720.1333333333332,
+        "hero": 2,
+        "state": "play",
+        "enemies": 97,
+        "visible": 97,
+        "shots": 1,
+        "gems": 1,
+        "fx": 50,
+        "lights": 7,
+        "x": 432.1333333333332,
+        "y": 350,
+        "artDensity": 2,
+        "canvas": [
+          844,
+          390
+        ]
+      },
+      "after": {
+        "map": 1,
+        "W": 422,
+        "H": 195,
+        "time": 720.5333333333328,
+        "hero": 2,
+        "state": "play",
+        "enemies": 97,
+        "visible": 97,
+        "shots": 0,
+        "gems": 0,
+        "fx": 30,
+        "lights": 7,
+        "x": 450.33333333333303,
+        "y": 331.8000000000002,
+        "artDensity": 2,
+        "canvas": [
+          844,
+          390
+        ]
+      },
+      "stages": {
+        "updateEnemies": {
+          "calls": 24,
+          "ms": 74.29091999999946
+        },
+        "updatePlayerShots": {
+          "calls": 24,
+          "ms": 0.5641550000073039
+        },
+        "update": {
+          "calls": 24,
+          "ms": 102.61683999999877
+        },
+        "drawTerrain": {
+          "calls": 24,
+          "ms": 2.2148660000093514
+        },
+        "world": {
+          "calls": 24,
+          "ms": 45.699669000008726
+        },
+        "lighting": {
+          "calls": 24,
+          "ms": 35.07415499999479
+        },
+        "render": {
+          "calls": 24,
+          "ms": 283.02745400000276
+        }
+      }
+    }
+  }
+]
