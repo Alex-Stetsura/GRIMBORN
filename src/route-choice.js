@@ -159,6 +159,100 @@ const NecropolisPassage=(()=>{
 })();
 
 // TEST3 — optional physical expeditions; run-local, solo-authoritative reward.
+// The Fortress fork now changes how a player can fight the final Marshal,
+// not only its existing gold/XP. Scout only one cache per run: the dangerous
+// yard supplies a demolition charge; the detour supplies a disposable shield.
+// Both are finite, optional, and use native damage and the original chest art.
+const FortressRouteAid=(()=>{
+ const R=Object.freeze({reach:27,blast:66,delay:1.55,guard:12,damage:.025});
+ let aid=null;
+ const clear=()=>{aid=null;};
+ const active=()=>!!(aid&&map===4&&GuardianArena.active()&&aid.guardian===guardianRun.enemy&&!aid.guardian.dead&&p.hp>0);
+ const free=(a,b,r=12)=>!LocationGeometry.firstBlock(4,a.x,a.y,b.x-a.x,b.y-a.y,r);
+ function earned(q){
+  if(q?.map!==4||q.phase!=="done"||!q.rewarded||q.ownerId!=="solo"||!["risk","safe"].includes(q.selected)||q.index!==q[q.selected].length)return false;
+  return q.selected==="safe"?q.targets.length===0:q.spawned&&q.targets.length===3&&q.targets.every(e=>e.dead&&e.routeKilled&&e.killOwnerId==="solo");
+ }
+ function site(ar,g,kind){
+  const heading=Math.atan2(g.y-p.y,g.x-p.x);
+  for(const d of [112,95,84,135,70])for(const offset of [.66,-.66,1.05,-1.05,1.57,-1.57,2.1,-2.1,Math.PI,0]){
+   const a=heading+offset,pt={x:p.x+d*Math.cos(a),y:p.y+d*Math.sin(a)};
+   if(dist(g,pt)<70||dist(pt,ar)>ar.radius-R.blast-16||LocationGeometry.blocked(4,pt.x,pt.y,18)||!free(p,pt))continue;
+   // A charge is never offered without a walkable escape from its fuse.
+   if(kind==="charge"&&!Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return {x:pt.x+Math.cos(a)*(R.blast+17),y:pt.y+Math.sin(a)*(R.blast+17)};}).some(v=>dist(v,ar)<ar.radius-13&&!LocationGeometry.blocked(4,v.x,v.y,12)&&free(pt,v)))continue;
+   return pt;
+  }
+  return null;
+ }
+ function begin(ev){
+  clear();const g=guardianRun.enemy,q=RouteChoices.current;
+  if(ev.map!==4||!g?.finalGuardian||g.guardianId!=="fortress"||g.echoTrial||p.challenge||chosenChallenge||Expedition.active()||GuardianEcho.active()||window.CampaignCoop?.active||!earned(q))return;
+  const kind=q.selected==="risk"?"charge":"shield",pt=site(ev,g,kind);if(!pt)return;
+  aid={...pt,guardian:g,kind,phase:"ready",until:0,spentAt:0};
+  GameEvents.emit("fortress:route-cache",{kind,x:pt.x,y:pt.y,path:q.selected});
+ }
+ function near(){return active()&&state==="play"&&aid.phase==="ready"&&dist(aid,p)<=R.reach&&free(p,aid,0);}
+ function prompt(){return near()?(aid.kind==="charge"?"ЗАЖЕЧЬ ЗАРЯД · E":"ВЗЯТЬ ЩИТ · E"):"";}
+ function interact(){
+  if(!near())return false;const a=aid;a.phase=a.kind==="charge"?"fuse":"guard";a.until=time+(a.kind==="charge"?R.delay:R.guard);
+  particle(a.x,a.y,"#e9b579",12);soundtrack.playSfx("dawnWard",false);
+  toast(a.kind==="charge"?"ЗАРЯД · ВЫЙДИ ИЗ КРУГА, ЗАМАНИ МАРШАЛА":"ЩИТ · ОДИН ВЫСТРЕЛ МАРШАЛА, 12 С · НЕ ОГОНЬ");
+  $("sideQuestInteract").classList.add("hidden");
+  GameEvents.emit("fortress:route-aid-used",{kind:a.kind,x:a.x,y:a.y});return true;
+ }
+ function spend(a){a.phase="spent";a.spentAt=time;}
+ const inBlast=(a,v)=>dist(a,v)<R.blast&&free(a,v,0);
+ function tick(){
+  if(!active()||state!=="play"||time<aid.until)return;
+  const a=aid,g=a.guardian;
+  if(a.phase==="guard"){spend(a);toast("ДОЗОРНЫЙ ЩИТ · ВРЕМЯ ИСТЕКЛО");return;}
+  if(a.phase!=="fuse")return;
+  spend(a);particle(a.x,a.y,"#edaa68",27);soundtrack.playSfx("fire",false);
+  const playerIn=inBlast(a,p),before=p.hp;
+  if(playerIn){takeDamage(24*diff[level][2],{sourceType:-1,sourceTitle:"Осадный заряд",attackTitle:"Взрыв тайника",kind:"fortress-cache",reviewWarned:true,x:a.x,y:a.y});}
+  // Lethal player impact settles first, as in the actual cave collapses;
+  // a simultaneous death cannot buy the Guardian seal.
+  const old=g.hp;
+  if(p.hp>0&&inBlast(a,g))hit(g,g.max*R.damage,"normal",{terrainDamage:true,analyticsKind:"fortressCache",ownerId:"solo"});
+  const damage=Math.max(0,old-Math.max(0,g.hp));
+  if(p.hp>0)toast(damage>0?"ЗАРЯД · МАРШАЛ ЗАДЕТ":"ЗАРЯД · МАРШАЛ ВНЕ КРУГА");
+  GameEvents.emit("fortress:route-blast",{x:a.x,y:a.y,guardianDamage:damage,playerDamage:Math.max(0,before-p.hp)});
+ }
+ // Interception is called by the same native Guardian special-zone contact
+ // as the Grotto shelter. Only a physical Marshal volley counts: furnace
+ // seams, bombardment, other bosses, contact and ordinary arrows do not.
+ function protect(e,q){
+  if(!active()||state!=="play"||e!==aid.guardian||aid.phase!=="guard"||time>=aid.until||p.inv>0||e.specialKind!=="guardianFortress"||q.shape!=="strip"||!insideBossZone(q,p.x,p.y))return false;
+  spend(aid);particle(p.x,p.y,"#d2d6d1",18);toast("ЩИТ ПРИНЯЛ ВЫСТРЕЛ · РАЗБИТ");
+  window.DeathReview?.defended("fortressShield",{sourceType:e.type,sourceTitle:e.bossTitle,sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e},e.specialDamage);
+  GameEvents.emit("player:defended",{ownerId:"solo",hero,kind:"fortressShield"});GameEvents.emit("fortress:route-shield",{guardian:e});return true;
+ }
+ function status(){if(!active())return "";const a=aid;if(a.phase==="ready")return a.kind==="charge"?"⚑ ОСАДНЫЙ ЗАРЯД · У ТАЙНИКА":"⚑ ДОЗОРНЫЙ ЩИТ · У ТАЙНИКА";
+  if(a.phase==="fuse")return "⚑ ЗАРЯД · "+Math.max(0,a.until-time).toFixed(1)+" с";
+  if(a.phase==="guard")return "⚑ ЩИТ · "+Math.ceil(Math.max(0,a.until-time))+" с · ВЫСТРЕЛ";return "";}
+ function markers(){return active()&&aid.phase==="ready"?[{x:aid.x,y:aid.y,color:aid.kind==="charge"?"#e1aa75":"#c4cbd0",symbol:"⚑",name:aid.kind==="charge"?"Осадный заряд":"Дозорный щит",track:true}]:[];}
+ function draw(){
+  if(!active())return;const a=aid,x=X(a.x),y=Y(a.y);
+  // Old original armoury chest and its existing open raster retain the
+  // native perspective, opacity and materials. No new foreign art/model.
+  if(x>-110&&x<W+110&&y>-110&&y<H+110){
+   if(a.phase==="fuse"){
+    const progress=clamp(1-(a.until-time)/R.delay,0,1);c.save();c.fillStyle="#cf8542";c.globalAlpha=.16+.08*Math.sin(anim*12);c.beginPath();c.ellipse(x,y,R.blast,R.blast*.72,0,0,Math.PI*2);c.fill();
+    c.globalAlpha=.92;c.strokeStyle="#efb57e";c.lineWidth=2;c.stroke();c.lineWidth=4;c.beginPath();c.ellipse(x,y,R.blast,R.blast*.72,0,-Math.PI/2,-Math.PI/2+progress*Math.PI*2);c.stroke();c.restore();
+   }
+   FortressArsenalArt.draw(c,a.phase==="ready"?"locked":"open",x,y,58);
+   if(a.phase==="ready"||a.phase==="fuse"){
+    c.save();c.fillStyle=a.kind==="charge"?"#efd2a1":"#d5e0dc";c.font="bold 10px sans-serif";c.textAlign="center";
+    c.fillText(a.phase==="fuse"?"ВЗРЫВ · "+Math.max(0,a.until-time).toFixed(1)+"с":a.kind==="charge"?"ЗАРЯД · E":"ЩИТ · E",Math.max(45,Math.min(W-45,x)),y-45);c.restore();
+   }
+   if(a.phase==="spent"&&a.kind==="charge"&&time-a.spentAt<.4){glow(x,y-8,56*(1-(time-a.spentAt)/.4),"#f0b076");}
+  }
+  if(a.phase==="guard"&&time<a.until){const x=X(p.x),y=Y(p.y);c.save();c.strokeStyle="#c3d1d1";c.globalAlpha=.78;c.lineWidth=2;c.beginPath();c.ellipse(x,y,18,11,0,0,Math.PI*2);c.stroke();c.restore();}
+ }
+ GameEvents.on("run:beforeStart",clear);GameEvents.on("guardian:arena",begin);
+ return Object.freeze({R,prompt,interact,tick,protect,status,markers,draw,snapshot:()=>aid&&{...aid}});
+})();
+
 const RouteChoices=(()=>{
  const defs=Object.freeze([
   ["Старая застава","Кровавая просека","Тропа угольщиков","#c4ac80",[0,2,3]],
@@ -226,11 +320,12 @@ const RouteChoices=(()=>{
   const gain=Economy.grant((q.selected==="risk"?28:6)*rescued/2);p.xp+=(q.selected==="risk"?14:4)*rescued/2;
   if(q.village&&q.selected==="safe")for(const e of q.targets)if(!e.dead)retireEnemy(e);
   particle(q.risk.at(-1).x,q.risk.at(-1).y,q.def.color,15);
-  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):""));
+  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):q.map===4?(q.selected==="risk"?" · ЗАРЯД В ФИНАЛЕ":" · ЩИТ В ФИНАЛЕ"):""));
   GameEvents.emit("route:complete",{ownerId:q.ownerId,map:q.map,path:q.selected,gold:gain});return true;
  }
  function update(dt=0){
   const q=route;if(!q||state!=="play"||q.map!==map)return;
+  if(q.map===4&&q.phase==="done")FortressRouteAid.tick();
   if(!["waiting","choice","active"].includes(q.phase))return;
   if(q.phase==="waiting"){if(!busy()&&dist2(p,q.fork)<27){q.phase="choice";toast("РАЗВИЛКА · выбери тропу ногами");}return;}
   if(busy()||p.hp<=0){cancel();return;}
@@ -269,39 +364,41 @@ const RouteChoices=(()=>{
  GameEvents.on("enemy:death",e=>{if(route?.targets.includes(e)&&e.killOwnerId===route.ownerId)e.routeKilled=true;});
  const status=()=>{
   const q=route;if(!q)return "";
+  if(q.map===4&&q.phase==="done")return FortressRouteAid.status();
   if(q.necropolisPass)return NecropolisPassage.status(q);
   if(q.forest)return ForestWatch.status(q);
   if(q.abyss)return AbyssSeal.status(q);
   if(q.swamp)return SwampCrossing.status(q);
   if(q.cathedral)return CathedralChimes.status(q);
   if(q.village&&q.phase==="choice")return "↔ ВЫВЕДИ ДВУХ СВИДЕТЕЛЕЙ\nКРАСНЫЙ · КОЛОКОЛ +"+Economy.format(Economy.amount(28))+" ◈ · ЗЕЛЁНЫЙ · ОБХОД +"+Economy.format(Economy.amount(6))+" ◈";
-  if(q.phase==="choice")return "↔ КРАСНЫЙ: +"+Economy.format(Economy.amount(28))+" ◈"+(q.map===1?" · КРИСТАЛЛ В ФИНАЛЕ\n":" · ")+"ЗЕЛЁНЫЙ: +"+Economy.format(Economy.amount(6))+" ◈"+(q.map===1?" · УКРЫТИЕ В ФИНАЛЕ":"");
+  if(q.phase==="choice")return "↔ КРАСНЫЙ: +"+Economy.format(Economy.amount(28))+" ◈"+(q.map===1?" · КРИСТАЛЛ В ФИНАЛЕ\n":q.map===4?" · ЗАРЯД В ФИНАЛЕ\n":" · ")+"ЗЕЛЁНЫЙ: +"+Economy.format(Economy.amount(6))+" ◈"+(q.map===1?" · УКРЫТИЕ В ФИНАЛЕ":q.map===4?" · ЩИТ В ФИНАЛЕ":"");
   if(q.phase!=="active")return "";
   if(q.village)return VillageWitnesses.stateText(q);
   return "↔ "+(q.selected==="risk"?q.def.risk+" · "+q.targets.filter(e=>e.routeKilled).length+"/"+q.targets.length:q.def.safe)+" · "+q.index+"/"+q[q.selected].length+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с";
  };
  function markers(){
   const q=route;if(!q)return [];
+  if(q.map===4&&q.phase==="done")return FortressRouteAid.markers();
   const extra=q.forest?ForestWatch.extra(q):q.swamp?SwampCrossing.markers(q):[];
   // While the log is visibly moving, do not point the player into its lane.
   if(q.forest&&q.phase==="active"&&q.selected==="risk"&&q.forest.triggeredAt!==null&&!q.forest.spent)return extra;
   if(q.cathedral&&q.phase==="active")return CathedralChimes.markers(q);
   if(!["waiting","choice","active"].includes(q.phase))return extra;
   if(q.phase==="waiting")return [{...q.fork,color:q.def.color,symbol:"↔",name:q.def.name,track:true}];
-  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?"Звон нефов":"Летопись"):q.def[k],track:true}));
+  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?"Звон нефов":"Летопись"):q.map===4?(k==="risk"?"Двор · заряд":"Галерея · щит"):q.def[k],track:true}));
   if(q.swamp&&q.selected==="risk"&&q.index===2&&!q.swamp.chainRecovered)return extra;
   const n=q[q.selected][Math.min(q.index,q[q.selected].length-1)];
   return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.necropolisPass&&q.selected==="risk"&&q.index>=2?(q.necropolisPass.offered?"Обелиск":NecropolisPassage.lit(q.necropolisPass)?"Отнести огонь":"Зажечь огонь"):q.abyss&&q.selected==="risk"&&q.index===3?"Расколотая печать":q.def[q.selected],track:true},...(q.village?VillageWitnesses.markers(q):[]),...extra];
  }
  function draw(){
-  const q=route;if(!q)return;if(q.village)VillageWitnesses.draw(q);if(q.forest){ForestWatch.draw(q);if(q.phase==="active"&&q.selected==="risk"&&q.forest.triggeredAt!==null&&!q.forest.spent)return;}if(q.swamp)SwampCrossing.draw(q);if(q.abyss)AbyssSeal.draw(q);if(q.necropolisPass)NecropolisPassage.draw(q);if(q.cathedral){CathedralChimes.draw(q);if(q.phase==="active")return;}if(!["waiting","choice","active"].includes(q.phase))return;
+  const q=route;if(!q)return;if(q.map===4&&q.phase==="done")FortressRouteAid.draw();if(q.village)VillageWitnesses.draw(q);if(q.forest){ForestWatch.draw(q);if(q.phase==="active"&&q.selected==="risk"&&q.forest.triggeredAt!==null&&!q.forest.spent)return;}if(q.swamp)SwampCrossing.draw(q);if(q.abyss)AbyssSeal.draw(q);if(q.necropolisPass)NecropolisPassage.draw(q);if(q.cathedral){CathedralChimes.draw(q);if(q.phase==="active")return;}if(!["waiting","choice","active"].includes(q.phase))return;
   const col=k=>k==="risk"?"#dc8b76":"#91c7ac";
   function mark(a,color,label){
    const x=X(a.x),y=Y(a.y);if(x<-100||x>W+100||y<-70||y>H+70)return;
    c.save();c.globalAlpha=.88;c.strokeStyle=color;c.lineWidth=2;
    c.beginPath();c.ellipse(x,y,16,8,0,0,Math.PI*2);c.stroke();
    rect(x-3,y-23,6,23,"#403937");rect(x-9,y-27,18,8,color);
-   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";if((q.swamp||q.cathedral||q.abyss||q.necropolisPass)&&q.phase==="choice"){const half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),q.cathedral&&label==="ЗВОН"?y-30:y+15);}else c.fillText(label,x,y-33);c.restore();
+   c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#eaded1";if(q.map===4&&q.phase==="choice"){const shield=label.startsWith("ГАЛЕРЕЯ"),half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillStyle=shield?"#c4e1cf":"#f2c99e";c.fillText(label,Math.max(half,Math.min(W-half,x)),shield?y+18:y-33);}else if((q.swamp||q.cathedral||q.abyss||q.necropolisPass)&&q.phase==="choice"){const half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),q.cathedral&&label==="ЗВОН"?y-30:y+15);}else c.fillText(label,x,y-33);c.restore();
   }
   if(q.phase==="waiting"){mark(q.fork,q.def.color,q.def.name+" · ↔");return;}
   for(const k of q.phase==="choice"?["risk","safe"]:[q.selected]){
@@ -310,7 +407,7 @@ const RouteChoices=(()=>{
     const a=path[i-1],b=path[i],n=Math.ceil(dist2(a,b)/14);
     for(let j=0;j<n;j++){const h=j/n,x=X(a.x+(b.x-a.x)*h),y=Y(a.y+(b.y-a.y)*h);if(x>=0&&x<W&&y>=0&&y<H)rect(x-1,y-1,3,2,col(k));}
    }
-   if(q.phase==="choice")mark(q[k][0],col(k),(q.abyss||q.forest)?(k==="risk"?"МОСТ":"ОБХОД"):q.cathedral?(k==="risk"?"ЗВОН":"ЛЕТОПИСЬ"):q.swamp?(k==="risk"?"ДАМБА":"НАСЫПЬ"):q.necropolisPass?(k==="risk"?"СКЛЕП":"ОБХОД"):q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
+   if(q.phase==="choice")mark(q[k][0],col(k),(q.abyss||q.forest)?(k==="risk"?"МОСТ":"ОБХОД"):q.cathedral?(k==="risk"?"ЗВОН":"ЛЕТОПИСЬ"):q.swamp?(k==="risk"?"ДАМБА":"НАСЫПЬ"):q.necropolisPass?(k==="risk"?"СКЛЕП":"ОБХОД"):q.map===4?(k==="risk"?"ДВОР · ЗАРЯД":"ГАЛЕРЕЯ · ЩИТ"):q.def[k]+" · "+(k==="risk"?"ОПАСНО":"ОБХОД"));
    else{const i=Math.min(q.index,q[k].length-1);if(!(q.swamp&&k==="risk"&&i===2&&!q.swamp.chainRecovered))mark(q[k][i],col(k),q.necropolisPass&&k==="risk"&&i===2?"ОГОНЬ":q.necropolisPass&&k==="risk"&&i===3&&!q.necropolisPass.offered?"ОБЕЛИСК":i===q[k].length-1?"ВЫХОД":q.abyss&&k==="risk"&&i===3?"ПЕЧАТЬ":"ПУТЬ "+(i+1));}
   }
  }

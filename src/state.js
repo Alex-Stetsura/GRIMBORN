@@ -87,9 +87,10 @@ function refreshSaveWarning(){
  const visible=saveReadState!=="ready"||saveWriteFailed;
  box.classList.toggle("hidden",!visible);
  if(!visible)return;
- message.textContent=saveReadState==="importPending"?"Прогресс записан. Перезагрузи игру, чтобы начать с восстановленным сохранением.":saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось сохранить прогресс. Не закрывай игру до успешной повторной записи.";
- button.textContent=saveReadState==="ready"?"Повторить сохранение":"Проверить и перезагрузить";
+ message.textContent=saveReadState==="importPending"?"Прогресс записан. Перезагрузи игру, чтобы начать с восстановленным сохранением.":saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="stale"?"Прогресс изменён в другой вкладке. Запись отключена. Перезагрузка отбросит несохранённый прогресс: сначала скопируй код в Настройки → Перенос прогресса.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось сохранить прогресс. Не закрывай игру до успешной повторной записи.";
+ button.textContent=saveReadState==="ready"?"Повторить сохранение":saveReadState==="stale"?"Загрузить актуальный (сбросить сессию)":"Проверить и перезагрузить";
 }
+// Remember exactly what this runtime read/wrote, including legacy raw JSON.
 let initialSaveRaw;
 try{initialSaveRaw=localStorage.getItem(SAVE_KEY);}catch(e){saveReadState="unreadable";}
 if(saveReadState==="ready")try{save={...save,...parseSavedProfile(initialSaveRaw)};}catch(e){saveReadState="malformed";}
@@ -276,9 +277,29 @@ save.bestiaryKills=Object.assign({},save.bestiaryKills||{});
 }
 save.morbiusHero=!!save.morbiusHero;
 
-function store(){
+// A second browser tab can use the same localStorage profile. Storage events
+// are advisory/asynchronous; always compare the live value before writing too.
+// Never try to merge distinct sessions (ranks/gold/rewards are not additive).
+function profileStorageCurrent(){
  if(saveReadState!=="ready"){refreshSaveWarning();return false;}
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(raw===initialSaveRaw)return true;
+  // An idle second tab may have serialized identical normalized defaults.
+  // There is nothing to merge or discard when the whole profile is equal.
+  if(raw===JSON.stringify(save)){initialSaveRaw=raw;return true;}
+  saveReadState="stale";
+ }catch(e){saveWriteFailed=true;refreshSaveWarning();return false;}
+ saveWriteFailed=true;refreshSaveWarning();return false;
+}
+addEventListener("storage",e=>{if(e.key===SAVE_KEY||e.key===null)profileStorageCurrent();});
+function store(){
+ if(!profileStorageCurrent())return false;
+ try{
+  const raw=JSON.stringify(save);
+  localStorage.setItem(SAVE_KEY,raw);
+  initialSaveRaw=raw;
+ }
  catch(e){saveWriteFailed=true;refreshSaveWarning();return false;}
  if(saveWriteFailed){saveWriteFailed=false;refreshSaveWarning();}
  return true;
@@ -293,9 +314,9 @@ function persistPurchase(apply,rollback){
 }
 function retryProfileSave(){
  if(saveReadState!=="ready"){
-  let raw;
-  try{raw=localStorage.getItem(SAVE_KEY);}catch(e){saveReadState="unreadable";refreshSaveWarning();return false;}
-  try{parseSavedProfile(raw);}catch(e){saveReadState="malformed";refreshSaveWarning();return false;}
+  let raw;const conflict=saveReadState==="stale";
+  try{raw=localStorage.getItem(SAVE_KEY);}catch(e){if(!conflict)saveReadState="unreadable";refreshSaveWarning();if(conflict)toast("НЕ УДАЛОСЬ ПРОЧИТАТЬ АКТУАЛЬНЫЙ ПРОФИЛЬ · КОД ЭТОЙ СЕССИИ ДОСТУПЕН");return false;}
+  try{parseSavedProfile(raw);}catch(e){if(!conflict)saveReadState="malformed";refreshSaveWarning();if(conflict)toast("АКТУАЛЬНЫЙ ПРОФИЛЬ ПОВРЕЖДЁН · СОХРАНИ КОД ЭТОЙ СЕССИИ");return false;}
   // Reload the actual original, not the temporary session profile. The
   // button and warning explain that temporary progress will be discarded.
   window.location.reload();return true;

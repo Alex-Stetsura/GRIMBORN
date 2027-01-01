@@ -32,7 +32,7 @@ for(const viewport of [[320,568],[390,844],[844,390],[1024,768]]){
  assert(r("MorbiusTrail.lead(p)===MorbiusTrail.points[6]"),"lead advances along the actual trail");
  const stains=JSON.parse(app.capture(()=>r("MorbiusTrail.drawWorld()")));
  const stainX=stains.findIndex(a=>a[0]==="set"&&a[1]==="fillStyle"&&a[2]==="#2a171c");
- assert(stainX>=0&&stains.slice(stainX).some(a=>a[0]==="ellipse"&&a[1]===r("Math.round(W/2)")&&a[2]===r("Math.round(H/2)")),"world stain is at exact coordinate");
+ assert(stainX>=0&&stains.some(a=>a[0]==="translate"&&a[1]===r("Math.round(W/2)")&&a[2]===r("Math.round(H/2)"))&&stains.slice(stainX).some(a=>a[0]==="lineTo"),"irregular world stain anchored at exact coordinate");
  r("save.mapChart=false");
  assert.equal(r("MorbiusTrail.atlasPoints().length"),0);
  assert(app.capture(()=>r("MorbiusTrail.drawWorld()")).includes("#2a171c"),"physical clue is discoverable without paying; atlas is not");

@@ -4,7 +4,7 @@ const DeathReview=(()=>{
  const WINDOW=10,SAMPLE_DT=.125,MAX_SAMPLES=88,MAX_EVENTS=160,MAX_NEAR=6;
  let active=false,events=[],samples=[],lastSample=-Infinity,droppedAt=-Infinity,report=null;
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
- const kinds={contact:"Контакт",ranged:"Снаряд",pursuit:"Рывок преследования","boss-special":"Спецприём","troll-slam":"Удар о землю",acid:"Кислотный след","blood-rain":"Кровавый дождь","cave-rock":"Каменный снаряд","cave-beam":"Кристальный луч","cave-dive":"Пикирование","cave-hunt":"Рывок охотника","cave-spore":"Облако спор","cave-collapse":"Обвал кристалла",forestLog:"Катящееся бревно","elite-rupture":"Кровавый разлом","elite-mark":"Метка охотника","night-venom":"Ядовитая зона","night-ember":"Огненная зона","night-scarab":"Рой скарабеев","encounter-strike":"Удар элиты события","reed-emerge":"Атака из трясины","mire-brood":"Ползущие личинки","village-miasma":"Моровое облако","rift-shard":"Осколок из второго разлома","prisoner-lunge":"Рывок освобождённого пленника","forge-pendulum":"Маятник углей","fortress-chain":"Железная цепь","organ-pulse":"Волна органа","sand-rewind":"Удар после отмотки","abyss-cross-step":"Двойной перехват","abyss-seeker":"Преследующий осколок","village-bone-roll":"Катящиеся кости"};
+ const kinds={contact:"Контакт",ranged:"Снаряд",pursuit:"Рывок преследования","boss-special":"Спецприём","troll-slam":"Удар о землю",acid:"Кислотный след","blood-rain":"Кровавый дождь","cave-rock":"Каменный снаряд","cave-beam":"Кристальный луч","cave-dive":"Пикирование","cave-hunt":"Рывок охотника","cave-spore":"Облако спор","cave-collapse":"Обвал кристалла","fortress-cache":"Взрыв тайника",forestLog:"Катящееся бревно","elite-rupture":"Кровавый разлом","elite-mark":"Метка охотника","night-venom":"Ядовитая зона","night-ember":"Огненная зона","night-scarab":"Рой скарабеев","encounter-strike":"Удар элиты события","reed-emerge":"Атака из трясины","mire-brood":"Ползущие личинки","village-miasma":"Моровое облако","rift-shard":"Осколок из второго разлома","prisoner-lunge":"Рывок освобождённого пленника","forge-pendulum":"Маятник углей","fortress-chain":"Железная цепь","organ-pulse":"Волна органа","sand-rewind":"Удар после отмотки","abyss-cross-step":"Двойной перехват","abyss-seeker":"Преследующий осколок","village-bone-roll":"Катящиеся кости"};
  // The actual ordinary NightRules attack IDs have distinct geometry. Keep
  // advice tied to the recorded kind, never infer an available escape route.
  const nightLessons=Object.freeze({
@@ -54,7 +54,7 @@ const DeathReview=(()=>{
   "village-miasma":[60,"Облако движется по отмеченной полосе и продолжает наносить урон, пока находится рядом. Выйди из него поперёк полосы."]
  });
  const newWarnings=new Set(Object.keys(lateLessons));
- const defenseNames={dawnWard:"Страж рассвета",silentBell:"Колокол Безмолвия",dodge:"Уклонение",reflect:"Отражение",boneShield:"Костяной заслон",caveShelter:"Опора штольни"};
+ const defenseNames={dawnWard:"Страж рассвета",silentBell:"Колокол Безмолвия",dodge:"Уклонение",reflect:"Отражение",boneShield:"Костяной заслон",caveShelter:"Опора штольни",fortressShield:"Дозорный щит"};
  const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const finite=(v,f=0)=>Number.isFinite(v)?v:f, n=v=>Math.max(0,finite(v));
  const hp=v=>Math.round(n(v)*100)/100, labelNum=v=>hp(v).toLocaleString("ru-RU",{maximumFractionDigits:2});
@@ -82,6 +82,7 @@ const DeathReview=(()=>{
   else if(kind==="abyss-seeker"){tip="Если покинуть тёмное поле до выпуска, осколок не появится. Уже выпущенный осколок имеет ограниченный поворот. Сменить курс или укрыться за препятствием может помочь; запись не гарантирует, что выход был свободным.";mode="projectile";}
   else if(kind==="ranged"||kind==="cave-rock"){tip="Летящий снаряд: следи за направлением и смещайся поперёк траектории. Не обещает безопасного выхода, если враги перекрыли путь.";mode="projectile";}
   else if(["acid","cave-spore","night-venom","night-ember","night-scarab"].includes(kind)){tip="Опасная область: старайся выходить из неё до следующего тика урона.";mode="zone";}
+  if(kind==="fortress-cache")tip="После активации осадного заряда отойди за границу отмеченного круга. Заряд опасен и для героя, и для Маршала."+uncertain;
   if(warned&&nightLessons[kind])tip=nightLessons[kind][1]+uncertain;
   if(warned&&lateLessons[kind]?.[0]===type)tip=lateLessons[kind][1]+uncertain;
   if(kind==="ranged"&&type===49)tip="Когда витраж разворачивается, снаряд отражается по отмеченному направлению. Смещайся вбок или используй укрытие."+uncertain;
