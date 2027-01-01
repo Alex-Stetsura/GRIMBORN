@@ -2,9 +2,9 @@
 // resonance cadence. RouteChoices owns the deadline, enemies and payout.
 const CathedralChimes=(()=>{
  const color="#c6b5ec",d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),INTERACT=24;
- let cached=null;
+ let cached=null,alternate=null;
  const qnow=()=>map===5&&!window.CampaignCoop?.active?RouteChoices.current:null;
- function layout(){
+ function layout(useAlternate=false){
   if(!cached){
    const list=[];
    for(let cx=-3;cx<=3;cx++)for(let cy=-3;cy<=3;cy++){
@@ -16,10 +16,14 @@ const CathedralChimes=(()=>{
     if(distance<500||distance>2500||LocationGeometry.blocked(5,origin.x,origin.y,15)||!clear(risk)||!clear(safe))continue;
     list.push({fork,origin,stations,lectern,risk,safe,distance});
    }
-   cached=list.sort((a,b)=>a.distance-b.distance||a.fork.x-b.fork.x)[0]||null;
+   const valid=list.sort((a,b)=>a.distance-b.distance||a.fork.x-b.fork.x);
+   cached=valid[0]||null;
+   // Only the opposite southern nave, equally distant from the camp.
+   // Preserve the exact old nearest candidate as the ordinary layout.
+   if(cached)alternate=valid.find(v=>v.fork.x*cached.fork.x<0&&Math.abs(v.fork.y-cached.fork.y)<=24&&d(v.fork,cached.fork)>=500&&Math.abs(v.distance-cached.distance)<=cached.distance*.05)||null;
   }
-  if(!cached)return null;
-  const {fork,risk,safe,origin,stations,lectern}=cached;
+  if(!cached||useAlternate&&!alternate)return null;
+  const {fork,risk,safe,origin,stations,lectern}=useAlternate?alternate:cached;
   return {fork:{...fork},risk:risk.map(v=>({...v})),safe:safe.map(v=>({...v})),cathedral:{origin:{...origin},stations:stations.map(v=>({...v})),lectern:{...lectern},next:0,read:false,cast:null,completed:false}};
  }
  function begin(q){q.index=0;}
@@ -206,4 +210,26 @@ const CathedralRouteJourney=(()=>{
  }
  GameEvents.on("run:beforeStart",reset);GameEvents.on("run:started",prepare);GameEvents.on("route:complete",link);
  return Object.freeze({R,layout,choiceSuffix,rewardSuffix,offerText,tick,complete,questStatus,questMarkers,status,drawQuest});
+})();
+
+// Opt-in replay direction. A choice applies to exactly the next ordinary run;
+// only a land with its actual Guardian clear may offer this alternate nave.
+const CathedralReplayRoad=(()=>{
+ let next=false;
+ const available=()=>CampaignProgress.isCleared(5)&&CampaignProgress.isUnlocked(5)&&!!CathedralChimes.layout(true)&&!window.CampaignCoop?.active;
+ function select(east){
+  if(state!=="menu"||map!==5||typeof east!=="boolean"||!available()||CampaignMapLoad.active())return false;
+  next=east;openCampaignMaps();return true;
+ }
+ function consume(){
+  const wanted=next;next=false;
+  return !!(wanted&&map===5&&available()&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active());
+ }
+ function clear(){next=false;}
+ function controls(id){
+  if(id!==5||map!==5||!available())return "";
+  return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ДВА НЕФА</b><small>Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!next?"start":""}" onclick="CathedralReplayRoad.select(false)">${!next?"✓ ":""}ЗАПАДНЫЙ НЕФ</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${next?"start":""}" onclick="CathedralReplayRoad.select(true)">${next?"✓ ":""}ВОСТОЧНЫЙ НЕФ</button></div></div>`;
+ }
+ const summary=()=>map===5&&next&&available()?" · восточный неф":"";
+ return Object.freeze({available,select,consume,clear,controls,summary});
 })();

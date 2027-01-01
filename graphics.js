@@ -1657,6 +1657,9 @@ function drawAttackFx(kind,x,y,scale){
  // The Necromancer's authored hand plus the actual spell is the primary
  // release cue: remove the separate traveling rhombus only for that cast.
  if(kind===1&&window.HeroMotion?.has(1)&&typeof WeaponVisuals!=="undefined"&&WeaponVisuals.necromancerPrimaryPose())return;
+ // A real hex release is the sole traveling curse, not a second fake
+ // circle/triangle. Impact and spread effects still draw separately.
+ if(kind===6&&window.HeroMotion?.has(6)&&typeof WeaponVisuals!=="undefined"&&WeaponVisuals.witchPrimaryPose())return;
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);

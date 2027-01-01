@@ -1,0 +1,5 @@
+hero,name,difficulty,seed,prior_gold,historical_spend,cave_local_spend,reserve,relic,relic_used,seconds,outcome,level,kills,goal,bosses_defeated,bosses_spawned,guardian_remaining,min_hp_ratio,low_hp_seconds,final_speed,armor,regen,ward,gust,net_run_payout,village_unlocked,fatal_kind,fatal_source,fatal_attack
+0,Варвар,0,12764594,522,660,420,102,ancientHeart,False,2030.8,WIN,41,9205,Цель достигнута: Клинки жнеца,10,10,0,0.465,0,72,0.215,1.1,0,5,463,True,,,
+0,Варвар,1,12764594,522,660,420,102,ancientHeart,True,1091.52,DEATH,34,6268,Цель достигнута: Клинки жнеца,5,6,,0.019,63.6,72,0.215,1.39,1,0,232,False,boss-special,КИСЛОТНЫЙ КОЛОСС,Кислотный залп
+2,Охотница,0,12764594,522,660,420,102,ancientHeart,False,1870.96,WIN,40,8856,Цель достигнута: Тайная очередь,10,10,0,0.602,0,106.14240000000001,0.11499999999999999,1.72,1,5,434,True,,,
+2,Охотница,1,12764594,522,660,420,102,ancientHeart,True,679.52,DEATH,27,2843,Цель достигнута: Тайная очередь,3,3,,0.003,72.16,95.55,0.11499999999999999,1.3099999999999998,1,1,143,False,troll-slam,Пещерный тролль,Удар о землю
