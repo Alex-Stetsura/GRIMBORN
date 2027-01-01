@@ -1,0 +1,18 @@
+{
+  "view": [
+    844,
+    390,
+    3
+  ],
+  "quality": "low",
+  "parity": 456,
+  "changed": 104,
+  "exact": 352,
+  "casts": 24,
+  "impacts": 24,
+  "totalPixelChanges": 20516,
+  "unrelatedAssets": 43,
+  "cardHash": "751b39bf69af073a4150e51a1d27d6fe52bc6df905cbdbfb5236c3e3cf5f7ceb",
+  "baseAsset": "399ef2e93b1782072c642a47026a7b99c840bec86506d5471370d6def682abae",
+  "newAsset": "54913ecdd8f422b80a67493de91738b620751212f1f8bf259e30fbd7d97fafa8"
+}
