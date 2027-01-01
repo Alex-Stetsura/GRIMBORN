@@ -27,9 +27,9 @@ r('for(let i=1;i<=630;i++)countFPS(45500+i*1000/60)');A.equal(r('artDensity'),1.
 // interruptions do not change sharp backing or logical geometry/preferences.
 r('gameSettings.graphics="high";gameSettings.renderResolution="sharp";resetArtDensity()');const high=dims();
 for(const t of [65000,75000])hiddenCycle(t);r('for(let i=1;i<=100;i++)countFPS(75000+i*1000/30)');A.equal(dims(),high);A.equal(r('gameSettings.renderResolution'),'sharp');A.equal(r('gameSettings.graphics'),'high');
-// BFCache/navigation lifecycle signals also reset the accounting even if
-// the app's game state itself has not changed in this controlled event order.
-r('gameSettings.graphics="medium";resetArtDensity()');a.events.pagehide?.({});a.events.pageshow?.({});r('countFPS(90000)');A.equal(r('artDensity'),1.5);
+// BFCache/navigation signals also reset FPS accounting and pause play. The
+// restored page remains paused until the player explicitly resumes.
+r('gameSettings.graphics="medium";resetArtDensity()');a.events.pagehide({persisted:true});A.equal(r('state'),'pause');a.events.pageshow({persisted:true});A.equal(r('state'),'pause');r('resume();countFPS(90000)');A.equal(r('artDensity'),1.5);
 // Repeated truly long frames are not mistaken for isolated suspension gaps.
 r('countFPS(93000);countFPS(96000)');A.equal(r('artDensity'),1);
 // The two other explicit presets still retain the original behavior. Low is

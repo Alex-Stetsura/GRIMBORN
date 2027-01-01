@@ -1,0 +1,862 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-release-balance142",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 1,
+  "map": 1,
+  "seedOffset": 4,
+  "results": [
+    {
+      "caveProgressionAudit": true,
+      "huntressControlPolicy": false,
+      "forestPrior": {
+        "hero": 0,
+        "forestSeed": 12764594,
+        "forestDifficulty": 1,
+        "forestSeconds": 2137,
+        "forestEarned": 522,
+        "forestClassSpent": 660,
+        "previousFile": "forest-d1-h0.json",
+        "previousSha256": "72908e674d8158cd961c9a7a48562952ab2f218fce3a635a71e9bfc07826de35"
+      },
+      "startingReserve": 102,
+      "earnedRelic": "ancientHeart",
+      "relicUsed": true,
+      "caveCleared": false,
+      "villageUnlocked": false,
+      "survivalRanks": {
+        "speed": 0,
+        "regen": 4,
+        "ward": 1,
+        "armor": 0.215,
+        "gust": 0
+      },
+      "legalBudget": 1080,
+      "openingRank": "damage",
+      "groundWarn": true,
+      "evolutionAware": true,
+      "bossFocus": true,
+      "focusLog": [
+        {
+          "time": 181,
+          "mode": "recurring"
+        }
+      ],
+      "mapFixtureUnlocked": true,
+      "scrollPurchased": false,
+      "purchaseLog": [
+        {
+          "id": "damage",
+          "cost": 50
+        },
+        {
+          "id": "damage",
+          "cost": 85
+        },
+        {
+          "id": "damage",
+          "cost": 120
+        },
+        {
+          "id": "regen",
+          "cost": 50
+        },
+        {
+          "id": "regen",
+          "cost": 85
+        },
+        {
+          "id": "hp",
+          "cost": 50
+        },
+        {
+          "id": "hp",
+          "cost": 85
+        },
+        {
+          "id": "armor",
+          "cost": 50
+        },
+        {
+          "id": "armor",
+          "cost": 85
+        },
+        {
+          "id": "local-damage",
+          "cost": 60
+        },
+        {
+          "id": "local-damage",
+          "cost": 80
+        },
+        {
+          "id": "local-health",
+          "cost": 60
+        },
+        {
+          "id": "local-health",
+          "cost": 80
+        },
+        {
+          "id": "local-armor",
+          "cost": 60
+        },
+        {
+          "id": "local-armor",
+          "cost": 80
+        }
+      ],
+      "rootAware": true,
+      "rootCuts": [],
+      "goalFollow": true,
+      "lateAware": false,
+      "goal": "blades",
+      "goalText": "Цель достигнута: Клинки жнеца",
+      "deathCause": {
+        "type": "hurt",
+        "at": 1091.5199999995873,
+        "x": 1069.1,
+        "y": 300.4,
+        "hp": 0,
+        "maxHp": 185.140625,
+        "sourceType": 9,
+        "big": true,
+        "kind": "boss-special",
+        "kindLabel": "Спецприём",
+        "title": "КИСЛОТНЫЙ КОЛОСС",
+        "attack": "Кислотный залп",
+        "mode": "warning",
+        "tip": "Эта атака имеет предупреждение. Следи за выделенной зоной или линией и уходи до её активации. Запись не доказывает, что уклонение было возможно в любой позиции.",
+        "icon": "♜",
+        "sx": 1105.7,
+        "sy": 205,
+        "hpBefore": 5.364407343136558,
+        "amount": 5.364407343136558,
+        "armor": 5.675999999999999,
+        "trait": 0,
+        "resolved": 20.724,
+        "lethal": true
+      },
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 0,
+      "name": "Варвар",
+      "seed": 12764594,
+      "policy": "auto-target",
+      "difficulty": 1,
+      "map": 1,
+      "minAliveHpRatio": 0.019,
+      "minimumHpAt": 1090.32,
+      "lowHpSeconds": 63.6,
+      "init": {
+        "hp": 217.8125,
+        "damage": 35.03683000000001,
+        "speed": 72,
+        "rate": 0.6,
+        "range": 125
+      },
+      "time": 1091.52,
+      "kills": 6268,
+      "level": 34,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": -15.36,
+      "maxHp": 185.140625,
+      "gold": 291,
+      "earned": 334,
+      "damageEvents": {
+        "count": 148,
+        "sum": 1053.3976045572178
+      },
+      "peakEnemies": 108,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 6369
+      },
+      "giftChoices": [
+        {
+          "time": 191.6,
+          "type": 8,
+          "accepted": false
+        },
+        {
+          "time": 375.2,
+          "type": 9,
+          "accepted": false
+        },
+        {
+          "time": 580.6,
+          "type": 8,
+          "accepted": false
+        },
+        {
+          "time": 767.24,
+          "type": 9,
+          "accepted": false
+        },
+        {
+          "time": 945.28,
+          "type": 8,
+          "accepted": false
+        }
+      ],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 180,
+          "hp": 1380,
+          "maxHp": 1380,
+          "end": 191
+        },
+        {
+          "wave": 2,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 360,
+          "hp": 2339,
+          "maxHp": 2339,
+          "end": 372
+        },
+        {
+          "wave": 3,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 540,
+          "hp": 3650,
+          "maxHp": 3650,
+          "end": 559
+        },
+        {
+          "wave": 4,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 720,
+          "hp": 5365,
+          "maxHp": 5365,
+          "end": 760
+        },
+        {
+          "wave": 5,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 900,
+          "hp": 7537,
+          "maxHp": 7537,
+          "end": 945
+        },
+        {
+          "wave": 6,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 1080,
+          "hp": 10218,
+          "maxHp": 10218,
+          "end": null,
+          "remainingHp": 7389
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 10.84,
+          "level": 2,
+          "offered": [
+            "Лёгкая поступь",
+            "Клинки",
+            "Кровавая метка"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 21.96,
+          "level": 3,
+          "offered": [
+            "Клинки",
+            "Пламя",
+            "Шаг тени"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 37.6,
+          "level": 4,
+          "offered": [
+            "Кровавая метка",
+            "Клинки",
+            "Компас изгнанника"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 39.88,
+          "level": 5,
+          "offered": [
+            "Маленький дракон",
+            "Клинки",
+            "Кровавая метка"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 45.6,
+          "level": 6,
+          "offered": [
+            "Закалка",
+            "Клинки",
+            "Порыв воздуха"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 58.88,
+          "level": 7,
+          "offered": [
+            "Пламя",
+            "Клинки",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 73.12,
+          "level": 8,
+          "offered": [
+            "Последний уголь",
+            "Клинки",
+            "Чёрные вороны"
+          ],
+          "chosen": "Клинки"
+        },
+        {
+          "time": 92.68,
+          "level": 9,
+          "offered": [
+            "Маленький дракон",
+            "Эволюция: Клинки жнеца",
+            "Страж рассвета"
+          ],
+          "chosen": "Эволюция: Клинки жнеца"
+        },
+        {
+          "time": 114.04,
+          "level": 10,
+          "offered": [
+            "Луч бездны",
+            "Жадность",
+            "Смертельный удар"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 136.72,
+          "level": 11,
+          "offered": [
+            "Могильная цепь",
+            "Кровавая метка",
+            "Луч бездны"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 158.08,
+          "level": 12,
+          "offered": [
+            "Луч бездны",
+            "Лёгкая поступь",
+            "Перо Эдрика"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 190.08,
+          "level": 13,
+          "offered": [
+            "Луч бездны",
+            "Шаг тени",
+            "Небесный молот"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 205.12,
+          "level": 14,
+          "offered": [
+            "Перо Эдрика",
+            "Луч бездны",
+            "Вампиризм"
+          ],
+          "chosen": "Вампиризм"
+        },
+        {
+          "time": 240.36,
+          "level": 15,
+          "offered": [
+            "Лёгкая поступь",
+            "Колокол Леи",
+            "Луч бездны"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 271.36,
+          "level": 16,
+          "offered": [
+            "Шаг тени",
+            "Луч бездны",
+            "Костяной заслон"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 306.52,
+          "level": 17,
+          "offered": [
+            "Чёрные вороны",
+            "Луч бездны",
+            "Зоркий ворон"
+          ],
+          "chosen": "Луч бездны"
+        },
+        {
+          "time": 343.04,
+          "level": 18,
+          "offered": [
+            "Маленький дракон",
+            "Регенерация",
+            "Вампиризм"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 373.72,
+          "level": 19,
+          "offered": [
+            "Костяной заслон",
+            "Шаг тени",
+            "Молния"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 400.44,
+          "level": 20,
+          "offered": [
+            "Эволюция: Разлом бездны",
+            "Смертельный удар",
+            "Гравитационная печать"
+          ],
+          "chosen": "Эволюция: Разлом бездны"
+        },
+        {
+          "time": 433.16,
+          "level": 21,
+          "offered": [
+            "Страж рассвета",
+            "Зеркальный лук",
+            "Лёгкая поступь"
+          ],
+          "chosen": "Страж рассвета"
+        },
+        {
+          "time": 468.72,
+          "level": 22,
+          "offered": [
+            "Вампиризм",
+            "Колокол Леи",
+            "Компас изгнанника"
+          ],
+          "chosen": "Вампиризм"
+        },
+        {
+          "time": 502.64,
+          "level": 23,
+          "offered": [
+            "Чёрные вороны",
+            "Точность",
+            "Ярость"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 534.88,
+          "level": 24,
+          "offered": [
+            "Чёрные вороны",
+            "Гравитационная печать",
+            "Шаг тени"
+          ],
+          "chosen": "Шаг тени"
+        },
+        {
+          "time": 565.96,
+          "level": 25,
+          "offered": [
+            "Чёрные вороны",
+            "Магнит",
+            "Рунные мины"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 598.2,
+          "level": 26,
+          "offered": [
+            "Убийца великанов",
+            "Метательное копьё",
+            "Чёрные вороны"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 623.04,
+          "level": 27,
+          "offered": [
+            "Регенерация",
+            "Порыв воздуха",
+            "Чёрные вороны"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 669.92,
+          "level": 28,
+          "offered": [
+            "Зоркий ворон",
+            "Зеркальный лук",
+            "Чёрные вороны"
+          ],
+          "chosen": "Зоркий ворон"
+        },
+        {
+          "time": 710.36,
+          "level": 29,
+          "offered": [
+            "Чёрные вороны",
+            "Зоркий ворон",
+            "Лунный чакрам"
+          ],
+          "chosen": "Зоркий ворон"
+        },
+        {
+          "time": 756.92,
+          "level": 30,
+          "offered": [
+            "Костяной заслон",
+            "Регенерация",
+            "Чёрные вороны"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 810.56,
+          "level": 31,
+          "offered": [
+            "Зоркий ворон",
+            "Чёрные вороны",
+            "Компас изгнанника"
+          ],
+          "chosen": "Зоркий ворон"
+        },
+        {
+          "time": 868.8,
+          "level": 32,
+          "offered": [
+            "Чёрные вороны",
+            "Могильная цепь",
+            "Живучесть"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 941.44,
+          "level": 33,
+          "offered": [
+            "Могильная цепь",
+            "Лёгкая поступь",
+            "Чёрные вороны"
+          ],
+          "chosen": "Чёрные вороны"
+        },
+        {
+          "time": 1003.92,
+          "level": 34,
+          "offered": [
+            "Эволюция: Погребальная стая",
+            "Регенерация",
+            "Выплеск яда"
+          ],
+          "chosen": "Регенерация"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 82,
+          "level": 7,
+          "enemies": 9,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.7500000000000001
+        },
+        {
+          "time": 120,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 184,
+          "level": 10,
+          "enemies": 8,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.7500000000000001
+        },
+        {
+          "time": 180,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 297,
+          "level": 12,
+          "enemies": 9,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.7500000000000001
+        },
+        {
+          "time": 240,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 427,
+          "level": 14,
+          "enemies": 10,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.7500000000000001
+        },
+        {
+          "time": 300,
+          "hp": 216.4,
+          "maxHp": 217.8125,
+          "kills": 580,
+          "level": 16,
+          "enemies": 12,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.7500000000000001
+        },
+        {
+          "time": 360,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 761,
+          "level": 18,
+          "enemies": 21,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.9100000000000001
+        },
+        {
+          "time": 420,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 998,
+          "level": 20,
+          "enemies": 22,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.9100000000000001
+        },
+        {
+          "time": 480,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 1317,
+          "level": 22,
+          "enemies": 38,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.9100000000000001
+        },
+        {
+          "time": 540,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 1758,
+          "level": 24,
+          "enemies": 84,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.9100000000000001
+        },
+        {
+          "time": 600,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 2287,
+          "level": 26,
+          "enemies": 50,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 0.9100000000000001
+        },
+        {
+          "time": 660,
+          "hp": 215.9,
+          "maxHp": 217.8125,
+          "kills": 2746,
+          "level": 27,
+          "enemies": 77,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.07
+        },
+        {
+          "time": 720,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 3272,
+          "level": 29,
+          "enemies": 52,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.07
+        },
+        {
+          "time": 780,
+          "hp": 217.8,
+          "maxHp": 217.8125,
+          "kills": 3754,
+          "level": 30,
+          "enemies": 70,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.23
+        },
+        {
+          "time": 840,
+          "hp": 213.9,
+          "maxHp": 217.8125,
+          "kills": 4208,
+          "level": 31,
+          "enemies": 100,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.23
+        },
+        {
+          "time": 900,
+          "hp": 208.1,
+          "maxHp": 217.8125,
+          "kills": 4696,
+          "level": 32,
+          "enemies": 82,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.23
+        },
+        {
+          "time": 960,
+          "hp": 149.4,
+          "maxHp": 217.8125,
+          "kills": 5215,
+          "level": 33,
+          "enemies": 63,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.23
+        },
+        {
+          "time": 1020,
+          "hp": 97.3,
+          "maxHp": 217.8125,
+          "kills": 5729,
+          "level": 34,
+          "enemies": 49,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.39
+        },
+        {
+          "time": 1080,
+          "hp": 9.1,
+          "maxHp": 185.140625,
+          "kills": 6185,
+          "level": 34,
+          "enemies": 94,
+          "damage": 35.03683000000001,
+          "speed": 72,
+          "regen": 1.39
+        }
+      ],
+      "dashes": 51,
+      "commands": 3571,
+      "frames": 27288,
+      "finalStats": {
+        "damage": 35.03683000000001,
+        "speed": 72,
+        "regen": 1.39,
+        "armor": 0.215,
+        "rate": 0.6,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 7,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0.02
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 0,
+      "name": "Варвар",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 1091.52,
+      "maxTime": 1091.52,
+      "avgTime": 1091.52,
+      "avgKills": 6268,
+      "avgLevel": 34,
+      "avgMinAliveHpRatio": 0.02,
+      "avgLowHpSeconds": 63.6
+    }
+  ]
+}

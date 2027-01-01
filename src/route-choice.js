@@ -266,10 +266,10 @@ const RouteChoices=(()=>{
  ].map(d=>Object.freeze({name:d[0],risk:d[1],safe:d[2],color:d[3],types:Object.freeze(d[4])})));
  let route=null;
  const radius=18, dist2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
- function layout(mapId){
+ function layout(mapId,cathedralAlternate=false){
   if(mapId===2&&!window.CampaignCoop?.active&&typeof VillageWitnesses!=="undefined"){const authored=VillageWitnesses.layout();if(authored)return authored;}
   if(mapId===3&&!window.CampaignCoop?.active&&typeof SwampCrossing!=="undefined"){const authored=SwampCrossing.layout();if(authored)return authored;}
-  if(mapId===5&&!window.CampaignCoop?.active&&typeof CathedralChimes!=="undefined"){const authored=CathedralChimes.layout();if(authored)return authored;}
+  if(mapId===5&&!window.CampaignCoop?.active&&typeof CathedralChimes!=="undefined"){const authored=CathedralChimes.layout(cathedralAlternate);if(authored)return authored;if(cathedralAlternate)return CathedralChimes.layout();}
   if(mapId===6&&!window.CampaignCoop?.active){const authored=NecropolisPassage.layout();if(authored)return authored;}
   if(mapId===7&&!window.CampaignCoop?.active&&typeof AbyssSeal!=="undefined"){const authored=AbyssSeal.layout();if(authored)return authored;}
   // Deterministically search a genuinely clear fork, both branches and landing.
@@ -286,7 +286,7 @@ const RouteChoices=(()=>{
   return null;
  }
  function reset(){
-  const def=defs[map],original=def&&layout(map),paths=map===0&&original&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active?ForestWatch.layout(original.fork)||original:original;
+  const cathedralAlternate=CathedralReplayRoad.consume(),def=defs[map],original=def&&layout(map,cathedralAlternate),paths=map===0&&original&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active?ForestWatch.layout(original.fork)||original:original;
   route=paths&&!chosenChallenge&&!Expedition.active()?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
   if(route?.homes)VillageWitnesses.prepare(route);
  }
