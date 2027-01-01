@@ -5,7 +5,11 @@ function drawSideQuestSites(){
   if(!q||!["waiting","offer","active"].includes(q.phase))return;
   const x=X(q.x),y=Y(q.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
   const col=q.def.color,pulse=.65+.22*Math.sin(anim*4),r=(x,y,w,h,c)=>rect(x,y,w,h,c);
-  c.save();c.translate(x,y);if(!secret){c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();}
+  c.save();c.translate(x,y);
+  // The Forest sign has no semantically matching authored native asset;
+  // keep it until one exists. Other regions use their existing real props.
+  const oldSite=!secret&&(map===0||map===2&&!q.cart||map===6&&!q.necropolis);
+  if(oldSite){c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();}
   if(secret){
    // Existing authored hiding landmarks, selected from native regional
    // art to match the secret's text. Keep the original small footprint,
@@ -26,19 +30,37 @@ function drawSideQuestSites(){
    else if(map===5){shadow(20);EncounterPropArt.draw("altar",0,1,36,19);}
    else if(map===6){shadow(30);EncounterPropArt.draw("chest",0,1,34,22);}
    else if(map===7){shadow(13);EncounterPropArt.draw("relic",0,1,26,19);}
-  }else if(q.fortress){
-   r(-3,-27,6,27,"#574437");r(-12,-27,24,5,"#9f825b");r(-9,-22,18,8,"#7d493d");r(-6,-19,12,2,col);
-  }else if(map===0||map===4){
-   r(-3,-43,6,43,"#574437");r(-17,-44,34,4,"#9f825b");r(-14,-40,28,23,map===0?"#3a5544":"#783d3f");r(-12,-38,24,2,col);r(-2,-36,4,16,col);r(-7,-31,14,3,col);
-  }else if(map===1||map===3){
-   r(-10,-19,20,20,"#3d3a33");r(-8,-16,16,12,"#5d6554");r(-6,-14,12,8,col);r(-3,-17,6,13,"#37352f");r(-11,-22,22,4,"#7f785f");r(-4,-27,8,7,"#625d51");
-  }else if(q.cart){
-   r(-9,-25,18,22,"#57493b");r(-10,-25,20,3,"#a68a62");r(-6,-18,12,8,col);
+  }else if(map===0){
+   r(-3,-43,6,43,"#574437");r(-17,-44,34,4,"#9f825b");r(-14,-40,28,23,"#3a5544");r(-12,-38,24,2,col);r(-2,-36,4,16,col);r(-7,-31,14,3,col);
+  }else if(map===1){
+   // The actual regional miners' lantern -- no lit dynamic overlay, as
+   // this quest's lamp is extinguished. Use its original static painter.
+   c.save();c.translate(-x,-y);LocationVisuals.drawStatic({kind:"minersLantern",x:q.x-10,y:q.y-18,w:20,h:18,map:1,variant:0});c.restore();
+  }else if(q.cart||q.necropolis){
+   // The real wagon or grave seal is already part of the authored world
+   // at this site. Don't obscure it with a second unrelated block model.
+   // The offer/active marker below still anchors to the true interaction.
   }else if(map===2){
+   // Unchanged legacy fallback outside the authored solo cart layout.
    r(-18,-23,36,21,"#543e36");r(-16,-24,32,4,"#896952");for(let j=0;j<4;j++)r(-15,-20+j*4,30,1,"#34262d");for(const a of [-13,13]){r(a-6,-12,12,12,"#29262c");r(a-3,-9,6,6,col);}
+  }else if(map===3){
+   SwampBeaconArt.draw(c,"unlit",0,0,29);
+  }else if(map===4){
+   // Keep the small entry marker distinct from the actual full-size
+   // capture standard beyond the gate. Same existing regional prop.
+   const scale=q.fortress ? .46 : .70;
+   c.save();c.scale(scale,scale);c.translate(-x,-y);LocationVisuals.drawStatic({kind:"fortBanner",x:q.x-14,y:q.y-9,w:28,h:9,map:4,variant:0});c.restore();
   }else if(map===5){
-   r(-17,-39,34,4,"#675d6f");r(-18,-38,4,38,"#453c4f");r(14,-38,4,38,"#453c4f");r(-10,-34,20,6,"#92785d");r(-13,-27,26,13,"#645944");r(-15,-15,30,5,col);r(-2,-12,4,6,"#b29b6e");
+   c.save();c.scale(.60,.60);CathedralChimeArt.draw(c,"bell",0,0);c.restore();
+  }else if(map===7){
+   // Existing native regional stone landmarks, not a generic drawn box.
+   const src=InteriorWorldPropsArt.sprite("voidObelisk");
+   if(src){const scale=Math.min(36/src.width,32/src.height),dw=src.width*scale,dh=src.height*scale;
+    c.fillStyle="#15151b77";c.beginPath();c.ellipse(0,0,dw*.40,Math.min(5,dw*.12),0,0,Math.PI*2);c.fill();
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(src,-dw/2,1-dh,dw,dh);}
+    else{c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();r(-18,-5,36,5,"#463e50");r(-12,-32,24,27,"#4f4850");r(-9,-32,18,3,col);r(-7,-26,14,17,"#282635");for(let j=0;j<3;j++)r(-5,-24+j*5,10,2,col);}
   }else{
+   // Unchanged legacy fallback without the authored Necropolis route.
    r(-18,-5,36,5,"#463e50");r(-12,-32,24,27,"#4f4850");r(-9,-32,18,3,col);r(-7,-26,14,17,"#282635");for(let j=0;j<3;j++)r(-5,-24+j*5,10,2,col);
   }
   c.restore();
