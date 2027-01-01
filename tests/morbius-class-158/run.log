@@ -1,0 +1,16 @@
+Морбиус | QA unlock | 1 | 13183510 | 682.52 | 1446 | 19 | DEATH | HP -12.97/162 | bosses 2/3 | dash 117
+[
+  {
+    "hero": 3,
+    "name": "Морбиус",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 682.52,
+    "maxTime": 682.52,
+    "avgTime": 682.52,
+    "avgKills": 1446,
+    "avgLevel": 19,
+    "avgMinAliveHpRatio": 0.03,
+    "avgLowHpSeconds": 3.32
+  }
+]

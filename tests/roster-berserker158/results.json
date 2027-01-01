@@ -1,0 +1,125 @@
+{
+  "sourceTrialSHA": "20abf88d4c360e27f26b839bc1b4d7bee8dce128eb9e3ba7e7c4d24fa95445ac",
+  "profile": {
+    "4": true,
+    "5": false,
+    "6": false
+  },
+  "trialReward": "Берсерк",
+  "dashes": 100,
+  "actualTrialWin": true,
+  "results": [
+    {
+      "dims": [
+        390,
+        844,
+        3
+      ],
+      "initial": {
+        "baselineCards": 18,
+        "candidateCards": 10,
+        "unlocked": [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9
+        ],
+        "locked": [
+          3,
+          5,
+          6
+        ],
+        "selected": 0,
+        "allTenCardsExact": true,
+        "fullMarkupExactExceptEightRemoved": true
+      },
+      "selected": {
+        "baselineCards": 18,
+        "candidateCards": 10,
+        "unlocked": [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9
+        ],
+        "locked": [
+          3,
+          5,
+          6
+        ],
+        "selected": 4,
+        "allTenCardsExact": true,
+        "fullMarkupExactExceptEightRemoved": true
+      },
+      "profilePageExact": true,
+      "entryHero": 4,
+      "entryState": "play",
+      "nativePixelsExact": true,
+      "gameSnapshotExact": true,
+      "persistedStorageExact": true,
+      "frameSHA": "9b56904a6a9f6c7b287adf282d7ae3761c1ebaeeb1b4569f6de3f6993f8906a1"
+    },
+    {
+      "dims": [
+        844,
+        390,
+        3
+      ],
+      "initial": {
+        "baselineCards": 18,
+        "candidateCards": 10,
+        "unlocked": [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9
+        ],
+        "locked": [
+          3,
+          5,
+          6
+        ],
+        "selected": 0,
+        "allTenCardsExact": true,
+        "fullMarkupExactExceptEightRemoved": true
+      },
+      "selected": {
+        "baselineCards": 18,
+        "candidateCards": 10,
+        "unlocked": [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9
+        ],
+        "locked": [
+          3,
+          5,
+          6
+        ],
+        "selected": 4,
+        "allTenCardsExact": true,
+        "fullMarkupExactExceptEightRemoved": true
+      },
+      "profilePageExact": true,
+      "entryHero": 4,
+      "entryState": "play",
+      "nativePixelsExact": true,
+      "gameSnapshotExact": true,
+      "persistedStorageExact": true,
+      "frameSHA": "3a8d2fe8c5d51b5becb757e2fc5e5dc022330754e9576ee57b1ce999771f4248"
+    }
+  ]
+}

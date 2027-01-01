@@ -1,0 +1,26 @@
+--- a/tests/exact-hero-icons.cjs
++++ b/tests/exact-hero-icons.cjs
+@@ -26,7 +26,9 @@
+  images.push(actual);
+ }
+ assert.equal(new Set(images).size,heroCount);
+-assert.match(html,/data-icon="locked"/);
++assert.doesNotMatch(html,/data-icon="locked"/);
++assert.equal((html.match(/class="hero-card locked"/g)||[]).length,4);
++assert.equal((html.match(/class="hero-card /g)||[]).length,10);
+ assert.doesNotMatch(r("MenuIcons.hero(heroes.length)"),/<img/);
+ r("main();hero=2;start();");
+ const before=r("JSON.stringify({p,hero,save,time,anim})");
+--- a/tests/hero-portfolios.cjs
++++ b/tests/hero-portfolios.cjs
+@@ -9,7 +9,9 @@
+  assert.equal(r("HeroProfiles.defs.length"),10);
+  for(let i=0;i<10;i++)assert.equal((grid.match(new RegExp('data-icon="hero-'+i+'"','g'))||[]).length,1);
+  assert.equal((grid.match(/ИСТОРИЯ И АРТ/g)||[]).length,1);
+- assert.match(grid,/data-icon="locked"/);
++ assert.doesNotMatch(grid,/data-icon="locked"/);
++ assert.equal((grid.match(/class="hero-card locked"/g)||[]).length,4);
++ assert.equal((grid.match(/class="hero-card /g)||[]).length,10);
+  const unlock=r("JSON.stringify(heroes.map((_,i)=>heroUnlocked(i)))"),oldSave=r("JSON.stringify(save)"),selected=r("hero");
+  for(let i=0;i<10;i++){
+   assert(r(`HeroProfiles.open(${i},0)`));let html=a.get("panel").innerHTML;

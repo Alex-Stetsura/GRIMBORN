@@ -1,0 +1,1522 @@
+[
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "fresh",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "fresh",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "earned-morbius",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "earned-morbius",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "earned-judge-key",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "earned-judge-key",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "legacy-invalid-negative",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      390,
+      844,
+      3
+    ],
+    "profile": "legacy-invalid-negative",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "fresh",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "fresh",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "earned-morbius",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "earned-morbius",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "earned-judge-key",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "earned-judge-key",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "legacy-invalid-negative",
+    "label": "initial",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  },
+  {
+    "dims": [
+      844,
+      390,
+      3
+    ],
+    "profile": "legacy-invalid-negative",
+    "label": "after selections",
+    "data": [
+      {
+        "name": "Варвар",
+        "id": 0,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Некромант",
+        "id": 1,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Охотница",
+        "id": 2,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Морбиус",
+        "id": 3,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Берсерк",
+        "id": 4,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Проклятый рыцарь",
+        "id": 5,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Ведьма",
+        "id": 6,
+        "locked": true,
+        "disabled": true,
+        "selected": false,
+        "status": "ЗАБЛОКИРОВАН"
+      },
+      {
+        "name": "Малькар",
+        "id": 7,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Арахнид",
+        "id": 8,
+        "locked": false,
+        "disabled": false,
+        "selected": false,
+        "status": "ДОСТУПЕН"
+      },
+      {
+        "name": "Глашатай",
+        "id": 9,
+        "locked": false,
+        "disabled": false,
+        "selected": true,
+        "status": "ВЫБРАН"
+      }
+    ],
+    "oldCards": 18,
+    "newCards": 10,
+    "markupExactExceptRemoved8": true,
+    "stateExact": true
+  }
+]
