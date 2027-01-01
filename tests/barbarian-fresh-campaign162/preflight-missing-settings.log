@@ -1,0 +1,22 @@
+node:fs:487
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/gb-barbarian-campaign162/base/settings.js'
+    at Object.readFileSync (node:fs:487:20)
+    at load (/tmp/gb-barbarian-campaign162/base/tests/balance-sim.cjs:66:26)
+    at Object.<anonymous> (/tmp/gb-barbarian-campaign162/base/tests/balance-sim.cjs:408:13)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object.<anonymous> (/tmp/gb-barbarian-campaign162/base/tests/legal-campaign-audit.cjs:148:72)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object.<anonymous> (/tmp/gb-barbarian-campaign162/run.cjs:26:172)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/gb-barbarian-campaign162/base/settings.js'
+}
+
+Node.js v24.24.0

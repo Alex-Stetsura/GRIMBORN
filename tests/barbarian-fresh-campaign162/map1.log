@@ -1,0 +1,16 @@
+Варвар | starter | 1 | 12869323 | 1330.36 | 6147 | 36 | DEATH | HP -0.32/165.75 | bosses 7/7 | dash 43
+[
+  {
+    "hero": 0,
+    "name": "Варвар",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1330.36,
+    "maxTime": 1330.36,
+    "avgTime": 1330.36,
+    "avgKills": 6147,
+    "avgLevel": 36,
+    "avgMinAliveHpRatio": 0,
+    "avgLowHpSeconds": 83.08
+  }
+]
