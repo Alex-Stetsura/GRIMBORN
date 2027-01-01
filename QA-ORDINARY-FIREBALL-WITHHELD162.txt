@@ -1,0 +1,22 @@
+GRIMBORN / Ordinary fireball — STRICT FULL-FRAME QA (WITHHELD)
+Exact .161 8ec0a091d9235864e3b27aa5a2f9913a5efe176f base; candidate weapon-art-v2.js SHA256 406804191c0f0edded7955fb6682a14abf1c092f6f7be429ac244ad6266ddeec. No source changes during measurements/no deployment, no retries. Book changes NOT included.
+Approved 88px orange fireball card rotated -135 degrees (tail points backward), .96 source scale into one transparent 112px cached derivative, sphere origin preserved. Alpha x3..89/y23..90, no clipping. Exact native 26x26 draw rect/rotation/trail retained; no extra per-frame draws/particles, evolved mask never used as projectile.
+Visual scope: 96 actual casts/accepted hits (4 directions x 22/60Hz x ordinary/evolved/arrow x 4 quality/viewport configurations), 1824 exact gameplay+light snapshots, 416 changed frames confined to exact ordinary projectile rectangles, 1408 pixel-exact normal unrelated/evolved/after-hit frames; 43 unrelated projectile assets per config. Actual approved card and independent rotated derivative hashes verified, source alignment/alpha and visual before-after boards supplied.
+Preregistered strict median ratio <=1.05, p95 <=1.10 individually in each block. All 12 independent blocks completed once; 528 exact paired authoritative state/lights snapshots; all actual 12 casts accepted 20 damage events and 36 enemies visible, game remained play. Native update + full render + full backing readback flush, not Safari/phone or DOM compositor.
+Withhold because 3 of 12 blocks FAIL; 9 pass.
+
+block | viewport | quality | median before→after ms | ratio | p95 before→after ms | ratio | cold first before→after ms | active fire frames | result
+1 | 390x844 | high | 21.566→22.054 | 1.0226 | 42.563→40.559 | 0.9529 | 28.772→39.334 | 15 | PASS
+1 | 390x844 | low | 10.729→10.679 | 0.9954 | 23.188→21.581 | 0.9307 | 12.727→28.760 | 15 | PASS
+1 | 844x390 | high | 36.535→34.565 | 0.9461 | 53.246→48.923 | 0.9188 | 31.670→51.795 | 15 | PASS
+1 | 844x390 | low | 11.564→10.882 | 0.9411 | 23.220→21.854 | 0.9412 | 14.876→31.475 | 15 | PASS
+2 | 390x844 | high | 25.914→26.948 | 1.0399 | 41.681→42.864 | 1.0284 | 46.220→30.168 | 15 | PASS
+2 | 390x844 | low | 9.184→9.284 | 1.0110 | 22.820→24.547 | 1.0757 | 42.956→19.729 | 15 | PASS
+2 | 844x390 | high | 39.519→38.935 | 0.9852 | 60.645→86.806 | 1.4314 | 50.214→31.132 | 15 | FAIL
+2 | 844x390 | low | 9.134→8.761 | 0.9592 | 25.265→24.579 | 0.9729 | 25.316→13.227 | 15 | PASS
+3 | 390x844 | high | 33.760→32.438 | 0.9609 | 50.077→42.609 | 0.8509 | 21.385→33.976 | 15 | PASS
+3 | 390x844 | low | 8.672→8.789 | 1.0134 | 24.185→26.736 | 1.1055 | 14.396→30.685 | 15 | FAIL
+3 | 844x390 | high | 30.555→29.792 | 0.9750 | 41.556→43.545 | 1.0479 | 20.237→39.779 | 15 | PASS
+3 | 844x390 | low | 8.067→8.887 | 1.1017 | 36.731→31.416 | 0.8553 | 12.143→24.776 | 15 | FAIL
+
+Cold first actual cast draw timed separately after terrain/actors prewarm and before one warm-up cast. Single sample per block descriptive only (variable). No optimization or FPS claim. Scope honors existing .161 published game; source candidate not deployed. No further tweaks proposed.

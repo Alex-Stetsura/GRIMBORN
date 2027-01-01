@@ -1,0 +1,244 @@
+--- a/src/swamp-crossing.js
++++ b/src/swamp-crossing.js
+@@ -112,3 +112,35 @@
+  }
+  return Object.freeze({layout,canRecover,recover,cancel,prompt,interact,status,markers,draw,alternate});
+ })();
++
++
++// The post-clear alternative Swamp commission uses another native boardwalk,
++// not the chain fork or either expedition. Existing side quest still owns
++// its 75s timer, three independent 1.2s holds, enemy stats and sole reward.
++const SwampLampQuest=(()=>{
++ const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
++ function layout(){
++  const cell=LocationGeometry.cell(3,-2,2),cross=cell.objects.find(o=>o.kind==="bogCrossing");
++  const pool=cell.blocks.find(o=>o.kind==="bogPool"&&o.x+o.w===cross?.x&&o.y===cross?.y);
++  if(!cross||!pool||cross.w!==152||cross.h!==70)return null;
++  const x=cross.x+cross.w/2,y=cross.y+cross.h/2,west=pool.x-20;
++  const a={x,y:y+94,label:"Южный светильник"},b={x,y:y-94,label:"Светильник у настила"},v={x:x-130,y:y-94,label:"Северный светильник"};
++  const short=[a,b,v],long=[a,{x:west,y:a.y},{x:west,y:b.y},v,b];
++  const defenders=[{x:x+2,y:y-28,type:21},{x:x-34,y:y+15,type:21},{x:x+34,y:y+15,type:21}];
++  const clear=path=>path.every((pt,i)=>d(pt,a)<330&&!LocationGeometry.blocked(3,pt.x,pt.y,15)&&(!i||!LocationGeometry.firstBlock(3,path[i-1].x,path[i-1].y,pt.x-path[i-1].x,pt.y-path[i-1].y,15)));
++  const block=LocationGeometry.firstBlock(3,a.x,a.y,v.x-a.x,v.y-a.y,12);
++  if(!clear(short)||!clear(long)||block?.o?.id!==pool.id||defenders.some((g,i)=>LocationGeometry.blocked(3,g.x,g.y,i===0?24:11)))return null;
++  return {x:a.x,y:a.y,points:[a,b,v],defenders};
++ }
++ function prepare(q){
++  if(map!==3||!ChapterReplayChoice.activeFor(3)||q?.def.id!=="marshLights"||q.phase!=="waiting")return false;
++  const a=layout();if(!a)return false;q.x=a.x;q.y=a.y;q.swampLamps=a;return true;
++ }
++ function draw(q){
++  if(!q?.swampLamps||q.phase!=="active")return;
++  for(const a of q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;SwampBeaconArt.draw(c,a.done?"lit":"unlit",x,y,29);}
++ }
++ function markers(q){return q?.phase==="active"?q.points.filter(a=>!a.done).map(a=>({...a,color:"#aace81",symbol:"◇",name:a.label,track:true})):[];}
++ function status(q){const a=q.points.find(a=>!a.done&&a.hold>0);return " · СВЕТИЛЬНИКИ "+q.points.filter(v=>v.done).length+"/3"+(a?" · ЗАЖИГАЕШЬ "+Math.min(100,Math.floor(a.hold/1.2*100))+"%":"");}
++ return Object.freeze({layout,prepare,draw,markers,status});
++})();
+--- a/src/cathedral-chimes.js
++++ b/src/cathedral-chimes.js
+@@ -216,7 +216,7 @@
+ // run; only a land with its actual Guardian clear may offer an alternative.
+ const ChapterReplayChoice=(()=>{
+  let next=null,active=null;
+- const available=(id=5)=>[0,1,2,4,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true));
++ const available=(id=5)=>[0,1,2,3,4,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===3&&!!SwampLampQuest.layout()||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true));
+  const selected=id=>next===id;
+  function select(alternate){
+   if(state!=="menu"||typeof alternate!=="boolean"||!available(map)||CampaignMapLoad.active())return false;
+@@ -232,11 +232,11 @@
+  function clear(){next=null;}
+  function controls(id){
+   if(map!==id||!available(id))return "";
+-  const cathedral=id===5,forest=id===0,village=id===2,fortress=id===4,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":fortress?"ЗНАМЯ ЛЕГИОНА":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":fortress?"ОСАДНЫЙ ТАЙНИК":"ЭХО ПОД КАМНЕМ";
++  const cathedral=id===5,forest=id===0,village=id===2,swamp=id===3,fortress=id===4,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":swamp?"Цепь — прежнее поручение. Огни — зажги три светильника у переправы и упокой стражей. Запись после победы Хранителя, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":swamp?"ЦЕПЬ БОЛОТНИКА":fortress?"ЗНАМЯ ЛЕГИОНА":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":swamp?"ОГНИ НА ТРЯСИНЕ":fortress?"ОСАДНЫЙ ТАЙНИК":"ЭХО ПОД КАМНЕМ";
+   const chosen=selected(id),progress=ChapterJourney.replayProgress(id);
+   return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ${head}</b><small>${note}</small>${progress?`<small style="display:block;margin-top:5px">Записи повторных поручений: ${progress.done}/${progress.total}</small>`:""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!chosen?"start":""}" onclick="ChapterReplayChoice.select(false)">${!chosen?"✓ ":""}${first}</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${chosen?"start":""}" onclick="ChapterReplayChoice.select(true)">${chosen?"✓ ":""}${second}</button></div></div>`;
+  }
+- const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===4?" · осадный тайник":" · Эхо под камнем":"";
++ const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===3?" · Огни на трясине":map===4?" · осадный тайник":" · Эхо под камнем":"";
+  GameEvents.on("run:beforeStart",()=>{active=null;});
+  return Object.freeze({available,select,consume,caveActive,activeFor,clear,controls,summary});
+ })();
+--- a/src/route-choice.js
++++ b/src/route-choice.js
+@@ -289,6 +289,7 @@
+  }
+  function reset(){
+   const cathedralAlternate=ChapterReplayChoice.consume(),def=defs[map],original=def&&layout(map,cathedralAlternate),paths=map===0&&original&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active?ForestWatch.layout(original.fork)||original:original;
++  if(map===3&&ChapterReplayChoice.activeFor(3))SwampLampQuest.prepare(sideQuest);
+   route=paths&&!chosenChallenge&&!Expedition.active()?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
+   if(route?.homes)VillageWitnesses.prepare(route);
+  }
+--- a/src/side-quests.js
++++ b/src/side-quests.js
+@@ -114,7 +114,7 @@
+  if(!q)return false;
+  q.discovered=true;q.phase="offer";state="sideQuest";release();soundtrack.pause();btn.classList.add("hidden");
+  const secret=q===sideSecret,d=q.def;
+- panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:q.cart?"Набери воду в деревенском колодце (E), принеси её к повозке и обмой (E). Переулок короче, обход вокруг дома безопаснее. Два полученных удара прольют воду; можно наполнить ведро снова. Одолей могильщика и двух заражённых. Очищение и победа нужны для прежней награды.":q.necropolis?"Пройди в царский склеп. Прочитай три надписи у саркофагов и обелиска (E), одолей хранителя, колесницу и жреца. Можно сражаться до чтения или читать во время боя. Если встретишь Царя, вспомненное имя позволит запечатать один саркофаг его Свиты.":(q.procession?CathedralRouteJourney.offerText(q):q.voidFold?AbyssQuestFold.offerText(q):null)||d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
++ panel('<div class="curse-card" style="--soul-color:'+d.color+'"><div class="curse-sigil">'+(secret?"◇":"⚑")+'</div><div class="eyebrow">'+(secret?"ТАЙНИК":"ПОБОЧНОЕ ЗАДАНИЕ")+'</div><h2>'+(secret?d.secret:d.name)+'</h2><p>'+(secret?d.secretHint:q.cart?"Набери воду в деревенском колодце (E), принеси её к повозке и обмой (E). Переулок короче, обход вокруг дома безопаснее. Два полученных удара прольют воду; можно наполнить ведро снова. Одолей могильщика и двух заражённых. Очищение и победа нужны для прежней награды.":q.swampLamps?"Зажги три утонувших светильника на обоих берегах. По настилу быстрее, но там стражи; вдоль западной насыпи дольше. Оставайся рядом с каждым огнём, пока он не разгорится. Прогони Топяного удава и двух утопленников.":q.necropolis?"Пройди в царский склеп. Прочитай три надписи у саркофагов и обелиска (E), одолей хранителя, колесницу и жреца. Можно сражаться до чтения или читать во время боя. Если встретишь Царя, вспомненное имя позволит запечатать один саркофаг его Свиты.":(q.procession?CathedralRouteJourney.offerText(q):q.voidFold?AbyssQuestFold.offerText(q):null)||d.desc)+'</p><div class="curse-good"><b>НАГРАДА</b><span>'+(Economy.format(Economy.amount(secret?SIDE_QUEST_REWARD.secretGold:SIDE_QUEST_REWARD.gold))+" золота · "+(secret?8:16)+" XP")+'</span></div><button class="full start" onclick="resolveSideQuest('+q.id+',true)">'+(secret?"ОТКРЫТЬ":"ПРИНЯТЬ")+'</button><button class="full" onclick="resolveSideQuest('+q.id+',false)">ПРОЙТИ МИМО</button></div>');
+  return true;
+ }
+ function sideQuestGrant(q){
+@@ -128,13 +128,13 @@
+  if(!accept){q.phase="declined";resume();return true;}
+  if(q===sideSecret){q.phase="done";sideQuestGrant(q);resume();return true;}
+  q.phase="active";q.start=time;q.deadline=time+75;q.hold=0;q.spawned=false;q.targets=[];
+- if(q.necropolis)NecropolisEpitaphs.prepare(q);else if(q.def.mode==="collect")for(let j=0;j<3;j++){const a=j*Math.PI*2/3-.5;q.points.push({...LocationGeometry.free(map,q.x+Math.cos(a)*67,q.y+Math.sin(a)*67,15),done:false,hold:0});}
++ if(q.necropolis)NecropolisEpitaphs.prepare(q);else if(q.swampLamps)q.points=q.swampLamps.points.map(a=>({...a,done:false,hold:0}));else if(q.def.mode==="collect")for(let j=0;j<3;j++){const a=j*Math.PI*2/3-.5;q.points.push({...LocationGeometry.free(map,q.x+Math.cos(a)*67,q.y+Math.sin(a)*67,15),done:false,hold:0});}
+  resume();return true;
+ }
+ function sideQuestSpawn(q){
+  if(q.spawned||enemies.length>145)return false;
+  const def=EnemyTypes.get(q.def.type);if(!def)return false;
+- const stats=def.stats(time),scale=mapThreat(),bossPos=q.fortress?{x:q.fortress.defenders[0].x,y:q.fortress.defenders[0].y}:q.necropolis?{x:q.necropolis.defenders[0].x,y:q.necropolis.defenders[0].y}:LocationGeometry.free(map,q.x+74,q.y-15,24);
++ const stats=def.stats(time),scale=mapThreat(),bossPos=q.fortress?{x:q.fortress.defenders[0].x,y:q.fortress.defenders[0].y}:q.necropolis?{x:q.necropolis.defenders[0].x,y:q.necropolis.defenders[0].y}:q.swampLamps?{x:q.swampLamps.defenders[0].x,y:q.swampLamps.defenders[0].y}:LocationGeometry.free(map,q.x+74,q.y-15,24);
+  const hp=(510+time*.48)*diff[level][1]*scale,damage=Math.min(32,stats[2]*1.18*diff[level][2]*balanceProfile().damageStart);
+  const m={...bossPos,questId:q.id,questBoss:true,miniBoss:true,big:true,type:q.def.type,bossTitle:q.def.boss,bossKind:"sideQuest",wave:0,phase:1,hp,max:hp,speed:Math.min(58,enemyMovementSpeed(q.def.type,true,stats)),damage,hit:0,bladeCD:0,dead:false,attack:1.75,warn:0,attackAnim:0,specialActive:0,specialZones:[],specialColor:q.def.color,serial:0};
+  // Existing types supply genuine movement and model; custom attacks below.
+@@ -143,7 +143,7 @@
+  // Two ordinary attendants with the same map's native enemy type.
+  const defaultMinion=map===0?0:map===1?8:map===2?10:21+(map-3)*4;
+  for(let j=0;j<2;j++){
+-  const stationed=(q.fortress||q.necropolis)?.defenders[j+1],minionType=stationed?stationed.type:defaultMinion,md=EnemyTypes.get(minionType),values=md.stats(time);
++  const stationed=(q.fortress||q.necropolis||q.swampLamps)?.defenders[j+1],minionType=stationed?stationed.type:defaultMinion,md=EnemyTypes.get(minionType),values=md.stats(time);
+   const a=j*Math.PI+1.55,pos=stationed?{x:stationed.x,y:stationed.y}:LocationGeometry.free(map,q.x+Math.cos(a)*100,q.y+Math.sin(a)*100,11),life=values[0]*diff[level][1]*scale*(1+time/balanceProfile().hpClock);
+   const e={...pos,questId:q.id,big:false,type:minionType,hp:life,max:life,speed:enemyMovementSpeed(minionType,false,values),damage:values[2]*diff[level][2]*balanceProfile().damageStart,hit:0,bladeCD:0,dead:false,warn:0,attack:0,attackAnim:0,shootCD:2,shootWarn:0,immortalBy:null,shieldFlash:0,flankLane:j};
+   if(q.fortress&&stationed)e.fortSiegeRole=stationed.role;md.init?.(e,{big:false,time,level,map});enemies.push(e);q.targets.push(e);GameEvents.emit("enemy:spawn",e);
+@@ -174,9 +174,9 @@
+ }
+ function sideQuestCancel(){if(sideQuestActive())sideQuestFinish(false);$("sideQuestInteract").classList.add("hidden");}
+ function sideQuestMarkers(){
+- const points=[];if(sideQuest?.voidFold)points.push(...AbyssQuestFold.markers(sideQuest));if(sideQuest?.procession&&sideQuest.phase==="active")points.push(...CathedralRouteJourney.questMarkers(sideQuest));if(sideQuest?.cart&&sideQuest.phase==="active")points.push(...VillageCart.markers(sideQuest));if(sideQuest?.necropolis&&sideQuest.phase==="active")points.push(...NecropolisEpitaphs.markers(sideQuest));if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!((q?.fortress||q?.necropolis||q?.cart||q?.procession)&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
++ const points=[];if(sideQuest?.swampLamps&&sideQuest.phase==="active")points.push(...SwampLampQuest.markers(sideQuest));if(sideQuest?.voidFold)points.push(...AbyssQuestFold.markers(sideQuest));if(sideQuest?.procession&&sideQuest.phase==="active")points.push(...CathedralRouteJourney.questMarkers(sideQuest));if(sideQuest?.cart&&sideQuest.phase==="active")points.push(...VillageCart.markers(sideQuest));if(sideQuest?.necropolis&&sideQuest.phase==="active")points.push(...NecropolisEpitaphs.markers(sideQuest));if(sideQuest?.fortress&&sideQuest.phase==="active")points.push(...FortressSiege.markers(sideQuest));for(const q of [sideQuest,sideSecret])if(!((q?.fortress||q?.necropolis||q?.cart||q?.procession||q?.swampLamps)&&q.phase==="active")&&q?.discovered&&["waiting","active","offer"].includes(q.phase))points.push({x:q.x,y:q.y,color:q.def.color,symbol:q===sideSecret?"◇":"⚑",name:q===sideSecret?q.def.secret:q.def.name,track:true});return points;
+ }
+-function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.voidFold?" · "+AbyssQuestFold.questStatus(q):q.procession?" · "+CathedralRouteJourney.questStatus(q):q.cart?" · "+VillageCart.status(q):q.fortress?" · "+FortressSiege.status(q):q.necropolis?" · "+NecropolisEpitaphs.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
++function sideQuestStatus(){const q=sideQuest;if(q?.phase!=="active")return "";const extra=q.voidFold?" · "+AbyssQuestFold.questStatus(q):q.procession?" · "+CathedralRouteJourney.questStatus(q):q.cart?" · "+VillageCart.status(q):q.fortress?" · "+FortressSiege.status(q):q.necropolis?" · "+NecropolisEpitaphs.status(q):q.swampLamps?SwampLampQuest.status(q):q.def.mode==="collect"?" · "+q.points.filter(a=>a.done).length+"/3":q.def.mode==="hold"?" · "+Math.min(12,Math.floor(q.hold))+"/12 с":"";return "⚑ "+q.def.name+" · "+Math.ceil(Math.max(0,q.deadline-time))+" с"+extra;}
+ BossTypes.register("sideQuest",(e,dt,n)=>{
+  if(e.dead||e.frozen>0)return;
+  const q=sideQuest;if(q?.phase!=="active"||q.id!==e.questId)return;
+--- a/src/side-quest-visuals.js
++++ b/src/side-quest-visuals.js
+@@ -124,7 +124,7 @@
+   // Secret discovery is a separate established mechanic; leave it exact.
+   if(secret&&(q.discovered||q.phase==="active")&&!(q.procession&&q.phase==="active")){c.save();c.globalAlpha=pulse;c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,20,7,0,0,Math.PI*2);c.stroke();c.font="bold 13px monospace";c.textAlign="center";c.fillStyle=col;c.fillText("◇",x,y-30);c.restore();}
+  }
+- draw(q,false);draw(s,true);if(map===0)ForestCacheClue.draw();if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
++ if(!(q?.swampLamps&&q.phase==="active"))draw(q,false);draw(s,true);if(q?.swampLamps)SwampLampQuest.draw(q);if(map===0)ForestCacheClue.draw();if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
+  if(q?.necropolis)NecropolisEpitaphs.draw(q);
+  if(q?.cart)VillageCart.draw(q);
+  if(q?.procession)CathedralRouteJourney.drawQuest(q);
+@@ -132,7 +132,7 @@
+  if(q?.phase==="active"){
+   const col=q.def.color;
+   if(q.def.mode==="hold"&&!q.cart&&!q.procession){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
+-  for(const a of q.necropolis?[]:q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;rect(x-8,y-7,16,8,"#514a44");rect(x-5,y-14,10,8,a.done?col:"#777169");c.save();c.strokeStyle=col;c.globalAlpha=.75;c.beginPath();c.ellipse(x,y,22,22*.72,0,0,Math.PI*2);c.stroke();c.beginPath();c.lineWidth=3;c.ellipse(x,y,22,22*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,a.done?1:a.hold/1.2)*Math.PI*2);c.stroke();c.restore();}
++  for(const a of q.necropolis||q.swampLamps?[]:q.points){const x=X(a.x),y=Y(a.y);if(x<-50||x>W+50||y<-50||y>H+50)continue;rect(x-8,y-7,16,8,"#514a44");rect(x-5,y-14,10,8,a.done?col:"#777169");c.save();c.strokeStyle=col;c.globalAlpha=.75;c.beginPath();c.ellipse(x,y,22,22*.72,0,0,Math.PI*2);c.stroke();c.beginPath();c.lineWidth=3;c.ellipse(x,y,22,22*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,a.done?1:a.hold/1.2)*Math.PI*2);c.stroke();c.restore();}
+  }
+ }
+ function drawSideQuestBoss(e,x,y){
+--- a/src/story.js
++++ b/src/story.js
+@@ -226,6 +226,7 @@
+  ].map(d=>Object.freeze({...d,outcomes:Object.freeze(d.outcomes)})));
+  const caveEcho=Object.freeze({id:"crystalEcho",goal:"Собрать три осколка у шахты",site:"Разбитый шахтный фонарь",label:"Эхо под камнем · осколки возвращены",lore:"Три осколка собраны, Каменный палач повержен. Свидетельство о шахте пережило победу над Хранителем."});
+  const villageDebt=Object.freeze({id:"bloodDebt",goal:"Очистить погребальную повозку",site:"Погребальная повозка",title:"ДОЛГ МОГИЛЬЩИКА",label:"Долг могильщика · повозка очищена",lore:"Вода из деревенского колодца очистила погребальную повозку. Могильщик и два заражённых упокоены; запись пережила победу над Хранителем."});
++ const swampLights=Object.freeze({id:"marshLights",goal:"Зажечь три болотных светильника",site:"Забытая болотная лампа",title:"ОГНИ НА ТРЯСИНЕ",label:"Огни на трясине · переправа освещена",lore:"Все три огня у переправы вновь зажжены, Топяной удав и утопленники повержены. Запись пережила победу над Хранителем."});
+  const fortressCache=Object.freeze({goal:"Разведать осадный тайник",site:"Сломанный штандарт",title:"ОСАДНЫЙ ТАЙНИК",outcomes:Object.freeze({charge:Object.freeze({label:"Маршал поражён осадным зарядом",lore:"В тайнике сохранился осадный заряд. В финальном бою взрыв действительно поразил Маршала, и Хранитель был повержен."}),shield:Object.freeze({label:"Дозорный щит принял выстрел",lore:"В галерее сохранился дозорный щит. Он принял настоящий выстрел Маршала, после чего Хранитель был повержен."})})});
+  const forestScout=Object.freeze({goal:"Разведать переправу",site:"Старая застава",title:"ПЕРЕПРАВА",outcomes:Object.freeze({bridge:Object.freeze({label:"Засада на мосту уничтожена",lore:"Старая переправа разведана через мост; отряд засады повержен. Дорога подтверждена победой над Хранителем."}),bank:Object.freeze({label:"Обход реки разведан",lore:"Найдена дорога вдоль берега, не через мост. Путь остался в летописи после победы над Хранителем."})})});
+  let run=null;
+@@ -243,11 +244,13 @@
+  }
+  function replayRecord(){const r=save.story.caveEchoReplay;return r?.version===1&&r.outcome==="echo"&&Number.isInteger(r.hero)&&r.hero>=0&&r.hero<heroes.length&&Number.isInteger(r.tier)&&r.tier>=0&&r.tier<3?{outcome:r.outcome,hero:r.hero,tier:r.tier}:null;}
+  function villageReplayRecord(){const r=save.story.villageDebtReplay;return r?.version===1&&r.outcome==="cart"&&Number.isInteger(r.hero)&&r.hero>=0&&r.hero<heroes.length&&Number.isInteger(r.tier)&&r.tier>=0&&r.tier<3?{outcome:r.outcome,hero:r.hero,tier:r.tier}:null;}
++ function swampReplayRecord(){const r=save.story.swampLightsReplay;return r?.version===1&&r.outcome==="lights"&&Number.isInteger(r.hero)&&r.hero>=0&&r.hero<heroes.length&&Number.isInteger(r.tier)&&r.tier>=0&&r.tier<3?{outcome:r.outcome,hero:r.hero,tier:r.tier}:null;}
+  function replayProgress(id){
+   if(!CampaignProgress.isCleared(id))return null;
+   if(id===0)return {done:Object.keys(forestReplayRecords()).length,total:2};
+   if(id===1)return {done:replayRecord()?1:0,total:1};
+   if(id===2)return {done:villageReplayRecord()?1:0,total:1};
++  if(id===3)return {done:swampReplayRecord()?1:0,total:1};
+   if(id===4)return {done:Object.keys(fortressReplayRecords()).length,total:2};
+   return null;
+  }
+@@ -270,6 +273,7 @@
+   run={player:p,map,def,q,outcome:null,settled:false};
+   if(map===1&&ChapterReplayChoice.caveActive()&&CampaignProgress.isCleared(1)&&sideQuest?.def.id===caveEcho.id&&sideQuest.phase==="waiting")run.alt={q:sideQuest,done:false,kind:"cave"};
+   if(map===2&&ChapterReplayChoice.activeFor(2)&&CampaignProgress.isCleared(2)&&sideQuest?.def.id===villageDebt.id&&sideQuest.cart&&sideQuest.phase==="waiting")run.alt={q:sideQuest,done:false,kind:"village",filled:false,cleansed:false};
++  if(map===3&&ChapterReplayChoice.activeFor(3)&&CampaignProgress.isCleared(3)&&sideQuest?.def.id===swampLights.id&&sideQuest.swampLamps&&sideQuest.phase==="waiting")run.alt={q:sideQuest,done:false,kind:"swamp"};
+   const route=RouteChoices.current;
+   if(map===0&&ChapterReplayChoice.activeFor(0)&&CampaignProgress.isCleared(0)&&route?.forest&&route.phase==="waiting")run.alt={q:route,done:false,kind:"forest"};
+   if(map===4&&ChapterReplayChoice.activeFor(4)&&CampaignProgress.isCleared(4)&&route?.map===4&&route.phase==="waiting")run.alt={q:route,done:false,kind:"fortress",scouted:null};
+@@ -310,6 +314,7 @@
+   if(!same()||!q||!ChapterReplayChoice.activeFor(map)||q.phase!=="done"||!q.rewarded)return null;
+   if(alt.kind==="cave"&&map===1&&q===sideQuest&&q.def.id===caveEcho.id&&q.spawned&&kills(q,"questKilled")&&q.points.length===3&&q.points.every(a=>a.done))return "echo";
+   if(alt.kind==="village"&&map===2&&q===sideQuest&&q.def.id===villageDebt.id&&q.spawned&&kills(q,"questKilled")&&q.cart?.cleansed&&q.cart.water===0&&alt.filled&&alt.cleansed)return "cart";
++  if(alt.kind==="swamp"&&map===3&&q===sideQuest&&q.def.id===swampLights.id&&q.swampLamps&&q.spawned&&kills(q,"questKilled")&&q.points.length===3&&q.points.every(a=>a.done))return "lights";
+   if(alt.kind==="fortress"&&map===4){
+    const code=fortressRouteProof(q),aid=FortressRouteAid.snapshot(),g=guardianRun.enemy;
+    if(code&&alt.scouted===code&&aid?.kind===code&&aid.resolved===code&&aid.phase==="spent"&&aid.guardian===g&&g?.finalGuardian&&g.guardianId==="fortress"&&g.guardianMap===4)return code;
+@@ -326,7 +331,7 @@
+    if(source!=="route"||event.path!==alt.q.selected||alt.scouted)return;
+    alt.scouted=fortressRouteProof(alt.q);return;
+   }
+-  if(alt.kind==="cave"&&(source!=="quest"||event.id!==caveEcho.id||event.secret!==false)||alt.kind==="forest"&&(source!=="route"||event.path!==alt.q.selected)||alt.kind==="village"&&(source!=="quest"||event.id!==villageDebt.id||event.secret!==false))return;
++  if(alt.kind==="cave"&&(source!=="quest"||event.id!==caveEcho.id||event.secret!==false)||alt.kind==="forest"&&(source!=="route"||event.path!==alt.q.selected)||alt.kind==="village"&&(source!=="quest"||event.id!==villageDebt.id||event.secret!==false)||alt.kind==="swamp"&&(source!=="quest"||event.id!==swampLights.id||event.secret!==false))return;
+   const code=alternateProof();if(!code)return;
+   alt.done=code;GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map,outcome:code});
+  }
+@@ -357,8 +362,8 @@
+   const result={field:!!outcome,label:outcome?run.def.outcomes[outcome]:run.def.goal,earned:0,already:!!record(map)};
+   if(run.alt){
+    const code=run.alt.done&&alternateProof()===run.alt.done?run.alt.done:null;
+-   const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress";
+-   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):fortress?!!(code&&fortressReplayRecords()[code]):village?!!villageReplayRecord():!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:fortress?fortressCache.outcomes[code]?.label||fortressCache.title:village?villageDebt.label:caveEcho.label,kind:run.alt.kind,code,scouted:fortress?!!run.alt.scouted:undefined};
++   const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress",swamp=run.alt.kind==="swamp";
++   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):fortress?!!(code&&fortressReplayRecords()[code]):village?!!villageReplayRecord():swamp?!!swampReplayRecord():!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:fortress?fortressCache.outcomes[code]?.label||fortressCache.title:village?villageDebt.label:swamp?swampLights.label:caveEcho.label,kind:run.alt.kind,code,scouted:fortress?!!run.alt.scouted:undefined};
+   }
+   if(!win||p.hp<=0||time<1800||!guardianRun.defeated)return result;
+   const e=guardianRun.enemy,arm=guardianRun.arm;
+@@ -370,6 +375,7 @@
+    if(result.alternate.kind==="forest"){const entries=forestReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.forestBridgeReplay={version:1,entries};}
+    else if(result.alternate.kind==="fortress"){const entries=fortressReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.fortressCacheReplay={version:1,entries};}
+    else if(result.alternate.kind==="village")save.story.villageDebtReplay={version:1,outcome:"cart",hero,tier:level};
++   else if(result.alternate.kind==="swamp")save.story.swampLightsReplay={version:1,outcome:"lights",hero,tier:level};
+    else save.story.caveEchoReplay={version:1,outcome:"echo",hero,tier:level};
+    result.alternate.recorded=true;
+   }
+@@ -382,10 +388,10 @@
+  function quiet(paused=false){return same()&&(state==="play"||paused&&state==="pause")&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!sideQuestActive()&&!RouteChoices.active()&&!encounterActive()&&!portalMode&&p.hp>0;}
+  function target(paused=false){
+   if(!quiet(paused))return null;
+-  if(run.alt){const q=run.alt.q,forest=run.alt.kind==="forest",fortress=run.alt.kind==="fortress",v=forest||fortress?q.fork:q;if(run.alt.done||q.phase!=="waiting")return null;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:forest?forestScout.site:fortress?fortressCache.site:run.alt.kind==="village"?villageDebt.site:caveEcho.site,track:true};}
++  if(run.alt){const q=run.alt.q,forest=run.alt.kind==="forest",fortress=run.alt.kind==="fortress",v=forest||fortress?q.fork:q;if(run.alt.done||q.phase!=="waiting")return null;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:forest?forestScout.site:fortress?fortressCache.site:run.alt.kind==="village"?villageDebt.site:run.alt.kind==="swamp"?swampLights.site:caveEcho.site,track:true};}
+   if(run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
+- function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:run.alt.kind==="village"?villageDebt.goal:run.alt.kind==="fortress"?fortressCache.goal:caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
+-  if(run.alt){const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress";if(fortress&&run.alt.scouted)return "✧ ТАЙНИК РАЗВЕДАН · ПРИМЕНИ В ФИНАЛЕ";if(run.alt.done)return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:"ЭХО ПОД КАМНЕМ")+" ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:"ЭХО")+" НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
++ function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:run.alt.kind==="village"?villageDebt.goal:run.alt.kind==="fortress"?fortressCache.goal:run.alt.kind==="swamp"?swampLights.goal:caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
++  if(run.alt){const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress",swamp=run.alt.kind==="swamp";if(fortress&&run.alt.scouted)return "✧ ТАЙНИК РАЗВЕДАН · ПРИМЕНИ В ФИНАЛЕ";if(run.alt.done)return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:swamp?swampLights.title:"ЭХО ПОД КАМНЕМ")+" ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:swamp?swampLights.title:"ЭХО")+" НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
+   if(run.outcome)return "✧ ПОРУЧЕНИЕ ✓ · ХРАНИТЕЛЬ В 30:00";
+   if(["done","failed","declined"].includes(run.q.phase))return "✧ ПОРУЧЕНИЕ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";
+   return "";
+@@ -400,7 +406,7 @@
+   const alt=q.alternate;
+   if(!alt)return primary;
+   const note=alt.recorded?"запись в летописи · без дополнительной награды":alt.field&&alt.already?"летопись уже записана":alt.field?"запись только после победы над Хранителем":alt.kind==="fortress"&&alt.scouted?"тайник разведан, эффект в финале не получен":"поручение не выполнено";
+-  return primary+`<p>✧ ${alt.kind==="forest"||alt.kind==="fortress"?alt.label:alt.kind==="village"?villageDebt.title:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
++  return primary+`<p>✧ ${alt.kind==="forest"||alt.kind==="fortress"?alt.label:alt.kind==="village"?villageDebt.title:alt.kind==="swamp"?swampLights.title:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
+  }
+- return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout,villageReplayRecord,villageDebt,fortressReplayRecords,fortressCache,replayProgress});
++ return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout,villageReplayRecord,villageDebt,swampReplayRecord,swampLights,fortressReplayRecords,fortressCache,replayProgress});
+ })();
+--- a/src/story-ui.js
++++ b/src/story-ui.js
+@@ -72,7 +72,7 @@
+    ${ExpeditionLedger.header()}
+    ${CampaignStory.chapters.map((chapter,i)=>{
+     const a=CampaignStory.available("m"+i+"-arrival"),won=CampaignStory.isCleared(i),isRead=CampaignStory.isSeen("m"+i+"-arrival");const decision=decisions[i];
+-    return `<article class="story-journal-card ${a?"":"story-journal-locked"}"><div class="story-journal-title"><b>${esc(chapter.name)}</b><span>${won?"✓ ПРОЙДЕНО":a?"ОТКРЫТА":"🔒 ЗАКРЫТА"}</span></div><h3>${esc(chapter.title)}</h3><p>${a?esc(chapter.goal):"Открой эту землю, чтобы прочитать её главу."}</p>${won?`<aside>${esc(chapter.clue)}</aside>`:""}${a?`<aside><b>✧ ${esc(ChapterJourney.definition(i).goal)}</b><p>${esc(ChapterJourney.definition(i).lore)}</p>${ChapterJourney.record(i)?`<small>✓ ${esc(ChapterJourney.recordedLabel(i))} · поручение записано</small>`:`<small>+${ChapterJourney.amount(i)} ◈ при первой победе после выполнения. Не требуется для открытия следующей земли.</small>`}</aside>`:""}${decision?`<aside><b>✧ ${esc(decision.name)} · РЕШЕНИЕ</b><p>${esc(decision.decision)}</p><small>${decision.resolved?"✓ ":""}${esc(decision.outcome)}</small></aside>`:""}${i===0?Object.keys(ChapterJourney.forestReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.forestScout.outcomes[key].label)}</b><p>${esc(ChapterJourney.forestScout.outcomes[key].lore)}</p></aside>`).join(""):""}${i===1&&ChapterJourney.replayRecord()?`<aside><b>✧ ${esc(ChapterJourney.caveEcho.label)}</b><p>${esc(ChapterJourney.caveEcho.lore)}</p></aside>`:""}${i===2&&ChapterJourney.villageReplayRecord()?`<aside><b>✧ ${esc(ChapterJourney.villageDebt.label)}</b><p>${esc(ChapterJourney.villageDebt.lore)}</p></aside>`:""}${i===2&&typeof VillageWitnesses!=="undefined"&&VillageWitnesses.saved().length?`<aside>Память деревни · ${VillageWitnesses.saved().length}/2: ${esc(VillageWitnesses.label())}. Их свечи горят у мемориала.</aside>`:""}
++    return `<article class="story-journal-card ${a?"":"story-journal-locked"}"><div class="story-journal-title"><b>${esc(chapter.name)}</b><span>${won?"✓ ПРОЙДЕНО":a?"ОТКРЫТА":"🔒 ЗАКРЫТА"}</span></div><h3>${esc(chapter.title)}</h3><p>${a?esc(chapter.goal):"Открой эту землю, чтобы прочитать её главу."}</p>${won?`<aside>${esc(chapter.clue)}</aside>`:""}${a?`<aside><b>✧ ${esc(ChapterJourney.definition(i).goal)}</b><p>${esc(ChapterJourney.definition(i).lore)}</p>${ChapterJourney.record(i)?`<small>✓ ${esc(ChapterJourney.recordedLabel(i))} · поручение записано</small>`:`<small>+${ChapterJourney.amount(i)} ◈ при первой победе после выполнения. Не требуется для открытия следующей земли.</small>`}</aside>`:""}${decision?`<aside><b>✧ ${esc(decision.name)} · РЕШЕНИЕ</b><p>${esc(decision.decision)}</p><small>${decision.resolved?"✓ ":""}${esc(decision.outcome)}</small></aside>`:""}${i===0?Object.keys(ChapterJourney.forestReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.forestScout.outcomes[key].label)}</b><p>${esc(ChapterJourney.forestScout.outcomes[key].lore)}</p></aside>`).join(""):""}${i===1&&ChapterJourney.replayRecord()?`<aside><b>✧ ${esc(ChapterJourney.caveEcho.label)}</b><p>${esc(ChapterJourney.caveEcho.lore)}</p></aside>`:""}${i===2&&ChapterJourney.villageReplayRecord()?`<aside><b>✧ ${esc(ChapterJourney.villageDebt.label)}</b><p>${esc(ChapterJourney.villageDebt.lore)}</p></aside>`:""}${i===3&&ChapterJourney.swampReplayRecord()?`<aside><b>✧ ${esc(ChapterJourney.swampLights.label)}</b><p>${esc(ChapterJourney.swampLights.lore)}</p></aside>`:""}${i===2&&typeof VillageWitnesses!=="undefined"&&VillageWitnesses.saved().length?`<aside>Память деревни · ${VillageWitnesses.saved().length}/2: ${esc(VillageWitnesses.label())}. Их свечи горят у мемориала.</aside>`:""}
+      ${i===4?Object.keys(ChapterJourney.fortressReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.fortressCache.outcomes[key].label)}</b><p>${esc(ChapterJourney.fortressCache.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.saved().length?'<aside><b>Надписи царского склепа · 3/3</b>'+NecropolisEpitaphs.saved().map(v=>'<p><b>'+esc(v.title)+'</b><br>'+esc(v.text)+'</p>').join("")+'</aside>':""}${ExpeditionLedger.entry(i)}<div class="story-journal-links"><button onclick="StoryUI.read('m${i}-arrival')" ${a?"":"disabled"}>${isRead?"ПЕРЕЧИТАТЬ":"НАЧАЛО"}</button><button onclick="StoryUI.read('m${i}-clear')" ${won?"":"disabled"}>${i===7&&!CampaignStory.ending()?"ВЫБОР ФИНАЛА":"СВИДЕТЕЛЬСТВО"}</button></div></article>`;
+    }).join("")}
+    ${CampaignStory.isSeen("first-death")?'<button class="full" onclick="StoryUI.read(\'first-death\')">✧ ПЕРВОЕ ВОЗВРАЩЕНИЕ У КОСТРА</button>':""}
