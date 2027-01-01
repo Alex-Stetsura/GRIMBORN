@@ -327,6 +327,7 @@ const soundtrack = (() => {
  let lastX=null,lastY=null,stepTravel=0,lastStepBeat=null,stepClock=0,ambientTick=0,enemyVoiceCD=0,cueSpecies=0;
  const nearby=new Array(61),nearDistance=new Float64Array(61),nearMoving=new Uint8Array(61);
  let enemyPositions=new WeakMap();
+ let landscapeAt=0,landscapeKey="",landscapeSerial=0;
  function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
  function reserveVoice(end,priority=false){
@@ -439,11 +440,13 @@ const soundtrack = (() => {
     a>1500?"glass":a<190?"wet":a>450?"arcane":"wind";
   foley(at,material,level,dur,filter*.64,(a*13+b*7)/997,priority);
  }
- function hiss(at,level,filter,dur,band="bandpass",priority=false){
+ function hiss(at,level,filter,dur,band="bandpass",priority=false,soft=false){
   if(level<=0||!reserveVoice(at+dur+.016,priority))return;
   const buffer=getNoiseBuffer(),src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
   src.buffer=buffer;f.type=band;f.frequency.setValueAtTime(Math.max(190,filter*.78),at);f.Q.value=.82;
-  envelope(g.gain,at,level*1.12,dur);src.connect(f);f.connect(g);g.connect(effects);
+  if(soft){g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(Math.max(.0002,level),at+dur*.22);g.gain.setValueAtTime(Math.max(.0002,level*.86),at+dur*.76);g.gain.exponentialRampToValueAtTime(.0001,at+dur);}
+  else envelope(g.gain,at,level*1.12,dur);
+  src.connect(f);f.connect(g);g.connect(effects);
   // Start at varying points of the same prebuilt PCM so hits don't sound cloned.
   const offset=(noiseCursor++%9)*.018;
   src.start(at,offset);src.stop(at+dur+.012);
@@ -894,7 +897,52 @@ const soundtrack = (() => {
   else if(id===6){sweep(now,v.stage==="hex-mark"?440:1050,v.stage==="hex-mark"?980:120,"sine",.10,.22,2300,true);}
   else{sweep(now,1400,430,"sine",.10,.16,2800,true);hiss(now+.02,.13,1100,.065,"lowpass",true);}
  }
- function resetScene(){lastX=lastY=null;stepTravel=0;lastStepBeat=null;stepClock=0;ambientTick=0;enemyVoiceCD=1.1;cueSpecies=0;enemyPositions=new WeakMap();}
+ function resetScene(){lastX=lastY=null;stepTravel=0;lastStepBeat=null;stepClock=0;ambientTick=0;enemyVoiceCD=1.1;cueSpecies=0;enemyPositions=new WeakMap();landscapeAt=(ctx?.currentTime||0)+.8;landscapeKey="";landscapeSerial=0;}
+ // One quiet original environmental transient, never a new loop or voice
+ // pool. The existing effects mute, pause, recovery and low-priority quota
+ // apply to every source. Combat warnings keep their reserved slots.
+ const landscapeMaterials=[
+  ["wind",.048,.32,590,2.7],     // Forest: soft rustle
+  ["wet",.043,.18,1080,3.8],      // Cave: distant drip
+  ["cloth",.044,.24,780,3.3],     // Village: abandoned fabric
+  ["wet",.049,.32,470,2.8],      // Swamp: slow water
+  ["steel",.036,.22,950,3.6],    // Fortress: distant loose iron
+  ["wind",.042,.40,355,4.0],     // Cathedral: air through stone
+  ["stone",.037,.25,610,4.2],    // Necropolis: settling masonry
+  ["arcane",.037,.32,540,3.4]    // Abyss: hollow pressure
+ ];
+ function updateLandscape(){
+  if(!allowed()||state!=="play"||typeof map!=="number"||!landscapeMaterials[map])return;
+  const now=ctx.currentTime,weather=typeof WeatherState!=="undefined"?WeatherState.current(time):null,
+   wet=weather&&["drizzle","rain","storm"].includes(weather.weather)&&weather.intensity>.07,
+   key=map+":"+(wet?weather.weather:"clear")+":"+mode;
+  if(key!==landscapeKey){landscapeKey=key;landscapeAt=now+.25;}
+  if(now<landscapeAt)return;
+  // Do not add a competing regional sound to a boss telegraph. Rain can
+  // remain faintly audible so the visible weather does not disappear in combat.
+  if(!wet&&mode==="boss"){landscapeAt=now+1;return;}
+  if(wet){
+   const kind=weather.weather,amount=Math.min(1,Math.max(0,weather.intensity)),
+    level=(kind==="storm"?.066:kind==="rain"?.051:.033)*amount*(mode==="boss"?.38:1);
+   landscapeAt=now+.48;
+   const at=beginCue("landscape:weather",.48,false);
+   if(at!==null)hiss(at,level,kind==="storm"?1050:kind==="rain"?1750:2400,.43,"bandpass",false,true);
+   return;
+  }
+  const [material,level,dur,filter,spacing]=landscapeMaterials[map],variant=landscapeSerial++%3;
+  landscapeAt=now+spacing+variant*.49;
+  const at=beginCue("landscape:biome",2.4,false);
+  if(at!==null)foley(at,material,level,dur,filter,.21+variant*.19,false);
+ }
+ function altarReward(){
+  if(state!=="play")return;
+  const at=beginCue("altar:reward",.18,true);if(at===null)return;
+  // Warm metal, a soft stone release and a falling glass glint. All three
+  // are original material transients, not a pitched musical fanfare.
+  foley(at,"steel",.15,.24,1950,.24,true);
+  foley(at+.085,"stone",.10,.19,850,.55,true);
+  foley(at+.16,"glass",.12,.32,2750,.76,true);
+ }
  function updateScene(dt){
   // Defensive transport reconciliation: story/cinematic overlays pause the
   // transport. If control returns to a real run without the resume signal,
@@ -940,7 +988,9 @@ const soundtrack = (() => {
    if(enemyVoiceCD<=0){mobCue(e,"voice");enemyVoiceCD=1.6;}
    break;
   }
+  updateLandscape();
  }
+ GameEvents.on("altar:activated",altarReward);
  GameEvents.on("weapon:cast",playCast);
  GameEvents.on("player:dash",v=>heroCue(v,"dash"));
  GameEvents.on("player:hurt",v=>heroCue(v,"hurt"));

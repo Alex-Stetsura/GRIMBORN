@@ -8,7 +8,7 @@ const GoldAltar=(()=>{
  const clamp=v=>Math.max(0,Math.min(1,v));
  const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
  function reset(){spent=null;}
- function activate(site){spent={x:site.x,y:site.y,at:time};}
+ function activate(site){spent={x:site.x,y:site.y,at:time};GameEvents.emit("altar:activated",{x:site.x,y:site.y});}
  function activation(){return spent?{...spent,age:Math.max(0,time-spent.at)}:null;}
  function eligible(minute){return minute>=firstMinute&&minute<=lastMinute&&(minute-firstMinute)%interval===0;}
  function tick(){

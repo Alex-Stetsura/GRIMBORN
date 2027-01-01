@@ -1,0 +1,10 @@
+# GRIMBORN .143 isolated candidate
+Existing original music, all combat Foley, art, reward mechanics, weather schedule and visual state are unchanged. Only two production files changed. No external audio or new procedural music was composed. Eight subtle location material transients, three seeded rain-intensity SFX bands (no scripted continuous loop), and a warm three-material altar reward sequence. Shared 12/15/18 cue budget and 16/20/24 voice cap unchanged. Atmosphere low-priority; clear ambience suppressed during boss, rain damped. All audio uses existing PCM atlas; no new timers or RNG. Artistically verify by listening on device; graph/Node tests are not listening or physical iPhone proof.
+
+- `tests/audio.cjs` and `tests/music.cjs`: all prior signatures, music transport and interruption tests pass.
+- `tests/landscape-altar-audio.cjs`: eight unique biome profiles, three rain bands, muted/paused/interrupted no sources, gesture recovery, shared 24-voice flood cap, one PCM atlas (+existing silent unlock buffer), no gameplay RNG.
+- `tests/altar-sound-native.cjs`: 8 paired actual walk-through cases, 22/60Hz, map chart owned/not, muted/unmuted. Exact baseline/candidate player/save/gold/time/death state. Unmuted one actual reward sequence (3 sources, 0/85/160ms); muted zero. No replay on render, spent state, pause or lethal overlap; existing payout exact.
+- Same paired native test: 6 seeded weather conditions across Forest/Village (drizzle/rain/storm), actual engine updates. No rain sound before/after active weather; gain envelope lower during visual fade than full rain; all state traces exact.
+- Existing `weather.cjs`, `gold-altar-activation.cjs`, `gold-altar.cjs` pass.
+
+Scoped integration: apply `soundscape-altar.patch` to exact .143 after other independent patches merged with care; add tests, no version/index edits in this copy. Root should regenerate script cache hash/build portable and run combined release smoke. Logs: altar-baseline.json, altar-candidate.json, audio-regression.txt.

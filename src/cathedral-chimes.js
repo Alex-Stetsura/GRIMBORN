@@ -212,24 +212,32 @@ const CathedralRouteJourney=(()=>{
  return Object.freeze({R,layout,choiceSuffix,rewardSuffix,offerText,tick,complete,questStatus,questMarkers,status,drawQuest});
 })();
 
-// Opt-in replay direction. A choice applies to exactly the next ordinary run;
-// only a land with its actual Guardian clear may offer this alternate nave.
-const CathedralReplayRoad=(()=>{
- let next=false;
- const available=()=>CampaignProgress.isCleared(5)&&CampaignProgress.isUnlocked(5)&&!!CathedralChimes.layout(true)&&!window.CampaignCoop?.active;
- function select(east){
-  if(state!=="menu"||map!==5||typeof east!=="boolean"||!available()||CampaignMapLoad.active())return false;
-  next=east;openCampaignMaps();return true;
+// One shared replay selector. A choice applies to exactly the next ordinary
+// run; only a land with its actual Guardian clear may offer an alternative.
+const ChapterReplayChoice=(()=>{
+ let next=null,active=null;
+ const available=(id=5)=>[1,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||!!CathedralChimes.layout(true));
+ const selected=id=>next===id;
+ function select(alternate){
+  if(state!=="menu"||typeof alternate!=="boolean"||!available(map)||CampaignMapLoad.active())return false;
+  next=alternate?map:null;openCampaignMaps();return true;
  }
  function consume(){
-  const wanted=next;next=false;
-  return !!(wanted&&map===5&&available()&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active());
+  const wanted=next;next=active=null;
+  if(wanted===map&&available(map)&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active())active={map,player:p};
+  return active?.map===5; // physical layout only in the Cathedral
  }
- function clear(){next=false;}
+ function caveActive(){return active?.map===1&&active.player===p&&map===1;}
+ function clear(){next=null;}
  function controls(id){
-  if(id!==5||map!==5||!available())return "";
-  return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ДВА НЕФА</b><small>Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!next?"start":""}" onclick="CathedralReplayRoad.select(false)">${!next?"✓ ":""}ЗАПАДНЫЙ НЕФ</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${next?"start":""}" onclick="CathedralReplayRoad.select(true)">${next?"✓ ":""}ВОСТОЧНЫЙ НЕФ</button></div></div>`;
+  if(map!==id||!available(id))return "";
+  const cathedral=id===5,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":"ЭХО ПОД КАМНЕМ";
+  const chosen=selected(id);
+  return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ${head}</b><small>${note}</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!chosen?"start":""}" onclick="ChapterReplayChoice.select(false)">${!chosen?"✓ ":""}${first}</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${chosen?"start":""}" onclick="ChapterReplayChoice.select(true)">${chosen?"✓ ":""}${second}</button></div></div>`;
  }
- const summary=()=>map===5&&next&&available()?" · восточный неф":"";
- return Object.freeze({available,select,consume,clear,controls,summary});
+ const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":" · Эхо под камнем":"";
+ GameEvents.on("run:beforeStart",()=>{active=null;});
+ return Object.freeze({available,select,consume,caveActive,clear,controls,summary});
 })();
+// Compatibility for the previously published Cathedral selection/tests.
+const CathedralReplayRoad=ChapterReplayChoice;

@@ -725,8 +725,10 @@ const ArsenalFX=(()=>{
   if(r<.1)return;
   const gradient=c.createRadialGradient(x,y,0,x,y,r);gradient.addColorStop(0,col+"a8");gradient.addColorStop(.38,col+"54");gradient.addColorStop(1,col+"00");orb(x,y,r,gradient);
  }
- function prop(id,x,y,h,angle=0){
-  const cv=icon(id),w=cv.width*h/cv.height;
+ function prop(id,x,y,h,angle=0,model=null){
+  // The destination and pivot remain the approved live prop's footprint.
+  // Optional evolved art swaps only the source bitmap, never motion/size.
+  const base=icon(id),cv=model||base,w=base.width*h/base.height;
   c.save();c.translate(x,y);c.rotate(angle);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(cv,-w/2,-h/2,w,h);c.restore();
  }
  function streak(x,y,angle,n,col,w){
@@ -793,7 +795,11 @@ const ArsenalFX=(()=>{
  function compass(q,x,y,u,t,col){
   const wind=t<0,a=q.angle+(wind?(1-u)**2*4:0);
   halo(x,y,26,col);
-  c.save();c.translate(x,y);c.scale(1,.72);prop(q.id,0,0,(wind?22+18*u:40+14*t)*(q.evo?1.18:1),a);
+  // Rose of Winds already has a distinct authored upgrade-card model.
+  // It is the same eight-spoked artifact and carries no baked ray effects.
+  // Keep the original timing, target pivot, scale and actual cuts.
+  const model=q.evo&&typeof MenuIcons!=="undefined"?MenuIcons.icon("EstarCompass"):null;
+  c.save();c.translate(x,y);c.scale(1,.72);prop(q.id,0,0,(wind?22+18*u:40+14*t)*(q.evo?1.18:1),a,model);
   if(wind)for(let j=0;j<4;j++)streak(0,0,a+j*Math.PI/2,24+5*u,"#ebdeff",1.7);c.restore();
   for(const e of q.rays||[]){
    const dx=X(e.x)-x,dy=Y(e.y)-y,n=Math.hypot(dx,dy);

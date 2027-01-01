@@ -286,7 +286,7 @@ const RouteChoices=(()=>{
   return null;
  }
  function reset(){
-  const cathedralAlternate=CathedralReplayRoad.consume(),def=defs[map],original=def&&layout(map,cathedralAlternate),paths=map===0&&original&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active?ForestWatch.layout(original.fork)||original:original;
+  const cathedralAlternate=ChapterReplayChoice.consume(),def=defs[map],original=def&&layout(map,cathedralAlternate),paths=map===0&&original&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active?ForestWatch.layout(original.fork)||original:original;
   route=paths&&!chosenChallenge&&!Expedition.active()?{...paths,def,ownerId:"solo",map,phase:"waiting",selected:null,targets:[],index:0,rewarded:false}:null;
   if(route?.homes)VillageWitnesses.prepare(route);
  }
