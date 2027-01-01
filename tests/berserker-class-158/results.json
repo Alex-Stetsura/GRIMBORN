@@ -1,0 +1,3573 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/runtime",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 0,
+  "seedOffset": 9,
+  "results": [
+    {
+      "initialNative": {
+        "hp": 175,
+        "damage": 25.299999999999997,
+        "speed": 82,
+        "rate": 0.43,
+        "range": 104,
+        "armor": 0.04,
+        "regen": 0.28,
+        "leech": 0,
+        "relic": "silentBell",
+        "shop": {
+          "dice": 0,
+          "bell": 0,
+          "flask": 0,
+          "bellUntil": 0,
+          "used": {}
+        },
+        "trailActive": true,
+        "ultimateUnlocked": true,
+        "archetype": "berserkgore"
+      },
+      "loadedProfile": {
+        "gold": 858,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 12623,
+        "best": 1852,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          6
+        ],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": true,
+        "bestiaryKills": {
+          "0": 3073,
+          "1": 3153,
+          "2": 3088,
+          "3": 3046,
+          "5": 222,
+          "6": 41
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {},
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": true,
+        "challengeHeroes": {
+          "4": true,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianEchoEqual": {
+          "version": 1,
+          "maps": {
+            "6": {
+              "1": {
+                "ms": 552400,
+                "callMs": 421040,
+                "hero": 2
+              }
+            }
+          }
+        }
+      },
+      "startingProfile": {
+        "gold": 858,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 12623,
+        "best": 1852,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          6
+        ],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": true,
+        "bestiaryKills": {
+          "0": 3073,
+          "1": 3153,
+          "2": 3088,
+          "3": 3046,
+          "5": 222,
+          "6": 41
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "4": "berserkgore"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": true,
+        "challengeHeroes": {
+          "4": true,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianEchoEqual": {
+          "version": 1,
+          "maps": {
+            "6": {
+              "1": {
+                "ms": 552400,
+                "callMs": 421040,
+                "hero": 2
+              }
+            }
+          }
+        }
+      },
+      "endingProfile": {
+        "gold": 1030,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 17695,
+        "best": 1852,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          6,
+          4,
+          8
+        ],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": true,
+        "bestiaryKills": {
+          "0": 4334,
+          "1": 4429,
+          "2": 4356,
+          "3": 4280,
+          "5": 247,
+          "6": 49
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "4": "berserkgore"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": true,
+        "challengeHeroes": {
+          "4": true,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianEchoEqual": {
+          "version": 1,
+          "maps": {
+            "6": {
+              "1": {
+                "ms": 552400,
+                "callMs": 421040,
+                "hero": 2
+              }
+            }
+          }
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {},
+          "recurring": {
+            "abbot": 2,
+            "ember": 2,
+            "shield": 2,
+            "quiver": 1
+          }
+        }
+      },
+      "storedBefore": "{\"gold\":858,\"damage\":3,\"health\":3,\"speed\":0,\"kills\":12623,\"best\":1852,\"awards\":[0,1,3,2,9,6],\"forest\":true,\"ashlands\":true,\"campaign\":{\"schema\":2,\"unlocked\":[true,true,true,true,true,true,true,true],\"cleared\":[true,true,true,true,true,true,true,true],\"victories\":[2,1,1,1,1,1,1,1]},\"ranger\":{\"damage\":3,\"rate\":0,\"crit\":0,\"revives\":0,\"hp\":2,\"regen\":2,\"speed\":0,\"armor\":2,\"dodge\":0,\"reflect\":0},\"classRanks\":{\"barbarian\":{\"damage\":0,\"rate\":0,\"crit\":0,\"critPower\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"necromancer\":{\"damage\":0,\"rate\":0,\"range\":0,\"projectile\":0,\"xp\":0,\"magnet\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"armor\":0},\"morbius\":{\"damage\":0,\"rate\":0,\"critPower\":0,\"leech\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"berserker\":{\"damage\":0,\"rate\":0,\"frenzy\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"crit\":0},\"cursedKnight\":{\"damage\":0,\"rate\":0,\"range\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"witch\":{\"damage\":0,\"rate\":0,\"splash\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"xp\":0,\"range\":0},\"ashas\":{\"damage\":0,\"rate\":0,\"projectile\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"crit\":0,\"range\":0},\"leinad\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0},\"chapaevsk\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0}},\"ruinsClears\":0,\"mapChart\":true,\"bestiary\":false,\"purse\":0,\"soulStone\":false,\"midas\":false,\"clock\":false,\"morbius\":true,\"bestiaryKills\":{\"0\":3073,\"1\":3153,\"2\":3088,\"3\":3046,\"5\":222,\"6\":41},\"pendingSoul\":null,\"morbiusHero\":false,\"shopTools\":{\"fateDice\":false,\"collectorBell\":false,\"blackFlask\":false},\"heroBuilds\":{\"4\":\"berserkgore\"},\"relics\":{\"executionHourglass\":false,\"huntersShard\":false,\"ancientHeart\":true,\"fallenSeal\":true,\"ashenCrown\":true,\"bogLantern\":true,\"cinderStandard\":true,\"silentBell\":true,\"graveCrown\":true,\"firstEmber\":true},\"equippedRelic\":\"silentBell\",\"challengeUnlocked\":true,\"challengeHeroes\":{\"4\":true,\"5\":false,\"6\":false},\"trialSeals\":{\"forgeSeal\":false,\"brinkSeal\":false},\"chapterMastery\":{\"version\":1,\"heroes\":{\"2\":{\"1\":{\"damage\":2,\"health\":2,\"armor\":2},\"2\":{\"damage\":2,\"health\":2,\"armor\":2},\"3\":{\"damage\":2,\"health\":2,\"armor\":2},\"4\":{\"damage\":2,\"health\":2,\"armor\":2},\"5\":{\"damage\":2,\"health\":2,\"armor\":2},\"6\":{\"damage\":2,\"health\":2,\"armor\":1},\"7\":{\"damage\":2,\"health\":2,\"armor\":2}}}},\"grimoireSynergy\":false,\"grimoireBosses\":false,\"story\":{\"version\":1,\"seen\":{},\"cleared\":{\"0\":true,\"1\":false,\"2\":false,\"3\":false,\"4\":false,\"5\":false,\"6\":false,\"7\":false},\"ending\":null},\"storyConsequences\":{\"version\":1,\"choices\":{}},\"guardianEchoEqual\":{\"version\":1,\"maps\":{\"6\":{\"1\":{\"ms\":552400,\"callMs\":421040,\"hero\":2}}}}}",
+      "persisted": {
+        "gold": 1030,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 17695,
+        "best": 1852,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          6,
+          4,
+          8
+        ],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": true,
+        "bestiaryKills": {
+          "0": 4334,
+          "1": 4429,
+          "2": 4356,
+          "3": 4280,
+          "5": 247,
+          "6": 49
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "4": "berserkgore"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": true,
+        "challengeHeroes": {
+          "4": true,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianEchoEqual": {
+          "version": 1,
+          "maps": {
+            "6": {
+              "1": {
+                "ms": 552400,
+                "callMs": 421040,
+                "hero": 2
+              }
+            }
+          }
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {},
+          "recurring": {
+            "abbot": 2,
+            "ember": 2,
+            "shield": 2,
+            "quiver": 1
+          }
+        }
+      },
+      "swingStats": {
+        "casts": 2354,
+        "visible": 2354,
+        "withinReach": 2354,
+        "lowHp": 225,
+        "highHp": 2129,
+        "invalidTarget": 0,
+        "hits": 11553,
+        "damage": 279917.4967150848,
+        "outsideArc": 0,
+        "outsideRadius": 0,
+        "blocked": 0,
+        "lowHits": 1677,
+        "lowDamage": 61508.64800951029,
+        "highHits": 9876,
+        "highDamage": 218408.8487055733,
+        "maxDistance": 103.99624306930656
+      },
+      "swingSamples": [
+        {
+          "time": 0.4799999999999999,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 134.8558985444445,
+            "y": 24.20119265358839
+          },
+          "origin": {
+            "x": 38.11162433318511,
+            "y": 6.276008290787472
+          },
+          "visible": true,
+          "distance": 98.39088792720466,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 96.74427421125938,
+              "dy": 17.925184362800916,
+              "distance": 98.39088792720466,
+              "actual": 13.501928571428573,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 2.360000000000001,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 250.063549509716,
+            "y": 113.64494753864805
+          },
+          "origin": {
+            "x": 177.63321331310036,
+            "y": 39.70181705298931
+          },
+          "visible": true,
+          "distance": 103.50719853021783,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 72.43033619661566,
+              "dy": 73.94313048565874,
+              "distance": 103.50719853021783,
+              "actual": 20.24,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 2.8000000000000016,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 233.52665205494088,
+            "y": 101.50975765871296
+          },
+          "origin": {
+            "x": 207.41171372438177,
+            "y": 43.76715831550372
+          },
+          "visible": true,
+          "distance": 63.3734785452029,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 26.114938330559113,
+              "dy": 57.742599343209235,
+              "distance": 63.3734785452029,
+              "actual": 0.12282142857143086,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 3.400000000000002,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 196.13175215846977,
+            "y": 186.1615815867047
+          },
+          "origin": {
+            "x": 219.2284501981212,
+            "y": 86.6842307238054
+          },
+          "visible": true,
+          "distance": 102.12345859319106,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -23.096698039651443,
+              "dy": 99.4773508628993,
+              "distance": 102.12345859319106,
+              "actual": 20.24,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 3.8400000000000025,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 203.69279730554277,
+            "y": 167.18500081024308
+          },
+          "origin": {
+            "x": 237.29210277439108,
+            "y": 117.17374575943202
+          },
+          "visible": true,
+          "distance": 60.24980464488043,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -33.599305468848314,
+              "dy": 50.01125505081106,
+              "distance": 60.24980464488043,
+              "actual": 0.06785714285714661,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 4.800000000000003,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 305.9308195115549,
+            "y": 272.30667970798885
+          },
+          "origin": {
+            "x": 244.25003350126667,
+            "y": 189.5162246192259
+          },
+          "visible": true,
+          "distance": 103.24136194690304,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 61.680786010288216,
+              "dy": 82.79045508876294,
+              "distance": 103.24136194690304,
+              "actual": 13.648499999999999,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 5.240000000000004,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 198.4198309808478,
+            "y": 227.4679530936094
+          },
+          "origin": {
+            "x": 269.76244616647716,
+            "y": 215.0286372844364
+          },
+          "visible": true,
+          "distance": 72.41895690580704,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -71.34261518562937,
+              "dy": 12.439315809172996,
+              "distance": 72.41895690580704,
+              "actual": 13.611857142857142,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 5.680000000000004,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 295.1483139787754,
+            "y": 176.82722643295662
+          },
+          "origin": {
+            "x": 285.5067885004552,
+            "y": 246.4788420777711
+          },
+          "visible": true,
+          "distance": 70.31576334992077,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 9.641525478320204,
+              "dy": -69.65161564481448,
+              "distance": 70.31576334992077,
+              "actual": 13.685142857142859,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 7.400000000000006,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 134.50420420249102,
+            "y": 232.21659072645863
+          },
+          "origin": {
+            "x": 226.48745309361942,
+            "y": 196.24601158760612
+          },
+          "visible": true,
+          "distance": 98.76639428546395,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -91.9832488911284,
+              "dy": 35.970579138852514,
+              "distance": 98.76639428546395,
+              "actual": 13.831714285714288,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 8.959999999999985,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 21.191749710561673,
+            "y": 275.58662167504116
+          },
+          "origin": {
+            "x": 103.56095576087907,
+            "y": 221.3500447507559
+          },
+          "visible": true,
+          "distance": 98.62196703485262,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -82.36920605031739,
+              "dy": 54.23657692428526,
+              "distance": 98.62196703485262,
+              "actual": 13.905000000000001,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 10.679999999999948,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": 78.02284428387176,
+            "y": 383.4783847553289
+          },
+          "origin": {
+            "x": 38.39063368060179,
+            "y": 289.6333449333831
+          },
+          "visible": true,
+          "distance": 101.87052378624804,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 39.632210603269975,
+              "dy": 93.84503982194576,
+              "distance": 101.87052378624804,
+              "actual": 13.868357142857144,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 12.199999999999916,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": -1.3062463587642712,
+            "y": 482.59386800111076
+          },
+          "origin": {
+            "x": 56.562929470890566,
+            "y": 399.6729446890424
+          },
+          "visible": true,
+          "distance": 101.11736267392176,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -57.869175829654836,
+              "dy": 82.92092331206834,
+              "distance": 101.11736267392176,
+              "actual": 13.978285714285713,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 14.279999999999871,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": -112.78250790500152,
+            "y": 603.703224540002
+          },
+          "origin": {
+            "x": -56.960017113435605,
+            "y": 520.2963841072865
+          },
+          "visible": true,
+          "distance": 100.3635965335187,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -55.82249079156592,
+              "dy": 83.40684043271551,
+              "distance": 100.3635965335187,
+              "actual": 20.24,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 14.719999999999862,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": -109.54052866287552,
+            "y": 582.8445129794032
+          },
+          "origin": {
+            "x": -90.29359064644281,
+            "y": 526.5723923980739
+          },
+          "visible": true,
+          "distance": 59.472650670102716,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -19.246938016432708,
+              "dy": 56.27212058132932,
+              "distance": 59.472650670102716,
+              "actual": 0.9472857142857052,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 15.159999999999853,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": -203.49941093969025,
+            "y": 531.8070545401954
+          },
+          "origin": {
+            "x": -112.97642492857283,
+            "y": 538.4783333071084
+          },
+          "visible": true,
+          "distance": 90.7684799738038,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -90.52298601111742,
+              "dy": -6.671278766913019,
+              "distance": 90.7684799738038,
+              "actual": 21.297214285714276,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 15.599999999999843,
+          "ratio": 1,
+          "low": false,
+          "target": {
+            "x": -32.99130637806143,
+            "y": 643.3998093604592
+          },
+          "origin": {
+            "x": -105.44521497962789,
+            "y": 572.0615819734783
+          },
+          "visible": true,
+          "distance": 101.67945494720529,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 72.45390860156647,
+              "dy": 71.33822738698098,
+              "distance": 101.67945494720529,
+              "actual": 20.24,
+              "rawDamage": 20.24,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 816.0399999998377,
+          "ratio": 0.43492630339263927,
+          "low": true,
+          "target": {
+            "x": 289.55830021458803,
+            "y": -408.13864737586886
+          },
+          "origin": {
+            "x": 279.673727760839,
+            "y": -393.3083683916702
+          },
+          "visible": true,
+          "distance": 17.822512374594663,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -8.979357527694788,
+              "dy": -97.15459955547601,
+              "distance": 97.56866851810098,
+              "actual": 32.91646388938737,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -14.32706351930915,
+              "dy": -45.62799636829743,
+              "distance": 47.824458195275795,
+              "actual": 32.91646388938737,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -12.632274467144725,
+              "dy": -83.66651968122704,
+              "distance": 84.6147792869687,
+              "actual": 32.91646388938737,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 24.864801422137816,
+              "dy": -86.58279436337887,
+              "distance": 90.08239911066698,
+              "actual": 32.91646388938737,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -18.810850547263215,
+              "dy": -64.59104082834853,
+              "distance": 67.27444279665836,
+              "actual": 6.8553848198479095,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 9.884572453749058,
+              "dy": -14.830278984198685,
+              "distance": 17.822512374594663,
+              "actual": 32.91646388938737,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -2.6670450729866957,
+              "dy": -21.983739115650224,
+              "distance": 22.144929779213847,
+              "actual": 7.144203069682369,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -3.7886996940069935,
+              "dy": -25.404961842617695,
+              "distance": 25.685916989592364,
+              "actual": 29.885530106265943,
+              "rawDamage": 32.91646388938737,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 816.4799999998373,
+          "ratio": 0.4388742521105879,
+          "low": true,
+          "target": {
+            "x": 289.7451009548667,
+            "y": -374.9991445570956
+          },
+          "origin": {
+            "x": 271.54002101597854,
+            "y": -355.9598632558625
+          },
+          "visible": true,
+          "distance": 26.34234553051022,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 2.044892011609363,
+              "dy": -59.35227829256854,
+              "distance": 59.38749465887281,
+              "actual": 25.029512737728943,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -6.652501886540449,
+              "dy": -100.13448877693361,
+              "distance": 100.35522718806564,
+              "actual": 1.1705841663079966,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -1.1604807504324413,
+              "dy": -86.52088297912405,
+              "distance": 86.52866523331677,
+              "actual": 32.8879972051566,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 23.627533701002278,
+              "dy": -46.66596361260622,
+              "distance": 52.30652453265354,
+              "actual": 27.014107539172656,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 10.611671054390968,
+              "dy": -56.17037380436136,
+              "distance": 57.163961163378836,
+              "actual": 32.887997205156594,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 18.20507993888816,
+              "dy": -19.039281301233075,
+              "distance": 26.34234553051022,
+              "actual": 32.8879972051566,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -4.925361159821875,
+              "dy": -53.35057118431001,
+              "distance": 53.57744514482575,
+              "actual": 23.127380175098807,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 57.9536247763607,
+              "dy": -72.9263241489594,
+              "distance": 93.1497255959367,
+              "actual": 27.26867896774385,
+              "rawDamage": 32.8879972051566,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 816.9199999998369,
+          "ratio": 0.4411286110849467,
+          "low": true,
+          "target": {
+            "x": 255.67812356778504,
+            "y": -362.6439948620081
+          },
+          "origin": {
+            "x": 241.2911607958045,
+            "y": -335.29666836147805
+          },
+          "visible": true,
+          "distance": 30.900824657749,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -6.906030363294576,
+              "dy": -54.28420362110819,
+              "distance": 54.72173259461621,
+              "actual": 32.568320691621665,
+              "rawDamage": 32.87174214977198,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 7.332425609091899,
+              "dy": -63.31354646002325,
+              "distance": 63.73672121044813,
+              "actual": 10.264189991319302,
+              "rawDamage": 32.87174214977198,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 26.503869333842317,
+              "dy": -76.05413744854553,
+              "distance": 80.53997090083682,
+              "actual": 19.69257422340725,
+              "rawDamage": 32.87174214977198,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 27.829194181773516,
+              "dy": -55.50914244540917,
+              "distance": 62.09451621384599,
+              "actual": 65.74348429954397,
+              "rawDamage": 32.87174214977198,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 33.453765866572326,
+              "dy": -24.9041557277244,
+              "distance": 41.70577206054562,
+              "actual": 14.841502794831925,
+              "rawDamage": 32.87174214977198,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 14.386962771980535,
+              "dy": -27.347326500530073,
+              "distance": 30.900824657749,
+              "actual": 29.749701207347112,
+              "rawDamage": 32.87174214977198,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 820.9599999998333,
+          "ratio": 0.36375119015367086,
+          "low": true,
+          "target": {
+            "x": 149.7538337567073,
+            "y": -295.96322526383307
+          },
+          "origin": {
+            "x": 121.41719405439837,
+            "y": -283.6485022681053
+          },
+          "visible": true,
+          "distance": 30.89688579905713,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 56.85372581995718,
+              "dy": -61.5032989324593,
+              "distance": 83.75560828497584,
+              "actual": 30.086704839057347,
+              "rawDamage": 30.086704839057255,
+              "blocked": false,
+              "big": true
+            },
+            {
+              "dx": 32.13769535780766,
+              "dy": -23.26456641892588,
+              "distance": 39.674570111998264,
+              "actual": 22.047794487856063,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 34.89418506059012,
+              "dy": -87.74302604351601,
+              "distance": 94.42691761524274,
+              "actual": 33.42967204339695,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 68.65785368763788,
+              "dy": -15.626748667368815,
+              "distance": 70.41374970065296,
+              "actual": 33.42967204339695,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 87.2769882286954,
+              "dy": 48.20601048203946,
+              "distance": 99.70502555471482,
+              "actual": 33.42967204339695,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 28.336639702308943,
+              "dy": -12.314722995727777,
+              "distance": 30.89688579905713,
+              "actual": 16.64407485944574,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 77.3812479103887,
+              "dy": -52.673498324276636,
+              "distance": 93.60745138014713,
+              "actual": 18.304164694846456,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 84.18918205735228,
+              "dy": -41.09521921351546,
+              "distance": 93.6836987831549,
+              "actual": 33.42967204339695,
+              "rawDamage": 33.42967204339695,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 821.3999999998329,
+          "ratio": 0.3668055491280297,
+          "low": true,
+          "target": {
+            "x": 104.11910719074872,
+            "y": -349.39079235436435
+          },
+          "origin": {
+            "x": 95.01302564683597,
+            "y": -311.9698037408257
+          },
+          "visible": true,
+          "distance": 38.51299923271335,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 83.25789422751957,
+              "dy": -33.18199745973891,
+              "distance": 89.62656920031557,
+              "actual": 60.1337674584222,
+              "rawDamage": 30.066883729211103,
+              "blocked": false,
+              "big": true
+            },
+            {
+              "dx": 69.97958382581139,
+              "dy": -51.738585908858965,
+              "distance": 87.02886546590243,
+              "actual": 33.407648588012336,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 9.106081543912751,
+              "dy": -37.42098861353867,
+              "distance": 38.51299923271335,
+              "actual": 33.407648588012336,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 71.04487404892409,
+              "dy": -46.980990241596544,
+              "distance": 85.17386672394578,
+              "actual": 33.407648588012336,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 78.0283464144489,
+              "dy": -59.05645178892098,
+              "distance": 97.85748485461085,
+              "actual": 33.407648588012336,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 51.49390423500303,
+              "dy": -64.73359578205083,
+              "distance": 82.716749188043,
+              "actual": 66.81529717602467,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 93.55329020637645,
+              "dy": -42.81128025427245,
+              "distance": 102.88354496929209,
+              "actual": 33.407648588012336,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 85.2412491077008,
+              "dy": -55.30664234227925,
+              "distance": 101.61149165629789,
+              "actual": 33.407648588012336,
+              "rawDamage": 33.407648588012336,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 821.8399999998325,
+          "ratio": 0.37105990810238854,
+          "low": true,
+          "target": {
+            "x": 11.19477120764407,
+            "y": -349.3862282486293
+          },
+          "origin": {
+            "x": 52.960585309387326,
+            "y": -367.4421755343794
+          },
+          "visible": true,
+          "distance": 45.5016533761924,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -22.96238151416939,
+              "dy": 54.12764364536605,
+              "distance": 58.79687722491733,
+              "actual": 33.37697253262772,
+              "rawDamage": 33.37697253262772,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -41.76581410174326,
+              "dy": 18.05594728575005,
+              "distance": 45.5016533761924,
+              "actual": 33.37697253262772,
+              "rawDamage": 33.37697253262772,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -79.11864267094185,
+              "dy": 13.89236616475904,
+              "distance": 80.32905735627627,
+              "actual": 33.37697253262772,
+              "rawDamage": 33.37697253262772,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 822.2799999998321,
+          "ratio": 0.37358093374341406,
+          "low": true,
+          "target": {
+            "x": 22.794306151660052,
+            "y": -363.7598865401786
+          },
+          "origin": {
+            "x": 33.54795858140432,
+            "y": -411.65160226236236
+          },
+          "visible": true,
+          "distance": 49.08418763098973,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 49.00165156928852,
+              "dy": 55.208906039735155,
+              "distance": 73.81859631977746,
+              "actual": 24.823239639962217,
+              "rawDamage": 33.35879467724311,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 2.714787622138033,
+              "dy": 80.53313380642021,
+              "distance": 80.57887882389588,
+              "actual": 33.35879467724311,
+              "rawDamage": 33.35879467724311,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -10.753652429744271,
+              "dy": 47.89171572218373,
+              "distance": 49.08418763098973,
+              "actual": 33.35879467724311,
+              "rawDamage": 33.35879467724311,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -36.410060886042764,
+              "dy": 40.69889303927408,
+              "distance": 54.60853805356461,
+              "actual": 19.720456038792797,
+              "rawDamage": 33.35879467724311,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 822.7199999998317,
+          "ratio": 0.3781417029741832,
+          "low": true,
+          "target": {
+            "x": -14.102426368213475,
+            "y": -431.38334704981855
+          },
+          "origin": {
+            "x": 10.797882506382322,
+            "y": -441.7783444677002
+          },
+          "visible": true,
+          "distance": 26.9829826625605,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -43.745681581365254,
+              "dy": -24.350749948547843,
+              "distance": 50.06639272081525,
+              "actual": 66.6518185014093,
+              "rawDamage": 33.32590925070465,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -24.900308874595797,
+              "dy": 10.394997417881655,
+              "distance": 26.9829826625605,
+              "actual": 33.32590925070465,
+              "rawDamage": 33.32590925070465,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -90.36608366702836,
+              "dy": 32.488440984363706,
+              "distance": 96.02878669915003,
+              "actual": 33.325909250704655,
+              "rawDamage": 33.32590925070465,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 823.1599999998313,
+          "ratio": 0.35698529696803105,
+          "low": true,
+          "target": {
+            "x": 7.503447416679515,
+            "y": -461.0153663008318
+          },
+          "origin": {
+            "x": 9.44226471557222,
+            "y": -477.7786038833477
+          },
+          "visible": true,
+          "distance": 16.87498583010845,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 84.40503255838196,
+              "dy": 58.06646642144983,
+              "distance": 102.4496170996011,
+              "actual": 33.47845751621199,
+              "rawDamage": 33.478457516212,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -1.9388172988927046,
+              "dy": 16.763237582515956,
+              "distance": 16.87498583010845,
+              "actual": 2.327714285706392,
+              "rawDamage": 33.478457516212,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -7.061609948399482,
+              "dy": 24.719557695947117,
+              "distance": 25.708420172126345,
+              "actual": 33.47845751621202,
+              "rawDamage": 33.478457516212,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -2.3554172691587167,
+              "dy": 56.06256213290959,
+              "distance": 56.11202066775175,
+              "actual": 33.478457516212,
+              "rawDamage": 33.478457516212,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -12.446914943177841,
+              "dy": 14.122454231574068,
+              "distance": 18.824701993009295,
+              "actual": 33.478457516212,
+              "rawDamage": 33.478457516212,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -26.075874809846468,
+              "dy": 39.69900453756958,
+              "distance": 47.49697051784204,
+              "actual": 32.87137646356041,
+              "rawDamage": 33.478457516212,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 823.5999999998309,
+          "ratio": 0.3603063226090566,
+          "low": true,
+          "target": {
+            "x": 4.805397187030909,
+            "y": -486.68648668246647
+          },
+          "origin": {
+            "x": 2.664175761521733,
+            "y": -513.7788632989952
+          },
+          "visible": true,
+          "distance": 27.1768596406004,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 70.34924068081028,
+              "dy": 58.95212044883863,
+              "distance": 91.78435689038164,
+              "actual": 33.454511260827395,
+              "rawDamage": 33.454511260827395,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -54.73256443315069,
+              "dy": 85.21108819895005,
+              "distance": 101.27479035514335,
+              "actual": 31.407285714277833,
+              "rawDamage": 33.454511260827395,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 2.5968795590392304,
+              "dy": 42.33478159116396,
+              "distance": 42.414355067779944,
+              "actual": 33.45451126082739,
+              "rawDamage": 33.454511260827395,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 10.111863403451762,
+              "dy": 74.04461554117444,
+              "distance": 74.73188658217052,
+              "actual": 33.454511260827395,
+              "rawDamage": 33.454511260827395,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 2.141221425509176,
+              "dy": 27.09237661652878,
+              "distance": 27.1768596406004,
+              "actual": 20.428613912338797,
+              "rawDamage": 33.454511260827395,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 824.0399999998305,
+          "ratio": 0.36296068158341543,
+          "low": true,
+          "target": {
+            "x": 30.540541226109415,
+            "y": -574.1562987130563
+          },
+          "origin": {
+            "x": -27.19291729978402,
+            "y": -537.8845571648276
+          },
+          "visible": true,
+          "distance": 68.18204652474552,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 57.73345852589344,
+              "dy": -36.27174154822876,
+              "distance": 68.18204652474552,
+              "actual": 33.43537200544276,
+              "rawDamage": 33.43537200544277,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 87.00307314791976,
+              "dy": 38.155133134121684,
+              "distance": 95.00183641206536,
+              "actual": 33.43537200544279,
+              "rawDamage": 33.43537200544277,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 824.47999999983,
+          "ratio": 0.3665483738911076,
+          "low": true,
+          "target": {
+            "x": -130.61555511761833,
+            "y": -507.86058987105906
+          },
+          "origin": {
+            "x": -63.193176715431846,
+            "y": -552.796352863739
+          },
+          "visible": true,
+          "distance": 81.02468701045333,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -67.42237840218648,
+              "dy": 44.93576299267994,
+              "distance": 81.02468701045333,
+              "actual": 33.40950295005817,
+              "rawDamage": 33.40950295005817,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -82.18099777298177,
+              "dy": 19.660792571478964,
+              "distance": 84.50007786683724,
+              "actual": 33.40950295005817,
+              "rawDamage": 33.40950295005817,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 824.9199999998297,
+          "ratio": 0.3713360661987998,
+          "low": true,
+          "target": {
+            "x": -114.9610133025652,
+            "y": -517.4125505186607
+          },
+          "origin": {
+            "x": -93.05026977673764,
+            "y": -576.9020467295713
+          },
+          "visible": true,
+          "distance": 63.39622103313842,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": -21.91074352582757,
+              "dy": 59.4894962109106,
+              "distance": 63.39622103313842,
+              "actual": 33.374981294673546,
+              "rawDamage": 33.374981294673546,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 825.3599999998293,
+          "ratio": 0.374523758506492,
+          "low": true,
+          "target": {
+            "x": -110.16994539234305,
+            "y": -535.2326426543551
+          },
+          "origin": {
+            "x": -129.05052919238545,
+            "y": -580.9689001020017
+          },
+          "visible": true,
+          "distance": 49.48011408584092,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 18.880583800042402,
+              "dy": 45.73625744764661,
+              "distance": 49.48011408584092,
+              "actual": 33.35199643928894,
+              "rawDamage": 33.35199643928893,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 825.7999999998289,
+          "ratio": 0.3157813795116249,
+          "low": true,
+          "target": {
+            "x": -153.7394396912988,
+            "y": -573.7323293897222
+          },
+          "origin": {
+            "x": -165.0507886080333,
+            "y": -566.0571044030903
+          },
+          "visible": true,
+          "distance": 13.669516923122359,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 15.987345880220545,
+              "dy": -35.92995133170848,
+              "distance": 39.32628422560089,
+              "actual": 2.566857142849031,
+              "rawDamage": 33.77555836303142,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": 11.311348916734488,
+              "dy": -7.675224986631861,
+              "distance": 13.669516923122359,
+              "actual": 33.77555836303142,
+              "rawDamage": 33.77555836303142,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        },
+        {
+          "time": 826.2399999998285,
+          "ratio": 0.31910240515265037,
+          "low": true,
+          "target": {
+            "x": -188.05675623301244,
+            "y": -512.2452491223057
+          },
+          "origin": {
+            "x": -161.7780377520653,
+            "y": -488.4854510306602
+          },
+          "visible": true,
+          "distance": 35.42737713064056,
+          "reach": 104,
+          "radius": 104,
+          "halfArc": 1.12,
+          "hits": [
+            {
+              "dx": 3.6708537251317352,
+              "dy": -68.82469830906177,
+              "distance": 68.9225236363606,
+              "actual": 16.902480462476092,
+              "rawDamage": 33.751612107646814,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -15.719871672574413,
+              "dy": -72.17754900370687,
+              "distance": 73.86956711383054,
+              "actual": 2.64399999999182,
+              "rawDamage": 33.751612107646814,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -26.278718480947134,
+              "dy": -23.759798091645507,
+              "distance": 35.42737713064056,
+              "actual": 33.751612107646814,
+              "rawDamage": 33.751612107646814,
+              "blocked": false,
+              "big": false
+            },
+            {
+              "dx": -14.383083572353826,
+              "dy": -83.02966702919184,
+              "distance": 84.26623701120029,
+              "actual": 67.50322421529363,
+              "rawDamage": 33.751612107646814,
+              "blocked": false,
+              "big": false
+            }
+          ]
+        }
+      ],
+      "signatureStats": {
+        "uses": 0,
+        "usesWithMove": 0,
+        "movedBodies": 0,
+        "maxDisplacement": 0,
+        "lowShoveCasts": 75,
+        "lowShoveMoved": 185
+      },
+      "signatureSamples": [],
+      "ultimateStats": {
+        "uses": 40,
+        "pulses": 320,
+        "hits": 4546,
+        "damage": 124202.94792889182,
+        "bossDamage": 0,
+        "outside": 0,
+        "maxDistance": 117.95570724767633
+      },
+      "ultSamples": [
+        {
+          "time": 144.88000000000545,
+          "ratio": 1,
+          "x": 28.70940424670254,
+          "y": 778.9835607560658,
+          "kind": "rampage"
+        },
+        {
+          "time": 211.75999999999215,
+          "ratio": 1,
+          "x": -164.06043658892665,
+          "y": 744.0617118523548,
+          "kind": "rampage"
+        },
+        {
+          "time": 274.839999999993,
+          "ratio": 1,
+          "x": 193.57046950193686,
+          "y": 752.751803811573,
+          "kind": "rampage"
+        },
+        {
+          "time": 332.84000000002266,
+          "ratio": 1,
+          "x": 56.29484519397626,
+          "y": 751.049134660257,
+          "kind": "rampage"
+        },
+        {
+          "time": 374.520000000044,
+          "ratio": 1,
+          "x": -96.83051668812824,
+          "y": 701.5187237704475,
+          "kind": "rampage"
+        },
+        {
+          "time": 414.6000000000645,
+          "ratio": 1,
+          "x": 100.40306049917125,
+          "y": 656.8054675601613,
+          "kind": "rampage"
+        },
+        {
+          "time": 448.0800000000816,
+          "ratio": 0.9674228275856557,
+          "x": 168.0996436566604,
+          "y": 815.5076045622608,
+          "kind": "rampage"
+        },
+        {
+          "time": 479.5600000000977,
+          "ratio": 1,
+          "x": 257.6140899777825,
+          "y": 717.8428137082794,
+          "kind": "rampage"
+        },
+        {
+          "time": 511.0000000001138,
+          "ratio": 0.9778374587076838,
+          "x": 179.85273595622402,
+          "y": 204.3136815387288,
+          "kind": "rampage"
+        },
+        {
+          "time": 538.3200000000903,
+          "ratio": 0.9949369372225307,
+          "x": -469.5858692415474,
+          "y": 364.4191119891811,
+          "kind": "rampage"
+        },
+        {
+          "time": 563.0400000000678,
+          "ratio": 0.8386066770707331,
+          "x": 10.205201065363376,
+          "y": 641.3038986375511,
+          "kind": "rampage"
+        },
+        {
+          "time": 586.000000000047,
+          "ratio": 0.772245634231725,
+          "x": -211.67702755957185,
+          "y": 834.3585914884068,
+          "kind": "rampage"
+        }
+      ],
+      "damageByKind": {
+        "melee": {
+          "hits": 16099,
+          "damage": 404120.4446439808
+        },
+        "lightning": {
+          "hits": 3355,
+          "damage": 74380.28107098777
+        },
+        "bloodQuill": {
+          "hits": 1488,
+          "damage": 49358.4936096287
+        },
+        "dragon": {
+          "hits": 481,
+          "damage": 14263.007538768285
+        },
+        "vortex": {
+          "hits": 2135,
+          "damage": 63560.85856304484
+        },
+        "chakram": {
+          "hits": 614,
+          "damage": 17493.655873867177
+        }
+      },
+      "bossDamageByKind": {},
+      "traitLog": [
+        1143.9599999995396,
+        1170.1999999995157,
+        1185.239999999502,
+        1198.9599999994896,
+        1215.3599999994747
+      ],
+      "phaseLog": [],
+      "rootCuts": [],
+      "focusLog": [],
+      "signatureFinal": "",
+      "deathCause": {
+        "type": "hurt",
+        "at": 1222.799999999468,
+        "x": 2609.6,
+        "y": -436.9,
+        "hp": 0,
+        "maxHp": 195,
+        "sourceType": 3,
+        "big": false,
+        "kind": "contact",
+        "kindLabel": "Контакт",
+        "title": "Падший рыцарь",
+        "attack": "Контакт",
+        "mode": "contact",
+        "tip": "Контактный урон: держи дистанцию до врага. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+        "icon": "⚔",
+        "sx": 2616.6,
+        "sy": -431.3,
+        "hpBefore": 14.283171947121987,
+        "amount": 14.283171947121987,
+        "armor": 0.6009769439998768,
+        "trait": 0,
+        "resolved": 14.423446655997042,
+        "lethal": true
+      },
+      "fixtureUnlock": true,
+      "activeBuild": "berserkgore",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 4,
+      "name": "Берсерк",
+      "seed": 13288239,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 0,
+      "minAliveHpRatio": 0.026,
+      "minimumHpAt": 1217.84,
+      "lowHpSeconds": 65.72,
+      "init": {
+        "hp": 175,
+        "damage": 25.299999999999997,
+        "speed": 82,
+        "rate": 0.43,
+        "range": 104
+      },
+      "time": 1222.8,
+      "kills": 5072,
+      "level": 35,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": -0.14,
+      "maxHp": 195,
+      "gold": 215,
+      "earned": 1030,
+      "damageEvents": {
+        "count": 162,
+        "sum": 1523.2197086257688
+      },
+      "peakEnemies": 109,
+      "spawnCounts": {
+        "melee": 5108,
+        "archers": 53,
+        "guardians": 23,
+        "other": 0
+      },
+      "giftChoices": [
+        {
+          "time": 403.56,
+          "type": 1,
+          "accepted": false
+        },
+        {
+          "time": 575.2,
+          "type": 0,
+          "accepted": false
+        },
+        {
+          "time": 914.6,
+          "type": 2,
+          "accepted": false
+        }
+      ],
+      "acceptGifts": false,
+      "scrollUnlocked": true,
+      "ultimateUses": 40,
+      "peakOrdinaryArchers": 6,
+      "peakOrdinaryArcherShare": 0.182,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 0,
+          "finalGuardian": false,
+          "title": "КОСТЯНОЙ МАРШАЛ",
+          "start": 180,
+          "hp": 1049,
+          "maxHp": 1049,
+          "end": 205
+        },
+        {
+          "wave": 2,
+          "type": 1,
+          "finalGuardian": false,
+          "title": "ПРИЗРАЧНЫЙ АББАТ",
+          "start": 360,
+          "hp": 1727,
+          "maxHp": 1727,
+          "end": 403
+        },
+        {
+          "wave": 3,
+          "type": 2,
+          "finalGuardian": false,
+          "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+          "start": 540,
+          "hp": 2635,
+          "maxHp": 2635,
+          "end": 641
+        },
+        {
+          "wave": 4,
+          "type": 3,
+          "finalGuardian": false,
+          "title": "ПАДШИЙ МАРШАЛ",
+          "start": 720,
+          "hp": 3807,
+          "maxHp": 3807,
+          "end": 899
+        },
+        {
+          "wave": 5,
+          "type": 5,
+          "finalGuardian": false,
+          "title": "БАГРОВЫЙ СТРЕЛОК",
+          "start": 900,
+          "hp": 5274,
+          "maxHp": 5274,
+          "end": null,
+          "remainingHp": 3414
+        },
+        {
+          "wave": 6,
+          "type": 6,
+          "finalGuardian": false,
+          "title": "МАГ ПЕЧАТЕЙ",
+          "start": 1080,
+          "hp": 7069,
+          "maxHp": 7069,
+          "end": null,
+          "remainingHp": 5928
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 9.8,
+          "level": 2,
+          "offered": [
+            "Жадность",
+            "Зеркальный лук",
+            "Первая кровь"
+          ],
+          "chosen": "Жадность"
+        },
+        {
+          "time": 19.92,
+          "level": 3,
+          "offered": [
+            "Пламя",
+            "Обет железа",
+            "Закалка"
+          ],
+          "chosen": "Закалка"
+        },
+        {
+          "time": 24.92,
+          "level": 4,
+          "offered": [
+            "Кровавая метка",
+            "Кристалл эха",
+            "Молния"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 34.92,
+          "level": 5,
+          "offered": [
+            "Притяжение",
+            "Молния",
+            "Метательное копьё"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 45.08,
+          "level": 6,
+          "offered": [
+            "Регенерация",
+            "Молния",
+            "Маленький дракон"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 56.12,
+          "level": 7,
+          "offered": [
+            "Молния",
+            "Притяжение",
+            "Метательное копьё"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 70.76,
+          "level": 8,
+          "offered": [
+            "Молния",
+            "Жадность",
+            "Компас изгнанника"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 83.32,
+          "level": 9,
+          "offered": [
+            "Молния",
+            "Небесный молот",
+            "Вампиризм"
+          ],
+          "chosen": "Вампиризм"
+        },
+        {
+          "time": 100.56,
+          "level": 10,
+          "offered": [
+            "Охотничий инстинкт",
+            "Выплеск яда",
+            "Молния"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 120.08,
+          "level": 11,
+          "offered": [
+            "Точность",
+            "Молния",
+            "Перо Эдрика"
+          ],
+          "chosen": "Перо Эдрика"
+        },
+        {
+          "time": 142.84,
+          "level": 12,
+          "offered": [
+            "Гравитационная печать",
+            "Молния",
+            "Закалка"
+          ],
+          "chosen": "Молния"
+        },
+        {
+          "time": 163.56,
+          "level": 13,
+          "offered": [
+            "Охотничий инстинкт",
+            "Перо Эдрика",
+            "Выплеск яда"
+          ],
+          "chosen": "Перо Эдрика"
+        },
+        {
+          "time": 187.24,
+          "level": 14,
+          "offered": [
+            "Перо Эдрика",
+            "Могильная цепь",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Перо Эдрика"
+        },
+        {
+          "time": 205.12,
+          "level": 15,
+          "offered": [
+            "Выплеск яда",
+            "Закалка",
+            "Перо Эдрика"
+          ],
+          "chosen": "Перо Эдрика"
+        },
+        {
+          "time": 223.88,
+          "level": 16,
+          "offered": [
+            "Охотничий инстинкт",
+            "Порыв воздуха",
+            "Перо Эдрика"
+          ],
+          "chosen": "Перо Эдрика"
+        },
+        {
+          "time": 256.6,
+          "level": 17,
+          "offered": [
+            "Костяной заслон",
+            "Охотничий инстинкт",
+            "Маленький дракон"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 290.76,
+          "level": 18,
+          "offered": [
+            "Маленький дракон",
+            "Лёгкая поступь",
+            "Костяной заслон"
+          ],
+          "chosen": "Лёгкая поступь"
+        },
+        {
+          "time": 322.76,
+          "level": 19,
+          "offered": [
+            "Маленький дракон",
+            "Охотничий инстинкт",
+            "Могильная цепь"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 353.68,
+          "level": 20,
+          "offered": [
+            "Маленький дракон",
+            "Охотничий инстинкт",
+            "Рунные мины"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 395.92,
+          "level": 21,
+          "offered": [
+            "Рунные мины",
+            "Страж рассвета",
+            "Маленький дракон"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 418.28,
+          "level": 22,
+          "offered": [
+            "Охотничий инстинкт",
+            "Пламя",
+            "Маленький дракон"
+          ],
+          "chosen": "Маленький дракон"
+        },
+        {
+          "time": 452.2,
+          "level": 23,
+          "offered": [
+            "Гравитационная печать",
+            "Охотничий инстинкт",
+            "Зоркий ворон"
+          ],
+          "chosen": "Гравитационная печать"
+        },
+        {
+          "time": 489.8,
+          "level": 24,
+          "offered": [
+            "Рунные мины",
+            "Гравитационная печать",
+            "Регенерация"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 541.92,
+          "level": 25,
+          "offered": [
+            "Охотничий инстинкт",
+            "Гравитационная печать",
+            "Ледяная глыба"
+          ],
+          "chosen": "Гравитационная печать"
+        },
+        {
+          "time": 585.24,
+          "level": 26,
+          "offered": [
+            "Гравитационная печать",
+            "Охотничий инстинкт",
+            "Колокол Леи"
+          ],
+          "chosen": "Гравитационная печать"
+        },
+        {
+          "time": 639.28,
+          "level": 27,
+          "offered": [
+            "Могильная цепь",
+            "Страж рассвета",
+            "Гравитационная печать"
+          ],
+          "chosen": "Гравитационная печать"
+        },
+        {
+          "time": 697.32,
+          "level": 28,
+          "offered": [
+            "Гравитационная печать",
+            "Охотничий инстинкт",
+            "Пламя"
+          ],
+          "chosen": "Гравитационная печать"
+        },
+        {
+          "time": 738.6,
+          "level": 29,
+          "offered": [
+            "Страж рассвета",
+            "Лунный чакрам",
+            "Охотничий инстинкт"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 802.48,
+          "level": 30,
+          "offered": [
+            "Регенерация",
+            "Метательное копьё",
+            "Лунный чакрам"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 859.56,
+          "level": 31,
+          "offered": [
+            "Охотничий инстинкт",
+            "Погребальный реликварий",
+            "Лунный чакрам"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 924.4,
+          "level": 32,
+          "offered": [
+            "Охотничий инстинкт",
+            "Порыв воздуха",
+            "Лунный чакрам"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 985.64,
+          "level": 33,
+          "offered": [
+            "Регенерация",
+            "Погребальный реликварий",
+            "Лунный чакрам"
+          ],
+          "chosen": "Регенерация"
+        },
+        {
+          "time": 1071.12,
+          "level": 34,
+          "offered": [
+            "Охотничий инстинкт",
+            "Луч бездны",
+            "Лунный чакрам"
+          ],
+          "chosen": "Лунный чакрам"
+        },
+        {
+          "time": 1145.2,
+          "level": 35,
+          "offered": [
+            "Охотничий инстинкт",
+            "Лунный чакрам",
+            "Компас изгнанника"
+          ],
+          "chosen": "Лунный чакрам"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 75,
+          "level": 7,
+          "enemies": 7,
+          "damage": 25.299999999999997,
+          "speed": 82,
+          "regen": 0.5
+        },
+        {
+          "time": 120,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 163,
+          "level": 10,
+          "enemies": 8,
+          "damage": 25.299999999999997,
+          "speed": 82,
+          "regen": 0.5
+        },
+        {
+          "time": 180,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 255,
+          "level": 13,
+          "enemies": 14,
+          "damage": 25.299999999999997,
+          "speed": 82,
+          "regen": 0.5
+        },
+        {
+          "time": 240,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 363,
+          "level": 16,
+          "enemies": 16,
+          "damage": 25.299999999999997,
+          "speed": 82,
+          "regen": 0.5
+        },
+        {
+          "time": 300,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 487,
+          "level": 18,
+          "enemies": 15,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.5
+        },
+        {
+          "time": 360,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 629,
+          "level": 20,
+          "enemies": 17,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.5
+        },
+        {
+          "time": 420,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 790,
+          "level": 22,
+          "enemies": 23,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.5
+        },
+        {
+          "time": 480,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 993,
+          "level": 23,
+          "enemies": 22,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.5
+        },
+        {
+          "time": 540,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 1223,
+          "level": 24,
+          "enemies": 52,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.72
+        },
+        {
+          "time": 600,
+          "hp": 145.1,
+          "maxHp": 195,
+          "kills": 1553,
+          "level": 26,
+          "enemies": 70,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.72
+        },
+        {
+          "time": 660,
+          "hp": 144.5,
+          "maxHp": 195,
+          "kills": 1894,
+          "level": 27,
+          "enemies": 54,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.72
+        },
+        {
+          "time": 720,
+          "hp": 147.3,
+          "maxHp": 195,
+          "kills": 2178,
+          "level": 28,
+          "enemies": 90,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.72
+        },
+        {
+          "time": 780,
+          "hp": 119.7,
+          "maxHp": 195,
+          "kills": 2551,
+          "level": 29,
+          "enemies": 78,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.72
+        },
+        {
+          "time": 840,
+          "hp": 79.3,
+          "maxHp": 195,
+          "kills": 2872,
+          "level": 30,
+          "enemies": 96,
+          "damage": 25.299999999999997,
+          "speed": 88.56,
+          "regen": 0.94
+        },
+        {
+          "time": 900,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 3200,
+          "level": 31,
+          "enemies": 83,
+          "damage": 29.094999999999995,
+          "speed": 88.56,
+          "regen": 0.94
+        },
+        {
+          "time": 960,
+          "hp": 176.7,
+          "maxHp": 195,
+          "kills": 3496,
+          "level": 32,
+          "enemies": 75,
+          "damage": 29.094999999999995,
+          "speed": 88.56,
+          "regen": 0.94
+        },
+        {
+          "time": 1020,
+          "hp": 149.5,
+          "maxHp": 195,
+          "kills": 3828,
+          "level": 33,
+          "enemies": 96,
+          "damage": 29.094999999999995,
+          "speed": 88.56,
+          "regen": 1.16
+        },
+        {
+          "time": 1080,
+          "hp": 120,
+          "maxHp": 195,
+          "kills": 4187,
+          "level": 34,
+          "enemies": 62,
+          "damage": 29.094999999999995,
+          "speed": 88.56,
+          "regen": 1.16
+        },
+        {
+          "time": 1140,
+          "hp": 84.2,
+          "maxHp": 195,
+          "kills": 4539,
+          "level": 34,
+          "enemies": 79,
+          "damage": 29.094999999999995,
+          "speed": 88.56,
+          "regen": 1.16
+        },
+        {
+          "time": 1200,
+          "hp": 27.3,
+          "maxHp": 195,
+          "kills": 4930,
+          "level": 35,
+          "enemies": 63,
+          "damage": 29.094999999999995,
+          "speed": 88.56,
+          "regen": 1.16
+        }
+      ],
+      "dashes": 271,
+      "commands": 3981,
+      "frames": 30570,
+      "finalStats": {
+        "damage": 29.094999999999995,
+        "speed": 88.56,
+        "regen": 1.16,
+        "armor": 0.04,
+        "rate": 0.43,
+        "fire": 0,
+        "bolt": 6,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 5,
+        "leech": 0.01
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 4,
+      "name": "Берсерк",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 1222.8,
+      "maxTime": 1222.8,
+      "avgTime": 1222.8,
+      "avgKills": 5072,
+      "avgLevel": 35,
+      "avgMinAliveHpRatio": 0.03,
+      "avgLowHpSeconds": 65.72
+    }
+  ]
+}
