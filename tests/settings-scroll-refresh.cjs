@@ -1,0 +1,21 @@
+// Actual panel()/settings/pause settings functions; scrollTop is modeled, not a physical iPhone test.
+const fs=require('node:fs'),vm=require('node:vm'),A=require('node:assert/strict'),path=require('node:path');
+const root=process.argv[2]||path.resolve(__dirname,'..');
+const ui=fs.readFileSync(root+'/src/ui.js','utf8'),settings=fs.readFileSync(root+'/settings.js','utf8');
+let scrollPanel={scrollTop:0,innerHTML:'',classList:{toggle(){}}},menu={classList:{remove(){}}},writes=[];
+const ctx=vm.createContext({document:{querySelector(){return null},createElement:()=>({style:{}}),body:{appendChild(){}},addEventListener(){}},window:null,$:id=>id==='panel'?scrollPanel:menu,localStorage:{getItem:()=>null,setItem:(k,v)=>writes.push([k,v])},resetArtDensity(){},performance:{now:()=>0},addEventListener(){},canvas:{width:390,height:844},state:'menu',CampaignMapLoad:{cancel(){}},Atlas:{},clock:()=>'',time:0,p:{challenge:null},save:{mapChart:false}});
+ctx.window=ctx;vm.runInContext(ui.slice(ui.indexOf('function panel(html)'),ui.indexOf('$( "menu" ).addEventListener')),ctx);vm.runInContext(settings,ctx);vm.runInContext(ui.slice(ui.indexOf('function pauseTab(tab)'),ui.indexOf('function resume()')),ctx);
+const run=s=>vm.runInContext(s,ctx);
+const check=(expr,offset,expected=offset)=>{scrollPanel.scrollTop=offset;run(expr);A.equal(scrollPanel.scrollTop,expected,expr);};
+run('openSettings()');scrollPanel.scrollTop=270;run('toggleSetting("fps")');const menuScroll=scrollPanel.scrollTop;
+ctx.state='pause';run('pauseTab("settings")');scrollPanel.scrollTop=190;run('pauseSetting("fps")');const pauseScroll=scrollPanel.scrollTop;
+console.log(JSON.stringify({menuBefore:270,menuAfter:menuScroll,pauseBefore:190,pauseAfter:pauseScroll,writes:writes.length}));
+A.equal(menuScroll,270);A.equal(pauseScroll,190);
+ctx.state='menu';check('openSettings()',201,0);check('toggleSetting("damageNumbers")',211);check('toggleMusic()',221);check('changeGraphics("medium")',231);check('changeGraphics("high")',241);check('changeRenderResolution("sharp")',251);check('changeMusicVolume(.45)',261);check('toggleSetting("fps")',-17,0);
+A.match(scrollPanel.innerHTML,/На экран «Домой»/);A.equal(run('gameSettings.musicVolume'),.45);A.equal(run('gameSettings.renderResolution'),'sharp');
+check('panel("<h2>ПРОГРЕСС</h2>")',250,0);check('openSettings()',180,0);
+run('panel("<h2>Другой экран</h2>")');check('toggleSetting("fps")',280,0);
+ctx.state='pause';check('pauseTab("settings")',220,0);check('pauseSetting("joystick")',222);check('pauseSetting("music")',232);check('pauseGraphics("low")',242);check('pauseGraphics("high")',252);check('changeRenderResolution("auto")',262);check('pauseTab("settings")',272,0);
+run('panel("<h2>Другой экран паузы</h2>")');check('pauseSetting("fps")',280,0);A.equal(run('state'),'pause');A.equal(run('gameSettings.renderResolution'),'auto');
+const saved=JSON.parse(writes.at(-1)[1]);A.deepEqual(saved,JSON.parse(run('JSON.stringify(gameSettings)')));
+console.log('PASS menu/pause same-screen refresh, fresh navigation/explicit entry and negative overscroll reset, settings persisted unchanged');

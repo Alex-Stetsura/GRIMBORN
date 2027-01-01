@@ -737,6 +737,7 @@ const WeaponVisuals=(()=>{
   // The actual Morbius body/hand release plus projectile is sufficient.
   // Never lay a second fake flying bat or golden multi-arrow cast over it.
   if(v?.hero===3&&(v.kind==="bat"||v.baseKind==="bat"))return;
+  if(v?.hero===7&&v.kind==="ashasArc"&&v.baseKind==="ashasArc")return; // true bind owns its accepted hand/thread cue
   if(recordPrimaryRelease(v))return; // one actual projectile, not a floating duplicate cast sprite
   if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex"||areaSourceKinds.has(v.kind)||(v.kind==="ice"&&v.radius>0))return;
   const orbit=time*1.8;
@@ -1559,7 +1560,7 @@ if(p.dragon&&typeof DragonCompanion!=="undefined"){
 }
 drawOrbitingBlades();
 drawHeroUltimateVisuals();
-Malkar.draw();ArchanitArt.actors();
+Malkar.draw(true);ArchanitArt.actors();
 
 // Do not make the entire character translucent while protected. A small
 // independent ground outline indicates protection after the burst itself.

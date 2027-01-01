@@ -1660,6 +1660,8 @@ function drawAttackFx(kind,x,y,scale){
  // A real hex release is the sole traveling curse, not a second fake
  // circle/triangle. Impact and spread effects still draw separately.
  if(kind===6&&window.HeroMotion?.has(6)&&typeof WeaponVisuals!=="undefined"&&WeaponVisuals.witchPrimaryPose())return;
+ // A real accepted Malkar bind already draws the authored hand cue and thread.
+ if(kind===7&&window.HeroMotion?.has(7)&&Malkar.primaryPose())return;
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);
@@ -1785,7 +1787,8 @@ function drawDashPlayer(d,sprite,x,y,scale){
  if(d.kind!==3&&window.HeroMotion?.has(artId)){
   const attack=AnimationState.attackProgress,casting=attack>=0&&attack<1;
   let pose;
-  if(casting)pose=active?HeroMotion.dashCastPose(artId,AnimationState.direction,attack):sprite;
+  const malkar=d.kind===7?Malkar.primaryPose():null;
+  if(casting)pose=active?(malkar?HeroMotion.action(7,malkar.dir,17):HeroMotion.dashCastPose(artId,AnimationState.direction,attack)):sprite;
   else if(active)pose=HeroMotion.action(artId,dir,age<.09?10:11);
   else pose=after<.07?HeroMotion.action(artId,dir,11):sprite;
   const size=d.kind===8?Archanit.size(p):36;
@@ -1859,7 +1862,8 @@ function drawActor(x,y,type,color,scale=1,e){
    // half the web window is reserved in that case; other attack poses resume.
    webBody=web>=0&&webProgress>=0&&(!(progress>=0&&progress<1)&&!spit||webProgress<.5);
   }
-  const stage=webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
+  const malkar=hero===7&&window.HeroMotion?.has(7)?Malkar.primaryPose():null;
+  const stage=malkar?(malkar.age<.12?2:3):webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   const authored=window.HeroMotion,artId=hero===8?80+Archanit.stage(p):hero;
@@ -1919,6 +1923,7 @@ function drawActor(x,y,type,color,scale=1,e){
  }
  const dash=type===-1?AnimationState.dashVisual:null;
  if(dash)dashTrail(dash,scale);
+ if(type===-1&&hero===7)Malkar.drawEchoOverlay(); // solid copy above its own translucent trail
  drawShadow(x,y,scale);
  const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
  if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&([0,1,2,3,7,8,9].includes(hero)||window.HeroMotion?.has(hero))&&artDensity>1;

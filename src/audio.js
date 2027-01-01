@@ -1005,6 +1005,25 @@ const soundtrack = (() => {
   }
   updateLandscape();
  }
+ // Distinct material transitions on committed player interactions only.
+ // Enemy arrivals retain their own rift:exit cue; no persistent portal loop.
+ function portalEntry(fold){
+  if(state!=="play")return;
+  const at=beginCue(fold?"portal:fold":"portal:nightmare",.22,true);if(at===null)return;
+  if(fold){
+   // Tight tear, passing air, short crystal closure at the paired gate.
+   foley(at,"silk",.12,.13,1720,.34,true);
+   foley(at+.035,"wind",.14,.22,960,.59,true);
+   foley(at+.105,"glass",.11,.22,2580,.83,true);
+  }else{
+   // A heavier threshold: pressure, arcane surge, distant impact.
+   foley(at,"mass",.18,.24,620,.19,true);
+   foley(at+.045,"arcane",.17,.36,1550,.67,true);
+   foley(at+.12,"thunder",.13,.36,780,.42,true);
+  }
+ }
+ GameEvents.on("portal:entered",()=>portalEntry(false));
+ GameEvents.on("abyss:quest-fold-cross",()=>portalEntry(true));
  GameEvents.on("altar:activated",altarReward);
  GameEvents.on("weapon:cast",playCast);
  GameEvents.on("player:dash",v=>heroCue(v,"dash"));

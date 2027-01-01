@@ -1020,11 +1020,11 @@ function pauseSetting(key){
  gameSettings[key]=!gameSettings[key];saveGameSettings();window.MobileControls?.visibility();
  if(key==="music")window.soundtrack?.setEnabled(gameSettings.music);
  if(key==="sfx")window.soundtrack?.setEffectsEnabled?.(gameSettings.sfx);
- pauseTab("settings");
+ refreshSettingsScreen(true);
 }
 function pauseGraphics(value){
  if(state!=="pause"||!["low","medium","high"].includes(value))return;
- gameSettings.graphics=value;resetArtDensity();saveGameSettings();pauseTab("settings");
+ gameSettings.graphics=value;resetArtDensity();saveGameSettings();refreshSettingsScreen(true);
 }
 
 function resume(){
