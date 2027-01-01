@@ -2,6 +2,11 @@
    audio, network or blocking full-atlas baking. Gameplay remains lazy. */
 window.NocturnePrewarm=(()=>{
  let generation=0,signature="";
+ // A fully drained idle queue never sees the subsequent play state. A long
+ // run can evict the spawn atlas; allow the next menu to warm those misses
+ // even with the same hero, region and viewport. A successful start also
+ // invalidates any queued callbacks from the previous menu generation.
+ GameEvents.on("run:beforeStart",()=>{generation++;signature="";});
  const early=[[0,1,2],[8,9,13],[10,11,0],[21,22,23],[25,26,27],[29,30,31],[33,34,35],[37,38,39]];
  function menu(heroId,mapId){
   if(window.RegionMobArt&&window.RegionMobArt.ready(mapId)!==true)return;

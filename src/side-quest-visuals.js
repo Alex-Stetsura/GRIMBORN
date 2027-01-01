@@ -33,6 +33,7 @@ function drawSideQuestSites(){
  if(q?.necropolis)NecropolisEpitaphs.draw(q);
  if(q?.cart)VillageCart.draw(q);
  if(q?.procession)CathedralRouteJourney.drawQuest(q);
+ if(q?.voidFold)AbyssQuestFold.draw(q);
  if(q?.phase==="active"){
   const col=q.def.color;
   if(q.def.mode==="hold"&&!q.cart&&!q.procession){c.save();c.strokeStyle=col;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,0,Math.PI*2);c.stroke();c.globalAlpha=.9;c.beginPath();c.ellipse(X(q.x),Y(q.y),55,55*.72,0,-Math.PI/2,-Math.PI/2+Math.min(1,q.hold/12)*Math.PI*2);c.stroke();c.restore();}
