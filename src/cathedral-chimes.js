@@ -216,7 +216,7 @@ const CathedralRouteJourney=(()=>{
 // run; only a land with its actual Guardian clear may offer an alternative.
 const ChapterReplayChoice=(()=>{
  let next=null,active=null;
- const available=(id=5)=>[1,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||!!CathedralChimes.layout(true));
+ const available=(id=5)=>[0,1,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===5&&!!CathedralChimes.layout(true));
  const selected=id=>next===id;
  function select(alternate){
   if(state!=="menu"||typeof alternate!=="boolean"||!available(map)||CampaignMapLoad.active())return false;
@@ -227,17 +227,18 @@ const ChapterReplayChoice=(()=>{
   if(wanted===map&&available(map)&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active())active={map,player:p};
   return active?.map===5; // physical layout only in the Cathedral
  }
- function caveActive(){return active?.map===1&&active.player===p&&map===1;}
+ function activeFor(id){return active?.map===id&&active.player===p&&map===id;}
+ function caveActive(){return activeFor(1);}
  function clear(){next=null;}
  function controls(id){
   if(map!==id||!available(id))return "";
-  const cathedral=id===5,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":"ЭХО ПОД КАМНЕМ";
+  const cathedral=id===5,forest=id===0,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":"ЭХО ПОД КАМНЕМ";
   const chosen=selected(id);
   return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ${head}</b><small>${note}</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!chosen?"start":""}" onclick="ChapterReplayChoice.select(false)">${!chosen?"✓ ":""}${first}</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${chosen?"start":""}" onclick="ChapterReplayChoice.select(true)">${chosen?"✓ ":""}${second}</button></div></div>`;
  }
- const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":" · Эхо под камнем":"";
+ const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":" · Эхо под камнем":"";
  GameEvents.on("run:beforeStart",()=>{active=null;});
- return Object.freeze({available,select,consume,caveActive,clear,controls,summary});
+ return Object.freeze({available,select,consume,caveActive,activeFor,clear,controls,summary});
 })();
 // Compatibility for the previously published Cathedral selection/tests.
 const CathedralReplayRoad=ChapterReplayChoice;
