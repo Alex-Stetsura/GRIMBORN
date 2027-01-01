@@ -57,3 +57,28 @@ The offline HTML exports intentionally remove the manifest and Apple touch
 icon links. The inliner marks these copies as portable so Settings points to
 the canonical install target rather than advertising installation of the copy.
 The portable archive itself does not need network access for gameplay.
+
+## Local source closure for a future app wrapper
+
+`node scripts/inspect-app-source.cjs` prints a deterministic JSON inventory
+of the canonical local runtime (entry, scripts, styles and their assets,
+manifest icons, and the two dynamically loaded Guardian/recurring
+registrars). Each entry records its exact byte count and SHA-256. It checks
+the current deferred hero/Guardian/recurring/mob manifest group contracts and
+fails if required files or registrars are missing or mapped incorrectly.
+A new literal script-element loader or unsupported source structure requires
+an explicit closure audit rather than silently dropping dependencies.
+
+`node scripts/inspect-app-source.cjs --export ../grimborn-app-source` creates
+a new **external** directory containing only those checked runtime files and
+`app-source-manifest.json`. Every copied byte is checked against the manifest;
+existing targets and paths inside this checkout are refused. Do not commit the
+exported game a second time. This is a source resource package for a potential
+local WebKit wrapper, not a signed iOS application, not an installer and not
+an App Store release. No Mac/Xcode or physical-device validation takes place.
+The local app wrapper still needs its own build, signing and real-device
+storage/graphics/audio/gesture acceptance before distribution.
+
+`node tests/app-source-closure.cjs` verifies deterministic export and failure
+cases on a small synthetic tree; `node tests/app-source-closure.cjs --actual`
+also checks the full current canonical source without duplicating it.

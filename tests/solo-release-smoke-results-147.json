@@ -1,0 +1,321 @@
+{
+  "reference": "exact TEST.146 (32db6c8)",
+  "passed": 58,
+  "total": 58,
+  "physicalIPhone": false,
+  "results": [
+    {
+      "name": "chapter-journey",
+      "ok": true,
+      "seconds": 4
+    },
+    {
+      "name": "expedition",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "expedition-ledger",
+      "ok": true,
+      "seconds": 2.2
+    },
+    {
+      "name": "guardian-battle-shifts",
+      "ok": true,
+      "seconds": 5.3
+    },
+    {
+      "name": "guardian-transformations",
+      "ok": true,
+      "seconds": 15.5
+    },
+    {
+      "name": "regional-guardian-phases",
+      "ok": true,
+      "seconds": 14.7
+    },
+    {
+      "name": "guardian-root-barrier",
+      "ok": true,
+      "seconds": 19.6
+    },
+    {
+      "name": "recurring-boss-pressure",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "recurring-boss-pressures",
+      "ok": true,
+      "seconds": 13.8
+    },
+    {
+      "name": "recurring-boss-shifts",
+      "ok": true,
+      "seconds": 12.7
+    },
+    {
+      "name": "recurring-pressure-arena",
+      "ok": true,
+      "seconds": 2.2
+    },
+    {
+      "name": "special-guardian-aim",
+      "ok": true,
+      "seconds": 11.4
+    },
+    {
+      "name": "guardians",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "forest-guardian-art",
+      "ok": true,
+      "seconds": 2.5
+    },
+    {
+      "name": "guardian-art-cross-map",
+      "ok": true,
+      "seconds": 4.2
+    },
+    {
+      "name": "campaign-roster-audit",
+      "ok": true,
+      "seconds": 2.4
+    },
+    {
+      "name": "ordinary-raster-coverage",
+      "ok": true,
+      "seconds": 6
+    },
+    {
+      "name": "mob-art-v2-runtime",
+      "ok": true,
+      "seconds": 4.4
+    },
+    {
+      "name": "hero-portfolios",
+      "ok": true,
+      "seconds": 4.7
+    },
+    {
+      "name": "hero-signatures",
+      "ok": true,
+      "seconds": 2
+    },
+    {
+      "name": "hero-ultimates",
+      "ok": true,
+      "seconds": 4.4
+    },
+    {
+      "name": "current-heroes-50",
+      "ok": true,
+      "seconds": 2
+    },
+    {
+      "name": "friend-heroes",
+      "ok": true,
+      "seconds": 2
+    },
+    {
+      "name": "friend-hero-visuals",
+      "ok": true,
+      "seconds": 2.9
+    },
+    {
+      "name": "arachnid-spit-dash-audit",
+      "ok": true,
+      "seconds": 15.1
+    },
+    {
+      "name": "gold-altar",
+      "ok": true,
+      "seconds": 10.2
+    },
+    {
+      "name": "gold-altar-activation",
+      "ok": true,
+      "seconds": 2.5
+    },
+    {
+      "name": "save-transfer-native",
+      "ok": true,
+      "seconds": 3
+    },
+    {
+      "name": "save-recovery",
+      "ok": true,
+      "seconds": 9.8
+    },
+    {
+      "name": "save-cross-tab",
+      "ok": true,
+      "seconds": 4.5
+    },
+    {
+      "name": "audio",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "name": "music",
+      "ok": true,
+      "seconds": 0.5
+    },
+    {
+      "name": "weather",
+      "ok": true,
+      "seconds": 2.8
+    },
+    {
+      "name": "landscape-altar-audio",
+      "ok": true,
+      "seconds": 0.4
+    },
+    {
+      "name": "style-reference-lock",
+      "ok": true,
+      "seconds": 4.6
+    },
+    {
+      "name": "mobile-controls",
+      "ok": true,
+      "seconds": 0.2
+    },
+    {
+      "name": "mobile-layout-stability",
+      "ok": true,
+      "seconds": 1.5
+    },
+    {
+      "name": "mobile-cramped-viewport",
+      "ok": true,
+      "seconds": 5
+    },
+    {
+      "name": "mobile-editor-pointer-owner",
+      "ok": true,
+      "seconds": 0.2
+    },
+    {
+      "name": "fps-lifecycle-gap",
+      "ok": true,
+      "seconds": 1.8
+    },
+    {
+      "name": "mobile-compact-prompts",
+      "ok": true,
+      "seconds": 0.2
+    },
+    {
+      "name": "mobile-run-lifecycle-audit",
+      "ok": true,
+      "seconds": 1.7
+    },
+    {
+      "name": "mobile-page-lifecycle-native",
+      "ok": true,
+      "seconds": 1.9
+    },
+    {
+      "name": "nocturne-prewarm-reentry",
+      "ok": true,
+      "seconds": 3.9
+    },
+    {
+      "name": "death-review",
+      "ok": true,
+      "seconds": 2.7
+    },
+    {
+      "name": "app-install-manifest",
+      "ok": true,
+      "seconds": 0.6
+    },
+    {
+      "name": "app-install-guidance",
+      "ok": true,
+      "seconds": 0.1
+    },
+    {
+      "name": "projectile-cover",
+      "ok": true,
+      "seconds": 1.7
+    },
+    {
+      "name": "cave-expedition",
+      "ok": true,
+      "seconds": 6.5
+    },
+    {
+      "name": "village-expedition",
+      "ok": true,
+      "seconds": 5.2
+    },
+    {
+      "name": "swamp-expedition",
+      "ok": true,
+      "seconds": 5.1
+    },
+    {
+      "name": "fortress-expedition",
+      "ok": true,
+      "seconds": 4.3
+    },
+    {
+      "name": "cathedral-expedition",
+      "ok": true,
+      "seconds": 4.6
+    },
+    {
+      "name": "necropolis-expedition",
+      "ok": true,
+      "seconds": 4.8
+    },
+    {
+      "name": "abyss-expedition",
+      "ok": true,
+      "seconds": 4.7
+    },
+    {
+      "name": "sharp-resolution",
+      "ok": true,
+      "seconds": 12.3
+    },
+    {
+      "name": "app-viewport-regression",
+      "ok": true,
+      "seconds": 2.3
+    },
+    {
+      "name": "death-review-tactics",
+      "ok": true,
+      "seconds": 3.2
+    }
+  ],
+  "additionalUniqueGroups": [
+    {
+      "name": "Fortress alternate replay integrated pair",
+      "ok": true
+    },
+    {
+      "name": "multitrail native 390x844",
+      "ok": true
+    },
+    {
+      "name": "multitrail native 844x390",
+      "ok": true
+    },
+    {
+      "name": "app source dependency closure fixture",
+      "ok": true
+    },
+    {
+      "name": "app source actual exact staged integration and missing registrars",
+      "ok": true
+    }
+  ],
+  "totalIncludingAdditional": 63
+}
