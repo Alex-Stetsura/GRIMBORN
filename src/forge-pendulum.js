@@ -38,7 +38,7 @@ const ForgePendulum=(()=>{
   if(e.x!==q.ox||e.y!==q.oy||!clear(e,next)||LocationGeometry.firstBlock(map,old.x,old.y,next.x-old.x,next.y-old.y,6)){e.forgeSwing=null;e.forgeRecover=R.recover;return;}
   q.elapsed=elapsed;q.x=next.x;q.y=next.y;
   if(!q.hit&&cavePointSegment(p.x,p.y,old.x,old.y,next.x,next.y)<=R.hitRadius&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){
-   q.hit=true;if(p.hp>0&&p.inv<=0&&!(p.burst>0))takeDamage(e.damage*1.16,{sourceType:e.type,x:q.x,y:q.y,kind:'forge-pendulum'});
+   q.hit=true;if(p.hp>0&&p.inv<=0&&!(p.burst>0))takeDamage(e.damage*1.16*nightEnemyDamageFactor(e),{sourceType:e.type,x:q.x,y:q.y,kind:'forge-pendulum'});
   }
   if(elapsed>=q.duration-1e-8){e.forgeSwing=null;e.forgeRecover=R.recover;e.attackAnim=R.recover;}
  }

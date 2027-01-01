@@ -44,7 +44,7 @@ const LateSpecies=(()=>{
  }
  function chainContact(e){const q=e.lateChain;if(!q||q.hit||q.life<=0)return;const dx=q.b.x-q.a.x,dy=q.b.y-q.a.y,k=clamp(((p.x-q.a.x)*dx+(p.y-q.a.y)*dy)/(dx*dx+dy*dy||1),0,1),x=q.a.x+k*dx,y=q.a.y+k*dy;
   if(Math.hypot(p.x-x,p.y-y)>R.chainReach||LocationGeometry.firstBlock(map,x,y,p.x-x,p.y-y,0)||p.inv>0||p.burst>0)return;
-  q.hit=true;takeDamage(e.damage*1.12,{sourceType:e.type,x,y,kind:'fortress-chain'});
+  q.hit=true;takeDamage(e.damage*1.12*nightEnemyDamageFactor(e),{sourceType:e.type,x,y,kind:'fortress-chain'});
  }
  function guardAlly(e,o){return o&&o!==e&&!o.dead&&!o.big&&!o.encounterId&&[26,27].includes(o.type)&&dist(e,o)<=NightRules.defs[e.type].range&&!LocationGeometry.firstBlock(map,e.x,e.y,o.x-e.x,o.y-e.y,0);}
  function guardGoal(e,o){if(!guardAlly(e,o))return null;const dx=p.x-o.x,dy=p.y-o.y,n=Math.hypot(dx,dy)||1;if(n<50)return null;const x=o.x+dx/n*R.guardGap,y=o.y+dy/n*R.guardGap;if(LocationGeometry.blocked(map,x,y,11)||LocationGeometry.firstBlock(map,x,y,o.x-x,o.y-y,0))return null;return {x,y};}

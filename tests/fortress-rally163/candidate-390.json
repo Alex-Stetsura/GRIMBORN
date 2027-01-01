@@ -1,0 +1,4553 @@
+{
+  "view": [
+    390,
+    844,
+    3
+  ],
+  "rows": [
+    {
+      "id": 26,
+      "hz": 22,
+      "mode": "active",
+      "before": {
+        "id": 26,
+        "hz": 22,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.5454545454554,
+        "factor": 1.2,
+        "damage": 12.480000000000018,
+        "raw": [
+          {
+            "raw": 12.48,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.5454545454554
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 12.480000000000018,
+            "resolved": 12.48,
+            "at": 302.5454545454554,
+            "hp": 987.52,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 987.52
+          }
+        ],
+        "hp": 987.52,
+        "wound": 302.5454545454554,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 12.480000000000018,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.5454545454554,
+            "x": 0,
+            "y": 0,
+            "hp": 987.52,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 12.480000000000018,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 12.48,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.2545454545454495,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 26,
+        "hz": 22,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.5454545454554,
+        "factor": 1.2,
+        "damage": 12.480000000000018,
+        "raw": [
+          {
+            "raw": 12.48,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.5454545454554
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 12.480000000000018,
+            "resolved": 12.48,
+            "at": 302.5454545454554,
+            "hp": 987.52,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 987.52
+          }
+        ],
+        "hp": 987.52,
+        "wound": 302.5454545454554,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 12.480000000000018,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.5454545454554,
+            "x": 0,
+            "y": 0,
+            "hp": 987.52,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 12.480000000000018,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 12.48,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.2545454545454495,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "3d742767f883370364de57056dc4c379edbd5d29c2513812122b9752659a03ab",
+        "3d742767f883370364de57056dc4c379edbd5d29c2513812122b9752659a03ab"
+      ],
+      "states": [
+        "6624d57020ea32a8e60c2d85e897b47c38149ace7a9ef893b1111c971adc5df6",
+        "6624d57020ea32a8e60c2d85e897b47c38149ace7a9ef893b1111c971adc5df6"
+      ],
+      "changed": false
+    },
+    {
+      "id": 26,
+      "hz": 22,
+      "mode": "control",
+      "before": {
+        "id": 26,
+        "hz": 22,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.5454545454554,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.5454545454554
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 302.5454545454554,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 302.5454545454554,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.5454545454554,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.2545454545454495,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 0
+        }
+      },
+      "after": {
+        "id": 26,
+        "hz": 22,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.5454545454554,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.5454545454554
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 302.5454545454554,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 302.5454545454554,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.5454545454554,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.2545454545454495,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 0
+        }
+      },
+      "hashes": [
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569",
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569"
+      ],
+      "states": [
+        "cc30752cac2b62e1248d9dab6e71d72a540e7ef0e65c00062afcc211b8c9b3a6",
+        "cc30752cac2b62e1248d9dab6e71d72a540e7ef0e65c00062afcc211b8c9b3a6"
+      ],
+      "changed": false
+    },
+    {
+      "id": 26,
+      "hz": 22,
+      "mode": "expired",
+      "before": {
+        "id": 26,
+        "hz": 22,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 304.18281818181856,
+        "hitAt": 305.5464545454554,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.5464545454554
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 305.5464545454554,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 305.5464545454554,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 304.2282727272731
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.36463636363715
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.5464545454554,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.2545454545454495,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 26,
+        "hz": 22,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 304.18281818181856,
+        "hitAt": 305.5464545454554,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.5464545454554
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 305.5464545454554,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 305.5464545454554,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 304.2282727272731
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.36463636363715
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.5464545454554,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.2727272727288,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.2545454545454495,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569",
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569"
+      ],
+      "states": [
+        "9fa0d5fd93098232495d21db5345c053a3fd2a928c974e651f39ae7a273a50ed",
+        "9fa0d5fd93098232495d21db5345c053a3fd2a928c974e651f39ae7a273a50ed"
+      ],
+      "changed": false
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "active",
+      "before": {
+        "id": 47,
+        "hz": 22,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.27272727272805,
+        "factor": 1.2,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 302.27272727272805,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 302.27272727272805,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.27272727272805,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 22,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.27272727272805,
+        "factor": 1.2,
+        "damage": 13.440000000000055,
+        "raw": [
+          {
+            "raw": 13.440000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 13.440000000000055,
+            "resolved": 13.440000000000001,
+            "at": 302.27272727272805,
+            "hp": 986.56,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 986.56
+          }
+        ],
+        "hp": 986.56,
+        "wound": 302.27272727272805,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 13.440000000000055,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.27272727272805,
+            "x": 37,
+            "y": 0,
+            "hp": 986.56,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 13.440000000000055,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 13.440000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62",
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62"
+      ],
+      "states": [
+        "8e9c91900e24b7e73e06d65d1864cff9635114270419983727c624a992784ad7",
+        "d49eb464590c6609d9154e4a41dafae7423f711a147075ba01f1023e76a50f90"
+      ],
+      "changed": true
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "control",
+      "before": {
+        "id": 47,
+        "hz": 22,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.27272727272805,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 302.27272727272805,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 302.27272727272805,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.27272727272805,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 0
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 22,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.27272727272805,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 302.27272727272805,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 302.27272727272805,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.27272727272805,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 0
+        }
+      },
+      "hashes": [
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62",
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62"
+      ],
+      "states": [
+        "e0c4cb1345da86e6f0d89a8cbf4e8cb42f3e81d7b58d02d7a1a467c8364d6b76",
+        "e0c4cb1345da86e6f0d89a8cbf4e8cb42f3e81d7b58d02d7a1a467c8364d6b76"
+      ],
+      "changed": false
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "expired",
+      "before": {
+        "id": 47,
+        "hz": 22,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 304.18281818181856,
+        "hitAt": 305.273727272728,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.273727272728
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 305.273727272728,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 305.273727272728,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 304.2282727272731
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.273727272728
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.273727272728,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 22,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 304.18281818181856,
+        "hitAt": 305.273727272728,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.273727272728
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 305.273727272728,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 305.273727272728,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 304.2282727272731
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.273727272728
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.273727272728,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62",
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62"
+      ],
+      "states": [
+        "27998b5abd141ce4b96d869490117279e1356646a232b1f42219ffaaf3fdf2d8",
+        "27998b5abd141ce4b96d869490117279e1356646a232b1f42219ffaaf3fdf2d8"
+      ],
+      "changed": false
+    },
+    {
+      "id": 47,
+      "hz": 22,
+      "mode": "dodge",
+      "before": {
+        "id": 47,
+        "hz": 22,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 82
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 22,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.27272727272805
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 997.5909090909104,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 82
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.881818181818179,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.331818181818182,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "17257e4316b7c67e8e2451d258d39d3f5a8b0d65a8a8f202f8a12ab483aabde8",
+        "17257e4316b7c67e8e2451d258d39d3f5a8b0d65a8a8f202f8a12ab483aabde8"
+      ],
+      "states": [
+        "6fcc919b8ab1818628c3cb8504631e113dbe4081458949c5d3881a53515cf636",
+        "6fcc919b8ab1818628c3cb8504631e113dbe4081458949c5d3881a53515cf636"
+      ],
+      "changed": false
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "active",
+      "before": {
+        "id": 56,
+        "hz": 22,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.8181818181828,
+        "factor": 1.2,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.8181818181828
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 302.8181818181828,
+            "hp": 988.4,
+            "sourceX": -1.0247597363288747,
+            "sourceY": 13.542770027656651,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 302.8181818181828,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.8181818181828,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -1,
+            "sy": 13.5,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 22,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.8181818181828,
+        "factor": 1.2,
+        "damage": 13.919999999999959,
+        "raw": [
+          {
+            "raw": 13.92,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.8181818181828
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 13.919999999999959,
+            "resolved": 13.92,
+            "at": 302.8181818181828,
+            "hp": 986.08,
+            "sourceX": -1.0247597363288747,
+            "sourceY": 13.542770027656651,
+            "hpAfter": 986.08
+          }
+        ],
+        "hp": 986.08,
+        "wound": 302.8181818181828,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 13.919999999999959,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.8181818181828,
+            "x": 0,
+            "y": 0,
+            "hp": 986.08,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -1,
+            "sy": 13.5,
+            "hpBefore": 1000,
+            "amount": 13.919999999999959,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 13.92,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "98e5ca8d3e5e57d6d3f321f1dc9af66351707bb04e8240f5852763ebca91e0b5",
+        "98e5ca8d3e5e57d6d3f321f1dc9af66351707bb04e8240f5852763ebca91e0b5"
+      ],
+      "states": [
+        "40771b67a85ace9a5c5df1876bad3b357ed08d5e3e3b5815b6dc25971917b7d7",
+        "2322e51d5c76d3ebcd2ae73e78c74bfcb23768b887581e0e3dd1aa6d215285f0"
+      ],
+      "changed": true
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "control",
+      "before": {
+        "id": 56,
+        "hz": 22,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.8181818181828,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.8181818181828
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 302.8181818181828,
+            "hp": 988.4,
+            "sourceX": -1.0247597363288747,
+            "sourceY": 13.542770027656651,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 302.8181818181828,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.8181818181828,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -1,
+            "sy": 13.5,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 0
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 22,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": 302.8181818181828,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.8181818181828
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 302.8181818181828,
+            "hp": 988.4,
+            "sourceX": -1.0247597363288747,
+            "sourceY": 13.542770027656651,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 302.8181818181828,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.8181818181828,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -1,
+            "sy": 13.5,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 0
+        }
+      },
+      "hashes": [
+        "98e5ca8d3e5e57d6d3f321f1dc9af66351707bb04e8240f5852763ebca91e0b5",
+        "98e5ca8d3e5e57d6d3f321f1dc9af66351707bb04e8240f5852763ebca91e0b5"
+      ],
+      "states": [
+        "064d8165ee189adc0f8699b572f11ea9248ff099212fa567b2b401a4943c0926",
+        "064d8165ee189adc0f8699b572f11ea9248ff099212fa567b2b401a4943c0926"
+      ],
+      "changed": false
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "expired",
+      "before": {
+        "id": 56,
+        "hz": 22,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 304.18281818181856,
+        "hitAt": 305.81918181818276,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 305.81918181818276
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 305.81918181818276,
+            "hp": 988.4,
+            "sourceX": -1.0247597363288747,
+            "sourceY": 13.542770027656651,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 305.81918181818276,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 304.2282727272731
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 305.36463636363715
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.81918181818276,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -1,
+            "sy": 13.5,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 22,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 304.18281818181856,
+        "hitAt": 305.81918181818276,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 305.81918181818276
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 305.81918181818276,
+            "hp": 988.4,
+            "sourceX": -1.0247597363288747,
+            "sourceY": 13.542770027656651,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 305.81918181818276,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 304.2282727272731
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 305.36463636363715
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.81918181818276,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -1,
+            "sy": 13.5,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "98e5ca8d3e5e57d6d3f321f1dc9af66351707bb04e8240f5852763ebca91e0b5",
+        "98e5ca8d3e5e57d6d3f321f1dc9af66351707bb04e8240f5852763ebca91e0b5"
+      ],
+      "states": [
+        "6438e63897ac987c3cc4a3ccd07359fb144242863ebdad90174f2dfe4c5c4b36",
+        "6438e63897ac987c3cc4a3ccd07359fb144242863ebdad90174f2dfe4c5c4b36"
+      ],
+      "changed": false
+    },
+    {
+      "id": 56,
+      "hz": 22,
+      "mode": "dodge",
+      "before": {
+        "id": 56,
+        "hz": 22,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 43,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 22,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.1818181818186,
+          "until": 304.1818181818186
+        },
+        "naturalUntil": 304.1818181818186,
+        "start": 301.1818181818186,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.22727272727315
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.36363636363717
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 996.7727272727293,
+        "bannerWarn": 0,
+        "position": {
+          "x": 43,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.754545454545445,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.1818181818186
+        }
+      },
+      "hashes": [
+        "ddc6f88f1c441b40c2d1eb5b5ab001d7dcfc9497bfe552aa308d98bcfa9f02d7",
+        "ddc6f88f1c441b40c2d1eb5b5ab001d7dcfc9497bfe552aa308d98bcfa9f02d7"
+      ],
+      "states": [
+        "1524050e2360fe6a06d1959823be327ec7f10787c47a23710ece4cc04e498146",
+        "1524050e2360fe6a06d1959823be327ec7f10787c47a23710ece4cc04e498146"
+      ],
+      "changed": false
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "mode": "active",
+      "before": {
+        "id": 26,
+        "hz": 60,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.4499999999978,
+        "factor": 1.2,
+        "damage": 12.480000000000018,
+        "raw": [
+          {
+            "raw": 12.48,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.4499999999978
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 12.480000000000018,
+            "resolved": 12.48,
+            "at": 302.4499999999978,
+            "hp": 987.52,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 987.52
+          }
+        ],
+        "hp": 987.52,
+        "wound": 302.4499999999978,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 12.480000000000018,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.4499999999978,
+            "x": 0,
+            "y": 0,
+            "hp": 987.52,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 12.480000000000018,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 12.48,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.283333333333335,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 26,
+        "hz": 60,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.4499999999978,
+        "factor": 1.2,
+        "damage": 12.480000000000018,
+        "raw": [
+          {
+            "raw": 12.48,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.4499999999978
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 12.480000000000018,
+            "resolved": 12.48,
+            "at": 302.4499999999978,
+            "hp": 987.52,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 987.52
+          }
+        ],
+        "hp": 987.52,
+        "wound": 302.4499999999978,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 12.480000000000018,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.4499999999978,
+            "x": 0,
+            "y": 0,
+            "hp": 987.52,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 12.480000000000018,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 12.48,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.283333333333335,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "3d742767f883370364de57056dc4c379edbd5d29c2513812122b9752659a03ab",
+        "3d742767f883370364de57056dc4c379edbd5d29c2513812122b9752659a03ab"
+      ],
+      "states": [
+        "34d5756e9b2dce80032689f10fd575997e44e8b094b36967e960ffeed404aa15",
+        "34d5756e9b2dce80032689f10fd575997e44e8b094b36967e960ffeed404aa15"
+      ],
+      "changed": false
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "mode": "control",
+      "before": {
+        "id": 26,
+        "hz": 60,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.4499999999978,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.4499999999978
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 302.4499999999978,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 302.4499999999978,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.4499999999978,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.283333333333335,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 0
+        }
+      },
+      "after": {
+        "id": 26,
+        "hz": 60,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.4499999999978,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.4499999999978
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 302.4499999999978,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 302.4499999999978,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.4499999999978,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.283333333333335,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 0
+        }
+      },
+      "hashes": [
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569",
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569"
+      ],
+      "states": [
+        "2f1dbf9235dc4b8e32ad299cb5e8928c95ef3dca2b0d514f54310f0e2f95f4a2",
+        "2f1dbf9235dc4b8e32ad299cb5e8928c95ef3dca2b0d514f54310f0e2f95f4a2"
+      ],
+      "changed": false
+    },
+    {
+      "id": 26,
+      "hz": 60,
+      "mode": "expired",
+      "before": {
+        "id": 26,
+        "hz": 60,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 304.15099999999893,
+        "hitAt": 305.45099999999775,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.45099999999775
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 305.45099999999775,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 305.45099999999775,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 304.1676666666656
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.3009999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.45099999999775,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.283333333333335,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 26,
+        "hz": 60,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 26,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 304.15099999999893,
+        "hitAt": 305.45099999999775,
+        "factor": 1,
+        "damage": 10.399999999999977,
+        "raw": [
+          {
+            "raw": 10.4,
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.45099999999775
+          }
+        ],
+        "hits": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "damage": 10.399999999999977,
+            "resolved": 10.4,
+            "at": 305.45099999999775,
+            "hp": 989.6,
+            "sourceX": -90,
+            "sourceY": 0,
+            "hpAfter": 989.6
+          }
+        ],
+        "hp": 989.6,
+        "wound": 305.45099999999775,
+        "geometry": "[{\"shape\":\"strip\",\"x\":-90,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0,\"d\":0.23},{\"shape\":\"strip\",\"x\":-51,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.07,\"d\":0.23},{\"shape\":\"strip\",\"x\":-12,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.14,\"d\":0.23},{\"shape\":\"strip\",\"x\":27,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.21000000000000002,\"d\":0.23},{\"shape\":\"strip\",\"x\":66,\"y\":0,\"a\":0,\"len\":41,\"w\":9,\"t\":0.28,\"d\":0.23}]",
+        "attackEvents": [
+          {
+            "type": 26,
+            "kind": "night-siegeBolt-warn",
+            "at": 304.1676666666656
+          },
+          {
+            "type": 26,
+            "kind": "night-siegeBolt",
+            "at": 305.3009999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "26:mob::night-siegeBolt",
+            "name": "Осадный арбалетчик",
+            "damage": 10.399999999999977,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.45099999999775,
+            "x": 0,
+            "y": 0,
+            "hp": 989.6,
+            "maxHp": 1000,
+            "sourceType": 26,
+            "big": false,
+            "kind": "night-siegeBolt",
+            "kindLabel": "Осадный болт",
+            "title": "Осадный арбалетчик",
+            "attack": "Осадный болт",
+            "mode": "warning",
+            "tip": "Не беги вдоль отмеченной полосы; смещение поперёк или физическая преграда может помочь. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -90,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 10.399999999999977,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 10.4,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.3333333333348,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 4.283333333333335,
+          "forgeCD": 999,
+          "attackAnim": 0,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569",
+        "7d5fbb38ce3c5f96e49bd4f172afa1e93c3c450a52d5fef958c94c40f17c4569"
+      ],
+      "states": [
+        "14868d7182bbaf51987a84c44d3a5f3c8f717ea5cce6f489b3f0f0809f82897e",
+        "14868d7182bbaf51987a84c44d3a5f3c8f717ea5cce6f489b3f0f0809f82897e"
+      ],
+      "changed": false
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "active",
+      "before": {
+        "id": 47,
+        "hz": 60,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.21666666666465,
+        "factor": 1.2,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 302.21666666666465,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 302.21666666666465,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.21666666666465,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 60,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.21666666666465,
+        "factor": 1.2,
+        "damage": 13.440000000000055,
+        "raw": [
+          {
+            "raw": 13.440000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 13.440000000000055,
+            "resolved": 13.440000000000001,
+            "at": 302.21666666666465,
+            "hp": 986.56,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 986.56
+          }
+        ],
+        "hp": 986.56,
+        "wound": 302.21666666666465,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 13.440000000000055,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.21666666666465,
+            "x": 37,
+            "y": 0,
+            "hp": 986.56,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 13.440000000000055,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 13.440000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62",
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62"
+      ],
+      "states": [
+        "3a39924638c545213c0b5c1194993f843f6789f3e77686e6333ef8338034ba34",
+        "5d03b36c893013d4c1e419022dbb51a66893f44de054d750797bb7c7b1caa76d"
+      ],
+      "changed": true
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "control",
+      "before": {
+        "id": 47,
+        "hz": 60,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.21666666666465,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 302.21666666666465,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 302.21666666666465,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.21666666666465,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 0
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 60,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.21666666666465,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 302.21666666666465,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 302.21666666666465,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.21666666666465,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 0
+        }
+      },
+      "hashes": [
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62",
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62"
+      ],
+      "states": [
+        "67cc4982623c573ae06a6f4c3c964afa67b046fc5d0bca6f23791433f09b967e",
+        "67cc4982623c573ae06a6f4c3c964afa67b046fc5d0bca6f23791433f09b967e"
+      ],
+      "changed": false
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "expired",
+      "before": {
+        "id": 47,
+        "hz": 60,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 304.15099999999893,
+        "hitAt": 305.2176666666646,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.2176666666646
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 305.2176666666646,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 305.2176666666646,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 304.1676666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.2176666666646
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.2176666666646,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 60,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 304.15099999999893,
+        "hitAt": 305.2176666666646,
+        "factor": 1,
+        "damage": 11.200000000000045,
+        "raw": [
+          {
+            "raw": 11.200000000000001,
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.2176666666646
+          }
+        ],
+        "hits": [
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "damage": 11.200000000000045,
+            "resolved": 11.200000000000001,
+            "at": 305.2176666666646,
+            "hp": 988.8,
+            "sourceX": 37,
+            "sourceY": 0,
+            "hpAfter": 988.8
+          }
+        ],
+        "hp": 988.8,
+        "wound": 305.2176666666646,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 304.1676666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 305.2176666666646
+          }
+        ],
+        "bySource": [
+          {
+            "id": "47:mob::fortress-chain",
+            "name": "Цепной надзиратель",
+            "damage": 11.200000000000045,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.2176666666646,
+            "x": 37,
+            "y": 0,
+            "hp": 988.8,
+            "maxHp": 1000,
+            "sourceType": 47,
+            "big": false,
+            "kind": "fortress-chain",
+            "kindLabel": "Железная цепь",
+            "title": "Цепной надзиратель",
+            "attack": "Железная цепь",
+            "mode": "warning",
+            "tip": "Железная цепь остаётся поперёк пути впереди. Обойди один из её концов вместо пересечения натянутой линии. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": 37,
+            "sy": 0,
+            "hpBefore": 1000,
+            "amount": 11.200000000000045,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.200000000000001,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62",
+        "ead0aade38f34b27152a6be0895e15a699d9a3c23d9d24330c0a86ce16399d62"
+      ],
+      "states": [
+        "38cbc248fa65a578619dd78849aa622324f2e72d60ef8e1fbd27ae8b4386e690",
+        "38cbc248fa65a578619dd78849aa622324f2e72d60ef8e1fbd27ae8b4386e690"
+      ],
+      "changed": false
+    },
+    {
+      "id": 47,
+      "hz": 60,
+      "mode": "dodge",
+      "before": {
+        "id": 47,
+        "hz": 60,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 82
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 47,
+        "hz": 60,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 47,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"a\":{\"x\":37,\"y\":-48},\"b\":{\"x\":37,\"y\":48},\"x\":37,\"y\":0,\"hit\":false,\"life\":0}",
+        "attackEvents": [
+          {
+            "type": 47,
+            "kind": "fortress-chain-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 47,
+            "kind": "fortress-chain",
+            "at": 302.21666666666465
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 997.6333333333346,
+        "bannerWarn": 0,
+        "position": {
+          "x": 37,
+          "y": 82
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 6.900000000000001,
+          "nightCD": 999,
+          "forgeCD": 999,
+          "attackAnim": 1.350000000000001,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "17257e4316b7c67e8e2451d258d39d3f5a8b0d65a8a8f202f8a12ab483aabde8",
+        "17257e4316b7c67e8e2451d258d39d3f5a8b0d65a8a8f202f8a12ab483aabde8"
+      ],
+      "states": [
+        "df984d2dc4d4b7ee7df0bc850b44a5a4e657bd378edf5bb2741412ebbb2db3e1",
+        "df984d2dc4d4b7ee7df0bc850b44a5a4e657bd378edf5bb2741412ebbb2db3e1"
+      ],
+      "changed": false
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "active",
+      "before": {
+        "id": 56,
+        "hz": 60,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.76666666666415,
+        "factor": 1.2,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.76666666666415
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 302.76666666666415,
+            "hp": 988.4,
+            "sourceX": -0.6807967650231888,
+            "sourceY": 11.048978842812042,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 302.76666666666415,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.76666666666415,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -0.7,
+            "sy": 11,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 60,
+        "mode": "active",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.76666666666415,
+        "factor": 1.2,
+        "damage": 13.919999999999959,
+        "raw": [
+          {
+            "raw": 13.92,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.76666666666415
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 13.919999999999959,
+            "resolved": 13.92,
+            "at": 302.76666666666415,
+            "hp": 986.08,
+            "sourceX": -0.6807967650231888,
+            "sourceY": 11.048978842812042,
+            "hpAfter": 986.08
+          }
+        ],
+        "hp": 986.08,
+        "wound": 302.76666666666415,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 13.919999999999959,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.76666666666415,
+            "x": 0,
+            "y": 0,
+            "hp": 986.08,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -0.7,
+            "sy": 11,
+            "hpBefore": 1000,
+            "amount": 13.919999999999959,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 13.92,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "a2bde85d30fe594c5abb74af0e2a7e69a6a7fcab2880c52883c4a5594fa7cd46",
+        "a2bde85d30fe594c5abb74af0e2a7e69a6a7fcab2880c52883c4a5594fa7cd46"
+      ],
+      "states": [
+        "66225070ae238c715b23540812e02ba528ffff04a0d4b98e9c261f7ed357637a",
+        "7d82610e828aaa2473e706ba0e37fbc84afb774bf705170fb73f923735903c8a"
+      ],
+      "changed": true
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "control",
+      "before": {
+        "id": 56,
+        "hz": 60,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.76666666666415,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.76666666666415
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 302.76666666666415,
+            "hp": 988.4,
+            "sourceX": -0.6807967650231888,
+            "sourceY": 11.048978842812042,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 302.76666666666415,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.76666666666415,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -0.7,
+            "sy": 11,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 0
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 60,
+        "mode": "control",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": 302.76666666666415,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 302.76666666666415
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 302.76666666666415,
+            "hp": 988.4,
+            "sourceX": -0.6807967650231888,
+            "sourceY": 11.048978842812042,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 302.76666666666415,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 302.76666666666415,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -0.7,
+            "sy": 11,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 0
+        }
+      },
+      "hashes": [
+        "a2bde85d30fe594c5abb74af0e2a7e69a6a7fcab2880c52883c4a5594fa7cd46",
+        "a2bde85d30fe594c5abb74af0e2a7e69a6a7fcab2880c52883c4a5594fa7cd46"
+      ],
+      "states": [
+        "a8231d6ab008b64edc16816f8f75b68f3d31d72879871d105798a00297d759f7",
+        "a8231d6ab008b64edc16816f8f75b68f3d31d72879871d105798a00297d759f7"
+      ],
+      "changed": false
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "expired",
+      "before": {
+        "id": 56,
+        "hz": 60,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 304.15099999999893,
+        "hitAt": 305.7676666666641,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 305.7676666666641
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 305.7676666666641,
+            "hp": 988.4,
+            "sourceX": -0.6807967650231888,
+            "sourceY": 11.048978842812042,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 305.7676666666641,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 304.1676666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 305.3009999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.7676666666641,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -0.7,
+            "sy": 11,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 60,
+        "mode": "expired",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 304.15099999999893,
+        "hitAt": 305.7676666666641,
+        "factor": 1,
+        "damage": 11.600000000000023,
+        "raw": [
+          {
+            "raw": 11.6,
+            "type": 56,
+            "kind": "forge-pendulum",
+            "at": 305.7676666666641
+          }
+        ],
+        "hits": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum",
+            "damage": 11.600000000000023,
+            "resolved": 11.6,
+            "at": 305.7676666666641,
+            "hp": 988.4,
+            "sourceX": -0.6807967650231888,
+            "sourceY": 11.048978842812042,
+            "hpAfter": 988.4
+          }
+        ],
+        "hp": 988.4,
+        "wound": 305.7676666666641,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 304.1676666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 305.3009999999979
+          }
+        ],
+        "bySource": [
+          {
+            "id": "56:mob::forge-pendulum",
+            "name": "Чугунный жаровник",
+            "damage": 11.600000000000023,
+            "hits": 1,
+            "critical": 0,
+            "lethalHits": 0
+          }
+        ],
+        "deathHits": [
+          {
+            "type": "hurt",
+            "at": 305.7676666666641,
+            "x": 0,
+            "y": 0,
+            "hp": 988.4,
+            "maxHp": 1000,
+            "sourceType": 56,
+            "big": false,
+            "kind": "forge-pendulum",
+            "kindLabel": "Маятник углей",
+            "title": "Чугунный жаровник",
+            "attack": "Маятник углей",
+            "mode": "warning",
+            "tip": "Маятник движется вдоль отмеченной дуги. Уходи внутрь или наружу от дуги, учитывая сам груз и преграды. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+            "icon": "!",
+            "sx": -0.7,
+            "sy": 11,
+            "hpBefore": 1000,
+            "amount": 11.600000000000023,
+            "armor": 0,
+            "trait": 0,
+            "resolved": 11.6,
+            "lethal": false
+          }
+        ],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "a2bde85d30fe594c5abb74af0e2a7e69a6a7fcab2880c52883c4a5594fa7cd46",
+        "a2bde85d30fe594c5abb74af0e2a7e69a6a7fcab2880c52883c4a5594fa7cd46"
+      ],
+      "states": [
+        "189b3ba937a7e41563431eb3fe497272b3f05bb5d23d4e803d07d8587a9b7ba6",
+        "189b3ba937a7e41563431eb3fe497272b3f05bb5d23d4e803d07d8587a9b7ba6"
+      ],
+      "changed": false
+    },
+    {
+      "id": 56,
+      "hz": 60,
+      "mode": "dodge",
+      "before": {
+        "id": 56,
+        "hz": 60,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 43,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "after": {
+        "id": 56,
+        "hz": 60,
+        "mode": "dodge",
+        "receipt": {
+          "kind": "rally",
+          "source": 28,
+          "target": 56,
+          "at": 301.14999999999895,
+          "until": 304.14999999999895
+        },
+        "naturalUntil": 304.14999999999895,
+        "start": 301.14999999999895,
+        "hitAt": null,
+        "factor": 1.2,
+        "damage": 0,
+        "raw": [],
+        "hits": [],
+        "hp": 1000,
+        "wound": 0,
+        "geometry": "{\"ox\":-90,\"oy\":0,\"start\":1.2,\"sweep\":-2.4,\"r\":90,\"points\":[{\"x\":-57.387802097099375,\"y\":83.88351773705037},{\"x\":-49.17634907169803,\"y\":80.20866240552918},{\"x\":-41.37279247186742,\"y\":75.73238863271068},{\"x\":-34.05510285564019,\"y\":70.4994218664735},{\"x\":-27.296396158755115,\"y\":64.56204818095705},{\"x\":-21.16420314439604,\"y\":57.97959185139219},{\"x\":-15.719794658128947,\"y\":50.81782260555318},{\"x\":-11.017569429866455,\"y\":43.14829847437826},{\"x\":-7.104510539740346,\"y\":35.047650807778545},{\"x\":-4.019715978695459,\"y\":26.596818599520564},{\"x\":-1.7940079942882505,\"y\":17.880239771555505},{\"x\":-0.44962512497768614,\"y\":8.985007498214541},{\"x\":0,\"y\":0},{\"x\":-0.44962512497767193,\"y\":-8.985007498214522},{\"x\":-1.7940079942882505,\"y\":-17.880239771555523},{\"x\":-4.019715978695459,\"y\":-26.596818599520564},{\"x\":-7.104510539740346,\"y\":-35.04765080777854},{\"x\":-11.017569429866455,\"y\":-43.14829847437827},{\"x\":-15.719794658128947,\"y\":-50.817822605553175},{\"x\":-21.16420314439604,\"y\":-57.97959185139219},{\"x\":-27.296396158755115,\"y\":-64.56204818095705},{\"x\":-34.05510285564021,\"y\":-70.49942186647351},{\"x\":-41.37279247186741,\"y\":-75.73238863271068},{\"x\":-49.17634907169803,\"y\":-80.20866240552918},{\"x\":-57.387802097099375,\"y\":-83.88351773705037}],\"duration\":1.04,\"targetX\":0,\"targetY\":0,\"sign\":-1,\"elapsed\":0,\"x\":-57.387802097099375,\"y\":83.88351773705037,\"hit\":false}",
+        "attackEvents": [
+          {
+            "type": 56,
+            "kind": "forge-pendulum-warn",
+            "at": 301.1666666666656
+          },
+          {
+            "type": 56,
+            "kind": "forge-pendulum-release",
+            "at": 302.2999999999979
+          }
+        ],
+        "bySource": [],
+        "deathHits": [],
+        "bannerCD": 996.800000000002,
+        "bannerWarn": 0,
+        "position": {
+          "x": 43,
+          "y": 0
+        },
+        "enemyTimeline": {
+          "x": -90,
+          "y": 0,
+          "hp": 1000,
+          "lateCD": 999,
+          "nightCD": 999,
+          "forgeCD": 6.7500000000000036,
+          "attackAnim": 0.32,
+          "nightRallyUntil": 304.14999999999895
+        }
+      },
+      "hashes": [
+        "ddc6f88f1c441b40c2d1eb5b5ab001d7dcfc9497bfe552aa308d98bcfa9f02d7",
+        "ddc6f88f1c441b40c2d1eb5b5ab001d7dcfc9497bfe552aa308d98bcfa9f02d7"
+      ],
+      "states": [
+        "2e428dbf3a6a0ff4bb26cd90b067936e633ad985a0e8dad18f0a62126d959f2d",
+        "2e428dbf3a6a0ff4bb26cd90b067936e633ad985a0e8dad18f0a62126d959f2d"
+      ],
+      "changed": false
+    }
+  ],
+  "exactFrames": 18,
+  "exactStates": 18,
+  "changedActive": 4,
+  "actualBannerCap": true
+}
