@@ -2,7 +2,7 @@
 // gameplay mutation, saved telemetry, fabricated damage or inferred kills.
 const DeathReview=(()=>{
  const WINDOW=10,SAMPLE_DT=.125,MAX_SAMPLES=88,MAX_EVENTS=160,MAX_NEAR=6;
- let active=false,events=[],samples=[],lastSample=-Infinity,droppedAt=-Infinity,report=null;
+ let active=false,events=[],samples=[],lastSample=-Infinity,droppedAt=-Infinity,report=null,healthChoices=null;
  const mobNames=["Скелет","Призрак","Кровавый демон","Падший рыцарь","Лесной мученик","Пепельный рейдер","Хранитель оберега","Морбиус"];
  const kinds={contact:"Контакт",ranged:"Снаряд",pursuit:"Рывок преследования","boss-special":"Спецприём","troll-slam":"Удар о землю",acid:"Кислотный след","blood-rain":"Кровавый дождь","cave-rock":"Каменный снаряд","cave-beam":"Кристальный луч","cave-dive":"Пикирование","cave-hunt":"Рывок охотника","cave-spore":"Облако спор","cave-collapse":"Обвал кристалла","fortress-cache":"Взрыв тайника",forestLog:"Катящееся бревно","elite-rupture":"Кровавый разлом","elite-mark":"Метка охотника","night-venom":"Ядовитая зона","night-ember":"Огненная зона","night-scarab":"Рой скарабеев","encounter-strike":"Удар элиты события","reed-emerge":"Атака из трясины","mire-brood":"Ползущие личинки","village-miasma":"Моровое облако","rift-shard":"Осколок из второго разлома","prisoner-lunge":"Рывок освобождённого пленника","forge-pendulum":"Маятник углей","fortress-chain":"Железная цепь","organ-pulse":"Волна органа","sand-rewind":"Удар после отмотки","abyss-cross-step":"Двойной перехват","abyss-seeker":"Преследующий осколок","village-bone-roll":"Катящиеся кости"};
  // The actual ordinary NightRules attack IDs have distinct geometry. Keep
@@ -65,8 +65,26 @@ const DeathReview=(()=>{
   while(events.length&&events[0].at<cutoff)events.shift();
   while(samples.length>1&&samples[0].at<cutoff)samples.shift();
  }
- function reset(){active=false;events=[];samples=[];lastSample=-Infinity;droppedAt=-Infinity;report=null;}
- function begin(){reset();active=!window.CampaignCoop?.active;if(active)sample(true);}
+ function reset(){active=false;events=[];samples=[];lastSample=-Infinity;droppedAt=-Infinity;report=null;healthChoices=null;}
+ function fragileHealthContext(){
+  return !window.CampaignCoop?.active&&map===0&&level===0&&p&&RunWeaponPath.enabled(p)&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active()&&!portalMode&&CursedVows.current(p).id==="none"&&((hero===1&&HeroBuilds.active(p).id==="gravebind")||(hero===7&&HeroBuilds.active(p).id==="veilward"));
+ }
+ function begin(){reset();active=!window.CampaignCoop?.active;if(active){sample(true);if(fragileHealthContext()&&p.max<=110)healthChoices={owner:p,startMax:p.max,missed:0,names:0,picked:false};}}
+ // This is a bounded, run-local observation of actual committed UI choices,
+ // never a forecast of the next offers or a change to the card pool.
+ function upgradeCommitted(owner,choices,chosen){
+  const q=healthChoices;if(!q||!allowed()||state!=="upgrade"||owner!==p||q.owner!==p||!fragileHealthContext()||!Array.isArray(choices)||!choices.includes(chosen))return;
+  const bit=o=>o?.[0]==="Живучесть"?1:o?.[0]==="Закалка"?2:0;
+  if(bit(chosen)){q.picked=true;return;}
+  const names=choices.reduce((mask,o)=>mask|bit(o),0);if(!names)return;
+  q.missed=Math.min(65,q.missed+1);q.names|=names;
+ }
+ function abandonHealthChoices(){healthChoices=null;}
+ function fragileHealthAtDeath(fatal){
+  const q=healthChoices,e=events[fatal];
+  if(!q||q.owner!==p||q.picked||!q.missed||!p.evoBlades||p.max!==q.startMax||!fragileHealthContext()||e?.type!=="hurt"||e.kind!=="contact")return null;
+  return {maxHp:n(p.max),missed:q.missed,names:q.names};
+ }
  function sourceInfo(source,forcedKind){
   const s=source||{}, type=Number.isInteger(s.sourceType)?s.sourceType:Number.isInteger(s.type)?s.type:-1;
   const big=!!(s.sourceBig??s.big),kind=forcedKind||s.kind||s.attackKind||(type>=0?"contact":"unknown");
@@ -173,6 +191,7 @@ const DeathReview=(()=>{
   if(p.hp>0)fatal=-1;
   report={start,end,hero,map,maxHp:n(p.max),events:events.map(e=>({...e})),samples:samples.map(s=>({...s,near:s.near.map(v=>({...v}))})),fatal,truncated:droppedAt>=start,build:fatal>=0?buildAtDeath():null};
   const survival=huntressSurvivalAtDeath(fatal,lastRevive);if(survival)report.huntressSurvival=survival;
+  const health=fragileHealthAtDeath(fatal);if(health)report.fragileHealth=health;healthChoices=null;
   active=false;return report;
  }
  function getReport(){return report;}
@@ -214,10 +233,11 @@ const DeathReview=(()=>{
   if(e.type==="revive")return `<div class="death-detail"><b>${esc(e.revival)}</b><div>Герой выжил; этот эпизод не был окончательной гибелью.</div></div>`;
   return '<p class="death-caption">Отмечено фактическое действие, а не попадание врага.</p>';
  }
- function buildHint(q){
-  if(!q)return "";
-  const text=q.ready?"Рецепт уже был готов: «"+q.name+"». Эволюция выбирается при повышении уровня, а не выдаётся автоматически.":"Оружие достигло нужного ранга для «"+q.name+"»; осталось условие «"+q.label+"»: "+q.value+" / "+q.need+".";
-  return '<div class="death-card"><h3>СБОРКА · '+q.count+'/'+q.cap+' ЭВОЛЮЦИЙ</h3><div class="death-caption">'+esc(text)+' Это наблюдение о сборке, не причина гибели.</div></div>';
+ function buildHint(q,health){
+  if(!q&&!health)return "";
+  const text=q?(q.ready?"Рецепт уже был готов: «"+q.name+"». Эволюция выбирается при повышении уровня, а не выдаётся автоматически.":"Оружие достигло нужного ранга для «"+q.name+"»; осталось условие «"+q.label+"»: "+q.value+" / "+q.need+"."):"";
+  const healthText=health?`Макс. HP ${labelNum(health.maxHp)}. Возможности выбрать здоровье: ${health.missed>=65?"65+":health.missed} (${(health.names&1?['«Живучесть» (+25 HP)']:[]).concat(health.names&2?['«Закалка» (+20 HP)']:[]).join(" или ")}), выбраны другие карты. В новом забеге, если выпадет, попробуй усилить здоровье. Вариант сборки, не причина гибели.`:"";
+  return '<div class="death-card"><h3>СБОРКА · '+(q?q.count+'/'+q.cap+' ЭВОЛЮЦИЙ':"ЗДОРОВЬЕ")+'</h3>'+(q?'<div class="death-caption">'+esc(text)+' Это наблюдение о сборке, не причина гибели.</div>':'')+(health?'<div class="death-caption">'+esc(healthText)+'</div>':'')+'</div>';
  }
  function huntressSurvivalHint(q){
   if(!q)return "";
@@ -232,7 +252,7 @@ const DeathReview=(()=>{
   return `<section class="death-review"><div class="title-kicker">ХРОНИКА ПОСЛЕДНЕГО БОЯ</div><h2>РАЗБОР СМЕРТИ</h2><p class="death-caption">Последние ${Math.min(10,R.end-R.start).toFixed(1).replace(".",",")} с · фактические события игрового движка</p>
   <div class="death-verdict"><small>☠ ПРИЧИНА ГИБЕЛИ</small><b>${fatal?esc(fatal.title):"Не установлена"}</b><span>${fatal?esc(fatal.attack)+" · "+labelNum(fatal.hpBefore)+" → 0 HP":"Ни один зафиксированный удар не довёл здоровье до нуля."}</span>${fatal?`<strong>−${labelNum(fatal.amount)} HP</strong>`:""}</div>
   <div class="death-stats"><div><small>Потеряно в боях</small><b>${labelNum(sum)} HP</b></div><div><small>Защиты</small><b>${def}</b></div><div><small>Спасения</small><b>${rev}</b></div></div>
-  ${buildHint(R.build)}${huntressSurvivalHint(R.huntressSurvival)}
+  ${buildHint(R.build,R.fragileHealth)}${huntressSurvivalHint(R.huntressSurvival)}
   <div class="death-card"><h3>ЗДОРОВЬЕ</h3>${graph()}</div>
   <div class="death-card"><h3>СХЕМА ПОСЛЕДНИХ СЕКУНД</h3><div id="deathReplay">${replay(R.end,R.fatal)}</div><input id="deathSeek" aria-label="Время воспроизведения" type="range" min="0" max="${Math.max(0,R.end-R.start).toFixed(3)}" step=".05" value="${Math.max(0,R.end-R.start).toFixed(3)}" oninput="DeathReview.seek(this.value)"><div id="deathDetail">${detail(fatal)}</div></div>
   <div class="death-card"><h3>СОБЫТИЯ · ОТ ГИБЕЛИ НАЗАД</h3>${R.truncated?'<p class="death-caption">Лимит записи достигнут: показываются последние сохранённые события.</p>':""}${R.events.length?R.events.map((e,i)=>eventText(e,i)).reverse().join(""):'<p class="death-caption">За этот интервал не зафиксировано попаданий.</p>'}</div>
@@ -255,7 +275,7 @@ const DeathReview=(()=>{
  GameEvents.on("player:dash",()=>push("dash"));
  GameEvents.on("player:revive",()=>revive("Воскрешение охотницы"));
  GameEvents.on("player:hp-cost",v=>push("cost",{amount:n(v.appliedDamage)}));
- return Object.freeze({sample,damage,defended,revive,finish,getReport,render,seek,select,limits:()=>({events:events.length,samples:samples.length,near:MAX_NEAR})});
+ return Object.freeze({sample,upgradeCommitted,abandonHealthChoices,damage,defended,revive,finish,getReport,render,seek,select,limits:()=>({events:events.length,samples:samples.length,near:MAX_NEAR})});
 })();
 window.DeathReview=DeathReview;
 function showDeathReview(){if(state==="over"&&DeathReview.getReport())panel(DeathReview.render());}
