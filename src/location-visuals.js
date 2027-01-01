@@ -252,6 +252,32 @@ const LocationVisuals=(()=>{
    poly([[cx-7,0],[cx-9,7],[cx-11,15],[cx-7,h-14],[cx+7,h-14],[cx+11,15],[cx+9,7],[cx+7,0]],mid,dark,.9);
    ellipse(cx,2,4,4,accent);line([[cx,7],[cx,h-17]],bright,1);line([[cx-8,10],[cx+8,10]],bright,1);
    line([[2,h-9],[w-3,h-9]],bright,.8);
+  }else if(kind==="forestWatchSign"&&m===0){
+   // Original broken Forest watch sign. Same local envelope as the old
+   // quest icon; use the actual first-map log/bridge wood palette and
+   // painter. This decorative kind is used only by drawStatic, not collision.
+   g.save();g.translate(cx,yy);
+   ellipse(0,0,9,3,"#15171a8c");
+   branch([[1,-1],[-1,-24],[-3,-41]],4.1);
+   // Crossbar: chipped edges, exposed end-grain and a pair of metal pins.
+   poly([[-17,-43],[-13,-44],[12,-42],[16,-40],[13,-38],[-16,-39]],wood[1],wood[4],.9);
+   line([[-15,-42],[-12,-43],[12,-41]],wood[3],1.2);
+   line([[-13,-40],[-2,-40],[11,-39]],wood[0],.85);
+   ellipse(-11,-40,1.1,.9,"#b4a07e");ellipse(10,-39,1,.8,"#98896d");
+   // Keep the original dark green watch cloth and pale, familiar glyph;
+   // broad folded planes and frayed corners give it real depth at phone size.
+   poly([[-13,-40],[12,-39],[13,-31],[11,-22],[12,-17],[5,-19],[1,-16],[-5,-20],[-11,-18],[-13,-25]],"#3a5544","#202c23",1);
+   poly([[-12,-39],[-5,-39],[-6,-31],[-4,-23],[-5,-20],[-10,-19],[-11,-27]],"#52644a");
+   poly([[6,-39],[12,-38],[13,-30],[11,-23],[12,-17],[7,-19],[5,-25]],"#2b3d31");
+   line([[-12,-38],[-11,-27],[-10,-20]],"#88906f",.65);
+   line([[3,-38],[2,-31],[4,-23]],"#344636",.75);
+   line([[-10,-35],[9,-34]],"#c1a477",1.85);
+   line([[-1,-34],[0,-21]],"#c1a477",2.45);
+   line([[-6,-28],[6,-27]],"#c1a477",1.85);
+   line([[-9,-34],[7,-33]],"#e0c596",.45);
+   // Splinter projecting below the damaged bottom edge, not a second prop.
+   line([[1,-15],[2,-9],[1,-4]],wood[2],.85);
+   g.restore();
   }else if(kind==="fortBanner"){
    branch([[cx,yy],[cx,yy-58]],3.3);line([[cx-13,yy-56],[cx+13,yy-56]],wood[2],3);
    poly([[cx-11,yy-54],[cx+11,yy-54],[cx+10,yy-24],[cx+3,yy-26],[cx,yy-20],[cx-4,yy-26],[cx-10,yy-25]],"#642f34","#32242a",1);
