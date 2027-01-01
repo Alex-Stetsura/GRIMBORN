@@ -63,7 +63,8 @@ const CathedralChimes=(()=>{
   if(q.selected==="risk"&&s.completed&&q.targets.every(e=>e.routeKilled)&&d(p,q.fork)<18)q.index=q.risk.length;
  }
  function status(q){
-  if(q.phase==="choice")return "↔ ЗВОН НЕФОВ: +"+Economy.format(Economy.amount(28))+" ◈\nЛЕТОПИСЬ: +"+Economy.format(Economy.amount(6))+" ◈";
+  if(q.phase==="choice")return "↔ ЗВОН НЕФОВ: +"+Economy.format(Economy.amount(28))+" ◈"+CathedralRouteJourney.choiceSuffix("risk")+"\nЛЕТОПИСЬ: +"+Economy.format(Economy.amount(6))+" ◈"+CathedralRouteJourney.choiceSuffix("safe");
+  if(q.phase==="done")return CathedralRouteJourney.status(q);
   if(q.phase!=="active")return "";
   const s=q.cathedral,left=Math.ceil(Math.max(0,q.deadline-time))+" с";
   if(q.selected==="safe")return "◇ "+(s.read?"ВЕРНИСЬ К ЗНАКУ":"ПРОЧИТАЙ ЛЕТОПИСЬ")+" · "+left;
@@ -92,4 +93,117 @@ const CathedralChimes=(()=>{
   c.save();c.strokeStyle=marker.color;c.globalAlpha=.78;c.lineWidth=1.7;c.beginPath();c.ellipse(x,y,16,8,0,Math.PI*2);c.stroke();c.restore();
  }
  return Object.freeze({layout,begin,cancel,prompt,interact,tick,status,markers,draw});
+})();
+
+// One learned rite, two consequences in the existing normal Cathedral run.
+// A completed chime rehearsal can change the *unaccepted* Last Chime quest
+// to three movable stations. Reading instead teaches where the old hidden
+// sacristy should be; it neither discovers it nor grants a new reward.
+const CathedralRouteJourney=(()=>{
+ const R=Object.freeze({radius:36,seconds:4,count:3});
+ let owner=null,plan=null,linked=null,clue=null;
+ const distTo=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const floorReady=()=>map===5&&!!p&&p.hp>0&&!p.challenge&&!chosenChallenge&&!Expedition.active()&&!GuardianEcho.active()&&!window.CampaignCoop?.active;
+ const quiet=()=>floorReady()&&state==="play"&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!portalMode&&!encounterActive()&&randomEncounter?.phase!=="offer";
+ const staticLine=(a,b,r=12)=>!LocationGeometry.firstBlock(5,a.x,a.y,b.x-a.x,b.y-a.y,r,o=>!o.choirGate);
+ // The three rings cannot overlap, must have solid-free ground, and every
+ // pair as well as the original bell has a direct legal walking segment.
+ // Compute once per run on native geometry; no per-frame world search.
+ function layout(origin){
+  if(!origin)return null;
+  const base=Math.atan2(origin.y,origin.x)+.31;
+  for(const distance of [96,84,108,124,145])for(let i=0;i<24;i++){
+   const a=base+i*Math.PI/12,points=Array.from({length:R.count},(_,j)=>({x:origin.x+Math.cos(a+j*Math.PI*2/3)*distance,y:origin.y+Math.sin(a+j*Math.PI*2/3)*distance}));
+   if(points.some(pt=>distTo(pt,origin)>185||LocationGeometry.query(5,pt.x-R.radius-12,pt.y-R.radius-12,pt.x+R.radius+12,pt.y+R.radius+12,true).some(o=>!o.choirGate)||!staticLine(origin,pt)))continue;
+   if(points.some((pt,k)=>points.slice(k+1).some(other=>distTo(pt,other)<R.radius*2+14||!staticLine(pt,other))))continue;
+   return points.map((pt,i)=>({...pt,id:i+1,hold:0,done:false}));
+  }
+  return null;
+ }
+ function reset(){owner=plan=linked=clue=null;}
+ function prepare(ev){
+  reset();if(ev?.ownerId!=="solo"||ev.map!==5||!floorReady())return;
+  owner=p;
+  if(sideQuest?.def.id==="lastChime"&&sideQuest.phase==="waiting"){
+   const points=layout(sideQuest);if(points)plan={quest:sideQuest,points};
+  }
+ }
+ const same=()=>owner===p&&floorReady();
+ const canRed=()=>!!(same()&&plan&&sideQuest===plan.quest&&sideQuest.phase==="waiting"&&!sideQuest.rewarded&&!sideQuest.procession);
+ const canGreen=()=>!!(same()&&sideSecret?.def.id==="lastChime"&&sideSecret.phase==="waiting"&&!sideSecret.rewarded&&!sideSecret.discovered);
+ function choiceSuffix(path){return (path==="risk"?canRed():canGreen())?(path==="risk"?" · ТРИ НЕФА ЗАДАНИЯ":" · ПОДСКАЗКА К РИЗНИЦЕ"):"";}
+ function proof(q){
+  if(!same()||!q||q!==RouteChoices.current||q.map!==5||!q.cathedral||q.ownerId!=="solo"||q.phase!=="done"||!q.rewarded||!["risk","safe"].includes(q.selected)||q.index!==q[q.selected].length)return false;
+  const s=q.cathedral;
+  return q.selected==="risk"?q.spawned&&q.targets.length===3&&q.targets.every(e=>e.dead&&e.routeKilled&&e.killOwnerId==="solo")&&s.completed&&s.next===3&&!s.cast:s.read&&q.targets.length===0;
+ }
+ function rewardSuffix(q){if(!proof(q)||!quiet()||linked)return "";return q.selected==="risk"&&canRed()?" · ОТКРЫТ ОБРЯД ТРЁХ НЕФОВ":q.selected==="safe"&&canGreen()?" · ЛЕТОПИСЬ УКАЗАЛА РИЗНИЦУ":"";}
+ function link(ev){
+  const q=RouteChoices.current;
+  if(linked||!quiet()||ev?.ownerId!=="solo"||ev.map!==5||ev.path!==q?.selected||!proof(q))return;
+  // The actual quest object is changed only before being offered. A completed,
+  // declined, failed, or active quest cannot be reissued or changed.
+  if(q.selected==="risk"&&canRed()){
+   const quest=plan.quest;quest.procession={points:plan.points.map(pt=>({...pt})),source:q};linked=q;
+   GameEvents.emit("cathedral:journey-linked",{map:5,kind:"threeNaves",questId:quest.id,points:quest.procession.points.map(({x,y})=>({x,y}))});
+  }else if(q.selected==="safe"&&canGreen()){
+   clue={secret:sideSecret,source:q};linked=q;
+   GameEvents.emit("cathedral:journey-linked",{map:5,kind:"sacristyClue"});
+  }
+ }
+ const valid=q=>!!(same()&&q===sideQuest&&q?.def.id==="lastChime"&&q.procession?.source===linked&&linked===RouteChoices.current&&proof(linked));
+ function current(q){return valid(q)&&q.phase==="active";}
+ function offerText(q){return valid(q)?"Звон нефов открыл другой обряд: соверши по 4 секунды у трёх канатов в любом порядке. Время уже пройденных нефов не сбрасывается. Упокой звонаря и двух его стражей. Срок и награда прежние.":null;}
+ function tick(q,dt){
+  if(!current(q)||state!=="play"||!quiet()||!q.spawned||!(dt>0)||time>q.deadline)return;
+  const points=q.procession.points;
+  // Hold counts only when the actual hero is in one marked radius and can
+  // reach the rope across clear ground. A transient choir grille cannot be
+  // interacted through; wait or approach its other side instead.
+  const pt=points.find(a=>!a.done&&distTo(p,a)<R.radius&&!LocationGeometry.firstBlock(5,p.x,p.y,a.x-p.x,a.y-p.y,0));
+  if(pt){
+   pt.hold=Math.min(R.seconds,pt.hold+dt);
+   if(pt.hold>=R.seconds-1e-8){
+    pt.hold=R.seconds;pt.done=true;particle(pt.x,pt.y,"#d3c3ed",8);soundtrack.playSfx("villageBell",false);
+    const completed=points.filter(v=>v.done).length;
+    toast("НЕФ "+pt.id+" · "+completed+"/3"+(completed===3?" · УПОКОЙ ЗВОНАРЯ":""));GameEvents.emit("cathedral:procession-station",{map:5,questId:q.id,id:pt.id,completed,seconds:pt.hold});
+   }
+  }
+  q.hold=points.reduce((sum,a)=>sum+a.hold,0);
+ }
+ function complete(q){return current(q)&&q.procession.points.length===R.count&&q.procession.points.every(a=>a.done&&a.hold===R.seconds)&&q.hold===R.count*R.seconds&&q.targets.length===3&&q.targets.every(e=>e.dead&&e.questKilled&&e.killOwnerId==="solo");}
+ function questStatus(q){
+  if(!current(q))return "";
+  const points=q.procession.points,done=points.filter(a=>a.done).length,base="НЕФЫ "+done+"/3 · "+q.hold.toFixed(1)+"/12 с";
+  if(done===R.count)return base+" · УПОКОЙ ЗВОНАРЯ";
+  const nearest=points.filter(a=>!a.done).sort((a,b)=>distTo(a,p)-distTo(b,p))[0];
+  if(!nearest)return base;
+  return base+(distTo(nearest,p)<R.radius?" · "+nearest.id+": "+nearest.hold.toFixed(1)+"/4 с":" · К "+nearest.id+": "+headingTo(nearest));
+ }
+ function questMarkers(q){
+  if(!current(q))return [];
+  const pending=q.procession.points.filter(pt=>!pt.done);
+  if(pending.length)return pending.map(pt=>({x:pt.x,y:pt.y,color:q.def.color,symbol:"♢",name:"Неф "+pt.id+" · "+pt.hold.toFixed(1)+"/4 с",track:true}));
+  const e=q.targets.filter(e=>!e.dead).sort((a,b)=>distTo(a,p)-distTo(b,p))[0];return e?[{x:e.x,y:e.y,color:q.def.color,symbol:"!",name:"Последний звон · стража",track:true}]:[];
+ }
+ const directions=["ВОСТОК","ЮГО-ВОСТОК","ЮГ","ЮГО-ЗАПАД","ЗАПАД","СЕВЕРО-ЗАПАД","СЕВЕР","СЕВЕРО-ВОСТОК"];
+ function headingTo(target){const a=Math.atan2(target.y-p.y,target.x-p.x),n=(Math.round(a/(Math.PI/4))+8)%8;return directions[n];}
+ function guide(target){return headingTo(target)+" · ≈"+Math.max(100,Math.round(distTo(p,target)/250)*250)+" м";}
+ function status(q){
+  if(!quiet()||!same()||linked!==q||!proof(q)||sideQuestActive()||RouteChoices.active())return "";
+  if(q.selected==="risk"&&sideQuest?.phase==="waiting"&&valid(sideQuest))return "♢ ПОСЛЕДНИЙ ЗВОН · ТРИ НЕФА · "+guide(sideQuest);
+  if(q.selected==="safe"&&clue?.source===q&&sideSecret===clue.secret&&sideSecret.phase==="waiting"&&!sideSecret.discovered&&!sideSecret.rewarded)return "◇ РИЗНИЦА · "+guide(sideSecret);
+  return "";
+ }
+ function drawQuest(q){
+  if(!current(q))return;
+  for(const pt of q.procession.points){const x=X(pt.x),y=Y(pt.y);if(x<-65||x>W+65||y<-65||y>H+65)continue;
+   c.save();c.globalAlpha=pt.done?.72:1;CathedralChimeArt.draw(c,"rope",x,y);c.restore();
+   c.save();c.strokeStyle=pt.done?"#a3c4ad":q.def.color;c.globalAlpha=pt.done?.48:.76;c.lineWidth=1.6;c.beginPath();c.ellipse(x,y,R.radius,R.radius*.72,0,0,Math.PI*2);c.stroke();
+   if(!pt.done){c.globalAlpha=.96;c.lineWidth=3;c.beginPath();c.ellipse(x,y,R.radius,R.radius*.72,0,-Math.PI/2,-Math.PI/2+pt.hold/R.seconds*Math.PI*2);c.stroke();}
+   c.globalAlpha=1;c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle=pt.done?"#bad6c1":"#e2d4f8";const label="НЕФ "+pt.id+" · "+(pt.done?"✓":pt.hold.toFixed(1)+"/4с"),half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*4.6)+6;c.fillText(label,Math.max(half,Math.min(W-half,x)),pt.y<q.y-20?y-49:y+R.radius*.72+14);c.restore();
+  }
+ }
+ GameEvents.on("run:beforeStart",reset);GameEvents.on("run:started",prepare);GameEvents.on("route:complete",link);
+ return Object.freeze({R,layout,choiceSuffix,rewardSuffix,offerText,tick,complete,questStatus,questMarkers,status,drawQuest});
 })();

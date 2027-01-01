@@ -1,0 +1,5 @@
+seed,policy,seconds,outcome,level,kills,bosses_defeated,bosses_spawned,min_hp_ratio,low_hp_seconds,final_speed,speed_ranks,armor,regen_ranks,regen,ward_ranks,gust_ranks,actual_picks,legal_gold,fatal_source,fatal_attack
+12764594,0,1541.4,DEATH,39,9831,8,8,0.01,115.52,91,0,0.12,2,1.7699999999999998,0,0,38,660,Падший рыцарь,Контакт
+12869323,0,1068.48,DEATH,35,6126,4,5,0.031,7.44,91,0,0.12,1,1.6099999999999999,0,0,34,660,Кровавый демон,Контакт
+12764594,1,1890.04,WIN,39,10609,10,10,0.616,0,100.3275,2,0.26,3,1.9299999999999997,1,1,38,660,,
+12869323,1,1849,WIN,40,10843,10,10,0.455,0,105.34387500000001,3,0.19,2,1.7699999999999998,1,0,39,660,,

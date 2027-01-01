@@ -158,22 +158,31 @@ fpsCounter.style.cssText=`
 document.body.appendChild(fpsCounter);
 
 let fpsFrames=0;
-let fpsLast=performance.now();
+let fpsLast=performance.now(),fpsPrevious=fpsLast,fpsWasPlaying=state==="play",fpsWasLongGap=false,fpsResetPending=false;
+// Hidden pages stop receiving RAF. A pause, browser restore or isolated idle
+// gap is not a measurement of continuous rendering. Start a fresh FPS window
+// before feeding the adaptive resolution sampler; do not lower density here.
+function resetFpsWindow(){fpsResetPending=true;artLowSamples=artHighSamples=0;}
+document.addEventListener("visibilitychange",resetFpsWindow);
+addEventListener("pagehide",resetFpsWindow);
+addEventListener("pageshow",resetFpsWindow);
 
 function countFPS(now) {
+ const playing=state==="play",longGap=now-fpsPrevious>2500;
+ // A single large gap can occur even without a delivered visibility event.
+ // Consecutive genuinely slow frames still qualify as measured low FPS.
+ if(fpsResetPending||document.hidden||playing!==fpsWasPlaying||(longGap&&!fpsWasLongGap)){
+  fpsFrames=0;fpsLast=now;artLowSamples=artHighSamples=0;fpsCounter.textContent="— FPS";
+ }
+ fpsResetPending=false;fpsPrevious=now;fpsWasPlaying=playing;fpsWasLongGap=longGap;
+ fpsCounter.style.display=gameSettings.fps?"block":"none";
+ if(document.hidden)return;
  fpsFrames++;
-
  if(now-fpsLast>=1000){
   const currentFPS=Math.round(fpsFrames*1000/(now-fpsLast));
   sampleArtDensity(currentFPS);
   fpsCounter.textContent=currentFPS+" FPS";
-
   fpsFrames=0;
   fpsLast=now;
  }
-
- fpsCounter.style.display=
- gameSettings.fps?"block":"none";
-
-
 }

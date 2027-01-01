@@ -646,7 +646,33 @@ function weaponVisible(x,y,margin=32){return x>=-margin&&x<=W+margin&&y>=-margin
 function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
- let dragonBreath=-10,dragonAngle=0;
+ let dragonBreath=-10,dragonAngle=0,bowReleaseByShot=new WeakMap();
+ // Visual-only metadata: the real player projectile still starts at the
+ // exact original simulation origin, travels and hits exactly as before.
+ // Tie the first visible frame to the authored Huntress bow-hand and blend
+ // into that same trajectory before the existing collision point.
+ function recordBowRelease(v){
+  if(v?.hero!==2||(v.kind!=="arrow"&&v.baseKind!=="arrow")||!window.HeroMotion?.has(2)||!v.origin||!Number.isFinite(v.angle))return false;
+  const dx=Math.cos(v.angle),dy=Math.sin(v.angle),dir=Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
+  const hand=HeroMotion.castHand(2,dir,0,!!AnimationState.dashVisual?.active);
+  if(!hand)return false;
+  const count=Math.max(1,p.multi|0),origin=v.origin;
+  const launched=shots.slice(-count).filter(b=>b.kind==="arrow"&&b.castKind===v.kind&&b.x===origin.x&&b.y===origin.y);
+  if(!launched.length)return false;
+  // A fixed short blend avoids visible backtracking even at point blank.
+  const blend=24;
+  for(const b of launched)bowReleaseByShot.set(b,{ox:origin.x,oy:origin.y,hx:hand.x,hy:hand.y,blend,vx:b.vx,vy:b.vy});
+  return true;
+ }
+ function bowShotOffset(b){
+  const q=bowReleaseByShot.get(b);if(!q||b.kind!=="arrow"||b.vx!==q.vx||b.vy!==q.vy)return null;
+  const d=Math.hypot(b.x-q.ox,b.y-q.oy);
+  // A point-blank or wall impact can occur inside the blend. The real
+  // impact position always owns its final frame, not the hand offset.
+  if(d>=q.blend||b.life<=0||b.hitTargets?.length){bowReleaseByShot.delete(b);return null;}
+  const t=d/q.blend,k=1-t*t*(3-2*t);
+  return {x:q.hx*k,y:(q.hy+12)*k};
+ }
  const known=new Set(["melee","magic","arrow","bat","multishot","fire","lightning","blades","spear","poison","ice","gust","dragon","chakram","runeMine","hammer","vortex","boneShield","voidBeam","dawnWard","hex","ashasArc","leinadClaw","chapaEcho","leinadWeb","raven","graveChain","funeralLantern"]);
  function add(kind,x,y,angle,evo,stage,radius,halfArc,castHero){
   if(!known.has(kind)||!Number.isFinite(x)||!Number.isFinite(y))return;
@@ -656,7 +682,7 @@ const WeaponVisuals=(()=>{
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
  }
- GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;});
+ GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;bowReleaseByShot=new WeakMap();});
  // A chain remains a native instantaneous strike. Its visible lifetime
  // is shorter than the separate .42s echo, avoiding stale doubled links.
  GameEvents.on("weapon:chainVisual",v=>{
@@ -702,6 +728,7 @@ const WeaponVisuals=(()=>{
   // The actual Morbius body/hand release plus projectile is sufficient.
   // Never lay a second fake flying bat or golden multi-arrow cast over it.
   if(v?.hero===3&&(v.kind==="bat"||v.baseKind==="bat"))return;
+  if(recordBowRelease(v))return; // one physical arrow, not a floating duplicate cast sprite
   if(!v||!known.has(v.kind)||v.kind==="graveChain"||v.kind==="funeralLantern"||v.kind==="vortex"||areaSourceKinds.has(v.kind)||(v.kind==="ice"&&v.radius>0))return;
   const orbit=time*1.8;
   const x=v.origin?.x??(v.kind==="dragon"?p.x+Math.cos(orbit)*35:p.x);
@@ -724,7 +751,7 @@ const WeaponVisuals=(()=>{
   if(!v||v.kind==="hammer"||v.kind==="funeralLantern"||v.kind==="vortex"||(areaSourceKinds.has(v.kind)&&(!v.baseKind||v.baseKind===v.kind)))return; // one actual area cue; native HP/text still renders per hit
   if(v.kind==="dragon"&&v.evolution&&typeof DragonCompanion!=="undefined")return;
   const a=v.angle??(v.origin?Math.atan2(v.y-v.origin.y,v.x-v.origin.x):Math.atan2(p.dy||0,p.dx||0));
-  add(v.baseKind==="bat"?"bat":v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
+  add(v.baseKind==="bat"?"bat":v.baseKind==="arrow"?"arrow":v.kind,v.x,v.y,a,v.evolution,"impact",v.radius);
  });
  function draw(){
   let w=0;
@@ -932,7 +959,7 @@ const WeaponVisuals=(()=>{
    c.save();window.WeaponArtV2.cue(c,e,x,y,age/e.life);c.restore();
   }
  }
- return Object.freeze({draw,drawHammer,drawLantern,drawVortex,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+ return Object.freeze({draw,drawHammer,drawLantern,drawVortex,bowShotOffset,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
 // Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
@@ -1122,8 +1149,9 @@ function drawLeinadWebMesh(x,y,r,alpha=.72){
  }c.stroke();c.restore();
 }
 function drawWeaponProjectile(b){
- const x=X(b.x),y=Y(b.y)-12;
+ let x=X(b.x),y=Y(b.y)-12;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
+ if(kind==="arrow"){const at=WeaponVisuals.bowShotOffset(b);if(at){x+=at.x;y+=at.y;}}
  if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
  if(kind==="spiderSpit"){ArsenalFX.spit(b,x,y);return;}
  if(kind==="leinadWeb"){
