@@ -1,0 +1,147 @@
+{
+  "warning": "Only static CSS and native canvas font-measurement estimate, not browser/CSS layout or actual iPhone screenshot. Existing safe-area behavior unchanged; no notch/visual viewport assertion.",
+  "html": "<div class=\"death-card\"><h3>СБОРКА · ЗДОРОВЬЕ</h3><div class=\"death-caption\">Макс. HP 105. Возможности выбрать здоровье: 2 («Живучесть» (+25 HP) или «Закалка» (+20 HP)), выбраны другие карты. В новом забеге, если выпадет, попробуй усилить здоровье. Вариант сборки, не причина гибели.</div></div>",
+  "backButtonPresent": true,
+  "style": {
+    "panel": "#panel{position:relative;isolation:isolate;width:min(470px,100%);max-height: min(92dvh,850px);overflow:auto;overscroll-behavior:contain;text-align:center;padding:clamp(20px,5vw,30px);border:1px solid #5b5145;border-radius:17px;background:linear-gradient(155deg,#1b1c29f7,#10121cf7 58%,#17151df7);box-shadow:0 24px 80px #000b,inset 0 1px #ffffff12;touch-action:pan-y}",
+    "menu": "#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));z-index:5;background:radial-gradient(ellipse at 50% 25%,#252333a8 0%,#090a12dc 62%,#05060bdc 100%);backdrop-filter:blur(7px)}",
+    "review": ".death-review{display:grid;gap:10px;text-align:left}",
+    "cap": ".death-caption{text-align:center;margin:0}",
+    "box": ".death-card{border:1px solid #584c47;border-radius:7px;padding:10px;background:#11141c}",
+    "land": "@media(min-width:650px){#panel:has(.death-review){width:min(590px,100%)}}"
+  },
+  "rows": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "modelPanelWidth": 362,
+      "modelTextWidth": 298,
+      "cssMaxPanelHeight": 776.48,
+      "actual": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать здоровье: 2",
+          "(«Живучесть» (+25 HP) или «Закалка» (+20 HP)),",
+          "выбраны другие карты. В новом забеге, если выпадет,",
+          "попробуй усилить здоровье. Вариант сборки, не",
+          "причина гибели."
+        ],
+        "height": 87.75,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 284.3699951171875
+      },
+      "boundedWorst": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать здоровье: 65+",
+          "(«Живучесть» (+25 HP) или «Закалка» (+20 HP)),",
+          "выбраны другие карты. В новом забеге, если выпадет,",
+          "попробуй усилить здоровье. Вариант сборки, не",
+          "причина гибели."
+        ],
+        "height": 87.75,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 284.3699951171875
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "modelPanelWidth": 590,
+      "modelTextWidth": 506,
+      "cssMaxPanelHeight": 358.8,
+      "actual": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать здоровье: 2 («Живучесть» (+25 HP) или «Закалка» (+20",
+          "HP)), выбраны другие карты. В новом забеге, если выпадет, попробуй усилить здоровье.",
+          "Вариант сборки, не причина гибели."
+        ],
+        "height": 55.85,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 481.2200012207031
+      },
+      "boundedWorst": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать здоровье: 65+ («Живучесть» (+25 HP) или «Закалка» (+20",
+          "HP)), выбраны другие карты. В новом забеге, если выпадет, попробуй усилить здоровье.",
+          "Вариант сборки, не причина гибели."
+        ],
+        "height": 55.85,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 494.010009765625
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "modelPanelWidth": 292,
+      "modelTextWidth": 228,
+      "cssMaxPanelHeight": 522.5600000000001,
+      "actual": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать",
+          "здоровье: 2 («Живучесть» (+25 HP) или",
+          "«Закалка» (+20 HP)), выбраны другие",
+          "карты. В новом забеге, если выпадет,",
+          "попробуй усилить здоровье. Вариант",
+          "сборки, не причина гибели."
+        ],
+        "height": 103.7,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 203.5800018310547
+      },
+      "boundedWorst": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать",
+          "здоровье: 65+ («Живучесть» (+25 HP) или",
+          "«Закалка» (+20 HP)), выбраны другие",
+          "карты. В новом забеге, если выпадет,",
+          "попробуй усилить здоровье. Вариант",
+          "сборки, не причина гибели."
+        ],
+        "height": 103.7,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 216.36000061035156
+      }
+    },
+    {
+      "viewport": [
+        300,
+        220
+      ],
+      "modelPanelWidth": 272,
+      "modelTextWidth": 208,
+      "cssMaxPanelHeight": 202.4,
+      "actual": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать",
+          "здоровье: 2 («Живучесть» (+25 HP) или",
+          "«Закалка» (+20 HP)), выбраны другие",
+          "карты. В новом забеге, если выпадет,",
+          "попробуй усилить здоровье. Вариант",
+          "сборки, не причина гибели."
+        ],
+        "height": 103.7,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 203.5800018310547
+      },
+      "boundedWorst": {
+        "lines": [
+          "Макс. HP 105. Возможности выбрать",
+          "здоровье: 65+ («Живучесть» (+25 HP)",
+          "или «Закалка» (+20 HP)), выбраны",
+          "другие карты. В новом забеге, если",
+          "выпадет, попробуй усилить здоровье.",
+          "Вариант сборки, не причина гибели."
+        ],
+        "height": 103.7,
+        "maxTokenWidth": 71.2699966430664,
+        "maxLineWidth": 195.05999755859375
+      }
+    }
+  ]
+}

@@ -1,0 +1,4936 @@
+{
+  "cases": 8,
+  "frames": 11136,
+  "rows": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "map": 0,
+      "menu": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 0,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "map": 1,
+      "menu": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "— FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 1,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 3,
+      "map": 0,
+      "menu": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 0,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 3,
+      "map": 1,
+      "menu": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "— FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          390,
+          844
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          293,
+          633
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5025640726089478,
+          1.5,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 1,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          195,
+          422
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 2,
+      "map": 0,
+      "menu": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 0,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 2,
+      "map": 1,
+      "menu": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "— FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 1,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 2,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 3,
+      "map": 0,
+      "menu": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 0,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 0,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 0,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 3,
+      "map": 1,
+      "menu": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "— FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "auto": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "autoSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "paused": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "auto",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          844,
+          390
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpPause": {
+        "state": "pause",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharp": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "61 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "sharpSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "rotated": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          390,
+          844
+        ],
+        "backing": [
+          566,
+          1224
+        ],
+        "logical": [
+          195,
+          422
+        ],
+        "dark": [
+          195,
+          422
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.90256404876709,
+          2.9004738330841064,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restored": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medium": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "42 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medSlow": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "medRecover": {
+        "state": "play",
+        "map": 1,
+        "graphics": "medium",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          633,
+          293
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1.5,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          1.5,
+          1.5025640726089478,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "low": {
+        "state": "play",
+        "map": 1,
+        "graphics": "low",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          422,
+          195
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 1,
+        "rendering": "pixelated",
+        "smoothing": false,
+        "transform": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fps": "60 FPS",
+        "lowSamples": 0,
+        "highSamples": 1,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "highAgain": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "menuAgain": {
+        "state": "menu",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": true,
+        "bodyReady": true,
+        "regionReady": true
+      },
+      "restarted": {
+        "state": "play",
+        "map": 1,
+        "graphics": "high",
+        "resolution": "sharp",
+        "dpr": 3,
+        "cssViewport": [
+          844,
+          390
+        ],
+        "backing": [
+          1224,
+          566
+        ],
+        "logical": [
+          422,
+          195
+        ],
+        "dark": [
+          422,
+          195
+        ],
+        "density": 2.9,
+        "rendering": "auto",
+        "smoothing": true,
+        "transform": [
+          2.9004738330841064,
+          2.90256404876709,
+          0,
+          0
+        ],
+        "fps": "30 FPS",
+        "lowSamples": 0,
+        "highSamples": 0,
+        "menuVisible": false,
+        "bodyReady": true,
+        "regionReady": true
+      }
+    }
+  ],
+  "physicalIPhone": false,
+  "cssComputedByBrowser": false
+}

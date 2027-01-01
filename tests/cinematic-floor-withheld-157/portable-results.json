@@ -1,0 +1,15 @@
+{
+  "inlineBytes": 245767283,
+  "extraBytes": 629454,
+  "changedSegments": [
+    "m:src/seal-cinematics.js"
+  ],
+  "changedFiles": [
+    "payload-b06-01.js"
+  ],
+  "targetSHA": "22982935f3037b6e0bb3fc095b45435d8b7c546861f0a029a1a61712e53e810d",
+  "inlineSHA": "9f88f82f1011a5a8b6f55a2bce642043f8399f3bd15128115e3d8792103f1d97",
+  "allOtherSegmentsExact": true,
+  "offlineScenePixelExact": 4,
+  "offlineExternalFetches": 0
+}

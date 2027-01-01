@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict"),fs=require("fs"),path=require("path"),root=path.resolve(process.argv[2]),out=__dirname;
+const raw=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
+const h=raw.replace("let capture=false;","let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(480,320);").replace("id,width:0,height:0,style:{}","id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}").replace("getContext:()=>canvasContext(),","getContext(){return id==='game'?nativeGame.getContext('2d'):canvasContext()},").replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')").replace("return {run,get,storage,","return {nativeGame,run,get,storage,");
+const load=new Function("require","__dirname",h+";return load;")(require,__dirname),geo=JSON.parse(fs.readFileSync(path.join(out,"geometry.json"),"utf8"));
+const a=load(root,[390,844]),r=a.run;
+r("main();hero=0;map=0;level=0;startStoryRun();skipRunIntroduction();if(StoryUI.active)StoryUI.skip();gameSettings.graphics='high';gameSettings.particles=false;gameSettings.shake=false;resetArtDensity();render()");
+assert(r("state==='play'&&funeralCamp.map===0&&funeralCamp.x===-43&&funeralCamp.y===13&&sideQuest.def.id==='lostWatch'&&sideQuest.x===858&&sideQuest.y===1917"));
+fs.writeFileSync(path.join(out,"camp-current.png"),a.nativeGame.toBuffer("image/png"));
+r(`var trail=[],walking=0,dt=1/60;var walk=v=>{let loops=0;while(dist(p,v)>1.5&&loops++<2400){const dd=dist(p,v),old={x:p.x,y:p.y};mx=(v.x-p.x)/dd*Math.min(1,dd/(p.speed*dt));my=(v.y-p.y)/dd*Math.min(1,dd/(p.speed*dt));time+=dt;anim+=dt;updatePlayer(dt);walking+=dist(old,p);if(LocationGeometry.blocked(0,p.x,p.y,12))throw Error("terrain");if(dist(old,p)<1e-8)throw Error("stalled");}mx=my=0;trail.push({x:p.x,y:p.y,time});};
+ var course=${JSON.stringify(geo.points)};walk(course[0]);for(const x of course.slice(1,-1))walk(x);var endRef=course.at(-1),refDist=dist(p,endRef);if(refDist>32){walk({x:endRef.x+(p.x-endRef.x)*32/refDist,y:endRef.y+(p.y-endRef.y)*32/refDist});}render()`);
+assert(r("dist(p,sideQuest)<=42&&sideQuest.phase==='waiting'&&enemies.length===0"));
+fs.writeFileSync(path.join(out,"sign-current.png"),a.nativeGame.toBuffer("image/png"));
+fs.writeFileSync(path.join(out,"native-trail.json"),r("JSON.stringify({walking,trail,position:{x:p.x,y:p.y},site:{x:sideQuest.x,y:sideQuest.y},camp:funeralCamp,time,hero,speed:p.speed})"));

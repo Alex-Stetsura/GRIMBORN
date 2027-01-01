@@ -151,6 +151,7 @@ function openCampaignMaps(){
  }).join("")}</div>`).join("")}<button class="full start" onclick="main()">НАЗАД В МЕНЮ</button></section>`);
 }
 function main(showDifficulty=false,keepMapLoad=false){
+ window.DeathReview?.abandonHealthChoices();
  runDevelopmentReturn=null;
  if(!keepMapLoad)CampaignMapLoad.cancel();
  HeroSelectionLoad.cancel();
@@ -742,14 +743,17 @@ function runUpgradeDescription(o,player=p,tier=level){
 function upgrade(){
 state="upgrade";
 release();
-const choices=rollRunUpgradeChoices();
-window.selectSkill=i=>{
+const choices=rollRunUpgradeChoices(),choiceOwner=p;
+let choicesShown=false;
+const commitChoice=i=>{
 if(state!=="upgrade"||!choices[i])return;
 if(choices[i][4]?.category==="evolution"&&!canEvolveWeapon(choices[i][4].id)){upgrade();return;}
 choices[i][2]();
+if(choicesShown&&window.selectSkill===commitChoice)window.DeathReview?.upgradeCommitted(choiceOwner,choices,choices[i]);
 rankFlash(i);
 resume();
 };
+window.selectSkill=commitChoice;
 window.selectUpgradeWeaponPath=()=>{
  if(state!=="upgrade")return false;
  const id=$("upgradeWeaponPath")?.value;
@@ -758,7 +762,7 @@ window.selectUpgradeWeaponPath=()=>{
  panel(rankPanel(choices));return true;
 };
 
-panel(rankPanel(choices));
+panel(rankPanel(choices));choicesShown=true;
 }
 
 function rankFlash(i){

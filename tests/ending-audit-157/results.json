@@ -1,0 +1,114 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "allThreeActualChoicesPersisted": true,
+    "menuIdentical": true,
+    "maps": [
+      0,
+      1,
+      7
+    ],
+    "liveStateRNGCanvasTraceExact": true,
+    "branches": [
+      {
+        "id": "release",
+        "cast": [
+          "{\"id\":\"ending-release\",\"speaker\":\"hero\"}",
+          "{\"id\":\"ending-release\",\"speaker\":\"child\"}",
+          "{\"id\":\"ending-release\",\"speaker\":\"keeper\"}"
+        ],
+        "choice": "release",
+        "seen": {
+          "m7-clear": true,
+          "ending-release": true
+        }
+      },
+      {
+        "id": "keep",
+        "cast": [
+          "{\"id\":\"ending-keep\",\"speaker\":\"hero\"}",
+          "{\"id\":\"ending-keep\",\"speaker\":\"warden\"}",
+          "{\"id\":\"ending-keep\",\"speaker\":\"keeper\"}"
+        ],
+        "choice": "keep",
+        "seen": {
+          "m7-clear": true,
+          "ending-keep": true
+        }
+      },
+      {
+        "id": "take",
+        "cast": [
+          "{\"id\":\"ending-take\",\"speaker\":\"hero\"}",
+          "{\"id\":\"ending-take\",\"speaker\":\"echo\"}",
+          "{\"id\":\"ending-take\",\"speaker\":\"keeper\"}"
+        ],
+        "choice": "take",
+        "seen": {
+          "m7-clear": true,
+          "ending-take": true
+        }
+      }
+    ]
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "allThreeActualChoicesPersisted": true,
+    "menuIdentical": true,
+    "maps": [
+      0,
+      1,
+      7
+    ],
+    "liveStateRNGCanvasTraceExact": true,
+    "branches": [
+      {
+        "id": "release",
+        "cast": [
+          "{\"id\":\"ending-release\",\"speaker\":\"hero\"}",
+          "{\"id\":\"ending-release\",\"speaker\":\"child\"}",
+          "{\"id\":\"ending-release\",\"speaker\":\"keeper\"}"
+        ],
+        "choice": "release",
+        "seen": {
+          "m7-clear": true,
+          "ending-release": true
+        }
+      },
+      {
+        "id": "keep",
+        "cast": [
+          "{\"id\":\"ending-keep\",\"speaker\":\"hero\"}",
+          "{\"id\":\"ending-keep\",\"speaker\":\"warden\"}",
+          "{\"id\":\"ending-keep\",\"speaker\":\"keeper\"}"
+        ],
+        "choice": "keep",
+        "seen": {
+          "m7-clear": true,
+          "ending-keep": true
+        }
+      },
+      {
+        "id": "take",
+        "cast": [
+          "{\"id\":\"ending-take\",\"speaker\":\"hero\"}",
+          "{\"id\":\"ending-take\",\"speaker\":\"echo\"}",
+          "{\"id\":\"ending-take\",\"speaker\":\"keeper\"}"
+        ],
+        "choice": "take",
+        "seen": {
+          "m7-clear": true,
+          "ending-take": true
+        }
+      }
+    ]
+  }
+]
