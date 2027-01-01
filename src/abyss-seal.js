@@ -74,8 +74,8 @@ const AbyssSeal=(()=>{
  }
  function cancel(q){if(q?.abyss){q.abyss.cast=null;q.abyss.broken=false;}}
  function status(q){
-  if(q.phase==="choice")return "↔ МОСТ · РАЗРУШЬ ПЕЧАТЬ +"+Economy.format(Economy.amount(28))+" ◈\nОБХОД ВДОЛЬ РАЗЛОМА +"+Economy.format(Economy.amount(6))+" ◈";
-  if(q.phase!=="active")return "";
+  if(q.phase==="choice")return "↔ МОСТ · РАЗРУШЬ ПЕЧАТЬ +"+Economy.format(Economy.amount(28))+" ◈"+AbyssQuestFold.choiceSuffix()+"\nОБХОД ВДОЛЬ РАЗЛОМА +"+Economy.format(Economy.amount(6))+" ◈";
+  if(q.phase!=="active")return AbyssQuestFold.status(q);
   const left=" · "+Math.ceil(Math.max(0,q.deadline-time))+" с",s=q.abyss;
   if(q.selected==="safe")return "↔ ОБХОД · "+q.index+"/"+q.safe.length+left;
   if(s.cast)return "◇ ЛУЧ ЗАФИКСИРОВАН · УКЛОНИСЬ"+left;
@@ -89,4 +89,97 @@ const AbyssSeal=(()=>{
   c.save();c.strokeStyle=s.broken?"#8e879d":color;c.globalAlpha=s.broken?.45:.9;c.lineWidth=2;c.beginPath();c.ellipse(x,y,25,15,0,0,Math.PI*2);c.stroke();c.restore();
  }
  return Object.freeze({layout,prompt,interact,tick,cancel,status,draw,rays});
+})();
+
+// A one-use detour in the existing hunt, earned by actually breaking the
+// seal and returning. The terrain is never changed; both sides of the
+// existing obelisk must also be reachable on foot within the original radius.
+const AbyssQuestFold=(()=>{
+ const R=330,reach=24,color="#dcb2f1",distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ let owner=null,plan=null,linked=null;
+ const floorReady=()=>map===7&&!!p&&p.hp>0&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active;
+ const quiet=()=>floorReady()&&state==="play"&&!sideQuestBusy()&&!Expedition.active()&&!GuardianEcho.active();
+ const clear=(a,b,r=12)=>!LocationGeometry.firstBlock(7,a.x,a.y,b.x-a.x,b.y-a.y,r);
+ const legal=(q,v,r=12)=>distance(q,v)<=R-r&&!LocationGeometry.blocked(7,v.x,v.y,r);
+ function layout(q){
+  if(!q)return null;
+  const obelisks=LocationGeometry.query(7,q.x-R,q.y-R,q.x+R,q.y+R,true).filter(o=>o.kind==="voidObelisk").sort((a,b)=>distance(q,a)-distance(q,b));
+  for(const ob of obelisks){
+   const center={x:ob.x+ob.w/2,y:ob.y+ob.h/2};
+   for(const offset of [76,72,80]){
+    const points=[-1,1].map(s=>({x:center.x+s*offset,y:center.y,landing:{x:center.x+s*(offset+18),y:center.y}}));
+    if(points.some(v=>!legal(q,v,reach)||!legal(q,v.landing)||!clear(v,v.landing)))continue;
+    const crossing=LocationGeometry.firstBlock(7,points[0].x,points[0].y,points[1].x-points[0].x,0,12);
+    if(crossing?.o?.id!==ob.id)continue;
+    const way=points.map(v=>{
+     if(clear(q,v))return [v];
+     for(const y of [ob.y+ob.h+22,ob.y-22]){
+      const mid={x:v.x,y};if(legal(q,mid)&&clear(q,mid)&&clear(mid,v))return [mid,v];
+     }
+     return null;
+    });
+    if(way.some(v=>!v)||!points.every((v,i)=>way[i].every((pt,j)=>legal(q,pt)&&clear(j?way[i][j-1]:q,pt))))continue;
+    return {obelisk:ob,points,way};
+   }
+  }
+  return null;
+ }
+ function reset(){owner=plan=linked=null;}
+ function prepare(ev){
+  reset();if(ev?.ownerId!=="solo"||ev.map!==7||!floorReady())return;owner=p;
+  if(sideQuest?.def.id==="voidOath"&&sideQuest.phase==="waiting"){
+   const geometry=layout(sideQuest);if(geometry)plan={quest:sideQuest,geometry};
+  }
+ }
+ const canLink=()=>!!(floorReady()&&owner===p&&plan&&sideQuest===plan.quest&&sideQuest.phase==="waiting"&&!sideQuest.rewarded&&!sideQuest.voidFold);
+ function proof(q){return !!(floorReady()&&owner===p&&q&&q===RouteChoices.current&&q.map===7&&q.ownerId==="solo"&&q.phase==="done"&&q.selected==="risk"&&q.rewarded&&q.index===q.risk.length&&q.abyss?.broken&&!q.abyss.cast&&q.spawned&&q.targets.length===3&&q.targets.every(e=>e.dead&&e.routeKilled&&e.killOwnerId==="solo"));}
+ function choiceSuffix(){return canLink()?" · ВРАТА В ОБЕТЕ":"";}
+ function rewardSuffix(q){return proof(q)&&quiet()&&!linked&&canLink()?" · ОТКРЫТЫ ОДНИ ВРАТА В ПОСЛЕДНЕМ ОБЕТЕ":"";}
+ function link(ev){
+  const q=RouteChoices.current;if(linked||!quiet()||ev?.ownerId!=="solo"||ev.map!==7||ev.path!=="risk"||!proof(q)||!canLink())return;
+  const quest=plan.quest;quest.voidFold={geometry:plan.geometry,source:q,spent:false};linked=q;
+  GameEvents.emit("abyss:quest-fold-linked",{map:7,questId:quest.id,points:quest.voidFold.geometry.points.map(({x,y})=>({x,y}))});
+ }
+ const valid=q=>!!(q===sideQuest&&q?.def.id==="voidOath"&&q.voidFold?.source===linked&&proof(linked));
+ function active(q=sideQuest){return valid(q)&&quiet()&&q.phase==="active"&&q.spawned&&!q.rewarded&&!q.voidFold.spent&&!q.targets.every(e=>e.questKilled)&&time<=q.deadline&&distance(p,q)<=R;}
+ function entry(q=sideQuest){
+  if(!active(q))return null;
+  return q.voidFold.geometry.points.find(v=>distance(v,p)<=reach&&clear(p,v,0))||null;
+ }
+ function safeLanding(q,pt){
+  if(!legal(q,pt.landing)||!clear(pt,pt.landing))return false;
+  const dest=pt.landing;
+  if(enemies.some(e=>!e.dead&&(distance(e,dest)<(e.big?35:18)||(e.warn>0||e.specialActive>0)&&(e.specialZones||[]).some(z=>[[0,0],[12,0],[-12,0],[0,12],[0,-12],[8,8],[-8,8],[8,-8],[-8,-8]].some(([x,y])=>insideBossZone(z,dest.x+x,dest.y+y))))))return false;
+  if(enemyShots.some(b=>b.life>0&&distance(b,dest)<26))return false;
+  const limit=Math.hypot(W,H)*1.25+80;
+  // The crossing cannot purge a trailing crowd via ordinary retirement.
+  if(enemies.some(e=>!e.dead&&!e.big&&!e.ashOath&&distance(e,p)<=limit&&distance(e,dest)>limit))return false;
+  // Do not turn the gate into a reward interaction.
+  return !((altar&&!altar.used&&distance(altar,dest)<25)||(soulCache&&distance(soulCache,dest)<23));
+ }
+ const other=(q,at)=>q.voidFold.geometry.points.find(v=>v!==at);
+ function usable(q,at){return !(p.burst>0||Malkar.echo())&&safeLanding(q,other(q,at));}
+ function prompt(){const q=sideQuest,at=entry(q);return at?(usable(q,at)?"↔ ПРОЙТИ · E · 1 РАЗ":"↔ ВРАТА ЗАНЯТЫ · E"):"";}
+ function interact(){
+  const q=sideQuest,at=entry(q);if(!at)return false;
+  if(!usable(q,at)){toast("ВРАТА ЗАНЯТЫ · ПОПРОБУЙ ПОЗЖЕ");return true;}
+  const dest=other(q,at).landing;q.voidFold.spent=true;
+  const from={x:p.x,y:p.y};p.x=dest.x;p.y=dest.y;release();
+  particle(at.x,at.y,color,12);particle(dest.x,dest.y,color,12);toast("ВРАТА ЗАКРЫЛИСЬ · ОДИН ПЕРЕХОД");
+  $("sideQuestInteract").classList.add("hidden");GameEvents.emit("abyss:quest-fold-cross",{map:7,questId:q.id,from,to:{...dest}});return true;
+ }
+ function offerText(q){return valid(q)?q.def.desc+" Разрушенная печать открыла двое связанных врат у обелиска: один короткий переход между ними (E), только если выход свободен. Срок и награда прежние.":null;}
+ function questStatus(q){return valid(q)&&q.phase==="active"?"ВРАТА · "+(q.voidFold.spent?"ЗАКРЫТЫ":"1 ПЕРЕХОД"):"";}
+ function markers(q){return active(q)?q.voidFold.geometry.points.map(pt=>({x:pt.x,y:pt.y,color,symbol:"↔",name:"Врата · один переход",track:true})):[];}
+ function status(q){return quiet()&&valid(sideQuest)&&linked===q&&sideQuest.phase==="waiting"?"↔ ВРАТА В ЗАДАНИИ «ПОСЛЕДНИЙ ОБЕТ»":"";}
+ function draw(q){
+  if(!active(q))return;
+  for(const [i,pt] of q.voidFold.geometry.points.entries()){
+   const x=X(pt.x),y=Y(pt.y);if(x<-65||x>W+65||y<-65||y>H+65)continue;
+   c.save();ArenaStageArt.draw(c,7,x,y,44,i===1);c.globalAlpha=.94;c.strokeStyle=color;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,reach,reach*.66,0,0,Math.PI*2);c.stroke();c.restore();
+   c.save();c.font="bold 10px sans-serif";c.textAlign="center";const label="ВРАТА "+(i+1)+" · E",dy=i===0?-38:-54,half=Math.max((c.measureText?.(label)?.width||0)/2,label.length*3.4)+5,xx=Math.max(half,Math.min(W-half,x));c.fillStyle="#15131c";c.fillRect(xx-half,y+dy,half*2,15);c.fillStyle=color;c.fillText(label,xx,y+dy+11);c.restore();
+  }
+ }
+ GameEvents.on("run:beforeStart",reset);GameEvents.on("run:started",prepare);GameEvents.on("route:complete",link);
+ return Object.freeze({layout,choiceSuffix,rewardSuffix,offerText,questStatus,status,markers,prompt,interact,draw});
 })();

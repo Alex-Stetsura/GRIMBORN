@@ -31,7 +31,26 @@ const MobileControls=(()=>{
   // off-screen while its new left coordinate takes effect.
   Object.assign(el.style,{left:(pos.left+pos.width/2)+"px",top:pos.top+"px",right:"auto",bottom:"auto",transform:"translateX(-50%)"});
  }
- function resetPromptPosition(el){for(const k of ["left","top","right","bottom","transform","width"])el.style[k]="";}
+ function clearCompactPrompt(el,mem){
+  if(!mem?.compact)return;
+  el.classList.remove("mobile-compact-prompt");el.classList.remove("mobile-compact-icon");
+  for(const [name,value] of Object.entries(mem.compact)){
+   if(value==null)el.removeAttribute?.(name);else el.setAttribute?.(name,value);
+  }
+  delete mem.compact;
+ }
+ function compactPromptName(el){
+  const name=el.textContent.trim();el.setAttribute?.("aria-label",name);el.setAttribute?.("title",name);
+ }
+ function setCompactPrompt(el,mem,width){
+  if(!mem.compact)mem.compact={"aria-label":el.getAttribute?.("aria-label")??null,title:el.getAttribute?.("title")??null};
+  el.classList.add("mobile-compact-prompt");el.classList.toggle("mobile-compact-icon",width<64);
+  el.style.width=width+"px";compactPromptName(el);
+ }
+ function resetPromptPosition(el){
+  clearCompactPrompt(el,promptMemory.get(el.id));
+  for(const k of ["left","top","right","bottom","transform","width"])el.style[k]="";
+ }
  function overlaps(a,b,pad=8){return a.left<b.right+pad&&a.right>b.left-pad&&a.top<b.bottom+pad&&a.bottom>b.top-pad;}
  function placePrompts(force=false){
   if(typeof getComputedStyle!=="function")return;
@@ -51,7 +70,9 @@ const MobileControls=(()=>{
    if(force||!promptMemory.has(id)){resetPromptPosition(el);const preferred=rect(el);promptMemory.set(id,{preferred});}
    let r=rect(el),mem=promptMemory.get(id);
    if(!r.width||!r.height)continue;
+   if(mem.compact)compactPromptName(el); // full engine text may have changed
    if(!valid(r)){
+    if(mem.compact){clearCompactPrompt(el,mem);el.style.width="";r=rect(el);}
     const find=()=>{
      const size=rect(el),w=size.width,h=size.height,loX=bounds.left,hiX=bounds.right-w,loY=bounds.top,hiY=bounds.bottom-h;
      if(hiX<loX||hiY<loY)return null;
@@ -66,7 +87,17 @@ const MobileControls=(()=>{
     let best=find();
     // Compact only the temporary prompt if an unusually cramped custom
     // layout needs it; the four primary controls are never moved.
-    if(!best){const previousWidth=el.style.width;for(const fraction of [.86,.72,.58]){el.style.width=Math.max(120,Math.floor(r.width*fraction))+"px";best=find();if(best)break;}if(!best)el.style.width=previousWidth;}
+    if(!best){
+     const previousWidth=el.style.width;
+     for(const fraction of [.86,.72,.58]){el.style.width=Math.max(120,Math.floor(r.width*fraction))+"px";best=find();if(best)break;}
+     if(!best){
+      // A tiny visual rectangle can physically fit only a short action chip.
+      // Keep the full engine label and existing click action; compact is only
+      // a temporary presentation, and never occupies a primary control.
+      for(const size of [80,72,64,56,44]){setCompactPrompt(el,mem,size);best=find();if(best)break;}
+      if(!best){clearCompactPrompt(el,mem);el.style.width=previousWidth;}
+     }
+    }
     if(best){setPromptPosition(el,best);r=rect(el);}
    }
    blockers.push(r);

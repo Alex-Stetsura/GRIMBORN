@@ -31,3 +31,12 @@
 @media(max-height:550px) and (orientation:landscape){.mc-editor{width:min(900px,100%);gap:7px;padding:10px}.mc-content{grid-template-columns:1.3fr 1fr;gap:10px}.mc-preview{width:100%;max-height:40dvh}.mc-editor h2{font-size:18px}.mc-options{gap:4px}.mc-section{gap:3px}.mc-select{grid-template-columns:repeat(4,1fr)}.mc-select button{font-size:10px;padding:3px}.mc-editor footer{position:sticky;bottom:0;background:#11141eee}.mc-field p{font-size:10px}}
 /* Small preview glyphs still have an enlarged draggable hit target. */
 .mc-preview .mc-target:before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:50%}
+
+/* Only when the full in-world action label cannot fit around the mapped
+   controls. The original text/onclick remains, with full aria-label/title. */
+#portalEnter.mobile-compact-prompt,#sideQuestInteract.mobile-compact-prompt{height:44px;min-height:44px;min-width:44px;padding:0!important;font-size:0!important;line-height:1;white-space:nowrap;overflow:hidden}
+#portalEnter.mobile-compact-prompt::after,#sideQuestInteract.mobile-compact-prompt::after{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:10px;font-weight:800;letter-spacing:0;line-height:1}
+#portalEnter.mobile-compact-prompt::after{content:"ПОРТАЛ"}
+#sideQuestInteract.mobile-compact-prompt::after{content:"ДЕЙСТВ."}
+#portalEnter.mobile-compact-icon::after{content:"◉";font-size:18px}
+#sideQuestInteract.mobile-compact-icon::after{content:"E";font-size:16px}

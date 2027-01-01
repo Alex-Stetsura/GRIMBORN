@@ -320,7 +320,7 @@ const RouteChoices=(()=>{
   const gain=Economy.grant((q.selected==="risk"?28:6)*rescued/2);p.xp+=(q.selected==="risk"?14:4)*rescued/2;
   if(q.village&&q.selected==="safe")for(const e of q.targets)if(!e.dead)retireEnemy(e);
   particle(q.risk.at(-1).x,q.risk.at(-1).y,q.def.color,15);
-  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):q.map===4?(q.selected==="risk"?" · ЗАРЯД В ФИНАЛЕ":" · ЩИТ В ФИНАЛЕ"):q.map===5?CathedralRouteJourney.rewardSuffix(q):""));
+  toast((q.village?"СВИДЕТЕЛИ "+rescued+"/2":"ПУТЬ ПРОЙДЕН")+" · +"+Economy.format(gain)+" золота"+(q.map===1?(q.selected==="risk"?" · ЕЩЁ ОДИН КРИСТАЛЛ В ФИНАЛЕ":" · УКРЫТИЕ В ФИНАЛЕ"):q.map===4?(q.selected==="risk"?" · ЗАРЯД В ФИНАЛЕ":" · ЩИТ В ФИНАЛЕ"):q.map===5?CathedralRouteJourney.rewardSuffix(q):q.map===7?AbyssQuestFold.rewardSuffix(q):""));
   GameEvents.emit("route:complete",{ownerId:q.ownerId,map:q.map,path:q.selected,gold:gain});return true;
  }
  function update(dt=0){
@@ -385,7 +385,7 @@ const RouteChoices=(()=>{
   if(q.cathedral&&q.phase==="active")return CathedralChimes.markers(q);
   if(!["waiting","choice","active"].includes(q.phase))return extra;
   if(q.phase==="waiting")return [{...q.fork,color:q.def.color,symbol:"↔",name:q.def.name,track:true}];
-  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?(CathedralRouteJourney.choiceSuffix(k)?"Звон · три нефа":"Звон нефов"):(CathedralRouteJourney.choiceSuffix(k)?"Летопись · ризница":"Летопись")):q.map===4?(k==="risk"?"Двор · заряд":"Галерея · щит"):q.def[k],track:true}));
+  if(q.phase==="choice")return ["risk","safe"].map(k=>({...q[k][0],color:k==="risk"?"#dc8b76":"#91c7ac",symbol:k==="risk"?"!":"↪",name:q.cathedral?(k==="risk"?(CathedralRouteJourney.choiceSuffix(k)?"Звон · три нефа":"Звон нефов"):(CathedralRouteJourney.choiceSuffix(k)?"Летопись · ризница":"Летопись")):q.map===4?(k==="risk"?"Двор · заряд":"Галерея · щит"):q.abyss&&k==="risk"&&AbyssQuestFold.choiceSuffix()?"Печать · врата в обете":q.def[k],track:true}));
   if(q.swamp&&q.selected==="risk"&&q.index===2&&!q.swamp.chainRecovered)return extra;
   const n=q[q.selected][Math.min(q.index,q[q.selected].length-1)];
   return [{...n,color:q.selected==="risk"?"#dc8b76":"#91c7ac",symbol:"↔",name:q.necropolisPass&&q.selected==="risk"&&q.index>=2?(q.necropolisPass.offered?"Обелиск":NecropolisPassage.lit(q.necropolisPass)?"Отнести огонь":"Зажечь огонь"):q.abyss&&q.selected==="risk"&&q.index===3?"Расколотая печать":q.def[q.selected],track:true},...(q.village?VillageWitnesses.markers(q):[]),...extra];

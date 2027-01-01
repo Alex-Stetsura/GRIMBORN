@@ -1654,6 +1654,9 @@ function drawAttackFx(kind,x,y,scale){
  // arrow is now attached to that hand. A long second graphic arrow was
  // misleading and could overlap the real one in the first few frames.
  if(kind===2&&window.HeroMotion?.has(2))return;
+ // The Necromancer's authored hand plus the actual spell is the primary
+ // release cue: remove the separate traveling rhombus only for that cast.
+ if(kind===1&&window.HeroMotion?.has(1)&&typeof WeaponVisuals!=="undefined"&&WeaponVisuals.necromancerPrimaryPose())return;
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);
