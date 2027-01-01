@@ -5,12 +5,27 @@ function drawSideQuestSites(){
   if(!q||!["waiting","offer","active"].includes(q.phase))return;
   const x=X(q.x),y=Y(q.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
   const col=q.def.color,pulse=.65+.22*Math.sin(anim*4),r=(x,y,w,h,c)=>rect(x,y,w,h,c);
-  c.save();c.translate(x,y);c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();
+  c.save();c.translate(x,y);if(!secret){c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();}
   if(secret){
-   // A different cache vessel per biome, unmarked until the clue is discovered.
-   if(map===1||map===6){r(-17,-18,34,19,"#443e42");r(-14,-21,28,5,"#827666");r(-13,-15,26,12,"#5a5554");r(-3,-15,6,9,col);}
-   else if(map===3||map===7){r(-13,-15,26,16,"#302b39");r(-10,-19,20,7,"#68586b");r(-6,-14,12,8,col);r(-3,-12,6,4,"#252331");}
-   else{r(-16,-15,32,16,"#43342b");r(-18,-18,36,6,"#826c50");r(-15,-12,30,3,"#a18b64");r(-11,-17,4,17,"#332b2b");r(8,-17,4,17,"#332b2b");r(-3,-11,6,7,col);}
+   // Existing authored hiding landmarks, selected from native regional
+   // art to match the secret's text. Keep the original small footprint,
+   // ground anchor and discovery mark (not an extra obstacle). Use the
+   // same restrained contact shadow as native arena props, not the old
+   // oversized opaque placeholder oval.
+   // Cave/Swamp/Fortress art is the actual rubble/reeds/masonry, not a
+   // generic chest standing in for a hidden bag or purse.
+   const shadow=w=>{c.fillStyle="#15151b77";c.beginPath();c.ellipse(0,0,w*.40,Math.min(5,w*.12),0,0,Math.PI*2);c.fill();};
+   const arena=(id,w,h)=>{const src=ArenaStageArt.sprite(id);if(!src)return false;
+    const scale=Math.min(w/src.width,h/src.height),dw=src.width*scale,dh=src.height*scale;
+    shadow(dw);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(src,-dw/2,1-dh,dw,dh);return true;};
+   if(map===0)ForestArenaArt.draw(c,3,0,-2,36);
+   else if(map===1)arena(1,34,21);
+   else if(map===2){shadow(26);EncounterPropArt.draw("chest",0,1,36,19);}
+   else if(map===3)arena(3,26,19);
+   else if(map===4)arena(4,36,19);
+   else if(map===5){shadow(20);EncounterPropArt.draw("altar",0,1,36,19);}
+   else if(map===6){shadow(30);EncounterPropArt.draw("chest",0,1,34,22);}
+   else if(map===7){shadow(13);EncounterPropArt.draw("relic",0,1,26,19);}
   }else if(q.fortress){
    r(-3,-27,6,27,"#574437");r(-12,-27,24,5,"#9f825b");r(-9,-22,18,8,"#7d493d");r(-6,-19,12,2,col);
   }else if(map===0||map===4){
@@ -29,7 +44,7 @@ function drawSideQuestSites(){
   c.restore();
   if((q.discovered||q.phase==="active")&&!(q.procession&&q.phase==="active")){c.save();c.globalAlpha=pulse;c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,secret?20:28,secret?7:10,0,0,Math.PI*2);c.stroke();c.font="bold 13px monospace";c.textAlign="center";c.fillStyle=col;c.fillText(secret?"◇":"⚑",x,y-(secret?30:51));c.restore();}
  }
- draw(q,false);draw(s,true);if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
+ draw(q,false);draw(s,true);if(map===0)ForestCacheClue.draw();if(q?.fortress&&typeof FortressSiege!=="undefined")FortressSiege.draw(q);
  if(q?.necropolis)NecropolisEpitaphs.draw(q);
  if(q?.cart)VillageCart.draw(q);
  if(q?.procession)CathedralRouteJourney.drawQuest(q);
