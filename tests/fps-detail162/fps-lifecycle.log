@@ -1,0 +1,1 @@
+PASS 2 visibility gaps + 2 no-event idle gaps + pause/resume + pagehide/pageshow; continuous 30fps and repeated 3s frames adapt Medium, 60fps restores, explicit High/Sharp exact; modeled timestamps only

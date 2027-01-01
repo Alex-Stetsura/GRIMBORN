@@ -1,0 +1,80 @@
+--- a/settings.js
++++ b/settings.js
+@@ -169,12 +169,66 @@
+  color:#a2ff85;
+  background:#080b12aa;
+  padding:5px;
+- font:bold 13px monospace;
++ font:bold 11px/1.2 monospace;
++ white-space:pre;
++ width:max-content;
++ text-align:right;
+  pointer-events:none;
+- z-index:4;
++ z-index:2;
+ `;
+ 
+ document.body.appendChild(fpsCounter);
++// The optional diagnostic uses the actual backing canvas and browser-visible
++// CSS viewport. Read/position only on the existing once-per-second FPS sample;
++// the normal (disabled) overlay makes no extra layout reads.
++function fpsVisibleViewport(){
++ const v=window.visualViewport;
++ return v&&[v.offsetLeft,v.offsetTop,v.width,v.height].every(Number.isFinite)&&v.width>0&&v.height>0
++  ?{left:v.offsetLeft,top:v.offsetTop,width:v.width,height:v.height}
++  :{left:0,top:0,width:innerWidth,height:innerHeight};
++}
++function fpsDetailText(view){
++ const quality=gameSettings.graphics==="high"?"ВЫС":gameSettings.graphics==="medium"?"СРЕД":"НИЗ";
++ const mode=gameSettings.graphics==="high"&&gameSettings.renderResolution==="sharp"?"ЧЁТК":"АВТО";
++ return "РЕНДЕР "+canvas.width+"×"+canvas.height+" / ЭКРАН "+Math.round(view.width)+"×"+Math.round(view.height)+" · "+quality+"/"+mode;
++}
++function fpsPlace(view){
++ // Existing controls own their layout. Place this noninteractive readout
++ // underneath their z-index; never adjust a control or its activation area.
++ if(typeof getComputedStyle!=="function")return true;
++ const safe=$("mobileSafe")?.getBoundingClientRect?.(),pad=7;
++ const b={left:Math.max(0,view.left,safe?.width>0?safe.left:0)+pad,top:Math.max(0,view.top,safe?.height>0?safe.top:0)+pad,
++  right:Math.min(innerWidth,view.left+view.width,safe?.width>0?safe.left+safe.width:innerWidth)-pad,
++  bottom:Math.min(innerHeight,view.top+view.height,safe?.height>0?safe.top+safe.height:innerHeight)-pad};
++ const size=fpsCounter.getBoundingClientRect(),w=size.width,h=size.height;
++ if(!w||!h||b.right-b.left<w||b.bottom-b.top<h)return false;
++ const blockers=[];
++ for(const id of ["hud","dash","ultimate","pause","mobileStick","portalEnter","sideQuestInteract"]){
++  const el=$(id);if(!el)continue;const style=getComputedStyle(el);if(style.display==="none"||style.visibility==="hidden")continue;
++  const r=el.getBoundingClientRect();if(r.width&&r.height)blockers.push(r);
++ }
++ const px=clamp(b.right-w-8,b.left,b.right-w),py=clamp(b.bottom-h-118,b.top,b.bottom-h),xs=[px,b.left,b.right-w],ys=[py,b.top,b.bottom-h],gap=4;
++ for(const r of blockers){xs.push(clamp(r.left-w-gap,b.left,b.right-w),clamp(r.right+gap,b.left,b.right-w));ys.push(clamp(r.top-h-gap,b.top,b.bottom-h),clamp(r.bottom+gap,b.top,b.bottom-h));}
++ let best=null,dist=Infinity;
++ for(const x of xs)for(const y of ys){
++  if(blockers.some(r=>x<r.right+gap&&x+w>r.left-gap&&y<r.bottom+gap&&y+h>r.top-gap))continue;
++  const d=(x-px)**2+(y-py)**2;if(d<dist){best={x,y};dist=d;}
++ }
++ if(!best)return false;
++ Object.assign(fpsCounter.style,{left:best.x+"px",top:best.y+"px",right:"auto",bottom:"auto"});return true;
++}
++function showFpsSample(currentFPS){
++ const first=currentFPS+" FPS";
++ if(!gameSettings.fps){fpsCounter.textContent=first;return;}
++ const view=fpsVisibleViewport();fpsCounter.textContent=first+"\n"+fpsDetailText(view);
++ if(!fpsPlace(view)){
++  // Unusually cramped custom layouts can leave no safe detail box. Retain
++  // the original FPS number, but never cover a real control with detail.
++  fpsCounter.textContent=first;
++  if(!fpsPlace(view))Object.assign(fpsCounter.style,{left:"",top:"",right:"15px",bottom:"125px"});
++ }
++}
++
+ 
+ let fpsFrames=0;
+ let fpsLast=performance.now(),fpsPrevious=fpsLast,fpsWasPlaying=state==="play",fpsWasLongGap=false,fpsResetPending=false;
+@@ -200,7 +254,7 @@
+  if(now-fpsLast>=1000){
+   const currentFPS=Math.round(fpsFrames*1000/(now-fpsLast));
+   sampleArtDensity(currentFPS);
+-  fpsCounter.textContent=currentFPS+" FPS";
++  showFpsSample(currentFPS);
+   fpsFrames=0;
+   fpsLast=now;
+  }
