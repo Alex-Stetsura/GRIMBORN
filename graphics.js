@@ -1655,7 +1655,29 @@ function heraldMouth(dir,progress,dashing=false){
   progress<.55?[{x:0,y:-25},{x:7,y:-24},{x:0,y:-29},{x:-7,y:-25}]:
   [{x:0,y:-24},{x:8,y:-23},{x:0,y:-29},{x:-8,y:-24}])[dir&3];
 }
-function drawAttackFx(kind,x,y,scale){
+// Visible leading claw tips measured on each native authored release (7),
+// follow-through (8) and dash-release (17) in their own 36/41/48/57px
+// world draw boxes. These local points never replace the real ground cone.
+const arachnidClawTips=[[
+  [[-11,-16],[15,-16],[-15,-21],[-15,-16]],
+  [[-10,-18],[17,-21],[-13,-23],[-18,-20]],
+  [[-6,-22],[20,-30],[13,-35],[-20,-28]],
+  [[-9,-15],[22,-24],[-10,-45],[-22,-25]]
+ ],[
+  [[-10,-16],[15,-17],[-14,-21],[-15,-16]],
+  [[-9,-17],[18,-19],[12,-22],[-17,-19]],
+  [[-2,-19],[21,-28],[16,-35],[-20,-27]],
+  [[-13,-15],[22,-16],[-10,-45],[-22,-17]]
+ ],[
+  [[3,-13],[16,-17],[14,-22],[-16,-17]],
+  [[3,-16],[16,-19],[17,-23],[-17,-20]],
+  [[13,-23],[19,-27],[-16,-29],[-19,-30]],
+  [[-15,-22],[20,-12],[-10,-37],[-21,-13]]
+ ]];
+function arachnidClawTip(form,dir,progress,dashing=false){
+ const [x,y]=arachnidClawTips[dashing?2:progress<.55?0:1][form][dir&3];return {x,y};
+}
+function drawAttackFx(kind,x,y,scale,claw=null){
  // Authoritative melee cast owns a single blade ribbon; other weapons retain their own cast cues.
  if((kind===0||kind===4||kind===5)&&window.WeaponArtV2?.primaryMeleeCue)return;
  // The authored Huntress body already draws her bow release; the physical
@@ -1680,6 +1702,20 @@ function drawAttackFx(kind,x,y,scale){
    c.save();c.translate(Math.round(x)+q.x*scale,Math.round(y)+q.y*scale);c.rotate(a);c.scale(scale,scale);
    c.globalAlpha*=.85*Math.min(1,(.85-shout.progress)/.45);
    for(let j=0;j<3;j++){const xx=4+j*5+shout.progress*6;c.strokeStyle=j===0?"#d1e7e8":"#8fbac9";c.lineWidth=j===0?1.4:1.1;c.beginPath();c.moveTo(xx-2,-3-j*1.3);c.quadraticCurveTo(xx+2,0,xx-2,3+j*1.3);c.stroke();}
+   c.restore();
+  }
+  return;
+ }
+ // The local swipe belongs to the actual extended claw pose. A pose
+ // occupied by an independent venom/spinneret action must not fake a claw.
+ if(kind===8&&window.HeroMotion?.has(80+Archanit.stage(p))){
+  if(claw&&claw.progress<.85){
+   const form=Archanit.stage(p),q=arachnidClawTip(form,claw.dir,claw.progress,!!(p.burst>0&&AnimationState.dashVisual?.active));
+   const a=Math.atan2(Math.sin(claw.angle)*.72,Math.cos(claw.angle));
+   c.save();c.translate(Math.round(x)+q.x*scale,Math.round(y)+q.y*scale);c.rotate(a);c.scale(scale,scale);
+   c.globalAlpha*=.85*Math.min(1,(.85-claw.progress)/.45);
+   const r=5+form*.75+claw.progress*3;
+   for(let j=0;j<3;j++){const v=(j-1)*.52;c.strokeStyle=j===1?"#e2dac7":"#9eaeb1";c.lineWidth=j===1?1.8:1.15;c.beginPath();c.arc(0,0,r+j*.45,v-.18,v+.24);c.stroke();}
    c.restore();
   }
   return;
@@ -1795,7 +1831,7 @@ function dashTrail(d,scale){
   c.restore();
  }
 }
-function drawDashPlayer(d,sprite,x,y,scale){
+function drawDashPlayer(d,sprite,x,y,scale,claw=null){
  if(!d||state!=="play")return false;
  const active=d.active&&p.burst>0,after=d.end>=0?anim-d.end:0;
  if(!active&&(d.end<0||after>.14))return false;
@@ -1811,6 +1847,7 @@ function drawDashPlayer(d,sprite,x,y,scale){
   let pose;
   const malkar=d.kind===7?Malkar.primaryPose():null,herald=d.kind===9?WeaponVisuals.heraldPrimaryPose():null;
   if(active&&herald)pose=HeroMotion.action(9,herald.dir,17);
+  else if(active&&d.kind===8&&claw)pose=HeroMotion.action(artId,claw.dir,17);
   else if(casting)pose=active?(malkar?HeroMotion.action(7,malkar.dir,17):HeroMotion.dashCastPose(artId,AnimationState.direction,attack)):sprite;
   else if(active)pose=HeroMotion.action(artId,dir,age<.09?10:11);
   else pose=after<.07?HeroMotion.action(artId,dir,11):sprite;
@@ -1875,7 +1912,7 @@ function drawArchanitSpinneret(x,y,dir,progress,scale){
  }c.stroke();c.restore();
 }
 function drawActor(x,y,type,color,scale=1,e){
- let sprite, bob=0, direction=1, sx=scale, sy=scale,webBody=false,webProgress=-1,webDir=-1,spit=null;
+ let sprite, bob=0, direction=1, sx=scale, sy=scale,webBody=false,webProgress=-1,webDir=-1,spit=null,claw=null;
  if(type===-1){
   const moving=AnimationState.moving, progress=AnimationState.attackProgress;
   const web=hero===8?AnimationState.webVisual:-1;
@@ -1884,9 +1921,10 @@ function drawActor(x,y,type,color,scale=1,e){
    // Release visibly even if a claw/spit begins in the same update. Only
    // half the web window is reserved in that case; other attack poses resume.
    webBody=web>=0&&webProgress>=0&&(!(progress>=0&&progress<1)&&!spit||webProgress<.5);
+   if(!webBody&&!spit&&window.HeroMotion?.has(80+Archanit.stage(p)))claw=WeaponVisuals.arachnidClawPose();
   }
   const malkar=hero===7&&window.HeroMotion?.has(7)?Malkar.primaryPose():null,herald=hero===9&&window.HeroMotion?.has(9)?WeaponVisuals.heraldPrimaryPose():null;
-  const stage=malkar?(malkar.age<.12?2:3):herald?(herald.progress<.55?1:herald.progress<.85?2:3):webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
+  const stage=malkar?(malkar.age<.12?2:3):herald?(herald.progress<.55?1:herald.progress<.85?2:3):webBody?4:claw?(claw.progress<.55?1:claw.progress<.85?2:3):progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   const authored=window.HeroMotion,artId=hero===8?80+Archanit.stage(p):hero;
@@ -1905,7 +1943,7 @@ function drawActor(x,y,type,color,scale=1,e){
   }
   const ultimatePose=whirl?authored?.action(0,Math.floor((time-u.started)*7)%4,12):pulsePose||
    (authored?.has(artId)&&u&&time-u.started<.28&&progress<0?authored.action(artId,AnimationState.direction,12):null);
-  sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,herald?herald.dir:stage===4?web:AnimationState.direction,frame,stage));
+  sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,herald?herald.dir:claw?claw.dir:stage===4?web:AnimationState.direction,frame,stage));
   if(moving&&!dead&&(!authored?.has(artId)||hero===0||hero===7)){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===8&&!dead&&!ultimatePose){
    if(webBody){
@@ -1948,7 +1986,7 @@ function drawActor(x,y,type,color,scale=1,e){
  if(dash)dashTrail(dash,scale);
  if(type===-1&&hero===7)Malkar.drawEchoOverlay(); // solid copy above its own translucent trail
  drawShadow(x,y,scale);
- const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale);
+ const dashDrawn=type===-1&&drawDashPlayer(dash,sprite,x,y,scale,claw);
  if(!dashDrawn){c.save();c.translate(Math.round(x),Math.round(y+bob));c.scale(direction*sx,sy);c.imageSmoothingEnabled=type===-1&&([0,1,2,3,7,8,9].includes(hero)||window.HeroMotion?.has(hero))&&artDensity>1;
  const displayed=type===-1?(hero===8?Archanit.size(p):36):e?.big?48:34;
  c.drawImage(sprite,-displayed/2,-displayed+3,displayed,displayed);
@@ -1960,7 +1998,7 @@ function drawActor(x,y,type,color,scale=1,e){
   }
   // A small brass facing chevron shows the exact (including diagonal) attack heading.
   if(state==="play"){const dx=AnimationState.dx,dy=AnimationState.dy*.72;c.save();c.translate(x+dx*18,y+dy*18+2);c.rotate(Math.atan2(dy,dx));c.strokeStyle="#aa9069b8";c.lineWidth=1.3;c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);c.stroke();c.restore();}
-  if((!dashDrawn||(window.HeroMotion?.has(hero)||hero===8&&window.HeroMotion?.has(80+Archanit.stage(p)))&&AnimationState.attackProgress>=0)&&!(state==="over"&&p.hp<=0&&(window.HeroMotion?.has(hero)||hero===8&&window.HeroMotion?.has(80+Archanit.stage(p))))&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale);
+  if((!dashDrawn||(window.HeroMotion?.has(hero)||hero===8&&window.HeroMotion?.has(80+Archanit.stage(p)))&&AnimationState.attackProgress>=0)&&!(state==="over"&&p.hp<=0&&(window.HeroMotion?.has(hero)||hero===8&&window.HeroMotion?.has(80+Archanit.stage(p))))&&!(hero===0&&p.ultimateState?.kind==="berserk"))drawAttackFx(hero,x,y,scale,claw);
  }else if(type===6&&e?.shieldTarget&&!e.shieldTarget.dead&&window.gameSettings?.particles!==false){
   const tx=X(e.shieldTarget.x),ty=Y(e.shieldTarget.y);c.save();c.globalAlpha*=.22+.16*Math.sin(anim*7);c.strokeStyle="#a48ae8";c.lineWidth=1;c.beginPath();c.moveTo(x,y-12);c.lineTo(tx,ty-10);c.stroke();c.restore();
  }

@@ -141,9 +141,11 @@ const bossHud=activeBosses().map(e=>
 ).concat(GuardianTransformations.status()?[GuardianTransformations.status()]:[],RegionalGuardianPhases.status()?[RegionalGuardianPhases.status()]:[],ChapterJourney.status()?[ChapterJourney.status()]:[],Expedition.active()?[Expedition.status()]:[],sideQuestStatus()?[sideQuestStatus()]:[],encounterStatus()?[encounterStatus()]:[],relicStatus()?[relicStatus()]:[],trialStatus()?[trialStatus()]:[],RouteChoices.status()?[RouteChoices.status()]:[],hero===8?[Archanit.hud(p)]:[],window.ClassTraits?.hud(p,time)?[ClassTraits.hud(p,time)]:[]).join("\n");
 if($("boss").textContent!==bossHud)$("boss").textContent=bossHud;
 
-const echoReady=!!Malkar.echo();
-$("dash").textContent=echoReady?"НАЗАД":p.dash>0?p.dash.toFixed(1):"РЫВОК";
-$("dash").classList.toggle("seal-return",echoReady);
+const echoReady=!!Malkar.echo(),dashButton=$("dash");
+dashButton.textContent=echoReady?"НАЗАД":p.dash>0?p.dash.toFixed(1):"РЫВОК";
+const dashLabel=echoReady?"Вернуться к копии Малькара":p.dash>0?"Рывок, перезарядка "+p.dash.toFixed(1)+" сек.":"Рывок готов";
+if(dashButton.getAttribute?.("aria-label")!==dashLabel)dashButton.setAttribute?.("aria-label",dashLabel);
+dashButton.classList.toggle("seal-return",echoReady);
 refreshHeroUltimateUI();
 
 $("skills").textContent=

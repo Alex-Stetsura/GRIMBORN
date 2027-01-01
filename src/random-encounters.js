@@ -61,10 +61,36 @@ function placeRandomEncounter(index,x,y){
 }
 function forceRandomEncounter(index){return placeRandomEncounter(index,p.x+58,p.y);}
 function encounterEventMarker(){const e=randomEncounter;return e&&["waiting","active","offer"].includes(e.phase)?{x:e.x,y:e.y,color:e.def.color,symbol:"?",name:e.def.name,track:true}:null;}
+// Refugee evacuation is an optional alternative to the existing defense.
+// A straight, genuinely traversable lane must support both civilians, the
+// destination shelter, and the player's ordinary collision radius. No RNG,
+// no path teleport, no save mutation; absent route means original defense.
+function refugeeShelter(e){
+ if(e.def.id!=="refugees"||window.CampaignCoop?.active||LocationGeometry.blocked(map,e.x,e.y,34))return null;
+ const lengths=[240,210,180];
+ for(const length of lengths)for(let i=0;i<16;i++){
+  const a=i*Math.PI/8,ux=Math.cos(a),uy=Math.sin(a),dest={x:e.x+ux*length,y:e.y+uy*length};
+  if(LocationGeometry.blocked(map,dest.x,dest.y,34)||LocationGeometry.firstBlock(map,e.x,e.y,dest.x-e.x,dest.y-e.y,34))continue;
+  return {shelter:dest,ux,uy};
+ }
+ return null;
+}
+function advanceRefugees(e,dt){
+ const lane=e.evacuation,s=lane.shelter,n=dist(e,s),x=e.x,y=e.y;
+ if(n>1&&dist(p,e)<76&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0)){
+  const step=Math.min(n,27*dt),dx=(s.x-e.x)/n*step,dy=(s.y-e.y)/n*step;
+  if(!LocationGeometry.blocked(map,e.x,e.y,34)&&!LocationGeometry.firstBlock(map,e.x,e.y,dx,dy,34))LocationGeometry.move(map,e,dx,dy,34);
+ }
+ encounterVisualTravel(e,x,y);
+}
+function refugeesComplete(e){
+ return e?.evacuation&&state==="play"&&p.hp>0&&time<=e.deadline+1e-6&&e.spawned===e.count&&e.defeated===e.count&&e.targets.length===e.count&&e.targets.every(m=>m.dead&&m.encounterId===e.id&&m.killOwnerId==="solo")&&dist(e,e.evacuation.shelter)<=1&&dist(p,e)<76&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0);
+}
 function encounterOffer(e){
  if(state!=="play"||e.phase!=="waiting")return;
  e.phase="offer";state="encounter";release();soundtrack.pause();
  let options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ПРИНЯТЬ ИСПЫТАНИЕ</button>';
+ if(e.def.id==="refugees"&&refugeeShelter(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ОБОРОНЯТЬ ЛАГЕРЬ<small>Остановить все волны у костра</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;evacuate&quot;)">ВЫВЕСТИ БЕЖЕНЦЕВ<small>Веди людей к укрытию, не отрываясь; отбей те же волны</small></button>';
  if(e.def.id==="prisoner")options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;free&quot;)">ОСВОБОДИТЬ</button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;banish&quot;)">ИЗГНАТЬ</button>';
  if(e.def.id==="merchant"&&gold<3)options='<p>Недостаточно золота: нужно 3.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
  if(e.def.id==="altar"&&p.hp<=p.max*.20)options='<p>Недостаточно здоровья для жертвы.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
@@ -111,7 +137,7 @@ function randomEncounterReward(e){
  return {amount,extraXP,bonus};
 }
 function finishRandomEncounter(success){
- const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase))return false;
+ const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase)||success&&e.evacuation&&!refugeesComplete(e))return false;
  e.phase=success?"done":"failed";e.ended=time;
  for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);
  if(!success){if(e.stolen>0){gems.push({x:e.x,y:e.y,value:e.stolen});e.stolen=0;}toast("СОБЫТИЕ НЕ ПРОЙДЕНО · "+e.def.name);return false;}
@@ -123,7 +149,7 @@ function finishRandomEncounter(success){
 }
 function resolveRandomEncounter(id,answer){
  const e=randomEncounter;if(state!=="encounter"||e?.id!==id||e.phase!=="offer")return false;
- const def=e.def;
+ const def=e.def,evacuation=answer==="evacuate"&&def.id==="refugees"?refugeeShelter(e):null;
  if(answer==="later"){e.phase="waiting";e.retryAt=time+5;resume();return true;}
  if(answer==="decline"){e.phase="declined";toast("ВСТРЕЧА ОСТАВЛЕНА");resume();return true;}
  if(def.id==="merchant"&&gold<3||def.id==="altar"&&p.hp<=p.max*.20)return false;
@@ -132,8 +158,9 @@ function resolveRandomEncounter(id,answer){
   const choices=encounterWellChoices();
   if(choices.length&&!choices.some(d=>answer==="well:"+d.id))return false;
   e.swap=answer.startsWith("well:")?answer.slice(5):null;
- }else if(def.id!=="prisoner"&&answer!=="accept")return false;
+ }else if(def.id!=="prisoner"&&answer!=="accept"&&!evacuation)return false;
  e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
+ if(evacuation)e.evacuation=evacuation;
  if(def.id==="merchant")gold-=3;
  if(def.id==="altar"){const hpBeforeCost=p.hp;p.hp=Math.max(1,p.hp-p.max*.20);GameEvents.emit("player:hp-cost",{ownerId:"solo",hero,kind:"altar",appliedDamage:Math.max(0,hpBeforeCost-p.hp),hpAfter:p.hp,maxHp:p.max});}
  if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=45;e.perkOverride="none";}
@@ -203,7 +230,7 @@ function updateEncounterHazards(e){
  }
  e.hazards=e.hazards.filter(h=>time<h.endAt);
 }
-GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase==="active"&&mob.encounterId===e.id)e.defeated++;});
+GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase==="active"&&mob.encounterId===e.id&&(!e.evacuation||mob.dead&&mob.killOwnerId==="solo"&&e.targets.includes(mob)&&!mob.refugeeCredited)){if(e.evacuation)mob.refugeeCredited=true;e.defeated++;}});
 function boundEncounterArena(){const e=randomEncounter;if(!encounterActive()||e.mode!=="arena")return;const dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy),r=e.arenaRadius-12;if(n>r){p.x=e.x+dx/n*r;p.y=e.y+dy/n*r;}}
 function encounterSafeZone(){const e=randomEncounter;return encounterActive()&&e.mode==="rest"&&dist(p,e)<45;}
 function encounterVisualTravel(o,oldX,oldY){
@@ -232,6 +259,7 @@ function updateRandomEncounter(dt){
   if(e.rest>=15){finishRandomEncounter(true);return;}if(elapsed>45){finishRandomEncounter(false);return;}return;
  }
  if(e.mode==="rain"){e.x=p.x;e.y=p.y;}
+ if(e.evacuation)advanceRefugees(e,dt);
  if(e.mode==="escort"||e.mode==="caravan"){
   const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70,x=e.x,y=e.y;
   if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);LocationGeometry.steer(map,e,(e.destination.x-e.x)/d*step,(e.destination.y-e.y)/d*step,16);}
@@ -260,12 +288,12 @@ function updateRandomEncounter(dt){
  if(e.mode==="collect"){for(const node of e.points){if(node.done)continue;node.hold=dist(p,node)<23?node.hold+dt:Math.max(0,node.hold-dt*1.5);if(node.hold>=e.profile.collectHold){node.done=true;particle(node.x,node.y,def.color,8);}}if(e.points.every(q=>q.done)){finishRandomEncounter(true);return;}}
  if(e.mode==="escort"&&dist(e,e.destination)<4&&n<80){finishRandomEncounter(true);return;}
  if(e.mode==="caravan"&&e.defeated>=total&&e.spawned>=total&&n<35){finishRandomEncounter(true);return;}
- if(["defend","hunt","eater","arena"].includes(e.mode)&&e.defeated>=total&&e.spawned>=total){finishRandomEncounter(true);return;}
+ if(["defend","hunt","eater","arena"].includes(e.mode)&&e.defeated>=total&&e.spawned>=total&&(!e.evacuation||refugeesComplete(e))){finishRandomEncounter(true);return;}
  if(["siege","rain"].includes(e.mode)&&time>=e.deadline&&(e.mode==="rain"||n<150)){finishRandomEncounter(true);return;}
  if(time>=e.deadline||e.mode!=="rain"&&n>420){finishRandomEncounter(false);}
 }
 function encounterStatus(){const e=randomEncounter;if(!e||e.phase!=="active")return "";const left=Math.max(0,Math.ceil(e.deadline-time));let task="";
- if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.mode==="caravan")task=e.defeated+"/"+(e.count??e.def.count)+" · сундук";else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
+ if(e.evacuation)task="УКРЫТИЕ "+Math.ceil(dist(e,e.evacuation.shelter))+" м · "+Math.max(0,Math.ceil(e.hp))+" HP · "+e.defeated+"/"+e.count+" · "+left+" с";else if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.mode==="caravan")task=e.defeated+"/"+(e.count??e.def.count)+" · сундук";else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
  return "◇ "+e.def.name+" · "+task;
 }
 function encounterArsenal(){const active=encounterBuffs.filter(b=>time<b.until),e=randomEncounter;const done=e?.result?'<div class="pause-build-section">РЕДКОЕ СОБЫТИЕ</div><div class="pause-build-card"><b>'+e.def.name+'</b><small>+'+e.result.amount+' золота'+(e.result.extraXP?" · +"+e.result.extraXP+" XP":"")+(e.result.bonus?" · "+e.result.bonus:"")+'</small></div>':"";return done+(active.length?'<div class="pause-build-section">БЛАГОСЛОВЕНИЯ СОБЫТИЙ</div>'+active.map(b=>'<div class="pause-build-card"><b>'+b.label+'</b><small>'+Math.ceil(b.until-time)+' с</small></div>').join(""):"");}

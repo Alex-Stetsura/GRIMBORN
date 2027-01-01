@@ -1,0 +1,3 @@
+version,seed,prior_seed,spend,reserve,relic,seconds,outcome,level,kills,bosses_defeated,bosses_spawned,min_alive_hp,low_hp_seconds,final_hp,max_hp,net_payout,focus_actions,adaptive_checks,swamp_unlocked
+148,12869323,12764594,1560,85,fallenSeal,2064.56,WIN,37,12717,11,11,0.69,0,170.06,221.015625,743,8,1016,True
+148,12974052,12764594,1560,85,fallenSeal,1888.88,WIN,38,12473,11,11,0.745,0,190.62,241.015625,711,41,930,True
