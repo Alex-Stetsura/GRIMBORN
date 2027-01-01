@@ -2,13 +2,14 @@
 // Focused Necropolis test separately proves native clue/selection, geometry and settlement.
 const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),assert=require("node:assert/strict");
 const route=process.env.NECROPOLIS_ASHES_ROUTE||"safe";assert(["safe","risk"].includes(route));
+const priorClears=Number(process.env.NECROPOLIS_ASHES_PRIOR_CLEARS||0);assert([0,1].includes(priorClears));
 const budget=Number(process.env.NECROPOLIS_ASHES_BUDGET)||0;assert([0,660].includes(budget));const proof=process.env.NECROPOLIS_ASHES_PROOF||"";
 let s=fs.readFileSync(path.join(__dirname,"balance-sim.cjs"),"utf8");
 function patch(old,next){assert(s.includes(old),"missing fixture marker: "+old.slice(0,90));s=s.replace(old,next);}
 patch("ctx.window=ctx;ctx.globalThis=ctx;","ctx.window=ctx;ctx.globalThis=ctx;ctx.atob=atob;ctx.btoa=btoa;ctx.ImageData=class ImageData{constructor(data,w,h){this.data=data;this.width=w;this.height=h;}};");
 patch("getContext:()=>canvasContext(),addEventListener","getContext:()=>canvasContext(),toDataURL:()=>\"data:image/png;base64,\",addEventListener");
 patch(s.split("\n").find(x=>x.includes("const offered=Array.from(raw.matchAll")), '  const offered=Array.from(raw.matchAll(/<button\\b[^>]*onclick="selectSkill\\((\\d+)\\)"[^>]*>([\\s\\S]*?)<\\/button>/g),m=>{const t=m[2],title=t.match(/<span class="upgrade-copy">[\\s\\S]*?<b>(?:<em>[^<]+<\\/em>)?([^<]+)<\\/b>/);if(!title)throw Error(\'Missing button title\');const evo=/<span class="rank-line">Эволюция/.test(t);return {i:Number(m[1]),name:(evo?\'Эволюция: \':\'\')+title[1].trim()};});');
-patch("}start();",`}const purchaseLog=[];if(${budget}){if(heroId!==2)throw Error("legal fixture requires Huntress");save.gold=${budget};for(const [id,b,count] of [["damage","damage",3],["regen","health",2],["hp","health",2],["armor","armor",2]])for(let i=0;i<count;i++){rangerPermanentBranch(b);const old=save.ranger[id],cash=save.gold;buyRangerUpgrade(id,8,b);if(save.ranger[id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal purchase failed "+id);purchaseLog.push({id,rank:old+1,cost:cash-save.gold});}if(save.gold!==0||purchaseLog.reduce((n,x)=>n+x.cost,0)!==${budget})throw Error("budget mismatch");main();}start({expedition:true});`);
+patch("}start();",`}const purchaseLog=[];if(${budget}){if(heroId!==2)throw Error("legal fixture requires Huntress");save.gold=${budget};for(const [id,b,count] of [["damage","damage",3],["regen","health",2],["hp","health",2],["armor","armor",2]])for(let i=0;i<count;i++){rangerPermanentBranch(b);const old=save.ranger[id],cash=save.gold;buyRangerUpgrade(id,8,b);if(save.ranger[id]!==old+1||cash-save.gold!==classUpgradePrice(old))throw Error("legal purchase failed "+id);purchaseLog.push({id,rank:old+1,cost:cash-save.gold});}if(save.gold!==0||purchaseLog.reduce((n,x)=>n+x.cost,0)!==${budget})throw Error("budget mismatch");main();}if(${priorClears})save.expeditionNecropolis={clears:1,risks:0,best:1,clearMask:1,riskMask:0};start({expedition:true});`);
 patch("if(!metaRanks&&(save.damage",`if(!metaRanks&&!${budget}&&(save.damage`);
 if(proof){
  patch("const elements=new Map(),storage=new Map(),frames=[];","const elements=new Map(),storage=new Map(),frames=[];const nativeGame=require('@napi-rs/canvas').createCanvas(400,400);");
@@ -43,5 +44,5 @@ patch("while(state!=='over'&&simFrames<Math.ceil(2400/.04)){",`
 
 `);
 patch("const win=state==='over'&&/ПОБЕДА/","const win=state==='over'&&/ПРАХ ВОЗВРАЩЁН/");
-patch("return {deathCause,fixtureUnlock","return {purchaseLog,routeSteps,phase:Expedition.snapshot().phase,sites:Expedition.snapshot().sites.map(x=>({done:x.done,holders:x.holders.map(e=>({released:e.ashOath.released,killed:e.expeditionKilled===true}))})),position:[Math.round(p.x),Math.round(p.y)],deathCause,fixtureUnlock");
+patch("return {deathCause,fixtureUnlock","return {purchaseLog,routeSteps,westernCrypts:!!Expedition.snapshot().westernCrypts,phase:Expedition.snapshot().phase,sites:Expedition.snapshot().sites.map(x=>({done:x.done,holders:x.holders.map(e=>({released:e.ashOath.released,killed:e.expeditionKilled===true}))})),position:[Math.round(p.x),Math.round(p.y)],deathCause,fixtureUnlock");
 const m=new Module(path.join(__dirname,"balance-sim.cjs"),module);m.filename=path.join(__dirname,"balance-sim.cjs");m.paths=module.paths;m._compile(s,m.filename);
