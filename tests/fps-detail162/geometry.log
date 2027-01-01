@@ -1,0 +1,12 @@
+{
+  "defaultCases": 8,
+  "held": 8,
+  "clipped": 8,
+  "rotated": 8,
+  "custom": 128,
+  "details": 40,
+  "fallback": 88,
+  "off": 8,
+  "cssMeasure": "Native monospace metrics + conservative 7px/character; actual CSS layout modeled only",
+  "physicalIPhone": false
+}
