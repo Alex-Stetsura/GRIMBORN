@@ -143,6 +143,23 @@ const DeathReview=(()=>{
   const recipe=candidates.find(q=>q.ready)||candidates[0];if(!recipe)return null;
   return {count,cap:MAX_RUN_EVOLUTIONS,name:recipe.name,label:recipe.label,value:recipe.value,need:recipe.need,ready:recipe.ready};
  }
+ // Optional build idea, deliberately limited to the tested ordinary
+ // Forest/Warrior Huntress context. Record actual observed ordinary contact;
+ // never claim an escape path, past card offer, or cause from missing ranks.
+ function huntressSurvivalAtDeath(fatal,lastRevive){
+  if(hero!==2||map!==0||level!==1||!p?.evoMulti||!RunWeaponPath.enabled(p)||p.challenge||chosenChallenge||Expedition.active()||GuardianEcho.active()||portalMode||CursedVows.current(p).id!=="none"||HeroBuilds.active(p).id!=="default")return null;
+  const ordinaryContact=e=>e?.type==="hurt"&&e.kind==="contact"&&!e.big&&e.sourceType>=0;
+  const lethal=events[fatal];if(!ordinaryContact(lethal))return null;
+  const repeated=events.slice(lastRevive+1,fatal+1).filter(ordinaryContact).length>=2;
+  const crowd=samples.some(s=>(lastRevive<0||s.at>=events[lastRevive].at)&&Math.abs(s.at-lethal.at)<=.25&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&s.near.filter(e=>!e.big&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&Math.hypot(e.x-s.x,e.y-s.y)<=65).length>=3);
+  if(!repeated&&!crowd)return null;
+  const cards=[];
+  if((p.runSpeedRank||0)<2&&runSpeedAvailable(p))cards.push(["Лёгкая поступь","+"+Math.round(sustainProfile().speedAdd*100)+"% скорости"]);
+  if((p.wardRank||0)<1)cards.push(["Страж рассвета","поглощает один удар, восстанавливается"]);
+  if(p.armor<.19-1e-8)cards.push(["Броня","−7% входящего урона"]);
+  if((p.runRegenRank||0)<2&&runRegenAvailable(p))cards.push(["Регенерация","+"+sustainProfile().regenAdd.toFixed(2).replace(".",",")+" HP/сек"]);
+  return cards.length?{repeated,crowd,cards:cards.slice(0,2)}:null;
+ }
  function finish(outcome){
   if(!allowed()){active=false;return null;}
   if(outcome!=="dead"){reset();return null;}
@@ -155,6 +172,7 @@ const DeathReview=(()=>{
   for(let i=events.length-1;i>lastRevive;i--){const e=events[i];if(e.type==="hurt"&&e.lethal&&end-e.at<=.25){fatal=i;break;}}
   if(p.hp>0)fatal=-1;
   report={start,end,hero,map,maxHp:n(p.max),events:events.map(e=>({...e})),samples:samples.map(s=>({...s,near:s.near.map(v=>({...v}))})),fatal,truncated:droppedAt>=start,build:fatal>=0?buildAtDeath():null};
+  const survival=huntressSurvivalAtDeath(fatal,lastRevive);if(survival)report.huntressSurvival=survival;
   active=false;return report;
  }
  function getReport(){return report;}
@@ -201,13 +219,20 @@ const DeathReview=(()=>{
   const text=q.ready?"Рецепт уже был готов: «"+q.name+"». Эволюция выбирается при повышении уровня, а не выдаётся автоматически.":"Оружие достигло нужного ранга для «"+q.name+"»; осталось условие «"+q.label+"»: "+q.value+" / "+q.need+".";
   return '<div class="death-card"><h3>СБОРКА · '+q.count+'/'+q.cap+' ЭВОЛЮЦИЙ</h3><div class="death-caption">'+esc(text)+' Это наблюдение о сборке, не причина гибели.</div></div>';
  }
+ function huntressSurvivalHint(q){
+  if(!q)return "";
+  const context=q.crowd?"Рядом ≥3 врага.":"Повторный контакт.";
+  const cards=q.cards.map(([name,effect])=>"«"+name+"» ("+effect+")").join(" или ");
+  const text="«Тайная очередь» собрана. "+context+" В новом забеге после неё, если выпадет, попробуй: "+cards+". Вариант сборки, не причина гибели.";
+  return '<div class="death-card"><h3>СБОРКА · ПОДВИЖНОСТЬ И ЗАЩИТА</h3><div class="death-caption">'+esc(text)+'</div></div>';
+ }
  function render(){
   if(!report)return "";
   const R=report,fatal=R.events[R.fatal],hurt=R.events.filter(e=>e.type==="hurt"),sum=hurt.reduce((a,e)=>a+e.amount,0),def=R.events.filter(e=>e.type==="defended").length,rev=R.events.filter(e=>e.type==="revive").length;
   return `<section class="death-review"><div class="title-kicker">ХРОНИКА ПОСЛЕДНЕГО БОЯ</div><h2>РАЗБОР СМЕРТИ</h2><p class="death-caption">Последние ${Math.min(10,R.end-R.start).toFixed(1).replace(".",",")} с · фактические события игрового движка</p>
   <div class="death-verdict"><small>☠ ПРИЧИНА ГИБЕЛИ</small><b>${fatal?esc(fatal.title):"Не установлена"}</b><span>${fatal?esc(fatal.attack)+" · "+labelNum(fatal.hpBefore)+" → 0 HP":"Ни один зафиксированный удар не довёл здоровье до нуля."}</span>${fatal?`<strong>−${labelNum(fatal.amount)} HP</strong>`:""}</div>
   <div class="death-stats"><div><small>Потеряно в боях</small><b>${labelNum(sum)} HP</b></div><div><small>Защиты</small><b>${def}</b></div><div><small>Спасения</small><b>${rev}</b></div></div>
-  ${buildHint(R.build)}
+  ${buildHint(R.build)}${huntressSurvivalHint(R.huntressSurvival)}
   <div class="death-card"><h3>ЗДОРОВЬЕ</h3>${graph()}</div>
   <div class="death-card"><h3>СХЕМА ПОСЛЕДНИХ СЕКУНД</h3><div id="deathReplay">${replay(R.end,R.fatal)}</div><input id="deathSeek" aria-label="Время воспроизведения" type="range" min="0" max="${Math.max(0,R.end-R.start).toFixed(3)}" step=".05" value="${Math.max(0,R.end-R.start).toFixed(3)}" oninput="DeathReview.seek(this.value)"><div id="deathDetail">${detail(fatal)}</div></div>
   <div class="death-card"><h3>СОБЫТИЯ · ОТ ГИБЕЛИ НАЗАД</h3>${R.truncated?'<p class="death-caption">Лимит записи достигнут: показываются последние сохранённые события.</p>':""}${R.events.length?R.events.map((e,i)=>eventText(e,i)).reverse().join(""):'<p class="death-caption">За этот интервал не зафиксировано попаданий.</p>'}</div>
