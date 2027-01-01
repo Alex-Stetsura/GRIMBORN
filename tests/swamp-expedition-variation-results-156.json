@@ -1,0 +1,394 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "hero": 0,
+    "speed": 72,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 4.454545454545498,
+      "remain2": 4.31818181818186
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 4.009090909090899,
+      "afterHold": 1.599999999999992,
+      "seconds": 16.045454545455,
+      "wet": 0.5909090909090909,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 4.518181818181817,
+      "afterHold": 2.109090909090905,
+      "seconds": 15.454545454545894,
+      "wet": 0.7272727272727272,
+      "held": 2.4
+    },
+    "steps": 6036,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "hero": 1,
+    "speed": 78,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 5.227272727272777,
+      "remain2": 5.1363636363636855
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 5.036363636363635,
+      "afterHold": 2.6272727272727185,
+      "seconds": 15.045454545454973,
+      "wet": 0.5454545454545455,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 5.545454545454556,
+      "afterHold": 3.136363636363634,
+      "seconds": 14.454545454545865,
+      "wet": 0.6818181818181818,
+      "held": 2.4
+    },
+    "steps": 5333,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "hero": 2,
+    "speed": 91,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 6.636363636363699,
+      "remain2": 6.545454545454607
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 6.881818181818198,
+      "afterHold": 4.472727272727267,
+      "seconds": 13.227272727273103,
+      "wet": 0.5000000000000001,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 7.327272727272757,
+      "afterHold": 4.918181818181827,
+      "seconds": 12.727272727273085,
+      "wet": 0.5909090909090909,
+      "held": 2.4
+    },
+    "steps": 4585,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "hero": 5,
+    "speed": 70,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 4.136363636363677,
+      "remain2": 4.000000000000039
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 3.5727272727272625,
+      "afterHold": 1.1636363636363556,
+      "seconds": 16.454545454545922,
+      "wet": 0.6363636363636364,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 4.099999999999994,
+      "afterHold": 1.6909090909090865,
+      "seconds": 15.818181818182268,
+      "wet": 0.818181818181818,
+      "held": 2.4
+    },
+    "steps": 5924,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "hero": 0,
+    "speed": 72,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 4.466666666666332,
+      "remain2": 4.299999999999666
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 3.986666666666424,
+      "afterHold": 1.5866666666664324,
+      "seconds": 16.03333333333243,
+      "wet": 0.6333333333333336,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 4.503333333333055,
+      "afterHold": 2.1033333333330635,
+      "seconds": 15.41666666666579,
+      "wet": 0.8000000000000008,
+      "held": 2.4
+    },
+    "steps": 16444,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "hero": 1,
+    "speed": 78,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 5.266666666666329,
+      "remain2": 5.133333333332996
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 5.066666666666419,
+      "afterHold": 2.666666666666427,
+      "seconds": 14.983333333332482,
+      "wet": 0.5833333333333335,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 5.533333333333036,
+      "afterHold": 3.133333333333044,
+      "seconds": 14.416666666665847,
+      "wet": 0.7500000000000007,
+      "held": 2.4
+    },
+    "steps": 14513,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "hero": 2,
+    "speed": 91,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 6.6499999999996575,
+      "remain2": 6.533333333332991
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 6.9166666666664085,
+      "afterHold": 4.516666666666417,
+      "seconds": 13.183333333332584,
+      "wet": 0.49999999999999994,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 7.329999999999669,
+      "afterHold": 4.929999999999677,
+      "seconds": 12.699999999999282,
+      "wet": 0.6166666666666669,
+      "held": 2.4
+    },
+    "steps": 12487,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "hero": 5,
+    "speed": 70,
+    "oldPair": {
+      "first": 15,
+      "second": 15,
+      "remain1": 4.166666666666333,
+      "remain2": 3.999999999999667
+    },
+    "risk": {
+      "targets": [
+        "-320:-185",
+        "-400:-633",
+        "-760:-840"
+      ],
+      "atLamp": 3.583333333333094,
+      "afterHold": 1.1833333333331026,
+      "seconds": 16.41666666666574,
+      "wet": 0.6666666666666671,
+      "held": 2.4
+    },
+    "oldRisk": {
+      "targets": [
+        "400:700",
+        "1200:947"
+      ],
+      "atLamp": 4.109999999999729,
+      "afterHold": 1.709999999999738,
+      "seconds": 15.799999999999102,
+      "wet": 0.8166666666666675,
+      "held": 2.4
+    },
+    "steps": 16139,
+    "normalMapOtherParity": true,
+    "settled": true,
+    "ledger": {
+      "clears": 4,
+      "risks": 2,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gold": 74
+  }
+]
