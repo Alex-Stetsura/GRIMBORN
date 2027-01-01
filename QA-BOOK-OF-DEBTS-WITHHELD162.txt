@@ -1,0 +1,20 @@
+GRIMBORN / Book of Debts — STRICT FULL-FRAME QA (WITHHELD)
+Exact .161 8ec0a091d9235864e3b27aa5a2f9913a5efe176f base; existing cached candidate SHA 631d1b432d48bf45a6b80796ffa651d7dc738a796e810338c7b59c37b1f4711d. No source changes/no deployment, no retries.
+Preregistered strict median ratio <=1.05, p95 <=1.10 individually in each block. All 12 independent blocks completed once; 528 exact paired authoritative state/lights snapshots; all actual 12 casts accepted 6 hits and 36 enemies visible, game remained play. Native update + full render + full backing readback flush, not Safari/phone or DOM compositor.
+Withhold because 4 of 12 blocks FAIL; 8 pass.
+
+block | viewport | quality | median before→after ms | ratio | p95 before→after ms | ratio | cold first before→after ms | result
+1 | 390x844 | high | 34.568→34.316 | 0.9927 | 45.962→44.318 | 0.9642 | 40.956→50.261 | PASS
+1 | 390x844 | low | 10.876→10.813 | 0.9942 | 27.688→28.246 | 1.0202 | 32.080→32.030 | PASS
+1 | 844x390 | high | 29.551→29.484 | 0.9977 | 41.337→45.033 | 1.0894 | 21.439→31.449 | PASS
+1 | 844x390 | low | 9.282→9.958 | 1.0729 | 25.626→32.664 | 1.2746 | 14.921→24.511 | FAIL
+2 | 390x844 | high | 22.987→21.997 | 0.9569 | 45.976→45.466 | 0.9889 | 37.470→20.634 | PASS
+2 | 390x844 | low | 9.013→8.950 | 0.9929 | 18.168→14.853 | 0.8175 | 26.069→15.510 | PASS
+2 | 844x390 | high | 37.301→40.350 | 1.0818 | 57.939→53.306 | 0.9200 | 36.544→22.716 | FAIL
+2 | 844x390 | low | 8.928→9.094 | 1.0186 | 20.428→19.698 | 0.9643 | 24.705→16.118 | PASS
+3 | 390x844 | high | 30.660→33.984 | 1.1084 | 42.789→49.944 | 1.1672 | 23.039→53.456 | FAIL
+3 | 390x844 | low | 9.147→9.404 | 1.0281 | 21.287→22.184 | 1.0421 | 13.813→23.766 | PASS
+3 | 844x390 | high | 27.840→30.540 | 1.0970 | 48.503→44.634 | 0.9202 | 21.378→30.889 | FAIL
+3 | 844x390 | low | 8.574→8.466 | 0.9874 | 21.428→22.427 | 1.0466 | 14.861→27.602 | PASS
+
+Cold first actual cast draw timed separately after terrain/actors prewarm and before one warm-up cast. Single sample per block descriptive only (variable). No optimization or FPS claim. Scope honors existing .161 published game; source candidate not deployed. Original targeted dynamic-resampling variant first failed p95 and numeric raw batches not retained because assertion preceded output; second contrary result already in progress, not accepted. Cached candidate earlier targeted gates passed but landscape high p95 +19.9%, prompting this whole-frame stricter release gate. Original first failure/second contrary, cached targeted and resize proof preserved in archive. No further tweaks proposed.

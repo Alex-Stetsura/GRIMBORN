@@ -1,0 +1,146 @@
+[
+  {
+    "id": "glassBow",
+    "evo": false,
+    "baseHash": "e14aa6c10b17d6297f5685dedffbc2c387682c6aee862fe35cf9a89f33592ad6",
+    "cardHash": "3cc2c13ac6541c82bb30d8a84b1b1abe8da03e19a7970a1a0c3883fa85fc48f5",
+    "actualDraw": [
+      {
+        "source": "base",
+        "hash": "e14aa6c10b17d6297f5685dedffbc2c387682c6aee862fe35cf9a89f33592ad6",
+        "dest": [
+          -6.107142857142857,
+          -19,
+          12.214285714285714,
+          38
+        ]
+      }
+    ],
+    "actualDamage": 1,
+    "rays": 1,
+    "marks": 0
+  },
+  {
+    "id": "glassBow",
+    "evo": true,
+    "baseHash": "e14aa6c10b17d6297f5685dedffbc2c387682c6aee862fe35cf9a89f33592ad6",
+    "cardHash": "3cc2c13ac6541c82bb30d8a84b1b1abe8da03e19a7970a1a0c3883fa85fc48f5",
+    "actualDraw": [
+      {
+        "source": "base",
+        "hash": "e14aa6c10b17d6297f5685dedffbc2c387682c6aee862fe35cf9a89f33592ad6",
+        "dest": [
+          -7.392857142857143,
+          -23,
+          14.785714285714286,
+          46
+        ]
+      }
+    ],
+    "actualDamage": 1,
+    "rays": 3,
+    "marks": 0
+  },
+  {
+    "id": "bloodQuill",
+    "evo": false,
+    "baseHash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+    "cardHash": "9e2b248715c689c8992b0097851753031aca8a2fa38d7966e593f235ddbd965a",
+    "actualDraw": [
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -15.482142857142858,
+          -17,
+          30.964285714285715,
+          34
+        ]
+      },
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -9.5625,
+          -10.5,
+          19.125,
+          21
+        ]
+      },
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -9.5625,
+          -10.5,
+          19.125,
+          21
+        ]
+      },
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -9.5625,
+          -10.5,
+          19.125,
+          21
+        ]
+      }
+    ],
+    "actualDamage": 4,
+    "rays": 0,
+    "marks": 4
+  },
+  {
+    "id": "bloodQuill",
+    "evo": true,
+    "baseHash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+    "cardHash": "9e2b248715c689c8992b0097851753031aca8a2fa38d7966e593f235ddbd965a",
+    "actualDraw": [
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -15.482142857142858,
+          -17,
+          30.964285714285715,
+          34
+        ]
+      },
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -9.5625,
+          -10.5,
+          19.125,
+          21
+        ]
+      },
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -9.5625,
+          -10.5,
+          19.125,
+          21
+        ]
+      },
+      {
+        "source": "base",
+        "hash": "8a79f2e0ec5ee0100442a863e72d842ba7aad8fffce86ed172a32eab7b926c52",
+        "dest": [
+          -9.5625,
+          -10.5,
+          19.125,
+          21
+        ]
+      }
+    ],
+    "actualDamage": 4,
+    "rays": 0,
+    "marks": 4
+  }
+]
