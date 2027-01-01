@@ -1,0 +1,5 @@
+version,hero,policy,seed,spend,reserve,relic,early_regen_level,seconds,outcome,level,kills,bosses_defeated,bosses_spawned,min_alive_hp,low_hp_seconds,final_hp,max_hp,net_payout,fortress_unlocked,fatal_kind,fatal_title,fatal_attack
+151,Варвар,control,12974052,2100,256,ashenCrown,,1012.28,DEATH,31,5733,5,5,0.005,108.12,-5.51,221.015625,280,False,night-toadSpit,Ядовитая жаба,Ядовитый плевок
+151,Варвар,early-regen,12974052,2100,256,ashenCrown,3,1142.92,DEATH,32,6820,6,6,0.014,91.8,-1.61,221.015625,324,False,contact,Болотный утопленник,Контакт
+151,Охотница,control,12869323,2100,194,ashenCrown,,1392.72,DEATH,34,8664,6,7,0.023,88.84,-1.96,167.109375,396,False,contact,Болотный утопленник,Контакт
+151,Охотница,early-regen,12869323,2100,194,ashenCrown,2,1239.64,DEATH,30,6744,5,6,0.032,15.72,-1.56,167.109375,320,False,night-toadSpit,Ядовитая жаба,Ядовитый плевок

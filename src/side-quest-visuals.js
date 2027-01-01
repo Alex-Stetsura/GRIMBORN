@@ -6,9 +6,8 @@ function drawSideQuestSites(){
   const x=X(q.x),y=Y(q.y);if(x<-100||x>W+100||y<-100||y>H+100)return;
   const col=q.def.color,pulse=.65+.22*Math.sin(anim*4),r=(x,y,w,h,c)=>rect(x,y,w,h,c);
   c.save();c.translate(x,y);
-  // The Forest sign has no semantically matching authored native asset;
-  // keep it until one exists. Other regions use their existing real props.
-  const oldSite=!secret&&(map===0||map===2&&!q.cart||map===6&&!q.necropolis);
+  // Legacy non-layout fallback remains unchanged.
+  const oldSite=!secret&&(map===2&&!q.cart||map===6&&!q.necropolis);
   if(oldSite){c.fillStyle="#17151d";c.beginPath();c.ellipse(0,0,24,9,0,0,Math.PI*2);c.fill();}
   if(secret){
    // Existing authored hiding landmarks, selected from native regional
@@ -31,7 +30,7 @@ function drawSideQuestSites(){
    else if(map===6){shadow(30);EncounterPropArt.draw("chest",0,1,34,22);}
    else if(map===7){shadow(13);EncounterPropArt.draw("relic",0,1,26,19);}
   }else if(map===0){
-   r(-3,-43,6,43,"#574437");r(-17,-44,34,4,"#9f825b");r(-14,-40,28,23,"#3a5544");r(-12,-38,24,2,col);r(-2,-36,4,16,col);r(-7,-31,14,3,col);
+   c.save();c.translate(-x,-y);LocationVisuals.drawStatic({kind:"forestWatchSign",map:0,variant:0,x:q.x-17,y:q.y-9,w:34,h:9});c.restore();
   }else if(map===1){
    // The actual regional miners' lantern -- no lit dynamic overlay, as
    // this quest's lamp is extinguished. Use its original static painter.

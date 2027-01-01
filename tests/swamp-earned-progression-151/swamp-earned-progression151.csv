@@ -1,0 +1,3 @@
+version,hero,seed,prior_gold_forest,prior_gold_cave,prior_gold_village,historical_spend,swamp_mastery,spend,reserve,relic,seconds,outcome,level,kills,bosses_defeated,bosses_spawned,guardian_started,min_alive_hp,low_hp_seconds,final_hp,max_hp,net_payout,focus_actions,fortress_unlocked,fatal_kind,fatal_title,fatal_attack
+151,Варвар,12974052,522,463,711,1560,540,2100,256,ashenCrown,1012.28,DEATH,31,5733,5,5,False,0.005,108.12,-5.51,221.015625,280,1,False,night-toadSpit,Ядовитая жаба,Ядовитый плевок
+151,Охотница,12869323,522,434,678,1560,540,2100,194,ashenCrown,1392.72,DEATH,34,8664,6,7,False,0.023,88.84,-1.96,167.109375,396,1,False,contact,Болотный утопленник,Контакт
