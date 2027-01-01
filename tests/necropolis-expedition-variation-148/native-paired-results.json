@@ -1,0 +1,172 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "ordinaryExact": true,
+    "firstEastExact": true,
+    "rows": [
+      {
+        "which": "east",
+        "mode": "safe",
+        "metrics": {
+          "gold": 57,
+          "walking": 5705.649819157475,
+          "time": 91.22727272727481,
+          "oaths": 2,
+          "records": 2
+        },
+        "reference": {
+          "gold": 57,
+          "walking": 5705.649819157475,
+          "time": 91.22727272727481,
+          "oaths": 2,
+          "records": 2
+        }
+      },
+      {
+        "which": "west",
+        "mode": "risk",
+        "metrics": {
+          "gold": 58,
+          "walking": 7877.589955197097,
+          "time": 116.86363636363917,
+          "oaths": 4,
+          "records": 3
+        },
+        "reference": {
+          "gold": 58,
+          "walking": 7798.324021167119,
+          "time": 115.68181818182096,
+          "oaths": 4,
+          "records": 3
+        }
+      },
+      {
+        "which": "east",
+        "mode": "risk",
+        "metrics": {
+          "gold": 24,
+          "walking": 7798.324021167119,
+          "time": 115.68181818182096,
+          "oaths": 4,
+          "records": 3
+        },
+        "reference": {
+          "gold": 24,
+          "walking": 7798.324021167119,
+          "time": 115.68181818182096,
+          "oaths": 4,
+          "records": 3
+        }
+      },
+      {
+        "which": "west",
+        "mode": "safe",
+        "metrics": {
+          "gold": 13,
+          "walking": 6385.660482735022,
+          "time": 95.81818181818403,
+          "oaths": 2,
+          "records": 2
+        },
+        "reference": {
+          "gold": 13,
+          "walking": 6065.6498191574665,
+          "time": 91.27272727272936,
+          "oaths": 2,
+          "records": 2
+        }
+      }
+    ],
+    "failuresNoReroll": true,
+    "saveTransferExact": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "ordinaryExact": true,
+    "firstEastExact": true,
+    "rows": [
+      {
+        "which": "east",
+        "mode": "safe",
+        "metrics": {
+          "gold": 57,
+          "walking": 5829.599999999604,
+          "time": 92.08333333332939,
+          "oaths": 2,
+          "records": 2
+        },
+        "reference": {
+          "gold": 57,
+          "walking": 5829.599999999604,
+          "time": 92.08333333332939,
+          "oaths": 2,
+          "records": 2
+        }
+      },
+      {
+        "which": "west",
+        "mode": "risk",
+        "metrics": {
+          "gold": 58,
+          "walking": 7863.599999999388,
+          "time": 115.38333333332807,
+          "oaths": 4,
+          "records": 3
+        },
+        "reference": {
+          "gold": 58,
+          "walking": 7919.999999999318,
+          "time": 116.16666666666136,
+          "oaths": 4,
+          "records": 3
+        }
+      },
+      {
+        "which": "east",
+        "mode": "risk",
+        "metrics": {
+          "gold": 24,
+          "walking": 7919.999999999318,
+          "time": 116.16666666666136,
+          "oaths": 4,
+          "records": 3
+        },
+        "reference": {
+          "gold": 24,
+          "walking": 7919.999999999318,
+          "time": 116.16666666666136,
+          "oaths": 4,
+          "records": 3
+        }
+      },
+      {
+        "which": "west",
+        "mode": "safe",
+        "metrics": {
+          "gold": 13,
+          "walking": 6374.399999999614,
+          "time": 94.64999999999591,
+          "oaths": 2,
+          "records": 2
+        },
+        "reference": {
+          "gold": 13,
+          "walking": 6189.59999999958,
+          "time": 92.08333333332939,
+          "oaths": 2,
+          "records": 2
+        }
+      }
+    ],
+    "failuresNoReroll": true,
+    "saveTransferExact": true
+  }
+]

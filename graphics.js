@@ -1647,6 +1647,14 @@ window.drawMorbiusBossSprite=(e,x,y)=>{
  drawShadow(x,y,2);c.save();c.imageSmoothingEnabled=false;
  const size=phase===3?100:83;c.drawImage(sprite,Math.round(x-size/2),Math.round(y-size+10+bob),size,size);c.restore();
 };
+// Measured 36px display offsets on authored Herald release/recovery
+// slots 7/8 and extended dash release slot 17. Rear view emits just
+// beyond the head silhouette, not through the actor's chest.
+function heraldMouth(dir,progress,dashing=false){
+ return (dashing?[{x:1,y:-22},{x:11,y:-23},{x:1,y:-27},{x:-10,y:-23}]:
+  progress<.55?[{x:0,y:-25},{x:7,y:-24},{x:0,y:-29},{x:-7,y:-25}]:
+  [{x:0,y:-24},{x:8,y:-23},{x:0,y:-29},{x:-8,y:-24}])[dir&3];
+}
 function drawAttackFx(kind,x,y,scale){
  // Authoritative melee cast owns a single blade ribbon; other weapons retain their own cast cues.
  if((kind===0||kind===4||kind===5)&&window.WeaponArtV2?.primaryMeleeCue)return;
@@ -1662,6 +1670,20 @@ function drawAttackFx(kind,x,y,scale){
  if(kind===6&&window.HeroMotion?.has(6)&&typeof WeaponVisuals!=="undefined"&&WeaponVisuals.witchPrimaryPose())return;
  // A real accepted Malkar bind already draws the authored hand cue and thread.
  if(kind===7&&window.HeroMotion?.has(7)&&Malkar.primaryPose())return;
+ // An actual Herald shout releases immediately from the authored mouth.
+ // Secondary weapon casts already have their own effects, not a fake shout.
+ if(kind===9&&window.HeroMotion?.has(9)){
+  const shout=WeaponVisuals.heraldPrimaryPose();
+  if(shout&&shout.progress<.85){
+   const q=heraldMouth(shout.dir,shout.progress,!!(p.burst>0&&AnimationState.dashVisual?.active));
+   const a=Math.atan2(Math.sin(shout.angle)*.72,Math.cos(shout.angle));
+   c.save();c.translate(Math.round(x)+q.x*scale,Math.round(y)+q.y*scale);c.rotate(a);c.scale(scale,scale);
+   c.globalAlpha*=.85*Math.min(1,(.85-shout.progress)/.45);
+   for(let j=0;j<3;j++){const xx=4+j*5+shout.progress*6;c.strokeStyle=j===0?"#d1e7e8":"#8fbac9";c.lineWidth=j===0?1.4:1.1;c.beginPath();c.moveTo(xx-2,-3-j*1.3);c.quadraticCurveTo(xx+2,0,xx-2,3+j*1.3);c.stroke();}
+   c.restore();
+  }
+  return;
+ }
  const progress=AnimationState.attackProgress;
  if(progress<0||progress>=1)return;
  const dx=AnimationState.attackDX,dy=AnimationState.attackDY,angle=Math.atan2(dy*.72,dx);
@@ -1787,8 +1809,9 @@ function drawDashPlayer(d,sprite,x,y,scale){
  if(d.kind!==3&&window.HeroMotion?.has(artId)){
   const attack=AnimationState.attackProgress,casting=attack>=0&&attack<1;
   let pose;
-  const malkar=d.kind===7?Malkar.primaryPose():null;
-  if(casting)pose=active?(malkar?HeroMotion.action(7,malkar.dir,17):HeroMotion.dashCastPose(artId,AnimationState.direction,attack)):sprite;
+  const malkar=d.kind===7?Malkar.primaryPose():null,herald=d.kind===9?WeaponVisuals.heraldPrimaryPose():null;
+  if(active&&herald)pose=HeroMotion.action(9,herald.dir,17);
+  else if(casting)pose=active?(malkar?HeroMotion.action(7,malkar.dir,17):HeroMotion.dashCastPose(artId,AnimationState.direction,attack)):sprite;
   else if(active)pose=HeroMotion.action(artId,dir,age<.09?10:11);
   else pose=after<.07?HeroMotion.action(artId,dir,11):sprite;
   const size=d.kind===8?Archanit.size(p):36;
@@ -1862,8 +1885,8 @@ function drawActor(x,y,type,color,scale=1,e){
    // half the web window is reserved in that case; other attack poses resume.
    webBody=web>=0&&webProgress>=0&&(!(progress>=0&&progress<1)&&!spit||webProgress<.5);
   }
-  const malkar=hero===7&&window.HeroMotion?.has(7)?Malkar.primaryPose():null;
-  const stage=malkar?(malkar.age<.12?2:3):webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
+  const malkar=hero===7&&window.HeroMotion?.has(7)?Malkar.primaryPose():null,herald=hero===9&&window.HeroMotion?.has(9)?WeaponVisuals.heraldPrimaryPose():null;
+  const stage=malkar?(malkar.age<.12?2:3):herald?(herald.progress<.55?1:herald.progress<.85?2:3):webBody?4:progress>=0&&progress<1?(window.HeroMotion?.attackStage(hero,progress)??Math.min(3,Math.floor(progress*4))):web>=0?4:-1;
   const frame=moving?Math.floor(anim*([9,7,11,8,11,6,8,8,13,8][hero]||8)%6):0;
   const whirl=hero===0&&p.ultimateState?.kind==="berserk";
   const authored=window.HeroMotion,artId=hero===8?80+Archanit.stage(p):hero;
@@ -1882,7 +1905,7 @@ function drawActor(x,y,type,color,scale=1,e){
   }
   const ultimatePose=whirl?authored?.action(0,Math.floor((time-u.started)*7)%4,12):pulsePose||
    (authored?.has(artId)&&u&&time-u.started<.28&&progress<0?authored.action(artId,AnimationState.direction,12):null);
-  sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,stage===4?web:AnimationState.direction,frame,stage));
+  sprite=dead||ultimatePose||(whirl?directionalHero(0,Math.floor((time-p.ultimateState.started)*7)%4,Math.floor(anim*18)%6,2):directionalHero(hero,herald?herald.dir:stage===4?web:AnimationState.direction,frame,stage));
   if(moving&&!dead&&(!authored?.has(artId)||hero===0||hero===7)){bob=hero===1?Math.sin(anim*8)*1.1:hero===3?Math.sin(anim*10)*1.4:Math.round(Math.sin(anim*9));}
   if(hero===8&&!dead&&!ultimatePose){
    if(webBody){

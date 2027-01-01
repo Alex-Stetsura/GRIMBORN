@@ -14,14 +14,27 @@ const NecropolisAshes=(()=>{
   if(candidates.length<3)return null;
   return {x,y,source,bait,candidates,spawns,holders:[],started:false,done:false,label:""};
  }
- function createSites(){
-  const wanted=[[1,-1],[2,0],[2,1]],used=new Set(),out=[];
+ function createSites(west=false){
+  // The original east route stays byte-for-byte identical. The western
+  // repeat uses three specifically audited authored crypt cells, never
+  // arbitrary/random positions or a near-cell fallback.
+  const wanted=west?[[-2,-2],[-3,-1],[-3,-2]]:[[1,-1],[2,0],[2,1]],used=new Set(),out=[];
   for(const [i,[cx,cy]] of wanted.entries()){
    let s;
-   for(const [a,b] of [[cx,cy],[cx+1,cy],[cx,cy+1],[cx-1,cy],[cx,cy-1]]){const key=a+":"+b;if(used.has(key))continue;s=layout(a,b);if(s){used.add(key);break;}}
+   for(const [a,b] of (west?[[cx,cy]]:[[cx,cy],[cx+1,cy],[cx,cy+1],[cx-1,cy],[cx,cy-1]])){const key=a+":"+b;if(used.has(key))continue;s=layout(a,b);if(s){used.add(key);break;}}
    if(!s)return null;
    s.label=["Склеп дозора","Гробница знаменосца","Усыпальница двойного обета"][i];s.need=i===2?2:1;out.push(s);
   }return out;
+ }
+ // Existing persisted living returns are the only route selector. A
+ // failed or abandoned expedition cannot reroll the next corridor. Keep
+ // the old layout if any western authored position becomes unavailable.
+ function routePlan(){
+  const clears=save.expeditionNecropolis?.clears;
+  if(Number.isSafeInteger(clears)&&clears>0&&clears%2===1){
+   const sites=createSites(true);if(sites)return {sites,west:true};
+  }
+  const sites=createSites();return sites?{sites,west:false}:null;
  }
  function bind(e,s,i,runId){e.expeditionId=runId;e.expeditionRole="ash-keeper";e.ashOath={index:i,runId,released:false};s.holders.push(e);}
  function current(e){return map===6&&e?.ashOath&&!e.dead&&Expedition.active()&&Expedition.snapshot()?.id===e.ashOath.runId&&Expedition.snapshot()?.phase==="lure";}
@@ -63,5 +76,5 @@ const NecropolisAshes=(()=>{
    c.restore();
   }
  }
- return Object.freeze({radius,color,layout,createSites,bind,rejects,advance,draw,lurePoint});
+ return Object.freeze({radius,color,layout,createSites,routePlan,bind,rejects,advance,draw,lurePoint});
 })();
