@@ -1,0 +1,73 @@
+--- a/src/ui.js
++++ b/src/ui.js
+@@ -227,8 +227,8 @@
+  window.NocturnePrewarm?.menu(hero,map);
+  state="heroes";
+  const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","Когти, плевок и паутина","Человеческий герой · круговой крик-эхо"];
+- const cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
+- const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
++ const cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"След крови · первые три земли. Победите Морбиуса":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
++ const rosterNote=(heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай.":"Три героя доступны сразу.")+" "+(save.morbiusHero?"Морбиус уже открыт.":"Морбиус скрыт в первых трёх землях: обычный забег до появления Хранителя. Карта из магазина покажет След крови в паузе.")+" Ещё трое открываются испытаниями.";
+ 
+  panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+HeroSelectionLoad.status()+(hero===8?Archanit.description():'')+(HeroProfiles.valid(hero)?'<button class="full" onclick="HeroProfiles.open('+hero+',0)"><b>'+heroes[hero][0]+' · ИСТОРИЯ И АРТ</b><small>Личная история и стиль боя ›</small></button>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
+ }
+@@ -416,12 +416,13 @@
+  const title=(CampaignProgress.maps[map]?.name||"АТЛАС ЗЕМЕЛЬ").toUpperCase();
+  const blood=MorbiusTrail.lead(p),clue=blood?
+   'СЛЕД КРОВИ · Алые капли отмечают настоящий след. Метка на краю указывает направление; «Весь маршрут» показывает цепочку целиком. До следующей метки: '+Math.round(dist(p,blood))+' ед.':
+-  save.morbiusHero?"Тайна Следа крови раскрыта.":morbiusFight?"След крови привёл к дуэли.":"В этих землях нет открытого Следа крови.";
++  save.morbiusHero?"Тайна Следа крови раскрыта.":morbiusFight?"След крови привёл к дуэли.":guardianRun.spawned&&MorbiusTrail.active()?"След крови нельзя завершить после появления Хранителя. Попробуй в следующем забеге.":"В этих землях нет открытого Следа крови.";
++ const trialClosed=guardianRun.spawned&&challengeDiscovery&&!challengeDiscovery.enemy&&!challengeDiscovery.defeated?"<br>Обитель Обетов недоступна после появления Хранителя.":"";
+  panel(`<div class="title-kicker">Атлас проклятых земель</div><h2>${title}</h2>
+  <div class="atlas"><div class="atlas-frame"><canvas id="fullMap" width="420" height="285"></canvas></div>
+  <div class="atlas-toolbar"><button id="mapLocal" class="selected" onclick="atlasZoom(false)">ВБЛИЗИ</button><button id="mapOverview" onclick="atlasZoom(true)">ВЕСЬ МАРШРУТ</button></div>
+  <div class="atlas-legend"><span><b style="color:#f4d18a">➤</b>Герой / путь</span><span><b style="color:#efc46d">✦</b>Алтарь</span><span><b style="color:#c080ee">◎</b>Портал</span><span><b style="color:#7fd7e6">◇</b>Камень души</span><span><b style="color:#df7767">✕</b>Ближайшая угроза</span><span><b style="color:#dba3bb">?</b>Тайна</span>${blood?'<span><b style="color:#eb7a88">♦</b>След крови</span>':''}</div>
+- <div class="atlas-status">${clue}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
++ <div class="atlas-status">${clue}${trialClosed}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
+  <button class="full start" onclick="resume()">ВЕРНУТЬСЯ В ИГРУ</button><button class="full" onclick="pauseTab(&quot;game&quot;)">К ПАУЗЕ</button>`);
+  drawAtlas("fullMap",performance.now(),true);
+ }
+--- a/src/hero-profiles.js
++++ b/src/hero-profiles.js
+@@ -110,7 +110,7 @@
+  const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+  function lock(id){
+   if(heroUnlocked(id))return "ДОСТУПЕН";
+-  if(id===3)return "Найдите Морбиуса на карте и победите.";
++  if(id===3)return "Первые три земли, обычный забег до появления Хранителя. Найдите След крови и победите Морбиуса. Купленная карта поможет в паузе.";
+   const d=Object.values(ChallengeDefinitions).find(d=>d.hero===id);
+   return d?"Испытание · "+d.title:"Герой пока недоступен";
+  }
+--- a/src/challenges.js
++++ b/src/challenges.js
+@@ -120,7 +120,7 @@
+  state="challenges";
+  panel(`<div class="title-kicker">Обитель Обетов</div><h2>ИСПЫТАНИЯ</h2>${save.challengeUnlocked?
+  '<p>Отдельные забеги с первой минуты. Сложность Воин или Кошмар. Победи хранителя, выполнив условие. Награды первого прохождения: герои, реликвии и коллекционные печати.</p>'+Object.entries(ChallengeDefinitions).filter(([id])=>id!=="echo").map(([id,d])=>`<button class="full" onclick="trialBegin('${id}')"><b>${d.symbol} ${d.title}</b><small>${d.description}<br>${trialRewardOwned(d)?"✓ "+trialRewardLabel(d)+" ПОЛУЧЕНА":trialRewardLabel(d)+" · "+d.reward}</small></button>`).join("")+trialJournal() :
+- '<p>🔒 На сложности «Кошмар» найди знак вопроса далеко на востоке, победи Судью Обетов и открой режим навсегда.</p>'}${GuardianEcho.card()}
++ '<p>🔒 В обычном забеге на «Кошмаре» найди Обитель Обетов до появления Хранителя и победи Судью. Купленная карта покажет знак «?» в паузе.</p>'}${GuardianEcho.card()}
+  <button class="title-start" onclick="main()">В МЕНЮ</button>`);
+ }
+ function initializeChallenge(player){
+@@ -213,7 +213,7 @@
+ function trialMapMarker(){
+  if(GuardianEcho.active())return GuardianEcho.marker();
+  const q=challengeDiscovery;
+- return q&&!q.enemy&&!q.defeated?{x:q.x,y:q.y,color:"#c4a4ff",symbol:"?",name:"Обитель Обетов",track:true}:null;
++ return q&&!q.enemy&&!q.defeated&&!guardianRun.spawned?{x:q.x,y:q.y,color:"#c4a4ff",symbol:"?",name:"Обитель Обетов",track:true}:null;
+ }
+ function spawnTrialJudge(q){
+  if(q.enemy||q.defeated||guardianRun.spawned||state!=="play")return;
+--- a/src/morbius-trail.js
++++ b/src/morbius-trail.js
+@@ -14,7 +14,9 @@
+   x:morbiusPoint.x+dx,y:morbiusPoint.y+dy,size,i
+  })));
+  function active(mapId=map){return mapId>=0&&mapId<=2&&!morbiusEncounterDone&&!morbiusFight&&!save.morbiusHero;}
+- function atlasPoints(){return save.mapChart&&active()?points:[];}
++ // Only the atlas indication closes at the actual duel admission cutoff.
++ // Keep authored physical stains and all world/encounter logic unchanged.
++ function atlasPoints(){return save.mapChart&&active()&&!guardianRun.spawned?points:[];}
+  // The travel cue points to the closest genuine stain, then advances toward
+  // the next stain while the player follows it. Never pins the boss itself.
+  function lead(player,route=atlasPoints()){

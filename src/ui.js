@@ -227,8 +227,8 @@ function heroSelect(keepLoad=false){
  window.NocturnePrewarm?.menu(hero,map);
  state="heroes";
  const descriptions=["Ближний бой · широкие размашистые удары","Тёмная магия · высокий урон","Скорость · ловкость","Вампир · похищение жизни","Две секиры · ярость при низком HP","Щит · широкие взмахи · 16% брони","Сгусток проклятия · взрыв по области","Первый проклятый · рывок и возврат по нити","Когти, плевок и паутина","Человеческий герой · круговой крик-эхо"];
- const cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"Найдите Морбиуса на карте и победите":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
- const rosterNote=heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай. Морбиус скрыт на карте, ещё трое открываются испытаниями.":"Три героя доступны сразу, Морбиус скрыт на карте, ещё трое открываются испытаниями.";
+ const cards=heroes.map((v,i)=>({name:v[0],desc:heroUnlocked(i)?descriptions[i]||MainHeroInfo[i]?.[2]||"Герой":i===3?"След крови · первые три земли. Победите Морбиуса":Object.values(ChallengeDefinitions).some(d=>d.hero===i)?"Награда · "+Object.values(ChallengeDefinitions).find(d=>d.hero===i).title:"Герой пока недоступен",index:i,open:heroUnlocked(i)}));
+ const rosterNote=(heroes.length>=10?"Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай.":"Три героя доступны сразу.")+" "+(save.morbiusHero?"Морбиус уже открыт.":"Морбиус скрыт в первых трёх землях: обычный забег до появления Хранителя. Карта из магазина покажет След крови в паузе.")+" Ещё трое открываются испытаниями.";
 
  panel('<div class="hero-select-screen"><div class="title-kicker">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>'+rosterNote+'</p>'+HeroSelectionLoad.status()+(hero===8?Archanit.description():'')+(HeroProfiles.valid(hero)?'<button class="full" onclick="HeroProfiles.open('+hero+',0)"><b>'+heroes[hero][0]+' · ИСТОРИЯ И АРТ</b><small>Личная история и стиль боя ›</small></button>':'')+(window.ClassTraits?.selectionHtml(hero)||'')+'<button class="full" onclick="openHeroBuilds()">Архетип выбранного героя · '+heroBuildSummary()+'</button><div class="hero-grid">'+cards.map(v=>'<button class="hero-card '+(v.open?(hero===v.index?'selected':''):'locked')+'" '+(v.open?'onclick="selectHero('+v.index+')"':'disabled')+'><span class="hero-card-symbol">'+MenuIcons.hero(v.index)+'</span><b>'+v.name+'</b><small>'+v.desc+'</small><em>'+(v.open?(hero===v.index?'ВЫБРАН':'ДОСТУПЕН'):'ЗАБЛОКИРОВАН')+'</em></button>').join('')+'</div><button class="title-start" onclick="main()">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>');
 }
@@ -416,12 +416,13 @@ function worldMap(){
  const title=(CampaignProgress.maps[map]?.name||"АТЛАС ЗЕМЕЛЬ").toUpperCase();
  const blood=MorbiusTrail.lead(p),clue=blood?
   'СЛЕД КРОВИ · Алые капли отмечают настоящий след. Метка на краю указывает направление; «Весь маршрут» показывает цепочку целиком. До следующей метки: '+Math.round(dist(p,blood))+' ед.':
-  save.morbiusHero?"Тайна Следа крови раскрыта.":morbiusFight?"След крови привёл к дуэли.":"В этих землях нет открытого Следа крови.";
+  save.morbiusHero?"Тайна Следа крови раскрыта.":morbiusFight?"След крови привёл к дуэли.":guardianRun.spawned&&MorbiusTrail.active()?"След крови нельзя завершить после появления Хранителя. Попробуй в следующем забеге.":"В этих землях нет открытого Следа крови.";
+ const trialClosed=guardianRun.spawned&&challengeDiscovery&&!challengeDiscovery.enemy&&!challengeDiscovery.defeated?"<br>Обитель Обетов недоступна после появления Хранителя.":"";
  panel(`<div class="title-kicker">Атлас проклятых земель</div><h2>${title}</h2>
  <div class="atlas"><div class="atlas-frame"><canvas id="fullMap" width="420" height="285"></canvas></div>
  <div class="atlas-toolbar"><button id="mapLocal" class="selected" onclick="atlasZoom(false)">ВБЛИЗИ</button><button id="mapOverview" onclick="atlasZoom(true)">ВЕСЬ МАРШРУТ</button></div>
  <div class="atlas-legend"><span><b style="color:#f4d18a">➤</b>Герой / путь</span><span><b style="color:#efc46d">✦</b>Алтарь</span><span><b style="color:#c080ee">◎</b>Портал</span><span><b style="color:#7fd7e6">◇</b>Камень души</span><span><b style="color:#df7767">✕</b>Ближайшая угроза</span><span><b style="color:#dba3bb">?</b>Тайна</span>${blood?'<span><b style="color:#eb7a88">♦</b>След крови</span>':''}</div>
- <div class="atlas-status">${clue}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
+ <div class="atlas-status">${clue}${trialClosed}<br>Карта обновляется из текущего забега. Пунктир — пройденный путь.</div></div>
  <button class="full start" onclick="resume()">ВЕРНУТЬСЯ В ИГРУ</button><button class="full" onclick="pauseTab(&quot;game&quot;)">К ПАУЗЕ</button>`);
  drawAtlas("fullMap",performance.now(),true);
 }

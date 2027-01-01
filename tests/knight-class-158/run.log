@@ -1,0 +1,16 @@
+Проклятый рыцарь | QA unlock | 1 | 13392968 | 1931.44 | 9309 | 41 | WIN | HP 110.94/245 | bosses 10/10 | dash 359
+[
+  {
+    "hero": 5,
+    "name": "Проклятый рыцарь",
+    "wins": 1,
+    "deaths": 0,
+    "minTime": 1931.44,
+    "maxTime": 1931.44,
+    "avgTime": 1931.44,
+    "avgKills": 9309,
+    "avgLevel": 41,
+    "avgMinAliveHpRatio": 0.31,
+    "avgLowHpSeconds": 0
+  }
+]
