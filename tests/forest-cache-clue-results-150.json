@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "allEightOriginalExact": true,
+    "firstCacheChangedPixels": 3486,
+    "routes": [
+      {
+        "side": "west",
+        "walking": 5398.6193120154085,
+        "direct": 4960.140907933426,
+        "via": 4773.229432149745,
+        "x": -3829,
+        "y": 2672,
+        "root": "0:-5:3:3"
+      },
+      {
+        "side": "east",
+        "walking": 5183.083785204969,
+        "direct": 4724.099901001686,
+        "via": 4773.229432149745,
+        "x": -3417,
+        "y": 3046,
+        "root": "0:-5:3:6"
+      }
+    ],
+    "reward": {
+      "gold": 20,
+      "xp": 8
+    },
+    "noMapPin": true,
+    "directFind": true,
+    "noReroll": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "allEightOriginalExact": true,
+    "firstCacheChangedPixels": 3244,
+    "routes": [
+      {
+        "side": "west",
+        "walking": 5395.199999999702,
+        "direct": 4960.140907933426,
+        "via": 4773.229432149745,
+        "x": -3829,
+        "y": 2672,
+        "root": "0:-5:3:3"
+      },
+      {
+        "side": "east",
+        "walking": 5179.1999999997215,
+        "direct": 4724.099901001686,
+        "via": 4773.229432149745,
+        "x": -3417,
+        "y": 3046,
+        "root": "0:-5:3:6"
+      }
+    ],
+    "reward": {
+      "gold": 20,
+      "xp": 8
+    },
+    "noMapPin": true,
+    "directFind": true,
+    "noReroll": true
+  }
+]

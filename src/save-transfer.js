@@ -1,7 +1,7 @@
 /* GRIMBORN solo: local export/import for device/browser/Home Screen migration.
  * No cloud storage, network, automatic merging, or mid-run restore. */
 const SaveTransfer=(()=>{
- const FORMAT='GRIMBORN-SOLO-3D',VERSION=1,MAX=256*1024,BACKUP=SAVE_KEY+'_before_import';let pending=null;
+ const FORMAT='GRIMBORN-SOLO-3D',VERSION=1,MAX=256*1024,BACKUP=SAVE_KEY+'_before_import';let pending=null,exportedUnsaved=false;
  const rootInts=['gold','damage','health','speed','kills','best'];
  function digest(raw){let h=2166136261;for(let i=0;i<raw.length;i++)h=Math.imul(h^raw.charCodeAt(i),16777619)>>>0;return h.toString(16).padStart(8,'0');}
  const object=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
@@ -40,25 +40,37 @@ const SaveTransfer=(()=>{
  function exportCode(){
   if(state!=="menu")throw Error("Сначала вернись в меню.");
   if(saveReadState==="ready")profileStorageCurrent();
-  // In a conflict retain a copy of this session before the player explicitly
-  // reloads. It is not labelled as the active persisted profile.
-  if(saveReadState!=="stale"&&(saveReadState!=="ready"||saveWriteFailed))throw Error("Сначала дождись готовности сохранения.");
+  // A previously loaded valid profile can still have earned progress in
+  // memory when its ordinary write fails. Export that distinct session
+  // without writing or merging anything. Never export temporary defaults
+  // after an initial unreadable/malformed profile or an import pending reload.
+  if(saveReadState!=="stale"&&saveReadState!=="ready")throw Error("Сначала дождись готовности сохранения.");
   return pack(JSON.parse(JSON.stringify(save)));
  }
+ function unsavedSession(){return saveReadState==="stale"||saveReadState==="ready"&&saveWriteFailed;}
  function message(text){const e=$('transferNotice');if(e)e.textContent=text;else toast(text);}
- function open(){if(state!=='menu')return false;pending=null;
+ function open(){if(state!=='menu')return false;pending=null;exportedUnsaved=false;
   panel(`<h2>ПЕРЕНОС ПРОГРЕССА</h2><p>Код содержит одиночный прогресс (не активный забег и не настройки). Скопируй его перед сменой устройства или установкой игры на экран «Домой». Ничего не отправляется на сервер.</p>
-   <div class="section-label">Сделать копию</div><textarea id="transferExport" aria-label="Код текущего сохранения" readonly rows="4" style="width:100%;user-select:text;-webkit-user-select:text;background:#14141e;color:#e8d4af;border:1px solid #62523a;border-radius:8px;padding:8px;font-size:16px;touch-action:auto"></textarea>
+   <div class="section-label">Сделать копию</div><p id="transferExportCaution" class="gold hidden" role="status"></p><textarea id="transferExport" aria-label="Код текущего сохранения" readonly rows="4" style="width:100%;user-select:text;-webkit-user-select:text;background:#14141e;color:#e8d4af;border:1px solid #62523a;border-radius:8px;padding:8px;font-size:16px;touch-action:auto"></textarea>
    <button class="full" onclick="SaveTransfer.copy()">КОПИРОВАТЬ КОД</button>
    <div class="section-label">Восстановить на другом устройстве</div><textarea id="transferImport" aria-label="Код для восстановления" oninput="SaveTransfer.invalidate()" placeholder="Вставь код сохранения" rows="4" style="width:100%;user-select:text;-webkit-user-select:text;background:#14141e;color:#e8d4af;border:1px solid #62523a;border-radius:8px;padding:8px;font-size:16px;touch-action:auto"></textarea>
    <button class="full" onclick="SaveTransfer.previewInput()">ПРОВЕРИТЬ КОД</button><button class="full" onclick="SaveTransfer.previewBackup()">ПРЕДЫДУЩАЯ ЛОКАЛЬНАЯ КОПИЯ</button>
    <p id="transferNotice" role="status" aria-live="polite" style="color:#e6c997;white-space:pre-line"></p><button id="transferConfirm" class="full" disabled onclick="SaveTransfer.confirm()">ЗАМЕНИТЬ ПРОГРЕСС И ПЕРЕЗАГРУЗИТЬ</button>
    <button class="full start" onclick="openSettings()">НАЗАД</button>`);
-  try{$('transferExport').value=exportCode();if(saveReadState==="stale")message("Прогресс в другой вкладке изменился. Это отдельная копия текущей сессии, не сохранённая в игре. Скопируй код перед загрузкой актуального профиля.");}catch(e){message(e.message);}
+  const e=$('transferExport'),caution=$('transferExportCaution');e.value="";caution.textContent="";caution.classList.add("hidden");e.setAttribute?.("aria-label","Код текущего сохранения");
+  try{
+   e.value=exportCode();exportedUnsaved=unsavedSession();
+   if(exportedUnsaved){
+    const text=saveReadState==="stale"?"Прогресс в другой вкладке изменился. Это отдельная копия текущей сессии, не сохранённая в игре. Скопируй код перед загрузкой актуального профиля.":"Прогресс этой сессии ещё не записан на устройстве. Код — отдельная копия несохранённого прогресса. Скопируй его перед закрытием игры; сама запись на устройстве не исправлена.";
+    caution.textContent=text;caution.classList.remove("hidden");e.setAttribute?.("aria-label","Код несохранённой сессии");message(text);
+   }
+  }catch(e){message(e.message);}
   return true;
  }
  function copy(){if(state!=='menu')return false;const e=$('transferExport');if(!e?.value)return false;try{e.focus();e.select();e.setSelectionRange?.(0,e.value.length);}catch(_){}
-  if(typeof navigator!=='undefined'&&navigator.clipboard?.writeText){navigator.clipboard.writeText(e.value).then(()=>message(saveReadState==="stale"?"Код отдельной несохранённой сессии скопирован.":"Код скопирован."),()=>message(saveReadState==="stale"?"Выделен код несохранённой сессии. Скопируй вручную.":"Выделен код. Скопируй его вручную."));}else message(saveReadState==="stale"?"Выделен код несохранённой сессии. Скопируй вручную.":"Выделен код. Скопируй его вручную.");return true;
+  const unsaved=exportedUnsaved||unsavedSession(),copied=unsaved?"Код отдельной несохранённой сессии скопирован.":"Код скопирован.",manual=unsaved?"Выделен код несохранённой сессии. Скопируй вручную.":"Выделен код. Скопируй его вручную.";
+  try{if(typeof navigator!=='undefined'&&navigator?.clipboard?.writeText){Promise.resolve(navigator.clipboard.writeText(e.value)).then(()=>message(copied),()=>message(manual));return true;}}catch(_){}
+  message(manual);return true;
  }
  function preview(code){
   pending=null;if(state!=="menu"||saveReadState!=="ready"||saveWriteFailed||!profileStorageCurrent())throw Error("Сначала сохрани текущий прогресс или загрузи актуальный профиль.");

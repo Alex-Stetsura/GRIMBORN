@@ -1,0 +1,1 @@
+PASS actual one Guardian payout/seal under persistent quota and late read denial, explicit unsaved recovery code, zero write/overwrite on export, confirmed healthy-device restore, retry parity, stale winner preserved, unreadable/malformed initial refused
