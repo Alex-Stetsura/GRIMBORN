@@ -1,0 +1,134 @@
+{
+  "counts": {
+    "clear": 6012,
+    "marshMist": 9020,
+    "marshDrizzle": 4968
+  },
+  "seeds": {
+    "clear": 0,
+    "marshMist": 1,
+    "marshDrizzle": 4
+  },
+  "cold": [
+    {
+      "quality": "high",
+      "oldMedian": 11.530056999999942,
+      "newMedian": 12.084231999999929,
+      "oldP95": 17.05543399999999,
+      "newP95": 26.39437099999998,
+      "medianRatio": 1.048063509139633,
+      "p95Ratio": 1.547563726610533
+    },
+    {
+      "quality": "low",
+      "oldMedian": 3.682032000000163,
+      "newMedian": 4.028255000000172,
+      "oldP95": 6.884267999999793,
+      "newP95": 6.452444000000014,
+      "medianRatio": 1.094030415813875,
+      "p95Ratio": 0.9372737958487682
+    }
+  ],
+  "rows": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "otherSevenExact": true,
+      "phaseRows": [
+        {
+          "kind": "marshMist",
+          "q": "high",
+          "fade": true,
+          "toggle": true
+        },
+        {
+          "kind": "marshMist",
+          "q": "low",
+          "fade": true,
+          "toggle": true
+        },
+        {
+          "kind": "marshDrizzle",
+          "q": "high",
+          "fade": true,
+          "toggle": true
+        },
+        {
+          "kind": "marshDrizzle",
+          "q": "low",
+          "fade": true,
+          "toggle": true
+        }
+      ],
+      "warning": {
+        "oldPixels": 5422,
+        "newPixels": 5460,
+        "common": 5409,
+        "contrastRatio": 0.9908806317694763
+      },
+      "warm": {
+        "oldMedian": 12.264304000000266,
+        "newMedian": 12.205402999999933,
+        "oldP95": 17.095702999999048,
+        "newP95": 14.752806999998938,
+        "medianRatio": 0.9951973630138057,
+        "p95Ratio": 0.8629541002203747
+      },
+      "realHit": 17.09999999999991,
+      "crowd": 36
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "otherSevenExact": true,
+      "phaseRows": [
+        {
+          "kind": "marshMist",
+          "q": "high",
+          "fade": true,
+          "toggle": true
+        },
+        {
+          "kind": "marshMist",
+          "q": "low",
+          "fade": true,
+          "toggle": true
+        },
+        {
+          "kind": "marshDrizzle",
+          "q": "high",
+          "fade": true,
+          "toggle": true
+        },
+        {
+          "kind": "marshDrizzle",
+          "q": "low",
+          "fade": true,
+          "toggle": true
+        }
+      ],
+      "warning": {
+        "oldPixels": 6444,
+        "newPixels": 6498,
+        "common": 6429,
+        "contrastRatio": 0.9940323837933722
+      },
+      "warm": {
+        "oldMedian": 15.344166999999288,
+        "newMedian": 15.686871999998402,
+        "oldP95": 21.121127999998862,
+        "newP95": 23.642730999999912,
+        "medianRatio": 1.0223345457592536,
+        "p95Ratio": 1.1193877050506575
+      },
+      "realHit": 17.09999999999991,
+      "crowd": 36
+    }
+  ]
+}

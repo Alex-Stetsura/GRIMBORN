@@ -48,6 +48,12 @@ const SaveTransfer=(()=>{
   return pack(JSON.parse(JSON.stringify(save)));
  }
  function unsavedSession(){return saveReadState==="stale"||saveReadState==="ready"&&saveWriteFailed;}
+ function markUnsavedExport(text){
+  exportedUnsaved=true;
+  const e=$('transferExport'),caution=$('transferExportCaution');
+  if(e?.value){e.setAttribute?.("aria-label","Код несохранённой сессии");if(caution){caution.textContent=text;caution.classList.remove("hidden");}}
+ }
+ function staleExportText(){return "Прогресс в другой вкладке изменился. Это отдельная копия текущей сессии, не сохранённая в игре. Скопируй код перед загрузкой актуального профиля.";}
  function message(text){const e=$('transferNotice');if(e)e.textContent=text;else toast(text);}
  function open(){if(state!=='menu')return false;pending=null;exportedUnsaved=false;
   panel(`<h2>ПЕРЕНОС ПРОГРЕССА</h2><p>Код содержит одиночный прогресс (не активный забег и не настройки). Скопируй его перед сменой устройства или установкой игры на экран «Домой». Ничего не отправляется на сервер.</p>
@@ -61,8 +67,8 @@ const SaveTransfer=(()=>{
   try{
    e.value=exportCode();exportedUnsaved=unsavedSession();
    if(exportedUnsaved){
-    const text=saveReadState==="stale"?"Прогресс в другой вкладке изменился. Это отдельная копия текущей сессии, не сохранённая в игре. Скопируй код перед загрузкой актуального профиля.":"Прогресс этой сессии ещё не записан на устройстве. Код — отдельная копия несохранённого прогресса. Скопируй его перед закрытием игры; сама запись на устройстве не исправлена.";
-    caution.textContent=text;caution.classList.remove("hidden");e.setAttribute?.("aria-label","Код несохранённой сессии");message(text);
+    const text=saveReadState==="stale"?staleExportText():"Прогресс этой сессии ещё не записан на устройстве. Код — отдельная копия несохранённого прогресса. Скопируй его перед закрытием игры; сама запись на устройстве не исправлена.";
+    markUnsavedExport(text);message(text);
    }
   }catch(e){message(e.message);}
   return true;
@@ -83,14 +89,57 @@ const SaveTransfer=(()=>{
  function invalidate(){pending=null;const yes=$('transferConfirm');if(yes)yes.disabled=true;}
  function previewInput(){invalidate();try{showPreview(preview($('transferImport')?.value||''));return true;}catch(e){message(e.message||'Неверный код.');return false;}}
  function previewBackup(){invalidate();try{const b=JSON.parse(localStorage.getItem(BACKUP)||'null');if(!b||b.format!==FORMAT||typeof b.session!=='string')throw Error('Предыдущей копии нет.');showPreview(preview(pack(JSON.parse(b.session))));return true;}catch(e){message(e.message||'Копия повреждена.');return false;}}
+ // localStorage has no atomic compare-and-swap across tabs. Recheck
+ // after staging the backup, and never roll back a distinct observed valid
+ // profile (or an external clear). Preserve an independently changed backup.
+ function importConflict(){
+  saveReadState="stale";saveWriteFailed=true;refreshSaveWarning();markUnsavedExport(staleExportText());
+  return Error("Прогресс изменён в другой вкладке. Импорт остановлен; актуальный профиль оставлен без изменений. Скопируй код этой сессии перед перезагрузкой.");
+ }
+ function restoreOwnedBackup(oldBackup,backup){
+  try{if(localStorage.getItem(BACKUP)!==backup)return;
+   if(oldBackup===null)localStorage.removeItem(BACKUP);else localStorage.setItem(BACKUP,oldBackup);
+  }catch(_){}
+ }
+ function distinctImportWinner(raw,q){
+  if(raw===q.oldRaw||raw===q.raw)return false;
+  if(raw===null)return true; // do not resurrect another tab's cleared storage
+  try{parseSavedProfile(raw);return true;}catch(_){return false;}
+ }
+ function recoverFailedImport(q,oldBackup,backup,error){
+  try{
+   const observed=localStorage.getItem(SAVE_KEY);
+   if(distinctImportWinner(observed,q))throw importConflict();
+   if(observed!==q.oldRaw){
+    // Retain corruption rollback only while the same failed-write value is
+    // observed. A further change, even invalid, may belong to another tab.
+    if(localStorage.getItem(SAVE_KEY)!==observed)throw importConflict();
+    if(q.oldRaw===null)localStorage.removeItem(SAVE_KEY);else localStorage.setItem(SAVE_KEY,q.oldRaw);
+   }
+   const restored=localStorage.getItem(SAVE_KEY);
+   if(restored!==q.oldRaw){if(distinctImportWinner(restored,q))throw importConflict();throw Error("rollback");}
+  }catch(e){
+   if(saveReadState==="stale"){restoreOwnedBackup(oldBackup,backup);throw e;}
+   saveReadState="unreadable";refreshSaveWarning();throw Error("Запись не подтверждена. Исходный профиль сохранён в локальной копии; не начинай новый забег.");
+  }
+  restoreOwnedBackup(oldBackup,backup);throw error;
+ }
  function confirm(){
   const q=pending;invalidate();if(!q||state!=='menu'||saveReadState!=='ready'||saveWriteFailed)return false;
   try{
    if(localStorage.getItem(SAVE_KEY)!==q.oldRaw||JSON.stringify(save)!==q.session)throw Error('Текущий прогресс изменился. Проверь код ещё раз.');
    const oldBackup=localStorage.getItem(BACKUP);
    const backup=JSON.stringify({format:FORMAT,raw:q.oldRaw,session:q.session,at:Date.now()});localStorage.setItem(BACKUP,backup);if(localStorage.getItem(BACKUP)!==backup)throw Error('Не удалось создать резервную копию.');
-   try{localStorage.setItem(SAVE_KEY,q.raw);if(localStorage.getItem(SAVE_KEY)!==q.raw)throw Error('Записанный прогресс не совпал.');}
-   catch(e){try{if(localStorage.getItem(SAVE_KEY)!==q.oldRaw){if(q.oldRaw===null)localStorage.removeItem(SAVE_KEY);else localStorage.setItem(SAVE_KEY,q.oldRaw);}if(localStorage.getItem(SAVE_KEY)!==q.oldRaw)throw Error('rollback');}catch(_){saveReadState='unreadable';refreshSaveWarning();throw Error('Запись не подтверждена. Исходный профиль сохранён в локальной копии; не начинай новый забег.');}try{if(oldBackup===null)localStorage.removeItem(BACKUP);else localStorage.setItem(BACKUP,oldBackup);}catch(_){}throw e;}
+   try{
+    if(localStorage.getItem(SAVE_KEY)!==q.oldRaw||saveReadState==="stale")throw importConflict();
+    if(saveReadState!=="ready"||saveWriteFailed||JSON.stringify(save)!==q.session)throw Error("Текущий прогресс изменился. Проверь код ещё раз.");
+   }catch(e){restoreOwnedBackup(oldBackup,backup);throw e;}
+   try{
+    localStorage.setItem(SAVE_KEY,q.raw);
+    const written=localStorage.getItem(SAVE_KEY);
+    if(saveReadState==="stale"||distinctImportWinner(written,q))throw importConflict();
+    if(written!==q.raw)throw Error('Записанный прогресс не совпал.');
+   }catch(e){if(saveReadState==="stale"){restoreOwnedBackup(oldBackup,backup);throw e;}recoverFailedImport(q,oldBackup,backup,e);}
   }catch(e){message(e.name==='QuotaExceededError'||e.message==='QuotaExceededError'?'Недостаточно места для безопасной записи. Прогресс не заменён.':e.message||'Не удалось сохранить. Проверь локальную копию.');return false;}
   // Do not let old in-memory objects overwrite the imported profile before reload.
   saveReadState='importPending';state='saveTransferReload';panel('<h2>ПРОГРЕСС ПЕРЕНЕСЁН</h2><p>Перезапусти игру, чтобы загрузить его.</p><button class="full start" onclick="location.reload()">ПЕРЕЗАГРУЗИТЬ</button>');
