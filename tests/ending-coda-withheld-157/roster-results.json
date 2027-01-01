@@ -1,0 +1,388 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 0,
+    "sourcePixel": [
+      176,
+      167
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      115.88,
+      -23.22000000000001
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 1,
+    "sourcePixel": [
+      181,
+      159
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      116.78,
+      -24.659999999999993
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 2,
+    "sourcePixel": [
+      175,
+      172
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      115.7,
+      -22.319999999999997
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 3,
+    "sourcePixel": [
+      181,
+      152
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      116.78,
+      -25.919999999999998
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 4,
+    "sourcePixel": [
+      171,
+      166
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      114.98,
+      -23.399999999999984
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 5,
+    "sourcePixel": [
+      181,
+      181
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      116.78,
+      -20.699999999999996
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 6,
+    "sourcePixel": [
+      178,
+      181
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      116.24,
+      -20.699999999999996
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 7,
+    "sourcePixel": [
+      181,
+      194
+    ],
+    "anchorAlpha": 255,
+    "medallionBodyAlpha": 255,
+    "world": [
+      116.78,
+      -18.36
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 8,
+    "sourcePixel": [
+      178,
+      172
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      116.24,
+      -22.319999999999997
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "id": 9,
+    "sourcePixel": [
+      176,
+      176
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      115.88,
+      -21.600000000000005
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      390,
+      844
+    ],
+    "arachnidFourForms": [
+      "23a86551d218c6745245d8d47d960085a522afaaa4392aeca03592f2eff9c3cd",
+      "23a86551d218c6745245d8d47d960085a522afaaa4392aeca03592f2eff9c3cd",
+      "23a86551d218c6745245d8d47d960085a522afaaa4392aeca03592f2eff9c3cd",
+      "23a86551d218c6745245d8d47d960085a522afaaa4392aeca03592f2eff9c3cd"
+    ],
+    "neutralOnly": true
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 0,
+    "sourcePixel": [
+      176,
+      167
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      115.88,
+      -23.22
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 1,
+    "sourcePixel": [
+      181,
+      159
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      116.78,
+      -24.659999999999993
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 2,
+    "sourcePixel": [
+      175,
+      172
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      115.7,
+      -22.319999999999993
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 3,
+    "sourcePixel": [
+      181,
+      152
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      116.78,
+      -25.92
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 4,
+    "sourcePixel": [
+      171,
+      166
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      114.97999999999999,
+      -23.400000000000002
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 5,
+    "sourcePixel": [
+      181,
+      181
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 253,
+    "world": [
+      116.78,
+      -20.7
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 6,
+    "sourcePixel": [
+      178,
+      181
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      116.23999999999998,
+      -20.7
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 7,
+    "sourcePixel": [
+      181,
+      194
+    ],
+    "anchorAlpha": 255,
+    "medallionBodyAlpha": 255,
+    "world": [
+      116.78,
+      -18.36
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 8,
+    "sourcePixel": [
+      178,
+      172
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      116.23999999999998,
+      -22.319999999999993
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "id": 9,
+    "sourcePixel": [
+      176,
+      176
+    ],
+    "anchorAlpha": 253,
+    "medallionBodyAlpha": 252,
+    "world": [
+      115.88,
+      -21.599999999999994
+    ],
+    "state": "done"
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "arachnidFourForms": [
+      "fe2e1fbb7e1af0e9f10aaea8ded43435b5169a5578766cb1c9535082ffba6362",
+      "fe2e1fbb7e1af0e9f10aaea8ded43435b5169a5578766cb1c9535082ffba6362",
+      "fe2e1fbb7e1af0e9f10aaea8ded43435b5169a5578766cb1c9535082ffba6362",
+      "fe2e1fbb7e1af0e9f10aaea8ded43435b5169a5578766cb1c9535082ffba6362"
+    ],
+    "neutralOnly": true
+  }
+]

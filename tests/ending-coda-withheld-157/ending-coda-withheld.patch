@@ -1,0 +1,241 @@
+--- a/index.html
++++ b/index.html
+@@ -480,6 +480,7 @@
+ <script src="src/menu-icons.js?v=4862e63a823118f3"></script>
+ <script src="src/story.js?v=614f6fcc7c7d831c"></script>
+ <script src="src/story-consequences.js?v=4a51496621d38adb"></script>
++<script src="src/ending-coda.js?v=ending-coda-prototype"></script>
+ <script src="src/story-ui.js?v=e6831d0531a4908b"></script>
+ <script src="src/chapter-mastery-ui.js?v=c746e8317199459f"></script>
+ <script src="src/hero-profiles.js?v=ada8e121b220553c"></script>
+--- a/src/story-ui.js
++++ b/src/story-ui.js
+@@ -77,7 +77,7 @@
+    }).join("")}
+    ${CampaignStory.isSeen("first-death")?'<button class="full" onclick="StoryUI.read(\'first-death\')">✧ ПЕРВОЕ ВОЗВРАЩЕНИЕ У КОСТРА</button>':""}
+    ${CampaignStory.ending()?'<button class="full" onclick="StoryUI.read(\'ending-'+CampaignStory.ending()+'\')">♛ ЭПИЛОГ · '+esc(CampaignStory.endings[CampaignStory.ending()].title)+'</button>':CampaignStory.isCleared(7)?'<button class="full start" onclick="StoryUI.read(\'m7-clear\')">ВЫБРАТЬ СУДЬБУ ПЕЧАТИ</button>':""}
+-   <button class="full start" onclick="StoryUI.backJournal()">${from==="pause"?"К ПАУЗЕ":from==="over"?"К ИТОГУ":"НАЗАД В МЕНЮ"}</button></section>`);return true;
++   ${EndingCoda.card(from)}<button class="full start" onclick="StoryUI.backJournal()">${from==="pause"?"К ПАУЗЕ":from==="over"?"К ИТОГУ":"НАЗАД В МЕНЮ"}</button></section>`);return true;
+  }
+  function backJournal(){const from=journalFrom;journalFrom=null;if(from==="pause"&&state==="pause")pauseTab("game");else if(from==="over"&&state==="over")backRunSummary();else main();}
+  GameEvents.on("story:present",request=>{
+--- a/src/seal-cinematics.js
++++ b/src/seal-cinematics.js
+@@ -490,7 +490,8 @@
+   g.restore();
+  }
+  function paintConversation(g,q,w,h,t,u){
+-  const d=q.theme,base=h*.39,focus=q.cam,oldZoom=q.zoom*Math.max(1,Math.sqrt(w/h));
++  const coda=q.kind==="ending-coda"&&EndingCoda.scene(q.id);
++  const d=q.theme,base=h*.39,focus=coda?176:q.cam,oldZoom=(coda?1.26:q.zoom)*Math.max(1,Math.sqrt(w/h));
+   // The old wide-aspect multiplication cut off taller NPCs. Dialogue
+   // limits render zoom to a visible top margin; camera targets,
+   // elapsed time, world feet and q.zoom interpolation remain unchanged.
+@@ -522,7 +523,10 @@
+   glow(g,180,base-34,87,d.color,.12);
+   }
+   const hx=113,rise=q.kind==="death"?smooth(t/1.3):1;
+-  if(forest&&first){
++  if(coda){
++   if(q.map===7)chapterProp(g,q.map,151,base,t);
++   EndingCoda.paintProp(g,base,t);EndingCoda.project(w,h,base,focus,zoom);
++  }else if(forest&&first){
+    paintForestCamp(g,174,base,t,1,window.gameSettings?.particles!==false,1);
+   }else if(forest){
+    if(q.map!==0)chapterProp(g,q.map,q.kind==="clear"||q.kind==="ending"?151:174,base,t);
+@@ -535,6 +539,7 @@
+   }
+   drawHero(g,q.hero,hx,base,1.44,0,1,-1,rise<1?(1-rise)*-1.24:0,forest);
+   q.cast.forEach((key,i)=>npcActor(g,key,247+(i-(q.cast.length-1)*.5)*57,base,t,q.speaker===key,d,forest));
++  if(coda)EndingCoda.paintObject(g,base,t);
+   g.restore();
+   // Edge foliage / floating ash is in screen space, slower than the camera.
+   if(!forest)for(let i=0;i<19;i++){const x=((i*43-focus*.28+t*3)%w+w)%w,y=(i*67%Math.max(1,Math.floor(h)));G(g,x,y,1+i%2,1,d.color+"32");}
+@@ -564,6 +569,7 @@
+    if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
+    cv.style.imageRendering="auto";ctx=cv.getContext("2d");ctx.save();ctx.scale(bw/w,bh/h);
+   }else ctx=cinematicRaster(cv,w,h,q.cast.includes("keeper")?2:1);
++  if(q.kind==="ending-coda")EndingCoda.update(t);
+   paintConversation(ctx,q,w,h,reduced?2:t,u);ctx.restore();
+   const el=$("storyTyped"),n=reduced?q.text.length:Math.min(q.text.length,Math.max(1,Math.floor(age*58)));
+   if(el&&el.textContent!==q.text.slice(0,n))el.textContent=q.text.slice(0,n);
+--- /dev/null
++++ b/src/ending-coda.js
+@@ -0,0 +1,177 @@
++// Optional physical coda for the already chosen ending. Existing story stage,
++// not a run, reward or second decision. Only the completed act is persisted.
++const EndingCoda=(()=>{
++ const defs=Object.freeze({
++  release:Object.freeze({map:0,title:"ПОКОЙ · ПАМЯТЬ",source:"Поднять осколки Печати",target:"Оставить осколки у могилы",after:"Осколки остались у могилы. Последний огонь погас.",sourceX:166,sourceY:4,targetX:218,targetY:5,voices:["keeper"]}),
++  keep:Object.freeze({map:0,title:"ОБЕТ · ДОБРОВОЛЬНЫЙ ОГОНЬ",source:"Взять полено",target:"Поддержать огонь",after:"Огонь поддержан. Возвращение — лишь по собственной воле.",sourceX:146,sourceY:4,targetX:174,targetY:2,voices:["keeper"]}),
++  take:Object.freeze({map:7,title:"ВЕНЕЦ · ПЕЧАТЬ",source:"Поднять целую Печать",target:"Принять Печать под свою ответственность",after:"Печать цела. Ты принял её под свою ответственность.",sourceX:181,sourceY:3,targetX:116,targetY:-17,voices:["echo","keeper"]})
++ });
++ let q=null,projection=null;
++ const assets={};
++ // Belt attachment anchors read from the ten actual 320px authored neutral
++ // story poses, measured at their fabric/armor belt seam. No combat-form
++ // sprite or generic floating offset is substituted in this quiet coda.
++ const beltAnchors=Object.freeze([[176,145],[181,137],[175,150],[181,130],[171,144],[181,159],[178,159],[181,172],[178,150],[176,154]].map(Object.freeze));
++ const neutralScale=1.44;
++ function destination(){
++  const d=defs[q.id];if(q.id!=="take")return {x:d.targetX,y:d.targetY};
++  const [x,y]=beltAnchors[q.hero]||beltAnchors[0];
++  const anchorX=113+(x-160)*40*neutralScale/320,anchorY=(-37+y*40/320)*neutralScale;
++  // Medallion hangs just beneath the measured belt seam, retained by a
++  // short strap. The final center respects the same native story body.
++  return {x:anchorX,y:anchorY+22*40*neutralScale/320+4*.54,anchorY};
++ }
++ const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
++ const valid=id=>Object.hasOwn(defs,id)&&CampaignStory.isCleared(7)&&CampaignStory.ending()===id;
++ const record=()=>{const id=CampaignStory.ending();return valid(id)&&save.story.endingCoda===id?id:null;};
++ const active=()=>!!q&&state==="story"&&valid(q.id);
++ const scene=id=>active()&&id==="ending-coda-"+q.id;
++ const activeId=()=>active()?q.id:null;
++ function card(from){
++  const id=CampaignStory.ending();if(!["menu","over"].includes(from)||!valid(id)||window.CampaignCoop?.active)return "";
++  return '<button class="full" onclick="EndingCoda.open()"><b>ПОСЛЕДНИЙ ПОСТУПОК · '+(record()?"СНОВА УВИДЕТЬ":defs[id].title)+'</b><small>'+ (record()?"Последствие твоего выбора сохранено.":"Не меняет решение и не даёт боевой награды.")+'</small></button>';
++ }
++ function controls(){
++  if(!active())return;
++  const d=defs[q.id],status=$("endingCodaCaption"),button=$("endingCodaAction");
++  if(q.phase==="done"){status.textContent=d.after;button.textContent="ПОСТУПОК ЗАВЕРШЁН";button.disabled=true;}
++  else if(q.phase==="moving"){status.textContent="Память остаётся в этом месте…";button.textContent=d.target;button.disabled=true;}
++  else if(q.failed){status.textContent="Не удалось сохранить поступок. Вернись к Печати позже или попробуй снова.";button.textContent=d.source;button.disabled=false;}
++  else{status.textContent=q.phase==="selected"?"Теперь коснись места назначения.":"Коснись предмета в сцене или выбери действие ниже.";button.textContent=q.phase==="selected"?d.target:d.source;button.disabled=false;}
++ }
++ function open(){
++  const id=CampaignStory.ending();if(!valid(id)||q||StoryUI.active||GuardianCinematic.active||!["menu","over"].includes(state)||window.CampaignCoop?.active)return false;
++  const d=defs[id];q={id,hero,prior:state,phase:record()?"done":"ready",time:0,startAt:0,failed:false};
++  projection=null;state="story";release();
++  panel('<section class="story-dialog story-film" role="dialog" aria-modal="true" aria-label="'+d.title+'"><canvas id="storySceneCanvas" aria-label="Предметы последнего поступка" onclick="EndingCoda.tap(event)" style="touch-action:manipulation;cursor:pointer"></canvas><div class="story-film-shade" aria-hidden="true"></div><div class="story-film-heading"><div class="story-dialog-top"><span>ЛЕТОПИСЬ · ЭПИЛОГ</span></div><h2>'+d.title+'</h2></div><div class="story-film-bottom" style="pointer-events:auto"><p id="endingCodaCaption" class="story-line" style="min-height:0" aria-live="polite"></p><div class="story-controls"><button id="endingCodaAction" onclick="EndingCoda.action()" class="story-next" style="flex:1;min-width:0;white-space:normal"></button><button onclick="EndingCoda.close()">К ЛЕТОПИСИ</button></div><small class="story-pause-note">Это последний поступок, а не новый забег. Наград нет.</small></div></section>');
++  const lines=[["hero",""],...d.voices.map(k=>[k,""])];
++  GuardianCinematic.dialogue({id:"ending-coda-"+id,kind:"ending-coda",map:d.map,title:d.title,lines},"hero",0,"",hero);
++  controls();return true;
++ }
++ function close(){
++  if(!q||state!=="story")return false;
++  const prior=q.prior;q=null;projection=null;GuardianCinematic.endDialogue();state=prior;release();StoryUI.openJournal(prior);return true;
++ }
++ function action(){
++  if(!active())return false;
++  if(q.phase==="ready"){q.phase="selected";q.failed=false;controls();return true;}
++  if(q.phase==="selected"){q.phase="moving";q.startAt=q.time;controls();return true;}
++  return false;
++ }
++ function tap(e){
++  if(!active()||!projection||!e||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY)||!["ready","selected"].includes(q.phase))return false;
++  const a=$("storySceneCanvas").getBoundingClientRect();if(!(a.width>0&&a.height>0)||e.clientX<a.left||e.clientX>a.left+a.width||e.clientY<a.top||e.clientY>a.top+a.height)return false;
++  const point=projection[q.phase==="ready"?"source":"target"],x=a.left+point.x/projection.w*a.width,y=a.top+point.y/projection.h*a.height;
++  // Real prop bounds, with 44px touch allowance. Nothing is drawn as a halo.
++  return Math.hypot(e.clientX-x,e.clientY-y)<=Math.max(22,projection.zoom*13*a.width/projection.w)?action():false;
++ }
++ function update(t){
++  if(!active()||!Number.isFinite(t))return;
++  q.time=Math.max(q.time,t);
++  if(q.phase!=="moving"||q.time-q.startAt<.85)return;
++  // Only an accepted action after transfer can write. Keep the prior field
++  // intact if storage rejects a write or the existing profile is stale.
++  if(!valid(q.id)||record()){q.phase=record()?"done":"ready";controls();return;}
++  const had=Object.hasOwn(save.story,"endingCoda"),old=save.story.endingCoda;
++  save.story.endingCoda=q.id;
++  if(!store()){if(had)save.story.endingCoda=old;else delete save.story.endingCoda;q.phase="ready";q.failed=true;}
++  else q.phase="done";
++  controls();
++ }
++ function position(base){
++  const d=defs[q.id],to=destination(),f=q.phase==="done"?1:q.phase==="moving"?smooth((q.time-q.startAt)/.85):0;
++  return {x:d.sourceX+(to.x-d.sourceX)*f,y:base+d.sourceY+(to.y-d.sourceY)*f-(q.phase==="moving"?Math.sin(f*Math.PI)*9:0),f};
++ }
++ function canvasAsset(name,w,h,paint){
++  if(assets[name])return assets[name];
++  const cv=document.createElement("canvas");cv.width=w*3;cv.height=h*3;const g=cv.getContext("2d");g.scale(3,3);paint(g);assets[name]=cv;return cv;
++ }
++ function polygon(g,pts,fill,stroke=null,width=.6){
++  g.beginPath();for(let i=0;i<pts.length;i++)i?g.lineTo(...pts[i]):g.moveTo(...pts[i]);g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
++ }
++ function line(g,pts,col,width=.55){g.beginPath();for(let i=0;i<pts.length;i++)i?g.lineTo(...pts[i]):g.moveTo(...pts[i]);g.strokeStyle=col;g.lineWidth=width;g.stroke();}
++ function shade(g,x1,y1,x2,y2,stops){const a=g.createLinearGradient(x1,y1,x2,y2);for(const [v,col] of stops)a.addColorStop(v,col);return a;}
++ function medallion(){
++  return canvasAsset("medallion",32,30,g=>{
++   // Engraved, irregularly faceted bronze with a dark iron core; solid
++   // thickness and shadow, not the floating glow or plain ring of the HUD.
++   g.translate(16,13);
++   const outline=[[-12,-5],[-8,-10],[-2,-12],[6,-10],[11,-6],[13,1],[9,7],[3,10],[-5,9],[-11,5]];
++   polygon(g,outline.map(([x,y])=>[x,y+3]),"#30271f","#1b1614",.9);
++   polygon(g,outline,shade(g,-10,-10,11,10,[[0,"#dfbf7d"],[.22,"#8d6a42"],[.5,"#4f3e2e"],[.72,"#c49d59"],[1,"#493421"]]),"#241e19",.8);
++   const inner=outline.map(([x,y])=>[x*.76,y*.76]);
++   polygon(g,inner,shade(g,-8,-7,8,7,[[0,"#6b6150"],[.4,"#393b36"],[.75,"#242b2a"],[1,"#746353"]]),"#2b221d",.75);
++   line(g,[[-10,-5],[-7,-9],[-2,-10],[5,-9]],"#e1bf85",.72);
++   line(g,[[9,5],[4,9],[-4,8],[-10,4]],"#2d2018",.85);
++   // Original ◎ seal motif explored as an etched, worn metal device.
++   for(const r of [5.8,2.4]){g.beginPath();g.ellipse(.2,-.5,r,r*.79,0,0,Math.PI*2);g.strokeStyle="#171b1a";g.lineWidth=1.25;g.stroke();g.beginPath();g.ellipse(.15,-.83,r,r*.79,0,0,Math.PI*2);g.strokeStyle="#ad9368";g.lineWidth=.48;g.stroke();}
++   for(let i=0;i<8;i++){const a=i*Math.PI/4,x=Math.cos(a)*9.4,y=Math.sin(a)*8.2;g.fillStyle="#2a251e";g.beginPath();g.ellipse(x,y,.8,.65,0,0,Math.PI*2);g.fill();g.fillStyle="#c7aa72";g.fillRect(x-.3,y-.5,.52,.52);}
++   line(g,[[-7,-3],[-5,-2],[-4,0]],"#7d6a4c",.35);line(g,[[6,2],[5,4],[4,4.7]],"#806947",.34);
++   g.fillStyle="#547063";g.fillRect(-8,1,.75,1.3);g.fillRect(6,-6,.62,.9);
++  });
++ }
++ function broken(side){
++  return canvasAsset("fragment"+side,32,30,g=>{
++   const full=medallion(),seam=[[13,0],[16,5],[13,10],[18,14],[14,20],[19,27],[18,30]];
++   const edge=side===0?[[0,0],...seam,[0,30]]:[...seam,[32,30],[32,0]];
++   g.save();polygon(g,edge,"#fff");g.clip();g.clearRect(0,0,32,30);g.drawImage(full,0,0,32,30);g.restore();
++   g.save();g.beginPath();g.rect(3,3,26,23);g.clip();
++   line(g,seam,"#2e241e",1.3);line(g,seam.map(([x,y])=>[x+(side===0?-.6:.6),y]),"#bb9265",.65);g.restore();
++  });
++ }
++ function logAsset(){
++  return canvasAsset("log",30,12,g=>{
++   g.translate(15,6);
++   polygon(g,[[-13,-3],[-8,-4],[10,-3],[13,-1],[11,4],[-10,4],[-13,2]],shade(g,0,-4,0,5,[[0,"#795335"],[.35,"#59391f"],[.65,"#3d291b"],[1,"#281c16"]]),"#291c14",.7);
++   for(const y of [-2,0,2])line(g,[[-11,y],[-4,y+.7],[1,y-.2],[9,y+.3]],"#a17b4c",.45);
++   g.beginPath();g.ellipse(11,.2,2.8,3.8,0,0,Math.PI*2);g.fillStyle="#8a6544";g.fill();g.strokeStyle="#432b1a";g.lineWidth=.65;g.stroke();
++   for(const s of [.5,1.4]){g.beginPath();g.ellipse(11,.2,s,s*1.35,0,0,Math.PI*2);g.strokeStyle="#674329";g.lineWidth=.5;g.stroke();}
++   line(g,[[-11,-3],[-4,-3.4],[8,-2.5]],"#bb8750",.55);
++  });
++ }
++ function shadow(g,x,y,w,a=.55){g.save();g.globalAlpha=a;g.fillStyle="#100c0ca8";g.beginPath();g.ellipse(x,y+1,w,Math.max(1.7,w*.26),0,0,Math.PI*2);g.fill();g.restore();}
++ function image(g,cv,x,y,w,h,angle=0){g.save();g.translate(x,y);if(angle)g.rotate(angle);g.imageSmoothingEnabled=true;g.drawImage(cv,-w/2,-h/2,w,h);g.restore();}
++ function paintProp(g,base,t){
++  if(!active())return;
++  const s=position(base),done=q.phase==="done",selected=q.phase==="selected";
++  if(q.id==="release"){
++   paintForestCamp(g,174,base,t,0,false,1);
++   const grave=EncounterPropArt.sprite(EncounterPropArt.names.indexOf("grave"));shadow(g,218,base,14,.60);g.drawImage(grave,201,base-35,34,36);
++  }else if(q.id==="keep"){
++   const flame=done?1:.48+(q.phase==="moving"?s.f*.38:0);
++   paintForestCamp(g,174,base,t,flame,window.gameSettings?.particles!==false,1);
++  }
++  // The actual transfer is rendered in foreground after opaque native actors.
++ }
++ function paintObject(g,base,t){
++  if(!active())return;
++  const s=position(base),done=q.phase==="done",selected=q.phase==="selected";
++  if(q.id==="release"){
++   shadow(g,s.x,s.y+3,7,.60);
++   image(g,broken(0),s.x-3,s.y-3,14,13,-.28+(selected?.12:0));
++   image(g,broken(1),s.x+3,s.y-2,14,13,.22+(selected?-.1:0));
++  }else if(q.id==="keep"){
++   shadow(g,s.x,s.y+2,11,.48);image(g,logAsset(),s.x,s.y-2,22,9,done?.20:selected?-.18:-.08);
++  }else{
++   // Once secured, reduce the solid object's scale to its actual pendant
++   // size against the actor, not a hovering or giant circular icon.
++   const scale=1-s.f*.46,yy=s.y-(selected?2:0);
++   if(s.f<.80)shadow(g,s.x,base+4,7*(1-s.f),.60*(1-s.f));
++   if(done){const ay=base+destination().anchorY;line(g,[[s.x-.8,ay],[s.x+1.3,ay+1.3],[s.x+.4,ay+2.5]],"#38281c",1.15);line(g,[[s.x-.7,ay],[s.x+1.0,ay+1.3]],"#9b7447",.38);}
++   image(g,medallion(),s.x,yy-4*scale,17*scale,16*scale,done?-.08:-.14+s.f*.06);
++  }
++ }
++ function project(w,h,base,focus,zoom){
++  if(!active())return;
++  const d=defs[q.id],to=destination(),point=(x,y)=>({x:w*.5+(x-focus)*zoom,y:base+y*zoom});
++  projection={w,h,zoom,source:point(d.sourceX,d.sourceY-5),target:point(to.x,to.y-(q.id==="take"?4*.54:5))};
++ }
++ function points(){return projection?JSON.parse(JSON.stringify(projection)):null;}
++ function stateName(){return active()?q.phase:null;}
++ addEventListener("keydown",ev=>{
++  if(!q||state!=="story")return;
++  if(ev.code==="Escape"||ev.code==="KeyE"){ev.preventDefault?.();ev.stopImmediatePropagation?.();if(ev.code==="Escape")close();else action();}
++ },true);
++ GameEvents.on("run:beforeStart",()=>{q=null;projection=null;});
++ return Object.freeze({card,open,close,action,tap,update,scene,activeId,record,paintProp,paintObject,project,points,stateName});
++})();

@@ -1,0 +1,16 @@
+Арахнид | starter | 1 | 12974052 | 619.76 | 1654 | 21 | DEATH | HP -9.09/337.625 | bosses 2/3 | dash 21
+[
+  {
+    "hero": 8,
+    "name": "Арахнид",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 619.76,
+    "maxTime": 619.76,
+    "avgTime": 619.76,
+    "avgKills": 1654,
+    "avgLevel": 21,
+    "avgMinAliveHpRatio": 0.04,
+    "avgLowHpSeconds": 3.04
+  }
+]

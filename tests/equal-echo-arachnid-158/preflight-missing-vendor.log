@@ -1,0 +1,22 @@
+node:fs:487
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/runtime/scripts/vendor/fflate-0.8.2.umd.js'
+    at Object.readFileSync (node:fs:487:20)
+    at load (/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/balance-sim.cjs:66:26)
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/balance-sim.cjs:386:13)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object.<anonymous> (/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/equal-echo-arachnid.cjs:64:72)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/runtime/scripts/vendor/fflate-0.8.2.umd.js'
+}
+
+Node.js v24.24.0

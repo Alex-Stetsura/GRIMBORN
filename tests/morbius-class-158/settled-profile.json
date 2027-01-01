@@ -1,0 +1,287 @@
+{
+  "gold": 918,
+  "damage": 3,
+  "health": 3,
+  "speed": 0,
+  "kills": 1641,
+  "best": 682,
+  "awards": [
+    0,
+    1,
+    4,
+    3,
+    2,
+    9
+  ],
+  "forest": true,
+  "ashlands": true,
+  "campaign": {
+    "schema": 2,
+    "unlocked": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "cleared": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "victories": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "ranger": {
+    "damage": 3,
+    "rate": 0,
+    "crit": 0,
+    "revives": 0,
+    "hp": 2,
+    "regen": 2,
+    "speed": 0,
+    "armor": 2,
+    "dodge": 0,
+    "reflect": 0
+  },
+  "classRanks": {
+    "barbarian": {
+      "damage": 0,
+      "rate": 0,
+      "crit": 0,
+      "critPower": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "inv": 0,
+      "dash": 0
+    },
+    "necromancer": {
+      "damage": 0,
+      "rate": 0,
+      "range": 0,
+      "projectile": 0,
+      "xp": 0,
+      "magnet": 0,
+      "crit": 0,
+      "hp": 0,
+      "regen": 0,
+      "armor": 0
+    },
+    "morbius": {
+      "damage": 0,
+      "rate": 0,
+      "critPower": 0,
+      "leech": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "inv": 0,
+      "dash": 0
+    },
+    "berserker": {
+      "damage": 0,
+      "rate": 0,
+      "frenzy": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "dash": 0,
+      "crit": 0
+    },
+    "cursedKnight": {
+      "damage": 0,
+      "rate": 0,
+      "range": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "inv": 0,
+      "dash": 0
+    },
+    "witch": {
+      "damage": 0,
+      "rate": 0,
+      "splash": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "xp": 0,
+      "range": 0
+    },
+    "ashas": {
+      "damage": 0,
+      "rate": 0,
+      "projectile": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "crit": 0,
+      "range": 0
+    },
+    "leinad": {
+      "damage": 0,
+      "rate": 0,
+      "crit": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "dash": 0,
+      "range": 0
+    },
+    "chapaevsk": {
+      "damage": 0,
+      "rate": 0,
+      "crit": 0,
+      "hp": 0,
+      "regen": 0,
+      "speed": 0,
+      "armor": 0,
+      "dash": 0,
+      "range": 0
+    }
+  },
+  "ruinsClears": 0,
+  "mapChart": true,
+  "bestiary": false,
+  "purse": 0,
+  "soulStone": false,
+  "midas": false,
+  "clock": false,
+  "morbius": false,
+  "bestiaryKills": {
+    "0": 417,
+    "1": 457,
+    "2": 406,
+    "3": 345,
+    "5": 15,
+    "6": 1
+  },
+  "pendingSoul": null,
+  "morbiusHero": true,
+  "shopTools": {
+    "fateDice": false,
+    "collectorBell": false,
+    "blackFlask": false
+  },
+  "heroBuilds": {
+    "3": "nightflock"
+  },
+  "relics": {
+    "executionHourglass": false,
+    "huntersShard": false,
+    "ancientHeart": true,
+    "fallenSeal": true,
+    "ashenCrown": true,
+    "bogLantern": true,
+    "cinderStandard": true,
+    "silentBell": true,
+    "graveCrown": true,
+    "firstEmber": true
+  },
+  "equippedRelic": "silentBell",
+  "challengeUnlocked": false,
+  "challengeHeroes": {
+    "4": false,
+    "5": false,
+    "6": false
+  },
+  "trialSeals": {
+    "forgeSeal": false,
+    "brinkSeal": false
+  },
+  "chapterMastery": {
+    "version": 1,
+    "heroes": {
+      "2": {
+        "1": {
+          "damage": 2,
+          "health": 2,
+          "armor": 2
+        },
+        "2": {
+          "damage": 2,
+          "health": 2,
+          "armor": 2
+        },
+        "3": {
+          "damage": 2,
+          "health": 2,
+          "armor": 2
+        },
+        "4": {
+          "damage": 2,
+          "health": 2,
+          "armor": 2
+        },
+        "5": {
+          "damage": 2,
+          "health": 2,
+          "armor": 2
+        },
+        "6": {
+          "damage": 2,
+          "health": 2,
+          "armor": 1
+        },
+        "7": {
+          "damage": 2,
+          "health": 2,
+          "armor": 2
+        }
+      }
+    }
+  },
+  "grimoireSynergy": false,
+  "grimoireBosses": false,
+  "story": {
+    "version": 1,
+    "seen": {},
+    "cleared": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false
+    },
+    "ending": null
+  },
+  "storyConsequences": {
+    "version": 1,
+    "choices": {}
+  },
+  "guardianFieldNotes": {
+    "version": 1,
+    "maps": {},
+    "recurring": {
+      "abbot": 2,
+      "ember": 2
+    }
+  }
+}

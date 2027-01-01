@@ -1,0 +1,16 @@
+{
+  "inlineBytes": 245139983,
+  "extraBytes": -356,
+  "changedSegments": [
+    "m:src/ui.js"
+  ],
+  "changedFiles": [
+    "payload-b0b-00.js"
+  ],
+  "targetSHA": "dd90eba1c70fd400525a1dd30fc17556ef9a237964d8d3d3e5e8c0517f8630bf",
+  "inlineSHA": "89a2588874fdaae9e2d571d156cf1f1a33e46fd1b19fe0f5bf99bd2ff0588acf",
+  "allOtherSegmentsExact": true,
+  "offlineFreshMarkupExact": true,
+  "offlineAllUnlockedFixtureSelections": 10,
+  "offlineExternalFetches": 0
+}
