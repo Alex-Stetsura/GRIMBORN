@@ -1,0 +1,8 @@
+# GRIMBORN .145 isolated candidate: committed portal material cues
+Only audio.js and world.js change. Existing Nightmare enter transaction emits one event at successful completion (not at timed spawn or draw); existing Abyss fold crossing event gets an SFX handler. No invented Nightmare exit, no gameplay changes. The two original non-musical three-material cues are distinct from the existing enemy rift cue; use same shared PCM bank, regular priority/voice budgets, no extra timer, RNG, music, asset or source retrieval.
+
+- portal-audio.cjs: actual world entry rejects far/arena/pause/duplicate; valid enemy 1.65 health/1.4 damage multipliers, two distinct three-material signatures, enemy rift remains unchanged. Link-only silence, mute/overall volume/pause/interruption and next gesture recovery; no extra buffer/RNG, flood 24 source cap.
+- portal-sound-native.cjs: 8 paired exact .145 scenarios at 22/60Hz, muted/unmuted, actual timed Nightmare spawn and physical walk/entry, actual Abyss risk route and one-time fold with 36 live ordinary mobs. Enemy body, committed telegraph, projectile and pause reject silently; draw/duplicate/death silent. Once exactly three committed cue sources when allowed/unmuted, none muted; baseline had no matching cue. Complete player/enemy/quest/save/gold/time/portal state exact for all eight scenarios. Controlled fixture, not an organic full playthrough.
+- Existing music.cjs, audio.cjs, landscape-altar-audio.cjs pass. No subjective listening, real browser audio or iPhone claim.
+
+Apply scoped portal-audio.patch, add tests/portal-audio.cjs and tests/portal-sound-native.cjs. Paired evidence portal-baseline.json and portal-candidate.json. Root regenerates script cache keys and release packaging.

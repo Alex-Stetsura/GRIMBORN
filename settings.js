@@ -38,19 +38,30 @@ function saveGameSettings() {
  } catch(e) {}
 }
 
+// An option changes the existing settings screen, not the current route.
+// Keep its vertical position while re-rendering; a fresh navigation still
+// follows panel()'s normal scroll-to-top behavior.
+function refreshSettingsScreen(inPause=false){
+ const el=$("panel"),marker=inPause?'id="mobilePauseSettings"':'id="mobileMainSettings"';
+ const same=el.innerHTML.includes(marker);
+ const old=same?Math.max(0,Number(el.scrollTop)||0):0;
+ if(inPause)pauseTab("settings");else openSettings();
+ if(same)el.scrollTop=old;
+}
+
 function toggleSetting(key) {
  gameSettings[key] = !gameSettings[key];
  if(key==="sfx")window.soundtrack?.setEffectsEnabled?.(gameSettings.sfx);
  saveGameSettings();
  window.MobileControls?.visibility();
- openSettings();
+ refreshSettingsScreen();
 }
 
 function changeGraphics(value) {
  gameSettings.graphics = value;
  resetArtDensity();
  saveGameSettings();
- openSettings();
+ refreshSettingsScreen();
 }
 
 // This is an explicit high-quality raster option, not a change to the
@@ -58,7 +69,7 @@ function changeGraphics(value) {
 function changeRenderResolution(value){
  if(gameSettings.graphics!=="high"||!["auto","sharp"].includes(value))return;
  gameSettings.renderResolution=value;resetArtDensity();saveGameSettings();
- if(state==="pause")pauseTab("settings");else openSettings();
+ refreshSettingsScreen(state==="pause");
 }
 function renderResolutionOptions(){
  if(gameSettings.graphics!=="high")return "";
@@ -70,7 +81,7 @@ function toggleMusic() {
  gameSettings.music = !gameSettings.music;
  saveGameSettings();
  window.soundtrack?.setEnabled(gameSettings.music);
- openSettings();
+ refreshSettingsScreen();
 }
 
 function changeMusicVolume(value) {

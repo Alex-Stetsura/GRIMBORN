@@ -1,0 +1,5 @@
+hero,name,difficulty,seed,prior_gold_forest,prior_gold_cave,historical_spend,village_mastery,reserve,relic,seconds,outcome,level,kills,goal,bosses_defeated,bosses_spawned,guardian_end,min_alive_hp,low_hp_seconds,final_speed,armor,regen,ward,gust,net_payout,swamp_unlocked,fatal_kind,fatal_source,fatal_attack
+0,Варвар,0,12764594,522,463,1080,480,85,fallenSeal,1846.08,WIN,37,9192,Цель достигнута: Клинки жнеца,11,11,1846,0.537,0,72,0.22125,3,0,0,523,True,,,
+0,Варвар,1,12764594,522,463,1080,480,85,fallenSeal,1674.8,DEATH,37,11258,Цель достигнута: Клинки жнеца,8,9,,0.009,137.68,75.60000000000001,0.22125,1,0,0,436,False,contact,Кровавый зомби,Контакт
+2,Охотница,0,12764594,522,434,1080,480,56,fallenSeal,1827.64,WIN,37,9162,Цель достигнута: Тайная очередь,11,11,1828,0.926,0,98.28,0.26125,2,1,3,523,True,,,
+2,Охотница,1,12764594,522,434,1080,480,56,fallenSeal,1317.36,DEATH,33,7057,Цель достигнута: Тайная очередь,6,7,,0.006,97.36,91,0.26125,2,1,5,317,False,contact,Кровавый зомби,Контакт
