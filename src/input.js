@@ -79,9 +79,23 @@ addEventListener("keyup",e=>{
 keys[e.code]=false;
 });
 
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden){
-pause();
-store();
+// Browser navigation/BFCache may deliver pagehide in addition to, or without
+// a visibility event. One suspended interval owns one save attempt; the
+// normal store() path still protects another tab's more recent profile.
+let inputPageSuspended=false;
+function suspendInputPage(){
+ if(state==="play")pause();else release();
+ if(inputPageSuspended)return;
+ inputPageSuspended=true;store();
 }
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)suspendInputPage();else inputPageSuspended=false;
+});
+addEventListener("pagehide",suspendInputPage);
+addEventListener("pageshow",e=>{
+ if(!e.persisted)return; // fresh pageshow is not a suspended run
+ // A restored page must never carry an old finger or resume play on its own.
+ // Backstop a navigation whose earlier hide callback was not delivered.
+ if(state==="play")suspendInputPage();else release();
+ inputPageSuspended=!!document.hidden;
 });

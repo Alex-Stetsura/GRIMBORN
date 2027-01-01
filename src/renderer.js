@@ -646,13 +646,16 @@ function weaponVisible(x,y,margin=32){return x>=-margin&&x<=W+margin&&y>=-margin
 function screenAngle(a){return Math.atan2(Math.sin(a)*.72,Math.cos(a));}
 const WeaponVisuals=(()=>{
  const events=[];
- let dragonBreath=-10,dragonAngle=0,primaryReleaseByShot=new WeakMap(),necromancerBodyCast=false,pendingNecromancerCast=false;
+ let dragonBreath=-10,dragonAngle=0,primaryReleaseByShot=new WeakMap(),necromancerBodyCast=false,pendingNecromancerCast=false,witchBodyCast=false,pendingWitchCast=false;
  // Visual-only metadata: the real player projectile still starts at the
  // exact original simulation origin, travels and hits exactly as before.
  // Tie the first visible frame to the authored bow or casting hand and blend
  // into that same trajectory before the existing collision point.
  function recordPrimaryRelease(v){
-  const kind=v?.hero===2?"arrow":v?.hero===1?"magic":null;
+  const kind=v?.hero===2?"arrow":v?.hero===1?"magic":v?.hero===6?"hex":null;
+  // Hex splash is an independently emitted, target-centered effect, not
+  // another primary release. Retain its complete radius/impact cue.
+  if(v?.hero===6&&(v.baseKind!=="hex"||v.radius>0))return false;
   if(!kind||(v.kind!==kind&&v.baseKind!==kind)||!window.HeroMotion?.has(v.hero)||!v.origin||!Number.isFinite(v.angle))return false;
   const dx=Math.cos(v.angle),dy=Math.sin(v.angle),dir=Math.abs(dx)>=Math.abs(dy)?dx>=0?1:3:dy>=0?0:2;
   const hand=HeroMotion.castHand(v.hero,dir,0,!!AnimationState.dashVisual?.active);
@@ -664,6 +667,7 @@ const WeaponVisuals=(()=>{
   const blend=24;
   for(const b of launched)primaryReleaseByShot.set(b,{kind,ox:origin.x,oy:origin.y,hx:hand.x,hy:hand.y,blend,vx:b.vx,vy:b.vy});
   if(v.hero===1)pendingNecromancerCast=true;
+  if(v.hero===6)pendingWitchCast=true;
   return true;
  }
  function primaryShotOffset(b){
@@ -684,10 +688,10 @@ const WeaponVisuals=(()=>{
   if(events.length>=max)events.splice(0,events.length-max+1);
   events.push({kind,x,y,angle:Number.isFinite(angle)?angle:0,evo:!!evo,stage,radius:radius||0,halfArc,life,born:anim,...(kind==="melee"&&stage==="cast"&&Number.isInteger(castHero)?{castHero}:{} )});
  }
- GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;primaryReleaseByShot=new WeakMap();necromancerBodyCast=pendingNecromancerCast=false;});
+ GameEvents.on("run:beforeStart",()=>{events.length=0;dragonBreath=-10;dragonAngle=0;primaryReleaseByShot=new WeakMap();necromancerBodyCast=pendingNecromancerCast=witchBodyCast=pendingWitchCast=false;});
  // The native shoot event immediately follows an accepted primary cast. A
  // different cast/secondary animation must keep its own presentation.
- GameEvents.on("player:shoot",()=>{necromancerBodyCast=pendingNecromancerCast;pendingNecromancerCast=false;});
+ GameEvents.on("player:shoot",()=>{necromancerBodyCast=pendingNecromancerCast;pendingNecromancerCast=false;witchBodyCast=pendingWitchCast;pendingWitchCast=false;});
  // A chain remains a native instantaneous strike. Its visible lifetime
  // is shorter than the separate .42s echo, avoiding stale doubled links.
  GameEvents.on("weapon:chainVisual",v=>{
@@ -964,7 +968,7 @@ const WeaponVisuals=(()=>{
    c.save();window.WeaponArtV2.cue(c,e,x,y,age/e.life);c.restore();
   }
  }
- return Object.freeze({draw,drawHammer,drawLantern,drawVortex,primaryShotOffset,bowShotOffset:primaryShotOffset,necromancerPrimaryPose:()=>necromancerBodyCast,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
+ return Object.freeze({draw,drawHammer,drawLantern,drawVortex,primaryShotOffset,bowShotOffset:primaryShotOffset,necromancerPrimaryPose:()=>necromancerBodyCast,witchPrimaryPose:()=>witchBodyCast,dragonAttacking:()=>anim-dragonBreath<.27,dragonAngle:()=>dragonAngle,get active(){return events.length;}});
 })();
 
 // Dark-fantasy drake atlas. Native-pixel stages; only the 6×6×2 requested
@@ -1156,7 +1160,7 @@ function drawLeinadWebMesh(x,y,r,alpha=.72){
 function drawWeaponProjectile(b){
  let x=X(b.x),y=Y(b.y)-12;
  const kind=b.kind==="multishot"?(b.baseKind||"magic"):(b.kind||(b.fire?"fire":"magic"));
- if(kind==="arrow"||kind==="magic"){const at=WeaponVisuals.primaryShotOffset(b);if(at){x+=at.x;y+=at.y;}}
+ if(kind==="arrow"||kind==="magic"||kind==="hex"){const at=WeaponVisuals.primaryShotOffset(b);if(at){x+=at.x;y+=at.y;}}
  if(!weaponVisible(x,y,kind==="leinadWeb"?190:32))return;
  if(kind==="spiderSpit"){ArsenalFX.spit(b,x,y);return;}
  if(kind==="leinadWeb"){
