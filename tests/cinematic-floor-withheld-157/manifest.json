@@ -1,0 +1,38 @@
+[
+  {
+    "map": 4,
+    "sourceSHA256": "77dba0a350a1178b06173224764e1c1a792e79e174500be92d77b3e34794d17a",
+    "projectedSHA256": "68df9c535af0a6906cc06bbbf5954d250b5e7925814765f15d25a130c5be0523",
+    "width": 600,
+    "height": 506,
+    "colors": 160,
+    "compressed": 107992
+  },
+  {
+    "map": 5,
+    "sourceSHA256": "a5c6c7795b26dbbb00d3280c6710cad1762d4266a213e857955bbb4bab4e6fb5",
+    "projectedSHA256": "f79f3f93213d791ff1f73d5bc753ede4eff511f428a39567109526cdc5451a89",
+    "width": 600,
+    "height": 506,
+    "colors": 160,
+    "compressed": 107608
+  },
+  {
+    "map": 6,
+    "sourceSHA256": "6fb4ad6ce22713ab9a8190cabf76b83b614a70ebb663b5d77a01733c657d18d9",
+    "projectedSHA256": "3b7022a2dd60b029f19078a5683656799ccce6dbecf6d72cb0ab82b981231e32",
+    "width": 600,
+    "height": 506,
+    "colors": 160,
+    "compressed": 153298
+  },
+  {
+    "map": 7,
+    "sourceSHA256": "81fcbaf48d02b615a1e12cb7fd35fb6a01d4faece9f7db3f00d3416a1740fbdb",
+    "projectedSHA256": "bba9a56c0a1ad1e3d06258c53607481de3334119b000f9eac95b8a43471ae688",
+    "width": 600,
+    "height": 506,
+    "colors": 160,
+    "compressed": 102191
+  }
+]
