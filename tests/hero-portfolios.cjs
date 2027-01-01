@@ -9,7 +9,9 @@ for(const dims of [[320,568],[390,844],[844,390],[1200,680]]){
  assert.equal(r("HeroProfiles.defs.length"),10);
  for(let i=0;i<10;i++)assert.equal((grid.match(new RegExp('data-icon="hero-'+i+'"','g'))||[]).length,1);
  assert.equal((grid.match(/ИСТОРИЯ И АРТ/g)||[]).length,1);
- assert.match(grid,/data-icon="locked"/);
+ assert.doesNotMatch(grid,/data-icon="locked"/);
+ assert.equal((grid.match(/class="hero-card locked"/g)||[]).length,4);
+ assert.equal((grid.match(/class="hero-card /g)||[]).length,10);
  const unlock=r("JSON.stringify(heroes.map((_,i)=>heroUnlocked(i)))"),oldSave=r("JSON.stringify(save)"),selected=r("hero");
  for(let i=0;i<10;i++){
   assert(r(`HeroProfiles.open(${i},0)`));let html=a.get("panel").innerHTML;

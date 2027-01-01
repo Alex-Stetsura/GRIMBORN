@@ -1,0 +1,2329 @@
+{
+  "checkout": "/workspace/scratch/4ad86e4341f6/gb-echo-arachnid-158/runtime",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 0,
+  "seedOffset": 7,
+  "results": [
+    {
+      "initialNative": {
+        "hp": 195,
+        "damage": 32.31334400000001,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240,
+        "armor": 0.12,
+        "regen": 1.58,
+        "relic": "silentBell",
+        "shop": {
+          "dice": 0,
+          "bell": 0,
+          "flask": 0,
+          "bellUntil": 0,
+          "used": {}
+        },
+        "site": null
+      },
+      "startingProfile": {
+        "gold": 836,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 0,
+        "best": 0,
+        "awards": [],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {},
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {},
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": false,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        }
+      },
+      "endingProfile": {
+        "gold": 836,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 195,
+        "best": 0,
+        "awards": [
+          0,
+          1,
+          4
+        ],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 50,
+          "1": 64,
+          "2": 37,
+          "3": 32,
+          "5": 11,
+          "6": 1
+        },
+        "pendingSoul": null,
+        "morbiusHero": true,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {},
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": false,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        }
+      },
+      "storedBefore": "{\"gold\":836,\"damage\":3,\"health\":3,\"speed\":0,\"kills\":0,\"best\":0,\"awards\":[],\"forest\":true,\"ashlands\":true,\"campaign\":{\"schema\":2,\"unlocked\":[true,true,true,true,true,true,true,true],\"cleared\":[true,true,true,true,true,true,true,true],\"victories\":[1,1,1,1,1,1,1,1]},\"ranger\":{\"damage\":3,\"rate\":0,\"crit\":0,\"revives\":0,\"hp\":2,\"regen\":2,\"speed\":0,\"armor\":2,\"dodge\":0,\"reflect\":0},\"classRanks\":{\"barbarian\":{\"damage\":0,\"rate\":0,\"crit\":0,\"critPower\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"necromancer\":{\"damage\":0,\"rate\":0,\"range\":0,\"projectile\":0,\"xp\":0,\"magnet\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"armor\":0},\"morbius\":{\"damage\":0,\"rate\":0,\"critPower\":0,\"leech\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"berserker\":{\"damage\":0,\"rate\":0,\"frenzy\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"crit\":0},\"cursedKnight\":{\"damage\":0,\"rate\":0,\"range\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"inv\":0,\"dash\":0},\"witch\":{\"damage\":0,\"rate\":0,\"splash\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"xp\":0,\"range\":0},\"ashas\":{\"damage\":0,\"rate\":0,\"projectile\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"crit\":0,\"range\":0},\"leinad\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0},\"chapaevsk\":{\"damage\":0,\"rate\":0,\"crit\":0,\"hp\":0,\"regen\":0,\"speed\":0,\"armor\":0,\"dash\":0,\"range\":0}},\"ruinsClears\":0,\"mapChart\":true,\"bestiary\":false,\"purse\":0,\"soulStone\":false,\"midas\":false,\"clock\":false,\"morbius\":false,\"bestiaryKills\":{},\"pendingSoul\":null,\"morbiusHero\":false,\"shopTools\":{\"fateDice\":false,\"collectorBell\":false,\"blackFlask\":false},\"heroBuilds\":{},\"relics\":{\"executionHourglass\":false,\"huntersShard\":false,\"ancientHeart\":true,\"fallenSeal\":true,\"ashenCrown\":true,\"bogLantern\":true,\"cinderStandard\":true,\"silentBell\":true,\"graveCrown\":true,\"firstEmber\":true},\"equippedRelic\":\"silentBell\",\"challengeUnlocked\":false,\"challengeHeroes\":{\"4\":false,\"5\":false,\"6\":false},\"trialSeals\":{\"forgeSeal\":false,\"brinkSeal\":false},\"chapterMastery\":{\"version\":1,\"heroes\":{\"2\":{\"1\":{\"damage\":2,\"health\":2,\"armor\":2},\"2\":{\"damage\":2,\"health\":2,\"armor\":2},\"3\":{\"damage\":2,\"health\":2,\"armor\":2},\"4\":{\"damage\":2,\"health\":2,\"armor\":2},\"5\":{\"damage\":2,\"health\":2,\"armor\":2},\"6\":{\"damage\":2,\"health\":2,\"armor\":1},\"7\":{\"damage\":2,\"health\":2,\"armor\":2}}}},\"grimoireSynergy\":false,\"grimoireBosses\":false,\"story\":{\"version\":1,\"seen\":{},\"cleared\":{\"0\":false,\"1\":false,\"2\":false,\"3\":false,\"4\":false,\"5\":false,\"6\":false,\"7\":false},\"ending\":null},\"storyConsequences\":{\"version\":1,\"choices\":{}}}",
+      "persisted": {
+        "gold": 836,
+        "damage": 3,
+        "health": 3,
+        "speed": 0,
+        "kills": 195,
+        "best": 0,
+        "awards": [
+          0,
+          1,
+          4
+        ],
+        "forest": true,
+        "ashlands": true,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "cleared": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "victories": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ranger": {
+          "damage": 3,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 2,
+          "regen": 2,
+          "speed": 0,
+          "armor": 2,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": true,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 50,
+          "1": 64,
+          "2": 37,
+          "3": 32,
+          "5": 11,
+          "6": 1
+        },
+        "pendingSoul": null,
+        "morbiusHero": true,
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {},
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": true,
+          "ashenCrown": true,
+          "bogLantern": true,
+          "cinderStandard": true,
+          "silentBell": true,
+          "graveCrown": true,
+          "firstEmber": true
+        },
+        "equippedRelic": "silentBell",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {
+            "2": {
+              "1": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "2": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "3": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "4": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "5": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              },
+              "6": {
+                "damage": 2,
+                "health": 2,
+                "armor": 1
+              },
+              "7": {
+                "damage": 2,
+                "health": 2,
+                "armor": 2
+              }
+            }
+          }
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": false,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        }
+      },
+      "duelEvents": [
+        {
+          "kind": "spawn",
+          "time": 185.95999999999728,
+          "x": -16953.231474617554,
+          "y": 7.542902112675371,
+          "hp": 195,
+          "lv": 8,
+          "bossHp": 4346.285981760001,
+          "arenaDistance": 47.37288611357626,
+          "count": 1,
+          "ordinary": 0,
+          "enemyShots": 0
+        },
+        {
+          "kind": "death",
+          "time": 259.3999999999851,
+          "heroUnlocked": true,
+          "saveFlag": true,
+          "done": true,
+          "duel": false,
+          "normalResumed": true,
+          "enemyShots": 0,
+          "activeBosses": 1
+        }
+      ],
+      "phaseLog": [
+        {
+          "phase": 2,
+          "time": 212.87999999999192,
+          "hp": 2905.110839359997,
+          "playerHp": 195
+        },
+        {
+          "phase": 3,
+          "time": 232.51999999998802,
+          "hp": 1476.8610345599961,
+          "playerHp": 195
+        }
+      ],
+      "duelDamage": {
+        "arrow": {
+          "hits": 87,
+          "damage": 2950.3495209600046
+        },
+        "spear": {
+          "hits": 22,
+          "damage": 1395.9364608
+        }
+      },
+      "duelHits": [],
+      "warns": [
+        {
+          "time": 187.43999999999699,
+          "phase": 1,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        },
+        {
+          "time": 190.8399999999963,
+          "phase": 1,
+          "name": "Веер крови",
+          "pattern": 1,
+          "zoneCount": 21
+        },
+        {
+          "time": 194.31999999999562,
+          "phase": 1,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        },
+        {
+          "time": 197.71999999999494,
+          "phase": 1,
+          "name": "Веер крови",
+          "pattern": 1,
+          "zoneCount": 21
+        },
+        {
+          "time": 201.19999999999425,
+          "phase": 1,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        },
+        {
+          "time": 204.59999999999357,
+          "phase": 1,
+          "name": "Веер крови",
+          "pattern": 1,
+          "zoneCount": 21
+        },
+        {
+          "time": 208.07999999999288,
+          "phase": 1,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        },
+        {
+          "time": 211.4799999999922,
+          "phase": 1,
+          "name": "Веер крови",
+          "pattern": 1,
+          "zoneCount": 21
+        },
+        {
+          "time": 213.79999999999174,
+          "phase": 2,
+          "name": "Печати багряной луны",
+          "pattern": 2,
+          "zoneCount": 3
+        },
+        {
+          "time": 217.11999999999108,
+          "phase": 2,
+          "name": "Рой из склепа",
+          "pattern": 3,
+          "zoneCount": 18
+        },
+        {
+          "time": 220.63999999999038,
+          "phase": 2,
+          "name": "Печати багряной луны",
+          "pattern": 2,
+          "zoneCount": 4
+        },
+        {
+          "time": 223.95999999998972,
+          "phase": 2,
+          "name": "Рой из склепа",
+          "pattern": 3,
+          "zoneCount": 18
+        },
+        {
+          "time": 227.47999999998902,
+          "phase": 2,
+          "name": "Печати багряной луны",
+          "pattern": 2,
+          "zoneCount": 3
+        },
+        {
+          "time": 230.79999999998836,
+          "phase": 2,
+          "name": "Рой из склепа",
+          "pattern": 3,
+          "zoneCount": 18
+        },
+        {
+          "time": 233.43999999998783,
+          "phase": 3,
+          "name": "Крылья ночи",
+          "pattern": 4,
+          "zoneCount": 5
+        },
+        {
+          "time": 236.27999999998727,
+          "phase": 3,
+          "name": "Пульс кровавой луны",
+          "pattern": 5,
+          "zoneCount": 3
+        },
+        {
+          "time": 239.39999999998665,
+          "phase": 3,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        },
+        {
+          "time": 242.23999999998608,
+          "phase": 3,
+          "name": "Крылья ночи",
+          "pattern": 4,
+          "zoneCount": 5
+        },
+        {
+          "time": 245.07999999998552,
+          "phase": 3,
+          "name": "Пульс кровавой луны",
+          "pattern": 5,
+          "zoneCount": 3
+        },
+        {
+          "time": 248.1999999999849,
+          "phase": 3,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        },
+        {
+          "time": 251.03999999998433,
+          "phase": 3,
+          "name": "Крылья ночи",
+          "pattern": 4,
+          "zoneCount": 5
+        },
+        {
+          "time": 253.87999999998377,
+          "phase": 3,
+          "name": "Пульс кровавой луны",
+          "pattern": 5,
+          "zoneCount": 3
+        },
+        {
+          "time": 256.99999999998386,
+          "phase": 3,
+          "name": "Кровавый бросок",
+          "pattern": 0,
+          "zoneCount": 7
+        }
+      ],
+      "atlasLog": [
+        {
+          "time": 0,
+          "x": 0,
+          "y": 0,
+          "mx": -14520,
+          "my": 18,
+          "distance": 14520.011157020506,
+          "named": "След крови",
+          "ui": "До следующей метки: 14520 ед."
+        },
+        {
+          "time": 15.079999999999854,
+          "x": -1372.2800000000063,
+          "y": 1.6805583095339174e-13,
+          "mx": -14520,
+          "my": 18,
+          "distance": 13147.732321522211,
+          "named": "След крови",
+          "ui": "До следующей метки: 13148 ед."
+        },
+        {
+          "time": 30.199999999999534,
+          "x": -2733.0210654283424,
+          "y": -9.447207917680654,
+          "mx": -14520,
+          "my": 18,
+          "distance": 11787.0108913693,
+          "named": "След крови",
+          "ui": "До следующей метки: 11787 ед."
+        },
+        {
+          "time": 45.31999999999921,
+          "x": -4108.941065428296,
+          "y": -9.447207917680654,
+          "mx": -14520,
+          "my": 18,
+          "distance": 10411.095114748872,
+          "named": "След крови",
+          "ui": "До следующей метки: 10411 ед."
+        },
+        {
+          "time": 60.43999999999889,
+          "x": -5529.054437415146,
+          "y": -20.590949468152065,
+          "mx": -14520,
+          "my": 18,
+          "distance": 8991.0283822678,
+          "named": "След крови",
+          "ui": "До следующей метки: 8991 ед."
+        },
+        {
+          "time": 75.4400000000006,
+          "x": -6888.235788880426,
+          "y": -30.341723324814556,
+          "mx": -14520,
+          "my": 18,
+          "distance": 7631.917314563856,
+          "named": "След крови",
+          "ui": "До следующей метки: 7632 ед."
+        },
+        {
+          "time": 90.44000000000294,
+          "x": -8286.64129963198,
+          "y": -20.499450233269215,
+          "mx": -14520,
+          "my": 18,
+          "distance": 6233.47759241356,
+          "named": "След крови",
+          "ui": "До следующей метки: 6233 ед."
+        },
+        {
+          "time": 105.44000000000528,
+          "x": -9641.943552073722,
+          "y": -10.748676376606696,
+          "mx": -14520,
+          "my": 18,
+          "distance": 4878.1411619128585,
+          "named": "След крови",
+          "ui": "До следующей метки: 4878 ед."
+        },
+        {
+          "time": 120.44000000000763,
+          "x": -11005.004002561896,
+          "y": -0.9979025199441032,
+          "mx": -14520,
+          "my": 18,
+          "distance": 3515.047337135881,
+          "named": "След крови",
+          "ui": "До следующей метки: 3515 ед."
+        },
+        {
+          "time": 135.52000000000731,
+          "x": -12417.321197023537,
+          "y": 31.04035443766134,
+          "mx": -14520,
+          "my": 18,
+          "distance": 2102.719239301907,
+          "named": "След крови",
+          "ui": "До следующей метки: 2103 ед."
+        },
+        {
+          "time": 150.6400000000043,
+          "x": -13827.251934074102,
+          "y": -9.007466759345302,
+          "mx": -14520,
+          "my": 18,
+          "distance": 693.2743224040752,
+          "named": "След крови",
+          "ui": "До следующей метки: 693 ед."
+        },
+        {
+          "time": 157.48000000000295,
+          "x": -14438.608794007672,
+          "y": 24.423757892068977,
+          "mx": -14662,
+          "my": -15,
+          "distance": 226.84325778175352,
+          "named": "След крови",
+          "ui": "До следующей метки: 227 ед."
+        },
+        {
+          "time": 159.2800000000026,
+          "x": -14596.590145472823,
+          "y": -4.8285636779184795,
+          "mx": -14810,
+          "my": -42,
+          "distance": 216.62290203844447,
+          "named": "След крови",
+          "ui": "До следующей метки: 217 ед."
+        },
+        {
+          "time": 161.08000000000223,
+          "x": -14754.294418436315,
+          "y": -35.47385294171486,
+          "mx": -14968,
+          "my": -26,
+          "distance": 213.91547274807883,
+          "named": "След крови",
+          "ui": "До следующей метки: 214 ед."
+        },
+        {
+          "time": 162.88000000000187,
+          "x": -14918.094418436289,
+          "y": -35.47385294171486,
+          "mx": -15124,
+          "my": 9,
+          "distance": 210.65382055536375,
+          "named": "След крови",
+          "ui": "До следующей метки: 211 ед."
+        },
+        {
+          "time": 164.6800000000015,
+          "x": -15075.521612898123,
+          "y": -3.4355959841095296,
+          "mx": -15272,
+          "my": 40,
+          "distance": 201.22228404590254,
+          "named": "След крови",
+          "ui": "До следующей метки: 201 ед."
+        },
+        {
+          "time": 166.48000000000116,
+          "x": -15230.73217934669,
+          "y": 39.74640252396722,
+          "mx": -15430,
+          "my": 24,
+          "distance": 199.88900305010827,
+          "named": "След крови",
+          "ui": "До следующей метки: 200 ед."
+        },
+        {
+          "time": 168.2800000000008,
+          "x": -15392.592629835057,
+          "y": 29.99562866730473,
+          "mx": -15576,
+          "my": -11,
+          "distance": 187.9332461291722,
+          "named": "След крови",
+          "ui": "До следующей метки: 188 ед."
+        },
+        {
+          "time": 170.08000000000044,
+          "x": -15543.430323276658,
+          "y": -12.882803901790359,
+          "mx": -15712,
+          "my": -44,
+          "distance": 171.4176647945786,
+          "named": "След крови",
+          "ui": "До следующей метки: 171 ед."
+        },
+        {
+          "time": 171.2800000000002,
+          "x": -15648.474145751767,
+          "y": -33.77731930892426,
+          "mx": -15852,
+          "my": -32,
+          "distance": 203.53361445078062,
+          "named": "След крови",
+          "ui": "До следующей метки: 204 ед."
+        },
+        {
+          "time": 173.07999999999984,
+          "x": -15812.27414575174,
+          "y": -33.77731930892426,
+          "mx": -15990,
+          "my": 7,
+          "distance": 182.34382094904004,
+          "named": "След крови",
+          "ui": "До следующей метки: 182 ед."
+        },
+        {
+          "time": 174.2799999999996,
+          "x": -15955.198917695008,
+          "y": -14.579337534580933,
+          "mx": -16123,
+          "my": 37,
+          "distance": 175.54951234119915,
+          "named": "След крови",
+          "ui": "До следующей метки: 176 ед."
+        },
+        {
+          "time": 175.47999999999936,
+          "x": -16056.086562645243,
+          "y": 27.209693279686885,
+          "mx": -16265,
+          "my": 52,
+          "distance": 210.37914253715144,
+          "named": "След крови",
+          "ui": "До следующей метки: 210 ед."
+        },
+        {
+          "time": 177.279999999999,
+          "x": -16216.007463622002,
+          "y": 46.71124099301187,
+          "mx": -16396,
+          "my": 22,
+          "distance": 181.68092520460098,
+          "named": "След крови",
+          "ui": "До следующей метки: 182 ед."
+        },
+        {
+          "time": 179.07999999999865,
+          "x": -16375.651286097102,
+          "y": 25.81672558587796,
+          "mx": -16518,
+          "my": -15,
+          "distance": 148.0849804583912,
+          "named": "След крови",
+          "ui": "До следующей метки: 148 ед."
+        },
+        {
+          "time": 180.2799999999984,
+          "x": -16478.755559060603,
+          "y": -4.828563677918423,
+          "mx": -16632,
+          "my": -37,
+          "distance": 156.58499287560804,
+          "named": "След крови",
+          "ui": "До следующей метки: 157 ед."
+        },
+        {
+          "time": 181.47999999999817,
+          "x": -16583.79938153571,
+          "y": -25.72307908505233,
+          "mx": -16737,
+          "my": -22,
+          "distance": 153.2458508923296,
+          "named": "След крови",
+          "ui": "До следующей метки: 153 ед."
+        },
+        {
+          "time": 182.67999999999793,
+          "x": -16722.04090588603,
+          "y": -16.22904791695924,
+          "mx": -16832,
+          "my": 8,
+          "distance": 112.59684338971013,
+          "named": "След крови",
+          "ui": "До следующей метки: 113 ед."
+        },
+        {
+          "time": 183.8799999999977,
+          "x": -16826.807649859482,
+          "y": 6.05843518398361,
+          "mx": -16904,
+          "my": 22,
+          "distance": 78.82126876040245,
+          "named": "След крови",
+          "ui": "До следующей метки: 79 ед."
+        },
+        {
+          "time": 184.47999999999757,
+          "x": -16879.191021846207,
+          "y": 17.20217673445503,
+          "mx": -16954,
+          "my": 12,
+          "distance": 74.98963831884484,
+          "named": "След крови",
+          "ui": "До следующей метки: 75 ед."
+        }
+      ],
+      "atlasReadTimes": [
+        0,
+        5.0000000000000036,
+        10.039999999999962,
+        15.079999999999854,
+        20.11999999999975,
+        25.15999999999964,
+        30.199999999999534,
+        35.23999999999943,
+        40.27999999999932,
+        45.31999999999921,
+        50.359999999999104,
+        55.399999999999,
+        60.43999999999889,
+        65.43999999999903,
+        70.43999999999981,
+        75.4400000000006,
+        80.44000000000138,
+        85.44000000000216,
+        90.44000000000294,
+        95.44000000000372,
+        100.4400000000045,
+        105.44000000000528,
+        110.44000000000607,
+        115.44000000000685,
+        120.44000000000763,
+        125.44000000000841,
+        130.48000000000832,
+        135.52000000000731,
+        140.5600000000063,
+        145.6000000000053,
+        150.6400000000043,
+        155.6800000000033,
+        156.28000000000318,
+        156.88000000000306,
+        157.48000000000295,
+        158.08000000000283,
+        158.6800000000027,
+        159.2800000000026,
+        159.88000000000247,
+        160.48000000000235,
+        161.08000000000223,
+        161.6800000000021,
+        162.280000000002,
+        162.88000000000187,
+        163.48000000000175,
+        164.08000000000163,
+        164.6800000000015,
+        165.2800000000014,
+        165.88000000000127,
+        166.48000000000116,
+        167.08000000000104,
+        167.68000000000092,
+        168.2800000000008,
+        168.88000000000068,
+        169.48000000000056,
+        170.08000000000044,
+        170.68000000000032,
+        171.2800000000002,
+        171.88000000000008,
+        172.47999999999996,
+        173.07999999999984,
+        173.67999999999972,
+        174.2799999999996,
+        174.87999999999948,
+        175.47999999999936,
+        176.07999999999925,
+        176.67999999999913,
+        177.279999999999,
+        177.8799999999989,
+        178.47999999999877,
+        179.07999999999865,
+        179.67999999999853,
+        180.2799999999984,
+        180.8799999999983,
+        181.47999999999817,
+        182.07999999999805,
+        182.67999999999793,
+        183.2799999999978,
+        183.8799999999977,
+        184.47999999999757,
+        185.07999999999745,
+        185.67999999999734
+      ],
+      "pathLog": [
+        {
+          "time": 0,
+          "x": 0,
+          "y": 0,
+          "hp": 195,
+          "lv": 1,
+          "duel": false
+        },
+        {
+          "time": 5.0000000000000036,
+          "x": -454.9999999999988,
+          "y": 5.5721429361204644e-14,
+          "hp": 195,
+          "lv": 1,
+          "duel": false
+        },
+        {
+          "time": 10.039999999999962,
+          "x": -913.6399999999971,
+          "y": 1.1188863015729896e-13,
+          "hp": 195,
+          "lv": 1,
+          "duel": false
+        },
+        {
+          "time": 15.079999999999854,
+          "x": -1372.2800000000063,
+          "y": 1.6805583095339174e-13,
+          "hp": 195,
+          "lv": 2,
+          "duel": false
+        },
+        {
+          "time": 20.11999999999975,
+          "x": -1820.1743214548994,
+          "y": -31.73469101862349,
+          "hp": 195,
+          "lv": 2,
+          "duel": false
+        },
+        {
+          "time": 25.15999999999964,
+          "x": -2278.8143214548977,
+          "y": -31.73469101862349,
+          "hp": 195,
+          "lv": 2,
+          "duel": false
+        },
+        {
+          "time": 30.199999999999534,
+          "x": -2733.0210654283424,
+          "y": -9.447207917680654,
+          "hp": 195,
+          "lv": 2,
+          "duel": false
+        },
+        {
+          "time": 35.23999999999943,
+          "x": -3191.6610654283263,
+          "y": -9.447207917680654,
+          "hp": 195,
+          "lv": 3,
+          "duel": false
+        },
+        {
+          "time": 40.27999999999932,
+          "x": -3650.3010654283103,
+          "y": -9.447207917680654,
+          "hp": 195,
+          "lv": 3,
+          "duel": false
+        },
+        {
+          "time": 45.31999999999921,
+          "x": -4108.941065428296,
+          "y": -9.447207917680654,
+          "hp": 195,
+          "lv": 3,
+          "duel": false
+        },
+        {
+          "time": 50.359999999999104,
+          "x": -4567.581065428337,
+          "y": -9.447207917680654,
+          "hp": 195,
+          "lv": 3,
+          "duel": false
+        },
+        {
+          "time": 55.399999999999,
+          "x": -5070.414437415105,
+          "y": -20.590949468152065,
+          "hp": 195,
+          "lv": 3,
+          "duel": false
+        },
+        {
+          "time": 60.43999999999889,
+          "x": -5529.054437415146,
+          "y": -20.590949468152065,
+          "hp": 195,
+          "lv": 3,
+          "duel": false
+        },
+        {
+          "time": 65.43999999999903,
+          "x": -5982.114887903573,
+          "y": -30.341723324814556,
+          "hp": 195,
+          "lv": 4,
+          "duel": false
+        },
+        {
+          "time": 70.43999999999981,
+          "x": -6435.1753383919995,
+          "y": -20.590949468152065,
+          "hp": 195,
+          "lv": 4,
+          "duel": false
+        },
+        {
+          "time": 75.4400000000006,
+          "x": -6888.235788880426,
+          "y": -30.341723324814556,
+          "hp": 195,
+          "lv": 4,
+          "duel": false
+        },
+        {
+          "time": 80.44000000000138,
+          "x": -7341.296239368853,
+          "y": -20.590949468152065,
+          "hp": 195,
+          "lv": 4,
+          "duel": false
+        },
+        {
+          "time": 85.44000000000216,
+          "x": -7788.833320153527,
+          "y": -38.608030252785284,
+          "hp": 195,
+          "lv": 5,
+          "duel": false
+        },
+        {
+          "time": 90.44000000000294,
+          "x": -8286.64129963198,
+          "y": -20.499450233269215,
+          "hp": 195,
+          "lv": 5,
+          "duel": false
+        },
+        {
+          "time": 95.44000000000372,
+          "x": -8737.762200608691,
+          "y": -0.9979025199442151,
+          "hp": 195,
+          "lv": 5,
+          "duel": false
+        },
+        {
+          "time": 100.4400000000045,
+          "x": -9188.883101585403,
+          "y": -20.499450233269187,
+          "hp": 195,
+          "lv": 5,
+          "duel": false
+        },
+        {
+          "time": 105.44000000000528,
+          "x": -9641.943552073722,
+          "y": -10.748676376606696,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 110.44000000000607,
+          "x": -10096.94355207365,
+          "y": -10.748676376606696,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 115.44000000000685,
+          "x": -10550.00400256197,
+          "y": -0.9979025199441587,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 120.44000000000763,
+          "x": -11005.004002561896,
+          "y": -0.9979025199441032,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 125.44000000000841,
+          "x": -11460.004002561824,
+          "y": -0.9979025199440477,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 130.48000000000832,
+          "x": -11916.704453050143,
+          "y": 8.752871336718496,
+          "hp": 191.5944,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 135.52000000000731,
+          "x": -12417.321197023537,
+          "y": 31.04035443766134,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 140.5600000000063,
+          "x": -12875.961197023464,
+          "y": 31.04035443766134,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 145.6000000000053,
+          "x": -13370.828562087441,
+          "y": -20.15120830981672,
+          "hp": 195,
+          "lv": 6,
+          "duel": false
+        },
+        {
+          "time": 150.6400000000043,
+          "x": -13827.251934074102,
+          "y": -9.007466759345302,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 155.6800000000033,
+          "x": -14277.025422020964,
+          "y": 35.567499442540395,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 160.7200000000023,
+          "x": -14723.473967947928,
+          "y": -25.723079085052373,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 165.7600000000013,
+          "x": -15168.260042864942,
+          "y": 24.423757892069023,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 170.8000000000003,
+          "x": -15606.179538260065,
+          "y": -26.81248083987963,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 175.8399999999993,
+          "x": -16088.846562645238,
+          "y": 27.209693279686885,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 180.8799999999983,
+          "x": -16531.138931047328,
+          "y": -15.972305228389839,
+          "hp": 195,
+          "lv": 7,
+          "duel": false
+        },
+        {
+          "time": 185.9199999999973,
+          "x": -16950.657605934037,
+          "y": 10.116770796194404,
+          "hp": 195,
+          "lv": 8,
+          "duel": false
+        },
+        {
+          "time": 190.95999999999628,
+          "x": -16848.303691858913,
+          "y": -114.75758847466875,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 195.99999999999528,
+          "x": -17030.052605334786,
+          "y": 107.7534421860083,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 201.03999999999428,
+          "x": -17045.398815292945,
+          "y": -179.33351919478835,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 206.07999999999328,
+          "x": -16904.337561756616,
+          "y": 110.24144693942893,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 211.11999999999227,
+          "x": -17174.117136406425,
+          "y": 82.68247836548284,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 216.15999999999127,
+          "x": -16820.856867881546,
+          "y": 56.19252685685933,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 221.19999999999027,
+          "x": -17130.541003814422,
+          "y": -56.14352387821609,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 226.23999999998927,
+          "x": -16940.19876222603,
+          "y": 184.8923950307633,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 231.27999999998826,
+          "x": -16924.873978128093,
+          "y": -161.02957851670234,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 236.31999999998726,
+          "x": -17030.887051923306,
+          "y": -161.87784533309764,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 241.35999999998626,
+          "x": -16872.49619683564,
+          "y": 107.70876620153558,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 246.39999999998525,
+          "x": -17185.4813353198,
+          "y": -12.81760820817871,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 251.43999999998425,
+          "x": -16857.99721252319,
+          "y": -101.63456512457674,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        },
+        {
+          "time": 256.4799999999836,
+          "x": -17050.308513188404,
+          "y": 72.41515637560964,
+          "hp": 195,
+          "lv": 8,
+          "duel": true
+        }
+      ],
+      "pathLength": 23925.71999999787,
+      "seenDuel": true,
+      "purchaseLog": [
+        {
+          "id": "damage",
+          "cost": 50
+        },
+        {
+          "id": "damage",
+          "cost": 85
+        },
+        {
+          "id": "damage",
+          "cost": 120
+        },
+        {
+          "id": "regen",
+          "cost": 50
+        },
+        {
+          "id": "regen",
+          "cost": 85
+        },
+        {
+          "id": "hp",
+          "cost": 50
+        },
+        {
+          "id": "hp",
+          "cost": 85
+        },
+        {
+          "id": "armor",
+          "cost": 50
+        },
+        {
+          "id": "armor",
+          "cost": 85
+        },
+        {
+          "id": "cave-local-damage",
+          "cost": 60
+        },
+        {
+          "id": "cave-local-damage",
+          "cost": 80
+        },
+        {
+          "id": "cave-local-health",
+          "cost": 60
+        },
+        {
+          "id": "cave-local-health",
+          "cost": 80
+        },
+        {
+          "id": "cave-local-armor",
+          "cost": 60
+        },
+        {
+          "id": "cave-local-armor",
+          "cost": 80
+        },
+        {
+          "id": "village-local-damage",
+          "cost": 70
+        },
+        {
+          "id": "village-local-damage",
+          "cost": 90
+        },
+        {
+          "id": "village-local-health",
+          "cost": 70
+        },
+        {
+          "id": "village-local-health",
+          "cost": 90
+        },
+        {
+          "id": "village-local-armor",
+          "cost": 70
+        },
+        {
+          "id": "village-local-armor",
+          "cost": 90
+        },
+        {
+          "id": "swamp-local-damage",
+          "cost": 80
+        },
+        {
+          "id": "swamp-local-damage",
+          "cost": 100
+        },
+        {
+          "id": "swamp-local-health",
+          "cost": 80
+        },
+        {
+          "id": "swamp-local-health",
+          "cost": 100
+        },
+        {
+          "id": "swamp-local-armor",
+          "cost": 80
+        },
+        {
+          "id": "swamp-local-armor",
+          "cost": 100
+        },
+        {
+          "id": "fortress-local-damage",
+          "cost": 90
+        },
+        {
+          "id": "fortress-local-damage",
+          "cost": 110
+        },
+        {
+          "id": "fortress-local-health",
+          "cost": 90
+        },
+        {
+          "id": "fortress-local-health",
+          "cost": 110
+        },
+        {
+          "id": "fortress-local-armor",
+          "cost": 90
+        },
+        {
+          "id": "fortress-local-armor",
+          "cost": 110
+        },
+        {
+          "id": "local-damage",
+          "cost": 100
+        },
+        {
+          "id": "local-damage",
+          "cost": 120
+        },
+        {
+          "id": "local-health",
+          "cost": 100
+        },
+        {
+          "id": "local-health",
+          "cost": 120
+        },
+        {
+          "id": "local-armor",
+          "cost": 100
+        },
+        {
+          "id": "local-armor",
+          "cost": 120
+        },
+        {
+          "id": "death-retry-global-damage",
+          "cost": 60
+        },
+        {
+          "id": "death-retry-global-damage",
+          "cost": 110
+        },
+        {
+          "id": "death-retry-global-damage",
+          "cost": 160
+        },
+        {
+          "id": "death-retry-global-health",
+          "cost": 60
+        },
+        {
+          "id": "death-retry-global-health",
+          "cost": 110
+        },
+        {
+          "id": "death-retry-global-health",
+          "cost": 160
+        },
+        {
+          "id": "necropolis-local-damage",
+          "cost": 110
+        },
+        {
+          "id": "necropolis-local-damage",
+          "cost": 130
+        },
+        {
+          "id": "necropolis-local-health",
+          "cost": 110
+        },
+        {
+          "id": "necropolis-local-health",
+          "cost": 130
+        },
+        {
+          "id": "necropolis-local-armor",
+          "cost": 110
+        },
+        {
+          "id": "abyss-local-damage",
+          "cost": 120
+        },
+        {
+          "id": "abyss-local-damage",
+          "cost": 140
+        },
+        {
+          "id": "abyss-local-health",
+          "cost": 120
+        },
+        {
+          "id": "abyss-local-health",
+          "cost": 140
+        },
+        {
+          "id": "abyss-local-armor",
+          "cost": 120
+        },
+        {
+          "id": "abyss-local-armor",
+          "cost": 140
+        }
+      ],
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "default",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 2,
+      "name": "Охотница",
+      "seed": 13078781,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 0,
+      "minAliveHpRatio": 0.983,
+      "minimumHpAt": 130.48,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 195,
+        "damage": 32.31334400000001,
+        "speed": 91,
+        "rate": 0.31,
+        "range": 240
+      },
+      "time": 259.4,
+      "kills": 195,
+      "level": 8,
+      "win": true,
+      "death": false,
+      "timeout": false,
+      "hp": 195,
+      "maxHp": 195,
+      "gold": 30,
+      "earned": 836,
+      "damageEvents": {
+        "count": 1,
+        "sum": 3.4055999999999926
+      },
+      "peakEnemies": 13,
+      "spawnCounts": {
+        "melee": 261,
+        "archers": 15,
+        "guardians": 3,
+        "other": 0
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 1,
+      "peakOrdinaryArcherShare": 0.1,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 0,
+          "finalGuardian": false,
+          "title": "КОСТЯНОЙ МАРШАЛ",
+          "start": 180,
+          "hp": 1049,
+          "maxHp": 1049,
+          "end": null,
+          "remainingHp": 1049
+        },
+        {
+          "wave": 0,
+          "type": 7,
+          "finalGuardian": false,
+          "title": "МОРБИУС",
+          "start": 186,
+          "hp": 4346,
+          "maxHp": 4346,
+          "end": 259
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 12.36,
+          "level": 2,
+          "offered": [
+            "Закалка",
+            "Компас изгнанника",
+            "Метательное копьё"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 32.8,
+          "level": 3,
+          "offered": [
+            "Лёгкая поступь",
+            "Метательное копьё",
+            "Могильная цепь"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 64.08,
+          "level": 4,
+          "offered": [
+            "Охотничий инстинкт",
+            "Гравитационная печать",
+            "Метательное копьё"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 84.32,
+          "level": 5,
+          "offered": [
+            "Метательное копьё",
+            "Могильная цепь",
+            "Шаг палача"
+          ],
+          "chosen": "Метательное копьё"
+        },
+        {
+          "time": 103.28,
+          "level": 6,
+          "offered": [
+            "Небесный молот",
+            "Вампиризм",
+            "Метательное копьё"
+          ],
+          "chosen": "Вампиризм"
+        },
+        {
+          "time": 148.36,
+          "level": 7,
+          "offered": [
+            "Ритм ритуала",
+            "Молния",
+            "Метательное копьё"
+          ],
+          "chosen": "Ритм ритуала"
+        },
+        {
+          "time": 185.12,
+          "level": 8,
+          "offered": [
+            "Шаг палача",
+            "Могильная цепь",
+            "Метательное копьё"
+          ],
+          "chosen": "Метательное копьё"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 60,
+          "level": 3,
+          "enemies": 11,
+          "damage": 32.31334400000001,
+          "speed": 91,
+          "regen": 1.58
+        },
+        {
+          "time": 120,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 124,
+          "level": 6,
+          "enemies": 12,
+          "damage": 32.31334400000001,
+          "speed": 91,
+          "regen": 1.58
+        },
+        {
+          "time": 180,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 188,
+          "level": 7,
+          "enemies": 12,
+          "damage": 32.31334400000001,
+          "speed": 91,
+          "regen": 1.58
+        },
+        {
+          "time": 240,
+          "hp": 195,
+          "maxHp": 195,
+          "kills": 195,
+          "level": 8,
+          "enemies": 1,
+          "damage": 32.31334400000001,
+          "speed": 91,
+          "regen": 1.58
+        }
+      ],
+      "dashes": 8,
+      "commands": 862,
+      "frames": 6485,
+      "finalStats": {
+        "damage": 32.31334400000001,
+        "speed": 91,
+        "regen": 1.58,
+        "armor": 0.12,
+        "rate": 0.31,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 5,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0.01
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 2,
+      "name": "Охотница",
+      "wins": 1,
+      "deaths": 0,
+      "minTime": 259.4,
+      "maxTime": 259.4,
+      "avgTime": 259.4,
+      "avgKills": 195,
+      "avgLevel": 8,
+      "avgMinAliveHpRatio": 0.98,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

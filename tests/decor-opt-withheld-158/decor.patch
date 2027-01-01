@@ -1,0 +1,29 @@
+--- a/graphics.js
++++ b/graphics.js
+@@ -2188,6 +2188,15 @@
+  if(map>=3)return;
+  const b=map===1?1:map===2?2:0,types=biomeDecor[b],quality=window.gameSettings?.graphics||"high",step=quality==="low"?100:quality==="medium"?88:78;
+  const density=quality==="low"?.44:quality==="medium"?.60:.72;
++ // Fully disjoint tiny decor rasters cannot affect the backing canvas.
++ // Retain original behavior for unknown transforms/filters/shadows and
++ // preserve two logical pixels of interpolation fringe. Keep the cached
++ // art and all existing lights regardless of raster visibility.
++ const mat=c.getTransform?.();
++ const cullDecor=mat&&mat.a>0&&mat.d>0&&mat.b===0&&mat.c===0&&mat.e===0&&mat.f===0&&
++  Math.abs(mat.a*W-canvas.width)<.001&&Math.abs(mat.d*H-canvas.height)<.001&&
++  c.globalCompositeOperation==="source-over"&&(c.filter===undefined||c.filter==="none")&&
++  c.shadowBlur===0&&c.shadowOffsetX===0&&c.shadowOffsetY===0;
+  for(let i=Math.floor((p.x-W/2-70)/step);i<(p.x+W/2+70)/step;i++){
+   for(let j=Math.floor((p.y-H-80)/step);j<(p.y+H+80)/step;j++){
+    const h=hash(i+70*b+17,j+31);if(h>density)continue;
+@@ -2201,7 +2210,9 @@
+    const asset=decorSprite(kind,variant);
+    c.save();c.globalAlpha=.73;
+    const size=kind==="fern"||kind==="stone"||kind==="rubble"||kind==="cinders"?24:29;
+-   c.drawImage(asset,Math.round(x-size/2),Math.round(y-size+3),size,size);c.restore();
++   const left=Math.round(x-size/2),top=Math.round(y-size+3);
++   if(!cullDecor||!(left+size<-2||left>W+2||top+size<-2||top>H+2))c.drawImage(asset,left,top,size,size);
++   c.restore();
+    if(window.gameSettings?.lighting!==false&&quality!=="low"&&((idx===3&&b===0)||(idx===1&&b===1)))glow(x,y-6,13,b===1?"#547e7b":"#816b92");
+   }
+  }

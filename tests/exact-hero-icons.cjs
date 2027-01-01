@@ -26,7 +26,9 @@ for(let id=0;id<heroCount;id++){
  images.push(actual);
 }
 assert.equal(new Set(images).size,heroCount);
-assert.match(html,/data-icon="locked"/);
+assert.doesNotMatch(html,/data-icon="locked"/);
+assert.equal((html.match(/class="hero-card locked"/g)||[]).length,4);
+assert.equal((html.match(/class="hero-card /g)||[]).length,10);
 assert.doesNotMatch(r("MenuIcons.hero(heroes.length)"),/<img/);
 r("main();hero=2;start();");
 const before=r("JSON.stringify({p,hero,save,time,anim})");

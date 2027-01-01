@@ -1,0 +1,31 @@
+/* One legal native dash trial, exact persisted Judge profile, reactive dashes only. */
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.resolve(process.argv[2]),file=path.join(root,'tests','legal-campaign-audit.cjs'),source=fs.readFileSync(file,'utf8'),anchor='const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(s,file);';assert(source.includes(anchor));const bytes=fs.readFileSync(process.env.EARNED_JUDGE_PROFILE);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'226e0a477060099d118b754a408fd4c80ed83f3494250352791cb2dddedb709d');const previous=JSON.parse(bytes);assert.equal(previous.gold,336);assert(previous.challengeUnlocked&&previous.campaign.cleared.every(Boolean)&&previous.campaign.victories.every(v=>v===1));assert.deepEqual(previous.challengeHeroes,{'4':false,'5':false,'6':false});assert(previous.mapChart&&previous.morbius&&previous.equippedRelic==='silentBell');
+function addon(previous){
+ assert(process.env.BALANCE_HERO==='2'&&process.env.BALANCE_DIFFICULTY==='1'&&process.env.BALANCE_MAP==='0'&&process.env.BALANCE_SEED_OFFSET==='4'&&process.env.BALANCE_TRIAL==='dash');assert(process.env.AUDIT_NO_BUDGET==='1'&&!process.env.AUDIT_GOAL&&!process.env.BALANCE_SCROLL&&!process.env.BALANCE_META&&!process.env.BALANCE_PROFILE&&!process.env.BALANCE_BOSS_FOCUS);
+ patch("storage.set('grimborn_3d_solo_save_v1',JSON.stringify({gold:0,forest:false,ashlands:false}));",`storage.set('grimborn_3d_solo_save_v1',${JSON.stringify(JSON.stringify(previous))});`);
+ patch(s.split('\n').find(x=>x.startsWith(' if((hero>=3&&hero<=6)||mapId>0')),' // Exact persisted Judge profile; historical trial fixtures deliberately disabled.');
+ patch('if(trialMode){save.challengeUnlocked=true;chosenChallenge=trialMode;}const purchaseLog=[];start();',`const purchaseLog=[],archiveProfile=JSON.parse(localStorage.getItem('grimborn_3d_solo_save_v1')),loadedProfile=JSON.parse(JSON.stringify(save));
+ if(JSON.stringify(archiveProfile)!==JSON.stringify(${JSON.stringify(previous)})||save.gold!==336||!save.challengeUnlocked||save.equippedRelic!=='silentBell'||Object.values(save.challengeHeroes).some(Boolean)||heroUnlocked(4)||heroUnlocked(5)||heroUnlocked(6))throw Error('wrong genuine earned Judge profile');
+ main();heroSelect();if(!selectHero(2)||hero!==2||!heroUnlocked(hero))throw Error('actual hero selection');main();openCampaignMaps();if(!selectCampaignMap(0)||map!==0||!CampaignMapLoad.ready(0))throw Error('actual map selection');main();selectDifficulty(1);openChallenges();const actualMenu=$('panel').innerHTML;if(!challengeAvailable('dash')||!actualMenu.includes("trialBegin('dash')")||!actualMenu.includes('Берсерк')||!actualMenu.includes('100 рывков'))throw Error('native dash challenge option unavailable');
+ const startingProfile=JSON.parse(JSON.stringify(save)),storedBefore=JSON.parse(localStorage.getItem('grimborn_3d_solo_save_v1'));
+ if(!trialBegin('dash',false)||state!=='play'||!p.challenge||p.challenge.id!=='dash'||p.challenge.dashes!==0||hero!==2||level!==1||map!==0||p.lv!==1||p.xp!==0||HeroBuilds.active().id!=='default'||!heroUltimateUnlocked()||p.relic.id!=='silentBell'||challengeDiscovery)throw Error('native trial start violated');`);
+ patch('if(!metaRanks&&(save.damage','if(false&&(save.damage');
+ patch('function score(name){',`function score(name){
+ // The trial cannot use a weapon-path plan. Choose only actual UI offers.
+ if(!p.evoMulti){if(name==='Эволюция: Тайная очередь')return 30;if(name==='Мультивыстрел'&&p.multi<6)return 29;if(name==='Ускоренные снаряды'&&p.projectileSpeed<224)return 28;}
+ else {if(name==='Страж рассвета'&&(p.wardRank||0)<1)return 29;if(name==='Лёгкая поступь'&&(p.runSpeedRank||0)<3)return 28;if(name==='Броня'&&p.armor<.26-1e-8)return 27;if(name==='Порыв воздуха'&&(p.gust||0)<3)return 26;if(name==='Регенерация'&&(p.runRegenRank||0)<3)return 25.5;}
+ `);
+ patch('if((doDash||(trialMode==="dash"&&p.challenge.dashes<100))&&p.dash<=0){dash();dashes++;}','if(doDash&&p.dash<=0){dash();dashes++;}');
+ patch('let ultimateUses=0;',`const dashProof={events:[],hundredAt:null,minInterval:null,minCooldownSlack:null,violations:0};let lastDash=null;
+ GameEvents.on('player:dash',()=>{const q={time,x:p.x,y:p.y,hp:p.hp,counter:p.challenge.dashes,cooldown:p.dash};dashProof.events.push(q);if(q.counter!==Math.min(100,dashProof.events.length))dashProof.violations++;if(q.counter===100&&dashProof.hundredAt===null)dashProof.hundredAt=time;if(lastDash){const interval=time-lastDash.time,slack=interval-lastDash.cooldown;dashProof.minInterval=Math.min(dashProof.minInterval??Infinity,interval);dashProof.minCooldownSlack=Math.min(dashProof.minCooldownSlack??Infinity,slack);if(slack<-.041)dashProof.violations++;}lastDash=q;});
+ let ultimateUses=0;`);
+ patch("const timeout=state!=='over';",`const timeout=state!=='over';const endingProfile=JSON.parse(JSON.stringify(save)),persisted=JSON.parse(localStorage.getItem('grimborn_3d_solo_save_v1')||'{}'),payout=state==='over'?Economy.payout(gold,win):null;
+ if(dashProof.violations||p.challenge.dashes!==Math.min(100,dashProof.events.length))throw Error('actual dash counter/cooldown discrepancy');
+ if(win&&p.challenge.dashes>=100&&(!p.challenge.completed||p.challenge.reward!=='Берсерк'||!heroUnlocked(4)||!persisted.challengeHeroes?.[4]))throw Error('actual earned reward missing');
+ if((!win||p.challenge.dashes<100)&&(p.challenge.completed||save.challengeHeroes[4]))throw Error('false reward');
+ if(save.challengeHeroes[5]||save.challengeHeroes[6]||!save.challengeUnlocked||saveWriteFailed)throw Error('other roster flags changed');
+ if(payout&&save.gold!==startingProfile.gold+payout.earned)throw Error('actual ordinary payout mismatch');`);
+ patch('return {legalBudget:',`return {dashProof,archiveProfile,loadedProfile,startingProfile,storedBefore,endingProfile,persisted,payout,rosterUnlockedAfter:{berserker:heroUnlocked(4),knight:heroUnlocked(5),witch:heroUnlocked(6)},trialReward:p.challenge.reward,finalEngineSeed:simSeed,finalControllerSeed:rng,legalBudget:`);
+}
+const m=new Module(file,module);m.filename=file;m.paths=module.paths;m._compile(source.replace(anchor,'('+addon.toString()+')('+JSON.stringify(previous)+');\n'+anchor),file);

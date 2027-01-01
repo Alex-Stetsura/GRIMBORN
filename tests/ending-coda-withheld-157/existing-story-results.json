@@ -1,0 +1,86 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "edric": "rescue",
+    "leya": "leave",
+    "ending": "keep",
+    "durable": true,
+    "canonicalExact": true,
+    "skipExact": true,
+    "writeFailureAccurate": true,
+    "legacyStateExact": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "edric": "leave",
+    "leya": "rescue",
+    "ending": "release",
+    "durable": true,
+    "canonicalExact": true,
+    "skipExact": true,
+    "writeFailureAccurate": true,
+    "legacyStateExact": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "edric": "leave",
+    "leya": "rescue",
+    "ending": "take",
+    "durable": true,
+    "canonicalExact": true,
+    "skipExact": true,
+    "writeFailureAccurate": true,
+    "legacyStateExact": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "edric": "rescue",
+    "leya": "leave",
+    "ending": "keep",
+    "durable": true,
+    "canonicalExact": true,
+    "skipExact": true,
+    "writeFailureAccurate": true,
+    "legacyStateExact": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "edric": "leave",
+    "leya": "rescue",
+    "ending": "release",
+    "durable": true,
+    "canonicalExact": true,
+    "skipExact": true,
+    "writeFailureAccurate": true,
+    "legacyStateExact": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "edric": "leave",
+    "leya": "rescue",
+    "ending": "take",
+    "durable": true,
+    "canonicalExact": true,
+    "skipExact": true,
+    "writeFailureAccurate": true,
+    "legacyStateExact": true
+  }
+]
