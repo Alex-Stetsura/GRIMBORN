@@ -160,16 +160,17 @@ function necropolisRitual(e){
 }
 function releaseRoyalRetainers(e){
  const q=e.royalTombs;if(!q||e.dead)return;const sealed=typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.consumeRitual(e):null;e.royalRitualUsed=true;
- const bp=balanceProfile();
+ const bp=balanceProfile();let released=null;
  for(const pos of q){
   if(pos===sealed)continue;
   const values=EnemyTypes.get(pos.type).stats(time),hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat();
   // Actual normal species stats, but half contact power and a visible grace interval.
   const mob={...pos,hp,max:hp,speed:enemyMovementSpeed(pos.type,false,values),damage:.5*values[2]*diff[level][2]*bp.damageStart*(1+Math.max(0,time-300)/1500*bp.damageLate)*(1+(mapThreat()-1)*.35),dead:false,big:false,royalRetainer:true,royalUntil:time+14,frozen:1.1,hit:0,bladeCD:0,shootCD:1.8,nightCD:2.4,warn:0,attackAnim:0,shieldFlash:0};
   EnemyTypes.get(mob.type).init?.(mob,{big:false,time,level,map});
-  enemies.push(mob);GameEvents.emit("enemy:spawn",mob);particle(mob.x,mob.y,"#d8c29a",12);
+  enemies.push(mob);released=mob;GameEvents.emit("enemy:spawn",mob);particle(mob.x,mob.y,"#d8c29a",12);
  }
  e.royalTombs=null;
+ if(sealed&&released&&typeof NecropolisEpitaphs!=="undefined")NecropolisEpitaphs.recordReplay(e,sealed,released);
 }
 function retireRoyalRetainers(){if(guardianRun.enemy?.royalTombs)guardianRun.enemy.royalTombs=null;for(const mob of enemies)if(mob.royalRetainer&&!mob.dead)retireEnemy(mob);}
 // The Regent watches during the first half of the usual warning, then

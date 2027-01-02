@@ -109,7 +109,12 @@ if(e.code==="Space"&&e.target===dashInputButton)guardDashClick();
 // normal store() path still protects another tab's more recent profile.
 let inputPageSuspended=false;
 function suspendInputPage(){
- if(state==="play")pause();else release();
+ if(state==="play")pause();else{
+  release();
+  // The visible level-up panel keeps the score playing. A hidden panel
+  // must be silent until the player actually commits a card and resumes.
+  if(state==="upgrade"&&!inputPageSuspended)soundtrack.pause();
+ }
  if(inputPageSuspended)return;
  inputPageSuspended=true;store();
 }

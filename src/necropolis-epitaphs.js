@@ -6,6 +6,7 @@ const NecropolisEpitaphs=(()=>{
   Object.freeze({id:"elira",name:"Элира",title:"Элира · хранительница долга",text:"Элира отказалась от царского венца на время голода. В казне оставили зерно для живых, а не золото для гробниц."}),
   Object.freeze({id:"alren",name:"Альрен",title:"Альрен · мёртвый венец",text:"Альрен пожелал вернуть свою дочь. Здесь нет её имени: последнюю строку выскоблили, когда чужие жизни стали ценой возвращения."})
  ]);
+ const replayReceipts=new WeakMap();
  const radius=24,color="#dfcf9e",d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  function layout(origin){
   const cx=Math.floor(origin.x/800),cy=Math.floor(origin.y/800),options=[];
@@ -51,6 +52,20 @@ const NecropolisEpitaphs=(()=>{
   if(!earned()||g!==guardianRun.enemy||!g?.finalGuardian||g.guardianId!=="necropolis"||g.dead||g.royalTombs?.length!==2)return null;
   const t=g.royalTombs.find(t=>t.sealed);if(!t)return null;
   sideQuest.necropolis.sealUsed=true;GameEvents.emit("necropolis:ritual-seal-resolved",{map:6,type:t.type,x:t.x,y:t.y});return t;
+ }
+ // The replay receipt comes only from the actual completed native release,
+ // never the initial E selection or a synthetic event. It is not saved and
+ // does not change the ordinary quest/ritual state.
+ function recordReplay(g,sealed,retainer){
+  const q=sideQuest;
+  if(map!==6||!ChapterReplayChoice.activeFor(6)||state!=="play"||p.hp<=0||g!==guardianRun.enemy||!g?.finalGuardian||g.guardianId!=="necropolis"||g.guardianMap!==6||!g.royalRitualUsed||g.royalTombs!==null||!q?.necropolis?.sealUsed||q.phase!=="done"||!q.rewarded||!sealed?.sealed||![33,34].includes(sealed.type)||!retainer?.royalRetainer||retainer.type!==(sealed.type===33?34:33)||!enemies.includes(retainer)||replayReceipts.has(g))return false;
+  const code=sealed.type===33?"guard":"chariot";
+  replayReceipts.set(g,{q,player:p,code});
+  GameEvents.emit("necropolis:replay-ritual-complete",{ownerId:"solo",map:6,outcome:code});return true;
+ }
+ function replayResult(g=guardianRun.enemy,q=sideQuest){
+  const receipt=g&&replayReceipts.get(g);
+  return map===6&&ChapterReplayChoice.activeFor(6)&&g===guardianRun.enemy&&g?.royalRitualUsed&&g.royalTombs===null&&q===sideQuest&&q?.necropolis?.sealUsed&&receipt?.q===q&&receipt.player===p?receipt.code:null;
  }
  function prompt(){const a=near();return a?"◇ ПРОЧИТАТЬ · E":ritualNear()?"◇ НАЗВАТЬ ИМЯ · E":"";}
  function interact(){
@@ -99,5 +114,5 @@ const NecropolisEpitaphs=(()=>{
   if(q.phase!=="active")return;
   for(const a of q.points){if(a.done)continue;const x=X(a.x),y=Y(a.y);if(x<-45||x>W+45||y<-45||y>H+45)continue;c.save();c.strokeStyle=color;c.globalAlpha=.74;c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,16,7,0,0,Math.PI*2);c.stroke();c.restore();}
  }
- return Object.freeze({defs,layout,prepare,prompt,interact,settle,saved,markers,status,draw,ritualAvailable,consumeRitual,RITUAL_REACH});
+ return Object.freeze({defs,layout,prepare,prompt,interact,settle,saved,markers,status,draw,ritualAvailable,consumeRitual,recordReplay,replayResult,RITUAL_REACH});
 })();

@@ -1,0 +1,115 @@
+{
+  "native": true,
+  "parity": [
+    {
+      "firstMenu": "19a80b2e0a8fb59438482ed57efd9b273c812f865b856448c330c9036388b5a0"
+    },
+    {
+      "scenario": "first-default",
+      "trace": "0ac2d287681a449008822290c05cc555e711aab5ada1c94c2a324c1e0492ef5e",
+      "px": "4351ecae28823ceddbfffecddde36db6042163be057ab8baef6a23bbc6affd3e"
+    },
+    {
+      "firstWin": 114,
+      "save": "d23c9ca3dbd136163bbade9d0fe9203c59c0fb828c432684ccc0ffc3e703c57a"
+    },
+    {
+      "scenario": "cleared-default",
+      "trace": "764cfc97ce05f00ccea7d4a9ede360be5a0da734cd93c2151317275b827c816f",
+      "px": "4351ecae28823ceddbfffecddde36db6042163be057ab8baef6a23bbc6affd3e"
+    },
+    {
+      "scenario": "replay-0",
+      "beforeQuest": "330baa60100b6b6e596973f7c29ff1ce4af96bb2c0b9daa98a6f9f72b94e3f77",
+      "questPx": "f51018d892b9d0e4dba7775827d6158ad8e1fb35dd0e509c869c5dace099ffbf",
+      "beforeRitual": "43540743d2ac8381441e889fc1bba5cc66d85f900a3ec0a88902e5b0ec2838fc",
+      "afterRitual": "b654a5294fc8a5cfcac7365bef821547c1417ced083c16ca853609883cbc1e0d",
+      "ritualPx": "fa3a2fd4d12cf7528f97c3d491343d0698dc2cb2c7deb1cde47579b8305c5a01",
+      "delta": 237,
+      "save": "4df6213ffbfd89f1ee829beb97710b02f3748bd8f14d38904716453cf552957b"
+    },
+    {
+      "scenario": "replay-1",
+      "beforeQuest": "2af408b51df8bc28ebae6ab0335c3700c3b7ed3487f5f918d22a988e0c61cd21",
+      "questPx": "0f2b7e390f1277082956e628a472aeed3217b87df98082db1fa51f6049e97161",
+      "beforeRitual": "ce13f94ee1d2764e6a604ba8824bab773e5cf330dc0567bc010fabd5116e6b82",
+      "afterRitual": "bcd5afd44cab41b840585042342b68e79250b54c41a1bbff95bc2f338352e5bc",
+      "ritualPx": "fab5818dc0565af54e56f6c2852f2af7554ab5526d31756844bfeb95026e3075",
+      "delta": 180,
+      "save": "53a75990de91773c2f2533f672863d295ecc086f993c89d948295d49668764a5"
+    },
+    {
+      "scenario": "replay-2",
+      "beforeQuest": "8a8b5c8a42ec6b1d2d6ac29d0d0ce589af19642f6c1301ddf3feff590857b9ee",
+      "questPx": "ec5bcf3b7b2cfab562bd80818fc0d1092adf2bd359d7778821cbe5e33a6cdbe5",
+      "beforeRitual": "7c3520ab822a7c08b03177e8bd4ab1d595cf570e6a1050ab62ad03ebeeaeef8e",
+      "afterRitual": "e7185ba703e0bbc99a392610ef6e8cc7a562f32869224d488c03179d5f30634c",
+      "ritualPx": "09d9d8ec38e370cca96c700cc61c6f11dccb3760f9f10d1b15bd4fe630361993",
+      "delta": 180,
+      "save": "983012dc18ea113376de272c88c35d32af4ae96cee306aa32f8f3eb0a045d181"
+    },
+    {
+      "scenario": "replay-3",
+      "beforeQuest": "46608a63d18fc4e16d4de331233208fa429432c0ade945e7d9c1b1290e8fef98",
+      "questPx": "259252924a8c8a8788dc18df4972c095b0ee591ef4f9d43bf8b36928f75f68e7",
+      "beforeRitual": "9d545a193ffda37d3cbf3bfc08e0a5799a67330d4c2f8f89a078acc968392434",
+      "afterRitual": "2a39236e1264b8e632ebc9cab1de8e8602413b46eb70c89c97e25c0d12363ba0",
+      "ritualPx": "6dde665efa2c840cc3ef2e2a6cb7267ff1f50936c9c19711c0d8db55be4acf30",
+      "delta": 180,
+      "save": "1277102157f65147f267b44330bdb3b85445e57c1cfe0aeb58ce083dbe26444c"
+    }
+  ],
+  "modeTraces": [
+    {
+      "mode": "trial",
+      "trace": "507ef1f1ba5e38f95d42b9358307ea3d7f580dd60cb901a1d1aa822f979c4ff8",
+      "px": "823b34d4e93fd77432c5a641f6aa917eb260691d9c60f452b0e9edd4ad06a9f4"
+    },
+    {
+      "mode": "expedition",
+      "trace": "a1037296da11ed66d84bca6738e0a80d5aa5fbdbe643fb6a0e6ee4d85575fef2",
+      "px": "d71501725845f54701ca96118cc665a6a2ea4773bacb5701ba7b09a1282b9d32"
+    },
+    {
+      "mode": "echo",
+      "trace": "32fb51f8bdeaa7d87e66c65706705135ba472b402f2fd7b5cb21ebb2aeabd879",
+      "px": "f505376830d4d28a81f74d8bc68eae717d46af9d43020f92a68cb232cf714f56"
+    }
+  ],
+  "records": [
+    {
+      "i": 0,
+      "phase": 2,
+      "selected": true,
+      "delta": 237,
+      "recorded": 1
+    },
+    {
+      "i": 1,
+      "phase": 3,
+      "selected": true,
+      "delta": 180,
+      "recorded": 2
+    },
+    {
+      "i": 0,
+      "phase": 2,
+      "selected": true,
+      "delta": 180,
+      "recorded": 2
+    },
+    {
+      "i": 1,
+      "phase": 3,
+      "selected": false,
+      "delta": 180,
+      "recorded": 2
+    }
+  ],
+  "negative": [
+    "forged event/cancelled phase",
+    "death after real release",
+    "foreign final",
+    "old journal not sufficient"
+  ]
+}
