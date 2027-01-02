@@ -1,0 +1,6 @@
+PASS 22 one real threshold, unchanged health/reward, physical lunge, actual escape, freeze, cover
+PASS 60 one real threshold, unchanged health/reward, physical lunge, actual escape, freeze, cover
+PASS 22 36 active mobs + two freed prisoners, only one physical lunge
+PASS 60 36 active mobs + two freed prisoners, only one physical lunge
+{"nonTargetRollsExact":0,"roster":7,"crowd":36,"hz":[22,60],"physicalIPhone":false}
+PASS 64 independently authored native192 body cells (four corrected action directions), one native128 debris, no upscaling

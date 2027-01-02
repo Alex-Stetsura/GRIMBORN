@@ -5,6 +5,9 @@ const BonePrisoner=(()=>{
  const valid=e=>e&&e.type===58&&!e.dead&&!e.big&&map===6&&!morbiusFight;
  const active=e=>e.prisonWarn>0||!!e.prisonDash;
  function reset(){shells.length=0;}
+ // A real force can displace the body after the line is committed. Never
+ // snap back to an old warning or turn that correction into a damage sweep.
+ function displaced(e,q,f=0){return Math.hypot(e.x-(q.a.x+(q.b.x-q.a.x)*f),e.y-(q.a.y+(q.b.y-q.a.y)*f))>1e-4;}
  function cancel(e){e.prisonWarn=0;e.prisonPlan=e.prisonDash=null;e.nightDash=0;e.prisonCD=OrdinaryAim.retry;e.attackAnim=0;}
  function plan(e){
   if(!OrdinaryAim.reachable(e,p,R.range))return null;
@@ -39,6 +42,7 @@ const BonePrisoner=(()=>{
   if(!e.prisonFreed){if(e.prisonBreak>0)return;localMove(e,dt,n,vx,vy);return;}
   const q=e.prisonDash;
   if(q){
+   if(displaced(e,q,q.elapsed*R.dashSpeed/q.length)){cancel(e);e.prisonRecover=R.recover;return;}
    const old={x:e.x,y:e.y},elapsed=Math.min(q.length/R.dashSpeed,q.elapsed+dt),f=elapsed*R.dashSpeed/q.length,x=q.a.x+(q.b.x-q.a.x)*f,y=q.a.y+(q.b.y-q.a.y)*f;
    if(LocationGeometry.firstBlock(map,old.x,old.y,x-old.x,y-old.y,11)){cancel(e);e.prisonRecover=R.recover;return;}
    LocationGeometry.move(map,e,x-old.x,y-old.y,11);q.elapsed=elapsed;e.nightDash=Math.max(0,q.length/R.dashSpeed-elapsed);
@@ -48,6 +52,7 @@ const BonePrisoner=(()=>{
    if(f>=1-1e-8){e.prisonDash=null;e.nightDash=0;e.prisonRecover=R.recover;e.attackAnim=R.recover;}return;
   }
   if(e.prisonWarn>0){if(OrdinaryAim.tracking(e.prisonWarn)){const planNow=plan(e);if(!planNow){cancel(e);return;}e.prisonPlan=planNow;e.attackTX=p.x;e.attackTY=p.y;}
+   else if(!e.prisonPlan||displaced(e,e.prisonPlan)){cancel(e);e.prisonRecover=R.recover;return;}
    e.prisonWarn=Math.max(0,e.prisonWarn-dt);if(!e.prisonWarn)launch(e);return;}
   if(e.prisonRecover>0)return;
   if(e.prisonCD<=0&&n>=R.minRange&&n<=R.range&&!enemies.some(o=>o!==e&&valid(o)&&active(o))){

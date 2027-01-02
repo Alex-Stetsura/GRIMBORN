@@ -1,0 +1,96 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "native": true,
+    "parity": 8,
+    "modeTraces": 3,
+    "records": [
+      {
+        "which": "safe",
+        "selected": true,
+        "key": "bank",
+        "delta": 95,
+        "recorded": 1
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "chain",
+        "delta": 170,
+        "recorded": 2
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "chain",
+        "delta": 127,
+        "recorded": 2
+      },
+      {
+        "which": "safe",
+        "selected": false,
+        "key": "bank",
+        "delta": 95,
+        "recorded": 2
+      }
+    ],
+    "negative": [
+      "forged event/cancelled phase",
+      "death after real landing",
+      "foreign final",
+      "chain picked up but not used",
+      "abandoned route"
+    ]
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "native": true,
+    "parity": 8,
+    "modeTraces": 3,
+    "records": [
+      {
+        "which": "safe",
+        "selected": true,
+        "key": "bank",
+        "delta": 95,
+        "recorded": 1
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "chain",
+        "delta": 170,
+        "recorded": 2
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "chain",
+        "delta": 127,
+        "recorded": 2
+      },
+      {
+        "which": "safe",
+        "selected": false,
+        "key": "bank",
+        "delta": 95,
+        "recorded": 2
+      }
+    ],
+    "negative": [
+      "forged event/cancelled phase",
+      "death after real landing",
+      "foreign final",
+      "chain picked up but not used",
+      "abandoned route"
+    ]
+  }
+]

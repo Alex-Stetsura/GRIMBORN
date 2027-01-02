@@ -111,9 +111,9 @@ let inputPageSuspended=false;
 function suspendInputPage(){
  if(state==="play")pause();else{
   release();
-  // The visible level-up panel keeps the score playing. A hidden panel
-  // must be silent until the player actually commits a card and resumes.
-  if(state==="upgrade"&&!inputPageSuspended)soundtrack.pause();
+  // A visible level-up panel keeps the score playing; intro has its own
+  // effects while transport is paused. Silence either on suspension.
+  if((state==="upgrade"||state==="intro")&&!inputPageSuspended)soundtrack.pause();
  }
  if(inputPageSuspended)return;
  inputPageSuspended=true;store();
