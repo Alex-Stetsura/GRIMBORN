@@ -1,0 +1,24 @@
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: missing fixture marker: return {legalBudget:
+    at patch (exact TEST.175 archived checkout/tests/legal-campaign-audit.cjs:20:26)
+    at addon (exact TEST.175 archived checkout/tests/legal-campaign-audit.cjs:177:2)
+    at Object.<anonymous> (exact TEST.175 archived checkout/tests/legal-campaign-audit.cjs:178:3)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object.<anonymous> (isolated audit archive/tests/malkar-abyss176/malkar-abyss-route.cjs:56:72)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

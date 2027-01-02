@@ -76,8 +76,9 @@ for(const music of [true,false])for(const sfx of [true,false])for(const inputFix
  // Interruption while visible upgrade then actual choice must recover, with saved mutes observed.
  h.r('upgrade()');h.interrupt();A.equal(h.snapshot().timer.length,0);h.gesture();h.r('selectSkill(0)');const recovered=h.snapshot();A.equal(recovered.timer.length,music?1:0);A.equal(recovered.selected,2);A.equal(recovered.state,'play');h.advance(2);h.r('soundtrack.playSfx("arrow")');A.equal(h.snapshot().sfx>recovered.sfx,sfx);
  rows.push({kind:'real-pause-and-interruption',music,sfx,inputFix,audioFix,paused,resumed,recovered});
- // Menu is not an active level-up screen; this narrow correction does not change it.
- const m=harness(inputFix,audioFix,music,sfx);m.r('state="menu";soundtrack.startMenu()');const menu=m.snapshot();m.visible(false);m.hide();const menuHidden=m.snapshot();A.deepEqual(menuHidden.timer,menu.timer);A.equal(menuHidden.pauseCount,0);A.equal(menuHidden.stores,1);m.visible(true);m.show();A.equal(m.snapshot().state,'menu');
+ // Menu transport later gained its own foreground-only lifecycle, without
+ // changing whether the game invokes the ordinary pause/resume UI.
+ const m=harness(inputFix,audioFix,music,sfx);m.r('state="menu";soundtrack.startMenu()');const menu=m.snapshot();m.visible(false);m.hide();const menuHidden=m.snapshot();const menuFix=(audioFix?candAudio:baseAudio).includes('function suspendMenuPage');if(menuFix)A.equal(menuHidden.timer.length,0);else A.deepEqual(menuHidden.timer,menu.timer);A.equal(menuHidden.pauseCount,0);A.equal(menuHidden.stores,1);m.visible(true);m.show();A.equal(m.snapshot().state,'menu');A.equal(m.snapshot().timer.length,menu.timer.length);
  rows.push({kind:'non-upgrade-menu',music,sfx,inputFix,audioFix,menu,menuHidden});
  // Safari may suspend the graph while a hidden upgrade is open. The user
  // gesture primes it but the fixed transport stays paused until real choice.

@@ -1,0 +1,16 @@
+Малькар | starter | 1 | 18210502 | 1868.40 | 2776 | 21 | DEATH | HP -15.15/247 | bosses 3/10 | dash 276
+[
+  {
+    "hero": 7,
+    "name": "Малькар",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1868.4,
+    "maxTime": 1868.4,
+    "avgTime": 1868.4,
+    "avgKills": 2776,
+    "avgLevel": 21,
+    "avgMinAliveHpRatio": 0,
+    "avgLowHpSeconds": 11.76
+  }
+]
