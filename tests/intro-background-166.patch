@@ -1,0 +1,39 @@
+--- a/src/input.js
++++ b/src/input.js
+@@ -111,9 +111,9 @@
+ function suspendInputPage(){
+  if(state==="play")pause();else{
+   release();
+-  // The visible level-up panel keeps the score playing. A hidden panel
+-  // must be silent until the player actually commits a card and resumes.
+-  if(state==="upgrade"&&!inputPageSuspended)soundtrack.pause();
++  // A visible level-up panel keeps the score playing; intro has its own
++  // effects while transport is paused. Silence either on suspension.
++  if((state==="upgrade"||state==="intro")&&!inputPageSuspended)soundtrack.pause();
+  }
+  if(inputPageSuspended)return;
+  inputPageSuspended=true;store();
+--- a/src/run-intro.js
++++ b/src/run-intro.js
+@@ -26,8 +26,11 @@
+  $("runIntro").classList.remove("hidden");soundtrack.pause();soundtrack.funeralCue?.("embers",map);
+  GameEvents.emit("run:intro",{map,ownerIds:runIntroduction.ownerIds.slice(),spawn:funeralCamp});
+ }
++// The browser may deliver callbacks after pagehide or while obscured.
++// Do not consume the cinematic or begin a live run until visible again.
++function runIntroductionBlocked(){return !!document.hidden||(typeof inputPageSuspended!=="undefined"&&inputPageSuspended);}
+ function finishRunIntroduction(){
+- if(state!=="intro"||!runIntroduction)return false;
++ if(state!=="intro"||!runIntroduction||runIntroductionBlocked())return false;
+  runIntroduction=null;state="play";release();
+  $("runIntro").classList.add("hidden");document.body.classList.remove("intro-active");soundtrack.start("ambient");
+  GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
+@@ -35,7 +38,7 @@
+ }
+ function skipRunIntroduction(){return finishRunIntroduction();}
+ function updateRunIntroduction(dt){
+- if(state!=="intro"||!runIntroduction)return;
++ if(state!=="intro"||!runIntroduction||runIntroductionBlocked())return;
+  const q=runIntroduction;q.elapsed+=Math.max(0,dt);
+  if(q.stage===0&&q.elapsed>=.55){q.stage=1;soundtrack.funeralCue?.("flare",map);$("introLine").textContent="Смерть вновь отказалась принять тебя.";}
+  if(q.stage===1&&q.elapsed>=1.55){q.stage=2;soundtrack.funeralCue?.("rise",map);}

@@ -110,7 +110,7 @@ const SwampPatriarch=(()=>{
   const d=e.swampDive,f=clamp(e.specialElapsed/TRAVEL,0,1),x=d.ox+d.dx*f,y=d.oy+d.dy*f;
   if(Math.abs(x-(ox+dx))>1e-5||Math.abs(y-(oy+dy))>1e-5)return false;
   if(LocationGeometry.firstBlock(3,ox,oy,dx,dy,BODY,o=>o.kind!=="bogPool"))return false;
-  e.x=x;e.y=y;return true;
+  e.x=x;e.y=y;if(f===1)SwampCrossing.confirmLanding(e,d);return true;
  }
  function warning(e){
   if(!is(e)||e.specialKind!=="guardianSwampDive"||!e.swampDive||!(e.warn>0||active(e)))return;
