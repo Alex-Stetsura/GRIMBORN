@@ -73,6 +73,10 @@ kills:0,best:0,awards:[],forest:false
 
 const SAVE_KEY="grimborn_3d_solo_save_v1";
 let saveReadState="ready",saveWriteFailed=false;
+// A returned setItem is not a readback. For ordinary earned progress retain
+// the exact attempted snapshot until the next successful read identifies it.
+// An ambiguous purchase is instead blocked pending explicit reload.
+let pendingProfileWrite=null,lastProfileWriteResult="notWritten";
 // A failed read is not an empty profile. Preserve the existing raw record
 // (including a malformed one) until the player can safely reload it.
 function parseSavedProfile(raw){
@@ -87,8 +91,8 @@ function refreshSaveWarning(){
  const visible=saveReadState!=="ready"||saveWriteFailed;
  box.classList.toggle("hidden",!visible);
  if(!visible)return;
- message.textContent=saveReadState==="importPending"?"Прогресс записан. Перезагрузи игру, чтобы начать с восстановленным сохранением.":saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="stale"?"Прогресс изменён в другой вкладке. Запись отключена. Перезагрузка отбросит несохранённый прогресс: сначала скопируй код в Настройки → Перенос прогресса.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось записать прогресс. Повтори сохранение. Если не получится, скопируй код несохранённой сессии в Настройки → Перенос прогресса.";
- button.textContent=saveReadState==="ready"?"Повторить сохранение":saveReadState==="stale"?"Загрузить актуальный (сбросить сессию)":"Проверить и перезагрузить";
+ message.textContent=saveReadState==="importPending"?"Прогресс записан. Перезагрузи игру, чтобы начать с восстановленным сохранением.":saveReadState==="unreadable"?"Не удалось прочитать сохранение. Старые данные не трогаем; прогресс этой сессии не сохранится.":saveReadState==="unconfirmed"?"Запись покупки не подтверждена. Данные в памяти возвращены до покупки; на устройстве списание могло сохраниться. Запись отключена. Скопируй код этой сессии в Настройки → Перенос прогресса перед загрузкой сохранения.":saveReadState==="stale"?"Прогресс изменён в другой вкладке. Запись отключена. Перезагрузка отбросит несохранённый прогресс: сначала скопируй код в Настройки → Перенос прогресса.":saveReadState==="malformed"?"Сохранение повреждено. Исходные данные не трогаем; прогресс этой сессии не сохранится.":"Не удалось записать прогресс. Повтори сохранение. Если не получится, скопируй код несохранённой сессии в Настройки → Перенос прогресса.";
+ button.textContent=saveReadState==="ready"?"Повторить сохранение":["stale","unconfirmed"].includes(saveReadState)?"Загрузить актуальный (сбросить сессию)":"Проверить и перезагрузить";
 }
 // Remember exactly what this runtime read/wrote, including legacy raw JSON.
 let initialSaveRaw;
@@ -284,23 +288,40 @@ function profileStorageCurrent(){
  if(saveReadState!=="ready"){refreshSaveWarning();return false;}
  try{
   const raw=localStorage.getItem(SAVE_KEY);
-  if(raw===initialSaveRaw)return true;
+  // Once a post-write read succeeds, either the prior snapshot or the exact
+  // attempted ordinary write is a known source; any third value is external.
+  if(raw===initialSaveRaw||pendingProfileWrite!==null&&raw===pendingProfileWrite){initialSaveRaw=raw;pendingProfileWrite=null;return true;}
   // An idle second tab may have serialized identical normalized defaults.
   // There is nothing to merge or discard when the whole profile is equal.
-  if(raw===JSON.stringify(save)){initialSaveRaw=raw;return true;}
-  saveReadState="stale";
+  if(raw===JSON.stringify(save)){initialSaveRaw=raw;pendingProfileWrite=null;return true;}
+  saveReadState="stale";pendingProfileWrite=null;
  }catch(e){saveWriteFailed=true;refreshSaveWarning();return false;}
  saveWriteFailed=true;refreshSaveWarning();return false;
 }
 addEventListener("storage",e=>{if(e.key===SAVE_KEY||e.key===null)profileStorageCurrent();});
 function store(){
+ lastProfileWriteResult="notWritten";
  if(!profileStorageCurrent())return false;
+ let raw;
  try{
-  const raw=JSON.stringify(save);
+  raw=JSON.stringify(save);
   localStorage.setItem(SAVE_KEY,raw);
-  initialSaveRaw=raw;
+ }catch(e){saveWriteFailed=true;refreshSaveWarning();return false;}
+ let observed;
+ try{observed=localStorage.getItem(SAVE_KEY);}
+ catch(e){
+  pendingProfileWrite=raw;lastProfileWriteResult="unknown";
+  saveWriteFailed=true;refreshSaveWarning();return false;
  }
- catch(e){saveWriteFailed=true;refreshSaveWarning();return false;}
+ if(saveReadState!=="ready"||observed!==raw){
+  // A readback of the old source is a dropped write. A distinct snapshot
+  // (including an external clear) has priority; never repair or roll it back.
+  if(saveReadState!=="ready"||observed!==initialSaveRaw){
+   saveReadState="stale";lastProfileWriteResult="superseded";
+  }
+  pendingProfileWrite=null;saveWriteFailed=true;refreshSaveWarning();return false;
+ }
+ initialSaveRaw=raw;pendingProfileWrite=null;lastProfileWriteResult="confirmed";
  if(saveWriteFailed){saveWriteFailed=false;refreshSaveWarning();}
  return true;
 }
@@ -310,11 +331,17 @@ function persistPurchase(apply,rollback){
  if(saveReadState!=="ready"){refreshSaveWarning();toast("ПОКУПКА НЕДОСТУПНА · СОХРАНЕНИЕ НЕ ПРОЧИТАНО");return false;}
  apply();
  if(store())return true;
- rollback();toast("ПОКУПКА НЕ СОХРАНЕНА · ЗОЛОТО НЕ СПИСАНО");return false;
+ rollback();
+ // If the write may have succeeded, the rolled-back memory profile is no
+ // longer safe to write over it. Only a deliberate reload may choose the
+ // on-device profile; the in-memory session remains separately exportable.
+ const result=lastProfileWriteResult;
+ if(result==="unknown"&&saveReadState==="ready"){saveReadState="unconfirmed";refreshSaveWarning();}
+ toast(result==="unknown"||result==="superseded"?"ПОКУПКА НЕ ПОДТВЕРЖДЕНА · ПРОВЕРЬ АКТУАЛЬНЫЙ ПРОФИЛЬ":"ПОКУПКА НЕ СОХРАНЕНА · ЗОЛОТО НЕ СПИСАНО");return false;
 }
 function retryProfileSave(){
  if(saveReadState!=="ready"){
-  let raw;const conflict=saveReadState==="stale";
+  let raw;const conflict=["stale","unconfirmed"].includes(saveReadState);
   try{raw=localStorage.getItem(SAVE_KEY);}catch(e){if(!conflict)saveReadState="unreadable";refreshSaveWarning();if(conflict)toast("НЕ УДАЛОСЬ ПРОЧИТАТЬ АКТУАЛЬНЫЙ ПРОФИЛЬ · КОД ЭТОЙ СЕССИИ ДОСТУПЕН");return false;}
   try{parseSavedProfile(raw);}catch(e){if(!conflict)saveReadState="malformed";refreshSaveWarning();if(conflict)toast("АКТУАЛЬНЫЙ ПРОФИЛЬ ПОВРЕЖДЁН · СОХРАНИ КОД ЭТОЙ СЕССИИ");return false;}
   // Reload the actual original, not the temporary session profile. The

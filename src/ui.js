@@ -785,13 +785,18 @@ function rankFlash(i){
  v.animate([{transform:"scale(.6)"},{transform:"scale(1.7)",opacity:0}],{duration:320,easing:"ease-out"}).onfinish=()=>v.remove();
 }
 function rankCard(o,i){
- const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",sig=k==="signature",n=p[id]||0,
- limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:0,
+ const {category:k="stat",id}=o[4]||{},e=k==="evolution",w=k==="weapon",sig=k==="signature",
+ // Both run-stat cards already have difficulty-specific true rank caps.
+ // Expose them like ordinary passive ranks instead of hiding them in the
+ // raw description (runUpgradeDescription replaces that description).
+ rule=sustainProfile(),statRank=k==="stat"&&level>0?(o[0]==="Регенерация"?[p.runRegenRank||0,rule.regenRanks]:o[0]==="Лёгкая поступь"?[p.runSpeedRank||0,rule.speedRanks]:null):null,
+ n=statRank?statRank[0]:p[id]||0,
+ limit=w?(LegacyWeaponSynergies[id]?.max??weaponDefinitions.get(id)?.maxLevel??5):k==="passive"?runPassiveDefinitions.find(x=>x.id===id).max:statRank?statRank[1]:0,
  evo=w&&weaponSynergies[id],pass=evo&&runPassiveDefinitions.find(x=>x.id===evo.passive),
  recipe=evo?`${evo.name} · оружие ${limit} + ${pass.name} ${evo.rank}`:w?RunWeaponPath.legacyRecipe(id):RunWeaponPath.linkHint(o),
  title=e?evolutionPresentationName(id):weaponPresentationName(id,o[0]),origin=e?weaponPresentationName(id,({fire:"Пламя",bolt:"Молния",blades:"Клинки",multi:"Мультивыстрел",spear:"Метательное копьё",poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха",dragon:"Маленький дракон"}[id]||weaponDefinitions.get(id)?.upgrade?.name)):"";
  return `<button class="full upgrade-option ${k} ${e?"upgrade-evolved":""}" style="--delay:${i*45}ms" onclick="selectSkill(${i})">
- ${sig?MenuIcons.arm(o[4].weapon,false,hero):MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${sig?"ЛИЧНЫЙ ПРИЁМ · ОДИН РАЗ":e?"Эволюция":w?"Оружие":limit?"Пассивка":"Характеристика"}${limit?`<strong>${n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
+ ${sig?MenuIcons.arm(o[4].weapon,false,hero):MenuIcons.option(o,hero)}<span class="upgrade-copy"><span class="rank-line">${sig?"ЛИЧНЫЙ ПРИЁМ · ОДИН РАЗ":e?"Эволюция":w?"Оружие":k==="passive"?"Пассивка":"Характеристика"}${limit?`<strong>${statRank?n+" → "+(n+1):n?n+" → "+(n+1):"Новое · 1"}/${limit}</strong>`:""}</span>
  ${RunWeaponPath.matchesOption(o)?'<span class="gold">✧ Цель забега</span>':""}
  <b>${origin?`<em>${origin} → </em>`:""}${title}</b>
  ${limit?`<span class="pips" aria-hidden="true">${Array.from({length:limit},(_,j)=>`<i class="${j<n?"lit":j===n?"next":""}"></i>`).join("")}</span>`:""}
