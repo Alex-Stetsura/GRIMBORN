@@ -1,0 +1,1402 @@
+{
+  "status": "PASS",
+  "rows": 96,
+  "pairs": 48,
+  "reflectionPairs": 28,
+  "otherWarningPairs": 20,
+  "physicalIPhone": false,
+  "summary": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "near",
+      "guideEnd": [
+        48,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 9
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "tail",
+      "guideEnd": [
+        103,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "beyond",
+      "guideEnd": [
+        103,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "dodge",
+      "guideEnd": [
+        48,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall",
+      "guideEnd": [
+        98,
+        238
+      ],
+      "actualEnd": [
+        98,
+        242
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wallClose",
+      "guideEnd": [
+        98,
+        234
+      ],
+      "actualEnd": [
+        98,
+        234
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 14
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "diagonal",
+      "guideEnd": [
+        101,
+        205
+      ],
+      "actualEnd": [
+        93,
+        198
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "near",
+      "guideEnd": [
+        36,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 9
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "tail",
+      "guideEnd": [
+        91,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "beyond",
+      "guideEnd": [
+        91,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "dodge",
+      "guideEnd": [
+        36,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall",
+      "guideEnd": [
+        98,
+        242
+      ],
+      "actualEnd": [
+        98,
+        242
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wallClose",
+      "guideEnd": [
+        98,
+        234
+      ],
+      "actualEnd": [
+        98,
+        234
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 14
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "diagonal",
+      "guideEnd": [
+        93,
+        198
+      ],
+      "actualEnd": [
+        93,
+        198
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "near",
+      "guideEnd": [
+        48,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 25
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "tail",
+      "guideEnd": [
+        103,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "beyond",
+      "guideEnd": [
+        103,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "dodge",
+      "guideEnd": [
+        48,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall",
+      "guideEnd": [
+        98,
+        238
+      ],
+      "actualEnd": [
+        98,
+        242
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wallClose",
+      "guideEnd": [
+        98,
+        234
+      ],
+      "actualEnd": [
+        98,
+        234
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 37
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "diagonal",
+      "guideEnd": [
+        101,
+        205
+      ],
+      "actualEnd": [
+        93,
+        198
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "near",
+      "guideEnd": [
+        36,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 25
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "tail",
+      "guideEnd": [
+        91,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "beyond",
+      "guideEnd": [
+        91,
+        202
+      ],
+      "actualEnd": [
+        91,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "dodge",
+      "guideEnd": [
+        36,
+        202
+      ],
+      "actualEnd": [
+        36,
+        202
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall",
+      "guideEnd": [
+        98,
+        242
+      ],
+      "actualEnd": [
+        98,
+        242
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wallClose",
+      "guideEnd": [
+        98,
+        234
+      ],
+      "actualEnd": [
+        98,
+        234
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 37
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "diagonal",
+      "guideEnd": [
+        93,
+        198
+      ],
+      "actualEnd": [
+        93,
+        198
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "near",
+      "guideEnd": [
+        161,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 9
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "tail",
+      "guideEnd": [
+        216,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "beyond",
+      "guideEnd": [
+        216,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "dodge",
+      "guideEnd": [
+        161,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall",
+      "guideEnd": [
+        211,
+        125
+      ],
+      "actualEnd": [
+        211,
+        129
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wallClose",
+      "guideEnd": [
+        211,
+        121
+      ],
+      "actualEnd": [
+        211,
+        121
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 14
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "diagonal",
+      "guideEnd": [
+        214,
+        91
+      ],
+      "actualEnd": [
+        207,
+        84
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "near",
+      "guideEnd": [
+        149,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 9
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "tail",
+      "guideEnd": [
+        204,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "beyond",
+      "guideEnd": [
+        204,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "dodge",
+      "guideEnd": [
+        149,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 20
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall",
+      "guideEnd": [
+        211,
+        129
+      ],
+      "actualEnd": [
+        211,
+        129
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wallClose",
+      "guideEnd": [
+        211,
+        121
+      ],
+      "actualEnd": [
+        211,
+        121
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009.0000000000002,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 14
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "diagonal",
+      "guideEnd": [
+        207,
+        84
+      ],
+      "actualEnd": [
+        207,
+        84
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 19
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "near",
+      "guideEnd": [
+        161,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 25
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "tail",
+      "guideEnd": [
+        216,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "beyond",
+      "guideEnd": [
+        216,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "dodge",
+      "guideEnd": [
+        161,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall",
+      "guideEnd": [
+        211,
+        125
+      ],
+      "actualEnd": [
+        211,
+        129
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wallClose",
+      "guideEnd": [
+        211,
+        121
+      ],
+      "actualEnd": [
+        211,
+        121
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 37
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "diagonal",
+      "guideEnd": [
+        214,
+        91
+      ],
+      "actualEnd": [
+        207,
+        84
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "near",
+      "guideEnd": [
+        149,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -90,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 25
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "tail",
+      "guideEnd": [
+        204,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -160,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "beyond",
+      "guideEnd": [
+        204,
+        89
+      ],
+      "actualEnd": [
+        204,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -170,
+        "y": 0
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "dodge",
+      "guideEnd": [
+        149,
+        89
+      ],
+      "actualEnd": [
+        149,
+        89
+      ],
+      "damage": 0,
+      "player": {
+        "x": -90,
+        "y": -36
+      },
+      "wall": null,
+      "boltFrames": 53
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall",
+      "guideEnd": [
+        211,
+        129
+      ],
+      "actualEnd": [
+        211,
+        129
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1015
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.9605263157894737
+      },
+      "boltFrames": 51
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wallClose",
+      "guideEnd": [
+        211,
+        121
+      ],
+      "actualEnd": [
+        211,
+        121
+      ],
+      "damage": 0,
+      "player": {
+        "x": 1009,
+        "y": 1026
+      },
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7236842105263158
+      },
+      "boltFrames": 37
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "diagonal",
+      "guideEnd": [
+        207,
+        84
+      ],
+      "actualEnd": [
+        207,
+        84
+      ],
+      "damage": 5.354178075187207,
+      "player": {
+        "x": -96,
+        "y": -128
+      },
+      "wall": null,
+      "boltFrames": 51
+    }
+  ]
+}

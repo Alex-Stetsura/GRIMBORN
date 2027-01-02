@@ -1,8 +1,9 @@
 // GRIMBORN | input
+let liveSpaceHeld=false;
 function release(){
 stick=null;window.MobileControls?.end();
 mx=my=0;
-keys={};
+keys={};liveSpaceHeld=false;
 }
 
 // Prevent browser gestures on the play surface only. Menus retain normal scrolling.
@@ -88,6 +89,13 @@ if(window.MobileControls?.active())return;
 // echo) and canceling the pause, ultimate, quest or portal action.
 if(state==="play"&&e.code==="Space"&&["ultimate","pause","sideQuestInteract","portalEnter"].some(id=>focused===$(id)&&!focused.classList.contains("hidden")))return;
 if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefault();skipRunIntroduction();return;}
+// Auto-repeat is not a new press. A held key that skipped the intro,
+// crossed a pause/upgrade, or lost its input owner must not spend a dash
+// on returning to play. Preserve uninterrupted live-play Space holds.
+if(state==="play"&&e.code==="Space"){
+ if(e.repeat&&!liveSpaceHeld){e.preventDefault();return;}
+ if(!e.repeat)liveSpaceHeld=true;
+}
 keys[e.code]=true;
 
 if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}
@@ -106,6 +114,7 @@ else pause();
 
 addEventListener("keyup",e=>{
 keys[e.code]=false;
+if(e.code==="Space")liveSpaceHeld=false;
 if(e.code==="Space"&&e.target===dashInputButton)guardDashClick();
 });
 

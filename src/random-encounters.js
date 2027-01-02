@@ -86,11 +86,34 @@ function advanceRefugees(e,dt){
 function refugeesComplete(e){
  return e?.evacuation&&state==="play"&&p.hp>0&&time<=e.deadline+1e-6&&e.spawned===e.count&&e.defeated===e.count&&e.targets.length===e.count&&e.targets.every(m=>m.dead&&m.encounterId===e.id&&m.killOwnerId==="solo")&&dist(e,e.evacuation.shelter)<=1&&dist(p,e)<76&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0);
 }
+// An ordinary-run choice for the existing moving caravan, not a second event.
+// A player can stop it early only by staying close and avoiding real hits
+// while it is moving. A legally clear lane is required to offer the choice.
+const CARAVAN_INTERCEPT=Object.freeze({travel:64,hold:2.2,reach:29,minLane:150});
+function caravanInterceptLane(e){
+ if(e.def.id!=="caravan"||window.CampaignCoop?.active||p.challenge||Expedition.active())return null;
+ const dest=LocationGeometry.free(map,e.x+170,e.y+65,16);
+ if(dist(e,dest)<CARAVAN_INTERCEPT.minLane||dist(e,dest)>240||LocationGeometry.blocked(map,e.x,e.y,32)||LocationGeometry.blocked(map,dest.x,dest.y,32)||LocationGeometry.firstBlock(map,e.x,e.y,dest.x-e.x,dest.y-e.y,32))return null;
+ return dest;
+}
+function caravanInterceptUpdate(e,dt){
+ const q=e.intercept;
+ if(!q||q.stopped)return;
+ if(dist(e,e.destination)<=3){finishRandomEncounter(false);return;}
+ if(dist(e,e.origin)<CARAVAN_INTERCEPT.travel||dist(p,e)>=CARAVAN_INTERCEPT.reach||LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0))q.hold=0;
+ else q.hold+=dt;
+ if(q.hold+1e-8>=CARAVAN_INTERCEPT.hold){q.hold=CARAVAN_INTERCEPT.hold;q.stopped=true;e.visualMoving=false;toast("ОБОЗ ОСТАНОВЛЕН · ОДОЛЕЙ ОХРАНУ");soundtrack.playSfx("dawnWard",false);}
+}
+function caravanInterceptComplete(e){
+ return e?.intercept?.stopped&&state==="play"&&p.hp>0&&time<=e.deadline+1e-6&&dist(p,e)<35&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0)&&e.spawned===e.count&&e.defeated===e.count&&e.targets.length===e.count&&e.targets.every(m=>m.dead&&m.encounterId===e.id&&m.killOwnerId==="solo");
+}
+GameEvents.on("player:hurt",v=>{const e=randomEncounter;if(e?.phase==="active"&&e.intercept&&!e.intercept.stopped&&v.ownerId==="solo"&&v.appliedDamage>0)e.intercept.hold=0;});
 function encounterOffer(e){
  if(state!=="play"||e.phase!=="waiting")return;
  e.phase="offer";state="encounter";release();soundtrack.pause();
  let options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ПРИНЯТЬ ИСПЫТАНИЕ</button>';
  if(e.def.id==="refugees"&&refugeeShelter(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ОБОРОНЯТЬ ЛАГЕРЬ<small>Остановить все волны у костра</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;evacuate&quot;)">ВЫВЕСТИ БЕЖЕНЦЕВ<small>Веди людей к укрытию, не отрываясь; отбей те же волны</small></button>';
+ if(e.def.id==="caravan"&&caravanInterceptLane(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ПРЕСЛЕДОВАТЬ ОБОЗ<small>Сразись с охраной на ходу, забери сундук</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;intercept&quot;)">ОСТАНОВИТЬ ОБОЗ<small>Дождись движения, держись вплотную 2,2 с без полученного урона; не дай повозке дойти до конца пути. Те же волны и награда.</small></button>';
  if(e.def.id==="prisoner")options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;free&quot;)">ОСВОБОДИТЬ</button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;banish&quot;)">ИЗГНАТЬ</button>';
  if(e.def.id==="merchant"&&gold<3)options='<p>Недостаточно золота: нужно 3.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
  if(e.def.id==="altar"&&p.hp<=p.max*.20)options='<p>Недостаточно здоровья для жертвы.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
@@ -137,7 +160,7 @@ function randomEncounterReward(e){
  return {amount,extraXP,bonus};
 }
 function finishRandomEncounter(success){
- const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase)||success&&e.evacuation&&!refugeesComplete(e))return false;
+ const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase)||success&&(e.evacuation&&!refugeesComplete(e)||e.intercept&&!caravanInterceptComplete(e)))return false;
  e.phase=success?"done":"failed";e.ended=time;
  for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);
  if(!success){if(e.stolen>0){gems.push({x:e.x,y:e.y,value:e.stolen});e.stolen=0;}toast("СОБЫТИЕ НЕ ПРОЙДЕНО · "+e.def.name);return false;}
@@ -149,7 +172,7 @@ function finishRandomEncounter(success){
 }
 function resolveRandomEncounter(id,answer){
  const e=randomEncounter;if(state!=="encounter"||e?.id!==id||e.phase!=="offer")return false;
- const def=e.def,evacuation=answer==="evacuate"&&def.id==="refugees"?refugeeShelter(e):null;
+ const def=e.def,evacuation=answer==="evacuate"&&def.id==="refugees"?refugeeShelter(e):null,intercept=answer==="intercept"&&def.id==="caravan"?caravanInterceptLane(e):null;
  if(answer==="later"){e.phase="waiting";e.retryAt=time+5;resume();return true;}
  if(answer==="decline"){e.phase="declined";toast("ВСТРЕЧА ОСТАВЛЕНА");resume();return true;}
  if(def.id==="merchant"&&gold<3||def.id==="altar"&&p.hp<=p.max*.20)return false;
@@ -158,7 +181,7 @@ function resolveRandomEncounter(id,answer){
   const choices=encounterWellChoices();
   if(choices.length&&!choices.some(d=>answer==="well:"+d.id))return false;
   e.swap=answer.startsWith("well:")?answer.slice(5):null;
- }else if(def.id!=="prisoner"&&answer!=="accept"&&!evacuation)return false;
+ }else if(def.id!=="prisoner"&&answer!=="accept"&&!evacuation&&!intercept)return false;
  e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
  if(evacuation)e.evacuation=evacuation;
  if(def.id==="merchant")gold-=3;
@@ -172,7 +195,7 @@ function resolveRandomEncounter(id,answer){
  if(e.mode==="rain")e.spawnAt=time+.25;
  if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({...LocationGeometry.free(map,e.x+Math.cos(a)*e.profile.collectRadius,e.y+Math.sin(a)*e.profile.collectRadius,15),done:false,hold:0});}
  if(e.mode==="escort"){e.destination=LocationGeometry.free(map,e.x+210,e.y-110,16);}
- if(e.mode==="caravan"){e.destination=LocationGeometry.free(map,e.x+170,e.y+65,16);}
+ if(e.mode==="caravan"){e.destination=intercept||LocationGeometry.free(map,e.x+170,e.y+65,16);if(intercept)e.intercept={hold:0,stopped:false};}
  if(e.mode==="arena"){p.x=e.x;p.y=e.y;e.arenaRadius=132;clearProjectiles();}
  resume();return true;
 }
@@ -230,7 +253,11 @@ function updateEncounterHazards(e){
  }
  e.hazards=e.hazards.filter(h=>time<h.endAt);
 }
-GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase==="active"&&mob.encounterId===e.id&&(!e.evacuation||mob.dead&&mob.killOwnerId==="solo"&&e.targets.includes(mob)&&!mob.refugeeCredited)){if(e.evacuation)mob.refugeeCredited=true;e.defeated++;}});
+GameEvents.on("enemy:death",mob=>{const e=randomEncounter;if(e?.phase!=="active"||mob.encounterId!==e.id)return;
+ const credit=e.evacuation?"refugeeCredited":e.intercept?"caravanCredited":null;
+ if(credit&&(!mob.dead||mob.killOwnerId!=="solo"||!e.targets.includes(mob)||mob[credit]))return;
+ if(credit)mob[credit]=true;e.defeated++;
+});
 function boundEncounterArena(){const e=randomEncounter;if(!encounterActive()||e.mode!=="arena")return;const dx=p.x-e.x,dy=p.y-e.y,n=Math.hypot(dx,dy),r=e.arenaRadius-12;if(n>r){p.x=e.x+dx/n*r;p.y=e.y+dy/n*r;}}
 function encounterSafeZone(){const e=randomEncounter;return encounterActive()&&e.mode==="rest"&&dist(p,e)<45;}
 function encounterVisualTravel(o,oldX,oldY){
@@ -253,6 +280,7 @@ function updateRandomEncounter(dt){
   return;
  }
  if(e.phase!=="active")return;
+ if(e.intercept&&(p.hp<=0||time>e.deadline+1e-6)){finishRandomEncounter(false);return;}
  const elapsed=time-e.start,total=e.count??def.count??0;
  if(e.mode==="rest"){
   if(n<45){e.rest=(e.rest||0)+dt;p.hp=Math.min(p.max,p.hp+p.max*.012*dt);}else e.rest=Math.max(0,(e.rest||0)-dt);
@@ -261,9 +289,10 @@ function updateRandomEncounter(dt){
  if(e.mode==="rain"){e.x=p.x;e.y=p.y;}
  if(e.evacuation)advanceRefugees(e,dt);
  if(e.mode==="escort"||e.mode==="caravan"){
-  const d=dist(e,e.destination),moving=e.mode==="caravan"||n<70,x=e.x,y=e.y;
+  const d=dist(e,e.destination),moving=e.mode==="caravan"?!e.intercept?.stopped:n<70,x=e.x,y=e.y;
   if(moving&&d>3){const speed=e.mode==="escort"?27:20,step=Math.min(d,speed*dt);LocationGeometry.steer(map,e,(e.destination.x-e.x)/d*step,(e.destination.y-e.y)/d*step,16);}
   encounterVisualTravel(e,x,y);
+  if(e.intercept){caravanInterceptUpdate(e,dt);if(e.phase!=="active")return;}
  }
  if(e.mode==="arena"){
   if(e.spawned<total&&e.defeated>=e.spawned&&time>=e.spawnAt){spawnEncounterWave(e,total);e.spawnAt=time+2.2;}
@@ -287,13 +316,13 @@ function updateRandomEncounter(dt){
  }
  if(e.mode==="collect"){for(const node of e.points){if(node.done)continue;node.hold=dist(p,node)<23?node.hold+dt:Math.max(0,node.hold-dt*1.5);if(node.hold>=e.profile.collectHold){node.done=true;particle(node.x,node.y,def.color,8);}}if(e.points.every(q=>q.done)){finishRandomEncounter(true);return;}}
  if(e.mode==="escort"&&dist(e,e.destination)<4&&n<80){finishRandomEncounter(true);return;}
- if(e.mode==="caravan"&&e.defeated>=total&&e.spawned>=total&&n<35){finishRandomEncounter(true);return;}
+ if(e.mode==="caravan"&&(e.intercept?caravanInterceptComplete(e):e.defeated>=total&&e.spawned>=total&&n<35)){finishRandomEncounter(true);return;}
  if(["defend","hunt","eater","arena"].includes(e.mode)&&e.defeated>=total&&e.spawned>=total&&(!e.evacuation||refugeesComplete(e))){finishRandomEncounter(true);return;}
  if(["siege","rain"].includes(e.mode)&&time>=e.deadline&&(e.mode==="rain"||n<150)){finishRandomEncounter(true);return;}
  if(time>=e.deadline||e.mode!=="rain"&&n>420){finishRandomEncounter(false);}
 }
 function encounterStatus(){const e=randomEncounter;if(!e||e.phase!=="active")return "";const left=Math.max(0,Math.ceil(e.deadline-time));let task="";
- if(e.evacuation)task="УКРЫТИЕ "+Math.ceil(dist(e,e.evacuation.shelter))+" м · "+Math.max(0,Math.ceil(e.hp))+" HP · "+e.defeated+"/"+e.count+" · "+left+" с";else if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.mode==="caravan")task=e.defeated+"/"+(e.count??e.def.count)+" · сундук";else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
+ if(e.evacuation)task="УКРЫТИЕ "+Math.ceil(dist(e,e.evacuation.shelter))+" м · "+Math.max(0,Math.ceil(e.hp))+" HP · "+e.defeated+"/"+e.count+" · "+left+" с";else if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.intercept&&!e.intercept.stopped)task=dist(e,e.origin)<CARAVAN_INTERCEPT.travel?"ДОЖДИСЬ ХОДА · "+Math.ceil(CARAVAN_INTERCEPT.travel-dist(e,e.origin))+" м":"ДЕРЖИСЬ РЯДОМ · "+(Math.floor(e.intercept.hold*10)/10).toFixed(1).replace(".",",")+"/2,2 с · "+Math.ceil(dist(e,e.destination))+" м до ухода";else if(e.mode==="caravan")task=(e.intercept?"ОБОЗ ОСТАНОВЛЕН · ":"")+e.defeated+"/"+(e.count??e.def.count)+" · сундук"+(e.intercept?" · "+left+" с":"");else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
  return "◇ "+e.def.name+" · "+task;
 }
 function encounterArsenal(){const active=encounterBuffs.filter(b=>time<b.until),e=randomEncounter;const done=e?.result?'<div class="pause-build-section">РЕДКОЕ СОБЫТИЕ</div><div class="pause-build-card"><b>'+e.def.name+'</b><small>+'+e.result.amount+' золота'+(e.result.extraXP?" · +"+e.result.extraXP+" XP":"")+(e.result.bonus?" · "+e.result.bonus:"")+'</small></div>':"";return done+(active.length?'<div class="pause-build-section">БЛАГОСЛОВЕНИЯ СОБЫТИЙ</div>'+active.map(b=>'<div class="pause-build-card"><b>'+b.label+'</b><small>'+Math.ceil(b.until-time)+' с</small></div>').join(""):"");}
