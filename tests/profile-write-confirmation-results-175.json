@@ -1,0 +1,944 @@
+{
+  "physicalIPhone": false,
+  "atomicCAS": false,
+  "paired": true,
+  "rows": 56,
+  "result": [
+    {
+      "label": "drop-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": true
+    },
+    {
+      "label": "superseded-real-second-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 657,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "dc4c68c4e4fcc518c819189418b01f1eaf4ae316625ac45b47b411dcabdfb57f",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "winner": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "winnerGold": 677
+    },
+    {
+      "label": "readback-denied-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "hasPurchase": true
+    },
+    {
+      "label": "drop-unknown-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "hasPurchase": false
+    },
+    {
+      "label": "healthy-control",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": true
+    },
+    {
+      "label": "quota-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": true
+    },
+    {
+      "label": "deny-read-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 1,
+      "view": [
+        390,
+        844
+      ],
+      "old": true
+    },
+    {
+      "label": "drop-victory",
+      "readState": "stale",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "readback-denied-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "5c34ce02c57a0e77de6e3ef2a7b3814436b6c503cdb3e2b93f03ef2b9031f982",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "actualGold": 937,
+      "victories": 1
+    },
+    {
+      "label": "drop-unknown-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "ordinary-unknown-chain-storage-event-then-retry",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "ordinary-unknown-chain-purchase-without-event",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 3,
+      "view": [
+        390,
+        844
+      ],
+      "old": true,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "drop-purchase",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false
+    },
+    {
+      "label": "superseded-real-second-purchase",
+      "readState": "stale",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "winner": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "winnerGold": 677
+    },
+    {
+      "label": "readback-denied-purchase",
+      "readState": "unconfirmed",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "hasPurchase": true
+    },
+    {
+      "label": "drop-unknown-purchase",
+      "readState": "unconfirmed",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "hasPurchase": false
+    },
+    {
+      "label": "healthy-control",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false
+    },
+    {
+      "label": "quota-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false
+    },
+    {
+      "label": "deny-read-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 1,
+      "view": [
+        390,
+        844
+      ],
+      "old": false
+    },
+    {
+      "label": "drop-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 6,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "readback-denied-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "5c34ce02c57a0e77de6e3ef2a7b3814436b6c503cdb3e2b93f03ef2b9031f982",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "actualGold": 937,
+      "victories": 1
+    },
+    {
+      "label": "drop-unknown-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "ordinary-unknown-chain-storage-event-then-retry",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "ordinary-unknown-chain-purchase-without-event",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 3,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "earned-unknown-external-winner",
+      "readState": "stale",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "9f88b6316969d098e6d9d584613bf5f0bfe5061e117310099d22ca1a51814157",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "winnerGold": 837,
+      "winner": "9f88b6316969d098e6d9d584613bf5f0bfe5061e117310099d22ca1a51814157"
+    },
+    {
+      "label": "clear-post-write",
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "readState": "stale",
+      "noOverwrite": true
+    },
+    {
+      "label": "corrupt-post-write",
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "readState": "stale",
+      "noOverwrite": true
+    },
+    {
+      "label": "unknown-purchase-later-winner",
+      "readState": "unconfirmed",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "e2105ea4cef845319ce70911a077541d5f332eaa206fb83f059d65a39d85162d",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        390,
+        844
+      ],
+      "old": false,
+      "winnerGold": 557,
+      "winner": "e2105ea4cef845319ce70911a077541d5f332eaa206fb83f059d65a39d85162d"
+    },
+    {
+      "label": "drop-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": true
+    },
+    {
+      "label": "superseded-real-second-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 657,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "dc4c68c4e4fcc518c819189418b01f1eaf4ae316625ac45b47b411dcabdfb57f",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "winner": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "winnerGold": 677
+    },
+    {
+      "label": "readback-denied-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "hasPurchase": true
+    },
+    {
+      "label": "drop-unknown-purchase",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "hasPurchase": false
+    },
+    {
+      "label": "healthy-control",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": true
+    },
+    {
+      "label": "quota-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": true
+    },
+    {
+      "label": "deny-read-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 1,
+      "view": [
+        844,
+        390
+      ],
+      "old": true
+    },
+    {
+      "label": "drop-victory",
+      "readState": "stale",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "readback-denied-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "5c34ce02c57a0e77de6e3ef2a7b3814436b6c503cdb3e2b93f03ef2b9031f982",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "actualGold": 937,
+      "victories": 1
+    },
+    {
+      "label": "drop-unknown-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "ordinary-unknown-chain-storage-event-then-retry",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "ordinary-unknown-chain-purchase-without-event",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 3,
+      "view": [
+        844,
+        390
+      ],
+      "old": true,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "drop-purchase",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false
+    },
+    {
+      "label": "superseded-real-second-purchase",
+      "readState": "stale",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "winner": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "winnerGold": 677
+    },
+    {
+      "label": "readback-denied-purchase",
+      "readState": "unconfirmed",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "hasPurchase": true
+    },
+    {
+      "label": "drop-unknown-purchase",
+      "readState": "unconfirmed",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "hasPurchase": false
+    },
+    {
+      "label": "healthy-control",
+      "readState": "ready",
+      "warn": false,
+      "gold": 677,
+      "bestiary": true,
+      "purse": 0,
+      "saved": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "memory": "8115cfe1629bdfe19d9882d090fb113c17cdb54dc0bfdca03e3905e4e2dbae60",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false
+    },
+    {
+      "label": "quota-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false
+    },
+    {
+      "label": "deny-read-control",
+      "readState": "ready",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 1,
+      "view": [
+        844,
+        390
+      ],
+      "old": false
+    },
+    {
+      "label": "drop-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 6,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "readback-denied-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "5c34ce02c57a0e77de6e3ef2a7b3814436b6c503cdb3e2b93f03ef2b9031f982",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "actualGold": 937,
+      "victories": 1
+    },
+    {
+      "label": "drop-unknown-victory",
+      "readState": "ready",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "298ac38c985708861ffe9565d7fc2859e7da4f870228746ce74e5f6704dac563",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "actualGold": 777,
+      "victories": 0
+    },
+    {
+      "label": "ordinary-unknown-chain-storage-event-then-retry",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "ordinary-unknown-chain-purchase-without-event",
+      "readState": "ready",
+      "warn": false,
+      "gold": 817,
+      "bestiary": false,
+      "purse": 1,
+      "saved": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "memory": "9987fbba76cdc7e81f32534877d070f785a6a7dc2cdcfbb6a21c7b79fe82c248",
+      "writes": 3,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "attempted": "b714434e7a36550e3869f6f4696bd05e1794434ac76a73c6b598a863c9b704e5",
+      "earned": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe"
+    },
+    {
+      "label": "earned-unknown-external-winner",
+      "readState": "stale",
+      "warn": true,
+      "gold": 937,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "9f88b6316969d098e6d9d584613bf5f0bfe5061e117310099d22ca1a51814157",
+      "memory": "74ebc3d254e9e8b281617226ec980c6ce5aebffb0323dbd5f0584d38599bcbfe",
+      "writes": 4,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "winnerGold": 837,
+      "winner": "9f88b6316969d098e6d9d584613bf5f0bfe5061e117310099d22ca1a51814157"
+    },
+    {
+      "label": "clear-post-write",
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "readState": "stale",
+      "noOverwrite": true
+    },
+    {
+      "label": "corrupt-post-write",
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "readState": "stale",
+      "noOverwrite": true
+    },
+    {
+      "label": "unknown-purchase-later-winner",
+      "readState": "unconfirmed",
+      "warn": true,
+      "gold": 777,
+      "bestiary": false,
+      "purse": 0,
+      "saved": "e2105ea4cef845319ce70911a077541d5f332eaa206fb83f059d65a39d85162d",
+      "memory": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b",
+      "writes": 2,
+      "view": [
+        844,
+        390
+      ],
+      "old": false,
+      "winnerGold": 557,
+      "winner": "e2105ea4cef845319ce70911a077541d5f332eaa206fb83f059d65a39d85162d"
+    }
+  ]
+}

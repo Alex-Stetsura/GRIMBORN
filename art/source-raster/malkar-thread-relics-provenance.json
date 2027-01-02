@@ -1,0 +1,13 @@
+{
+  "source": "malkar-thread-relics-original.png",
+  "origin": "Original authored GRIMBORN inventory relic pair, Jan 2 2027, based on the actual native compass/reliquary/hammer/chain visual reference, not another project",
+  "sourceSha256": "d6e94f2343b38413acc3ff8af260ffae0acab961aa219ec9b4e9cf3894e64edc",
+  "sourceDimensions": [1877, 838],
+  "variants": [
+    {"id": "threads", "sourceHalf": [0,0,938,838], "alphaThresholdBounds": [143,87,805,727]},
+    {"id": "Ethreads", "sourceHalf": [938,0,1877,838], "alphaThresholdBounds": [90,84,830,728]}
+  ],
+  "runtime": "src/menu-icons.js",
+  "encoding": "Crop alpha>40 bounds with three pixel margin, LANCZOS thumbnail at most 176x176, center on transparent 192x192, Pillow FASTOCTREE RGBA 256 colors, palette and literal/repeated index runs with existing menu decoder. Cached on first access.",
+  "scope": "Inventory and level-up cards only. No combat render, state, attack or evolution rule change."
+}

@@ -44,10 +44,10 @@ const SaveTransfer=(()=>{
   // memory when its ordinary write fails. Export that distinct session
   // without writing or merging anything. Never export temporary defaults
   // after an initial unreadable/malformed profile or an import pending reload.
-  if(saveReadState!=="stale"&&saveReadState!=="ready")throw Error("Сначала дождись готовности сохранения.");
+  if(!["stale","unconfirmed","ready"].includes(saveReadState))throw Error("Сначала дождись готовности сохранения.");
   return pack(JSON.parse(JSON.stringify(save)));
  }
- function unsavedSession(){return saveReadState==="stale"||saveReadState==="ready"&&saveWriteFailed;}
+ function unsavedSession(){return ["stale","unconfirmed"].includes(saveReadState)||saveReadState==="ready"&&saveWriteFailed;}
  function markUnsavedExport(text){
   exportedUnsaved=true;
   const e=$('transferExport'),caution=$('transferExportCaution');
@@ -67,7 +67,7 @@ const SaveTransfer=(()=>{
   try{
    e.value=exportCode();exportedUnsaved=unsavedSession();
    if(exportedUnsaved){
-    const text=saveReadState==="stale"?staleExportText():"Прогресс этой сессии ещё не записан на устройстве. Код — отдельная копия несохранённого прогресса. Скопируй его перед закрытием игры; сама запись на устройстве не исправлена.";
+    const text=saveReadState==="stale"?staleExportText():saveReadState==="unconfirmed"?"Результат покупки не подтверждён. Это отдельная копия несохранённой сессии без этой покупки. Скопируй код перед загрузкой актуального профиля.":"Прогресс этой сессии ещё не записан на устройстве. Код — отдельная копия несохранённого прогресса. Скопируй его перед закрытием игры; сама запись на устройстве не исправлена.";
     markUnsavedExport(text);message(text);
    }
   }catch(e){message(e.message);}

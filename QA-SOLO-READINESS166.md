@@ -138,3 +138,11 @@ hourly releases, test counts or archive size with finished quality.
   already-fixed historical story invocation, as fully documented. 289
   exact app source paths /245139916 bytes, portable 94 parts/260 modules,
   374 original visual refs. Actual device and held visual gates open.
+
+## Release-gate follow-up through TEST.175 integrated candidate
+
+- Two authored Malkar thread inventory variants replace the old inexpensive line/ball icon. Real legal normal/evolved selection and pause inventory, 24 pixel-exact whole-world frame pairs and 954 other identical menu images. Original source sheet and material reference preserved. No in-world thread effect changes. `QA-THREAD-CARDS175.md`.
+- True regeneration and speed rank caps now shown in selection on Warrior/Nightmare, not invented or altered; 36 exact native legal rank checks/choices through cap. `QA-PASSIVE-RANK-DISPLAY175.md`.
+- Ordinary profile write confirmation fixes real dropped/ambiguous/superseded write handling while preserving true rewards, no automatic overwrites and no duplicated settlement. 56 paired/fault scenarios, existing save regressions passed. `QA-PROFILE-WRITE-CONFIRMATION175.md`.
+- Separate earned Arachnid Necropolis Wanderer TEST.174 loss at 37:56.36, LV30, 7019 kills, 8/9 recurring defeated, true payout464 and persisted balance792. No class-wide change based on one fixed seed. `QA-ARACHNID-NECROPOLIS175.md`.
+- All 111 combined groups passed on frozen candidate; 374 existing references, 289 exact runtime paths, 94 portable parts /260 modules. Physical phone and held visual gates remain open. The Barbarian authored ultimate and the ultra-rare Stone Beast prototype are separate reviewed-in-progress candidates, not included in TEST.175. No multiplayer or signed native iOS release claim.
