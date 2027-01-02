@@ -1,0 +1,399 @@
+{
+  "physicalIPhone": false,
+  "menuCallbacks": true,
+  "ordinaryEntry": true,
+  "results": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "rows": [
+        {
+          "hero": 0,
+          "id": "axebreaker",
+          "weapon": "hammer",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 0,
+          "id": "ironcircle",
+          "weapon": "gust",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 1,
+          "id": "bonechain",
+          "weapon": "graveChain",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 1,
+          "id": "gravebind",
+          "weapon": "boneShield",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 2,
+          "id": "eagleeye",
+          "weapon": "glassBow",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 2,
+          "id": "pathfinder",
+          "weapon": "starCompass",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 3,
+          "id": "bloodfang",
+          "weapon": "bloodQuill",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 3,
+          "id": "nightflock",
+          "weapon": "raven",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 4,
+          "id": "berserkgore",
+          "weapon": "bloodQuill",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 4,
+          "id": "twinwhirl",
+          "weapon": "chakram",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 5,
+          "id": "shieldvow",
+          "weapon": "boneShield",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 5,
+          "id": "gravejudgment",
+          "weapon": "hammer",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 6,
+          "id": "witchbrew",
+          "weapon": "poison",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 6,
+          "id": "moonhex",
+          "weapon": "ice",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 7,
+          "id": "twinconverge",
+          "weapon": "starCompass",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 7,
+          "id": "veilward",
+          "weapon": "voidBeam",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 8,
+          "id": "silkweaver",
+          "weapon": "poison",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 8,
+          "id": "spiderhunter",
+          "weapon": "ice",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 9,
+          "id": "echoquake",
+          "weapon": "tollBell",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 9,
+          "id": "echohymn",
+          "weapon": "funeralLantern",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        }
+      ],
+      "manualChoiceParity": true,
+      "noOptParity": true,
+      "modeAndHeroExclusions": true,
+      "echoRules": [
+        "legacy",
+        "equal"
+      ],
+      "coopFlagExclusion": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "rows": [
+        {
+          "hero": 0,
+          "id": "axebreaker",
+          "weapon": "hammer",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 0,
+          "id": "ironcircle",
+          "weapon": "gust",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 1,
+          "id": "bonechain",
+          "weapon": "graveChain",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 1,
+          "id": "gravebind",
+          "weapon": "boneShield",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 2,
+          "id": "eagleeye",
+          "weapon": "glassBow",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 2,
+          "id": "pathfinder",
+          "weapon": "starCompass",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 3,
+          "id": "bloodfang",
+          "weapon": "bloodQuill",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 3,
+          "id": "nightflock",
+          "weapon": "raven",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 4,
+          "id": "berserkgore",
+          "weapon": "bloodQuill",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 4,
+          "id": "twinwhirl",
+          "weapon": "chakram",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 5,
+          "id": "shieldvow",
+          "weapon": "boneShield",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 5,
+          "id": "gravejudgment",
+          "weapon": "hammer",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 6,
+          "id": "witchbrew",
+          "weapon": "poison",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 6,
+          "id": "moonhex",
+          "weapon": "ice",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 7,
+          "id": "twinconverge",
+          "weapon": "starCompass",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 7,
+          "id": "veilward",
+          "weapon": "voidBeam",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 8,
+          "id": "silkweaver",
+          "weapon": "poison",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 8,
+          "id": "spiderhunter",
+          "weapon": "ice",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 9,
+          "id": "echoquake",
+          "weapon": "tollBell",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        },
+        {
+          "hero": 9,
+          "id": "echohymn",
+          "weapon": "funeralLantern",
+          "offered": 18,
+          "actualAcquiredRank": 1,
+          "rollsPerPair": 18,
+          "controlledXpGate": true
+        }
+      ],
+      "manualChoiceParity": true,
+      "noOptParity": true,
+      "modeAndHeroExclusions": true,
+      "echoRules": [
+        "legacy",
+        "equal"
+      ],
+      "coopFlagExclusion": true
+    }
+  ]
+}

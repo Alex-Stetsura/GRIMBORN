@@ -2,6 +2,41 @@
 // existing legal upgrade fills an existing slot; no ranks, rerolls or power.
 const RunWeaponPath=(()=>{
  const focus=new WeakMap();
+ // Optional, session-only preparation of the existing recipe focus. This
+ // never writes a profile or acquires a weapon; it is consumed by the next
+ // actual run entry, including a non-ordinary entry which discards it.
+ let nextPlan=null;
+ function signaturePlan(){
+  if(!heroUnlocked(hero))return null;
+  const build=HeroBuilds.selected(hero),t=HeroBuilds.signatureData(build);
+  if(!t||!Object.hasOwn(allRunSynergies,t.weapon)||t.weapon==="multi"&&isMeleeHero(hero))return null;
+  return {hero,build:build.id,id:t.weapon};
+ }
+ function planned(){
+  const q=signaturePlan();return q&&nextPlan?.hero===q.hero&&nextPlan?.build===q.build&&nextPlan?.id===q.id?q:null;
+ }
+ function clearPlan(){nextPlan=null;}
+ function togglePlan(){
+  if(state!=="hero-builds"||window.CampaignCoop?.active)return false;
+  const q=signaturePlan();if(!q)return false;
+  nextPlan=planned()?null:q;return true;
+ }
+ function planControlMenu(){
+  const q=signaturePlan();if(!q||window.CampaignCoop?.active)return "";
+  const ready=!!planned(),name=weaponPresentationName(q.id,weaponDefinitions.get(q.id)?.upgrade?.name||({poison:"Выплеск яда",ice:"Ледяная глыба",gust:"Порыв воздуха"})[q.id]||q.id);
+  return '<button class="full" style="min-height:44px" onclick="toggleSignatureWeaponPlan()"><b>'+(ready?"✓ Цель следующего забега выбрана — снять":"Сделать оружие личного приёма целью")+'</b><small>'+name+' → '+evolutionPresentationName(q.id)+'<br>Обычный забег · та же единственная цель эволюции, без бесплатных рангов. Испытания и экспедиции её отменяют.</small></button>';
+ }
+ function planStatus(){
+  const q=planned();return q?" · цель: "+evolutionPresentationName(q.id):"";
+ }
+ function applyPlan(){
+  if(state!=="play")return false;
+  const q=planned();clearPlan();
+  // Recheck the actual, initialized run's options; the menu preview is not
+  // an entitlement to a rank, locked option or an additional focus.
+  if(!q||HeroBuilds.active().id!==q.build||!enabled())return false;
+  return setChoice(q.id);
+ }
  const legacyPartners=Object.freeze({fire:"Смертельный удар",bolt:"Охотничий инстинкт",blades:"Броня",multi:"Ускоренные снаряды"});
  const fmt=n=>Number((Number(n)||0).toFixed(2)).toLocaleString("ru-RU");
  function enabled(player=p){return !!player&&!player.challenge&&!chosenChallenge&&!Expedition.active()&&!window.CampaignCoop?.active;}
@@ -128,8 +163,9 @@ const RunWeaponPath=(()=>{
   const next=pending.length?"К синергии: "+pending.map(q=>q.name+" (ор. "+q.amount+"/"+q.target+")").join(", ")+" · условие "+pending[0].value+"/"+pending[0].need:"";
   return [done,next].filter(Boolean).join(" · ");
  }
- return Object.freeze({enabled,legal,choose,chooseDuringUpgrade,upgradeControl,selected,active,pending,canChoose,canPlan,available,legacyRecipe,requirement,partner,text,note,card,planControl,optionPartner,matchesOption,linkedRecipes,linkHint});
+ return Object.freeze({planControlMenu,planStatus,togglePlan,clearPlan,applyPlan,enabled,legal,choose,chooseDuringUpgrade,upgradeControl,selected,active,pending,canChoose,canPlan,available,legacyRecipe,requirement,partner,text,note,card,planControl,optionPartner,matchesOption,linkedRecipes,linkHint});
 })();
+function toggleSignatureWeaponPlan(){if(!RunWeaponPath.togglePlan())return false;openHeroBuilds();return true;}
 function selectWeaponPath(id){if(RunWeaponPath.choose(id)){pauseTab("build");return true;}return false;}
 function selectPlannedWeaponPath(){const id=$("weaponPathPlanned")?.value;if(!id||!RunWeaponPath.canPlan(id))return false;return selectWeaponPath(id);}
 

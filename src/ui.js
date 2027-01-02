@@ -172,7 +172,7 @@ function main(showDifficulty=false,keepMapLoad=false){
  <header class="dashboard-head"><div class="dashboard-brand"><b>†</b><div><h1>GRIMBORN</h1><small>ПРИГОТОВЬСЯ К ЗАБЕГУ</small></div></div><div class="dashboard-gold"><span>◈</span> ${save.gold}</div></header>
  <button class="dashboard-hero" onclick="heroSelect()"><span class="dashboard-icon" style="--hero-accent:${h[5]}">${MenuIcons.hero(hero)}</span><span><b>${h[0]}</b><small>${info[2]}${level===0&&[6,7,8].includes(hero)?" · +"+heroInnateRegen(hero).toFixed(2)+" HP/с на Страннике":""}</small><em>♥ ${h[1]}　⚔ ${h[2]}</em></span><i>›</i></button>
  <button class="full" onclick="openCursedVows()"><b>Клятва: ${CursedVows.selected().name}</b><small>Добровольный договор · цена за силу ›</small></button>
- <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя ›</small></button>
+ <button class="full" onclick="openHeroBuilds()"><b>Архетип: ${heroBuildSummary()}</b><small>Выбрать стиль боя${RunWeaponPath.planStatus()} ›</small></button>
  <div class="dashboard-label">ПУТЬ ПРОКЛЯТОГО <button class="dashboard-route-link" onclick="openCampaignMaps()">ВСЕ 8 ЗЕМЕЛЬ ›</button></div>
  <button class="dashboard-expedition art-${map}" onclick="openCampaignMaps()" style="--map-color:${CampaignMapColors[map]}"><span class="expedition-emblem">${location.mark}</span><span class="expedition-copy"><small>ГЛАВА ${map+1}/8 · ${cleared} ПРОЙДЕНО</small><b>${location.name}</b><em>${CampaignStory.chapters[map].title}</em><em style="color:#e8c996">✧ ${ChapterJourney.definition(map).goal}${ChapterJourney.record(map)?" · ✓":" · +"+ChapterJourney.amount(map)+" ◈ при победе"}</em></span><i>›</i><span class="expedition-progress" style="--chapter-progress:${cleared/8*100}%"></span></button>
  <div class="dashboard-map-strip" aria-label="Локации · прокручивается">${CampaignProgress.maps.map(d=>`<button class="dash-map map-${d.id} ${map===d.id?"selected":""}" style="--map-color:${CampaignMapColors[d.id]}" onclick="${CampaignProgress.isUnlocked(d.id)?'selectCampaignMap('+d.id+')':'openCampaignMaps()'}"><span>${d.mark}</span><b>${d.name}</b><small>${campaignMapStatus(d.id)}</small></button>`).join("")}</div>
@@ -204,13 +204,13 @@ const HeroSelectionLoad=(()=>{
  function choose(id){
   if(!heroUnlocked(id))return false;
   cancel();
-  if(window.HeroMotion?.readyHero?.(id)===true){hero=id;heroSelect(true);return true;}
+  if(window.HeroMotion?.readyHero?.(id)===true){if(hero!==id)RunWeaponPath.clearPlan();hero=id;heroSelect(true);return true;}
   if(!window.HeroMotion?.ensureHero){failed=id;heroSelect(true);return false;}
   const ticket=generation;pending=id;heroSelect(true);
   window.HeroMotion.ensureHero(id).then(()=>{
    if(ticket!==generation||state!=="heroes"||!heroUnlocked(id))return;
    if(!window.HeroMotion.readyHero(id))throw Error("Incomplete motion group");
-   pending=null;hero=id;heroSelect(true);
+   pending=null;if(hero!==id)RunWeaponPath.clearPlan();hero=id;heroSelect(true);
   }).catch(()=>{if(ticket===generation&&state==="heroes"){pending=null;failed=id;heroSelect(true);}});
   return true;
  }

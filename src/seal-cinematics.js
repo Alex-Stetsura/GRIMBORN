@@ -588,8 +588,25 @@ const GuardianCinematic=(()=>{
   return show({kind:scene.kind,theme:THEMES[scene.map??0]||THEMES[0],hero,map:scene.map??0,title:scene.title,speaker,firstLine,start:null,stage:0,duration:STORY_DURATION});
  }
  function skip(){if(!active)return false;active=null;root().classList.add("hidden");root().setAttribute?.("aria-hidden","true");$("menu").removeAttribute?.("inert");return true;}
+ // The final seal is a timed presentation, not a simulation clock. A
+ // suspended browser may stop RAF entirely or still deliver callbacks.
+ // Preserve the remaining scene when the user returns, in either case.
+ function suspendPresentation(){
+  if(active&&active.suspendedAt==null)active.suspendedAt=performance.now();
+ }
+ function restorePresentation(){
+  if(document.hidden||!active||active.suspendedAt==null)return;
+  if(active.start!==null)active.start+=Math.max(0,performance.now()-active.suspendedAt);
+  active.suspendedAt=null;
+ }
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)suspendPresentation();else restorePresentation();});
+ addEventListener("pagehide",suspendPresentation);
+ addEventListener("pageshow",e=>{if(e.persisted)restorePresentation();});
  function update(now){
-  const q=active;if(!q)return false;if(q.start===null)q.start=now;
+  const q=active;if(!q)return false;
+  if(document.hidden){suspendPresentation();return true;}
+  if(q.suspendedAt!=null)return true;
+  if(q.start===null)q.start=now;
   let t=Math.max(0,(now-q.start)/1000);
   if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)t=Math.max(t,q.kind==="seal"?4.95:1.55);
   if((now-q.start)/1000>=q.duration){skip();return false;}

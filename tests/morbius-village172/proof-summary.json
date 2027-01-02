@@ -1,0 +1,491 @@
+{
+  "won": true,
+  "death": false,
+  "timeout": false,
+  "seed": 17372670,
+  "time": 1954.56,
+  "hp": 268,
+  "maxHp": 268,
+  "kills": 4596,
+  "level": 27,
+  "bosses": [
+    {
+      "wave": 1,
+      "type": 10,
+      "finalGuardian": false,
+      "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+      "start": 180,
+      "hp": 1290,
+      "maxHp": 1290,
+      "end": 459
+    },
+    {
+      "wave": 2,
+      "type": 11,
+      "finalGuardian": false,
+      "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+      "start": 360,
+      "hp": 2124,
+      "maxHp": 2124,
+      "end": 913
+    },
+    {
+      "wave": 3,
+      "type": 10,
+      "finalGuardian": false,
+      "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+      "start": 540,
+      "hp": 3241,
+      "maxHp": 3241,
+      "end": 1134
+    },
+    {
+      "wave": 4,
+      "type": 11,
+      "finalGuardian": false,
+      "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+      "start": 720,
+      "hp": 4683,
+      "maxHp": 4683,
+      "end": 1140
+    },
+    {
+      "wave": 5,
+      "type": 10,
+      "finalGuardian": false,
+      "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+      "start": 900,
+      "hp": 6488,
+      "maxHp": 6488,
+      "end": 1555
+    },
+    {
+      "wave": 6,
+      "type": 11,
+      "finalGuardian": false,
+      "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+      "start": 1080,
+      "hp": 8695,
+      "maxHp": 8695,
+      "end": 1823
+    },
+    {
+      "wave": 7,
+      "type": 10,
+      "finalGuardian": false,
+      "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+      "start": 1260,
+      "hp": 11345,
+      "maxHp": 11345,
+      "end": 1886
+    },
+    {
+      "wave": 8,
+      "type": 11,
+      "finalGuardian": false,
+      "title": "НЕСЫТЫЙ МЕРТВЕЦ",
+      "start": 1440,
+      "hp": 14476,
+      "maxHp": 14476,
+      "end": 1910
+    },
+    {
+      "wave": 9,
+      "type": 10,
+      "finalGuardian": false,
+      "title": "ПАЛАЧ КРОВАВОЙ ДЕРЕВНИ",
+      "start": 1620,
+      "hp": 18128,
+      "maxHp": 18128,
+      "end": null,
+      "remainingHp": 14923
+    },
+    {
+      "wave": 10,
+      "type": 10,
+      "finalGuardian": true,
+      "title": "КРОВАВЫЙ СТАРОСТА",
+      "start": 1800,
+      "hp": 19900,
+      "maxHp": 19900,
+      "end": 1955
+    },
+    {
+      "wave": 10,
+      "type": 12,
+      "finalGuardian": false,
+      "title": "ОТОРВАННАЯ РУКА",
+      "start": 1903,
+      "hp": 3582,
+      "maxHp": 3582,
+      "end": 1930
+    }
+  ],
+  "upgradeCount": 26,
+  "evolutions": [
+    "Эволюция: Погребальная стая",
+    "Эволюция: Клинки жнеца"
+  ],
+  "purchases": [
+    {
+      "id": "hp",
+      "key": "blood",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 1002
+    },
+    {
+      "id": "hp",
+      "key": "blood",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 917
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 867
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 782
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 732
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 647
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 597
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 512
+    },
+    {
+      "id": "morbiusScroll",
+      "key": "shop",
+      "rank": 1,
+      "cost": 500,
+      "goldAfter": 12
+    }
+  ],
+  "cashStart": 12,
+  "payout": {
+    "total": 573,
+    "earned": 573,
+    "lost": 0
+  },
+  "finalWallet": 585,
+  "priorityCounts": {
+    "Закалка": 2,
+    "Лёгкая поступь": 1,
+    "Броня": 1
+  },
+  "offers": {
+    "Броня": 1,
+    "Страж рассвета": 0,
+    "Лёгкая поступь": 1,
+    "Живучесть": 2,
+    "Закалка": 6,
+    "Чёрные вороны": 9,
+    "Эволюция: Погребальная стая": 1,
+    "Зоркий ворон": 4,
+    "Приём: Сторож ночи": 7,
+    "Вампиризм": 0,
+    "Регенерация": 3
+  },
+  "finalWardRank": 0,
+  "finalRaven": 5,
+  "finalSpeedRank": 1,
+  "damageEvents": {
+    "count": 97,
+    "sum": 1174.7096980283723
+  },
+  "deathCause": null,
+  "lowHpSeconds": 57.52,
+  "minimumHpAt": 1142.8,
+  "minAliveHpRatio": 0.007,
+  "ultimateUses": 41,
+  "proof": {
+    "acceptedDashes": 266,
+    "defended": {
+      "silentBell": 19
+    },
+    "guardianDeath": {
+      "time": 1954.5599999988024,
+      "kills": 4596,
+      "hp": 268,
+      "max": 268,
+      "guardianMax": 19900
+    },
+    "hurtCount": 97,
+    "appliedHurt": 1180.0972980283718,
+    "traitMitigated": 13,
+    "relicActivations": [
+      {
+        "at": 152.200000000004,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 217.9599999999909,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 278.27999999999474,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 467.8400000000917,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 673.2399999999676,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 820.5199999998337,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 885.6399999997744,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 985.5999999996835,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 1054.7199999996208,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 1123.1199999995586,
+        "id": "silentBell",
+        "hp": 223,
+        "max": 223
+      },
+      {
+        "at": 1281.1999999994148,
+        "id": "silentBell",
+        "hp": 263.4924668632492,
+        "max": 268
+      },
+      {
+        "at": 1346.4799999993554,
+        "id": "silentBell",
+        "hp": 268,
+        "max": 268
+      },
+      {
+        "at": 1422.3199999992864,
+        "id": "silentBell",
+        "hp": 268,
+        "max": 268
+      },
+      {
+        "at": 1513.039999999204,
+        "id": "silentBell",
+        "hp": 268,
+        "max": 268
+      },
+      {
+        "at": 1574.9999999991476,
+        "id": "silentBell",
+        "hp": 253.59430882815295,
+        "max": 268
+      },
+      {
+        "at": 1707.639999999027,
+        "id": "silentBell",
+        "hp": 268,
+        "max": 268
+      },
+      {
+        "at": 1807.9199999989357,
+        "id": "silentBell",
+        "hp": 268,
+        "max": 268
+      },
+      {
+        "at": 1869.6399999988796,
+        "id": "silentBell",
+        "hp": 118.1171833247015,
+        "max": 268
+      },
+      {
+        "at": 1937.5999999988178,
+        "id": "silentBell",
+        "hp": 242.86291486744722,
+        "max": 268
+      }
+    ],
+    "relicUnlocks": [],
+    "castsByKind": {
+      "bat": 4394,
+      "raven": 712,
+      "blades": 7739
+    },
+    "impactsByKind": {
+      "bat": 8273,
+      "raven": 5781,
+      "blades": 7739
+    },
+    "acceptedDamage": {
+      "bat": {
+        "hits": 8273,
+        "damage": 267984.29853247775
+      },
+      "raven": {
+        "hits": 5781,
+        "damage": 293576.43296159734
+      },
+      "blades": {
+        "hits": 7739,
+        "damage": 410515.8099563195
+      }
+    },
+    "ultimateHits": 1971,
+    "ultimateDamage": 100202.26115611178,
+    "firstCasts": [
+      {
+        "time": 0.4799999999999999,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 0.9200000000000003,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 3.5600000000000023,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 4.000000000000003,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 5.800000000000004,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 6.240000000000005,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 6.680000000000005,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 7.120000000000005,
+        "kind": "bat",
+        "baseKind": "bat"
+      }
+    ],
+    "firstImpacts": [
+      {
+        "time": 0.8800000000000002,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 1.1600000000000004,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 3.9200000000000026,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 4.240000000000003,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 6.160000000000005,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 6.440000000000005,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 7.040000000000005,
+        "kind": "bat",
+        "baseKind": "bat"
+      },
+      {
+        "time": 7.360000000000006,
+        "kind": "bat",
+        "baseKind": "bat"
+      }
+    ]
+  },
+  "finalStats": {
+    "damage": 48.58739362499999,
+    "speed": 86.4,
+    "regen": 0.72,
+    "armor": 0.14500000000000002,
+    "rate": 0.424704,
+    "fire": 0,
+    "bolt": 0,
+    "blades": 7,
+    "multi": 1,
+    "spear": 0,
+    "poison": 0,
+    "ice": 0,
+    "gust": 0,
+    "dragon": 0,
+    "leech": 0.12
+  }
+}

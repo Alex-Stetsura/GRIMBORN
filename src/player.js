@@ -86,6 +86,7 @@ $("portalEnter").classList.add("hidden");
 
 release();
 state="play";
+RunWeaponPath.applyPlan();
 if(!options.cinematic)GameEvents.emit("run:started",{ownerId:"solo",hero,map,difficulty:level,hp:p.hp,maxHp:p.max,at:0});
 $("menu").classList.add("hidden");
 if(!options.cinematic)toast(soulCache?"КАМЕНЬ ДУШИ · ВЕРНИСЬ К МЕСТУ ГИБЕЛИ":CampaignProgress.maps[map]?.name||"Лес проклятых");
