@@ -96,7 +96,7 @@ const AbyssSeal=(()=>{
 // existing obelisk must also be reachable on foot within the original radius.
 const AbyssQuestFold=(()=>{
  const R=330,reach=24,color="#dcb2f1",distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
- let owner=null,plan=null,linked=null;
+ let owner=null,plan=null,linked=null;const replayCrossings=new WeakMap();
  const floorReady=()=>map===7&&!!p&&p.hp>0&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active;
  const quiet=()=>floorReady()&&state==="play"&&!sideQuestBusy()&&!Expedition.active()&&!GuardianEcho.active();
  const clear=(a,b,r=12)=>!LocationGeometry.firstBlock(7,a.x,a.y,b.x-a.x,b.y-a.y,r);
@@ -165,6 +165,7 @@ const AbyssQuestFold=(()=>{
   if(!usable(q,at)){toast("ВРАТА ЗАНЯТЫ · ПОПРОБУЙ ПОЗЖЕ");return true;}
   const dest=other(q,at).landing;q.voidFold.spent=true;
   const from={x:p.x,y:p.y};p.x=dest.x;p.y=dest.y;release();
+  if(ChapterReplayChoice.activeFor(7))replayCrossings.set(q,{player:p,route:linked,fold:q.voidFold});
   particle(at.x,at.y,color,12);particle(dest.x,dest.y,color,12);toast("ВРАТА ЗАКРЫЛИСЬ · ОДИН ПЕРЕХОД");
   $("sideQuestInteract").classList.add("hidden");GameEvents.emit("abyss:quest-fold-cross",{map:7,questId:q.id,from,to:{...dest}});return true;
  }
@@ -181,5 +182,6 @@ const AbyssQuestFold=(()=>{
   }
  }
  GameEvents.on("run:beforeStart",reset);GameEvents.on("run:started",prepare);GameEvents.on("route:complete",link);
- return Object.freeze({layout,choiceSuffix,rewardSuffix,offerText,questStatus,status,markers,prompt,interact,draw});
+ function replayCrossed(q,route){const r=q&&replayCrossings.get(q);return !!(r&&r.player===p&&owner===p&&r.route===route&&linked===route&&r.fold===q.voidFold&&q.voidFold.spent&&valid(q));}
+ return Object.freeze({layout,choiceSuffix,rewardSuffix,offerText,questStatus,status,markers,prompt,interact,draw,replayCrossed});
 })();

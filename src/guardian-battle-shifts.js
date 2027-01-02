@@ -1,6 +1,7 @@
 // Once-per-final fight changes: real existing troops, and real spatial portals.
 // This layer preserves ordinary attacks and awards; no new boss health pool.
 const GuardianBattleShifts=(()=>{
+ const replayCrossings=new WeakMap();
  const valid=e=>!!(state==='play'&&p.hp>0&&e===guardianRun.enemy&&e?.finalGuardian&&!e.dead&&e.guardianMap===map&&GuardianArena.active()&&!e.echoTrial&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active);
  const clear=(a,b,r=12)=>!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,r);
  const legal=(pt,ar,r=12)=>dist(pt,ar)<ar.radius-r-6&&!LocationGeometry.blocked(map,pt.x,pt.y,r);
@@ -88,6 +89,7 @@ const GuardianBattleShifts=(()=>{
   const n=Math.hypot(dx,dy),exit={x:end.x+dx/n*22,y:end.y+dy/n*22};
   if(!safeLanding(exit,ar,e)||!clear(end,exit,12)){q.blocked=time+.6;return false;}
   const prev={x:p.x,y:p.y};p.x=exit.x;p.y=exit.y;q.readyDash=time+2.25;particle(start.x,start.y,'#ce98ed',12);particle(end.x,end.y,'#ce98ed',12);
+  if(ChapterReplayChoice.activeFor(7))replayCrossings.set(e,p);
   GameEvents.emit('guardian:foldCross',{guardian:e,from:prev,to:{...exit},index:k});return true;
  }
  function status(){const e=guardianRun.enemy,m=marshalState(e),q=foldState(e);if(m)return 'СТРОЙ · '+m.slots.filter(s=>!s.mob.dead).length+' ВОИНОВ · '+Math.ceil(m.until-time)+'с';if(q)return 'ВРАТА · '+Math.ceil(q.until-time)+'с · '+(time<q.ready?'ОТКРЫТИЕ':time<q.readyDash?'ПЕРЕХОД':'РЫВОК');return '';}
@@ -111,5 +113,6 @@ const GuardianBattleShifts=(()=>{
   if(m)for(let i=0;i<2;i++)tag(m.points[i],'КРЫЛО '+(i+1)+' · '+m.slots.filter(s=>s.wing===i&&!s.mob.dead).length,'#f1ce95');
   if(q)for(let i=0;i<2;i++)tag(q.points[i],q.points[i]===q.source&&e.abyssJudgment?.fold&&(e.warn>0||e.specialActive>0)?'ЛУЧ ИЗ ВРАТ':time<q.ready?'ВРАТА · СИГНАЛ':time<q.blocked?'ВРАТА · ЗАНЯТЫ':time<q.readyDash?'ВРАТА · ЖДИ':'ВРАТА · РЫВОК','#e5bcff');c.restore();
  }
- return Object.freeze({hit,advance,marshalGoal,foldOrigin,dashCross,status,draw,labels});
+ const replayCrossed=e=>!!(e&&e===guardianRun.enemy&&e.finalGuardian&&e.guardianMap===7&&e.guardianId==='abyss'&&replayCrossings.get(e)===p);
+ return Object.freeze({hit,advance,marshalGoal,foldOrigin,dashCross,status,draw,labels,replayCrossed});
 })();

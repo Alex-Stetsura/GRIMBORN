@@ -1,0 +1,11 @@
+# TEST.166 Raven inventory readability candidate
+
+The existing normal and evolved Raven cards used the full 192×192 animation cell of horizontal flight pose 1. In the actual upgrade/arsenal card image slot, the transparent padding and low flight pose left the dark bird visibly small and off-centre. The normal visible body (alpha >16) was 140×71, the evolved one 141×72. Actual card inspection of all 22 weapons in both variants and 29 passive items found the existing artwork otherwise materially detailed; no changes made to other art.
+
+The candidate is confined to `src/menu-icons.js`: for the two Raven inventory images, retain the exact approved native frame 0 (upright wings) and crop only transparent margins, scale proportionally to 170 pixels inside the same 192×192 centered canvas. No generated or unrelated art, color/opacity changes, new geometry, asset files or world renderer changes. The card now has a centered 170×158 normal and 170×160 evolved visible body (alpha >16), with 13,182 / 13,273 visible pixels versus 5,512 / 5,577 previously. The original source frames and actual gameplay remain exact. Card result cached by the original ID. The old native icon path remains the fallback if a headless harness has no readable pixels.
+
+## Checks
+
+`QA_WIDTH=390 node tests/raven-menu-native.cjs <exact TEST.166 baseline> <proof-dir>` and `QA_WIDTH=844 ...` each passed two controlled actual legal offered choices (normal Raven rank 2 and evolved Raven), exact DOM except the expected image URI in choice and pause arsenal, real `selectSkill` and shots, 12 exact full native world frames, and 459 other weapon/passive/hero images exact. Actual menu HTML persisted for both orientations. The candidate uses one draw of the exact native source, matching old source SHA, and preserves aspect. Existing `tests/menu-icons.cjs` PASS; `tests/style-reference-lock.cjs` PASS all 374 actual map/model/card references.
+
+The comparison board shows the actual PNG extracted from the offered menu controls at enlarged and 40px display sizes and a genuine native combat crop. It is not a fabricated menu screenshot, actual browser CSS screenshot, organic full playthrough, physical iPhone test or measured FPS. No new combat render call or source asset.
