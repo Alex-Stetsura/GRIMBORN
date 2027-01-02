@@ -1,0 +1,215 @@
+{
+  "wardOffered": 2,
+  "wardRank": 2,
+  "wardDefenses": 55,
+  "won": false,
+  "death": true,
+  "timeout": false,
+  "seed": 14335529,
+  "time": 1866.12,
+  "hp": -0.69,
+  "maxHp": 171,
+  "kills": 9138,
+  "level": 40,
+  "bosses": [
+    {
+      "wave": 1,
+      "type": 0,
+      "finalGuardian": false,
+      "title": "КОСТЯНОЙ МАРШАЛ",
+      "start": 180,
+      "hp": 1049,
+      "maxHp": 1049,
+      "end": 191
+    },
+    {
+      "wave": 2,
+      "type": 1,
+      "finalGuardian": false,
+      "title": "ПРИЗРАЧНЫЙ АББАТ",
+      "start": 360,
+      "hp": 1727,
+      "maxHp": 1727,
+      "end": 380
+    },
+    {
+      "wave": 3,
+      "type": 2,
+      "finalGuardian": false,
+      "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+      "start": 540,
+      "hp": 2635,
+      "maxHp": 2635,
+      "end": 571
+    },
+    {
+      "wave": 4,
+      "type": 3,
+      "finalGuardian": false,
+      "title": "ПАДШИЙ МАРШАЛ",
+      "start": 720,
+      "hp": 3807,
+      "maxHp": 3807,
+      "end": 819
+    },
+    {
+      "wave": 5,
+      "type": 5,
+      "finalGuardian": false,
+      "title": "БАГРОВЫЙ СТРЕЛОК",
+      "start": 900,
+      "hp": 5274,
+      "maxHp": 5274,
+      "end": 1231
+    },
+    {
+      "wave": 6,
+      "type": 6,
+      "finalGuardian": false,
+      "title": "МАГ ПЕЧАТЕЙ",
+      "start": 1080,
+      "hp": 7069,
+      "maxHp": 7069,
+      "end": 1467
+    },
+    {
+      "wave": 7,
+      "type": 0,
+      "finalGuardian": false,
+      "title": "КОСТЯНОЙ МАРШАЛ",
+      "start": 1260,
+      "hp": 9223,
+      "maxHp": 9223,
+      "end": 1359
+    },
+    {
+      "wave": 8,
+      "type": 1,
+      "finalGuardian": false,
+      "title": "ПРИЗРАЧНЫЙ АББАТ",
+      "start": 1440,
+      "hp": 11769,
+      "maxHp": 11769,
+      "end": 1543
+    },
+    {
+      "wave": 9,
+      "type": 2,
+      "finalGuardian": false,
+      "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+      "start": 1620,
+      "hp": 14739,
+      "maxHp": 14739,
+      "end": 1753
+    },
+    {
+      "wave": 10,
+      "type": 0,
+      "finalGuardian": true,
+      "title": "ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",
+      "start": 1800,
+      "hp": 16400,
+      "maxHp": 16400,
+      "end": null,
+      "remainingHp": 10988
+    }
+  ],
+  "upgradeCount": 39,
+  "evolutions": [
+    "Эволюция: Адское пламя",
+    "Эволюция: Цепи заточения",
+    "Эволюция: Луна жнеца"
+  ],
+  "purchases": [
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 142
+    },
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 22
+    }
+  ],
+  "cashStart": 22,
+  "payout": {
+    "total": 318,
+    "earned": 254,
+    "lost": 64
+  },
+  "finalWallet": 276,
+  "damageEvents": {
+    "count": 156,
+    "sum": 1455.256749898651
+  },
+  "deathCause": {
+    "type": "hurt",
+    "at": 1866.1199999988828,
+    "x": 521.4,
+    "y": 422.9,
+    "hp": 0,
+    "maxHp": 171,
+    "sourceType": 3,
+    "big": false,
+    "kind": "contact",
+    "kindLabel": "Контакт",
+    "title": "Падший рыцарь",
+    "attack": "Контакт",
+    "mode": "contact",
+    "tip": "Контактный урон: держи дистанцию до врага. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+    "icon": "⚔",
+    "sx": 523.1,
+    "sy": 433.8,
+    "hpBefore": 9.329803759422866,
+    "amount": 9.329803759422866,
+    "armor": 2.134596023999329,
+    "trait": 5.635333503358227,
+    "resolved": 10.01837067263685,
+    "lethal": true
+  },
+  "lowHpSeconds": 5.84,
+  "minimumHpAt": 1864.08,
+  "minAliveHpRatio": 0.025,
+  "casts": 3567,
+  "impacts": 8484,
+  "acceptedPrimary": 8483,
+  "primaryAppliedDamage": 328372.17565988644,
+  "ultimateUses": 80,
+  "ultimateMarks": 320,
+  "ultimateBursts": 320,
+  "ultimateStages": {
+    "hex-mark": 320,
+    "hex-burst": 320
+  },
+  "acceptedDashes": 389,
+  "defended": {
+    "dawnWard": 55,
+    "silentBell": 21
+  },
+  "hurtCount": 156,
+  "appliedHurt": 1465.6647258033531,
+  "revives": 0,
+  "guardianDeath": null,
+  "finalStats": {
+    "damage": 36.179,
+    "speed": 84.296,
+    "regen": 1.47,
+    "armor": 0.12,
+    "rate": 0.5,
+    "fire": 5,
+    "bolt": 0,
+    "blades": 0,
+    "multi": 1,
+    "spear": 0,
+    "poison": 0,
+    "ice": 0,
+    "gust": 0,
+    "dragon": 0,
+    "leech": 0.04
+  }
+}

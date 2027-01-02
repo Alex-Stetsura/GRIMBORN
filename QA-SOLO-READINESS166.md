@@ -33,3 +33,35 @@ This is an inventory of actual verified evidence, not an estimate of percentage 
 Do not call 1.0 complete by counting versions or QA files. Each criterion needs visibly correct play, no material regression, and honest device validation. Keep MAIN on the last verified revision while experiments are isolated. User-facing release notes distinguish live features, withheld visual variants and tests. Multiplayer is explicitly outside this solo phase.
 
 Follow-up on the same exact baseline, after the initial inventory: `QA-WITCH-EARNED167.md` records one genuinely earned new no-heal route using the prior failed Knight profile and legal permanent purchases; it won at 34:29.52, with zero absolute HP recovery and native persistent Witch unlock. Actual short ordinary Witch selection and coven activations followed. This closes the missing acquisition evidence for Witch, not the broad balance gate. The source/game was not changed to force the result.
+
+## Follow-up through the verified TEST.168 release
+
+- **Content:** all eight ordinary chapter replay decisions now have native
+  distinct actions, genuine clear-gated starts and final-win lore-only
+  records. Abyss is the last chapter added (`QA-ABYSS-GATES-REPLAY167.md`),
+  not the previously withheld alternate structural expedition. All seven
+  ordinary trials now explain the actual goal/counter, deadline and outcome
+  (`QA-TRIAL-RESULT-FEEDBACK168.md`). The ordinary bestiary shows existing
+  model portraits only for discovered enemies (`QA-BESTIARY-PORTRAITS168.md`).
+  These are not a claim that every chapter has sufficient long-term variety.
+- **Balance:** the first genuine Witch entitlement was earned by an actual
+  no-heal route (`QA-WITCH-EARNED167.md`). The subsequent separate ordinary
+  Wanderer Witch run failed at 27:36 (`QA-WITCH-FULL168.md`), without forcing
+  choices or altering class stats. The release gate remains open for all
+  classes and difficulties; evidence does not justify a blanket adjustment.
+- **Fair play:** displaced regional rushes no longer deliver a hit outside
+  their committed warning after a Gust (`QA-NIGHT-DASH-DISPLACED167.md`);
+  Fortress wide physical bolt attacks respect intact wall corners
+  (`QA-FORTRESS-STRIP-COVER-CORNERS168.md`). Original legal hits and unrelated
+  attack types remain tested, not globally nerfed.
+- **Technical:** failed control-layout saves retain the unsaved draft and
+  allow a retry (`QA-MOBILE-CONTROLS-STORAGE167.md`); native keyboard Space
+  on other focused HUD actions no longer spends the dash
+  (`QA-HUD-KEYBOARD168.md`). Public desktop Chrome entry and Pause/Space
+  checked after TEST.168 Pages publication. All 67 combined release groups
+  passed; physical iPhone/Safari and native iOS signing remain explicitly
+  unverified. `QA-PHYSICAL-IPHONE-GATE.md` is the current device checklist.
+- **Visual reserves:** neither this release nor the earlier .167 release
+  incorporates previously withheld ultimate/renderer prototypes. Their
+  objective performance acceptance remains unresolved; no threshold or
+  prior failed timing result is waived.
