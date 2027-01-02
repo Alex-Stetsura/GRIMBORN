@@ -1,0 +1,106 @@
+{
+  "native": true,
+  "parity": [
+    {
+      "firstMenu": "30e1b4b76763ec900e507561a8b373242bef5f216c889e483144b29db458b7ef"
+    },
+    {
+      "scenario": "first-default",
+      "trace": "6fd5edd36c8071999069ceef320baf32db57e61f5b38521ed2f6b9e20064b501",
+      "px": "3dc82f3d67341ea7d3c6d059cc55abc01c4c85083a8767b9fe82c2beb2408674"
+    },
+    {
+      "firstWin": 120,
+      "save": "d349a96a28357cc184bef8c89cbf8e87973580995a4c8a5c5f175bb3f32d391d"
+    },
+    {
+      "scenario": "cleared-default",
+      "trace": "d68f06b3cd894810e9a18669f70646e45bd5a68144eefdb6f49960694b88d6ac",
+      "px": "3dc82f3d67341ea7d3c6d059cc55abc01c4c85083a8767b9fe82c2beb2408674"
+    },
+    {
+      "scenario": "replay-0",
+      "routeTrace": "12a86c544c55afe9e990864fbd2d8e6cd8e4a850e061245dbdc1786f90b9ac9d",
+      "beforeFinal": "f0c995aec7806e3dffbb73b109b5d8741eaac1e63af25cd81a651194ff1a5d63",
+      "after": "e561367d97f09c5533d92bda0503ceb82b852607caf54eba8f4f37964b186d16",
+      "finalPx": "712042880c10cc323726d55e773540101190f82e942182b35a3f3c747dfc5c1c",
+      "delta": 132,
+      "save": "64f0fbbbe5288abfd73f5e4bda5d2de42a9613ca4827fb5dc1d6fb4a0e4817fe"
+    },
+    {
+      "scenario": "replay-1",
+      "routeTrace": "da089775b0646371b1003c0786e3c41af7ffd524251b3e3d5517fcec89c1f80e",
+      "beforeFinal": "e2de08a4473dbecb86ff21c4fc6df8e5cbd6b9dd8f77c309241e946b84d4c421",
+      "after": "e2de08a4473dbecb86ff21c4fc6df8e5cbd6b9dd8f77c309241e946b84d4c421",
+      "finalPx": "4fbb07ad855d665a2a86006c49b709f9da676c205df486c5cd8c8e773f3ed8a0",
+      "delta": 306,
+      "save": "5cad9009310f06f19f2f1bef1700fadc4754c4b57c9c2b5a98b163a1424c0a2e"
+    },
+    {
+      "scenario": "replay-2",
+      "routeTrace": "e89c68bf1c1e46cbb6df2465e3dab937ac054e740054ada036212e42e0a5c1ec",
+      "beforeFinal": "bbcbfb536c346af15c77142139ef497e62fd2bff1302069416758f9b6bba85b9",
+      "after": "bbcbfb536c346af15c77142139ef497e62fd2bff1302069416758f9b6bba85b9",
+      "finalPx": "53922d1779188813a28bb21b093f3f883c53f8f31834d80a9c31890c32634a4f",
+      "delta": 246,
+      "save": "4ec0e052a4008fd056d80b07d5172aaf4ae46aeee95cc6e1041773384f959a49"
+    },
+    {
+      "scenario": "replay-3",
+      "routeTrace": "2e0eed1666f63f3ae80dcb8a26cf9ee154b0ce44cd238cb2f94f1bcf2e0678f8",
+      "beforeFinal": "a512372b47851a6157cf7aa13c6313833499e6db32d7729eab3784e4eafd8a6d",
+      "after": "1bac57dd620b38ac4df6f0d8fede716f69f6df0f6415e756375e23992d26ee97",
+      "finalPx": "50cfee0ffc6ff1a013e48c43454d3d07112a73a3a265a8342ba56c0986517c15",
+      "delta": 132,
+      "save": "70bd9696107720880a2bf2018199538ac21923a5f3e41244dda32142629033e2"
+    }
+  ],
+  "modeTraces": [
+    {
+      "mode": "trial",
+      "trace": "25d34deb0e49547975532f447fdd7729f810ad05e3888d66da24c5f7c6f45fe3",
+      "px": "a3be32c40e1648ef97dce052b9033f454cee48e327a8db8dd52d3be86ce5c52b"
+    },
+    {
+      "mode": "expedition",
+      "trace": "7a44d3e91d804440bbc50137487f37636e01f44b03ff45200034b2c68c7a4f95",
+      "px": "f2c028ae504ca1149ed9f04760cbbb582f2771b9b288ad52d0f4a8180da65616"
+    },
+    {
+      "mode": "echo",
+      "trace": "a3e79f0088b99f22283f7483c7a780f7bead2130956dc718d99d9f048889830d",
+      "px": "afe246329a7404cf84a85e924a0294797e44698ff91b0e6be9f4f21a6874017f"
+    }
+  ],
+  "records": [
+    {
+      "which": "safe",
+      "selected": true,
+      "key": "throne",
+      "delta": 132,
+      "recorded": 0
+    },
+    {
+      "which": "risk",
+      "selected": true,
+      "key": "hunt",
+      "delta": 306,
+      "recorded": 0
+    },
+    {
+      "which": "risk",
+      "selected": true,
+      "key": "hunt",
+      "delta": 246,
+      "recorded": 0
+    },
+    {
+      "which": "safe",
+      "selected": false,
+      "key": "throne",
+      "delta": 132,
+      "recorded": 0
+    }
+  ],
+  "negative": []
+}

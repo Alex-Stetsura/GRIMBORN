@@ -1,0 +1,275 @@
+{
+  "status": "PASS",
+  "source": "isolated override",
+  "physicalIPhone": false,
+  "rows": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "menu",
+      "kind": "baseline",
+      "closed": true,
+      "appliedDespiteFailure": true,
+      "rawPreserved": true,
+      "reloadRestoresOld": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "menu",
+      "kind": "QuotaExceededError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "menu",
+      "kind": "SecurityError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "menu",
+      "kind": "retry",
+      "oneWrite": true,
+      "baselineSuccessExact": true,
+      "reloadExact": true,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "menu",
+      "kind": "cancel",
+      "closed": true,
+      "rawPreserved": true,
+      "appliedUnchanged": true,
+      "progressUnchanged": true,
+      "noWrite": true,
+      "freshAlertHidden": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "pause",
+      "kind": "baseline",
+      "closed": true,
+      "appliedDespiteFailure": true,
+      "rawPreserved": true,
+      "reloadRestoresOld": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "pause",
+      "kind": "QuotaExceededError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "pause",
+      "kind": "SecurityError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "pause",
+      "kind": "retry",
+      "oneWrite": true,
+      "baselineSuccessExact": true,
+      "reloadExact": true,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "entry": "pause",
+      "kind": "cancel",
+      "closed": true,
+      "rawPreserved": true,
+      "appliedUnchanged": true,
+      "progressUnchanged": true,
+      "noWrite": true,
+      "freshAlertHidden": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "menu",
+      "kind": "baseline",
+      "closed": true,
+      "appliedDespiteFailure": true,
+      "rawPreserved": true,
+      "reloadRestoresOld": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "menu",
+      "kind": "QuotaExceededError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "menu",
+      "kind": "SecurityError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "menu",
+      "kind": "retry",
+      "oneWrite": true,
+      "baselineSuccessExact": true,
+      "reloadExact": true,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "menu",
+      "kind": "cancel",
+      "closed": true,
+      "rawPreserved": true,
+      "appliedUnchanged": true,
+      "progressUnchanged": true,
+      "noWrite": true,
+      "freshAlertHidden": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "pause",
+      "kind": "baseline",
+      "closed": true,
+      "appliedDespiteFailure": true,
+      "rawPreserved": true,
+      "reloadRestoresOld": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "pause",
+      "kind": "QuotaExceededError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "pause",
+      "kind": "SecurityError",
+      "editorRetained": true,
+      "draftRetained": true,
+      "appliedUnchanged": true,
+      "rawPreserved": true,
+      "progressUnchanged": true,
+      "visibleAlert": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "pause",
+      "kind": "retry",
+      "oneWrite": true,
+      "baselineSuccessExact": true,
+      "reloadExact": true,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "entry": "pause",
+      "kind": "cancel",
+      "closed": true,
+      "rawPreserved": true,
+      "appliedUnchanged": true,
+      "progressUnchanged": true,
+      "noWrite": true,
+      "freshAlertHidden": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "native": true,
+    "parity": 8,
+    "modeTraces": 3,
+    "records": [
+      {
+        "which": "safe",
+        "selected": true,
+        "key": "throne",
+        "delta": 132,
+        "recorded": 1
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "hunt",
+        "delta": 306,
+        "recorded": 2
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "hunt",
+        "delta": 246,
+        "recorded": 2
+      },
+      {
+        "which": "safe",
+        "selected": false,
+        "key": "throne",
+        "delta": 132,
+        "recorded": 2
+      }
+    ],
+    "negative": [
+      "hunt without gate",
+      "forged event/blocked landing",
+      "death after gate",
+      "foreign final",
+      "foreign final after hunt"
+    ]
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "native": true,
+    "parity": 8,
+    "modeTraces": 3,
+    "records": [
+      {
+        "which": "safe",
+        "selected": true,
+        "key": "throne",
+        "delta": 132,
+        "recorded": 1
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "hunt",
+        "delta": 306,
+        "recorded": 2
+      },
+      {
+        "which": "risk",
+        "selected": true,
+        "key": "hunt",
+        "delta": 246,
+        "recorded": 2
+      },
+      {
+        "which": "safe",
+        "selected": false,
+        "key": "throne",
+        "delta": 132,
+        "recorded": 2
+      }
+    ],
+    "negative": [
+      "hunt without gate",
+      "forged event/blocked landing",
+      "death after gate",
+      "foreign final",
+      "foreign final after hunt"
+    ]
+  }
+]

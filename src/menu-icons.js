@@ -83,6 +83,24 @@ const MenuIcons=(()=>{
   // Same real native model as projectile/gear, not an unrelated old tile.
   // Multi arrows and other conceptual spell cards retain their original
   // iconography; already approved bell, compass, drake and reliquary untouched.
+  // A full flight cell is wide and off-centre; in the 40px inventory slot
+  // the old horizontal raven pose read as a thin shadow. Use the same
+  // approved live frame with naturally raised wings, crop only transparent
+  // margins, and center it without changing the model or the world renderer.
+  if(kind==="raven"&&window.WeaponPhysicalArt){
+   if(cache.has(id))return cache.get(id);
+   const src=window.WeaponPhysicalArt.sprite("raven",evo,0);
+   const px=src?.getContext("2d")?.getImageData?.(0,0,src.width,src.height)?.data;
+   if(px){
+    let l=src.width,t=src.height,r=-1,b=-1;
+    for(let y=0;y<src.height;y++)for(let x=0;x<src.width;x++)if(px[(y*src.width+x)*4+3]){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+    if(r>=l&&b>=t){
+     const w=r-l+1,h=b-t+1,k=170/Math.max(w,h),v=document.createElement("canvas");v.width=v.height=192;
+     const g=v.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+     g.drawImage(src,l,t,w,h,(192-w*k)/2,(192-h*k)/2,w*k,h*k);cache.set(id,v);return v;
+    }
+   }
+  }
   if(window.WeaponPhysicalArt&&["spear","poison","ice","chakram","runeMine","hammer","boneShield","graveChain","raven","blades"].includes(kind))return window.WeaponArtV2?.iconAsset(kind,evo)||null;
   if(id==="funeralLantern"||id==="EfuneralLantern")return window.WeaponArtV2?.iconAsset(id==="EfuneralLantern"?"funeralLantern":id,id==="EfuneralLantern")||null;
   if(cache.has(id))return cache.get(id);

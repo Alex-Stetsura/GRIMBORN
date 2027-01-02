@@ -1,0 +1,334 @@
+--- a/src/cathedral-chimes.js
++++ b/src/cathedral-chimes.js
+@@ -216,7 +216,7 @@
+ // run; only a land with its actual Guardian clear may offer an alternative.
+ const ChapterReplayChoice=(()=>{
+  let next=null,active=null;
+- const available=(id=5)=>[0,1,2,3,4,5,6].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===3&&!!RouteChoices.layout(3)?.swamp||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true)||id===6&&!!NecropolisEpitaphs.layout(SideQuestRules.positions(6).quest));
++ const available=(id=5)=>[0,1,2,3,4,5,6,7].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===3&&!!RouteChoices.layout(3)?.swamp||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true)||id===6&&!!NecropolisEpitaphs.layout(SideQuestRules.positions(6).quest)||id===7&&!!RouteChoices.layout(7)?.abyss&&!!AbyssQuestFold.layout(LocationGeometry.clearing(7,SideQuestRules.positions(7).quest.x,SideQuestRules.positions(7).quest.y,125)));
+  const selected=id=>next===id;
+  function select(alternate){
+   if(state!=="menu"||typeof alternate!=="boolean"||!available(map)||CampaignMapLoad.active())return false;
+@@ -232,11 +232,11 @@
+  function clear(){next=null;}
+  function controls(id){
+   if(map!==id||!available(id))return "";
+-  const cathedral=id===5,forest=id===0,village=id===2,swamp=id===3,fortress=id===4,necropolis=id===6,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":swamp?"Цепь — прежнее поручение. Переправа — пройди по сухой насыпи либо подними цепь и дождись настоящего отведённого всплытия Хранителя. Обе записи только после победы, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":necropolis?"Имена — прежнее поручение. Покой свиты — вспомни имена и запечатай один из двух саркофагов Царя: стража или колесницы. Другая часть Свиты выйдет в бой. Запись после победы, без дополнительного золота.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":swamp?"ЦЕПЬ БОЛОТНИКА":fortress?"ЗНАМЯ ЛЕГИОНА":necropolis?"ИМЕНА ЦАРЕЙ":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":swamp?"ПЕРЕПРАВА БОЛОТНИКА":fortress?"ОСАДНЫЙ ТАЙНИК":necropolis?"ПОКОЙ СВИТЫ":"ЭХО ПОД КАМНЕМ";
++  const cathedral=id===5,forest=id===0,village=id===2,swamp=id===3,fortress=id===4,necropolis=id===6,abyss=id===7,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":swamp?"Цепь — прежнее поручение. Переправа — пройди по сухой насыпи либо подними цепь и дождись настоящего отведённого всплытия Хранителя. Обе записи только после победы, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":necropolis?"Имена — прежнее поручение. Покой свиты — вспомни имена и запечатай один из двух саркофагов Царя: стража или колесницы. Другая часть Свиты выйдет в бой. Запись после победы, без дополнительного золота.":abyss?"Печать — прежнее поручение. Врата — разрушь печать, пройди врата в Последнем обете и заверши охоту; либо обойди разлом и соверши рывок через врата Регента в финале. Записи только после победы, без дополнительного золота.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":swamp?"ЦЕПЬ БОЛОТНИКА":fortress?"ЗНАМЯ ЛЕГИОНА":necropolis?"ИМЕНА ЦАРЕЙ":abyss?"ПЕЧАТЬ БЕЗДНЫ":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":swamp?"ПЕРЕПРАВА БОЛОТНИКА":fortress?"ОСАДНЫЙ ТАЙНИК":necropolis?"ПОКОЙ СВИТЫ":abyss?"ДВОЕ ВРАТ":"ЭХО ПОД КАМНЕМ";
+   const chosen=selected(id),progress=ChapterJourney.replayProgress(id);
+   return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ${head}</b><small>${note}</small>${progress?`<small style="display:block;margin-top:5px">Записи повторных поручений: ${progress.done}/${progress.total}</small>`:""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!chosen?"start":""}" onclick="ChapterReplayChoice.select(false)">${!chosen?"✓ ":""}${first}</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${chosen?"start":""}" onclick="ChapterReplayChoice.select(true)">${chosen?"✓ ":""}${second}</button></div></div>`;
+  }
+- const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===3?" · переправа болотника":map===4?" · осадный тайник":map===6?" · покой свиты":" · Эхо под камнем":"";
++ const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===3?" · переправа болотника":map===4?" · осадный тайник":map===6?" · покой свиты":map===7?" · двое врат":" · Эхо под камнем":"";
+  GameEvents.on("run:beforeStart",()=>{active=null;});
+  return Object.freeze({available,select,consume,caveActive,activeFor,clear,controls,summary});
+ })();
+--- a/src/story.js
++++ b/src/story.js
+@@ -230,7 +230,14 @@
+  const forestScout=Object.freeze({goal:"Разведать переправу",site:"Старая застава",title:"ПЕРЕПРАВА",outcomes:Object.freeze({bridge:Object.freeze({label:"Засада на мосту уничтожена",lore:"Старая переправа разведана через мост; отряд засады повержен. Дорога подтверждена победой над Хранителем."}),bank:Object.freeze({label:"Обход реки разведан",lore:"Найдена дорога вдоль берега, не через мост. Путь остался в летописи после победы над Хранителем."})})});
+  const swampCrossing=Object.freeze({goal:"Разведать переправу болотника",site:"Затонувший знак",title:"ПЕРЕПРАВА БОЛОТНИКА",outcomes:Object.freeze({bank:Object.freeze({label:"Сухая насыпь разведана",lore:"Сухая дорога через трясину пройдена без цепи и засады. Хранитель болот повержен без этой помощи."}),chain:Object.freeze({label:"Всплытие отведено цепью",lore:"Цепь поднята после засады. В финальном бою Хранитель действительно всплыл в отведённой точке; переправа подтверждена победой."})})});
+  const necropolisRetinue=Object.freeze({goal:"Вспомнить имена для царской свиты",site:"Поминальная печать",title:"ПОКОЙ СВИТЫ",outcomes:Object.freeze({guard:Object.freeze({label:"Саркофажный страж упокоен",lore:"В царском склепе вновь прочитаны имена. Имя удержало Стража в саркофаге; в бою с Царём осталась только Колесница."}),chariot:Object.freeze({label:"Костяная колесница упокоена",lore:"В царском склепе вновь прочитаны имена. Имя удержало Колесницу в саркофаге; в бою с Царём остался только Страж."})})});
++ const abyssGates=Object.freeze({goal:"Выбрать путь к одним из врат",site:"Разбитая печать",title:"ДВОЕ ВРАТ",outcomes:Object.freeze({hunt:Object.freeze({label:"Врата обета пройдены",lore:"Печать расколота, врата у обелиска действительно пройдены в бою с Отступником, охота завершена. Регент повержен."}),throne:Object.freeze({label:"Врата Регента пройдены",lore:"Обход разлома вывел к трону без разрушения печати. В финальном бою совершён настоящий рывок через врата Регента, затем он был повержен."})})});
+  let run=null;
++ function abyssReplayRecords(){
++  const raw=save.story.abyssGatesReplay,entries={};
++  if(raw?.version!==1||!raw.entries||typeof raw.entries!=="object"||Array.isArray(raw.entries))return entries;
++  for(const key of Object.keys(abyssGates.outcomes)){const v=raw.entries[key];if(v&&Number.isInteger(v.hero)&&v.hero>=0&&v.hero<heroes.length&&Number.isInteger(v.tier)&&v.tier>=0&&v.tier<3)entries[key]={hero:v.hero,tier:v.tier};}
++  return entries;
++ }
+  function swampReplayRecords(){
+   const raw=save.story.swampCrossingReplay,entries={};
+   if(raw?.version!==1||!raw.entries||typeof raw.entries!=="object"||Array.isArray(raw.entries))return entries;
+@@ -265,6 +272,7 @@
+   if(id===3)return {done:Object.keys(swampReplayRecords()).length,total:2};
+   if(id===4)return {done:Object.keys(fortressReplayRecords()).length,total:2};
+   if(id===6)return {done:Object.keys(necropolisReplayRecords()).length,total:2};
++  if(id===7)return {done:Object.keys(abyssReplayRecords()).length,total:2};
+   return null;
+  }
+  function clean(raw){const entries={};if(raw?.version===1&&raw.entries&&typeof raw.entries==="object"&&!Array.isArray(raw.entries))for(const [i,d] of defs.entries()){
+@@ -291,6 +299,7 @@
+   if(map===3&&ChapterReplayChoice.activeFor(3)&&CampaignProgress.isCleared(3)&&route?.swamp&&route.phase==="waiting")run.alt={q:route,done:false,kind:"swamp"};
+   if(map===4&&ChapterReplayChoice.activeFor(4)&&CampaignProgress.isCleared(4)&&route?.map===4&&route.phase==="waiting")run.alt={q:route,done:false,kind:"fortress",scouted:null};
+   if(map===6&&ChapterReplayChoice.activeFor(6)&&CampaignProgress.isCleared(6)&&q===sideQuest&&q.def.id==="royalNames"&&q.necropolis&&q.phase==="waiting")run.alt={q,done:false,kind:"necropolis"};
++  if(map===7&&ChapterReplayChoice.activeFor(7)&&CampaignProgress.isCleared(7)&&route?.abyss&&route.phase==="waiting"&&sideQuest?.def.id==="voidOath"&&sideQuest.phase==="waiting"&&AbyssQuestFold.layout(sideQuest))run.alt={q:route,hunt:sideQuest,done:false,kind:"abyss"};
+  }
+  const same=()=>!!run&&run.player===p&&run.map===map&&enabled();
+  const kills=(q,field)=>q.targets?.length===3&&q.targets.every(e=>e.dead&&e[field]&&e.killOwnerId==="solo");
+@@ -333,6 +342,10 @@
+    if(q.selected==="safe"&&!q.spawned&&q.targets.length===0&&!q.swamp.chainRecovered&&!q.swamp.chainUsed)return "bank";
+    if(q.selected==="risk"&&proof()==="chain"&&SwampCrossing.replayResult(guardianRun.enemy,q))return "chain";
+   }
++  if(alt.kind==="abyss"&&map===7&&q===RouteChoices.current&&q.map===7&&q.ownerId==="solo"&&q.abyss&&q[q.selected]&&q.index===q[q.selected].length){
++   if(q.selected==="safe"&&!q.spawned&&q.targets.length===0&&!q.abyss.broken&&GuardianBattleShifts.replayCrossed(guardianRun.enemy))return "throne";
++   const h=alt.hunt;if(q.selected==="risk"&&proof()==="seal"&&h===sideQuest&&h.def.id==="voidOath"&&h.phase==="done"&&h.rewarded&&h.spawned&&kills(h,"questKilled")&&AbyssQuestFold.replayCrossed(h,q))return "hunt";
++  }
+   if(alt.kind==="fortress"&&map===4){
+    const code=fortressRouteProof(q),aid=FortressRouteAid.snapshot(),g=guardianRun.enemy;
+    if(code&&alt.scouted===code&&aid?.kind===code&&aid.resolved===code&&aid.phase==="spent"&&aid.guardian===g&&g?.finalGuardian&&g.guardianId==="fortress"&&g.guardianMap===4)return code;
+@@ -346,6 +359,7 @@
+  function observeAlternate(event,source){
+   const alt=run?.alt;if(!alt||alt.done||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==map)return;
+   if(alt.kind==="necropolis")return;
++  if(alt.kind==="abyss"&&(source!=="quest"||event.id!==alt.hunt.def.id||event.secret!==false))return;
+   if(alt.kind==="fortress"){
+    if(source!=="route"||event.path!==alt.q.selected||alt.scouted)return;
+    alt.scouted=fortressRouteProof(alt.q);return;
+@@ -382,6 +396,10 @@
+   if(alt?.kind!=="necropolis"||alt.done||state!=="play"||p.hp<=0||e?.ownerId!=="solo"||e.map!==6||!Object.hasOwn(necropolisRetinue.outcomes,code)||alternateProof()!==code)return;
+   alt.done=code;GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map:6,outcome:code});
+  });
++ GameEvents.on("guardian:foldCross",e=>{
++  const alt=run?.alt;if(alt?.kind!=="abyss"||alt.done||state!=="play"||p.hp<=0||e?.guardian!==guardianRun.enemy||alternateProof()!=="throne")return;
++  alt.done="throne";GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map:7,outcome:"throne"});
++ });
+  GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);observeAlternate(e,"quest");});
+  GameEvents.on("route:complete",e=>{if(run?.def.source==="route")observe(e);observeAlternate(e,"route");});
+  function settle(win){
+@@ -390,8 +408,8 @@
+   const result={field:!!outcome,label:outcome?run.def.outcomes[outcome]:run.def.goal,earned:0,already:!!record(map)};
+   if(run.alt){
+    const code=run.alt.done&&alternateProof()===run.alt.done?run.alt.done:null;
+-   const forest=run.alt.kind==="forest",village=run.alt.kind==="village",swamp=run.alt.kind==="swamp",fortress=run.alt.kind==="fortress",necropolis=run.alt.kind==="necropolis";
+-   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):swamp?!!(code&&swampReplayRecords()[code]):fortress?!!(code&&fortressReplayRecords()[code]):necropolis?!!(code&&necropolisReplayRecords()[code]):village?!!villageReplayRecord():!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:swamp?swampCrossing.outcomes[code]?.label||swampCrossing.title:fortress?fortressCache.outcomes[code]?.label||fortressCache.title:necropolis?necropolisRetinue.outcomes[code]?.label||necropolisRetinue.title:village?villageDebt.label:caveEcho.label,kind:run.alt.kind,code,scouted:fortress?!!run.alt.scouted:undefined};
++   const forest=run.alt.kind==="forest",village=run.alt.kind==="village",swamp=run.alt.kind==="swamp",fortress=run.alt.kind==="fortress",necropolis=run.alt.kind==="necropolis",abyss=run.alt.kind==="abyss";
++   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):swamp?!!(code&&swampReplayRecords()[code]):fortress?!!(code&&fortressReplayRecords()[code]):necropolis?!!(code&&necropolisReplayRecords()[code]):abyss?!!(code&&abyssReplayRecords()[code]):village?!!villageReplayRecord():!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:swamp?swampCrossing.outcomes[code]?.label||swampCrossing.title:fortress?fortressCache.outcomes[code]?.label||fortressCache.title:necropolis?necropolisRetinue.outcomes[code]?.label||necropolisRetinue.title:abyss?abyssGates.outcomes[code]?.label||abyssGates.title:village?villageDebt.label:caveEcho.label,kind:run.alt.kind,code,scouted:fortress?!!run.alt.scouted:undefined};
+   }
+   if(!win||p.hp<=0||time<1800||!guardianRun.defeated)return result;
+   const e=guardianRun.enemy,arm=guardianRun.arm;
+@@ -404,6 +422,7 @@
+    else if(result.alternate.kind==="swamp"){const entries=swampReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.swampCrossingReplay={version:1,entries};}
+    else if(result.alternate.kind==="fortress"){const entries=fortressReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.fortressCacheReplay={version:1,entries};}
+    else if(result.alternate.kind==="necropolis"){const entries=necropolisReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.necropolisRetinueReplay={version:1,entries};}
++   else if(result.alternate.kind==="abyss"){const entries=abyssReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.abyssGatesReplay={version:1,entries};}
+    else if(result.alternate.kind==="village")save.story.villageDebtReplay={version:1,outcome:"cart",hero,tier:level};
+    else save.story.caveEchoReplay={version:1,outcome:"echo",hero,tier:level};
+    result.alternate.recorded=true;
+@@ -417,9 +436,15 @@
+  function quiet(paused=false){return same()&&(state==="play"||paused&&state==="pause")&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!sideQuestActive()&&!RouteChoices.active()&&!encounterActive()&&!portalMode&&p.hp>0;}
+  function target(paused=false){
+   if(!quiet(paused))return null;
++  if(run.alt?.kind==="abyss"){
++   const {q,hunt,done}=run.alt;if(done)return null;
++   const field=q.phase==="waiting",follow=q.phase==="done"&&q.selected==="risk"&&proof()==="seal"&&hunt.phase==="waiting"&&hunt.voidFold;
++   if(!field&&!follow)return null;const v=field?q.fork:hunt;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:field?abyssGates.site:hunt.def.site,track:true};
++  }
+   if(run.alt){const q=run.alt.q,forest=run.alt.kind==="forest",fortress=run.alt.kind==="fortress",swamp=run.alt.kind==="swamp",v=forest||fortress||swamp?q.fork:q;if(run.alt.done||q.phase!=="waiting")return null;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:forest?forestScout.site:swamp?swampCrossing.site:fortress?fortressCache.site:run.alt.kind==="necropolis"?necropolisRetinue.site:run.alt.kind==="village"?villageDebt.site:caveEcho.site,track:true};}
+   if(run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
+- function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:run.alt.kind==="village"?villageDebt.goal:run.alt.kind==="swamp"?swampCrossing.goal:run.alt.kind==="fortress"?fortressCache.goal:run.alt.kind==="necropolis"?necropolisRetinue.goal:caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
++ function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:run.alt.kind==="village"?villageDebt.goal:run.alt.kind==="swamp"?swampCrossing.goal:run.alt.kind==="fortress"?fortressCache.goal:run.alt.kind==="necropolis"?necropolisRetinue.goal:run.alt.kind==="abyss"?(run.alt.q.phase==="waiting"?abyssGates.goal:"Пройди врата в Последнем обете"):caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
++  if(run.alt?.kind==="abyss"){const {q,hunt,done}=run.alt;if(done)return "✧ ДВОЕ ВРАТ ✓ · ХРАНИТЕЛЬ В 30:00";if(q.phase==="done"&&q.selected==="safe")return "✧ ОБХОД ПРОЙДЕН · РЫВОК ЧЕРЕЗ ВРАТА В ФИНАЛЕ";if(["done","failed","declined"].includes(q.phase))return "✧ ДВОЕ ВРАТ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
+   if(run.alt){const forest=run.alt.kind==="forest",village=run.alt.kind==="village",swamp=run.alt.kind==="swamp",fortress=run.alt.kind==="fortress",necropolis=run.alt.kind==="necropolis";if(necropolis&&run.outcome==="epitaphs"&&proof()==="epitaphs")return "✧ ИМЕНА ВСПОМНЕНЫ · ЗАПЕЧАТАЙ САРКОФАГ В ФИНАЛЕ";if(swamp&&run.outcome==="chain"&&proof()==="chain"&&!run.alt.done)return "✧ ЦЕПЬ ПОДНЯТА · ОТВЕДИ ВСПЛЫТИЕ В ФИНАЛЕ";if(fortress&&run.alt.scouted)return "✧ ТАЙНИК РАЗВЕДАН · ПРИМЕНИ В ФИНАЛЕ";if(run.alt.done)return "✧ "+(forest?forestScout.title:village?villageDebt.title:swamp?swampCrossing.title:fortress?fortressCache.title:necropolis?necropolisRetinue.title:"ЭХО ПОД КАМНЕМ")+" ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ "+(forest?forestScout.title:village?villageDebt.title:swamp?swampCrossing.title:fortress?fortressCache.title:necropolis?necropolisRetinue.title:"ЭХО")+" НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
+   if(run.outcome)return "✧ ПОРУЧЕНИЕ ✓ · ХРАНИТЕЛЬ В 30:00";
+   if(["done","failed","declined"].includes(run.q.phase))return "✧ ПОРУЧЕНИЕ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";
+@@ -435,7 +460,7 @@
+   const alt=q.alternate;
+   if(!alt)return primary;
+   const note=alt.recorded?"запись в летописи · без дополнительной награды":alt.field&&alt.already?"летопись уже записана":alt.field?"запись только после победы над Хранителем":alt.kind==="fortress"&&alt.scouted?"тайник разведан, эффект в финале не получен":"поручение не выполнено";
+-  return primary+`<p>✧ ${alt.kind==="forest"||alt.kind==="swamp"||alt.kind==="fortress"||alt.kind==="necropolis"?alt.label:alt.kind==="village"?villageDebt.title:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
+- }
+- return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout,villageReplayRecord,villageDebt,fortressReplayRecords,fortressCache,swampReplayRecords,swampCrossing,necropolisReplayRecords,necropolisRetinue,replayProgress});
++  return primary+`<p>✧ ${alt.kind==="forest"||alt.kind==="swamp"||alt.kind==="fortress"||alt.kind==="necropolis"||alt.kind==="abyss"?alt.label:alt.kind==="village"?villageDebt.title:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
++ }
++ return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout,villageReplayRecord,villageDebt,fortressReplayRecords,fortressCache,swampReplayRecords,swampCrossing,necropolisReplayRecords,necropolisRetinue,abyssReplayRecords,abyssGates,replayProgress});
+ })();
+--- a/src/story-ui.js
++++ b/src/story-ui.js
+@@ -73,7 +73,7 @@
+    ${CampaignStory.chapters.map((chapter,i)=>{
+     const a=CampaignStory.available("m"+i+"-arrival"),won=CampaignStory.isCleared(i),isRead=CampaignStory.isSeen("m"+i+"-arrival");const decision=decisions[i];
+     return `<article class="story-journal-card ${a?"":"story-journal-locked"}"><div class="story-journal-title"><b>${esc(chapter.name)}</b><span>${won?"✓ ПРОЙДЕНО":a?"ОТКРЫТА":"🔒 ЗАКРЫТА"}</span></div><h3>${esc(chapter.title)}</h3><p>${a?esc(chapter.goal):"Открой эту землю, чтобы прочитать её главу."}</p>${won?`<aside>${esc(chapter.clue)}</aside>`:""}${a?`<aside><b>✧ ${esc(ChapterJourney.definition(i).goal)}</b><p>${esc(ChapterJourney.definition(i).lore)}</p>${ChapterJourney.record(i)?`<small>✓ ${esc(ChapterJourney.recordedLabel(i))} · поручение записано</small>`:`<small>+${ChapterJourney.amount(i)} ◈ при первой победе после выполнения. Не требуется для открытия следующей земли.</small>`}</aside>`:""}${decision?`<aside><b>✧ ${esc(decision.name)} · РЕШЕНИЕ</b><p>${esc(decision.decision)}</p><small>${decision.resolved?"✓ ":""}${esc(decision.outcome)}</small></aside>`:""}${i===0?Object.keys(ChapterJourney.forestReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.forestScout.outcomes[key].label)}</b><p>${esc(ChapterJourney.forestScout.outcomes[key].lore)}</p></aside>`).join(""):""}${i===1&&ChapterJourney.replayRecord()?`<aside><b>✧ ${esc(ChapterJourney.caveEcho.label)}</b><p>${esc(ChapterJourney.caveEcho.lore)}</p></aside>`:""}${i===2&&ChapterJourney.villageReplayRecord()?`<aside><b>✧ ${esc(ChapterJourney.villageDebt.label)}</b><p>${esc(ChapterJourney.villageDebt.lore)}</p></aside>`:""}${i===2&&typeof VillageWitnesses!=="undefined"&&VillageWitnesses.saved().length?`<aside>Память деревни · ${VillageWitnesses.saved().length}/2: ${esc(VillageWitnesses.label())}. Их свечи горят у мемориала.</aside>`:""}
+-     ${i===3?Object.keys(ChapterJourney.swampReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.swampCrossing.outcomes[key].label)}</b><p>${esc(ChapterJourney.swampCrossing.outcomes[key].lore)}</p></aside>`).join(""):""}${i===4?Object.keys(ChapterJourney.fortressReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.fortressCache.outcomes[key].label)}</b><p>${esc(ChapterJourney.fortressCache.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6?Object.keys(ChapterJourney.necropolisReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.necropolisRetinue.outcomes[key].label)}</b><p>${esc(ChapterJourney.necropolisRetinue.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.saved().length?'<aside><b>Надписи царского склепа · 3/3</b>'+NecropolisEpitaphs.saved().map(v=>'<p><b>'+esc(v.title)+'</b><br>'+esc(v.text)+'</p>').join("")+'</aside>':""}${ExpeditionLedger.entry(i)}<div class="story-journal-links"><button onclick="StoryUI.read('m${i}-arrival')" ${a?"":"disabled"}>${isRead?"ПЕРЕЧИТАТЬ":"НАЧАЛО"}</button><button onclick="StoryUI.read('m${i}-clear')" ${won?"":"disabled"}>${i===7&&!CampaignStory.ending()?"ВЫБОР ФИНАЛА":"СВИДЕТЕЛЬСТВО"}</button></div></article>`;
++     ${i===3?Object.keys(ChapterJourney.swampReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.swampCrossing.outcomes[key].label)}</b><p>${esc(ChapterJourney.swampCrossing.outcomes[key].lore)}</p></aside>`).join(""):""}${i===4?Object.keys(ChapterJourney.fortressReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.fortressCache.outcomes[key].label)}</b><p>${esc(ChapterJourney.fortressCache.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6?Object.keys(ChapterJourney.necropolisReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.necropolisRetinue.outcomes[key].label)}</b><p>${esc(ChapterJourney.necropolisRetinue.outcomes[key].lore)}</p></aside>`).join(""):""}${i===7?Object.keys(ChapterJourney.abyssReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.abyssGates.outcomes[key].label)}</b><p>${esc(ChapterJourney.abyssGates.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.saved().length?'<aside><b>Надписи царского склепа · 3/3</b>'+NecropolisEpitaphs.saved().map(v=>'<p><b>'+esc(v.title)+'</b><br>'+esc(v.text)+'</p>').join("")+'</aside>':""}${ExpeditionLedger.entry(i)}<div class="story-journal-links"><button onclick="StoryUI.read('m${i}-arrival')" ${a?"":"disabled"}>${isRead?"ПЕРЕЧИТАТЬ":"НАЧАЛО"}</button><button onclick="StoryUI.read('m${i}-clear')" ${won?"":"disabled"}>${i===7&&!CampaignStory.ending()?"ВЫБОР ФИНАЛА":"СВИДЕТЕЛЬСТВО"}</button></div></article>`;
+    }).join("")}
+    ${CampaignStory.isSeen("first-death")?'<button class="full" onclick="StoryUI.read(\'first-death\')">✧ ПЕРВОЕ ВОЗВРАЩЕНИЕ У КОСТРА</button>':""}
+    ${CampaignStory.ending()?'<button class="full" onclick="StoryUI.read(\'ending-'+CampaignStory.ending()+'\')">♛ ЭПИЛОГ · '+esc(CampaignStory.endings[CampaignStory.ending()].title)+'</button>':CampaignStory.isCleared(7)?'<button class="full start" onclick="StoryUI.read(\'m7-clear\')">ВЫБРАТЬ СУДЬБУ ПЕЧАТИ</button>':""}
+--- a/src/abyss-seal.js
++++ b/src/abyss-seal.js
+@@ -96,7 +96,7 @@
+ // existing obelisk must also be reachable on foot within the original radius.
+ const AbyssQuestFold=(()=>{
+  const R=330,reach=24,color="#dcb2f1",distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+- let owner=null,plan=null,linked=null;
++ let owner=null,plan=null,linked=null;const replayCrossings=new WeakMap();
+  const floorReady=()=>map===7&&!!p&&p.hp>0&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active;
+  const quiet=()=>floorReady()&&state==="play"&&!sideQuestBusy()&&!Expedition.active()&&!GuardianEcho.active();
+  const clear=(a,b,r=12)=>!LocationGeometry.firstBlock(7,a.x,a.y,b.x-a.x,b.y-a.y,r);
+@@ -165,6 +165,7 @@
+   if(!usable(q,at)){toast("ВРАТА ЗАНЯТЫ · ПОПРОБУЙ ПОЗЖЕ");return true;}
+   const dest=other(q,at).landing;q.voidFold.spent=true;
+   const from={x:p.x,y:p.y};p.x=dest.x;p.y=dest.y;release();
++  if(ChapterReplayChoice.activeFor(7))replayCrossings.set(q,{player:p,route:linked,fold:q.voidFold});
+   particle(at.x,at.y,color,12);particle(dest.x,dest.y,color,12);toast("ВРАТА ЗАКРЫЛИСЬ · ОДИН ПЕРЕХОД");
+   $("sideQuestInteract").classList.add("hidden");GameEvents.emit("abyss:quest-fold-cross",{map:7,questId:q.id,from,to:{...dest}});return true;
+  }
+@@ -181,5 +182,6 @@
+   }
+  }
+  GameEvents.on("run:beforeStart",reset);GameEvents.on("run:started",prepare);GameEvents.on("route:complete",link);
+- return Object.freeze({layout,choiceSuffix,rewardSuffix,offerText,questStatus,status,markers,prompt,interact,draw});
++ function replayCrossed(q,route){const r=q&&replayCrossings.get(q);return !!(r&&r.player===p&&owner===p&&r.route===route&&linked===route&&r.fold===q.voidFold&&q.voidFold.spent&&valid(q));}
++ return Object.freeze({layout,choiceSuffix,rewardSuffix,offerText,questStatus,status,markers,prompt,interact,draw,replayCrossed});
+ })();
+--- a/src/guardian-battle-shifts.js
++++ b/src/guardian-battle-shifts.js
+@@ -1,6 +1,7 @@
+ // Once-per-final fight changes: real existing troops, and real spatial portals.
+ // This layer preserves ordinary attacks and awards; no new boss health pool.
+ const GuardianBattleShifts=(()=>{
++ const replayCrossings=new WeakMap();
+  const valid=e=>!!(state==='play'&&p.hp>0&&e===guardianRun.enemy&&e?.finalGuardian&&!e.dead&&e.guardianMap===map&&GuardianArena.active()&&!e.echoTrial&&!p.challenge&&!chosenChallenge&&!window.CampaignCoop?.active);
+  const clear=(a,b,r=12)=>!LocationGeometry.firstBlock(map,a.x,a.y,b.x-a.x,b.y-a.y,r);
+  const legal=(pt,ar,r=12)=>dist(pt,ar)<ar.radius-r-6&&!LocationGeometry.blocked(map,pt.x,pt.y,r);
+@@ -88,6 +89,7 @@
+   const n=Math.hypot(dx,dy),exit={x:end.x+dx/n*22,y:end.y+dy/n*22};
+   if(!safeLanding(exit,ar,e)||!clear(end,exit,12)){q.blocked=time+.6;return false;}
+   const prev={x:p.x,y:p.y};p.x=exit.x;p.y=exit.y;q.readyDash=time+2.25;particle(start.x,start.y,'#ce98ed',12);particle(end.x,end.y,'#ce98ed',12);
++  if(ChapterReplayChoice.activeFor(7))replayCrossings.set(e,p);
+   GameEvents.emit('guardian:foldCross',{guardian:e,from:prev,to:{...exit},index:k});return true;
+  }
+  function status(){const e=guardianRun.enemy,m=marshalState(e),q=foldState(e);if(m)return 'СТРОЙ · '+m.slots.filter(s=>!s.mob.dead).length+' ВОИНОВ · '+Math.ceil(m.until-time)+'с';if(q)return 'ВРАТА · '+Math.ceil(q.until-time)+'с · '+(time<q.ready?'ОТКРЫТИЕ':time<q.readyDash?'ПЕРЕХОД':'РЫВОК');return '';}
+@@ -111,5 +113,6 @@
+   if(m)for(let i=0;i<2;i++)tag(m.points[i],'КРЫЛО '+(i+1)+' · '+m.slots.filter(s=>s.wing===i&&!s.mob.dead).length,'#f1ce95');
+   if(q)for(let i=0;i<2;i++)tag(q.points[i],q.points[i]===q.source&&e.abyssJudgment?.fold&&(e.warn>0||e.specialActive>0)?'ЛУЧ ИЗ ВРАТ':time<q.ready?'ВРАТА · СИГНАЛ':time<q.blocked?'ВРАТА · ЗАНЯТЫ':time<q.readyDash?'ВРАТА · ЖДИ':'ВРАТА · РЫВОК','#e5bcff');c.restore();
+  }
+- return Object.freeze({hit,advance,marshalGoal,foldOrigin,dashCross,status,draw,labels});
++ const replayCrossed=e=>!!(e&&e===guardianRun.enemy&&e.finalGuardian&&e.guardianMap===7&&e.guardianId==='abyss'&&replayCrossings.get(e)===p);
++ return Object.freeze({hit,advance,marshalGoal,foldOrigin,dashCross,status,draw,labels,replayCrossed});
+ })();
+--- /dev/null
++++ b/tests/abyss-replay-commission.cjs
+@@ -0,0 +1,116 @@
++/* Clean-source controlled ordinary Abyss replay: real E, native walking,
++   two actual gate receipts and real final Guardian defeat. Native capture uses
++   one VM/process per source/view. No FPS or organic 30-minute claim. */
++const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process");
++const root=path.resolve(__dirname,".."),digest=x=>crypto.createHash("sha256").update(x).digest("hex");
++if(process.argv[2]!=="--worker"){
++ const baseline=process.argv[2],out=process.argv[3]||"/tmp/gb-abyss-replay167/proof";assert(baseline,"exact baseline required");fs.mkdirSync(out,{recursive:true});
++ const rows=[];
++ for(const [w,h,hz] of [[390,844,22],[844,390,60]]){
++  const pair=[];
++  for(const [kind,dir] of [["base",baseline],["candidate",root]]){
++   const f=path.join(out,kind+"-"+w+".json"),child=cp.spawnSync(process.execPath,[__filename,"--worker",dir,kind,String(w),String(h),String(hz),out,f],{encoding:"utf8",stdio:["ignore","inherit","inherit"]});assert.equal(child.status,0,kind+" "+w+" worker failed");pair.push(JSON.parse(fs.readFileSync(f,"utf8")));
++  }
++  assert.deepEqual(pair[0].parity,pair[1].parity,"first/default/actual quest+ritual/settlement parity "+w);
++  assert.deepEqual(pair[0].modeTraces,pair[1].modeTraces,"other-mode parity "+w);
++  rows.push({viewport:[w,h],hz,native:pair[1].native,parity:pair[1].parity.length,modeTraces:pair[1].modeTraces.length,records:pair[1].records,negative:pair[1].negative});
++ }
++ fs.writeFileSync(path.join(out,"summary.json"),JSON.stringify(rows,null,2));console.log(JSON.stringify(rows,null,2));return;
++}
++const [, , ,dir,kind,ws,hs,hzs,out,output]=process.argv,w=Number(ws),h=Number(hs),hz=Number(hzs),candidate=kind==="candidate",native=process.env.NATIVE!=="0";
++let raw=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
++if(native)raw=raw.replace('let capture=false;', "let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(480,320);").replace('id,width:0,height:0,style:{}',"id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}").replace('getContext:()=>canvasContext(),',"getContext(){return id==='game'?nativeGame.getContext('2d'):canvasContext()},").replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')").replace('return {run,get,storage,','return {nativeGame,run,get,storage,');
++const load=new Function("require","__dirname",raw+";return load;")(require,__dirname),a=load(dir,[w,h]),r=a.run;
++const parity=[],modeTraces=[],negative=[];
++const px=(name,keep=false)=>{r("render()");if(!native)return "stub";const img=a.nativeGame.getContext("2d").getImageData(0,0,a.nativeGame.width,a.nativeGame.height).data;if(keep)fs.writeFileSync(path.join(out,kind+"-"+w+"-"+name+".png"),a.nativeGame.toBuffer("image/png"));return digest(img);};
++const trace=()=>digest(r(`JSON.stringify({p,enemies,gems,gold,time,state,sideQuest,sideSecret,route:RouteChoices.current,save:(()=>{const v=JSON.parse(JSON.stringify(save));delete v.story.abyssGatesReplay;return v;})()})`));
++const clean=()=>r(`JSON.stringify((()=>{const v=JSON.parse(JSON.stringify(save));delete v.story.abyssGatesReplay;return v;})())`);
++const receipt=()=>candidate?r('JSON.stringify(ChapterJourney.abyssReplayRecords())'):"{}";
++const keyE=()=>{a.events.keydown({code:"KeyE",preventDefault(){}});a.events.keyup({code:"KeyE"});};
++r(`var primary=0,alt=0,used=0,resolved=0;GameEvents.on("chapter:field-complete",()=>primary++);GameEvents.on("chapter:replay-field-complete",()=>alt++);GameEvents.on("abyss:quest-fold-cross",()=>used++);GameEvents.on("guardian:foldCross",()=>resolved++);save.campaign.unlocked.fill(true);map=7;main();openCampaignMaps();`);
++assert(!r("ChapterReplayChoice.available(7)||ChapterReplayChoice.select(true)||ChapterJourney.replayProgress(7)"));parity.push({firstMenu:digest(a.get("panel").innerHTML)});
++const setup=`encounterPlan=null;spawnCD=nextBoss=9999;p.need=1e9;p.hp=p.max=2000;p.regen=0;p.crit=0;p.damage=0;p.rate=9999;gameSettings.graphics='high';gameSettings.particles=false;gameSettings.shake=false;resetArtDensity();var dt=1/${hz},sq=RouteChoices.current;primary=alt=used=resolved=0;var step=()=>{time+=dt;anim+=dt;updatePlayer(dt);sideQuestUpdate(dt);RouteChoices.update(dt);atlasTravel()};var walk=v=>{let loops=0;while(dist(p,v)>1.5&&loops++<2400){const dd=dist(p,v);mx=(v.x-p.x)/dd*Math.min(1,dd/(p.speed*dt));my=(v.y-p.y)/dd*Math.min(1,dd/(p.speed*dt));step();if(LocationGeometry.blocked(map,p.x,p.y,12))throw Error('walk intersects terrain');}mx=my=0;if(loops>=2400)throw Error('walk stalled '+JSON.stringify(v)+' '+JSON.stringify({x:p.x,y:p.y}));};
++var findWalk=(start,end)=>{
++ const size=40,rad=12,xy=(i,j)=>({x:start.x+i*size,y:start.y+j*size}),key=(i,j)=>i+","+j;
++ const open=[{i:0,j:0,g:0,prev:null,score:dist(start,end)}],best=new Map([["0,0",0]]);let count=0;
++ while(open.length&&count++<20000){open.sort((a,b)=>a.score-b.score);const s=open.shift(),v=xy(s.i,s.j);if(s.g!==best.get(key(s.i,s.j)))continue;
++ if(dist(v,end)<size*1.6&&!LocationGeometry.firstBlock(map,v.x,v.y,end.x-v.x,end.y-v.y,rad)){const path=[end];for(let q=s;q;q=q.prev)path.push(xy(q.i,q.j));return {distance:s.g+dist(v,end),path:path.reverse()};}
++ for(const i of [-1,0,1])for(const j of [-1,0,1]){if(!i&&!j)continue;const ii=s.i+i,jj=s.j+j,pt=xy(ii,jj);if(Math.abs(ii)>180||Math.abs(jj)>180||LocationGeometry.firstBlock(map,v.x,v.y,pt.x-v.x,pt.y-v.y,rad)||LocationGeometry.blocked(map,pt.x,pt.y,rad))continue;const g=s.g+dist(v,pt),k=key(ii,jj);if((best.get(k)??Infinity)<=g)continue;best.set(k,g);open.push({i:ii,j:jj,g,prev:s,score:g+dist(pt,end)});}}return null;
++};`;
++
++function choose(){
++ r("main();map=7;openCampaignMaps()");
++ if(candidate){assert(r("ChapterReplayChoice.available(7)&&ChapterReplayChoice.select(true)"));assert(a.get("panel").innerHTML.includes("✓ ДВОЕ ВРАТ"));}
++ else assert(!r("ChapterReplayChoice.available(7)"));
++}
++function begin(selected=false){
++ a.resetSeed();r("main();hero=0;map=7;level=0;save.campaign.unlocked[7]=true;");
++ if(selected)choose();
++ r("startNormalRun(false);"+setup);
++ assert(r("map===7&&sq.abyss&&sq.phase==='waiting'&&state==='play'"));
++ assert.equal(r("ChapterReplayChoice.activeFor(7)"),candidate&&selected);
++ assert(r("ChapterJourney.target()?.x===sq.fork.x&&ChapterJourney.target()?.y===sq.fork.y"));
++}
++function firstFrame(name){r("for(let i=0;i<Math.ceil(1/dt);i++){mx=1;update(dt);}mx=0;render()");parity.push({scenario:name,trace:trace(),px:px(name)});}
++function route(which){
++ r("var approach=findWalk(p,sq.fork);if(!approach)throw Error('no legal fork approach');for(const v of approach.path)walk(v);step();");assert(r("sq.phase==='choice'"));
++ r("walk(sq."+which+"[0]);step()");assert(r("sq.phase==='active'&&sq.selected==='"+which+"'"));
++ if(which==='risk'){
++  r("walk(sq.risk[1]);walk(sq.risk[2]);for(const t of sq.targets)hit(t,1e9,'normal');walk(sq.risk[3]);step()");keyE();assert(r("sq.abyss.cast"));
++  r("var angle=sq.abyss.cast.abyssJudgment.angle;walk({x:p.x-Math.sin(angle)*50,y:p.y+Math.cos(angle)*50});while(sq.abyss.cast)step();walk(sq.risk[4]);step()");
++  assert(r("sq.abyss.broken&&sq.targets.every(t=>t.dead&&t.routeKilled&&t.killOwnerId==='solo')&&primary===1&&alt===0&&sideQuest.voidFold"));
++ }else{r("for(const v of sq.safe.slice(1))walk(v);step()");assert(r("sq.targets.length===0&&!sq.spawned&&primary===0"));}
++ assert(r("sq.phase==='done'&&sq.rewarded&&sq.index===sq[sq.selected].length"));
++}
++function hunt({use=true,keep=false}={}){
++ r("var h=sideQuest,pathTo=findWalk(p,h);if(!pathTo)throw Error('no path to hunt');for(const v of pathTo.path)walk(v);step()");
++ if(candidate&&r("ChapterReplayChoice.activeFor(7)"))assert(r("ChapterJourney.target()?.name===h.def.site"));
++ keyE();assert(r("state==='sideQuest'&&h.phase==='offer'"));assert(r("resolveSideQuest(h.id,true)"));r("step()");assert(r("h.phase==='active'&&h.targets.length===3&&h.voidFold"));
++ if(use){
++  r("var geom=h.voidFold.geometry,at=geom.points[0],partner=geom.points[1],dest=partner.landing;for(const v of geom.way[0])walk(v);step()");
++  assert(r("dist(p,at)<2&&h.targets.every(e=>!e.dead)&&AbyssQuestFold.prompt().includes('ПРОЙТИ')"));if(keep)px('hunt-gate-before',candidate);
++  keyE();assert(r("used===1&&h.voidFold.spent&&dist(p,dest)<.001&&h.targets.every(e=>!e.dead)"));if(keep)px('hunt-gate-after',candidate);
++ }
++ r("for(const t of h.targets)hit(t,1e9,'normal');step()");assert(r("h.phase==='done'&&h.rewarded&&h.targets.every(t=>t.dead&&t.questKilled&&t.killOwnerId==='solo')"));
++}
++function final(){r("enemies=[];p.x=p.y=0;time=1800;nextBoss=1800;var g=spawnFinalGuardian();if(!g)throw Error('no guardian');var ar=GuardianArena.snapshot();var a0=NaN;for(const a of [-Math.PI/2,Math.PI/2,0,Math.PI,...Array.from({length:32},(_,i)=>i*Math.PI/16)]){const x=ar.x+Math.cos(a)*150,y=ar.y+Math.sin(a)*150;if(!LocationGeometry.blocked(map,ar.x,ar.y,24)&&!LocationGeometry.blocked(map,x,y,12)){a0=a;break;}}if(!Number.isFinite(a0))throw Error('no legal final fixture');Object.assign(p,{x:ar.x+Math.cos(a0)*150,y:ar.y+Math.sin(a0)*150,dx:-Math.sin(a0),dy:Math.cos(a0)});Object.assign(g,{x:ar.x,y:ar.y,hp:g.max*.69,attack:999});");}
++function cross({keep=false,blocked=false}={}){
++ r("hit(g,g.max*.03,'normal',{terrainDamage:true});time+=dt;updateEnemies(dt);var fold=g.abyssFold; if(!fold)throw Error('no authored gate');var gate=fold.points[0],partner=fold.points[1];var da=Math.atan2(gate.y-p.y,gate.x-p.x),ux=Math.cos(da),uy=Math.sin(da),dashStart={x:gate.x-ux*36,y:gate.y-uy*36};if(LocationGeometry.blocked(map,dashStart.x,dashStart.y,12))throw Error('dash start');var pathTo=findWalk(p,dashStart);if(!pathTo)throw Error('dash approach');for(const v of pathTo.path)walk(v);while(time<fold.ready)step();g.warn=g.specialActive=0;g.specialZones=[];g.attack=999;p.dash=p.burst=0;mx=ux;my=uy;p.dx=ux;p.dy=uy;");
++ if(blocked)r("spawn(false,39);var body=enemies.at(-1);Object.assign(body,{x:partner.x+ux*22,y:partner.y+uy*22})");
++ if(keep)px('throne-gate-before',candidate);r("dash();for(let i=0;i<Math.ceil(.4/dt)&&resolved===0;i++){time+=dt;anim+=dt;updatePlayer(dt)}mx=my=0");
++ assert(r(blocked?"resolved===0&&dist(p,partner)>45":"resolved===1&&dist(p,partner)<65&&fold.readyDash>time&&!LocationGeometry.blocked(map,p.x,p.y,12)"));if(keep)px('throne-gate-after',candidate);
++}
++function win({foreign=false,first=false}={}){
++ const before=r("save.gold"),live=r("gold"),commission=r("ChapterJourney.amount(7)"),had=r("!!ChapterJourney.record(7)");
++ r(`fixtureFinalHit(g,1e9,"normal",${foreign?'{ownerId:"foreign"}':'null'});completeGuardianVictory()`);
++ assert(r("state==='over'&&guardianRun.defeated&&CampaignProgress.isCleared(7)&&save.campaign.victories[7]>0"));
++ const delta=r("save.gold")-before;if(first)assert(!r("ChapterJourney.record(7)"));
++ assert.equal(delta,r(`Math.floor(${live}+Economy.amount(Economy.guardian[level],map,save.midas,false)+${!first&&!foreign&&!had&&r("primary===1")?commission:0}+1e-8)`));return delta;
++}
++begin();firstFrame('first-default');final();parity.push({firstWin:win({first:true}),save:digest(clean())});assert.equal(receipt(),'{}');
++begin();firstFrame('cleared-default');r('finish(false)');
++const records=[];
++for(const [which,selected] of [["safe",true],["risk",true],["risk",true],["safe",false]]){
++ begin(selected);r("save.mapChart=true;pause()");assert(r("atlasMarkers(true).some(v=>v.x===ChapterJourney.target(true).x&&v.y===ChapterJourney.target(true).y)&&!atlasMarkers(true).some(v=>v.x===sideSecret.x&&v.y===sideSecret.y)"));r("resume()");
++ route(which);const count=records.length,key=which==='safe'?'throne':'hunt',routeTrace=trace();if(which==='risk')hunt({keep:count===1});final();const beforeFinal=trace();if(which==='safe')cross({keep:count===0});
++ assert.equal(r('alt'),candidate&&selected?1:0);const after=trace(),finalPx=px('final-'+count),delta=win();const stored=JSON.parse(receipt());
++ if(candidate){assert.equal(Object.keys(stored).length,Math.min(count+1,2));if(selected)assert(a.get('panel').innerHTML.includes(count<2?'без дополнительной награды':'летопись уже записана'));}
++ records.push({which,selected,key,delta,recorded:Object.keys(stored).length});parity.push({scenario:'replay-'+count,routeTrace,beforeFinal,after,finalPx,delta,save:digest(clean())});
++}
++const preNegativeSave=r('JSON.stringify(save)');
++for(const mode of ['trial','expedition','echo']){
++ a.resetSeed();r("main();hero=0;map=7;level=0;save.challengeUnlocked=true;save.campaign.unlocked[7]=true;save.relics.graveCrown=true;save.campaign.cleared[7]=true;");if(candidate)choose();
++ if(mode==='expedition')r('main();start({expedition:true})');else if(mode==='trial')r("openChallenges();trialBegin('dash',false)");else r("save.campaign.cleared.fill(true);save.relics.firstEmber=save.relics.graveCrown=true;openChallenges();if(!trialBegin('echo',false))throw Error('echo fixture unavailable')");
++ assert(r("state==='play'&&!ChapterReplayChoice.activeFor(7)&&!ChapterJourney.target()&&!ChapterJourney.status()"));modeTraces.push({mode,trace:trace(),px:px(mode)});r('finish(false)');
++}
++if(candidate){
++ r('save=JSON.parse('+JSON.stringify(preNegativeSave)+');main();openStoryJournal()');assert(a.get('panel').innerHTML.includes('Врата обета пройдены')&&a.get('panel').innerHTML.includes('Врата Регента пройдены'));
++ assert(r('JSON.stringify(SaveTransfer.decode(SaveTransfer.exportCode()).profile.story.abyssGatesReplay)===JSON.stringify(save.story.abyssGatesReplay)'));
++ r('save.story.abyssGatesReplay={version:1,entries:{hunt:{hero:0,tier:0},throne:{hero:999,tier:0},fake:{hero:0,tier:0}}}');assert(r("Object.keys(ChapterJourney.abyssReplayRecords()).join(',')==='hunt'"));r('delete save.story.abyssGatesReplay');
++ begin(true);route('risk');hunt({use:false});final();win();assert.equal(receipt(),'{}');negative.push('hunt without gate');
++ begin(true);route('safe');final();r("GameEvents.emit('guardian:foldCross',{guardian:g,index:0});resolved=0");assert(r('alt===0'));cross({blocked:true});win();assert.equal(receipt(),'{}');negative.push('forged event/blocked landing');
++ begin(true);route('safe');final();cross();assert(r('alt===1'));r('p.hp=0;finish(false)');assert.equal(receipt(),'{}');negative.push('death after gate');
++ begin(true);route('safe');final();cross();win({foreign:true});assert.equal(receipt(),'{}');negative.push('foreign final');
++ begin(true);route('risk');hunt();assert(r('alt===1'));final();win({foreign:true});assert.equal(receipt(),'{}');negative.push('foreign final after hunt');
++}
++fs.writeFileSync(output,JSON.stringify({native,parity,modeTraces,records,negative},null,2));console.log('Abyss',kind,w,'PASS',parity.length,modeTraces.length,negative.length);
+--- /dev/null
++++ b/QA-ABYSS-GATES-REPLAY167.md
+@@ -0,0 +1,13 @@
++# TEST.166 isolated Abyss ordinary replay — «Двое врат»
++
++Exact preceding root 9bc2281834a6bf79023ac4ee54a6ed2da860abf1 / 0ba5d4853507a16ea29d78131532439787ea7adb. This is not the previously withheld expedition route geometry/performance experiment. No new layout, rendering routine, actor, art asset, reward, stats, timer, spawn, currency, rate, or change to the existing native gate behaviour. The menu exposes an optional ordinary chapter replay only after real Abyss clear, unlocked map and both actual layout checks. Existing ordinary primary commission, rewards and field actions remain available independently. Two genuinely different tactical objectives use the existing physical mechanics:
++
++- Red bridge: actually defeat all three ambushers, E break the seal and dodge/resolve its beam, complete route; approach «Последний обет» and accept it, then use one native E crossing across the solid obelisk while its three actual hunt targets are alive, and complete that hunt. Existing field gate was already in TEST.141; no new model or use. Distinct from simple seal collection.
++- Dry bypass: no native seal, ambush, or field-gate assistance; successfully use a native combat dash through the Regent's temporary final boss gates. Actual gate requires real movement, can fail on occupied landing, and is only available after the existing ~67% HP shift, not a new mechanic or boss rule. A dry route alone is insufficient.
++
++The alternate guides the player to the existing objective; the hunt receives the same ordinary chapter target guidance, using the existing renderer only. Two private WeakMaps mark only successful original transport, tied to the actual same player, route, quest/linked fold or actual final Guardian; a fake event or mere pickup/visit supplies no receipt. Actual final victory as solo is required for either record; failed routes, no transport, failed hunt, death, foreign kill, duplicate record are denied by the native proof/settlement. The original primary reward stays independent, no replay payout. Save field `story.abyssGatesReplay` contains only sanitized hero/tier by two named outcomes.
++
++## Controlled native correctness
++`node tests/abyss-replay-commission.cjs /path/to/clean166 <proof-dir>` — both 390×844 22 Hz and 844×390 60 Hz native canvases, separate process per source/orientation. Actual A* walking from start through original legal world geometry, original route events and KeyE, native seal beam resolution, actual hunt offer and three solo hit receipts, real gate crossing by E and actual dash/`updatePlayer` through final gate. Fixture establishes final arena at origin and legal position/guardian HP around shift threshold at time 1800, suppresses unrelated timed waves, scripted lethal hits so this is not organic 30-minute play. Native route/hunt state and current outcomes tested; quest path/marker and text intentionally differ only in selected replay. 16 paired checkpoints (incl. two first/default traces per viewport, first win, selected safe/risk/repeat/default settlement and native final pixels) and 6 other-mode (trial/expedition/Echo) native/state comparisons exact. Old primary/normal payout is identical 132 (bypass), 306 (first seal/old commission and hunt), 246 (repeat seal+hunt), 132 (ordinary bypass); record count 1/2/2/2. SaveTransfer export/decode exact, invalid hero/key stripped. Per-viewport five negative cases rejected: hunt completed without gate, fake final event plus actual blocked landing, death after successful gate, foreign final kill after actual final gate, foreign final kill after completed hunt. Existing `guardian-battle-shifts.cjs` PASS (four native gate pairs and block tests, four remote beam evasions and crowd checks), `chapter-journey.cjs` PASS all 16 maps/frequencies with original one-time commission, `abyss-expedition.cjs` PASS exact normal native images and 56/62/12 old expedition settlement both views. No full-frame timing experiment, no physical iPhone or complete organic run, no release.
++
++Screens in proof folder are actual native engine renders of already existing field/final gates. Board combines those source frames and captions; the artwork, circles, hit warnings, authored models and geometry are unchanged. This is a new ordinary replay objective over existing tactical options, not a claim of new geometry, model or combat mechanics.
