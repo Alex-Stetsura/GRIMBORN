@@ -5,6 +5,11 @@ const soundtrack = (() => {
  let enabled=true, effectsEnabled=true, volume=.28, playing=false, themeIndex=0, runClock=0, scoreMap=null;
  const TRACK_SECONDS=120, MUSIC_GAIN=1.15;
  let unlockBuffer=null,needsRecovery=false;
+ // The game suspension handler already pauses a run and level-up panel.
+ // Menu music has its own intent: retain the selected score and beat phase,
+ // but do not schedule audio while the page is hidden or parked in BFCache.
+ let pageObscured=typeof document!=="undefined"&&!!document.hidden;
+ const menuSuppressed=()=>mode==="menu"&&pageObscured;
  // Individual melodies, harmonic journeys, meters, tempos and instrumental colours.
  // MIDI roots: D minor, C minor, etc.; motifs are semitone intervals relative to each chord.
  const themes=[
@@ -84,7 +89,7 @@ const soundtrack = (() => {
   o.connect(f);f.connect(g);g.connect(buses[bus]);o.start(at);o.stop(at+.48);
  }
  function hit(){
-  if(!ctx||!enabled||!playing||(ctx.state&&ctx.state!=="running"))return;
+  if(!ctx||!enabled||!playing||menuSuppressed()||(ctx.state&&ctx.state!=="running"))return;
   const menu=mode==="menu",q=menu?titleTheme:currentTheme(),i=step%q.meter,bar=Math.floor(step/q.meter),section=menu?Math.floor(bar/8)%4:Math.min(3,Math.floor((runClock%TRACK_SECONDS)/30));
   const root=q.roots[bar%8],kind=q.harmony[bar%8],third=kind===1?4:kind===2?5:3,fifth=kind===3?6:7,t=ctx.currentTime,b=active,beat=q.beat;
   const layers=[["cello","reed"],["organ","bell"],["cello","reed"],["choir","cello"],["reed","organ"]][q.colour];
@@ -343,7 +348,7 @@ const soundtrack = (() => {
  const nearby=new Array(61),nearDistance=new Float64Array(61),nearMoving=new Uint8Array(61);
  let enemyPositions=new WeakMap();
  let landscapeAt=0,landscapeKey="",landscapeSerial=0;
- function allowed(){return !!(ctx&&effectsEnabled&&playing&&volume>0&&(ctx.state==null||ctx.state==="running"));}
+ function allowed(){return !!(ctx&&effectsEnabled&&playing&&!menuSuppressed()&&volume>0&&(ctx.state==null||ctx.state==="running"));}
  function cleanVoices(now){for(let i=voiceEnds.length-1;i>=0;i--)if(voiceEnds[i]<=now){voiceEnds[i]=voiceEnds[voiceEnds.length-1];voiceEnds.pop();}}
  function reserveVoice(end,priority=false){
   cleanVoices(ctx.currentTime);
@@ -1094,7 +1099,7 @@ const soundtrack = (() => {
  for(const event of ["spawn","phase","warn","attack"])GameEvents.on("boss:"+event,e=>bossCue(e,event));
  function schedule(){
   clearInterval(timer);timer=null;
-  if(!ctx||!enabled||!playing||(ctx.state&&ctx.state!=="running"))return;
+  if(!ctx||!enabled||!playing||menuSuppressed()||(ctx.state&&ctx.state!=="running"))return;
   hit();timer=setInterval(hit,Math.round((mode==="menu"?titleTheme:currentTheme()).beat*1000));
  }
  function selectTheme(index){
@@ -1120,7 +1125,7 @@ const soundtrack = (() => {
    clearInterval(timer);timer=null;needsRecovery=true;
    return;
   }
-  if(playing){
+  if(playing&&!menuSuppressed()){
    const now=ctx.currentTime;
    if(needsRecovery){syncSavedSettings();effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(effectsEnabled?.85:0,now,.035);needsRecovery=false;}
    if(enabled&&timer===null){
@@ -1139,6 +1144,7 @@ const soundtrack = (() => {
  // Start a silent one-frame source directly inside the real gesture, then resume.
  // A pending autoplay resume must NEVER prevent subsequent genuine gesture attempts.
  function unlockAudio(){
+  if(menuSuppressed())return;
   // The actual tap that closes a paused dialogue can be the only trusted
   // activation Safari provides. Prime that gesture even while transport is
   // paused; priming alone does not start music or effects.
@@ -1169,17 +1175,18 @@ const soundtrack = (() => {
  }
  function silenceEffects(){if(!ctx)return;const now=ctx.currentTime;effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(0,now,.035);}
  function unmuteEffects(){
-  if(!ctx||!effectsEnabled||!playing)return;
+  if(!ctx||!effectsEnabled||!playing||menuSuppressed())return;
   wakeContext();const now=ctx.currentTime;effects.gain.cancelScheduledValues(now);effects.gain.setTargetAtTime(.85,now,.045);
  }
  function unmuteMusic(){
-  if(!ctx||!enabled||!playing)return;
+  if(!ctx||!enabled||!playing||menuSuppressed())return;
   wakeContext();const now=ctx.currentTime;
   buses.forEach((b,i)=>{b.gain.cancelScheduledValues(now);b.gain.setTargetAtTime(i===active?MUSIC_GAIN:0,now,.7);});
   schedule();
  }
  function start(next){
-  syncSavedSettings();init();resetScene();mode=next||"ambient";scoreMap=mode!=="menu"&&typeof map!=="undefined"&&Number.isInteger(map)&&scoreOrder[map]?map:null;themeIndex=0;runClock=0;playing=true;step=0;active=0;
+  syncSavedSettings();if(next!=="menu"||!pageObscured)init();resetScene();mode=next||"ambient";scoreMap=mode!=="menu"&&typeof map!=="undefined"&&Number.isInteger(map)&&scoreOrder[map]?map:null;themeIndex=0;runClock=0;playing=true;step=0;active=0;
+  if(menuSuppressed()){silenceMusic();silenceEffects();needsRecovery=true;return;}
   if(!ctx)return;wakeContext();const now=ctx.currentTime;cueTimes.clear();cueWindowStart=-1000;cueCount=0;
   buses.forEach(b=>b.gain.cancelScheduledValues(now));
   buses[0].gain.setValueAtTime(enabled?MUSIC_GAIN:0,now);buses[1].gain.setValueAtTime(0,now);effects.gain.cancelScheduledValues(now);effects.gain.setValueAtTime(effectsEnabled?.85:0,now);
@@ -1195,6 +1202,7 @@ const soundtrack = (() => {
  }
  function startMenu(){if(playing&&mode==="menu")return;start("menu");}
  function menuCue(primary=false){
+  if(menuSuppressed())return;
   syncSavedSettings();if(!effectsEnabled||volume<=0)return;init();if(!ctx)return;wakeContext();
   if(ctx.state&&ctx.state!=="running")return;
   const now=ctx.currentTime;if((cueTimes.get("menu")??-10)+.065>now)return;
@@ -1214,8 +1222,30 @@ const soundtrack = (() => {
   if(enabled){if(!keepBeat)unmuteMusic();}else silenceMusic();
   if(effectsEnabled)unmuteEffects();else silenceEffects();
  }
- function setEnabled(v){enabled=!!v;if(!enabled)silenceMusic();else if(playing){init();unmuteMusic();}}
- function setEffectsEnabled(v){effectsEnabled=!!v;resetScene();if(!effectsEnabled)silenceEffects();else if(playing){init();unmuteEffects();}}
+ function setEnabled(v){enabled=!!v;if(!enabled)silenceMusic();else if(playing&&!menuSuppressed()){init();unmuteMusic();}}
+ function setEffectsEnabled(v){effectsEnabled=!!v;resetScene();if(!effectsEnabled)silenceEffects();else if(playing&&!menuSuppressed()){init();unmuteEffects();}}
+ function suspendMenuPage(){
+  if(pageObscured)return;
+  pageObscured=true;
+  if(mode==="menu"){silenceMusic();silenceEffects();needsRecovery=true;}
+ }
+ function restoreMenuPage(){
+  if(!pageObscured||(typeof document!=="undefined"&&document.hidden))return;
+  pageObscured=false;
+  if(mode!=="menu"||!playing)return;
+  // Honor the stored toggles, not the pre-hide gains. No simulation or
+  // dialogue state changes; only a foreground menu may restart transport.
+  syncSavedSettings();init();if(!ctx)return;
+  needsRecovery=true;
+  if(ctx.state&&ctx.state!=="running"){wakeContext();return;}
+  contextChanged();if(!enabled)silenceMusic();
+ }
+ if(typeof document!=="undefined"&&typeof document.addEventListener==="function")
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)suspendMenuPage();else restoreMenuPage();});
+ if(typeof addEventListener==="function"){
+  addEventListener("pagehide",suspendMenuPage);
+  addEventListener("pageshow",e=>{if(e.persisted)restoreMenuPage();});
+ }
  function setVolume(v){v=Number(v);if(!Number.isFinite(v))return;volume=Math.max(0,Math.min(1,v));if(ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}
  return {start,setMode,pause,resume,setEnabled,setEffectsEnabled,setVolume,playSfx,updateScene,startMenu,menuCue,funeralCue,unlock:unlockAudio,
   // Read-only metadata is useful for regression and future soundtrack credits.
