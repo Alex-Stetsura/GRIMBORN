@@ -65,3 +65,23 @@ Follow-up on the same exact baseline, after the initial inventory: `QA-WITCH-EAR
   incorporates previously withheld ultimate/renderer prototypes. Their
   objective performance acceptance remains unresolved; no threshold or
   prior failed timing result is waived.
+
+## Release-gate follow-up through TEST.171 (Jan 2, 2027)
+
+Reference: exact verified live TEST.171, local commit
+`9805ebedea87cc04f75a098a3ca0cf9c9612ecb5`. This is a gate inventory,
+not a new claim of an ordinary complete human playthrough.
+
+| Gate | Additional accepted evidence | What remains |
+|---|---|---|
+| Art and motion | Earned 24 native Guardian phase portraits (TEST.169); original Forest root-cut event sound (TEST.170); physical sweep warning widened to the existing moving forge weight (TEST.171). All 374 locked first-map/Cave/Huntress style references still pass. | No withheld ultimate, knot, root, shield, portal or hit-fleck prototype promoted. Need actual asset quality and reliable real-device performance review; avoid decorative primitive shapes while keeping real hit warnings. |
+| Content | Moving Caravan interception (TEST.169), optional offensive Chapel sortie (TEST.170), clear-gated Cave archive scout/return/escort (TEST.171). Native default paths and same rewards/rarity preserved. Original eight ordinary replay choices and seven trial summaries remain. | Organic scout reached the master safely, then lost the ordinary final escort. Need more sustained earned wins and meaningful world variety rather than repeating similar forks. |
+| Balance | Separate earned Witch Warrior defeat at 31:06 with all recurring bosses defeated (TEST.169); Necromancer Cave Wanderer defeat at 29:44 with weak late kill/XP flow (TEST.170); Berserker Cave Warrior defeat at 19:27 despite six recurring kills and two actual evolutions (TEST.171). Cave Scout guard took 277s on legal defensive Huntress choices; no fabricated win. | Broader roster and later-map ordinary play evidence, genuine legal choice/purchase tradeoffs, not blanket class adjustments from individual seeds. |
+| Technique and fairness | Clipped Glass Cantor reflection, organ ray coverage, forge weight width and Malkar signature visible-body target (TEST.169–171). Focused HUD and old keyboard ownership handling, held Space, stale movement key, general settings write failure notice/retry (TEST.168–171). | Physical iPhone/Safari, audio interruption and subjective visual clarity, actual touch and native iOS installation remain open. |
+| Release | 85/85 combined checks, 94 portable parts / 260 modules, actual web source closure 289 files / 245124948 bytes, Pages all jobs successful; actual desktop Chrome new run and pause verified. | No physical iPhone or native signed app, no claim of release-ready 1.0. |
+
+Use the last verified public build and `QA-PHYSICAL-IPHONE-GATE.md` for
+a physical validation session; do not lower or repeatedly rerun held
+render timing gates. The stable game remains playable while independent,
+specific candidate changes are developed and verified. Do not equate
+hourly releases, test counts or archive size with finished quality.

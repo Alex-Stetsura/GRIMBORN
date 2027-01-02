@@ -47,7 +47,14 @@ const VillageCenser=(()=>{
   if(q.age>=q.next&&inside(q)&&p.inv<=0){q.next=q.age+R.pulse;takeDamage(q.damage*.64,{sourceType:R.id,sourceX:q.x,sourceY:q.y,kind:'village-miasma'});GameEvents.emit('enemy:censer-pulse',{source:q.owner,x:q.x,y:q.y});}
  }
  function noContact(e){return cast?.owner===e||e.type===R.id&&e.censerFX>0;}
- function draw(e){if(cast?.owner!==e)return;const q=cast,r=R.radius;c.save();c.fillStyle='#9f4f3e25';c.strokeStyle='#e3ad84';c.lineWidth=1.5;c.setLineDash([5,4]);c.beginPath();[[q.origin.x-q.uy*r,q.origin.y+q.ux*r],[q.end.x-q.uy*r,q.end.y+q.ux*r],[q.end.x+q.uy*r,q.end.y-q.ux*r],[q.origin.x+q.uy*r,q.origin.y-q.ux*r]].forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.closePath();c.fill();c.stroke();c.setLineDash([]);c.fillStyle='#261914';c.fillRect(X(e.x)-28,Y(e.y)-56,56,12);c.fillStyle='#f6d2a6';c.font='bold 9px monospace';c.textAlign='center';c.fillText('МОР',X(e.x),Y(e.y)-47);c.restore();}
+ // The damaging cloud is a moving circle, including the space just beyond
+ // its stopped centre. Keep the existing warning's width, colors and lane,
+ // but close both ends at the actual cloud radius rather than a flat tip.
+ function draw(e){if(cast?.owner!==e)return;const q=cast,r=R.radius;c.save();c.translate(X(q.origin.x),Y(q.origin.y));c.scale(1,.72);c.rotate(Math.atan2(q.uy,q.ux));
+  c.fillStyle='#9f4f3e25';c.strokeStyle='#e3ad84';c.lineWidth=1.5;c.setLineDash(OrdinaryAim.tracking(q.left)?[5,4]:[]);
+  c.beginPath();c.moveTo(0,r);c.lineTo(q.length,r);c.arc(q.length,0,r,Math.PI/2,-Math.PI/2,true);c.lineTo(0,-r);c.arc(0,0,r,-Math.PI/2,Math.PI/2,true);c.closePath();c.fill();c.stroke();c.restore();
+  c.save();c.fillStyle='#261914';c.fillRect(X(e.x)-28,Y(e.y)-56,56,12);c.fillStyle='#f6d2a6';c.font='bold 9px monospace';c.textAlign='center';c.fillText('МОР',X(e.x),Y(e.y)-47);c.restore();
+ }
  function drawWorld(){if(!cloud||map!==2)return;const q=cloud,x=X(q.x),y=Y(q.y),r=R.radius;c.save();c.translate(x,y);const a=Math.min(1,(R.life-q.age)*3),dense=window.gameSettings?.graphics==='low'?4:7;
   // Layered drifting soot, with a precise thin boundary beneath the plumes.
   // Paint is deterministic (no gameplay RNG), travels at the actual cloud center.

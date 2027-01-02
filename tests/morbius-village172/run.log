@@ -1,0 +1,16 @@
+Морбиус | starter | 1 | 17372670 | 1954.56 | 4596 | 27 | WIN | HP 268/268 | bosses 10/11 | dash 266
+[
+  {
+    "hero": 3,
+    "name": "Морбиус",
+    "wins": 1,
+    "deaths": 0,
+    "minTime": 1954.56,
+    "maxTime": 1954.56,
+    "avgTime": 1954.56,
+    "avgKills": 4596,
+    "avgLevel": 27,
+    "avgMinAliveHpRatio": 0.01,
+    "avgLowHpSeconds": 57.52
+  }
+]
