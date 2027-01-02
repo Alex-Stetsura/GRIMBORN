@@ -1,0 +1,1089 @@
+{
+  "status": "PASS",
+  "rows": 72,
+  "pairs": 36,
+  "edgePairs": 12,
+  "physicalIPhone": false,
+  "summary": [
+    {
+      "mode": "center",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 9.437054022143997,
+      "health": 115.78749143240144
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 11.836727085985723,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 19.72787847664287,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 14.0356688476182,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 9.437054022143997,
+      "health": 115.78749143240144
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 11.836727085985723,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 19.72787847664287,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 14.0356688476182,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 9.437054022143997,
+      "health": 115.78461264452257
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 11.836727085985723,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.77827931118924
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 19.72787847664287,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 14.0356688476182,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 9.437054022143997,
+      "health": 115.78461264452257
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 11.836727085985723,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.77827931118924
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 19.72787847664287,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 14.0356688476182,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 9.437054022143997,
+      "health": 115.78749143240144
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 12,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 20,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 15,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 9.437054022143997,
+      "health": 115.78749143240144
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 12,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 20,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.31181818181818216,
+      "damage": 9.437054022143997,
+      "health": 115.77021870512871
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 15,
+      "remaining": 0.22090909090909122,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.44818181818181857,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 9.437054022143997,
+      "health": 115.78461264452257
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 12,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.77827931118924
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 20,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 15,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "center",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 9.437054022143997,
+      "health": 115.78461264452257
+    },
+    {
+      "mode": "outside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127467,
+      "screenDistance": 12,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "inside-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 11.985003124739595,
+      "terminalDistance": 95.37555833203547,
+      "screenDistance": 12,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.77827931118924
+    },
+    {
+      "mode": "outside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.1285085391107,
+      "screenDistance": 20,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "inside-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 19.975005207899322,
+      "terminalDistance": 91.83840315246076,
+      "screenDistance": 20,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "vertical-edge",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 12,
+      "terminalDistance": 108.86281104127465,
+      "screenDistance": 9,
+      "remaining": 0.34666666666666546,
+      "damage": 9.437054022143997,
+      "health": 115.7719459778559
+    },
+    {
+      "mode": "vertical-clear",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 20,
+      "terminalDistance": 114.12850853911068,
+      "screenDistance": 15,
+      "remaining": 0.24666666666666548,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "freeze",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": 0,
+      "terminalDistance": 101.63564521110636,
+      "screenDistance": 0,
+      "remaining": 0.47999999999999876,
+      "damage": 0,
+      "health": 125
+    },
+    {
+      "mode": "wall",
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "worldDistance": null,
+      "terminalDistance": null,
+      "screenDistance": null,
+      "remaining": null,
+      "damage": 0,
+      "health": 125
+    }
+  ]
+}

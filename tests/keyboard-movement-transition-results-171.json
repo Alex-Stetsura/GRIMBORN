@@ -1,0 +1,2927 @@
+{
+  "physicalIPhone": false,
+  "paired": true,
+  "rows": 88,
+  "snapshots": [
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "pause-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "pause-press",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "pause-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "pause-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "upgrade-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "upgrade-press",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "upgrade-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "upgrade-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "to": {
+        "x": 7.560000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "intro-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "intro-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "blur-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "blur-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "pagehide-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "pagehide-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "keyup-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "keyup-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "first",
+      "prevented": false,
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "repeat",
+      "prevented": false,
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "two-keys",
+      "prevented": false,
+      "from": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.6737769430037588,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "keyup",
+      "prevented": false,
+      "from": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.14
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.8021213044412434,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "touch",
+      "phase": "move",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 1,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "before",
+      "label": "touch",
+      "phase": "release",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "pause-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "pause-press",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "pause-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "pause-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "upgrade-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "upgrade-press",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "upgrade-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "upgrade-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "intro-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "intro-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "blur-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "blur-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "pagehide-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "pagehide-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "keyup-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "keyup-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "first",
+      "prevented": false,
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "repeat",
+      "prevented": false,
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "two-keys",
+      "prevented": false,
+      "from": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.6737769430037588,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "keyup",
+      "prevented": false,
+      "from": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.14
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.8021213044412434,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "touch",
+      "phase": "move",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 1,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "390x844",
+      "variant": "after",
+      "label": "touch",
+      "phase": "release",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "pause-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "pause-press",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "pause-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "pause-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "upgrade-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "upgrade-press",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "upgrade-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "upgrade-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "to": {
+        "x": 7.560000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "intro-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "intro-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "blur-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "blur-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "pagehide-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "pagehide-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "keyup-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "keyup-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "first",
+      "prevented": false,
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "repeat",
+      "prevented": false,
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "two-keys",
+      "prevented": false,
+      "from": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.6737769430037588,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "ordinary",
+      "phase": "keyup",
+      "prevented": false,
+      "from": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.14
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.8021213044412434,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "touch",
+      "phase": "move",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 1,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "before",
+      "label": "touch",
+      "phase": "release",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "pause-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "pause-press",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "pause-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "pause-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "upgrade-press",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "upgrade-press",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "upgrade-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.2239572936668992,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "upgrade-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0.035,
+      "kills": 0,
+      "gold": 0.004083333333333334,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 2,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7503088682424277,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "intro-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "intro-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "blur-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "blur-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "pagehide-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "pagehide-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "keyup-repeat",
+      "phase": "stale",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "keyup-repeat",
+      "phase": "fresh",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "first",
+      "prevented": false,
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "repeat",
+      "prevented": false,
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "two-keys",
+      "prevented": false,
+      "from": {
+        "x": 5.040000000000001,
+        "y": 0
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.10500000000000001
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.6737769430037588,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "ordinary",
+      "phase": "keyup",
+      "prevented": false,
+      "from": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "to": {
+        "x": 6.8219090885901,
+        "y": 1.7819090885900999
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.14
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.8021213044412434,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "touch",
+      "phase": "move",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.035
+      },
+      "mx": 1,
+      "my": 0,
+      "rngProbe": 0.833541413070634,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    },
+    {
+      "view": "844x390",
+      "variant": "after",
+      "label": "touch",
+      "phase": "release",
+      "from": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "to": {
+        "x": 2.5200000000000005,
+        "y": 0
+      },
+      "state": "play",
+      "time": 0,
+      "kills": 0,
+      "gold": 0,
+      "player": {
+        "hp": 175,
+        "max": 175,
+        "lv": 1,
+        "xp": 0,
+        "damage": 25,
+        "range": 125,
+        "dash": 0,
+        "burst": 0,
+        "inv": -0.07
+      },
+      "mx": 0,
+      "my": 0,
+      "rngProbe": 0.7566593699157238,
+      "saveDigest": "3c4b289f21a72e4ee14ef673f0da4344ddd9507a6d685409aeedc4c047448c0b"
+    }
+  ]
+}

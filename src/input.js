@@ -96,6 +96,13 @@ if(state==="play"&&e.code==="Space"){
  if(e.repeat&&!liveSpaceHeld){e.preventDefault();return;}
  if(!e.repeat)liveSpaceHeld=true;
 }
+// Only a fresh movement press in live play may acquire a movement key.
+// A pause/level-up/blur releases input; stale OS repeats must not restart
+// walking, and a key pressed while a menu is open is not gameplay input.
+if(["KeyA","KeyD","KeyW","KeyS","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.code)){
+ if(state!=="play")return;
+ if(e.repeat&&!keys[e.code]){e.preventDefault();return;}
+}
 keys[e.code]=true;
 
 if(state==="play"&&e.code==="KeyE"&&!e.repeat){e.preventDefault();sideQuestInteraction();}

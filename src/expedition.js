@@ -33,6 +33,12 @@ const Expedition=(()=>{
   return Math.floor(Economy.amount((cleared?repeat:first)[level]+(risk?(riskCleared?repeatBonus:bonus)[level]:0),area,save.midas,false));
  }
  const caveReward=(risk=false)=>regionalReward("expeditionCave",1,caveBase,caveExtra,caveRepeat,caveRepeatExtra,risk);
+ // The optional repeat route is unlocked only by a returned expedition at
+ // this difficulty. The master stays at the original lantern until rejoined;
+ // it does not skip his rescue or grant an additional reward.
+ const caveScoutAllowed=()=>!window.CampaignCoop?.active&&Number.isSafeInteger(save.expeditionCave?.clears)&&save.expeditionCave.clears>0&&!!(mask(save.expeditionCave,"clearMask")&bit());
+ const caveScouting=()=>r.scouting===true&&r.scoutReturned!==true;
+ const caveEscortContested=e=>enemies.some(q=>!q.dead&&dist(q,e)<31&&!LocationGeometry.firstBlock(1,q.x,q.y,e.x-q.x,e.y-q.y,0));
  const villageReward=(risk=false)=>regionalReward("expeditionVillage",2,villageBase,villageExtra,villageRepeat,villageRepeatExtra,risk);
  const swampReward=(risk=false)=>regionalReward("expeditionSwamp",3,swampBase,swampExtra,swampRepeat,swampRepeatExtra,risk);
  const fortressReward=(risk=false)=>regionalReward("expeditionFortress",4,fortressBase,fortressExtra,fortressRepeat,fortressRepeatExtra,risk);
@@ -173,6 +179,7 @@ const Expedition=(()=>{
   if(cave()){
    if(r.phase==="seek")return r.mine;
    if(r.phase==="archiveGuard"&&r.boss&&!r.boss.dead)return r.boss;
+   if(caveScouting())return r.phase==="rejoin"?r.escort:r.archive;
    if(r.escort&&dist(p,r.escort)>LEASH)return r.escort;
    return r.phase==="archive"?r.archive:r.camp;
   }
@@ -211,7 +218,14 @@ const Expedition=(()=>{
   if(cave()){
    if(!active()||state!=="play"||p.hp<=0||time>=runLimit())return false;
    if(r.phase==="seek")return dist(p,r.mine)<=42&&!LocationGeometry.firstBlock(1,p.x,p.y,r.mine.x-p.x,r.mine.y-p.y,0);
-   if(!r.escort||(r.escort.coverUntil>time||r.escort.waiting==="cover"))return false;
+   if(!r.escort)return false;
+   if(caveScouting()){
+    const e=r.escort,d=r.archive;
+    if(r.phase==="archive")return dist(p,d)<=42&&!LocationGeometry.firstBlock(1,p.x,p.y,d.x-p.x,d.y-p.y,0);
+    if(r.phase==="rejoin")return dist(p,e)<=42&&e.coverUntil<=time&&!caveEscortContested(e)&&!LocationGeometry.firstBlock(1,p.x,p.y,e.x-p.x,e.y-p.y,0);
+    return false;
+   }
+   if(r.escort.coverUntil>time||r.escort.waiting==="cover")return false;
    const dest=r.phase==="archive"||r.phase==="archiveGuard"?r.archive:r.camp;
    return ["archive","return"].includes(r.phase)&&dist(p,dest)<=42&&dist(r.escort,dest)<=64&&!LocationGeometry.firstBlock(1,p.x,p.y,dest.x-p.x,dest.y-p.y,0)&&!LocationGeometry.firstBlock(1,r.escort.x,r.escort.y,dest.x-r.escort.x,dest.y-r.escort.y,0);
   }
@@ -300,12 +314,13 @@ const Expedition=(()=>{
    state="play";resume();return true;
   }
   if(cave()){
-   if(r.phase!=="seek"||!["safe","risk"].includes(path))return false;
-   r.path=path;r.risk=path==="risk";r.phase=r.risk?"archive":"return";
+   if(r.phase!=="seek"||(!["safe","risk"].includes(path)&&!(path==="scout"&&caveScoutAllowed())))return false;
+   r.path=path;r.risk=path!=="safe";r.phase=r.risk?"archive":"return";
+   if(path==="scout")r.scouting=true;
    const spawn=r.mineActor;
    r.escort={x:spawn.x,y:spawn.y,travel:0,moving:false,face:1,coverUntil:0,waiting:""};
    caveReinforce(r.mine,4);state="play";resume();
-   toast(r.risk?"МАСТЕР С ТОБОЙ · ПУТЬ К АРХИВУ":"НЕ ОТРЫВАЙСЯ ОТ МАСТЕРА · ВЕДИ ЕГО К ВХОДУ");return true;
+   toast(caveScouting()?"МАСТЕР ЖДЁТ У ФОНАРЯ · ЗАБЕРИ ЖУРНАЛ И ВЕРНИСЬ":r.risk?"МАСТЕР С ТОБОЙ · ПУТЬ К АРХИВУ":"НЕ ОТРЫВАЙСЯ ОТ МАСТЕРА · ВЕДИ ЕГО К ВХОДУ");return true;
   }
   if(r.phase==="seek"&&["hunt","defend"].includes(path)){
    r.path=path;r.phase=path;
@@ -346,7 +361,7 @@ const Expedition=(()=>{
   }if(cathedral()){
    if(r.phase==="seal")return r.stages[r.index].pedestals.filter(q=>!q.rejected&&!q.claimed).map(q=>({x:q.x,y:q.y,color:cathedralColor,symbol:"◇",name:CathedralSeals.defs[q.symbol].name,track:true}));
    return t?[{x:t.x,y:t.y,color:cathedralColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":r.phase==="choice"?"Последняя исповедь":"Кафедра",track:true}]:[];
-  }if(fortress())return t?[{x:t.x,y:t.y,color:fortressColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":r.phase==="bait"?"Линия для выстрела":t.label,track:true}]:[];if(swamp())return t?[{x:t.x,y:t.y,color:swampColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label||"Сухой проход",track:true}]:[];if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?"Отставший мастер":r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
+  }if(fortress())return t?[{x:t.x,y:t.y,color:fortressColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":r.phase==="bait"?"Линия для выстрела":t.label,track:true}]:[];if(swamp())return t?[{x:t.x,y:t.y,color:swampColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label||"Сухой проход",track:true}]:[];if(village())return t?[{x:t.x,y:t.y,color:villageColor,symbol:"✦",name:r.phase==="return"?"Костёр возвращения":t.label,track:true}]:[];if(cave())return t?[{x:t.x,y:t.y,color:caveColor,symbol:"✦",name:t===r.escort?(r.phase==="rejoin"?"Мастер ждёт у фонаря":"Отставший мастер"):r.phase==="seek"?"Шахтный фонарь":r.phase==="archiveGuard"?"Страж архива":r.phase==="archive"?"Архив шахты":"Вход в шахту",track:true}]:[];return t?[{x:t.x,y:t.y,color,symbol:"✦",name:r.phase==="return"||r.phase==="extract"?"Костёр возвращения":r.phase==="hunt"?"След дозорного":r.phase==="final"?"Капитан":"Погребальный огонь",track:true}]:[];}
  function status(){
   if(!active())return "";
   if(abyss()){
@@ -380,7 +395,7 @@ const Expedition=(()=>{
   }
   if(cave()){
    const t=target(),distance=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"",e=r.escort;
-   const label=r.phase==="archiveGuard"?"Одолей стража архива":r.phase==="seek"?"Найди мастера":e?.waiting==="distance"?"Вернись за мастером":e?.waiting==="cover"?"Охраняй мастера — он укрылся":r.phase==="archive"?"Веди мастера к архиву":"Выведи мастера к входу";
+   const label=r.phase==="archiveGuard"?"Одолей стража архива":r.phase==="seek"?"Найди мастера":e?.waiting==="distance"?"Вернись за мастером":e?.waiting==="cover"?"Охраняй мастера — он укрылся":r.phase==="rejoin"?"Вернись за мастером у фонаря":r.phase==="archive"?(caveScouting()?"Забери журнал и вернись за мастером":"Веди мастера к архиву"):"Выведи мастера к входу";
    return "✦ "+label+distance+" · "+clock(Math.max(0,runLimit()-time));
   }
   const t=target(),distText=t?" · "+Math.ceil(dist(p,t)/10)*10+" м":"";
@@ -424,7 +439,7 @@ const Expedition=(()=>{
   const summaryHtml=`<div class="curse-card" style="--soul-color:${color}"><div class="eyebrow">ЭКСПЕДИЦИЯ · ${title}</div><h2>${win?"ДОЗОР УПОКОЕН":r.expired?"ОГОНЬ ПОГАС":p.hp<=0?"ТЫ ПАЛ":"ЭКСПЕДИЦИЯ ПРЕРВАНА"}</h2><p>${win?(r.risk?"Капитан упокоен.":"Имена возвращены."):"Добыча осталась в лесу."}<br>${clock(time)} · ${kills} врагов · уровень ${p.lv}</p><p class="gold">+${earned} ◈</p>${ExpeditionLedger.footer(win,r.risk)}<button class="full start" onclick="Expedition.begin()">ЕЩЁ РАЗ</button><button class="full" onclick="main()">В МЕНЮ</button></div>`;RunAnalytics.setSummary(summaryHtml);panel(summaryHtml);return true;
  }
  function caveReinforce(site,count){
-  const kinds=[13,14,15,16,r.phase==="return"&&r.logRecovered?20:17];
+  const kinds=[13,14,15,16,(r.phase==="return"||r.phase==="rejoin")&&r.logRecovered?20:17];
   let made=0;
   for(let i=0;i<count&&enemies.length<125;i++){
    const angle=i*2.399+r.ambushes*.7,spot=LocationGeometry.free(1,site.x+Math.cos(angle)*155,site.y+Math.sin(angle)*155,13);
@@ -437,16 +452,20 @@ const Expedition=(()=>{
  function caveOffer(){
   if(r.phase==="seek"){
    state="expedition-choice";release();soundtrack.pause();
-   panel(`<div class="curse-card" style="--soul-color:${caveColor}"><div class="eyebrow">ШАХТНЫЙ ФОНАРЬ</div><h2>Мастер жив</h2><p>«Я дойду, но быстро не побегу. В архиве ещё лежит журнал погибших. Если решишь идти туда, держись рядом.»</p><button class="full start" onclick="Expedition.choose('safe')">Вывести мастера · ${caveReward(false)} ◈</button><button class="full" onclick="Expedition.choose('risk')">Вместе забрать журнал · ${caveReward(true)} ◈</button></div>`);return true;
+   panel(`<div class="curse-card" style="--soul-color:${caveColor}"><div class="eyebrow">ШАХТНЫЙ ФОНАРЬ</div><h2>Мастер жив</h2><p>«Я дойду, но быстро не побегу. В архиве ещё лежит журнал погибших. Если решишь идти туда, держись рядом.»</p><button class="full start" onclick="Expedition.choose('safe')">Вывести мастера · ${caveReward(false)} ◈</button><button class="full" onclick="Expedition.choose('risk')">Вместе забрать журнал · ${caveReward(true)} ◈</button>${caveScoutAllowed()?`<button class="full" onclick="Expedition.choose('scout')">Оставить мастера у фонаря · ${caveReward(true)} ◈<small>Один сходи в архив, одолей стража, забери журнал и вернись за мастером. Лишний путь, но не придётся вести его в бой. Без мастера возвращение не оплачивается.</small></button>`:""}</div>`);return true;
   }
   if(r.phase==="archive"){
    if(!r.guardDefeated){
     const before=enemies.length;spawn(true);if(enemies.length===before)return false;const guard=enemies.at(-1),loc=LocationGeometry.free(1,r.archive.x+130,r.archive.y,26);
     guard.x=loc.x;guard.y=loc.y;guard.miniBoss=true;guard.economyWave=undefined;guard.expeditionId=r.id;guard.expeditionRole="archiveGuard";guard.bossTitle="СТРАЖ АРХИВА";r.boss=guard;r.targets.push(guard);r.phase="archiveGuard";
-    toast("МАСТЕР УКРЫЛСЯ · УНИЧТОЖЬ СТРАЖА");return true;
+    toast(caveScouting()?"МАСТЕР У ФОНАРЯ · УНИЧТОЖЬ СТРАЖА":"МАСТЕР УКРЫЛСЯ · УНИЧТОЖЬ СТРАЖА");return true;
    }
-   r.logRecovered=true;r.phase="return";r.escort.waiting="";caveReinforce(r.archive,5);
-   toast("ЖУРНАЛ ВЗЯТ · ВЫВЕДИ МАСТЕРА К ВХОДУ");GameEvents.emit("expedition:mine-log",{id:r.id});return true;
+   r.logRecovered=true;r.phase=caveScouting()?"rejoin":"return";r.escort.waiting=caveScouting()?"scout":"";caveReinforce(r.archive,5);
+   toast(caveScouting()?"ЖУРНАЛ ВЗЯТ · ВЕРНИСЬ ЗА МАСТЕРОМ К ФОНАРЮ":"ЖУРНАЛ ВЗЯТ · ВЫВЕДИ МАСТЕРА К ВХОДУ");GameEvents.emit("expedition:mine-log",{id:r.id});return true;
+  }
+  if(r.phase==="rejoin"&&caveScouting()&&r.logRecovered&&r.guardDefeated){
+   r.scoutReturned=true;r.phase="return";r.escort.waiting="";
+   toast("МАСТЕР С ТОБОЙ · ВЕДИ ЕГО К ВХОДУ");return true;
   }
   if(r.phase==="return"){r.phase="extract";return !!caveSettle(true);}
   return false;
@@ -455,11 +474,13 @@ const Expedition=(()=>{
   if(time>=runLimit()){r.expired=true;caveSettle(false);return;}
   if(r.phase==="archiveGuard"&&r.boss?.expeditionKilled){r.guardDefeated=true;r.boss=null;r.phase="archive";toast("СТРАЖ ПОВЕРЖЕН · ВОЗЬМИ ЖУРНАЛ");}
   const e=r.escort;
-  if(e){
+  if(e&&caveScouting()){
+   e.waiting="scout";e.moving=false;
+  }else if(e){
    const n=dist(p,e),dest=r.phase==="archive"||r.phase==="archiveGuard"?r.archive:r.camp;
    // The master is not a second damage actor with invisible HP. He hides
    // while enemies are physically nearby or the escort just took a real hit.
-   const contested=enemies.some(q=>!q.dead&&dist(q,e)<31&&!LocationGeometry.firstBlock(1,q.x,q.y,e.x-q.x,e.y-q.y,0));
+   const contested=caveEscortContested(e);
    e.waiting=r.phase==="archiveGuard"?"guard":n>LEASH?"distance":contested||e.coverUntil>time?"cover":"";
    e.moving=false;
    // Once in the final safe pocket he does not follow the player away again.
@@ -471,7 +492,7 @@ const Expedition=(()=>{
    if(e.moving&&e.travel>=r.nextAmbush&&r.ambushes<5&&dist(e,dest)>90){r.nextAmbush+=650;caveReinforce(e,3);}
   }
   const btn=$("sideQuestInteract"),ready=near();btn.classList.toggle("hidden",!ready);
-  if(ready)btn.textContent=r.phase==="seek"?"ПОГОВОРИТЬ · E":r.phase==="archive"?"ЗАБРАТЬ ЖУРНАЛ · E":"ВЫЙТИ ВМЕСТЕ · E";
+  if(ready)btn.textContent=r.phase==="seek"?"ПОГОВОРИТЬ · E":r.phase==="archive"?"ЗАБРАТЬ ЖУРНАЛ · E":r.phase==="rejoin"?"ЗА МАСТЕРОМ · E":"ВЫЙТИ ВМЕСТЕ · E";
  }
  function caveDraw(){
   const drawPost=(site,kind)=>{
@@ -487,7 +508,7 @@ const Expedition=(()=>{
   if(r.risk)drawPost(r.archive,"archive");
   const e=r.escort;if(e){const x=X(e.x),y=Y(e.y);if(x>-45&&x<W+45&&y>-56&&y<H+45){
    encounterPerson(x,y,"#9bb2b5","smith",e.travel,e.moving,e.face);
-   c.save();c.strokeStyle=e.waiting==="cover"?"#da9a63":caveColor;c.globalAlpha=.7;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,13,7,0,0,Math.PI*2);c.stroke();c.restore();
+   if(!caveScouting()){c.save();c.strokeStyle=e.waiting==="cover"?"#da9a63":caveColor;c.globalAlpha=.7;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,13,7,0,0,Math.PI*2);c.stroke();c.restore();}
   }}
   const t=target();if(!t)return;let x=X(t.x),y=Y(t.y);c.save();c.fillStyle=caveColor;
   if(x>30&&x<W-30&&y>65&&y<H-100){c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("✦",x,y-52);}
@@ -505,7 +526,7 @@ const Expedition=(()=>{
   const summaryHtml=`<div class="curse-card" style="--soul-color:${color}"><div class="eyebrow">ЭКСПЕДИЦИЯ · ${title}</div><h2>${win?success:r.expired?expired:p.hp<=0?"ТЫ ПАЛ":"ЭКСПЕДИЦИЯ ПРЕРВАНА"}</h2><p>${win?detail():loss}<br>${clock(time)} · ${kills} врагов · уровень ${p.lv}</p><p class="gold">+${earned} ◈</p>${ExpeditionLedger.footer(win,r.risk)}<button class="full start" onclick="Expedition.begin()">ЕЩЁ РАЗ</button><button class="full" onclick="main()">В МЕНЮ</button></div>`;RunAnalytics.setSummary(summaryHtml);panel(summaryHtml);return true;
  }
  function caveSettle(win){
-  return regionalSettle(win,{key:"expeditionCave",rewards:caveReward,valid:()=>!!r.escort&&dist(r.escort,r.camp)<=64&&(!r.risk||r.logRecovered&&r.guardDefeated),title:caveName,color:caveColor,success:"МАСТЕР СПАСЁН",expired:"ШАХТА ЗАКРЫЛАСЬ",detail:()=>r.risk?"Мастер и журнал доставлены.":"Мастер вышел живым.",loss:"Мастер остался под землёй."});
+  return regionalSettle(win,{key:"expeditionCave",rewards:caveReward,valid:()=>!!r.escort&&dist(r.escort,r.camp)<=64&&(!r.scouting||r.scoutReturned===true)&&(!r.risk||r.logRecovered&&r.guardDefeated),title:caveName,color:caveColor,success:"МАСТЕР СПАСЁН",expired:"ШАХТА ЗАКРЫЛАСЬ",detail:()=>r.risk?"Мастер и журнал доставлены.":"Мастер вышел живым.",loss:"Мастер остался под землёй."});
  }
  function villageSettle(win){
   return regionalSettle(win,{key:"expeditionVillage",rewards:villageReward,valid:()=>r.riteDone===(r.risk?4:2)&&r.path!==null,title:villageName,color:villageColor,success:"СКВЕРНА СОЖЖЕНА",expired:"ПЕПЕЛ ОСТЫЛ",detail:()=>r.risk?"Четыре очага очищены. Имена погибших сохранены.":"Два очага очищены.",loss:"Обряд остался незавершённым."});

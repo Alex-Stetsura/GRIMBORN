@@ -1,0 +1,444 @@
+{
+  "won": false,
+  "death": true,
+  "timeout": false,
+  "seed": 16325380,
+  "time": 1167.52,
+  "hp": -3.18,
+  "maxHp": 241,
+  "kills": 6922,
+  "level": 35,
+  "bosses": [
+    {
+      "wave": 1,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 180,
+      "hp": 1380,
+      "maxHp": 1380,
+      "end": 196
+    },
+    {
+      "wave": 2,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 360,
+      "hp": 2339,
+      "maxHp": 2339,
+      "end": 380
+    },
+    {
+      "wave": 3,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 540,
+      "hp": 3650,
+      "maxHp": 3650,
+      "end": 577
+    },
+    {
+      "wave": 4,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 720,
+      "hp": 5365,
+      "maxHp": 5365,
+      "end": 759
+    },
+    {
+      "wave": 5,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 900,
+      "hp": 7537,
+      "maxHp": 7537,
+      "end": 937
+    },
+    {
+      "wave": 6,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 1080,
+      "hp": 10218,
+      "maxHp": 10218,
+      "end": 1153
+    }
+  ],
+  "upgradeCount": 34,
+  "evolutions": [
+    "Эволюция: Клинки жнеца",
+    "Эволюция: Руническая засада"
+  ],
+  "purchases": [
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 980
+    },
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 895
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 845
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 760
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 640
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 590
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 505
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 385
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 335
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 250
+    },
+    {
+      "id": "speed",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 200
+    },
+    {
+      "id": "speed",
+      "key": "health",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 115
+    }
+  ],
+  "cashStart": 115,
+  "payout": {
+    "total": 354,
+    "earned": 283,
+    "lost": 71
+  },
+  "finalWallet": 398,
+  "priorityCounts": {
+    "Броня": 3,
+    "Закалка": 1,
+    "Живучесть": 1,
+    "Лёгкая поступь": 2,
+    "Страж рассвета": 1
+  },
+  "offers": {
+    "Броня": 4,
+    "Страж рассвета": 1,
+    "Лёгкая поступь": 2,
+    "Живучесть": 2,
+    "Закалка": 1,
+    "Клинки": 9,
+    "Эволюция: Клинки жнеца": 1,
+    "Вампиризм": 0,
+    "Регенерация": 2
+  },
+  "finalWardRank": 1,
+  "finalBlades": 7,
+  "finalSpeedRank": 2,
+  "damageEvents": {
+    "count": 104,
+    "sum": 713.0686397385392
+  },
+  "deathCause": {
+    "type": "hurt",
+    "at": 1167.5199999995182,
+    "x": -1326.6,
+    "y": -1258.3,
+    "hp": 0,
+    "maxHp": 241,
+    "sourceType": 17,
+    "big": false,
+    "kind": "cave-beam",
+    "kindLabel": "Кристальный луч",
+    "title": "Кристальный страж",
+    "attack": "Кристальный луч",
+    "mode": "warning",
+    "tip": "Эта атака имеет предупреждение. Следи за выделенной зоной или линией и уходи до её активации. Запись не доказывает, что уклонение было возможно в любой позиции.",
+    "icon": "!",
+    "sx": -1543.6,
+    "sy": -1238.1,
+    "hpBefore": 3.8596546258176843,
+    "amount": 3.8596546258176843,
+    "armor": 4.889007003252683,
+    "trait": 0,
+    "resolved": 7.03540032175386,
+    "lethal": true
+  },
+  "lowHpSeconds": 63.44,
+  "minimumHpAt": 1165.72,
+  "minAliveHpRatio": 0.014,
+  "ultimateUses": 58,
+  "proof": {
+    "acceptedDashes": 57,
+    "defended": {
+      "silentBell": 13,
+      "dawnWard": 28
+    },
+    "guardianDeath": null,
+    "hurtCount": 104,
+    "appliedHurt": 711.023774042604,
+    "traitMitigated": 6,
+    "relicActivations": [
+      {
+        "at": 127.16000000000868,
+        "id": "silentBell",
+        "hp": 216,
+        "max": 216
+      },
+      {
+        "at": 356.4000000000347,
+        "id": "silentBell",
+        "hp": 241,
+        "max": 241
+      },
+      {
+        "at": 460.1600000000878,
+        "id": "silentBell",
+        "hp": 241,
+        "max": 241
+      },
+      {
+        "at": 537.2400000000913,
+        "id": "silentBell",
+        "hp": 236.22540079000083,
+        "max": 241
+      },
+      {
+        "at": 600.6800000000336,
+        "id": "silentBell",
+        "hp": 218.35581424952917,
+        "max": 241
+      },
+      {
+        "at": 667.1599999999731,
+        "id": "silentBell",
+        "hp": 228.58360742199613,
+        "max": 241
+      },
+      {
+        "at": 743.3999999999038,
+        "id": "silentBell",
+        "hp": 200.29245880057158,
+        "max": 241
+      },
+      {
+        "at": 808.9199999998442,
+        "id": "silentBell",
+        "hp": 209.1800924784884,
+        "max": 241
+      },
+      {
+        "at": 869.3199999997893,
+        "id": "silentBell",
+        "hp": 138.82687745362568,
+        "max": 241
+      },
+      {
+        "at": 933.8399999997306,
+        "id": "silentBell",
+        "hp": 216.44460901644902,
+        "max": 241
+      },
+      {
+        "at": 995.6799999996744,
+        "id": "silentBell",
+        "hp": 179.01789628918752,
+        "max": 241
+      },
+      {
+        "at": 1057.5999999996181,
+        "id": "silentBell",
+        "hp": 124.88559038394773,
+        "max": 241
+      },
+      {
+        "at": 1117.6799999995635,
+        "id": "silentBell",
+        "hp": 54.14102516560158,
+        "max": 241
+      }
+    ],
+    "relicUnlocks": [],
+    "castsByKind": {
+      "melee": 2138,
+      "blades": 9478,
+      "runeMine": 970,
+      "ice": 142
+    },
+    "impactsByKind": {
+      "melee": 12000,
+      "blades": 9478,
+      "runeMine": 2653,
+      "dawnWard": 28,
+      "ice": 98
+    },
+    "acceptedDamage": {
+      "melee": {
+        "hits": 12000,
+        "damage": 401846.9624650739
+      },
+      "blades": {
+        "hits": 9478,
+        "damage": 478942.21945713746
+      },
+      "runeMine": {
+        "hits": 2653,
+        "damage": 137167.68887261048
+      },
+      "ice": {
+        "hits": 98,
+        "damage": 3108.7012585448115
+      }
+    },
+    "ultimateHits": 5350,
+    "ultimateDamage": 179973.8586439698,
+    "lowHealthCasts": 0,
+    "firstCasts": [
+      {
+        "time": 0.68,
+        "kind": "melee"
+      },
+      {
+        "time": 3.9600000000000026,
+        "kind": "melee"
+      },
+      {
+        "time": 4.360000000000003,
+        "kind": "melee"
+      },
+      {
+        "time": 5.960000000000004,
+        "kind": "melee"
+      },
+      {
+        "time": 6.360000000000005,
+        "kind": "melee"
+      },
+      {
+        "time": 9.599999999999971,
+        "kind": "melee"
+      },
+      {
+        "time": 9.999999999999963,
+        "kind": "melee"
+      },
+      {
+        "time": 10.479999999999952,
+        "kind": "melee"
+      }
+    ],
+    "firstImpacts": [
+      {
+        "time": 0.68,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 3.9600000000000026,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 4.360000000000003,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 5.960000000000004,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 6.360000000000005,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 9.599999999999971,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 9.999999999999963,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 10.479999999999952,
+        "kind": "melee",
+        "baseKind": "melee"
+      }
+    ]
+  },
+  "finalStats": {
+    "damage": 36.317833750000005,
+    "speed": 94.06640250000001,
+    "regen": 0.31,
+    "armor": 0.41000000000000003,
+    "rate": 0.380464,
+    "fire": 0,
+    "bolt": 0,
+    "blades": 7,
+    "multi": 1,
+    "spear": 0,
+    "poison": 0,
+    "ice": 3,
+    "gust": 0,
+    "dragon": 0,
+    "leech": 0
+  }
+}
