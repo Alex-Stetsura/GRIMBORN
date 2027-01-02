@@ -1,0 +1,19 @@
+# TEST.173 candidate: ordinary Swamp Broodkeeper warning
+Baseline exact TEST.172, tree ed9d3014f724389288d7a0b5416d24c152832f48. Existing ordinary enemy **Илистый маточник** (type 55, Swamp, map index 3). The actual dual-larva cast commits two independent straight crawler paths and applies swept contact within 12 world units of each crawler during its movement. Old warning was a 1.5px centreline and an ellipse at each far end. A player can stand visibly well outside either old centreline and both terminal circles but receive the native contact.
+
+## Scope
+Only `src/swamp-brood.js:draw` changes. Both original projected lines are reused as a single round-cap under-stroke, with the original 12-unit contact radius on either side under the native .72 Y projection. Subdued tracking .10 / committed .16 opacity, same existing color, original centreline/circles preserved. This is a functional hit warning, not new decorative art or a model. No collision, hit width, target lock, path, movement, timing, spawn share, stats, AI, reward, particles or audio changes.
+
+## Native comparison
+`node tests/swamp-brood-warning-width.cjs [exact predecessor root]`
+- Native current JS/DOM simulation (regression loader, deterministic RNG and real source functions). Standalone candidate 28 rows; paired predecessor 56 rows / 28 pairs. Both 390×844, 844×390 viewports at 22 and 60 Hz. Ordinary level0 Huntress, no invulnerability, no direct hit call, no modified player speed/damage; isolated actual spawn type55, fixed native time and terrain, unrelated waves suppressed for controlled fixture.
+- Two paths chosen by the real plan, natural telegraph and lock (.48), real player movement through updatePlayer + LocationGeometry along legal paths. Actual swept native crawler hit at distance +10 from first route and >16 from other route, and the same test for second route. Both are well beyond old 1.5px centreline and terminal radius. Eight predecessor/candidate side-hit pairs, actual accepted damage 6.825222601343995 each; +18 from tested path and >16 from other safe in both. Stationary center hit, frozen cancel and real obstacle cast reject included.
+- In every pair complete player/enemies, path traces, real cast/hurt events, time, anim, RNG, profile and economy exact; original projected route endpoints and terminal ellipse commands unchanged; no active/resolved warning divergence. No reward/spawn changes.
+- Durable output `tests/swamp-brood-warning-width-results-173.json` SHA256 26045b52719366a73d03cfa86660c4897de8eabc295a54a07b2e0dfaf89a7d1c.
+
+`node --expose-gc tests/swamp-brood-warning-native-proof.cjs <exact predecessor> [output directory]`
+- Actual full canvas via existing native @napi-rs/canvas harness with graphics High, native device-sized canvases390×844 and844×390 (logical projection195×422 /422×195), lighting on. Four native route-pair cases, each actual pre-cast/committed/real accepted contact. Prior and candidate neutral and active frames byte-identical; state, true hit, position and route exact.
+- changed pixels / changed physical interior / furthest from nearest projected route in world units: portrait first 19662 /13088 /12.3254, portrait second 19104 /12659 /12.3254, landscape first 18257 /11980 /12.4079, landscape second 18160 /11853 /12.4017. All changed pixels within actual radius12 + antialias tolerance2, no changes elsewhere. No new source art.
+- Durable output `tests/swamp-brood-warning-native-results-173.json` SHA256 23c535ba978027705cefac93b9be08fdbe02fbd07da464cce0b598f6f08b96ac.
+- Legacy `tests/swamp-brood-native.cjs` fails before JS load in both unchanged baseline and candidate: missing historical Git object dec26e3. Not claimed as passing; no unrelated baseline change. New native tests use exact supplied predecessor.
+- Native controlled desktop simulation/render only; no physical iPhone/Safari, subjective performance or public browser claim. No new timing calibration.

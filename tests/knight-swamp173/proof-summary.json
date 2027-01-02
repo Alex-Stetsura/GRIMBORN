@@ -1,0 +1,526 @@
+{
+  "won": false,
+  "death": true,
+  "timeout": false,
+  "seed": 17582128,
+  "time": 1399.12,
+  "hp": -1.19,
+  "maxHp": 324,
+  "kills": 8928,
+  "level": 35,
+  "bosses": [
+    {
+      "wave": 1,
+      "type": 21,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ БОЛОТНЫЙ УТОПЛЕННИК",
+      "start": 180,
+      "hp": 1577,
+      "maxHp": 1577,
+      "end": 194
+    },
+    {
+      "wave": 2,
+      "type": 22,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ ТРЯСИННЫЙ ЛОВЧИЙ",
+      "start": 360,
+      "hp": 2674,
+      "maxHp": 2674,
+      "end": 374
+    },
+    {
+      "wave": 3,
+      "type": 21,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ БОЛОТНЫЙ УТОПЛЕННИК",
+      "start": 540,
+      "hp": 4172,
+      "maxHp": 4172,
+      "end": 563
+    },
+    {
+      "wave": 4,
+      "type": 22,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ ТРЯСИННЫЙ ЛОВЧИЙ",
+      "start": 720,
+      "hp": 6132,
+      "maxHp": 6132,
+      "end": 737
+    },
+    {
+      "wave": 5,
+      "type": 21,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ БОЛОТНЫЙ УТОПЛЕННИК",
+      "start": 900,
+      "hp": 8614,
+      "maxHp": 8614,
+      "end": 946
+    },
+    {
+      "wave": 6,
+      "type": 22,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ ТРЯСИННЫЙ ЛОВЧИЙ",
+      "start": 1080,
+      "hp": 11677,
+      "maxHp": 11677,
+      "end": 1161
+    },
+    {
+      "wave": 7,
+      "type": 21,
+      "finalGuardian": false,
+      "title": "ВЕЛИКИЙ БОЛОТНЫЙ УТОПЛЕННИК",
+      "start": 1260,
+      "hp": 15383,
+      "maxHp": 15383,
+      "end": 1360
+    }
+  ],
+  "upgradeCount": 34,
+  "evolutions": [
+    "Эволюция: Клинки жнеца",
+    "Эволюция: Пожиратель душ"
+  ],
+  "purchases": [
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 1708
+    },
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 1623
+    },
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 1503
+    },
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 4,
+      "cost": 155,
+      "goldAfter": 1348
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 1298
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 1213
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 1093
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 4,
+      "cost": 155,
+      "goldAfter": 938
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 888
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 803
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 683
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 4,
+      "cost": 155,
+      "goldAfter": 528
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 478
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 393
+    },
+    {
+      "id": "rate",
+      "key": "damage",
+      "rank": 3,
+      "cost": 120,
+      "goldAfter": 273
+    },
+    {
+      "id": "speed",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 223
+    },
+    {
+      "id": "speed",
+      "key": "health",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 138
+    }
+  ],
+  "cashStart": 138,
+  "payout": {
+    "total": 523,
+    "earned": 418,
+    "lost": 105
+  },
+  "finalWallet": 556,
+  "priorityCounts": {
+    "Живучесть": 2,
+    "Броня": 1
+  },
+  "offers": {
+    "Броня": 1,
+    "Страж рассвета": 0,
+    "Лёгкая поступь": 0,
+    "Живучесть": 4,
+    "Закалка": 0,
+    "Костяной заслон": 1,
+    "Приём: Ответный блок": 0,
+    "Вампиризм": 0,
+    "Регенерация": 4
+  },
+  "finalWardRank": 0,
+  "finalBlades": 7,
+  "finalSpeedRank": 0,
+  "damageEvents": {
+    "count": 160,
+    "sum": 774.7861822608295
+  },
+  "deathCause": {
+    "type": "hurt",
+    "at": 1399.1199999993075,
+    "x": -445.9,
+    "y": 1040.1,
+    "hp": 0,
+    "maxHp": 324,
+    "sourceType": 22,
+    "big": false,
+    "kind": "night-bogSnare",
+    "kindLabel": "Трясинная ловушка",
+    "title": "Трясинный ловчий",
+    "attack": "Трясинная ловушка",
+    "mode": "warning",
+    "tip": "Покинь круг ловушки до удара; замедление внутри трясины усложняет выход. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+    "icon": "!",
+    "sx": -325.3,
+    "sy": 973.7,
+    "hpBefore": 5.343381213302044,
+    "amount": 5.343381213302044,
+    "armor": 4.003577736844532,
+    "trait": 0,
+    "resolved": 6.5321531495884475,
+    "lethal": true
+  },
+  "lowHpSeconds": 118.2,
+  "minimumHpAt": 1397.08,
+  "minAliveHpRatio": 0.014,
+  "ultimateUses": 72,
+  "proof": {
+    "acceptedDashes": 88,
+    "defended": {
+      "silentBell": 20
+    },
+    "guardianDeath": null,
+    "hurtCount": 160,
+    "appliedHurt": 779.6265429804303,
+    "traitMitigated": 27,
+    "relicActivations": [
+      {
+        "at": 80.32000000000136,
+        "id": "silentBell",
+        "hp": 299,
+        "max": 299
+      },
+      {
+        "at": 177.359999999999,
+        "id": "silentBell",
+        "hp": 299,
+        "max": 299
+      },
+      {
+        "at": 263.07999999998697,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 328.92000000002065,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 398.88000000005644,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 466.6400000000911,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 535.6800000000927,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 596.960000000037,
+        "id": "silentBell",
+        "hp": 320.01950959655125,
+        "max": 324
+      },
+      {
+        "at": 660.679999999979,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 720.8399999999243,
+        "id": "silentBell",
+        "hp": 312.5352356975988,
+        "max": 324
+      },
+      {
+        "at": 786.079999999865,
+        "id": "silentBell",
+        "hp": 324,
+        "max": 324
+      },
+      {
+        "at": 852.2399999998048,
+        "id": "silentBell",
+        "hp": 291.1523375986624,
+        "max": 324
+      },
+      {
+        "at": 913.2399999997493,
+        "id": "silentBell",
+        "hp": 265.33579535369904,
+        "max": 324
+      },
+      {
+        "at": 973.4399999996946,
+        "id": "silentBell",
+        "hp": 250.71591357231225,
+        "max": 324
+      },
+      {
+        "at": 1034.599999999639,
+        "id": "silentBell",
+        "hp": 211.91472112213282,
+        "max": 324
+      },
+      {
+        "at": 1094.6799999995844,
+        "id": "silentBell",
+        "hp": 182.712369993752,
+        "max": 324
+      },
+      {
+        "at": 1162.0399999995232,
+        "id": "silentBell",
+        "hp": 176.17758138352357,
+        "max": 324
+      },
+      {
+        "at": 1224.6799999994662,
+        "id": "silentBell",
+        "hp": 160.25749816247978,
+        "max": 324
+      },
+      {
+        "at": 1286.9599999994095,
+        "id": "silentBell",
+        "hp": 91.25547669724374,
+        "max": 324
+      },
+      {
+        "at": 1350.8799999993514,
+        "id": "silentBell",
+        "hp": 42.371951345886785,
+        "max": 324
+      }
+    ],
+    "relicUnlocks": [],
+    "castsByKind": {
+      "melee": 2457,
+      "blades": 8492,
+      "dragon": 639,
+      "gust": 266
+    },
+    "impactsByKind": {
+      "melee": 20529,
+      "blades": 8492,
+      "dragon": 1352,
+      "gust": 3132
+    },
+    "acceptedDamage": {
+      "melee": {
+        "hits": 20529,
+        "damage": 902298.2835526365
+      },
+      "blades": {
+        "hits": 8492,
+        "damage": 576498.3224186361
+      },
+      "dragon": {
+        "hits": 1352,
+        "damage": 65969.10406713405
+      },
+      "gust": {
+        "hits": 3132,
+        "damage": 50385.110804757125
+      }
+    },
+    "ultimateHits": 4650,
+    "ultimateDamage": 308913.5833886539,
+    "lowHealthCasts": 0,
+    "firstCasts": [
+      {
+        "time": 0.4799999999999999,
+        "kind": "melee"
+      },
+      {
+        "time": 1.0400000000000003,
+        "kind": "melee"
+      },
+      {
+        "time": 2.6400000000000015,
+        "kind": "melee"
+      },
+      {
+        "time": 3.200000000000002,
+        "kind": "melee"
+      },
+      {
+        "time": 4.040000000000003,
+        "kind": "melee"
+      },
+      {
+        "time": 4.600000000000003,
+        "kind": "melee"
+      },
+      {
+        "time": 7.480000000000006,
+        "kind": "melee"
+      },
+      {
+        "time": 8.040000000000004,
+        "kind": "melee"
+      }
+    ],
+    "firstImpacts": [
+      {
+        "time": 0.4799999999999999,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 1.0400000000000003,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 2.6400000000000015,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 3.200000000000002,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 4.040000000000003,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 4.600000000000003,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 7.480000000000006,
+        "kind": "melee",
+        "baseKind": "melee"
+      },
+      {
+        "time": 7.480000000000006,
+        "kind": "melee",
+        "baseKind": "melee"
+      }
+    ]
+  },
+  "finalStats": {
+    "damage": 44.570729687500005,
+    "speed": 72.835,
+    "regen": 0.47,
+    "armor": 0.38,
+    "rate": 0.52543008,
+    "fire": 0,
+    "bolt": 0,
+    "blades": 7,
+    "multi": 1,
+    "spear": 0,
+    "poison": 0,
+    "ice": 0,
+    "gust": 5,
+    "dragon": 5,
+    "leech": 0
+  }
+}

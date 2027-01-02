@@ -57,6 +57,11 @@ const SwampBrood=(()=>{
  }
  function draw(e){if(!valid(e))return;
   if(e.broodWarn>0&&e.broodPlan){c.save();c.strokeStyle='#d2ba77';c.lineWidth=1.5;c.globalAlpha=OrdinaryAim.tracking(e.broodWarn)?.62:.88;c.setLineDash(OrdinaryAim.tracking(e.broodWarn)?[5,4]:[]);
+   // Each crawler's actual swept contact spans R.radius on both sides
+   // of its fixed route, including the ends. Show that existing width
+   // under the centreline; do not extend, move or invent a damage zone.
+   c.save();c.scale(1,.72);c.setLineDash([]);c.lineCap='round';c.lineWidth=R.radius*2;c.globalAlpha=OrdinaryAim.tracking(e.broodWarn)?.10:.16;
+   c.beginPath();for(const q of e.broodPlan.paths){c.moveTo(X(q.a.x),Y(q.a.y)/.72);c.lineTo(X(q.b.x),Y(q.b.y)/.72);}c.stroke();c.restore();
    for(const q of e.broodPlan.paths){c.beginPath();c.moveTo(X(q.a.x),Y(q.a.y));c.lineTo(X(q.b.x),Y(q.b.y));c.stroke();c.beginPath();c.ellipse(X(q.b.x),Y(q.b.y),R.radius,R.radius*.72,0,0,Math.PI*2);c.stroke();}c.restore();}
   if(e.broodLarvae&&typeof SwampBroodArt!=='undefined')for(const q of e.broodLarvae){if(q.done)continue;const x=X(q.x),y=Y(q.y);if(x<-25||x>W+25||y<-25||y>H+25)continue;const body=SwampBroodArt.larva(q.dir,Math.floor(q.elapsed*11)%4);if(!body)continue;
    c.save();c.globalAlpha=.6;c.fillStyle='#171715';c.beginPath();c.ellipse(x,y,7,3,0,0,Math.PI*2);c.fill();c.globalAlpha=1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(body,x-11.5,y-22,23,23);c.restore();}

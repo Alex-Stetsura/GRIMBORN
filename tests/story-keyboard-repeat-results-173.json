@@ -1,0 +1,551 @@
+{
+  "physicalIPhone": false,
+  "paired": true,
+  "rows": 16,
+  "result": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "label": "intro-escape",
+      "pre": {
+        "state": "story",
+        "scene": "m0-arrival",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "play",
+        "scene": null,
+        "line": null,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "storage": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "play"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "label": "death-arrow",
+      "pre": {
+        "state": "story",
+        "scene": "first-death",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "over",
+        "scene": null,
+        "line": null,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":-89825,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0.74,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "storage": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "label": "guardian-film",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": "seal",
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "over",
+        "scene": null,
+        "line": null,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "label": "explicit-buttons",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "label": "intro-escape",
+      "pre": {
+        "state": "story",
+        "scene": "m0-arrival",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-arrival",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "storage": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "play"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "label": "death-arrow",
+      "pre": {
+        "state": "story",
+        "scene": "first-death",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "first-death",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":-89825,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0.74,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "storage": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "label": "guardian-film",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": "seal",
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": "seal",
+        "seen": false,
+        "storedSeen": false
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "label": "explicit-buttons",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "label": "intro-escape",
+      "pre": {
+        "state": "story",
+        "scene": "m0-arrival",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "play",
+        "scene": null,
+        "line": null,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "storage": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "play"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "label": "death-arrow",
+      "pre": {
+        "state": "story",
+        "scene": "first-death",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "over",
+        "scene": null,
+        "line": null,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":-89825,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0.74,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "storage": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "label": "guardian-film",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": "seal",
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "over",
+        "scene": null,
+        "line": null,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "label": "explicit-buttons",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "label": "intro-escape",
+      "pre": {
+        "state": "story",
+        "scene": "m0-arrival",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-arrival",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "storage": "be44324959ecf0b84e25448b99d60baa593f14457878c13531064c2e3cddcdb9",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "play"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "label": "death-arrow",
+      "pre": {
+        "state": "story",
+        "scene": "first-death",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "first-death",
+        "line": 0,
+        "film": null,
+        "seen": false,
+        "storedSeen": false
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":-89825,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0.74,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":0,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 0,
+        "kills": 0,
+        "gold": 0,
+        "save": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "storage": "6583fd007ae71f0f0b2b876c9ab08290a611cd2e804d6a1388ae23900312ee06",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "label": "guardian-film",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": "seal",
+        "seen": false,
+        "storedSeen": false
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": "seal",
+        "seen": false,
+        "storedSeen": false
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "label": "explicit-buttons",
+      "pre": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "repeat": {
+        "state": "story",
+        "scene": "m0-clear",
+        "line": 0,
+        "film": null,
+        "seen": true,
+        "storedSeen": true
+      },
+      "after": {
+        "p": "{\"x\":0,\"y\":0,\"hp\":175,\"max\":175,\"damage\":25,\"speed\":72,\"rate\":0.6,\"cool\":0,\"lv\":1,\"xp\":0,\"need\":6,\"inv\":0,\"dash\":0,\"burst\":0,\"woundUntil\":0,\"runRegenRank\":0,\"runSpeedRank\":0,\"dx\":1,\"dy\":0,\"multi\":1,\"blades\":0,\"bolt\":0,\"boltCD\":0,\"fire\":0,\"fireCD\":0,\"regen\":0.28,\"armor\":0.1,\"crit\":0.08,\"rangerRevives\":0,\"rangerReviveUsed\":0,\"rangerDodge\":0,\"rangerReflect\":0,\"rangerDamageRank\":0,\"rangerRateRank\":0,\"rangerCritRank\":0,\"rangerHpRank\":0,\"rangerRegenRank\":0,\"rangerSpeedRank\":0,\"rangerArmorRank\":0,\"rangerDodgeRank\":0,\"rangerReflectRank\":0,\"magnet\":48,\"leech\":0,\"leechBudget\":0,\"xpBonus\":0,\"projectileSpeed\":195,\"range\":125,\"critPower\":2,\"evoFire\":false,\"evoBolt\":false,\"evoBlades\":false,\"evoMulti\":false,\"ultimateCharge\":1,\"ultimateReady\":false,\"ultimateState\":null,\"spear\":0,\"poison\":0,\"ice\":0,\"gust\":0,\"dragon\":0,\"spearCD\":0,\"poisonCD\":0,\"iceCD\":0,\"gustCD\":0,\"dragonCD\":0,\"chakram\":0,\"chakramCD\":0,\"runeMine\":0,\"runeMineCD\":0,\"hammer\":0,\"hammerCD\":0,\"vortex\":0,\"vortexCD\":0,\"boneShield\":0,\"boneShieldCD\":0,\"voidBeam\":0,\"voidBeamCD\":0,\"raven\":0,\"ravenCD\":0,\"graveChain\":0,\"graveChainCD\":0,\"funeralLantern\":0,\"funeralLanternCD\":0,\"tollBell\":0,\"tollBellCD\":0,\"glassBow\":0,\"glassBowCD\":0,\"bloodQuill\":0,\"bloodQuillCD\":0,\"starCompass\":0,\"starCompassCD\":0,\"veilRank\":0,\"hunterRank\":0,\"emberRank\":0,\"rushRank\":0,\"ritualRank\":0,\"giantRank\":0,\"wardRank\":0,\"shadowStep\":0,\"execution\":0,\"farHunt\":0,\"closeOath\":0,\"crowdGuard\":0,\"areaRank\":0,\"evoTollBell\":false,\"evoGlassBow\":false,\"evoBloodQuill\":false,\"evoStarCompass\":false,\"evoSpear\":false,\"evoPoison\":false,\"evoIce\":false,\"evoGust\":false,\"evoDragon\":false,\"evoChakram\":false,\"evoRuneMine\":false,\"evoHammer\":false,\"evoVortex\":false,\"evoBoneShield\":false,\"evoRaven\":false,\"evoGraveChain\":false,\"evoFuneralLantern\":false,\"evoVoidBeam\":false,\"wardCD\":0,\"boneWard\":0,\"boneCharges\":0,\"boneRadius\":0,\"relic\":{\"id\":null,\"used\":false,\"charged\":false,\"nextAt\":180,\"auraUntil\":0,\"pulseAt\":0,\"shockUntil\":0,\"nightBuffUntil\":0,\"nightRelicReadyAt\":0,\"nightKills\":0,\"nightBursting\":false},\"challenge\":null,\"classTrait\":{\"id\":0,\"charge\":0,\"impact\":0,\"until\":0,\"next\":0,\"flash\":-10},\"shop\":{\"dice\":0,\"bell\":0,\"flask\":0,\"bellUntil\":0,\"used\":{}}}",
+        "time": 1800,
+        "kills": 1,
+        "gold": 160,
+        "save": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "storage": "9f6aacf317af7be523b087126f3b262167e82fa3b26500e2b9341f5b7d026388",
+        "settings": "{\"music\":false,\"fps\":true}",
+        "state": "over"
+      }
+    }
+  ]
+}

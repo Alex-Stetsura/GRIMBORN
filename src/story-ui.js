@@ -86,8 +86,12 @@ const StoryUI=(()=>{
  });
  addEventListener("keydown",event=>{
   if(GuardianCinematic.active||!active||state!=="story")return;
-  if(event.code==="Escape"){event.preventDefault();event.stopImmediatePropagation?.();skip();}
-  else if(event.code==="ArrowRight"||event.code==="ArrowLeft"){event.preventDefault();event.stopImmediatePropagation?.();if(event.code==="ArrowRight")next();else prev();}
+  if(!["Escape","ArrowRight","ArrowLeft"].includes(event.code))return;
+  event.preventDefault();event.stopImmediatePropagation?.();
+  // Auto-repeat can arrive from movement or the key that just skipped the
+  // introductory film. It is not a new decision to advance/finish a scene.
+  if(event.repeat)return;
+  if(event.code==="Escape")skip();else if(event.code==="ArrowRight")next();else prev();
  },true);
  return Object.freeze({next,prev,skip,choose,resolveConsequence,openJournal,backJournal,read:id=>present(id,"journal"),get active(){return active?.id||null;}});
 })();
