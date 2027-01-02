@@ -826,6 +826,15 @@ const soundtrack = (() => {
    else{sweep(now,64,warn?250:29,"sawtooth",.24*weight,.43,640,2);hiss(now+.03,.35*weight,1100,.22,"lowpass",2);sweep(now+.16,340,warn?850:75,"triangle",.15*weight,.30,1300,2);}
    return;
   }
+  // The actual Village transformation is an independent creature, not a
+  // second generic boss arrival. Keep the existing spawn budget and noise
+  // cursor; replace only the two tonal/material transients on that receipt.
+  if(event==="spawn"&&e.bossKind==="detachedArm"&&e===guardianRun.arm&&guardianRun.enemy?.guardianId==="village"&&guardianRun.enemy.armDetached){
+   foley(now,"bone",.18*gain,.20,2050,.54,2);
+   hiss(now+.003,.12*gain*1.1,2050,Math.min(.21,.23*.82),"bandpass",2);
+   foley(now+.12,"mass",.16*gain,.29,610,.31,2);
+   return;
+  }
   if(event==="spawn"||event==="phase"){
    signature(now,speciesVoice[id],gain*1.1,.75+phase*.10,2);
    sweep(now+.12,78+phase*13,174+phase*47,"sawtooth",.12*gain,.29,980,2);

@@ -92,3 +92,49 @@ hourly releases, test counts or archive size with finished quality.
 - Actual earned Morbius victory in Bloody Village, Wanderer, 32:34.56, level 27, 4596 kills, actual Guardian and detached arm defeated, 8/9 recurring defeated, near-death minimum 0.7% health. Different budget/scroll and seed than prior losses; no class stat changes. `QA-MORBIUS-VILLAGE172.md`.
 - Native Village Censer casts now show their existing rounded contact limits (no combat change), and final Guardian victory cinematics retain the visible duration across hidden page events. `QA-VILLAGE-CENSER-CAP172.md`, `QA-SEAL-CINEMATIC-LIFECYCLE172.md`.
 - 92 combined checks passed, native resource closure 289 paths /245128704 bytes, 94 portable parts /260 modules. Exact public desktop Chrome verified the genuine build-menu selection and Arsenal goal card. No physical iPhone, no signed native app. Held rank confirmation graphic and previous material-render prototypes are not live; local Chromium unavailable, do not claim new visual/performance results.
+
+## Release-gate follow-up through the verified TEST.173 release
+
+- A physical branch for an existing side activity is not a new world
+  system: the Burning Wagon event now offers moving cargo to genuine
+  shelter in addition to the original stationary rescue. Real accepted
+  hits drop the cargo, no extra reward or rarity. Two actual early
+  controlled event-placement comparisons cleared the carry option faster
+  with higher HP; no claim it is universally harder. `QA-WAGON-CARGO173.md`.
+  The other differentiated rare alternatives remain refugee evacuation,
+  caravan interception and chapel sortie.
+- Swamp beacon ignition and genuine expiry now have original material
+  audio. Broodkeeper warnings show existing full swept larval contact.
+  Held narrative shortcut keys no longer skip consecutive scenes.
+  `QA-SWAMP-BEACON-AUDIO173.md`, `QA-SWAMP-BROOD-WARNING173.md`,
+  `QA-STORY-KEYBOARD-REPEAT173.md`.
+- Genuine earned Knight Swamp Warrior run died at 23:19.12, LV35, 8928
+  kills and all seven spawned recurring bosses defeated. Sustained damage,
+  not a fabricated final clear; no global class stat changes.
+  `QA-KNIGHT-SWAMP173.md`.
+- TEST.173 97 combined checks passed, 374 persistent visual reference
+  checks, public desktop Chrome ordinary run and pause verified.
+  Exact web source closure 289 files /245134418 bytes, portable 94 parts
+  /260 modules. Physical iPhone and withheld material prototypes remain
+  open.
+
+## TEST.174 follow-up (candidate gate)
+
+- Existing Black Altar now permits a genuine optional timed curse trial
+  versus the original HP sacrifice. Old reward, pool, rarity, and model
+  remain. One actual forced-event-only ordinary Huntress success and
+  three honest failures, including ordinary hits; no false balanced-for-
+  all claim. `QA-ALTAR-TRIAL174.md`.
+- Actual Village transformation now has a specific original material
+  sound, and the Necropolis chariot warning shows its existing contact
+  width. No model/motion overhaul or withheld prototype promoted.
+  `QA-VILLAGE-ARM-AUDIO174.md`, `QA-CRYPT-AXLE-WARNING174.md`.
+- Mobile control layout confirms storage before applying a draft, with
+  retry/cancel and no ambiguous rollback. Existing successful-control
+  fixture corrected to return the recorded write. `QA-MOBILE-CONTROL-CONFIRMATION174.md`.
+- Separate earned Herald Fortress Wanderer died at 31:49.44, LV32, 7210
+  kills and seven recurring bosses, no final clear. `QA-HERALD-FORTRESS174.md`.
+- 102 verified smoke groups on frozen runtime; initial 101 + corrected
+  already-fixed historical story invocation, as fully documented. 289
+  exact app source paths /245139916 bytes, portable 94 parts/260 modules,
+  374 original visual refs. Actual device and held visual gates open.

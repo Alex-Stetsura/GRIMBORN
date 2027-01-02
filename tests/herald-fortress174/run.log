@@ -1,0 +1,16 @@
+Глашатай | starter | 1 | 17686857 | 1909.44 | 7210 | 32 | DEATH | HP -4.59/261 | bosses 7/10 | dash 318
+[
+  {
+    "hero": 9,
+    "name": "Глашатай",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1909.44,
+    "maxTime": 1909.44,
+    "avgTime": 1909.44,
+    "avgKills": 7210,
+    "avgLevel": 32,
+    "avgMinAliveHpRatio": 0.09,
+    "avgLowHpSeconds": 158.2
+  }
+]
