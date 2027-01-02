@@ -1160,7 +1160,15 @@ const soundtrack = (() => {
  }
  function setMode(next){if(mode!==next)mode=next;}
  function pause(){playing=false;resetScene();silenceMusic();silenceEffects();}
- function resume(){syncSavedSettings();playing=true;resetScene();init();if(enabled)unmuteMusic();else silenceMusic();if(effectsEnabled)unmuteEffects();else silenceEffects();}
+ function resume(){
+  syncSavedSettings();
+  // Selecting a visible level-up card returns to play while the score was
+  // never paused. Keep its active beat timer rather than inserting a beat.
+  const keepBeat=playing&&ctx&&(!ctx.state||ctx.state==="running")&&enabled&&timer!==null;
+  playing=true;resetScene();init();
+  if(enabled){if(!keepBeat)unmuteMusic();}else silenceMusic();
+  if(effectsEnabled)unmuteEffects();else silenceEffects();
+ }
  function setEnabled(v){enabled=!!v;if(!enabled)silenceMusic();else if(playing){init();unmuteMusic();}}
  function setEffectsEnabled(v){effectsEnabled=!!v;resetScene();if(!effectsEnabled)silenceEffects();else if(playing){init();unmuteEffects();}}
  function setVolume(v){v=Number(v);if(!Number.isFinite(v))return;volume=Math.max(0,Math.min(1,v));if(ctx)master.gain.setTargetAtTime(volume,ctx.currentTime,.08);}

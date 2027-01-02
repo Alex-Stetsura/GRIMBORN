@@ -1,0 +1,5598 @@
+[
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 7,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 7,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        5
+      ],
+      "note": 13,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        5
+      ],
+      "note": 13,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [],
+      "note": 5,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [],
+      "note": 5,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 7,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 7,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        5
+      ],
+      "note": 13,
+      "sfx": 1,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 1,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        5
+      ],
+      "note": 13,
+      "sfx": 1,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [],
+      "note": 5,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "up": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        1
+      ],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [
+        3
+      ],
+      "note": 7,
+      "sfx": 1,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "menu": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [
+        2
+      ],
+      "note": 10,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [],
+      "note": 5,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": true,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [
+        2
+      ],
+      "note": 6,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 2,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": true,
+    "inputFix": false,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 3,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 1,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": true,
+    "inputFix": true,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": false,
+    "inputFix": false,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": false,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": true,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "visibilityFirst": false,
+    "hidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "hiddenLater": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "shown": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "visible-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "up": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "real-pause-and-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "paused": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "pause",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 2,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "recovered": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 2,
+      "reviews": 2,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 3,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "non-upgrade-menu",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "menu": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    },
+    "menuHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "menu",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Grimborn — A Deathless Lament\",\"index\":-1,\"trackId\":-1,\"map\":null,\"count\":15,\"elapsed\":0,\"mode\":\"menu\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "hidden-interruption",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "beforeChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "afterChoice": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 4,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "pagehide-only-upgrade",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "pageHidden": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "upgrade",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "selected": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "active-play-pagehide",
+    "music": false,
+    "sfx": false,
+    "inputFix": true,
+    "audioFix": true,
+    "gameplay": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "pause",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 0,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "resumed": {
+      "timer": [],
+      "note": 0,
+      "sfx": 0,
+      "stores": 1,
+      "selected": 0,
+      "reviews": 0,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 1,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "saved-mute-at-resume",
+    "audioFix": false,
+    "muted": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "after": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  },
+  {
+    "kind": "saved-mute-at-resume",
+    "audioFix": true,
+    "muted": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    },
+    "after": {
+      "timer": [],
+      "note": 5,
+      "sfx": 0,
+      "stores": 0,
+      "selected": 1,
+      "reviews": 1,
+      "state": "play",
+      "time": 0,
+      "pauseCount": 0,
+      "resumeCount": 1,
+      "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":0,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+    }
+  }
+]

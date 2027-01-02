@@ -1,0 +1,110 @@
+{
+  "native": true,
+  "parity": [
+    {
+      "firstMenu": "19a80b2e0a8fb59438482ed57efd9b273c812f865b856448c330c9036388b5a0"
+    },
+    {
+      "scenario": "first-default",
+      "trace": "77011a60c57810a247e08551ca17567003b8f9993beff990776463f52f7e7ed1",
+      "px": "7d91ca06ac0dfd4a2bd78e0d10b3eefad5769cc2638aa01c54880e2442c5ba0a"
+    },
+    {
+      "firstWin": 114,
+      "save": "d23c9ca3dbd136163bbade9d0fe9203c59c0fb828c432684ccc0ffc3e703c57a"
+    },
+    {
+      "scenario": "cleared-default",
+      "trace": "18858b836010446a52003e02a88556eef6a450b4dbf9f028845896d333d3073d",
+      "px": "7d91ca06ac0dfd4a2bd78e0d10b3eefad5769cc2638aa01c54880e2442c5ba0a"
+    },
+    {
+      "scenario": "replay-0",
+      "beforeQuest": "cb7769c6efd4b77f329f69f8d56c59f680a6ff256cd79db4979d961ddfca01f8",
+      "questPx": "68ffe0096f1238df2907f7be514de5b54789def94e7dcf26aa57570887628ce4",
+      "beforeRitual": "9b200891679fcbb7b84f01a50771b6bef37dc0c85cf84f6e813848ff1c7c9253",
+      "afterRitual": "3409ab77ffd0a9fbfcd5251055da075ef14a51979635c75837eb6ed146d60310",
+      "ritualPx": "60d5b82a52f9df59211241ef2783d8d3388b24477dc906d7ce8866d2c62b3a58",
+      "delta": 237,
+      "save": "4df6213ffbfd89f1ee829beb97710b02f3748bd8f14d38904716453cf552957b"
+    },
+    {
+      "scenario": "replay-1",
+      "beforeQuest": "997588ee39f1ed6530424f0de870bf02abd66f9cd36082bfb4e780c1acd531c8",
+      "questPx": "bc5ab31b4538cd6089c1d392ad571b0790810797d6cc180ca47a7d49f6aa7bed",
+      "beforeRitual": "e395c1c64e4ca83a4a414247e28193a0b8af7119de56d8267f22e68328f92317",
+      "afterRitual": "4f7eabe6e1dcbfc8460d2dde90447f2f1c6f8c99fd44c223970145a748563dd1",
+      "ritualPx": "f8c51b1d9d0c3b46d9e1a323d20813279c5572461367e8f8d5d7537a352f9a39",
+      "delta": 180,
+      "save": "53a75990de91773c2f2533f672863d295ecc086f993c89d948295d49668764a5"
+    },
+    {
+      "scenario": "replay-2",
+      "beforeQuest": "a38b79ebc21205ecc2725bb92f9ab6a853f841c3ee330218f24d44df8144cfd3",
+      "questPx": "516be0c331ff18932a6c58e2bceb073589a318bba3a7376b60c57de46d345666",
+      "beforeRitual": "fc74047a86267695dbe72de046bacd090e86d3de82cf1d5795e54f45ca8c37d6",
+      "afterRitual": "6968224c8d2d73ea67fdc29c59bd3b59e83eda2664c80be2fef49d63facb5623",
+      "ritualPx": "f60ec7d343ac91b734edbc23b49b7b668b898f252d1a0e015054475748d5226b",
+      "delta": 180,
+      "save": "983012dc18ea113376de272c88c35d32af4ae96cee306aa32f8f3eb0a045d181"
+    },
+    {
+      "scenario": "replay-3",
+      "beforeQuest": "812643840bd69af37bb1ca60e8b75d9ff095ed8cab259a164069b77af82de72e",
+      "questPx": "f15e3bf7466c84486ec3aacc9c9bc21fc2a39e4997584e3a1d8b3e4f1e817061",
+      "beforeRitual": "fbb983e9973b971cd6cc458ed054d9bbbc04e4ea3ad3ee1c9fc544db504429e2",
+      "afterRitual": "f7b231dc162979ef154a2cfcab353680484ffd1e5391f72dfd772a694de08398",
+      "ritualPx": "fe04ace4043b5b50a59b971b756a55445a6954df6906ad051056ea51ecbb6a0e",
+      "delta": 180,
+      "save": "1277102157f65147f267b44330bdb3b85445e57c1cfe0aeb58ce083dbe26444c"
+    }
+  ],
+  "modeTraces": [
+    {
+      "mode": "trial",
+      "trace": "507ef1f1ba5e38f95d42b9358307ea3d7f580dd60cb901a1d1aa822f979c4ff8",
+      "px": "ad1a1826bfa14796ed7dfaefef53f380c6fedf9076b70107a0a4ae2ac4d9eb80"
+    },
+    {
+      "mode": "expedition",
+      "trace": "a1037296da11ed66d84bca6738e0a80d5aa5fbdbe643fb6a0e6ee4d85575fef2",
+      "px": "f3bd60532952ec68334d0e38de4bea97ef9215cb641067e989a2fc6a375cbaed"
+    },
+    {
+      "mode": "echo",
+      "trace": "32fb51f8bdeaa7d87e66c65706705135ba472b402f2fd7b5cb21ebb2aeabd879",
+      "px": "7c886b0e578bc59786ba6a7527e7d88ea3aec23e32ff3c75dbf6fa325689f89f"
+    }
+  ],
+  "records": [
+    {
+      "i": 0,
+      "phase": 2,
+      "selected": true,
+      "delta": 237,
+      "recorded": 0
+    },
+    {
+      "i": 1,
+      "phase": 3,
+      "selected": true,
+      "delta": 180,
+      "recorded": 0
+    },
+    {
+      "i": 0,
+      "phase": 2,
+      "selected": true,
+      "delta": 180,
+      "recorded": 0
+    },
+    {
+      "i": 1,
+      "phase": 3,
+      "selected": false,
+      "delta": 180,
+      "recorded": 0
+    }
+  ],
+  "negative": []
+}

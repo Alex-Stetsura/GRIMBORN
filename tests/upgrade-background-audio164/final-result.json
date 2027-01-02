@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "baseline": [
+    {
+      "hidden": {
+        "timer": [
+          1
+        ],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "hiddenLater": {
+        "timer": [
+          1
+        ],
+        "note": 6,
+        "sfx": 2,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "shown": {
+        "timer": [
+          1
+        ],
+        "note": 6,
+        "sfx": 2,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      }
+    },
+    {
+      "hidden": {
+        "timer": [
+          1
+        ],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "hiddenLater": {
+        "timer": [
+          1
+        ],
+        "note": 6,
+        "sfx": 2,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "shown": {
+        "timer": [
+          1
+        ],
+        "note": 6,
+        "sfx": 2,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      }
+    }
+  ],
+  "combined": [
+    {
+      "hidden": {
+        "timer": [],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "hiddenLater": {
+        "timer": [],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "shown": {
+        "timer": [],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "selected": {
+        "timer": [
+          2
+        ],
+        "note": 6,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 1,
+        "reviews": 1,
+        "state": "play",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 1,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      }
+    },
+    {
+      "hidden": {
+        "timer": [],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "hiddenLater": {
+        "timer": [],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "shown": {
+        "timer": [],
+        "note": 5,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "selected": {
+        "timer": [
+          2
+        ],
+        "note": 6,
+        "sfx": 0,
+        "stores": 1,
+        "selected": 1,
+        "reviews": 1,
+        "state": "play",
+        "time": 4,
+        "pauseCount": 1,
+        "resumeCount": 1,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      }
+    }
+  ],
+  "visible": [
+    {
+      "kind": "visible-upgrade",
+      "music": true,
+      "sfx": true,
+      "inputFix": false,
+      "audioFix": false,
+      "up": {
+        "timer": [
+          1
+        ],
+        "note": 5,
+        "sfx": 0,
+        "stores": 0,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "selected": {
+        "timer": [
+          2
+        ],
+        "note": 6,
+        "sfx": 0,
+        "stores": 0,
+        "selected": 1,
+        "reviews": 1,
+        "state": "play",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 1,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      }
+    },
+    {
+      "kind": "visible-upgrade",
+      "music": true,
+      "sfx": true,
+      "inputFix": true,
+      "audioFix": true,
+      "up": {
+        "timer": [
+          1
+        ],
+        "note": 5,
+        "sfx": 0,
+        "stores": 0,
+        "selected": 0,
+        "reviews": 0,
+        "state": "upgrade",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 0,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      },
+      "selected": {
+        "timer": [
+          1
+        ],
+        "note": 5,
+        "sfx": 0,
+        "stores": 0,
+        "selected": 1,
+        "reviews": 1,
+        "state": "play",
+        "time": 4,
+        "pauseCount": 0,
+        "resumeCount": 1,
+        "track": "{\"name\":\"Ashen Keep\",\"index\":0,\"trackId\":0,\"map\":0,\"count\":15,\"elapsed\":4,\"mode\":\"ambient\",\"secondsPerTrack\":120}"
+      }
+    }
+  ],
+  "rows": 130,
+  "physicalIPhone": false
+}
