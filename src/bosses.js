@@ -320,7 +320,7 @@ function advanceRecurringSpecial(e,dt){
  for(const q of e.specialZones){
   if(q.t>to||q.t+q.d<from)continue;
   if(!q.fired){q.fired=true;if(typeof CaveSupports!=="undefined")CaveSupports.zone(e,q);const x=q.shape==="strip"?q.x+Math.cos(q.a)*q.len*.5:q.x,y=q.shape==="strip"?q.y+Math.sin(q.a)*q.len*.5:q.y;particle(x,y,e.specialColor,2);}
-  if(!e.specialHit&&insideBossZone(q,p.x,p.y)&&(e.specialKind!=="emberFront"||!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,1))){e.specialHit=true;if((typeof CaveSupports==="undefined"||!CaveSupports.protect(e,q))&&(typeof FortressRouteAid==="undefined"||!FortressRouteAid.protect(e,q)))takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
+  if(!e.specialHit&&insideBossZone(q,p.x,p.y)&&(e.specialKind!=="emberFront"||!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,1))&&!(map===4&&FortressSiege.blockedStrip(e.specialKind,q,e.specialOX,e.specialOY,p))){e.specialHit=true;if((typeof CaveSupports==="undefined"||!CaveSupports.protect(e,q))&&(typeof FortressRouteAid==="undefined"||!FortressRouteAid.protect(e,q)))takeDamage(e.specialDamage,{sourceType:e.type,sourceTitle:e.bossTitle||(e.morbiusBoss?"МОРБИУС":null),sourceBig:true,x:e.specialOX,y:e.specialOY,kind:"boss-special",sourceBoss:e});}
  }
  e.specialElapsed=to;e.specialActive=Math.max(0,e.specialDuration-to);e.attackAnim=e.specialActive;
  // Actual shield movement is cosmetic-position consistent with its strip.

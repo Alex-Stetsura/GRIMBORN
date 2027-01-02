@@ -1,0 +1,1613 @@
+{
+  "baselineCommit": "8a281b618b7d543c0f85c0330a0e773d63d5f3a2",
+  "baselineTree": "6aaa595066ce76688c6b1f93fe27bd0362da6580",
+  "status": "PASS",
+  "rows": 184,
+  "pairs": 92,
+  "exactControls": 68,
+  "correctedPairs": 24,
+  "physicalHitsPrevented": 12,
+  "overheadDamagePreservedButCorrectedTiming": 12,
+  "alreadyCorrectOverheadExact": 4,
+  "rawProofBytes": 5289152,
+  "rawProofSHA256": "73d1889317a7bb313313bb8cd38e333ccfa1f6ba7a94e858b20ae0d36807fdf6",
+  "fixtureWall": {
+    "id": "4:1:1:0",
+    "kind": "fortWall",
+    "x": 950,
+    "y": 1087,
+    "w": 168,
+    "h": 38
+  },
+  "physicalIPhone": false,
+  "cornerPairs": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "ordinary",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048,
+        "y": 1017
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4381818181818188,
+      "afterWalkWarn": 0.3018181818181824,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 7.614726348902394,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "7468453b329d3fbf3ba708bb763fcd3f54bf29cddee78dff9c3bed717a3ed816",
+      "activeDrawSHA256": "20c9011a905d742097cb167a401ace11deb70ac1a8971a91096b84136bd59c22",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "recurring",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1049.6656355995262,
+        "y": 1018.6123352603413
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.43636363636363706,
+      "afterWalkWarn": 0.30000000000000066,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 22.5,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "3236eae4628699e8bab2b72411be61de3cc1282bef9e197e668a0a91a36899ec",
+      "activeDrawSHA256": "4ef4cb67d824cf269a652c8e1a91da46dfd18be09943aea29781505240a540ec",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "guardian",
+      "phase": 1,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1049.7962736857635,
+        "y": 1018.7387929278191
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.43636363636363706,
+      "afterWalkWarn": 0.30000000000000066,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 28,
+          "elapsedBeforeTick": 0.09090909090909091,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.12,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "00aae76db9440d62c654e39ff4b374e65dc82b3057cf9b4be68c626f26185c78",
+      "activeDrawSHA256": "556635182eeff8f4805a2fd7e5d80b8f818366f402bf8bf5402f0f14faa4887b",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "recurring",
+      "phase": 2,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1049.6656355995262,
+        "y": 1018.6123352603413
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.44181818181818244,
+      "afterWalkWarn": 0.30545454545454603,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.7272727272727272,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "7b0332b94b5491935a76f595602458439551688888bb529a55648089161910f3",
+      "activeDrawSHA256": "c41264cd16596b5f2b0bd4467c00a0d6e4b94a47ecab1db643e6803fdab0b0b2",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "recurring",
+      "phase": 3,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1049.6656355995262,
+        "y": 1018.6123352603413
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4472727272727278,
+      "afterWalkWarn": 0.3109090909090914,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.7272727272727272,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "7ed2e8e1e58e9439c92f5beb4f1b3ceed20db59725fc2bf223fa6cafa06ed14e",
+      "activeDrawSHA256": "61e3de49e96c57bfe46cf021f715f0f9890b83d5c2367b5ffb55ebdacebf165c",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "guardian",
+      "phase": 2,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1049.7962736857635,
+        "y": 1018.7387929278191
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.44181818181818244,
+      "afterWalkWarn": 0.30545454545454603,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7727272727272726,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7727272727272726,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "417a8d5ba73b6ff70e97496b5a2ac61108d2833fa92d22cc94ad716fa359959e",
+      "activeDrawSHA256": "555e910e97871c9778f5d5ce55ac2010307ca7e15032f13586bc14f7b427ab22",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "type": "guardian",
+      "phase": 3,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1049.7962736857635,
+        "y": 1018.7387929278191
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4472727272727278,
+      "afterWalkWarn": 0.3109090909090914,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.2272727272727273,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.24,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.7727272727272726,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "e4976df99d4bfca9f846ceaf5d75626616c42942bacc5e94d7020eb13937383d",
+      "activeDrawSHA256": "7cb1347578d174e8daf345014af6b245c70783dbf9a61e9828b825b85677dee6",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "ordinary",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048,
+        "y": 1017
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.469999999999999,
+      "afterWalkWarn": 0.35333333333333233,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 7.614726348902394,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "7468453b329d3fbf3ba708bb763fcd3f54bf29cddee78dff9c3bed717a3ed816",
+      "activeDrawSHA256": "f13ec450d604d479abf27bb73b9f570029f5d3bedbc171c1351bbd54193f9590",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "recurring",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048.6107330531595,
+        "y": 1017.5911895954584
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4666666666666663,
+      "afterWalkWarn": 0.34999999999999964,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 22.5,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "aa2ab720c28ad3bcdc6663bdb5ecf5204296c47828d59d4f989733516efdb15f",
+      "activeDrawSHA256": "f89a2a06127f39ef4a94ca9ef335b27eea3e5c277aff437f30bcc25394cf04d1",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "guardian",
+      "phase": 1,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1048.65863368478,
+        "y": 1017.637557406867
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4666666666666663,
+      "afterWalkWarn": 0.34999999999999964,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 28,
+          "elapsedBeforeTick": 0.11666666666666665,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.12,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "2f697814933f754031095bfc2d8e4a82268b96920cf183ebf626043ca1d37ef8",
+      "activeDrawSHA256": "3aa7827737f4e8d9271f18c6b7441a2282308e515738acaae678ce6176e300aa",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "recurring",
+      "phase": 2,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048.6107330531595,
+        "y": 1017.5911895954584
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.476666666666666,
+      "afterWalkWarn": 0.3599999999999994,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.7166666666666672,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "752ddccac50ff9f0f2b8659cd96de652ba6d67706d6385485be322e76d977809",
+      "activeDrawSHA256": "f943442f719712e238f1966cfeda50424e7f7299feee8d52b4846026ab193dde",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "recurring",
+      "phase": 3,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048.6107330531595,
+        "y": 1017.5911895954584
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4699999999999992,
+      "afterWalkWarn": 0.35333333333333256,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.7166666666666672,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "d63577c8b94724557f125a7086f08fc7c8364bea761bc4aa45bc74a0c87487f4",
+      "activeDrawSHA256": "b306a91a2a4d682ad9c3a49592c7ca168cae14707ed643272a5fe90c6d7d976b",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "guardian",
+      "phase": 2,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1048.65863368478,
+        "y": 1017.637557406867
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.476666666666666,
+      "afterWalkWarn": 0.3599999999999994,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7666666666666674,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7666666666666674,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "eb7b9fbfce017920c97f12de86e14c8d32b00c76f5502404584d1461bf7b0dab",
+      "activeDrawSHA256": "30bfe8bc917e7d83f4c9c0d2c1277abc171b220eb604a8566075f9f6cdf24c4b",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "type": "guardian",
+      "phase": 3,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1048.65863368478,
+        "y": 1017.637557406867
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4699999999999992,
+      "afterWalkWarn": 0.35333333333333256,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.2333333333333333,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.24,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.7666666666666674,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "7ff0dfde1f809e9abe2dc8d513805a14dde0612a8b7884d9c07a944ee12a9707",
+      "activeDrawSHA256": "08b921a26adcd942fcfda834126264023ceec040bd9b053a3801f0ab5d5046ff",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "ordinary",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048,
+        "y": 1017
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4381818181818188,
+      "afterWalkWarn": 0.3018181818181824,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 7.614726348902394,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "d2887c4c19e75f74739357d3f92f1167c2d7e9fc9c10b9ca801601d70fb92538",
+      "activeDrawSHA256": "e12da23a337bfc03c88164d3a10310a8ce76f02b8cf517c3454972501b30adb5",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "recurring",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1049.6656355995262,
+        "y": 1018.6123352603413
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.43636363636363706,
+      "afterWalkWarn": 0.30000000000000066,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 22.5,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "535db8a8b57c2b689a6a2869c1100ce49e7faffda6b83d7312037a227153ad17",
+      "activeDrawSHA256": "192790b404123e811781242bc6d53a89aeafa464a144bf27680a3c8dd4b03610",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "guardian",
+      "phase": 1,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1049.7962736857635,
+        "y": 1018.7387929278191
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.43636363636363706,
+      "afterWalkWarn": 0.30000000000000066,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 28,
+          "elapsedBeforeTick": 0.09090909090909091,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.12,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "201847352ddb5bb6844896d3bc7fd97c3e78892d5fce9bf0a06f6198d4fe09bf",
+      "activeDrawSHA256": "8ca3788767f20b4ecd34c64f10d8ae5da5b45aef128b5c6699f816b2c5b2b7e0",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "recurring",
+      "phase": 2,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1049.6656355995262,
+        "y": 1018.6123352603413
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.44181818181818244,
+      "afterWalkWarn": 0.30545454545454603,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.7272727272727272,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "c12819cd61346ac2f02f142b254d1641eea4dac78bcd959d8937f27f31931660",
+      "activeDrawSHA256": "07cb036414ad7e07430a58a33990f81645420b2fa9b7f2513e66b0074b025ece",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "recurring",
+      "phase": 3,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1049.6656355995262,
+        "y": 1018.6123352603413
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4472727272727278,
+      "afterWalkWarn": 0.3109090909090914,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.27272727272727276,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.7272727272727272,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "9a6735226d4d58410f4d9dd71a743f0c063ddd84e237f2b0e0e8e83a24623eac",
+      "activeDrawSHA256": "a0a61f96b8e607114ee3c8429f5c607496c5036f1f571b01557a98598b251a51",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "guardian",
+      "phase": 2,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1049.7962736857635,
+        "y": 1018.7387929278191
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.44181818181818244,
+      "afterWalkWarn": 0.30545454545454603,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7727272727272726,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7727272727272726,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "fa3e3ab734f04dc8353e956d9775787ed240dc384ade3cad7e58e5584db19b40",
+      "activeDrawSHA256": "56baa1f837a6bce1c196742270b88f84b6a57a32bd886425a5549fca7a33f5dc",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "type": "guardian",
+      "phase": 3,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1049.7962736857635,
+        "y": 1018.7387929278191
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4472727272727278,
+      "afterWalkWarn": 0.3109090909090914,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.2272727272727273,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.24,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.7727272727272726,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "82136c428ef3b3c49761cc76920dded3e43a521fd895e4a50bea6955e8b6d03d",
+      "activeDrawSHA256": "5378568952ec0fb07aa4d32d69e1bf7b70b2b5ad54c0482111976efe86cd2027",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "ordinary",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048,
+        "y": 1017
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.469999999999999,
+      "afterWalkWarn": 0.35333333333333233,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 7.614726348902394,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "d2887c4c19e75f74739357d3f92f1167c2d7e9fc9c10b9ca801601d70fb92538",
+      "activeDrawSHA256": "9870f48f90133652f241da23c0fbdb9872bf842049c51560ef6e81e80faf33d0",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "recurring",
+      "phase": 1,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048.6107330531595,
+        "y": 1017.5911895954584
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4666666666666663,
+      "afterWalkWarn": 0.34999999999999964,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 22.5,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "c593d7f206ed5e44d00bf9f0d791bba2681419271c96a87dd75e656a94949ad5",
+      "activeDrawSHA256": "94848d311c68be311af0a5301d2fa07b176f36472c5e373a7dd57359fac36db0",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "guardian",
+      "phase": 1,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1048.65863368478,
+        "y": 1017.637557406867
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4666666666666663,
+      "afterWalkWarn": 0.34999999999999964,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 28,
+          "elapsedBeforeTick": 0.11666666666666665,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.12,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [],
+      "warningDrawSHA256": "f5f1c74ee4ad71aa4c2af4e1002092eec755a055f82f216f3eb20eaf5413e264",
+      "activeDrawSHA256": "97f65fa4865b7155bd2c4893fa43e2e39c9d83632780e78ea5dda7af1f83fd7c",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "recurring",
+      "phase": 2,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048.6107330531595,
+        "y": 1017.5911895954584
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.476666666666666,
+      "afterWalkWarn": 0.3599999999999994,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 25.200000000000003,
+          "elapsedBeforeTick": 0.7166666666666672,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "10a3b9be041206f82533270b1380ed24316ae655528ba87a4c8103bf80c0a9aa",
+      "activeDrawSHA256": "82c50352dd13167fd698b846fcb53304092abffb82d021441dcefec476224e64",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "recurring",
+      "phase": 3,
+      "warning": "siegeBolt",
+      "source": {
+        "x": 1048.6107330531595,
+        "y": 1017.5911895954584
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4699999999999992,
+      "afterWalkWarn": 0.35333333333333256,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 27.900000000000006,
+          "elapsedBeforeTick": 0.7166666666666672,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.73,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "d4fb5bf89086c7d385869b22ff08c47fec79f83fb67567f5a7ec1a0fe623ad51",
+      "activeDrawSHA256": "7039662805774e7c2fc4b5a9dd3bab98057c9eb675f5fe9f6a191d1542fe85df",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "guardian",
+      "phase": 2,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1048.65863368478,
+        "y": 1017.637557406867
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.476666666666666,
+      "afterWalkWarn": 0.3599999999999994,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7666666666666674,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 31.36,
+          "elapsedBeforeTick": 0.7666666666666674,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "831d7c25449b45e78487993f19641526862777ecf36314b0eb88e04cdfacd2ba",
+      "activeDrawSHA256": "a78f38113eac75ea573afe149574b71d63e0471d43281d217420a533d0cb147d",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "type": "guardian",
+      "phase": 3,
+      "warning": "guardianFortress",
+      "source": {
+        "x": 1048.65863368478,
+        "y": 1017.637557406867
+      },
+      "player": [
+        1163,
+        1138
+      ],
+      "lock": 0.4699999999999992,
+      "afterWalkWarn": 0.35333333333333256,
+      "solidCover": true,
+      "insideGeometricStripOrDisc": true,
+      "baseline": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.2333333333333333,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "strip",
+              0.24,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "damage": 34.72,
+          "elapsedBeforeTick": 0.7666666666666674,
+          "cover": true,
+          "coverCenter": true,
+          "shape": [
+            [
+              "disc",
+              0.78,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "warningDrawSHA256": "630fb8f1c63662a6b259beaba53b9b7092ea463aca8c1633b955367697ac5bac",
+      "activeDrawSHA256": "334a3155b1cca988908f4372426421decc1bda9dd846499c396d046c042ca9cb",
+      "statePathWarningAndActiveExact": true,
+      "saveEconomyExact": true
+    }
+  ],
+  "representativeExactControls": [
+    {
+      "type": "ordinary",
+      "mode": "stand",
+      "cover": false,
+      "inside": true,
+      "damage": [
+        {
+          "damage": 7.614726348902394,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": false,
+          "coverCenter": false,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "exact": true
+    },
+    {
+      "type": "ordinary",
+      "mode": "outside",
+      "cover": false,
+      "inside": false,
+      "damage": [],
+      "exact": true
+    },
+    {
+      "type": "ordinary",
+      "mode": "earlyCover",
+      "cover": true,
+      "inside": false,
+      "damage": [],
+      "exact": true
+    },
+    {
+      "type": "ordinary",
+      "mode": "return",
+      "cover": false,
+      "inside": true,
+      "damage": [
+        {
+          "damage": 7.614726348902394,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": false,
+          "coverCenter": false,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "exact": true
+    },
+    {
+      "type": "recurring",
+      "mode": "stand",
+      "cover": false,
+      "inside": true,
+      "damage": [
+        {
+          "damage": 22.5,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": false,
+          "coverCenter": false,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "exact": true
+    },
+    {
+      "type": "recurring",
+      "mode": "outside",
+      "cover": false,
+      "inside": false,
+      "damage": [],
+      "exact": true
+    },
+    {
+      "type": "recurring",
+      "mode": "earlyCover",
+      "cover": true,
+      "inside": false,
+      "damage": [],
+      "exact": true
+    },
+    {
+      "type": "recurring",
+      "mode": "return",
+      "cover": false,
+      "inside": true,
+      "damage": [
+        {
+          "damage": 22.5,
+          "elapsedBeforeTick": 0.26666666666666666,
+          "cover": false,
+          "coverCenter": false,
+          "shape": [
+            [
+              "strip",
+              0.28,
+              0.23
+            ]
+          ]
+        }
+      ],
+      "exact": true
+    },
+    {
+      "type": "guardian",
+      "mode": "stand",
+      "cover": false,
+      "inside": true,
+      "damage": [
+        {
+          "damage": 28,
+          "elapsedBeforeTick": 0.11666666666666665,
+          "cover": false,
+          "coverCenter": false,
+          "shape": [
+            [
+              "strip",
+              0.12,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "exact": true
+    },
+    {
+      "type": "guardian",
+      "mode": "outside",
+      "cover": false,
+      "inside": false,
+      "damage": [],
+      "exact": true
+    },
+    {
+      "type": "guardian",
+      "mode": "earlyCover",
+      "cover": true,
+      "inside": false,
+      "damage": [],
+      "exact": true
+    },
+    {
+      "type": "guardian",
+      "mode": "return",
+      "cover": false,
+      "inside": true,
+      "damage": [
+        {
+          "damage": 28,
+          "elapsedBeforeTick": 0.11666666666666665,
+          "cover": false,
+          "coverCenter": false,
+          "shape": [
+            [
+              "strip",
+              0.12,
+              0.3
+            ]
+          ]
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "sourceSHA256": {
+    "fortress-siege.js": "59c9e2d28663bf86a868e8967f773158c1ab9f3a1c7f24588d60b17f9e9b5cd2",
+    "night-enemies.js": "68709d8df802b72c093491513f90f9d5d4fb90bce04a24b730016d78f054fb1c",
+    "bosses.js": "14c32efd476017cb540e2c85b6efa233695172d84127335d08a72654b3c66bdc"
+  },
+  "runnerSHA256": "b160e16922a083a322c2d2b5241a326dd26076977d81635aceb928598e5fb96e"
+}

@@ -174,6 +174,34 @@ function trialStatus(){
  if(r.id==="dash")return "⚒ РЫВКИ "+Math.min(r.dashes,100)+"/100";
  return r.id==="solo"?"♜ БОССЫ "+r.bossWaves.length+"/9 · ОДНО ОРУЖИЕ":"☾ ЛЕЧЕНИЕ ЗАПРЕЩЕНО";
 }
+// Only the finished-run panel uses this receipt. Live HUD still uses trialStatus().
+function trialSummaryDetail(win,trialReward){
+ const r=p.challenge,d=ChallengeDefinitions[r?.id];
+ if(!d||r.id==="echo")return trialStatus();
+ let goal="",deadline=0,count=0;
+ switch(r.id){
+  case "dash":
+   count=Math.min(d.target,r.dashes);goal="Рывки: "+count+"/"+d.target+(count<d.target?" · не хватает "+(d.target-count):"");break;
+  case "solo":
+   count=Math.min(d.target,r.bossWaves.length);goal="Волновые боссы: "+count+"/"+d.target+" · "+(r.failed||challengeExtraWeapon()?"условие одного оружия нарушено":"условие одного оружия соблюдено");break;
+  case "noheal":
+   goal="Обет: лечение и воскрешения запрещены";break;
+  case "swiftWaves":{
+   const waves=[1,2,3],achieved=w=>r.waveTimes[w]>=w*180&&r.waveTimes[w]<=(w+1)*180;
+   count=waves.filter(achieved).length;
+   const first=waves.find(w=>!achieved(w));
+   goal="Волновые боссы в срок: "+count+"/3"+(first?" · "+(time>(first+1)*180?"первый незасчитанный срок: ":"следующая цель: ")+clock((first+1)*180)+" (волна "+first+")":"");break;
+  }
+  case "hunterCount":count=r.ordinaryKills;deadline=d.deadline;goal="Обычные враги: "+count+"/"+d.target;break;
+  case "forge":count=r.synergies.size;deadline=d.deadline;goal="Разные эволюции: "+count+"/"+d.target;break;
+  case "brink":count=r.lowSeconds>=d.target-1e-6?d.target:Math.floor(r.lowSeconds+1e-6);deadline=d.deadline;goal="HP ниже 35%: "+count+"/"+d.target+" с";break;
+ }
+ if(deadline)goal+=" · до "+clock(deadline)+(time>deadline&&count<d.target?" (срок истёк)":"");
+ if(extendedTrial(r.id)&&(r.map!==map||r.difficulty!==level||level<1))goal+=" · земля или сложность изменены";
+ const final=win?"Хранитель побеждён.":(guardianRun.defeated?"Хранитель побеждён, финальная победа не засчитана.":"Хранитель не побеждён.")+(p.hp<=0?" Герой погиб.":" Выход из забега.");
+ const reward=r.completed?(trialReward?(saveWriteFailed?"Награда получена в этой сессии, сохранение не подтверждено.":""):"Награда уже открыта. Повторная награда не начисляется."):"";
+ return d.title+"<br><small>"+goal+"<br>"+final+(reward?"<br>"+reward:"")+"</small>";
+}
 function settleChallenge(win){
  if(GuardianEcho.active())return GuardianEcho.settle(win);
  const r=p.challenge;if(!r||r.completed||!win||!guardianRun.defeated||r.failed)return null;
