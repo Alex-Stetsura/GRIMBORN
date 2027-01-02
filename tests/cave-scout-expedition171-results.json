@@ -1,0 +1,150 @@
+[
+  {
+    "view": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "reference": "explicit predecessor",
+    "exactBaselineFrames": 9,
+    "first": {
+      "frames": 1009,
+      "worst": 103.66671277524931,
+      "travel": 3451.0909090909195
+    },
+    "legacyArchive": {
+      "frames": 595,
+      "worst": 101.75474384724141,
+      "travel": 2048.545454545461
+    },
+    "legacyBack": {
+      "frames": 1202,
+      "worst": 101.96452743135843,
+      "travel": 4137.392271225116
+    },
+    "scoutArchive": 5963.609664281628,
+    "scoutRejoin": 8219.8809523937,
+    "scoutBack": {
+      "frames": 1011,
+      "worst": 102.52810865184671,
+      "travel": 3453.3365715004857
+    },
+    "firstReward": 43,
+    "riskReward": 56,
+    "ledger": {
+      "clears": 2,
+      "risks": 1,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gates": {
+      "schema": 2,
+      "unlocked": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cleared": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "victories": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "negativeCases": 5
+  },
+  {
+    "view": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "reference": "explicit predecessor",
+    "exactBaselineFrames": 9,
+    "first": {
+      "frames": 2750,
+      "worst": 101.54964897703935,
+      "travel": 3447.8666666667286
+    },
+    "legacyArchive": {
+      "frames": 1624,
+      "worst": 100.62737363942614,
+      "travel": 2048.199999999993
+    },
+    "legacyBack": {
+      "frames": 3275,
+      "worst": 100.7904628526376,
+      "travel": 4133.133333332957
+    },
+    "scoutArchive": 5940.753997295418,
+    "scoutRejoin": 8186.931745130931,
+    "scoutBack": {
+      "frames": 2755,
+      "worst": 101.4905766331231,
+      "travel": 3452.9333333334203
+    },
+    "firstReward": 43,
+    "riskReward": 56,
+    "ledger": {
+      "clears": 2,
+      "risks": 1,
+      "best": 1,
+      "clearMask": 1,
+      "riskMask": 1
+    },
+    "gates": {
+      "schema": 2,
+      "unlocked": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "cleared": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "victories": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "negativeCases": 5
+  }
+]

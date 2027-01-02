@@ -1,0 +1,473 @@
+{
+  "physicalIPhone": false,
+  "results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "before": [
+        {
+          "scenario": "full-hidden",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-hidden",
+          "visible": [
+            true,
+            false
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-alternate",
+          "visible": [
+            true,
+            false,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-partial",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9989.6,
+              9986.870728
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "restored",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "full-alternate",
+          "visible": [
+            true,
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        }
+      ],
+      "after": [
+        {
+          "scenario": "full-hidden",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-hidden",
+          "visible": [
+            true,
+            false
+          ],
+          "result": {
+            "hp": [
+              9983.1676,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · ЗАРЯД 6с · применений 0",
+            "casts": 1,
+            "range": 240,
+            "fx": 1,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-alternate",
+          "visible": [
+            true,
+            false,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              10000,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-partial",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9989.6,
+              9986.870728
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "restored",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "full-alternate",
+          "visible": [
+            true,
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "before": [
+        {
+          "scenario": "full-hidden",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-hidden",
+          "visible": [
+            true,
+            false
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-alternate",
+          "visible": [
+            true,
+            false,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-partial",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9989.6,
+              9986.870728
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "restored",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "full-alternate",
+          "visible": [
+            true,
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        }
+      ],
+      "after": [
+        {
+          "scenario": "full-hidden",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-hidden",
+          "visible": [
+            true,
+            false
+          ],
+          "result": {
+            "hp": [
+              9983.1676,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · ЗАРЯД 6с · применений 0",
+            "casts": 1,
+            "range": 240,
+            "fx": 1,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-alternate",
+          "visible": [
+            true,
+            false,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              10000,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "clipped-partial",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9989.6,
+              9986.870728
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "restored",
+          "visible": [
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        },
+        {
+          "scenario": "full-alternate",
+          "visible": [
+            true,
+            true,
+            true
+          ],
+          "result": {
+            "hp": [
+              9986.870728,
+              9989.6,
+              10000
+            ],
+            "status": "Личный приём: Поперечная нить · КД 9с · применений 1",
+            "casts": 1,
+            "range": 240,
+            "fx": 2,
+            "cool": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

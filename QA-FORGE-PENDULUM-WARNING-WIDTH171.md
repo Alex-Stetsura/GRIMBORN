@@ -1,0 +1,21 @@
+# TEST.171 candidate — truthful ordinary Fortress pendulum warning width
+
+Exact old source TEST.170 local commit `c040d80d455f1f1600f8e7c2391c7e40695f5099`, tree `72616b238c1b22b7070a63d0ab4603f7898f1497`. Ordinary native type56 **Чугунный жаровник** (`ForgePendulum`) has an existing physical chain-weight arc with `hitRadius:14`. The old preparatory drawing showed only a 1.6-logical-pixel centreline and the original terminal circle of radius14. A player could finish a real legal radial sidestep 12 world units off the old line while the warning was solid, still over 80 world units away from the terminal circle, and take actual weight collision damage. This was reproduced on both orientations and rates, including inward, outward and a vertical approach (screen distances approximately 11.84, 12 and 9 logical pixels respectively). The stationary centreline remains dangerous. Moving 20 units away between the same lock/release resolves unharmed. Each accepted pendulum hit was 9.437054022143997 HP under the unchanged ordinary hero/difficulty fixture. The real obstacle-before-cast and freeze interruption also remain harmless.
+
+## Narrow correction
+
+Only `ForgePendulum.warning` changes in `src/forge-pendulum.js`. Reuse the same rounded projected centreline and existing 25-point maximum path. In the existing warning (never during actual swing) add exactly one subdued round-cap/round-join under-stroke with width `R.hitRadius*2` under world-Y scale `.72`; retain the old narrow stroke, dash pattern, color and terminal circle. Opacity `.10` for tracking and `.16` for committed warning. The additional band conveys the existing physical moving weight radius; it is not a new decorative object, attack, timer, actor, particle, loop, asset or hitbox. The band follows the existing sampled points and pixel rounding, not an asserted mathematically exact continuous arc. The real animated chain and weight remain unchanged.
+
+## Native proof
+
+`tests/forge-pendulum-warning-width.cjs` runs the actual loaded engine with deterministic DOM/canvas/storage stubs, native `spawn(false,56)`, real warning/release/timing, `updatePlayer` legal walking and `updateEnemies`. Both 390×844 and 844×390 at 22/60Hz, actual unmodified Huntress speed and HP, 9 cases per rate/view: center, three offset-hit cases, three offset-safe cases, freeze, actual intact Fortress wall. 72 rows / 36 exact baseline-candidate pairs; 12 offset-hit pairs. Full sampled player/enemy positions, movement and actual hurt events/HP, cast/economy/reward/save/RNG state byte-identical. Exact committed point bytes unchanged after legal walk. Each candidate warning has one additional stroke only; after transformation its centre points match the original exactly (within floating arithmetic), existing terminal ellipse identical, no new warning after release/interruption. Test-only controlled placements are not an organic full-run victory or an iPhone measurement.
+
+`tests/forge-pendulum-warning-native-proof.cjs` uses actual native canvas and complete runtime `render()` with original authored sprite, real legal offset walk, the existing High lighting/particle settings. Actual frames captured in portrait at 22Hz and landscape at 60Hz. Native gameplay state identical; 19,357 and 19,182 pixel differences respectively, all within the projected sampled physical arc plus 2-world-unit antialias margin; measured maximum centerline distance of affected pixels ~14.4355. Zero pixels changed outside that margin. No other visual objects or models changed. This is native software-render geometry evidence, not a physical iPhone screenshot or FPS benchmark. Original 1.6px centreline and terminal circle still visible. No broad class/boss/damage/armor/AI balance adjustment.
+
+## Reproduction
+
+`node tests/forge-pendulum-warning-width.cjs /path/to/exact-TEST.170` (candidate-only invocation also supported, without prior exact state comparison).
+
+`node tests/forge-pendulum-warning-native-proof.cjs /path/to/exact-TEST.170 /tmp/grimborn-pendulum-width171`
+
+Recorded compact results: `tests/forge-pendulum-warning-width-results-171.json`, `tests/forge-pendulum-warning-pixel-results-171.jsonl`. Native painting uses an existing warning path and an extra stroke; no measured real-device performance claim.

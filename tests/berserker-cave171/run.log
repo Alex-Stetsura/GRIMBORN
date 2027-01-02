@@ -1,0 +1,16 @@
+Берсерк | starter | 1 | 16325380 | 1167.52 | 6922 | 35 | DEATH | HP -3.18/241 | bosses 6/6 | dash 57
+[
+  {
+    "hero": 4,
+    "name": "Берсерк",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1167.52,
+    "maxTime": 1167.52,
+    "avgTime": 1167.52,
+    "avgKills": 6922,
+    "avgLevel": 35,
+    "avgMinAliveHpRatio": 0.01,
+    "avgLowHpSeconds": 63.44
+  }
+]
