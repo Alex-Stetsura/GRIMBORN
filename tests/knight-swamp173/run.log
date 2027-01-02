@@ -1,0 +1,16 @@
+Проклятый рыцарь | starter | 1 | 17582128 | 1399.12 | 8928 | 35 | DEATH | HP -1.19/324 | bosses 7/7 | dash 88
+[
+  {
+    "hero": 5,
+    "name": "Проклятый рыцарь",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1399.12,
+    "maxTime": 1399.12,
+    "avgTime": 1399.12,
+    "avgKills": 8928,
+    "avgLevel": 35,
+    "avgMinAliveHpRatio": 0.01,
+    "avgLowHpSeconds": 118.2
+  }
+]

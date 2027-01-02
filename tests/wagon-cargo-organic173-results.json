@@ -1,0 +1,257 @@
+[
+  {
+    "hz": 22,
+    "mode": "accept",
+    "phase": "done",
+    "spawned": 6,
+    "defeated": 5,
+    "hp": 188.4842698181808,
+    "max": 200,
+    "lv": 2,
+    "choices": [
+      {
+        "at": 8.500000000000027,
+        "idx": 0
+      }
+    ],
+    "hits": [
+      {
+        "at": 4.95454545454546,
+        "dmg": 5.340599999999995,
+        "carryingBefore": false
+      },
+      {
+        "at": 7.409090909090937,
+        "dmg": 5.447411999999986,
+        "carryingBefore": false
+      },
+      {
+        "at": 8.181818181818212,
+        "dmg": 8.010899999999992,
+        "carryingBefore": false
+      }
+    ],
+    "moves": [
+      {
+        "at": 2.045454545454544,
+        "carry": -1,
+        "done": 1
+      },
+      {
+        "at": 5.318181818181831,
+        "carry": -1,
+        "done": 2
+      },
+      {
+        "at": 8.636363636363656,
+        "carry": -1,
+        "done": 3
+      }
+    ],
+    "travelDistance": 407.5469122681861,
+    "carryingTime": 0,
+    "carryingDistance": 0,
+    "exposedHoldTime": 3.863636363636361,
+    "initialCrateStash": null,
+    "result": {
+      "amount": 45,
+      "extraXP": 0,
+      "bonus": "+25 максимум HP"
+    },
+    "time": 8.636363636363656,
+    "state": "play"
+  },
+  {
+    "hz": 22,
+    "mode": "carry",
+    "phase": "done",
+    "spawned": 6,
+    "defeated": 4,
+    "hp": 195.10485454545415,
+    "max": 200,
+    "lv": 1,
+    "choices": [],
+    "hits": [
+      {
+        "at": 5.454545454545465,
+        "dmg": 5.340599999999995,
+        "carryingBefore": true
+      }
+    ],
+    "moves": [
+      {
+        "at": 0.8181818181818177,
+        "carry": 2,
+        "done": 0
+      },
+      {
+        "at": 2.4090909090909074,
+        "carry": -1,
+        "done": 1
+      },
+      {
+        "at": 2.999999999999998,
+        "carry": 0,
+        "done": 1
+      },
+      {
+        "at": 3.227272727272725,
+        "carry": -1,
+        "done": 2
+      },
+      {
+        "at": 4.863636363636372,
+        "carry": 1,
+        "done": 2
+      },
+      {
+        "at": 5.00000000000001,
+        "carry": -1,
+        "done": 2
+      },
+      {
+        "at": 5.681818181818198,
+        "carry": 1,
+        "done": 2
+      },
+      {
+        "at": 6.590909090909115,
+        "carry": -1,
+        "done": 3
+      }
+    ],
+    "travelDistance": 425.45454545454476,
+    "carryingTime": 2.863636363636362,
+    "carryingDistance": 206.18181818181813,
+    "exposedHoldTime": 0,
+    "initialCrateStash": [
+      52.02161941945778,
+      114.40206581417695,
+      150.51218704950713
+    ],
+    "result": {
+      "amount": 45,
+      "extraXP": 0,
+      "bonus": "+25 максимум HP"
+    },
+    "time": 6.590909090909115,
+    "state": "play"
+  },
+  {
+    "hz": 60,
+    "mode": "accept",
+    "phase": "done",
+    "spawned": 6,
+    "defeated": 6,
+    "hp": 182.35842133333654,
+    "max": 200,
+    "lv": 1,
+    "choices": [],
+    "hits": [
+      {
+        "at": 4.866666666666655,
+        "dmg": 5.340599999999995,
+        "carryingBefore": false
+      },
+      {
+        "at": 7.333333333333313,
+        "dmg": 5.447411999999986,
+        "carryingBefore": false
+      },
+      {
+        "at": 8.099999999999982,
+        "dmg": 8.010899999999992,
+        "carryingBefore": false
+      }
+    ],
+    "moves": [
+      {
+        "at": 1.9999999999999962,
+        "carry": -1,
+        "done": 1
+      },
+      {
+        "at": 5.283333333333318,
+        "carry": -1,
+        "done": 2
+      },
+      {
+        "at": 8.566666666666693,
+        "carry": -1,
+        "done": 3
+      }
+    ],
+    "travelDistance": 406.92450551123557,
+    "carryingTime": 0,
+    "carryingDistance": 0,
+    "exposedHoldTime": 3.849999999999991,
+    "initialCrateStash": null,
+    "result": {
+      "amount": 45,
+      "extraXP": 0,
+      "bonus": "+25 максимум HP"
+    },
+    "time": 8.566666666666693,
+    "state": "play"
+  },
+  {
+    "hz": 60,
+    "mode": "carry",
+    "phase": "done",
+    "spawned": 4,
+    "defeated": 4,
+    "hp": 200,
+    "max": 200,
+    "lv": 1,
+    "choices": [],
+    "hits": [],
+    "moves": [
+      {
+        "at": 0.7833333333333339,
+        "carry": 2,
+        "done": 0
+      },
+      {
+        "at": 2.3333333333333286,
+        "carry": -1,
+        "done": 1
+      },
+      {
+        "at": 2.91666666666666,
+        "carry": 0,
+        "done": 1
+      },
+      {
+        "at": 3.0999999999999925,
+        "carry": -1,
+        "done": 2
+      },
+      {
+        "at": 4.73333333333332,
+        "carry": 1,
+        "done": 2
+      },
+      {
+        "at": 5.76666666666665,
+        "carry": -1,
+        "done": 3
+      }
+    ],
+    "travelDistance": 415.1999999999983,
+    "carryingTime": 2.7666666666666617,
+    "carryingDistance": 199.20000000000002,
+    "exposedHoldTime": 0,
+    "initialCrateStash": [
+      52.02161941945778,
+      114.40206581417695,
+      150.51218704950713
+    ],
+    "result": {
+      "amount": 45,
+      "extraXP": 0,
+      "bonus": "+25 максимум HP"
+    },
+    "time": 5.76666666666665,
+    "state": "play"
+  }
+]

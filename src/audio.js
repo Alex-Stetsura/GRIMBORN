@@ -1041,6 +1041,25 @@ const soundtrack = (() => {
   foley(at+(last?.070:.045),"leather",.12*gain,.17,1080,.81,2);
  }
  GameEvents.on("guardian:rootCut",guardianRootCut);
+ // The carried flame can expire without an enemy hit. Give the player a
+ // material cue at the actual lantern state transition, including retries.
+ // Use the existing shared bank and priority slots, never an ambient loop.
+ function beaconCue(v,lit){
+  if(typeof Expedition==="undefined"||state!=="play"||map!==3||p.hp<=0||!Expedition.active())return;
+  const q=Expedition.snapshot(),lamp=q?.lamps?.[v?.index];
+  if(!lamp||q.id!==v.id||q.index!==v.index)return;
+  if(lit?(!lamp.lit||lamp.litAt!==time||q.flame!==0):(q.phase!=="recover"||q.flame!==0||lamp.lit))return;
+  const at=beginCue("expedition:beacon:"+(lit?"lit":"out"),.18,2);if(at===null)return;
+  if(lit){
+   foley(at,"fire",.17,.23,1870,.43,2);
+   foley(at+.075,"steel",.10,.24,1370,.71,2);
+  }else{
+   foley(at,"wet",.19,.24,1230,.39,2);
+   foley(at+.055,"cloth",.11,.20,740,.74,2);
+  }
+ }
+ GameEvents.on("expedition:beacon-lit",v=>beaconCue(v,true));
+ GameEvents.on("expedition:beacon-extinguished",v=>beaconCue(v,false));
  GameEvents.on("altar:activated",altarReward);
  GameEvents.on("weapon:cast",playCast);
  GameEvents.on("player:dash",v=>heroCue(v,"dash"));

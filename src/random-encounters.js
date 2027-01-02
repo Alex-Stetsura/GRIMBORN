@@ -60,7 +60,7 @@ function placeRandomEncounter(index,x,y){
  encounterPlan=null;return true;
 }
 function forceRandomEncounter(index){return placeRandomEncounter(index,p.x+58,p.y);}
-function encounterEventMarker(){const e=randomEncounter;return e&&["waiting","active","offer"].includes(e.phase)?{x:e.x,y:e.y,color:e.def.color,symbol:"?",name:e.def.name,track:true}:null;}
+function encounterEventMarker(){const e=randomEncounter;if(e?.phase==="active"&&e.cargo){const dest=e.cargo.carried?e.cargo.stash:e.points.filter(q=>!q.done).reduce((a,q)=>!a||dist(p,q)<dist(p,a)?q:a,null);if(dest)return {x:dest.x,y:dest.y,color:e.def.color,symbol:"?",name:e.cargo.carried?"Укрытие для припасов":"Ящик припасов",track:true};}return e&&["waiting","active","offer"].includes(e.phase)?{x:e.x,y:e.y,color:e.def.color,symbol:"?",name:e.def.name,track:true}:null;}
 // Refugee evacuation is an optional alternative to the existing defense.
 // A straight, genuinely traversable lane must support both civilians, the
 // destination shelter, and the player's ordinary collision radius. No RNG,
@@ -122,6 +122,30 @@ function chapelSortieAllowed(e){
 function chapelSortieComplete(e){
  return e?.sortie===true&&state==="play"&&p.hp>0&&e.hp>0&&time<=e.deadline+1e-6&&dist(p,e)<45&&!LocationGeometry.firstBlock(map,p.x,p.y,e.x-p.x,e.y-p.y,0)&&e.spawned===e.count&&e.defeated===e.count&&e.targets.length===e.count&&e.targets.every(m=>m.dead&&m.encounterId===e.id&&m.killOwnerId==="solo");
 }
+// A different way to save the same three crates: move each one to a real
+// clear shelter, instead of holding still beside it. Only a clear, compact
+// geometry plan is offered. A genuine accepted hit drops the carried crate.
+function wagonPoints(e,profile){return Array.from({length:3},(_,i)=>{const a=i*Math.PI*2/3-.5;return {...LocationGeometry.free(map,e.x+Math.cos(a)*profile.collectRadius,e.y+Math.sin(a)*profile.collectRadius,15),done:false,hold:0};});}
+function wagonShelter(e){
+ if(e.def.id!=="wagon"||window.CampaignCoop?.active||p.challenge||Expedition.active()||LocationGeometry.blocked(map,e.x,e.y,12))return null;
+ const points=wagonPoints(e,encounterProfile(e));
+ if(points.some(q=>LocationGeometry.blocked(map,q.x,q.y,15))||points.some((q,i)=>points.some((t,j)=>i!==j&&dist(q,t)<44)))return null;
+ for(const length of [60,72])for(let i=0;i<16;i++){
+  const a=i*Math.PI/8,stash={x:e.x+Math.cos(a)*length,y:e.y+Math.sin(a)*length};
+  if(LocationGeometry.blocked(map,stash.x,stash.y,20)||points.some(q=>dist(q,stash)<42||dist(q,stash)>175||LocationGeometry.firstBlock(map,q.x,q.y,stash.x-q.x,stash.y-q.y,12)))continue;
+  if(LocationGeometry.firstBlock(map,e.x,e.y,stash.x-e.x,stash.y-e.y,12))continue;
+  return stash;
+ }
+ return null;
+}
+function wagonReach(q,r){return dist(p,q)<r&&!LocationGeometry.firstBlock(map,p.x,p.y,q.x-p.x,q.y-p.y,0);}
+function wagonCarryUpdate(e){
+ const c=e.cargo;
+ if(c.carried){if(wagonReach(c.stash,23)){const q=c.carried;q.done=true;c.carried=null;toast("ПРИПАСЫ В УКРЫТИИ · "+e.points.filter(q=>q.done).length+"/3");}}
+ else {const q=e.points.find(q=>!q.done&&time>=(q.pickupAt||0)&&wagonReach(q,19));if(q){c.carried=q;toast("ЯЩИК В РУКАХ · В УКРЫТИЕ");}}
+}
+function wagonCarryComplete(e){return e?.cargo&&!e.cargo.carried&&state==="play"&&p.hp>0&&time<=e.deadline+1e-6&&e.points.length===3&&e.points.every(q=>q.done)&&wagonReach(e.cargo.stash,23);}
+GameEvents.on("player:hurt",v=>{const e=randomEncounter,c=e?.cargo;if(e?.phase!=="active"||!c?.carried||v.ownerId!=="solo"||v.appliedDamage<=0)return;const q=c.carried;q.x=p.x;q.y=p.y;q.pickupAt=time+.65;c.carried=null;toast("ЯЩИК ВЫПАЛ · ПОДБЕРИ ЕГО");});
 function encounterOffer(e){
  if(state!=="play"||e.phase!=="waiting")return;
  e.phase="offer";state="encounter";release();soundtrack.pause();
@@ -129,6 +153,7 @@ function encounterOffer(e){
  if(e.def.id==="refugees"&&refugeeShelter(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ОБОРОНЯТЬ ЛАГЕРЬ<small>Остановить все волны у костра</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;evacuate&quot;)">ВЫВЕСТИ БЕЖЕНЦЕВ<small>Веди людей к укрытию, не отрываясь; отбей те же волны</small></button>';
  if(e.def.id==="caravan"&&caravanInterceptLane(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ПРЕСЛЕДОВАТЬ ОБОЗ<small>Сразись с охраной на ходу, забери сундук</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;intercept&quot;)">ОСТАНОВИТЬ ОБОЗ<small>Дождись движения, держись вплотную 2,2 с без полученного урона; не дай повозке дойти до конца пути. Те же волны и награда.</small></button>';
  if(chapelSortieAllowed(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">ОБОРОНЯТЬ ЧАСОВНЮ<small>Выдержи 30 секунд у дверей</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;sortie&quot;)">ПРОРВАТЬ ОСАДУ<small>Отвлеки врагов на себя. Волны придут раньше; уничтожь всех и вернись к дверям до конца 30 секунд. Награда прежняя.</small></button>';
+ if(wagonShelter(e))options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;accept&quot;)">СОБРАТЬ ПРИПАСЫ<small>Оставайся у каждого ящика 1,3 с</small></button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;carry&quot;)">ВЫНЕСТИ ЯЩИКИ<small>Подхватывай на ходу по одному, отнеси в укрытие. Полученный урон выбивает ящик. Те же 30 секунд и награда.</small></button>';
  if(e.def.id==="prisoner")options='<button class="full start" onclick="resolveRandomEncounter('+e.id+',&quot;free&quot;)">ОСВОБОДИТЬ</button><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;banish&quot;)">ИЗГНАТЬ</button>';
  if(e.def.id==="merchant"&&gold<3)options='<p>Недостаточно золота: нужно 3.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
  if(e.def.id==="altar"&&p.hp<=p.max*.20)options='<p>Недостаточно здоровья для жертвы.</p><button class="full" onclick="resolveRandomEncounter('+e.id+',&quot;later&quot;)">ВЕРНУТЬСЯ ПОЗЖЕ</button>';
@@ -175,7 +200,7 @@ function randomEncounterReward(e){
  return {amount,extraXP,bonus};
 }
 function finishRandomEncounter(success){
- const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase)||success&&(e.evacuation&&!refugeesComplete(e)||e.intercept&&!caravanInterceptComplete(e)||e.sortie&&!chapelSortieComplete(e)))return false;
+ const e=randomEncounter;if(!e||!["active","offer"].includes(e.phase)||success&&(e.evacuation&&!refugeesComplete(e)||e.intercept&&!caravanInterceptComplete(e)||e.sortie&&!chapelSortieComplete(e)||e.cargo&&!wagonCarryComplete(e)))return false;
  e.phase=success?"done":"failed";e.ended=time;
  for(const mob of e.targets)if(!mob.dead)retireEnemy(mob);
  if(!success){if(e.stolen>0){gems.push({x:e.x,y:e.y,value:e.stolen});e.stolen=0;}toast("СОБЫТИЕ НЕ ПРОЙДЕНО · "+e.def.name);return false;}
@@ -187,7 +212,7 @@ function finishRandomEncounter(success){
 }
 function resolveRandomEncounter(id,answer){
  const e=randomEncounter;if(state!=="encounter"||e?.id!==id||e.phase!=="offer")return false;
- const def=e.def,evacuation=answer==="evacuate"&&def.id==="refugees"?refugeeShelter(e):null,intercept=answer==="intercept"&&def.id==="caravan"?caravanInterceptLane(e):null,sortie=answer==="sortie"&&chapelSortieAllowed(e);
+ const def=e.def,evacuation=answer==="evacuate"&&def.id==="refugees"?refugeeShelter(e):null,intercept=answer==="intercept"&&def.id==="caravan"?caravanInterceptLane(e):null,sortie=answer==="sortie"&&chapelSortieAllowed(e),stash=answer==="carry"?wagonShelter(e):null;
  if(answer==="later"){e.phase="waiting";e.retryAt=time+5;resume();return true;}
  if(answer==="decline"){e.phase="declined";toast("ВСТРЕЧА ОСТАВЛЕНА");resume();return true;}
  if(def.id==="merchant"&&gold<3||def.id==="altar"&&p.hp<=p.max*.20)return false;
@@ -196,10 +221,11 @@ function resolveRandomEncounter(id,answer){
   const choices=encounterWellChoices();
   if(choices.length&&!choices.some(d=>answer==="well:"+d.id))return false;
   e.swap=answer.startsWith("well:")?answer.slice(5):null;
- }else if(def.id!=="prisoner"&&answer!=="accept"&&!evacuation&&!intercept&&!sortie)return false;
+ }else if(def.id!=="prisoner"&&answer!=="accept"&&!evacuation&&!intercept&&!sortie&&!stash)return false;
  e.phase="active";e.start=time;e.deadline=time+(def.duration||50);e.spawnAt=time;e.origin={x:e.x,y:e.y};e.mode=def.mode;
  if(evacuation)e.evacuation=evacuation;
  if(sortie)e.sortie=true;
+ if(stash)e.cargo={stash,carried:null};
  if(def.id==="merchant")gold-=3;
  if(def.id==="altar"){const hpBeforeCost=p.hp;p.hp=Math.max(1,p.hp-p.max*.20);GameEvents.emit("player:hp-cost",{ownerId:"solo",hero,kind:"altar",appliedDamage:Math.max(0,hpBeforeCost-p.hp),hpAfter:p.hp,maxHp:p.max});}
  if(def.id==="prisoner"&&answer==="banish"){e.mode="hunt";e.count=10;e.goldOverride=45;e.perkOverride="none";}
@@ -209,7 +235,8 @@ function resolveRandomEncounter(id,answer){
  e.profile=encounterProfile(e,e.count??def.count??0);e.count=e.profile.count;
  e.maxHp*=e.profile.objectiveHP;e.hp=e.maxHp;e.nextHazard=time+2.2;
  if(e.mode==="rain")e.spawnAt=time+.25;
- if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({...LocationGeometry.free(map,e.x+Math.cos(a)*e.profile.collectRadius,e.y+Math.sin(a)*e.profile.collectRadius,15),done:false,hold:0});}
+ if(e.cargo)e.points=wagonPoints(e,e.profile);
+ else if(["collect"].includes(e.mode))for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;e.points.push({...LocationGeometry.free(map,e.x+Math.cos(a)*e.profile.collectRadius,e.y+Math.sin(a)*e.profile.collectRadius,15),done:false,hold:0});}
  if(e.mode==="escort"){e.destination=LocationGeometry.free(map,e.x+210,e.y-110,16);}
  if(e.mode==="caravan"){e.destination=intercept||LocationGeometry.free(map,e.x+170,e.y+65,16);if(intercept)e.intercept={hold:0,stopped:false};}
  if(e.mode==="arena"){p.x=e.x;p.y=e.y;e.arenaRadius=132;clearProjectiles();}
@@ -296,7 +323,7 @@ function updateRandomEncounter(dt){
   return;
  }
  if(e.phase!=="active")return;
- if((e.intercept||e.sortie)&&(p.hp<=0||time>e.deadline+1e-6)){finishRandomEncounter(false);return;}
+ if((e.intercept||e.sortie||e.cargo)&&(p.hp<=0||time>e.deadline+1e-6)){finishRandomEncounter(false);return;}
  const elapsed=time-e.start,total=e.count??def.count??0;
  if(e.mode==="rest"){
   if(n<45){e.rest=(e.rest||0)+dt;p.hp=Math.min(p.max,p.hp+p.max*.012*dt);}else e.rest=Math.max(0,(e.rest||0)-dt);
@@ -330,7 +357,8 @@ function updateRandomEncounter(dt){
  if(e.mode==="eater"){
   const mob=e.targets.find(m=>!m.dead&&m.encounterElite);if(mob){for(const g of gems)if(!g.used&&!g.lateHolder&&!(g.lateReturnUntil>time)&&dist(g,mob)<40){e.stolen+=g.value;g.used=true;}}
  }
- if(e.mode==="collect"){for(const node of e.points){if(node.done)continue;node.hold=dist(p,node)<23?node.hold+dt:Math.max(0,node.hold-dt*1.5);if(node.hold>=e.profile.collectHold){node.done=true;particle(node.x,node.y,def.color,8);}}if(e.points.every(q=>q.done)){finishRandomEncounter(true);return;}}
+ if(e.cargo){wagonCarryUpdate(e);if(wagonCarryComplete(e)){finishRandomEncounter(true);return;}}
+ else if(e.mode==="collect"){for(const node of e.points){if(node.done)continue;node.hold=dist(p,node)<23?node.hold+dt:Math.max(0,node.hold-dt*1.5);if(node.hold>=e.profile.collectHold){node.done=true;particle(node.x,node.y,def.color,8);}}if(e.points.every(q=>q.done)){finishRandomEncounter(true);return;}}
  if(e.mode==="escort"&&dist(e,e.destination)<4&&n<80){finishRandomEncounter(true);return;}
  if(e.mode==="caravan"&&(e.intercept?caravanInterceptComplete(e):e.defeated>=total&&e.spawned>=total&&n<35)){finishRandomEncounter(true);return;}
  if(["defend","hunt","eater","arena"].includes(e.mode)&&e.defeated>=total&&e.spawned>=total&&(!e.evacuation||refugeesComplete(e))){finishRandomEncounter(true);return;}
@@ -339,7 +367,7 @@ function updateRandomEncounter(dt){
  if(time>=e.deadline||e.mode!=="rain"&&n>420){finishRandomEncounter(false);}
 }
 function encounterStatus(){const e=randomEncounter;if(!e||e.phase!=="active")return "";const left=Math.max(0,Math.ceil(e.deadline-time));let task="";
- if(e.evacuation)task="УКРЫТИЕ "+Math.ceil(dist(e,e.evacuation.shelter))+" м · "+Math.max(0,Math.ceil(e.hp))+" HP · "+e.defeated+"/"+e.count+" · "+left+" с";else if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.sortie)task=(e.defeated===e.count?"ВЕРНИСЬ К ДВЕРЯМ · "+Math.ceil(dist(p,e))+" м":"ВЫЛАЗКА · "+e.defeated+"/"+e.count)+" · "+left+" с · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.intercept&&!e.intercept.stopped)task=dist(e,e.origin)<CARAVAN_INTERCEPT.travel?"ДОЖДИСЬ ХОДА · "+Math.ceil(CARAVAN_INTERCEPT.travel-dist(e,e.origin))+" м":"ДЕРЖИСЬ РЯДОМ · "+(Math.floor(e.intercept.hold*10)/10).toFixed(1).replace(".",",")+"/2,2 с · "+Math.ceil(dist(e,e.destination))+" м до ухода";else if(e.mode==="caravan")task=(e.intercept?"ОБОЗ ОСТАНОВЛЕН · ":"")+e.defeated+"/"+(e.count??e.def.count)+" · сундук"+(e.intercept?" · "+left+" с":"");else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
+ if(e.evacuation)task="УКРЫТИЕ "+Math.ceil(dist(e,e.evacuation.shelter))+" м · "+Math.max(0,Math.ceil(e.hp))+" HP · "+e.defeated+"/"+e.count+" · "+left+" с";else if(e.mode==="rest")task=Math.floor(e.rest||0)+"/15 с";else if(e.cargo)task=(e.cargo.carried?"В УКРЫТИЕ · "+Math.ceil(dist(p,e.cargo.stash))+" м":"ПОДБЕРИ ЯЩИК")+" · "+e.points.filter(q=>q.done).length+"/3 · "+left+" с";else if(e.mode==="collect")task=e.points.filter(q=>q.done).length+"/3";else if(e.mode==="escort")task=Math.round(Math.max(0,dist(e,e.destination)))+" м · "+Math.ceil(e.hp)+" HP";else if(e.sortie)task=(e.defeated===e.count?"ВЕРНИСЬ К ДВЕРЯМ · "+Math.ceil(dist(p,e))+" м":"ВЫЛАЗКА · "+e.defeated+"/"+e.count)+" · "+left+" с · "+Math.ceil(e.hp)+" HP";else if(e.mode==="siege"||e.mode==="rain")task=left+" с"+(e.mode==="siege"?" · "+Math.ceil(e.hp)+" HP":"");else if(e.intercept&&!e.intercept.stopped)task=dist(e,e.origin)<CARAVAN_INTERCEPT.travel?"ДОЖДИСЬ ХОДА · "+Math.ceil(CARAVAN_INTERCEPT.travel-dist(e,e.origin))+" м":"ДЕРЖИСЬ РЯДОМ · "+(Math.floor(e.intercept.hold*10)/10).toFixed(1).replace(".",",")+"/2,2 с · "+Math.ceil(dist(e,e.destination))+" м до ухода";else if(e.mode==="caravan")task=(e.intercept?"ОБОЗ ОСТАНОВЛЕН · ":"")+e.defeated+"/"+(e.count??e.def.count)+" · сундук"+(e.intercept?" · "+left+" с":"");else task=e.defeated+"/"+(e.count??e.def.count)+(e.mode==="defend"?" · "+Math.ceil(e.hp)+" HP":"");
  return "◇ "+e.def.name+" · "+task;
 }
 function encounterArsenal(){const active=encounterBuffs.filter(b=>time<b.until),e=randomEncounter;const done=e?.result?'<div class="pause-build-section">РЕДКОЕ СОБЫТИЕ</div><div class="pause-build-card"><b>'+e.def.name+'</b><small>+'+e.result.amount+' золота'+(e.result.extraXP?" · +"+e.result.extraXP+" XP":"")+(e.result.bonus?" · "+e.result.bonus:"")+'</small></div>':"";return done+(active.length?'<div class="pause-build-section">БЛАГОСЛОВЕНИЯ СОБЫТИЙ</div>'+active.map(b=>'<div class="pause-build-card"><b>'+b.label+'</b><small>'+Math.ceil(b.until-time)+' с</small></div>').join(""):"");}

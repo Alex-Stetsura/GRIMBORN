@@ -45,7 +45,7 @@ function drawRandomEncounter(){
  if(encounterFlight&&time<encounterFlight.until){const f=encounterFlight,x=X(f.x),y=Y(f.y);c.save();c.globalAlpha=Math.min(1,(f.until-time)*3);encounterPerson(x,y,f.color,f.art==="camp"?"traveler":f.art,f.visualTravel,f.visualMoving,f.visualFace);if(f.art==="camp")encounterPerson(x-18,y+7,"#978a74","elder",f.visualTravel,f.visualMoving,f.visualFace);c.restore();}
  if(!e||!["waiting","offer","active"].includes(e.phase))return;
  const x=X(e.x),y=Y(e.y),col=e.def.color,k=e.def.art,t=anim*2,active=e.phase==="active";
- if(!weaponVisible(x,y,180))return;
+ if(!weaponVisible(x,y,180)&&!(active&&e.cargo&&(e.cargo.carried||e.points.some(q=>!q.done&&weaponVisible(X(q.x),Y(q.y),40))||weaponVisible(X(e.cargo.stash.x),Y(e.cargo.stash.y),60))))return;
  c.save();
  // A sortie has no stay-in-siege-area requirement; the old ellipse would
  // falsely suggest the return distance. Its actual objective is the doors.
@@ -89,7 +89,8 @@ function drawRandomEncounter(){
  case "portal":{const gy=y-26;const g=c.createRadialGradient(x,gy,2,x,gy,24);g.addColorStop(0,"#655589cc");g.addColorStop(.54,"#3e275dce");g.addColorStop(1,"#251b3900");c.fillStyle=g;c.beginPath();c.ellipse(x,gy,19,24,0,0,Math.PI*2);c.fill();for(let i=0;i<6;i++){const f=(i*.17+anim*.32)%1,a=t+i*Math.PI/3;c.save();c.globalAlpha=(1-f)*.62;c.fillStyle=col;c.fillRect(x+Math.cos(a)*12*f,gy+Math.sin(a)*16*f,1.4,1.4);c.restore();}EncounterPropArt.draw("portal",x,y+2,63,64);glow(x,gy,35,col);break;}
 
  }
- if(active)for(const q of e.points){if(q.done)continue;const qx=X(q.x),qy=Y(q.y);if(e.def.id==="wagon")encounterChest(qx,qy,col);else encounterRune(qx,qy,col);if(q.hold>0){rect(qx-14,qy+11,28,3,"#342631");rect(qx-14,qy+11,28*clamp(q.hold/e.profile.collectHold,0,1),3,col);}glow(qx,qy-5,25,col);}
+ if(active&&e.cargo){const b=e.cargo.stash,bx=X(b.x),by=Y(b.y);EncounterPropArt.draw("tent",bx,by,43,39);for(let i=0,n=e.points.filter(q=>q.done).length;i<n;i++)encounterChest(bx-19+i*17,by+10,col);if(e.cargo.carried)EncounterPropArt.draw("chest",X(p.x)+(p.dx<0?-13:13),Y(p.y)-12,22,19);}
+ if(active)for(const q of e.points){if(q.done||e.cargo?.carried===q)continue;const qx=X(q.x),qy=Y(q.y);if(e.def.id==="wagon")encounterChest(qx,qy,col);else encounterRune(qx,qy,col);if(q.hold>0){rect(qx-14,qy+11,28,3,"#342631");rect(qx-14,qy+11,28*clamp(q.hold/e.profile.collectHold,0,1),3,col);}glow(qx,qy-5,25,col);}
  // A waiting event is identified only within the genuine discovery range.
  // Retain full offer/active defender labels and the exact HP bars.
  const waiting=e.phase==="waiting",distance=waiting?dist(p,e):0;
