@@ -1,0 +1,3648 @@
+{
+  "status": "PASS",
+  "baseline": "36de77953806481b0d35f8a5e234273af3d3240c (TEST.175)",
+  "physicalIPhone": false,
+  "modeledAudio": true,
+  "nativeIndexRuntime": true,
+  "rowsPerSide": 20,
+  "profileAndGameplayParity": true,
+  "rows": [
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": true,
+      "sfx": true,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": true,
+      "sfx": true,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": true,
+      "sfx": false,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": true,
+      "sfx": false,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": false,
+      "sfx": true,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": false,
+      "sfx": true,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": false,
+      "sfx": false,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        390,
+        844
+      ],
+      "music": false,
+      "sfx": false,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": true,
+      "sfx": true,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": true,
+      "sfx": true,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": true,
+      "sfx": false,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": true,
+      "sfx": false,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 1,
+          "notes": 12,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 1,
+          "notes": 13,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 14,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": false,
+      "sfx": true,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": false,
+      "sfx": true,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 1,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 2,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 1
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": false,
+      "sfx": false,
+      "reverse": false,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "hero-menu-hidden",
+      "dims": [
+        844,
+        390
+      ],
+      "music": false,
+      "sfx": false,
+      "reverse": true,
+      "before": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "before": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "afterBeat": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "late": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "clicked": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "recoveredHidden": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "hiddenLast": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "shown": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "pagehide-only",
+      "dims": [
+        390,
+        844
+      ],
+      "before": {
+        "b": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hid": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "stale": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "visible": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "b": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hid": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "stale": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "visible": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "late-first-menu",
+      "dims": [
+        390,
+        844
+      ],
+      "before": {
+        "pending": {
+          "timers": 1,
+          "notes": 5,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "started": {
+          "timers": 1,
+          "notes": 5,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "pending": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 0,
+          "music": [],
+          "effects": null,
+          "resumes": 0
+        },
+        "started": {
+          "timers": 1,
+          "notes": 5,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "pagehide-only",
+      "dims": [
+        844,
+        390
+      ],
+      "before": {
+        "b": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hid": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "stale": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "visible": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "b": {
+          "timers": 1,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "hid": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "stale": {
+          "timers": 0,
+          "notes": 6,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            0,
+            0
+          ],
+          "effects": 0,
+          "resumes": 0
+        },
+        "visible": {
+          "timers": 1,
+          "notes": 7,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    },
+    {
+      "kind": "late-first-menu",
+      "dims": [
+        844,
+        390
+      ],
+      "before": {
+        "pending": {
+          "timers": 1,
+          "notes": 5,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        },
+        "started": {
+          "timers": 1,
+          "notes": 5,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      },
+      "after": {
+        "pending": {
+          "timers": 0,
+          "notes": 0,
+          "sfx": 0,
+          "context": 0,
+          "music": [],
+          "effects": null,
+          "resumes": 0
+        },
+        "started": {
+          "timers": 1,
+          "notes": 5,
+          "sfx": 0,
+          "context": 1,
+          "music": [
+            1.15,
+            0
+          ],
+          "effects": 0.85,
+          "resumes": 0
+        }
+      }
+    }
+  ],
+  "priorTests": {
+    "audio.cjs": "PASS",
+    "music.cjs": "PASS",
+    "mobile-page-lifecycle-native.cjs": 6,
+    "intro-background-lifecycle.cjs": 8,
+    "seal-cinematic-lifecycle.cjs": 10,
+    "landscape-altar-audio.cjs": "PASS",
+    "portal-audio.cjs": "PASS",
+    "upgrade-audio-lifecycle.cjs": 33
+  },
+  "sourceSha256": {
+    "src/audio.js": "00f43a6becde2fd01b989775065479595851caf1a42e2037ef4966b99df67afc",
+    "tests/menu-audio-page-lifecycle176.cjs": "2c1355a585462c6abd3ece850a646a2c3d988edc08c85f30565b5c3ac58fd11a",
+    "tests/upgrade-audio-lifecycle.cjs": "131ace2c2a26e419b7b6a97c4b71a54fd217c8b00859489abcb139832cf2ad80"
+  }
+}
