@@ -1,0 +1,110 @@
+{
+  "native": true,
+  "parity": [
+    {
+      "firstMenu": "9810afe5f8e34c87097e502939d5a57b4c4e3d794f96aa6745d0c274ddcc6233"
+    },
+    {
+      "scenario": "first-default",
+      "trace": "8b5bbb09725d75af5fa989ea6abe3130f3e05c75307d0831ea87b8f8a581dc36",
+      "px": "d3b77af4840c9b51e69e419af040d374a98496263204f76ac3e89041d82903bf"
+    },
+    {
+      "firstWin": 87,
+      "save": "e2b5af1c35d749cc5ac1363d8878764b60aae34f90640dfeaa10afde11cfdda2"
+    },
+    {
+      "scenario": "cleared-default",
+      "trace": "3d476bfcc54b6130956264406caab7678c303b737181c1a401a2b4154de7a1b6",
+      "px": "d3b77af4840c9b51e69e419af040d374a98496263204f76ac3e89041d82903bf"
+    },
+    {
+      "scenario": "replay-0",
+      "before": "e3470989d3fb26eb8a0dd7f04e43fde51506a931bd52ef52cd688dde33420d95",
+      "routePx": "5ae570fe65c240af29309a2cbd7f781c0bbffd2fae4492f2c31568c6f5def5e4",
+      "beforeFinal": "8ed87a580d474334400cc0d1194993c76667efbf85cf27d142c198a757a21700",
+      "after": "8ed87a580d474334400cc0d1194993c76667efbf85cf27d142c198a757a21700",
+      "finalPx": "9efc8be2884217847a1ae66f765183d12bb2619b0069f74792814f2f44e3b1f0",
+      "delta": 95,
+      "save": "87044c09006e366758f1b37fca0a4f68069f555c5af9ba4719ab1788f3983ee0"
+    },
+    {
+      "scenario": "replay-1",
+      "before": "ce8024a280569b110e22c78d7133606f861aa4c9d78bf26a1696524d5a2873c2",
+      "routePx": "9e74aeac6e122e594196955d6767f25ac5960f678cffb7c8ecb890b79e6cc1e6",
+      "beforeFinal": "b99acd370c1222d3d1b633b67127fe171cfdf206109b358b47999e61b3b80b91",
+      "after": "8903b8e5091bce8c7b883c20576624570536dc7ef1c7ab27948dec6fbe43f130",
+      "finalPx": "2cd8127dab2cf4d527b7eac17b812e90ccb8189245191150903c030a7b1f0cfe",
+      "delta": 170,
+      "save": "ad8c063851958222a595a605af866d32dfb8367e946b5f3bcca668571b6a1c9d"
+    },
+    {
+      "scenario": "replay-2",
+      "before": "b7677bb7815338511b912073753ac58bace4ceadaa8b4c6fdd662f3eb28bbbe5",
+      "routePx": "5ad55e260f66b0124815e6c9e5dc7172d604316be4ecb10c1a74c9996698a87c",
+      "beforeFinal": "1df915eab9a0b0ed35a5d45e7bb75d701bd6a2c8b23d9c0234a3a45c770b572a",
+      "after": "bfe66e4f91d87f5aabe062c6e72ed258c170394df159cd85556d8096a8af2d39",
+      "finalPx": "6a3b51e683e7e277fe12d717edbf50f683672c26ea8fb9733f10a47bf0efbb53",
+      "delta": 127,
+      "save": "875a7757c0dd66d57b851adaf5f3c4cc1d07646a9611b89acfd607dfef0a2fb3"
+    },
+    {
+      "scenario": "replay-3",
+      "before": "4ba289048c69f2b4dbcc7a8868310163c51d141ab763719eec01dd98861a17c4",
+      "routePx": "f7b5d80a6f017491a5b69e9bb573f8424bc4d73b10d99486dbaf71bf2a3a2eb2",
+      "beforeFinal": "8fbe392dd72a96b5a83db7d3f941f991ecd182b65397ce0e3e97845bc39f1a05",
+      "after": "8fbe392dd72a96b5a83db7d3f941f991ecd182b65397ce0e3e97845bc39f1a05",
+      "finalPx": "17a9ccb0c0eefa7b909e35c5b7935189c392a072a2e537de5cc44d781a6c4d6c",
+      "delta": 95,
+      "save": "a210fad105004636b0525a32ff42a64b480c2378d877a73d4175ed3930515b43"
+    }
+  ],
+  "modeTraces": [
+    {
+      "mode": "trial",
+      "trace": "7a3c15f6c9ffaef1bd3f7e8429918019fd4e38838b7c53a6179525ca2e8354a4",
+      "px": "7340664610cf4d0dbfdf0709bdd4e485333fa21caa5c2896486376bc4d90f75f"
+    },
+    {
+      "mode": "expedition",
+      "trace": "a4cccb0d77670a458678e43a326678faf0ee975ebf6d2e8cf490ca3214337859",
+      "px": "e4ce74d7ceb5fc3af068af3018f9ab1213cfbb726753df762744d63f0fd80a68"
+    },
+    {
+      "mode": "echo",
+      "trace": "a6226d1a2cc9457387cbab8faa9bd7528553d8715470bf49d38a7e1d51372698",
+      "px": "fdd95dbeca816e5a516e9f6f29fb5a9254785caa739c1acdb47e5788807194e6"
+    }
+  ],
+  "records": [
+    {
+      "which": "safe",
+      "selected": true,
+      "key": "bank",
+      "delta": 95,
+      "recorded": 0
+    },
+    {
+      "which": "risk",
+      "selected": true,
+      "key": "chain",
+      "delta": 170,
+      "recorded": 0
+    },
+    {
+      "which": "risk",
+      "selected": true,
+      "key": "chain",
+      "delta": 127,
+      "recorded": 0
+    },
+    {
+      "which": "safe",
+      "selected": false,
+      "key": "bank",
+      "delta": 95,
+      "recorded": 0
+    }
+  ],
+  "negative": []
+}

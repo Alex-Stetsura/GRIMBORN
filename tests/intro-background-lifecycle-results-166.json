@@ -1,0 +1,466 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "visibility",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "time": 0,
+      "cues": 1,
+      "starts": 0
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 1.889999999999999,
+      "cues": 3,
+      "starts": 1,
+      "ambient": 1,
+      "pauses": 1
+    },
+    "restored": {
+      "state": "play",
+      "elapsed": null,
+      "writes": 1
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "pagehide",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "time": 0,
+      "cues": 5,
+      "starts": 1
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 2.609999999999998,
+      "cues": 6,
+      "starts": 2,
+      "ambient": 2,
+      "pauses": 2
+    },
+    "restored": {
+      "state": "pause",
+      "elapsed": null,
+      "writes": 2
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "visibility-pagehide",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "time": 0,
+      "cues": 9,
+      "starts": 2
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 3.5999999999999965,
+      "cues": 9,
+      "starts": 3,
+      "ambient": 3,
+      "pauses": 4
+    },
+    "restored": {
+      "state": "pause",
+      "elapsed": null,
+      "writes": 4
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "pagehide-visibility",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "time": 0,
+      "cues": 12,
+      "starts": 3
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 4.859999999999995,
+      "cues": 12,
+      "starts": 4,
+      "ambient": 4,
+      "pauses": 6
+    },
+    "restored": {
+      "state": "pause",
+      "elapsed": null,
+      "writes": 6
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "visibility",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "time": 0,
+      "cues": 1,
+      "starts": 0
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "time": 0,
+      "cues": 1,
+      "starts": 0,
+      "ambient": 0,
+      "pauses": 2
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "writes": 1
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "pagehide",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "time": 0,
+      "cues": 5,
+      "starts": 1
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "time": 0,
+      "cues": 5,
+      "starts": 1,
+      "ambient": 1,
+      "pauses": 4
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "writes": 2
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "visibility-pagehide",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "time": 0,
+      "cues": 9,
+      "starts": 2
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "time": 0,
+      "cues": 9,
+      "starts": 2,
+      "ambient": 2,
+      "pauses": 6
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "writes": 3
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "pagehide-visibility",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "time": 0,
+      "cues": 12,
+      "starts": 3
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "time": 0,
+      "cues": 12,
+      "starts": 3,
+      "ambient": 3,
+      "pauses": 8
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "writes": 4
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "visibility",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "time": 0,
+      "cues": 1,
+      "starts": 0
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 1.889999999999999,
+      "cues": 3,
+      "starts": 1,
+      "ambient": 1,
+      "pauses": 1
+    },
+    "restored": {
+      "state": "play",
+      "elapsed": null,
+      "writes": 1
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "pagehide",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "time": 0,
+      "cues": 5,
+      "starts": 1
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 2.609999999999998,
+      "cues": 6,
+      "starts": 2,
+      "ambient": 2,
+      "pauses": 2
+    },
+    "restored": {
+      "state": "pause",
+      "elapsed": null,
+      "writes": 2
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "visibility-pagehide",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "time": 0,
+      "cues": 9,
+      "starts": 2
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 3.5999999999999965,
+      "cues": 9,
+      "starts": 3,
+      "ambient": 3,
+      "pauses": 4
+    },
+    "restored": {
+      "state": "pause",
+      "elapsed": null,
+      "writes": 4
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "pagehide-visibility",
+    "fix": false,
+    "before": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "time": 0,
+      "cues": 12,
+      "starts": 3
+    },
+    "hidden": {
+      "state": "play",
+      "elapsed": null,
+      "time": 4.859999999999995,
+      "cues": 12,
+      "starts": 4,
+      "ambient": 4,
+      "pauses": 6
+    },
+    "restored": {
+      "state": "pause",
+      "elapsed": null,
+      "writes": 6
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "visibility",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "time": 0,
+      "cues": 1,
+      "starts": 0
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "time": 0,
+      "cues": 1,
+      "starts": 0,
+      "ambient": 0,
+      "pauses": 2
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 0.35999999999999993,
+      "writes": 1
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "pagehide",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "time": 0,
+      "cues": 5,
+      "starts": 1
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "time": 0,
+      "cues": 5,
+      "starts": 1,
+      "ambient": 1,
+      "pauses": 4
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 1.0800000000000003,
+      "writes": 2
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "visibility-pagehide",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "time": 0,
+      "cues": 9,
+      "starts": 2
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "time": 0,
+      "cues": 9,
+      "starts": 2,
+      "ambient": 2,
+      "pauses": 6
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 2.069999999999999,
+      "writes": 3
+    }
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "pagehide-visibility",
+    "fix": true,
+    "before": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "time": 0,
+      "cues": 12,
+      "starts": 3
+    },
+    "hidden": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "time": 0,
+      "cues": 12,
+      "starts": 3,
+      "ambient": 3,
+      "pauses": 8
+    },
+    "restored": {
+      "state": "intro",
+      "elapsed": 3.329999999999997,
+      "writes": 4
+    }
+  }
+]

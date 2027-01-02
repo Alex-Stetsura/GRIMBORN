@@ -2,7 +2,7 @@
 // RouteChoices still owns its state, ambush, deadline and economy. The chain
 // is a run-local condition, not an item, currency, permanent ability or buff.
 const SwampCrossing=(()=>{
- let cached=null;
+ let cached=null;const replayReceipts=new WeakMap();
  const color="#bdc7a2",chainColor="#d8c6a0",INTERACT=32;
  const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const qnow=()=>map===3&&!window.CampaignCoop?.active?RouteChoices.current:null;
@@ -74,9 +74,23 @@ const SwampCrossing=(()=>{
    q.swamp.failed={serial:e.guardianAttackSerial,x:p.x,y:p.y};toast("ЦЕПЬ НЕ ДОСТАЁТ · СЛЕДУЮЩЕЕ ПОГРУЖЕНИЕ");return false;
   }
   q.swamp.chainUsed=true;q.swamp.failed=null;
+  if(ChapterReplayChoice.activeFor(3))replayReceipts.set(q,{guardian:e,player:p,dive:e.swampDive,phase:e.phase,serial:e.guardianAttackSerial,landed:false,done:false});
   particle(q.swamp.post.x,q.swamp.post.y,chainColor,14);toast("ЦЕПЬ · НОВОЕ МЕСТО ВСПЛЫТИЯ");
   GameEvents.emit("swamp:chain-used",{map:3,x:e.swampDive.x,y:e.swampDive.y});return true;
  }
+ // Separate replay evidence from charge consumption: E can redirect a warning
+ // that is subsequently canceled. Only a genuinely committed landing and
+ // completed existing damage window of this same dive qualify.
+ function confirmLanding(e,d){
+  const q=qnow(),r=q&&replayReceipts.get(q);
+  if(r&&!r.done&&r.guardian===e&&r.player===p&&r.dive===d&&r.phase===e.phase&&r.serial===e.guardianAttackSerial&&!e.dead&&Math.hypot(e.x-d.x,e.y-d.y)<1e-5)r.landed=true;
+ }
+ function completeDive(e){
+  const q=qnow(),r=q&&replayReceipts.get(q);
+  if(!r||r.done||!r.landed||!ChapterReplayChoice.activeFor(3)||q.phase!=="done"||!q.swamp.chainUsed||!q.rewarded||r.guardian!==e||e!==guardianRun.enemy||r.player!==p||e.dead||p.hp<=0||state!=="play"||r.dive!==e.swampDive||r.phase!==e.phase||r.serial!==e.guardianAttackSerial||e.specialKind!=="guardianSwampDive"||e.warn>0||e.specialActive>0||e.specialElapsed+1e-6<e.specialDuration||!e.specialZones.length||!e.specialZones.every(z=>z.fired))return false;
+  r.done=true;GameEvents.emit("swamp:replay-dive-complete",{ownerId:"solo",map:3});return true;
+ }
+ function replayResult(e,q){const r=q&&replayReceipts.get(q);return !!(r?.done&&r.landed&&r.guardian===e&&r.player===p&&q===qnow()&&q.phase==="done"&&q.rewarded&&q.swamp.chainUsed);}
  function prompt(){const q=qnow();return canRecover(q)?"⚓ ПОДНЯТЬ ЦЕПЬ · E":canLure(q)?"⚓ НАТЯНУТЬ ЦЕПЬ · E":"";}
  function interact(){const q=qnow();return canRecover(q)?recover(q):canLure(q)?lure(q):false;}
  function status(q){
@@ -110,5 +124,5 @@ const SwampCrossing=(()=>{
   prop(q.swamp.winch,"winch",q.phase==="active"&&q.selected==="risk"&&q.targets.every(e=>e.routeKilled)?(q.swamp.winchEmptied?"ЦЕПЬ СНЯТА":"ЦЕПЬ"):"",q.swamp.winchEmptied);
   if(q.swamp.post&&GuardianArena.active())prop(q.swamp.post,"post","",q.swamp.chainUsed);
  }
- return Object.freeze({layout,canRecover,recover,cancel,prompt,interact,status,markers,draw,alternate});
+ return Object.freeze({layout,canRecover,recover,cancel,prompt,interact,status,markers,draw,alternate,confirmLanding,completeDive,replayResult});
 })();
