@@ -1,0 +1,22 @@
+{
+  "nativeMenu": true,
+  "portrait": {
+    "bytes": 16274,
+    "sha256": "befba834feffa7a23e3d62ef8b6bca0023c7da1bb748c07bb67f693d26a3f06f",
+    "equalsLiveAtlas": true
+  },
+  "beforeStatus": "ЗАБЛОКИРОВАН",
+  "afterStatus": "ДОСТУПЕН",
+  "selectedStatus": "ВЫБРАН",
+  "beforeHero": 0,
+  "afterHero": 6,
+  "ordinaryStart": {
+    "hp": 135,
+    "damage": 29.9,
+    "speed": 82,
+    "level": 1,
+    "challenge": null,
+    "scroll": true
+  },
+  "physicalIPhone": false
+}

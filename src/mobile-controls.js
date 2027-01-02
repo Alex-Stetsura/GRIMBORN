@@ -243,7 +243,7 @@ const MobileControls=(()=>{
    <div class="mc-options"><div class="mc-section"><b>СТОРОНА УПРАВЛЕНИЯ</b><div class="mc-row"><button data-hand="right">Правша</button><button data-hand="left">Левша</button></div></div>
    <div class="mc-section"><b>ДЖОЙСТИК</b><div class="mc-row"><button data-mode="floating">Плавающий</button><button data-mode="fixed">Фиксированный</button></div><small id="mcModeHint"></small></div>
    <div class="mc-section"><b>РАЗМЕР · <span id="mcSelected"></span></b><div class="mc-row mc-select">${ids.map(id=>`<button data-select="${id}">${names[id]}</button>`).join("")}</div><label class="mc-slider"><span>−</span><input id="mcSize" type="range" aria-label="Размер выбранной кнопки"><span>+</span><output id="mcSizeValue"></output></label></div></div></div>
-   <footer><button id="mcReset">Сбросить</button><button id="mcCancel">Отмена</button><button id="mcSave" class="start">Сохранить</button></footer></article>`;
+   <footer><p id="mcSaveError" class="gold hidden" role="alert" style="grid-column:1/-1;margin:0;font-size:12px"></p><button id="mcReset">Сбросить</button><button id="mcCancel">Отмена</button><button id="mcSave" class="start">Сохранить</button></footer></article>`;
   document.body.appendChild(overlay);frame=overlay.querySelector("#mcPreview");
   const query=s=>overlay.querySelector(s);
   query("#mcClose").onclick=query("#mcCancel").onclick=()=>close(false);
@@ -294,9 +294,17 @@ const MobileControls=(()=>{
  function close(save){
   if(!overlay)return;clearEditorDrag();
   const focus=overlay.dataset.returnFocus;
-  if(save){config=normalize(draft);try{localStorage.setItem(KEY,JSON.stringify(config));}catch(_){}apply();}
+  if(save){
+   // A storage failure is not a successful Save: retain the editable draft
+   // and the previously applied layout, so a retry or Cancel is honest.
+   const next=normalize(draft),raw=JSON.stringify(next);
+   try{localStorage.setItem(KEY,raw);}
+   catch(_){const err=overlay.querySelector("#mcSaveError");err.classList.remove("hidden");err.textContent="Не удалось сохранить управление. Повтори сохранение или отмени изменения.";return false;}
+   config=next;apply();
+  }
   overlay.remove();overlay=null;frame=null;draft=null;drag=null;
   if(focus)document.getElementById(focus)?.focus();
+  return true;
  }
  function init(){apply();visibility();watchPrompts();}
  // A moving browser bar must not silently end an otherwise safe captured

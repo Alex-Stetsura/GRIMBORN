@@ -1,0 +1,112 @@
+{
+  "native": true,
+  "parity": [
+    {
+      "firstMenu": "30e1b4b76763ec900e507561a8b373242bef5f216c889e483144b29db458b7ef"
+    },
+    {
+      "scenario": "first-default",
+      "trace": "1159b5fd309bbd419cd978c9733540c8e962d5b031cf564ff8b94d1e1b3f49f4",
+      "px": "0ec69c6a712206cc9194e33452e21b405d0dfa3530e29e5cef00f123f5b6d07c"
+    },
+    {
+      "firstWin": 120,
+      "save": "d349a96a28357cc184bef8c89cbf8e87973580995a4c8a5c5f175bb3f32d391d"
+    },
+    {
+      "scenario": "cleared-default",
+      "trace": "1bb5e2f64be8c3eed456aa36de3224305e172010a17a04bc1b8c11ea9f5aa49d",
+      "px": "0ec69c6a712206cc9194e33452e21b405d0dfa3530e29e5cef00f123f5b6d07c"
+    },
+    {
+      "scenario": "replay-0",
+      "routeTrace": "aeece94a4228f22b2482191b808710b2eb08db8c3058378f01bc81762e0cd4ea",
+      "beforeFinal": "a48b4f0ca5ece6e17454f5e3e0b0076b8051cddc97dc9f3f31574694ececa8c9",
+      "after": "21d49998759713069ab64380343da78f6a3c5b6dcad32c6457d2001bb8b22b8c",
+      "finalPx": "2bd20979c5a21c266949ebc8d5261eb37a883f5bb0f7b225b385e65197d40183",
+      "delta": 132,
+      "save": "64f0fbbbe5288abfd73f5e4bda5d2de42a9613ca4827fb5dc1d6fb4a0e4817fe"
+    },
+    {
+      "scenario": "replay-1",
+      "routeTrace": "d50de6992317ab5db2040beb12f8f75b8d38d715e9dc52e0d2c6e755ea2112e4",
+      "beforeFinal": "5a9c337aa4bf02f74443be1c5071d1cefc1c1e8c1fce45b38d3db6ea53330072",
+      "after": "5a9c337aa4bf02f74443be1c5071d1cefc1c1e8c1fce45b38d3db6ea53330072",
+      "finalPx": "8793555e8aa20b9d29e685d839df3d97f28260c0c755121a43cf17e6bba31b3c",
+      "delta": 306,
+      "save": "5cad9009310f06f19f2f1bef1700fadc4754c4b57c9c2b5a98b163a1424c0a2e"
+    },
+    {
+      "scenario": "replay-2",
+      "routeTrace": "264af7e2b2fc19575f3c31722964c0b72037fa34a69bc1ddfdf191965e609f76",
+      "beforeFinal": "8d8a0755735c9fc448502f88fb77e282f169fea6a18dec06015b91c848472e9b",
+      "after": "8d8a0755735c9fc448502f88fb77e282f169fea6a18dec06015b91c848472e9b",
+      "finalPx": "261522ffe3e7663192187207714d30eea4b398ba2b0cce1ffe4ac1e756ca1114",
+      "delta": 246,
+      "save": "4ec0e052a4008fd056d80b07d5172aaf4ae46aeee95cc6e1041773384f959a49"
+    },
+    {
+      "scenario": "replay-3",
+      "routeTrace": "3037d1a498004d1e5854d91d62669c9943e6214d50f1aaf6d17ae9cd8eadff55",
+      "beforeFinal": "4ee4e0e8fef7c3514449ed8eb3862caa6387dd043652a8b537bd90f35a713bb8",
+      "after": "e9a60491b222a052e22c325e7d43a45ed6a0dba3859e9d3d3e93376fb47f4532",
+      "finalPx": "8369aa9bffb0700fefb4b5beadcb94dec328db1acfd7cb8eec4d09d5c8565e0d",
+      "delta": 132,
+      "save": "70bd9696107720880a2bf2018199538ac21923a5f3e41244dda32142629033e2"
+    }
+  ],
+  "modeTraces": [
+    {
+      "mode": "trial",
+      "trace": "25d34deb0e49547975532f447fdd7729f810ad05e3888d66da24c5f7c6f45fe3",
+      "px": "a7c6afebfcac6e9b27584a38c21900e7d43b329e1ad584691760790a688f298b"
+    },
+    {
+      "mode": "expedition",
+      "trace": "7a44d3e91d804440bbc50137487f37636e01f44b03ff45200034b2c68c7a4f95",
+      "px": "ef768d65f174789814e165e1f4fbe9c82f99fb629c698d6b4d6178b0315bad21"
+    },
+    {
+      "mode": "echo",
+      "trace": "a3e79f0088b99f22283f7483c7a780f7bead2130956dc718d99d9f048889830d",
+      "px": "ff2ed8b37301701ded37ad4097a61d5678c1084ee65be461ed2be6171adf30e8"
+    }
+  ],
+  "records": [
+    {
+      "which": "safe",
+      "selected": true,
+      "key": "throne",
+      "delta": 132,
+      "recorded": 1
+    },
+    {
+      "which": "risk",
+      "selected": true,
+      "key": "hunt",
+      "delta": 306,
+      "recorded": 2
+    },
+    {
+      "which": "risk",
+      "selected": true,
+      "key": "hunt",
+      "delta": 246,
+      "recorded": 2
+    },
+    {
+      "which": "safe",
+      "selected": false,
+      "key": "throne",
+      "delta": 132,
+      "recorded": 2
+    }
+  ],
+  "negative": [
+    "hunt without gate",
+    "forged event/blocked landing",
+    "death after gate",
+    "foreign final",
+    "foreign final after hunt"
+  ]
+}

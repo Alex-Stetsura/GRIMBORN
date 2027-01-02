@@ -210,6 +210,13 @@ function nightAdvance(e,d,dt){
  }
  e.nightElapsed=to;e.nightActive=Math.max(0,e.nightDuration-to);
 }
+// A committed dash is a physical, visibly marked lane. External force after
+// lock must not silently translate that lane into previously unmarked ground.
+const nightDashPosition=new WeakMap();
+function nightDashDisplaced(e,x,y){return Math.hypot(e.x-x,e.y-y)>1e-4;}
+function nightDashCancel(e,cd){
+ e.nightWarn=e.nightDash=e.nightActive=e.attackAnim=0;e.nightZones=[];e.nightCD=cd;nightDashPosition.delete(e);
+}
 function nightCast(e,d){
  e.nightWarn=0;e.nightCD=d.cool;e.attackAnim=.42;e.attackKind="night-"+d.kind;
  if(nightAllySupport(d)){nightSupportCast(e,d);return;}
@@ -217,15 +224,19 @@ function nightCast(e,d){
  if(d.support==="incense"){e.nightSupportFX=.45;e.attackAnim=.45;}
  if(d.dash){
   const q=e.nightZones[0];e.nightDashSpeed=e.speed*2.45;e.nightDash=q.len/e.nightDashSpeed;e.nightDashHit=false;
-  e.nightActive=e.nightDash;e.nightDuration=e.nightDash;return;
+  e.nightActive=e.nightDash;e.nightDuration=e.nightDash;nightDashPosition.set(e,{x:e.x,y:e.y});return;
  }
  e.nightDuration=e.nightPhysicalDuration||Math.max(0,...e.nightZones.map(q=>q.t+q.d));e.nightElapsed=0;e.nightActive=e.nightDuration;nightAdvance(e,d,0);
 }
 function nightDashStep(e,d,dt){
+ const expected=nightDashPosition.get(e);
+ if(expected&&nightDashDisplaced(e,expected.x,expected.y)){nightDashCancel(e,Math.max(e.nightCD,OrdinaryAim.retry));return;}
  const step=Math.min(dt,e.nightDash)*e.nightDashSpeed,ox=e.x,oy=e.y,dx=Math.cos(e.nightAngle)*step,dy=Math.sin(e.nightAngle)*step;
  if(d.fly){e.x+=dx;e.y+=dy;}else LocationGeometry.move(map,e,dx,dy,11);
+ if(expected){expected.x=e.x;expected.y=e.y;}
  if(!e.nightDashHit&&cavePointSegment(p.x,p.y,ox,oy,e.x,e.y)<e.nightZones[0].w&&!LocationGeometry.firstBlock(map,e.x,e.y,p.x-e.x,p.y-e.y,0)){e.nightDashHit=true;nightHurt(e,d);}
  e.nightDash=Math.max(0,e.nightDash-dt);e.nightActive=e.nightDash;e.nightElapsed=e.nightDuration-e.nightDash;
+ if(!e.nightDash)nightDashPosition.delete(e);
 }
 function nightTick(e,dt){
  const d=NightRules.defs[e.type];if(e.dead||e.big||!d||map<3)return;
@@ -246,7 +257,7 @@ function moveNight(e,dt,n,vx,vy){
   if(!nightAllySupport(d)&&nightAimTracking(e)){
    if(!nightAimReachable(e,d)){e.nightWarn=0;e.attackAnim=0;e.nightZones=[];e.nightCD=OrdinaryAim.retry;return;}
    if(e.nightAimX!==p.x||e.nightAimY!==p.y||e.nightOX!==e.x||e.nightOY!==e.y)nightAim(e,d,p,(e.nightSerial||1)-1);
-  }
+  }else if(d.dash&&nightDashDisplaced(e,e.nightOX,e.nightOY)){nightDashCancel(e,OrdinaryAim.retry);return;}
   e.nightWarn=Math.max(0,e.nightWarn-dt);if(e.nightWarn===0)nightCast(e,d);return;
  }
  if(e.nightActive>0){nightAdvance(e,d,dt);return;}
