@@ -41,7 +41,10 @@ const HeroBuilds=(()=>{
  // thematic weapon prepares one technique; the next qualifying action has
  // a visible cost. No new damage currency, save field or evolution slot.
  const signatures=new Map(),learned=new WeakMap();
- const screen=e=>Math.abs(e.x-p.x)<=W/2&&Math.abs(e.y-p.y)*.72<=H/2&&visible(p,e);
+ // Keep the original signature centre/range test, additionally rejecting
+ // a body wholly clipped by the actual visual viewport (e.g. browser bars).
+ // Native physical area hits and projectiles already in flight are unchanged.
+ const screen=e=>Math.abs(e.x-p.x)<=W/2&&Math.abs(e.y-p.y)*.72<=H/2&&visibleCombatBody(e)&&visible(p,e);
  const near=(origin,r,except=[],limit=4,condition=()=>true)=>targets(origin,r,except,limit,e=>screen(e)&&condition(e));
  const mob=(origin,r,except=[],limit=4,condition=()=>true)=>near(origin,r,except,limit,e=>ordinary(e)&&condition(e));
  const behind=e=>Math.cos(aimAngle(e)-Math.atan2(p.dy||0,p.dx||1))<-.45;

@@ -51,7 +51,13 @@ const ForgePendulum=(()=>{
   localMove(e,dt,n,vx,vy);
  }
  function warning(e){if(!valid(e)||!(e.forgeWarn>0)||!e.forgePlan)return;const q=e.forgePlan;c.save();c.lineWidth=1.6;c.strokeStyle='#e3b173';c.globalAlpha=OrdinaryAim.tracking(e.forgeWarn)?.62:.90;c.setLineDash(OrdinaryAim.tracking(e.forgeWarn)?[5,4]:[]);
-  c.beginPath();for(const [i,p] of q.points.entries()){if(i)c.lineTo(X(p.x),Y(p.y));else c.moveTo(X(p.x),Y(p.y));}c.stroke();c.setLineDash([]);const last=q.points.at(-1);c.beginPath();c.ellipse(X(last.x),Y(last.y),R.hitRadius,R.hitRadius*.72,0,0,Math.PI*2);c.stroke();c.restore();}
+  // The weight hits within R.hitRadius along the entire curved sweep, not
+  // just its end. Reuse the same rounded projected centreline and give it
+  // the existing physical width under the world Y projection. No new path
+  // samples, decorative shape or change to the committed collision.
+  c.save();c.scale(1,.72);c.setLineDash([]);c.lineCap=c.lineJoin='round';c.lineWidth=R.hitRadius*2;c.globalAlpha=OrdinaryAim.tracking(e.forgeWarn)?.10:.16;
+  c.beginPath();for(const [i,p] of q.points.entries()){if(i)c.lineTo(X(p.x),Y(p.y)/.72);else c.moveTo(X(p.x),Y(p.y)/.72);}c.stroke();c.restore();
+  c.stroke();c.setLineDash([]);const last=q.points.at(-1);c.beginPath();c.ellipse(X(last.x),Y(last.y),R.hitRadius,R.hitRadius*.72,0,0,Math.PI*2);c.stroke();c.restore();}
  const visualWeights=new WeakMap();
  function visual(e,x,y){const q=e.forgeSwing,prep=e.forgePlan,t=prep?clamp(1-e.forgeWarn/R.warning,0,1):0,reach=prep?16+(prep.r-16)*(t*t*(3-2*t)):16;
   const peek=typeof LateSpeciesArt!=='undefined'?LateSpeciesArt.peek?.(e):null,tx=(e.attackTX??p.x)-e.x,ty=(e.attackTY??p.y)-e.y,attackDir=Math.abs(tx)>Math.abs(ty)?(tx>=0?1:3):(ty>=0?0:2),dir=prep||q||e.forgeRecover>0?attackDir:peek?.dir??attackDir;
