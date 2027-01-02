@@ -222,7 +222,11 @@ const LateSpecies=(()=>{
   if(e.type===49&&(e.lateWarn>0||e.lateMirror>0||e.lateReflect)){const a=e.lateMirrorAngle;c.save();c.translate(X(e.x),Y(e.y));c.scale(1,.72);c.strokeStyle=e.lateMirrorReady?'#d4d8ee':'#a0a4bc';c.lineWidth=e.lateMirrorReady?3:1.5;c.globalAlpha=e.lateMirrorReady?.92:.6;if(e.lateWarn>0)c.setLineDash([3,3]);c.beginPath();c.arc(0,0,15,a-R.mirrorCone,a+R.mirrorCone);c.stroke();c.restore();
    if(e.lateReflect){const q=e.lateReflect,reach=R.reflectOffset+R.reflectRange,dx=q.vx*reach,dy=q.vy*reach,wall=LocationGeometry.projectileBlock(map,e.x,e.y,dx,dy,1),f=wall?.t??1;c.save();c.strokeStyle='#c9d5ec';c.lineWidth=1.5;c.globalAlpha=.74;c.setLineDash([6,4]);c.beginPath();c.moveTo(X(e.x),Y(e.y)-9);c.lineTo(X(e.x+dx*f),Y(e.y+dy*f)-9);c.stroke();c.restore();}}
   if(e.type===50&&e.lateWave){const q=e.lateWave,rr=q.live?q.r:R.waveMax,start=q.gap+R.waveGap,end=q.gap+Math.PI*2-R.waveGap;c.save();c.translate(X(q.x),Y(q.y));c.scale(1,.72);c.strokeStyle='#c3bedf';c.globalAlpha=q.live?.24:.28;c.lineWidth=q.live?R.waveWidth*2:2;if(!q.live)c.setLineDash([7,5]);c.beginPath();const count=38;
-   for(let i=0;i<count;i++){const a=start+(end-start)*i/count,b=start+(end-start)*(i+1)/count,mid=(a+b)/2;if(LocationGeometry.firstBlock(map,q.x,q.y,Math.cos(mid)*rr,Math.sin(mid)*rr,0))continue;c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);c.arc(0,0,rr,a,b);}
+   // A wall at the outer limit shields only the space behind it, not the
+   // earlier part of the expanding wave. On the existing warning, clip its
+   // boundary at the first wall instead of deleting the entire sector.
+   // Preserve the live wave and the same 38-ray/arc upper budget.
+   for(let i=0;i<count;i++){const a=start+(end-start)*i/count,b=start+(end-start)*(i+1)/count,mid=(a+b)/2,wall=LocationGeometry.firstBlock(map,q.x,q.y,Math.cos(mid)*rr,Math.sin(mid)*rr,0);if(q.live&&wall)continue;const reach=wall?rr*wall.t:rr;if(wall&&reach<=R.waveStart-R.waveWidth)continue;c.moveTo(Math.cos(a)*reach,Math.sin(a)*reach);c.arc(0,0,reach,a,b);}
    c.stroke();c.globalAlpha=.78;c.lineWidth=2;c.stroke();c.setLineDash([]);
    if(!q.live){c.strokeStyle='#9293aa';c.globalAlpha=.48;c.setLineDash([5,4]);for(const a of [start,end]){const dx=Math.cos(a)*rr,dy=Math.sin(a)*rr,wall=LocationGeometry.firstBlock(map,q.x,q.y,dx,dy,0),f=wall?.t??1;c.beginPath();c.moveTo(0,0);c.lineTo(dx*f,dy*f);c.stroke();}}c.restore();}
 

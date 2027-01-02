@@ -1,0 +1,3369 @@
+{
+  "checkout": "exact TEST.169 (aa049aca5b14c17b1a660e5dbd7f68e9d558f730)",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 1,
+  "seedOffset": 37,
+  "results": [
+    {
+      "defensePolicy": "signature, ward<2, maxHP<170, speedRank<2, boneShield legal goal",
+      "finalWardRank": 2,
+      "finalBoneRank": 5,
+      "finalBoneEvolved": true,
+      "finalSpeedRank": 1,
+      "finalSignature": "",
+      "finalHeartUsed": true,
+      "payout": {
+        "total": 280,
+        "earned": 224,
+        "lost": 56
+      },
+      "earnedPurchaseTotal": 405,
+      "proof": {
+        "acceptedDashes": 84,
+        "defended": {
+          "dawnWard": 36
+        },
+        "guardianDeath": null,
+        "hurtCount": 110,
+        "appliedHurt": 931.0533806484519,
+        "traitMitigated": 22,
+        "heartActivations": [
+          {
+            "at": 1769.039999998971,
+            "hp": 47.124,
+            "max": 168.29999999999998,
+            "used": true
+          }
+        ],
+        "relicUnlocks": [],
+        "casts": 2884,
+        "impacts": 2717,
+        "acceptedMagicCount": 2717,
+        "magicAppliedDamage": 72314.69367058061,
+        "boneShieldCasts": 343,
+        "boneShieldEvolvedCasts": 282,
+        "firstCasts": [
+          {
+            "time": 0.5199999999999999,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 1.0400000000000003,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 2.8400000000000016,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 3.360000000000002,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 3.8800000000000026,
+            "kind": "magic",
+            "baseKind": "magic"
+          }
+        ],
+        "firstImpacts": [
+          {
+            "time": 1.0400000000000003,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 3.8000000000000025,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 4.280000000000003,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 4.9600000000000035,
+            "kind": "magic",
+            "baseKind": "magic"
+          },
+          {
+            "time": 5.280000000000004,
+            "kind": "magic",
+            "baseKind": "magic"
+          }
+        ],
+        "signatureSamples": [
+          {
+            "time": 60.0399999999989,
+            "boneRank": 3,
+            "wardRank": 1,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · ур. 8+, Костяной заслон 3/3 · Страж рассвета 1/1"
+          },
+          {
+            "time": 120.00000000000756,
+            "boneRank": 3,
+            "wardRank": 2,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · КД 5с · применений 4"
+          },
+          {
+            "time": 180.03999999999846,
+            "boneRank": 4,
+            "wardRank": 2,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · КД 1с · применений 9"
+          },
+          {
+            "time": 240.03999999998652,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · КД 5с · применений 14"
+          },
+          {
+            "time": 300.00000000000585,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · КД 9с · применений 19"
+          },
+          {
+            "time": 360.00000000003655,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · КД 8с · применений 25"
+          },
+          {
+            "time": 420.00000000006725,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 0,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 30"
+          },
+          {
+            "time": 480.00000000009794,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 5с · применений 34"
+          },
+          {
+            "time": 540.0000000000888,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 2с · применений 38"
+          },
+          {
+            "time": 600.0000000000342,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 41"
+          },
+          {
+            "time": 660.0399999999796,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 1с · применений 45"
+          },
+          {
+            "time": 720.039999999925,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 1с · применений 49"
+          },
+          {
+            "time": 780.0399999998705,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЗАРЯД 3с · применений 52"
+          },
+          {
+            "time": 840.0399999998159,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 2с · применений 52"
+          },
+          {
+            "time": 900.0399999997613,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 2с · применений 54"
+          },
+          {
+            "time": 960.0399999997068,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 9с · применений 58"
+          },
+          {
+            "time": 1020.0399999996522,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 59"
+          },
+          {
+            "time": 1080.0399999995977,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 63"
+          },
+          {
+            "time": 1140.0399999995432,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 64"
+          },
+          {
+            "time": 1200.0399999994886,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 1с · применений 65"
+          },
+          {
+            "time": 1260.039999999434,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 67"
+          },
+          {
+            "time": 1320.0399999993795,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЗАРЯД 1с · применений 70"
+          },
+          {
+            "time": 1380.039999999325,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 5с · применений 72"
+          },
+          {
+            "time": 1440.0399999992703,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 2с · применений 75"
+          },
+          {
+            "time": 1500.0399999992158,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 1с · применений 77"
+          },
+          {
+            "time": 1560.0399999991612,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 78"
+          },
+          {
+            "time": 1620.0399999991066,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 79"
+          },
+          {
+            "time": 1680.039999999052,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · КД 7с · применений 80"
+          },
+          {
+            "time": 1740.0399999989975,
+            "boneRank": 5,
+            "wardRank": 2,
+            "speedRank": 1,
+            "status": "Личный приём: Прах опоры · ЖДЁТ Костяной заслон · применений 82"
+          }
+        ]
+      },
+      "necroMenu": "<div class=\"hero-select-screen\"><div class=\"title-kicker\">Избранники проклятых земель</div><h2>ГЕРОИ</h2><p>Шесть героев доступны сразу: Варвар, Некромант, Охотница, Малькар, Арахнид и Глашатай. Морбиус скрыт в первых трёх землях: обычный забег до появления Хранителя. Карта из магазина покажет След крови в паузе. Ещё трое открываются испытаниями.</p><button class=\"full\" onclick=\"HeroProfiles.open(0,0)\"><b>Варвар · ИСТОРИЯ И АРТ</b><small>Личная история и стиль боя ›</small></button><div style=\"padding:10px 12px;border:1px solid #73604d;border-radius:8px;margin:8px 0;color:#e3cda9;text-align:left\"><b>ВРОЖДЁННАЯ · Ярость стали</b><br><small>4 убийства в пределах 85 шагов заряжают стойку. Снижает следующий удар на 32%, не более 7% макс. HP. КД 12 сек. Воин ×0,72; Кошмар ×0,48.</small></div><button class=\"full\" onclick=\"openHeroBuilds()\">Архетип выбранного героя · Изначальный путь</button><div class=\"hero-grid\"><button class=\"hero-card selected\" onclick=\"selectHero(0)\"><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-0\" style=\"--icon-accent:#a45b35\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Варвар</b><small>Ближний бой · широкие размашистые удары</small><em>ВЫБРАН</em></button><button class=\"hero-card \" onclick=\"selectHero(1)\"><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-1\" style=\"--icon-accent:#884db2\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Некромант</b><small>Тёмная магия · высокий урон</small><em>ДОСТУПЕН</em></button><button class=\"hero-card \" onclick=\"selectHero(2)\"><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-2\" style=\"--icon-accent:#42845e\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Охотница</b><small>Скорость · ловкость</small><em>ДОСТУПЕН</em></button><button class=\"hero-card locked\" disabled><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-3\" style=\"--icon-accent:#9d3e62\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Морбиус</b><small>След крови · первые три земли. Победите Морбиуса</small><em>ЗАБЛОКИРОВАН</em></button><button class=\"hero-card locked\" disabled><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-4\" style=\"--icon-accent:#d56b35\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Берсерк</b><small>Награда · Сотня шагов сквозь смерть</small><em>ЗАБЛОКИРОВАН</em></button><button class=\"hero-card locked\" disabled><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-5\" style=\"--icon-accent:#588b72\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Проклятый рыцарь</b><small>Награда · Оружие последнего воина</small><em>ЗАБЛОКИРОВАН</em></button><button class=\"hero-card locked\" disabled><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-6\" style=\"--icon-accent:#9264bf\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Ведьма</b><small>Награда · Обет истекающей крови</small><em>ЗАБЛОКИРОВАН</em></button><button class=\"hero-card \" onclick=\"selectHero(7)\"><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-7\" style=\"--icon-accent:#e1b466\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Малькар</b><small>Первый проклятый · рывок и возврат по нити</small><em>ДОСТУПЕН</em></button><button class=\"hero-card \" onclick=\"selectHero(8)\"><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-8\" style=\"--icon-accent:#688d59\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Арахнид</b><small>Когти, плевок и паутина</small><em>ДОСТУПЕН</em></button><button class=\"hero-card \" onclick=\"selectHero(9)\"><span class=\"hero-card-symbol\"><span class=\"game-icon hero-icon\" data-icon=\"hero-9\" style=\"--icon-accent:#aa855c\"><img src=\"data:image/png;base64,\" alt=\"\" aria-hidden=\"true\" draggable=\"false\" width=\"160\" height=\"160\" style=\"display:block;width:96%;height:96%;object-fit:contain;image-rendering:auto\"></span></span><b>Глашатай</b><small>Человеческий герой · круговой крик-эхо</small><em>ДОСТУПЕН</em></button></div><button class=\"title-start\" onclick=\"main()\">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>",
+      "buildMenu": "<div class=\"hero-select-screen\"><div class=\"title-kicker\">Выбранный герой · Некромант</div><h2>АРХЕТИПЫ</h2><p>Выбор действует в следующем обычном забеге. У каждого пути есть цена. Испытания используют исходный путь; постоянные ранги не меняются.</p><div class=\"hero-grid\"><button class=\"hero-card selected\" onclick=\"selectHeroBuild('default')\"><span class=\"hero-card-symbol\" style=\"color:#d9c6a0\">✦</span><b>Изначальный путь</b><small>Исходные атаки и характеристики без изменений.</small><em>ВЫБРАН</em></button><button class=\"hero-card \" onclick=\"selectHeroBuild('bonechain')\"><span class=\"hero-card-symbol\" style=\"color:#ceb8e0\">✦</span><b>Цепь праха</b><small>Основной снаряд −30%; каждый второй каст ранит до двух соседей цели по 55% базового урона.</small><small style=\"color:#bddaab\">✧ Приём: Стылый узел</small><em>ВЫБРАТЬ</em></button><button class=\"hero-card \" onclick=\"selectHeroBuild('gravebind')\"><span class=\"hero-card-symbol\" style=\"color:#acd3b4\">✦</span><b>Могильная печать</b><small>Основной снаряд −14%; каждый второй каст замедляет цель и до двух соседей на 1,1 с. Боссы не замедляются.</small><small style=\"color:#bddaab\">✧ Приём: Прах опоры</small><em>ВЫБРАТЬ</em></button></div><button class=\"title-start\" onclick=\"main()\">НАЗАД В ГЛАВНОЕ МЕНЮ</button></div>",
+      "relicMenu": "<h2>РЕЛИКВИИ ИСПЫТАНИЙ И ХРАНИТЕЛЕЙ</h2><p>Одна реликвия на весь забег. Открываются навсегда после победы над финальным хранителем или завершения соответствующего испытания.</p><button class=\"full selected\" onclick=\"equipRelic(null)\">БЕЗ РЕЛИКВИИ</button><button class=\"full \" disabled><b style=\"color:#c8ae77\">⌛ Часы палача</b><small>Основная атака на 5% быстрее (интервал ×0,95). Занимает единственный слот реликвии.<br>🔒 Обет · Хронометр палача</small></button><button class=\"full \" disabled><b style=\"color:#a6bf9a\">◆ Осколок охотника</b><small>+12 к радиусу сбора опыта. Занимает единственный слот реликвии.<br>🔒 Обет · Кровь ста пятидесяти</small></button><button class=\"full \" onclick=\"equipRelic('ancientHeart')\"><b style=\"color:#80d599\">❧ Сердце древнего древа</b><small>Один раз спасает от смертельного удара, восстанавливает 28% HP, но уменьшает максимум здоровья на 15%.<br>ДОСТУПНА</small></button><button class=\"full \" disabled><b style=\"color:#d4b8ff\">♜ Печать глубин</b><small>После каждого убитого босса следующий рывок создаёт ударную волну радиусом 112, наносящую 2,4× урона. Заряды не складываются.<br>🔒 Победи хранителя · Пещера</small></button><button class=\"full \" disabled><b style=\"color:#e67279\">♛ Кровавая корона</b><small>Каждые 3 минуты на 6 секунд окружает героя кровавым ореолом радиусом 94; враги получают 0,38× урона каждые 0,5 с.<br>🔒 Победи хранителя · Кровавая деревня</small></button><button class=\"full \" disabled><b style=\"color:#95c98b\">◈ Фонарь утопших</b><small>На 30% снижает урон от кислотных следов, спор, болотных и тлеющих опасных зон, кровавого дождя.<br>🔒 Победи хранителя · Мёртвые топи</small></button><button class=\"full \" disabled><b style=\"color:#efad71\">⚑ Знамя углей</b><small>После победы над боссом +18% ко всему наносимому урону на 12 секунд. Эффект не суммируется.<br>🔒 Победи хранителя · Пепельная крепость</small></button><button class=\"full \" disabled><b style=\"color:#c6b5ec\">✧ Колокол безмолвия</b><small>Поглощает один удар, восстанавливается 60 секунд.<br>🔒 Победи хранителя · Собор Безмолвия</small></button><button class=\"full \" disabled><b style=\"color:#d8c29a\">♛ Венец гробниц</b><small>Раз в 30 секунд рывок замедляет обычных врагов в радиусе 100 на 35% на 2 секунды. Боссы не замедляются.<br>🔒 Победи хранителя · Некрополь королей</small></button><button class=\"full \" disabled><b style=\"color:#ce98ed\">✺ Первый уголь</b><small>Каждые 50 убийств создаёт взрыв радиусом 120, наносящий 1,2× текущего урона. Сам взрыв не заряжает новый.<br>🔒 Победи хранителя · Трон Бездны</small></button><button class=\"title-start\" onclick=\"main()\">В МЕНЮ</button>",
+      "mapMenu": "<section class=\"campaign-route\"><div class=\"title-kicker\">Восемь земель · печати Хранителей</div><h2>ПУТЬ ПРОКЛЯТОГО</h2><p>Каждая печать финального Хранителя открывает следующую землю бесплатно. Все открытые земли и победы сохраняются.</p>\n <div class=\"campaign-route-group\"><h3>I · ПРОКЛЯТЫЕ ЗЕМЛИ</h3><article class=\"campaign-route-card route-selected\" style=\"--map-color:#314b40\"><div class=\"campaign-art art-0\"><span>♣</span><small>1/8</small></div><div><h4>Лес проклятых</h4><p>I · Долг углей</p><p style=\"color:#e8c996\">✧ Вернуть жетон последнего дозора · +30 ◈ после победы</p><small>ВЫБРАНА · Золото ×1</small><small class=\"expedition-ledger-locked\">◇ Не исследовано</small></div><button onclick=\"selectCampaignMap(0)\">ВЫБРАНА ›</button><div class=\"curse-good\" style=\"grid-column:1/-1\"><b>ПОВТОРНЫЙ ПУТЬ · ДВА ПОРУЧЕНИЯ</b><small>Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.</small><small style=\"display:block;margin-top:5px\">Записи повторных поручений: 0/2</small><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px\"><button style=\"min-height:44px;font-size:10px;padding:6px\" class=\"full start\" onclick=\"ChapterReplayChoice.select(false)\">✓ ПОСЛЕДНИЙ ДОЗОР</button><button style=\"min-height:44px;font-size:10px;padding:6px\" class=\"full \" onclick=\"ChapterReplayChoice.select(true)\">ПЕРЕПРАВА</button></div></div></article><article class=\"campaign-route-card \" style=\"--map-color:#324a60\"><div class=\"campaign-art art-1\"><span>◆</span><small>2/8</small></div><div><h4>Пещера</h4><p>II · Книга мёртвых</p><p style=\"color:#e8c996\">✧ Разведать путь к глубинам · +34 ◈ после победы</p><small>ДОСТУПНА · Золото ×1,15</small><small class=\"expedition-ledger-locked\">◇ Не исследовано</small></div><button onclick=\"selectCampaignMap(1)\">ВЫБРАТЬ ›</button></article><article class=\"campaign-route-card \" style=\"--map-color:#60383d\"><div class=\"campaign-art art-2\"><span>⌂</span><small>3/8</small></div><div><h4>Кровавая деревня</h4><p>III · Колокол без звона</p><small>🔒 Печать Хранителя: Пещера · Золото ×1,3</small></div><button disabled onclick=\"buyCampaignMap(2)\">НУЖНА ПЕЧАТЬ</button></article></div><div class=\"campaign-route-group\"><h3>II · ДОЛГ КОРОЛЯ</h3><article class=\"campaign-route-card \" style=\"--map-color:#435a45\"><div class=\"campaign-art art-3\"><span>≋</span><small>4/8</small></div><div><h4>Мёртвые топи</h4><p>IV · Болото забвения</p><small>🔒 Печать Хранителя: Кровавая деревня · Золото ×1,45</small></div><button disabled onclick=\"buyCampaignMap(3)\">НУЖНА ПЕЧАТЬ</button></article><article class=\"campaign-route-card \" style=\"--map-color:#694438\"><div class=\"campaign-art art-4\"><span>♜</span><small>5/8</small></div><div><h4>Пепельная крепость</h4><p>V · Приказ на пепле</p><small>🔒 Печать Хранителя: Мёртвые топи · Золото ×1,6</small></div><button disabled onclick=\"buyCampaignMap(4)\">НУЖНА ПЕЧАТЬ</button></article><article class=\"campaign-route-card \" style=\"--map-color:#564459\"><div class=\"campaign-art art-5\"><span>†</span><small>6/8</small></div><div><h4>Собор Безмолвия</h4><p>VI · Песня без имени</p><small>🔒 Печать Хранителя: Пепельная крепость · Золото ×1,75</small></div><button disabled onclick=\"buyCampaignMap(5)\">НУЖНА ПЕЧАТЬ</button></article></div><div class=\"campaign-route-group\"><h3>III · ПОСЛЕДНИЙ ОГОНЬ</h3><article class=\"campaign-route-card \" style=\"--map-color:#524b52\"><div class=\"campaign-art art-6\"><span>♛</span><small>7/8</small></div><div><h4>Некрополь королей</h4><p>VII · Мёртвый венец</p><small>🔒 Печать Хранителя: Собор Безмолвия · Золото ×1,9</small></div><button disabled onclick=\"buyCampaignMap(6)\">НУЖНА ПЕЧАТЬ</button></article><article class=\"campaign-route-card \" style=\"--map-color:#4b354f\"><div class=\"campaign-art art-7\"><span>◈</span><small>8/8</small></div><div><h4>Трон Бездны</h4><p>VIII · Последний уголь</p><small>🔒 Печать Хранителя: Некрополь королей · Золото ×2</small></div><button disabled onclick=\"buyCampaignMap(7)\">НУЖНА ПЕЧАТЬ</button></article></div><button class=\"full start\" onclick=\"main()\">НАЗАД В МЕНЮ</button></section>",
+      "archiveProfile": {
+        "gold": 428,
+        "damage": 0,
+        "health": 0,
+        "speed": 0,
+        "kills": 9197,
+        "best": 1855,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          4,
+          5
+        ],
+        "forest": true,
+        "ashlands": false,
+        "ranger": {
+          "damage": 0,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 0,
+          "regen": 0,
+          "speed": 0,
+          "armor": 0,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": false,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 2266,
+          "1": 2308,
+          "2": 2276,
+          "3": 2247,
+          "5": 82,
+          "6": 18
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cleared": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "victories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {},
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": false,
+          "ashenCrown": false,
+          "bogLantern": false,
+          "cinderStandard": false,
+          "silentBell": false,
+          "graveCrown": false,
+          "firstEmber": false
+        },
+        "equippedRelic": null,
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {}
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {
+            "0": {
+              "1": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "2": {
+                "guardianForestSiege": 2,
+                "guardianForest": 2
+              },
+              "3": {
+                "guardianForestSiege": 2,
+                "guardianForest": 1
+              }
+            }
+          },
+          "recurring": {
+            "shield": 2,
+            "quiver": 1,
+            "gate": 2,
+            "abbot": 2
+          }
+        },
+        "recipeArchive": {
+          "version": 1,
+          "entries": {
+            "blades": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "chakram": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "voidBeam": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "graveChain": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            }
+          }
+        }
+      },
+      "loadedProfile": {
+        "gold": 428,
+        "damage": 0,
+        "health": 0,
+        "speed": 0,
+        "kills": 9197,
+        "best": 1855,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          4,
+          5
+        ],
+        "forest": true,
+        "ashlands": false,
+        "ranger": {
+          "damage": 0,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 0,
+          "regen": 0,
+          "speed": 0,
+          "armor": 0,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "armor": 0
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": false,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 2266,
+          "1": 2308,
+          "2": 2276,
+          "3": 2247,
+          "5": 82,
+          "6": 18
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cleared": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "victories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {},
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": false,
+          "ashenCrown": false,
+          "bogLantern": false,
+          "cinderStandard": false,
+          "silentBell": false,
+          "graveCrown": false,
+          "firstEmber": false
+        },
+        "equippedRelic": null,
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {}
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {
+            "0": {
+              "1": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "2": {
+                "guardianForestSiege": 2,
+                "guardianForest": 2
+              },
+              "3": {
+                "guardianForestSiege": 2,
+                "guardianForest": 1
+              }
+            }
+          },
+          "recurring": {
+            "shield": 2,
+            "quiver": 1,
+            "gate": 2,
+            "abbot": 2
+          }
+        },
+        "recipeArchive": {
+          "version": 1,
+          "entries": {
+            "blades": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "chakram": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "graveChain": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "voidBeam": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            }
+          }
+        }
+      },
+      "startingProfile": {
+        "gold": 23,
+        "damage": 0,
+        "health": 0,
+        "speed": 0,
+        "kills": 9197,
+        "best": 1855,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          4,
+          5
+        ],
+        "forest": true,
+        "ashlands": false,
+        "ranger": {
+          "damage": 0,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 0,
+          "regen": 0,
+          "speed": 0,
+          "armor": 0,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 2,
+            "regen": 2,
+            "armor": 2
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": false,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 2266,
+          "1": 2308,
+          "2": 2276,
+          "3": 2247,
+          "5": 82,
+          "6": 18
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cleared": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "victories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "1": "gravebind"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": false,
+          "ashenCrown": false,
+          "bogLantern": false,
+          "cinderStandard": false,
+          "silentBell": false,
+          "graveCrown": false,
+          "firstEmber": false
+        },
+        "equippedRelic": "ancientHeart",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {}
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {
+            "0": {
+              "1": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "2": {
+                "guardianForestSiege": 2,
+                "guardianForest": 2
+              },
+              "3": {
+                "guardianForestSiege": 2,
+                "guardianForest": 1
+              }
+            }
+          },
+          "recurring": {
+            "shield": 2,
+            "quiver": 1,
+            "gate": 2,
+            "abbot": 2
+          }
+        },
+        "recipeArchive": {
+          "version": 1,
+          "entries": {
+            "blades": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "chakram": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "graveChain": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "voidBeam": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            }
+          }
+        }
+      },
+      "storedBefore": {
+        "gold": 23,
+        "damage": 0,
+        "health": 0,
+        "speed": 0,
+        "kills": 9197,
+        "best": 1855,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          4,
+          5
+        ],
+        "forest": true,
+        "ashlands": false,
+        "ranger": {
+          "damage": 0,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 0,
+          "regen": 0,
+          "speed": 0,
+          "armor": 0,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 2,
+            "regen": 2,
+            "armor": 2
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": false,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 2266,
+          "1": 2308,
+          "2": 2276,
+          "3": 2247,
+          "5": 82,
+          "6": 18
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cleared": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "victories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "1": "gravebind"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": false,
+          "ashenCrown": false,
+          "bogLantern": false,
+          "cinderStandard": false,
+          "silentBell": false,
+          "graveCrown": false,
+          "firstEmber": false
+        },
+        "equippedRelic": "ancientHeart",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {}
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {
+            "0": {
+              "1": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "2": {
+                "guardianForestSiege": 2,
+                "guardianForest": 2
+              },
+              "3": {
+                "guardianForestSiege": 2,
+                "guardianForest": 1
+              }
+            }
+          },
+          "recurring": {
+            "shield": 2,
+            "quiver": 1,
+            "gate": 2,
+            "abbot": 2
+          }
+        },
+        "recipeArchive": {
+          "version": 1,
+          "entries": {
+            "blades": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "chakram": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "graveChain": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "voidBeam": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            }
+          }
+        }
+      },
+      "endingProfile": {
+        "gold": 247,
+        "damage": 0,
+        "health": 0,
+        "speed": 0,
+        "kills": 10361,
+        "best": 1855,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          4,
+          5
+        ],
+        "forest": true,
+        "ashlands": false,
+        "ranger": {
+          "damage": 0,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 0,
+          "regen": 0,
+          "speed": 0,
+          "armor": 0,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 2,
+            "regen": 2,
+            "armor": 2
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": false,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 2266,
+          "1": 2308,
+          "2": 2276,
+          "3": 2247,
+          "5": 82,
+          "6": 18,
+          "8": 398,
+          "9": 345,
+          "13": 5,
+          "14": 132,
+          "15": 81,
+          "16": 173,
+          "17": 3,
+          "18": 25,
+          "20": 2
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cleared": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "victories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "1": "gravebind"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": false,
+          "ashenCrown": false,
+          "bogLantern": false,
+          "cinderStandard": false,
+          "silentBell": false,
+          "graveCrown": false,
+          "firstEmber": false
+        },
+        "equippedRelic": "ancientHeart",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {}
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {
+            "0": {
+              "1": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "2": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "3": {
+                "guardianForest": 1,
+                "guardianForestSiege": 2
+              }
+            }
+          },
+          "recurring": {
+            "gate": 2,
+            "quiver": 1,
+            "abbot": 2,
+            "shield": 2,
+            "acid": 2,
+            "troll": 2
+          }
+        },
+        "recipeArchive": {
+          "version": 1,
+          "entries": {
+            "blades": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "chakram": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "graveChain": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "voidBeam": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            }
+          }
+        }
+      },
+      "persisted": {
+        "gold": 247,
+        "damage": 0,
+        "health": 0,
+        "speed": 0,
+        "kills": 10361,
+        "best": 1855,
+        "awards": [
+          0,
+          1,
+          3,
+          2,
+          9,
+          4,
+          5
+        ],
+        "forest": true,
+        "ashlands": false,
+        "ranger": {
+          "damage": 0,
+          "rate": 0,
+          "crit": 0,
+          "revives": 0,
+          "hp": 0,
+          "regen": 0,
+          "speed": 0,
+          "armor": 0,
+          "dodge": 0,
+          "reflect": 0
+        },
+        "classRanks": {
+          "barbarian": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "critPower": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "necromancer": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "projectile": 0,
+            "xp": 0,
+            "magnet": 0,
+            "crit": 0,
+            "hp": 2,
+            "regen": 2,
+            "armor": 2
+          },
+          "morbius": {
+            "damage": 0,
+            "rate": 0,
+            "critPower": 0,
+            "leech": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "berserker": {
+            "damage": 0,
+            "rate": 0,
+            "frenzy": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "crit": 0
+          },
+          "cursedKnight": {
+            "damage": 0,
+            "rate": 0,
+            "range": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "inv": 0,
+            "dash": 0
+          },
+          "witch": {
+            "damage": 0,
+            "rate": 0,
+            "splash": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "xp": 0,
+            "range": 0
+          },
+          "ashas": {
+            "damage": 0,
+            "rate": 0,
+            "projectile": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "crit": 0,
+            "range": 0
+          },
+          "leinad": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          },
+          "chapaevsk": {
+            "damage": 0,
+            "rate": 0,
+            "crit": 0,
+            "hp": 0,
+            "regen": 0,
+            "speed": 0,
+            "armor": 0,
+            "dash": 0,
+            "range": 0
+          }
+        },
+        "ruinsClears": 0,
+        "mapChart": false,
+        "bestiary": false,
+        "purse": 0,
+        "soulStone": false,
+        "midas": false,
+        "clock": false,
+        "morbius": false,
+        "bestiaryKills": {
+          "0": 2266,
+          "1": 2308,
+          "2": 2276,
+          "3": 2247,
+          "5": 82,
+          "6": 18,
+          "8": 398,
+          "9": 345,
+          "13": 5,
+          "14": 132,
+          "15": 81,
+          "16": 173,
+          "17": 3,
+          "18": 25,
+          "20": 2
+        },
+        "pendingSoul": null,
+        "morbiusHero": false,
+        "campaign": {
+          "schema": 2,
+          "unlocked": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "cleared": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "victories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shopTools": {
+          "fateDice": false,
+          "collectorBell": false,
+          "blackFlask": false
+        },
+        "heroBuilds": {
+          "1": "gravebind"
+        },
+        "relics": {
+          "executionHourglass": false,
+          "huntersShard": false,
+          "ancientHeart": true,
+          "fallenSeal": false,
+          "ashenCrown": false,
+          "bogLantern": false,
+          "cinderStandard": false,
+          "silentBell": false,
+          "graveCrown": false,
+          "firstEmber": false
+        },
+        "equippedRelic": "ancientHeart",
+        "challengeUnlocked": false,
+        "challengeHeroes": {
+          "4": false,
+          "5": false,
+          "6": false
+        },
+        "trialSeals": {
+          "forgeSeal": false,
+          "brinkSeal": false
+        },
+        "chapterMastery": {
+          "version": 1,
+          "heroes": {}
+        },
+        "grimoireSynergy": false,
+        "grimoireBosses": false,
+        "story": {
+          "version": 1,
+          "seen": {},
+          "cleared": {
+            "0": true,
+            "1": false,
+            "2": false,
+            "3": false,
+            "4": false,
+            "5": false,
+            "6": false,
+            "7": false
+          },
+          "ending": null
+        },
+        "storyConsequences": {
+          "version": 1,
+          "choices": {}
+        },
+        "guardianFieldNotes": {
+          "version": 1,
+          "maps": {
+            "0": {
+              "1": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "2": {
+                "guardianForest": 2,
+                "guardianForestSiege": 2
+              },
+              "3": {
+                "guardianForest": 1,
+                "guardianForestSiege": 2
+              }
+            }
+          },
+          "recurring": {
+            "gate": 2,
+            "quiver": 1,
+            "abbot": 2,
+            "shield": 2,
+            "acid": 2,
+            "troll": 2
+          }
+        },
+        "recipeArchive": {
+          "version": 1,
+          "entries": {
+            "blades": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "chakram": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "graveChain": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            },
+            "voidBeam": {
+              "hero": 0,
+              "map": 0,
+              "tier": 0
+            }
+          }
+        }
+      },
+      "finalEngineSeed": 1158445786,
+      "finalControllerSeed": 1579042156,
+      "legalBudget": 0,
+      "openingRank": "damage",
+      "groundWarn": true,
+      "evolutionAware": true,
+      "bossFocus": false,
+      "focusLog": [],
+      "mapFixtureUnlocked": false,
+      "scrollPurchased": false,
+      "purchaseLog": [
+        {
+          "id": "hp",
+          "key": "armor",
+          "rank": 1,
+          "cost": 50,
+          "goldAfter": 378
+        },
+        {
+          "id": "hp",
+          "key": "armor",
+          "rank": 2,
+          "cost": 85,
+          "goldAfter": 293
+        },
+        {
+          "id": "armor",
+          "key": "armor",
+          "rank": 1,
+          "cost": 50,
+          "goldAfter": 243
+        },
+        {
+          "id": "armor",
+          "key": "armor",
+          "rank": 2,
+          "cost": 85,
+          "goldAfter": 158
+        },
+        {
+          "id": "regen",
+          "key": "armor",
+          "rank": 1,
+          "cost": 50,
+          "goldAfter": 108
+        },
+        {
+          "id": "regen",
+          "key": "armor",
+          "rank": 2,
+          "cost": 85,
+          "goldAfter": 23
+        }
+      ],
+      "rootAware": true,
+      "rootCuts": [],
+      "goalFollow": true,
+      "lateAware": false,
+      "goal": "boneShield",
+      "goalText": "Цель достигнута: Цитадель костей",
+      "deathCause": {
+        "type": "hurt",
+        "at": 1784.599999998957,
+        "x": 310,
+        "y": -526.5,
+        "hp": 0,
+        "maxHp": 168.29999999999998,
+        "sourceType": 9,
+        "big": true,
+        "kind": "boss-special",
+        "kindLabel": "Спецприём",
+        "title": "КИСЛОТНЫЙ КОЛОСС",
+        "attack": "Ядовитая волна",
+        "mode": "warning",
+        "tip": "Эта атака имеет предупреждение. Следи за выделенной зоной или линией и уходи до её активации. Запись не доказывает, что уклонение было возможно в любой позиции.",
+        "icon": "♜",
+        "sx": 137.8,
+        "sy": -412,
+        "hpBefore": 7.557175779985443,
+        "amount": 7.557175779985443,
+        "armor": 5.58,
+        "trait": 0,
+        "resolved": 22.32,
+        "lethal": true
+      },
+      "fixtureUnlock": false,
+      "activeBuild": "gravebind",
+      "metaRanks": 0,
+      "sustainPolicy": true,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 1,
+      "name": "Некромант",
+      "seed": 16220651,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 1,
+      "minAliveHpRatio": 0.013,
+      "minimumHpAt": 1778.8,
+      "lowHpSeconds": 19.48,
+      "init": {
+        "hp": 128,
+        "damage": 33,
+        "speed": 78,
+        "rate": 0.5,
+        "range": 240
+      },
+      "time": 1784.6,
+      "kills": 1164,
+      "level": 20,
+      "win": false,
+      "death": true,
+      "timeout": false,
+      "hp": -14.76,
+      "maxHp": 168.29999999999998,
+      "gold": 280,
+      "earned": 247,
+      "damageEvents": {
+        "count": 110,
+        "sum": 930.1832434734863
+      },
+      "peakEnemies": 130,
+      "spawnCounts": {
+        "melee": 0,
+        "archers": 0,
+        "guardians": 0,
+        "other": 1747
+      },
+      "giftChoices": [
+        {
+          "time": 628.44,
+          "type": 8,
+          "accepted": false
+        },
+        {
+          "time": 630.48,
+          "type": 9,
+          "accepted": false
+        },
+        {
+          "time": 1762.2,
+          "type": 8,
+          "accepted": false
+        }
+      ],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 0,
+      "peakOrdinaryArcherShare": 0,
+      "bosses": [
+        {
+          "wave": 1,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 180,
+          "hp": 1175,
+          "maxHp": 1175,
+          "end": 616
+        },
+        {
+          "wave": 2,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 360,
+          "hp": 1934,
+          "maxHp": 1934,
+          "end": 621
+        },
+        {
+          "wave": 3,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 540,
+          "hp": 2951,
+          "maxHp": 2951,
+          "end": 1762
+        },
+        {
+          "wave": 4,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 720,
+          "hp": 4264,
+          "maxHp": 4264,
+          "end": null,
+          "remainingHp": 1297
+        },
+        {
+          "wave": 5,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 900,
+          "hp": 5907,
+          "maxHp": 5907,
+          "end": null,
+          "remainingHp": 3072
+        },
+        {
+          "wave": 6,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 1080,
+          "hp": 7917,
+          "maxHp": 7917,
+          "end": null,
+          "remainingHp": 6029
+        },
+        {
+          "wave": 7,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 1260,
+          "hp": 10330,
+          "maxHp": 10330,
+          "end": null,
+          "remainingHp": 9859
+        },
+        {
+          "wave": 8,
+          "type": 9,
+          "finalGuardian": false,
+          "title": "КИСЛОТНЫЙ КОЛОСС",
+          "start": 1440,
+          "hp": 13181,
+          "maxHp": 13181,
+          "end": null,
+          "remainingHp": 11478
+        },
+        {
+          "wave": 9,
+          "type": 8,
+          "finalGuardian": false,
+          "title": "КАМЕННЫЙ ТРОЛЛЬ",
+          "start": 1620,
+          "hp": 16507,
+          "maxHp": 16507,
+          "end": null,
+          "remainingHp": 15013
+        }
+      ],
+      "upgradeChoices": [
+        {
+          "time": 8.84,
+          "level": 2,
+          "offered": [
+            "Ритм ритуала",
+            "Костяной заслон",
+            "Магнит"
+          ],
+          "chosen": "Костяной заслон",
+          "before": {
+            "hp": 128,
+            "max": 128,
+            "wardRank": 0,
+            "speedRank": 0,
+            "boneRank": 0,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Костяной заслон",
+              "score": 24.014198915418238
+            },
+            {
+              "i": 0,
+              "name": "Ритм ритуала",
+              "score": 7.207371998205781
+            },
+            {
+              "i": 2,
+              "name": "Магнит",
+              "score": 6.568571979515254
+            }
+          ]
+        },
+        {
+          "time": 17.68,
+          "level": 3,
+          "offered": [
+            "Могильная цепь",
+            "Живучесть",
+            "Костяной заслон"
+          ],
+          "chosen": "Живучесть",
+          "before": {
+            "hp": 128,
+            "max": 128,
+            "wardRank": 0,
+            "speedRank": 0,
+            "boneRank": 1,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Живучесть",
+              "score": 32.035787083059546
+            },
+            {
+              "i": 2,
+              "name": "Костяной заслон",
+              "score": 24.033315134178846
+            },
+            {
+              "i": 0,
+              "name": "Могильная цепь",
+              "score": 9.057973834518343
+            }
+          ]
+        },
+        {
+          "time": 25.24,
+          "level": 4,
+          "offered": [
+            "Костяной заслон",
+            "Сила",
+            "Лунный чакрам"
+          ],
+          "chosen": "Костяной заслон",
+          "before": {
+            "hp": 153,
+            "max": 153,
+            "wardRank": 0,
+            "speedRank": 0,
+            "boneRank": 1,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Костяной заслон",
+              "score": 24.0419112168625
+            },
+            {
+              "i": 2,
+              "name": "Лунный чакрам",
+              "score": 10.011600391790271
+            },
+            {
+              "i": 1,
+              "name": "Сила",
+              "score": 8.547133490163834
+            }
+          ]
+        },
+        {
+          "time": 34.68,
+          "level": 5,
+          "offered": [
+            "Последний уголь",
+            "Костяной заслон",
+            "Луч бездны"
+          ],
+          "chosen": "Костяной заслон",
+          "before": {
+            "hp": 153,
+            "max": 153,
+            "wardRank": 0,
+            "speedRank": 0,
+            "boneRank": 2,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Костяной заслон",
+              "score": 24.02064161028713
+            },
+            {
+              "i": 2,
+              "name": "Луч бездны",
+              "score": 10.015248622689397
+            },
+            {
+              "i": 0,
+              "name": "Последний уголь",
+              "score": 3.0637457062862814
+            }
+          ]
+        },
+        {
+          "time": 44.2,
+          "level": 6,
+          "offered": [
+            "Гравитационная печать",
+            "Страж рассвета",
+            "Костяной заслон"
+          ],
+          "chosen": "Страж рассвета",
+          "before": {
+            "hp": 141.011072358445,
+            "max": 153,
+            "wardRank": 0,
+            "speedRank": 0,
+            "boneRank": 3,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Страж рассвета",
+              "score": 34.041856612246484
+            },
+            {
+              "i": 2,
+              "name": "Костяной заслон",
+              "score": 24.03638501588255
+            },
+            {
+              "i": 0,
+              "name": "Гравитационная печать",
+              "score": 9.22056367009878
+            }
+          ]
+        },
+        {
+          "time": 63.04,
+          "level": 7,
+          "offered": [
+            "Зеркальный лук",
+            "Костяной заслон",
+            "Страж рассвета"
+          ],
+          "chosen": "Страж рассвета",
+          "before": {
+            "hp": 153,
+            "max": 153,
+            "wardRank": 1,
+            "speedRank": 0,
+            "boneRank": 3,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 2,
+              "name": "Страж рассвета",
+              "score": 33.00531539505348
+            },
+            {
+              "i": 1,
+              "name": "Костяной заслон",
+              "score": 24.001871709004046
+            },
+            {
+              "i": 0,
+              "name": "Зеркальный лук",
+              "score": 3.0218796731717883
+            }
+          ]
+        },
+        {
+          "time": 80.16,
+          "level": 8,
+          "offered": [
+            "Костяной заслон",
+            "Шаг палача",
+            "Приём: Прах опоры"
+          ],
+          "chosen": "Приём: Прах опоры",
+          "before": {
+            "hp": 147.67786120372483,
+            "max": 153,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 3,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 2,
+              "name": "Приём: Прах опоры",
+              "score": 35.056290346831084
+            },
+            {
+              "i": 0,
+              "name": "Костяной заслон",
+              "score": 24.051647208742796
+            },
+            {
+              "i": 1,
+              "name": "Шаг палача",
+              "score": 3.009018042627722
+            }
+          ]
+        },
+        {
+          "time": 102.6,
+          "level": 9,
+          "offered": [
+            "Молния",
+            "Костяной заслон",
+            "Закалка"
+          ],
+          "chosen": "Закалка",
+          "before": {
+            "hp": 132.56797032654384,
+            "max": 153,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 3,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 2,
+              "name": "Закалка",
+              "score": 31.012266810853035
+            },
+            {
+              "i": 1,
+              "name": "Костяной заслон",
+              "score": 24.072873878963293
+            },
+            {
+              "i": 0,
+              "name": "Молния",
+              "score": 10.061582622062415
+            }
+          ]
+        },
+        {
+          "time": 152.56,
+          "level": 10,
+          "offered": [
+            "Костяной заслон",
+            "Перо Эдрика",
+            "Шаг палача"
+          ],
+          "chosen": "Костяной заслон",
+          "before": {
+            "hp": 162.07900472570103,
+            "max": 173,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 3,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Костяной заслон",
+              "score": 24.010417436882854
+            },
+            {
+              "i": 2,
+              "name": "Шаг палача",
+              "score": 3.0755947133526207
+            },
+            {
+              "i": 1,
+              "name": "Перо Эдрика",
+              "score": 3.0230128695629537
+            }
+          ]
+        },
+        {
+          "time": 212,
+          "level": 11,
+          "offered": [
+            "Костяной заслон",
+            "Мультивыстрел",
+            "Покров"
+          ],
+          "chosen": "Костяной заслон",
+          "before": {
+            "hp": 173,
+            "max": 173,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 4,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Костяной заслон",
+              "score": 24.02964444914833
+            },
+            {
+              "i": 1,
+              "name": "Мультивыстрел",
+              "score": 8.525604057013988
+            },
+            {
+              "i": 2,
+              "name": "Покров",
+              "score": 3.051886647026986
+            }
+          ]
+        },
+        {
+          "time": 266.16,
+          "level": 12,
+          "offered": [
+            "Эволюция: Цитадель костей",
+            "Живучесть",
+            "Мультивыстрел"
+          ],
+          "chosen": "Эволюция: Цитадель костей",
+          "before": {
+            "hp": 136.95246157938294,
+            "max": 173,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 5,
+            "evolved": false
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Эволюция: Цитадель костей",
+              "score": 23.062952232398093
+            },
+            {
+              "i": 2,
+              "name": "Мультивыстрел",
+              "score": 8.566701786592603
+            },
+            {
+              "i": 1,
+              "name": "Живучесть",
+              "score": 6.7304560660177195
+            }
+          ]
+        },
+        {
+          "time": 320.96,
+          "level": 13,
+          "offered": [
+            "Шаг палача",
+            "Живучесть",
+            "Колокол Леи"
+          ],
+          "chosen": "Живучесть",
+          "before": {
+            "hp": 170.04387625691862,
+            "max": 173,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Живучесть",
+              "score": 5.194582309789262
+            },
+            {
+              "i": 2,
+              "name": "Колокол Леи",
+              "score": 3.0294884490408003
+            },
+            {
+              "i": 0,
+              "name": "Шаг палача",
+              "score": 3.019036084767431
+            }
+          ]
+        },
+        {
+          "time": 365.12,
+          "level": 14,
+          "offered": [
+            "Шаг палача",
+            "Клинки",
+            "Живучесть"
+          ],
+          "chosen": "Клинки",
+          "before": {
+            "hp": 175.65296318023823,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Клинки",
+              "score": 12.030908952187747
+            },
+            {
+              "i": 2,
+              "name": "Живучесть",
+              "score": 5.9254363255848554
+            },
+            {
+              "i": 0,
+              "name": "Шаг палача",
+              "score": 3.0396763353049754
+            }
+          ]
+        },
+        {
+          "time": 420.08,
+          "level": 15,
+          "offered": [
+            "Лёгкая поступь",
+            "Молния",
+            "Клинки"
+          ],
+          "chosen": "Лёгкая поступь",
+          "before": {
+            "hp": 189.09399599215624,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 0,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Лёгкая поступь",
+              "score": 30.077798806149513
+            },
+            {
+              "i": 2,
+              "name": "Клинки",
+              "score": 11.313303134646267
+            },
+            {
+              "i": 1,
+              "name": "Молния",
+              "score": 10.076691455170511
+            }
+          ]
+        },
+        {
+          "time": 628.32,
+          "level": 16,
+          "offered": [
+            "Клинки",
+            "Покров",
+            "Зеркальный лук"
+          ],
+          "chosen": "Клинки",
+          "before": {
+            "hp": 198,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 1,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Клинки",
+              "score": 11.32285993423313
+            },
+            {
+              "i": 2,
+              "name": "Зеркальный лук",
+              "score": 3.0678048279881476
+            },
+            {
+              "i": 1,
+              "name": "Покров",
+              "score": 3.0009148369170724
+            }
+          ]
+        },
+        {
+          "time": 676.68,
+          "level": 17,
+          "offered": [
+            "Погребальный реликварий",
+            "Клинки",
+            "Закалка"
+          ],
+          "chosen": "Клинки",
+          "before": {
+            "hp": 198,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 1,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Клинки",
+              "score": 11.77357962731272
+            },
+            {
+              "i": 2,
+              "name": "Закалка",
+              "score": 5.028038142789155
+            },
+            {
+              "i": 0,
+              "name": "Погребальный реликварий",
+              "score": 3.0256513628177344
+            }
+          ]
+        },
+        {
+          "time": 932.64,
+          "level": 18,
+          "offered": [
+            "Броня",
+            "Ледяная глыба",
+            "Клинки"
+          ],
+          "chosen": "Броня",
+          "before": {
+            "hp": 179.28678879114184,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 1,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 0,
+              "name": "Броня",
+              "score": 15.563959983661771
+            },
+            {
+              "i": 2,
+              "name": "Клинки",
+              "score": 12.219206231050194
+            },
+            {
+              "i": 1,
+              "name": "Ледяная глыба",
+              "score": 8.250690046902745
+            }
+          ]
+        },
+        {
+          "time": 1027.16,
+          "level": 19,
+          "offered": [
+            "Клинки",
+            "Молния",
+            "Броня"
+          ],
+          "chosen": "Броня",
+          "before": {
+            "hp": 188.7775736165879,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 1,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 2,
+              "name": "Броня",
+              "score": 15.524270871710032
+            },
+            {
+              "i": 0,
+              "name": "Клинки",
+              "score": 12.211102082673461
+            },
+            {
+              "i": 1,
+              "name": "Молния",
+              "score": 10.043047479242086
+            }
+          ]
+        },
+        {
+          "time": 1754.36,
+          "level": 20,
+          "offered": [
+            "Кровавая метка",
+            "Клинки",
+            "Перо Эдрика"
+          ],
+          "chosen": "Клинки",
+          "before": {
+            "hp": 170.58976520656103,
+            "max": 198,
+            "wardRank": 2,
+            "speedRank": 1,
+            "boneRank": 5,
+            "evolved": true
+          },
+          "ranked": [
+            {
+              "i": 1,
+              "name": "Клинки",
+              "score": 12.169783165771515
+            },
+            {
+              "i": 0,
+              "name": "Кровавая метка",
+              "score": 7.033289401419461
+            },
+            {
+              "i": 2,
+              "name": "Перо Эдрика",
+              "score": 3.072891267463565
+            }
+          ]
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 153,
+          "maxHp": 153,
+          "kills": 69,
+          "level": 6,
+          "enemies": 13,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 120,
+          "hp": 143.3,
+          "maxHp": 173,
+          "kills": 145,
+          "level": 9,
+          "enemies": 26,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 180,
+          "hp": 173,
+          "maxHp": 173,
+          "kills": 209,
+          "level": 10,
+          "enemies": 60,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 240,
+          "hp": 156.1,
+          "maxHp": 173,
+          "kills": 271,
+          "level": 11,
+          "enemies": 73,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 300,
+          "hp": 168.3,
+          "maxHp": 173,
+          "kills": 346,
+          "level": 12,
+          "enemies": 69,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 360,
+          "hp": 178.3,
+          "maxHp": 198,
+          "kills": 440,
+          "level": 13,
+          "enemies": 79,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 420,
+          "hp": 182.1,
+          "maxHp": 198,
+          "kills": 500,
+          "level": 14,
+          "enemies": 80,
+          "damage": 33,
+          "speed": 78,
+          "regen": 0.925
+        },
+        {
+          "time": 480,
+          "hp": 185.5,
+          "maxHp": 198,
+          "kills": 535,
+          "level": 15,
+          "enemies": 82,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 540,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 563,
+          "level": 15,
+          "enemies": 85,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 600,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 595,
+          "level": 15,
+          "enemies": 88,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 660,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 635,
+          "level": 16,
+          "enemies": 90,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 720,
+          "hp": 193.8,
+          "maxHp": 198,
+          "kills": 683,
+          "level": 17,
+          "enemies": 93,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 780,
+          "hp": 177.9,
+          "maxHp": 198,
+          "kills": 724,
+          "level": 17,
+          "enemies": 95,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 840,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 749,
+          "level": 17,
+          "enemies": 97,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 900,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 766,
+          "level": 17,
+          "enemies": 101,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 960,
+          "hp": 119.8,
+          "maxHp": 198,
+          "kills": 893,
+          "level": 18,
+          "enemies": 101,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1020,
+          "hp": 175.3,
+          "maxHp": 198,
+          "kills": 901,
+          "level": 18,
+          "enemies": 104,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1080,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 914,
+          "level": 19,
+          "enemies": 108,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1140,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 926,
+          "level": 19,
+          "enemies": 109,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1200,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 939,
+          "level": 19,
+          "enemies": 112,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1260,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 946,
+          "level": 19,
+          "enemies": 103,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1320,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 959,
+          "level": 19,
+          "enemies": 113,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1380,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 966,
+          "level": 19,
+          "enemies": 119,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1440,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 977,
+          "level": 19,
+          "enemies": 122,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1500,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 984,
+          "level": 19,
+          "enemies": 124,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1560,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 997,
+          "level": 19,
+          "enemies": 126,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1620,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 1005,
+          "level": 19,
+          "enemies": 129,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1680,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 1015,
+          "level": 19,
+          "enemies": 130,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        },
+        {
+          "time": 1740,
+          "hp": 198,
+          "maxHp": 198,
+          "kills": 1026,
+          "level": 19,
+          "enemies": 130,
+          "damage": 33,
+          "speed": 84.24000000000001,
+          "regen": 0.925
+        }
+      ],
+      "dashes": 84,
+      "commands": 5731,
+      "frames": 44615,
+      "finalStats": {
+        "damage": 33,
+        "speed": 84.24000000000001,
+        "regen": 0.925,
+        "armor": 0.2,
+        "rate": 0.5,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 4,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": true,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0
+    }
+  ],
+  "summary": [
+    {
+      "hero": 1,
+      "name": "Некромант",
+      "wins": 0,
+      "deaths": 1,
+      "minTime": 1784.6,
+      "maxTime": 1784.6,
+      "avgTime": 1784.6,
+      "avgKills": 1164,
+      "avgLevel": 20,
+      "avgMinAliveHpRatio": 0.01,
+      "avgLowHpSeconds": 19.48
+    }
+  ]
+}

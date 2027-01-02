@@ -1,0 +1,16 @@
+Некромант | starter | 1 | 16220651 | 1784.60 | 1164 | 20 | DEATH | HP -14.76/168.29999999999998 | bosses 3/9 | dash 84
+[
+  {
+    "hero": 1,
+    "name": "Некромант",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1784.6,
+    "maxTime": 1784.6,
+    "avgTime": 1784.6,
+    "avgKills": 1164,
+    "avgLevel": 20,
+    "avgMinAliveHpRatio": 0.01,
+    "avgLowHpSeconds": 19.48
+  }
+]
