@@ -1,0 +1,400 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "all20Exact": true,
+    "fullChapelDefenseFourMapsExact": true,
+    "layouts": [
+      {
+        "area": 0,
+        "default": 30.00000000000036,
+        "sortie": 16.954545454545443,
+        "result": {
+          "amount": 60,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.454545454545713,
+        "sortieLastWave": 15.954545454545412,
+        "chapelHP": 145,
+        "killTypes": {
+          "0": 6,
+          "1": 6,
+          "2": 6,
+          "3": 6
+        },
+        "saveKills": 24
+      },
+      {
+        "area": 1,
+        "default": 30.00000000000036,
+        "sortie": 16.954545454545443,
+        "result": {
+          "amount": 69,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.454545454545713,
+        "sortieLastWave": 15.954545454545412,
+        "chapelHP": 142.6681818181819,
+        "killTypes": {
+          "8": 6,
+          "9": 6,
+          "13": 6,
+          "16": 6
+        },
+        "saveKills": 24
+      },
+      {
+        "area": 2,
+        "default": 30.00000000000036,
+        "sortie": 16.954545454545443,
+        "result": {
+          "amount": 78,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.454545454545713,
+        "sortieLastWave": 15.954545454545412,
+        "chapelHP": 141.8909090909092,
+        "killTypes": {
+          "10": 6,
+          "11": 6,
+          "43": 6,
+          "44": 6
+        },
+        "saveKills": 24
+      },
+      {
+        "area": 5,
+        "default": 30.00000000000036,
+        "sortie": 16.954545454545443,
+        "result": {
+          "amount": 105,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.454545454545713,
+        "sortieLastWave": 15.954545454545412,
+        "chapelHP": 143.9636363636364,
+        "killTypes": {
+          "29": 8,
+          "30": 8,
+          "31": 8
+        },
+        "saveKills": 24
+      }
+    ],
+    "tiers": [
+      {
+        "tier": 1,
+        "count": 27,
+        "result": {
+          "amount": 60,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        }
+      },
+      {
+        "tier": 2,
+        "count": 30,
+        "result": {
+          "amount": 60,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        }
+      }
+    ],
+    "realGoalDifference": true,
+    "nativeGoals": {
+      "defense": {
+        "player": {
+          "x": 123,
+          "y": 0
+        },
+        "chapel": {
+          "x": 58,
+          "y": 0
+        },
+        "mobs": [
+          {
+            "type": 3,
+            "raid": true,
+            "x": 34.940469029345856,
+            "y": 21.12442904525044,
+            "chapelDistance": 31.272727272727238,
+            "playerDistance": 90.5578406172509,
+            "goal": "chapel"
+          },
+          {
+            "type": 0,
+            "raid": true,
+            "x": 61.57648819622725,
+            "y": -40.752453314990916,
+            "chapelDistance": 40.90909090909094,
+            "playerDistance": 73.71302634879892,
+            "goal": "chapel"
+          },
+          {
+            "type": 1,
+            "raid": false,
+            "x": 105.48149839521554,
+            "y": 21.626607314018507,
+            "chapelDistance": 52.174733672244216,
+            "playerDistance": 27.831781157367462,
+            "goal": "player"
+          }
+        ]
+      },
+      "sortie": {
+        "player": {
+          "x": 123,
+          "y": 0
+        },
+        "chapel": {
+          "x": 58,
+          "y": 0
+        },
+        "mobs": [
+          {
+            "type": 3,
+            "raid": true,
+            "x": 43.220774747576236,
+            "y": 33.97031434717598,
+            "chapelDistance": 37.04602213339282,
+            "playerDistance": 86.71047825218659,
+            "goal": "player"
+          },
+          {
+            "type": 0,
+            "raid": true,
+            "x": 85.80145276320826,
+            "y": -45.0330878687726,
+            "chapelDistance": 52.923527648310575,
+            "playerDistance": 58.40985293188487,
+            "goal": "player"
+          },
+          {
+            "type": 1,
+            "raid": false,
+            "x": 105.48149839521554,
+            "y": 21.626607314018507,
+            "chapelDistance": 52.174733672244216,
+            "playerDistance": 27.831781157367462,
+            "goal": "player"
+          }
+        ]
+      }
+    },
+    "ringRemoved": {
+      "changed": 38064,
+      "escaped": 0
+    },
+    "objectivePressure": true,
+    "failuresNoReward": true,
+    "blockedFallback": true,
+    "modesExact": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "all20Exact": true,
+    "fullChapelDefenseFourMapsExact": true,
+    "layouts": [
+      {
+        "area": 0,
+        "default": 30.016666666666218,
+        "sortie": 16.750000000000306,
+        "result": {
+          "amount": 60,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.34999999999976,
+        "sortieLastWave": 15.816666666667025,
+        "chapelHP": 145,
+        "killTypes": {
+          "0": 6,
+          "1": 6,
+          "2": 6,
+          "3": 6
+        },
+        "saveKills": 24
+      },
+      {
+        "area": 1,
+        "default": 30.016666666666218,
+        "sortie": 16.750000000000306,
+        "result": {
+          "amount": 69,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.34999999999976,
+        "sortieLastWave": 15.816666666667025,
+        "chapelHP": 142.72000000000003,
+        "killTypes": {
+          "8": 6,
+          "9": 6,
+          "13": 6,
+          "16": 6
+        },
+        "saveKills": 24
+      },
+      {
+        "area": 2,
+        "default": 30.016666666666218,
+        "sortie": 16.750000000000306,
+        "result": {
+          "amount": 78,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.34999999999976,
+        "sortieLastWave": 15.816666666667025,
+        "chapelHP": 141.86500000000004,
+        "killTypes": {
+          "10": 6,
+          "11": 6,
+          "43": 6,
+          "44": 6
+        },
+        "saveKills": 24
+      },
+      {
+        "area": 5,
+        "default": 30.016666666666218,
+        "sortie": 16.750000000000306,
+        "result": {
+          "amount": 105,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        },
+        "defaultLastWave": 26.34999999999976,
+        "sortieLastWave": 15.816666666667025,
+        "chapelHP": 144.05,
+        "killTypes": {
+          "29": 8,
+          "30": 8,
+          "31": 8
+        },
+        "saveKills": 24
+      }
+    ],
+    "tiers": [
+      {
+        "tier": 1,
+        "count": 27,
+        "result": {
+          "amount": 60,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        }
+      },
+      {
+        "tier": 2,
+        "count": 30,
+        "result": {
+          "amount": 60,
+          "extraXP": 0,
+          "bonus": "Компас изгнанника +1 ур."
+        }
+      }
+    ],
+    "realGoalDifference": true,
+    "nativeGoals": {
+      "defense": {
+        "player": {
+          "x": 122.4000000000002,
+          "y": 0
+        },
+        "chapel": {
+          "x": 58,
+          "y": 0
+        },
+        "mobs": [
+          {
+            "type": 3,
+            "raid": true,
+            "x": 34.74830627125702,
+            "y": 21.300465953960938,
+            "chapelDistance": 31.533333333333385,
+            "playerDistance": 90.20271206218383,
+            "goal": "chapel"
+          },
+          {
+            "type": 0,
+            "raid": true,
+            "x": 61.60192100117807,
+            "y": -41.042248538563896,
+            "chapelDistance": 41.19999999999973,
+            "playerDistance": 73.35443118890821,
+            "goal": "chapel"
+          },
+          {
+            "type": 1,
+            "raid": false,
+            "x": 103.79343331736159,
+            "y": 22.277241760738264,
+            "chapelDistance": 50.9245916572536,
+            "playerDistance": 29.025502996190404,
+            "goal": "player"
+          }
+        ]
+      },
+      "sortie": {
+        "player": {
+          "x": 122.4000000000002,
+          "y": 0
+        },
+        "chapel": {
+          "x": 58,
+          "y": 0
+        },
+        "mobs": [
+          {
+            "type": 3,
+            "raid": true,
+            "x": 42.64199112088721,
+            "y": 33.53401653180985,
+            "chapelDistance": 36.88358308904659,
+            "playerDistance": 86.52092374169594,
+            "goal": "player"
+          },
+          {
+            "type": 0,
+            "raid": true,
+            "x": 84.79545648793994,
+            "y": -45.054610771402785,
+            "chapelDistance": 52.420553604093946,
+            "playerDistance": 58.68577037504949,
+            "goal": "player"
+          },
+          {
+            "type": 1,
+            "raid": false,
+            "x": 103.79343331736159,
+            "y": 22.277241760738264,
+            "chapelDistance": 50.9245916572536,
+            "playerDistance": 29.025502996190404,
+            "goal": "player"
+          }
+        ]
+      }
+    },
+    "ringRemoved": {
+      "changed": 55771,
+      "escaped": 0
+    },
+    "objectivePressure": true,
+    "failuresNoReward": true,
+    "blockedFallback": true,
+    "modesExact": true
+  }
+]

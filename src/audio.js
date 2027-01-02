@@ -1024,6 +1024,23 @@ const soundtrack = (() => {
  }
  GameEvents.on("portal:entered",()=>portalEntry(false));
  GameEvents.on("abyss:quest-fold-cross",()=>portalEntry(true));
+ // Actual mandatory Forest objective: crack only on destruction, never on a
+ // partial hit, a root relocation or an attack into the protected Guardian.
+ // The second sever includes a heavier release of the barrier. Materials come
+ // from the existing combat Foley bank; no sustained layer or oscillator.
+ function guardianRootCut(v){
+  const e=v?.guardian,points=e?.rootHearts?.points;
+  if(state!=="play"||!e?.finalGuardian||e.guardianId!=="forest"||e.dead||!points?.some(q=>q.id===v.id&&q.cut&&q.dead&&q.hp===0))return;
+  const gain=sceneGain(v);if(gain<.08)return;
+  const at=beginCue("guardian:root:cut:"+v.id,.18,2);if(at===null)return;
+  const last=points.every(q=>q.cut);
+  // Reserve the decisive low release first so even one remaining shared
+  // voice can identify the final sever under pressure.
+  if(last)foley(at,"stone",.16*gain,.30,650,.26,2);
+  foley(at+(last?.025:0),"bone",.18*gain,.12,2150,.52,2);
+  foley(at+(last?.070:.045),"leather",.12*gain,.17,1080,.81,2);
+ }
+ GameEvents.on("guardian:rootCut",guardianRootCut);
  GameEvents.on("altar:activated",altarReward);
  GameEvents.on("weapon:cast",playCast);
  GameEvents.on("player:dash",v=>heroCue(v,"dash"));
