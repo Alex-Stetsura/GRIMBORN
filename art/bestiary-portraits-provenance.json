@@ -1,0 +1,970 @@
+{
+  "cell": 96,
+  "cols": 8,
+  "rows": 8,
+  "fit": 88,
+  "atlasSha256": "43c1cdaa0cfea4161722b76d9800965252829bb3e64efc245ed2c1e810b3fa26",
+  "atlasBytes": 507718,
+  "faces": [
+    {
+      "id": 0,
+      "region": 0,
+      "name": "Скелет",
+      "source": "MobArtV2.sprite(0,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "64f2007ce1abe18f86ee925b35d8fe2f937fe615a4bc496414ae79629546b804",
+      "crop": [
+        25,
+        10,
+        38,
+        64
+      ],
+      "visiblePixels": 1212
+    },
+    {
+      "id": 1,
+      "region": 0,
+      "name": "Призрак",
+      "source": "MobArtV2.sprite(1,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "90d38662660f04069c916797daf90b1b185aff7409dce9dca17d57b290baccb0",
+      "crop": [
+        13,
+        11,
+        54,
+        61
+      ],
+      "visiblePixels": 1360
+    },
+    {
+      "id": 2,
+      "region": 0,
+      "name": "Кровавый демон",
+      "source": "MobArtV2.sprite(2,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "e8e7cdc02b7807405216530ca8c4a1eb22f5efc5ce2d1f686f5a4014ec0d1a24",
+      "crop": [
+        14,
+        11,
+        53,
+        63
+      ],
+      "visiblePixels": 1491
+    },
+    {
+      "id": 3,
+      "region": 0,
+      "name": "Падший рыцарь",
+      "source": "MobArtV2.sprite(3,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "39f8b66b599a9f7a0660ea9955d14396126fe24df0361305279f8f53aa757470",
+      "crop": [
+        19,
+        14,
+        50,
+        60
+      ],
+      "visiblePixels": 2005
+    },
+    {
+      "id": 4,
+      "region": 0,
+      "name": "Лесной мученик",
+      "source": "BossArtV2.sprite('4',1,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "64e5e943396d8c2849adb0acc276b6558e6b13daa8ecbb7c50c716b59eac0b40",
+      "crop": [
+        18,
+        16,
+        87,
+        89
+      ],
+      "visiblePixels": 4330
+    },
+    {
+      "id": 5,
+      "region": 0,
+      "name": "Пепельный рейдер",
+      "source": "MobArtV2.sprite(5,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "a2b94dc9957272f259e4e2dd2480ee08d941a1ff27c88f81cdb5771051e06c0e",
+      "crop": [
+        24,
+        12,
+        39,
+        62
+      ],
+      "visiblePixels": 1627
+    },
+    {
+      "id": 6,
+      "region": 0,
+      "name": "Хранитель оберега",
+      "source": "MobArtV2.sprite(6,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "7489b7b801e57d5935e0ed403c0f77292a1c53e0f7f75195b7fc41d999f952c6",
+      "crop": [
+        22,
+        11,
+        43,
+        63
+      ],
+      "visiblePixels": 1984
+    },
+    {
+      "id": 7,
+      "region": 0,
+      "name": "Морбиус",
+      "source": "BossArtV2.sprite('7',1,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "2bd16f226e08fbb0bb15604f2620248d038f89bb3463d12d23009571e3937204",
+      "crop": [
+        25,
+        10,
+        62,
+        95
+      ],
+      "visiblePixels": 3536
+    },
+    {
+      "id": 8,
+      "region": 1,
+      "name": "Пещерный тролль",
+      "source": "MobArtV2.sprite(8,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "45175b364a26f2c1fa65dc6b834a332de6cf45e2234de91521ccf19a29f20c80",
+      "crop": [
+        18,
+        15,
+        52,
+        59
+      ],
+      "visiblePixels": 2104
+    },
+    {
+      "id": 9,
+      "region": 1,
+      "name": "Кислотный слизень",
+      "source": "MobArtV2.sprite(9,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "a9dcc711e66cfe8efc03c3aa7c1798de2c9fb27be372d6faef58e437e592baf3",
+      "crop": [
+        8,
+        34,
+        64,
+        40
+      ],
+      "visiblePixels": 1883
+    },
+    {
+      "id": 10,
+      "region": 2,
+      "name": "Кровавый зомби",
+      "source": "MobArtV2.sprite(10,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "ac272cca5b94d7a4c4ead81e7bb82f6e0c9934ab4a4f6e81fa5275ff5f7a2092",
+      "crop": [
+        27,
+        19,
+        57,
+        87
+      ],
+      "visiblePixels": 3956
+    },
+    {
+      "id": 11,
+      "region": 2,
+      "name": "Голодный мертвец",
+      "source": "MobArtV2.sprite(11,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "764f736641c83407e795fcda2f414bd8a996df816fe22b88b5e23c4b3f14d130",
+      "crop": [
+        20,
+        26,
+        73,
+        80
+      ],
+      "visiblePixels": 4792
+    },
+    {
+      "id": 12,
+      "region": 2,
+      "name": "Оторванная рука",
+      "source": "BossArtV2.sprite('12',1,0,0,0)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "467a16313eb2745e690bd04c43b4055fb3af50fb3064e55a0835b1c783d6f77b",
+      "crop": [
+        54,
+        113,
+        116,
+        97
+      ],
+      "visiblePixels": 9946
+    },
+    {
+      "id": 13,
+      "region": 1,
+      "name": "Каменный голем-метатель",
+      "source": "MobArtV2.sprite(13,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "caa18e5381ac81f2f061a8037730b66b575480fc8d12d856adf965f8113ad753",
+      "crop": [
+        19,
+        17,
+        51,
+        57
+      ],
+      "visiblePixels": 1919
+    },
+    {
+      "id": 14,
+      "region": 1,
+      "name": "Пещерная горгулья",
+      "source": "MobArtV2.sprite(14,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "a9f9826753247e3c4b7b50045335531d203fec1fccc108fd323cd1eed55a7c0a",
+      "crop": [
+        14,
+        26,
+        60,
+        47
+      ],
+      "visiblePixels": 1418
+    },
+    {
+      "id": 15,
+      "region": 1,
+      "name": "Пещерный паук",
+      "source": "MobArtV2.sprite(15,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "56c1d60eeb0d224e2b6abade34be68a72232fc9109e8ec57ec73300fc82dfbea",
+      "crop": [
+        7,
+        25,
+        66,
+        49
+      ],
+      "visiblePixels": 1904
+    },
+    {
+      "id": 16,
+      "region": 1,
+      "name": "Слепой охотник",
+      "source": "MobArtV2.sprite(16,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "abd74a79aa5b7ab7f4c82ee9307c8601704ffcd8dfd3c65315cc479dc9340248",
+      "crop": [
+        23,
+        17,
+        38,
+        57
+      ],
+      "visiblePixels": 1432
+    },
+    {
+      "id": 17,
+      "region": 1,
+      "name": "Кристальный страж",
+      "source": "MobArtV2.sprite(17,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "0ab286b82614288f6e3e486f99939b4943f63cb8139637b0e2674c617ed8f09e",
+      "crop": [
+        12,
+        15,
+        56,
+        59
+      ],
+      "visiblePixels": 2104
+    },
+    {
+      "id": 18,
+      "region": 1,
+      "name": "Грибной заразитель",
+      "source": "MobArtV2.sprite(18,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "40300058b1af1647362b2a57c64e38d0eac8a2bebc712f8131f64b550c381a32",
+      "crop": [
+        15,
+        9,
+        51,
+        65
+      ],
+      "visiblePixels": 2294
+    },
+    {
+      "id": 20,
+      "region": 1,
+      "name": "Грибной шаман-целитель",
+      "source": "MobArtV2.sprite(20,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "93ad1ae352429db8e65369edd2a3b7ad3d7ca8bb46f9819d01e6ef4610d357bf",
+      "crop": [
+        18,
+        8,
+        45,
+        66
+      ],
+      "visiblePixels": 2182
+    },
+    {
+      "id": 21,
+      "region": 3,
+      "name": "Болотный утопленник",
+      "source": "MobArtV2.sprite(21,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "b282e42e4ab6a5f138441fafeb6db1c24066be796844dd1f96db09cf4f020cd9",
+      "crop": [
+        24,
+        15,
+        64,
+        88
+      ],
+      "visiblePixels": 3749
+    },
+    {
+      "id": 22,
+      "region": 3,
+      "name": "Трясинный ловчий",
+      "source": "MobArtV2.sprite(22,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "caf2a54d4934ab9b7a5e02c877b39da7aafed021b100ab21e07524ca058e6f52",
+      "crop": [
+        23,
+        16,
+        66,
+        87
+      ],
+      "visiblePixels": 4464
+    },
+    {
+      "id": 23,
+      "region": 3,
+      "name": "Ядовитая жаба",
+      "source": "MobArtV2.sprite(23,0,0,0)",
+      "sourceWidth": 80,
+      "sourceHeight": 80,
+      "sourceSha256": "05145038cf3ce4a16454b27151864f19aa07ba9dc60b0b35163ebd974b674ca7",
+      "crop": [
+        7,
+        31,
+        66,
+        43
+      ],
+      "visiblePixels": 1896
+    },
+    {
+      "id": 24,
+      "region": 3,
+      "name": "Болотная ведьма",
+      "source": "MobArtV2.sprite(24,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "66570c52a39c7b7bae24dccba757cde21775004a4ffde6a3f7f85e1b079ac1b7",
+      "crop": [
+        23,
+        17,
+        66,
+        86
+      ],
+      "visiblePixels": 4288
+    },
+    {
+      "id": 25,
+      "region": 4,
+      "name": "Угольный легионер",
+      "source": "MobArtV2.sprite(25,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "d137f949106f084ad6079149b8853e003d09ac8d50daeabf74f1ea2130de223b",
+      "crop": [
+        18,
+        15,
+        75,
+        88
+      ],
+      "visiblePixels": 4936
+    },
+    {
+      "id": 26,
+      "region": 4,
+      "name": "Осадный арбалетчик",
+      "source": "MobArtV2.sprite(26,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "80c447b2c591e6660c3e75ab613ef95e1649ebc1bf5b1e0e16ec07eabe34ea37",
+      "crop": [
+        21,
+        21,
+        70,
+        82
+      ],
+      "visiblePixels": 4213
+    },
+    {
+      "id": 27,
+      "region": 4,
+      "name": "Кузнец пепла",
+      "source": "MobArtV2.sprite(27,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "a7eb3cc7b148b63e871f42a378e8fa771935e122a41d4d4e9aab27a3af2f481e",
+      "crop": [
+        15,
+        17,
+        81,
+        86
+      ],
+      "visiblePixels": 5053
+    },
+    {
+      "id": 28,
+      "region": 4,
+      "name": "Пепельный знаменосец",
+      "source": "MobArtV2.sprite(28,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "246898ecb6495e25156ad648049b25d9cb3cb68c97e9314b3ee0958d3ac0536a",
+      "crop": [
+        24,
+        18,
+        63,
+        85
+      ],
+      "visiblePixels": 3548
+    },
+    {
+      "id": 29,
+      "region": 5,
+      "name": "Безгласный монах",
+      "source": "MobArtV2.sprite(29,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "6e3f8285f1f4c5b91c476601f2b289b2962778329256929fe54358f09b2689b7",
+      "crop": [
+        30,
+        21,
+        52,
+        82
+      ],
+      "visiblePixels": 3383
+    },
+    {
+      "id": 30,
+      "region": 5,
+      "name": "Горгулья хора",
+      "source": "MobArtV2.sprite(30,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "f0d45045ba08fced2075e5f419bd6d779377572f30517d494a0c5103b00dfce7",
+      "crop": [
+        32,
+        24,
+        48,
+        79
+      ],
+      "visiblePixels": 2314
+    },
+    {
+      "id": 31,
+      "region": 5,
+      "name": "Стеклянный кантор",
+      "source": "MobArtV2.sprite(31,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "a33c53fc0511a869e674b719e3c7d9d6dd8babcc23622ea5ac20830a0ffa0456",
+      "crop": [
+        22,
+        21,
+        68,
+        82
+      ],
+      "visiblePixels": 4151
+    },
+    {
+      "id": 32,
+      "region": 5,
+      "name": "Кадильщик",
+      "source": "MobArtV2.sprite(32,0,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "795d1a5749faabd06c3c99c325ed7bff43c1939ae736f62f2639e6688f535958",
+      "crop": [
+        47,
+        25,
+        97,
+        153
+      ],
+      "visiblePixels": 10251
+    },
+    {
+      "id": 33,
+      "region": 6,
+      "name": "Саркофажный страж",
+      "source": "MobArtV2.sprite(33,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "44136adb52c4255def8cb86afb8a10befef0f84a5d5be5ee13fc9d6e54976179",
+      "crop": [
+        19,
+        17,
+        73,
+        86
+      ],
+      "visiblePixels": 4250
+    },
+    {
+      "id": 34,
+      "region": 6,
+      "name": "Костяная колесница",
+      "source": "MobArtV2.sprite(34,0,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "0cd018eabe3f77a21545dbfa88504197b3cd28f888c96c7917ea531caab45720",
+      "crop": [
+        45,
+        54,
+        102,
+        123
+      ],
+      "visiblePixels": 8667
+    },
+    {
+      "id": 35,
+      "region": 6,
+      "name": "Погребальный скарабей",
+      "source": "MobArtV2.sprite(35,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "6b385a73d0f16af01fe9ced7115d509a79b9ad53ce3bfe05cd41511953bda26a",
+      "crop": [
+        15,
+        31,
+        81,
+        72
+      ],
+      "visiblePixels": 3964
+    },
+    {
+      "id": 36,
+      "region": 6,
+      "name": "Жрец гробницы",
+      "source": "MobArtV2.sprite(36,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "fae051a6065662c00030268d391a4c8fc5a40225b9ef14db76fb102f92c8bb32",
+      "crop": [
+        31,
+        26,
+        49,
+        77
+      ],
+      "visiblePixels": 3019
+    },
+    {
+      "id": 37,
+      "region": 7,
+      "name": "Бездонный рыцарь",
+      "source": "MobArtV2.sprite(37,0,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "d02091457f57054ac21e9de1f5534b0b05821b8898033ba38a6b8cd7c1ce6889",
+      "crop": [
+        41,
+        38,
+        114,
+        139
+      ],
+      "visiblePixels": 9975
+    },
+    {
+      "id": 38,
+      "region": 7,
+      "name": "Глаз Бездны",
+      "source": "MobArtV2.sprite(38,0,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "947247efb3a282d42e3768f3d35b5796b163244ca22c0c047656f77455785e6d",
+      "crop": [
+        47,
+        72,
+        98,
+        105
+      ],
+      "visiblePixels": 6766
+    },
+    {
+      "id": 39,
+      "region": 7,
+      "name": "Тень короны",
+      "source": "MobArtV2.sprite(39,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "9a90464e6d9048026d071f8cc7b9aa85fe056f628c720c8b761975c2d8cac27f",
+      "crop": [
+        23,
+        21,
+        66,
+        82
+      ],
+      "visiblePixels": 3960
+    },
+    {
+      "id": 40,
+      "region": 7,
+      "name": "Глашатай Бездны",
+      "source": "MobArtV2.sprite(40,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "937fa6510a0c625a061e360d1f5bfca6708198b9be10434b7c8277a9f5efbf21",
+      "crop": [
+        26,
+        20,
+        59,
+        83
+      ],
+      "visiblePixels": 3795
+    },
+    {
+      "id": 41,
+      "region": 2,
+      "name": "Звонарь могил",
+      "source": "MobArtV2.sprite(41,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "31dd4147f529e429108ee9e76d379bcfb8ed10141569c0e696812cdc4c370860",
+      "crop": [
+        22,
+        17,
+        74,
+        89
+      ],
+      "visiblePixels": 4991
+    },
+    {
+      "id": 42,
+      "region": 2,
+      "name": "Гробовщик-заслонщик",
+      "source": "MobArtV2.sprite(42,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "61ebfbc0fec3302f93678f8c2dd0930002a4284b7e2e93bc2bedce41bb39cff6",
+      "crop": [
+        31,
+        17,
+        76,
+        89
+      ],
+      "visiblePixels": 4732
+    },
+    {
+      "id": 43,
+      "region": 2,
+      "name": "Праховик",
+      "source": "MobArtV2.sprite(43,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "de45108df5234795674a31cbf691114bc0f7a99d49748591ad5752ad43c25bb2",
+      "crop": [
+        24,
+        16,
+        61,
+        90
+      ],
+      "visiblePixels": 3617
+    },
+    {
+      "id": 44,
+      "region": 2,
+      "name": "Ночной вылазчик",
+      "source": "MobArtV2.sprite(44,0,0,0)",
+      "sourceWidth": 112,
+      "sourceHeight": 112,
+      "sourceSha256": "fa2b8ac15526d2909d305b57149d747188c33436615f3dd6f90311bf1a61f8c3",
+      "crop": [
+        32,
+        14,
+        59,
+        92
+      ],
+      "visiblePixels": 5145
+    },
+    {
+      "id": 45,
+      "region": 3,
+      "name": "Камышовый ныряльщик",
+      "source": "LateSpeciesArt.sprite(45,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "74d90a33fc068bc5701367c1b745bd62b952a1f455820802f6ab961d9fe11d5d",
+      "crop": [
+        25,
+        47,
+        77,
+        75
+      ],
+      "visiblePixels": 3929
+    },
+    {
+      "id": 46,
+      "region": 3,
+      "name": "Болотный мародёр",
+      "source": "LateSpeciesArt.sprite(46,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "20851f4a83da2f7583906c1d8f60606caf7b43d405303f9dbf0151ebfe74d828",
+      "crop": [
+        25,
+        16,
+        77,
+        106
+      ],
+      "visiblePixels": 5761
+    },
+    {
+      "id": 47,
+      "region": 4,
+      "name": "Цепной надзиратель",
+      "source": "LateSpeciesArt.sprite(47,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "4343eff520293c341c990a629fdbe758f3d625bb1aef8332f9701c7b4dd80876",
+      "crop": [
+        24,
+        38,
+        80,
+        84
+      ],
+      "visiblePixels": 5214
+    },
+    {
+      "id": 48,
+      "region": 4,
+      "name": "Щитовой перехватчик",
+      "source": "LateSpeciesArt.sprite(48,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "121a9dff3d1174ce6d691dc403fd9e33750aa9a662a3a6c117b52d09210bf65d",
+      "crop": [
+        17,
+        17,
+        93,
+        105
+      ],
+      "visiblePixels": 7799
+    },
+    {
+      "id": 49,
+      "region": 5,
+      "name": "Витражный отражатель",
+      "source": "LateSpeciesArt.sprite(49,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "bf176b82803840324a059dee0ec5a7e7c1997a44f1c3574f9f62d33c7545bc51",
+      "crop": [
+        35,
+        6,
+        58,
+        116
+      ],
+      "visiblePixels": 4836
+    },
+    {
+      "id": 50,
+      "region": 5,
+      "name": "Криптовый органист",
+      "source": "LateSpeciesArt.sprite(50,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "897731bc6e32673e39afb5a72af71d7fe0e9303296da417942bc599008cba6e0",
+      "crop": [
+        32,
+        8,
+        64,
+        114
+      ],
+      "visiblePixels": 5612
+    },
+    {
+      "id": 51,
+      "region": 6,
+      "name": "Погребальный сборщик",
+      "source": "LateSpeciesArt.sprite(51,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "f8bde62a8ab00d211e9a00b02b606365a2be9232a945c87da8e9849334bdcae7",
+      "crop": [
+        27,
+        15,
+        74,
+        107
+      ],
+      "visiblePixels": 5697
+    },
+    {
+      "id": 52,
+      "region": 6,
+      "name": "Песочный часовщик",
+      "source": "LateSpeciesArt.sprite(52,0,0)",
+      "sourceWidth": 128,
+      "sourceHeight": 128,
+      "sourceSha256": "d2e9952f0f0c12ff36aca4ed1ab15b4ea8bacd9ab5e06a48f659da653562ea9b",
+      "crop": [
+        33,
+        19,
+        62,
+        103
+      ],
+      "visiblePixels": 4699
+    },
+    {
+      "id": 53,
+      "region": 7,
+      "name": "Обратная тень",
+      "source": "LateSpeciesArt.sprite(53,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "102dce76ebb6f0eb4657c5c4788f67d8a3f10cedbd84590806b0a49bff0950a4",
+      "crop": [
+        40,
+        31,
+        112,
+        152
+      ],
+      "visiblePixels": 11636
+    },
+    {
+      "id": 54,
+      "region": 7,
+      "name": "Пожиратель света",
+      "source": "LateSpeciesArt.sprite(54,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "2ae6ee14a352c3a0ebf5a87e08a4761198d2734749bb9ded4f04412f9ba56d3d",
+      "crop": [
+        29,
+        28,
+        134,
+        155
+      ],
+      "visiblePixels": 15165
+    },
+    {
+      "id": 55,
+      "region": 3,
+      "name": "Илистый маточник",
+      "source": "LateSpeciesArt.sprite(55,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "1762a6601bf28e27b2d1779a12dfb5aa0f0604fa4e9ae4b41af35e70196c0524",
+      "crop": [
+        19,
+        39,
+        154,
+        144
+      ],
+      "visiblePixels": 15389
+    },
+    {
+      "id": 56,
+      "region": 4,
+      "name": "Чугунный жаровник",
+      "source": "LateSpeciesArt.sprite(56,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "74b0566417a6dac0d6a6795cc682cdd4747e6dfcdf01ae3856f1efbe30b9c98f",
+      "crop": [
+        39,
+        13,
+        114,
+        170
+      ],
+      "visiblePixels": 10474
+    },
+    {
+      "id": 57,
+      "region": 5,
+      "name": "Затворник хора",
+      "source": "LateSpeciesArt.sprite(57,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "8d3f12d6a337b46e60ffa118af79dc58139deeae6cc0d0136199be19ec1a3045",
+      "crop": [
+        46,
+        20,
+        100,
+        163
+      ],
+      "visiblePixels": 11892
+    },
+    {
+      "id": 58,
+      "region": 6,
+      "name": "Костяной пленник",
+      "source": "LateSpeciesArt.sprite(58,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "2a35cc22c85020e8c190f60bd27898cd6724a6c0c5acf643ea0b77638077df9e",
+      "crop": [
+        45,
+        12,
+        101,
+        171
+      ],
+      "visiblePixels": 12200
+    },
+    {
+      "id": 59,
+      "region": 7,
+      "name": "Разломный переносчик",
+      "source": "LateSpeciesArt.sprite(59,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "a185d7e89ac31031d386b175acacf6acd273ff9a2579e633fa4559232ea6a118",
+      "crop": [
+        34,
+        21,
+        124,
+        162
+      ],
+      "visiblePixels": 11449
+    },
+    {
+      "id": 60,
+      "region": 2,
+      "name": "Моровой кадильщик",
+      "source": "MobArtV2.sprite(60,0,0,0)",
+      "sourceWidth": 192,
+      "sourceHeight": 192,
+      "sourceSha256": "4c80923db1ffc9a0fbcaf7443cb3b1a0465139e24a9c4b38df547d2ce26cbb4c",
+      "crop": [
+        44,
+        27,
+        104,
+        156
+      ],
+      "visiblePixels": 11503
+    }
+  ]
+}

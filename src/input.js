@@ -82,6 +82,11 @@ addEventListener("keydown",e=>{
 const focused=e.target;
 if(focused?.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(focused?.tagName)||focused?.closest?.("[contenteditable=true]"))return;
 if(window.MobileControls?.active())return;
+// Space is the free-play dash shortcut, except while a different visible
+// HUD action has keyboard focus. Let that real button's native activation
+// run once on keyup instead of spending a dash (or returning to Malkar's
+// echo) and canceling the pause, ultimate, quest or portal action.
+if(state==="play"&&e.code==="Space"&&["ultimate","pause","sideQuestInteract","portalEnter"].some(id=>focused===$(id)&&!focused.classList.contains("hidden")))return;
 if(state==="intro"&&["Enter","Space","Escape"].includes(e.code)){e.preventDefault();skipRunIntroduction();return;}
 keys[e.code]=true;
 

@@ -204,7 +204,7 @@ function nightAdvance(e,d,dt){
  for(const q of e.nightZones){
   if(q.t>to||q.t+q.d<from)continue;
   if(!q.fired){q.fired=true;if(d.field)nightField(q,d,e);}
-  if(!e.nightHit&&insideBossZone(q,p.x,p.y)&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)){
+  if(!e.nightHit&&insideBossZone(q,p.x,p.y)&&!LocationGeometry.firstBlock(map,q.x,q.y,p.x-q.x,p.y-q.y,0)&&!(map===4&&d.kind==="siegeBolt"&&FortressSiege.blockedStrip(d.kind,q,e.nightOX,e.nightOY,p))){
    e.nightHit=true;nightHurt(e,d);
   }
  }
