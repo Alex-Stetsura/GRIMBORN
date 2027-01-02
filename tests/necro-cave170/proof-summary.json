@@ -1,0 +1,258 @@
+{
+  "won": false,
+  "death": true,
+  "timeout": false,
+  "seed": 16220651,
+  "time": 1784.6,
+  "hp": -14.76,
+  "maxHp": 168.29999999999998,
+  "kills": 1164,
+  "level": 20,
+  "bosses": [
+    {
+      "wave": 1,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 180,
+      "hp": 1175,
+      "maxHp": 1175,
+      "end": 616
+    },
+    {
+      "wave": 2,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 360,
+      "hp": 1934,
+      "maxHp": 1934,
+      "end": 621
+    },
+    {
+      "wave": 3,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 540,
+      "hp": 2951,
+      "maxHp": 2951,
+      "end": 1762
+    },
+    {
+      "wave": 4,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 720,
+      "hp": 4264,
+      "maxHp": 4264,
+      "end": null,
+      "remainingHp": 1297
+    },
+    {
+      "wave": 5,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 900,
+      "hp": 5907,
+      "maxHp": 5907,
+      "end": null,
+      "remainingHp": 3072
+    },
+    {
+      "wave": 6,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 1080,
+      "hp": 7917,
+      "maxHp": 7917,
+      "end": null,
+      "remainingHp": 6029
+    },
+    {
+      "wave": 7,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 1260,
+      "hp": 10330,
+      "maxHp": 10330,
+      "end": null,
+      "remainingHp": 9859
+    },
+    {
+      "wave": 8,
+      "type": 9,
+      "finalGuardian": false,
+      "title": "КИСЛОТНЫЙ КОЛОСС",
+      "start": 1440,
+      "hp": 13181,
+      "maxHp": 13181,
+      "end": null,
+      "remainingHp": 11478
+    },
+    {
+      "wave": 9,
+      "type": 8,
+      "finalGuardian": false,
+      "title": "КАМЕННЫЙ ТРОЛЛЬ",
+      "start": 1620,
+      "hp": 16507,
+      "maxHp": 16507,
+      "end": null,
+      "remainingHp": 15013
+    }
+  ],
+  "upgradeCount": 19,
+  "evolutions": [
+    "Эволюция: Цитадель костей"
+  ],
+  "purchases": [
+    {
+      "id": "hp",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 378
+    },
+    {
+      "id": "hp",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 293
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 243
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 158
+    },
+    {
+      "id": "regen",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 108
+    },
+    {
+      "id": "regen",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 23
+    }
+  ],
+  "cashStart": 23,
+  "payout": {
+    "total": 280,
+    "earned": 224,
+    "lost": 56
+  },
+  "finalWallet": 247,
+  "priorityCounts": {
+    "Живучесть": 1,
+    "Страж рассвета": 2,
+    "Приём: Прах опоры": 1,
+    "Закалка": 1,
+    "Лёгкая поступь": 1
+  },
+  "offers": {
+    "Приём: Прах опоры": 1,
+    "Страж рассвета": 2,
+    "Живучесть": 4,
+    "Закалка": 2,
+    "Лёгкая поступь": 1,
+    "Костяной заслон": 10,
+    "Эволюция: Цитадель костей": 1
+  },
+  "finalWardRank": 2,
+  "finalBoneRank": 5,
+  "finalBoneEvolved": true,
+  "finalSpeedRank": 1,
+  "finalSignature": "",
+  "finalHeartUsed": true,
+  "damageEvents": {
+    "count": 110,
+    "sum": 930.1832434734863
+  },
+  "deathCause": {
+    "type": "hurt",
+    "at": 1784.599999998957,
+    "x": 310,
+    "y": -526.5,
+    "hp": 0,
+    "maxHp": 168.29999999999998,
+    "sourceType": 9,
+    "big": true,
+    "kind": "boss-special",
+    "kindLabel": "Спецприём",
+    "title": "КИСЛОТНЫЙ КОЛОСС",
+    "attack": "Ядовитая волна",
+    "mode": "warning",
+    "tip": "Эта атака имеет предупреждение. Следи за выделенной зоной или линией и уходи до её активации. Запись не доказывает, что уклонение было возможно в любой позиции.",
+    "icon": "♜",
+    "sx": 137.8,
+    "sy": -412,
+    "hpBefore": 7.557175779985443,
+    "amount": 7.557175779985443,
+    "armor": 5.58,
+    "trait": 0,
+    "resolved": 22.32,
+    "lethal": true
+  },
+  "lowHpSeconds": 19.48,
+  "minimumHpAt": 1778.8,
+  "minAliveHpRatio": 0.013,
+  "casts": 2884,
+  "impacts": 2717,
+  "acceptedMagic": 2717,
+  "magicAppliedDamage": 72314.69367058061,
+  "boneShieldCasts": 343,
+  "boneShieldEvolvedCasts": 282,
+  "acceptedDashes": 84,
+  "defended": {
+    "dawnWard": 36
+  },
+  "hurtCount": 110,
+  "appliedHurt": 931.0533806484519,
+  "traitMitigated": 22,
+  "heartActivations": [
+    {
+      "at": 1769.039999998971,
+      "hp": 47.124,
+      "max": 168.29999999999998,
+      "used": true
+    }
+  ],
+  "relicUnlocks": [],
+  "guardianDeath": null,
+  "finalStats": {
+    "damage": 33,
+    "speed": 84.24000000000001,
+    "regen": 0.925,
+    "armor": 0.2,
+    "rate": 0.5,
+    "fire": 0,
+    "bolt": 0,
+    "blades": 4,
+    "multi": 1,
+    "spear": 0,
+    "poison": 0,
+    "ice": 0,
+    "gust": 0,
+    "dragon": 0,
+    "leech": 0
+  }
+}

@@ -29,13 +29,24 @@ try {
 if(gameSettings.renderResolution!=="sharp")gameSettings.renderResolution="auto";
 resetArtDensity();
 
+// General settings are separate from the progress and control-layout keys.
+// A failed browser write must not promise persistence: keep the current
+// session's settings applied, visibly offer a retry, and never write progress.
+let settingsWriteFailed=false;
+function settingsWriteNotice(){
+ return `<div id="settingsWriteWarning" class="pause-build-card ${settingsWriteFailed?"":"hidden"}"><p class="gold" role="alert">Не удалось подтвердить сохранение настроек. Изменения действуют в этой сессии, но могут пропасть после перезагрузки.</p><button class="full" onclick="saveGameSettings()">ПОВТОРИТЬ СОХРАНЕНИЕ НАСТРОЕК</button></div>`;
+}
 function saveGameSettings() {
+ const previous=settingsWriteFailed,key="grimborn_3d_solo_settings_v1";
  try {
-  localStorage.setItem(
-   "grimborn_3d_solo_settings_v1",
-   JSON.stringify(gameSettings)
-  );
- } catch(e) {}
+  const raw=JSON.stringify(gameSettings);
+  localStorage.setItem(key,raw);
+  settingsWriteFailed=localStorage.getItem(key)!==raw;
+ } catch(e) {settingsWriteFailed=true;}
+ const notice=$("settingsWriteWarning");
+ notice?.classList?.toggle?.("hidden",!settingsWriteFailed);
+ if(settingsWriteFailed&&!previous&&typeof toast==="function")toast("СОХРАНЕНИЕ НАСТРОЕК НЕ ПОДТВЕРЖДЕНО");
+ return !settingsWriteFailed;
 }
 
 // An option changes the existing settings screen, not the current route.
@@ -101,6 +112,7 @@ function appInstallGuide(){
 function openSettings() {
  panel(`
  <h2>НАСТРОЙКИ</h2>
+ ${settingsWriteNotice()}
  <button class="full" onclick="toggleMusic()">Музыка: ${gameSettings.music ? '<span style="color:#8dd77a">ВКЛ</span>' : '<span style="color:#db6262">ВЫКЛ</span>'}</button>
  ${settingButton("sfx","Звуковые эффекты")}
  <p>Общая громкость: ${Math.round((gameSettings.musicVolume ?? 0.28)*100)}%</p>

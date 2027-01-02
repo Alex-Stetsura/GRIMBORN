@@ -47,7 +47,9 @@ function drawRandomEncounter(){
  const x=X(e.x),y=Y(e.y),col=e.def.color,k=e.def.art,t=anim*2,active=e.phase==="active";
  if(!weaponVisible(x,y,180))return;
  c.save();
- if(active&&["arena","rest","siege","rain"].includes(e.mode)){
+ // A sortie has no stay-in-siege-area requirement; the old ellipse would
+ // falsely suggest the return distance. Its actual objective is the doors.
+ if(active&&!e.sortie&&["arena","rest","siege","rain"].includes(e.mode)){
   const r=e.mode==="arena"?e.arenaRadius:e.mode==="rest"?45:e.mode==="rain"?130:85;
   c.globalAlpha=.13;weaponEllipse(x,y,r,r*.72,col,1,true);c.globalAlpha=.65;weaponEllipse(x,y,r,r*.72,col,2);
   if(e.mode==="arena")for(let i=0;i<24;i++){const a=i*Math.PI/12;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.72;rect(px-7,py-15,14,17,"#463957");rect(px-6,py-15,12,4,"#ad8abe");rect(px-2,py-6,4,4,"#c8a9e3");}

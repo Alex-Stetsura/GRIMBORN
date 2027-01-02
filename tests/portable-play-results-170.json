@@ -1,0 +1,16 @@
+{
+  "segments": 260,
+  "parts": 94,
+  "maxPartBytes": 4193853,
+  "shellBytes": 55946,
+  "decodedBytes": 246539660,
+  "inlineSha256": "4df0da380c2ed426da194d4fe55dd87fb774626b945d1907114347c43457953a",
+  "allLocalStylesAndImages": true,
+  "fflateExact": true,
+  "shellBootExact": true,
+  "standaloneBootExact": true,
+  "missingPartFailsClosed": true,
+  "deterministic": true,
+  "changedFilesFromTitleOnly": 1,
+  "unchangedFiles": 93
+}

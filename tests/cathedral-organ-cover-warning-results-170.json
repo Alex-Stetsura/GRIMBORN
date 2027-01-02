@@ -1,0 +1,1114 @@
+{
+  "status": "PASS",
+  "rows": 88,
+  "pairs": 44,
+  "organPairs": 24,
+  "otherWarningPairs": 20,
+  "physicalIPhone": false,
+  "summary": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-stationary",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-walk",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-diagonal",
+      "previousArcCount": 28,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-gap",
+      "previousArcCount": 30,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-stationary",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-walk",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-diagonal",
+      "previousArcCount": 38,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": 110.36552149761782,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-gap",
+      "previousArcCount": 38,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-stationary",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-walk",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-diagonal",
+      "previousArcCount": 28,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-gap",
+      "previousArcCount": 30,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-stationary",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-walk",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-diagonal",
+      "previousArcCount": 38,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": 110.36552149761782,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-gap",
+      "previousArcCount": 38,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-stationary",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-walk",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-diagonal",
+      "previousArcCount": 28,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "wall-gap",
+      "previousArcCount": 30,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "baseline",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-stationary",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-walk",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-diagonal",
+      "previousArcCount": 38,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": 110.36552149761782,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "wall-gap",
+      "previousArcCount": 38,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 22,
+      "version": "candidate",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 29
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-stationary",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-walk",
+      "previousArcCount": 30,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-diagonal",
+      "previousArcCount": 28,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": null,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "wall-gap",
+      "previousArcCount": 30,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "baseline",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-stationary",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 65,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1029
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-walk",
+      "previousArcCount": 38,
+      "angle": 1.5707963267948966,
+      "distance": 82,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7605633802816901
+      },
+      "clipDistance": 108,
+      "visibleAtAngle": 108.05459048059319,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1045,
+        "y": 1046
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-diagonal",
+      "previousArcCount": 38,
+      "angle": 1.8100000000000012,
+      "distance": 82.00000000000011,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.7828536055779716
+      },
+      "clipDistance": 111.16521199207196,
+      "visibleAtAngle": 110.36552149761782,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 1025.5718180078566,
+        "y": 1043.66521037743
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "wall-gap",
+      "previousArcCount": 38,
+      "angle": 1.1207963267948968,
+      "distance": 65.00000000000004,
+      "wall": {
+        "id": "5:1:1:0",
+        "t": 0.8446508165715672
+      },
+      "clipDistance": 119.94041595316254,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 1073.27275971723,
+        "y": 1022.529061652924
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "open-hit",
+      "previousArcCount": 38,
+      "angle": 0,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": 142,
+      "damage": 6.543995425228786,
+      "endWalk": {
+        "x": 65,
+        "y": 0
+      },
+      "activeFrames": 79
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "hz": 60,
+      "version": "candidate",
+      "mode": "open-gap",
+      "previousArcCount": 38,
+      "angle": -0.44999999999999996,
+      "distance": 65,
+      "wall": null,
+      "clipDistance": 142,
+      "visibleAtAngle": null,
+      "damage": 0,
+      "endWalk": {
+        "x": 58.52906165292401,
+        "y": -28.272759717229963
+      },
+      "activeFrames": 79
+    }
+  ]
+}

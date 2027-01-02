@@ -1,0 +1,2095 @@
+{
+  "physicalIPhone": false,
+  "paired": true,
+  "rows": 72,
+  "records": [
+    {
+      "label": "QuotaExceededError:menu graphics",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:slider",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:failed retry",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "QuotaExceededError:saved retry",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "QuotaExceededError:menu graphics",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:slider",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:failed retry",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "QuotaExceededError:saved retry",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:menu graphics",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:slider",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:failed retry",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:saved retry",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:menu graphics",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:slider",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:failed retry",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:saved retry",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:menu graphics",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:slider",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:failed retry",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:saved retry",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:menu graphics",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:slider",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:failed retry",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:saved retry",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "slider-only failure",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b0aad35dd079ff55276030ca4ea8457533755a0185491fa528cdabedd674d627",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "new change retries pending settings",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "9e932ab6bb9a981d3793efe0fcda36187ff43fc2382e8bd9e6d1ac85e7a27aba",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "pause graphics failure",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "fc81cca0e79d22125d9f3ba8f0e6feaeaf4d5282f0990d93beea5db331fcbc3d",
+      "writes": 3,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause sfx failure",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 4,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause retry saved",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "pause",
+      "scroll": 0
+    },
+    {
+      "label": "resumed native movement",
+      "variant": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "play",
+      "scroll": 0
+    },
+    {
+      "label": "slider-only failure",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b0aad35dd079ff55276030ca4ea8457533755a0185491fa528cdabedd674d627",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "new change retries pending settings",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "9e932ab6bb9a981d3793efe0fcda36187ff43fc2382e8bd9e6d1ac85e7a27aba",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "pause graphics failure",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "fc81cca0e79d22125d9f3ba8f0e6feaeaf4d5282f0990d93beea5db331fcbc3d",
+      "writes": 3,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause sfx failure",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 4,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause retry saved",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "pause",
+      "scroll": 0
+    },
+    {
+      "label": "resumed native movement",
+      "variant": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "play",
+      "scroll": 0
+    },
+    {
+      "label": "QuotaExceededError:menu graphics",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:slider",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:failed retry",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "QuotaExceededError:saved retry",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "QuotaExceededError:menu graphics",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:slider",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "QuotaExceededError:failed retry",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "QuotaExceededError:saved retry",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:menu graphics",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:slider",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:failed retry",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:saved retry",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:menu graphics",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:slider",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "SecurityError:failed retry",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "SecurityError:saved retry",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:menu graphics",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:slider",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:failed retry",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:saved retry",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:menu graphics",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.28,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:slider",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c759f2bb3008640486f30eba40f7c70ddcb803f3f0a0aa765d2e23f21ae02d27",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 196
+    },
+    {
+      "label": "drop:failed retry",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 3,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "drop:saved retry",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "medium",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.55,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"medium\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":true,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.55,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "b20d6e5770c1d2166f8f2b1433d5039aa2ffbb03441dbf03080ad91c98ebe628",
+      "writes": 4,
+      "state": "menu",
+      "scroll": 72
+    },
+    {
+      "label": "slider-only failure",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "cd4ec59b23e54496aad8ea967a717c286ab12050692258d8c89eed49a0ee74f8",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "new change retries pending settings",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "3752d010fd492575740302ed84fde5338fe9f86c683194cd95a711388c84a132",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "pause graphics failure",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "fc81cca0e79d22125d9f3ba8f0e6feaeaf4d5282f0990d93beea5db331fcbc3d",
+      "writes": 3,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause sfx failure",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 4,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause retry saved",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "pause",
+      "scroll": 0
+    },
+    {
+      "label": "resumed native movement",
+      "variant": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "play",
+      "scroll": 0
+    },
+    {
+      "label": "slider-only failure",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": true,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"music\":false,\"fps\":true,\"graphics\":\"high\",\"renderResolution\":\"auto\",\"musicVolume\":0.28,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "cd4ec59b23e54496aad8ea967a717c286ab12050692258d8c89eed49a0ee74f8",
+      "writes": 1,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "new change retries pending settings",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "high",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "3752d010fd492575740302ed84fde5338fe9f86c683194cd95a711388c84a132",
+      "writes": 2,
+      "state": "menu",
+      "scroll": 0
+    },
+    {
+      "label": "pause graphics failure",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": true,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "fc81cca0e79d22125d9f3ba8f0e6feaeaf4d5282f0990d93beea5db331fcbc3d",
+      "writes": 3,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause sfx failure",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"high\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":true,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": true,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 4,
+      "state": "pause",
+      "scroll": 120
+    },
+    {
+      "label": "pause retry saved",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "pause",
+      "scroll": 0
+    },
+    {
+      "label": "resumed native movement",
+      "variant": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "settings": {
+        "graphics": "low",
+        "renderResolution": "auto",
+        "damageNumbers": true,
+        "fog": true,
+        "lighting": false,
+        "particles": true,
+        "shake": true,
+        "joystick": true,
+        "fps": true,
+        "music": false,
+        "sfx": false,
+        "musicVolume": 0.65,
+        "customPreference": 42
+      },
+      "saved": "{\"graphics\":\"low\",\"renderResolution\":\"auto\",\"damageNumbers\":true,\"fog\":true,\"lighting\":false,\"particles\":true,\"shake\":true,\"joystick\":true,\"fps\":true,\"music\":false,\"sfx\":false,\"musicVolume\":0.65,\"customPreference\":42}",
+      "notice": false,
+      "panelWithoutNoticeSha256": "c0e53b7aeaa28a86d938ce53958437dae15e70c9fda0baa323f7f28e2476df6f",
+      "writes": 5,
+      "state": "play",
+      "scroll": 0
+    }
+  ]
+}
