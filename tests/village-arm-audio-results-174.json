@@ -1,0 +1,3668 @@
+{
+  "physicalIPhone": false,
+  "pairs": 16,
+  "baseline": {
+    "physicalIPhone": false,
+    "baseline": true,
+    "buffers": 2,
+    "contexts": 2,
+    "rows": [
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "06fb57b3ea370494edb7fb0a0efd1226a952a6a936c84bb74f43ee36fac355dc",
+            "draw": "7391d1d924be72d8a45542ee7d4aeb6165ac5ec2cb4c3b23cfa7f71c3f85d2fc",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d8525618b525580a3750bbb082e7ab2b12dfe6f500756b5138cfa245e1fd3433",
+            "draw": "386c6bdfa940cc5dc3f870eed0d046f73dbc2c7e21b9c23fc3341c6fffcc7f45",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f555fda9cc98a45475041fb0130ae82241fa142d4290e96fa45784c6008375ff",
+            "draw": "f8fa65d4962251f2821437c438fdbdcf0649d9f83b0fdd344f8c46f63b0db94d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "9d30e8c1865fbc3aac95180f35d50802c49198643887045ff6e8b95209c2f8e4",
+            "draw": "84ecc572edd5cf17f31b05819f627417e63adebbe23a17292a488309f81abd0b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "b4fbc64e06a9c2c2713aa8a0045ab481acd5ce6148b2d3106c3a2d01ae320179",
+            "draw": "f5e9475752e9ce07e3e421782fd1506fab4cf6ebce7ae2a002ffb9583662c6c7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "f906edcb8ea87b9d22938597fc56e86592f1b89d19da7b1bcfa92e288b1080c3",
+            "draw": "68ed696776845cd8cb4cfd1d92e9d6d22841a300f90144db49caf61ebaa0cc95",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4eb41ac5d075fc68419f4de3633dd67426604a2ddbceb9eeec563fd4a1180ea1",
+            "draw": "88183f3cad5d3f1133622656cf112c7079c5dd10b4a7889723a7eb41ec87b0fd",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 34.18181818181819,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 34.423818181818184
+          },
+          {
+            "at": 34.18481818181819,
+            "offset": 0.05399999999999999,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 34.38541818181819
+          },
+          {
+            "at": 34.301818181818184,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 34.603818181818184
+          }
+        ],
+        "otherAudio": "7d8f66dcbf2712da8e1ce054db2dad541f3b979a7cc7ebc53fd68c20385a5c16",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 30
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 30
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 34.18181818181819
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 34.18181818181819
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "9d9538eaaa6e6999f2be595f11e2e779413f47bb2837cbcf12f9f2abc71b6305",
+            "draw": "cfe8bff68d8909965fba2bc7d20ddc7960c5296d8798854d56f4b608e5cd41a6",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "5c10f379928b972869570ceffc654aaa4e4a381951e8159901497a186037b9a2",
+            "draw": "38a90c40b25a93aea849f31c9689ee26842efb95c25a18d386d184ed04995315",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "a29f7bb14d42301e3067ba67ce3559b36aa4c8253ec9efdc0f37a8595a4203a1",
+            "draw": "6b13c8939c24257c7aacb1ad5e6c39308a9d239136f11af249b6f6fb5d81b814",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "524258a14f7997add96bcd0385b80564c420fa5a9c07c67ae06a4ad3522dfcca",
+            "draw": "b78aec3942844133c88608343dd8d4fa1b312bb7203344f6785e9017b5245d7e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "4477954c6ba47cf65035402a0d3baa1c750875228c268b5844d6fae56234db10",
+            "draw": "3de7827426c4db37342627adcbaad794a064782f76e61b0f7594262b434fab60",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "04f89d8f192132ab0ad1aabf96db12050f48dd2662d660f7339f80c25afc11a2",
+            "draw": "307b5a60d27e3677c9336fd1a6468b8b81c78e4daa6afd9a83b44b436709143e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "86efe90e964a913b01fc777846fe214e53ad5903df9b9c129985e33d6a301e75",
+            "draw": "9e0af4d08b2a8e0dbe4508cba8943cfc64db83f65bbe957c78b2b2cd7ac42250",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 74.45454545454547,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 74.69654545454547
+          },
+          {
+            "at": 74.45754545454547,
+            "offset": 0.036,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 74.65814545454546
+          },
+          {
+            "at": 74.57454545454547,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 74.87654545454548
+          }
+        ],
+        "otherAudio": "6bfcf20ee8de8be03cf36b8d6a1e2ef3b3c52b54f19075a940aa321c2cf35f58",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 70.27272727272728
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 70.27272727272728
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 74.45454545454547
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 74.45454545454547
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "83516af55c60bdc78df0b3fad7051f734f4d77b9591bbdde9e53217340712602",
+            "draw": "7190a466ed860ed607ab29248639fa1743c5aa275ac30be87e8c36ca69161d88",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "8e508dc9abba64d1ba21a0a03964fe38e99597d7f4fdd9a17d7db0e0e4150921",
+            "draw": "4e2dec98f21bd278835192a48411f035fc031f1eeef33605f856b015f66ee6e8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "ade3ab6e0bf27aa16322b36fc725d341ab811879ff2c5f116a403ba315f0f96b",
+            "draw": "8604a25c6a64cdbcd94ef6e8df111c5b92e6aa109eabb183b5c2cdb9dc575295",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "580ce876af9f75c0b27a9ba5be717f00a52fba7682a490ee9876da253bdcf2a1",
+            "draw": "f589a05618aeef4ac15237a83912272f2a3e99e4a944c0aeaa51cd6b5603a685",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "d7f3846df228a062b35abc4eb27bb2565004a6ca54baba1ffc9e1f3745ef03dd",
+            "draw": "d4545abf88dbcd86a1809d193e5ec3851cb2596ba60017540baedb7e3f5302dc",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1c0fd715cefda9475b12c26fab58583ae5245d5001bcef2e5f7518c20cc11cda",
+            "draw": "00114a33b3c977e2bcdf661b5b016144d03f9460bfa4aa9a69c6af51b649f3e3",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "3e11023a8c50470678802ae3be11e948eff2a31f541273591114b5e82109e4ed",
+            "draw": "94ab28a0e837e0f0af33c1c405f5029ccc42061e92075d7921bde1423edb5b90",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 110.54545454545456
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 110.54545454545456
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 114.72727272727275
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 114.72727272727275
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6b3b7d3ec3b989c37dbb6debd88d48af76563b4aef5b7c9e8d8c27d06476f2e0",
+            "draw": "9db7d3ef0fce88ba73d2ee760775d104a3fd40ce7c3cf804f5e361f4e6171a74",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "73c709f1c73903eea523de24f02c20a8f21b6409f867a81b0541cd05c3908b9d",
+            "draw": "cc1b403558e829a3b680ab9b1ca143dc0138af782c2e77ad105459bb26de10e3",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "0c2ed60720f67062afce80c23b279c278615ef1253a44e7a917cbaa31f498b89",
+            "draw": "ebcb22a0de0145d1b99f92ea185569108f428fef6a3c8abe35951497c2466811",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "6eba42ca21a6372de2d570013bc2317a1196553133506791762d289a9478ef8c",
+            "draw": "109d830739ed28042e1d11b0c2348344babde99da8e12177bfeeb6277dbb4450",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "bb9017db23f257dbd9b327e3ae18ab7c82ee1832f2cd805f65c4d9efe4ad8aa0",
+            "draw": "db8e7865d62cfc6dce3442efdb7fc5e87e00b068f53cc026aa54cd47cf24be31",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "3258b7ecf4ce2424f1bc226131bb6a0da9ab68909b84e9dc626ba5e5d485cd39",
+            "draw": "ed32e6664173b489999811e7c1702021328c7df66ddf03dacc1815ba2133a986",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "ac37f6a960eea4cdb5fb80e45adbfcfa215c2f6155c7b4f9f740af72c3e3b273",
+            "draw": "b4cc03254f148460c0c066ecf6d0c546d753fcfd2ce7f561a957d95d2e112eca",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 150.81818181818184
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 150.81818181818184
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 154.99999999999997
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 154.99999999999997
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "79b72cee3aa30a80e7aa0465c3140ec78a190502744b9216030af6a3ac347cd7",
+            "draw": "1dcaad6ffb6ca7806f8f5c031e72b0a571b2bf19a6c18c7cf5eb29cd9be1c3bf",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "6b3aed81cd09594ef53afa5c9ecf074f5c811fd9f438b7512312d2c9e31a50ca",
+            "draw": "21b7197b6a8bd6c905da1e525df0218360f951b5cdb35dee4dcf40259d384765",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f97f42bd5fca63fa766bb67b0275f7e74ea2ba1e5bcb29804acf5c48d50bae66",
+            "draw": "954debed118fa1014f6413dbed23e6662f7932f3e7e59e0b96e4cf82a52b07d7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "b744f5dcffff3c24caa2f3f1f3344271776d1e653a866c9cf23a1f2db8185bf2",
+            "draw": "50786bc7fcb929863481239d925ef90bf1e4ebc1c7bf35fbdb9d02a3beff57d8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "077477a2375c2190e3cce50a9db6a75b9e9e416e6c268727f11cc244e41f8602",
+            "draw": "bc94a6300e9dc94a1abcaca24f76df448441877f17bbda2eaba89bf1adf8dc95",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2e5334df18d78eadd111b217ea8947604c2071eb916449e04ab57ff3f2da2e26",
+            "draw": "4c73d605bfcc78937397690c3456d73163bdf3c7940cf8721ce25d5cb1ea4d6d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "b78d30bcc3993833cf29fc0a499efde2e03b57ce45f7667e4e6cd92a1bd7addd",
+            "draw": "15ca6a6585b37a943dea30a90baf4b07c77b6098362605318a3d16549bc55479",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 195.15757575757576,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 195.39957575757575
+          },
+          {
+            "at": 195.16057575757574,
+            "offset": 0.018,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 195.36117575757575
+          },
+          {
+            "at": 195.27757575757576,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 195.57957575757575
+          }
+        ],
+        "otherAudio": "4d8f819882f6c2f41acfd6a720891ea5c0c0b9a112d7e87bdbe32783ac1a8041",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 191.09090909090904
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 191.09090909090904
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 195.15757575757576
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 195.15757575757576
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "30cd6adb642450e025a72907a9889c80de17fe2712fc8d43042375f418529fd2",
+            "draw": "87adc8fd63e25c0036fd3dbaea8bc3aae4f151e6b1d90a0e5ccedac850021861",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "935d053207de494058ab44d70b1b22cac22c0dd7b98bc38edfbe3a96aa653082",
+            "draw": "89f15de029af7c22292abe1f69219b10b86cf45ae6828b93cad263951b99278b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "e5f2b9d4d6e6df2498172fc7dd65ba7e4d2959419c821d3699bd4c82391a6eb2",
+            "draw": "b4a7e7d377e2024598cd518b39a6ea5ba74d22a9402063497d2c4ceb39cb0437",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "686caf574b4f03e7451f14aafcb7aa1daddf8173a05468e3d5d4740f17f49843",
+            "draw": "36ba00723ffa8481f8d643f3a408c90ef5738eba09461ef0f4d2a6665e529587",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "befa94dc132f0e0f51f0f4a402cf92742ccfc44777c33e6cd888748e7c326f27",
+            "draw": "4c0ded7d5419847b247b8e3f9aa56f948d5292d8972a19d26590c6cc51d98a21",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1f0dc85dc29645014dede9e0749de3464105cdb07100e8b7461c019ee0554f97",
+            "draw": "dd048dba6b443481c283dde496f151caef87e90f16c7463671ad9448977561af",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "452da9986dee6e78894bb35d66ab44969e0bf9dfad4493e8de40dce6ef4f41cc",
+            "draw": "94192007c8209eb2c499605e52aaba306b01b483e078a0c1050fa262c8bc2290",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 235.25757575757584,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 235.49957575757583
+          },
+          {
+            "at": 235.26057575757582,
+            "offset": 0,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 235.46117575757583
+          },
+          {
+            "at": 235.37757575757584,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 235.67957575757583
+          }
+        ],
+        "otherAudio": "c8de53cfaae6240f9e8ba9bf373d57d50c9bc160e89438d9566dc00bd29dcf8b",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 231.19090909090912
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 231.19090909090912
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 235.25757575757584
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 235.25757575757584
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6fba419b5f3c65592710db67e6f136fd2a3348c0e7b182da5085bc1a19637437",
+            "draw": "a2e6a072984dc753de5dc66a9b49c659e8ac0946c8d4bb713710134cd7cda2c6",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "0105a091312b7edeebd6a891692796c8ecd46af9b41ad18cd7325846b322c460",
+            "draw": "62d6797e93deead1026236828a34602cf7fa4f5e30396cc4ce17d620d8cfdf58",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "52904cd7a5fa18ed8f32db23aff8db0da9d05ceb491c3edbb3bec02c9ce58a8d",
+            "draw": "473b860c6799e0d0fe7e038822c6d6cd71b8eef04687136b9e0b6f567c8a94d2",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "36e0508de00a5a2b67ba6260764c5f4cfe157b41a4c2ee2a58de9f36073707a5",
+            "draw": "7a8235879b2c937b1e7d6af42dde1aa1be6a4c4252cab2b7e133925725306452",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "337a2fa63cdd6a82c73d41d55b3aa99db14bdf848e2809656dc5342cf8ea7646",
+            "draw": "33cf7bdf9e3879debdc7ec5c9bc90d76c31c8c40c7bd2d035f06cdf47cce3d13",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "937efda777ec1c05600887d1ec1e671b0efff54fdda5ccac633551f9ce582964",
+            "draw": "66aa0f8574d51c1864dde26614a2533ee4768d9217ac970873e8a878e1747a0b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4c7255c1b84917e72b896807fbce0a04505cd322252358cb2141507764615740",
+            "draw": "837e0285bfcea15f3e9fb7cb52b313c6d714cff768691dc7d02962bbda71f852",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 271.29090909090917
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 271.29090909090917
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 275.3575757575758
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 275.3575757575758
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "4d45eaaa3a2438c112bebbef8812c63f63b7ff10f037c7eaabbb535863413bd9",
+            "draw": "a39e8fb4209e3224ce7665b61d4b08d6de77d7b6a88204014a1a70fcaff17fb7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d419e50cd3a9b4dbc438b5bc52574f07f89867110af5a3a478d7441fb85fcdd1",
+            "draw": "4875a0ea719cffe24d6f53b8d69e8078833137d10ce7f6bd15a43abdcffbaf8d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "175018051067c0afd985ade67f1038375a34bf5e1b2a8b5da160eb57b674ba83",
+            "draw": "9585c9a63000ca44c712eae243a2544e646b456af63666347def7d72661da103",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "4f4c1d56d985c680d117ad2df11608189279eb2326a938bcc7f1f8bb24959b9b",
+            "draw": "36213442ebfad5780050c5c78e8e2a82e0bd8c823ecd5fb5e84d83bd1b45a05b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "ed6c9b16813782e7982ab9735c301ae1035465890db4bca4bef3dd77b96dcf2b",
+            "draw": "b4e5f535c7d2cc84928ce8c35c43814e716eec00a32f2a533e380d45203e3c83",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2520d272e86b806376935b1bf95a55c874de89b2abadb37e6447aba8bbcf10ce",
+            "draw": "e01e2bec99cf7c0e5cb9db1e3412d642784e9b75cad435bc30ac75a0a79ecd82",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "6976a53df14661d6934ad9101d33d982b72c6f9b769978da832d1ec99517d537",
+            "draw": "b692424016dd4d16f37a6c60ac18af19c03914b6a67c125a39572123ee2d979d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 311.3909090909091
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 311.3909090909091
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 315.4575757575757
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 315.4575757575757
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "06fb57b3ea370494edb7fb0a0efd1226a952a6a936c84bb74f43ee36fac355dc",
+            "draw": "786a5a3ad7495d324d1ef17db58afd229b26469c67303d0cf0fa52ca14f02d60",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d8525618b525580a3750bbb082e7ab2b12dfe6f500756b5138cfa245e1fd3433",
+            "draw": "f88f06190c4d406f6d16f363e7f53dda1da9fac30ecea01658744dbf1b929a01",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f555fda9cc98a45475041fb0130ae82241fa142d4290e96fa45784c6008375ff",
+            "draw": "2080b58f008b818643ca7dc3b591333382a7920b33a7f980671ed67bf22efb1a",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "9d30e8c1865fbc3aac95180f35d50802c49198643887045ff6e8b95209c2f8e4",
+            "draw": "0ac63c8c67add24dfeff8754fc5cc4853bbae1636ed1fb411f768aa12f5f2112",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "b4fbc64e06a9c2c2713aa8a0045ab481acd5ce6148b2d3106c3a2d01ae320179",
+            "draw": "ad70b8da96f7783b99755c26768d59d22b01764467109de4707ee1140a70fa65",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "f906edcb8ea87b9d22938597fc56e86592f1b89d19da7b1bcfa92e288b1080c3",
+            "draw": "48735f79f122a9e51a261b47e41e28a4092efeb77050a1e5626078f85dc39671",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4eb41ac5d075fc68419f4de3633dd67426604a2ddbceb9eeec563fd4a1180ea1",
+            "draw": "14796fb56529a9270905d93b336567d4f24ee34be019da8bf4a8efa14e1a4dde",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 355.67272727272723,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 355.91472727272725
+          },
+          {
+            "at": 355.6757272727272,
+            "offset": 0.05399999999999999,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 355.8763272727272
+          },
+          {
+            "at": 355.79272727272723,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 356.09472727272725
+          }
+        ],
+        "otherAudio": "1030bfeb1a828713874464805dd752e56be4bc148d50109133761f2e0eaa88e7",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 351.490909090909
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 351.490909090909
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 355.67272727272723
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 355.67272727272723
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "9d9538eaaa6e6999f2be595f11e2e779413f47bb2837cbcf12f9f2abc71b6305",
+            "draw": "c4e686b604e982b2a15e0a8381a9ad4f47c899fd8d9a18c8059af3252c3f993c",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "5c10f379928b972869570ceffc654aaa4e4a381951e8159901497a186037b9a2",
+            "draw": "d76c2311f68721d08b55518c3bfa43b0f32a5feb415ad6cd434a733632bf5f4b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "a29f7bb14d42301e3067ba67ce3559b36aa4c8253ec9efdc0f37a8595a4203a1",
+            "draw": "848c49e87c2c040764cb049704e51bf79ff87fffb82cd77d50fd1c2ccdfccaaf",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "524258a14f7997add96bcd0385b80564c420fa5a9c07c67ae06a4ad3522dfcca",
+            "draw": "585e494fb2a23c1183488b579396a5aed4b8708d25c2368c59095432f376ce49",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "4477954c6ba47cf65035402a0d3baa1c750875228c268b5844d6fae56234db10",
+            "draw": "ffdce60dd11a2ace3600b4bd09a977f63e136622b5edbad9ebc3273e63c78eb1",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "04f89d8f192132ab0ad1aabf96db12050f48dd2662d660f7339f80c25afc11a2",
+            "draw": "0636a6c57a4722578c3ecf392176f84a9d830c8e6520366f9a3b9f06da63e122",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "86efe90e964a913b01fc777846fe214e53ad5903df9b9c129985e33d6a301e75",
+            "draw": "bb4f51bd7765338588daec3a85127b97a0bef0d68d9aced3b33da303ac1b32cd",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 395.9454545454546,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 396.1874545454546
+          },
+          {
+            "at": 395.9484545454546,
+            "offset": 0.036,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 396.1490545454546
+          },
+          {
+            "at": 396.0654545454546,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 396.3674545454546
+          }
+        ],
+        "otherAudio": "aca08b7470b1fb246b44a7159a238a73eef8ab7b3342c5dd74a464ec0c3cd3d4",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 391.76363636363635
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 391.76363636363635
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 395.9454545454546
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 395.9454545454546
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "83516af55c60bdc78df0b3fad7051f734f4d77b9591bbdde9e53217340712602",
+            "draw": "608a29d7cdb8fdaad097eeefb7d4883e42b6167629f364ab7ee81beaa88e7f72",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "8e508dc9abba64d1ba21a0a03964fe38e99597d7f4fdd9a17d7db0e0e4150921",
+            "draw": "bd8c76b433547c146af9618fc034aa680b8250379027c4f70a506534cb5381a7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "ade3ab6e0bf27aa16322b36fc725d341ab811879ff2c5f116a403ba315f0f96b",
+            "draw": "8cccddd6662924a63f0fa316c76b23c248d8bc155c052e3ab9af6df70f9a547d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "580ce876af9f75c0b27a9ba5be717f00a52fba7682a490ee9876da253bdcf2a1",
+            "draw": "19160bcca1812e558b96607a6e76d808b6a5762158e65698283fe5a27a97255d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "d7f3846df228a062b35abc4eb27bb2565004a6ca54baba1ffc9e1f3745ef03dd",
+            "draw": "7f4fe646b949f5a008769e291a4db852ffb6a2799fb1cf1996f70ecc0477a93c",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1c0fd715cefda9475b12c26fab58583ae5245d5001bcef2e5f7518c20cc11cda",
+            "draw": "d6bae5cb31bad28e3ce07056e838b189b5ae49f780ca8d848b1a2c6dbc1b3b41",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "3e11023a8c50470678802ae3be11e948eff2a31f541273591114b5e82109e4ed",
+            "draw": "e1df8248c4b58985181340bb4f1ccbe7e265bcd531b39508a76af071ee68f445",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 432.0363636363637
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 432.0363636363637
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 436.21818181818196
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 436.21818181818196
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6b3b7d3ec3b989c37dbb6debd88d48af76563b4aef5b7c9e8d8c27d06476f2e0",
+            "draw": "87705b3b934d7c3e93350cb469f3b223352129dbf2498340aa3ce46f5ac67072",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "73c709f1c73903eea523de24f02c20a8f21b6409f867a81b0541cd05c3908b9d",
+            "draw": "cabdcacfac9cb9dd6dc72cf323f9be0ece9d2072e16073cc2df3e1f375d1c317",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "0c2ed60720f67062afce80c23b279c278615ef1253a44e7a917cbaa31f498b89",
+            "draw": "09e89d300aedafe66f473b0e7c0c1a1880ea3ca238e3743542a38e0ffcbc35e0",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "6eba42ca21a6372de2d570013bc2317a1196553133506791762d289a9478ef8c",
+            "draw": "231376bb1f2ed0a6383b1eaa8c71eccaf2ac91b0663a1085a54bba2c2695e13d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "bb9017db23f257dbd9b327e3ae18ab7c82ee1832f2cd805f65c4d9efe4ad8aa0",
+            "draw": "08a6ef7ae386be7452240432912eab93b127c113eb7e757d20900b677bf0d490",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "3258b7ecf4ce2424f1bc226131bb6a0da9ab68909b84e9dc626ba5e5d485cd39",
+            "draw": "346cbb92b70caf0629d8bf1e738793e40465ce60dfd17639401c8d2af0546a99",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "ac37f6a960eea4cdb5fb80e45adbfcfa215c2f6155c7b4f9f740af72c3e3b273",
+            "draw": "53b788a80d560d53754afc1c4300eb0891bb72b179b0c75f6827a9bff07a140e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 472.3090909090911
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 472.3090909090911
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 476.4909090909093
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 476.4909090909093
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "79b72cee3aa30a80e7aa0465c3140ec78a190502744b9216030af6a3ac347cd7",
+            "draw": "414064cbfcd740b5536c2339eb1f5ae108bec3c16f7b3648af75739461d7bb3b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "6b3aed81cd09594ef53afa5c9ecf074f5c811fd9f438b7512312d2c9e31a50ca",
+            "draw": "156a4cac176b82f027dad35f0196773ce091e7e212d17cb837bcb4dbc09dd6bf",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f97f42bd5fca63fa766bb67b0275f7e74ea2ba1e5bcb29804acf5c48d50bae66",
+            "draw": "d33650ffb3af4a93ed22b27328b3079117b2eea68bac36b25e43a2115c519913",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "b744f5dcffff3c24caa2f3f1f3344271776d1e653a866c9cf23a1f2db8185bf2",
+            "draw": "061f189040c2dcc19d7a00201dfb081e8e46949a59252b7f22c3347813be7b56",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "077477a2375c2190e3cce50a9db6a75b9e9e416e6c268727f11cc244e41f8602",
+            "draw": "2aa8ea5a3e24aff6b6d91947d91068f48059c0285db20f897cad646ca663773b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2e5334df18d78eadd111b217ea8947604c2071eb916449e04ab57ff3f2da2e26",
+            "draw": "13de852c7cc699dd5bd94ea4e3dfaba1f47fc8ea92a57fe62ceb56392f6528f8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "b78d30bcc3993833cf29fc0a499efde2e03b57ce45f7667e4e6cd92a1bd7addd",
+            "draw": "91f48fee100a3ab973440e4f1e98d92b3b56cd69dd5c0281ff9bb072634b3287",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 516.648484848485,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 516.890484848485
+          },
+          {
+            "at": 516.6514848484851,
+            "offset": 0.018,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 516.852084848485
+          },
+          {
+            "at": 516.7684848484851,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 517.070484848485
+          }
+        ],
+        "otherAudio": "b7b4aef7a14f6395f2da78b2e53e926d471e1b9537161bfb378131c3b5c7993c",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 512.5818181818184
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 512.5818181818184
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 516.648484848485
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 516.648484848485
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "30cd6adb642450e025a72907a9889c80de17fe2712fc8d43042375f418529fd2",
+            "draw": "b163589e34221136581a4bcbeae7132488307df5e132c04a406148d6037ce454",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "935d053207de494058ab44d70b1b22cac22c0dd7b98bc38edfbe3a96aa653082",
+            "draw": "836f9efb393ac12d3f829099c8d9e24afa997833212d59ebdb07fce648522d95",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "e5f2b9d4d6e6df2498172fc7dd65ba7e4d2959419c821d3699bd4c82391a6eb2",
+            "draw": "119fcf71ff799e51c072786af4c78c3c6d13bef63fcbc3882c6cda3da54806e9",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "686caf574b4f03e7451f14aafcb7aa1daddf8173a05468e3d5d4740f17f49843",
+            "draw": "f739e90e26945a57f2bd2bdf1f4e44fe113a9d3cf2ece04bd8b954bb791473d9",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "befa94dc132f0e0f51f0f4a402cf92742ccfc44777c33e6cd888748e7c326f27",
+            "draw": "6c0654db8298a6975234fa6dd13980526ce6a64846a216f5dc03ec4b05a22958",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1f0dc85dc29645014dede9e0749de3464105cdb07100e8b7461c019ee0554f97",
+            "draw": "d38647464f30b69b44df2553fd74416621144502084b25c7e6fe710a8aaba6c2",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "452da9986dee6e78894bb35d66ab44969e0bf9dfad4493e8de40dce6ef4f41cc",
+            "draw": "98b3c9ebb1607d1cf2310443d3ae54fb8f468ab59c9c04741ed4400e48f598ef",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 556.748484848485,
+            "offset": 4.162,
+            "duration": 0.23443113340020064,
+            "rate": 1.0192657973921766,
+            "filter": 768,
+            "type": "lowpass",
+            "peak": 0.06578622301308831,
+            "stop": 556.9904848484849
+          },
+          {
+            "at": 556.751484848485,
+            "offset": 0,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 556.9520848484849
+          },
+          {
+            "at": 556.868484848485,
+            "offset": 11.202000000000002,
+            "duration": 0.30934302908726174,
+            "rate": 1.0667001003009027,
+            "filter": 627.2,
+            "type": "lowpass",
+            "peak": 0.08970848592693859,
+            "stop": 557.1704848484849
+          }
+        ],
+        "otherAudio": "0a668ac67cfc5663dc683714a4cc6c347caedd8cd02448a3df37ac265f7de362",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 552.6818181818184
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 552.6818181818184
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 556.748484848485
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 556.748484848485
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6fba419b5f3c65592710db67e6f136fd2a3348c0e7b182da5085bc1a19637437",
+            "draw": "16c9bacebe5c856f8e1c2fc3453ef8bea2a8e35a1c988bf498af285bb77f60e2",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "0105a091312b7edeebd6a891692796c8ecd46af9b41ad18cd7325846b322c460",
+            "draw": "74acdd09e12f35bc2cc917626cf7544243dbecd8c2cfa6dfc1f4b27d70fae06d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "52904cd7a5fa18ed8f32db23aff8db0da9d05ceb491c3edbb3bec02c9ce58a8d",
+            "draw": "2351abb23dd4d228c6f224af74a24fd27461d1d87cf2f28da95e5d7939c19653",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "36e0508de00a5a2b67ba6260764c5f4cfe157b41a4c2ee2a58de9f36073707a5",
+            "draw": "7efede25b0d78488cb13f8ead3845fc6919be409d0e4d6dffb08f7fd8ff0bae6",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "337a2fa63cdd6a82c73d41d55b3aa99db14bdf848e2809656dc5342cf8ea7646",
+            "draw": "b83863f4ebd0401abf5d2a956ca22954884f7b01cb378c722157d08c712705e4",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "937efda777ec1c05600887d1ec1e671b0efff54fdda5ccac633551f9ce582964",
+            "draw": "1db541cebf58d7965990a2ef0e0c951ce90414781959d7d8b35a726330a6db1f",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4c7255c1b84917e72b896807fbce0a04505cd322252358cb2141507764615740",
+            "draw": "6108b145f4e7f748e153ccacd762e6f85745a8b899ebf1275d90d0ecc2a78c30",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 592.7818181818183
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 592.7818181818183
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 596.8484848484849
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 596.8484848484849
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "4d45eaaa3a2438c112bebbef8812c63f63b7ff10f037c7eaabbb535863413bd9",
+            "draw": "659c03cfffe966e888cb4564b79c077194d6c14742dc99118a6182a27b36f0a8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d419e50cd3a9b4dbc438b5bc52574f07f89867110af5a3a478d7441fb85fcdd1",
+            "draw": "9af2e1cfbdd24a7a44caf5c28dd372ffae5f304d58350a90897ee8f080d3856e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "175018051067c0afd985ade67f1038375a34bf5e1b2a8b5da160eb57b674ba83",
+            "draw": "c72f8e7377372e1efa6cc4f6dc421d4b7d5581a198ce0bc8f3ca80015cd40b0c",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "4f4c1d56d985c680d117ad2df11608189279eb2326a938bcc7f1f8bb24959b9b",
+            "draw": "dc3d36a75e0c754b6c0ac6277314184068674607834988f89af581c93d2c9ec8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "ed6c9b16813782e7982ab9735c301ae1035465890db4bca4bef3dd77b96dcf2b",
+            "draw": "6c2a24813c7e47331ed33d6cb148b4b6b4f83d93fb571ee5de46d3bf55827ea3",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2520d272e86b806376935b1bf95a55c874de89b2abadb37e6447aba8bbcf10ce",
+            "draw": "1bfe6f77d42f7e500b09de51e2f00a5e70f09863bcbe14de4016b40d336cb781",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "6976a53df14661d6934ad9101d33d982b72c6f9b769978da832d1ec99517d537",
+            "draw": "84b049bf81164346a7b0fd71f888841998bb9e4d50561f0a279426c0ff986550",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 632.8818181818182
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 632.8818181818182
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 636.9484848484848
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 636.9484848484848
+          }
+        ],
+        "rng": 97
+      }
+    ]
+  },
+  "candidate": {
+    "physicalIPhone": false,
+    "baseline": false,
+    "buffers": 2,
+    "contexts": 2,
+    "rows": [
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "06fb57b3ea370494edb7fb0a0efd1226a952a6a936c84bb74f43ee36fac355dc",
+            "draw": "7391d1d924be72d8a45542ee7d4aeb6165ac5ec2cb4c3b23cfa7f71c3f85d2fc",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d8525618b525580a3750bbb082e7ab2b12dfe6f500756b5138cfa245e1fd3433",
+            "draw": "386c6bdfa940cc5dc3f870eed0d046f73dbc2c7e21b9c23fc3341c6fffcc7f45",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f555fda9cc98a45475041fb0130ae82241fa142d4290e96fa45784c6008375ff",
+            "draw": "f8fa65d4962251f2821437c438fdbdcf0649d9f83b0fdd344f8c46f63b0db94d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "9d30e8c1865fbc3aac95180f35d50802c49198643887045ff6e8b95209c2f8e4",
+            "draw": "84ecc572edd5cf17f31b05819f627417e63adebbe23a17292a488309f81abd0b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "b4fbc64e06a9c2c2713aa8a0045ab481acd5ce6148b2d3106c3a2d01ae320179",
+            "draw": "f5e9475752e9ce07e3e421782fd1506fab4cf6ebce7ae2a002ffb9583662c6c7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "f906edcb8ea87b9d22938597fc56e86592f1b89d19da7b1bcfa92e288b1080c3",
+            "draw": "68ed696776845cd8cb4cfd1d92e9d6d22841a300f90144db49caf61ebaa0cc95",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4eb41ac5d075fc68419f4de3633dd67426604a2ddbceb9eeec563fd4a1180ea1",
+            "draw": "88183f3cad5d3f1133622656cf112c7079c5dd10b4a7889723a7eb41ec87b0fd",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 34.18181818181819,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 34.39381818181819
+          },
+          {
+            "at": 34.18481818181819,
+            "offset": 0.05399999999999999,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 34.38541818181819
+          },
+          {
+            "at": 34.301818181818184,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 34.603818181818184
+          }
+        ],
+        "otherAudio": "7d8f66dcbf2712da8e1ce054db2dad541f3b979a7cc7ebc53fd68c20385a5c16",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 30
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 30
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 34.18181818181819
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 34.18181818181819
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "9d9538eaaa6e6999f2be595f11e2e779413f47bb2837cbcf12f9f2abc71b6305",
+            "draw": "cfe8bff68d8909965fba2bc7d20ddc7960c5296d8798854d56f4b608e5cd41a6",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "5c10f379928b972869570ceffc654aaa4e4a381951e8159901497a186037b9a2",
+            "draw": "38a90c40b25a93aea849f31c9689ee26842efb95c25a18d386d184ed04995315",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "a29f7bb14d42301e3067ba67ce3559b36aa4c8253ec9efdc0f37a8595a4203a1",
+            "draw": "6b13c8939c24257c7aacb1ad5e6c39308a9d239136f11af249b6f6fb5d81b814",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "524258a14f7997add96bcd0385b80564c420fa5a9c07c67ae06a4ad3522dfcca",
+            "draw": "b78aec3942844133c88608343dd8d4fa1b312bb7203344f6785e9017b5245d7e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "4477954c6ba47cf65035402a0d3baa1c750875228c268b5844d6fae56234db10",
+            "draw": "3de7827426c4db37342627adcbaad794a064782f76e61b0f7594262b434fab60",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "04f89d8f192132ab0ad1aabf96db12050f48dd2662d660f7339f80c25afc11a2",
+            "draw": "307b5a60d27e3677c9336fd1a6468b8b81c78e4daa6afd9a83b44b436709143e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "86efe90e964a913b01fc777846fe214e53ad5903df9b9c129985e33d6a301e75",
+            "draw": "9e0af4d08b2a8e0dbe4508cba8943cfc64db83f65bbe957c78b2b2cd7ac42250",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 74.45454545454547,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 74.66654545454547
+          },
+          {
+            "at": 74.45754545454547,
+            "offset": 0.036,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 74.65814545454546
+          },
+          {
+            "at": 74.57454545454547,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 74.87654545454548
+          }
+        ],
+        "otherAudio": "6bfcf20ee8de8be03cf36b8d6a1e2ef3b3c52b54f19075a940aa321c2cf35f58",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 70.27272727272728
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 70.27272727272728
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 74.45454545454547
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 74.45454545454547
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "83516af55c60bdc78df0b3fad7051f734f4d77b9591bbdde9e53217340712602",
+            "draw": "7190a466ed860ed607ab29248639fa1743c5aa275ac30be87e8c36ca69161d88",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "8e508dc9abba64d1ba21a0a03964fe38e99597d7f4fdd9a17d7db0e0e4150921",
+            "draw": "4e2dec98f21bd278835192a48411f035fc031f1eeef33605f856b015f66ee6e8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "ade3ab6e0bf27aa16322b36fc725d341ab811879ff2c5f116a403ba315f0f96b",
+            "draw": "8604a25c6a64cdbcd94ef6e8df111c5b92e6aa109eabb183b5c2cdb9dc575295",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "580ce876af9f75c0b27a9ba5be717f00a52fba7682a490ee9876da253bdcf2a1",
+            "draw": "f589a05618aeef4ac15237a83912272f2a3e99e4a944c0aeaa51cd6b5603a685",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "d7f3846df228a062b35abc4eb27bb2565004a6ca54baba1ffc9e1f3745ef03dd",
+            "draw": "d4545abf88dbcd86a1809d193e5ec3851cb2596ba60017540baedb7e3f5302dc",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1c0fd715cefda9475b12c26fab58583ae5245d5001bcef2e5f7518c20cc11cda",
+            "draw": "00114a33b3c977e2bcdf661b5b016144d03f9460bfa4aa9a69c6af51b649f3e3",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "3e11023a8c50470678802ae3be11e948eff2a31f541273591114b5e82109e4ed",
+            "draw": "94ab28a0e837e0f0af33c1c405f5029ccc42061e92075d7921bde1423edb5b90",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 110.54545454545456
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 110.54545454545456
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 114.72727272727275
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 114.72727272727275
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6b3b7d3ec3b989c37dbb6debd88d48af76563b4aef5b7c9e8d8c27d06476f2e0",
+            "draw": "9db7d3ef0fce88ba73d2ee760775d104a3fd40ce7c3cf804f5e361f4e6171a74",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "73c709f1c73903eea523de24f02c20a8f21b6409f867a81b0541cd05c3908b9d",
+            "draw": "cc1b403558e829a3b680ab9b1ca143dc0138af782c2e77ad105459bb26de10e3",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "0c2ed60720f67062afce80c23b279c278615ef1253a44e7a917cbaa31f498b89",
+            "draw": "ebcb22a0de0145d1b99f92ea185569108f428fef6a3c8abe35951497c2466811",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "6eba42ca21a6372de2d570013bc2317a1196553133506791762d289a9478ef8c",
+            "draw": "109d830739ed28042e1d11b0c2348344babde99da8e12177bfeeb6277dbb4450",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "bb9017db23f257dbd9b327e3ae18ab7c82ee1832f2cd805f65c4d9efe4ad8aa0",
+            "draw": "db8e7865d62cfc6dce3442efdb7fc5e87e00b068f53cc026aa54cd47cf24be31",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "3258b7ecf4ce2424f1bc226131bb6a0da9ab68909b84e9dc626ba5e5d485cd39",
+            "draw": "ed32e6664173b489999811e7c1702021328c7df66ddf03dacc1815ba2133a986",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "ac37f6a960eea4cdb5fb80e45adbfcfa215c2f6155c7b4f9f740af72c3e3b273",
+            "draw": "b4cc03254f148460c0c066ecf6d0c546d753fcfd2ce7f561a957d95d2e112eca",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 150.81818181818184
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 150.81818181818184
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 154.99999999999997
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 154.99999999999997
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "79b72cee3aa30a80e7aa0465c3140ec78a190502744b9216030af6a3ac347cd7",
+            "draw": "1dcaad6ffb6ca7806f8f5c031e72b0a571b2bf19a6c18c7cf5eb29cd9be1c3bf",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "6b3aed81cd09594ef53afa5c9ecf074f5c811fd9f438b7512312d2c9e31a50ca",
+            "draw": "21b7197b6a8bd6c905da1e525df0218360f951b5cdb35dee4dcf40259d384765",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f97f42bd5fca63fa766bb67b0275f7e74ea2ba1e5bcb29804acf5c48d50bae66",
+            "draw": "954debed118fa1014f6413dbed23e6662f7932f3e7e59e0b96e4cf82a52b07d7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "b744f5dcffff3c24caa2f3f1f3344271776d1e653a866c9cf23a1f2db8185bf2",
+            "draw": "50786bc7fcb929863481239d925ef90bf1e4ebc1c7bf35fbdb9d02a3beff57d8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "077477a2375c2190e3cce50a9db6a75b9e9e416e6c268727f11cc244e41f8602",
+            "draw": "bc94a6300e9dc94a1abcaca24f76df448441877f17bbda2eaba89bf1adf8dc95",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2e5334df18d78eadd111b217ea8947604c2071eb916449e04ab57ff3f2da2e26",
+            "draw": "4c73d605bfcc78937397690c3456d73163bdf3c7940cf8721ce25d5cb1ea4d6d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "b78d30bcc3993833cf29fc0a499efde2e03b57ce45f7667e4e6cd92a1bd7addd",
+            "draw": "15ca6a6585b37a943dea30a90baf4b07c77b6098362605318a3d16549bc55479",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 195.15757575757576,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 195.36957575757575
+          },
+          {
+            "at": 195.16057575757574,
+            "offset": 0.018,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 195.36117575757575
+          },
+          {
+            "at": 195.27757575757576,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 195.57957575757575
+          }
+        ],
+        "otherAudio": "4d8f819882f6c2f41acfd6a720891ea5c0c0b9a112d7e87bdbe32783ac1a8041",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 191.09090909090904
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 191.09090909090904
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 195.15757575757576
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 195.15757575757576
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "30cd6adb642450e025a72907a9889c80de17fe2712fc8d43042375f418529fd2",
+            "draw": "87adc8fd63e25c0036fd3dbaea8bc3aae4f151e6b1d90a0e5ccedac850021861",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "935d053207de494058ab44d70b1b22cac22c0dd7b98bc38edfbe3a96aa653082",
+            "draw": "89f15de029af7c22292abe1f69219b10b86cf45ae6828b93cad263951b99278b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "e5f2b9d4d6e6df2498172fc7dd65ba7e4d2959419c821d3699bd4c82391a6eb2",
+            "draw": "b4a7e7d377e2024598cd518b39a6ea5ba74d22a9402063497d2c4ceb39cb0437",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "686caf574b4f03e7451f14aafcb7aa1daddf8173a05468e3d5d4740f17f49843",
+            "draw": "36ba00723ffa8481f8d643f3a408c90ef5738eba09461ef0f4d2a6665e529587",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "befa94dc132f0e0f51f0f4a402cf92742ccfc44777c33e6cd888748e7c326f27",
+            "draw": "4c0ded7d5419847b247b8e3f9aa56f948d5292d8972a19d26590c6cc51d98a21",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1f0dc85dc29645014dede9e0749de3464105cdb07100e8b7461c019ee0554f97",
+            "draw": "dd048dba6b443481c283dde496f151caef87e90f16c7463671ad9448977561af",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "452da9986dee6e78894bb35d66ab44969e0bf9dfad4493e8de40dce6ef4f41cc",
+            "draw": "94192007c8209eb2c499605e52aaba306b01b483e078a0c1050fa262c8bc2290",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 235.25757575757584,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 235.46957575757583
+          },
+          {
+            "at": 235.26057575757582,
+            "offset": 0,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 235.46117575757583
+          },
+          {
+            "at": 235.37757575757584,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 235.67957575757583
+          }
+        ],
+        "otherAudio": "c8de53cfaae6240f9e8ba9bf373d57d50c9bc160e89438d9566dc00bd29dcf8b",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 231.19090909090912
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 231.19090909090912
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 235.25757575757584
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 235.25757575757584
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6fba419b5f3c65592710db67e6f136fd2a3348c0e7b182da5085bc1a19637437",
+            "draw": "a2e6a072984dc753de5dc66a9b49c659e8ac0946c8d4bb713710134cd7cda2c6",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "0105a091312b7edeebd6a891692796c8ecd46af9b41ad18cd7325846b322c460",
+            "draw": "62d6797e93deead1026236828a34602cf7fa4f5e30396cc4ce17d620d8cfdf58",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "52904cd7a5fa18ed8f32db23aff8db0da9d05ceb491c3edbb3bec02c9ce58a8d",
+            "draw": "473b860c6799e0d0fe7e038822c6d6cd71b8eef04687136b9e0b6f567c8a94d2",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "36e0508de00a5a2b67ba6260764c5f4cfe157b41a4c2ee2a58de9f36073707a5",
+            "draw": "7a8235879b2c937b1e7d6af42dde1aa1be6a4c4252cab2b7e133925725306452",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "337a2fa63cdd6a82c73d41d55b3aa99db14bdf848e2809656dc5342cf8ea7646",
+            "draw": "33cf7bdf9e3879debdc7ec5c9bc90d76c31c8c40c7bd2d035f06cdf47cce3d13",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "937efda777ec1c05600887d1ec1e671b0efff54fdda5ccac633551f9ce582964",
+            "draw": "66aa0f8574d51c1864dde26614a2533ee4768d9217ac970873e8a878e1747a0b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4c7255c1b84917e72b896807fbce0a04505cd322252358cb2141507764615740",
+            "draw": "837e0285bfcea15f3e9fb7cb52b313c6d714cff768691dc7d02962bbda71f852",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 271.29090909090917
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 271.29090909090917
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 275.3575757575758
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 275.3575757575758
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "4d45eaaa3a2438c112bebbef8812c63f63b7ff10f037c7eaabbb535863413bd9",
+            "draw": "a39e8fb4209e3224ce7665b61d4b08d6de77d7b6a88204014a1a70fcaff17fb7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d419e50cd3a9b4dbc438b5bc52574f07f89867110af5a3a478d7441fb85fcdd1",
+            "draw": "4875a0ea719cffe24d6f53b8d69e8078833137d10ce7f6bd15a43abdcffbaf8d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "175018051067c0afd985ade67f1038375a34bf5e1b2a8b5da160eb57b674ba83",
+            "draw": "9585c9a63000ca44c712eae243a2544e646b456af63666347def7d72661da103",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "4f4c1d56d985c680d117ad2df11608189279eb2326a938bcc7f1f8bb24959b9b",
+            "draw": "36213442ebfad5780050c5c78e8e2a82e0bd8c823ecd5fb5e84d83bd1b45a05b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "ed6c9b16813782e7982ab9735c301ae1035465890db4bca4bef3dd77b96dcf2b",
+            "draw": "b4e5f535c7d2cc84928ce8c35c43814e716eec00a32f2a533e380d45203e3c83",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2520d272e86b806376935b1bf95a55c874de89b2abadb37e6447aba8bbcf10ce",
+            "draw": "e01e2bec99cf7c0e5cb9db1e3412d642784e9b75cad435bc30ac75a0a79ecd82",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "6976a53df14661d6934ad9101d33d982b72c6f9b769978da832d1ec99517d537",
+            "draw": "b692424016dd4d16f37a6c60ac18af19c03914b6a67c125a39572123ee2d979d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 311.3909090909091
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 311.3909090909091
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 315.4575757575757
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 315.4575757575757
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "06fb57b3ea370494edb7fb0a0efd1226a952a6a936c84bb74f43ee36fac355dc",
+            "draw": "786a5a3ad7495d324d1ef17db58afd229b26469c67303d0cf0fa52ca14f02d60",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d8525618b525580a3750bbb082e7ab2b12dfe6f500756b5138cfa245e1fd3433",
+            "draw": "f88f06190c4d406f6d16f363e7f53dda1da9fac30ecea01658744dbf1b929a01",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f555fda9cc98a45475041fb0130ae82241fa142d4290e96fa45784c6008375ff",
+            "draw": "2080b58f008b818643ca7dc3b591333382a7920b33a7f980671ed67bf22efb1a",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "9d30e8c1865fbc3aac95180f35d50802c49198643887045ff6e8b95209c2f8e4",
+            "draw": "0ac63c8c67add24dfeff8754fc5cc4853bbae1636ed1fb411f768aa12f5f2112",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "b4fbc64e06a9c2c2713aa8a0045ab481acd5ce6148b2d3106c3a2d01ae320179",
+            "draw": "ad70b8da96f7783b99755c26768d59d22b01764467109de4707ee1140a70fa65",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "f906edcb8ea87b9d22938597fc56e86592f1b89d19da7b1bcfa92e288b1080c3",
+            "draw": "48735f79f122a9e51a261b47e41e28a4092efeb77050a1e5626078f85dc39671",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4eb41ac5d075fc68419f4de3633dd67426604a2ddbceb9eeec563fd4a1180ea1",
+            "draw": "14796fb56529a9270905d93b336567d4f24ee34be019da8bf4a8efa14e1a4dde",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 355.67272727272723,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 355.8847272727272
+          },
+          {
+            "at": 355.6757272727272,
+            "offset": 0.05399999999999999,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 355.8763272727272
+          },
+          {
+            "at": 355.79272727272723,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 356.09472727272725
+          }
+        ],
+        "otherAudio": "1030bfeb1a828713874464805dd752e56be4bc148d50109133761f2e0eaa88e7",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 351.490909090909
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 351.490909090909
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 355.67272727272723
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 355.67272727272723
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "9d9538eaaa6e6999f2be595f11e2e779413f47bb2837cbcf12f9f2abc71b6305",
+            "draw": "c4e686b604e982b2a15e0a8381a9ad4f47c899fd8d9a18c8059af3252c3f993c",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "5c10f379928b972869570ceffc654aaa4e4a381951e8159901497a186037b9a2",
+            "draw": "d76c2311f68721d08b55518c3bfa43b0f32a5feb415ad6cd434a733632bf5f4b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "a29f7bb14d42301e3067ba67ce3559b36aa4c8253ec9efdc0f37a8595a4203a1",
+            "draw": "848c49e87c2c040764cb049704e51bf79ff87fffb82cd77d50fd1c2ccdfccaaf",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "524258a14f7997add96bcd0385b80564c420fa5a9c07c67ae06a4ad3522dfcca",
+            "draw": "585e494fb2a23c1183488b579396a5aed4b8708d25c2368c59095432f376ce49",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "4477954c6ba47cf65035402a0d3baa1c750875228c268b5844d6fae56234db10",
+            "draw": "ffdce60dd11a2ace3600b4bd09a977f63e136622b5edbad9ebc3273e63c78eb1",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "04f89d8f192132ab0ad1aabf96db12050f48dd2662d660f7339f80c25afc11a2",
+            "draw": "0636a6c57a4722578c3ecf392176f84a9d830c8e6520366f9a3b9f06da63e122",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "86efe90e964a913b01fc777846fe214e53ad5903df9b9c129985e33d6a301e75",
+            "draw": "bb4f51bd7765338588daec3a85127b97a0bef0d68d9aced3b33da303ac1b32cd",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 395.9454545454546,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 396.1574545454546
+          },
+          {
+            "at": 395.9484545454546,
+            "offset": 0.036,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 396.1490545454546
+          },
+          {
+            "at": 396.0654545454546,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 396.3674545454546
+          }
+        ],
+        "otherAudio": "aca08b7470b1fb246b44a7159a238a73eef8ab7b3342c5dd74a464ec0c3cd3d4",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 391.76363636363635
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 391.76363636363635
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 395.9454545454546
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 395.9454545454546
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "83516af55c60bdc78df0b3fad7051f734f4d77b9591bbdde9e53217340712602",
+            "draw": "608a29d7cdb8fdaad097eeefb7d4883e42b6167629f364ab7ee81beaa88e7f72",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "8e508dc9abba64d1ba21a0a03964fe38e99597d7f4fdd9a17d7db0e0e4150921",
+            "draw": "bd8c76b433547c146af9618fc034aa680b8250379027c4f70a506534cb5381a7",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "ade3ab6e0bf27aa16322b36fc725d341ab811879ff2c5f116a403ba315f0f96b",
+            "draw": "8cccddd6662924a63f0fa316c76b23c248d8bc155c052e3ab9af6df70f9a547d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "580ce876af9f75c0b27a9ba5be717f00a52fba7682a490ee9876da253bdcf2a1",
+            "draw": "19160bcca1812e558b96607a6e76d808b6a5762158e65698283fe5a27a97255d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "d7f3846df228a062b35abc4eb27bb2565004a6ca54baba1ffc9e1f3745ef03dd",
+            "draw": "7f4fe646b949f5a008769e291a4db852ffb6a2799fb1cf1996f70ecc0477a93c",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1c0fd715cefda9475b12c26fab58583ae5245d5001bcef2e5f7518c20cc11cda",
+            "draw": "d6bae5cb31bad28e3ce07056e838b189b5ae49f780ca8d848b1a2c6dbc1b3b41",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "3e11023a8c50470678802ae3be11e948eff2a31f541273591114b5e82109e4ed",
+            "draw": "e1df8248c4b58985181340bb4f1ccbe7e265bcd531b39508a76af071ee68f445",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 432.0363636363637
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 432.0363636363637
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 436.21818181818196
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 436.21818181818196
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 22,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6b3b7d3ec3b989c37dbb6debd88d48af76563b4aef5b7c9e8d8c27d06476f2e0",
+            "draw": "87705b3b934d7c3e93350cb469f3b223352129dbf2498340aa3ce46f5ac67072",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "73c709f1c73903eea523de24f02c20a8f21b6409f867a81b0541cd05c3908b9d",
+            "draw": "cabdcacfac9cb9dd6dc72cf323f9be0ece9d2072e16073cc2df3e1f375d1c317",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "0c2ed60720f67062afce80c23b279c278615ef1253a44e7a917cbaa31f498b89",
+            "draw": "09e89d300aedafe66f473b0e7c0c1a1880ea3ca238e3743542a38e0ffcbc35e0",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "6eba42ca21a6372de2d570013bc2317a1196553133506791762d289a9478ef8c",
+            "draw": "231376bb1f2ed0a6383b1eaa8c71eccaf2ac91b0663a1085a54bba2c2695e13d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "bb9017db23f257dbd9b327e3ae18ab7c82ee1832f2cd805f65c4d9efe4ad8aa0",
+            "draw": "08a6ef7ae386be7452240432912eab93b127c113eb7e757d20900b677bf0d490",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "3258b7ecf4ce2424f1bc226131bb6a0da9ab68909b84e9dc626ba5e5d485cd39",
+            "draw": "346cbb92b70caf0629d8bf1e738793e40465ce60dfd17639401c8d2af0546a99",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "ac37f6a960eea4cdb5fb80e45adbfcfa215c2f6155c7b4f9f740af72c3e3b273",
+            "draw": "53b788a80d560d53754afc1c4300eb0891bb72b179b0c75f6827a9bff07a140e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 472.3090909090911
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 472.3090909090911
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 476.4909090909093
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 476.4909090909093
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "79b72cee3aa30a80e7aa0465c3140ec78a190502744b9216030af6a3ac347cd7",
+            "draw": "414064cbfcd740b5536c2339eb1f5ae108bec3c16f7b3648af75739461d7bb3b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "6b3aed81cd09594ef53afa5c9ecf074f5c811fd9f438b7512312d2c9e31a50ca",
+            "draw": "156a4cac176b82f027dad35f0196773ce091e7e212d17cb837bcb4dbc09dd6bf",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "f97f42bd5fca63fa766bb67b0275f7e74ea2ba1e5bcb29804acf5c48d50bae66",
+            "draw": "d33650ffb3af4a93ed22b27328b3079117b2eea68bac36b25e43a2115c519913",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "b744f5dcffff3c24caa2f3f1f3344271776d1e653a866c9cf23a1f2db8185bf2",
+            "draw": "061f189040c2dcc19d7a00201dfb081e8e46949a59252b7f22c3347813be7b56",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "077477a2375c2190e3cce50a9db6a75b9e9e416e6c268727f11cc244e41f8602",
+            "draw": "2aa8ea5a3e24aff6b6d91947d91068f48059c0285db20f897cad646ca663773b",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2e5334df18d78eadd111b217ea8947604c2071eb916449e04ab57ff3f2da2e26",
+            "draw": "13de852c7cc699dd5bd94ea4e3dfaba1f47fc8ea92a57fe62ceb56392f6528f8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "b78d30bcc3993833cf29fc0a499efde2e03b57ce45f7667e4e6cd92a1bd7addd",
+            "draw": "91f48fee100a3ab973440e4f1e98d92b3b56cd69dd5c0281ff9bb072634b3287",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 516.648484848485,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 516.860484848485
+          },
+          {
+            "at": 516.6514848484851,
+            "offset": 0.018,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 516.852084848485
+          },
+          {
+            "at": 516.7684848484851,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 517.070484848485
+          }
+        ],
+        "otherAudio": "b7b4aef7a14f6395f2da78b2e53e926d471e1b9537161bfb378131c3b5c7993c",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 512.5818181818184
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 512.5818181818184
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 516.648484848485
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 516.648484848485
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": false,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "30cd6adb642450e025a72907a9889c80de17fe2712fc8d43042375f418529fd2",
+            "draw": "b163589e34221136581a4bcbeae7132488307df5e132c04a406148d6037ce454",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "935d053207de494058ab44d70b1b22cac22c0dd7b98bc38edfbe3a96aa653082",
+            "draw": "836f9efb393ac12d3f829099c8d9e24afa997833212d59ebdb07fce648522d95",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "e5f2b9d4d6e6df2498172fc7dd65ba7e4d2959419c821d3699bd4c82391a6eb2",
+            "draw": "119fcf71ff799e51c072786af4c78c3c6d13bef63fcbc3882c6cda3da54806e9",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "686caf574b4f03e7451f14aafcb7aa1daddf8173a05468e3d5d4740f17f49843",
+            "draw": "f739e90e26945a57f2bd2bdf1f4e44fe113a9d3cf2ece04bd8b954bb791473d9",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "befa94dc132f0e0f51f0f4a402cf92742ccfc44777c33e6cd888748e7c326f27",
+            "draw": "6c0654db8298a6975234fa6dd13980526ce6a64846a216f5dc03ec4b05a22958",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "1f0dc85dc29645014dede9e0749de3464105cdb07100e8b7461c019ee0554f97",
+            "draw": "d38647464f30b69b44df2553fd74416621144502084b25c7e6fe710a8aaba6c2",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "452da9986dee6e78894bb35d66ab44969e0bf9dfad4493e8de40dce6ef4f41cc",
+            "draw": "98b3c9ebb1607d1cf2310443d3ae54fb8f468ab59c9c04741ed4400e48f598ef",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [
+          {
+            "at": 556.748484848485,
+            "offset": 3.282,
+            "duration": 0.20224000000000003,
+            "rate": 1.0112,
+            "filter": 2050,
+            "type": "lowpass",
+            "peak": 0.13456272889040788,
+            "stop": 556.960484848485
+          },
+          {
+            "at": 556.751484848485,
+            "offset": 0,
+            "rate": 0,
+            "filter": 1599,
+            "type": "bandpass",
+            "peak": 0.1188396286688047,
+            "stop": 556.9520848484849
+          },
+          {
+            "at": 556.868484848485,
+            "offset": 0.642,
+            "duration": 0.274572,
+            "rate": 0.9468,
+            "filter": 610,
+            "type": "lowpass",
+            "peak": 0.11961131456925148,
+            "stop": 557.1704848484849
+          }
+        ],
+        "otherAudio": "0a668ac67cfc5663dc683714a4cc6c347caedd8cd02448a3df37ac265f7de362",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 552.6818181818184
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 3,
+            "clock": 552.6818181818184
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 7,
+            "clock": 556.748484848485
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 10,
+            "clock": 556.748484848485
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": false,
+        "receipts": [
+          {
+            "hp": 12935,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "6fba419b5f3c65592710db67e6f136fd2a3348c0e7b182da5085bc1a19637437",
+            "draw": "16c9bacebe5c856f8e1c2fc3453ef8bea2a8e35a1c988bf498af285bb77f60e2",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "0105a091312b7edeebd6a891692796c8ecd46af9b41ad18cd7325846b322c460",
+            "draw": "74acdd09e12f35bc2cc917626cf7544243dbecd8c2cfa6dfc1f4b27d70fae06d",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "52904cd7a5fa18ed8f32db23aff8db0da9d05ceb491c3edbb3bec02c9ce58a8d",
+            "draw": "2351abb23dd4d228c6f224af74a24fd27461d1d87cf2f28da95e5d7939c19653",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "36e0508de00a5a2b67ba6260764c5f4cfe157b41a4c2ee2a58de9f36073707a5",
+            "draw": "7efede25b0d78488cb13f8ead3845fc6919be409d0e4d6dffb08f7fd8ff0bae6",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "337a2fa63cdd6a82c73d41d55b3aa99db14bdf848e2809656dc5342cf8ea7646",
+            "draw": "b83863f4ebd0401abf5d2a956ca22954884f7b01cb378c722157d08c712705e4",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "937efda777ec1c05600887d1ec1e671b0efff54fdda5ccac633551f9ce582964",
+            "draw": "1db541cebf58d7965990a2ef0e0c951ce90414781959d7d8b35a726330a6db1f",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "4c7255c1b84917e72b896807fbce0a04505cd322252358cb2141507764615740",
+            "draw": "6108b145f4e7f748e153ccacd762e6f85745a8b899ebf1275d90d0ecc2a78c30",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 592.7818181818183
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 592.7818181818183
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 596.8484848484849
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 596.8484848484849
+          }
+        ],
+        "rng": 97
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "hz": 60,
+        "muted": true,
+        "jump": true,
+        "receipts": [
+          {
+            "hp": 5970,
+            "armHP": 3582,
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "time": 1800
+          }
+        ],
+        "snaps": [
+          {
+            "label": "intact",
+            "state": "4d45eaaa3a2438c112bebbef8812c63f63b7ff10f037c7eaabbb535863413bd9",
+            "draw": "659c03cfffe966e888cb4564b79c077194d6c14742dc99118a6182a27b36f0a8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "partial",
+            "state": "d419e50cd3a9b4dbc438b5bc52574f07f89867110af5a3a478d7441fb85fcdd1",
+            "draw": "9af2e1cfbdd24a7a44caf5c28dd372ffae5f304d58350a90897ee8f080d3856e",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "actual-detach",
+            "state": "175018051067c0afd985ade67f1038375a34bf5e1b2a8b5da160eb57b674ba83",
+            "draw": "c72f8e7377372e1efa6cc4f6dc421d4b7d5581a198ce0bc8f3ca80015cd40b0c",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "phase",
+            "state": "4f4c1d56d985c680d117ad2df11608189279eb2326a938bcc7f1f8bb24959b9b",
+            "draw": "dc3d36a75e0c754b6c0ac6277314184068674607834988f89af581c93d2c9ec8",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "no-replay",
+            "state": "ed6c9b16813782e7982ab9735c301ae1035465890db4bca4bef3dd77b96dcf2b",
+            "draw": "6c2a24813c7e47331ed33d6cb148b4b6b4f83d93fb571ee5de46d3bf55827ea3",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-own-warning",
+            "state": "2520d272e86b806376935b1bf95a55c874de89b2abadb37e6447aba8bbcf10ce",
+            "draw": "1bfe6f77d42f7e500b09de51e2f00a5e70f09863bcbe14de4016b40d336cb781",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          },
+          {
+            "label": "arm-defeated",
+            "state": "6976a53df14661d6934ad9101d33d982b72c6f9b769978da832d1ec99517d537",
+            "draw": "84b049bf81164346a7b0fd71f888841998bb9e4d50561f0a279426c0ff986550",
+            "storage": "8bea22f898fca83eeca1c69065fbb1f4c798b7e1be4ee41e584cf31245c45edb"
+          }
+        ],
+        "cues": [],
+        "otherAudio": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "marks": [
+          {
+            "side": "before",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 632.8818181818182
+          },
+          {
+            "side": "after",
+            "kind": "finalGuardian",
+            "x": 120.72866336418045,
+            "y": 112.47039540385013,
+            "index": 0,
+            "clock": 632.8818181818182
+          },
+          {
+            "side": "before",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 636.9484848484848
+          },
+          {
+            "side": "after",
+            "kind": "detachedArm",
+            "x": 120.72866336418045,
+            "y": 150.47039540385015,
+            "index": 0,
+            "clock": 636.9484848484848
+          }
+        ],
+        "rng": 97
+      }
+    ]
+  }
+}

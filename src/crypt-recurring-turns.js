@@ -206,7 +206,11 @@ const CryptRecurringTurns=(()=>{
  }
  function draw(e,x,y){if(!hold(e))return;const q=turn;c.save();
   if(q.kind==="lid"){lidDraw(q);if(q.stage==="warn"||q.stage==="live")pathLine([e,...q.route.slice(q.routeIndex)],"#c8ae80",q.stage==="live");label(X(q.mid.x),Y(q.mid.y)-15,q.stage==="warn"?"КРЫШКА · ОБХОД":"КАМЕННАЯ КРЫШКА","#ecdaa7");}
-  else if(q.kind==="axle"){wheelDraw(q);if(q.stage==="warn"){const a=[];for(let i=0;i<=16;i++)a.push(arcAt(q,i/16));pathLine(a,"#d4af79",false);}label(X(q.anchor.x),Y(q.anchor.y)-24,"СЛОМАННАЯ ОСЬ","#edd2a1");}
+  else if(q.kind==="axle"){wheelDraw(q);if(q.stage==="warn"){const a=[];for(let i=0;i<=16;i++)a.push(arcAt(q,i/16));
+   // The committed body sweep reaches R.bodyReach in world space. Keep the
+   // original dashed centerline; show the same projected contact width under it.
+   c.save();c.translate(X(0),Y(0));c.scale(1,.72);c.strokeStyle="#d4af79";c.globalAlpha=.13;c.lineWidth=R.bodyReach*2;c.lineCap="round";c.lineJoin="round";c.beginPath();for(const [i,v] of a.entries())i?c.lineTo(v.x,v.y):c.moveTo(v.x,v.y);c.stroke();c.restore();
+   pathLine(a,"#d4af79",false);}label(X(q.anchor.x),Y(q.anchor.y)-24,"СЛОМАННАЯ ОСЬ","#edd2a1");}
   else{lensDraw(q);label(X(q.lens.x),Y(q.lens.y)-27,q.stage==="aim"?"ИРИС · ЛУЧ":"ИРИС НА ОБЕЛИСКЕ","#e4c4ef");}
   c.restore();
  }

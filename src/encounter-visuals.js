@@ -49,9 +49,11 @@ function drawRandomEncounter(){
  c.save();
  // A sortie has no stay-in-siege-area requirement; the old ellipse would
  // falsely suggest the return distance. Its actual objective is the doors.
- if(active&&!e.sortie&&["arena","rest","siege","rain"].includes(e.mode)){
-  const r=e.mode==="arena"?e.arenaRadius:e.mode==="rest"?45:e.mode==="rain"?130:85;
-  c.globalAlpha=.13;weaponEllipse(x,y,r,r*.72,col,1,true);c.globalAlpha=.65;weaponEllipse(x,y,r,r*.72,col,2);
+ if(active&&!e.sortie&&(e.altarTrial||["arena","rest","siege","rain"].includes(e.mode))){
+  const r=e.altarTrial?ALTAR_TRIAL.radius:e.mode==="arena"?e.arenaRadius:e.mode==="rest"?45:e.mode==="rain"?130:85;
+  // The altar boundary is a real failure limit, not decorative aura.
+  if(e.altarTrial){c.globalAlpha=.66;weaponEllipse(x,y,r,r*.72,col,1.35);}
+  else{c.globalAlpha=.13;weaponEllipse(x,y,r,r*.72,col,1,true);c.globalAlpha=.65;weaponEllipse(x,y,r,r*.72,col,2);}
   if(e.mode==="arena")for(let i=0;i<24;i++){const a=i*Math.PI/12;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.72;rect(px-7,py-15,14,17,"#463957");rect(px-6,py-15,12,4,"#ad8abe");rect(px-2,py-6,4,4,"#c8a9e3");}
  }
  // Ordinary discovery is conveyed by the original event object and the
@@ -102,7 +104,7 @@ function drawRandomEncounter(){
   }else{c.fillStyle="#15131ddd";c.fillRect(x-69,yy-10,138,14);c.fillStyle=col;c.fillText(label,x,yy);}
   if(active){rect(x-26,yy+7,52,4,"#3b2633");rect(x-26,yy+7,52*clamp(e.hp/e.maxHp,0,1),4,"#9ad398");}
  }
- if(active&&e.mode==="rain")for(const h of e.hazards){const hx=X(h.x),hy=Y(h.y),ratio=h.hit?1:clamp((time-h.warnAt)/(h.strikeAt-h.warnAt),0,1);c.save();c.globalAlpha=h.hit?.42:.10+ratio*.12;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#d84757",1,true);c.globalAlpha=h.hit?.9:.75;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#ff7b82",2);weaponEllipse(hx,hy,h.radius*ratio,h.radius*.72*ratio,"#ff9b9a",1.3);if(h.hit){line(hx-11,hy-45,hx,hy+2,"#f78a88",2);line(hx+9,hy-39,hx,hy+2,"#a22439",3);glow(hx,hy,34,"#e85e6c");}c.restore();}
+ if(active&&(e.mode==="rain"||e.altarTrial))for(const h of e.hazards){const hx=X(h.x),hy=Y(h.y),ratio=h.hit?1:clamp((time-h.warnAt)/(h.strikeAt-h.warnAt),0,1);c.save();c.globalAlpha=h.hit?.42:.10+ratio*.12;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#d84757",1,true);c.globalAlpha=h.hit?.9:.75;weaponEllipse(hx,hy,h.radius,h.radius*.72,"#ff7b82",2);weaponEllipse(hx,hy,h.radius*ratio,h.radius*.72*ratio,"#ff9b9a",1.3);if(h.hit){line(hx-11,hy-45,hx,hy+2,"#f78a88",2);line(hx+9,hy-39,hx,hy+2,"#a22439",3);glow(hx,hy,34,"#e85e6c");}c.restore();}
  // Each magical/fire motif owns its genuine attached light, if any.
  c.restore();
 }

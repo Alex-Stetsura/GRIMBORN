@@ -12,7 +12,7 @@ const buttons=Object.fromEntries(ids.map(id=>[id,node('target-'+id,{control:id})
 const frame=get('mcPreview');frame.querySelectorAll=()=>Object.values(buttons);frame.querySelector=s=>buttons[s.match(/data-control="([^"]+)"/)[1]];
 const choices=[...['left','right'].map(hand=>node('hand-'+hand,{hand})),...['fixed','floating'].map(mode=>node('mode-'+mode,{mode})),...ids.map(select=>node('select-'+select,{select}))];
 const doc={getElementById:get,activeElement:null,hidden:false,addEventListener(k,f){docHandlers[k]=f;},body:{appendChild(el){overlay=el;}},createElement(){const el=node('overlay');el.querySelector=s=>get(s.slice(1));el.querySelectorAll=s=>choices.filter(e=>s.includes(Object.keys(e.dataset)[0]));return el;}};
-const ctx=vm.createContext({document:doc,innerWidth:390,innerHeight:844,getComputedStyle:()=>({display:'none'}),localStorage:{getItem:()=>null,setItem:(k,v)=>writes.push([k,v])},addEventListener:(k,f)=>handlers[k]=f,window:null,gameSettings:{joystick:true},release(){}});ctx.window=ctx;
+const ctx=vm.createContext({document:doc,innerWidth:390,innerHeight:844,getComputedStyle:()=>({display:'none'}),localStorage:{getItem:k=>writes.findLast(row=>row[0]===k)?.[1]??null,setItem:(k,v)=>writes.push([k,v])},addEventListener:(k,f)=>handlers[k]=f,window:null,gameSettings:{joystick:true},release(){}});ctx.window=ctx;
 vm.runInContext(fs.readFileSync(root+'/src/mobile-controls.js','utf8'),ctx);
 vm.runInContext('MobileControls.init();MobileControls.open()',ctx);
 const ev=(id,x=0,y=0)=>({pointerId:id,clientX:x,clientY:y,cancelable:true,preventDefault(){this.prevented=true}});
