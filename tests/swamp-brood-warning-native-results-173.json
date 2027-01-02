@@ -1,0 +1,237 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "mode": "edge",
+      "canvas": [
+        390,
+        844
+      ],
+      "changed": 19662,
+      "interior": 13088,
+      "maxDist": 12.325361850797178,
+      "neutralExact": true,
+      "activeExact": true,
+      "hit": {
+        "damage": 6.825222601343995,
+        "x": -593.406499864447,
+        "y": -401.6832419486019,
+        "kind": "mire-brood",
+        "hp": 118.174777398656,
+        "time": 361.86666666666497
+      },
+      "geom": {
+        "W": 195,
+        "H": 422,
+        "paths": [
+          [
+            [
+              79,
+              147
+            ],
+            [
+              91,
+              237
+            ]
+          ],
+          [
+            [
+              103,
+              147
+            ],
+            [
+              128,
+              237
+            ]
+          ]
+        ],
+        "player": [
+          98,
+          211
+        ],
+        "R": 12
+      },
+      "oldSHA": "f8957ee40e790fa65b1a46a29acb9c74562173f65281d70ce9a5dee7546cb5fc",
+      "newSHA": "38ecaafdc1d240b6a8a77f9255004ff271147ffd69d2dc645625ee83c2aa0e09",
+      "physicalIPhone": false
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "mode": "second-edge",
+      "canvas": [
+        390,
+        844
+      ],
+      "changed": 19104,
+      "interior": 12659,
+      "maxDist": 12.325361850797186,
+      "neutralExact": true,
+      "activeExact": true,
+      "hit": {
+        "damage": 6.825222601343995,
+        "x": -580.3027544152328,
+        "y": -401.2236382227353,
+        "kind": "mire-brood",
+        "hp": 118.174777398656,
+        "time": 361.8499999999983
+      },
+      "geom": {
+        "W": 195,
+        "H": 422,
+        "paths": [
+          [
+            [
+              66,
+              147
+            ],
+            [
+              78,
+              236
+            ]
+          ],
+          [
+            [
+              90,
+              147
+            ],
+            [
+              115,
+              236
+            ]
+          ]
+        ],
+        "player": [
+          98,
+          211
+        ],
+        "R": 12
+      },
+      "oldSHA": "39be6e22b95e95b8e96833efeb61f26956c8c03e90ed01d09302c6a6214e5222",
+      "newSHA": "10152622aa791af8893a64747a3aeba0e58a56f871678e111834b561cef26eb5",
+      "physicalIPhone": false
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "mode": "edge",
+      "canvas": [
+        844,
+        390
+      ],
+      "changed": 18257,
+      "interior": 11980,
+      "maxDist": 12.407909228381433,
+      "neutralExact": true,
+      "activeExact": true,
+      "hit": {
+        "damage": 6.825222601343995,
+        "x": -601.6832419486019,
+        "y": -456.593500135553,
+        "kind": "mire-brood",
+        "hp": 118.174777398656,
+        "time": 361.86666666666497
+      },
+      "geom": {
+        "W": 422,
+        "H": 195,
+        "paths": [
+          [
+            [
+              123,
+              111
+            ],
+            [
+              247,
+              102
+            ]
+          ],
+          [
+            [
+              123,
+              94
+            ],
+            [
+              247,
+              76
+            ]
+          ]
+        ],
+        "player": [
+          211,
+          98
+        ],
+        "R": 12
+      },
+      "oldSHA": "285492214879fd035c974e2600534ac38564451f90f470d396cd4e66693c8320",
+      "newSHA": "61aa6ac299607cfce3942405f2f067570a497d9b3d6065612311da7a4e47c510",
+      "physicalIPhone": false
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "mode": "second-edge",
+      "canvas": [
+        844,
+        390
+      ],
+      "changed": 18160,
+      "interior": 11853,
+      "maxDist": 12.401670152335917,
+      "neutralExact": true,
+      "activeExact": true,
+      "hit": {
+        "damage": 6.825222601343995,
+        "x": -601.2236382227353,
+        "y": -469.69724558476713,
+        "kind": "mire-brood",
+        "hp": 118.174777398656,
+        "time": 361.8499999999983
+      },
+      "geom": {
+        "W": 422,
+        "H": 195,
+        "paths": [
+          [
+            [
+              122,
+              120
+            ],
+            [
+              246,
+              112
+            ]
+          ],
+          [
+            [
+              122,
+              103
+            ],
+            [
+              246,
+              85
+            ]
+          ]
+        ],
+        "player": [
+          211,
+          98
+        ],
+        "R": 12
+      },
+      "oldSHA": "f1104843f5e90d9beee218c90d2ac9768d856c762ea5250732a72c84c7e48dbe",
+      "newSHA": "bb4e52d774d1e6af36b524727a015568194164c1d22f9e785bd8c17d487055fa",
+      "physicalIPhone": false
+    }
+  ]
+}

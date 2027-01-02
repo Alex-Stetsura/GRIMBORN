@@ -85,3 +85,10 @@ a physical validation session; do not lower or repeatedly rerun held
 render timing gates. The stable game remains playable while independent,
 specific candidate changes are developed and verified. Do not equate
 hourly releases, test counts or archive size with finished quality.
+
+## Release-gate follow-up through the verified TEST.172 release
+
+- Twenty original personal-technique build goals can now be chosen before an ordinary run; no ranks or items granted. Both orientations, 40 controlled starts, 720 legal offer rolls compared with existing manual focus, exact opt-out. A fresh ordinary Malkar run earned and used the selected technique at level 8 with no purchases in 87.48 seconds before the planned research stop. It was not a map clear. `QA-SIGNATURE-MENU-PLAN172.md`.
+- Actual earned Morbius victory in Bloody Village, Wanderer, 32:34.56, level 27, 4596 kills, actual Guardian and detached arm defeated, 8/9 recurring defeated, near-death minimum 0.7% health. Different budget/scroll and seed than prior losses; no class stat changes. `QA-MORBIUS-VILLAGE172.md`.
+- Native Village Censer casts now show their existing rounded contact limits (no combat change), and final Guardian victory cinematics retain the visible duration across hidden page events. `QA-VILLAGE-CENSER-CAP172.md`, `QA-SEAL-CINEMATIC-LIFECYCLE172.md`.
+- 92 combined checks passed, native resource closure 289 paths /245128704 bytes, 94 portable parts /260 modules. Exact public desktop Chrome verified the genuine build-menu selection and Arsenal goal card. No physical iPhone, no signed native app. Held rank confirmation graphic and previous material-render prototypes are not live; local Chromium unavailable, do not claim new visual/performance results.

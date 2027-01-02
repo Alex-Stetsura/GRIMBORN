@@ -1,0 +1,13 @@
+# TEST.173 candidate — material feedback for carried swamp flame
+
+Exact TEST.172 reference: local commit `5042cf538d43fce07d2a31056c9571e183f2c60e` and tree `ed9d3014f724389288d7a0b5416d24c152832f48`.
+
+"Огни на насыпи" already has a finite flame that can expire even without enemy damage. Both committed ignition and extinguishing previously triggered a visual/toast state change but no corresponding audio cue. A player looking at the crowd instead of the HUD may miss the transition. Two distinct short cues now respond to the existing native beacon events: ignition fire/metal and extinguishing wet/cloth, from the original shared material Foley buffer. The guard checks the current actual swamp expedition ID, index, lamp and flame state. No change to timings, routes, enemies, mechanics, visuals, XP, payouts, saves, music, or RNG; no sustained layer, new sample bank or timer. Existing priority, mute, pause, running context and shared voice limits remain authoritative.
+
+## Paired source evidence
+
+`node tests/swamp-beacon-audio173.cjs --compare ../exact-172`
+
+16 controlled native pairs (both 390x844 and 844x390, 22 and 60 Hz, music disabled/independent SFX enabled or muted, safe and risky paths). Starting fixture explicitly places the character at the actual legal source to isolate the leg; subsequent trips use native walking, actual E interactions, actual native timer expiry (no forced flame value), and actual risk hold. Unrelated ordinary spawn schedule suppressed; encounter targets still created by the original logic, no organic complete combat claim. Pausing during the held flame prevents time advance or E. Relight/retry do not replay an ignition cue. Native source expiry happened after ~15 seconds; risky final expiry after ~18 seconds, retry and actual third light follow. 64 accepted ignition/expiry receipts, 152 equal gameplay/storage/render-command snapshots, exact RNG and non-beacon audio graph per pair. Held source and repeated drawing remain silent. Candidate emits exactly 64 additional graph voices across the unmuted fixtures, zero while SFX muted and zero in baseline; final death yields no payout/additional sound. Same 2 shared PCM buffers across 2 contexts. No actual listening, physical iPhone, or full device performance claim. Existing swamp expedition payout, art and unrelated mode gate tests separately remain authoritative.
+
+Files: `src/audio.js` SHA256 6c75e9a44f7feef58b829ff8712110c3f5d666d42295c50f3961ea6e533be008; `tests/swamp-beacon-audio173.cjs` SHA256 6a93104ff69f513055b6c56771e6736cc154bb24acb273a9d4c44cdce1663606; paired result JSON SHA256 d8f74ec13a92b69db6d53fbf1102513812f72fc3aa9663df0616c1938fadbd78.

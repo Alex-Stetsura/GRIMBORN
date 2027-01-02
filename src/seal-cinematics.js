@@ -629,7 +629,8 @@ const GuardianCinematic=(()=>{
   paintStory(ctx,q,1.7+index*.17,220,104);ctx.restore();lastInlineKey=scene.id+":"+index;inlineT=0;
  }
  GameEvents.on("run:beforeStart",()=>{skip();endDialogue();});
- // Escape/Enter skip the topmost cinematic only; underlying dialogue stays open.
- addEventListener("keydown",ev=>{if(!active)return;if(["Escape","Enter","Space","ArrowRight","ArrowLeft"].includes(ev.code)){ev.preventDefault();ev.stopImmediatePropagation?.();skip();}},true);
+ // A fresh shortcut skips only the topmost cinematic. Consume auto-repeat
+ // from a held combat/movement key without closing the film or dialogue.
+ addEventListener("keydown",ev=>{if(!active)return;if(["Escape","Enter","Space","ArrowRight","ArrowLeft"].includes(ev.code)){ev.preventDefault();ev.stopImmediatePropagation?.();if(!ev.repeat)skip();}},true);
  return Object.freeze({play,story,skip,update,inline,dialogue,updateDialogue,endDialogue,get dialogueActive(){return !!conversation;},get dialogueDetails(){return conversation?{id:conversation.id,speaker:conversation.speaker,index:conversation.index,cam:conversation.cam,target:conversation.target,zoom:conversation.zoom,cast:[...conversation.cast]}:null;},theme:m=>THEMES[m]||null,get active(){return active?.kind||null;},get details(){return active?{kind:active.kind,map:active.map,hero:active.hero,stage:active.stage}:null;}});
 })();

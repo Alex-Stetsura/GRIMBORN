@@ -1,0 +1,170 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "all20Exact": true,
+    "originalWagonExact": true,
+    "layouts": [
+      {
+        "area": 0,
+        "allowed": true,
+        "defaultTime": 10.86363636363636,
+        "carryTime": 12.045454545454529,
+        "result": {
+          "amount": 45,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      },
+      {
+        "area": 1,
+        "allowed": true,
+        "defaultTime": 10.86363636363636,
+        "carryTime": 12.045454545454529,
+        "result": {
+          "amount": 51.75,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      },
+      {
+        "area": 2,
+        "allowed": true,
+        "defaultTime": 10.86363636363636,
+        "carryTime": 12.045454545454529,
+        "result": {
+          "amount": 58.5,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      },
+      {
+        "area": 4,
+        "allowed": true,
+        "defaultTime": 10.86363636363636,
+        "carryTime": 12.045454545454529,
+        "result": {
+          "amount": 72,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      }
+    ],
+    "modesExact": true,
+    "failuresNoReward": true,
+    "blockedFallback": true,
+    "farCulled": true,
+    "defaultHoldSurvivesDamage": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "all20Exact": true,
+    "originalWagonExact": true,
+    "layouts": [
+      {
+        "area": 0,
+        "allowed": true,
+        "defaultTime": 10.750000000000135,
+        "carryTime": 11.550000000000175,
+        "result": {
+          "amount": 45,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      },
+      {
+        "area": 1,
+        "allowed": true,
+        "defaultTime": 10.750000000000135,
+        "carryTime": 11.550000000000175,
+        "result": {
+          "amount": 51.75,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      },
+      {
+        "area": 2,
+        "allowed": true,
+        "defaultTime": 10.750000000000135,
+        "carryTime": 11.550000000000175,
+        "result": {
+          "amount": 58.5,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      },
+      {
+        "area": 4,
+        "allowed": true,
+        "defaultTime": 10.750000000000135,
+        "carryTime": 11.550000000000175,
+        "result": {
+          "amount": 72,
+          "extraXP": 0,
+          "bonus": "+25 максимум HP"
+        },
+        "enemyCount": 12,
+        "dropped": true,
+        "stash": {
+          "x": 118,
+          "y": 0
+        }
+      }
+    ],
+    "modesExact": true,
+    "failuresNoReward": true,
+    "blockedFallback": true,
+    "farCulled": true,
+    "defaultHoldSurvivesDamage": true
+  }
+]
