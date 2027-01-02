@@ -2,6 +2,10 @@
 // and the existing standard quest occupies an authored gate and banner.
 const FortressSiege=(()=>{
  const physicalKind=k=>k==="siegeBolt"||k==="guardianFortress";
+ // A centre-line clip may leave the side of a wide strip behind a wall corner.
+ // Keep the same committed source for the actual player contact as for clipping.
+ // Overhead falling discs and the special shutter/gate patterns are unchanged.
+ const blockedStrip=(kind,q,ox,oy,player,mapId=map)=>mapId===4&&physicalKind(kind)&&q.shape==="strip"&&!!LocationGeometry.projectileBlock(mapId,ox,oy,player.x-ox,player.y-oy,1);
  function clip(kind,zones,origin,mapId=map){
   if(mapId!==4||!physicalKind(kind))return zones;
   // A segmented lane still has a single physical origin. Clip every strip
@@ -178,5 +182,5 @@ const FortressSiege=(()=>{
    c.beginPath();c.ellipse(x,y,21,9,0,-Math.PI/2,-Math.PI/2+Math.min(1,s.capture/1.2)*Math.PI*2);c.stroke();c.restore();
   }
  }
- return Object.freeze({clip,physicalKind,fireGates,shuttersEligible,beginShutters,trackShutters,layout,hold,update,status,markers,draw});
+ return Object.freeze({clip,physicalKind,blockedStrip,fireGates,shuttersEligible,beginShutters,trackShutters,layout,hold,update,status,markers,draw});
 })();

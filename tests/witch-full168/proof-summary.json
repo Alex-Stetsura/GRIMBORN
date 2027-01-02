@@ -1,0 +1,251 @@
+{
+  "won": false,
+  "death": true,
+  "timeout": false,
+  "seed": 12869323,
+  "time": 1656.08,
+  "hp": -2.12,
+  "maxHp": 184,
+  "kills": 8127,
+  "level": 38,
+  "bosses": [
+    {
+      "wave": 1,
+      "type": 0,
+      "finalGuardian": false,
+      "title": "КОСТЯНОЙ МАРШАЛ",
+      "start": 180,
+      "hp": 1049,
+      "maxHp": 1049,
+      "end": 205
+    },
+    {
+      "wave": 2,
+      "type": 1,
+      "finalGuardian": false,
+      "title": "ПРИЗРАЧНЫЙ АББАТ",
+      "start": 360,
+      "hp": 1727,
+      "maxHp": 1727,
+      "end": 383
+    },
+    {
+      "wave": 3,
+      "type": 2,
+      "finalGuardian": false,
+      "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+      "start": 540,
+      "hp": 2635,
+      "maxHp": 2635,
+      "end": 596
+    },
+    {
+      "wave": 4,
+      "type": 3,
+      "finalGuardian": false,
+      "title": "ПАДШИЙ МАРШАЛ",
+      "start": 720,
+      "hp": 3807,
+      "maxHp": 3807,
+      "end": null,
+      "remainingHp": 821
+    },
+    {
+      "wave": 5,
+      "type": 5,
+      "finalGuardian": false,
+      "title": "БАГРОВЫЙ СТРЕЛОК",
+      "start": 900,
+      "hp": 5274,
+      "maxHp": 5274,
+      "end": 1180
+    },
+    {
+      "wave": 6,
+      "type": 6,
+      "finalGuardian": false,
+      "title": "МАГ ПЕЧАТЕЙ",
+      "start": 1080,
+      "hp": 7069,
+      "maxHp": 7069,
+      "end": 1393
+    },
+    {
+      "wave": 7,
+      "type": 0,
+      "finalGuardian": false,
+      "title": "КОСТЯНОЙ МАРШАЛ",
+      "start": 1260,
+      "hp": 9223,
+      "maxHp": 9223,
+      "end": 1445
+    },
+    {
+      "wave": 8,
+      "type": 1,
+      "finalGuardian": false,
+      "title": "ПРИЗРАЧНЫЙ АББАТ",
+      "start": 1440,
+      "hp": 11769,
+      "maxHp": 11769,
+      "end": 1532
+    },
+    {
+      "wave": 9,
+      "type": 2,
+      "finalGuardian": false,
+      "title": "ПЕПЕЛЬНЫЙ ПАЛАЧ",
+      "start": 1620,
+      "hp": 14739,
+      "maxHp": 14739,
+      "end": null,
+      "remainingHp": 11274
+    }
+  ],
+  "upgradeCount": 37,
+  "evolutions": [
+    "Эволюция: Погребальная стая",
+    "Эволюция: Копьё вечности",
+    "Эволюция: Грозовой разряд"
+  ],
+  "purchases": [
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 526
+    },
+    {
+      "id": "hp",
+      "key": "health",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 441
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 391
+    },
+    {
+      "id": "damage",
+      "key": "damage",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 306
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 256
+    },
+    {
+      "id": "armor",
+      "key": "armor",
+      "rank": 2,
+      "cost": 85,
+      "goldAfter": 171
+    },
+    {
+      "id": "regen",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 121
+    },
+    {
+      "id": "speed",
+      "key": "health",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 71
+    },
+    {
+      "id": "splash",
+      "key": "damage",
+      "rank": 1,
+      "cost": 50,
+      "goldAfter": 21
+    }
+  ],
+  "cashStart": 21,
+  "payout": {
+    "total": 302,
+    "earned": 241,
+    "lost": 61
+  },
+  "finalWallet": 262,
+  "damageEvents": {
+    "count": 197,
+    "sum": 1841.6934681338068
+  },
+  "deathCause": {
+    "type": "hurt",
+    "at": 1656.0799999990738,
+    "x": 5152,
+    "y": 3691.2,
+    "hp": 0,
+    "maxHp": 184,
+    "sourceType": 0,
+    "big": false,
+    "kind": "contact",
+    "kindLabel": "Контакт",
+    "title": "Скелет",
+    "attack": "Контакт",
+    "mode": "contact",
+    "tip": "Контактный урон: держи дистанцию до врага. Запись не доказывает, что в эту секунду был доступен безопасный путь.",
+    "icon": "⚔",
+    "sx": 5150.3,
+    "sy": 3682.7,
+    "hpBefore": 2.962609562437196,
+    "amount": 2.962609562437196,
+    "armor": 1.4012000639995725,
+    "trait": 2.858448130559127,
+    "resolved": 5.081685565438449,
+    "lethal": true
+  },
+  "lowHpSeconds": 8.48,
+  "minimumHpAt": 1655.32,
+  "minAliveHpRatio": 0.009,
+  "casts": 3132,
+  "impacts": 8459,
+  "acceptedPrimary": 8456,
+  "primaryAppliedDamage": 310950.22611044254,
+  "ultimateUses": 67,
+  "ultimateMarks": 266,
+  "ultimateBursts": 265,
+  "ultimateStages": {
+    "hex-mark": 266,
+    "hex-burst": 265
+  },
+  "acceptedDashes": 346,
+  "defended": {
+    "silentBell": 20
+  },
+  "hurtCount": 197,
+  "appliedHurt": 1852.658392130806,
+  "revives": 0,
+  "guardianDeath": null,
+  "finalStats": {
+    "damage": 41.60585,
+    "speed": 84.296,
+    "regen": 1.03,
+    "armor": 0.15000000000000002,
+    "rate": 0.5,
+    "fire": 0,
+    "bolt": 6,
+    "blades": 0,
+    "multi": 1,
+    "spear": 5,
+    "poison": 0,
+    "ice": 0,
+    "gust": 0,
+    "dragon": 0,
+    "leech": 0.02
+  }
+}

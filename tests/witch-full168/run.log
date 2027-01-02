@@ -1,0 +1,16 @@
+Ведьма | starter | 1 | 12869323 | 1656.08 | 8127 | 38 | DEATH | HP -2.12/184 | bosses 7/9 | dash 346
+[
+  {
+    "hero": 6,
+    "name": "Ведьма",
+    "wins": 0,
+    "deaths": 1,
+    "minTime": 1656.08,
+    "maxTime": 1656.08,
+    "avgTime": 1656.08,
+    "avgKills": 8127,
+    "avgLevel": 38,
+    "avgMinAliveHpRatio": 0.01,
+    "avgLowHpSeconds": 8.48
+  }
+]

@@ -11,7 +11,7 @@ viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="GRIMBORN">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="app/icon-180.png">
-<title>GRIMBORN 0.9.0 · 3D SOLO TEST.167</title>
+<title>GRIMBORN 0.9.0 · 3D SOLO TEST.168</title>
 <style>
 :root{
  --ink:#08090f;--panel:#11131d;--panel2:#191b28;--line:#343344;
@@ -287,6 +287,7 @@ body.intro-active #hud,body.intro-active #dash,body.intro-active #pause,body.int
 @media(prefers-reduced-motion:reduce){.intro-vignette,.intro-text{animation:none}}
 .bestiary-region{margin:8px 0;padding:7px 10px;background:#10121b;border:1px solid #49433a;border-radius:6px}.bestiary-region summary{cursor:pointer;min-height:44px;padding:8px 4px;color:#ecd5ad;text-align:left;font-weight:650}.bestiary-region summary span{font-size:14px}.bestiary-region summary small{display:block;color:#a6a3ad;font-size:11px;font-weight:400;margin-left:19px;margin-top:3px}.bestiary-region[open]{border-color:#9c8060}.bestiary-region .section-label{margin-top:10px}
 .bestiary-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:left;padding:10px;border:1px solid #383542;background:#0d0f18;margin:5px 0;border-radius:4px}.bestiary-entry span{font-size:13px;font-weight:650}.bestiary-entry small{display:block;color:#a6a3ad;font-size:10px;margin-top:3px;line-height:1.35}
+.bestiary-observed{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.bestiary-observed>div{min-width:0}.bestiary-observed+.gold{flex-shrink:0}.bestiary-portrait{display:block;flex:0 0 48px;width:48px;height:48px;background:url("art/bestiary-portraits.webp?v=43c1cdaa") var(--face-x) var(--face-y)/384px 384px no-repeat;image-rendering:auto}
 
 /* Handcrafted GRIMBORN inventory tiles, crisp at any phone pixel density. */
 .game-icon{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--icon-accent) 18%,#15131c),#100f17 82%);border:1px solid var(--icon-accent);border-radius:5px;box-shadow:inset 0 0 0 2px #121019,0 2px 6px #0007;vertical-align:middle}
@@ -403,10 +404,10 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script src="src/performance.js?v=883cd9540b3635ef"></script>
 <script src="src/audio.js?v=c606f4e7faa0c09c"></script>
 <script src="src/location-geometry.js?v=2905e3cbd83827bb"></script>
-<script src="src/fortress-siege.js?v=0d273af6b8e39b01"></script>
+<script src="src/fortress-siege.js?v=59c9e2d28663bf86"></script>
 <script src="src/morbius-trail.js?v=2e63d5c8dc5c3e21"></script>
 <script src="src/enemy-config.js?v=aa8882776a0caab9"></script>
-<script src="src/bosses.js?v=e19f2c8a198ebd28"></script>
+<script src="src/bosses.js?v=14c32efd476017cb"></script>
 <script src="src/elite-enemies.js?v=e415c011611fb51f"></script>
 <script src="src/enemies.js?v=14071891cd04b8b0"></script>
 <script src="src/element-reactions.js?v=69862f0cc60d4ff6"></script>
@@ -448,7 +449,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script src="src/guardian-battle-shifts.js?v=542f01c3ed643f9c"></script>
 <script src="src/guardians.js?v=2cf91dd8352558a1"></script>
 <script src="src/hero-ultimates.js?v=d85b5beb906e1d4e"></script>
-<script src="src/challenges.js?v=93042ad2db85a540"></script>
+<script src="src/challenges.js?v=9251fa6065db9681"></script>
 <script src="src/recurring-turning-points.js?v=8ea8a2a1773417fa"></script>
 <script src="src/recurring-boss-shifts.js?v=b1fa911d4fc50b60"></script>
 <script src="src/recurring-boss-pressures.js?v=75ac4b89ebc00952"></script>
@@ -462,7 +463,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script src="src/village-censer.js?v=67469ceb64746c53"></script>
 <script src="src/map-enemies.js?v=ef9089ce1442cefd"></script>
 <script src="src/cave-enemies.js?v=990f97447ffc1593"></script>
-<script src="src/night-enemies.js?v=5591977a28810326"></script>
+<script src="src/night-enemies.js?v=68709d8df802b72c"></script>
 <script src="src/forge-pendulum.js?v=3541e571622c1288"></script>
 <script src="src/swamp-brood.js?v=fc8c0071d3cd2b81"></script>
 <script src="src/choir-gate.js?v=6a4d0663612dcb1c"></script>
@@ -483,7 +484,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script src="src/story-ui.js?v=c8490f79c605933c"></script>
 <script src="src/chapter-mastery-ui.js?v=c746e8317199459f"></script>
 <script src="src/hero-profiles.js?v=e5c2d811e4df84cb"></script>
-<script src="src/ui.js?v=d9667f88aeb58317"></script>
+<script src="src/ui.js?v=e9aef3e630b15939"></script>
 <script src="src/visual-polish.js?v=813ded4fec090901"></script>
 <script src="src/light-atlas.js?v=a688b56549bab085"></script>
 <script src="src/side-quest-visuals.js?v=3f051b3589716918"></script>
@@ -621,7 +622,7 @@ button.upgrade-option{display:flex;align-items:center;text-align:left;gap:12px;p
 <script src="src/ultimate-visuals.js?v=78856248700d1941"></script>
 <script src="src/animation.js?v=71cb9b9be3af29e1"></script>
 <script src="src/mobile-controls.js?v=49859fd91eb83260"></script>
-<script src="src/input.js?v=62aba78ee8e1de24"></script>
+<script src="src/input.js?v=df7274ecc5e87a6b"></script>
 <script src="src/save-transfer.js?v=2eb5f521dd140cf6"></script>
 <script src="settings.js?v=4b2ad63902388c48"></script>
 <script>MobileControls.init();</script>

@@ -1,0 +1,553 @@
+{
+  "status": "PASS",
+  "physicalIPhone": false,
+  "controlledFixtures": true,
+  "rows": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "dash-99-guardian",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Сотня шагов сквозь смерть<br><small>Рывки: 99/100 · не хватает 1<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>⚒ РЫВКИ 99/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "dash-100-dead",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Сотня шагов сквозь смерть<br><small>Рывки: 100/100<br>Хранитель не побеждён. Герой погиб.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>⚒ РЫВКИ 100/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "dash-new-unsaved",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Берсерк<br>Сотня шагов сквозь смерть<br><small>Рывки: 100/100<br>Хранитель побеждён.<br>Награда получена в этой сессии, сохранение не подтверждено.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Берсерк<br>⚒ РЫВКИ 100/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Берсерк"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "dash-repeat",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО<br>Сотня шагов сквозь смерть<br><small>Рывки: 100/100<br>Хранитель побеждён.<br>Награда уже открыта. Повторная награда не начисляется.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО<br>⚒ РЫВКИ 100/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "solo-8-final-exit",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Оружие последнего воина<br><small>Волновые боссы: 8/9 · условие одного оружия соблюдено<br>Хранитель побеждён, финальная победа не засчитана. Выход из забега.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>♜ БОССЫ 8/9 · ОДНО ОРУЖИЕ</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "solo-violation",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Оружие последнего воина<br><small>Волновые боссы: 0/9 · условие одного оружия нарушено<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "solo-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Проклятый рыцарь<br>Оружие последнего воина<br><small>Волновые боссы: 9/9 · условие одного оружия соблюдено<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Проклятый рыцарь<br>♜ БОССЫ 9/9 · ОДНО ОРУЖИЕ</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Проклятый рыцарь"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "noheal-dead",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Обет истекающей крови<br><small>Обет: лечение и воскрешения запрещены<br>Хранитель не побеждён. Герой погиб.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>☾ ЛЕЧЕНИЕ ЗАПРЕЩЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "noheal-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Ведьма<br>Обет истекающей крови<br><small>Обет: лечение и воскрешения запрещены<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Ведьма<br>☾ ЛЕЧЕНИЕ ЗАПРЕЩЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Ведьма"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "swift-missed-wave2",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Хронометр палача<br><small>Волновые боссы в срок: 1/3 · первый незасчитанный срок: 09:00 (волна 2)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "swift-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Часы палача<br>Хронометр палача<br><small>Волновые боссы в срок: 3/3<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Часы палача<br>⌛ В СРОК 3/3</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Часы палача"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "hunt-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Кровь ста пятидесяти<br><small>Обычные враги: 149/150 · до 10:00 (срок истёк)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "hunt-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Осколок охотника<br>Кровь ста пятидесяти<br><small>Обычные враги: 150/150 · до 10:00<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Осколок охотника<br>◆ ОХОТА 150/150 · ДО 10:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Осколок охотника"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "forge-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Кузница двух стихий<br><small>Разные эволюции: 1/2 · до 20:00 (срок истёк)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "forge-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать кузницы<br>Кузница двух стихий<br><small>Разные эволюции: 2/2 · до 20:00<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать кузницы<br>✦ ЭВОЛЮЦИИ 2/2 · ДО 20:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Печать кузницы"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "brink-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>На грани могилы<br><small>HP ниже 35%: 20/45 с · до 15:00 (срок истёк)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "brink-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать стойкости<br>На грани могилы<br><small>HP ниже 35%: 45/45 с · до 15:00<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать стойкости<br>☠ НА ГРАНИ 45/45с · ДО 15:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Печать стойкости"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "forge-early-exit",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Кузница двух стихий<br><small>Разные эволюции: 1/2 · до 20:00<br>Хранитель не побеждён. Выход из забега.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✦ ЭВОЛЮЦИИ 1/2 · ДО 20:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "ordinary-no-trial",
+      "receipt": null,
+      "old": null,
+      "onlyReceiptChanged": false,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "echo-legacy-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО · ВЫЗОВ ПРОПУЩЕН</p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО · ВЫЗОВ ПРОПУЩЕН</p>",
+      "onlyReceiptChanged": false,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "label": "echo-equal-exit",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО РАВНЫХ · ИСПЫТАНИЕ ПРЕРВАНО</p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО РАВНЫХ · ИСПЫТАНИЕ ПРЕРВАНО</p>",
+      "onlyReceiptChanged": false,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "dash-99-guardian",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Сотня шагов сквозь смерть<br><small>Рывки: 99/100 · не хватает 1<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>⚒ РЫВКИ 99/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "dash-100-dead",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Сотня шагов сквозь смерть<br><small>Рывки: 100/100<br>Хранитель не побеждён. Герой погиб.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>⚒ РЫВКИ 100/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "dash-new-unsaved",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Берсерк<br>Сотня шагов сквозь смерть<br><small>Рывки: 100/100<br>Хранитель побеждён.<br>Награда получена в этой сессии, сохранение не подтверждено.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Берсерк<br>⚒ РЫВКИ 100/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Берсерк"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "dash-repeat",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО<br>Сотня шагов сквозь смерть<br><small>Рывки: 100/100<br>Хранитель побеждён.<br>Награда уже открыта. Повторная награда не начисляется.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО<br>⚒ РЫВКИ 100/100</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "solo-8-final-exit",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Оружие последнего воина<br><small>Волновые боссы: 8/9 · условие одного оружия соблюдено<br>Хранитель побеждён, финальная победа не засчитана. Выход из забега.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>♜ БОССЫ 8/9 · ОДНО ОРУЖИЕ</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "solo-violation",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Оружие последнего воина<br><small>Волновые боссы: 0/9 · условие одного оружия нарушено<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "solo-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Проклятый рыцарь<br>Оружие последнего воина<br><small>Волновые боссы: 9/9 · условие одного оружия соблюдено<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Проклятый рыцарь<br>♜ БОССЫ 9/9 · ОДНО ОРУЖИЕ</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Проклятый рыцарь"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "noheal-dead",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Обет истекающей крови<br><small>Обет: лечение и воскрешения запрещены<br>Хранитель не побеждён. Герой погиб.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>☾ ЛЕЧЕНИЕ ЗАПРЕЩЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "noheal-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Ведьма<br>Обет истекающей крови<br><small>Обет: лечение и воскрешения запрещены<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НОВЫЙ ГЕРОЙ: Ведьма<br>☾ ЛЕЧЕНИЕ ЗАПРЕЩЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Ведьма"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "swift-missed-wave2",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Хронометр палача<br><small>Волновые боссы в срок: 1/3 · первый незасчитанный срок: 09:00 (волна 2)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "swift-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Часы палача<br>Хронометр палача<br><small>Волновые боссы в срок: 3/3<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Часы палача<br>⌛ В СРОК 3/3</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Часы палача"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "hunt-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Кровь ста пятидесяти<br><small>Обычные враги: 149/150 · до 10:00 (срок истёк)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "hunt-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Осколок охотника<br>Кровь ста пятидесяти<br><small>Обычные враги: 150/150 · до 10:00<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Осколок охотника<br>◆ ОХОТА 150/150 · ДО 10:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Осколок охотника"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "forge-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Кузница двух стихий<br><small>Разные эволюции: 1/2 · до 20:00 (срок истёк)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "forge-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать кузницы<br>Кузница двух стихий<br><small>Разные эволюции: 2/2 · до 20:00<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать кузницы<br>✦ ЭВОЛЮЦИИ 2/2 · ДО 20:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Печать кузницы"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "brink-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>На грани могилы<br><small>HP ниже 35%: 20/45 с · до 15:00 (срок истёк)<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ИСПЫТАНИЕ ПРОВАЛЕНО</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "brink-new",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать стойкости<br>На грани могилы<br><small>HP ниже 35%: 45/45 с · до 15:00<br>Хранитель побеждён.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ ПРОЙДЕНО · НАГРАДА: Печать стойкости<br>☠ НА ГРАНИ 45/45с · ДО 15:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": true,
+      "reward": "Печать стойкости"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "forge-early-exit",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>Кузница двух стихий<br><small>Разные эволюции: 1/2 · до 20:00<br>Хранитель не побеждён. Выход из забега.</small></p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✦ ЭВОЛЮЦИИ 1/2 · ДО 20:00</p>",
+      "onlyReceiptChanged": true,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "ordinary-no-trial",
+      "receipt": null,
+      "old": null,
+      "onlyReceiptChanged": false,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "echo-legacy-missed",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО · ВЫЗОВ ПРОПУЩЕН</p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО · ВЫЗОВ ПРОПУЩЕН</p>",
+      "onlyReceiptChanged": false,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "label": "echo-equal-exit",
+      "receipt": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО РАВНЫХ · ИСПЫТАНИЕ ПРЕРВАНО</p>",
+      "old": "<p class=\"gold\">ИСПЫТАНИЕ НЕ ПРОЙДЕНО<br>✕ ЭХО РАВНЫХ · ИСПЫТАНИЕ ПРЕРВАНО</p>",
+      "onlyReceiptChanged": false,
+      "paired": true,
+      "completed": false,
+      "reward": null
+    }
+  ]
+}
