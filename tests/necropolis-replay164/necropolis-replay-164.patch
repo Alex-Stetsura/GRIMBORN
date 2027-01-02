@@ -1,0 +1,358 @@
+--- a/src/cathedral-chimes.js
++++ b/src/cathedral-chimes.js
+@@ -216,7 +216,7 @@
+ // run; only a land with its actual Guardian clear may offer an alternative.
+ const ChapterReplayChoice=(()=>{
+  let next=null,active=null;
+- const available=(id=5)=>[0,1,2,4,5].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true));
++ const available=(id=5)=>[0,1,2,4,5,6].includes(id)&&CampaignProgress.isCleared(id)&&CampaignProgress.isUnlocked(id)&&!window.CampaignCoop?.active&&(id===1||id===0&&!!RouteChoices.layout(0)&&!!ForestWatch.layout(RouteChoices.layout(0).fork)||id===2&&!!VillageCart.layout(SideQuestRules.positions(2).quest)||id===4&&!!RouteChoices.layout(4)||id===5&&!!CathedralChimes.layout(true)||id===6&&!!NecropolisEpitaphs.layout(SideQuestRules.positions(6).quest));
+  const selected=id=>next===id;
+  function select(alternate){
+   if(state!=="menu"||typeof alternate!=="boolean"||!available(map)||CampaignMapLoad.active())return false;
+@@ -232,11 +232,11 @@
+  function clear(){next=null;}
+  function controls(id){
+   if(map!==id||!available(id))return "";
+-  const cathedral=id===5,forest=id===0,village=id===2,fortress=id===4,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":fortress?"ЗНАМЯ ЛЕГИОНА":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":fortress?"ОСАДНЫЙ ТАЙНИК":"ЭХО ПОД КАМНЕМ";
++  const cathedral=id===5,forest=id===0,village=id===2,fortress=id===4,necropolis=id===6,head=cathedral?"ДВА НЕФА":"ДВА ПОРУЧЕНИЯ",note=cathedral?"Западный — прежний путь. Восточный — другой подход к звону; те же поручения и награды.":forest?"Дозор — прежнее поручение. Переправа — засада у моста или обход реки; обе записи только после победы Хранителя, без дополнительного золота.":village?"Свидетели — прежнее поручение. Долг могильщика — принеси воду к повозке и упокой стражу; запись после победы Хранителя, без дополнительного золота.":fortress?"Знамя — прежнее поручение. Тайник — разведай двор или галерею; успешно примени заряд или щит против Маршала и победи. Только запись в летописи.":necropolis?"Имена — прежнее поручение. Покой свиты — вспомни имена и запечатай один из двух саркофагов Царя: стража или колесницы. Другая часть Свиты выйдет в бой. Запись после победы, без дополнительного золота.":"Разведка — прежнее поручение. Эхо — три осколка и Каменный палач; запись после победы Хранителя, без дополнительного золота.",first=cathedral?"ЗАПАДНЫЙ НЕФ":forest?"ПОСЛЕДНИЙ ДОЗОР":village?"СВИДЕТЕЛИ":fortress?"ЗНАМЯ ЛЕГИОНА":necropolis?"ИМЕНА ЦАРЕЙ":"РАЗВЕДКА",second=cathedral?"ВОСТОЧНЫЙ НЕФ":forest?"ПЕРЕПРАВА":village?"ДОЛГ МОГИЛЬЩИКА":fortress?"ОСАДНЫЙ ТАЙНИК":necropolis?"ПОКОЙ СВИТЫ":"ЭХО ПОД КАМНЕМ";
+   const chosen=selected(id),progress=ChapterJourney.replayProgress(id);
+   return `<div class="curse-good" style="grid-column:1/-1"><b>ПОВТОРНЫЙ ПУТЬ · ${head}</b><small>${note}</small>${progress?`<small style="display:block;margin-top:5px">Записи повторных поручений: ${progress.done}/${progress.total}</small>`:""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><button style="min-height:44px;font-size:10px;padding:6px" class="full ${!chosen?"start":""}" onclick="ChapterReplayChoice.select(false)">${!chosen?"✓ ":""}${first}</button><button style="min-height:44px;font-size:10px;padding:6px" class="full ${chosen?"start":""}" onclick="ChapterReplayChoice.select(true)">${chosen?"✓ ":""}${second}</button></div></div>`;
+  }
+- const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===4?" · осадный тайник":" · Эхо под камнем":"";
++ const summary=()=>selected(map)&&available(map)?map===5?" · восточный неф":map===0?" · переправа":map===2?" · Долг могильщика":map===4?" · осадный тайник":map===6?" · покой свиты":" · Эхо под камнем":"";
+  GameEvents.on("run:beforeStart",()=>{active=null;});
+  return Object.freeze({available,select,consume,caveActive,activeFor,clear,controls,summary});
+ })();
+--- a/src/story.js
++++ b/src/story.js
+@@ -228,7 +228,14 @@
+  const villageDebt=Object.freeze({id:"bloodDebt",goal:"Очистить погребальную повозку",site:"Погребальная повозка",title:"ДОЛГ МОГИЛЬЩИКА",label:"Долг могильщика · повозка очищена",lore:"Вода из деревенского колодца очистила погребальную повозку. Могильщик и два заражённых упокоены; запись пережила победу над Хранителем."});
+  const fortressCache=Object.freeze({goal:"Разведать осадный тайник",site:"Сломанный штандарт",title:"ОСАДНЫЙ ТАЙНИК",outcomes:Object.freeze({charge:Object.freeze({label:"Маршал поражён осадным зарядом",lore:"В тайнике сохранился осадный заряд. В финальном бою взрыв действительно поразил Маршала, и Хранитель был повержен."}),shield:Object.freeze({label:"Дозорный щит принял выстрел",lore:"В галерее сохранился дозорный щит. Он принял настоящий выстрел Маршала, после чего Хранитель был повержен."})})});
+  const forestScout=Object.freeze({goal:"Разведать переправу",site:"Старая застава",title:"ПЕРЕПРАВА",outcomes:Object.freeze({bridge:Object.freeze({label:"Засада на мосту уничтожена",lore:"Старая переправа разведана через мост; отряд засады повержен. Дорога подтверждена победой над Хранителем."}),bank:Object.freeze({label:"Обход реки разведан",lore:"Найдена дорога вдоль берега, не через мост. Путь остался в летописи после победы над Хранителем."})})});
++ const necropolisRetinue=Object.freeze({goal:"Вспомнить имена для царской свиты",site:"Поминальная печать",title:"ПОКОЙ СВИТЫ",outcomes:Object.freeze({guard:Object.freeze({label:"Саркофажный страж упокоен",lore:"В царском склепе вновь прочитаны имена. Имя удержало Стража в саркофаге; в бою с Царём осталась только Колесница."}),chariot:Object.freeze({label:"Костяная колесница упокоена",lore:"В царском склепе вновь прочитаны имена. Имя удержало Колесницу в саркофаге; в бою с Царём остался только Страж."})})});
+  let run=null;
++ function necropolisReplayRecords(){
++  const raw=save.story.necropolisRetinueReplay,entries={};
++  if(raw?.version!==1||!raw.entries||typeof raw.entries!=="object"||Array.isArray(raw.entries))return entries;
++  for(const key of Object.keys(necropolisRetinue.outcomes)){const v=raw.entries[key];if(v&&Number.isInteger(v.hero)&&v.hero>=0&&v.hero<heroes.length&&Number.isInteger(v.tier)&&v.tier>=0&&v.tier<3)entries[key]={hero:v.hero,tier:v.tier};}
++  return entries;
++ }
+  function forestReplayRecords(){
+   const raw=save.story.forestBridgeReplay,entries={};
+   if(raw?.version!==1||!raw.entries||typeof raw.entries!=="object"||Array.isArray(raw.entries))return entries;
+@@ -249,6 +256,7 @@
+   if(id===1)return {done:replayRecord()?1:0,total:1};
+   if(id===2)return {done:villageReplayRecord()?1:0,total:1};
+   if(id===4)return {done:Object.keys(fortressReplayRecords()).length,total:2};
++  if(id===6)return {done:Object.keys(necropolisReplayRecords()).length,total:2};
+   return null;
+  }
+  function clean(raw){const entries={};if(raw?.version===1&&raw.entries&&typeof raw.entries==="object"&&!Array.isArray(raw.entries))for(const [i,d] of defs.entries()){
+@@ -273,6 +281,7 @@
+   const route=RouteChoices.current;
+   if(map===0&&ChapterReplayChoice.activeFor(0)&&CampaignProgress.isCleared(0)&&route?.forest&&route.phase==="waiting")run.alt={q:route,done:false,kind:"forest"};
+   if(map===4&&ChapterReplayChoice.activeFor(4)&&CampaignProgress.isCleared(4)&&route?.map===4&&route.phase==="waiting")run.alt={q:route,done:false,kind:"fortress",scouted:null};
++  if(map===6&&ChapterReplayChoice.activeFor(6)&&CampaignProgress.isCleared(6)&&q===sideQuest&&q.def.id==="royalNames"&&q.necropolis&&q.phase==="waiting")run.alt={q,done:false,kind:"necropolis"};
+  }
+  const same=()=>!!run&&run.player===p&&run.map===map&&enabled();
+  const kills=(q,field)=>q.targets?.length===3&&q.targets.every(e=>e.dead&&e[field]&&e.killOwnerId==="solo");
+@@ -310,6 +319,7 @@
+   if(!same()||!q||!ChapterReplayChoice.activeFor(map)||q.phase!=="done"||!q.rewarded)return null;
+   if(alt.kind==="cave"&&map===1&&q===sideQuest&&q.def.id===caveEcho.id&&q.spawned&&kills(q,"questKilled")&&q.points.length===3&&q.points.every(a=>a.done))return "echo";
+   if(alt.kind==="village"&&map===2&&q===sideQuest&&q.def.id===villageDebt.id&&q.spawned&&kills(q,"questKilled")&&q.cart?.cleansed&&q.cart.water===0&&alt.filled&&alt.cleansed)return "cart";
++  if(alt.kind==="necropolis"&&map===6&&q===sideQuest&&proof()==="epitaphs")return NecropolisEpitaphs.replayResult(guardianRun.enemy,q);
+   if(alt.kind==="fortress"&&map===4){
+    const code=fortressRouteProof(q),aid=FortressRouteAid.snapshot(),g=guardianRun.enemy;
+    if(code&&alt.scouted===code&&aid?.kind===code&&aid.resolved===code&&aid.phase==="spent"&&aid.guardian===g&&g?.finalGuardian&&g.guardianId==="fortress"&&g.guardianMap===4)return code;
+@@ -322,6 +332,7 @@
+  }
+  function observeAlternate(event,source){
+   const alt=run?.alt;if(!alt||alt.done||state!=="play"||p.hp<=0||event?.ownerId!=="solo"||event.map!==map)return;
++  if(alt.kind==="necropolis")return;
+   if(alt.kind==="fortress"){
+    if(source!=="route"||event.path!==alt.q.selected||alt.scouted)return;
+    alt.scouted=fortressRouteProof(alt.q);return;
+@@ -349,6 +360,11 @@
+  }
+  GameEvents.on("fortress:route-blast",e=>{if(e?.guardianDamage>0)observeFortressEffect("charge");});
+  GameEvents.on("fortress:route-shield",e=>{if(e?.guardian===guardianRun.enemy)observeFortressEffect("shield");});
++ GameEvents.on("necropolis:replay-ritual-complete",e=>{
++  const alt=run?.alt,code=e?.outcome;
++  if(alt?.kind!=="necropolis"||alt.done||state!=="play"||p.hp<=0||e?.ownerId!=="solo"||e.map!==6||!Object.hasOwn(necropolisRetinue.outcomes,code)||alternateProof()!==code)return;
++  alt.done=code;GameEvents.emit("chapter:replay-field-complete",{ownerId:"solo",map:6,outcome:code});
++ });
+  GameEvents.on("sidequest:complete",e=>{if(run?.def.source==="quest")observe(e);observeAlternate(e,"quest");});
+  GameEvents.on("route:complete",e=>{if(run?.def.source==="route")observe(e);observeAlternate(e,"route");});
+  function settle(win){
+@@ -357,8 +373,8 @@
+   const result={field:!!outcome,label:outcome?run.def.outcomes[outcome]:run.def.goal,earned:0,already:!!record(map)};
+   if(run.alt){
+    const code=run.alt.done&&alternateProof()===run.alt.done?run.alt.done:null;
+-   const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress";
+-   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):fortress?!!(code&&fortressReplayRecords()[code]):village?!!villageReplayRecord():!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:fortress?fortressCache.outcomes[code]?.label||fortressCache.title:village?villageDebt.label:caveEcho.label,kind:run.alt.kind,code,scouted:fortress?!!run.alt.scouted:undefined};
++   const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress",necropolis=run.alt.kind==="necropolis";
++   result.alternate={field:!!code,already:forest?!!(code&&forestReplayRecords()[code]):fortress?!!(code&&fortressReplayRecords()[code]):necropolis?!!(code&&necropolisReplayRecords()[code]):village?!!villageReplayRecord():!!replayRecord(),recorded:false,label:forest?forestScout.outcomes[code]?.label||forestScout.title:fortress?fortressCache.outcomes[code]?.label||fortressCache.title:necropolis?necropolisRetinue.outcomes[code]?.label||necropolisRetinue.title:village?villageDebt.label:caveEcho.label,kind:run.alt.kind,code,scouted:fortress?!!run.alt.scouted:undefined};
+   }
+   if(!win||p.hp<=0||time<1800||!guardianRun.defeated)return result;
+   const e=guardianRun.enemy,arm=guardianRun.arm;
+@@ -369,6 +385,7 @@
+   if(result.alternate?.field&&!result.alternate.already){
+    if(result.alternate.kind==="forest"){const entries=forestReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.forestBridgeReplay={version:1,entries};}
+    else if(result.alternate.kind==="fortress"){const entries=fortressReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.fortressCacheReplay={version:1,entries};}
++   else if(result.alternate.kind==="necropolis"){const entries=necropolisReplayRecords();entries[result.alternate.code]={hero,tier:level};save.story.necropolisRetinueReplay={version:1,entries};}
+    else if(result.alternate.kind==="village")save.story.villageDebtReplay={version:1,outcome:"cart",hero,tier:level};
+    else save.story.caveEchoReplay={version:1,outcome:"echo",hero,tier:level};
+    result.alternate.recorded=true;
+@@ -382,10 +399,10 @@
+  function quiet(paused=false){return same()&&(state==="play"||paused&&state==="pause")&&!guardianRun.spawned&&time<1730&&!morbiusFight&&!sideQuestActive()&&!RouteChoices.active()&&!encounterActive()&&!portalMode&&p.hp>0;}
+  function target(paused=false){
+   if(!quiet(paused))return null;
+-  if(run.alt){const q=run.alt.q,forest=run.alt.kind==="forest",fortress=run.alt.kind==="fortress",v=forest||fortress?q.fork:q;if(run.alt.done||q.phase!=="waiting")return null;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:forest?forestScout.site:fortress?fortressCache.site:run.alt.kind==="village"?villageDebt.site:caveEcho.site,track:true};}
++  if(run.alt){const q=run.alt.q,forest=run.alt.kind==="forest",fortress=run.alt.kind==="fortress",v=forest||fortress?q.fork:q;if(run.alt.done||q.phase!=="waiting")return null;return {x:v.x,y:v.y,color:"#e8c996",symbol:"✧",name:forest?forestScout.site:fortress?fortressCache.site:run.alt.kind==="necropolis"?necropolisRetinue.site:run.alt.kind==="village"?villageDebt.site:caveEcho.site,track:true};}
+   if(run.outcome||run.q.phase!=="waiting")return null;const q=run.def.source==="quest"?run.q:run.q.fork;return {x:q.x,y:q.y,color:"#e8c996",symbol:"✧",name:run.def.site,track:true};}
+- function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:run.alt.kind==="village"?villageDebt.goal:run.alt.kind==="fortress"?fortressCache.goal:caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
+-  if(run.alt){const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress";if(fortress&&run.alt.scouted)return "✧ ТАЙНИК РАЗВЕДАН · ПРИМЕНИ В ФИНАЛЕ";if(run.alt.done)return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:"ЭХО ПОД КАМНЕМ")+" ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:"ЭХО")+" НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
++ function status(){if(!quiet())return "";const a=target();if(a)return "✧ "+(run.alt?(run.alt.kind==="forest"?forestScout.goal:run.alt.kind==="village"?villageDebt.goal:run.alt.kind==="fortress"?fortressCache.goal:run.alt.kind==="necropolis"?necropolisRetinue.goal:caveEcho.goal):run.def.goal)+" · "+Math.ceil(dist(p,a)/10)*10+" м";
++  if(run.alt){const forest=run.alt.kind==="forest",village=run.alt.kind==="village",fortress=run.alt.kind==="fortress",necropolis=run.alt.kind==="necropolis";if(necropolis&&run.outcome==="epitaphs"&&proof()==="epitaphs")return "✧ ИМЕНА ВСПОМНЕНЫ · ЗАПЕЧАТАЙ САРКОФАГ В ФИНАЛЕ";if(fortress&&run.alt.scouted)return "✧ ТАЙНИК РАЗВЕДАН · ПРИМЕНИ В ФИНАЛЕ";if(run.alt.done)return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:necropolis?necropolisRetinue.title:"ЭХО ПОД КАМНЕМ")+" ✓ · ХРАНИТЕЛЬ В 30:00";if(["done","failed","declined"].includes(run.alt.q.phase))return "✧ "+(forest?forestScout.title:village?villageDebt.title:fortress?fortressCache.title:necropolis?necropolisRetinue.title:"ЭХО")+" НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";return "";}
+   if(run.outcome)return "✧ ПОРУЧЕНИЕ ✓ · ХРАНИТЕЛЬ В 30:00";
+   if(["done","failed","declined"].includes(run.q.phase))return "✧ ПОРУЧЕНИЕ НЕ ЗАСЧИТАНО · ПОБЕДА ДОСТУПНА";
+   return "";
+@@ -400,7 +417,7 @@
+   const alt=q.alternate;
+   if(!alt)return primary;
+   const note=alt.recorded?"запись в летописи · без дополнительной награды":alt.field&&alt.already?"летопись уже записана":alt.field?"запись только после победы над Хранителем":alt.kind==="fortress"&&alt.scouted?"тайник разведан, эффект в финале не получен":"поручение не выполнено";
+-  return primary+`<p>✧ ${alt.kind==="forest"||alt.kind==="fortress"?alt.label:alt.kind==="village"?villageDebt.title:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
++  return primary+`<p>✧ ${alt.kind==="forest"||alt.kind==="fortress"||alt.kind==="necropolis"?alt.label:alt.kind==="village"?villageDebt.title:"ЭХО ПОД КАМНЕМ"} · ${note}</p>`;
+  }
+- return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout,villageReplayRecord,villageDebt,fortressReplayRecords,fortressCache,replayProgress});
++ return Object.freeze({definition,record,recordedLabel,amount,settle,summary,target,status,draw,replayRecord,caveEcho,forestReplayRecords,forestScout,villageReplayRecord,villageDebt,fortressReplayRecords,fortressCache,necropolisReplayRecords,necropolisRetinue,replayProgress});
+ })();
+--- a/src/story-ui.js
++++ b/src/story-ui.js
+@@ -73,7 +73,7 @@
+    ${CampaignStory.chapters.map((chapter,i)=>{
+     const a=CampaignStory.available("m"+i+"-arrival"),won=CampaignStory.isCleared(i),isRead=CampaignStory.isSeen("m"+i+"-arrival");const decision=decisions[i];
+     return `<article class="story-journal-card ${a?"":"story-journal-locked"}"><div class="story-journal-title"><b>${esc(chapter.name)}</b><span>${won?"✓ ПРОЙДЕНО":a?"ОТКРЫТА":"🔒 ЗАКРЫТА"}</span></div><h3>${esc(chapter.title)}</h3><p>${a?esc(chapter.goal):"Открой эту землю, чтобы прочитать её главу."}</p>${won?`<aside>${esc(chapter.clue)}</aside>`:""}${a?`<aside><b>✧ ${esc(ChapterJourney.definition(i).goal)}</b><p>${esc(ChapterJourney.definition(i).lore)}</p>${ChapterJourney.record(i)?`<small>✓ ${esc(ChapterJourney.recordedLabel(i))} · поручение записано</small>`:`<small>+${ChapterJourney.amount(i)} ◈ при первой победе после выполнения. Не требуется для открытия следующей земли.</small>`}</aside>`:""}${decision?`<aside><b>✧ ${esc(decision.name)} · РЕШЕНИЕ</b><p>${esc(decision.decision)}</p><small>${decision.resolved?"✓ ":""}${esc(decision.outcome)}</small></aside>`:""}${i===0?Object.keys(ChapterJourney.forestReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.forestScout.outcomes[key].label)}</b><p>${esc(ChapterJourney.forestScout.outcomes[key].lore)}</p></aside>`).join(""):""}${i===1&&ChapterJourney.replayRecord()?`<aside><b>✧ ${esc(ChapterJourney.caveEcho.label)}</b><p>${esc(ChapterJourney.caveEcho.lore)}</p></aside>`:""}${i===2&&ChapterJourney.villageReplayRecord()?`<aside><b>✧ ${esc(ChapterJourney.villageDebt.label)}</b><p>${esc(ChapterJourney.villageDebt.lore)}</p></aside>`:""}${i===2&&typeof VillageWitnesses!=="undefined"&&VillageWitnesses.saved().length?`<aside>Память деревни · ${VillageWitnesses.saved().length}/2: ${esc(VillageWitnesses.label())}. Их свечи горят у мемориала.</aside>`:""}
+-     ${i===4?Object.keys(ChapterJourney.fortressReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.fortressCache.outcomes[key].label)}</b><p>${esc(ChapterJourney.fortressCache.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.saved().length?'<aside><b>Надписи царского склепа · 3/3</b>'+NecropolisEpitaphs.saved().map(v=>'<p><b>'+esc(v.title)+'</b><br>'+esc(v.text)+'</p>').join("")+'</aside>':""}${ExpeditionLedger.entry(i)}<div class="story-journal-links"><button onclick="StoryUI.read('m${i}-arrival')" ${a?"":"disabled"}>${isRead?"ПЕРЕЧИТАТЬ":"НАЧАЛО"}</button><button onclick="StoryUI.read('m${i}-clear')" ${won?"":"disabled"}>${i===7&&!CampaignStory.ending()?"ВЫБОР ФИНАЛА":"СВИДЕТЕЛЬСТВО"}</button></div></article>`;
++     ${i===4?Object.keys(ChapterJourney.fortressReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.fortressCache.outcomes[key].label)}</b><p>${esc(ChapterJourney.fortressCache.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6?Object.keys(ChapterJourney.necropolisReplayRecords()).map(key=>`<aside><b>✧ ${esc(ChapterJourney.necropolisRetinue.outcomes[key].label)}</b><p>${esc(ChapterJourney.necropolisRetinue.outcomes[key].lore)}</p></aside>`).join(""):""}${i===6&&typeof NecropolisEpitaphs!=="undefined"&&NecropolisEpitaphs.saved().length?'<aside><b>Надписи царского склепа · 3/3</b>'+NecropolisEpitaphs.saved().map(v=>'<p><b>'+esc(v.title)+'</b><br>'+esc(v.text)+'</p>').join("")+'</aside>':""}${ExpeditionLedger.entry(i)}<div class="story-journal-links"><button onclick="StoryUI.read('m${i}-arrival')" ${a?"":"disabled"}>${isRead?"ПЕРЕЧИТАТЬ":"НАЧАЛО"}</button><button onclick="StoryUI.read('m${i}-clear')" ${won?"":"disabled"}>${i===7&&!CampaignStory.ending()?"ВЫБОР ФИНАЛА":"СВИДЕТЕЛЬСТВО"}</button></div></article>`;
+    }).join("")}
+    ${CampaignStory.isSeen("first-death")?'<button class="full" onclick="StoryUI.read(\'first-death\')">✧ ПЕРВОЕ ВОЗВРАЩЕНИЕ У КОСТРА</button>':""}
+    ${CampaignStory.ending()?'<button class="full" onclick="StoryUI.read(\'ending-'+CampaignStory.ending()+'\')">♛ ЭПИЛОГ · '+esc(CampaignStory.endings[CampaignStory.ending()].title)+'</button>':CampaignStory.isCleared(7)?'<button class="full start" onclick="StoryUI.read(\'m7-clear\')">ВЫБРАТЬ СУДЬБУ ПЕЧАТИ</button>':""}
+--- a/src/necropolis-epitaphs.js
++++ b/src/necropolis-epitaphs.js
+@@ -6,6 +6,7 @@
+   Object.freeze({id:"elira",name:"Элира",title:"Элира · хранительница долга",text:"Элира отказалась от царского венца на время голода. В казне оставили зерно для живых, а не золото для гробниц."}),
+   Object.freeze({id:"alren",name:"Альрен",title:"Альрен · мёртвый венец",text:"Альрен пожелал вернуть свою дочь. Здесь нет её имени: последнюю строку выскоблили, когда чужие жизни стали ценой возвращения."})
+  ]);
++ const replayReceipts=new WeakMap();
+  const radius=24,color="#dfcf9e",d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  function layout(origin){
+   const cx=Math.floor(origin.x/800),cy=Math.floor(origin.y/800),options=[];
+@@ -52,6 +53,20 @@
+   const t=g.royalTombs.find(t=>t.sealed);if(!t)return null;
+   sideQuest.necropolis.sealUsed=true;GameEvents.emit("necropolis:ritual-seal-resolved",{map:6,type:t.type,x:t.x,y:t.y});return t;
+  }
++ // The replay receipt comes only from the actual completed native release,
++ // never the initial E selection or a synthetic event. It is not saved and
++ // does not change the ordinary quest/ritual state.
++ function recordReplay(g,sealed,retainer){
++  const q=sideQuest;
++  if(map!==6||!ChapterReplayChoice.activeFor(6)||state!=="play"||p.hp<=0||g!==guardianRun.enemy||!g?.finalGuardian||g.guardianId!=="necropolis"||g.guardianMap!==6||!g.royalRitualUsed||g.royalTombs!==null||!q?.necropolis?.sealUsed||q.phase!=="done"||!q.rewarded||!sealed?.sealed||![33,34].includes(sealed.type)||!retainer?.royalRetainer||retainer.type!==(sealed.type===33?34:33)||!enemies.includes(retainer)||replayReceipts.has(g))return false;
++  const code=sealed.type===33?"guard":"chariot";
++  replayReceipts.set(g,{q,player:p,code});
++  GameEvents.emit("necropolis:replay-ritual-complete",{ownerId:"solo",map:6,outcome:code});return true;
++ }
++ function replayResult(g=guardianRun.enemy,q=sideQuest){
++  const receipt=g&&replayReceipts.get(g);
++  return map===6&&ChapterReplayChoice.activeFor(6)&&g===guardianRun.enemy&&g?.royalRitualUsed&&g.royalTombs===null&&q===sideQuest&&q?.necropolis?.sealUsed&&receipt?.q===q&&receipt.player===p?receipt.code:null;
++ }
+  function prompt(){const a=near();return a?"◇ ПРОЧИТАТЬ · E":ritualNear()?"◇ НАЗВАТЬ ИМЯ · E":"";}
+  function interact(){
+   const q=sideQuest,a=near(q);if(!a)return sealRitual(ritualNear());
+@@ -99,5 +114,5 @@
+   if(q.phase!=="active")return;
+   for(const a of q.points){if(a.done)continue;const x=X(a.x),y=Y(a.y);if(x<-45||x>W+45||y<-45||y>H+45)continue;c.save();c.strokeStyle=color;c.globalAlpha=.74;c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,16,7,0,0,Math.PI*2);c.stroke();c.restore();}
+  }
+- return Object.freeze({defs,layout,prepare,prompt,interact,settle,saved,markers,status,draw,ritualAvailable,consumeRitual,RITUAL_REACH});
++ return Object.freeze({defs,layout,prepare,prompt,interact,settle,saved,markers,status,draw,ritualAvailable,consumeRitual,recordReplay,replayResult,RITUAL_REACH});
+ })();
+--- a/src/guardians.js
++++ b/src/guardians.js
+@@ -160,16 +160,17 @@
+ }
+ function releaseRoyalRetainers(e){
+  const q=e.royalTombs;if(!q||e.dead)return;const sealed=typeof NecropolisEpitaphs!=="undefined"?NecropolisEpitaphs.consumeRitual(e):null;e.royalRitualUsed=true;
+- const bp=balanceProfile();
++ const bp=balanceProfile();let released=null;
+  for(const pos of q){
+   if(pos===sealed)continue;
+   const values=EnemyTypes.get(pos.type).stats(time),hp=values[0]*diff[level][1]*(1+time/bp.hpClock)*mapThreat();
+   // Actual normal species stats, but half contact power and a visible grace interval.
+   const mob={...pos,hp,max:hp,speed:enemyMovementSpeed(pos.type,false,values),damage:.5*values[2]*diff[level][2]*bp.damageStart*(1+Math.max(0,time-300)/1500*bp.damageLate)*(1+(mapThreat()-1)*.35),dead:false,big:false,royalRetainer:true,royalUntil:time+14,frozen:1.1,hit:0,bladeCD:0,shootCD:1.8,nightCD:2.4,warn:0,attackAnim:0,shieldFlash:0};
+   EnemyTypes.get(mob.type).init?.(mob,{big:false,time,level,map});
+-  enemies.push(mob);GameEvents.emit("enemy:spawn",mob);particle(mob.x,mob.y,"#d8c29a",12);
++  enemies.push(mob);released=mob;GameEvents.emit("enemy:spawn",mob);particle(mob.x,mob.y,"#d8c29a",12);
+  }
+  e.royalTombs=null;
++ if(sealed&&released&&typeof NecropolisEpitaphs!=="undefined")NecropolisEpitaphs.recordReplay(e,sealed,released);
+ }
+ function retireRoyalRetainers(){if(guardianRun.enemy?.royalTombs)guardianRun.enemy.royalTombs=null;for(const mob of enemies)if(mob.royalRetainer&&!mob.dead)retireEnemy(mob);}
+ // The Regent watches during the first half of the usual warning, then
+--- /dev/null
++++ b/tests/necropolis-replay-commission.cjs
+@@ -0,0 +1,127 @@
++/* Clean-source controlled ordinary Necropolis replay: real E, native walking,
++   signed retainer receipt and real final Guardian defeat. Native capture uses
++   one VM/process per source/view. No FPS or organic 30-minute claim. */
++const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process");
++const root=path.resolve(__dirname,".."),digest=x=>crypto.createHash("sha256").update(x).digest("hex");
++if(process.argv[2]!=="--worker"){
++ const baseline=process.argv[2],out=process.argv[3]||"/tmp/gb-necropolis-replay164/proof";assert(baseline,"exact baseline required");fs.mkdirSync(out,{recursive:true});
++ const rows=[];
++ for(const [w,h,hz] of [[390,844,22],[844,390,60]]){
++  const pair=[];
++  for(const [kind,dir] of [["base",baseline],["candidate",root]]){
++   const f=path.join(out,kind+"-"+w+".json"),child=cp.spawnSync(process.execPath,[__filename,"--worker",dir,kind,String(w),String(h),String(hz),out,f],{encoding:"utf8",stdio:["ignore","inherit","inherit"]});assert.equal(child.status,0,kind+" "+w+" worker failed");pair.push(JSON.parse(fs.readFileSync(f,"utf8")));
++  }
++  assert.deepEqual(pair[0].parity,pair[1].parity,"first/default/actual quest+ritual/settlement parity "+w);
++  assert.deepEqual(pair[0].modeTraces,pair[1].modeTraces,"other-mode parity "+w);
++  rows.push({viewport:[w,h],hz,native:pair[1].native,parity:pair[1].parity.length,modeTraces:pair[1].modeTraces.length,records:pair[1].records,negative:pair[1].negative});
++ }
++ fs.writeFileSync(path.join(out,"summary.json"),JSON.stringify(rows,null,2));console.log(JSON.stringify(rows,null,2));return;
++}
++const [, , ,dir,kind,ws,hs,hzs,out,output]=process.argv,w=Number(ws),h=Number(hs),hz=Number(hzs),candidate=kind==="candidate",native=process.env.NATIVE!=="0";
++let raw=fs.readFileSync(path.join(__dirname,"regression.cjs"),"utf8").split("function menuTest(app)")[0];
++if(native)raw=raw.replace('let capture=false;', "let capture=false;const nativeGame=require('@napi-rs/canvas').createCanvas(480,320);").replace('id,width:0,height:0,style:{}',"id,get width(){return id==='game'?nativeGame.width:0},set width(v){if(id==='game')nativeGame.width=v},get height(){return id==='game'?nativeGame.height:0},set height(v){if(id==='game')nativeGame.height=v},style:{}").replace('getContext:()=>canvasContext(),',"getContext(){return id==='game'?nativeGame.getContext('2d'):canvasContext()},").replace("createElement:()=>el('new')","createElement:tag=>tag==='canvas'?require('@napi-rs/canvas').createCanvas(80,80):el('new')").replace('return {run,get,storage,','return {nativeGame,run,get,storage,');
++const load=new Function("require","__dirname",raw+";return load;")(require,__dirname),a=load(dir,[w,h]),r=a.run;
++const parity=[],modeTraces=[],negative=[];
++const px=(name,keep=false)=>{r("render()");if(!native)return "stub";const img=a.nativeGame.getContext("2d").getImageData(0,0,a.nativeGame.width,a.nativeGame.height).data;if(keep)fs.writeFileSync(path.join(out,kind+"-"+w+"-"+name+".png"),a.nativeGame.toBuffer("image/png"));return digest(img);};
++const trace=()=>digest(r(`JSON.stringify({p,enemies,gems,gold,time,state,sideQuest,sideSecret,route:RouteChoices.current,save:(()=>{const v=JSON.parse(JSON.stringify(save));delete v.story.necropolisRetinueReplay;return v;})()})`));
++const clean=()=>r(`JSON.stringify((()=>{const v=JSON.parse(JSON.stringify(save));delete v.story.necropolisRetinueReplay;return v;})())`);
++const receipt=()=>candidate?r('JSON.stringify(ChapterJourney.necropolisReplayRecords())'):"{}";
++const keyE=()=>{a.events.keydown({code:"KeyE",preventDefault(){}});a.events.keyup({code:"KeyE"});};
++r(`var primary=0,alt=0,seals=0,resolved=0,spawned=[];GameEvents.on("chapter:field-complete",()=>primary++);GameEvents.on("chapter:replay-field-complete",()=>alt++);GameEvents.on("necropolis:ritual-sealed",()=>seals++);GameEvents.on("necropolis:ritual-seal-resolved",()=>resolved++);GameEvents.on("enemy:spawn",e=>{if(e.royalRetainer)spawned.push(e.type)});save.campaign.unlocked.fill(true);map=6;main();openCampaignMaps();`);
++assert(!r("ChapterReplayChoice.available(6)||ChapterReplayChoice.select(true)||ChapterJourney.replayProgress(6)"));parity.push({firstMenu:digest(a.get("panel").innerHTML)});
++const setup=`encounterPlan=null;spawnCD=nextBoss=9999;p.need=1e9;p.hp=p.max=2000;p.regen=0;p.crit=0;p.damage=0;p.rate=9999;gameSettings.graphics='high';gameSettings.particles=false;gameSettings.shake=false;resetArtDensity();var dt=1/${hz},sq=sideQuest;primary=alt=seals=resolved=0;spawned=[];var step=()=>{time+=dt;anim+=dt;updatePlayer(dt);sideQuestUpdate(dt);RouteChoices.update(dt);atlasTravel()};var walk=v=>{let loops=0;while(dist(p,v)>1.5&&loops++<2400){const dd=dist(p,v);mx=(v.x-p.x)/dd*Math.min(1,dd/(p.speed*dt));my=(v.y-p.y)/dd*Math.min(1,dd/(p.speed*dt));step();if(LocationGeometry.blocked(map,p.x,p.y,12))throw Error('walk intersects terrain');}mx=my=0;if(loops>=2400)throw Error('walk stalled '+JSON.stringify(v)+' '+JSON.stringify({x:p.x,y:p.y}));};
++var findWalk=(start,end)=>{
++ const size=40,rad=12,xy=(i,j)=>({x:start.x+i*size,y:start.y+j*size}),key=(i,j)=>i+","+j;
++ const open=[{i:0,j:0,g:0,prev:null,score:dist(start,end)}],best=new Map([["0,0",0]]);let count=0;
++ while(open.length&&count++<20000){open.sort((a,b)=>a.score-b.score);const s=open.shift(),v=xy(s.i,s.j);if(s.g!==best.get(key(s.i,s.j)))continue;
++ if(dist(v,end)<size*1.6&&!LocationGeometry.firstBlock(map,v.x,v.y,end.x-v.x,end.y-v.y,rad)){const path=[end];for(let q=s;q;q=q.prev)path.push(xy(q.i,q.j));return {distance:s.g+dist(v,end),path:path.reverse()};}
++ for(const i of [-1,0,1])for(const j of [-1,0,1]){if(!i&&!j)continue;const ii=s.i+i,jj=s.j+j,pt=xy(ii,jj);if(Math.abs(ii)>180||Math.abs(jj)>180||LocationGeometry.firstBlock(map,v.x,v.y,pt.x-v.x,pt.y-v.y,rad)||LocationGeometry.blocked(map,pt.x,pt.y,rad))continue;const g=s.g+dist(v,pt),k=key(ii,jj);if((best.get(k)??Infinity)<=g)continue;best.set(k,g);open.push({i:ii,j:jj,g,prev:s,score:g+dist(pt,end)});}}return null;
++};`;
++function choose(){
++ r("main();map=6;openCampaignMaps()");
++ if(candidate){assert(r("ChapterReplayChoice.available(6)&&ChapterReplayChoice.select(true)"));assert(a.get("panel").innerHTML.includes("✓ ПОКОЙ СВИТЫ"));fs.writeFileSync(path.join(out,kind+"-"+w+"-menu-"+r("ChapterJourney.replayProgress(6).done")+".html"),a.get("panel").innerHTML);}
++ else assert(!r("ChapterReplayChoice.available(6)"));
++}
++function begin(selected=false){
++ a.resetSeed();r("main();hero=0;map=6;level=0;save.campaign.unlocked[6]=true;");
++ if(selected)choose();
++ r("startNormalRun(false);"+setup);
++ assert(r("map===6&&sq.necropolis&&sq.phase==='waiting'&&state==='play'"));
++ assert.equal(r("ChapterReplayChoice.activeFor(6)"),candidate&&selected);
++ assert(r("ChapterJourney.target()?.x===sq.x&&ChapterJourney.target()?.y===sq.y"));
++ assert.equal(r("ChapterJourney.target().name"),"Поминальная печать");
++}
++function firstFrame(name){
++ r("for(let i=0;i<Math.ceil(1/dt);i++){mx=1;update(dt);}mx=0;render()");
++ parity.push({scenario:name,trace:trace(),px:px(name)});
++}
++function final(phase=2){
++ r(`enemies=[];p.x=p.y=0;time=1800;nextBoss=1800;var g=spawnFinalGuardian();if(!g)throw Error('no guardian');Object.assign(g,{x:135,y:0,phase:${phase},hp:g.max*${phase===2?.5:.2},attack:0,guardianAttackSerial:1});updateEnemies(.016);var tombs=g.royalTombs,deadline=g.warn+g.specialDuration;`);
++ assert(r("g.specialKind==='guardianNecropolisRitual'&&tombs.length===2&&tombs[0].type===33&&tombs[1].type===34"));
++}
++function win({foreign=false,first=false}={}){
++ const before=r("save.gold"),live=r("gold"),commission=r("ChapterJourney.amount(6)"),had=r("!!ChapterJourney.record(6)");
++ r(`fixtureFinalHit(g,1e9,"normal",${foreign?'{ownerId:"foreign"}':'null'});completeGuardianVictory()`);
++ assert(r("state==='over'&&guardianRun.defeated&&CampaignProgress.isCleared(6)&&save.campaign.victories[6]>0"));
++ const delta=r("save.gold")-before;
++ if(first)assert(!r("ChapterJourney.record(6)"));
++ assert.equal(delta,r(`Math.floor(${live}+Economy.amount(Economy.guardian[level],map,save.midas,false)+${!first&&!foreign&&!had&&r("primary===1")?commission:0}+1e-8)`));return delta;
++}
++function quest(){
++ r("var approach=findWalk(p,sq);if(!approach)throw Error('no legal quest approach');for(const v of approach.path)walk(v);update(dt)");
++ keyE();assert(r("sq.phase==='offer'&&state==='sideQuest'&&resolveSideQuest(sq.id,true)"));r("step();for(const t of sq.targets)hit(t,1e9,'normal');walk(sq.necropolis.junction)");
++ for(let i=0;i<3;i++){
++  r(`var a=sq.points[${i}];if(a.kind==='burialObelisk'){walk(sq.necropolis.junction);walk(sq.necropolis.bend);walk(sq.necropolis.foot);}walk(a);step();`);
++  keyE();assert(r("a.done"));r("if(a.kind!=='burialObelisk')walk(sq.necropolis.junction)");
++ }
++ r("step()");assert(r("sq.phase==='done'&&sq.rewarded&&sq.points.length===3&&sq.points.every(a=>a.done)&&sq.targets.every(t=>t.dead&&t.questKilled&&t.killOwnerId==='solo')&&primary===1&&alt===0"));
++ const st=r("ChapterJourney.status()");assert(st.includes("ПОРУЧЕНИЕ ✓")||st.includes("ИМЕНА ВСПОМНЕНЫ"));
++}
++function ritual(i,opt={}){
++ r(`var target=tombs[${i}],steps=0,tick=()=>{time+=dt;anim+=dt;updatePlayer(dt);updateEnemies(dt);steps++;};mx=my=0;for(let i=0;i<Math.ceil(.28/dt);i++)tick();while(dist(target,p)>=41&&g.royalTombs&&steps<200){let dx=target.x-p.x,dy=target.y-p.y,n=Math.hypot(dx,dy);mx=dx/n;my=dy/n;tick();}mx=my=0;`);
++ assert(r("g.royalTombs&&dist(target,p)<42&&!LocationGeometry.firstBlock(6,p.x,p.y,target.x-p.x,target.y-p.y,0)"));
++ assert(r("NecropolisEpitaphs.prompt().includes('НАЗВАТЬ')"));
++ if(opt.keep)px(opt.keep+"-before");
++ keyE();assert(r("target.sealed&&seals===1&&resolved===0&&!sq.necropolis.sealUsed"));
++ if(opt.keep)px(opt.keep+"-selected",candidate);
++ if(opt.cancel){r("g.hp=g.max*.2;tick()");assert(r("g.phase===3&&!g.royalTombs&&!sq.necropolis.sealUsed&&resolved===0&&alt===0"));return;}
++ r("while(g.warn>0||g.specialActive>0)tick()");
++ assert(r("sq.necropolis.sealUsed&&resolved===1&&g.royalRitualUsed&&g.royalTombs===null&&spawned.length===1&&spawned[0]!==target.type"));
++ if(opt.keep)px(opt.keep+"-resolved",candidate);
++}
++begin();firstFrame("first-default");final();parity.push({firstWin:win({first:true}),save:digest(clean())});assert.equal(receipt(),"{}");
++begin();firstFrame("cleared-default");r("finish(false)");
++const records=[];
++for(const [i,phase,selected] of [[0,2,true],[1,3,true],[0,2,true],[1,3,false]]){
++ begin(selected);const got=r("ChapterJourney.target()");assert(got);
++ r("save.mapChart=true;pause()");assert(r("atlasMarkers(true).some(v=>v.x===ChapterJourney.target(true).x&&v.y===ChapterJourney.target(true).y)&&!atlasMarkers(true).some(v=>v.x===sideSecret.x&&v.y===sideSecret.y)"));r("resume()");
++ quest();const beforeQuest=trace(),questPx=px("quest-"+phase,candidate&&selected&&records.length===0);final(phase);const beforeRitual=trace();
++ const count=records.length,key=(i===0?"guard":"chariot");ritual(i,{keep:count<2&&selected?key:null});
++ assert.equal(r("alt"),candidate&&selected?1:0);if(candidate){assert.equal(r("NecropolisEpitaphs.replayResult(g,sq)"),selected?key:null);assert(!r(`ChapterJourney.necropolisReplayRecords().${key}`)||count>=2);}
++ const afterRitual=trace(),ritualPx=px("after-"+count),delta=win();const stored=JSON.parse(receipt());
++ if(candidate){assert.equal(Object.keys(stored).length,Math.min(count+1,2));assert(a.get("panel").innerHTML.includes(selected&&count<2?"без дополнительной награды":selected?"летопись уже записана":""));}
++ records.push({i,phase,selected,delta,recorded:Object.keys(stored).length});
++ parity.push({scenario:"replay-"+count,beforeQuest,questPx,beforeRitual,afterRitual,ritualPx,delta,save:digest(clean())});
++}
++const preNegativeSave=r("JSON.stringify(save)");
++for(const mode of ["trial","expedition","echo"]){
++ a.resetSeed();r("main();hero=0;map=6;level=0;save.challengeUnlocked=true;save.campaign.unlocked[6]=true;save.relics.graveCrown=true;save.campaign.cleared[6]=true;");
++ if(candidate)choose();
++ if(mode==="expedition")r("main();start({expedition:true})");
++ else if(mode==="trial")r("openChallenges();trialBegin('dash',false)");
++ else r("save.campaign.cleared.fill(true);save.relics.firstEmber=save.relics.graveCrown=true;openChallenges();if(!trialBegin('echo',false))throw Error('echo fixture unavailable')");
++ assert(r("state==='play'&&!ChapterReplayChoice.activeFor(6)&&!ChapterJourney.target()&&!ChapterJourney.status()"));
++ modeTraces.push({mode,trace:trace(),px:px(mode)});r("finish(false)");
++}
++if(candidate)r("save=JSON.parse("+JSON.stringify(preNegativeSave)+")");
++if(candidate){
++ r("main();openStoryJournal()");assert(a.get("panel").innerHTML.includes("Саркофажный страж упокоен")&&a.get("panel").innerHTML.includes("Костяная колесница упокоена"));fs.writeFileSync(path.join(out,kind+"-"+w+"-journal.html"),a.get("panel").innerHTML);
++ assert(r("JSON.stringify(SaveTransfer.decode(SaveTransfer.exportCode()).profile.story.necropolisRetinueReplay)===JSON.stringify(save.story.necropolisRetinueReplay)"));
++ r("save.story.necropolisRetinueReplay={version:1,entries:{guard:{hero:0,tier:0},chariot:{hero:999,tier:0},fake:{hero:0,tier:0}}}");assert(r("Object.keys(ChapterJourney.necropolisReplayRecords()).join(',')==='guard'"));
++ r("delete save.story.necropolisRetinueReplay");
++ begin(true);quest();r("GameEvents.emit('necropolis:replay-ritual-complete',{ownerId:'solo',map:6,outcome:'guard'})");assert(r("alt===0"));final();ritual(0,{cancel:true});assert(r("NecropolisEpitaphs.replayResult(g,sq)===null"));win();assert.equal(receipt(),"{}");negative.push("forged event/cancelled phase");
++ begin(true);quest();final();ritual(0);assert(r("alt===1"));r("p.hp=0;finish(false)");assert.equal(receipt(),"{}");negative.push("death after real release");
++ begin(true);quest();final();ritual(1);win({foreign:true});assert.equal(receipt(),"{}");negative.push("foreign final");
++ begin(true);final();assert(r("NecropolisEpitaphs.saved().length===3&&!sq.necropolis.sealUsed"));r("var target=tombs[0];Object.assign(p,{x:target.x,y:target.y})");assert(!r("NecropolisEpitaphs.prompt()"));keyE();assert(!r("target.sealed"));win();assert.equal(receipt(),"{}");negative.push("old journal not sufficient");
++}
++fs.writeFileSync(output,JSON.stringify({native,parity,modeTraces,records,negative},null,2));console.log("Necropolis",kind,w,"PASS",parity.length,modeTraces.length,negative.length);
+--- /dev/null
++++ b/QA-NECROPOLIS-REPLAY-COMMISSION.md
+@@ -0,0 +1,25 @@
++# TEST.164 isolated necropolis ordinary replay, «Покой свиты»
++
++Exact clean source: ecc8514d742cd96892b4dd4cdff52aa9aed9a6a8.
++This is the ordinary chapter replay after the first actual King victory; not the existing successful-return-count east/west Necropolis Expedition variation. No new enemies, damage, difficulty, rules, model/texture, map layout, warning/collision, markers, spawn timings, currency, reward or unlock. Existing names quest remains unchanged including tactical ability granted naturally by real inscriptions, the primary chapter reward, and normal quest payout. Before first clear the menu is byte-identical. After clear the existing shared replay control offers «Имена царей» (existing primary mission) versus «Покой свиты»: return to the same physical crypt (three E inscriptions and three genuine solo defenders), then decide which of the King's two actual ritual sarcophagi to seal with a name. Choose the sarcophagus guardian (type 33, slab obstruction) or bone chariot (type 34, charge). Only the opposite actual normal retainer emerges, exactly as in the already shipped mechanic. No new control or indicator in the battle. Lore-only progress 0/2→1/2→2/2 after true final victory; default can still use the existing optional tactical ability without recording an alternate. No replay-specific payment; simultaneous first original quest mission still pays.
++
++A private WeakMap receipt in NecropolisEpitaphs is written only through the genuinely completed existing ritual release, verifying exact current Guardian, same live quest/player, seal used, actual opposite retainer pushed to the existing enemies list; no receipt at selection or canceled warning. ChapterJourney validates the same quest's three reads and actual three solo kills and receipt at event and settlement; final result gated by existing genuine solo King victory. No save mutation until existing settlement; new sanitized story field necropolisRetinueReplay stores only two possible lore outcomes (hero/tier). Repeated result, old names journal, premature synthetic event, canceled phase, death or foreign Guardian cannot grant the record. Other mode selection consumes/clears pending choice; no active alternate in challenge, expedition or Echo.
++
++## Native correctness, controlled gameplay fixtures
++`node tests/necropolis-replay-commission.cjs /path/to/exact-164-baseline /tmp/proof`
++Separate Node process per source/view: portrait 390×844 at 22Hz; landscape 844×390 at 60Hz; baseline/candidate both. 16 paired scenario checkpoints (8 each view), 6 paired other-mode startup traces (trial/Expedition/Echo x2). Trace hashes and comparable native canvas pixel hashes match exactly; first-run menu DOM byte hash, default target, native field and ritual/payout all exact. Real A* legal movement through terrain with actual updatePlayer, sideQuestUpdate and existing route update, real keyboard E to accept the quest/read all 3 monuments and seal a native royal tomb. Real accepted quest defender/Guardian hit pipeline; scripted lethal hits and controlled HP/time/arena fixture isolate receipt/settlement correctness. Not organic 30-minute legal-build play. Per orientation:
++
++| case | native ritual | alternate records | actual reported gold delta (baseline and candidate) |
++|--|--|--:|--:|
++| replay guard | phase II, seal 33 / releases 34 | 1 | 237 |
++| replay chariot | phase III, seal 34 / releases 33 | 2 | 180 |
++| replay guard again | phase II, same actual choice | 2 | 180 |
++| default chariot | phase III, existing optional seal | 2 (no alternate event) | 180 |
++
++The 57 gold difference in first replay is the existing first original chapter commission. It is not a replay payout. Actual menu reports 0/2,1/2,2/2; exact journal output shows both lore entries. Actual SaveTransfer export/decode roundtrip matches record. Invalid hero/type entries ignored. Per-view negative controls: forged event with real names then canceled phase cannot record; real resolved seal followed by death cannot record; real resolved seal plus foreign final cannot record; prior saved epitaphs with uncompleted live quest cannot seal or record. Other modes trace/pixels match and no alternative target. All tests passed, including original `tests/chapter-journey.cjs` (8 missions ×2 frequencies, independent one-time/death/timeout/foreign/ordinary unlock/other-mode checks).
++
++Initial native comparison's mode pixel hashes differed only because extra candidate negative scenarios had advanced animation time before the paired mode captures; all gameplay traces and paired ordinary screenshots matched. Test fixture reordered the same mode checks before additional negatives; candidate code unchanged; final full native test passed. Original failed fixture results preserved separately.
++
++Screenshots are actual unchanged-engine pixels of the existing two ritual sarcophagi, selected then real opposite retainer spawned. Composited proof board adds only captions outside native pixel images. The game visuals themselves are untouched; this is a gameplay/lore improvement. Actual generated menu/journal HTML preserved (not a browser screenshot: local Chromium package's executable is missing). No performance gate, complete organic campaign, physical iPhone, or release claim.
++
++Files: src/cathedral-chimes.js, src/story.js, src/story-ui.js, src/necropolis-epitaphs.js, src/guardians.js, tests/necropolis-replay-commission.cjs, QA-NECROPOLIS-REPLAY-COMMISSION.md.

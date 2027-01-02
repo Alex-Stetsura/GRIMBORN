@@ -1,0 +1,94 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "hz": 22,
+    "native": true,
+    "parity": 8,
+    "modeTraces": 3,
+    "records": [
+      {
+        "i": 0,
+        "phase": 2,
+        "selected": true,
+        "delta": 237,
+        "recorded": 1
+      },
+      {
+        "i": 1,
+        "phase": 3,
+        "selected": true,
+        "delta": 180,
+        "recorded": 2
+      },
+      {
+        "i": 0,
+        "phase": 2,
+        "selected": true,
+        "delta": 180,
+        "recorded": 2
+      },
+      {
+        "i": 1,
+        "phase": 3,
+        "selected": false,
+        "delta": 180,
+        "recorded": 2
+      }
+    ],
+    "negative": [
+      "forged event/cancelled phase",
+      "death after real release",
+      "foreign final",
+      "old journal not sufficient"
+    ]
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "hz": 60,
+    "native": true,
+    "parity": 8,
+    "modeTraces": 3,
+    "records": [
+      {
+        "i": 0,
+        "phase": 2,
+        "selected": true,
+        "delta": 237,
+        "recorded": 1
+      },
+      {
+        "i": 1,
+        "phase": 3,
+        "selected": true,
+        "delta": 180,
+        "recorded": 2
+      },
+      {
+        "i": 0,
+        "phase": 2,
+        "selected": true,
+        "delta": 180,
+        "recorded": 2
+      },
+      {
+        "i": 1,
+        "phase": 3,
+        "selected": false,
+        "delta": 180,
+        "recorded": 2
+      }
+    ],
+    "negative": [
+      "forged event/cancelled phase",
+      "death after real release",
+      "foreign final",
+      "old journal not sufficient"
+    ]
+  }
+]

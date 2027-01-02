@@ -1,0 +1,22 @@
+=== music.cjs ===
+Title autoplay gesture, 15 unique authored phrases, exact 120 gameplay-second boundaries, crossfades, pause/mute/boss continuity, new run reset PASS
+=== audio.cjs ===
+Audio: 19 distinct casts, 22 distinct impacts, 8 distinct species attack/death/confirmed-damage signatures, 15 cast/impact evolutions, 4 projectile source signatures, boss cues, footsteps for 4 heroes, reusable noise, bounded voice load, independent mute/volume, pause/resume, no RNG use: PASS
+Four unique ultimate start and step sound signatures PASS
+Three unique guardian warning sounds PASS
+Menu score, no replay on render, distinct click/confirm and SFX mute PASS
+Funeral embers, ignition, breath/rise unique audio while simulation is paused PASS
+Six cave species distinct warning, attack, damage, death, voice, movement; no surface aliases, independent warning/cast, capped/muted/RNG-free: PASS
+Shaman: six unique audio cues, actual healing validated and independent of release, distant/muted/no-op heals silent, bounded/RNG-free PASS
+Test1 friends: 21 distinct cast/hit/dash/hurt/ultimate/pulse/footstep cues, fictional echo shout, capped/muted/RNG-free PASS
+Leinad radial silk: separate cast/impact, explicit routing, no claw/poison alias, flood bounded, mute/RNG-free PASS
+Material Foley: 48 cast/impact paths and 14 enemy damage types use zero pitch oscillators; 14 distinct decaying PCM materials, <1.2MB, no clipping/RNG PASS
+Raven, grave chain and funeral lantern: 12 distinct base/evolved cast and impact Foley signatures, 24 voice cap PASS
+Twenty regional enemies × six mutually unique cues, five support signatures, five guardians × six cues, PCM/no RNG, flood/mute PASS
+16 new ordinary enemies × six mutually unique Foley cues, real warning/release, no first-two-map aliases, PCM/no RNG, flood/mute PASS
+=== portal-audio.cjs ===
+{"status":"PASS","nightmare":[[0,642,620],[45,10322,1550],[120,8562,780]],"fold":[[0,12082,1720],[35,9442,960],[105,6802,2580]],"unchangedEnemyRift":[[0,10322,2020],[45,6802,3150],[90,1522,1180]],"flood":24,"gameplayRngCalls":0}
+=== landscape-altar-audio.cjs ===
+{"status":"PASS","distinctBiomes":8,"distinctWeather":3,"altarSources":3,"pcmAtlases":1,"silentUnlockBuffers":1,"combatFloodSources":24,"gameplayRngCalls":0}
+=== region-score.cjs ===
+{"status":"PASS","originalThemes":15,"exactPlayedPhrases":120,"originalForest":true,"starts":["Ashen Keep","Beneath the Hollow Earth","Blood on the Altar","The Widow's Crypt","Crown of Cinders","Choir of the Forsaken","The Last Ossuary","Requiem at the Black Gate"],"orders":[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],[7,4,10,12,1,6,2,8,11,3,5,0,9,13,14],[9,6,11,10,2,13,4,5,8,0,1,12,3,7,14],[6,7,4,1,11,10,12,3,8,2,0,5,13,9,14],[5,0,2,13,9,3,11,10,4,1,6,12,8,7,14],[8,1,10,4,6,3,12,7,0,2,11,13,5,9,14],[12,6,3,4,10,7,1,8,2,11,0,5,9,13,14],[14,4,7,3,12,13,1,8,10,6,11,2,0,5,9]],"transport":"pause/mute/interruption/boss/late-time/menu/new-run preserved"}
