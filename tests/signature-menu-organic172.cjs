@@ -1,0 +1,21 @@
+/* One predeclared natural ordinary Malkar run, no invented rank/XP/gear.
+ * Reuses existing fixed visible-input driver, stops on first actual use of
+ * prepared personal technique or 600s research horizon (not a victory). */
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+process.env.BALANCE_HERO='7';process.env.BALANCE_DIFFICULTY='0';process.env.BALANCE_MAP='0';
+process.env.BALANCE_BUILD='twinconverge';process.env.BALANCE_AUTO='1';process.env.BALANCE_COVER_AWARE='1';process.env.BALANCE_FOCUS='1';process.env.BALANCE_SEED_OFFSET='49';
+let s=fs.readFileSync(path.join(__dirname,'balance-sim.cjs'),'utf8');
+function swap(from,to){if(!s.includes(from))throw Error('Driver mismatch: '+from.slice(0,90));s=s.replace(from,to);}
+swap('ctx.window=ctx;ctx.globalThis=ctx;', 'ctx.window=ctx;ctx.globalThis=ctx;ctx.atob=atob;ctx.btoa=btoa;ctx.ImageData=class ImageData{constructor(data,w,h){this.data=data;this.width=w;this.height=h;}};');
+swap('if(trialMode){save.challengeUnlocked=true;chosenChallenge=trialMode;}start();', 'if(trialMode){save.challengeUnlocked=true;chosenChallenge=trialMode;}openHeroBuilds();if(!toggleSignatureWeaponPlan())throw Error("actual plan menu callback failed");main();if(!startStoryRun()||!skipRunIntroduction())throw Error("ordinary entry failed");if(state==="story")StoryUI.skip();if(RunWeaponPath.selected()!=="starCompass"||p.starCompass!==0)throw Error("focus incorrectly initialized");');
+swap('const picks=[],giftChoices=[]', 'const plan={id:RunWeaponPath.selected(),startRank:p.starCompass,firstRank:null,thirdRank:null,partner:null,learned:null,uses:0,firstUse:null,castCount:0,damageCount:0};GameEvents.on("weapon:cast",v=>{if(v.kind==="starCompass")plan.castCount++;});GameEvents.on("analytics:damage-dealt",v=>{if(v.kind==="ashasArc"&&v.appliedDamage>0)plan.damageCount++;});const picks=[],giftChoices=[]');
+swap(s.split('\n').find(x=>x.includes('const offered=Array.from(raw.matchAll')),String.raw`    const offered=Array.from(raw.matchAll(/<button\b[^>]*onclick="selectSkill\((\d+)\)"[^>]*>([\s\S]*?)<\/button>/g),m=>{const t=m[2],title=t.match(/<span class="upgrade-copy">[\s\S]*?<b>(?:<em>[^<]+<\/em>)?([^<]+)<\/b>/);if(!title)throw Error('Missing button title');const evo=/<span class="rank-line">Эволюция/.test(t);return {i:Number(m[1]),name:(evo?'Эволюция: ':'')+title[1].trim()};});`);
+swap('function score(name){','function score(name){\n if(name.startsWith("Приём: "))return 100;const option=getRunUpgradeOptions().find(o=>o[0]===name),id=option?.[4]?.id,cat=option?.[4]?.category;if(id==="starCompass"&&["weapon","evolution"].includes(cat)) return 45;if(id===weaponSynergies.starCompass.passive&&cat==="passive"&&p[id]<1)return 40;');
+swap('window.selectSkill(chosen.i);','window.selectSkill(chosen.i);if(p.starCompass>0&&plan.firstRank===null)plan.firstRank={time,level:p.lv,rank:p.starCompass};if(p.starCompass>=3&&plan.thirdRank===null)plan.thirdRank={time,level:p.lv,rank:p.starCompass};if(p[weaponSynergies.starCompass.passive]>=1&&plan.partner===null)plan.partner={time,level:p.lv,rank:p[weaponSynergies.starCompass.passive]};if(chosen.name.startsWith("Приём: "))plan.learned={time,level:p.lv,name:chosen.name,status:HeroBuilds.signatureStatus()};');
+swap("while(state!=='over'&&simFrames<Math.ceil(2400/.04)){","while(state!=='over'&&simFrames<Math.ceil(600/.04)&&!plan.uses){");
+swap('anim+=dt;const previous=p.hp;update(dt);','anim+=dt;const previous=p.hp;update(dt);if(plan.learned){const n=HeroBuilds.signatureStatus().match(/применений (\\d+)/);plan.uses=n?Number(n[1]):0;if(plan.uses&&!plan.firstUse)plan.firstUse={time,level:p.lv,status:HeroBuilds.signatureStatus()};}');
+swap("const timeout=state!=='over';","const timeout=!plan.uses&&state!=='over';");
+swap('return {deathCause,fixtureUnlock','return {plan,researchStop:!!plan.uses,deathCause,fixtureUnlock');
+swap('death:!win&&!timeout','death:state==="over"&&!win');
+swap("r.win?'WIN':r.timeout?'TIMEOUT':'DEATH'","r.researchStop?'TECHNIQUE_USED':r.win?'WIN':r.timeout?'TIMEOUT':'DEATH'");
+const m=new Module(path.join(__dirname,'balance-sim.cjs'),module);m.filename=path.join(__dirname,'balance-sim.cjs');m.paths=module.paths;m._compile(s,m.filename);

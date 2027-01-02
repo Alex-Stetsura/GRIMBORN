@@ -1,0 +1,232 @@
+{
+  "checkout": "GRIMBORN TEST.171 + candidate",
+  "viewport": [
+    390,
+    844
+  ],
+  "reactionSeconds": 0.28,
+  "stepSeconds": 0.04,
+  "trialsPerHero": 1,
+  "policy": "auto-target",
+  "difficulty": 0,
+  "map": 0,
+  "seedOffset": 49,
+  "results": [
+    {
+      "plan": {
+        "id": "starCompass",
+        "startRank": 0,
+        "firstRank": {
+          "time": 8.519999999999994,
+          "level": 2,
+          "rank": 1
+        },
+        "thirdRank": {
+          "time": 34.67999999999944,
+          "level": 4,
+          "rank": 3
+        },
+        "partner": {
+          "time": 68.59999999999953,
+          "level": 7,
+          "rank": 1
+        },
+        "learned": {
+          "time": 85.20000000000212,
+          "level": 8,
+          "name": "Приём: Поперечная нить",
+          "status": "Личный приём: Поперечная нить · ЖДЁТ Компас изгнанника · применений 0"
+        },
+        "uses": 1,
+        "firstUse": {
+          "time": 87.48000000000248,
+          "level": 8,
+          "status": "Личный приём: Поперечная нить · КД 9с · применений 1"
+        },
+        "castCount": 22,
+        "damageCount": 200
+      },
+      "deathCause": null,
+      "fixtureUnlock": false,
+      "activeBuild": "twinconverge",
+      "metaRanks": 0,
+      "sustainPolicy": false,
+      "seekPortal": false,
+      "portalMode": false,
+      "trialMode": "",
+      "trialCompleted": false,
+      "trialProgress": null,
+      "hero": 7,
+      "name": "Малькар",
+      "seed": 17477399,
+      "policy": "auto-target",
+      "difficulty": 0,
+      "map": 0,
+      "minAliveHpRatio": 1,
+      "minimumHpAt": 0,
+      "lowHpSeconds": 0,
+      "init": {
+        "hp": 105,
+        "damage": 26,
+        "speed": 79,
+        "rate": 0.6,
+        "range": 240
+      },
+      "time": 87.48,
+      "kills": 118,
+      "level": 8,
+      "win": false,
+      "death": false,
+      "timeout": false,
+      "hp": 105,
+      "maxHp": 105,
+      "gold": 10,
+      "earned": 0,
+      "damageEvents": {
+        "count": 0,
+        "sum": 0
+      },
+      "peakEnemies": 11,
+      "spawnCounts": {
+        "melee": 124,
+        "archers": 1,
+        "guardians": 0,
+        "other": 0
+      },
+      "giftChoices": [],
+      "acceptGifts": false,
+      "scrollUnlocked": false,
+      "ultimateUses": 0,
+      "peakOrdinaryArchers": 1,
+      "peakOrdinaryArcherShare": 0.1,
+      "bosses": [],
+      "upgradeChoices": [
+        {
+          "time": 8.52,
+          "level": 2,
+          "offered": [
+            "Ускоренные снаряды",
+            "Страж рассвета",
+            "Компас изгнанника"
+          ],
+          "chosen": "Компас изгнанника"
+        },
+        {
+          "time": 22.08,
+          "level": 3,
+          "offered": [
+            "Компас изгнанника",
+            "Молния",
+            "Регенерация"
+          ],
+          "chosen": "Компас изгнанника"
+        },
+        {
+          "time": 34.68,
+          "level": 4,
+          "offered": [
+            "Луч бездны",
+            "Компас изгнанника",
+            "Закалка"
+          ],
+          "chosen": "Компас изгнанника"
+        },
+        {
+          "time": 43.28,
+          "level": 5,
+          "offered": [
+            "Регенерация",
+            "Компас изгнанника",
+            "Пламя"
+          ],
+          "chosen": "Компас изгнанника"
+        },
+        {
+          "time": 57.52,
+          "level": 6,
+          "offered": [
+            "Компас изгнанника",
+            "Пламя",
+            "Вампиризм"
+          ],
+          "chosen": "Компас изгнанника"
+        },
+        {
+          "time": 68.6,
+          "level": 7,
+          "offered": [
+            "Шаг тени",
+            "Зеркальный лук",
+            "Шаг палача"
+          ],
+          "chosen": "Шаг палача"
+        },
+        {
+          "time": 85.2,
+          "level": 8,
+          "offered": [
+            "Маленький дракон",
+            "Шаг палача",
+            "Приём: Поперечная нить"
+          ],
+          "chosen": "Приём: Поперечная нить"
+        }
+      ],
+      "minuteStats": [
+        {
+          "time": 60,
+          "hp": 105,
+          "maxHp": 105,
+          "kills": 76,
+          "level": 6,
+          "enemies": 9,
+          "damage": 26,
+          "speed": 79,
+          "regen": 0.46
+        }
+      ],
+      "dashes": 3,
+      "commands": 291,
+      "frames": 2187,
+      "finalStats": {
+        "damage": 26,
+        "speed": 79,
+        "regen": 0.46,
+        "armor": 0,
+        "rate": 0.6,
+        "fire": 0,
+        "bolt": 0,
+        "blades": 0,
+        "multi": 1,
+        "spear": 0,
+        "poison": 0,
+        "ice": 0,
+        "gust": 0,
+        "dragon": 0,
+        "leech": 0
+      },
+      "focusPolicy": true,
+      "nightAware": false,
+      "coverAware": true,
+      "metaProfile": "",
+      "metaProfileRanks": null,
+      "metaProfilePrice": 0,
+      "researchStop": true
+    }
+  ],
+  "summary": [
+    {
+      "hero": 7,
+      "name": "Малькар",
+      "wins": 0,
+      "deaths": 0,
+      "minTime": 87.48,
+      "maxTime": 87.48,
+      "avgTime": 87.48,
+      "avgKills": 118,
+      "avgLevel": 8,
+      "avgMinAliveHpRatio": 1,
+      "avgLowHpSeconds": 0
+    }
+  ]
+}

@@ -1,0 +1,1326 @@
+{
+  "physicalIPhone": false,
+  "paired": true,
+  "rows": 18,
+  "controls": 12,
+  "records": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "kind": "visibility-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": true
+      },
+      "settlement": "88cc7b93721b06067bc15d6e3974fd89cd68380263cf6dd093cab254ff015784",
+      "storage": "6c46f0243b7b40232fc266c704343febfe49116530b44da5b02cc8ac271e5190",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "kind": "pagehide-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "37.2093023255814%",
+        "hidden": true
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "37.2093023255814%",
+        "hidden": true
+      },
+      "settlement": "9a9dd7a435212e8714f837f6c25804750ff1163952ad3c9f5b386973c84b8ac3",
+      "storage": "66298b1c260da44a52fa195db4ac3746c082ab1185c03542a7a46a35c08f9d6f",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "kind": "visibility-pagehide",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": null,
+        "stage": null,
+        "title": "Печать забытых имён",
+        "caption": "«С каждой смертью память уходит в крепость»",
+        "route": "ОТКРЫТА ЗЕМЛЯ · Пепельная крепость",
+        "progress": "56.97674418604652%",
+        "hidden": true
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Печать забытых имён",
+        "caption": "«С каждой смертью память уходит в крепость»",
+        "route": "ОТКРЫТА ЗЕМЛЯ · Пепельная крепость",
+        "progress": "56.97674418604652%",
+        "hidden": true
+      },
+      "settlement": "4f72c403c1761ab1cbf48991ec586f81a7c9373d029b3ccb641a7154e7945e11",
+      "storage": "aa62ef8ac20937b55637f7eb9f88181bcdb4232b7d4677e1b589a48cdfdbd6aa",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "kind": "pagehide-visibility",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": true
+      },
+      "settlement": "2f38551b4f8e8f7f79cc37ac70802c957f9d720f33bead23e4e329645571ee90",
+      "storage": "8e390e8b388a5294fad255082bd8798592928c14735d4286b0f5fa4221d01af9",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "kind": "visibility-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "settlement": "88cc7b93721b06067bc15d6e3974fd89cd68380263cf6dd093cab254ff015784",
+      "storage": "6c46f0243b7b40232fc266c704343febfe49116530b44da5b02cc8ac271e5190",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "kind": "pagehide-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "settlement": "9a9dd7a435212e8714f837f6c25804750ff1163952ad3c9f5b386973c84b8ac3",
+      "storage": "66298b1c260da44a52fa195db4ac3746c082ab1185c03542a7a46a35c08f9d6f",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "kind": "visibility-pagehide",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "settlement": "4f72c403c1761ab1cbf48991ec586f81a7c9373d029b3ccb641a7154e7945e11",
+      "storage": "aa62ef8ac20937b55637f7eb9f88181bcdb4232b7d4677e1b589a48cdfdbd6aa",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "kind": "pagehide-visibility",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "settlement": "2f38551b4f8e8f7f79cc37ac70802c957f9d720f33bead23e4e329645571ee90",
+      "storage": "8e390e8b388a5294fad255082bd8798592928c14735d4286b0f5fa4221d01af9",
+      "writes": 1
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "candidate-only",
+      "kind": "before-first-frame-then-repeat",
+      "pre": {
+        "active": "seal",
+        "stage": 0,
+        "title": "Хранитель повержен",
+        "caption": "Древняя оболочка больше не удерживает печать.",
+        "route": "",
+        "progress": "0%",
+        "hidden": false
+      },
+      "middle": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "afterSkip": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "30.232558139534884%",
+        "hidden": true
+      },
+      "settlement": "90c27ab999855cf620dcea7252ff8884301c40769c30a311b39d604ad57c18f7",
+      "storage": "42ad54110e9f7ebe59fad6a0318d6086ff013d88376ce40b4dd2f394755344e4",
+      "writes": 2
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "kind": "visibility-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": true
+      },
+      "settlement": "88cc7b93721b06067bc15d6e3974fd89cd68380263cf6dd093cab254ff015784",
+      "storage": "6c46f0243b7b40232fc266c704343febfe49116530b44da5b02cc8ac271e5190",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "kind": "pagehide-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "37.2093023255814%",
+        "hidden": true
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "37.2093023255814%",
+        "hidden": true
+      },
+      "settlement": "9a9dd7a435212e8714f837f6c25804750ff1163952ad3c9f5b386973c84b8ac3",
+      "storage": "66298b1c260da44a52fa195db4ac3746c082ab1185c03542a7a46a35c08f9d6f",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "kind": "visibility-pagehide",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": null,
+        "stage": null,
+        "title": "Печать забытых имён",
+        "caption": "«С каждой смертью память уходит в крепость»",
+        "route": "ОТКРЫТА ЗЕМЛЯ · Пепельная крепость",
+        "progress": "56.97674418604652%",
+        "hidden": true
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Печать забытых имён",
+        "caption": "«С каждой смертью память уходит в крепость»",
+        "route": "ОТКРЫТА ЗЕМЛЯ · Пепельная крепость",
+        "progress": "56.97674418604652%",
+        "hidden": true
+      },
+      "settlement": "4f72c403c1761ab1cbf48991ec586f81a7c9373d029b3ccb641a7154e7945e11",
+      "storage": "aa62ef8ac20937b55637f7eb9f88181bcdb4232b7d4677e1b589a48cdfdbd6aa",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "kind": "pagehide-visibility",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": null,
+        "stage": null,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": true
+      },
+      "settlement": "2f38551b4f8e8f7f79cc37ac70802c957f9d720f33bead23e4e329645571ee90",
+      "storage": "8e390e8b388a5294fad255082bd8798592928c14735d4286b0f5fa4221d01af9",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "kind": "visibility-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "settlement": "88cc7b93721b06067bc15d6e3974fd89cd68380263cf6dd093cab254ff015784",
+      "storage": "6c46f0243b7b40232fc266c704343febfe49116530b44da5b02cc8ac271e5190",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "kind": "pagehide-only",
+      "pre": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "settlement": "9a9dd7a435212e8714f837f6c25804750ff1163952ad3c9f5b386973c84b8ac3",
+      "storage": "66298b1c260da44a52fa195db4ac3746c082ab1185c03542a7a46a35c08f9d6f",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "kind": "visibility-pagehide",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "settlement": "4f72c403c1761ab1cbf48991ec586f81a7c9373d029b3ccb641a7154e7945e11",
+      "storage": "aa62ef8ac20937b55637f7eb9f88181bcdb4232b7d4677e1b589a48cdfdbd6aa",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "kind": "pagehide-visibility",
+      "pre": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "hidden": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "firstFrame": {
+        "active": "seal",
+        "stage": 2,
+        "title": "Проклятый · свидетельство",
+        "caption": "Проклятый поднимает печать и читает её надпись.",
+        "route": "",
+        "progress": "43.02325581395349%",
+        "hidden": false
+      },
+      "settlement": "2f38551b4f8e8f7f79cc37ac70802c957f9d720f33bead23e4e329645571ee90",
+      "storage": "8e390e8b388a5294fad255082bd8798592928c14735d4286b0f5fa4221d01af9",
+      "writes": 1
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "candidate-only",
+      "kind": "before-first-frame-then-repeat",
+      "pre": {
+        "active": "seal",
+        "stage": 0,
+        "title": "Хранитель повержен",
+        "caption": "Древняя оболочка больше не удерживает печать.",
+        "route": "",
+        "progress": "0%",
+        "hidden": false
+      },
+      "middle": {
+        "active": "seal",
+        "stage": 1,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "23.255813953488374%",
+        "hidden": false
+      },
+      "afterSkip": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "30.232558139534884%",
+        "hidden": true
+      },
+      "settlement": "90c27ab999855cf620dcea7252ff8884301c40769c30a311b39d604ad57c18f7",
+      "storage": "42ad54110e9f7ebe59fad6a0318d6086ff013d88376ce40b4dd2f394755344e4",
+      "writes": 2
+    }
+  ],
+  "uninterrupted": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "samples": [
+        {
+          "dt": 0,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "0%",
+          "hidden": false,
+          "hash": "727dddcefaf9f9a79c6ab717580d67804f46864eee269b1a710f017cb5e899de"
+        },
+        {
+          "dt": 500,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "5.813953488372094%",
+          "hidden": false,
+          "hash": "bad86c9a663541f134001e4c86c240d1ce3903137016da61aa1890152cab82dd"
+        },
+        {
+          "dt": 1600,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "18.6046511627907%",
+          "hidden": false,
+          "hash": "4d4a21aae815e38ddebd327544f6de954abb6a871633a7a78387f26cdb59513b"
+        },
+        {
+          "dt": 2000,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "23.255813953488374%",
+          "hidden": false,
+          "hash": "b08370e30299b6eb6bb400f2872c500b1ff9d160867a9ab2c972005f36b9b570"
+        },
+        {
+          "dt": 3400,
+          "active": "seal",
+          "stage": 2,
+          "title": "Проклятый · свидетельство",
+          "caption": "Проклятый поднимает печать и читает её надпись.",
+          "route": "",
+          "progress": "39.53488372093023%",
+          "hidden": false,
+          "hash": "85b3c6428e087b7baa14923da4c3301858e06fa0d643a24da7a34225bc4ec034"
+        },
+        {
+          "dt": 4200,
+          "active": "seal",
+          "stage": 3,
+          "title": "Печать королевской казны",
+          "caption": "«Бессмертие оплачено королевской казной»",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "48.83720930232558%",
+          "hidden": false,
+          "hash": "26f88ec68a70711759f8a86036931ac8d3a01842629f96127f42b28877fecee9"
+        },
+        {
+          "dt": 6550,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "76.16279069767442%",
+          "hidden": false,
+          "hash": "a1270462b1186ebbc4ff47990a8bf0500a8d1e6f5af558675a9d40ed43a534d3"
+        },
+        {
+          "dt": 8400,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": false,
+          "hash": "905cfce9d2e2988afeda3222dcce57830eaa1fc5526695187e353a6fc3fb705d"
+        },
+        {
+          "dt": 8600,
+          "active": null,
+          "stage": null,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": true,
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "settlement": "f3be5b1e67ed5a97961ba4f31a943702716875c7eeeb9caf20d0ed1a7bbd4b52"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "freshPage": {
+        "active": "seal",
+        "stage": 0,
+        "title": "Хранитель повержен",
+        "caption": "Древняя оболочка больше не удерживает печать.",
+        "route": "",
+        "progress": "13.953488372093023%",
+        "hidden": false
+      },
+      "skip": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "19.767441860465116%",
+        "hidden": true
+      },
+      "settlement": "e2bb3f5590b7b8087d7becb7feac17fd27319b7306e4bea2ca61ed44510d5e65"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "before",
+      "dialogue": {
+        "line": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+        "detail": {
+          "id": "m0-arrival",
+          "speaker": "keeper",
+          "index": 0,
+          "cam": 247,
+          "target": 247,
+          "zoom": 1.66,
+          "cast": [
+            "keeper"
+          ]
+        }
+      },
+      "final": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+      "settlement": "d843168e448ccc219dfc16a9f21a99d62312d0632e3d6898a68744f509402a10"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "samples": [
+        {
+          "dt": 0,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "0%",
+          "hidden": false,
+          "hash": "727dddcefaf9f9a79c6ab717580d67804f46864eee269b1a710f017cb5e899de"
+        },
+        {
+          "dt": 500,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "5.813953488372094%",
+          "hidden": false,
+          "hash": "bad86c9a663541f134001e4c86c240d1ce3903137016da61aa1890152cab82dd"
+        },
+        {
+          "dt": 1600,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "18.6046511627907%",
+          "hidden": false,
+          "hash": "4d4a21aae815e38ddebd327544f6de954abb6a871633a7a78387f26cdb59513b"
+        },
+        {
+          "dt": 2000,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "23.255813953488374%",
+          "hidden": false,
+          "hash": "b08370e30299b6eb6bb400f2872c500b1ff9d160867a9ab2c972005f36b9b570"
+        },
+        {
+          "dt": 3400,
+          "active": "seal",
+          "stage": 2,
+          "title": "Проклятый · свидетельство",
+          "caption": "Проклятый поднимает печать и читает её надпись.",
+          "route": "",
+          "progress": "39.53488372093023%",
+          "hidden": false,
+          "hash": "85b3c6428e087b7baa14923da4c3301858e06fa0d643a24da7a34225bc4ec034"
+        },
+        {
+          "dt": 4200,
+          "active": "seal",
+          "stage": 3,
+          "title": "Печать королевской казны",
+          "caption": "«Бессмертие оплачено королевской казной»",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "48.83720930232558%",
+          "hidden": false,
+          "hash": "26f88ec68a70711759f8a86036931ac8d3a01842629f96127f42b28877fecee9"
+        },
+        {
+          "dt": 6550,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "76.16279069767442%",
+          "hidden": false,
+          "hash": "a1270462b1186ebbc4ff47990a8bf0500a8d1e6f5af558675a9d40ed43a534d3"
+        },
+        {
+          "dt": 8400,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": false,
+          "hash": "905cfce9d2e2988afeda3222dcce57830eaa1fc5526695187e353a6fc3fb705d"
+        },
+        {
+          "dt": 8600,
+          "active": null,
+          "stage": null,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": true,
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "settlement": "f3be5b1e67ed5a97961ba4f31a943702716875c7eeeb9caf20d0ed1a7bbd4b52"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "freshPage": {
+        "active": "seal",
+        "stage": 0,
+        "title": "Хранитель повержен",
+        "caption": "Древняя оболочка больше не удерживает печать.",
+        "route": "",
+        "progress": "13.953488372093023%",
+        "hidden": false
+      },
+      "skip": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "19.767441860465116%",
+        "hidden": true
+      },
+      "settlement": "e2bb3f5590b7b8087d7becb7feac17fd27319b7306e4bea2ca61ed44510d5e65"
+    },
+    {
+      "view": [
+        390,
+        844
+      ],
+      "variant": "after",
+      "dialogue": {
+        "line": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+        "detail": {
+          "id": "m0-arrival",
+          "speaker": "keeper",
+          "index": 0,
+          "cam": 247,
+          "target": 247,
+          "zoom": 1.66,
+          "cast": [
+            "keeper"
+          ]
+        }
+      },
+      "final": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+      "settlement": "d843168e448ccc219dfc16a9f21a99d62312d0632e3d6898a68744f509402a10"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "samples": [
+        {
+          "dt": 0,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "0%",
+          "hidden": false,
+          "hash": "727dddcefaf9f9a79c6ab717580d67804f46864eee269b1a710f017cb5e899de"
+        },
+        {
+          "dt": 500,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "5.813953488372094%",
+          "hidden": false,
+          "hash": "bad86c9a663541f134001e4c86c240d1ce3903137016da61aa1890152cab82dd"
+        },
+        {
+          "dt": 1600,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "18.6046511627907%",
+          "hidden": false,
+          "hash": "4d4a21aae815e38ddebd327544f6de954abb6a871633a7a78387f26cdb59513b"
+        },
+        {
+          "dt": 2000,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "23.255813953488374%",
+          "hidden": false,
+          "hash": "b08370e30299b6eb6bb400f2872c500b1ff9d160867a9ab2c972005f36b9b570"
+        },
+        {
+          "dt": 3400,
+          "active": "seal",
+          "stage": 2,
+          "title": "Проклятый · свидетельство",
+          "caption": "Проклятый поднимает печать и читает её надпись.",
+          "route": "",
+          "progress": "39.53488372093023%",
+          "hidden": false,
+          "hash": "85b3c6428e087b7baa14923da4c3301858e06fa0d643a24da7a34225bc4ec034"
+        },
+        {
+          "dt": 4200,
+          "active": "seal",
+          "stage": 3,
+          "title": "Печать королевской казны",
+          "caption": "«Бессмертие оплачено королевской казной»",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "48.83720930232558%",
+          "hidden": false,
+          "hash": "26f88ec68a70711759f8a86036931ac8d3a01842629f96127f42b28877fecee9"
+        },
+        {
+          "dt": 6550,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "76.16279069767442%",
+          "hidden": false,
+          "hash": "a1270462b1186ebbc4ff47990a8bf0500a8d1e6f5af558675a9d40ed43a534d3"
+        },
+        {
+          "dt": 8400,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": false,
+          "hash": "905cfce9d2e2988afeda3222dcce57830eaa1fc5526695187e353a6fc3fb705d"
+        },
+        {
+          "dt": 8600,
+          "active": null,
+          "stage": null,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": true,
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "settlement": "f3be5b1e67ed5a97961ba4f31a943702716875c7eeeb9caf20d0ed1a7bbd4b52"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "freshPage": {
+        "active": "seal",
+        "stage": 0,
+        "title": "Хранитель повержен",
+        "caption": "Древняя оболочка больше не удерживает печать.",
+        "route": "",
+        "progress": "13.953488372093023%",
+        "hidden": false
+      },
+      "skip": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "19.767441860465116%",
+        "hidden": true
+      },
+      "settlement": "e2bb3f5590b7b8087d7becb7feac17fd27319b7306e4bea2ca61ed44510d5e65"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "before",
+      "dialogue": {
+        "line": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+        "detail": {
+          "id": "m0-arrival",
+          "speaker": "keeper",
+          "index": 0,
+          "cam": 247,
+          "target": 247,
+          "zoom": 1.66,
+          "cast": [
+            "keeper"
+          ]
+        }
+      },
+      "final": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+      "settlement": "d843168e448ccc219dfc16a9f21a99d62312d0632e3d6898a68744f509402a10"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "samples": [
+        {
+          "dt": 0,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "0%",
+          "hidden": false,
+          "hash": "727dddcefaf9f9a79c6ab717580d67804f46864eee269b1a710f017cb5e899de"
+        },
+        {
+          "dt": 500,
+          "active": "seal",
+          "stage": 0,
+          "title": "Хранитель повержен",
+          "caption": "Древняя оболочка больше не удерживает печать.",
+          "route": "",
+          "progress": "5.813953488372094%",
+          "hidden": false,
+          "hash": "bad86c9a663541f134001e4c86c240d1ce3903137016da61aa1890152cab82dd"
+        },
+        {
+          "dt": 1600,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "18.6046511627907%",
+          "hidden": false,
+          "hash": "4d4a21aae815e38ddebd327544f6de954abb6a871633a7a78387f26cdb59513b"
+        },
+        {
+          "dt": 2000,
+          "active": "seal",
+          "stage": 1,
+          "title": "Печать освобождена",
+          "caption": "Осколок древнего обета вспыхнул среди праха.",
+          "route": "",
+          "progress": "23.255813953488374%",
+          "hidden": false,
+          "hash": "b08370e30299b6eb6bb400f2872c500b1ff9d160867a9ab2c972005f36b9b570"
+        },
+        {
+          "dt": 3400,
+          "active": "seal",
+          "stage": 2,
+          "title": "Проклятый · свидетельство",
+          "caption": "Проклятый поднимает печать и читает её надпись.",
+          "route": "",
+          "progress": "39.53488372093023%",
+          "hidden": false,
+          "hash": "85b3c6428e087b7baa14923da4c3301858e06fa0d643a24da7a34225bc4ec034"
+        },
+        {
+          "dt": 4200,
+          "active": "seal",
+          "stage": 3,
+          "title": "Печать королевской казны",
+          "caption": "«Бессмертие оплачено королевской казной»",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "48.83720930232558%",
+          "hidden": false,
+          "hash": "26f88ec68a70711759f8a86036931ac8d3a01842629f96127f42b28877fecee9"
+        },
+        {
+          "dt": 6550,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "76.16279069767442%",
+          "hidden": false,
+          "hash": "a1270462b1186ebbc4ff47990a8bf0500a8d1e6f5af558675a9d40ed43a534d3"
+        },
+        {
+          "dt": 8400,
+          "active": "seal",
+          "stage": 4,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": false,
+          "hash": "905cfce9d2e2988afeda3222dcce57830eaa1fc5526695187e353a6fc3fb705d"
+        },
+        {
+          "dt": 8600,
+          "active": null,
+          "stage": null,
+          "title": "Новая глава",
+          "caption": "Печать указывает дорогу. Врата открыты.",
+          "route": "ОТКРЫТА ЗЕМЛЯ · Пещера",
+          "progress": "97.67441860465117%",
+          "hidden": true,
+          "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "settlement": "f3be5b1e67ed5a97961ba4f31a943702716875c7eeeb9caf20d0ed1a7bbd4b52"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "freshPage": {
+        "active": "seal",
+        "stage": 0,
+        "title": "Хранитель повержен",
+        "caption": "Древняя оболочка больше не удерживает печать.",
+        "route": "",
+        "progress": "13.953488372093023%",
+        "hidden": false
+      },
+      "skip": {
+        "active": null,
+        "stage": null,
+        "title": "Печать освобождена",
+        "caption": "Осколок древнего обета вспыхнул среди праха.",
+        "route": "",
+        "progress": "19.767441860465116%",
+        "hidden": true
+      },
+      "settlement": "e2bb3f5590b7b8087d7becb7feac17fd27319b7306e4bea2ca61ed44510d5e65"
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "variant": "after",
+      "dialogue": {
+        "line": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+        "detail": {
+          "id": "m0-arrival",
+          "speaker": "keeper",
+          "index": 0,
+          "cam": 247,
+          "target": 247,
+          "zoom": 1.66,
+          "cast": [
+            "keeper"
+          ]
+        }
+      },
+      "final": "Не шевелись. Ты только что сгорел — и всё же опять дышишь. Радуйся не слишком рано.",
+      "settlement": "d843168e448ccc219dfc16a9f21a99d62312d0632e3d6898a68744f509402a10"
+    }
+  ]
+}

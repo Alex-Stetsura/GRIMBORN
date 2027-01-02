@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "canvas": [
+        390,
+        844
+      ],
+      "changed": 4714,
+      "capChanged": 1630,
+      "maxDist": 21.116688773410626,
+      "neutralExact": true,
+      "activeExact": true,
+      "capHit": {
+        "kind": "village-miasma",
+        "damage": 5.530776959999997,
+        "x": -600,
+        "y": -499,
+        "time": 703.4666666666635
+      },
+      "geom": {
+        "W": 195,
+        "H": 422,
+        "a": [
+          98,
+          173
+        ],
+        "b": [
+          98,
+          274
+        ],
+        "cap": [
+          98,
+          284
+        ],
+        "width": 20
+      },
+      "oldSHA": "511c2d0089134bb3cd9e361da038de47c1391425df994c00a2471e4b10691169",
+      "newSHA": "4b2f67fd69665d603576da6eec2fc85104d2815136fe0b6fd5b4572b6d0490ac",
+      "physicalIPhone": false
+    },
+    {
+      "view": [
+        844,
+        390
+      ],
+      "canvas": [
+        844,
+        390
+      ],
+      "changed": 5571,
+      "capChanged": 1630,
+      "maxDist": 21.887853366650642,
+      "neutralExact": true,
+      "activeExact": true,
+      "capHit": {
+        "kind": "village-miasma",
+        "damage": 5.530776959999997,
+        "x": -499,
+        "y": -350,
+        "time": 703.4666666666635
+      },
+      "geom": {
+        "W": 422,
+        "H": 195,
+        "a": [
+          158,
+          98
+        ],
+        "b": [
+          298,
+          98
+        ],
+        "cap": [
+          312,
+          98
+        ],
+        "width": 20
+      },
+      "oldSHA": "0754ec49cefe6a41d492d38fd7ed58b6617be35ea3af33a4cb46321497547347",
+      "newSHA": "291b17613f638ba5380a3155e93f1afc722ab77c1041bed3697d61a85726be26",
+      "physicalIPhone": false
+    }
+  ]
+}
