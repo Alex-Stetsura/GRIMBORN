@@ -1,0 +1,466 @@
+{
+  "cell": 144,
+  "cols": 6,
+  "rows": 4,
+  "fit": 136,
+  "atlasSha256": "51dcde51f477cc25437b11cd5f22a3a27742ccce9668d254210c2619c0dfb2b1",
+  "atlasBytes": 513346,
+  "faces": [
+    {
+      "map": 0,
+      "phase": 1,
+      "id": 0,
+      "title": "ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",
+      "key": "forest",
+      "detached": false,
+      "source": "BossArtV2.sprite('forest',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "3e2fd608e18a21fd6aa249b285924ca5f48ccb85bfa39a453dcecc593a523079",
+      "crop": [
+        29,
+        18,
+        168,
+        193
+      ],
+      "visiblePixels": 19970
+    },
+    {
+      "map": 0,
+      "phase": 2,
+      "id": 1,
+      "title": "ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",
+      "key": "forest",
+      "detached": false,
+      "source": "BossArtV2.sprite('forest',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "6ceca6a2e14859394ed1e228785ac499bca48694421070f3c32d484519db8bf5",
+      "crop": [
+        22,
+        14,
+        181,
+        196
+      ],
+      "visiblePixels": 25360
+    },
+    {
+      "map": 0,
+      "phase": 3,
+      "id": 2,
+      "title": "ХРАНИТЕЛЬ ДРЕВНЕГО ДРЕВА",
+      "key": "forest",
+      "detached": false,
+      "source": "BossArtV2.sprite('forest',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "61ea09df4e6c88473ea49a588b89beca1012471cccb1d359936564faad1c424c",
+      "crop": [
+        28,
+        13,
+        173,
+        197
+      ],
+      "visiblePixels": 23070
+    },
+    {
+      "map": 1,
+      "phase": 1,
+      "id": 3,
+      "title": "ДРЕВНИЙ ТРОЛЛЬ ГРОТА",
+      "key": "cave",
+      "detached": false,
+      "source": "BossArtV2.sprite('cave',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "68eb6471f029d2b7867c62a0d1e10bc7392dbe6bb70fe89e3bb9ccc92e3834c8",
+      "crop": [
+        40,
+        28,
+        165,
+        182
+      ],
+      "visiblePixels": 19993
+    },
+    {
+      "map": 1,
+      "phase": 2,
+      "id": 4,
+      "title": "ДРЕВНИЙ ТРОЛЛЬ ГРОТА",
+      "key": "cave",
+      "detached": false,
+      "source": "BossArtV2.sprite('cave',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "3b2e61c92af5fe5878f05bf426a512a3709a504cc05bf57c938a8aef5cb2933d",
+      "crop": [
+        38,
+        22,
+        164,
+        188
+      ],
+      "visiblePixels": 20469
+    },
+    {
+      "map": 1,
+      "phase": 3,
+      "id": 5,
+      "title": "ДРЕВНИЙ ТРОЛЛЬ ГРОТА",
+      "key": "cave",
+      "detached": false,
+      "source": "BossArtV2.sprite('cave',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "a2646255374251a2bfa70b2048dd3a8bdcef67a632c548aad92e8f19e13f163c",
+      "crop": [
+        40,
+        16,
+        162,
+        194
+      ],
+      "visiblePixels": 21069
+    },
+    {
+      "map": 2,
+      "phase": 1,
+      "id": 6,
+      "title": "КРОВАВЫЙ СТАРОСТА",
+      "key": "village",
+      "detached": false,
+      "source": "BossArtV2.sprite('village',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "fb51de7d09dd32659a16efd29a9ca00dc61749271ae61cb248ca6ab18eace9d5",
+      "crop": [
+        50,
+        34,
+        144,
+        176
+      ],
+      "visiblePixels": 18204
+    },
+    {
+      "map": 2,
+      "phase": 2,
+      "id": 7,
+      "title": "КРОВАВЫЙ СТАРОСТА",
+      "key": "village",
+      "detached": true,
+      "source": "BossArtV2.sprite('village',2,0,0,0,true)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "fd69d969a88db458cd08e8a3f2c5af3bff90d3d5c6131e12bb1f628352c4136d",
+      "crop": [
+        48,
+        16,
+        130,
+        194
+      ],
+      "visiblePixels": 19009
+    },
+    {
+      "map": 2,
+      "phase": 3,
+      "id": 8,
+      "title": "КРОВАВЫЙ СТАРОСТА",
+      "key": "village",
+      "detached": true,
+      "source": "BossArtV2.sprite('village',3,0,0,0,true)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "c6091d6d694bfda96edb0938f972e67f1f6a38cecabad80f907866727fd048bd",
+      "crop": [
+        48,
+        9,
+        134,
+        201
+      ],
+      "visiblePixels": 19723
+    },
+    {
+      "map": 3,
+      "phase": 1,
+      "id": 9,
+      "title": "УТОНУВШИЙ ПАТРИАРХ",
+      "key": "swamp",
+      "detached": false,
+      "source": "BossArtV2.sprite('swamp',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "8d4a6d93933680ddce4b7854e7076519acbb5bdbc83494c34f990c18ee53cde0",
+      "crop": [
+        44,
+        14,
+        141,
+        197
+      ],
+      "visiblePixels": 17044
+    },
+    {
+      "map": 3,
+      "phase": 2,
+      "id": 10,
+      "title": "УТОНУВШИЙ ПАТРИАРХ",
+      "key": "swamp",
+      "detached": false,
+      "source": "BossArtV2.sprite('swamp',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "5788ecb012cea2fcfec053ce3b5f33d5117d322861080b4d5edadf7f8ec79c57",
+      "crop": [
+        46,
+        12,
+        137,
+        198
+      ],
+      "visiblePixels": 18401
+    },
+    {
+      "map": 3,
+      "phase": 3,
+      "id": 11,
+      "title": "УТОНУВШИЙ ПАТРИАРХ",
+      "key": "swamp",
+      "detached": false,
+      "source": "BossArtV2.sprite('swamp',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "9176a42b9ec416bd97421dbdcb43b79a0797506c5132cf18db38b544acb4a264",
+      "crop": [
+        16,
+        16,
+        192,
+        194
+      ],
+      "visiblePixels": 17978
+    },
+    {
+      "map": 4,
+      "phase": 1,
+      "id": 12,
+      "title": "ПЕПЕЛЬНЫЙ МАРШАЛ",
+      "key": "fortress",
+      "detached": false,
+      "source": "BossArtV2.sprite('fortress',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "ea79a6e76ec406e437e81a50bf39e767cd87270d40c1f71aba23c03c65a6dca7",
+      "crop": [
+        34,
+        14,
+        156,
+        196
+      ],
+      "visiblePixels": 20141
+    },
+    {
+      "map": 4,
+      "phase": 2,
+      "id": 13,
+      "title": "ПЕПЕЛЬНЫЙ МАРШАЛ",
+      "key": "fortress",
+      "detached": false,
+      "source": "BossArtV2.sprite('fortress',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "7276f96955ea69217769ae67d1e1592c9ba7a4185adee06d97ca8b728238f989",
+      "crop": [
+        38,
+        14,
+        150,
+        196
+      ],
+      "visiblePixels": 21244
+    },
+    {
+      "map": 4,
+      "phase": 3,
+      "id": 14,
+      "title": "ПЕПЕЛЬНЫЙ МАРШАЛ",
+      "key": "fortress",
+      "detached": false,
+      "source": "BossArtV2.sprite('fortress',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "d6b7dd7e695b91dd7759f34a5bb5c76ef46b1b7d411641d68e2b46828af4d0ee",
+      "crop": [
+        40,
+        12,
+        157,
+        198
+      ],
+      "visiblePixels": 19023
+    },
+    {
+      "map": 5,
+      "phase": 1,
+      "id": 15,
+      "title": "АРХИЕПИСКОП БЕЗМОЛВИЯ",
+      "key": "cathedral",
+      "detached": false,
+      "source": "BossArtV2.sprite('cathedral',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "297615a78e8f1d2ee58e827cf91fb3b9ec124dd8a191c59449683eb45a847115",
+      "crop": [
+        42,
+        16,
+        152,
+        194
+      ],
+      "visiblePixels": 20185
+    },
+    {
+      "map": 5,
+      "phase": 2,
+      "id": 16,
+      "title": "АРХИЕПИСКОП БЕЗМОЛВИЯ",
+      "key": "cathedral",
+      "detached": false,
+      "source": "BossArtV2.sprite('cathedral',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "26fb5e5c0561e0b297649cad77ee9ec6c9d269b3b8de476c6e63d29e97401f87",
+      "crop": [
+        38,
+        14,
+        154,
+        196
+      ],
+      "visiblePixels": 20956
+    },
+    {
+      "map": 5,
+      "phase": 3,
+      "id": 17,
+      "title": "АРХИЕПИСКОП БЕЗМОЛВИЯ",
+      "key": "cathedral",
+      "detached": false,
+      "source": "BossArtV2.sprite('cathedral',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "b3a19d6176c63e8e1bbabd091dbdb91209b32cee486ee81778722d3027810bcc",
+      "crop": [
+        42,
+        16,
+        154,
+        194
+      ],
+      "visiblePixels": 21669
+    },
+    {
+      "map": 6,
+      "phase": 1,
+      "id": 18,
+      "title": "ЦАРЬ САРКОФАГОВ",
+      "key": "necropolis",
+      "detached": false,
+      "source": "BossArtV2.sprite('necropolis',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "4c2dbe84dbfc52ede00c5840ac140294069fc900b0c569585830c4128894f124",
+      "crop": [
+        49,
+        30,
+        137,
+        180
+      ],
+      "visiblePixels": 16211
+    },
+    {
+      "map": 6,
+      "phase": 2,
+      "id": 19,
+      "title": "ЦАРЬ САРКОФАГОВ",
+      "key": "necropolis",
+      "detached": false,
+      "source": "BossArtV2.sprite('necropolis',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "61959ddcf96638f0d0fc25149f57d7f27348c24a5e36e69ac8d61609cd429981",
+      "crop": [
+        45,
+        22,
+        141,
+        188
+      ],
+      "visiblePixels": 17342
+    },
+    {
+      "map": 6,
+      "phase": 3,
+      "id": 20,
+      "title": "ЦАРЬ САРКОФАГОВ",
+      "key": "necropolis",
+      "detached": false,
+      "source": "BossArtV2.sprite('necropolis',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "986a03cca7a10a8e3dbf64f3c14921ed4ff157c1129d479a2ef6a70d8df5e1e4",
+      "crop": [
+        47,
+        26,
+        138,
+        184
+      ],
+      "visiblePixels": 16305
+    },
+    {
+      "map": 7,
+      "phase": 1,
+      "id": 21,
+      "title": "ВЛАДЫКА ТРОНА БЕЗДНЫ",
+      "key": "abyss",
+      "detached": false,
+      "source": "BossArtV2.sprite('abyss',1,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "89f9e9f542da8a4a287c1254f9223c81f16ef1be52853b044cc0ac90a76001aa",
+      "crop": [
+        29,
+        17,
+        166,
+        196
+      ],
+      "visiblePixels": 14327
+    },
+    {
+      "map": 7,
+      "phase": 2,
+      "id": 22,
+      "title": "ВЛАДЫКА ТРОНА БЕЗДНЫ",
+      "key": "abyss",
+      "detached": false,
+      "source": "BossArtV2.sprite('abyss',2,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "44ba0f9640370c6d04867b9ce49364cc0d83f8c2ecc46f2d9b4b7318f56fff63",
+      "crop": [
+        25,
+        12,
+        175,
+        200
+      ],
+      "visiblePixels": 19099
+    },
+    {
+      "map": 7,
+      "phase": 3,
+      "id": 23,
+      "title": "ВЛАДЫКА ТРОНА БЕЗДНЫ",
+      "key": "abyss",
+      "detached": false,
+      "source": "BossArtV2.sprite('abyss',3,0,0,0,false)",
+      "sourceWidth": 224,
+      "sourceHeight": 224,
+      "sourceSha256": "ee6a831f2e00798cbcd6aa482c14be6f0c9c394be3109f6c638f316ea7ea83f0",
+      "crop": [
+        24,
+        12,
+        178,
+        201
+      ],
+      "visiblePixels": 18385
+    }
+  ]
+}
