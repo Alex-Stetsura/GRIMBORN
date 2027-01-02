@@ -298,8 +298,14 @@ const MobileControls=(()=>{
    // A storage failure is not a successful Save: retain the editable draft
    // and the previously applied layout, so a retry or Cancel is honest.
    const next=normalize(draft),raw=JSON.stringify(next);
+   const failed=message=>{const err=overlay.querySelector("#mcSaveError");err.classList.remove("hidden");err.textContent=message;return false;};
    try{localStorage.setItem(KEY,raw);}
-   catch(_){const err=overlay.querySelector("#mcSaveError");err.classList.remove("hidden");err.textContent="Не удалось сохранить управление. Повтори сохранение или отмени изменения.";return false;}
+   catch(_){return failed("Не удалось сохранить управление. Повтори сохранение или отмени изменения.");}
+   // A storage adapter can return without retaining the new bytes, or a
+   // different tab can supersede them. Confirm the exact record before
+   // closing/applying; do not overwrite or roll back an unverified record.
+   try{if(localStorage.getItem(KEY)!==raw)throw Error("unconfirmed");}
+   catch(_){return failed("Не удалось сохранить управление: запись не подтверждена. Текущее управление не изменено. Повтори сохранение или отмени изменения. После перезагрузки может восстановиться другая сохранённая раскладка.");}
    config=next;apply();
   }
   overlay.remove();overlay=null;frame=null;draft=null;drag=null;

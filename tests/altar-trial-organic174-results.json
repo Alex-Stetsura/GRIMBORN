@@ -1,0 +1,563 @@
+[
+  {
+    "hz": 22,
+    "hero": 0,
+    "seed": 12345678,
+    "mode": "accept",
+    "viewport": [
+      390,
+      844
+    ],
+    "available": true,
+    "startHp": 200,
+    "startGold": 8.813636363636826,
+    "startTime": 75.54545454545618,
+    "startKills": 93,
+    "startSpawn": 104,
+    "phase": "done",
+    "state": "play",
+    "hp": 160,
+    "max": 200,
+    "lv": 4,
+    "spawnCount": 104,
+    "killCount": 93,
+    "trialWalk": 0,
+    "choices": [
+      {
+        "at": 20.090909090909154,
+        "idx": 0
+      },
+      {
+        "at": 46.54545454545536,
+        "idx": 0
+      },
+      {
+        "at": 74.68181818181979,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 61.18181818181941,
+        "dmg": 5.921099999999996,
+        "kind": "contact"
+      }
+    ],
+    "costs": [
+      {
+        "at": 75.54545454545618,
+        "dmg": 40,
+        "kind": "altar"
+      }
+    ],
+    "moves": [],
+    "result": {
+      "amount": 35,
+      "extraXP": 0,
+      "bonus": "+35% урона · 120 с"
+    },
+    "time": 0,
+    "remaining": 1.35,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 22,
+    "hero": 0,
+    "seed": 12345678,
+    "mode": "altarTrial",
+    "viewport": [
+      390,
+      844
+    ],
+    "available": true,
+    "startHp": 200,
+    "startGold": 8.813636363636826,
+    "startTime": 75.54545454545618,
+    "startKills": 93,
+    "startSpawn": 104,
+    "phase": "failed",
+    "state": "play",
+    "hp": 196.787,
+    "max": 200,
+    "lv": 4,
+    "spawnCount": 114,
+    "killCount": 106,
+    "trialWalk": 467.45454545454623,
+    "choices": [
+      {
+        "at": 20.090909090909154,
+        "idx": 0
+      },
+      {
+        "at": 46.54545454545536,
+        "idx": 0
+      },
+      {
+        "at": 74.68181818181979,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 61.18181818181941,
+        "dmg": 5.921099999999996,
+        "kind": "contact"
+      },
+      {
+        "at": 82.68181818182002,
+        "dmg": 3.212999999999994,
+        "kind": "ranged"
+      }
+    ],
+    "costs": [],
+    "moves": [
+      {
+        "at": 0.8181818181818414,
+        "id": 1,
+        "warning": [
+          314.1244633166438,
+          -224.14353004456
+        ],
+        "target": [
+          370.02922429962797,
+          -213.0233816896407
+        ]
+      },
+      {
+        "at": 3.8181818181819267,
+        "id": 2,
+        "warning": [
+          333.12712198649075,
+          -191.01761619013553
+        ],
+        "target": [
+          277.2223610035066,
+          -202.13776454505484
+        ]
+      },
+      {
+        "at": 6.818181818182012,
+        "id": 3,
+        "warning": [
+          305.2454454464509,
+          -202.90044200235337
+        ],
+        "target": [
+          357.90657879959423,
+          -224.71339764716353
+        ]
+      }
+    ],
+    "issued": 3,
+    "resolved": 2,
+    "hurt": true,
+    "reason": "ПОЛУЧЕН УРОН",
+    "time": 7.136363636363839,
+    "remaining": 1,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 60,
+    "hero": 0,
+    "seed": 12345678,
+    "mode": "accept",
+    "viewport": [
+      844,
+      390
+    ],
+    "available": true,
+    "startHp": 175,
+    "startGold": 8.753888888889163,
+    "startTime": 75.03333333333036,
+    "startKills": 86,
+    "startSpawn": 105,
+    "phase": "done",
+    "state": "play",
+    "hp": 140,
+    "max": 175,
+    "lv": 3,
+    "spawnCount": 105,
+    "killCount": 86,
+    "trialWalk": 0,
+    "choices": [
+      {
+        "at": 29.98333333333291,
+        "idx": 0
+      },
+      {
+        "at": 74.54999999999706,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 47.116666666665274,
+        "dmg": 3.1973940000000027,
+        "kind": "pursuit"
+      },
+      {
+        "at": 69.43333333333068,
+        "dmg": 4.724999999999994,
+        "kind": "ranged"
+      }
+    ],
+    "costs": [
+      {
+        "at": 75.03333333333036,
+        "dmg": 35,
+        "kind": "altar"
+      }
+    ],
+    "moves": [],
+    "result": {
+      "amount": 35,
+      "extraXP": 0,
+      "bonus": "+35% урона · 120 с"
+    },
+    "time": 0,
+    "remaining": 1.35,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 60,
+    "hero": 0,
+    "seed": 12345678,
+    "mode": "altarTrial",
+    "viewport": [
+      844,
+      390
+    ],
+    "available": true,
+    "startHp": 175,
+    "startGold": 8.753888888889163,
+    "startTime": 75.03333333333036,
+    "startKills": 86,
+    "startSpawn": 105,
+    "phase": "failed",
+    "state": "play",
+    "hp": 171.787,
+    "max": 175,
+    "lv": 3,
+    "spawnCount": 113,
+    "killCount": 103,
+    "trialWalk": 352.79999999999194,
+    "choices": [
+      {
+        "at": 29.98333333333291,
+        "idx": 0
+      },
+      {
+        "at": 74.54999999999706,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 47.116666666665274,
+        "dmg": 3.1973940000000027,
+        "kind": "pursuit"
+      },
+      {
+        "at": 69.43333333333068,
+        "dmg": 4.724999999999994,
+        "kind": "ranged"
+      },
+      {
+        "at": 80.49999999999672,
+        "dmg": 3.212999999999994,
+        "kind": "ranged"
+      }
+    ],
+    "costs": [],
+    "moves": [
+      {
+        "at": 0.8166666666666202,
+        "id": 1,
+        "warning": [
+          361.109911276121,
+          -2731.2481081960304
+        ],
+        "target": [
+          372.2300596310403,
+          -2675.3433472130464
+        ]
+      },
+      {
+        "at": 3.8333333333331154,
+        "id": 2,
+        "warning": [
+          352.2845017037528,
+          -2617.312931197463
+        ],
+        "target": [
+          320.6169984216355,
+          -2664.706699098708
+        ]
+      }
+    ],
+    "issued": 2,
+    "resolved": 2,
+    "hurt": true,
+    "reason": "ПОЛУЧЕН УРОН",
+    "time": 5.466666666666356,
+    "remaining": 1,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 22,
+    "hero": 2,
+    "seed": 17686857,
+    "mode": "accept",
+    "viewport": [
+      390,
+      844
+    ],
+    "available": true,
+    "startHp": 125,
+    "startGold": 8.792424242424703,
+    "startTime": 75.363636363638,
+    "startKills": 95,
+    "startSpawn": 103,
+    "phase": "done",
+    "state": "play",
+    "hp": 100,
+    "max": 125,
+    "lv": 4,
+    "spawnCount": 103,
+    "killCount": 95,
+    "trialWalk": 0,
+    "choices": [
+      {
+        "at": 31.954545454545855,
+        "idx": 0
+      },
+      {
+        "at": 47.681818181819025,
+        "idx": 0
+      },
+      {
+        "at": 69.50000000000146,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 32.36363636363677,
+        "dmg": 5.224500000000006,
+        "kind": "pursuit"
+      }
+    ],
+    "costs": [
+      {
+        "at": 75.363636363638,
+        "dmg": 25,
+        "kind": "altar"
+      }
+    ],
+    "moves": [],
+    "result": {
+      "amount": 35,
+      "extraXP": 0,
+      "bonus": "+35% урона · 120 с"
+    },
+    "time": 0,
+    "remaining": 1.35,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 22,
+    "hero": 2,
+    "seed": 17686857,
+    "mode": "altarTrial",
+    "viewport": [
+      390,
+      844
+    ],
+    "available": true,
+    "startHp": 125,
+    "startGold": 8.792424242424703,
+    "startTime": 75.363636363638,
+    "startKills": 95,
+    "startSpawn": 103,
+    "phase": "done",
+    "state": "play",
+    "hp": 125,
+    "max": 125,
+    "lv": 4,
+    "spawnCount": 116,
+    "killCount": 109,
+    "trialWalk": 634.2727272727259,
+    "choices": [
+      {
+        "at": 31.954545454545855,
+        "idx": 0
+      },
+      {
+        "at": 47.681818181819025,
+        "idx": 0
+      },
+      {
+        "at": 69.50000000000146,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 32.36363636363677,
+        "dmg": 5.224500000000006,
+        "kind": "pursuit"
+      }
+    ],
+    "costs": [],
+    "moves": [
+      {
+        "at": 0.8181818181818414,
+        "id": 1,
+        "warning": [
+          46.075110525881826,
+          822.9567515970145
+        ],
+        "target": [
+          103.07511052588183,
+          822.9567515970145
+        ]
+      },
+      {
+        "at": 3.8181818181819267,
+        "id": 2,
+        "warning": [
+          65.04596353634389,
+          711.0941748549809
+        ],
+        "target": [
+          86.85891918115401,
+          763.7553082081242
+        ]
+      },
+      {
+        "at": 6.818181818182012,
+        "id": 3,
+        "warning": [
+          49.330169062490356,
+          776.3074944970579
+        ],
+        "target": [
+          96.72393696373544,
+          807.9749977791752
+        ]
+      }
+    ],
+    "issued": 3,
+    "resolved": 3,
+    "hurt": false,
+    "result": {
+      "amount": 35,
+      "extraXP": 0,
+      "bonus": "+35% урона · 120 с"
+    },
+    "time": 8.409090909091148,
+    "remaining": 1.35,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 60,
+    "hero": 2,
+    "seed": 17791586,
+    "mode": "accept",
+    "viewport": [
+      844,
+      390
+    ],
+    "available": true,
+    "startHp": 125,
+    "startGold": 8.790833333333596,
+    "startTime": 75.34999999999701,
+    "startKills": 94,
+    "startSpawn": 105,
+    "phase": "done",
+    "state": "play",
+    "hp": 100,
+    "max": 125,
+    "lv": 3,
+    "spawnCount": 105,
+    "killCount": 94,
+    "trialWalk": 0,
+    "choices": [
+      {
+        "at": 36.63333333333254,
+        "idx": 0
+      },
+      {
+        "at": 63.94999999999765,
+        "idx": 0
+      }
+    ],
+    "healthHits": [],
+    "costs": [
+      {
+        "at": 75.34999999999701,
+        "dmg": 25,
+        "kind": "altar"
+      }
+    ],
+    "moves": [],
+    "result": {
+      "amount": 35,
+      "extraXP": 0,
+      "bonus": "+35% урона · 120 с"
+    },
+    "time": 0,
+    "remaining": 1.35,
+    "eventSpawn": 0
+  },
+  {
+    "hz": 60,
+    "hero": 2,
+    "seed": 17791586,
+    "mode": "altarTrial",
+    "viewport": [
+      844,
+      390
+    ],
+    "available": true,
+    "startHp": 125,
+    "startGold": 8.790833333333596,
+    "startTime": 75.34999999999701,
+    "startKills": 94,
+    "startSpawn": 105,
+    "phase": "failed",
+    "state": "play",
+    "hp": 119.7755,
+    "max": 125,
+    "lv": 3,
+    "spawnCount": 106,
+    "killCount": 94,
+    "trialWalk": 15.166666666666519,
+    "choices": [
+      {
+        "at": 36.63333333333254,
+        "idx": 0
+      },
+      {
+        "at": 63.94999999999765,
+        "idx": 0
+      }
+    ],
+    "healthHits": [
+      {
+        "at": 75.53333333333033,
+        "dmg": 5.224500000000006,
+        "kind": "pursuit"
+      }
+    ],
+    "costs": [],
+    "moves": [],
+    "issued": 0,
+    "resolved": 0,
+    "hurt": true,
+    "reason": "ПОЛУЧЕН УРОН",
+    "time": 0.1833333333333229,
+    "remaining": 1,
+    "eventSpawn": 0
+  }
+]
